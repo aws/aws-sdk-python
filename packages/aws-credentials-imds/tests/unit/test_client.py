@@ -182,3 +182,10 @@ def test_imds_client_get_non_200() -> None:
 
     with pytest.raises(SmithyIdentityError):
         client.get(path="/test-path")
+
+
+def test_imds_client_and_token_cache_are_exported() -> None:
+    import aws_credentials_imds
+
+    assert aws_credentials_imds.IMDSClient is IMDSClient
+    assert aws_credentials_imds.IMDSTokenCache is IMDSTokenCache
