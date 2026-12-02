@@ -52,14 +52,20 @@ from ..auth import HTTPAuthSchemeResolver
 if TYPE_CHECKING:
     from smithy_core.interceptors import Interceptor
     from ..models import (
+        CreateVoiceInput,
+        CreateVoiceOutput,
         DeleteLexiconInput,
         DeleteLexiconOutput,
+        DeleteVoiceInput,
+        DeleteVoiceOutput,
         DescribeVoicesInput,
         DescribeVoicesOutput,
         GetLexiconInput,
         GetLexiconOutput,
         GetSpeechSynthesisTaskInput,
         GetSpeechSynthesisTaskOutput,
+        GetVoiceInput,
+        GetVoiceOutput,
         ListLexiconsInput,
         ListLexiconsOutput,
         ListSpeechSynthesisTasksInput,
@@ -81,12 +87,15 @@ if TYPE_CHECKING:
     )
 
     _ServiceInterceptor = Union[
+        Interceptor[CreateVoiceInput, CreateVoiceOutput, Any, Any],
         Interceptor[DeleteLexiconInput, DeleteLexiconOutput, Any, Any],
+        Interceptor[DeleteVoiceInput, DeleteVoiceOutput, Any, Any],
         Interceptor[DescribeVoicesInput, DescribeVoicesOutput, Any, Any],
         Interceptor[GetLexiconInput, GetLexiconOutput, Any, Any],
         Interceptor[
             GetSpeechSynthesisTaskInput, GetSpeechSynthesisTaskOutput, Any, Any
         ],
+        Interceptor[GetVoiceInput, GetVoiceOutput, Any, Any],
         Interceptor[ListLexiconsInput, ListLexiconsOutput, Any, Any],
         Interceptor[
             ListSpeechSynthesisTasksInput, ListSpeechSynthesisTasksOutput, Any, Any

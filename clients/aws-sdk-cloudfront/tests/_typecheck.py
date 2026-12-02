@@ -832,6 +832,8 @@ from aws_sdk_cloudfront.models import (
     VerifyDnsConfigurationOutput,
     ViewerCertificate,
     ViewerCertificateDict,
+    ViewerFallback,
+    ViewerFallbackDict,
     ViewerMtlsConfig,
     ViewerMtlsConfigDict,
     VpcOrigin,
@@ -1501,6 +1503,7 @@ ValidationTokenDetail(domain=_)
 VerifyDnsConfigurationInput()
 VerifyDnsConfigurationOutput()
 ViewerCertificate()
+ViewerFallback()
 ViewerMtlsConfig()
 VpcOrigin(
     id=_,
@@ -1998,16 +2001,17 @@ _params_290: UpdateVpcOriginInputDict = {
 }
 _params_291: VerifyDnsConfigurationInputDict = {"identifier": _}
 _params_292: ViewerCertificateDict = {}
-_params_293: ViewerMtlsConfigDict = {}
-_params_294: VpcOriginConfigDict = {"vpc_origin_id": _}
-_params_295: VpcOriginEndpointConfigDict = {
+_params_293: ViewerFallbackDict = {}
+_params_294: ViewerMtlsConfigDict = {}
+_params_295: VpcOriginConfigDict = {"vpc_origin_id": _}
+_params_296: VpcOriginEndpointConfigDict = {
     "name": _,
     "arn": _,
     "http_port": _,
     "https_port": _,
     "origin_protocol_policy": _,
 }
-_params_296: WebAclCustomizationDict = {"action": _}
+_params_297: WebAclCustomizationDict = {"action": _}
 
 
 def _request[T](form: type[T]) -> T:

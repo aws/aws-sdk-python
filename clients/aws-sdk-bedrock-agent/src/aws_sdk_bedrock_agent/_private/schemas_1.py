@@ -13,6 +13,7 @@ _ENABLED = "ENABLED"
 _DISABLED = "DISABLED"
 _sm = "smithy.api#sensitive"
 _d = "description"
+_t = "type"
 _smi = "smithy.api#required"
 _k = "key"
 _v = "value"
@@ -209,7 +210,33 @@ _cCVCRo = "com.amazonaws.bedrockagent#CreateVpcConfigurationResponse"
 _vCI = "vpcConfigurationId"
 _sta = "status"
 _CVC = "CreateVpcConfiguration"
+_co = "condition"
+_conf = "configuration"
+_inp = "input"
+_ou = "output"
 _VCSM = "VpcConfigurationStatusMessage"
+_kB = "knowledgeBase"
+_FDlo = "FlowDefinition"
+_nod = "nodes"
+_conne = "connections"
+_FNl = "FlowNode"
+_inpu = "inputs"
+_out = "outputs"
+_FNC = "FlowNodeConfiguration"
+_le = "lex"
+_pro = "prompt"
+_lF = "lambdaFunction"
+_sto = "storage"
+_ret = "retrieval"
+_ite = "iterator"
+_coll = "collector"
+_iCnli = "inlineCode"
+_lo = "loop"
+_lIo = "loopInput"
+_lCo = "loopController"
+_FNlo = "FlowNodes"
+_LFNCo = "LoopFlowNodeConfiguration"
+_def = "definition"
 
 AGENT_ALIAS_SUMMARY: StaticSchema = (
     18,
@@ -1311,3 +1338,81 @@ CREATE_VPC_CONFIGURATION: StaticOperationSchema = (
 )
 
 VPC_CONFIGURATION_STATUS_MESSAGE: StaticSchema = (3, n0, _VCSM, 0)
+
+FLOW_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _FDlo,
+    4,
+    (_nod, _conne),
+    ((lambda: FLOW_NODES, 0), (lambda: schemas.FLOW_CONNECTIONS, 0)),
+)
+
+FLOW_NODE: StaticSchema = (
+    18,
+    n0,
+    _FNl,
+    0,
+    (_na, _t, _conf, _inpu, _out),
+    (
+        (lambda: schemas.FLOW_NODE_NAME, 1),
+        (lambda: schemas.FLOW_NODE_TYPE, 1),
+        (lambda: FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.FLOW_NODE_INPUTS, 0),
+        (lambda: schemas.FLOW_NODE_OUTPUTS, 0),
+    ),
+)
+
+FLOW_NODE_CONFIGURATION: StaticSchema = (
+    19,
+    n0,
+    _FNC,
+    0,
+    (
+        _inp,
+        _ou,
+        _kB,
+        _co,
+        _le,
+        _pro,
+        _lF,
+        _sto,
+        _ag,
+        _ret,
+        _ite,
+        _coll,
+        _iCnli,
+        _lo,
+        _lIo,
+        _lCo,
+    ),
+    (
+        (lambda: schemas.INPUT_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.OUTPUT_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.KNOWLEDGE_BASE_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.CONDITION_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.LEX_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.PROMPT_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.LAMBDA_FUNCTION_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.STORAGE_FLOW_NODE_CONFIGURATION, 0),
+        (AGENT_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.RETRIEVAL_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.ITERATOR_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.COLLECTOR_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.INLINE_CODE_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: LOOP_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.LOOP_INPUT_FLOW_NODE_CONFIGURATION, 0),
+        (lambda: schemas.LOOP_CONTROLLER_FLOW_NODE_CONFIGURATION, 0),
+    ),
+)
+
+FLOW_NODES: StaticSchema = (16, n0, _FNlo, 0, (_me,), ((FLOW_NODE, 0),))
+
+LOOP_FLOW_NODE_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _LFNCo,
+    0,
+    (_def,),
+    ((FLOW_DEFINITION, 1),),
+)

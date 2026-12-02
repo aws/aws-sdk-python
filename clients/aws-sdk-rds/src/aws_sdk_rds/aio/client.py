@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ..models import (
+        AddDBClusterToDBClusterGroupOutput,
         AddRoleToDBClusterOutput,
         AddRoleToDBInstanceOutput,
         AddSourceIdentifierToSubscriptionOutput,
@@ -35,9 +36,12 @@ if TYPE_CHECKING:
         CopyDBSnapshotOutput,
         CopyOptionGroupOutput,
         CreateBlueGreenDeploymentOutput,
+        CreateBranchOutput,
         CreateCustomDBEngineVersionOutput,
         CreateDBCapacityReservationOutput,
         CreateDBClusterEndpointOutput,
+        CreateDBClusterGroupOutput,
+        CreateDBClusterGroupSnapshotOutput,
         CreateDBClusterOutput,
         CreateDBClusterParameterGroupOutput,
         CreateDBClusterSnapshotOutput,
@@ -50,15 +54,20 @@ if TYPE_CHECKING:
         CreateDBShardGroupOutput,
         CreateDBSnapshotOutput,
         CreateDBSubnetGroupOutput,
+        CreateDataGroupOutput,
         CreateEventSubscriptionOutput,
         CreateGlobalClusterOutput,
         CreateIntegrationOutput,
         CreateOptionGroupOutput,
         CreateTenantDatabaseOutput,
         DeleteBlueGreenDeploymentOutput,
+        DeleteBranchOutput,
         DeleteCustomDBEngineVersionOutput,
         DeleteDBClusterAutomatedBackupOutput,
         DeleteDBClusterEndpointOutput,
+        DeleteDBClusterGroupAutomatedBackupOutput,
+        DeleteDBClusterGroupOutput,
+        DeleteDBClusterGroupSnapshotOutput,
         DeleteDBClusterOutput,
         DeleteDBClusterParameterGroupOutput,
         DeleteDBClusterSnapshotOutput,
@@ -71,6 +80,7 @@ if TYPE_CHECKING:
         DeleteDBShardGroupOutput,
         DeleteDBSnapshotOutput,
         DeleteDBSubnetGroupOutput,
+        DeleteDataGroupOutput,
         DeleteEventSubscriptionOutput,
         DeleteGlobalClusterOutput,
         DeleteIntegrationOutput,
@@ -79,14 +89,20 @@ if TYPE_CHECKING:
         DeregisterDBProxyTargetsOutput,
         DescribeAccountAttributesOutput,
         DescribeBlueGreenDeploymentsOutput,
+        DescribeBranchesOutput,
         DescribeCertificatesOutput,
         DescribeDBCapacityReservationsOutput,
         DescribeDBClusterAutomatedBackupsOutput,
         DescribeDBClusterBacktracksOutput,
         DescribeDBClusterEndpointsOutput,
+        DescribeDBClusterGroupAutomatedBackupMembersOutput,
+        DescribeDBClusterGroupAutomatedBackupsOutput,
+        DescribeDBClusterGroupSnapshotsOutput,
+        DescribeDBClusterGroupsOutput,
         DescribeDBClusterParameterGroupsOutput,
         DescribeDBClusterParametersOutput,
         DescribeDBClusterSnapshotAttributesOutput,
+        DescribeDBClusterSnapshotDataGroupsOutput,
         DescribeDBClusterSnapshotsOutput,
         DescribeDBClustersOutput,
         DescribeDBEngineVersionsOutput,
@@ -107,6 +123,8 @@ if TYPE_CHECKING:
         DescribeDBSnapshotTenantDatabasesOutput,
         DescribeDBSnapshotsOutput,
         DescribeDBSubnetGroupsOutput,
+        DescribeDataGroupRestoreWindowsOutput,
+        DescribeDataGroupsOutput,
         DescribeEngineDefaultClusterParametersOutput,
         DescribeEngineDefaultParametersOutput,
         DescribeEventCategoriesOutput,
@@ -137,6 +155,7 @@ if TYPE_CHECKING:
         ModifyCustomDBEngineVersionOutput,
         ModifyDBCapacityReservationOutput,
         ModifyDBClusterEndpointOutput,
+        ModifyDBClusterGroupOutput,
         ModifyDBClusterOutput,
         ModifyDBClusterParameterGroupOutput,
         ModifyDBClusterSnapshotAttributeOutput,
@@ -150,11 +169,13 @@ if TYPE_CHECKING:
         ModifyDBSnapshotAttributeOutput,
         ModifyDBSnapshotOutput,
         ModifyDBSubnetGroupOutput,
+        ModifyDataGroupOutput,
         ModifyEventSubscriptionOutput,
         ModifyGlobalClusterOutput,
         ModifyIntegrationOutput,
         ModifyOptionGroupOutput,
         ModifyTenantDatabaseOutput,
+        MoveDataGroupOutput,
         PromoteReadReplicaDBClusterOutput,
         PromoteReadReplicaOutput,
         PurchaseReservedDBInstancesOfferingOutput,
@@ -162,6 +183,7 @@ if TYPE_CHECKING:
         RebootDBInstanceOutput,
         RebootDBShardGroupOutput,
         RegisterDBProxyTargetsOutput,
+        RemoveDBClusterFromDBClusterGroupOutput,
         RemoveFromGlobalClusterOutput,
         RemoveRoleFromDBClusterOutput,
         RemoveRoleFromDBInstanceOutput,
@@ -171,10 +193,13 @@ if TYPE_CHECKING:
         ResetDBParameterGroupOutput,
         RestoreDBClusterFromS3Output,
         RestoreDBClusterFromSnapshotOutput,
+        RestoreDBClusterGroupFromSnapshotOutput,
+        RestoreDBClusterGroupToPointInTimeOutput,
         RestoreDBClusterToPointInTimeOutput,
         RestoreDBInstanceFromDBSnapshotOutput,
         RestoreDBInstanceFromS3Output,
         RestoreDBInstanceToPointInTimeOutput,
+        ResyncIntegrationOutput,
         RevokeDBSecurityGroupIngressOutput,
         StartActivityStreamOutput,
         StartDBClusterOutput,
@@ -249,6 +274,55 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
     """
 
     _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
+
+    @_overload
+    async def add_db_cluster_to_db_cluster_group(
+        self,
+        request: _models.AddDBClusterToDBClusterGroupInput
+        | _models.AddDBClusterToDBClusterGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> AddDBClusterToDBClusterGroupOutput: ...
+
+    @_overload
+    async def add_db_cluster_to_db_cluster_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.AddDBClusterToDBClusterGroupInputDict],
+    ) -> AddDBClusterToDBClusterGroupOutput:
+        """
+        Adds an Aurora DB cluster to a DB cluster group.
+
+        The DB cluster must use the same database engine as the DB cluster
+        group. The DB cluster's maintenance window can't overlap the backup
+        window of the DB cluster group, and its backup retention period must be
+        at least the backup retention period of the DB cluster group.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `AddDBClusterToDBClusterGroupOutput`.
+        """
+
+    async def add_db_cluster_to_db_cluster_group(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> AddDBClusterToDBClusterGroupOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.ADD_DB_CLUSTER_TO_DB_CLUSTER_GROUP, args, kwargs
+            ),
+            _models.ADD_DB_CLUSTER_TO_DB_CLUSTER_GROUP,
+            [],
+            plugins,
+        )
 
     @_overload
     async def add_role_to_db_cluster(
@@ -1042,6 +1116,61 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         )
 
     @_overload
+    async def create_branch(
+        self,
+        request: _models.CreateBranchInput | _models.CreateBranchInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateBranchOutput: ...
+
+    @_overload
+    async def create_branch(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateBranchInputDict],
+    ) -> CreateBranchOutput:
+        """
+        Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the
+        root DB cluster of the branch. Amazon Relational Database Service
+        (Amazon RDS) creates the branch as an isolated, writable copy of the DB
+        cluster with its own endpoint, for development and testing.
+
+        Every branch has a time to live (TTL). When the TTL ends, Amazon RDS
+        deletes the branch.
+
+        A DB cluster can have up to 50 branches, or up to 10 branches for a free
+        plan account. Branches that are being deleted count toward this quota.
+        For the quota on branches per account, see [Quotas for Amazon
+        Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html)
+        in the *Amazon Aurora User Guide*.
+
+        CreateBranch returns the branch with the status `creating`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateBranchOutput`.
+        """
+
+    async def create_branch(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateBranchOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_BRANCH, args, kwargs),
+            _models.CREATE_BRANCH,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def create_custom_db_engine_version(
         self,
         request: _models.CreateCustomDBEngineVersionInput
@@ -1079,6 +1208,52 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         return await self._invoke(
             self._select_input(_models.CREATE_CUSTOM_DB_ENGINE_VERSION, args, kwargs),
             _models.CREATE_CUSTOM_DB_ENGINE_VERSION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_data_group(
+        self,
+        request: _models.CreateDataGroupInput | _models.CreateDataGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateDataGroupOutput: ...
+
+    @_overload
+    async def create_data_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateDataGroupInputDict],
+    ) -> CreateDataGroupOutput:
+        """
+        Creates a data group in an Aurora DB cluster. A data group is a
+        container for one or more databases in an Aurora DB cluster that you
+        manage as a single unit.
+
+        Creating a data group is asynchronous. The data group has the status
+        `creating` until it becomes `active`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateDataGroupOutput`.
+        """
+
+    async def create_data_group(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateDataGroupOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_DATA_GROUP, args, kwargs),
+            _models.CREATE_DATA_GROUP,
             [],
             plugins,
         )
@@ -1225,6 +1400,9 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         Express configuration provides a cluster with a writer instance and
         feature specific values set to all other input parameters of this API.
 
+        To create an Aurora PostgreSQL DB cluster without VPC networking, see
+        `EnableVPCNetworking`.
+
         You can use the `AssociatedRoles` parameter to associate one or more
         Amazon Web Services Identity and Access Management (IAM) roles with an
         Aurora DB cluster. Each associated role lets the DB cluster access other
@@ -1294,6 +1472,94 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         return await self._invoke(
             self._select_input(_models.CREATE_DB_CLUSTER_ENDPOINT, args, kwargs),
             _models.CREATE_DB_CLUSTER_ENDPOINT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_db_cluster_group(
+        self,
+        request: _models.CreateDBClusterGroupInput
+        | _models.CreateDBClusterGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateDBClusterGroupOutput: ...
+
+    @_overload
+    async def create_db_cluster_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateDBClusterGroupInputDict],
+    ) -> CreateDBClusterGroupOutput:
+        """
+        Creates a DB cluster group. A DB cluster group is a set of Aurora DB
+        clusters that Amazon RDS backs up, restores, and upgrades together.
+        After you create a DB cluster group, use `AddDBClusterToDBClusterGroup`
+        to add DB clusters to it.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateDBClusterGroupOutput`.
+        """
+
+    async def create_db_cluster_group(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateDBClusterGroupOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_DB_CLUSTER_GROUP, args, kwargs),
+            _models.CREATE_DB_CLUSTER_GROUP,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_db_cluster_group_snapshot(
+        self,
+        request: _models.CreateDBClusterGroupSnapshotInput
+        | _models.CreateDBClusterGroupSnapshotInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateDBClusterGroupSnapshotOutput: ...
+
+    @_overload
+    async def create_db_cluster_group_snapshot(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateDBClusterGroupSnapshotInputDict],
+    ) -> CreateDBClusterGroupSnapshotOutput:
+        """
+        Creates a snapshot of a DB cluster group. The snapshot contains a
+        consistent snapshot of each member DB cluster.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateDBClusterGroupSnapshotOutput`.
+        """
+
+    async def create_db_cluster_group_snapshot(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateDBClusterGroupSnapshotOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_DB_CLUSTER_GROUP_SNAPSHOT, args, kwargs),
+            _models.CREATE_DB_CLUSTER_GROUP_SNAPSHOT,
             [],
             plugins,
         )
@@ -2181,6 +2447,51 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         )
 
     @_overload
+    async def delete_branch(
+        self,
+        request: _models.DeleteBranchInput | _models.DeleteBranchInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteBranchOutput: ...
+
+    @_overload
+    async def delete_branch(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteBranchInputDict],
+    ) -> DeleteBranchOutput:
+        """
+        Deletes a branch. Amazon RDS sets the status of the branch to `deleting`
+        and deletes it asynchronously.
+
+        You can't delete a branch that other branches were created from. Delete
+        those branches first.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteBranchOutput`.
+        """
+
+    async def delete_branch(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteBranchOutput:
+        return await self._invoke(
+            self._select_input(_models.DELETE_BRANCH, args, kwargs),
+            _models.DELETE_BRANCH,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def delete_custom_db_engine_version(
         self,
         request: _models.DeleteCustomDBEngineVersionInput
@@ -2246,6 +2557,51 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         )
 
     @_overload
+    async def delete_data_group(
+        self,
+        request: _models.DeleteDataGroupInput | _models.DeleteDataGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteDataGroupOutput: ...
+
+    @_overload
+    async def delete_data_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteDataGroupInputDict],
+    ) -> DeleteDataGroupOutput:
+        """
+        Deletes a data group. Before you delete a data group, drop the databases
+        in it.
+
+        You can delete a data group only when its status is `active`,
+        `create-failed`, or `inaccessible-encryption-credentials`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteDataGroupOutput`.
+        """
+
+    async def delete_data_group(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteDataGroupOutput:
+        return await self._invoke(
+            self._select_input(_models.DELETE_DATA_GROUP, args, kwargs),
+            _models.DELETE_DATA_GROUP,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def delete_db_cluster(
         self,
         request: _models.DeleteDBClusterInput | _models.DeleteDBClusterInputDict,
@@ -2271,6 +2627,10 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         If you're deleting a Multi-AZ DB cluster with read replicas, all
         cluster members are terminated and read replicas are promoted to
         standalone instances.
+
+        To delete an Amazon Aurora DB cluster and all of its DB instances in a
+        single call, set `DeleteDBInstances` to `true`. Otherwise, delete each
+        DB instance in the DB cluster before you delete the DB cluster.
 
         For more information on Amazon Aurora, see [What is Amazon
         Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -2389,6 +2749,138 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         return await self._invoke(
             self._select_input(_models.DELETE_DB_CLUSTER_ENDPOINT, args, kwargs),
             _models.DELETE_DB_CLUSTER_ENDPOINT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_db_cluster_group(
+        self,
+        request: _models.DeleteDBClusterGroupInput
+        | _models.DeleteDBClusterGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteDBClusterGroupOutput: ...
+
+    @_overload
+    async def delete_db_cluster_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteDBClusterGroupInputDict],
+    ) -> DeleteDBClusterGroupOutput:
+        """
+        Deletes a DB cluster group. You can't delete a DB cluster group that
+        has deletion protection enabled.
+
+        Remove all DB clusters from the DB cluster group with
+        `RemoveDBClusterFromDBClusterGroup` before you delete it.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteDBClusterGroupOutput`.
+        """
+
+    async def delete_db_cluster_group(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteDBClusterGroupOutput:
+        return await self._invoke(
+            self._select_input(_models.DELETE_DB_CLUSTER_GROUP, args, kwargs),
+            _models.DELETE_DB_CLUSTER_GROUP,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_db_cluster_group_automated_backup(
+        self,
+        request: _models.DeleteDBClusterGroupAutomatedBackupInput
+        | _models.DeleteDBClusterGroupAutomatedBackupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteDBClusterGroupAutomatedBackupOutput: ...
+
+    @_overload
+    async def delete_db_cluster_group_automated_backup(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteDBClusterGroupAutomatedBackupInputDict],
+    ) -> DeleteDBClusterGroupAutomatedBackupOutput:
+        """
+        Deletes the automated backups of a DB cluster group.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteDBClusterGroupAutomatedBackupOutput`.
+        """
+
+    async def delete_db_cluster_group_automated_backup(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteDBClusterGroupAutomatedBackupOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP, args, kwargs
+            ),
+            _models.DELETE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_db_cluster_group_snapshot(
+        self,
+        request: _models.DeleteDBClusterGroupSnapshotInput
+        | _models.DeleteDBClusterGroupSnapshotInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteDBClusterGroupSnapshotOutput: ...
+
+    @_overload
+    async def delete_db_cluster_group_snapshot(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteDBClusterGroupSnapshotInputDict],
+    ) -> DeleteDBClusterGroupSnapshotOutput:
+        """
+        Deletes a DB cluster group snapshot.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteDBClusterGroupSnapshotOutput`.
+        """
+
+    async def delete_db_cluster_group_snapshot(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteDBClusterGroupSnapshotOutput:
+        return await self._invoke(
+            self._select_input(_models.DELETE_DB_CLUSTER_GROUP_SNAPSHOT, args, kwargs),
+            _models.DELETE_DB_CLUSTER_GROUP_SNAPSHOT,
             [],
             plugins,
         )
@@ -3293,6 +3785,52 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         )
 
     @_overload
+    async def describe_branches(
+        self,
+        request: _models.DescribeBranchesInput | _models.DescribeBranchesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeBranchesOutput: ...
+
+    @_overload
+    async def describe_branches(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeBranchesInputDict],
+    ) -> DescribeBranchesOutput:
+        """
+        Describes branches. You can describe one branch, the branches of a DB
+        cluster, or all of your branches in the Amazon Web Services Region.
+
+        Results are paginated. If more results are available, the response
+        includes a `Marker`. To get the next page, call `DescribeBranches` again
+        with that `Marker`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeBranchesOutput`.
+        """
+
+    async def describe_branches(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeBranchesOutput:
+        return await self._invoke(
+            self._select_input(_models.DESCRIBE_BRANCHES, args, kwargs),
+            _models.DESCRIBE_BRANCHES,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def describe_certificates(
         self,
         request: _models.DescribeCertificatesInput
@@ -3338,6 +3876,97 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         return await self._invoke(
             self._select_input(_models.DESCRIBE_CERTIFICATES, args, kwargs),
             _models.DESCRIBE_CERTIFICATES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_data_group_restore_windows(
+        self,
+        request: _models.DescribeDataGroupRestoreWindowsInput
+        | _models.DescribeDataGroupRestoreWindowsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeDataGroupRestoreWindowsOutput: ...
+
+    @_overload
+    async def describe_data_group_restore_windows(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeDataGroupRestoreWindowsInputDict],
+    ) -> DescribeDataGroupRestoreWindowsOutput:
+        """
+        Returns the times to which you can restore a data group.
+
+        Specify `DataGroupIdentifier` to return the restore windows of a data
+        group. To return only the restore window that contains a specific time,
+        also specify `RestoreToTime`. Or specify `DBClusterAutomatedBackupsArn`
+        and `RestoreToTime` to return the data groups that an automated backup
+        contains at that time.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeDataGroupRestoreWindowsOutput`.
+        """
+
+    async def describe_data_group_restore_windows(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeDataGroupRestoreWindowsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_DATA_GROUP_RESTORE_WINDOWS, args, kwargs
+            ),
+            _models.DESCRIBE_DATA_GROUP_RESTORE_WINDOWS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_data_groups(
+        self,
+        request: _models.DescribeDataGroupsInput | _models.DescribeDataGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeDataGroupsOutput: ...
+
+    @_overload
+    async def describe_data_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeDataGroupsInputDict],
+    ) -> DescribeDataGroupsOutput:
+        """
+        Returns information about data groups.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeDataGroupsOutput`.
+        """
+
+    async def describe_data_groups(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeDataGroupsOutput:
+        return await self._invoke(
+            self._select_input(_models.DESCRIBE_DATA_GROUPS, args, kwargs),
+            _models.DESCRIBE_DATA_GROUPS,
             [],
             plugins,
         )
@@ -3531,6 +4160,190 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         return await self._invoke(
             self._select_input(_models.DESCRIBE_DB_CLUSTER_ENDPOINTS, args, kwargs),
             _models.DESCRIBE_DB_CLUSTER_ENDPOINTS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_db_cluster_group_automated_backup_members(
+        self,
+        request: _models.DescribeDBClusterGroupAutomatedBackupMembersInput
+        | _models.DescribeDBClusterGroupAutomatedBackupMembersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeDBClusterGroupAutomatedBackupMembersOutput: ...
+
+    @_overload
+    async def describe_db_cluster_group_automated_backup_members(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeDBClusterGroupAutomatedBackupMembersInputDict
+        ],
+    ) -> DescribeDBClusterGroupAutomatedBackupMembersOutput:
+        """
+        Returns the DB clusters that were members of a DB cluster group at a
+        specified point in time, from the automated backups of the DB cluster
+        group, and the time interval during which each DB cluster was a member.
+        Use this operation to find the DB clusters that you can restore to that
+        point in time.
+
+        You must specify `RestoreToTime`, and either `DBClusterGroupIdentifier`
+        or `DBClusterGroupResourceId`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeDBClusterGroupAutomatedBackupMembersOutput`.
+        """
+
+    async def describe_db_cluster_group_automated_backup_members(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeDBClusterGroupAutomatedBackupMembersOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS, args, kwargs
+            ),
+            _models.DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_db_cluster_group_automated_backups(
+        self,
+        request: _models.DescribeDBClusterGroupAutomatedBackupsInput
+        | _models.DescribeDBClusterGroupAutomatedBackupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeDBClusterGroupAutomatedBackupsOutput: ...
+
+    @_overload
+    async def describe_db_cluster_group_automated_backups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeDBClusterGroupAutomatedBackupsInputDict],
+    ) -> DescribeDBClusterGroupAutomatedBackupsOutput:
+        """
+        Returns the automated backups of DB cluster groups, including retained
+        automated backups of deleted DB cluster groups.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeDBClusterGroupAutomatedBackupsOutput`.
+        """
+
+    async def describe_db_cluster_group_automated_backups(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeDBClusterGroupAutomatedBackupsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS, args, kwargs
+            ),
+            _models.DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_db_cluster_groups(
+        self,
+        request: _models.DescribeDBClusterGroupsInput
+        | _models.DescribeDBClusterGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeDBClusterGroupsOutput: ...
+
+    @_overload
+    async def describe_db_cluster_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeDBClusterGroupsInputDict],
+    ) -> DescribeDBClusterGroupsOutput:
+        """
+        Returns information about DB cluster groups.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeDBClusterGroupsOutput`.
+        """
+
+    async def describe_db_cluster_groups(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeDBClusterGroupsOutput:
+        return await self._invoke(
+            self._select_input(_models.DESCRIBE_DB_CLUSTER_GROUPS, args, kwargs),
+            _models.DESCRIBE_DB_CLUSTER_GROUPS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_db_cluster_group_snapshots(
+        self,
+        request: _models.DescribeDBClusterGroupSnapshotsInput
+        | _models.DescribeDBClusterGroupSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeDBClusterGroupSnapshotsOutput: ...
+
+    @_overload
+    async def describe_db_cluster_group_snapshots(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeDBClusterGroupSnapshotsInputDict],
+    ) -> DescribeDBClusterGroupSnapshotsOutput:
+        """
+        Returns information about DB cluster group snapshots.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeDBClusterGroupSnapshotsOutput`.
+        """
+
+    async def describe_db_cluster_group_snapshots(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeDBClusterGroupSnapshotsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS, args, kwargs
+            ),
+            _models.DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS,
             [],
             plugins,
         )
@@ -3748,6 +4561,50 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
                 _models.DESCRIBE_DB_CLUSTER_SNAPSHOT_ATTRIBUTES, args, kwargs
             ),
             _models.DESCRIBE_DB_CLUSTER_SNAPSHOT_ATTRIBUTES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_db_cluster_snapshot_data_groups(
+        self,
+        request: _models.DescribeDBClusterSnapshotDataGroupsInput
+        | _models.DescribeDBClusterSnapshotDataGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeDBClusterSnapshotDataGroupsOutput: ...
+
+    @_overload
+    async def describe_db_cluster_snapshot_data_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeDBClusterSnapshotDataGroupsInputDict],
+    ) -> DescribeDBClusterSnapshotDataGroupsOutput:
+        """
+        Returns information about the data groups in DB cluster snapshots.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeDBClusterSnapshotDataGroupsOutput`.
+        """
+
+    async def describe_db_cluster_snapshot_data_groups(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeDBClusterSnapshotDataGroupsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS, args, kwargs
+            ),
+            _models.DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS,
             [],
             plugins,
         )
@@ -6076,6 +6933,51 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         )
 
     @_overload
+    async def modify_data_group(
+        self,
+        request: _models.ModifyDataGroupInput | _models.ModifyDataGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ModifyDataGroupOutput: ...
+
+    @_overload
+    async def modify_data_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ModifyDataGroupInputDict],
+    ) -> ModifyDataGroupOutput:
+        """
+        Modifies the settings of a data group. You can enable the data group
+        endpoint, rename it, or disable it.
+
+        You can modify a data group only when its status is `active`. To move a
+        data group to another DB cluster, use `MoveDataGroup`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ModifyDataGroupOutput`.
+        """
+
+    async def modify_data_group(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ModifyDataGroupOutput:
+        return await self._invoke(
+            self._select_input(_models.MODIFY_DATA_GROUP, args, kwargs),
+            _models.MODIFY_DATA_GROUP,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def modify_db_capacity_reservation(
         self,
         request: _models.ModifyDBCapacityReservationInput
@@ -6150,6 +7052,11 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         cluster. You can change one or more settings by specifying these
         parameters and the new values in the request.
 
+        To change the VPC networking configuration of an Aurora PostgreSQL DB
+        cluster, see `EnableVPCNetworking`. To move an Aurora MySQL or Aurora
+        PostgreSQL DB cluster to a different DB subnet group, in the same VPC or
+        a different VPC, see `DBSubnetGroupName`.
+
         For more information on Amazon Aurora DB clusters, see [What is Amazon
         Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
         in the *Amazon Aurora User Guide*.
@@ -6220,6 +7127,48 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         return await self._invoke(
             self._select_input(_models.MODIFY_DB_CLUSTER_ENDPOINT, args, kwargs),
             _models.MODIFY_DB_CLUSTER_ENDPOINT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def modify_db_cluster_group(
+        self,
+        request: _models.ModifyDBClusterGroupInput
+        | _models.ModifyDBClusterGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ModifyDBClusterGroupOutput: ...
+
+    @_overload
+    async def modify_db_cluster_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ModifyDBClusterGroupInputDict],
+    ) -> ModifyDBClusterGroupOutput:
+        """
+        Modifies the settings of a DB cluster group.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ModifyDBClusterGroupOutput`.
+        """
+
+    async def modify_db_cluster_group(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ModifyDBClusterGroupOutput:
+        return await self._invoke(
+            self._select_input(_models.MODIFY_DB_CLUSTER_GROUP, args, kwargs),
+            _models.MODIFY_DB_CLUSTER_GROUP,
             [],
             plugins,
         )
@@ -7055,6 +8004,54 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         )
 
     @_overload
+    async def move_data_group(
+        self,
+        request: _models.MoveDataGroupInput | _models.MoveDataGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> MoveDataGroupOutput: ...
+
+    @_overload
+    async def move_data_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.MoveDataGroupInputDict],
+    ) -> MoveDataGroupOutput:
+        """
+        Runs one step of moving a data group from its DB cluster to another
+        Aurora DB cluster in the same Amazon Web Services account and Amazon Web
+        Services Region.
+
+        A move has two steps. First, run `prepare-move`. When the data group
+        status is `ready-to-move`, run `execute-move` with the same target DB
+        cluster to complete the move. To cancel a move before you execute it,
+        run `cancel-move`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `MoveDataGroupOutput`.
+        """
+
+    async def move_data_group(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> MoveDataGroupOutput:
+        return await self._invoke(
+            self._select_input(_models.MOVE_DATA_GROUP, args, kwargs),
+            _models.MOVE_DATA_GROUP,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def promote_read_replica(
         self,
         request: _models.PromoteReadReplicaInput | _models.PromoteReadReplicaInputDict,
@@ -7390,6 +8387,51 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         return await self._invoke(
             self._select_input(_models.REGISTER_DB_PROXY_TARGETS, args, kwargs),
             _models.REGISTER_DB_PROXY_TARGETS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def remove_db_cluster_from_db_cluster_group(
+        self,
+        request: _models.RemoveDBClusterFromDBClusterGroupInput
+        | _models.RemoveDBClusterFromDBClusterGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> RemoveDBClusterFromDBClusterGroupOutput: ...
+
+    @_overload
+    async def remove_db_cluster_from_db_cluster_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.RemoveDBClusterFromDBClusterGroupInputDict],
+    ) -> RemoveDBClusterFromDBClusterGroupOutput:
+        """
+        Removes a DB cluster from a DB cluster group. The DB cluster continues
+        to run as a standalone DB cluster.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `RemoveDBClusterFromDBClusterGroupOutput`.
+        """
+
+    async def remove_db_cluster_from_db_cluster_group(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> RemoveDBClusterFromDBClusterGroupOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.REMOVE_DB_CLUSTER_FROM_DB_CLUSTER_GROUP, args, kwargs
+            ),
+            _models.REMOVE_DB_CLUSTER_FROM_DB_CLUSTER_GROUP,
             [],
             plugins,
         )
@@ -7884,6 +8926,101 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
         )
 
     @_overload
+    async def restore_db_cluster_group_from_snapshot(
+        self,
+        request: _models.RestoreDBClusterGroupFromSnapshotInput
+        | _models.RestoreDBClusterGroupFromSnapshotInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> RestoreDBClusterGroupFromSnapshotOutput: ...
+
+    @_overload
+    async def restore_db_cluster_group_from_snapshot(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.RestoreDBClusterGroupFromSnapshotInputDict],
+    ) -> RestoreDBClusterGroupFromSnapshotOutput:
+        """
+        Creates a new DB cluster group from a DB cluster group snapshot. Amazon
+        RDS creates a DB cluster for each member DB cluster in the snapshot. The
+        restored DB clusters have no DB instances. Add DB instances to them with
+        `CreateDBInstance`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `RestoreDBClusterGroupFromSnapshotOutput`.
+        """
+
+    async def restore_db_cluster_group_from_snapshot(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> RestoreDBClusterGroupFromSnapshotOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.RESTORE_DB_CLUSTER_GROUP_FROM_SNAPSHOT, args, kwargs
+            ),
+            _models.RESTORE_DB_CLUSTER_GROUP_FROM_SNAPSHOT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def restore_db_cluster_group_to_point_in_time(
+        self,
+        request: _models.RestoreDBClusterGroupToPointInTimeInput
+        | _models.RestoreDBClusterGroupToPointInTimeInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> RestoreDBClusterGroupToPointInTimeOutput: ...
+
+    @_overload
+    async def restore_db_cluster_group_to_point_in_time(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.RestoreDBClusterGroupToPointInTimeInputDict],
+    ) -> RestoreDBClusterGroupToPointInTimeOutput:
+        """
+        Restores a DB cluster group to a specified point in time. Amazon RDS
+        creates a new DB cluster group and a new DB cluster for each DB cluster
+        that was a member of the source DB cluster group at that time. The
+        source DB cluster group is not affected. The restored DB clusters have
+        no DB instances. Add DB instances to them with `CreateDBInstance`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `RestoreDBClusterGroupToPointInTimeOutput`.
+        """
+
+    async def restore_db_cluster_group_to_point_in_time(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> RestoreDBClusterGroupToPointInTimeOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.RESTORE_DB_CLUSTER_GROUP_TO_POINT_IN_TIME, args, kwargs
+            ),
+            _models.RESTORE_DB_CLUSTER_GROUP_TO_POINT_IN_TIME,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def restore_db_cluster_to_point_in_time(
         self,
         request: _models.RestoreDBClusterToPointInTimeInput
@@ -8148,6 +9285,49 @@ class AsyncRDSClient(AsyncClient[AsyncRDSConfig]):
                 _models.RESTORE_DB_INSTANCE_TO_POINT_IN_TIME, args, kwargs
             ),
             _models.RESTORE_DB_INSTANCE_TO_POINT_IN_TIME,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def resync_integration(
+        self,
+        request: _models.ResyncIntegrationInput | _models.ResyncIntegrationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ResyncIntegrationOutput: ...
+
+    @_overload
+    async def resync_integration(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ResyncIntegrationInputDict],
+    ) -> ResyncIntegrationOutput:
+        """
+        Resynchronizes the data in an integration with an Amazon S3 Tables
+        target. You can resynchronize all tables in the integration, or specify
+        individual tables to resynchronize.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ResyncIntegrationOutput`.
+        """
+
+    async def resync_integration(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ResyncIntegrationOutput:
+        return await self._invoke(
+            self._select_input(_models.RESYNC_INTEGRATION, args, kwargs),
+            _models.RESYNC_INTEGRATION,
             [],
             plugins,
         )

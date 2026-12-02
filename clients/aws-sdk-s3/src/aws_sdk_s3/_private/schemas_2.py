@@ -66,6 +66,8 @@ _OLLHS = "ObjectLockLegalHoldStatus"
 _OLM = "ObjectLockMode"
 _OLRUD = "ObjectLockRetainUntilDate"
 _SC = "StorageClass"
+_STANDARD = "STANDARD"
+_IT = "INTELLIGENT_TIERING"
 _sCP = "smithy.rules#staticContextParams"
 _Tag = "Tag"
 _Tags = "Tags"
@@ -77,10 +79,6 @@ _NSB = "NoSuchBucket"
 _I = "Id"
 _i = "id"
 _II = "InventoryId"
-_DBTI = "DeleteBucketTaggingInput"
-_cDBTR = "com.amazonaws.s3#DeleteBucketTaggingRequest"
-_DBTO = "DeleteBucketTaggingOutput"
-_DBT = "DeleteBucketTagging"
 _DBWI = "DeleteBucketWebsiteInput"
 _cDBWR = "com.amazonaws.s3#DeleteBucketWebsiteRequest"
 _DBWO = "DeleteBucketWebsiteOutput"
@@ -184,6 +182,13 @@ _CORSRu = "CORSRules"
 _GBCO = "GetBucketCorsOutput"
 _CORSC = "CORSConfiguration"
 _GBC = "GetBucketCors"
+_GBDSCI = "GetBucketDefaultStorageClassInput"
+_cGBDSCR = "com.amazonaws.s3#GetBucketDefaultStorageClassRequest"
+_BDSC = "BucketDefaultStorageClass"
+_DSCC = "DefaultStorageClassConfiguration"
+_DSC = "DefaultStorageClass"
+_GBDSCO = "GetBucketDefaultStorageClassOutput"
+_GBDSC = "GetBucketDefaultStorageClass"
 _GBEI = "GetBucketEncryptionInput"
 _cGBER = "com.amazonaws.s3#GetBucketEncryptionRequest"
 _SSEBD = "ServerSideEncryptionByDefault"
@@ -286,38 +291,6 @@ _Ini = "Initiator"
 NO_SUCH_BUCKET: StaticSchema = (18, n0, _NSB, {_smit: _c, _sE: 404})
 
 INVENTORY_ID: StaticSchema = (3, n0, _II, 0)
-
-DELETE_BUCKET_TAGGING_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DBTI,
-    {_sSI: _cDBTR, _s: None},
-    (_B, _EBO),
-    (
-        (
-            lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
-        ),
-        (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
-    ),
-)
-
-DELETE_BUCKET_TAGGING_OUTPUT: StaticSchema = (18, n0, _DBTO, {_sSI: _sU, _smi: None})
-
-DELETE_BUCKET_TAGGING: StaticOperationSchema = (
-    23,
-    n0,
-    _DBT,
-    {
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
-        _smith: MappingProxyType({"method": "DELETE", "uri": "/?tagging", "code": 204}),
-    },
-    DELETE_BUCKET_TAGGING_INPUT,
-    DELETE_BUCKET_TAGGING_OUTPUT,
-    (),
-)
 
 DELETE_BUCKET_WEBSITE_INPUT: StaticSchema = (
     18,
@@ -989,6 +962,65 @@ CORS_RULE: StaticSchema = (
 )
 
 CORS_RULES: StaticSchema = (16, n0, _CORSRu, 0, (_m,), ((CORS_RULE, 0),))
+
+GET_BUCKET_DEFAULT_STORAGE_CLASS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GBDSCI,
+    {_sSI: _cGBDSCR, _s: None},
+    (_B, _EBO),
+    (
+        (
+            lambda: schemas.BUCKET_NAME,
+            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+        ),
+        (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
+    ),
+)
+
+GET_BUCKET_DEFAULT_STORAGE_CLASS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GBDSCO,
+    {_smi: None},
+    (_DSCC,),
+    ((lambda: DEFAULT_STORAGE_CLASS_CONFIGURATION, 16),),
+)
+
+GET_BUCKET_DEFAULT_STORAGE_CLASS: StaticOperationSchema = (
+    23,
+    n0,
+    _GBDSC,
+    {
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
+        ),
+        _smith: MappingProxyType(
+            {"method": "GET", "uri": "/?default-storage-class", "code": 200}
+        ),
+    },
+    GET_BUCKET_DEFAULT_STORAGE_CLASS_INPUT,
+    GET_BUCKET_DEFAULT_STORAGE_CLASS_OUTPUT,
+    (),
+)
+
+BUCKET_DEFAULT_STORAGE_CLASS: StaticSchema = (
+    14,
+    n0,
+    _BDSC,
+    0,
+    (_STANDARD, _IT),
+    ((-1, {_sV: _STANDARD}), (-1, {_sV: _IT})),
+)
+
+DEFAULT_STORAGE_CLASS_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _DSCC,
+    {_sN: _DSCC},
+    (_DSC,),
+    ((BUCKET_DEFAULT_STORAGE_CLASS, 1),),
+)
 
 GET_BUCKET_ENCRYPTION_INPUT: StaticSchema = (
     18,

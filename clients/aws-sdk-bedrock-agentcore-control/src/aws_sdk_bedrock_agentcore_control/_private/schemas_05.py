@@ -32,10 +32,12 @@ _smithy = "smithy.api#output"
 _dA = "datasetArn"
 _st = "status"
 _uA = "updatedAt"
+_eI = "exampleIds"
 _smithya = "smithy.api#http"
 _t = "tags"
 _cA = "createdAt"
 _sQ = "smithy.api#httpQuery"
+_fR = "failureReason"
 _mR = "maxResults"
 _nT = "nextToken"
 _kKA = "kmsKeyArn"
@@ -45,10 +47,48 @@ _ver = "versions"
 _dNa = "datasetName"
 _sTc = "schemaType"
 _dV = "datasetVersion"
+_DDEI = "DeleteDatasetExamplesInput"
+_cDDER = "com.amazonaws.bedrockagentcorecontrol#DeleteDatasetExamplesRequest"
+_DDEO = "DeleteDatasetExamplesOutput"
+_cDDERo = "com.amazonaws.bedrockagentcorecontrol#DeleteDatasetExamplesResponse"
+_dC = "deletedCount"
+_DDE = "DeleteDatasetExamples"
+_GDI = "GetDatasetInput"
+_cGDR = "com.amazonaws.bedrockagentcorecontrol#GetDatasetRequest"
+_DUo = "DownloadUrl"
+_DSr = "DraftStatus"
+_MODIFIED = "MODIFIED"
+_UNMODIFIED = "UNMODIFIED"
+_ECBF = "ExampleCountByField"
+_tu = "turns"
+_in = "input"
+_aPc = "actorProfile"
+_GDO = "GetDatasetOutput"
+_cGDRo = "com.amazonaws.bedrockagentcorecontrol#GetDatasetResponse"
 _dS = "draftStatus"
 _eCx = "exampleCount"
 _eCBF = "exampleCountByField"
+_dUo = "downloadUrl"
+_dUEA = "downloadUrlExpiresAt"
+_GD = "GetDataset"
+_EFx = "ExampleField"
+_TURNS = "TURNS"
+_INPUT = "INPUT"
+_AP_ = "ACTOR_PROFILE"
+_EFL = "ExampleFieldList"
+_EFC = "ExampleFieldCondition"
 _aO = "anyOf"
+_EFCL = "ExampleFieldConditionList"
+_DGI = "DatasetGenerationId"
+_DGIL = "DatasetGenerationIdList"
+_LDEF = "ListDatasetExamplesFilter"
+_gI = "generationIds"
+_eF = "exampleFields"
+_LDEI = "ListDatasetExamplesInput"
+_cLDER = "com.amazonaws.bedrockagentcorecontrol#ListDatasetExamplesRequest"
+_LDEO = "ListDatasetExamplesOutput"
+_cLDERo = "com.amazonaws.bedrockagentcorecontrol#ListDatasetExamplesResponse"
+_LDE = "ListDatasetExamples"
 _ECBFC = "ExampleCountByFieldCondition"
 _mi = "min"
 _ma = "max"
@@ -221,43 +261,254 @@ _pe = "period"
 _RCat = "RateConfigs"
 _DVi = "DimensionValue"
 _Di = "Dimensions"
-_LEi = "LimitEntry"
-_di = "dimensions"
-_req = "requests"
-_tok = "tokens"
-_conn = "connections"
-_LEim = "LimitEntries"
-_GRLI = "GatewayRateLimitId"
-_BPLE = "BatchPutLimitEntry"
-_rLI = "rateLimitId"
-_dK = "dimensionKeys"
-_ent = "entries"
-_BPLEa = "BatchPutLimitEntries"
-_BPGRLI = "BatchPutGatewayRateLimitsInput"
-_cBPGRLR = "com.amazonaws.bedrockagentcorecontrol#BatchPutGatewayRateLimitsRequest"
-_gIa = "gatewayIdentifier"
-_rL = "rateLimits"
-_GRLS = "GatewayRateLimitStatus"
-_GRLDa = "GatewayRateLimitDetail"
-_GRL = "GatewayRateLimits"
-_BPGRLO = "BatchPutGatewayRateLimitsOutput"
-_cBPGRLRo = "com.amazonaws.bedrockagentcorecontrol#BatchPutGatewayRateLimitsResponse"
-_BPGRL = "BatchPutGatewayRateLimits"
-_CGRLI = "CreateGatewayRateLimitInput"
-_cCGRLR = "com.amazonaws.bedrockagentcorecontrol#CreateGatewayRateLimitRequest"
-_CGRLO = "CreateGatewayRateLimitOutput"
-_cCGRLRo = "com.amazonaws.bedrockagentcorecontrol#CreateGatewayRateLimitResponse"
-_CGRL = "CreateGatewayRateLimit"
-_DGRLI = "DeleteGatewayRateLimitInput"
-_cDGRLR = "com.amazonaws.bedrockagentcorecontrol#DeleteGatewayRateLimitRequest"
-_DGRLO = "DeleteGatewayRateLimitOutput"
-_cDGRLRo = "com.amazonaws.bedrockagentcorecontrol#DeleteGatewayRateLimitResponse"
-_DGRL = "DeleteGatewayRateLimit"
-_GGRLI = "GetGatewayRateLimitInput"
-_cGGRLR = "com.amazonaws.bedrockagentcorecontrol#GetGatewayRateLimitRequest"
-_GGRLO = "GetGatewayRateLimitOutput"
-_cGGRLRo = "com.amazonaws.bedrockagentcorecontrol#GetGatewayRateLimitResponse"
-_GGRL = "GetGatewayRateLimit"
+
+DELETE_DATASET_EXAMPLES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDEI,
+    {_sSI: _cDDER, _smith: None},
+    (_dI, _cT, _eI),
+    (
+        (lambda: schemas.DATASET_ID, 9),
+        (lambda: schemas.CLIENT_TOKEN, 2),
+        (lambda: schemas.EXAMPLE_ID_LIST, 1),
+    ),
+)
+
+DELETE_DATASET_EXAMPLES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDEO,
+    {_sSI: _cDDERo, _smithy: None},
+    (_dA, _dI, _st, _dC, _uA),
+    (
+        (lambda: schemas.DATASET_ARN, 1),
+        (lambda: schemas.DATASET_ID, 1),
+        (lambda: schemas.DATASET_STATUS, 1),
+        (8, 1),
+        (4, 1),
+    ),
+)
+
+DELETE_DATASET_EXAMPLES: StaticOperationSchema = (
+    23,
+    n0,
+    _DDE,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/datasets/{datasetId}/examples/delete",
+                "code": 202,
+            }
+        )
+    },
+    DELETE_DATASET_EXAMPLES_INPUT,
+    DELETE_DATASET_EXAMPLES_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+GET_DATASET_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GDI,
+    {_sSI: _cGDR, _smith: None},
+    (_dI, _dV),
+    ((lambda: schemas.DATASET_ID, 9), (lambda: schemas.DATASET_VERSION, {_sQ: _dV})),
+)
+
+GET_DATASET_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GDO,
+    {_sSI: _cGDRo, _smithy: None},
+    (
+        _dA,
+        _dI,
+        _dV,
+        _dNa,
+        _d,
+        _st,
+        _dS,
+        _fR,
+        _sTc,
+        _kKA,
+        _eCx,
+        _eCBF,
+        _dUo,
+        _dUEA,
+        _cA,
+        _uA,
+        _t,
+    ),
+    (
+        (lambda: schemas.DATASET_ARN, 1),
+        (lambda: schemas.DATASET_ID, 1),
+        (lambda: schemas.DATASET_VERSION, 1),
+        (lambda: schemas.DATASET_NAME, 1),
+        (3, 0),
+        (lambda: schemas.DATASET_STATUS, 1),
+        (lambda: DRAFT_STATUS, 0),
+        (3, 0),
+        (lambda: schemas.DATASET_SCHEMA_TYPE, 0),
+        (lambda: schemas.KMS_KEY_ARN, 0),
+        (8, 1),
+        (lambda: EXAMPLE_COUNT_BY_FIELD, 0),
+        (lambda: DOWNLOAD_URL, 0),
+        (4, 0),
+        (4, 1),
+        (4, 1),
+        (lambda: schemas.TAGS_MAP, 0),
+    ),
+)
+
+GET_DATASET: StaticOperationSchema = (
+    23,
+    n0,
+    _GD,
+    {_smithya: MappingProxyType({"method": "GET", "uri": "/datasets/{datasetId}"})},
+    GET_DATASET_INPUT,
+    GET_DATASET_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+DOWNLOAD_URL: StaticSchema = (3, n0, _DUo, 4)
+
+DRAFT_STATUS: StaticSchema = (
+    14,
+    n0,
+    _DSr,
+    0,
+    (_MODIFIED, _UNMODIFIED),
+    ((-1, {_sVm: _MODIFIED}), (-1, {_sVm: _UNMODIFIED})),
+)
+
+EXAMPLE_COUNT_BY_FIELD: StaticSchema = (
+    18,
+    n0,
+    _ECBF,
+    0,
+    (_tu, _in, _aPc),
+    ((8, 1), (8, 1), (8, 1)),
+)
+
+EXAMPLE_FIELD: StaticSchema = (
+    14,
+    n0,
+    _EFx,
+    0,
+    (_TURNS, _INPUT, _AP_),
+    ((-1, {_sVm: _TURNS}), (-1, {_sVm: _INPUT}), (-1, {_sVm: _AP_})),
+)
+
+EXAMPLE_FIELD_LIST: StaticSchema = (16, n0, _EFL, 0, (_mem,), ((EXAMPLE_FIELD, 0),))
+
+EXAMPLE_FIELD_CONDITION: StaticSchema = (
+    18,
+    n0,
+    _EFC,
+    0,
+    (_aO,),
+    ((EXAMPLE_FIELD_LIST, 0),),
+)
+
+EXAMPLE_FIELD_CONDITION_LIST: StaticSchema = (
+    16,
+    n0,
+    _EFCL,
+    0,
+    (_mem,),
+    ((EXAMPLE_FIELD_CONDITION, 0),),
+)
+
+DATASET_GENERATION_ID: StaticSchema = (3, n0, _DGI, 0)
+
+DATASET_GENERATION_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _DGIL,
+    0,
+    (_mem,),
+    ((DATASET_GENERATION_ID, 0),),
+)
+
+LIST_DATASET_EXAMPLES_FILTER: StaticSchema = (
+    18,
+    n0,
+    _LDEF,
+    0,
+    (_gI, _eF),
+    ((DATASET_GENERATION_ID_LIST, 0), (EXAMPLE_FIELD_CONDITION_LIST, 0)),
+)
+
+LIST_DATASET_EXAMPLES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LDEI,
+    {_sSI: _cLDER, _smith: None},
+    (_dI, _dV, _fi, _mR, _nT),
+    (
+        (lambda: schemas.DATASET_ID, 9),
+        (lambda: schemas.DATASET_VERSION, 0),
+        (LIST_DATASET_EXAMPLES_FILTER, 0),
+        (7, 0),
+        (3, 0),
+    ),
+)
+
+LIST_DATASET_EXAMPLES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LDEO,
+    {_sSI: _cLDERo, _smithy: None},
+    (_dA, _dI, _dV, _ex, _nT),
+    (
+        (lambda: schemas.DATASET_ARN, 1),
+        (lambda: schemas.DATASET_ID, 1),
+        (lambda: schemas.DATASET_VERSION, 1),
+        (lambda: schemas.DATASET_EXAMPLE_LIST, 1),
+        (3, 0),
+    ),
+)
+
+LIST_DATASET_EXAMPLES: StaticOperationSchema = (
+    23,
+    n0,
+    _LDE,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/datasets/{datasetId}/examples/list",
+                "code": 200,
+            }
+        )
+    },
+    LIST_DATASET_EXAMPLES_INPUT,
+    LIST_DATASET_EXAMPLES_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 EXAMPLE_COUNT_BY_FIELD_CONDITION: StaticSchema = (
     18,
@@ -265,7 +516,7 @@ EXAMPLE_COUNT_BY_FIELD_CONDITION: StaticSchema = (
     _ECBFC,
     0,
     (_aO, _mi, _ma),
-    ((lambda: schemas.EXAMPLE_FIELD_LIST, 0), (8, 0), (8, 0)),
+    ((EXAMPLE_FIELD_LIST, 0), (8, 0), (8, 0)),
 )
 
 EXAMPLE_COUNT_BY_FIELD_CONDITION_LIST: StaticSchema = (
@@ -335,10 +586,10 @@ DATASET_SUMMARY: StaticSchema = (
         (lambda: schemas.DATASET_NAME, 1),
         (3, 0),
         (lambda: schemas.DATASET_STATUS, 1),
-        (lambda: schemas.DRAFT_STATUS, 0),
+        (DRAFT_STATUS, 0),
         (lambda: schemas.DATASET_SCHEMA_TYPE, 0),
         (8, 1),
-        (lambda: schemas.EXAMPLE_COUNT_BY_FIELD, 0),
+        (EXAMPLE_COUNT_BY_FIELD, 0),
         (4, 1),
         (4, 1),
     ),
@@ -408,12 +659,7 @@ DATASET_VERSION_SUMMARY: StaticSchema = (
     _DVS,
     0,
     (_dV, _eCx, _eCBF, _cA),
-    (
-        (lambda: schemas.DATASET_VERSION, 1),
-        (8, 1),
-        (lambda: schemas.EXAMPLE_COUNT_BY_FIELD, 0),
-        (4, 1),
-    ),
+    ((lambda: schemas.DATASET_VERSION, 1), (8, 1), (EXAMPLE_COUNT_BY_FIELD, 0), (4, 1)),
 )
 
 DATASET_VERSION_SUMMARY_LIST: StaticSchema = (
@@ -1105,283 +1351,4 @@ DIMENSIONS: StaticSchema = (
     0,
     (_k, _v),
     ((DIMENSION_KEY, 0), (DIMENSION_VALUE, 0)),
-)
-
-LIMIT_ENTRY: StaticSchema = (
-    18,
-    n0,
-    _LEi,
-    0,
-    (_di, _req, _tok, _conn),
-    ((DIMENSIONS, 1), (RATE_CONFIGS, 0), (RATE_CONFIGS, 0), (RATE_CONFIGS, 0)),
-)
-
-LIMIT_ENTRIES: StaticSchema = (16, n0, _LEim, 0, (_mem,), ((LIMIT_ENTRY, 0),))
-
-GATEWAY_RATE_LIMIT_ID: StaticSchema = (3, n0, _GRLI, 0)
-
-BATCH_PUT_LIMIT_ENTRY: StaticSchema = (
-    18,
-    n0,
-    _BPLE,
-    0,
-    (_rLI, _d, _dK, _ent),
-    (
-        (GATEWAY_RATE_LIMIT_ID, 0),
-        (GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
-        (DIMENSION_KEYS, 1),
-        (LIMIT_ENTRIES, 1),
-    ),
-)
-
-BATCH_PUT_LIMIT_ENTRIES: StaticSchema = (
-    16,
-    n0,
-    _BPLEa,
-    0,
-    (_mem,),
-    ((BATCH_PUT_LIMIT_ENTRY, 0),),
-)
-
-BATCH_PUT_GATEWAY_RATE_LIMITS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _BPGRLI,
-    {_sSI: _cBPGRLR, _smith: None},
-    (_gIa, _cT, _rL),
-    (
-        (GATEWAY_IDENTIFIER, 9),
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (BATCH_PUT_LIMIT_ENTRIES, 1),
-    ),
-)
-
-BATCH_PUT_GATEWAY_RATE_LIMITS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _BPGRLO,
-    {_sSI: _cBPGRLRo, _smithy: None},
-    (_rL,),
-    ((lambda: GATEWAY_RATE_LIMITS, 1),),
-)
-
-BATCH_PUT_GATEWAY_RATE_LIMITS: StaticOperationSchema = (
-    23,
-    n0,
-    _BPGRL,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 200,
-                "method": "PUT",
-                "uri": "/gateways/{gatewayIdentifier}/rate-limits/batch",
-            }
-        )
-    },
-    BATCH_PUT_GATEWAY_RATE_LIMITS_INPUT,
-    BATCH_PUT_GATEWAY_RATE_LIMITS_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GATEWAY_RATE_LIMIT_STATUS: StaticSchema = (
-    14,
-    n0,
-    _GRLS,
-    0,
-    (_CREATING, _ACTIVE, _UPDATING, _DELETING),
-    (
-        (-1, {_sVm: _CREATING}),
-        (-1, {_sVm: _ACTIVE}),
-        (-1, {_sVm: _UPDATING}),
-        (-1, {_sVm: _DELETING}),
-    ),
-)
-
-GATEWAY_RATE_LIMIT_DETAIL: StaticSchema = (
-    18,
-    n0,
-    _GRLDa,
-    0,
-    (_rLI, _gIa, _d, _dK, _ent, _st, _cA, _uA),
-    (
-        (GATEWAY_RATE_LIMIT_ID, 1),
-        (GATEWAY_IDENTIFIER, 1),
-        (GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
-        (DIMENSION_KEYS, 1),
-        (LIMIT_ENTRIES, 1),
-        (GATEWAY_RATE_LIMIT_STATUS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-    ),
-)
-
-GATEWAY_RATE_LIMITS: StaticSchema = (
-    16,
-    n0,
-    _GRL,
-    0,
-    (_mem,),
-    ((GATEWAY_RATE_LIMIT_DETAIL, 0),),
-)
-
-CREATE_GATEWAY_RATE_LIMIT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CGRLI,
-    {_sSI: _cCGRLR, _smith: None},
-    (_gIa, _cT, _rLI, _d, _dK, _ent),
-    (
-        (GATEWAY_IDENTIFIER, 9),
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (GATEWAY_RATE_LIMIT_ID, 0),
-        (GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
-        (DIMENSION_KEYS, 1),
-        (LIMIT_ENTRIES, 1),
-    ),
-)
-
-CREATE_GATEWAY_RATE_LIMIT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CGRLO,
-    {_sSI: _cCGRLRo, _smithy: None},
-    (_rLI, _gIa, _d, _dK, _ent, _st, _cA, _uA),
-    (
-        (GATEWAY_RATE_LIMIT_ID, 1),
-        (GATEWAY_IDENTIFIER, 1),
-        (GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
-        (DIMENSION_KEYS, 1),
-        (LIMIT_ENTRIES, 1),
-        (GATEWAY_RATE_LIMIT_STATUS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-    ),
-)
-
-CREATE_GATEWAY_RATE_LIMIT: StaticOperationSchema = (
-    23,
-    n0,
-    _CGRL,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 201,
-                "method": "POST",
-                "uri": "/gateways/{gatewayIdentifier}/rate-limits",
-            }
-        )
-    },
-    CREATE_GATEWAY_RATE_LIMIT_INPUT,
-    CREATE_GATEWAY_RATE_LIMIT_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-DELETE_GATEWAY_RATE_LIMIT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DGRLI,
-    {_sSI: _cDGRLR, _smith: None},
-    (_gIa, _rLI),
-    ((GATEWAY_IDENTIFIER, 9), (GATEWAY_RATE_LIMIT_ID, 9)),
-)
-
-DELETE_GATEWAY_RATE_LIMIT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DGRLO,
-    {_sSI: _cDGRLRo, _smithy: None},
-    (_rLI, _st),
-    ((GATEWAY_RATE_LIMIT_ID, 1), (GATEWAY_RATE_LIMIT_STATUS, 1)),
-)
-
-DELETE_GATEWAY_RATE_LIMIT: StaticOperationSchema = (
-    23,
-    n0,
-    _DGRL,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 200,
-                "method": "DELETE",
-                "uri": "/gateways/{gatewayIdentifier}/rate-limits/{rateLimitId}",
-            }
-        )
-    },
-    DELETE_GATEWAY_RATE_LIMIT_INPUT,
-    DELETE_GATEWAY_RATE_LIMIT_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GET_GATEWAY_RATE_LIMIT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GGRLI,
-    {_sSI: _cGGRLR, _smith: None},
-    (_gIa, _rLI),
-    ((GATEWAY_IDENTIFIER, 9), (GATEWAY_RATE_LIMIT_ID, 9)),
-)
-
-GET_GATEWAY_RATE_LIMIT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GGRLO,
-    {_sSI: _cGGRLRo, _smithy: None},
-    (_rLI, _gIa, _d, _dK, _ent, _st, _cA, _uA),
-    (
-        (GATEWAY_RATE_LIMIT_ID, 1),
-        (GATEWAY_IDENTIFIER, 1),
-        (GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
-        (DIMENSION_KEYS, 1),
-        (LIMIT_ENTRIES, 1),
-        (GATEWAY_RATE_LIMIT_STATUS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-    ),
-)
-
-GET_GATEWAY_RATE_LIMIT: StaticOperationSchema = (
-    23,
-    n0,
-    _GGRL,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 200,
-                "method": "GET",
-                "uri": "/gateways/{gatewayIdentifier}/rate-limits/{rateLimitId}",
-            }
-        )
-    },
-    GET_GATEWAY_RATE_LIMIT_INPUT,
-    GET_GATEWAY_RATE_LIMIT_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
 )

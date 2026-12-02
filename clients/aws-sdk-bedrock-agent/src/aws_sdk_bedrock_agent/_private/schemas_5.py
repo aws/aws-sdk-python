@@ -18,6 +18,8 @@ _BOOLEAN = "BOOLEAN"
 _d = "description"
 _t = "type"
 _smi = "smithy.api#required"
+_k = "key"
+_v = "value"
 _na = "name"
 _me = "member"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -294,6 +296,8 @@ _nV = "numberValue"
 _bV = "booleanValue"
 _sVt = "stringValue"
 _sLV = "stringListValue"
+_MA = "MetadataAttribute"
+_MAe = "MetadataAttributes"
 
 FLOW_VALIDATION_SEVERITY: StaticSchema = (
     14,
@@ -1271,4 +1275,22 @@ METADATA_ATTRIBUTE_VALUE: StaticSchema = (
         (STRING_VALUE, 0),
         (STRING_LIST_VALUE, 0),
     ),
+)
+
+METADATA_ATTRIBUTE: StaticSchema = (
+    18,
+    n0,
+    _MA,
+    0,
+    (_k, _v),
+    ((KEY, 1), (METADATA_ATTRIBUTE_VALUE, 1)),
+)
+
+METADATA_ATTRIBUTES: StaticSchema = (
+    16,
+    n0,
+    _MAe,
+    0,
+    (_me,),
+    ((METADATA_ATTRIBUTE, 0),),
 )

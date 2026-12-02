@@ -2,7 +2,7 @@
 
 from types import MappingProxyType
 
-from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
+from smithy_core._schema_compact import StaticSchema
 
 
 n0 = "com.amazonaws.acm"
@@ -13,20 +13,47 @@ _c = "client"
 _sE = "smithy.api#httpError"
 _aQE = "aws.protocols#awsQueryError"
 _M = "Message"
+_AI = "AccountId"
+_AIL = "AccountIdList"
+_m = "member"
+_ASM = "AccountScopeMode"
+_AA = "ALL_ACCOUNTS"
+_sV = "smithy.api#enumValue"
+_INCLUDE = "INCLUDE"
+_EXCLUDE = "EXCLUDE"
+_OUI = "OrganizationalUnitId"
+_OUIL = "OrganizationalUnitIdList"
+_AS = "AccountScope"
+_Mo = "Mode"
+_sm = "smithy.api#required"
+_OUIr = "OrganizationalUnitIds"
+_AIc = "AccountIds"
+_ACAM = "AcmCertificateArnMatch"
+_CURRENT = "CURRENT"
+_ANY = "ANY"
+_MCA = "MemberCertificateArn"
+_ACAP = "AcmCertificateArnPredicate"
+_V = "Value"
+_Ma = "Match"
+_ACE = "AcmCertificateExport"
+_ENABLED = "ENABLED"
+_DISABLED = "DISABLED"
+_ACKPO = "AcmCertificateKeyPairOrigin"
+_AM = "AWS_MANAGED"
+_ACME = "ACME"
+_CP = "CUSTOMER_PROVIDED"
+_ACMB = "AcmCertificateManagedBy"
+_CLOUDFRONT = "CLOUDFRONT"
 _AAI = "AcmeAccountId"
 _A = "Arn"
 _CKPO = "CertificateKeyPairOrigin"
-_AM = "AWS_MANAGED"
-_sV = "smithy.api#enumValue"
-_ACME = "ACME"
-_CP = "CUSTOMER_PROVIDED"
+_CU = "CertificateUsage"
+_CASA = "CLIENT_AND_SERVER_AUTH"
+_CAO = "CLIENT_AUTH_ONLY"
 _TS = "TStamp"
 _NB = "NullableBoolean"
 _CE = "CertificateExport"
-_ENABLED = "ENABLED"
-_DISABLED = "DISABLED"
 _CMB = "CertificateManagedBy"
-_CLOUDFRONT = "CLOUDFRONT"
 _RE = "RenewalEligibility"
 _ELIGIBLE = "ELIGIBLE"
 _INELIGIBLE = "INELIGIBLE"
@@ -35,6 +62,9 @@ _PAR = "PENDING_AUTO_RENEWAL"
 _PV = "PENDING_VALIDATION"
 _SUCCESS = "SUCCESS"
 _FAILED = "FAILED"
+_RHT = "RootHierarchyType"
+_NAM = "N2_AMAZON_MANAGED"
+_NSAM = "N2_SFG2_AMAZON_MANAGED"
 _CS = "CertificateStatus"
 _ISSUED = "ISSUED"
 _INACTIVE = "INACTIVE"
@@ -43,7 +73,7 @@ _VTO = "VALIDATION_TIMED_OUT"
 _REVOKED = "REVOKED"
 _CT = "CertificateType"
 _IMPORTED = "IMPORTED"
-_AI = "AMAZON_ISSUED"
+_AI_ = "AMAZON_ISSUED"
 _PRIVATE = "PRIVATE"
 _VM = "ValidationMethod"
 _EMAIL = "EMAIL"
@@ -62,14 +92,18 @@ _EO = "ExportOption"
 _MB = "ManagedBy"
 _AEA = "AcmeEndpointArn"
 _ACMF = "AcmCertificateMetadataFilter"
+_AVM = "AcmValidationMethod"
+_ACO = "AcmCertificateOptions"
+_Ex = "Export"
+_ACS = "AcmCertificateStatus"
+_ACT = "AcmCertificateType"
 _AEABA = "AcmeExternalAccountBindingArn"
 _CL = "ContactList"
-_sm = "smithy.api#sensitive"
-_m = "member"
+_smi = "smithy.api#sensitive"
 _AAS = "AcmeAccountStatus"
 _VALID = "VALID"
 _DEACTIVATED = "DEACTIVATED"
-_AA = "AcmeAccount"
+_AAc = "AcmeAccount"
 _AU = "AccountUrl"
 _PKT = "PublicKeyThumbprint"
 _C = "Contacts"
@@ -105,8 +139,6 @@ _RT = "RecordType"
 _CNAME = "CNAME"
 _RR = "ResourceRecord"
 _N = "Name"
-_smi = "smithy.api#required"
-_V = "Value"
 _DPD = "DnsPrevalidationDetails"
 _PD = "PrevalidationDetails"
 _DP = "DnsPrevalidation"
@@ -152,66 +184,7 @@ _EA = "ExpiresAt"
 _LUA = "LastUsedAt"
 _AEABS = "AcmeExternalAccountBindingSummary"
 _AEABL = "AcmeExternalAccountBindingList"
-_ATTCI = "AddTagsToCertificateInput"
-_sSI = "smithy.synthetic#originalShapeId"
-_cATTCR = "com.amazonaws.acm#AddTagsToCertificateRequest"
-_smit = "smithy.api#input"
-_CAer = "CertificateArn"
-_Tag = "Tags"
-_ATTCO = "AddTagsToCertificateOutput"
-_sU = "smithy.api#Unit"
-_smith = "smithy.api#output"
-_IAE = "InvalidArnException"
-_me = "message"
-_IPE = "InvalidParameterException"
-_ITE = "InvalidTagException"
-_RNFE = "ResourceNotFoundException"
-_TPE = "TagPolicyException"
-_AEM = "AvailabilityErrorMessage"
-_CATR = "CoralAvailabilityThrottlingReason"
-_CATRo = "CoralAvailabilityThrottledResource"
-_TR = "ThrottlingReason"
-_r = "reason"
-_re = "resource"
-_TRL = "ThrottlingReasonList"
-_TE = "ThrottlingException"
-_tR = "throttlingReasons"
-_TMTE = "TooManyTagsException"
-_VEM = "ValidationExceptionMessage"
-_VE = "ValidationException"
-_ATTC = "AddTagsToCertificate"
-_sCP = "smithy.rules#staticContextParams"
-_CB = "CertificateBody"
-_CBB = "CertificateBodyBlob"
-_CC = "CertificateChain"
-_CCB = "CertificateChainBlob"
-_DNSo = "DomainNameString"
-_HR = "HttpRedirect"
-_RF = "RedirectFrom"
-_RTe = "RedirectTo"
-_VEL = "ValidationEmailList"
-_DSo = "DomainStatus"
-_DV = "DomainValidation"
-_VEa = "ValidationEmails"
-_VD = "ValidationDomain"
-_VS = "ValidationStatus"
-_DVL = "DomainValidationList"
-_EKUN = "ExtendedKeyUsageName"
-_TWSA = "TLS_WEB_SERVER_AUTHENTICATION"
-_TWCA = "TLS_WEB_CLIENT_AUTHENTICATION"
-_CS_ = "CODE_SIGNING"
-_EP = "EMAIL_PROTECTION"
-_TS_ = "TIME_STAMPING"
-_OS = "OCSP_SIGNING"
-_IES = "IPSEC_END_SYSTEM"
-_IT = "IPSEC_TUNNEL"
-_IU_ = "IPSEC_USER"
-_ANY = "ANY"
-_NONE = "NONE"
-_CUSTOM = "CUSTOM"
-_EKU = "ExtendedKeyUsage"
-_OID = "OID"
-_EKUL = "ExtendedKeyUsageList"
+_AFR = "AcmFailureReason"
 _NAC = "NO_AVAILABLE_CONTACTS"
 _AVR = "ADDITIONAL_VERIFICATION_REQUIRED"
 _DVD = "DOMAIN_VALIDATION_DENIED"
@@ -227,34 +200,50 @@ _PID = "PCA_INVALID_DURATION"
 _PAD = "PCA_ACCESS_DENIED"
 _SNF = "SLR_NOT_FOUND"
 _OTHER = "OTHER"
-_IUL = "InUseList"
-_KA = "KeyAlgorithm"
-_R__ = "RSA_1024"
-_R___ = "RSA_3072"
-_R____ = "RSA_4096"
-_Es_ = "EC_secp521r1"
-_KUN = "KeyUsageName"
-_DS_ = "DIGITAL_SIGNATURE"
-_NR_ = "NON_REPUDATION"
-_NR__ = "NON_REPUDIATION"
-_KE = "KEY_ENCIPHERMENT"
-_DE = "DATA_ENCIPHERMENT"
-_KA_ = "KEY_AGREEMENT"
-_CS__ = "CERTIFICATE_SIGNING"
-_CS___ = "CRL_SIGNING"
-_EO_ = "ENCHIPER_ONLY"
-_EO__ = "ENCIPHER_ONLY"
-_DO = "DECIPHER_ONLY"
-_KU = "KeyUsage"
-_KUL = "KeyUsageList"
-_CTLP = "CertificateTransparencyLoggingPreference"
-_CO = "CertificateOptions"
-_Ex = "Export"
-_RSe = "RenewalSummary"
-_DVO = "DomainValidationOptions"
+_IAAI = "InventoryAcmeAccountId"
+_IAEA = "InventoryAcmeEndpointArn"
+_ICAA = "InventoryCertificateAuthorityArn"
+_IDN = "InventoryDomainName"
+_AMCE = "AcmMetadataCertificateExport"
+_AMVM = "AcmMetadataValidationMethod"
+_AMCO = "AcmMetadataCertificateOptions"
+_ARE = "AcmRenewalEligibility"
+_ARS = "AcmRenewalStatus"
+_ARSc = "AcmRenewalSummary"
 _RSR = "RenewalStatusReason"
-_SQEE = "ServiceQuotaExceededException"
+_AMRR = "AcmMetadataRevocationReason"
+_UNSPECIFIED = "UNSPECIFIED"
+_KC = "KEY_COMPROMISE"
+_CC = "CA_COMPROMISE"
+_AC_ = "AFFILIATION_CHANGED"
+_SUPERCEDED = "SUPERCEDED"
+_SUPERSEDED = "SUPERSEDED"
+_COO = "CESSATION_OF_OPERATION"
+_CH = "CERTIFICATE_HOLD"
+_RFC = "REMOVE_FROM_CRL"
+_PW = "PRIVILEGE_WITHDRAWN"
+_AAC = "A_A_COMPROMISE"
+_CSN = "CertificateSerialNumber"
+_AUS = "AcmUpdateStatus"
+_PDV = "PENDING_DOMAIN_VALIDATION"
+_AUT = "AcmUpdateType"
+_DVM = "DOMAIN_VALIDATION_METHOD"
+_AUSc = "AcmUpdateSummary"
+_RAe = "RequestedAt"
+_AMC = "AcmMetadataCertificate"
+_Se = "Serial"
+_NA = "NotAfter"
+_IUBC = "InUseByCount"
+_RSe = "RenewalSummary"
+_O = "Options"
+_US = "UpdateSummary"
+_RRe = "RevocationReason"
+_CAA = "CertificateAuthorityArn"
+_me = "message"
 _RIPE = "RequestInProgressException"
+_IB = "InventoryBoolean"
+_Re = "Region"
+_LEE = "LimitExceededException"
 
 SERVICE_ERROR_MESSAGE: StaticSchema = (3, n0, _SEM, 0)
 
@@ -271,6 +260,86 @@ ACCESS_DENIED_EXCEPTION: StaticSchema = (
     ((SERVICE_ERROR_MESSAGE, 0),),
 )
 
+ACCOUNT_ID: StaticSchema = (3, n0, _AI, 0)
+
+ACCOUNT_ID_LIST: StaticSchema = (16, n0, _AIL, 0, (_m,), ((ACCOUNT_ID, 0),))
+
+ACCOUNT_SCOPE_MODE: StaticSchema = (
+    14,
+    n0,
+    _ASM,
+    0,
+    (_AA, _INCLUDE, _EXCLUDE),
+    ((-1, {_sV: _AA}), (-1, {_sV: _INCLUDE}), (-1, {_sV: _EXCLUDE})),
+)
+
+ORGANIZATIONAL_UNIT_ID: StaticSchema = (3, n0, _OUI, 0)
+
+ORGANIZATIONAL_UNIT_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _OUIL,
+    0,
+    (_m,),
+    ((ORGANIZATIONAL_UNIT_ID, 0),),
+)
+
+ACCOUNT_SCOPE: StaticSchema = (
+    18,
+    n0,
+    _AS,
+    0,
+    (_Mo, _OUIr, _AIc),
+    ((ACCOUNT_SCOPE_MODE, 1), (ORGANIZATIONAL_UNIT_ID_LIST, 0), (ACCOUNT_ID_LIST, 0)),
+)
+
+ACM_CERTIFICATE_ARN_MATCH: StaticSchema = (
+    14,
+    n0,
+    _ACAM,
+    0,
+    (_CURRENT, _ANY),
+    ((-1, {_sV: _CURRENT}), (-1, {_sV: _ANY})),
+)
+
+MEMBER_CERTIFICATE_ARN: StaticSchema = (3, n0, _MCA, 0)
+
+ACM_CERTIFICATE_ARN_PREDICATE: StaticSchema = (
+    18,
+    n0,
+    _ACAP,
+    0,
+    (_V, _Ma),
+    ((MEMBER_CERTIFICATE_ARN, 1), (ACM_CERTIFICATE_ARN_MATCH, 1)),
+)
+
+ACM_CERTIFICATE_EXPORT: StaticSchema = (
+    14,
+    n0,
+    _ACE,
+    0,
+    (_ENABLED, _DISABLED),
+    ((-1, {_sV: _ENABLED}), (-1, {_sV: _DISABLED})),
+)
+
+ACM_CERTIFICATE_KEY_PAIR_ORIGIN: StaticSchema = (
+    14,
+    n0,
+    _ACKPO,
+    0,
+    (_AM, _ACME, _CP),
+    ((-1, {_sV: _AM}), (-1, {_sV: _ACME}), (-1, {_sV: _CP})),
+)
+
+ACM_CERTIFICATE_MANAGED_BY: StaticSchema = (
+    14,
+    n0,
+    _ACMB,
+    0,
+    (_CLOUDFRONT,),
+    ((-1, {_sV: _CLOUDFRONT}),),
+)
+
 ACME_ACCOUNT_ID: StaticSchema = (3, n0, _AAI, 0)
 
 ARN: StaticSchema = (3, n0, _A, 0)
@@ -282,6 +351,15 @@ CERTIFICATE_KEY_PAIR_ORIGIN: StaticSchema = (
     0,
     (_AM, _ACME, _CP),
     ((-1, {_sV: _AM}), (-1, {_sV: _ACME}), (-1, {_sV: _CP})),
+)
+
+CERTIFICATE_USAGE: StaticSchema = (
+    14,
+    n0,
+    _CU,
+    0,
+    (_CASA, _CAO),
+    ((-1, {_sV: _CASA}), (-1, {_sV: _CAO})),
 )
 
 T_STAMP: StaticSchema = (4, n0, _TS, 0)
@@ -324,6 +402,15 @@ RENEWAL_STATUS: StaticSchema = (
     ((-1, {_sV: _PAR}), (-1, {_sV: _PV}), (-1, {_sV: _SUCCESS}), (-1, {_sV: _FAILED})),
 )
 
+ROOT_HIERARCHY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RHT,
+    0,
+    (_NAM, _NSAM),
+    ((-1, {_sV: _NAM}), (-1, {_sV: _NSAM})),
+)
+
 CERTIFICATE_STATUS: StaticSchema = (
     14,
     n0,
@@ -346,8 +433,8 @@ CERTIFICATE_TYPE: StaticSchema = (
     n0,
     _CT,
     0,
-    (_IMPORTED, _AI, _PRIVATE),
-    ((-1, {_sV: _IMPORTED}), (-1, {_sV: _AI}), (-1, {_sV: _PRIVATE})),
+    (_IMPORTED, _AI_, _PRIVATE),
+    ((-1, {_sV: _IMPORTED}), (-1, {_sV: _AI_}), (-1, {_sV: _PRIVATE})),
 )
 
 VALIDATION_METHOD: StaticSchema = (
@@ -364,7 +451,26 @@ ACM_CERTIFICATE_METADATA: StaticSchema = (
     n0,
     _ACM,
     0,
-    (_CA, _E, _IA, _IU, _IAs, _RE, _RA, _S, _RS, _T, _EO, _MB, _VM, _CKPO, _AEA, _AAI),
+    (
+        _CA,
+        _E,
+        _IA,
+        _IU,
+        _IAs,
+        _RE,
+        _RA,
+        _S,
+        _RS,
+        _T,
+        _EO,
+        _MB,
+        _VM,
+        _CKPO,
+        _AEA,
+        _AAI,
+        _CU,
+        _RHT,
+    ),
     (
         (T_STAMP, 0),
         (NULLABLE_BOOLEAN, 0),
@@ -382,6 +488,8 @@ ACM_CERTIFICATE_METADATA: StaticSchema = (
         (CERTIFICATE_KEY_PAIR_ORIGIN, 0),
         (ARN, 0),
         (ACME_ACCOUNT_ID, 0),
+        (CERTIFICATE_USAGE, 0),
+        (ROOT_HIERARCHY_TYPE, 0),
     ),
 )
 
@@ -390,7 +498,7 @@ ACM_CERTIFICATE_METADATA_FILTER: StaticSchema = (
     n0,
     _ACMF,
     0,
-    (_S, _RS, _T, _IU, _E, _EO, _MB, _VM, _CKPO, _AEA, _AAI),
+    (_S, _RS, _T, _IU, _E, _EO, _MB, _VM, _CKPO, _AEA, _AAI, _RHT),
     (
         (CERTIFICATE_STATUS, 0),
         (RENEWAL_STATUS, 0),
@@ -403,7 +511,52 @@ ACM_CERTIFICATE_METADATA_FILTER: StaticSchema = (
         (CERTIFICATE_KEY_PAIR_ORIGIN, 0),
         (ARN, 0),
         (ACME_ACCOUNT_ID, 0),
+        (ROOT_HIERARCHY_TYPE, 0),
     ),
+)
+
+ACM_VALIDATION_METHOD: StaticSchema = (
+    14,
+    n0,
+    _AVM,
+    0,
+    (_EMAIL, _DNS, _HTTP),
+    ((-1, {_sV: _EMAIL}), (-1, {_sV: _DNS}), (-1, {_sV: _HTTP})),
+)
+
+ACM_CERTIFICATE_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _ACO,
+    0,
+    (_Ex, _VM),
+    ((ACM_CERTIFICATE_EXPORT, 0), (ACM_VALIDATION_METHOD, 0)),
+)
+
+ACM_CERTIFICATE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _ACS,
+    0,
+    (_PV, _ISSUED, _INACTIVE, _EXPIRED, _VTO, _REVOKED, _FAILED),
+    (
+        (-1, {_sV: _PV}),
+        (-1, {_sV: _ISSUED}),
+        (-1, {_sV: _INACTIVE}),
+        (-1, {_sV: _EXPIRED}),
+        (-1, {_sV: _VTO}),
+        (-1, {_sV: _REVOKED}),
+        (-1, {_sV: _FAILED}),
+    ),
+)
+
+ACM_CERTIFICATE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _ACT,
+    0,
+    (_IMPORTED, _AI_, _PRIVATE),
+    ((-1, {_sV: _IMPORTED}), (-1, {_sV: _AI_}), (-1, {_sV: _PRIVATE})),
 )
 
 ACME_EXTERNAL_ACCOUNT_BINDING_ARN: StaticSchema = (3, n0, _AEABA, 0)
@@ -422,7 +575,7 @@ ACME_ACCOUNT_STATUS: StaticSchema = (
 ACME_ACCOUNT: StaticSchema = (
     18,
     n0,
-    _AA,
+    _AAc,
     0,
     (_AU, _PKT, _S, _CA, _AEABA, _C),
     (
@@ -773,224 +926,10 @@ ACME_EXTERNAL_ACCOUNT_BINDING_LIST: StaticSchema = (
     ((ACME_EXTERNAL_ACCOUNT_BINDING_SUMMARY, 0),),
 )
 
-ADD_TAGS_TO_CERTIFICATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _ATTCI,
-    {_sSI: _cATTCR, _smit: None},
-    (_CAer, _Tag),
-    ((ARN, 1), (TAG_LIST, 1)),
-)
-
-ADD_TAGS_TO_CERTIFICATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _ATTCO,
-    {_sSI: _sU, _smith: None},
-)
-
-ADD_TAGS_TO_CERTIFICATE: StaticOperationSchema = (
-    23,
-    n0,
-    _ATTC,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    ADD_TAGS_TO_CERTIFICATE_INPUT,
-    ADD_TAGS_TO_CERTIFICATE_OUTPUT,
-    (
-        lambda: INVALID_ARN_EXCEPTION,
-        lambda: INVALID_PARAMETER_EXCEPTION,
-        lambda: INVALID_TAG_EXCEPTION,
-        lambda: RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: TAG_POLICY_EXCEPTION,
-        lambda: THROTTLING_EXCEPTION,
-        lambda: TOO_MANY_TAGS_EXCEPTION,
-        lambda: VALIDATION_EXCEPTION,
-    ),
-)
-
-INVALID_ARN_EXCEPTION: StaticSchema = (18, n0, _IAE, {_s: _c}, (_me,), ((STRING, 0),))
-
-INVALID_PARAMETER_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _IPE,
-    {_s: _c},
-    (_me,),
-    ((STRING, 0),),
-)
-
-INVALID_TAG_EXCEPTION: StaticSchema = (18, n0, _ITE, {_s: _c}, (_me,), ((STRING, 0),))
-
-RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _RNFE,
-    {_s: _c},
-    (_me,),
-    ((STRING, 0),),
-)
-
-TAG_POLICY_EXCEPTION: StaticSchema = (18, n0, _TPE, {_s: _c}, (_me,), ((STRING, 0),))
-
-AVAILABILITY_ERROR_MESSAGE: StaticSchema = (3, n0, _AEM, 0)
-
-CORAL_AVAILABILITY_THROTTLING_REASON: StaticSchema = (3, n0, _CATR, 0)
-
-CORAL_AVAILABILITY_THROTTLED_RESOURCE: StaticSchema = (3, n0, _CATRo, 0)
-
-THROTTLING_REASON: StaticSchema = (
-    18,
-    n0,
-    _TR,
-    0,
-    (_r, _re),
-    (
-        (CORAL_AVAILABILITY_THROTTLING_REASON, 0),
-        (CORAL_AVAILABILITY_THROTTLED_RESOURCE, 0),
-    ),
-)
-
-THROTTLING_REASON_LIST: StaticSchema = (
-    16,
-    n0,
-    _TRL,
-    0,
-    (_m,),
-    ((THROTTLING_REASON, 0),),
-)
-
-THROTTLING_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _TE,
-    {
-        _s: _c,
-        _sE: 400,
-        _aQE: MappingProxyType({"code": "Throttling", "httpResponseCode": 400}),
-    },
-    (_me, _tR),
-    ((AVAILABILITY_ERROR_MESSAGE, 0), (THROTTLING_REASON_LIST, 0)),
-)
-
-TOO_MANY_TAGS_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _TMTE,
-    {_s: _c},
-    (_me,),
-    ((STRING, 0),),
-)
-
-VALIDATION_EXCEPTION_MESSAGE: StaticSchema = (3, n0, _VEM, 0)
-
-VALIDATION_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _VE,
-    {
-        _s: _c,
-        _sE: 400,
-        _aQE: MappingProxyType({"code": "ValidationError", "httpResponseCode": 400}),
-    },
-    (_me,),
-    ((VALIDATION_EXCEPTION_MESSAGE, 0),),
-)
-
-CERTIFICATE_ARN: StaticSchema = (3, n0, _CAer, 0)
-
-CERTIFICATE_BODY: StaticSchema = (3, n0, _CB, 0)
-
-CERTIFICATE_BODY_BLOB: StaticSchema = (1, n0, _CBB, 0)
-
-CERTIFICATE_CHAIN: StaticSchema = (3, n0, _CC, 0)
-
-CERTIFICATE_CHAIN_BLOB: StaticSchema = (1, n0, _CCB, 0)
-
-DOMAIN_NAME_STRING: StaticSchema = (3, n0, _DNSo, 0)
-
-HTTP_REDIRECT: StaticSchema = (18, n0, _HR, 0, (_RF, _RTe), ((STRING, 0), (STRING, 0)))
-
-VALIDATION_EMAIL_LIST: StaticSchema = (16, n0, _VEL, 0, (_m,), ((STRING, 0),))
-
-DOMAIN_STATUS: StaticSchema = (
+ACM_FAILURE_REASON: StaticSchema = (
     14,
     n0,
-    _DSo,
-    0,
-    (_PV, _SUCCESS, _FAILED),
-    ((-1, {_sV: _PV}), (-1, {_sV: _SUCCESS}), (-1, {_sV: _FAILED})),
-)
-
-DOMAIN_VALIDATION: StaticSchema = (
-    18,
-    n0,
-    _DV,
-    0,
-    (_DN, _VEa, _VD, _VS, _RR, _HR, _VM),
-    (
-        (DOMAIN_NAME_STRING, 1),
-        (VALIDATION_EMAIL_LIST, 0),
-        (DOMAIN_NAME_STRING, 0),
-        (DOMAIN_STATUS, 0),
-        (RESOURCE_RECORD, 0),
-        (HTTP_REDIRECT, 0),
-        (VALIDATION_METHOD, 0),
-    ),
-)
-
-DOMAIN_VALIDATION_LIST: StaticSchema = (
-    16,
-    n0,
-    _DVL,
-    0,
-    (_m,),
-    ((DOMAIN_VALIDATION, 0),),
-)
-
-EXTENDED_KEY_USAGE_NAME: StaticSchema = (
-    14,
-    n0,
-    _EKUN,
-    0,
-    (_TWSA, _TWCA, _CS_, _EP, _TS_, _OS, _IES, _IT, _IU_, _ANY, _NONE, _CUSTOM),
-    (
-        (-1, {_sV: _TWSA}),
-        (-1, {_sV: _TWCA}),
-        (-1, {_sV: _CS_}),
-        (-1, {_sV: _EP}),
-        (-1, {_sV: _TS_}),
-        (-1, {_sV: _OS}),
-        (-1, {_sV: _IES}),
-        (-1, {_sV: _IT}),
-        (-1, {_sV: _IU_}),
-        (-1, {_sV: _ANY}),
-        (-1, {_sV: _NONE}),
-        (-1, {_sV: _CUSTOM}),
-    ),
-)
-
-EXTENDED_KEY_USAGE: StaticSchema = (
-    18,
-    n0,
-    _EKU,
-    0,
-    (_N, _OID),
-    ((EXTENDED_KEY_USAGE_NAME, 0), (STRING, 0)),
-)
-
-EXTENDED_KEY_USAGE_LIST: StaticSchema = (
-    16,
-    n0,
-    _EKUL,
-    0,
-    (_m,),
-    ((EXTENDED_KEY_USAGE, 0),),
-)
-
-FAILURE_REASON: StaticSchema = (
-    14,
-    n0,
-    _FR,
+    _AFR,
     0,
     (
         _NAC,
@@ -1032,99 +971,193 @@ FAILURE_REASON: StaticSchema = (
     ),
 )
 
-IN_USE_LIST: StaticSchema = (16, n0, _IUL, 0, (_m,), ((STRING, 0),))
+INVENTORY_ACME_ACCOUNT_ID: StaticSchema = (3, n0, _IAAI, 0)
 
-KEY_ALGORITHM: StaticSchema = (
+INVENTORY_ACME_ENDPOINT_ARN: StaticSchema = (3, n0, _IAEA, 0)
+
+INVENTORY_CERTIFICATE_AUTHORITY_ARN: StaticSchema = (3, n0, _ICAA, 0)
+
+INVENTORY_DOMAIN_NAME: StaticSchema = (3, n0, _IDN, 0)
+
+ACM_METADATA_CERTIFICATE_EXPORT: StaticSchema = (
     14,
     n0,
-    _KA,
-    0,
-    (_R__, _R_, _R___, _R____, _Ep, _Es, _Es_),
-    (
-        (-1, {_sV: _R__}),
-        (-1, {_sV: _R_}),
-        (-1, {_sV: _R___}),
-        (-1, {_sV: _R____}),
-        (-1, {_sV: _Ep}),
-        (-1, {_sV: _Es}),
-        (-1, {_sV: _Es_}),
-    ),
-)
-
-KEY_USAGE_NAME: StaticSchema = (
-    14,
-    n0,
-    _KUN,
-    0,
-    (_DS_, _NR_, _KE, _DE, _KA_, _CS__, _CS___, _EO_, _DO, _ANY, _CUSTOM),
-    (
-        (-1, {_sV: _DS_}),
-        (-1, {_sV: _NR__}),
-        (-1, {_sV: _KE}),
-        (-1, {_sV: _DE}),
-        (-1, {_sV: _KA_}),
-        (-1, {_sV: _CS__}),
-        (-1, {_sV: _CS___}),
-        (-1, {_sV: _EO__}),
-        (-1, {_sV: _DO}),
-        (-1, {_sV: _ANY}),
-        (-1, {_sV: _CUSTOM}),
-    ),
-)
-
-KEY_USAGE: StaticSchema = (18, n0, _KU, 0, (_N,), ((KEY_USAGE_NAME, 0),))
-
-KEY_USAGE_LIST: StaticSchema = (16, n0, _KUL, 0, (_m,), ((KEY_USAGE, 0),))
-
-CERTIFICATE_TRANSPARENCY_LOGGING_PREFERENCE: StaticSchema = (
-    14,
-    n0,
-    _CTLP,
+    _AMCE,
     0,
     (_ENABLED, _DISABLED),
     ((-1, {_sV: _ENABLED}), (-1, {_sV: _DISABLED})),
 )
 
-CERTIFICATE_OPTIONS: StaticSchema = (
+ACM_METADATA_VALIDATION_METHOD: StaticSchema = (
+    14,
+    n0,
+    _AMVM,
+    0,
+    (_EMAIL, _DNS, _HTTP),
+    ((-1, {_sV: _EMAIL}), (-1, {_sV: _DNS}), (-1, {_sV: _HTTP})),
+)
+
+ACM_METADATA_CERTIFICATE_OPTIONS: StaticSchema = (
     18,
     n0,
-    _CO,
+    _AMCO,
     0,
-    (_CTLP, _Ex, _VM),
+    (_Ex, _VM),
+    ((ACM_METADATA_CERTIFICATE_EXPORT, 0), (ACM_METADATA_VALIDATION_METHOD, 0)),
+)
+
+ACM_RENEWAL_ELIGIBILITY: StaticSchema = (
+    14,
+    n0,
+    _ARE,
+    0,
+    (_ELIGIBLE, _INELIGIBLE),
+    ((-1, {_sV: _ELIGIBLE}), (-1, {_sV: _INELIGIBLE})),
+)
+
+ACM_RENEWAL_STATUS: StaticSchema = (
+    14,
+    n0,
+    _ARS,
+    0,
+    (_PAR, _PV, _SUCCESS, _FAILED),
+    ((-1, {_sV: _PAR}), (-1, {_sV: _PV}), (-1, {_sV: _SUCCESS}), (-1, {_sV: _FAILED})),
+)
+
+ACM_RENEWAL_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _ARSc,
+    0,
+    (_RS, _RSR, _UA),
+    ((ACM_RENEWAL_STATUS, 1), (ACM_FAILURE_REASON, 0), (4, 1)),
+)
+
+ACM_METADATA_REVOCATION_REASON: StaticSchema = (
+    14,
+    n0,
+    _AMRR,
+    0,
     (
-        (CERTIFICATE_TRANSPARENCY_LOGGING_PREFERENCE, 0),
-        (CERTIFICATE_EXPORT, 0),
-        (VALIDATION_METHOD, 0),
+        _UNSPECIFIED,
+        _KC,
+        _CC,
+        _AC_,
+        _SUPERCEDED,
+        _SUPERSEDED,
+        _COO,
+        _CH,
+        _RFC,
+        _PW,
+        _AAC,
+    ),
+    (
+        (-1, {_sV: _UNSPECIFIED}),
+        (-1, {_sV: _KC}),
+        (-1, {_sV: _CC}),
+        (-1, {_sV: _AC_}),
+        (-1, {_sV: _SUPERCEDED}),
+        (-1, {_sV: _SUPERSEDED}),
+        (-1, {_sV: _COO}),
+        (-1, {_sV: _CH}),
+        (-1, {_sV: _RFC}),
+        (-1, {_sV: _PW}),
+        (-1, {_sV: _AAC}),
     ),
 )
 
-RENEWAL_SUMMARY: StaticSchema = (
-    18,
+CERTIFICATE_SERIAL_NUMBER: StaticSchema = (3, n0, _CSN, 0)
+
+ACM_UPDATE_STATUS: StaticSchema = (
+    14,
     n0,
-    _RSe,
+    _AUS,
     0,
-    (_RS, _DVO, _RSR, _UA),
-    (
-        (RENEWAL_STATUS, 1),
-        (DOMAIN_VALIDATION_LIST, 1),
-        (FAILURE_REASON, 0),
-        (T_STAMP, 1),
-    ),
+    (_PDV, _SUCCESS, _FAILED),
+    ((-1, {_sV: _PDV}), (-1, {_sV: _SUCCESS}), (-1, {_sV: _FAILED})),
 )
 
-SERVICE_QUOTA_EXCEEDED_EXCEPTION: StaticSchema = (
+ACM_UPDATE_TYPE: StaticSchema = (14, n0, _AUT, 0, (_DVM,), ((-1, {_sV: _DVM}),))
+
+ACM_UPDATE_SUMMARY: StaticSchema = (
     18,
     n0,
-    _SQEE,
-    {_s: _c},
-    (_me,),
-    ((STRING, 0),),
+    _AUSc,
+    0,
+    (_S, _T, _RAe, _UA),
+    ((ACM_UPDATE_STATUS, 0), (ACM_UPDATE_TYPE, 0), (4, 0), (4, 0)),
+)
+
+ACM_METADATA_CERTIFICATE: StaticSchema = (
+    18,
+    n0,
+    _AMC,
+    0,
+    (
+        _UA,
+        _DN,
+        _Se,
+        _NA,
+        _S,
+        _T,
+        _IUBC,
+        _RE,
+        _RSe,
+        _O,
+        _US,
+        _CKPO,
+        _MB,
+        _CA,
+        _IAs,
+        _IA,
+        _RA,
+        _RRe,
+        _CAA,
+        _AEA,
+        _AAI,
+    ),
+    (
+        (4, 1),
+        (INVENTORY_DOMAIN_NAME, 0),
+        (CERTIFICATE_SERIAL_NUMBER, 0),
+        (4, 0),
+        (ACM_CERTIFICATE_STATUS, 0),
+        (ACM_CERTIFICATE_TYPE, 0),
+        (8, 0),
+        (ACM_RENEWAL_ELIGIBILITY, 0),
+        (ACM_RENEWAL_SUMMARY, 0),
+        (ACM_METADATA_CERTIFICATE_OPTIONS, 0),
+        (ACM_UPDATE_SUMMARY, 0),
+        (ACM_CERTIFICATE_KEY_PAIR_ORIGIN, 0),
+        (ACM_CERTIFICATE_MANAGED_BY, 0),
+        (4, 0),
+        (4, 0),
+        (4, 0),
+        (4, 0),
+        (ACM_METADATA_REVOCATION_REASON, 0),
+        (INVENTORY_CERTIFICATE_AUTHORITY_ARN, 0),
+        (INVENTORY_ACME_ENDPOINT_ARN, 0),
+        (INVENTORY_ACME_ACCOUNT_ID, 0),
+    ),
 )
 
 REQUEST_IN_PROGRESS_EXCEPTION: StaticSchema = (
     18,
     n0,
     _RIPE,
+    {_s: _c},
+    (_me,),
+    ((STRING, 0),),
+)
+
+INVENTORY_BOOLEAN: StaticSchema = (2, n0, _IB, 0)
+
+REGION: StaticSchema = (3, n0, _Re, 0)
+
+LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _LEE,
     {_s: _c},
     (_me,),
     ((STRING, 0),),

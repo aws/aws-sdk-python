@@ -77,8 +77,11 @@ _OP = "OperationPreferences"
 _sT = "smithy.api#idempotencyToken"
 _ERN = "ExecutionRoleName"
 _ME = "ManagedExecution"
+_SSOB = "StackSetOutputBucket"
 _ARARN = "AdministrationRoleARN"
 _PMe = "PermissionModel"
+_ERTB = "ExecutionRoleTemplateBody"
+_ERTU = "ExecutionRoleTemplateUrl"
 _VI = "VersionId"
 _NT = "NextToken"
 _Fi = "Filters"
@@ -212,7 +215,9 @@ _USp = "UpdateStack"
 _USII = "UpdateStackInstancesInput"
 _USIO = "UpdateStackInstancesOutput"
 _USIp = "UpdateStackInstances"
+_UAERN = "UseAdminExecutionRoleNullable"
 _USSI = "UpdateStackSetInput"
+_UAER = "UseAdminExecutionRole"
 _USSO = "UpdateStackSetOutput"
 _USS = "UpdateStackSet"
 _UTPI = "UpdateTerminationProtectionInput"
@@ -1069,6 +1074,8 @@ UPDATE_STACK_INSTANCES: StaticOperationSchema = (
     ),
 )
 
+USE_ADMIN_EXECUTION_ROLE_NULLABLE: StaticSchema = (2, n0, _UAERN, 0)
+
 UPDATE_STACK_SET_INPUT: StaticSchema = (
     18,
     n0,
@@ -1094,6 +1101,10 @@ UPDATE_STACK_SET_INPUT: StaticSchema = (
         _Regi,
         _CA,
         _ME,
+        _ERTB,
+        _ERTU,
+        _UAER,
+        _SSOB,
     ),
     (
         (lambda: schemas.STACK_SET_NAME, {_sO: None, _smit: None}),
@@ -1115,6 +1126,10 @@ UPDATE_STACK_SET_INPUT: StaticSchema = (
         (lambda: schemas.REGION_LIST, 0),
         (lambda: schemas.CALL_AS, 0),
         (lambda: schemas.MANAGED_EXECUTION, 0),
+        (lambda: schemas.TEMPLATE_BODY, 0),
+        (lambda: schemas.TEMPLATE_URL, 0),
+        (USE_ADMIN_EXECUTION_ROLE_NULLABLE, 0),
+        (lambda: schemas.STACK_SET_OUTPUT_BUCKET, 0),
     ),
 )
 

@@ -35,6 +35,9 @@ _C = "Code"
 _co = "code"
 _Me = "Message"
 _mes = "message"
+_TSag = "TagSet"
+_tS = "tagSet"
+_dRr = "dryRun"
 _Ar = "Arn"
 _ar = "arn"
 _N = "Name"
@@ -69,7 +72,6 @@ _IPpvre = "Ipv4Prefix"
 _IPCp = "Ipv4PrefixCount"
 _PIAri = "PrivateIpAddresses"
 _SPIAC = "SecondaryPrivateIpAddressCount"
-_iPp = "ipv4Prefix"
 _PIAC = "PrivateIpAddressCount"
 _IIP = "IamInstanceProfile"
 _KKI = "KmsKeyId"
@@ -104,6 +106,8 @@ _thr = "throughput"
 _Op = "Operator"
 _VIR = "VolumeInitializationRate"
 _vIR = "volumeInitializationRate"
+_MAZC = "MultiAvailabilityZoneConfiguration"
+_mAZC = "multiAvailabilityZoneConfiguration"
 _Ten = "Tenancy"
 _EO = "EbsOptimized"
 _ap = "applied"
@@ -159,6 +163,22 @@ _mP = "maxPrice"
 _Er = "Errors"
 _ESr = "ErrorSet"
 _eSr = "errorSet"
+_KF = "KeyFormat"
+_KT = "KeyType"
+_rsa = "rsa"
+_ed = "ed25519"
+_CKPI = "CreateKeyPairInput"
+_cCKPR = "com.amazonaws.ec2#CreateKeyPairRequest"
+_CKPO = "CreateKeyPairOutput"
+_cKP = "com.amazonaws.ec2#KeyPair"
+_KPI = "KeyPairId"
+_kPI = "keyPairId"
+_kN = "keyName"
+_KFe = "KeyFingerprint"
+_kF = "keyFingerprint"
+_KM = "KeyMaterial"
+_kM = "keyMaterial"
+_CKP = "CreateKeyPair"
 _LTEBDR = "LaunchTemplateEbsBlockDeviceRequest"
 _LTBDMR = "LaunchTemplateBlockDeviceMappingRequest"
 _LTBDMRL = "LaunchTemplateBlockDeviceMappingRequestList"
@@ -252,11 +272,16 @@ _RIa = "RamdiskId"
 _SITe = "SecondaryInterfaceType"
 _SECONDARY = "SECONDARY"
 _sec = "secondary"
+_LTSIIAR = "LaunchTemplateSecondaryInterfaceIpv6AddressRequest"
+_LTSIIALR = "LaunchTemplateSecondaryInterfaceIpv6AddressListRequest"
 _SIPIASR = "SecondaryInterfacePrivateIpAddressSpecificationRequest"
 _SIPIASLR = "SecondaryInterfacePrivateIpAddressSpecificationListRequest"
 _SIPIAS = "SecondaryInterfacePrivateIpAddressSpecification"
 _SSIe = "SecondarySubnetId"
+_SIVM = "SecondaryInterfaceVlanMode"
+_acce = "access"
 _LTISISR = "LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest"
+_VM = "VlanMode"
 _LTISISRL = "LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestList"
 _ISIS = "InstanceSecondaryInterfaceSpecification"
 _SGSL = "SecurityGroupStringList"
@@ -344,30 +369,67 @@ _hPRHL = "httpPutResponseHopLimit"
 _hE = "httpEndpoint"
 _hPI = "httpProtocolIpv6"
 _iMT = "instanceMetadataTags"
-_LTM = "LaunchTemplatesMonitoring"
-_MCIS = "MetricCategoryIdSet"
-_mCIS = "metricCategoryIdSet"
-_tET = "tcpEstablishedTimeout"
-_uTd = "udpTimeout"
-_uST = "udpStreamTimeout"
-_LTESUS = "LaunchTemplateEnaSrdUdpSpecification"
-_eSUE = "enaSrdUdpEnabled"
-_LTESS = "LaunchTemplateEnaSrdSpecification"
-_eSE = "enaSrdEnabled"
-_eSUS = "enaSrdUdpSpecification"
-_IPSRpvr = "Ipv4PrefixSpecificationResponse"
 _LTV = "LaunchTemplateVersion"
 _CLTVO = "CreateLaunchTemplateVersionOutput"
 _cCLTVRo = "com.amazonaws.ec2#CreateLaunchTemplateVersionResult"
 _lTV = "launchTemplateVersion"
 _CLTV = "CreateLaunchTemplateVersion"
 
+KEY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _KT,
+    0,
+    (_rsa, _ed),
+    ((-1, {_sV: _rsa}), (-1, {_sV: _ed})),
+)
+
+CREATE_KEY_PAIR_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CKPI,
+    {_sSI: _cCKPR, _sm: None},
+    (_KN, _KT, _TSa, _KF, _DR),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (KEY_TYPE, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.KEY_FORMAT, 0),
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+    ),
+)
+
+CREATE_KEY_PAIR_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CKPO,
+    {_sSI: _cKP, _smit: None},
+    (_KPI, _Tag, _KN, _KFe, _KM),
+    (
+        (lambda: schemas.STRING, {_aQN: _KPI, _sN: _kPI}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.STRING, {_aQN: _KN, _sN: _kN}),
+        (lambda: schemas.STRING, {_aQN: _KFe, _sN: _kF}),
+        (lambda: schemas.SENSITIVE_USER_DATA, {_aQN: _KM, _sN: _kM}),
+    ),
+)
+
+CREATE_KEY_PAIR: StaticOperationSchema = (
+    23,
+    n0,
+    _CKP,
+    0,
+    CREATE_KEY_PAIR_INPUT,
+    CREATE_KEY_PAIR_OUTPUT,
+    (),
+)
+
 LAUNCH_TEMPLATE_EBS_BLOCK_DEVICE_REQUEST: StaticSchema = (
     18,
     n0,
     _LTEBDR,
     0,
-    (_En, _DOT, _Io, _KKI, _SIn, _VSol, _VT, _Th, _VIR, _ECI),
+    (_En, _DOT, _Io, _KKI, _SIn, _VSol, _VT, _Th, _VIR, _ECI, _MAZC),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
@@ -379,6 +441,7 @@ LAUNCH_TEMPLATE_EBS_BLOCK_DEVICE_REQUEST: StaticSchema = (
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION_REQUEST, 0),
     ),
 )
 
@@ -955,6 +1018,24 @@ SECONDARY_INTERFACE_TYPE: StaticSchema = (
     ((-1, {_sV: _sec}),),
 )
 
+LAUNCH_TEMPLATE_SECONDARY_INTERFACE_IPV6_ADDRESS_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _LTSIIAR,
+    0,
+    (_IApv,),
+    ((lambda: schemas.STRING, 0),),
+)
+
+LAUNCH_TEMPLATE_SECONDARY_INTERFACE_IPV6_ADDRESS_LIST_REQUEST: StaticSchema = (
+    16,
+    n0,
+    _LTSIIALR,
+    0,
+    (_me,),
+    ((LAUNCH_TEMPLATE_SECONDARY_INTERFACE_IPV6_ADDRESS_REQUEST, {_sN: _i}),),
+)
+
 SECONDARY_INTERFACE_PRIVATE_IP_ADDRESS_SPECIFICATION_REQUEST: StaticSchema = (
     18,
     n0,
@@ -973,14 +1054,21 @@ SECONDARY_INTERFACE_PRIVATE_IP_ADDRESS_SPECIFICATION_LIST_REQUEST: StaticSchema 
     ((SECONDARY_INTERFACE_PRIVATE_IP_ADDRESS_SPECIFICATION_REQUEST, {_sN: _SIPIAS}),),
 )
 
-SECONDARY_SUBNET_ID: StaticSchema = (3, n0, _SSIe, 0)
+SECONDARY_INTERFACE_VLAN_MODE: StaticSchema = (
+    14,
+    n0,
+    _SIVM,
+    0,
+    (_acce,),
+    ((-1, {_sV: _acce}),),
+)
 
 LAUNCH_TEMPLATE_INSTANCE_SECONDARY_INTERFACE_SPECIFICATION_REQUEST: StaticSchema = (
     18,
     n0,
     _LTISISR,
     0,
-    (_DOT, _DI, _PIAri, _PIAC, _SSIe, _ITnte, _NCI),
+    (_DOT, _DI, _PIAri, _PIAC, _SSIe, _ITnte, _NCI, _IAp, _IAC, _EQC, _VM),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.INTEGER, 0),
@@ -989,9 +1077,13 @@ LAUNCH_TEMPLATE_INSTANCE_SECONDARY_INTERFACE_SPECIFICATION_REQUEST: StaticSchema
             {_sN: _PIAr},
         ),
         (lambda: schemas.INTEGER, 0),
-        (SECONDARY_SUBNET_ID, 0),
+        (lambda: schemas.SECONDARY_SUBNET_ID, 0),
         (SECONDARY_INTERFACE_TYPE, 0),
         (lambda: schemas.INTEGER, 0),
+        (LAUNCH_TEMPLATE_SECONDARY_INTERFACE_IPV6_ADDRESS_LIST_REQUEST, {_sN: _IApv}),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.INTEGER, 0),
+        (SECONDARY_INTERFACE_VLAN_MODE, 0),
     ),
 )
 
@@ -1230,7 +1322,7 @@ LAUNCH_TEMPLATE_EBS_BLOCK_DEVICE: StaticSchema = (
     n0,
     _LTEBD,
     0,
-    (_En, _DOT, _Io, _KKI, _SIn, _VSol, _VT, _Th, _VIR, _ECI),
+    (_En, _DOT, _Io, _KKI, _SIn, _VSol, _VT, _Th, _VIR, _ECI, _MAZC),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _En, _sN: _enc}),
         (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
@@ -1242,6 +1334,10 @@ LAUNCH_TEMPLATE_EBS_BLOCK_DEVICE: StaticSchema = (
         (lambda: schemas.INTEGER, {_aQN: _Th, _sN: _thr}),
         (lambda: schemas.INTEGER, {_aQN: _VIR, _sN: _vIR}),
         (lambda: schemas.INTEGER, {_aQN: _ECI, _sN: _eCI}),
+        (
+            lambda: schemas.MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION,
+            {_aQN: _MAZC, _sN: _mAZC},
+        ),
     ),
 )
 
@@ -1461,59 +1557,4 @@ LAUNCH_TEMPLATE_INSTANCE_METADATA_OPTIONS: StaticSchema = (
         (LAUNCH_TEMPLATE_INSTANCE_METADATA_PROTOCOL_IPV6, {_aQN: _HPI, _sN: _hPI}),
         (LAUNCH_TEMPLATE_INSTANCE_METADATA_TAGS_STATE, {_aQN: _IMT, _sN: _iMT}),
     ),
-)
-
-LAUNCH_TEMPLATES_MONITORING: StaticSchema = (
-    18,
-    n0,
-    _LTM,
-    0,
-    (_Ena, _MCIe),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _Ena, _sN: _en}),
-        (METRIC_CATEGORY_ID_LIST, {_aQN: _MCIS, _sN: _mCIS}),
-    ),
-)
-
-CONNECTION_TRACKING_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _CTSo,
-    0,
-    (_TET, _UTd, _UST),
-    (
-        (lambda: schemas.INTEGER, {_aQN: _TET, _sN: _tET}),
-        (lambda: schemas.INTEGER, {_aQN: _UTd, _sN: _uTd}),
-        (lambda: schemas.INTEGER, {_aQN: _UST, _sN: _uST}),
-    ),
-)
-
-LAUNCH_TEMPLATE_ENA_SRD_UDP_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _LTESUS,
-    0,
-    (_ESUE,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _ESUE, _sN: _eSUE}),),
-)
-
-LAUNCH_TEMPLATE_ENA_SRD_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _LTESS,
-    0,
-    (_ESE, _ESUS),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _ESE, _sN: _eSE}),
-        (LAUNCH_TEMPLATE_ENA_SRD_UDP_SPECIFICATION, {_aQN: _ESUS, _sN: _eSUS}),
-    ),
-)
-
-IPV4_PREFIX_SPECIFICATION_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _IPSRpvr,
-    0,
-    (_IPpvre,),
-    ((lambda: schemas.STRING, {_aQN: _IPpvre, _sN: _iPp}),),
 )

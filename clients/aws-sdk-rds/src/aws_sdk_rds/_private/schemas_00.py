@@ -4,6 +4,8 @@ from types import MappingProxyType
 
 from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
+from . import schemas
+
 
 n0 = "com.amazonaws.rds"
 _S = "String"
@@ -32,11 +34,33 @@ _st = "stopped"
 _sta = "starting"
 _star = "started"
 _sto = "stopping"
+_DBCGI = "DBClusterGroupIdentifier"
 _IO = "IntegerOptional"
+_ADBCTDBCGI = "AddDBClusterToDBClusterGroupInput"
+_sSI = "smithy.synthetic#originalShapeId"
+_cADBCTDBCGM = "com.amazonaws.rds#AddDBClusterToDBClusterGroupMessage"
+_sm = "smithy.api#input"
+_smi = "smithy.api#required"
+_DBCI = "DBClusterIdentifier"
+_DBCGUW = "DBClusterGroupUpgradeWave"
+_ADBCTDBCGO = "AddDBClusterToDBClusterGroupOutput"
+_sU = "smithy.api#Unit"
+_smit = "smithy.api#output"
+_EM = "ExceptionMessage"
+_DBCGMQEF = "DBClusterGroupMemberQuotaExceededFault"
+_smith = "smithy.api#error"
+_c = "client"
+_sE = "smithy.api#httpError"
+_aQE = "aws.protocols#awsQueryError"
+_me = "message"
+_DBCGNFF = "DBClusterGroupNotFoundFault"
+_DBCNFF = "DBClusterNotFoundFault"
+_IDBCGSF = "InvalidDBClusterGroupStateFault"
+_IDBCSF = "InvalidDBClusterStateFault"
+_ADBCTDBCG = "AddDBClusterToDBClusterGroup"
 _ASV = "AdditionalStorageVolume"
 _VN = "VolumeName"
 _sO = "smithy.api#clientOptional"
-_sm = "smithy.api#required"
 _AS = "AllocatedStorage"
 _IOPS = "IOPS"
 _MAS = "MaxAllocatedStorage"
@@ -51,25 +75,12 @@ _ASVL = "AdditionalStorageVolumesList"
 _ASVOL = "AdditionalStorageVolumesOutputList"
 _IAMRA = "IAMRoleArn"
 _ARTDBCI = "AddRoleToDBClusterInput"
-_sSI = "smithy.synthetic#originalShapeId"
 _cARTDBCM = "com.amazonaws.rds#AddRoleToDBClusterMessage"
-_smi = "smithy.api#input"
-_DBCI = "DBClusterIdentifier"
 _RA = "RoleArn"
 _FN = "FeatureName"
 _ARTDBCO = "AddRoleToDBClusterOutput"
-_sU = "smithy.api#Unit"
-_smit = "smithy.api#output"
-_EM = "ExceptionMessage"
-_DBCNFF = "DBClusterNotFoundFault"
-_smith = "smithy.api#error"
-_c = "client"
-_sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
-_me = "message"
 _DBCRAEF = "DBClusterRoleAlreadyExistsFault"
 _DBCRQEF = "DBClusterRoleQuotaExceededFault"
-_IDBCSF = "InvalidDBClusterStateFault"
 _ARTDBC = "AddRoleToDBCluster"
 _ARTDBII = "AddRoleToDBInstanceInput"
 _cARTDBIM = "com.amazonaws.rds#AddRoleToDBInstanceMessage"
@@ -113,7 +124,11 @@ _RN = "ResourceName"
 _Ta = "Tags"
 _ATTRO = "AddTagsToResourceOutput"
 _BGDNFF = "BlueGreenDeploymentNotFoundFault"
+_BNFF = "BranchNotFoundFault"
+_DGNFF = "DataGroupNotFoundFault"
 _DBCRNFF = "DBCapacityReservationNotFoundFault"
+_DBCGABNFF = "DBClusterGroupAutomatedBackupNotFoundFault"
+_DBCGSNFF = "DBClusterGroupSnapshotNotFoundFault"
 _DBPENFF = "DBProxyEndpointNotFoundFault"
 _DBPNFF = "DBProxyNotFoundFault"
 _DBPTGNFF = "DBProxyTargetGroupNotFoundFault"
@@ -289,23 +304,12 @@ _SDBCSA = "SourceDBClusterSnapshotArn"
 _IAMDAE = "IAMDatabaseAuthenticationEnabled"
 _DCRI = "DbClusterResourceId"
 _DBSI = "DBSystemId"
+_CDGP = "CustomDataGroupPresent"
 _CDBCSO = "CopyDBClusterSnapshotOutput"
 _cCDBCSR = "com.amazonaws.rds#CopyDBClusterSnapshotResult"
 _DBCSAEF = "DBClusterSnapshotAlreadyExistsFault"
 _DBCSNFF = "DBClusterSnapshotNotFoundFault"
-_IDBCSSF = "InvalidDBClusterSnapshotStateFault"
-_KMSKNAF = "KMSKeyNotAccessibleFault"
-_SQEF = "SnapshotQuotaExceededFault"
 _CDBCS = "CopyDBClusterSnapshot"
-_DBPG = "DBParameterGroup"
-_DBPGN = "DBParameterGroupName"
-_DBPGA = "DBParameterGroupArn"
-_DBSAEF = "DBSnapshotAlreadyExistsFault"
-_IDBSSF = "InvalidDBSnapshotStateFault"
-_EML = "EngineModeList"
-_ANFF = "AuthorizationNotFoundFault"
-_CNFF = "CertificateNotFoundFault"
-_Ar = "Arn"
 
 STRING: StaticSchema = (3, n0, _S, 0)
 
@@ -358,7 +362,118 @@ ACTIVITY_STREAM_STATUS: StaticSchema = (
     ((-1, {_sV: _st}), (-1, {_sV: _sta}), (-1, {_sV: _star}), (-1, {_sV: _sto})),
 )
 
+DB_CLUSTER_GROUP_IDENTIFIER: StaticSchema = (3, n0, _DBCGI, 0)
+
 INTEGER_OPTIONAL: StaticSchema = (7, n0, _IO, 0)
+
+ADD_DB_CLUSTER_TO_DB_CLUSTER_GROUP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ADBCTDBCGI,
+    {_sSI: _cADBCTDBCGM, _sm: None},
+    (_DBCGI, _DBCI, _DBCGUW),
+    ((DB_CLUSTER_GROUP_IDENTIFIER, 1), (STRING, 1), (INTEGER_OPTIONAL, 0)),
+)
+
+ADD_DB_CLUSTER_TO_DB_CLUSTER_GROUP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ADBCTDBCGO,
+    {_sSI: _sU, _smit: None},
+)
+
+ADD_DB_CLUSTER_TO_DB_CLUSTER_GROUP: StaticOperationSchema = (
+    23,
+    n0,
+    _ADBCTDBCG,
+    0,
+    ADD_DB_CLUSTER_TO_DB_CLUSTER_GROUP_INPUT,
+    ADD_DB_CLUSTER_TO_DB_CLUSTER_GROUP_OUTPUT,
+    (
+        lambda: DB_CLUSTER_GROUP_MEMBER_QUOTA_EXCEEDED_FAULT,
+        lambda: DB_CLUSTER_GROUP_NOT_FOUND_FAULT,
+        lambda: DB_CLUSTER_NOT_FOUND_FAULT,
+        lambda: INVALID_DB_CLUSTER_GROUP_STATE_FAULT,
+        lambda: INVALID_DB_CLUSTER_STATE_FAULT,
+    ),
+)
+
+EXCEPTION_MESSAGE: StaticSchema = (3, n0, _EM, 0)
+
+DB_CLUSTER_GROUP_MEMBER_QUOTA_EXCEEDED_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBCGMQEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "DBClusterGroupMemberQuotaExceeded", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
+
+DB_CLUSTER_GROUP_NOT_FOUND_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBCGNFF,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "DBClusterGroupNotFound", "httpResponseCode": 404}
+        ),
+    },
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
+
+DB_CLUSTER_NOT_FOUND_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBCNFF,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "DBClusterNotFoundFault", "httpResponseCode": 404}
+        ),
+    },
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
+
+INVALID_DB_CLUSTER_GROUP_STATE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _IDBCGSF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidDBClusterGroupState", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
+
+INVALID_DB_CLUSTER_STATE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _IDBCSF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidDBClusterStateFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
 
 ADDITIONAL_STORAGE_VOLUME: StaticSchema = (
     18,
@@ -367,7 +482,7 @@ ADDITIONAL_STORAGE_VOLUME: StaticSchema = (
     0,
     (_VN, _AS, _IOPS, _MAS, _ST, _STt),
     (
-        (STRING, {_sO: None, _sm: None}),
+        (STRING, {_sO: None, _smi: None}),
         (INTEGER_OPTIONAL, 0),
         (INTEGER_OPTIONAL, 0),
         (INTEGER_OPTIONAL, 0),
@@ -421,11 +536,11 @@ ADD_ROLE_TO_DB_CLUSTER_INPUT: StaticSchema = (
     18,
     n0,
     _ARTDBCI,
-    {_sSI: _cARTDBCM, _smi: None},
+    {_sSI: _cARTDBCM, _sm: None},
     (_DBCI, _RA, _FN),
     (
-        (STRING, {_sO: None, _sm: None}),
-        (IAM_ROLE_ARN, {_sO: None, _sm: None}),
+        (STRING, {_sO: None, _smi: None}),
+        (IAM_ROLE_ARN, {_sO: None, _smi: None}),
         (STRING, 0),
     ),
 )
@@ -445,28 +560,11 @@ ADD_ROLE_TO_DB_CLUSTER: StaticOperationSchema = (
     ADD_ROLE_TO_DB_CLUSTER_INPUT,
     ADD_ROLE_TO_DB_CLUSTER_OUTPUT,
     (
-        lambda: DB_CLUSTER_NOT_FOUND_FAULT,
+        DB_CLUSTER_NOT_FOUND_FAULT,
         lambda: DB_CLUSTER_ROLE_ALREADY_EXISTS_FAULT,
         lambda: DB_CLUSTER_ROLE_QUOTA_EXCEEDED_FAULT,
-        lambda: INVALID_DB_CLUSTER_STATE_FAULT,
+        INVALID_DB_CLUSTER_STATE_FAULT,
     ),
-)
-
-EXCEPTION_MESSAGE: StaticSchema = (3, n0, _EM, 0)
-
-DB_CLUSTER_NOT_FOUND_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBCNFF,
-    {
-        _smith: _c,
-        _sE: 404,
-        _aQE: MappingProxyType(
-            {"code": "DBClusterNotFoundFault", "httpResponseCode": 404}
-        ),
-    },
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
 )
 
 DB_CLUSTER_ROLE_ALREADY_EXISTS_FAULT: StaticSchema = (
@@ -499,31 +597,16 @@ DB_CLUSTER_ROLE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     ((EXCEPTION_MESSAGE, 0),),
 )
 
-INVALID_DB_CLUSTER_STATE_FAULT: StaticSchema = (
-    18,
-    n0,
-    _IDBCSF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "InvalidDBClusterStateFault", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
-)
-
 ADD_ROLE_TO_DB_INSTANCE_INPUT: StaticSchema = (
     18,
     n0,
     _ARTDBII,
-    {_sSI: _cARTDBIM, _smi: None},
+    {_sSI: _cARTDBIM, _sm: None},
     (_DBII, _RA, _FN),
     (
-        (STRING, {_sO: None, _sm: None}),
-        (STRING, {_sO: None, _sm: None}),
-        (STRING, {_sO: None, _sm: None}),
+        (STRING, {_sO: None, _smi: None}),
+        (STRING, {_sO: None, _smi: None}),
+        (STRING, {_sO: None, _smi: None}),
     ),
 )
 
@@ -611,9 +694,9 @@ ADD_SOURCE_IDENTIFIER_TO_SUBSCRIPTION_INPUT: StaticSchema = (
     18,
     n0,
     _ASITSI,
-    {_sSI: _cASITSM, _smi: None},
+    {_sSI: _cASITSM, _sm: None},
     (_SN, _SI),
-    ((STRING, {_sO: None, _sm: None}), (STRING, {_sO: None, _sm: None})),
+    ((STRING, {_sO: None, _smi: None}), (STRING, {_sO: None, _smi: None})),
 )
 
 ADD_SOURCE_IDENTIFIER_TO_SUBSCRIPTION_OUTPUT: StaticSchema = (
@@ -697,9 +780,9 @@ ADD_TAGS_TO_RESOURCE_INPUT: StaticSchema = (
     18,
     n0,
     _ATTRI,
-    {_sSI: _cATTRM, _smi: None},
+    {_sSI: _cATTRM, _sm: None},
     (_RN, _Ta),
-    ((STRING, {_sO: None, _sm: None}), (TAG_LIST, {_sO: None, _sm: None})),
+    ((STRING, {_sO: None, _smi: None}), (TAG_LIST, {_sO: None, _smi: None})),
 )
 
 ADD_TAGS_TO_RESOURCE_OUTPUT: StaticSchema = (18, n0, _ATTRO, {_sSI: _sU, _smit: None})
@@ -713,7 +796,12 @@ ADD_TAGS_TO_RESOURCE: StaticOperationSchema = (
     ADD_TAGS_TO_RESOURCE_OUTPUT,
     (
         lambda: BLUE_GREEN_DEPLOYMENT_NOT_FOUND_FAULT,
+        lambda: BRANCH_NOT_FOUND_FAULT,
+        lambda: DATA_GROUP_NOT_FOUND_FAULT,
         lambda: DB_CAPACITY_RESERVATION_NOT_FOUND_FAULT,
+        lambda: DB_CLUSTER_GROUP_AUTOMATED_BACKUP_NOT_FOUND_FAULT,
+        DB_CLUSTER_GROUP_NOT_FOUND_FAULT,
+        lambda: DB_CLUSTER_GROUP_SNAPSHOT_NOT_FOUND_FAULT,
         DB_CLUSTER_NOT_FOUND_FAULT,
         DB_INSTANCE_NOT_FOUND_FAULT,
         lambda: DB_PROXY_ENDPOINT_NOT_FOUND_FAULT,
@@ -745,6 +833,34 @@ BLUE_GREEN_DEPLOYMENT_NOT_FOUND_FAULT: StaticSchema = (
     ((EXCEPTION_MESSAGE, 0),),
 )
 
+BRANCH_NOT_FOUND_FAULT: StaticSchema = (
+    18,
+    n0,
+    _BNFF,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType({"code": "BranchNotFound", "httpResponseCode": 404}),
+    },
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
+
+DATA_GROUP_NOT_FOUND_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DGNFF,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "DataGroupNotFoundFault", "httpResponseCode": 404}
+        ),
+    },
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
+
 DB_CAPACITY_RESERVATION_NOT_FOUND_FAULT: StaticSchema = (
     18,
     n0,
@@ -754,6 +870,36 @@ DB_CAPACITY_RESERVATION_NOT_FOUND_FAULT: StaticSchema = (
         _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBCapacityReservationNotFound", "httpResponseCode": 404}
+        ),
+    },
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
+
+DB_CLUSTER_GROUP_AUTOMATED_BACKUP_NOT_FOUND_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBCGABNFF,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "DBClusterGroupAutomatedBackupNotFound", "httpResponseCode": 404}
+        ),
+    },
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
+
+DB_CLUSTER_GROUP_SNAPSHOT_NOT_FOUND_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBCGSNFF,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "DBClusterGroupSnapshotNotFound", "httpResponseCode": 404}
         ),
     },
     (_me,),
@@ -897,12 +1043,12 @@ APPLY_PENDING_MAINTENANCE_ACTION_INPUT: StaticSchema = (
     18,
     n0,
     _APMAI,
-    {_sSI: _cAPMAM, _smi: None},
+    {_sSI: _cAPMAM, _sm: None},
     (_RI, _AA, _OIT),
     (
-        (STRING, {_sO: None, _sm: None}),
-        (STRING, {_sO: None, _sm: None}),
-        (STRING, {_sO: None, _sm: None}),
+        (STRING, {_sO: None, _smi: None}),
+        (STRING, {_sO: None, _smi: None}),
+        (STRING, {_sO: None, _smi: None}),
     ),
 )
 
@@ -923,6 +1069,7 @@ APPLY_PENDING_MAINTENANCE_ACTION: StaticOperationSchema = (
     APPLY_PENDING_MAINTENANCE_ACTION_INPUT,
     APPLY_PENDING_MAINTENANCE_ACTION_OUTPUT,
     (
+        INVALID_DB_CLUSTER_GROUP_STATE_FAULT,
         INVALID_DB_CLUSTER_STATE_FAULT,
         INVALID_DB_INSTANCE_STATE_FAULT,
         lambda: RESOURCE_NOT_FOUND_FAULT,
@@ -1007,10 +1154,10 @@ AUTHORIZE_DB_SECURITY_GROUP_INGRESS_INPUT: StaticSchema = (
     18,
     n0,
     _ADBSGII,
-    {_sSI: _cADBSGIM, _smi: None},
+    {_sSI: _cADBSGIM, _sm: None},
     (_DBSGN, _CIDRIP, _ECSGN, _ECSGI, _ECSGOI),
     (
-        (STRING, {_sO: None, _sm: None}),
+        (STRING, {_sO: None, _smi: None}),
         (STRING, 0),
         (STRING, 0),
         (STRING, 0),
@@ -1117,11 +1264,11 @@ BACKTRACK_DB_CLUSTER_INPUT: StaticSchema = (
     18,
     n0,
     _BDBCI,
-    {_sSI: _cBDBCM, _smi: None},
+    {_sSI: _cBDBCM, _sm: None},
     (_DBCI, _BT, _F, _UETOPITU),
     (
-        (STRING, {_sO: None, _sm: None}),
-        (T_STAMP, {_sO: None, _sm: None}),
+        (STRING, {_sO: None, _smi: None}),
+        (T_STAMP, {_sO: None, _smi: None}),
         (BOOLEAN_OPTIONAL, 0),
         (BOOLEAN_OPTIONAL, 0),
     ),
@@ -1152,9 +1299,9 @@ CANCEL_DB_CAPACITY_RESERVATION_INPUT: StaticSchema = (
     18,
     n0,
     _CDBCRI,
-    {_sSI: _cCDBCRR, _smi: None},
+    {_sSI: _cCDBCRR, _sm: None},
     (_DBCRI,),
-    ((DB_CAPACITY_RESERVATION_IDENTIFIER, {_sO: None, _sm: None}),),
+    ((DB_CAPACITY_RESERVATION_IDENTIFIER, {_sO: None, _smi: None}),),
 )
 
 CANCEL_DB_CAPACITY_RESERVATION_OUTPUT: StaticSchema = (
@@ -1287,9 +1434,9 @@ CANCEL_EXPORT_TASK_INPUT: StaticSchema = (
     18,
     n0,
     _CETI,
-    {_sSI: _cCETM, _smi: None},
+    {_sSI: _cCETM, _sm: None},
     (_ETI,),
-    ((STRING, {_sO: None, _sm: None}),),
+    ((STRING, {_sO: None, _smi: None}),),
 )
 
 CANCEL_EXPORT_TASK_OUTPUT: StaticSchema = (
@@ -1388,12 +1535,12 @@ COPY_DB_CLUSTER_PARAMETER_GROUP_INPUT: StaticSchema = (
     18,
     n0,
     _CDBCPGI,
-    {_sSI: _cCDBCPGM, _smi: None},
+    {_sSI: _cCDBCPGM, _sm: None},
     (_SDBCPGI, _TDBCPGI, _TDBCPGD, _Ta),
     (
-        (STRING, {_sO: None, _sm: None}),
-        (STRING, {_sO: None, _sm: None}),
-        (STRING, {_sO: None, _sm: None}),
+        (STRING, {_sO: None, _smi: None}),
+        (STRING, {_sO: None, _smi: None}),
+        (STRING, {_sO: None, _smi: None}),
         (TAG_LIST, 0),
     ),
 )
@@ -1481,11 +1628,11 @@ COPY_DB_CLUSTER_SNAPSHOT_INPUT: StaticSchema = (
     18,
     n0,
     _CDBCSI,
-    {_sSI: _cCDBCSM, _smi: None},
+    {_sSI: _cCDBCSM, _sm: None},
     (_SDBCSI, _TDBCSI, _KKI, _PSU, _CT, _Ta),
     (
-        (STRING, {_sO: None, _sm: None}),
-        (STRING, {_sO: None, _sm: None}),
+        (STRING, {_sO: None, _smi: None}),
+        (STRING, {_sO: None, _smi: None}),
         (STRING, 0),
         (SENSITIVE_STRING, 0),
         (BOOLEAN_OPTIONAL, 0),
@@ -1512,10 +1659,10 @@ COPY_DB_CLUSTER_SNAPSHOT: StaticOperationSchema = (
     (
         lambda: DB_CLUSTER_SNAPSHOT_ALREADY_EXISTS_FAULT,
         lambda: DB_CLUSTER_SNAPSHOT_NOT_FOUND_FAULT,
-        lambda: INVALID_DB_CLUSTER_SNAPSHOT_STATE_FAULT,
+        lambda: schemas.INVALID_DB_CLUSTER_SNAPSHOT_STATE_FAULT,
         INVALID_DB_CLUSTER_STATE_FAULT,
-        lambda: KMS_KEY_NOT_ACCESSIBLE_FAULT,
-        lambda: SNAPSHOT_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.KMS_KEY_NOT_ACCESSIBLE_FAULT,
+        lambda: schemas.SNAPSHOT_QUOTA_EXCEEDED_FAULT,
     ),
 )
 
@@ -1565,6 +1712,7 @@ DB_CLUSTER_SNAPSHOT: StaticSchema = (
         _ST,
         _DCRI,
         _DBSI,
+        _CDGP,
     ),
     (
         (AVAILABILITY_ZONES, 0),
@@ -1596,6 +1744,7 @@ DB_CLUSTER_SNAPSHOT: StaticSchema = (
         (INTEGER_OPTIONAL, 0),
         (STRING, 0),
         (STRING, 0),
+        (BOOLEAN_OPTIONAL, 0),
     ),
 )
 
@@ -1628,123 +1777,3 @@ DB_CLUSTER_SNAPSHOT_NOT_FOUND_FAULT: StaticSchema = (
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
 )
-
-INVALID_DB_CLUSTER_SNAPSHOT_STATE_FAULT: StaticSchema = (
-    18,
-    n0,
-    _IDBCSSF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "InvalidDBClusterSnapshotStateFault", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
-)
-
-KMS_KEY_NOT_ACCESSIBLE_FAULT: StaticSchema = (
-    18,
-    n0,
-    _KMSKNAF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "KMSKeyNotAccessibleFault", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
-)
-
-SNAPSHOT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
-    18,
-    n0,
-    _SQEF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "SnapshotQuotaExceeded", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
-)
-
-DB_PARAMETER_GROUP: StaticSchema = (
-    18,
-    n0,
-    _DBPG,
-    0,
-    (_DBPGN, _DBPGF, _D, _DBPGA),
-    ((STRING, 0), (STRING, 0), (STRING, 0), (STRING, 0)),
-)
-
-DB_SNAPSHOT_ALREADY_EXISTS_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBSAEF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "DBSnapshotAlreadyExists", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
-)
-
-INVALID_DB_SNAPSHOT_STATE_FAULT: StaticSchema = (
-    18,
-    n0,
-    _IDBSSF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "InvalidDBSnapshotState", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
-)
-
-DESCRIPTION: StaticSchema = (3, n0, _D, 0)
-
-ENGINE_MODE_LIST: StaticSchema = (16, n0, _EML, 0, (_m,), ((STRING, 0),))
-
-AUTHORIZATION_NOT_FOUND_FAULT: StaticSchema = (
-    18,
-    n0,
-    _ANFF,
-    {
-        _smith: _c,
-        _sE: 404,
-        _aQE: MappingProxyType(
-            {"code": "AuthorizationNotFound", "httpResponseCode": 404}
-        ),
-    },
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
-)
-
-CERTIFICATE_NOT_FOUND_FAULT: StaticSchema = (
-    18,
-    n0,
-    _CNFF,
-    {
-        _smith: _c,
-        _sE: 404,
-        _aQE: MappingProxyType(
-            {"code": "CertificateNotFound", "httpResponseCode": 404}
-        ),
-    },
-    (_me,),
-    ((EXCEPTION_MESSAGE, 0),),
-)
-
-ARN: StaticSchema = (3, n0, _Ar, 0)

@@ -206,6 +206,8 @@ _eO = "endOffset"
 _mIe = "messageIndex"
 _cI = "contentIndex"
 _GCSIRL = "GuardrailChecksSensitiveInformationResultList"
+_GCSIR = "GuardrailChecksSensitiveInformationResult"
+_tru = "truncated"
 _IGCO = "InvokeGuardrailChecksOutput"
 _cIGCRo = "com.amazonaws.bedrockruntime#InvokeGuardrailChecksResponse"
 _IGC = "InvokeGuardrailChecks"
@@ -1032,4 +1034,13 @@ GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT_LIST: StaticSchema = (
     0,
     (_me,),
     ((GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT_ENTRY, 0),),
+)
+
+GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT: StaticSchema = (
+    18,
+    n0,
+    _GCSIR,
+    0,
+    (_res, _tru),
+    ((GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT_LIST, 1), (2, 0)),
 )

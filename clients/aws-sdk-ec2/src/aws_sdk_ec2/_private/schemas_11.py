@@ -37,7 +37,6 @@ _OIw = "OwnerId"
 _oI = "ownerId"
 _TSag = "TagSet"
 _tS = "tagSet"
-_dRr = "dryRun"
 _Ci = "Cidr"
 _PLI = "PrefixListId"
 _pLI = "prefixListId"
@@ -87,7 +86,6 @@ _Ty = "Type"
 _ty = "type"
 _df___ = "delete_failed"
 _df____ = "delete-failed"
-_KN = "KeyName"
 _cip = "create_in_progress"
 _cip_ = "create-in-progress"
 _cc_ = "create_complete"
@@ -119,6 +117,13 @@ _DIP_ = "DELETE_IN_PROGRESS"
 _DC__ = "DELETE_COMPLETE"
 _DF_ = "DELETE_FAILED"
 _Ri = "Rir"
+_ripe = "ripe"
+_apn = "apnic"
+_ari = "arin"
+_lac = "lacnic"
+_nic = "nicbr"
+_CIIRAI = "CreateIpamInternetRegistryAssociationInput"
+_cCIIRAR = "com.amazonaws.ec2#CreateIpamInternetRegistryAssociationRequest"
 _OHr = "OrganizationHandle"
 _IIRAS = "IpamInternetRegistryAssociationState"
 _pe_ = "pending_enable"
@@ -143,6 +148,10 @@ _rir = "rir"
 _oHr = "organizationHandle"
 _CRX = "ChildRequestXml"
 _cRX = "childRequestXml"
+_CIIRAO = "CreateIpamInternetRegistryAssociationOutput"
+_cCIIRARo = "com.amazonaws.ec2#CreateIpamInternetRegistryAssociationResult"
+_iIRA = "ipamInternetRegistryAssociation"
+_CIIRA = "CreateIpamInternetRegistryAssociation"
 _CIPI = "CreateIpamPolicyInput"
 _cCIPR = "com.amazonaws.ec2#CreateIpamPolicyRequest"
 _IPIp = "IpamPolicyId"
@@ -164,6 +173,8 @@ _IPAS = "IpamPoolAwsService"
 _ec__ = "ec2"
 _gs_ = "global_services"
 _gs__ = "global-services"
+_ven = "virtual_edge_network"
+_ven_ = "virtual-edge-network"
 _IPPIS = "IpamPoolPublicIpSource"
 _IPSRT = "IpamPoolSourceResourceType"
 _IPSRR = "IpamPoolSourceResourceRequest"
@@ -229,8 +240,8 @@ _ip______ = "ipv6_pool"
 _ip_______ = "ipv6-pool"
 _eni = "eni"
 _IPLRRT = "IpamPrefixListResolverRuleType"
-_sc__ = "static_cidr"
-_sc___ = "static-cidr"
+_sc___ = "static_cidr"
+_sc____ = "static-cidr"
 _irc = "ipam_resource_cidr"
 _irc_ = "ipam-resource-cidr"
 _ipc = "ipam_pool_cidr"
@@ -270,8 +281,8 @@ _IPLRTI = "IpamPrefixListResolverTargetId"
 _IPLRTS = "IpamPrefixListResolverTargetState"
 _sip = "sync_in_progress"
 _sip_ = "sync-in-progress"
-_sc____ = "sync_complete"
-_sc_____ = "sync-complete"
+_sc_____ = "sync_complete"
+_sc______ = "sync-complete"
 _sf = "sync_failed"
 _sf_ = "sync-failed"
 _IPLRT = "IpamPrefixListResolverTarget"
@@ -339,24 +350,59 @@ _CIS = "CreateIpamScope"
 _KF = "KeyFormat"
 _pem = "pem"
 _ppk = "ppk"
-_KT = "KeyType"
-_rsa = "rsa"
-_ed = "ed25519"
-_CKPI = "CreateKeyPairInput"
-_cCKPR = "com.amazonaws.ec2#CreateKeyPairRequest"
-_CKPO = "CreateKeyPairOutput"
-_cKP = "com.amazonaws.ec2#KeyPair"
-_KPI = "KeyPairId"
-_kPI = "keyPairId"
-_kN = "keyName"
-_KFe = "KeyFingerprint"
-_kF = "keyFingerprint"
-_KM = "KeyMaterial"
-_kM = "keyMaterial"
-_CKP = "CreateKeyPair"
-_IMRp = "IpamMaxResults"
 
 IPAM_INTERNET_REGISTRY_ASSOCIATION_ID: StaticSchema = (3, n0, _IIRAI, 0)
+
+RIR: StaticSchema = (
+    14,
+    n0,
+    _Ri,
+    0,
+    (_ripe, _apn, _ari, _lac, _nic),
+    (
+        (-1, {_sV: _ripe}),
+        (-1, {_sV: _apn}),
+        (-1, {_sV: _ari}),
+        (-1, {_sV: _lac}),
+        (-1, {_sV: _nic}),
+    ),
+)
+
+CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CIIRAI,
+    {_sSI: _cCIIRAR, _sm: None},
+    (_DR, _IIp, _Ri, _OHr, _Des, _TSa, _CTl),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_ID, {_sO: None, _smi: None}),
+        (RIR, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.STRING, 2),
+    ),
+)
+
+CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CIIRAO,
+    {_sSI: _cCIIRARo, _smit: None},
+    (_IIRA,),
+    ((lambda: IPAM_INTERNET_REGISTRY_ASSOCIATION, {_aQN: _IIRA, _sN: _iIRA}),),
+)
+
+CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION: StaticOperationSchema = (
+    23,
+    n0,
+    _CIIRA,
+    0,
+    CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_INPUT,
+    CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_OUTPUT,
+    (),
+)
 
 IPAM_INTERNET_REGISTRY_ASSOCIATION_STATE: StaticSchema = (
     14,
@@ -405,7 +451,7 @@ IPAM_INTERNET_REGISTRY_ASSOCIATION: StaticSchema = (
         (lambda: schemas.RESOURCE_ARN, {_aQN: _IIRAA, _sN: _iIRAA}),
         (lambda: schemas.IPAM_ID, {_aQN: _IIp, _sN: _iIp}),
         (lambda: schemas.STRING, {_aQN: _IR, _sN: _iRp}),
-        (lambda: schemas.RIR, {_aQN: _Ri, _sN: _rir}),
+        (RIR, {_aQN: _Ri, _sN: _rir}),
         (lambda: schemas.STRING, {_aQN: _OHr, _sN: _oHr}),
         (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
         (IPAM_INTERNET_REGISTRY_ASSOCIATION_STATE, {_aQN: _St, _sN: _st}),
@@ -528,8 +574,8 @@ IPAM_POOL_AWS_SERVICE: StaticSchema = (
     n0,
     _IPAS,
     0,
-    (_ec__, _gs_),
-    ((-1, {_sV: _ec__}), (-1, {_sV: _gs__})),
+    (_ec__, _gs_, _ven),
+    ((-1, {_sV: _ec__}), (-1, {_sV: _gs__}), (-1, {_sV: _ven_})),
 )
 
 IPAM_POOL_PUBLIC_IP_SOURCE: StaticSchema = (
@@ -823,8 +869,8 @@ IPAM_PREFIX_LIST_RESOLVER_RULE_TYPE: StaticSchema = (
     n0,
     _IPLRRT,
     0,
-    (_sc__, _irc, _ipc),
-    ((-1, {_sV: _sc___}), (-1, {_sV: _irc_}), (-1, {_sV: _ipc_})),
+    (_sc___, _irc, _ipc),
+    ((-1, {_sV: _sc____}), (-1, {_sV: _irc_}), (-1, {_sV: _ipc_})),
 )
 
 IPAM_PREFIX_LIST_RESOLVER_RULE_REQUEST: StaticSchema = (
@@ -1006,7 +1052,7 @@ IPAM_PREFIX_LIST_RESOLVER_TARGET_STATE: StaticSchema = (
         _mc__,
         _mf__________________________,
         _sip,
-        _sc____,
+        _sc_____,
         _sf,
         _dip_,
         _dc_,
@@ -1023,7 +1069,7 @@ IPAM_PREFIX_LIST_RESOLVER_TARGET_STATE: StaticSchema = (
         (-1, {_sV: _mc___}),
         (-1, {_sV: _mf___________________________}),
         (-1, {_sV: _sip_}),
-        (-1, {_sV: _sc_____}),
+        (-1, {_sV: _sc______}),
         (-1, {_sV: _sf_}),
         (-1, {_sV: _dip__}),
         (-1, {_sV: _dc__}),
@@ -1334,54 +1380,3 @@ KEY_FORMAT: StaticSchema = (
     (_pem, _ppk),
     ((-1, {_sV: _pem}), (-1, {_sV: _ppk})),
 )
-
-KEY_TYPE: StaticSchema = (
-    14,
-    n0,
-    _KT,
-    0,
-    (_rsa, _ed),
-    ((-1, {_sV: _rsa}), (-1, {_sV: _ed})),
-)
-
-CREATE_KEY_PAIR_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CKPI,
-    {_sSI: _cCKPR, _sm: None},
-    (_KN, _KT, _TSa, _KF, _DR),
-    (
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (KEY_TYPE, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (KEY_FORMAT, 0),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-    ),
-)
-
-CREATE_KEY_PAIR_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CKPO,
-    {_sSI: _cKP, _smit: None},
-    (_KPI, _Tag, _KN, _KFe, _KM),
-    (
-        (lambda: schemas.STRING, {_aQN: _KPI, _sN: _kPI}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.STRING, {_aQN: _KN, _sN: _kN}),
-        (lambda: schemas.STRING, {_aQN: _KFe, _sN: _kF}),
-        (lambda: schemas.SENSITIVE_USER_DATA, {_aQN: _KM, _sN: _kM}),
-    ),
-)
-
-CREATE_KEY_PAIR: StaticOperationSchema = (
-    23,
-    n0,
-    _CKP,
-    0,
-    CREATE_KEY_PAIR_INPUT,
-    CREATE_KEY_PAIR_OUTPUT,
-    (),
-)
-
-IPAM_MAX_RESULTS: StaticSchema = (7, n0, _IMRp, 0)

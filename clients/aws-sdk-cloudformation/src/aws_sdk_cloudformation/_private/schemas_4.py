@@ -111,7 +111,6 @@ _DSr = "DriftStatus"
 _LDCT = "LastDriftCheckTimestamp"
 _LCT = "LastCheckTimestamp"
 _DI = "DriftInformation"
-_SRDta = "StackResourceDrifts"
 _DSRIes = "DescribeStackResourcesInput"
 _SRt = "StackResource"
 _SRta = "StackResources"
@@ -151,6 +150,7 @@ _ISSIC = "InSyncStackInstancesCount"
 _TSIC = "TotalStackInstancesCount"
 _SSDDD = "StackSetDriftDetectionDetails"
 _DDS = "DriftDetectionStatus"
+_SSOBP = "StackSetOutputBucketPath"
 _SSt = "StackSet"
 _DSSOe = "DescribeStackSetOutput"
 _DSSe = "DescribeStackSet"
@@ -226,15 +226,6 @@ _TCi = "TimeCreated"
 _OTA = "OriginalTypeArn"
 _LPV = "LatestPublicVersion"
 _DTes = "DescribeType"
-
-STACK_RESOURCE_DRIFTS: StaticSchema = (
-    16,
-    n0,
-    _SRDta,
-    0,
-    (_m,),
-    ((lambda: schemas.STACK_RESOURCE_DRIFT, 0),),
-)
 
 DESCRIBE_STACK_RESOURCES_INPUT: StaticSchema = (
     18,
@@ -575,6 +566,8 @@ STACK_SET_DRIFT_DETECTION_DETAILS: StaticSchema = (
     ),
 )
 
+STACK_SET_OUTPUT_BUCKET_PATH: StaticSchema = (3, n0, _SSOBP, 0)
+
 STACK_SET: StaticSchema = (
     18,
     n0,
@@ -598,6 +591,7 @@ STACK_SET: StaticSchema = (
         _OUIr,
         _ME,
         _Regi,
+        _SSOBP,
     ),
     (
         (lambda: schemas.STACK_SET_NAME, 0),
@@ -617,6 +611,7 @@ STACK_SET: StaticSchema = (
         (lambda: schemas.ORGANIZATIONAL_UNIT_ID_LIST, 0),
         (lambda: schemas.MANAGED_EXECUTION, 0),
         (lambda: schemas.REGION_LIST, 0),
+        (STACK_SET_OUTPUT_BUCKET_PATH, 0),
     ),
 )
 
@@ -940,7 +935,7 @@ DESCRIBE_TYPE_OUTPUT: StaticSchema = (
         (lambda: schemas.TYPE_VERSION_ID, 0),
         (lambda: IS_DEFAULT_VERSION, 0),
         (lambda: TYPE_TESTS_STATUS, 0),
-        (lambda: schemas.TYPE_TESTS_STATUS_DESCRIPTION, 0),
+        (lambda: TYPE_TESTS_STATUS_DESCRIPTION, 0),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: TYPE_SCHEMA, 0),
         (lambda: PROVISIONING_TYPE, 0),
@@ -1044,6 +1039,8 @@ TYPE_TESTS_STATUS: StaticSchema = (
     (_PASSED, _FAILED, _IP, _NT_),
     ((-1, {_sV: _PASSED}), (-1, {_sV: _FAILED}), (-1, {_sV: _IP}), (-1, {_sV: _NT_})),
 )
+
+TYPE_TESTS_STATUS_DESCRIPTION: StaticSchema = (3, n0, _TTSD, 0)
 
 VISIBILITY: StaticSchema = (
     14,

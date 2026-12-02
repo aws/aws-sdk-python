@@ -34,9 +34,19 @@ dependencies = []
 "Issue tracker" = "https://github.com/aws/aws-sdk-python/issues"
 
 [project.optional-dependencies]
+account = ["aws_sdk_account~=0.13.0"]
 acm = ["aws_sdk_acm~=0.13.0"]
+amplify = ["aws_sdk_amplify~=0.13.0"]
 api_gateway = ["aws_sdk_api_gateway~=0.13.0"]
+apigatewayv2 = ["aws_sdk_apigatewayv2~=0.13.0"]
+appconfig = ["aws_sdk_appconfig~=0.13.0"]
 appconfigdata = ["aws_sdk_appconfigdata~=0.13.0"]
+application_auto_scaling = ["aws_sdk_application_auto_scaling~=0.13.0"]
+appstream = ["aws_sdk_appstream~=0.13.0"]
+athena = ["aws_sdk_athena~=0.13.0"]
+auto_scaling = ["aws_sdk_auto_scaling~=0.13.0"]
+backup = ["aws_sdk_backup~=0.13.0"]
+batch = ["aws_sdk_batch~=0.13.0"]
 bedrock = ["aws_sdk_bedrock~=0.13.0"]
 bedrock_agent = ["aws_sdk_bedrock_agent~=0.13.0"]
 bedrock_agent_runtime = ["aws_sdk_bedrock_agent_runtime~=0.13.0"]
@@ -49,35 +59,88 @@ cloudformation = ["aws_sdk_cloudformation~=0.13.0"]
 cloudfront = ["aws_sdk_cloudfront~=0.13.0"]
 cloudfront_keyvaluestore = ["aws_sdk_cloudfront_keyvaluestore~=0.13.0"]
 cloudtrail = ["aws_sdk_cloudtrail~=0.13.0"]
+cloudwatch = ["aws_sdk_cloudwatch~=0.13.0"]
+cloudwatch_logs = ["aws_sdk_cloudwatch_logs~=0.13.0"]
+codebuild = ["aws_sdk_codebuild~=0.13.0"]
+codecommit = ["aws_sdk_codecommit~=0.13.0"]
+codepipeline = ["aws_sdk_codepipeline~=0.13.0"]
 cognito_identity = ["aws_sdk_cognito_identity~=0.13.0"]
+cognito_identity_provider = ["aws_sdk_cognito_identity_provider~=0.13.0"]
 connecthealth = ["aws_sdk_connecthealth~=0.13.0"]
+customer_profiles = ["aws_sdk_customer_profiles~=0.13.0"]
+directory_service = ["aws_sdk_directory_service~=0.13.0"]
 dynamodb = ["aws_sdk_dynamodb~=0.13.0"]
 ec2 = ["aws_sdk_ec2~=0.13.0"]
+ec2_instance_connect = ["aws_sdk_ec2_instance_connect~=0.13.0"]
+ecr = ["aws_sdk_ecr~=0.13.0"]
 ecs = ["aws_sdk_ecs~=0.13.0"]
+efs = ["aws_sdk_efs~=0.13.0"]
+eks = ["aws_sdk_eks~=0.13.0"]
+elastic_load_balancing_v2 = ["aws_sdk_elastic_load_balancing_v2~=0.13.0"]
+elasticache = ["aws_sdk_elasticache~=0.13.0"]
+emr = ["aws_sdk_emr~=0.13.0"]
+eventbridge = ["aws_sdk_eventbridge~=0.13.0"]
+firehose = ["aws_sdk_firehose~=0.13.0"]
 guardduty = ["aws_sdk_guardduty~=0.13.0"]
+health = ["aws_sdk_health~=0.13.0"]
 iam = ["aws_sdk_iam~=0.13.0"]
+imagebuilder = ["aws_sdk_imagebuilder~=0.13.0"]
+inspector2 = ["aws_sdk_inspector2~=0.13.0"]
+iot = ["aws_sdk_iot~=0.13.0"]
+iotsitewise = ["aws_sdk_iotsitewise~=0.13.0"]
 kinesis = ["aws_sdk_kinesis~=0.13.0"]
+kinesis_analytics_v2 = ["aws_sdk_kinesis_analytics_v2~=0.13.0"]
 kms = ["aws_sdk_kms~=0.13.0"]
+lakeformation = ["aws_sdk_lakeformation~=0.13.0"]
 lambda = ["aws_sdk_lambda~=0.13.0"]
 lex_runtime_v2 = ["aws_sdk_lex_runtime_v2~=0.13.0"]
+medialive = ["aws_sdk_medialive~=0.13.0"]
+mq = ["aws_sdk_mq~=0.13.0"]
+neptune = ["aws_sdk_neptune~=0.13.0"]
+network_firewall = ["aws_sdk_network_firewall~=0.13.0"]
+opensearch = ["aws_sdk_opensearch~=0.13.0"]
+organizations = ["aws_sdk_organizations~=0.13.0"]
 polly = ["aws_sdk_polly~=0.13.0"]
+pricing = ["aws_sdk_pricing~=0.13.0"]
 qbusiness = ["aws_sdk_qbusiness~=0.13.0"]
 rds = ["aws_sdk_rds~=0.13.0"]
+redshift = ["aws_sdk_redshift~=0.13.0"]
+rekognition = ["aws_sdk_rekognition~=0.13.0"]
 s3 = ["aws_sdk_s3~=0.13.0"]
+s3_control = ["aws_sdk_s3_control~=0.13.0"]
+s3tables = ["aws_sdk_s3tables~=0.13.0"]
+s3vectors = ["aws_sdk_s3vectors~=0.13.0"]
+sagemaker = ["aws_sdk_sagemaker~=0.13.0"]
 sagemaker_runtime_http2 = ["aws_sdk_sagemaker_runtime_http2~=0.13.0"]
 secrets_manager = ["aws_sdk_secrets_manager~=0.13.0"]
+servicediscovery = ["aws_sdk_servicediscovery~=0.13.0"]
+sfn = ["aws_sdk_sfn~=0.13.0"]
 signin = ["aws_sdk_signin~=0.13.0"]
 sns = ["aws_sdk_sns~=0.13.0"]
 sqs = ["aws_sdk_sqs~=0.13.0"]
+ssm = ["aws_sdk_ssm~=0.13.0"]
 sso = ["aws_sdk_sso~=0.13.0"]
 sso_oidc = ["aws_sdk_sso_oidc~=0.13.0"]
 sts = ["aws_sdk_sts~=0.13.0"]
 transcribe_streaming = ["aws_sdk_transcribe_streaming~=0.13.0"]
+transfer = ["aws_sdk_transfer~=0.13.0"]
+wafv2 = ["aws_sdk_wafv2~=0.13.0"]
+xray = ["aws_sdk_xray~=0.13.0"]
 
 all = [
+    "aws_sdk_python[account]",
     "aws_sdk_python[acm]",
+    "aws_sdk_python[amplify]",
     "aws_sdk_python[api_gateway]",
+    "aws_sdk_python[apigatewayv2]",
+    "aws_sdk_python[appconfig]",
     "aws_sdk_python[appconfigdata]",
+    "aws_sdk_python[application_auto_scaling]",
+    "aws_sdk_python[appstream]",
+    "aws_sdk_python[athena]",
+    "aws_sdk_python[auto_scaling]",
+    "aws_sdk_python[backup]",
+    "aws_sdk_python[batch]",
     "aws_sdk_python[bedrock]",
     "aws_sdk_python[bedrock_agent]",
     "aws_sdk_python[bedrock_agent_runtime]",
@@ -90,36 +153,89 @@ all = [
     "aws_sdk_python[cloudfront]",
     "aws_sdk_python[cloudfront_keyvaluestore]",
     "aws_sdk_python[cloudtrail]",
+    "aws_sdk_python[cloudwatch]",
+    "aws_sdk_python[cloudwatch_logs]",
+    "aws_sdk_python[codebuild]",
+    "aws_sdk_python[codecommit]",
+    "aws_sdk_python[codepipeline]",
     "aws_sdk_python[cognito_identity]",
+    "aws_sdk_python[cognito_identity_provider]",
     "aws_sdk_python[connecthealth]",
+    "aws_sdk_python[customer_profiles]",
+    "aws_sdk_python[directory_service]",
     "aws_sdk_python[dynamodb]",
     "aws_sdk_python[ec2]",
+    "aws_sdk_python[ec2_instance_connect]",
+    "aws_sdk_python[ecr]",
     "aws_sdk_python[ecs]",
+    "aws_sdk_python[efs]",
+    "aws_sdk_python[eks]",
+    "aws_sdk_python[elastic_load_balancing_v2]",
+    "aws_sdk_python[elasticache]",
+    "aws_sdk_python[emr]",
+    "aws_sdk_python[eventbridge]",
+    "aws_sdk_python[firehose]",
     "aws_sdk_python[guardduty]",
+    "aws_sdk_python[health]",
     "aws_sdk_python[iam]",
+    "aws_sdk_python[imagebuilder]",
+    "aws_sdk_python[inspector2]",
+    "aws_sdk_python[iot]",
+    "aws_sdk_python[iotsitewise]",
     "aws_sdk_python[kinesis]",
+    "aws_sdk_python[kinesis_analytics_v2]",
     "aws_sdk_python[kms]",
+    "aws_sdk_python[lakeformation]",
     "aws_sdk_python[lambda]",
     "aws_sdk_python[lex_runtime_v2]",
+    "aws_sdk_python[medialive]",
+    "aws_sdk_python[mq]",
+    "aws_sdk_python[neptune]",
+    "aws_sdk_python[network_firewall]",
+    "aws_sdk_python[opensearch]",
+    "aws_sdk_python[organizations]",
     "aws_sdk_python[polly]",
+    "aws_sdk_python[pricing]",
     "aws_sdk_python[qbusiness]",
     "aws_sdk_python[rds]",
+    "aws_sdk_python[redshift]",
+    "aws_sdk_python[rekognition]",
     "aws_sdk_python[s3]",
+    "aws_sdk_python[s3_control]",
+    "aws_sdk_python[s3tables]",
+    "aws_sdk_python[s3vectors]",
+    "aws_sdk_python[sagemaker]",
     "aws_sdk_python[sagemaker_runtime_http2]",
     "aws_sdk_python[secrets_manager]",
+    "aws_sdk_python[servicediscovery]",
+    "aws_sdk_python[sfn]",
     "aws_sdk_python[signin]",
     "aws_sdk_python[sns]",
     "aws_sdk_python[sqs]",
+    "aws_sdk_python[ssm]",
     "aws_sdk_python[sso]",
     "aws_sdk_python[sso_oidc]",
     "aws_sdk_python[sts]",
     "aws_sdk_python[transcribe_streaming]",
+    "aws_sdk_python[transfer]",
+    "aws_sdk_python[wafv2]",
+    "aws_sdk_python[xray]",
 ]
 
 [tool.uv.sources]
+aws-sdk-account = { path = "../aws-sdk-account", editable = true }
 aws-sdk-acm = { path = "../aws-sdk-acm", editable = true }
+aws-sdk-amplify = { path = "../aws-sdk-amplify", editable = true }
 aws-sdk-api-gateway = { path = "../aws-sdk-api-gateway", editable = true }
+aws-sdk-apigatewayv2 = { path = "../aws-sdk-apigatewayv2", editable = true }
+aws-sdk-appconfig = { path = "../aws-sdk-appconfig", editable = true }
 aws-sdk-appconfigdata = { path = "../aws-sdk-appconfigdata", editable = true }
+aws-sdk-application-auto-scaling = { path = "../aws-sdk-application-auto-scaling", editable = true }
+aws-sdk-appstream = { path = "../aws-sdk-appstream", editable = true }
+aws-sdk-athena = { path = "../aws-sdk-athena", editable = true }
+aws-sdk-auto-scaling = { path = "../aws-sdk-auto-scaling", editable = true }
+aws-sdk-backup = { path = "../aws-sdk-backup", editable = true }
+aws-sdk-batch = { path = "../aws-sdk-batch", editable = true }
 aws-sdk-bedrock = { path = "../aws-sdk-bedrock", editable = true }
 aws-sdk-bedrock-agent = { path = "../aws-sdk-bedrock-agent", editable = true }
 aws-sdk-bedrock-agent-runtime = { path = "../aws-sdk-bedrock-agent-runtime", editable = true }
@@ -132,30 +248,73 @@ aws-sdk-cloudformation = { path = "../aws-sdk-cloudformation", editable = true }
 aws-sdk-cloudfront = { path = "../aws-sdk-cloudfront", editable = true }
 aws-sdk-cloudfront-keyvaluestore = { path = "../aws-sdk-cloudfront-keyvaluestore", editable = true }
 aws-sdk-cloudtrail = { path = "../aws-sdk-cloudtrail", editable = true }
+aws-sdk-cloudwatch = { path = "../aws-sdk-cloudwatch", editable = true }
+aws-sdk-cloudwatch-logs = { path = "../aws-sdk-cloudwatch-logs", editable = true }
+aws-sdk-codebuild = { path = "../aws-sdk-codebuild", editable = true }
+aws-sdk-codecommit = { path = "../aws-sdk-codecommit", editable = true }
+aws-sdk-codepipeline = { path = "../aws-sdk-codepipeline", editable = true }
 aws-sdk-cognito-identity = { path = "../aws-sdk-cognito-identity", editable = true }
+aws-sdk-cognito-identity-provider = { path = "../aws-sdk-cognito-identity-provider", editable = true }
 aws-sdk-connecthealth = { path = "../aws-sdk-connecthealth", editable = true }
+aws-sdk-customer-profiles = { path = "../aws-sdk-customer-profiles", editable = true }
+aws-sdk-directory-service = { path = "../aws-sdk-directory-service", editable = true }
 aws-sdk-dynamodb = { path = "../aws-sdk-dynamodb", editable = true }
 aws-sdk-ec2 = { path = "../aws-sdk-ec2", editable = true }
+aws-sdk-ec2-instance-connect = { path = "../aws-sdk-ec2-instance-connect", editable = true }
+aws-sdk-ecr = { path = "../aws-sdk-ecr", editable = true }
 aws-sdk-ecs = { path = "../aws-sdk-ecs", editable = true }
+aws-sdk-efs = { path = "../aws-sdk-efs", editable = true }
+aws-sdk-eks = { path = "../aws-sdk-eks", editable = true }
+aws-sdk-elastic-load-balancing-v2 = { path = "../aws-sdk-elastic-load-balancing-v2", editable = true }
+aws-sdk-elasticache = { path = "../aws-sdk-elasticache", editable = true }
+aws-sdk-emr = { path = "../aws-sdk-emr", editable = true }
+aws-sdk-eventbridge = { path = "../aws-sdk-eventbridge", editable = true }
+aws-sdk-firehose = { path = "../aws-sdk-firehose", editable = true }
 aws-sdk-guardduty = { path = "../aws-sdk-guardduty", editable = true }
+aws-sdk-health = { path = "../aws-sdk-health", editable = true }
 aws-sdk-iam = { path = "../aws-sdk-iam", editable = true }
+aws-sdk-imagebuilder = { path = "../aws-sdk-imagebuilder", editable = true }
+aws-sdk-inspector2 = { path = "../aws-sdk-inspector2", editable = true }
+aws-sdk-iot = { path = "../aws-sdk-iot", editable = true }
+aws-sdk-iotsitewise = { path = "../aws-sdk-iotsitewise", editable = true }
 aws-sdk-kinesis = { path = "../aws-sdk-kinesis", editable = true }
+aws-sdk-kinesis-analytics-v2 = { path = "../aws-sdk-kinesis-analytics-v2", editable = true }
 aws-sdk-kms = { path = "../aws-sdk-kms", editable = true }
+aws-sdk-lakeformation = { path = "../aws-sdk-lakeformation", editable = true }
 aws-sdk-lambda = { path = "../aws-sdk-lambda", editable = true }
 aws-sdk-lex-runtime-v2 = { path = "../aws-sdk-lex-runtime-v2", editable = true }
+aws-sdk-medialive = { path = "../aws-sdk-medialive", editable = true }
+aws-sdk-mq = { path = "../aws-sdk-mq", editable = true }
+aws-sdk-neptune = { path = "../aws-sdk-neptune", editable = true }
+aws-sdk-network-firewall = { path = "../aws-sdk-network-firewall", editable = true }
+aws-sdk-opensearch = { path = "../aws-sdk-opensearch", editable = true }
+aws-sdk-organizations = { path = "../aws-sdk-organizations", editable = true }
 aws-sdk-polly = { path = "../aws-sdk-polly", editable = true }
+aws-sdk-pricing = { path = "../aws-sdk-pricing", editable = true }
 aws-sdk-qbusiness = { path = "../aws-sdk-qbusiness", editable = true }
 aws-sdk-rds = { path = "../aws-sdk-rds", editable = true }
+aws-sdk-redshift = { path = "../aws-sdk-redshift", editable = true }
+aws-sdk-rekognition = { path = "../aws-sdk-rekognition", editable = true }
 aws-sdk-s3 = { path = "../aws-sdk-s3", editable = true }
+aws-sdk-s3-control = { path = "../aws-sdk-s3-control", editable = true }
+aws-sdk-s3tables = { path = "../aws-sdk-s3tables", editable = true }
+aws-sdk-s3vectors = { path = "../aws-sdk-s3vectors", editable = true }
+aws-sdk-sagemaker = { path = "../aws-sdk-sagemaker", editable = true }
 aws-sdk-sagemaker-runtime-http2 = { path = "../aws-sdk-sagemaker-runtime-http2", editable = true }
 aws-sdk-secrets-manager = { path = "../aws-sdk-secrets-manager", editable = true }
+aws-sdk-servicediscovery = { path = "../aws-sdk-servicediscovery", editable = true }
+aws-sdk-sfn = { path = "../aws-sdk-sfn", editable = true }
 aws-sdk-signin = { path = "../aws-sdk-signin", editable = true }
 aws-sdk-sns = { path = "../aws-sdk-sns", editable = true }
 aws-sdk-sqs = { path = "../aws-sdk-sqs", editable = true }
+aws-sdk-ssm = { path = "../aws-sdk-ssm", editable = true }
 aws-sdk-sso = { path = "../aws-sdk-sso", editable = true }
 aws-sdk-sso-oidc = { path = "../aws-sdk-sso-oidc", editable = true }
 aws-sdk-sts = { path = "../aws-sdk-sts", editable = true }
 aws-sdk-transcribe-streaming = { path = "../aws-sdk-transcribe-streaming", editable = true }
+aws-sdk-transfer = { path = "../aws-sdk-transfer", editable = true }
+aws-sdk-wafv2 = { path = "../aws-sdk-wafv2", editable = true }
+aws-sdk-xray = { path = "../aws-sdk-xray", editable = true }
 
 [build-system]
 requires = ["hatchling"]

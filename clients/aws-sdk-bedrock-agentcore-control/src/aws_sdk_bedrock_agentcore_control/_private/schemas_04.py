@@ -10,12 +10,13 @@ from . import schemas
 n0 = "com.amazonaws.bedrockagentcorecontrol"
 _bA = "bundleArn"
 _sm = "smithy.api#required"
+_k = "key"
+_v = "value"
 _n = "name"
 _d = "description"
 _mem = "member"
 _sVm = "smithy.api#enumValue"
 _smit = "smithy.api#sensitive"
-_ex = "examples"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _dI = "datasetId"
@@ -34,27 +35,53 @@ _smithy = "smithy.api#output"
 _dA = "datasetArn"
 _st = "status"
 _uA = "updatedAt"
-_eI = "exampleIds"
 _smithya = "smithy.api#http"
 _t = "tags"
 _cA = "createdAt"
 _sQ = "smithy.api#httpQuery"
-_fR = "failureReason"
+_lUA = "lastUpdatedAt"
 _mR = "maxResults"
 _nT = "nextToken"
 _kKA = "kmsKeyArn"
 _vI = "versionId"
+_a = "arn"
 _sOm = "smithy.api#clientOptional"
 _cPAr = "credentialProviderArn"
 _ty = "type"
 _eRA = "executionRoleArn"
 _sRt = "statusReason"
+_cII = "codeInterpreterId"
+_cIA = "codeInterpreterArn"
+_LCII = "ListCodeInterpretersInput"
+_cLCIR = "com.amazonaws.bedrockagentcorecontrol#ListCodeInterpretersRequest"
+_CISo = "CodeInterpreterSummary"
+_CISod = "CodeInterpreterSummaries"
+_LCIO = "ListCodeInterpretersOutput"
+_cLCIRo = "com.amazonaws.bedrockagentcorecontrol#ListCodeInterpretersResponse"
+_cIS = "codeInterpreterSummaries"
+_LCI = "ListCodeInterpreters"
+_CBIo = "ConfigurationBundleId"
+_BN = "BranchName"
+_CBN = "ConfigurationBundleName"
+_CI = "ComponentIdentifier"
+_CComp = "ComponentConfiguration"
+_con = "configuration"
+_CCM = "ComponentConfigurationMap"
+_VCBS = "VersionCreatedBySource"
+_CBD = "ConfigurationBundleDescription"
+_CCBI = "CreateConfigurationBundleInput"
+_cCCBR = "com.amazonaws.bedrockagentcorecontrol#CreateConfigurationBundleRequest"
 _bN = "bundleName"
 _com = "components"
 _bNr = "branchName"
 _cM = "commitMessage"
 _cBr = "createdBy"
+_CBAo = "ConfigurationBundleArn"
+_CBV = "ConfigurationBundleVersion"
+_CCBO = "CreateConfigurationBundleOutput"
+_cCCBRo = "com.amazonaws.bedrockagentcorecontrol#CreateConfigurationBundleResponse"
 _bIu = "bundleId"
+_CCB = "CreateConfigurationBundle"
 _DCBI = "DeleteConfigurationBundleInput"
 _cDCBR = "com.amazonaws.bedrockagentcorecontrol#DeleteConfigurationBundleRequest"
 _CBS = "ConfigurationBundleStatus"
@@ -172,7 +199,6 @@ _cCDRo = "com.amazonaws.bedrockagentcorecontrol#CreateDatasetResponse"
 _CD = "CreateDataset"
 _CDVI = "CreateDatasetVersionInput"
 _cCDVR = "com.amazonaws.bedrockagentcorecontrol#CreateDatasetVersionRequest"
-_DV = "DatasetVersion"
 _CDVO = "CreateDatasetVersionOutput"
 _cCDVRo = "com.amazonaws.bedrockagentcorecontrol#CreateDatasetVersionResponse"
 _dV = "datasetVersion"
@@ -182,48 +208,154 @@ _cDDR = "com.amazonaws.bedrockagentcorecontrol#DeleteDatasetRequest"
 _DDO = "DeleteDatasetOutput"
 _cDDRo = "com.amazonaws.bedrockagentcorecontrol#DeleteDatasetResponse"
 _DD = "DeleteDataset"
-_DDEI = "DeleteDatasetExamplesInput"
-_cDDER = "com.amazonaws.bedrockagentcorecontrol#DeleteDatasetExamplesRequest"
-_DDEO = "DeleteDatasetExamplesOutput"
-_cDDERo = "com.amazonaws.bedrockagentcorecontrol#DeleteDatasetExamplesResponse"
-_dC = "deletedCount"
-_DDE = "DeleteDatasetExamples"
-_GDI = "GetDatasetInput"
-_cGDR = "com.amazonaws.bedrockagentcorecontrol#GetDatasetRequest"
-_DUo = "DownloadUrl"
-_DSr = "DraftStatus"
-_MODIFIED = "MODIFIED"
-_UNMODIFIED = "UNMODIFIED"
-_ECBF = "ExampleCountByField"
-_tu = "turns"
-_in = "input"
-_aPc = "actorProfile"
-_GDO = "GetDatasetOutput"
-_cGDRo = "com.amazonaws.bedrockagentcorecontrol#GetDatasetResponse"
-_dS = "draftStatus"
-_eCx = "exampleCount"
-_eCBF = "exampleCountByField"
-_dUo = "downloadUrl"
-_dUEA = "downloadUrlExpiresAt"
-_GD = "GetDataset"
-_EFx = "ExampleField"
-_TURNS = "TURNS"
-_INPUT = "INPUT"
-_AP_ = "ACTOR_PROFILE"
-_EFL = "ExampleFieldList"
-_EFC = "ExampleFieldCondition"
-_aO = "anyOf"
-_EFCL = "ExampleFieldConditionList"
-_DGI = "DatasetGenerationId"
-_DGIL = "DatasetGenerationIdList"
-_LDEF = "ListDatasetExamplesFilter"
-_gI = "generationIds"
-_eF = "exampleFields"
-_LDEI = "ListDatasetExamplesInput"
-_cLDER = "com.amazonaws.bedrockagentcorecontrol#ListDatasetExamplesRequest"
-_LDEO = "ListDatasetExamplesOutput"
-_cLDERo = "com.amazonaws.bedrockagentcorecontrol#ListDatasetExamplesResponse"
-_LDE = "ListDatasetExamples"
+
+LIST_CODE_INTERPRETERS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LCII,
+    {_sSI: _cLCIR, _smith: None},
+    (_mR, _nT, _ty),
+    (
+        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
+        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
+        (lambda: schemas.RESOURCE_TYPE, {_sQ: _ty}),
+    ),
+)
+
+LIST_CODE_INTERPRETERS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LCIO,
+    {_sSI: _cLCIRo, _smithy: None},
+    (_cIS, _nT),
+    ((lambda: CODE_INTERPRETER_SUMMARIES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_CODE_INTERPRETERS: StaticOperationSchema = (
+    23,
+    n0,
+    _LCI,
+    {
+        _smithya: MappingProxyType(
+            {"code": 200, "method": "POST", "uri": "/code-interpreters"}
+        )
+    },
+    LIST_CODE_INTERPRETERS_INPUT,
+    LIST_CODE_INTERPRETERS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+CODE_INTERPRETER_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _CISo,
+    0,
+    (_cII, _cIA, _n, _d, _st, _cA, _lUA),
+    (
+        (lambda: schemas.CODE_INTERPRETER_ID, 1),
+        (lambda: schemas.CODE_INTERPRETER_ARN, 1),
+        (lambda: schemas.SANDBOX_NAME, 0),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.CODE_INTERPRETER_STATUS, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 0),
+    ),
+)
+
+CODE_INTERPRETER_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _CISod,
+    0,
+    (_mem,),
+    ((CODE_INTERPRETER_SUMMARY, 0),),
+)
+
+CONFIGURATION_BUNDLE_ID: StaticSchema = (3, n0, _CBIo, 0)
+
+BRANCH_NAME: StaticSchema = (3, n0, _BN, 0)
+
+CONFIGURATION_BUNDLE_NAME: StaticSchema = (3, n0, _CBN, 0)
+
+COMPONENT_IDENTIFIER: StaticSchema = (3, n0, _CI, 0)
+
+COMPONENT_CONFIGURATION: StaticSchema = (18, n0, _CComp, 4, (_con,), ((13, 1),))
+
+COMPONENT_CONFIGURATION_MAP: StaticSchema = (
+    17,
+    n0,
+    _CCM,
+    0,
+    (_k, _v),
+    ((COMPONENT_IDENTIFIER, 0), (COMPONENT_CONFIGURATION, 0)),
+)
+
+VERSION_CREATED_BY_SOURCE: StaticSchema = (18, n0, _VCBS, 0, (_n, _a), ((3, 1), (3, 0)))
+
+CONFIGURATION_BUNDLE_DESCRIPTION: StaticSchema = (3, n0, _CBD, 4)
+
+CREATE_CONFIGURATION_BUNDLE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CCBI,
+    {_sSI: _cCCBR, _smith: None},
+    (_cT, _bN, _d, _com, _bNr, _cM, _cBr, _kKA, _t),
+    (
+        (lambda: schemas.CLIENT_TOKEN, 2),
+        (CONFIGURATION_BUNDLE_NAME, 1),
+        (CONFIGURATION_BUNDLE_DESCRIPTION, 0),
+        (COMPONENT_CONFIGURATION_MAP, 1),
+        (BRANCH_NAME, 0),
+        (3, 0),
+        (VERSION_CREATED_BY_SOURCE, 0),
+        (lambda: schemas.KMS_KEY_ARN, 0),
+        (lambda: schemas.TAGS_MAP, 0),
+    ),
+)
+
+CREATE_CONFIGURATION_BUNDLE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CCBO,
+    {_sSI: _cCCBRo, _smithy: None},
+    (_bA, _bIu, _vI, _cA),
+    (
+        (lambda: CONFIGURATION_BUNDLE_ARN, 1),
+        (CONFIGURATION_BUNDLE_ID, 1),
+        (lambda: CONFIGURATION_BUNDLE_VERSION, 1),
+        (4, 1),
+    ),
+)
+
+CREATE_CONFIGURATION_BUNDLE: StaticOperationSchema = (
+    23,
+    n0,
+    _CCB,
+    {
+        _smithya: MappingProxyType(
+            {"method": "POST", "uri": "/configuration-bundles/create", "code": 201}
+        )
+    },
+    CREATE_CONFIGURATION_BUNDLE_INPUT,
+    CREATE_CONFIGURATION_BUNDLE_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+CONFIGURATION_BUNDLE_ARN: StaticSchema = (3, n0, _CBAo, 0)
+
+CONFIGURATION_BUNDLE_VERSION: StaticSchema = (3, n0, _CBV, 0)
 
 DELETE_CONFIGURATION_BUNDLE_INPUT: StaticSchema = (
     18,
@@ -231,7 +363,7 @@ DELETE_CONFIGURATION_BUNDLE_INPUT: StaticSchema = (
     _DCBI,
     {_sSI: _cDCBR, _smith: None},
     (_bIu,),
-    ((lambda: schemas.CONFIGURATION_BUNDLE_ID, 9),),
+    ((CONFIGURATION_BUNDLE_ID, 9),),
 )
 
 DELETE_CONFIGURATION_BUNDLE_OUTPUT: StaticSchema = (
@@ -241,8 +373,8 @@ DELETE_CONFIGURATION_BUNDLE_OUTPUT: StaticSchema = (
     {_sSI: _cDCBRo, _smithy: None},
     (_bA, _bIu, _st),
     (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ARN, {_sOm: None, _sm: None}),
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 1),
+        (CONFIGURATION_BUNDLE_ARN, {_sOm: None, _sm: None}),
+        (CONFIGURATION_BUNDLE_ID, 1),
         (lambda: CONFIGURATION_BUNDLE_STATUS, 1),
     ),
 )
@@ -295,10 +427,7 @@ GET_CONFIGURATION_BUNDLE_INPUT: StaticSchema = (
     _GCBI,
     {_sSI: _cGCBR, _smith: None},
     (_bIu, _bNr),
-    (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 9),
-        (lambda: schemas.BRANCH_NAME, {_sQ: _bNr}),
-    ),
+    ((CONFIGURATION_BUNDLE_ID, 9), (BRANCH_NAME, {_sQ: _bNr})),
 )
 
 GET_CONFIGURATION_BUNDLE_OUTPUT: StaticSchema = (
@@ -308,12 +437,12 @@ GET_CONFIGURATION_BUNDLE_OUTPUT: StaticSchema = (
     {_sSI: _cGCBRo, _smithy: None},
     (_bA, _bIu, _bN, _d, _vI, _com, _lM, _cA, _uA, _kKA),
     (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ARN, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_NAME, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_DESCRIPTION, 0),
-        (lambda: schemas.CONFIGURATION_BUNDLE_VERSION, 1),
-        (lambda: schemas.COMPONENT_CONFIGURATION_MAP, 1),
+        (CONFIGURATION_BUNDLE_ARN, 1),
+        (CONFIGURATION_BUNDLE_ID, 1),
+        (CONFIGURATION_BUNDLE_NAME, 1),
+        (CONFIGURATION_BUNDLE_DESCRIPTION, 0),
+        (CONFIGURATION_BUNDLE_VERSION, 1),
+        (COMPONENT_CONFIGURATION_MAP, 1),
         (lambda: VERSION_LINEAGE_METADATA, 0),
         (4, 1),
         (4, 1),
@@ -347,7 +476,7 @@ CONFIGURATION_BUNDLE_VERSION_LIST: StaticSchema = (
     _CBVL,
     0,
     (_mem,),
-    ((lambda: schemas.CONFIGURATION_BUNDLE_VERSION, 0),),
+    ((CONFIGURATION_BUNDLE_VERSION, 0),),
 )
 
 VERSION_LINEAGE_METADATA: StaticSchema = (
@@ -358,8 +487,8 @@ VERSION_LINEAGE_METADATA: StaticSchema = (
     (_pVI, _bNr, _cBr, _cM),
     (
         (CONFIGURATION_BUNDLE_VERSION_LIST, 0),
-        (lambda: schemas.BRANCH_NAME, 0),
-        (lambda: schemas.VERSION_CREATED_BY_SOURCE, 0),
+        (BRANCH_NAME, 0),
+        (VERSION_CREATED_BY_SOURCE, 0),
         (3, 0),
     ),
 )
@@ -370,10 +499,7 @@ GET_CONFIGURATION_BUNDLE_VERSION_INPUT: StaticSchema = (
     _GCBVI,
     {_sSI: _cGCBVR, _smith: None},
     (_bIu, _vI),
-    (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 9),
-        (lambda: schemas.CONFIGURATION_BUNDLE_VERSION, 9),
-    ),
+    ((CONFIGURATION_BUNDLE_ID, 9), (CONFIGURATION_BUNDLE_VERSION, 9)),
 )
 
 GET_CONFIGURATION_BUNDLE_VERSION_OUTPUT: StaticSchema = (
@@ -383,12 +509,12 @@ GET_CONFIGURATION_BUNDLE_VERSION_OUTPUT: StaticSchema = (
     {_sSI: _cGCBVRo, _smithy: None},
     (_bA, _bIu, _bN, _d, _vI, _com, _lM, _cA, _vCA, _kKA),
     (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ARN, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_NAME, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_DESCRIPTION, 0),
-        (lambda: schemas.CONFIGURATION_BUNDLE_VERSION, 1),
-        (lambda: schemas.COMPONENT_CONFIGURATION_MAP, 1),
+        (CONFIGURATION_BUNDLE_ARN, 1),
+        (CONFIGURATION_BUNDLE_ID, 1),
+        (CONFIGURATION_BUNDLE_NAME, 1),
+        (CONFIGURATION_BUNDLE_DESCRIPTION, 0),
+        (CONFIGURATION_BUNDLE_VERSION, 1),
+        (COMPONENT_CONFIGURATION_MAP, 1),
         (VERSION_LINEAGE_METADATA, 0),
         (4, 1),
         (4, 1),
@@ -459,10 +585,10 @@ CONFIGURATION_BUNDLE_SUMMARY: StaticSchema = (
     0,
     (_bA, _bIu, _bN, _d, _cA),
     (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ARN, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_NAME, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_DESCRIPTION, 0),
+        (CONFIGURATION_BUNDLE_ARN, 1),
+        (CONFIGURATION_BUNDLE_ID, 1),
+        (CONFIGURATION_BUNDLE_NAME, 1),
+        (CONFIGURATION_BUNDLE_DESCRIPTION, 0),
         (4, 0),
     ),
 )
@@ -482,7 +608,7 @@ VERSION_FILTER: StaticSchema = (
     _VF,
     0,
     (_bNr, _cBN, _lPB),
-    ((lambda: schemas.BRANCH_NAME, 0), (3, 0), (2, 0)),
+    ((BRANCH_NAME, 0), (3, 0), (2, 0)),
 )
 
 LIST_CONFIGURATION_BUNDLE_VERSIONS_INPUT: StaticSchema = (
@@ -492,7 +618,7 @@ LIST_CONFIGURATION_BUNDLE_VERSIONS_INPUT: StaticSchema = (
     {_sSI: _cLCBVR, _smith: None},
     (_bIu, _nT, _mR, _fi),
     (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 9),
+        (CONFIGURATION_BUNDLE_ID, 9),
         (3, {_sQ: _nT}),
         (7, {_sQ: _mR}),
         (VERSION_FILTER, 0),
@@ -535,9 +661,9 @@ CONFIGURATION_BUNDLE_VERSION_SUMMARY: StaticSchema = (
     0,
     (_bA, _bIu, _vI, _lM, _vCA),
     (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ARN, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_VERSION, 1),
+        (CONFIGURATION_BUNDLE_ARN, 1),
+        (CONFIGURATION_BUNDLE_ID, 1),
+        (CONFIGURATION_BUNDLE_VERSION, 1),
         (VERSION_LINEAGE_METADATA, 0),
         (4, 1),
     ),
@@ -560,14 +686,14 @@ UPDATE_CONFIGURATION_BUNDLE_INPUT: StaticSchema = (
     (_cT, _bIu, _bN, _d, _com, _pVI, _bNr, _cM, _cBr, _kKA),
     (
         (lambda: schemas.CLIENT_TOKEN, 2),
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 9),
-        (lambda: schemas.CONFIGURATION_BUNDLE_NAME, 0),
-        (lambda: schemas.CONFIGURATION_BUNDLE_DESCRIPTION, 0),
-        (lambda: schemas.COMPONENT_CONFIGURATION_MAP, 0),
+        (CONFIGURATION_BUNDLE_ID, 9),
+        (CONFIGURATION_BUNDLE_NAME, 0),
+        (CONFIGURATION_BUNDLE_DESCRIPTION, 0),
+        (COMPONENT_CONFIGURATION_MAP, 0),
         (CONFIGURATION_BUNDLE_VERSION_LIST, 1),
-        (lambda: schemas.BRANCH_NAME, 0),
+        (BRANCH_NAME, 0),
         (3, 1),
-        (lambda: schemas.VERSION_CREATED_BY_SOURCE, 0),
+        (VERSION_CREATED_BY_SOURCE, 0),
         (lambda: schemas.KMS_KEY_ARN, 0),
     ),
 )
@@ -579,9 +705,9 @@ UPDATE_CONFIGURATION_BUNDLE_OUTPUT: StaticSchema = (
     {_sSI: _cUCBRo, _smithy: None},
     (_bA, _bIu, _vI, _uA),
     (
-        (lambda: schemas.CONFIGURATION_BUNDLE_ARN, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_ID, 1),
-        (lambda: schemas.CONFIGURATION_BUNDLE_VERSION, 1),
+        (CONFIGURATION_BUNDLE_ARN, 1),
+        (CONFIGURATION_BUNDLE_ID, 1),
+        (CONFIGURATION_BUNDLE_VERSION, 1),
         (4, 1),
     ),
 )
@@ -1036,7 +1162,7 @@ CREATE_DATASET_VERSION_OUTPUT: StaticSchema = (
         (lambda: schemas.DATASET_ARN, 1),
         (lambda: schemas.DATASET_ID, 1),
         (lambda: schemas.DATASET_STATUS, 1),
-        (lambda: DATASET_VERSION, 1),
+        (lambda: schemas.DATASET_VERSION, 1),
         (4, 1),
     ),
 )
@@ -1063,15 +1189,13 @@ CREATE_DATASET_VERSION: StaticOperationSchema = (
     ),
 )
 
-DATASET_VERSION: StaticSchema = (3, n0, _DV, 0)
-
 DELETE_DATASET_INPUT: StaticSchema = (
     18,
     n0,
     _DDI,
     {_sSI: _cDDR, _smith: None},
     (_dI, _dV),
-    ((lambda: schemas.DATASET_ID, 9), (DATASET_VERSION, {_sQ: _dV})),
+    ((lambda: schemas.DATASET_ID, 9), (lambda: schemas.DATASET_VERSION, {_sQ: _dV})),
 )
 
 DELETE_DATASET_OUTPUT: StaticSchema = (
@@ -1084,7 +1208,7 @@ DELETE_DATASET_OUTPUT: StaticSchema = (
         (lambda: schemas.DATASET_ARN, 1),
         (lambda: schemas.DATASET_ID, 1),
         (lambda: schemas.DATASET_STATUS, 1),
-        (DATASET_VERSION, 1),
+        (lambda: schemas.DATASET_VERSION, 1),
         (4, 1),
     ),
 )
@@ -1100,254 +1224,6 @@ DELETE_DATASET: StaticOperationSchema = (
     },
     DELETE_DATASET_INPUT,
     DELETE_DATASET_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-DELETE_DATASET_EXAMPLES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDEI,
-    {_sSI: _cDDER, _smith: None},
-    (_dI, _cT, _eI),
-    (
-        (lambda: schemas.DATASET_ID, 9),
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (lambda: schemas.EXAMPLE_ID_LIST, 1),
-    ),
-)
-
-DELETE_DATASET_EXAMPLES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDEO,
-    {_sSI: _cDDERo, _smithy: None},
-    (_dA, _dI, _st, _dC, _uA),
-    (
-        (lambda: schemas.DATASET_ARN, 1),
-        (lambda: schemas.DATASET_ID, 1),
-        (lambda: schemas.DATASET_STATUS, 1),
-        (8, 1),
-        (4, 1),
-    ),
-)
-
-DELETE_DATASET_EXAMPLES: StaticOperationSchema = (
-    23,
-    n0,
-    _DDE,
-    {
-        _smithya: MappingProxyType(
-            {
-                "method": "POST",
-                "uri": "/datasets/{datasetId}/examples/delete",
-                "code": 202,
-            }
-        )
-    },
-    DELETE_DATASET_EXAMPLES_INPUT,
-    DELETE_DATASET_EXAMPLES_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GET_DATASET_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GDI,
-    {_sSI: _cGDR, _smith: None},
-    (_dI, _dV),
-    ((lambda: schemas.DATASET_ID, 9), (DATASET_VERSION, {_sQ: _dV})),
-)
-
-GET_DATASET_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GDO,
-    {_sSI: _cGDRo, _smithy: None},
-    (
-        _dA,
-        _dI,
-        _dV,
-        _dNa,
-        _d,
-        _st,
-        _dS,
-        _fR,
-        _sTc,
-        _kKA,
-        _eCx,
-        _eCBF,
-        _dUo,
-        _dUEA,
-        _cA,
-        _uA,
-        _t,
-    ),
-    (
-        (lambda: schemas.DATASET_ARN, 1),
-        (lambda: schemas.DATASET_ID, 1),
-        (DATASET_VERSION, 1),
-        (DATASET_NAME, 1),
-        (3, 0),
-        (lambda: schemas.DATASET_STATUS, 1),
-        (lambda: DRAFT_STATUS, 0),
-        (3, 0),
-        (DATASET_SCHEMA_TYPE, 0),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-        (8, 1),
-        (lambda: EXAMPLE_COUNT_BY_FIELD, 0),
-        (lambda: DOWNLOAD_URL, 0),
-        (4, 0),
-        (4, 1),
-        (4, 1),
-        (lambda: schemas.TAGS_MAP, 0),
-    ),
-)
-
-GET_DATASET: StaticOperationSchema = (
-    23,
-    n0,
-    _GD,
-    {_smithya: MappingProxyType({"method": "GET", "uri": "/datasets/{datasetId}"})},
-    GET_DATASET_INPUT,
-    GET_DATASET_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-DOWNLOAD_URL: StaticSchema = (3, n0, _DUo, 4)
-
-DRAFT_STATUS: StaticSchema = (
-    14,
-    n0,
-    _DSr,
-    0,
-    (_MODIFIED, _UNMODIFIED),
-    ((-1, {_sVm: _MODIFIED}), (-1, {_sVm: _UNMODIFIED})),
-)
-
-EXAMPLE_COUNT_BY_FIELD: StaticSchema = (
-    18,
-    n0,
-    _ECBF,
-    0,
-    (_tu, _in, _aPc),
-    ((8, 1), (8, 1), (8, 1)),
-)
-
-EXAMPLE_FIELD: StaticSchema = (
-    14,
-    n0,
-    _EFx,
-    0,
-    (_TURNS, _INPUT, _AP_),
-    ((-1, {_sVm: _TURNS}), (-1, {_sVm: _INPUT}), (-1, {_sVm: _AP_})),
-)
-
-EXAMPLE_FIELD_LIST: StaticSchema = (16, n0, _EFL, 0, (_mem,), ((EXAMPLE_FIELD, 0),))
-
-EXAMPLE_FIELD_CONDITION: StaticSchema = (
-    18,
-    n0,
-    _EFC,
-    0,
-    (_aO,),
-    ((EXAMPLE_FIELD_LIST, 0),),
-)
-
-EXAMPLE_FIELD_CONDITION_LIST: StaticSchema = (
-    16,
-    n0,
-    _EFCL,
-    0,
-    (_mem,),
-    ((EXAMPLE_FIELD_CONDITION, 0),),
-)
-
-DATASET_GENERATION_ID: StaticSchema = (3, n0, _DGI, 0)
-
-DATASET_GENERATION_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _DGIL,
-    0,
-    (_mem,),
-    ((DATASET_GENERATION_ID, 0),),
-)
-
-LIST_DATASET_EXAMPLES_FILTER: StaticSchema = (
-    18,
-    n0,
-    _LDEF,
-    0,
-    (_gI, _eF),
-    ((DATASET_GENERATION_ID_LIST, 0), (EXAMPLE_FIELD_CONDITION_LIST, 0)),
-)
-
-LIST_DATASET_EXAMPLES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LDEI,
-    {_sSI: _cLDER, _smith: None},
-    (_dI, _dV, _fi, _mR, _nT),
-    (
-        (lambda: schemas.DATASET_ID, 9),
-        (DATASET_VERSION, 0),
-        (LIST_DATASET_EXAMPLES_FILTER, 0),
-        (7, 0),
-        (3, 0),
-    ),
-)
-
-LIST_DATASET_EXAMPLES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LDEO,
-    {_sSI: _cLDERo, _smithy: None},
-    (_dA, _dI, _dV, _ex, _nT),
-    (
-        (lambda: schemas.DATASET_ARN, 1),
-        (lambda: schemas.DATASET_ID, 1),
-        (DATASET_VERSION, 1),
-        (lambda: schemas.DATASET_EXAMPLE_LIST, 1),
-        (3, 0),
-    ),
-)
-
-LIST_DATASET_EXAMPLES: StaticOperationSchema = (
-    23,
-    n0,
-    _LDE,
-    {
-        _smithya: MappingProxyType(
-            {
-                "method": "POST",
-                "uri": "/datasets/{datasetId}/examples/list",
-                "code": 200,
-            }
-        )
-    },
-    LIST_DATASET_EXAMPLES_INPUT,
-    LIST_DATASET_EXAMPLES_OUTPUT,
     (
         lambda: schemas.ACCESS_DENIED_EXCEPTION,
         lambda: schemas.CONFLICT_EXCEPTION,

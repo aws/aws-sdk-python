@@ -36,6 +36,11 @@ _registry = ModelRegistry(
         "StatusType": "STATUS_TYPE",
         "SummaryKeyType": "SUMMARY_KEY_TYPE",
         "SummaryStateType": "SUMMARY_STATE_TYPE",
+        "WorkloadIdentityOutboundSignerDeletionStatusType": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_DELETION_STATUS_TYPE",
+        "WorkloadIdentityOutboundSignerStatusType": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_STATUS_TYPE",
+        "WorkloadIdentityOutboundSignerTypeType": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_TYPE_TYPE",
+        "WorkloadIdentityProviderSchemeType": "WORKLOAD_IDENTITY_PROVIDER_SCHEME_TYPE",
+        "WorkloadIdentityProviderScopeType": "WORKLOAD_IDENTITY_PROVIDER_SCOPE_TYPE",
     },
     index={
         "AcceptDelegationRequestInput": "ACCEPT_DELEGATION_REQUEST_INPUT",
@@ -73,6 +78,8 @@ _registry = ModelRegistry(
         "ConcurrentModificationException": "CONCURRENT_MODIFICATION_EXCEPTION",
         "ContextEntry": "CONTEXT_ENTRY",
         "ContextKeyTypeEnum": "CONTEXT_KEY_TYPE_ENUM",
+        "ContextProvider": "CONTEXT_PROVIDER",
+        "ContextProviderKeyDefinition": "CONTEXT_PROVIDER_KEY_DEFINITION",
         "CreateAccessKeyInput": "CREATE_ACCESS_KEY_INPUT",
         "CreateAccessKeyOutput": "CREATE_ACCESS_KEY_OUTPUT",
         "CreateAccountAliasInput": "CREATE_ACCOUNT_ALIAS_INPUT",
@@ -103,6 +110,12 @@ _registry = ModelRegistry(
         "CreateUserOutput": "CREATE_USER_OUTPUT",
         "CreateVirtualMFADeviceInput": "CREATE_VIRTUAL_MFA_DEVICE_INPUT",
         "CreateVirtualMFADeviceOutput": "CREATE_VIRTUAL_MFA_DEVICE_OUTPUT",
+        "CreateWorkloadIdentityProviderInput": "CREATE_WORKLOAD_IDENTITY_PROVIDER_INPUT",
+        "CreateWorkloadIdentityProviderOutboundSignerInput": "CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_INPUT",
+        "CreateWorkloadIdentityProviderOutboundSignerOutput": "CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_OUTPUT",
+        "CreateWorkloadIdentityProviderOutput": "CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTPUT",
+        "CreateWorkloadIdentityTemplateInput": "CREATE_WORKLOAD_IDENTITY_TEMPLATE_INPUT",
+        "CreateWorkloadIdentityTemplateOutput": "CREATE_WORKLOAD_IDENTITY_TEMPLATE_OUTPUT",
         "CredentialReportExpiredException": "CREDENTIAL_REPORT_EXPIRED_EXCEPTION",
         "CredentialReportNotPresentException": "CREDENTIAL_REPORT_NOT_PRESENT_EXCEPTION",
         "CredentialReportNotReadyException": "CREDENTIAL_REPORT_NOT_READY_EXCEPTION",
@@ -157,6 +170,16 @@ _registry = ModelRegistry(
         "DeleteUserPolicyOutput": "DELETE_USER_POLICY_OUTPUT",
         "DeleteVirtualMFADeviceInput": "DELETE_VIRTUAL_MFA_DEVICE_INPUT",
         "DeleteVirtualMFADeviceOutput": "DELETE_VIRTUAL_MFA_DEVICE_OUTPUT",
+        "DeleteWorkloadIdentityProviderInput": "DELETE_WORKLOAD_IDENTITY_PROVIDER_INPUT",
+        "DeleteWorkloadIdentityProviderOutboundSignerInput": "DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_INPUT",
+        "DeleteWorkloadIdentityProviderOutboundSignerOutput": "DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_OUTPUT",
+        "DeleteWorkloadIdentityProviderOutput": "DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTPUT",
+        "DeleteWorkloadIdentityProviderResourcePolicyInput": "DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY_INPUT",
+        "DeleteWorkloadIdentityProviderResourcePolicyOutput": "DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY_OUTPUT",
+        "DeleteWorkloadIdentityTemplateAttestationPolicyInput": "DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY_INPUT",
+        "DeleteWorkloadIdentityTemplateAttestationPolicyOutput": "DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY_OUTPUT",
+        "DeleteWorkloadIdentityTemplateInput": "DELETE_WORKLOAD_IDENTITY_TEMPLATE_INPUT",
+        "DeleteWorkloadIdentityTemplateOutput": "DELETE_WORKLOAD_IDENTITY_TEMPLATE_OUTPUT",
         "DeletionTaskFailureReasonType": "DELETION_TASK_FAILURE_REASON_TYPE",
         "DeletionTaskStatusType": "DELETION_TASK_STATUS_TYPE",
         "DetachGroupPolicyInput": "DETACH_GROUP_POLICY_INPUT",
@@ -165,22 +188,30 @@ _registry = ModelRegistry(
         "DetachRolePolicyOutput": "DETACH_ROLE_POLICY_OUTPUT",
         "DetachUserPolicyInput": "DETACH_USER_POLICY_INPUT",
         "DetachUserPolicyOutput": "DETACH_USER_POLICY_OUTPUT",
+        "DisableOrganizationLevelResourcesInput": "DISABLE_ORGANIZATION_LEVEL_RESOURCES_INPUT",
+        "DisableOrganizationLevelResourcesOutput": "DISABLE_ORGANIZATION_LEVEL_RESOURCES_OUTPUT",
         "DisableOrganizationsRootCredentialsManagementInput": "DISABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT_INPUT",
         "DisableOrganizationsRootCredentialsManagementOutput": "DISABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT_OUTPUT",
         "DisableOrganizationsRootSessionsInput": "DISABLE_ORGANIZATIONS_ROOT_SESSIONS_INPUT",
         "DisableOrganizationsRootSessionsOutput": "DISABLE_ORGANIZATIONS_ROOT_SESSIONS_OUTPUT",
         "DisableOutboundWebIdentityFederationInput": "DISABLE_OUTBOUND_WEB_IDENTITY_FEDERATION_INPUT",
         "DisableOutboundWebIdentityFederationOutput": "DISABLE_OUTBOUND_WEB_IDENTITY_FEDERATION_OUTPUT",
+        "DisableWorkloadIdentityProviderOutboundSignerInput": "DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_INPUT",
+        "DisableWorkloadIdentityProviderOutboundSignerOutput": "DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_OUTPUT",
         "DuplicateCertificateException": "DUPLICATE_CERTIFICATE_EXCEPTION",
         "DuplicateSSHPublicKeyException": "DUPLICATE_SSH_PUBLIC_KEY_EXCEPTION",
         "EnableMFADeviceInput": "ENABLE_MFA_DEVICE_INPUT",
         "EnableMFADeviceOutput": "ENABLE_MFA_DEVICE_OUTPUT",
+        "EnableOrganizationLevelResourcesInput": "ENABLE_ORGANIZATION_LEVEL_RESOURCES_INPUT",
+        "EnableOrganizationLevelResourcesOutput": "ENABLE_ORGANIZATION_LEVEL_RESOURCES_OUTPUT",
         "EnableOrganizationsRootCredentialsManagementInput": "ENABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT_INPUT",
         "EnableOrganizationsRootCredentialsManagementOutput": "ENABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT_OUTPUT",
         "EnableOrganizationsRootSessionsInput": "ENABLE_ORGANIZATIONS_ROOT_SESSIONS_INPUT",
         "EnableOrganizationsRootSessionsOutput": "ENABLE_ORGANIZATIONS_ROOT_SESSIONS_OUTPUT",
         "EnableOutboundWebIdentityFederationInput": "ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION_INPUT",
         "EnableOutboundWebIdentityFederationOutput": "ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION_OUTPUT",
+        "EnableWorkloadIdentityProviderOutboundSignerInput": "ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_INPUT",
+        "EnableWorkloadIdentityProviderOutboundSignerOutput": "ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_OUTPUT",
         "encodingType": "ENCODING_TYPE",
         "EntityAlreadyExistsException": "ENTITY_ALREADY_EXISTS_EXCEPTION",
         "EntityDetails": "ENTITY_DETAILS",
@@ -260,6 +291,16 @@ _registry = ModelRegistry(
         "GetUserOutput": "GET_USER_OUTPUT",
         "GetUserPolicyInput": "GET_USER_POLICY_INPUT",
         "GetUserPolicyOutput": "GET_USER_POLICY_OUTPUT",
+        "GetWorkloadIdentityProviderDeletionStatusInput": "GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS_INPUT",
+        "GetWorkloadIdentityProviderDeletionStatusOutput": "GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS_OUTPUT",
+        "GetWorkloadIdentityProviderInput": "GET_WORKLOAD_IDENTITY_PROVIDER_INPUT",
+        "GetWorkloadIdentityProviderOutput": "GET_WORKLOAD_IDENTITY_PROVIDER_OUTPUT",
+        "GetWorkloadIdentityProviderResourcePolicyInput": "GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY_INPUT",
+        "GetWorkloadIdentityProviderResourcePolicyOutput": "GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY_OUTPUT",
+        "GetWorkloadIdentityTemplateAttestationPolicyInput": "GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY_INPUT",
+        "GetWorkloadIdentityTemplateAttestationPolicyOutput": "GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY_OUTPUT",
+        "GetWorkloadIdentityTemplateInput": "GET_WORKLOAD_IDENTITY_TEMPLATE_INPUT",
+        "GetWorkloadIdentityTemplateOutput": "GET_WORKLOAD_IDENTITY_TEMPLATE_OUTPUT",
         "globalEndpointTokenVersion": "GLOBAL_ENDPOINT_TOKEN_VERSION",
         "Group": "GROUP",
         "GroupDetail": "GROUP_DETAIL",
@@ -347,6 +388,16 @@ _registry = ModelRegistry(
         "ListUserTagsOutput": "LIST_USER_TAGS_OUTPUT",
         "ListVirtualMFADevicesInput": "LIST_VIRTUAL_MFA_DEVICES_INPUT",
         "ListVirtualMFADevicesOutput": "LIST_VIRTUAL_MFA_DEVICES_OUTPUT",
+        "ListWorkloadIdentityProviderOutboundSignersInput": "LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS_INPUT",
+        "ListWorkloadIdentityProviderOutboundSignersOutput": "LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS_OUTPUT",
+        "ListWorkloadIdentityProvidersInput": "LIST_WORKLOAD_IDENTITY_PROVIDERS_INPUT",
+        "ListWorkloadIdentityProvidersOutput": "LIST_WORKLOAD_IDENTITY_PROVIDERS_OUTPUT",
+        "ListWorkloadIdentityProviderTagsInput": "LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS_INPUT",
+        "ListWorkloadIdentityProviderTagsOutput": "LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS_OUTPUT",
+        "ListWorkloadIdentityTemplatesInput": "LIST_WORKLOAD_IDENTITY_TEMPLATES_INPUT",
+        "ListWorkloadIdentityTemplatesOutput": "LIST_WORKLOAD_IDENTITY_TEMPLATES_OUTPUT",
+        "ListWorkloadIdentityTemplateTagsInput": "LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS_INPUT",
+        "ListWorkloadIdentityTemplateTagsOutput": "LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS_OUTPUT",
         "LoginProfile": "LOGIN_PROFILE",
         "MalformedCertificateException": "MALFORMED_CERTIFICATE_EXCEPTION",
         "MalformedPolicyDocumentException": "MALFORMED_POLICY_DOCUMENT_EXCEPTION",
@@ -358,6 +409,7 @@ _registry = ModelRegistry(
         "OpenIDConnectProviderListEntry": "OPEN_ID_CONNECT_PROVIDER_LIST_ENTRY",
         "OpenIdIdpCommunicationErrorException": "OPEN_ID_IDP_COMMUNICATION_ERROR_EXCEPTION",
         "OrderedOrganizationPolicyType": "ORDERED_ORGANIZATION_POLICY_TYPE",
+        "OrganizationLevelResourcesExistException": "ORGANIZATION_LEVEL_RESOURCES_EXIST_EXCEPTION",
         "OrganizationNotFoundException": "ORGANIZATION_NOT_FOUND_EXCEPTION",
         "OrganizationNotInAllFeaturesModeException": "ORGANIZATION_NOT_IN_ALL_FEATURES_MODE_EXCEPTION",
         "OrganizationsDecisionDetail": "ORGANIZATIONS_DECISION_DETAIL",
@@ -405,6 +457,10 @@ _registry = ModelRegistry(
         "PutUserPermissionsBoundaryOutput": "PUT_USER_PERMISSIONS_BOUNDARY_OUTPUT",
         "PutUserPolicyInput": "PUT_USER_POLICY_INPUT",
         "PutUserPolicyOutput": "PUT_USER_POLICY_OUTPUT",
+        "PutWorkloadIdentityProviderResourcePolicyInput": "PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY_INPUT",
+        "PutWorkloadIdentityProviderResourcePolicyOutput": "PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY_OUTPUT",
+        "PutWorkloadIdentityTemplateAttestationPolicyInput": "PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY_INPUT",
+        "PutWorkloadIdentityTemplateAttestationPolicyOutput": "PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY_OUTPUT",
         "RejectDelegationRequestInput": "REJECT_DELEGATION_REQUEST_INPUT",
         "RejectDelegationRequestOutput": "REJECT_DELEGATION_REQUEST_OUTPUT",
         "RemoveClientIDFromOpenIDConnectProviderInput": "REMOVE_CLIENT_ID_FROM_OPEN_ID_CONNECT_PROVIDER_INPUT",
@@ -429,6 +485,7 @@ _registry = ModelRegistry(
         "RoleTemplateDisabledException": "ROLE_TEMPLATE_DISABLED_EXCEPTION",
         "RoleTemplateVersion": "ROLE_TEMPLATE_VERSION",
         "RoleUsageType": "ROLE_USAGE_TYPE",
+        "SAMLKeyHashEntry": "SAML_KEY_HASH_ENTRY",
         "SAMLPrivateKey": "SAML_PRIVATE_KEY",
         "SAMLProviderListEntry": "SAML_PROVIDER_LIST_ENTRY",
         "SendDelegationTokenInput": "SEND_DELEGATION_TOKEN_INPUT",
@@ -477,6 +534,10 @@ _registry = ModelRegistry(
         "TagTemplate": "TAG_TEMPLATE",
         "TagUserInput": "TAG_USER_INPUT",
         "TagUserOutput": "TAG_USER_OUTPUT",
+        "TagWorkloadIdentityProviderInput": "TAG_WORKLOAD_IDENTITY_PROVIDER_INPUT",
+        "TagWorkloadIdentityProviderOutput": "TAG_WORKLOAD_IDENTITY_PROVIDER_OUTPUT",
+        "TagWorkloadIdentityTemplateInput": "TAG_WORKLOAD_IDENTITY_TEMPLATE_INPUT",
+        "TagWorkloadIdentityTemplateOutput": "TAG_WORKLOAD_IDENTITY_TEMPLATE_OUTPUT",
         "TrackedActionLastAccessed": "TRACKED_ACTION_LAST_ACCESSED",
         "UnmodifiableEntityException": "UNMODIFIABLE_ENTITY_EXCEPTION",
         "UnrecognizedPublicKeyEncodingException": "UNRECOGNIZED_PUBLIC_KEY_ENCODING_EXCEPTION",
@@ -496,6 +557,10 @@ _registry = ModelRegistry(
         "UntagServerCertificateOutput": "UNTAG_SERVER_CERTIFICATE_OUTPUT",
         "UntagUserInput": "UNTAG_USER_INPUT",
         "UntagUserOutput": "UNTAG_USER_OUTPUT",
+        "UntagWorkloadIdentityProviderInput": "UNTAG_WORKLOAD_IDENTITY_PROVIDER_INPUT",
+        "UntagWorkloadIdentityProviderOutput": "UNTAG_WORKLOAD_IDENTITY_PROVIDER_OUTPUT",
+        "UntagWorkloadIdentityTemplateInput": "UNTAG_WORKLOAD_IDENTITY_TEMPLATE_INPUT",
+        "UntagWorkloadIdentityTemplateOutput": "UNTAG_WORKLOAD_IDENTITY_TEMPLATE_OUTPUT",
         "UpdateAccessKeyInput": "UPDATE_ACCESS_KEY_INPUT",
         "UpdateAccessKeyOutput": "UPDATE_ACCESS_KEY_OUTPUT",
         "UpdateAccountPasswordPolicyInput": "UPDATE_ACCOUNT_PASSWORD_POLICY_INPUT",
@@ -508,6 +573,8 @@ _registry = ModelRegistry(
         "UpdateGroupOutput": "UPDATE_GROUP_OUTPUT",
         "UpdateLoginProfileInput": "UPDATE_LOGIN_PROFILE_INPUT",
         "UpdateLoginProfileOutput": "UPDATE_LOGIN_PROFILE_OUTPUT",
+        "UpdateOpenIDConnectProviderInput": "UPDATE_OPEN_ID_CONNECT_PROVIDER_INPUT",
+        "UpdateOpenIDConnectProviderOutput": "UPDATE_OPEN_ID_CONNECT_PROVIDER_OUTPUT",
         "UpdateOpenIDConnectProviderThumbprintInput": "UPDATE_OPEN_ID_CONNECT_PROVIDER_THUMBPRINT_INPUT",
         "UpdateOpenIDConnectProviderThumbprintOutput": "UPDATE_OPEN_ID_CONNECT_PROVIDER_THUMBPRINT_OUTPUT",
         "UpdateRoleDescriptionInput": "UPDATE_ROLE_DESCRIPTION_INPUT",
@@ -526,6 +593,8 @@ _registry = ModelRegistry(
         "UpdateSSHPublicKeyOutput": "UPDATE_SSH_PUBLIC_KEY_OUTPUT",
         "UpdateUserInput": "UPDATE_USER_INPUT",
         "UpdateUserOutput": "UPDATE_USER_OUTPUT",
+        "UpdateWorkloadIdentityProviderOutboundSignerInput": "UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_INPUT",
+        "UpdateWorkloadIdentityProviderOutboundSignerOutput": "UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER_OUTPUT",
         "UploadServerCertificateInput": "UPLOAD_SERVER_CERTIFICATE_INPUT",
         "UploadServerCertificateOutput": "UPLOAD_SERVER_CERTIFICATE_OUTPUT",
         "UploadSigningCertificateInput": "UPLOAD_SIGNING_CERTIFICATE_INPUT",
@@ -535,6 +604,30 @@ _registry = ModelRegistry(
         "User": "USER",
         "UserDetail": "USER_DETAIL",
         "VirtualMFADevice": "VIRTUAL_MFA_DEVICE",
+        "WorkloadIdentityJwtOutboundSignerDetail": "WORKLOAD_IDENTITY_JWT_OUTBOUND_SIGNER_DETAIL",
+        "WorkloadIdentityJwtSignerConfiguration": "WORKLOAD_IDENTITY_JWT_SIGNER_CONFIGURATION",
+        "WorkloadIdentityOutboundSignerConfiguration": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_CONFIGURATION",
+        "WorkloadIdentityOutboundSignerConfigurationX509": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_CONFIGURATION",
+        "WorkloadIdentityOutboundSignerConfigurationUnknown": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_CONFIGURATION",
+        "workloadIdentityOutboundSignerDeletionStatusType": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_DELETION_STATUS_TYPE",
+        "WorkloadIdentityOutboundSignerDetailConfiguration": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_DETAIL_CONFIGURATION",
+        "WorkloadIdentityOutboundSignerDetailConfigurationX509": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_DETAIL_CONFIGURATION",
+        "WorkloadIdentityOutboundSignerDetailConfigurationJwt": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_DETAIL_CONFIGURATION",
+        "WorkloadIdentityOutboundSignerDetailConfigurationUnknown": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_DETAIL_CONFIGURATION",
+        "WorkloadIdentityOutboundSigners": "WORKLOAD_IDENTITY_OUTBOUND_SIGNERS",
+        "workloadIdentityOutboundSignerStatusType": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_STATUS_TYPE",
+        "WorkloadIdentityOutboundSignerSummary": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_SUMMARY",
+        "workloadIdentityOutboundSignerTypeType": "WORKLOAD_IDENTITY_OUTBOUND_SIGNER_TYPE_TYPE",
+        "WorkloadIdentityPrivateCa": "WORKLOAD_IDENTITY_PRIVATE_CA",
+        "WorkloadIdentityProviderListEntry": "WORKLOAD_IDENTITY_PROVIDER_LIST_ENTRY",
+        "workloadIdentityProviderSchemeType": "WORKLOAD_IDENTITY_PROVIDER_SCHEME_TYPE",
+        "workloadIdentityProviderScopeType": "WORKLOAD_IDENTITY_PROVIDER_SCOPE_TYPE",
+        "WorkloadIdentityReplacementValueEntry": "WORKLOAD_IDENTITY_REPLACEMENT_VALUE_ENTRY",
+        "WorkloadIdentityResourceScopeType": "WORKLOAD_IDENTITY_RESOURCE_SCOPE_TYPE",
+        "WorkloadIdentityTemplateDefinitionType": "WORKLOAD_IDENTITY_TEMPLATE_DEFINITION_TYPE",
+        "WorkloadIdentityTemplateDeletionStatusType": "WORKLOAD_IDENTITY_TEMPLATE_DELETION_STATUS_TYPE",
+        "WorkloadIdentityTemplateSummary": "WORKLOAD_IDENTITY_TEMPLATE_SUMMARY",
+        "WorkloadIdentityX509OutboundSignerDetail": "WORKLOAD_IDENTITY_X509_OUTBOUND_SIGNER_DETAIL",
     },
     shape_names=frozenset(
         {
@@ -571,6 +664,8 @@ _registry = ModelRegistry(
             "ConcurrentModificationException",
             "ContextEntry",
             "ContextKeyTypeEnum",
+            "ContextProvider",
+            "ContextProviderKeyDefinition",
             "CreateAccessKeyInput",
             "CreateAccessKeyOutput",
             "CreateAccountAliasInput",
@@ -601,6 +696,12 @@ _registry = ModelRegistry(
             "CreateUserOutput",
             "CreateVirtualMFADeviceInput",
             "CreateVirtualMFADeviceOutput",
+            "CreateWorkloadIdentityProviderInput",
+            "CreateWorkloadIdentityProviderOutboundSignerInput",
+            "CreateWorkloadIdentityProviderOutboundSignerOutput",
+            "CreateWorkloadIdentityProviderOutput",
+            "CreateWorkloadIdentityTemplateInput",
+            "CreateWorkloadIdentityTemplateOutput",
             "CredentialReportExpiredException",
             "CredentialReportNotPresentException",
             "CredentialReportNotReadyException",
@@ -655,6 +756,16 @@ _registry = ModelRegistry(
             "DeleteUserPolicyOutput",
             "DeleteVirtualMFADeviceInput",
             "DeleteVirtualMFADeviceOutput",
+            "DeleteWorkloadIdentityProviderInput",
+            "DeleteWorkloadIdentityProviderOutboundSignerInput",
+            "DeleteWorkloadIdentityProviderOutboundSignerOutput",
+            "DeleteWorkloadIdentityProviderOutput",
+            "DeleteWorkloadIdentityProviderResourcePolicyInput",
+            "DeleteWorkloadIdentityProviderResourcePolicyOutput",
+            "DeleteWorkloadIdentityTemplateAttestationPolicyInput",
+            "DeleteWorkloadIdentityTemplateAttestationPolicyOutput",
+            "DeleteWorkloadIdentityTemplateInput",
+            "DeleteWorkloadIdentityTemplateOutput",
             "DeletionTaskFailureReasonType",
             "DeletionTaskStatusType",
             "DetachGroupPolicyInput",
@@ -663,22 +774,30 @@ _registry = ModelRegistry(
             "DetachRolePolicyOutput",
             "DetachUserPolicyInput",
             "DetachUserPolicyOutput",
+            "DisableOrganizationLevelResourcesInput",
+            "DisableOrganizationLevelResourcesOutput",
             "DisableOrganizationsRootCredentialsManagementInput",
             "DisableOrganizationsRootCredentialsManagementOutput",
             "DisableOrganizationsRootSessionsInput",
             "DisableOrganizationsRootSessionsOutput",
             "DisableOutboundWebIdentityFederationInput",
             "DisableOutboundWebIdentityFederationOutput",
+            "DisableWorkloadIdentityProviderOutboundSignerInput",
+            "DisableWorkloadIdentityProviderOutboundSignerOutput",
             "DuplicateCertificateException",
             "DuplicateSSHPublicKeyException",
             "EnableMFADeviceInput",
             "EnableMFADeviceOutput",
+            "EnableOrganizationLevelResourcesInput",
+            "EnableOrganizationLevelResourcesOutput",
             "EnableOrganizationsRootCredentialsManagementInput",
             "EnableOrganizationsRootCredentialsManagementOutput",
             "EnableOrganizationsRootSessionsInput",
             "EnableOrganizationsRootSessionsOutput",
             "EnableOutboundWebIdentityFederationInput",
             "EnableOutboundWebIdentityFederationOutput",
+            "EnableWorkloadIdentityProviderOutboundSignerInput",
+            "EnableWorkloadIdentityProviderOutboundSignerOutput",
             "EntityAlreadyExistsException",
             "EntityDetails",
             "EntityInfo",
@@ -757,6 +876,16 @@ _registry = ModelRegistry(
             "GetUserOutput",
             "GetUserPolicyInput",
             "GetUserPolicyOutput",
+            "GetWorkloadIdentityProviderDeletionStatusInput",
+            "GetWorkloadIdentityProviderDeletionStatusOutput",
+            "GetWorkloadIdentityProviderInput",
+            "GetWorkloadIdentityProviderOutput",
+            "GetWorkloadIdentityProviderResourcePolicyInput",
+            "GetWorkloadIdentityProviderResourcePolicyOutput",
+            "GetWorkloadIdentityTemplateAttestationPolicyInput",
+            "GetWorkloadIdentityTemplateAttestationPolicyOutput",
+            "GetWorkloadIdentityTemplateInput",
+            "GetWorkloadIdentityTemplateOutput",
             "Group",
             "GroupDetail",
             "InlinePolicy",
@@ -842,6 +971,16 @@ _registry = ModelRegistry(
             "ListUsersOutput",
             "ListVirtualMFADevicesInput",
             "ListVirtualMFADevicesOutput",
+            "ListWorkloadIdentityProviderOutboundSignersInput",
+            "ListWorkloadIdentityProviderOutboundSignersOutput",
+            "ListWorkloadIdentityProviderTagsInput",
+            "ListWorkloadIdentityProviderTagsOutput",
+            "ListWorkloadIdentityProvidersInput",
+            "ListWorkloadIdentityProvidersOutput",
+            "ListWorkloadIdentityTemplateTagsInput",
+            "ListWorkloadIdentityTemplateTagsOutput",
+            "ListWorkloadIdentityTemplatesInput",
+            "ListWorkloadIdentityTemplatesOutput",
             "LoginProfile",
             "MFADevice",
             "MalformedCertificateException",
@@ -852,6 +991,7 @@ _registry = ModelRegistry(
             "OpenIDConnectProviderListEntry",
             "OpenIdIdpCommunicationErrorException",
             "OrderedOrganizationPolicyType",
+            "OrganizationLevelResourcesExistException",
             "OrganizationNotFoundException",
             "OrganizationNotInAllFeaturesModeException",
             "OrganizationsDecisionDetail",
@@ -889,6 +1029,10 @@ _registry = ModelRegistry(
             "PutUserPermissionsBoundaryOutput",
             "PutUserPolicyInput",
             "PutUserPolicyOutput",
+            "PutWorkloadIdentityProviderResourcePolicyInput",
+            "PutWorkloadIdentityProviderResourcePolicyOutput",
+            "PutWorkloadIdentityTemplateAttestationPolicyInput",
+            "PutWorkloadIdentityTemplateAttestationPolicyOutput",
             "RejectDelegationRequestInput",
             "RejectDelegationRequestOutput",
             "RemoveClientIDFromOpenIDConnectProviderInput",
@@ -913,6 +1057,7 @@ _registry = ModelRegistry(
             "RoleTemplateDisabledException",
             "RoleTemplateVersion",
             "RoleUsageType",
+            "SAMLKeyHashEntry",
             "SAMLPrivateKey",
             "SAMLProviderListEntry",
             "SSHPublicKey",
@@ -956,6 +1101,10 @@ _registry = ModelRegistry(
             "TagTemplate",
             "TagUserInput",
             "TagUserOutput",
+            "TagWorkloadIdentityProviderInput",
+            "TagWorkloadIdentityProviderOutput",
+            "TagWorkloadIdentityTemplateInput",
+            "TagWorkloadIdentityTemplateOutput",
             "TrackedActionLastAccessed",
             "UnmodifiableEntityException",
             "UnrecognizedPublicKeyEncodingException",
@@ -975,6 +1124,10 @@ _registry = ModelRegistry(
             "UntagServerCertificateOutput",
             "UntagUserInput",
             "UntagUserOutput",
+            "UntagWorkloadIdentityProviderInput",
+            "UntagWorkloadIdentityProviderOutput",
+            "UntagWorkloadIdentityTemplateInput",
+            "UntagWorkloadIdentityTemplateOutput",
             "UpdateAccessKeyInput",
             "UpdateAccessKeyOutput",
             "UpdateAccountPasswordPolicyInput",
@@ -987,6 +1140,8 @@ _registry = ModelRegistry(
             "UpdateGroupOutput",
             "UpdateLoginProfileInput",
             "UpdateLoginProfileOutput",
+            "UpdateOpenIDConnectProviderInput",
+            "UpdateOpenIDConnectProviderOutput",
             "UpdateOpenIDConnectProviderThumbprintInput",
             "UpdateOpenIDConnectProviderThumbprintOutput",
             "UpdateRoleDescriptionInput",
@@ -1005,6 +1160,8 @@ _registry = ModelRegistry(
             "UpdateSigningCertificateOutput",
             "UpdateUserInput",
             "UpdateUserOutput",
+            "UpdateWorkloadIdentityProviderOutboundSignerInput",
+            "UpdateWorkloadIdentityProviderOutboundSignerOutput",
             "UploadSSHPublicKeyInput",
             "UploadSSHPublicKeyOutput",
             "UploadServerCertificateInput",
@@ -1014,6 +1171,20 @@ _registry = ModelRegistry(
             "User",
             "UserDetail",
             "VirtualMFADevice",
+            "WorkloadIdentityJwtOutboundSignerDetail",
+            "WorkloadIdentityJwtSignerConfiguration",
+            "WorkloadIdentityOutboundSignerConfiguration",
+            "WorkloadIdentityOutboundSignerDetailConfiguration",
+            "WorkloadIdentityOutboundSignerSummary",
+            "WorkloadIdentityOutboundSigners",
+            "WorkloadIdentityPrivateCa",
+            "WorkloadIdentityProviderListEntry",
+            "WorkloadIdentityReplacementValueEntry",
+            "WorkloadIdentityResourceScopeType",
+            "WorkloadIdentityTemplateDefinitionType",
+            "WorkloadIdentityTemplateDeletionStatusType",
+            "WorkloadIdentityTemplateSummary",
+            "WorkloadIdentityX509OutboundSignerDetail",
             "assertionEncryptionModeType",
             "assignmentStatusType",
             "encodingType",
@@ -1031,6 +1202,11 @@ _registry = ModelRegistry(
             "statusType",
             "summaryKeyType",
             "summaryStateType",
+            "workloadIdentityOutboundSignerDeletionStatusType",
+            "workloadIdentityOutboundSignerStatusType",
+            "workloadIdentityOutboundSignerTypeType",
+            "workloadIdentityProviderSchemeType",
+            "workloadIdentityProviderScopeType",
         }
     ),
     service_error="ServiceError",
@@ -1063,6 +1239,9 @@ _operation_names = (
     "CREATE_SERVICE_SPECIFIC_CREDENTIAL",
     "CREATE_USER",
     "CREATE_VIRTUAL_MFA_DEVICE",
+    "CREATE_WORKLOAD_IDENTITY_PROVIDER",
+    "CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
+    "CREATE_WORKLOAD_IDENTITY_TEMPLATE",
     "DEACTIVATE_MFA_DEVICE",
     "DELETE_ACCESS_KEY",
     "DELETE_ACCOUNT_ALIAS",
@@ -1087,16 +1266,25 @@ _operation_names = (
     "DELETE_USER_PERMISSIONS_BOUNDARY",
     "DELETE_USER_POLICY",
     "DELETE_VIRTUAL_MFA_DEVICE",
+    "DELETE_WORKLOAD_IDENTITY_PROVIDER",
+    "DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
+    "DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY",
+    "DELETE_WORKLOAD_IDENTITY_TEMPLATE",
+    "DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY",
     "DETACH_GROUP_POLICY",
     "DETACH_ROLE_POLICY",
     "DETACH_USER_POLICY",
+    "DISABLE_ORGANIZATION_LEVEL_RESOURCES",
     "DISABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT",
     "DISABLE_ORGANIZATIONS_ROOT_SESSIONS",
     "DISABLE_OUTBOUND_WEB_IDENTITY_FEDERATION",
+    "DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
     "ENABLE_MFA_DEVICE",
+    "ENABLE_ORGANIZATION_LEVEL_RESOURCES",
     "ENABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT",
     "ENABLE_ORGANIZATIONS_ROOT_SESSIONS",
     "ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION",
+    "ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
     "GENERATE_CREDENTIAL_REPORT",
     "GENERATE_ORGANIZATIONS_ACCESS_REPORT",
     "GENERATE_SERVICE_LAST_ACCESSED_DETAILS",
@@ -1131,6 +1319,11 @@ _operation_names = (
     "GET_SSH_PUBLIC_KEY",
     "GET_USER",
     "GET_USER_POLICY",
+    "GET_WORKLOAD_IDENTITY_PROVIDER",
+    "GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS",
+    "GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY",
+    "GET_WORKLOAD_IDENTITY_TEMPLATE",
+    "GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY",
     "LIST_ACCESS_KEYS",
     "LIST_ACCOUNT_ALIASES",
     "LIST_ATTACHED_GROUP_POLICIES",
@@ -1167,12 +1360,19 @@ _operation_names = (
     "LIST_USERS",
     "LIST_USER_TAGS",
     "LIST_VIRTUAL_MFA_DEVICES",
+    "LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS",
+    "LIST_WORKLOAD_IDENTITY_PROVIDERS",
+    "LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS",
+    "LIST_WORKLOAD_IDENTITY_TEMPLATES",
+    "LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS",
     "PUT_ACCOUNT_PROPERTIES",
     "PUT_GROUP_POLICY",
     "PUT_ROLE_PERMISSIONS_BOUNDARY",
     "PUT_ROLE_POLICY",
     "PUT_USER_PERMISSIONS_BOUNDARY",
     "PUT_USER_POLICY",
+    "PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY",
+    "PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY",
     "REJECT_DELEGATION_REQUEST",
     "REMOVE_CLIENT_ID_FROM_OPEN_ID_CONNECT_PROVIDER",
     "REMOVE_ROLE_FROM_INSTANCE_PROFILE",
@@ -1192,6 +1392,8 @@ _operation_names = (
     "TAG_SAML_PROVIDER",
     "TAG_SERVER_CERTIFICATE",
     "TAG_USER",
+    "TAG_WORKLOAD_IDENTITY_PROVIDER",
+    "TAG_WORKLOAD_IDENTITY_TEMPLATE",
     "UNTAG_INSTANCE_PROFILE",
     "UNTAG_MFA_DEVICE",
     "UNTAG_OPEN_ID_CONNECT_PROVIDER",
@@ -1200,12 +1402,15 @@ _operation_names = (
     "UNTAG_SAML_PROVIDER",
     "UNTAG_SERVER_CERTIFICATE",
     "UNTAG_USER",
+    "UNTAG_WORKLOAD_IDENTITY_PROVIDER",
+    "UNTAG_WORKLOAD_IDENTITY_TEMPLATE",
     "UPDATE_ACCESS_KEY",
     "UPDATE_ACCOUNT_PASSWORD_POLICY",
     "UPDATE_ASSUME_ROLE_POLICY",
     "UPDATE_DELEGATION_REQUEST",
     "UPDATE_GROUP",
     "UPDATE_LOGIN_PROFILE",
+    "UPDATE_OPEN_ID_CONNECT_PROVIDER",
     "UPDATE_OPEN_ID_CONNECT_PROVIDER_THUMBPRINT",
     "UPDATE_ROLE",
     "UPDATE_ROLE_DESCRIPTION",
@@ -1215,6 +1420,7 @@ _operation_names = (
     "UPDATE_SIGNING_CERTIFICATE",
     "UPDATE_SSH_PUBLIC_KEY",
     "UPDATE_USER",
+    "UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
     "UPLOAD_SERVER_CERTIFICATE",
     "UPLOAD_SIGNING_CERTIFICATE",
     "UPLOAD_SSH_PUBLIC_KEY",
@@ -1542,6 +1748,44 @@ _operation_data["CREATE_VIRTUAL_MFA_DEVICE"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["CREATE_WORKLOAD_IDENTITY_PROVIDER"] = (
+    "CREATE_WORKLOAD_IDENTITY_PROVIDER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#EntityAlreadyExistsException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#LimitExceededException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER"] = (
+    "CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#EntityAlreadyExistsException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_WORKLOAD_IDENTITY_TEMPLATE"] = (
+    "CREATE_WORKLOAD_IDENTITY_TEMPLATE",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#EntityAlreadyExistsException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#LimitExceededException",
+        "com.amazonaws.iam#MalformedPolicyDocumentException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DEACTIVATE_MFA_DEVICE"] = (
     "DEACTIVATE_MFA_DEVICE",
     (
@@ -1631,6 +1875,7 @@ _operation_data["DELETE_LOGIN_PROFILE"] = (
 _operation_data["DELETE_OPEN_ID_CONNECT_PROVIDER"] = (
     "DELETE_OPEN_ID_CONNECT_PROVIDER",
     (
+        "com.amazonaws.iam#ConcurrentModificationException",
         "com.amazonaws.iam#InvalidInputException",
         "com.amazonaws.iam#NoSuchEntityException",
         "com.amazonaws.iam#ServiceFailureException",
@@ -1699,6 +1944,7 @@ _operation_data["DELETE_ROLE_POLICY"] = (
 _operation_data["DELETE_SAML_PROVIDER"] = (
     "DELETE_SAML_PROVIDER",
     (
+        "com.amazonaws.iam#ConcurrentModificationException",
         "com.amazonaws.iam#InvalidInputException",
         "com.amazonaws.iam#LimitExceededException",
         "com.amazonaws.iam#NoSuchEntityException",
@@ -1794,6 +2040,62 @@ _operation_data["DELETE_VIRTUAL_MFA_DEVICE"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DELETE_WORKLOAD_IDENTITY_PROVIDER"] = (
+    "DELETE_WORKLOAD_IDENTITY_PROVIDER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#DeleteConflictException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER"] = (
+    "DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY"] = (
+    "DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_WORKLOAD_IDENTITY_TEMPLATE"] = (
+    "DELETE_WORKLOAD_IDENTITY_TEMPLATE",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY"] = (
+    "DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DETACH_GROUP_POLICY"] = (
     "DETACH_GROUP_POLICY",
     (
@@ -1828,6 +2130,19 @@ _operation_data["DETACH_USER_POLICY"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DISABLE_ORGANIZATION_LEVEL_RESOURCES"] = (
+    "DISABLE_ORGANIZATION_LEVEL_RESOURCES",
+    (
+        "com.amazonaws.iam#CallerIsNotManagementAccountException",
+        "com.amazonaws.iam#OrganizationLevelResourcesExistException",
+        "com.amazonaws.iam#OrganizationNotFoundException",
+        "com.amazonaws.iam#OrganizationNotInAllFeaturesModeException",
+        "com.amazonaws.iam#ServiceAccessNotEnabledException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DISABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT"] = (
     "DISABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT",
     (
@@ -1856,6 +2171,17 @@ _operation_data["DISABLE_OUTBOUND_WEB_IDENTITY_FEDERATION"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER"] = (
+    "DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["ENABLE_MFA_DEVICE"] = (
     "ENABLE_MFA_DEVICE",
     (
@@ -1865,6 +2191,18 @@ _operation_data["ENABLE_MFA_DEVICE"] = (
         "com.amazonaws.iam#InvalidAuthenticationCodeException",
         "com.amazonaws.iam#LimitExceededException",
         "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["ENABLE_ORGANIZATION_LEVEL_RESOURCES"] = (
+    "ENABLE_ORGANIZATION_LEVEL_RESOURCES",
+    (
+        "com.amazonaws.iam#CallerIsNotManagementAccountException",
+        "com.amazonaws.iam#OrganizationNotFoundException",
+        "com.amazonaws.iam#OrganizationNotInAllFeaturesModeException",
+        "com.amazonaws.iam#ServiceAccessNotEnabledException",
         "com.amazonaws.iam#ServiceFailureException",
     ),
     ("aws.auth#sigv4",),
@@ -1897,6 +2235,17 @@ _operation_data["ENABLE_ORGANIZATIONS_ROOT_SESSIONS"] = (
 _operation_data["ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION"] = (
     "ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION",
     ("com.amazonaws.iam#FeatureEnabledException",),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER"] = (
+    "ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
     ("aws.auth#sigv4",),
 )
 
@@ -2188,6 +2537,56 @@ _operation_data["GET_USER"] = (
 _operation_data["GET_USER_POLICY"] = (
     "GET_USER_POLICY",
     (
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_WORKLOAD_IDENTITY_PROVIDER"] = (
+    "GET_WORKLOAD_IDENTITY_PROVIDER",
+    (
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS"] = (
+    "GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS",
+    (
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY"] = (
+    "GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY",
+    (
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_WORKLOAD_IDENTITY_TEMPLATE"] = (
+    "GET_WORKLOAD_IDENTITY_TEMPLATE",
+    (
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY"] = (
+    "GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY",
+    (
+        "com.amazonaws.iam#InvalidInputException",
         "com.amazonaws.iam#NoSuchEntityException",
         "com.amazonaws.iam#ServiceFailureException",
     ),
@@ -2497,6 +2896,55 @@ _operation_data["LIST_VIRTUAL_MFA_DEVICES"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS"] = (
+    "LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS",
+    (
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_WORKLOAD_IDENTITY_PROVIDERS"] = (
+    "LIST_WORKLOAD_IDENTITY_PROVIDERS",
+    (
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS"] = (
+    "LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS",
+    (
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_WORKLOAD_IDENTITY_TEMPLATES"] = (
+    "LIST_WORKLOAD_IDENTITY_TEMPLATES",
+    (
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS"] = (
+    "LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS",
+    (
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["PUT_ACCOUNT_PROPERTIES"] = (
     "PUT_ACCOUNT_PROPERTIES",
     (
@@ -2556,6 +3004,32 @@ _operation_data["PUT_USER_PERMISSIONS_BOUNDARY"] = (
 _operation_data["PUT_USER_POLICY"] = (
     "PUT_USER_POLICY",
     (
+        "com.amazonaws.iam#LimitExceededException",
+        "com.amazonaws.iam#MalformedPolicyDocumentException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY"] = (
+    "PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#LimitExceededException",
+        "com.amazonaws.iam#MalformedPolicyDocumentException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY"] = (
+    "PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
         "com.amazonaws.iam#LimitExceededException",
         "com.amazonaws.iam#MalformedPolicyDocumentException",
         "com.amazonaws.iam#NoSuchEntityException",
@@ -2768,6 +3242,30 @@ _operation_data["TAG_USER"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["TAG_WORKLOAD_IDENTITY_PROVIDER"] = (
+    "TAG_WORKLOAD_IDENTITY_PROVIDER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#LimitExceededException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["TAG_WORKLOAD_IDENTITY_TEMPLATE"] = (
+    "TAG_WORKLOAD_IDENTITY_TEMPLATE",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#LimitExceededException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["UNTAG_INSTANCE_PROFILE"] = (
     "UNTAG_INSTANCE_PROFILE",
     (
@@ -2854,6 +3352,28 @@ _operation_data["UNTAG_USER"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["UNTAG_WORKLOAD_IDENTITY_PROVIDER"] = (
+    "UNTAG_WORKLOAD_IDENTITY_PROVIDER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UNTAG_WORKLOAD_IDENTITY_TEMPLATE"] = (
+    "UNTAG_WORKLOAD_IDENTITY_TEMPLATE",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["UPDATE_ACCESS_KEY"] = (
     "UPDATE_ACCESS_KEY",
     (
@@ -2918,6 +3438,17 @@ _operation_data["UPDATE_LOGIN_PROFILE"] = (
         "com.amazonaws.iam#LimitExceededException",
         "com.amazonaws.iam#NoSuchEntityException",
         "com.amazonaws.iam#PasswordPolicyViolationException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_OPEN_ID_CONNECT_PROVIDER"] = (
+    "UPDATE_OPEN_ID_CONNECT_PROVIDER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
+        "com.amazonaws.iam#NoSuchEntityException",
         "com.amazonaws.iam#ServiceFailureException",
     ),
     ("aws.auth#sigv4",),
@@ -3010,6 +3541,18 @@ _operation_data["UPDATE_USER"] = (
         "com.amazonaws.iam#ConcurrentModificationException",
         "com.amazonaws.iam#EntityAlreadyExistsException",
         "com.amazonaws.iam#EntityTemporarilyUnmodifiableException",
+        "com.amazonaws.iam#LimitExceededException",
+        "com.amazonaws.iam#NoSuchEntityException",
+        "com.amazonaws.iam#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER"] = (
+    "UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER",
+    (
+        "com.amazonaws.iam#ConcurrentModificationException",
+        "com.amazonaws.iam#InvalidInputException",
         "com.amazonaws.iam#LimitExceededException",
         "com.amazonaws.iam#NoSuchEntityException",
         "com.amazonaws.iam#ServiceFailureException",

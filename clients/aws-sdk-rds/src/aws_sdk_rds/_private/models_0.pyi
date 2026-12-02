@@ -18,13 +18,16 @@ from ..models import (
     GlobalCluster,
     IPRange,
     IntegrationError,
+    IntegrationStatistics,
     IssueDetails,
     LimitlessDatabase,
     MasterUserSecret,
+    MembershipInterval,
     OptionGroup,
     OptionGroupMembership,
     PendingCloudwatchLogsExports,
     PendingModifiedValues,
+    PrimaryEndpoint,
     ProcessorFeature,
     ProcessorFeatureDict,
     RdsCustomClusterConfiguration,
@@ -32,6 +35,9 @@ from ..models import (
     RecommendedAction,
     ResourcePendingMaintenanceActions,
     RestoreWindow,
+    RoutingEndpointConfiguration,
+    RoutingEndpointConfigurationDict,
+    RoutingEndpointConfigurationInfo,
     ScalingConfiguration,
     ScalingConfigurationDict,
     ScalingConfigurationInfo,
@@ -174,6 +180,57 @@ class ActivityStreamStatus(UnknownEnumMixin, StrEnum):
     STARTING = "starting"
     STARTED = "started"
     STOPPING = "stopping"
+
+@dataclass(kw_only=True)
+class AddDBClusterToDBClusterGroupInput(_SerdeShape):
+    """Dataclass for AddDBClusterToDBClusterGroupInput structure."""
+
+    db_cluster_group_identifier: str | None = ...
+    """The identifier of the DB cluster group to add the DB cluster to."""
+    db_cluster_identifier: str | None = ...
+    """The identifier of the DB cluster to add to the DB cluster group."""
+    db_cluster_group_upgrade_wave: int | None = ...
+    """
+    The upgrade wave to assign to the DB cluster in the DB cluster group.
+    When the DB cluster group is upgraded, Amazon RDS upgrades its member DB
+    clusters in waves, in ascending order of wave number. To change the wave
+    later, use `ModifyDBCluster`.
+
+    Default: `1`
+
+    Constraints: Must be a value from 1 to 10.
+    """
+
+class AddDBClusterToDBClusterGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `AddDBClusterToDBClusterGroupInput`."""
+
+    db_cluster_group_identifier: Required[str]
+    """The identifier of the DB cluster group to add the DB cluster to."""
+    db_cluster_identifier: Required[str]
+    """The identifier of the DB cluster to add to the DB cluster group."""
+    db_cluster_group_upgrade_wave: int | None
+    """
+    The upgrade wave to assign to the DB cluster in the DB cluster group.
+    When the DB cluster group is upgraded, Amazon RDS upgrades its member DB
+    clusters in waves, in ascending order of wave number. To change the wave
+    later, use `ModifyDBCluster`.
+
+    Default: `1`
+
+    Constraints: Must be a value from 1 to 10.
+    """
+
+@dataclass(kw_only=True)
+class AddDBClusterToDBClusterGroupOutput(_SerdeShape):
+    """Dataclass for AddDBClusterToDBClusterGroupOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class AdditionalStorageVolume(_SerdeShape):
@@ -576,6 +633,8 @@ class ApplyPendingMaintenanceActionInput(_SerdeShape):
 
     - `os-upgrade`
 
+    - `serverless-platform-version-update`
+
     - `system-update`
 
     For more information about these actions, see [Maintenance actions for
@@ -623,6 +682,8 @@ class ApplyPendingMaintenanceActionInputDict(TypedDict, total=False):
     - `hardware-maintenance`
 
     - `os-upgrade`
+
+    - `serverless-platform-version-update`
 
     - `system-update`
 
@@ -1251,6 +1312,216 @@ class BlueGreenDeploymentTask(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class Branch(_SerdeShape):
+    """
+    Contains the details of a branch of an Aurora PostgreSQL DB cluster.
+
+    This data type is used as a response element in the `CreateBranch`,
+    `DeleteBranch`, and `DescribeBranches` actions.
+    """
+
+    branch_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the branch."""
+    branch_create_time: datetime | None = ...
+    """
+    The time when the branch was created, in Universal Coordinated Time
+    (UTC).
+    """
+    branch_expiry_time: datetime | None = ...
+    """
+    The time when the branch expires, in Universal Coordinated Time (UTC).
+    Amazon RDS deletes the branch at this time.
+    """
+    branch_name: str | None = ...
+    """The name of the branch."""
+    branch_resource_id: str | None = ...
+    """
+    The Amazon Web Services Region-unique, immutable identifier of the
+    branch.
+    """
+    db_cluster_parameter_group: str | None = ...
+    """The name of the DB cluster parameter group of the branch."""
+    db_subnet_group: str | None = ...
+    """The name of the DB subnet group of the branch."""
+    endpoint: str | None = ...
+    """The DNS address of the branch. Connect to the branch at this address."""
+    engine: str | None = ...
+    """The database engine of the branch."""
+    engine_version: str | None = ...
+    """The version of the database engine of the branch."""
+    http_endpoint_enabled: bool | None = ...
+    """
+    Indicates whether you can use the RDS Data API through the HTTP endpoint
+    of the branch.
+    """
+    iam_database_authentication_enabled: bool | None = ...
+    """
+    Indicates whether mapping of Amazon Web Services Identity and Access
+    Management (IAM) accounts to database accounts is enabled for the
+    branch.
+    """
+    internet_access_gateway_enabled: bool | None = ...
+    """
+    Indicates whether the branch has internet-based connectivity enabled
+    through an internet access gateway. With an internet access gateway, you
+    connect to the branch over the internet without a VPC.
+    """
+    port: int | None = ...
+    """The port that the branch listens on."""
+    root_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the root DB cluster of the branch."""
+    scaling_configuration: BranchScalingConfiguration | None = ...
+    """The capacity settings of the branch."""
+    source_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the source of the branch: the root DB
+    cluster, or the branch that the branch was created from.
+    """
+    status: str | None = ...
+    """
+    The status of the branch.
+
+    The branch status can be one of the following values:
+
+    creating
+
+    :   The branch is being created.
+
+    available
+
+    :   The branch is ready for use.
+
+    deleting
+
+    :   The branch is being deleted.
+
+    failed
+
+    :   The branch couldn't be created.
+
+    insufficient-capacity
+
+    :   The branch couldn't be created because there wasn't enough
+        capacity. Delete the branch and try again later.
+
+    incompatible-network
+
+    :   The branch couldn't be created because of the network configuration
+        of the source DB cluster.
+    """
+    tag_list: list[Tag] | None = ...
+    """The tags assigned to the branch."""
+    ttl_seconds: int | None = ...
+    """
+    The time to live (TTL) of the branch, in seconds after the branch was
+    created.
+    """
+    vpc_security_groups: list[VpcSecurityGroupMembership] | None = ...
+    """The VPC security groups of the branch."""
+
+@dataclass(kw_only=True)
+class BranchAlreadyExistsFault(ServiceError, _SerdeShape):
+    """The DB cluster already has a branch with the specified name."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class BranchNotFoundFault(ServiceError, _SerdeShape):
+    """The specified branch doesn't exist."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class BranchQuotaExceededFault(ServiceError, _SerdeShape):
+    """
+    You can't create the branch because the quota for branches of the DB
+    cluster, or for branches of the account, has been reached.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class BranchScalingConfiguration(_SerdeShape):
+    """
+    Specifies the capacity settings of a branch: its maximum capacity in
+    Aurora capacity units (ACUs), and how long it can be idle before it
+    pauses. The minimum capacity of a branch is always 0 ACUs.
+    """
+
+    max_capacity: float | None = ...
+    """
+    The maximum capacity of the branch, in Aurora capacity units (ACUs).
+
+    Default: 16
+
+    The following constraints apply to this parameter:
+
+    - Must be a value from 1 to 64, in steps of 0.5.
+
+    - For a free plan account, must be a value from 1 to 4. The default is
+      4.
+    """
+    seconds_until_auto_pause: int | None = ...
+    """
+    The number of seconds the branch can be idle before it pauses.
+
+    Default: 300 (5 minutes)
+
+    Constraints: Must be a value from 300 (5 minutes) to 86400 (24 hours).
+    """
+
+class BranchScalingConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `BranchScalingConfiguration`."""
+
+    max_capacity: float | None
+    """
+    The maximum capacity of the branch, in Aurora capacity units (ACUs).
+
+    Default: 16
+
+    The following constraints apply to this parameter:
+
+    - Must be a value from 1 to 64, in steps of 0.5.
+
+    - For a free plan account, must be a value from 1 to 4. The default is
+      4.
+    """
+    seconds_until_auto_pause: int | None
+    """
+    The number of seconds the branch can be idle before it pauses.
+
+    Default: 300 (5 minutes)
+
+    Constraints: Must be a value from 300 (5 minutes) to 86400 (24 hours).
+    """
+
+class BranchStatus(UnknownEnumMixin, StrEnum):
+    CREATING = "creating"
+    AVAILABLE = "available"
+    DELETING = "deleting"
+    FAILED = "failed"
+    INSUFFICIENT_CAPACITY = "insufficient-capacity"
+    INCOMPATIBLE_NETWORK = "incompatible-network"
+
+@dataclass(kw_only=True)
 class CancelDBCapacityReservationInput(_SerdeShape):
     """Dataclass for CancelDBCapacityReservationInput structure."""
 
@@ -1622,6 +1893,21 @@ class ClusterPendingModifiedValues(_SerdeShape):
     connection to a DB
     cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html)
     in the *Amazon Aurora User Guide*.
+    """
+    vpc_networking_enabled: bool | None = ...
+    """
+    Indicates whether the DB cluster will use VPC networking after a pending
+    networking change completes. For a pending move to a different DB subnet
+    group, the value is `true`.
+
+    Valid for Cluster Type: Aurora DB clusters only
+    """
+    internet_access_gateway_enabled: bool | None = ...
+    """
+    Indicates whether the DB cluster will use an internet access gateway
+    after a pending networking change completes.
+
+    Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     """
 
 class ClusterScalabilityType(UnknownEnumMixin, StrEnum):
@@ -3176,6 +3462,202 @@ class CreateBlueGreenDeploymentOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class CreateBranchInput(_SerdeShape):
+    """Dataclass for CreateBranchInput structure."""
+
+    branch_name: str | None = ...
+    """
+    The name of the branch. The name must be unique among the branches of
+    the root DB cluster.
+
+    Branch names aren't case-sensitive. Amazon RDS keeps the name in the
+    case that you specify, but a DB cluster can't have two branches whose
+    names differ only in case.
+
+    The following constraints apply to this parameter:
+
+    - Must contain from 1 to 63 alphanumeric characters or hyphens.
+
+    - First character must be a letter.
+
+    Example: `my-feature-branch`
+    """
+    scaling_configuration: BranchScalingConfiguration | None = ...
+    """The capacity settings of the branch."""
+    source_branch_name: str | None = ...
+    """
+    The name or Amazon Resource Name (ARN) of the branch to create the
+    branch from. The source branch must belong to the DB cluster that you
+    specify in `SourceDBClusterIdentifier`.
+
+    If you don't specify this parameter, Amazon RDS creates the branch from
+    the DB cluster.
+
+    The following constraints apply to this parameter:
+
+    - A branch name must contain from 1 to 63 alphanumeric characters or
+      hyphens, and start with a letter.
+
+    - A branch ARN must be the ARN of a branch in your Amazon Web Services
+      account and Amazon Web Services Region.
+
+    - The source branch must be available.
+
+    - The source branch can't itself have been created from a branch.
+
+    - The source branch must expire in at least 3600 seconds (1 hour).
+
+    - Can't be specified with `TtlSeconds`.
+    """
+    source_db_cluster_identifier: str | None = ...
+    """
+    The identifier of the DB cluster to create the branch from. If you
+    specify `SourceBranchName`, this is the root DB cluster of the source
+    branch.
+
+    You can specify either of the following:
+
+    - The name of the DB cluster.
+
+    - The Amazon Resource Name (ARN) of the DB cluster.
+
+    You can't specify the DB cluster of a branch.
+
+    The following constraints apply to this parameter:
+
+    - Must match the identifier of an existing DB cluster.
+
+    - The DB cluster and its writer DB instance must be available.
+
+    - A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web
+      Services account and Amazon Web Services Region.
+    """
+    tags: list[Tag] | None = ...
+    """Tags to assign to the branch."""
+    ttl_seconds: int | None = ...
+    """
+    The number of seconds after the branch is created that Amazon RDS
+    deletes it.
+
+    Default: 86400 (24 hours)
+
+    The following constraints apply to this parameter:
+
+    - Must be a value from 3600 (1 hour) to 7776000 (90 days).
+
+    - Can't be specified with `SourceBranchName`. A branch created from a
+      branch expires when its source branch expires.
+    """
+
+class CreateBranchInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateBranchInput`."""
+
+    branch_name: Required[str]
+    """
+    The name of the branch. The name must be unique among the branches of
+    the root DB cluster.
+
+    Branch names aren't case-sensitive. Amazon RDS keeps the name in the
+    case that you specify, but a DB cluster can't have two branches whose
+    names differ only in case.
+
+    The following constraints apply to this parameter:
+
+    - Must contain from 1 to 63 alphanumeric characters or hyphens.
+
+    - First character must be a letter.
+
+    Example: `my-feature-branch`
+    """
+    scaling_configuration: (
+        BranchScalingConfiguration | BranchScalingConfigurationDict | None
+    )
+    """The capacity settings of the branch."""
+    source_branch_name: str | None
+    """
+    The name or Amazon Resource Name (ARN) of the branch to create the
+    branch from. The source branch must belong to the DB cluster that you
+    specify in `SourceDBClusterIdentifier`.
+
+    If you don't specify this parameter, Amazon RDS creates the branch from
+    the DB cluster.
+
+    The following constraints apply to this parameter:
+
+    - A branch name must contain from 1 to 63 alphanumeric characters or
+      hyphens, and start with a letter.
+
+    - A branch ARN must be the ARN of a branch in your Amazon Web Services
+      account and Amazon Web Services Region.
+
+    - The source branch must be available.
+
+    - The source branch can't itself have been created from a branch.
+
+    - The source branch must expire in at least 3600 seconds (1 hour).
+
+    - Can't be specified with `TtlSeconds`.
+    """
+    source_db_cluster_identifier: Required[str]
+    """
+    The identifier of the DB cluster to create the branch from. If you
+    specify `SourceBranchName`, this is the root DB cluster of the source
+    branch.
+
+    You can specify either of the following:
+
+    - The name of the DB cluster.
+
+    - The Amazon Resource Name (ARN) of the DB cluster.
+
+    You can't specify the DB cluster of a branch.
+
+    The following constraints apply to this parameter:
+
+    - Must match the identifier of an existing DB cluster.
+
+    - The DB cluster and its writer DB instance must be available.
+
+    - A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web
+      Services account and Amazon Web Services Region.
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """Tags to assign to the branch."""
+    ttl_seconds: int | None
+    """
+    The number of seconds after the branch is created that Amazon RDS
+    deletes it.
+
+    Default: 86400 (24 hours)
+
+    The following constraints apply to this parameter:
+
+    - Must be a value from 3600 (1 hour) to 7776000 (90 days).
+
+    - Can't be specified with `SourceBranchName`. A branch created from a
+      branch expires when its source branch expires.
+    """
+
+@dataclass(kw_only=True)
+class CreateBranchOutput(_SerdeShape):
+    """Dataclass for CreateBranchOutput structure."""
+
+    branch: Branch | None = ...
+    """
+    Contains the details of a branch of an Aurora PostgreSQL DB cluster.
+
+    This data type is used as a response element in the `CreateBranch`,
+    `DeleteBranch`, and `DescribeBranches` actions.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class CreateCustomDBEngineVersionFault(ServiceError, _SerdeShape):
     """An error occurred while trying to create the CEV."""
 
@@ -3705,6 +4187,8 @@ class CreateCustomDBEngineVersionOutput(_SerdeShape):
     Indicates whether the DB engine version supports zero-ETL integrations
     with Amazon Redshift.
     """
+    supports_data_groups: bool | None = ...
+    """Specifies whether the DB engine version supports data groups."""
     serverless_v2_features_support: ServerlessV2FeaturesSupport | None = ...
     """
     Specifies any Aurora Serverless v2 properties or limits that differ
@@ -3713,6 +4197,147 @@ class CreateCustomDBEngineVersionOutput(_SerdeShape):
     DB cluster. You can also retrieve the version of an existing DB cluster
     and check whether that version supports certain Aurora Serverless v2
     features before you attempt to use those features.
+    """
+    supports_db_cluster_group: bool | None = ...
+    """
+    Indicates whether you can add DB clusters that run this DB engine
+    version to a DB cluster group.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateDataGroupInput(_SerdeShape):
+    """Dataclass for CreateDataGroupInput structure."""
+
+    db_cluster_identifier: str | None = ...
+    """The identifier of the DB cluster to create the data group in."""
+    data_group_name: str | None = ...
+    """
+    The name of the data group. The name must be unique within the DB
+    cluster.
+
+    Constraints:
+
+    - For Aurora PostgreSQL, must contain from 1 to 36 letters or numbers.
+
+    - First character must be a letter.
+
+    - The name isn't case-sensitive. Amazon RDS stores it in lowercase.
+    """
+    kms_key_id: str | None = ...
+    """
+    The Amazon Web Services KMS key identifier for the key to use to encrypt
+    the data group. The Amazon Web Services KMS key identifier is the key
+    ARN, key ID, alias ARN, or alias name for the KMS key.
+
+    If you don't specify a KMS key, the data group uses the same encryption
+    as the DB cluster.
+    """
+    additional_encryption_context: dict[str, str] | None = ...
+    """
+    An optional set of non-secret key-value pairs that contains additional
+    contextual information about the data. For more information, see
+    [Encryption
+    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
+    in the *Amazon Web Services Key Management Service Developer Guide*.
+
+    You can only include this parameter if you specify the `KmsKeyId`
+    parameter.
+    """
+    enable_endpoint: bool | None = ...
+    """
+    Specifies whether to create an endpoint for the data group. The data
+    group endpoint stays the same when the data group moves to another DB
+    cluster.
+
+    If you enable the endpoint, you must also specify
+    `DataGroupEndpointName`.
+    """
+    data_group_endpoint_name: str | None = ...
+    """
+    The name of the data group endpoint. The name must be unique in your
+    Amazon Web Services account in the current Amazon Web Services Region.
+
+    Specify this parameter only when `EnableEndpoint` is `true`.
+    """
+    tags: list[Tag] | None = ...
+    """Tags to assign to the data group."""
+
+class CreateDataGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateDataGroupInput`."""
+
+    db_cluster_identifier: Required[str]
+    """The identifier of the DB cluster to create the data group in."""
+    data_group_name: Required[str]
+    """
+    The name of the data group. The name must be unique within the DB
+    cluster.
+
+    Constraints:
+
+    - For Aurora PostgreSQL, must contain from 1 to 36 letters or numbers.
+
+    - First character must be a letter.
+
+    - The name isn't case-sensitive. Amazon RDS stores it in lowercase.
+    """
+    kms_key_id: str | None
+    """
+    The Amazon Web Services KMS key identifier for the key to use to encrypt
+    the data group. The Amazon Web Services KMS key identifier is the key
+    ARN, key ID, alias ARN, or alias name for the KMS key.
+
+    If you don't specify a KMS key, the data group uses the same encryption
+    as the DB cluster.
+    """
+    additional_encryption_context: Mapping[str, str] | None
+    """
+    An optional set of non-secret key-value pairs that contains additional
+    contextual information about the data. For more information, see
+    [Encryption
+    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
+    in the *Amazon Web Services Key Management Service Developer Guide*.
+
+    You can only include this parameter if you specify the `KmsKeyId`
+    parameter.
+    """
+    enable_endpoint: bool | None
+    """
+    Specifies whether to create an endpoint for the data group. The data
+    group endpoint stays the same when the data group moves to another DB
+    cluster.
+
+    If you enable the endpoint, you must also specify
+    `DataGroupEndpointName`.
+    """
+    data_group_endpoint_name: str | None
+    """
+    The name of the data group endpoint. The name must be unique in your
+    Amazon Web Services account in the current Amazon Web Services Region.
+
+    Specify this parameter only when `EnableEndpoint` is `true`.
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """Tags to assign to the data group."""
+
+@dataclass(kw_only=True)
+class CreateDataGroupOutput(_SerdeShape):
+    """Dataclass for CreateDataGroupOutput structure."""
+
+    data_group: DataGroup | None = ...
+    """
+    Describes a data group. A data group is a container for one or more
+    databases in an Aurora DB cluster that you manage as a single unit.
+
+    This data type is used as a response element in the `CreateDataGroup`,
+    `DeleteDataGroup`, `DescribeDataGroups`, `ModifyDataGroup`, and
+    `MoveDataGroup` actions.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -4343,6 +4968,323 @@ class CreateDBClusterEndpointOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class CreateDBClusterGroupInput(_SerdeShape):
+    """Dataclass for CreateDBClusterGroupInput structure."""
+
+    db_cluster_group_identifier: str | None = ...
+    """
+    The identifier for the new DB cluster group. This parameter is stored as
+    a lowercase string.
+
+    Constraints:
+
+    - Must contain from 1 to 63 letters, numbers, or hyphens.
+
+    - First character must be a letter.
+
+    - Can't end with a hyphen or contain two consecutive hyphens.
+
+    - Must be unique for all DB cluster groups owned by your Amazon Web
+      Services account in the current Amazon Web Services Region.
+    """
+    engine: str | None = ...
+    """
+    The database engine to use for the DB cluster group. All member DB
+    clusters must use this engine.
+
+    Valid Values:
+
+    - `aurora-mysql` - Aurora MySQL-Compatible Edition
+
+    - `aurora-postgresql` - Aurora PostgreSQL-Compatible Edition
+    """
+    preferred_maintenance_window: str | None = ...
+    """
+    The weekly time range during which system maintenance can occur for the
+    DB cluster group, in Universal Coordinated Time (UTC).
+
+    Format: `ddd:hh24:mi-ddd:hh24:mi`
+
+    Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+
+    Default: A 30-minute window selected at random from an 8-hour block of
+    time for each Amazon Web Services Region, occurring on a random day of
+    the week, which doesn't overlap the preferred backup window.
+
+    Constraints: Must be at least 30 minutes. Must not overlap the preferred
+    backup window.
+
+    The maintenance window of the DB cluster group can overlap the
+    maintenance windows of its member DB clusters.
+    """
+    copy_tags_to_snapshot: bool | None = ...
+    """
+    Specifies whether to copy all tags from the DB cluster group to
+    snapshots of the DB cluster group. The default is not to copy them.
+    """
+    preferred_backup_window: str | None = ...
+    """
+    The daily time range during which automated backups are created for the
+    DB cluster group, in Universal Coordinated Time (UTC).
+
+    Format: `hh24:mi-hh24:mi`
+
+    Default: A 30-minute window selected at random from an 8-hour block of
+    time for each Amazon Web Services Region, which doesn't overlap the
+    preferred maintenance window.
+
+    Constraints: Must be at least 30 minutes. Must not overlap the preferred
+    maintenance window of the DB cluster group.
+    """
+    backup_retention_period: int | None = ...
+    """
+    The number of days for which automated backups of the DB cluster group
+    are retained.
+
+    Default: 1
+
+    Constraints: Must be a value from 1 to 35.
+    """
+    deletion_protection: bool | None = ...
+    """
+    Specifies whether the DB cluster group has deletion protection enabled.
+    You can't delete the DB cluster group when deletion protection is
+    enabled. By default, deletion protection isn't enabled.
+    """
+    enable_routing: bool | None = ...
+    """
+    Specifies whether to enable routing for the DB cluster group. When
+    routing is enabled, Amazon RDS creates a routing endpoint that
+    applications connect to instead of connecting to each member DB cluster.
+
+    When you enable routing, you must specify `VpcSubnetIds` in
+    `RoutingEndpointConfiguration`, and you must specify `AdminUsername` and
+    `AdminUserPassword`.
+
+    Default: `false`
+    """
+    routing_endpoint_configuration: RoutingEndpointConfiguration | None = ...
+    """
+    The settings of the routing endpoint. Specify this parameter only when
+    `EnableRouting` is `true`, and include `VpcSubnetIds`.
+    """
+    tags: list[Tag] | None = ...
+    """Tags to assign to the DB cluster group."""
+    tag_specifications: list[TagSpecification] | None = ...
+    """Tags to assign to resources associated with the DB cluster group."""
+    admin_username: str | None = ...
+    """
+    The name of the admin user that the routing endpoint uses to connect to
+    the member DB clusters.
+
+    If you specify `AdminUsername`, you must also specify
+    `AdminUserPassword`.
+
+    Default: None. An admin user is required when you enable routing.
+    """
+    admin_user_password: str | None = ...
+    """
+    The password for the admin user that the routing endpoint uses to
+    connect to the member DB clusters.
+
+    If you specify `AdminUserPassword`, you must also specify
+    `AdminUsername`.
+
+    Default: None. An admin user is required when you enable routing.
+    """
+
+class CreateDBClusterGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateDBClusterGroupInput`."""
+
+    db_cluster_group_identifier: Required[str]
+    """
+    The identifier for the new DB cluster group. This parameter is stored as
+    a lowercase string.
+
+    Constraints:
+
+    - Must contain from 1 to 63 letters, numbers, or hyphens.
+
+    - First character must be a letter.
+
+    - Can't end with a hyphen or contain two consecutive hyphens.
+
+    - Must be unique for all DB cluster groups owned by your Amazon Web
+      Services account in the current Amazon Web Services Region.
+    """
+    engine: Required[str]
+    """
+    The database engine to use for the DB cluster group. All member DB
+    clusters must use this engine.
+
+    Valid Values:
+
+    - `aurora-mysql` - Aurora MySQL-Compatible Edition
+
+    - `aurora-postgresql` - Aurora PostgreSQL-Compatible Edition
+    """
+    preferred_maintenance_window: str | None
+    """
+    The weekly time range during which system maintenance can occur for the
+    DB cluster group, in Universal Coordinated Time (UTC).
+
+    Format: `ddd:hh24:mi-ddd:hh24:mi`
+
+    Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+
+    Default: A 30-minute window selected at random from an 8-hour block of
+    time for each Amazon Web Services Region, occurring on a random day of
+    the week, which doesn't overlap the preferred backup window.
+
+    Constraints: Must be at least 30 minutes. Must not overlap the preferred
+    backup window.
+
+    The maintenance window of the DB cluster group can overlap the
+    maintenance windows of its member DB clusters.
+    """
+    copy_tags_to_snapshot: bool | None
+    """
+    Specifies whether to copy all tags from the DB cluster group to
+    snapshots of the DB cluster group. The default is not to copy them.
+    """
+    preferred_backup_window: str | None
+    """
+    The daily time range during which automated backups are created for the
+    DB cluster group, in Universal Coordinated Time (UTC).
+
+    Format: `hh24:mi-hh24:mi`
+
+    Default: A 30-minute window selected at random from an 8-hour block of
+    time for each Amazon Web Services Region, which doesn't overlap the
+    preferred maintenance window.
+
+    Constraints: Must be at least 30 minutes. Must not overlap the preferred
+    maintenance window of the DB cluster group.
+    """
+    backup_retention_period: int | None
+    """
+    The number of days for which automated backups of the DB cluster group
+    are retained.
+
+    Default: 1
+
+    Constraints: Must be a value from 1 to 35.
+    """
+    deletion_protection: bool | None
+    """
+    Specifies whether the DB cluster group has deletion protection enabled.
+    You can't delete the DB cluster group when deletion protection is
+    enabled. By default, deletion protection isn't enabled.
+    """
+    enable_routing: bool | None
+    """
+    Specifies whether to enable routing for the DB cluster group. When
+    routing is enabled, Amazon RDS creates a routing endpoint that
+    applications connect to instead of connecting to each member DB cluster.
+
+    When you enable routing, you must specify `VpcSubnetIds` in
+    `RoutingEndpointConfiguration`, and you must specify `AdminUsername` and
+    `AdminUserPassword`.
+
+    Default: `false`
+    """
+    routing_endpoint_configuration: (
+        RoutingEndpointConfiguration | RoutingEndpointConfigurationDict | None
+    )
+    """
+    The settings of the routing endpoint. Specify this parameter only when
+    `EnableRouting` is `true`, and include `VpcSubnetIds`.
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """Tags to assign to the DB cluster group."""
+    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
+    """Tags to assign to resources associated with the DB cluster group."""
+    admin_username: str | None
+    """
+    The name of the admin user that the routing endpoint uses to connect to
+    the member DB clusters.
+
+    If you specify `AdminUsername`, you must also specify
+    `AdminUserPassword`.
+
+    Default: None. An admin user is required when you enable routing.
+    """
+    admin_user_password: str | None
+    """
+    The password for the admin user that the routing endpoint uses to
+    connect to the member DB clusters.
+
+    If you specify `AdminUserPassword`, you must also specify
+    `AdminUsername`.
+
+    Default: None. An admin user is required when you enable routing.
+    """
+
+@dataclass(kw_only=True)
+class CreateDBClusterGroupOutput(_SerdeShape):
+    """Dataclass for CreateDBClusterGroupOutput structure."""
+
+    db_cluster_group: DBClusterGroup | None = ...
+    """
+    Describes a DB cluster group, including its settings, status, member DB
+    clusters, and routing endpoint.
+
+    This data type is used as a response element in the
+    `CreateDBClusterGroup`, `DeleteDBClusterGroup`,
+    `DescribeDBClusterGroups`, `ModifyDBClusterGroup`,
+    `RestoreDBClusterGroupFromSnapshot`, and
+    `RestoreDBClusterGroupToPointInTime` actions.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateDBClusterGroupSnapshotInput(_SerdeShape):
+    """Dataclass for CreateDBClusterGroupSnapshotInput structure."""
+
+    db_cluster_group_identifier: str | None = ...
+    """The identifier of the DB cluster group to create a snapshot of."""
+    db_cluster_group_snapshot_identifier: str | None = ...
+    """
+    The identifier of the DB cluster group snapshot. This parameter is
+    stored as a lowercase string.
+    """
+    tags: list[Tag] | None = ...
+    """Tags to assign to the DB cluster group snapshot."""
+
+class CreateDBClusterGroupSnapshotInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateDBClusterGroupSnapshotInput`."""
+
+    db_cluster_group_identifier: Required[str]
+    """The identifier of the DB cluster group to create a snapshot of."""
+    db_cluster_group_snapshot_identifier: Required[str]
+    """
+    The identifier of the DB cluster group snapshot. This parameter is
+    stored as a lowercase string.
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """Tags to assign to the DB cluster group snapshot."""
+
+@dataclass(kw_only=True)
+class CreateDBClusterGroupSnapshotOutput(_SerdeShape):
+    """Dataclass for CreateDBClusterGroupSnapshotOutput structure."""
+
+    db_cluster_group_snapshot: DBClusterGroupSnapshot | None = ...
+    """The DB cluster group snapshot."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class CreateDBClusterInput(_SerdeShape):
     """"""
 
@@ -4434,6 +5376,9 @@ class CreateDBClusterInput(_SerdeShape):
     """
     A list of EC2 VPC security groups to associate with this DB cluster.
 
+    Valid only for DB clusters inside a VPC. Don't specify it when you set
+    `EnableVPCNetworking` to `false`.
+
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     """
     db_subnet_group_name: str | None = ...
@@ -4441,6 +5386,9 @@ class CreateDBClusterInput(_SerdeShape):
     A DB subnet group to associate with this DB cluster.
 
     This setting is required to create a Multi-AZ DB cluster.
+
+    Valid only for DB clusters inside a VPC. Don't specify it when you set
+    `EnableVPCNetworking` to `false`.
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
@@ -5007,6 +5955,8 @@ class CreateDBClusterInput(_SerdeShape):
     VPC](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)
     in the *Amazon Aurora User Guide.*
 
+    Don't specify it when you set `EnableVPCNetworking` to `false`.
+
     Valid for Cluster Type: Aurora DB clusters only
 
     Valid Values: `IPV4 | DUAL`
@@ -5252,6 +6202,21 @@ class CreateDBClusterInput(_SerdeShape):
     This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
     engines.
     """
+    enable_vpc_networking: bool | None = ...
+    """
+    Specifies whether VPC networking is enabled for the DB cluster. Set to
+    `false` to create a DB cluster without VPC networking.
+
+    A DB cluster without VPC networking needs an internet access gateway and
+    IAM database authentication. Set `EnableInternetAccessGateway` and
+    `EnableIAMDatabaseAuthentication` to `true`, and set
+    `MasterUserAuthenticationType` to `iam-db-auth`.
+
+    Default: `true`. With `WithExpressConfiguration`, the default is
+    `false`.
+
+    Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    """
     with_express_configuration: bool | None = ...
     """
     Specifies to create an Aurora DB Cluster with express configuration in
@@ -5259,7 +6224,37 @@ class CreateDBClusterInput(_SerdeShape):
     and feature specific values set to all other input parameters of this
     API.
 
+    By default, a DB cluster with express configuration doesn't use VPC
+    networking. You connect to it over the internet through an internet
+    access gateway.
+
+    To create the DB cluster in a VPC instead, set `EnableVPCNetworking` to
+    `true` and `EnableInternetAccessGateway` to `false`. You can also
+    specify `DBSubnetGroupName`, `VpcSecurityGroupIds`, and `NetworkType`.
+    If you don't specify `DBSubnetGroupName`, the DB cluster uses the
+    default DB subnet group for your Amazon Web Services account, in your
+    default VPC.
+
+    A DB cluster with express configuration in a VPC takes longer to become
+    available than one without VPC networking.
+
     Valid for Cluster Type: Aurora DB clusters
+    """
+    enable_internet_access_gateway: bool | None = ...
+    """
+    Specifies whether the DB cluster uses an internet access gateway. With
+    an internet access gateway, you connect to the DB cluster over the
+    internet without a VPC.
+
+    Set to `true` only when you set `EnableVPCNetworking` to `false`. A DB
+    cluster can't use VPC networking and an internet access gateway at the
+    same time.
+
+    Default: `false`. With `WithExpressConfiguration`, the default is
+    `true`. To create a DB cluster with express configuration in a VPC, set
+    this parameter to `false`.
+
+    Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     """
     associated_roles: list[DBClusterAssociatedRole] | None = ...
     """
@@ -5363,6 +6358,9 @@ class CreateDBClusterInputDict(TypedDict, total=False):
     """
     A list of EC2 VPC security groups to associate with this DB cluster.
 
+    Valid only for DB clusters inside a VPC. Don't specify it when you set
+    `EnableVPCNetworking` to `false`.
+
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     """
     db_subnet_group_name: str | None
@@ -5370,6 +6368,9 @@ class CreateDBClusterInputDict(TypedDict, total=False):
     A DB subnet group to associate with this DB cluster.
 
     This setting is required to create a Multi-AZ DB cluster.
+
+    Valid only for DB clusters inside a VPC. Don't specify it when you set
+    `EnableVPCNetworking` to `false`.
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
@@ -5938,6 +6939,8 @@ class CreateDBClusterInputDict(TypedDict, total=False):
     VPC](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)
     in the *Amazon Aurora User Guide.*
 
+    Don't specify it when you set `EnableVPCNetworking` to `false`.
+
     Valid for Cluster Type: Aurora DB clusters only
 
     Valid Values: `IPV4 | DUAL`
@@ -6185,6 +7188,21 @@ class CreateDBClusterInputDict(TypedDict, total=False):
     This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
     engines.
     """
+    enable_vpc_networking: bool | None
+    """
+    Specifies whether VPC networking is enabled for the DB cluster. Set to
+    `false` to create a DB cluster without VPC networking.
+
+    A DB cluster without VPC networking needs an internet access gateway and
+    IAM database authentication. Set `EnableInternetAccessGateway` and
+    `EnableIAMDatabaseAuthentication` to `true`, and set
+    `MasterUserAuthenticationType` to `iam-db-auth`.
+
+    Default: `true`. With `WithExpressConfiguration`, the default is
+    `false`.
+
+    Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    """
     with_express_configuration: bool | None
     """
     Specifies to create an Aurora DB Cluster with express configuration in
@@ -6192,7 +7210,37 @@ class CreateDBClusterInputDict(TypedDict, total=False):
     and feature specific values set to all other input parameters of this
     API.
 
+    By default, a DB cluster with express configuration doesn't use VPC
+    networking. You connect to it over the internet through an internet
+    access gateway.
+
+    To create the DB cluster in a VPC instead, set `EnableVPCNetworking` to
+    `true` and `EnableInternetAccessGateway` to `false`. You can also
+    specify `DBSubnetGroupName`, `VpcSecurityGroupIds`, and `NetworkType`.
+    If you don't specify `DBSubnetGroupName`, the DB cluster uses the
+    default DB subnet group for your Amazon Web Services account, in your
+    default VPC.
+
+    A DB cluster with express configuration in a VPC takes longer to become
+    available than one without VPC networking.
+
     Valid for Cluster Type: Aurora DB clusters
+    """
+    enable_internet_access_gateway: bool | None
+    """
+    Specifies whether the DB cluster uses an internet access gateway. With
+    an internet access gateway, you connect to the DB cluster over the
+    internet without a VPC.
+
+    Set to `true` only when you set `EnableVPCNetworking` to `false`. A DB
+    cluster can't use VPC networking and an internet access gateway at the
+    same time.
+
+    Default: `false`. With `WithExpressConfiguration`, the default is
+    `true`. To create a DB cluster with express configuration in a VPC, set
+    this parameter to `false`.
+
+    Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     """
     associated_roles: (
         Sequence[DBClusterAssociatedRole | DBClusterAssociatedRoleDict] | None
@@ -12287,6 +13335,11 @@ class CreateIntegrationInput(_SerdeShape):
     """
     description: str | None = ...
     """A description of the integration."""
+    data_rules: str | None = ...
+    """
+    Data rules for the integration, provided as a JSON string. Data rules
+    define how data is processed for the integration.
+    """
 
 class CreateIntegrationInputDict(TypedDict, total=False):
     """Dictionary form of `CreateIntegrationInput`."""
@@ -12341,6 +13394,11 @@ class CreateIntegrationInputDict(TypedDict, total=False):
     """
     description: str | None
     """A description of the integration."""
+    data_rules: str | None
+    """
+    Data rules for the integration, provided as a JSON string. Data rules
+    define how data is processed for the integration.
+    """
 
 @dataclass(kw_only=True)
 class CreateIntegrationOutput(_SerdeShape):
@@ -12384,6 +13442,13 @@ class CreateIntegrationOutput(_SerdeShape):
     resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
     in the *Amazon Aurora User Guide*.
     """
+    error_message: str | None = ...
+    """A message describing any error that occurred for the integration."""
+    integration_create_time: datetime | None = ...
+    """
+    The time when the integration was created, in Universal Coordinated Time
+    (UTC).
+    """
     data_filter: str | None = ...
     """
     Data filters for the integration. These filters determine which tables
@@ -12392,6 +13457,8 @@ class CreateIntegrationOutput(_SerdeShape):
     """
     description: str | None = ...
     """A description of the integration."""
+    data_rules: str | None = ...
+    """Data rules for the integration, provided as a JSON string."""
     create_time: datetime | None = ...
     """
     The time when the integration was created, in Universal Coordinated Time
@@ -12399,6 +13466,12 @@ class CreateIntegrationOutput(_SerdeShape):
     """
     errors: list[IntegrationError] | None = ...
     """Any errors associated with the integration."""
+    statistics: IntegrationStatistics | None = ...
+    """
+    Replication statistics for the integration. The service returns this
+    field only for integrations with an Amazon S3 Tables target, and only
+    when you describe a single integration.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -12826,6 +13899,340 @@ class CustomEngineVersionStatus(UnknownEnumMixin, StrEnum):
 class DatabaseInsightsMode(UnknownEnumMixin, StrEnum):
     STANDARD = "standard"
     ADVANCED = "advanced"
+
+@dataclass(kw_only=True)
+class DataGroup(_SerdeShape):
+    """
+    Describes a data group. A data group is a container for one or more
+    databases in an Aurora DB cluster that you manage as a single unit.
+
+    This data type is used as a response element in the `CreateDataGroup`,
+    `DeleteDataGroup`, `DescribeDataGroups`, `ModifyDataGroup`, and
+    `MoveDataGroup` actions.
+    """
+
+    db_cluster_identifier: str | None = ...
+    """The identifier of the DB cluster that contains the data group."""
+    target_db_cluster_identifier: str | None = ...
+    """
+    The identifier of the DB cluster that the data group is moving to. This
+    value is returned only while a move is pending.
+    """
+    data_group_name: str | None = ...
+    """The name of the data group."""
+    data_group_identifier: str | None = ...
+    """The identifier of the data group."""
+    data_group_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for the data group."""
+    kms_key_id: str | None = ...
+    """
+    The Amazon Web Services KMS key identifier for the key used to encrypt
+    the data group.
+    """
+    additional_encryption_context: dict[str, str] | None = ...
+    """
+    The encryption context for the data group. For more information, see
+    [Encryption
+    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
+    in the *Amazon Web Services Key Management Service Developer Guide*.
+    """
+    status: str | None = ...
+    """
+    The status of the data group.
+
+    Valid Values:
+
+    - `creating` -- Amazon RDS is creating the data group.
+
+    - `create-failed` -- Amazon RDS couldn't create the data group. This
+      status is final. Delete the data group and create it again.
+
+    - `active` -- The data group is ready to use.
+
+    - `modifying` -- Amazon RDS is modifying the data group.
+
+    - `preparing-for-move` -- Amazon RDS is preparing to move the data group
+      to the target DB cluster. Schema changes (DDL) are refused until the
+      move ends or is canceled. You can run `cancel-move`.
+
+    - `ready-to-move` -- The data group is ready to move. You can run
+      `execute-move` or `cancel-move`.
+
+    - `move-in-progress` -- Amazon RDS is moving the data group to the
+      target DB cluster. Writes to the data group are refused. You can't
+      cancel the move.
+
+    - `cancelling-move` -- Amazon RDS is canceling the move.
+
+    - `restoring` -- Amazon RDS is restoring the data group in a restored DB
+      cluster. The data group becomes `active` after the DB cluster has an
+      available writer DB instance.
+
+    - `inaccessible-encryption-credentials` -- Amazon RDS can't access the
+      KMS key for the data group. This status is final. Enabling the KMS key
+      again doesn't recover the data group. You can delete the data group,
+      or restore the DB cluster from a backup.
+
+    - `deleting` -- Amazon RDS is deleting the data group.
+    """
+    endpoint: str | None = ...
+    """
+    The writer endpoint of the data group. This value is returned only when
+    the data group endpoint is enabled.
+    """
+    reader_endpoint: str | None = ...
+    """
+    The reader endpoint of the data group. This value is returned only when
+    the data group endpoint is enabled.
+    """
+    hosted_zone_id: str | None = ...
+    """The ID of the Amazon Route 53 hosted zone of the data group endpoint."""
+    tag_list: list[Tag] | None = ...
+    """The tags assigned to the data group."""
+    data_group_create_time: datetime | None = ...
+    """
+    The time when the data group was created, in Universal Coordinated Time
+    (UTC).
+    """
+    storage_encryption_type: str | None = ...
+    """
+    The type of encryption used to protect data at rest in the data group.
+    Possible values:
+
+    - `none` -- The data group isn't encrypted.
+
+    - `sse-rds` -- The data group is encrypted using an Amazon Web Services
+      owned KMS key.
+
+    - `sse-kms` -- The data group is encrypted using a customer managed KMS
+      key or Amazon Web Services managed KMS key.
+    """
+
+@dataclass(kw_only=True)
+class DataGroupEndpointAlreadyExistsFault(ServiceError, _SerdeShape):
+    """
+    The specified data group endpoint name is already in use in your Amazon
+    Web Services account in the current Amazon Web Services Region. Specify
+    a different name.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DataGroupEndpointNameRequiredFault(ServiceError, _SerdeShape):
+    """
+    You must specify `DataGroupEndpointName` when you enable the data group
+    endpoint.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DataGroupEndpointQuotaExceededFault(ServiceError, _SerdeShape):
+    """
+    The request would result in you exceeding the allowed number of data
+    group endpoints.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DataGroupNameInUseFault(ServiceError, _SerdeShape):
+    """
+    The specified data group name is already in use on the DB cluster. For a
+    move, the name is in use on the target DB cluster.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DataGroupNotFoundFault(ServiceError, _SerdeShape):
+    """
+    Amazon RDS couldn't find the specified data group. Verify that the data
+    group identifier is correct.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DataGroupQuotaExceededFault(ServiceError, _SerdeShape):
+    """
+    The DB cluster already has the maximum number of data groups. For a
+    move, the target DB cluster already has the maximum number of data
+    groups.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DataGroupRestoreConfiguration(_SerdeShape):
+    """
+    Specifies a data group to restore with a DB cluster, and its encryption
+    settings.
+
+    This data type is used as a request parameter in the
+    `RestoreDBClusterFromSnapshot` and `RestoreDBClusterToPointInTime`
+    actions.
+    """
+
+    data_group_identifier: str
+    """
+    The identifier of the data group in the source DB cluster snapshot or
+    automated backup.
+    """
+    additional_encryption_context: dict[str, str] | None = ...
+    """
+    An optional set of non-secret key-value pairs that contains additional
+    contextual information about the data. For more information, see
+    [Encryption
+    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
+    in the *Amazon Web Services Key Management Service Developer Guide*.
+    """
+    kms_key_id: str | None = ...
+    """
+    The Amazon Web Services KMS key identifier for the key to use to encrypt
+    the restored data group. The Amazon Web Services KMS key identifier is
+    the key ARN, key ID, alias ARN, or alias name for the KMS key.
+
+    If you don't specify a KMS key, a data group that has its own KMS key
+    keeps that key, and a data group that uses the KMS key of the DB cluster
+    uses the KMS key of the restored DB cluster.
+    """
+
+class DataGroupRestoreConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `DataGroupRestoreConfiguration`."""
+
+    data_group_identifier: Required[str]
+    """
+    The identifier of the data group in the source DB cluster snapshot or
+    automated backup.
+    """
+    additional_encryption_context: Mapping[str, str] | None
+    """
+    An optional set of non-secret key-value pairs that contains additional
+    contextual information about the data. For more information, see
+    [Encryption
+    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
+    in the *Amazon Web Services Key Management Service Developer Guide*.
+    """
+    kms_key_id: str | None
+    """
+    The Amazon Web Services KMS key identifier for the key to use to encrypt
+    the restored data group. The Amazon Web Services KMS key identifier is
+    the key ARN, key ID, alias ARN, or alias name for the KMS key.
+
+    If you don't specify a KMS key, a data group that has its own KMS key
+    keeps that key, and a data group that uses the KMS key of the DB cluster
+    uses the KMS key of the restored DB cluster.
+    """
+
+@dataclass(kw_only=True)
+class DataGroupRestoreWindow(_SerdeShape):
+    """
+    Describes a time range to which you can restore a data group from an
+    automated backup of a DB cluster.
+
+    This data type is used as a response element in the
+    `DescribeDataGroupRestoreWindows` action.
+    """
+
+    data_group_identifier: str | None = ...
+    """The identifier of the data group."""
+    db_cluster_automated_backups_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the automated backup that contains the
+    data group.
+    """
+    kms_key_id: str | None = ...
+    """
+    The Amazon Web Services KMS key ARN for the key used to encrypt the data
+    group.
+    """
+    storage_encryption_type: str | None = ...
+    """
+    The type of encryption used to protect data at rest in the data group.
+    Possible values:
+
+    - `none` -- The data group isn't encrypted.
+
+    - `sse-rds` -- The data group is encrypted using an Amazon Web Services
+      owned KMS key.
+
+    - `sse-kms` -- The data group is encrypted using a customer managed KMS
+      key or Amazon Web Services managed KMS key.
+    """
+    additional_encryption_context: dict[str, str] | None = ...
+    """The encryption context for the data group."""
+    restore_window: RestoreWindow | None = ...
+    """
+    The earliest and latest times to which you can restore the data group
+    from the automated backup.
+    """
+
+@dataclass(kw_only=True)
+class DataGroupRestoreWindowNotFoundFault(ServiceError, _SerdeShape):
+    """
+    Amazon RDS didn't find a restore window for the specified data group or
+    automated backup. If you specified `RestoreToTime`, no restore window
+    contains that time.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+class DataGroupStatus(UnknownEnumMixin, StrEnum):
+    CREATING = "creating"
+    CREATE_FAILED = "create-failed"
+    ACTIVE = "active"
+    INACCESSIBLE_ENCRYPTION_CREDENTIALS = "inaccessible-encryption-credentials"
+    PREPARING_FOR_MOVE = "preparing-for-move"
+    CANCELLING_MOVE = "cancelling-move"
+    READY_TO_MOVE = "ready-to-move"
+    MOVE_IN_PROGRESS = "move-in-progress"
+    DELETING = "deleting"
+    RESTORING = "restoring"
+    MODIFYING = "modifying"
 
 @dataclass(kw_only=True)
 class DBCapacityReservation(_SerdeShape):
@@ -13637,18 +15044,40 @@ class DBCluster(_SerdeShape):
     """
     vpc_networking_enabled: bool | None = ...
     """
-    Indicates whether the DB cluster uses VPC-based networking.
+    Indicates whether the DB cluster uses VPC-based networking. The value is
+    `false` only for an Aurora PostgreSQL DB cluster without VPC networking.
 
-    This setting is applicable only for Aurora PostgreSQL clusters created
-    through express configuration.
+    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     """
     internet_access_gateway_enabled: bool | None = ...
     """
     Indicates whether the DB cluster has internet-based connectivity enabled
     through an internet access gateway.
 
-    This setting is applicable only for Aurora PostgreSQL clusters created
-    through express configuration.
+    Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    """
+    db_cluster_group_identifier: str | None = ...
+    """
+    The identifier of the DB cluster group that the DB cluster belongs to.
+
+    This value is returned only for a DB cluster that belongs to a DB
+    cluster group.
+    """
+    db_cluster_group_upgrade_wave: int | None = ...
+    """
+    The upgrade wave of the DB cluster in its DB cluster group. When the DB
+    cluster group is upgraded, Amazon RDS upgrades its member DB clusters in
+    waves, in ascending order of wave number.
+
+    This value is returned only for a DB cluster that belongs to a DB
+    cluster group.
+    """
+    custom_data_group_present: bool | None = ...
+    """Specifies whether the DB cluster contains data groups that you created."""
+    data_group_domain_identifier: str | None = ...
+    """
+    The identifier of the data group domain of the DB cluster. You can move
+    data groups only between DB clusters in the same data group domain.
     """
 
 @dataclass(kw_only=True)
@@ -13839,6 +15268,11 @@ class DBClusterAutomatedBackup(_SerdeShape):
     resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
     in the *Amazon Aurora User Guide*.
     """
+    custom_data_group_present: bool | None = ...
+    """
+    Specifies whether the automated backup contains data groups that you
+    created.
+    """
 
 @dataclass(kw_only=True)
 class DBClusterAutomatedBackupNotFoundFault(ServiceError, _SerdeShape):
@@ -14021,6 +15455,485 @@ class DBClusterEndpointQuotaExceededFault(ServiceError, _SerdeShape):
     to investigate a call. Members of the metadata are individually
     optional.
     """
+
+@dataclass(kw_only=True)
+class DBClusterGroup(_SerdeShape):
+    """
+    Describes a DB cluster group, including its settings, status, member DB
+    clusters, and routing endpoint.
+
+    This data type is used as a response element in the
+    `CreateDBClusterGroup`, `DeleteDBClusterGroup`,
+    `DescribeDBClusterGroups`, `ModifyDBClusterGroup`,
+    `RestoreDBClusterGroupFromSnapshot`, and
+    `RestoreDBClusterGroupToPointInTime` actions.
+    """
+
+    db_cluster_group_identifier: str | None = ...
+    """The identifier of the DB cluster group."""
+    db_cluster_group_resource_id: str | None = ...
+    """
+    The Amazon Web Services Region-unique, immutable identifier for the DB
+    cluster group.
+    """
+    db_cluster_group_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for the DB cluster group."""
+    status: str | None = ...
+    """
+    The status of the DB cluster group.
+
+    Valid Values:
+
+    - `creating` - Amazon RDS is creating the DB cluster group.
+
+    - `available` - The DB cluster group is ready to use.
+
+    - `modifying` - Amazon RDS is applying a change to the DB cluster group.
+
+    - `deleting` - Amazon RDS is deleting the DB cluster group.
+
+    - `incompatible-restore` - Amazon RDS couldn't restore the DB cluster
+      group.
+    """
+    engine: str | None = ...
+    """The database engine used by the DB cluster group."""
+    min_engine_version: str | None = ...
+    """
+    The lowest engine version among the member DB clusters of the DB cluster
+    group.
+    """
+    max_engine_version: str | None = ...
+    """
+    The highest engine version among the member DB clusters of the DB
+    cluster group.
+    """
+    pending_modified_values: DBClusterGroupPendingModifiedValues | None = ...
+    """Changes to the DB cluster group that are pending."""
+    preferred_maintenance_window: str | None = ...
+    """
+    The weekly time range during which system maintenance can occur, in
+    Universal Coordinated Time (UTC).
+    """
+    copy_tags_to_snapshot: bool | None = ...
+    """
+    Specifies whether tags are copied from the DB cluster group to snapshots
+    of the DB cluster group.
+    """
+    preferred_backup_window: str | None = ...
+    """
+    The daily time range during which automated backups are created, in
+    Universal Coordinated Time (UTC).
+    """
+    backup_retention_period: int | None = ...
+    """
+    The number of days for which automated backups of the DB cluster group
+    are retained.
+    """
+    earliest_restorable_time: datetime | None = ...
+    """
+    The earliest time to which the DB cluster group can be restored with
+    point-in-time restore.
+    """
+    latest_restorable_time: datetime | None = ...
+    """
+    The latest time to which the DB cluster group can be restored with
+    point-in-time restore.
+    """
+    db_cluster_group_create_time: datetime | None = ...
+    """
+    The time when the DB cluster group was created, in Universal Coordinated
+    Time (UTC).
+    """
+    deletion_protection: bool | None = ...
+    """
+    Specifies whether the DB cluster group has deletion protection enabled.
+    You can't delete the DB cluster group when deletion protection is
+    enabled.
+    """
+    routing_enabled: bool | None = ...
+    """Specifies whether routing is enabled for the DB cluster group."""
+    routing_endpoint_configuration_info: RoutingEndpointConfigurationInfo | None = ...
+    """
+    The details of the routing endpoint of the DB cluster group. This
+    element is returned only when routing is enabled.
+    """
+    tag_list: list[Tag] | None = ...
+    """The tags assigned to the DB cluster group."""
+    db_cluster_group_members: list[DBClusterGroupMember] | None = ...
+    """The DB clusters that are members of the DB cluster group."""
+    admin_username: str | None = ...
+    """
+    The name of the admin user that the routing endpoint uses to connect to
+    the member DB clusters.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupAlreadyExistsFault(ServiceError, _SerdeShape):
+    """
+    The specified DB cluster group identifier is already in use in your
+    Amazon Web Services account in the current Amazon Web Services Region.
+    Specify a different identifier.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupAutomatedBackup(_SerdeShape):
+    """
+    Contains the details of the automated backups of a DB cluster group,
+    including the restore window, retention period, and status.
+    """
+
+    engine: str | None = ...
+    """The database engine used by the DB cluster group."""
+    db_cluster_group_automated_backup_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) for the automated backups of the DB
+    cluster group.
+    """
+    db_cluster_group_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for the DB cluster group."""
+    db_cluster_group_identifier: str | None = ...
+    """The identifier of the DB cluster group."""
+    db_cluster_group_resource_id: str | None = ...
+    """The resource ID of the DB cluster group."""
+    restore_window: RestoreWindow | None = ...
+    """
+    The earliest and latest times to which you can restore the DB cluster
+    group from these automated backups.
+    """
+    region: str | None = ...
+    """The Amazon Web Services Region of the automated backups."""
+    status: str | None = ...
+    """
+    The status of the automated backups.
+
+    Valid Values:
+
+    - `creating` - Amazon RDS is creating the automated backups.
+
+    - `active` - Amazon RDS is backing up the DB cluster group.
+
+    - `retained` - The DB cluster group was deleted and Amazon RDS kept its
+      automated backups.
+
+    - `deleting` - Amazon RDS is deleting the automated backups.
+
+    The status is `retained` for the automated backups of a deleted DB
+    cluster group.
+    """
+    backup_retention_period: int | None = ...
+    """The number of days for which the automated backups are retained."""
+    preferred_backup_window: str | None = ...
+    """
+    The daily time range during which automated backups are created, in
+    Universal Coordinated Time (UTC).
+    """
+    db_cluster_group_create_time: datetime | None = ...
+    """
+    The time when the DB cluster group was created, in Universal Coordinated
+    Time (UTC).
+    """
+    tag_list: list[Tag] | None = ...
+    """The tags assigned to the automated backups of the DB cluster group."""
+
+@dataclass(kw_only=True)
+class DBClusterGroupAutomatedBackupMember(_SerdeShape):
+    """
+    Contains the details of a DB cluster that is covered by the automated
+    backups of a DB cluster group.
+    """
+
+    db_cluster_identifier: str | None = ...
+    """The identifier of the DB cluster."""
+    db_cluster_resource_id: str | None = ...
+    """The resource ID of the DB cluster."""
+    kms_key_id: str | None = ...
+    """
+    The Amazon Web Services Key Management Service (Amazon Web Services KMS)
+    key identifier for the encrypted DB cluster.
+    """
+    storage_encryption_type: str | None = ...
+    """The type of encryption used to protect the storage of the DB cluster."""
+    enable_iam_database_authentication: bool | None = ...
+    """
+    Specifies whether mapping of Identity and Access Management (IAM)
+    accounts to database accounts is enabled for the DB cluster.
+    """
+    engine_version: str | None = ...
+    """The engine version of the DB cluster."""
+    membership_interval: MembershipInterval | None = ...
+    """
+    The time interval during which the DB cluster was a member of the DB
+    cluster group.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupAutomatedBackupNotFoundFault(ServiceError, _SerdeShape):
+    """
+    The specified automated backup of the DB cluster group wasn't found.
+    Verify that the DB cluster group identifier or resource ID is correct.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+class DBClusterGroupAutomatedBackupStatus(UnknownEnumMixin, StrEnum):
+    ACTIVE = "active"
+    RETAINED = "retained"
+    DELETING = "deleting"
+    CREATING = "creating"
+
+class DBClusterGroupEngine(UnknownEnumMixin, StrEnum):
+    AURORA_POSTGRESQL = "aurora-postgresql"
+    AURORA_MYSQL = "aurora-mysql"
+
+@dataclass(kw_only=True)
+class DBClusterGroupMember(_SerdeShape):
+    """
+    Contains the details of a DB cluster that is a member of a DB cluster
+    group.
+    """
+
+    db_cluster_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for the DB cluster."""
+
+@dataclass(kw_only=True)
+class DBClusterGroupMemberQuotaExceededFault(ServiceError, _SerdeShape):
+    """
+    The DB cluster group already has the maximum number of member DB
+    clusters.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupMemberSnapshot(_SerdeShape):
+    """
+    Contains the details of the snapshot of a member DB cluster in a DB
+    cluster group snapshot.
+    """
+
+    db_cluster_identifier: str | None = ...
+    """The identifier of the DB cluster."""
+    db_cluster_resource_id: str | None = ...
+    """The resource ID of the DB cluster."""
+    kms_key_id: str | None = ...
+    """
+    The Amazon Web Services KMS key identifier for the encrypted DB cluster
+    snapshot.
+    """
+    engine_version: str | None = ...
+    """The engine version of the DB cluster."""
+    storage_encryption_type: str | None = ...
+    """
+    The type of encryption used to protect the storage of the DB cluster
+    snapshot.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupNotFoundFault(ServiceError, _SerdeShape):
+    """
+    The specified DB cluster group wasn't found. Verify that the DB cluster
+    group identifier is correct.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupPendingModifiedValues(_SerdeShape):
+    """Contains changes to a DB cluster group that are pending."""
+
+    engine_version: str | None = ...
+    """
+    The engine version that the member DB clusters of the DB cluster group
+    will be upgraded to.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupQuotaExceededFault(ServiceError, _SerdeShape):
+    """
+    The request would result in you exceeding the allowed number of DB
+    cluster groups. Delete DB cluster groups that you no longer need, or
+    request a quota increase.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupSnapshot(_SerdeShape):
+    """
+    Contains the details of a DB cluster group snapshot, including its type,
+    status, and the snapshots of its member DB clusters.
+    """
+
+    db_cluster_group_snapshot_identifier: str | None = ...
+    """The identifier of the DB cluster group snapshot."""
+    db_cluster_group_identifier: str | None = ...
+    """
+    The identifier of the DB cluster group that the snapshot was created
+    from.
+    """
+    db_cluster_group_resource_id: str | None = ...
+    """
+    The resource ID of the DB cluster group that the snapshot was created
+    from.
+    """
+    db_cluster_group_snapshot_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for the DB cluster group snapshot."""
+    snapshot_type: str | None = ...
+    """
+    The type of the DB cluster group snapshot.
+
+    Valid Values:
+
+    - `manual` - You created the snapshot.
+
+    - `automated` - Amazon RDS created the snapshot as an automated backup.
+
+    - `awsbackup` - Amazon Web Services Backup created the snapshot.
+    """
+    snapshot_create_time: datetime | None = ...
+    """
+    The time when the snapshot was taken, in Universal Coordinated Time
+    (UTC).
+    """
+    engine: str | None = ...
+    """
+    The database engine of the DB cluster group that the snapshot was
+    created from.
+    """
+    status: str | None = ...
+    """
+    The status of the DB cluster group snapshot.
+
+    Valid Values:
+
+    - `creating` - Amazon RDS is creating the snapshot.
+
+    - `available` - The snapshot is ready to use.
+
+    - `deleting` - Amazon RDS is deleting the snapshot.
+
+    - `failed` - Amazon RDS couldn't create the snapshot.
+    """
+    snapshot_database_time: datetime | None = ...
+    """
+    The point in time that the data in the snapshot reflects, in Universal
+    Coordinated Time (UTC).
+    """
+    db_cluster_group_member_snapshots: list[DBClusterGroupMemberSnapshot] | None = ...
+    """The snapshots of the member DB clusters."""
+    backup_retention_period: int | None = ...
+    """
+    The backup retention period of the DB cluster group when the snapshot
+    was taken.
+    """
+    preferred_backup_window: str | None = ...
+    """
+    The preferred backup window of the DB cluster group when the snapshot
+    was taken.
+    """
+    admin_username: str | None = ...
+    """
+    The name of the admin user of the DB cluster group when the snapshot was
+    taken.
+    """
+    tag_list: list[Tag] | None = ...
+    """The tags assigned to the DB cluster group snapshot."""
+
+@dataclass(kw_only=True)
+class DBClusterGroupSnapshotAlreadyExistsFault(ServiceError, _SerdeShape):
+    """
+    A DB cluster group snapshot with the specified identifier already
+    exists.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupSnapshotNotFoundFault(ServiceError, _SerdeShape):
+    """
+    The specified DB cluster group snapshot wasn't found. Verify that the
+    DB cluster group snapshot identifier is correct.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterGroupSnapshotQuotaExceededFault(ServiceError, _SerdeShape):
+    """
+    The request would result in you exceeding the allowed number of DB
+    cluster group snapshots. Delete DB cluster group snapshots that you no
+    longer need, or request a quota increase.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+class DBClusterGroupSnapshotStatus(UnknownEnumMixin, StrEnum):
+    AVAILABLE = "available"
+    CREATING = "creating"
+    DELETING = "deleting"
+    FAILED = "failed"
+
+class DBClusterGroupSnapshotType(UnknownEnumMixin, StrEnum):
+    MANUAL = "manual"
+    AUTOMATED = "automated"
+    AWS_BACKUP = "awsbackup"
+
+class DBClusterGroupStatus(UnknownEnumMixin, StrEnum):
+    CREATING = "creating"
+    AVAILABLE = "available"
+    DELETING = "deleting"
+    MODIFYING = "modifying"
+    INCOMPATIBLE_RESTORE = "incompatible-restore"
 
 @dataclass(kw_only=True)
 class DBClusterMember(_SerdeShape):
@@ -14245,6 +16158,10 @@ class DBClusterSnapshot(_SerdeShape):
     - `copying`
 
     - `creating`
+
+    - `deleted`
+
+    - `failed`
     """
     port: int | None = ...
     """
@@ -14352,6 +16269,11 @@ class DBClusterSnapshot(_SerdeShape):
     """
     db_system_id: str | None = ...
     """Reserved for future use."""
+    custom_data_group_present: bool | None = ...
+    """
+    Specifies whether the DB cluster snapshot contains data groups that you
+    created.
+    """
 
 @dataclass(kw_only=True)
 class DBClusterSnapshotAlreadyExistsFault(ServiceError, _SerdeShape):
@@ -14414,6 +16336,64 @@ class DBClusterSnapshotAttributesResult(_SerdeShape):
     """
     db_cluster_snapshot_attributes: list[DBClusterSnapshotAttribute] | None = ...
     """The list of attributes and values for the manual DB cluster snapshot."""
+
+@dataclass(kw_only=True)
+class DBClusterSnapshotDataGroup(_SerdeShape):
+    """
+    Describes a data group in a DB cluster snapshot.
+
+    This data type is used as a response element in the
+    `DescribeDBClusterSnapshotDataGroups` action.
+    """
+
+    db_cluster_snapshot_identifier: str | None = ...
+    """The identifier of the DB cluster snapshot."""
+    db_cluster_identifier: str | None = ...
+    """The identifier of the DB cluster that the snapshot was created from."""
+    data_group_name: str | None = ...
+    """The name of the data group."""
+    data_group_identifier: str | None = ...
+    """The identifier of the data group."""
+    db_cluster_snapshot_create_time: datetime | None = ...
+    """
+    The time when the DB cluster snapshot was created, in Universal
+    Coordinated Time (UTC).
+    """
+    kms_key_id: str | None = ...
+    """
+    The Amazon Web Services KMS key ARN for the key used to encrypt the data
+    group.
+    """
+    additional_encryption_context: dict[str, str] | None = ...
+    """The encryption context for the data group."""
+    storage_encryption_type: str | None = ...
+    """
+    The type of encryption used to protect data at rest in the data group.
+    Possible values:
+
+    - `none` -- The data group isn't encrypted.
+
+    - `sse-rds` -- The data group is encrypted using an Amazon Web Services
+      owned KMS key.
+
+    - `sse-kms` -- The data group is encrypted using a customer managed KMS
+      key or Amazon Web Services managed KMS key.
+    """
+
+@dataclass(kw_only=True)
+class DBClusterSnapshotDataGroupNotFoundFault(ServiceError, _SerdeShape):
+    """
+    Amazon RDS couldn't find the specified data group in the DB cluster
+    snapshot.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class DBClusterSnapshotNotFoundFault(ServiceError, _SerdeShape):
@@ -14640,6 +16620,8 @@ class DBEngineVersion(_SerdeShape):
     Indicates whether the DB engine version supports zero-ETL integrations
     with Amazon Redshift.
     """
+    supports_data_groups: bool | None = ...
+    """Specifies whether the DB engine version supports data groups."""
     serverless_v2_features_support: ServerlessV2FeaturesSupport | None = ...
     """
     Specifies any Aurora Serverless v2 properties or limits that differ
@@ -14648,6 +16630,11 @@ class DBEngineVersion(_SerdeShape):
     DB cluster. You can also retrieve the version of an existing DB cluster
     and check whether that version supports certain Aurora Serverless v2
     features before you attempt to use those features.
+    """
+    supports_db_cluster_group: bool | None = ...
+    """
+    Indicates whether you can add DB clusters that run this DB engine
+    version to a DB cluster group.
     """
 
 @dataclass(kw_only=True)
@@ -14696,6 +16683,18 @@ class DBInstance(_SerdeShape):
     Note:
         The endpoint might not be shown for instances with the status of
         `creating`.
+    """
+    primary_endpoint: PrimaryEndpoint | None = ...
+    """
+    Specifies the connection endpoint for the DB instance that currently has
+    the primary role.
+
+    This endpoint points to the new primary DB instance after a switchover,
+    so you don't have to connect to a different DNS name.
+
+    A read replica reports the same primary endpoint as the DB instance it
+    replicates from. When you promote a read replica, it reports its own
+    primary endpoint.
     """
     allocated_storage: int | None = ...
     """The amount of storage in gibibytes (GiB) allocated for the DB instance."""
@@ -15249,6 +17248,12 @@ class DBInstance(_SerdeShape):
     The identifier of the DB capacity reservation associated with this DB
     instance. Amazon RDS doesn't return this value if the DB instance
     doesn't use a DB capacity reservation.
+    """
+    vpc_networking_enabled: bool | None = ...
+    """
+    Indicates whether the DB instance uses VPC networking. For a DB instance
+    in an Aurora PostgreSQL DB cluster without VPC networking, the value is
+    `false`.
     """
 
 @dataclass(kw_only=True)
@@ -16519,7 +18524,34 @@ class DBSnapshot(_SerdeShape):
     allocated_storage: int | None = ...
     """Specifies the allocated storage size in gibibytes (GiB)."""
     status: str | None = ...
-    """Specifies the status of this DB snapshot."""
+    """
+    The status of this DB snapshot. Valid statuses are the following:
+
+    - `available` - The DB snapshot is complete. You can restore from it,
+      copy it, or share it.
+
+    - `creating` - Amazon RDS is creating the DB snapshot or copying data
+      into it.
+
+    - `pending` - A cross-Region copy of the DB snapshot is scheduled but
+      hasn't started yet.
+
+    - `upgrading` - Amazon RDS is upgrading the engine version of the DB
+      snapshot.
+
+    - `sharing` - Amazon RDS is modifying the accounts that the RDS Custom
+      DB snapshot is shared with.
+
+    - `deleted` - Amazon RDS is deleting the DB snapshot. The
+      `DeleteDBSnapshot` operation returns this status.
+
+    - `failed` - The DB snapshot couldn't be created, copied, or upgraded.
+      You can delete the DB snapshot.
+
+    - `unavailable` - The DB snapshot can't be used, for example because
+      the snapshot is corrupted. You can't recover the DB snapshot from
+      this state.
+    """
     port: int | None = ...
     """
     Specifies the port that the database engine was listening on at the time
@@ -16878,1619 +18910,6 @@ class DBSubnetGroup(_SerdeShape):
 class DBSubnetGroupAlreadyExistsFault(ServiceError, _SerdeShape):
     """`DBSubnetGroupName` is already used by an existing DB subnet group."""
 
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DBSubnetGroupDoesNotCoverEnoughAZs(ServiceError, _SerdeShape):
-    """
-    Subnets in the DB subnet group should cover at least two Availability
-    Zones unless there is only one Availability Zone.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DBSubnetGroupNotAllowedFault(ServiceError, _SerdeShape):
-    """
-    The DBSubnetGroup shouldn't be specified while creating read replicas
-    that lie in the same region as the source instance.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DBSubnetGroupNotFoundFault(ServiceError, _SerdeShape):
-    """`DBSubnetGroupName` doesn't refer to an existing DB subnet group."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DBSubnetGroupQuotaExceededFault(ServiceError, _SerdeShape):
-    """
-    The request would result in the user exceeding the allowed number of DB
-    subnet groups.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DBSubnetQuotaExceededFault(ServiceError, _SerdeShape):
-    """
-    The request would result in the user exceeding the allowed number of
-    subnets in a DB subnet groups.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DBUpgradeDependencyFailureFault(ServiceError, _SerdeShape):
-    """
-    The DB upgrade failed because a resource the DB depends on can't be
-    modified.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-class DefaultAuthScheme(UnknownEnumMixin, StrEnum):
-    IAM_AUTH = "IAM_AUTH"
-    NONE = "NONE"
-
-@dataclass(kw_only=True)
-class DeleteBlueGreenDeploymentInput(_SerdeShape):
-    """Dataclass for DeleteBlueGreenDeploymentInput structure."""
-
-    blue_green_deployment_identifier: str | None = ...
-    """
-    The unique identifier of the blue/green deployment to delete. This
-    parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match an existing blue/green deployment identifier.
-    """
-    delete_target: bool | None = ...
-    """
-    Specifies whether to delete the resources in the green environment. You
-    can't specify this option if the blue/green deployment
-    [status](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_BlueGreenDeployment.html)
-    is `SWITCHOVER_COMPLETED`.
-    """
-
-class DeleteBlueGreenDeploymentInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteBlueGreenDeploymentInput`."""
-
-    blue_green_deployment_identifier: Required[str]
-    """
-    The unique identifier of the blue/green deployment to delete. This
-    parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match an existing blue/green deployment identifier.
-    """
-    delete_target: bool | None
-    """
-    Specifies whether to delete the resources in the green environment. You
-    can't specify this option if the blue/green deployment
-    [status](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_BlueGreenDeployment.html)
-    is `SWITCHOVER_COMPLETED`.
-    """
-
-@dataclass(kw_only=True)
-class DeleteBlueGreenDeploymentOutput(_SerdeShape):
-    """Dataclass for DeleteBlueGreenDeploymentOutput structure."""
-
-    blue_green_deployment: BlueGreenDeployment | None = ...
-    """
-    Details about a blue/green deployment.
-
-    For more information, see [Using Amazon RDS Blue/Green Deployments for
-    database
-    updates](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html)
-    in the *Amazon RDS User Guide* and [Using Amazon RDS Blue/Green
-    Deployments for database
-    updates](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteCustomDBEngineVersionInput(_SerdeShape):
-    """Dataclass for DeleteCustomDBEngineVersionInput structure."""
-
-    engine: str | None = ...
-    """
-    The database engine.
-
-    RDS Custom for Oracle supports the following values:
-
-    - `custom-oracle-ee`
-
-    - `custom-oracle-ee-cdb`
-
-    - `custom-oracle-se2`
-
-    - `custom-oracle-se2-cdb`
-
-    RDS Custom for SQL Server supports the following values:
-
-    - `custom-sqlserver-ee`
-
-    - `custom-sqlserver-se`
-
-    - `custom-sqlserver-web`
-
-    - `custom-sqlserver-dev`
-
-    RDS for SQL Server supports the following values:
-
-    - `sqlserver-ee` (Bring Your Own Media)
-
-    - `sqlserver-se` (Bring Your Own Media)
-
-    - `sqlserver-dev-ee`
-    """
-    engine_version: str | None = ...
-    """
-    The custom engine version (CEV) for your DB instance. This option is
-    required for RDS Custom, but optional for Amazon RDS. The combination of
-    `Engine` and `EngineVersion` is unique per customer per Amazon Web
-    Services Region.
-    """
-
-class DeleteCustomDBEngineVersionInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteCustomDBEngineVersionInput`."""
-
-    engine: Required[str]
-    """
-    The database engine.
-
-    RDS Custom for Oracle supports the following values:
-
-    - `custom-oracle-ee`
-
-    - `custom-oracle-ee-cdb`
-
-    - `custom-oracle-se2`
-
-    - `custom-oracle-se2-cdb`
-
-    RDS Custom for SQL Server supports the following values:
-
-    - `custom-sqlserver-ee`
-
-    - `custom-sqlserver-se`
-
-    - `custom-sqlserver-web`
-
-    - `custom-sqlserver-dev`
-
-    RDS for SQL Server supports the following values:
-
-    - `sqlserver-ee` (Bring Your Own Media)
-
-    - `sqlserver-se` (Bring Your Own Media)
-
-    - `sqlserver-dev-ee`
-    """
-    engine_version: Required[str]
-    """
-    The custom engine version (CEV) for your DB instance. This option is
-    required for RDS Custom, but optional for Amazon RDS. The combination of
-    `Engine` and `EngineVersion` is unique per customer per Amazon Web
-    Services Region.
-    """
-
-@dataclass(kw_only=True)
-class DeleteCustomDBEngineVersionOutput(_SerdeShape):
-    """
-    This data type is used as a response element in the action
-    `DescribeDBEngineVersions`.
-    """
-
-    engine: str | None = ...
-    """The name of the database engine."""
-    major_engine_version: str | None = ...
-    """The major engine version of the CEV."""
-    engine_version: str | None = ...
-    """The version number of the database engine."""
-    database_installation_files_s3_bucket_name: str | None = ...
-    """
-    The name of the Amazon S3 bucket that contains your database
-    installation files.
-    """
-    database_installation_files_s3_prefix: str | None = ...
-    """
-    The Amazon S3 directory that contains the database installation files.
-    If not specified, then no prefix is assumed.
-    """
-    database_installation_files: list[str] | None = ...
-    """
-    The database installation files (ISO and EXE) that were uploaded to
-    Amazon S3 and used to import the database engine version to Amazon RDS.
-    Returned for RDS for SQL Server engine versions (`sqlserver-ee`,
-    `sqlserver-se`, and `sqlserver-dev-ee`) created from customer-supplied
-    installation media.
-    """
-    custom_db_engine_version_manifest: str | None = ...
-    """
-    JSON string that lists the installation files and parameters that RDS
-    Custom uses to create a custom engine version (CEV). RDS Custom applies
-    the patches in the order in which they're listed in the manifest. You
-    can set the Oracle home, Oracle base, and UNIX/Linux user and group
-    using the installation parameters. For more information, see [JSON
-    fields in the CEV
-    manifest](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-cev.preparing.html#custom-cev.preparing.manifest.fields)
-    in the *Amazon RDS User Guide*.
-    """
-    db_parameter_group_family: str | None = ...
-    """The name of the DB parameter group family for the database engine."""
-    db_engine_description: str | None = ...
-    """The description of the database engine."""
-    db_engine_version_arn: str | None = ...
-    """The ARN of the custom engine version."""
-    db_engine_version_description: str | None = ...
-    """The description of the database engine version."""
-    default_character_set: CharacterSet | None = ...
-    """
-    The default character set for new instances of this engine version, if
-    the `CharacterSetName` parameter of the CreateDBInstance API isn't
-    specified.
-    """
-    failure_reason: str | None = ...
-    """
-    The reason that the custom engine version creation failed with an
-    `incompatible-installation-media` status. Applicable to RDS for SQL
-    Server engine versions (`sqlserver-ee`, `sqlserver-se`, and
-    `sqlserver-dev-ee`).
-    """
-    image: CustomDBEngineVersionAMI | None = ...
-    """The EC2 image"""
-    db_engine_media_type: str | None = ...
-    """
-    The source of the installation media for this engine version. A value of
-    `Customer Provided` indicates that the engine version was created from
-    customer-supplied installation media using
-    `CreateCustomDBEngineVersion`. Applicable to RDS Custom for SQL Server
-    and to RDS for SQL Server engine versions (`sqlserver-ee` and
-    `sqlserver-se` with the `bring-your-own-media` license model, and
-    `sqlserver-dev-ee`).
-    """
-    kms_key_id: str | None = ...
-    """
-    The Amazon Web Services KMS key identifier for an encrypted CEV. This
-    parameter is required for RDS Custom, but optional for Amazon RDS.
-    """
-    create_time: datetime | None = ...
-    """The creation time of the DB engine version."""
-    supported_character_sets: list[CharacterSet] | None = ...
-    """
-    A list of the character sets supported by this engine for the
-    `CharacterSetName` parameter of the `CreateDBInstance` operation.
-    """
-    supported_nchar_character_sets: list[CharacterSet] | None = ...
-    """
-    A list of the character sets supported by the Oracle DB engine for the
-    `NcharCharacterSetName` parameter of the `CreateDBInstance` operation.
-    """
-    valid_upgrade_target: list[UpgradeTarget] | None = ...
-    """
-    A list of engine versions that this database engine version can be
-    upgraded to.
-    """
-    supported_timezones: list[Timezone] | None = ...
-    """
-    A list of the time zones supported by this engine for the `Timezone`
-    parameter of the `CreateDBInstance` action.
-    """
-    exportable_log_types: list[str] | None = ...
-    """
-    The types of logs that the database engine has available for export to
-    CloudWatch Logs.
-    """
-    supports_log_exports_to_cloudwatch_logs: bool | None = ...
-    """
-    Indicates whether the engine version supports exporting the log types
-    specified by ExportableLogTypes to CloudWatch Logs.
-    """
-    supports_read_replica: bool | None = ...
-    """Indicates whether the database engine version supports read replicas."""
-    supported_engine_modes: list[str] | None = ...
-    """A list of the supported DB engine modes."""
-    supported_feature_names: list[str] | None = ...
-    """
-    A list of features supported by the DB engine.
-
-    The supported features vary by DB engine and DB engine version.
-
-    To determine the supported features for a specific DB engine and DB
-    engine version using the CLI, use the following command:
-
-    `aws rds describe-db-engine-versions --engine <engine_name> --engine-version <engine_version>`
-
-    For example, to determine the supported features for RDS for PostgreSQL
-    version 13.3 using the CLI, use the following command:
-
-    `aws rds describe-db-engine-versions --engine postgres --engine-version 13.3`
-
-    The supported features are listed under `SupportedFeatureNames` in the
-    output.
-    """
-    status: str | None = ...
-    """The status of the DB engine version, either `available` or `deprecated`."""
-    supports_parallel_query: bool | None = ...
-    """
-    Indicates whether you can use Aurora parallel query with a specific DB
-    engine version.
-    """
-    supports_global_databases: bool | None = ...
-    """
-    Indicates whether you can use Aurora global databases with a specific DB
-    engine version.
-    """
-    tag_list: list[Tag] | None = ...
-    """
-    A list of tags.
-
-    For more information, see [Tagging Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
-    in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    supports_babelfish: bool | None = ...
-    """
-    Indicates whether the engine version supports Babelfish for Aurora
-    PostgreSQL.
-    """
-    supports_limitless_database: bool | None = ...
-    """
-    Indicates whether the DB engine version supports Aurora Limitless
-    Database.
-    """
-    supports_certificate_rotation_without_restart: bool | None = ...
-    """
-    Indicates whether the engine version supports rotating the server
-    certificate without rebooting the DB instance.
-    """
-    supported_ca_certificate_identifiers: list[str] | None = ...
-    """
-    A list of the supported CA certificate identifiers.
-
-    For more information, see [Using SSL/TLS to encrypt a connection to a DB
-    instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon RDS User Guide* and [Using SSL/TLS to encrypt a
-    connection to a DB
-    cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    supports_local_write_forwarding: bool | None = ...
-    """
-    Indicates whether the DB engine version supports forwarding write
-    operations from reader DB instances to the writer DB instance in the DB
-    cluster. By default, write operations aren't allowed on reader DB
-    instances.
-
-    Valid for: Aurora DB clusters only
-    """
-    supports_integrations: bool | None = ...
-    """
-    Indicates whether the DB engine version supports zero-ETL integrations
-    with Amazon Redshift.
-    """
-    serverless_v2_features_support: ServerlessV2FeaturesSupport | None = ...
-    """
-    Specifies any Aurora Serverless v2 properties or limits that differ
-    between Aurora engine versions. You can test the values of this
-    attribute when deciding which Aurora version to use in a new or upgraded
-    DB cluster. You can also retrieve the version of an existing DB cluster
-    and check whether that version supports certain Aurora Serverless v2
-    features before you attempt to use those features.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterAutomatedBackupInput(_SerdeShape):
-    """Dataclass for DeleteDBClusterAutomatedBackupInput structure."""
-
-    db_cluster_resource_id: str | None = ...
-    """
-    The identifier for the source DB cluster, which can't be changed and
-    which is unique to an Amazon Web Services Region.
-    """
-
-class DeleteDBClusterAutomatedBackupInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBClusterAutomatedBackupInput`."""
-
-    db_cluster_resource_id: Required[str]
-    """
-    The identifier for the source DB cluster, which can't be changed and
-    which is unique to an Amazon Web Services Region.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterAutomatedBackupOutput(_SerdeShape):
-    """Dataclass for DeleteDBClusterAutomatedBackupOutput structure."""
-
-    db_cluster_automated_backup: DBClusterAutomatedBackup | None = ...
-    """
-    An automated backup of a DB cluster. It consists of system backups,
-    transaction logs, and the database cluster properties that existed at
-    the time you deleted the source cluster.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterEndpointInput(_SerdeShape):
-    """Dataclass for DeleteDBClusterEndpointInput structure."""
-
-    db_cluster_endpoint_identifier: str | None = ...
-    """
-    The identifier associated with the custom endpoint. This parameter is
-    stored as a lowercase string.
-    """
-
-class DeleteDBClusterEndpointInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBClusterEndpointInput`."""
-
-    db_cluster_endpoint_identifier: Required[str]
-    """
-    The identifier associated with the custom endpoint. This parameter is
-    stored as a lowercase string.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterEndpointOutput(_SerdeShape):
-    """
-    This data type represents the information you need to connect to an
-    Amazon Aurora DB cluster. This data type is used as a response element
-    in the following actions:
-
-    - `CreateDBClusterEndpoint`
-
-    - `DescribeDBClusterEndpoints`
-
-    - `ModifyDBClusterEndpoint`
-
-    - `DeleteDBClusterEndpoint`
-
-    For the data structure that represents Amazon RDS DB instance endpoints,
-    see `Endpoint`.
-    """
-
-    db_cluster_endpoint_identifier: str | None = ...
-    """
-    The identifier associated with the endpoint. This parameter is stored as
-    a lowercase string.
-    """
-    db_cluster_identifier: str | None = ...
-    """
-    The DB cluster identifier of the DB cluster associated with the
-    endpoint. This parameter is stored as a lowercase string.
-    """
-    db_cluster_endpoint_resource_identifier: str | None = ...
-    """
-    A unique system-generated identifier for an endpoint. It remains the
-    same for the whole life of the endpoint.
-    """
-    endpoint: str | None = ...
-    """The DNS address of the endpoint."""
-    status: str | None = ...
-    """
-    The current status of the endpoint. One of: `creating`, `available`,
-    `deleting`, `inactive`, `modifying`. The `inactive` state applies to an
-    endpoint that can't be used for a certain kind of cluster, such as a
-    `writer` endpoint for a read-only secondary cluster in a global
-    database.
-    """
-    endpoint_type: str | None = ...
-    """The type of the endpoint. One of: `READER`, `WRITER`, `CUSTOM`."""
-    custom_endpoint_type: str | None = ...
-    """
-    The type associated with a custom endpoint. One of: `READER`, `WRITER`,
-    `ANY`.
-    """
-    static_members: list[str] | None = ...
-    """
-    List of DB instance identifiers that are part of the custom endpoint
-    group.
-    """
-    excluded_members: list[str] | None = ...
-    """
-    List of DB instance identifiers that aren't part of the custom endpoint
-    group. All other eligible instances are reachable through the custom
-    endpoint. Only relevant if the list of static members is empty.
-    """
-    db_cluster_endpoint_arn: str | None = ...
-    """The Amazon Resource Name (ARN) for the endpoint."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterInput(_SerdeShape):
-    """"""
-
-    db_cluster_identifier: str | None = ...
-    """
-    The DB cluster identifier for the DB cluster to be deleted. This
-    parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match an existing DBClusterIdentifier.
-    """
-    skip_final_snapshot: bool | None = ...
-    """
-    Specifies whether to skip the creation of a final DB cluster snapshot
-    before RDS deletes the DB cluster. If you set this value to `true`, RDS
-    doesn't create a final DB cluster snapshot. If you set this value to
-    `false` or don't specify it, RDS creates a DB cluster snapshot before
-    it deletes the DB cluster. By default, this parameter is disabled, so
-    RDS creates a final DB cluster snapshot.
-
-    Note:
-        If `SkipFinalSnapshot` is disabled, you must specify a value for the
-        `FinalDBSnapshotIdentifier` parameter.
-    """
-    final_db_snapshot_identifier: str | None = ...
-    """
-    The DB cluster snapshot identifier of the new DB cluster snapshot
-    created when `SkipFinalSnapshot` is disabled.
-
-    Note:
-        If you specify this parameter and also skip the creation of a final DB
-        cluster snapshot with the `SkipFinalShapshot` parameter, the request
-        results in an error.
-
-    Constraints:
-
-    - Must be 1 to 255 letters, numbers, or hyphens.
-
-    - First character must be a letter
-
-    - Can't end with a hyphen or contain two consecutive hyphens
-    """
-    delete_automated_backups: bool | None = ...
-    """
-    Specifies whether to remove automated backups immediately after the DB
-    cluster is deleted. This parameter isn't case-sensitive. The default is
-    to remove automated backups immediately after the DB cluster is deleted,
-    unless the Amazon Web Services Backup policy specifies a point-in-time
-    restore rule.
-    """
-
-class DeleteDBClusterInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBClusterInput`."""
-
-    db_cluster_identifier: Required[str]
-    """
-    The DB cluster identifier for the DB cluster to be deleted. This
-    parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match an existing DBClusterIdentifier.
-    """
-    skip_final_snapshot: bool | None
-    """
-    Specifies whether to skip the creation of a final DB cluster snapshot
-    before RDS deletes the DB cluster. If you set this value to `true`, RDS
-    doesn't create a final DB cluster snapshot. If you set this value to
-    `false` or don't specify it, RDS creates a DB cluster snapshot before
-    it deletes the DB cluster. By default, this parameter is disabled, so
-    RDS creates a final DB cluster snapshot.
-
-    Note:
-        If `SkipFinalSnapshot` is disabled, you must specify a value for the
-        `FinalDBSnapshotIdentifier` parameter.
-    """
-    final_db_snapshot_identifier: str | None
-    """
-    The DB cluster snapshot identifier of the new DB cluster snapshot
-    created when `SkipFinalSnapshot` is disabled.
-
-    Note:
-        If you specify this parameter and also skip the creation of a final DB
-        cluster snapshot with the `SkipFinalShapshot` parameter, the request
-        results in an error.
-
-    Constraints:
-
-    - Must be 1 to 255 letters, numbers, or hyphens.
-
-    - First character must be a letter
-
-    - Can't end with a hyphen or contain two consecutive hyphens
-    """
-    delete_automated_backups: bool | None
-    """
-    Specifies whether to remove automated backups immediately after the DB
-    cluster is deleted. This parameter isn't case-sensitive. The default is
-    to remove automated backups immediately after the DB cluster is deleted,
-    unless the Amazon Web Services Backup policy specifies a point-in-time
-    restore rule.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterOutput(_SerdeShape):
-    """Dataclass for DeleteDBClusterOutput structure."""
-
-    db_cluster: DBCluster | None = ...
-    """
-    Contains the details of an Amazon Aurora DB cluster or Multi-AZ DB
-    cluster.
-
-    For an Amazon Aurora DB cluster, this data type is used as a response
-    element in the operations `CreateDBCluster`, `DeleteDBCluster`,
-    `DescribeDBClusters`, `FailoverDBCluster`, `ModifyDBCluster`,
-    `PromoteReadReplicaDBCluster`, `RestoreDBClusterFromS3`,
-    `RestoreDBClusterFromSnapshot`, `RestoreDBClusterToPointInTime`,
-    `StartDBCluster`, and `StopDBCluster`.
-
-    For a Multi-AZ DB cluster, this data type is used as a response element
-    in the operations `CreateDBCluster`, `DeleteDBCluster`,
-    `DescribeDBClusters`, `FailoverDBCluster`, `ModifyDBCluster`,
-    `RebootDBCluster`, `RestoreDBClusterFromSnapshot`, and
-    `RestoreDBClusterToPointInTime`.
-
-    For more information on Amazon Aurora DB clusters, see [What is Amazon
-    Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
-    in the *Amazon Aurora User Guide.*
-
-    For more information on Multi-AZ DB clusters, see [Multi-AZ deployments
-    with two readable standby DB
-    instances](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html)
-    in the *Amazon RDS User Guide.*
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterParameterGroupInput(_SerdeShape):
-    """"""
-
-    db_cluster_parameter_group_name: str | None = ...
-    """
-    The name of the DB cluster parameter group.
-
-    Constraints:
-
-    - Must be the name of an existing DB cluster parameter group.
-
-    - You can't delete a default DB cluster parameter group.
-
-    - Can't be associated with any DB clusters.
-    """
-
-class DeleteDBClusterParameterGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBClusterParameterGroupInput`."""
-
-    db_cluster_parameter_group_name: Required[str]
-    """
-    The name of the DB cluster parameter group.
-
-    Constraints:
-
-    - Must be the name of an existing DB cluster parameter group.
-
-    - You can't delete a default DB cluster parameter group.
-
-    - Can't be associated with any DB clusters.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterParameterGroupOutput(_SerdeShape):
-    """Dataclass for DeleteDBClusterParameterGroupOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterSnapshotInput(_SerdeShape):
-    """"""
-
-    db_cluster_snapshot_identifier: str | None = ...
-    """
-    The identifier of the DB cluster snapshot to delete.
-
-    Constraints: Must be the name of an existing DB cluster snapshot in the
-    `available` state.
-    """
-
-class DeleteDBClusterSnapshotInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBClusterSnapshotInput`."""
-
-    db_cluster_snapshot_identifier: Required[str]
-    """
-    The identifier of the DB cluster snapshot to delete.
-
-    Constraints: Must be the name of an existing DB cluster snapshot in the
-    `available` state.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBClusterSnapshotOutput(_SerdeShape):
-    """Dataclass for DeleteDBClusterSnapshotOutput structure."""
-
-    db_cluster_snapshot: DBClusterSnapshot | None = ...
-    """
-    Contains the details for an Amazon RDS DB cluster snapshot
-
-    This data type is used as a response element in the
-    `DescribeDBClusterSnapshots` action.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBInstanceAutomatedBackupInput(_SerdeShape):
-    """Parameter input for the `DeleteDBInstanceAutomatedBackup` operation."""
-
-    dbi_resource_id: str | None = ...
-    """
-    The identifier for the source DB instance, which can't be changed and
-    which is unique to an Amazon Web Services Region.
-    """
-    db_instance_automated_backups_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the automated backups to delete, for
-    example,
-    `arn:aws:rds:us-east-1:123456789012:auto-backup:ab-L2IJCEXJP7XQ7HOJ4SIEXAMPLE`.
-
-    This setting doesn't apply to RDS Custom.
-    """
-
-class DeleteDBInstanceAutomatedBackupInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBInstanceAutomatedBackupInput`."""
-
-    dbi_resource_id: str | None
-    """
-    The identifier for the source DB instance, which can't be changed and
-    which is unique to an Amazon Web Services Region.
-    """
-    db_instance_automated_backups_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the automated backups to delete, for
-    example,
-    `arn:aws:rds:us-east-1:123456789012:auto-backup:ab-L2IJCEXJP7XQ7HOJ4SIEXAMPLE`.
-
-    This setting doesn't apply to RDS Custom.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBInstanceAutomatedBackupOutput(_SerdeShape):
-    """Dataclass for DeleteDBInstanceAutomatedBackupOutput structure."""
-
-    db_instance_automated_backup: DBInstanceAutomatedBackup | None = ...
-    """
-    An automated backup of a DB instance. It consists of system backups,
-    transaction logs, and the database instance properties that existed at
-    the time you deleted the source instance.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBInstanceInput(_SerdeShape):
-    """"""
-
-    db_instance_identifier: str | None = ...
-    """
-    The DB instance identifier for the DB instance to be deleted. This
-    parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the name of an existing DB instance.
-    """
-    skip_final_snapshot: bool | None = ...
-    """
-    Specifies whether to skip the creation of a final DB snapshot before
-    deleting the instance. If you enable this parameter, RDS doesn't create
-    a DB snapshot. If you don't enable this parameter, RDS creates a DB
-    snapshot before the DB instance is deleted. By default, skip isn't
-    enabled, and the DB snapshot is created.
-
-    Note:
-        If you don't enable this parameter, you must specify the
-        `FinalDBSnapshotIdentifier` parameter.
-
-    When a DB instance is in a failure state and has a status of `failed`,
-    `incompatible-restore`, or `incompatible-network`, RDS can delete the
-    instance only if you enable this parameter.
-
-    If you delete a read replica or an RDS Custom instance, you must enable
-    this setting.
-
-    This setting is required for RDS Custom.
-    """
-    final_db_snapshot_identifier: str | None = ...
-    """
-    The `DBSnapshotIdentifier` of the new `DBSnapshot` created when the
-    `SkipFinalSnapshot` parameter is disabled.
-
-    Note:
-        If you enable this parameter and also enable SkipFinalShapshot, the
-        command results in an error.
-
-    This setting doesn't apply to RDS Custom.
-
-    Constraints:
-
-    - Must be 1 to 255 letters or numbers.
-
-    - First character must be a letter.
-
-    - Can't end with a hyphen or contain two consecutive hyphens.
-
-    - Can't be specified when deleting a read replica.
-    """
-    delete_automated_backups: bool | None = ...
-    """
-    Specifies whether to remove automated backups immediately after the DB
-    instance is deleted. This parameter isn't case-sensitive. The default
-    is to remove automated backups immediately after the DB instance is
-    deleted.
-    """
-
-class DeleteDBInstanceInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBInstanceInput`."""
-
-    db_instance_identifier: Required[str]
-    """
-    The DB instance identifier for the DB instance to be deleted. This
-    parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the name of an existing DB instance.
-    """
-    skip_final_snapshot: bool | None
-    """
-    Specifies whether to skip the creation of a final DB snapshot before
-    deleting the instance. If you enable this parameter, RDS doesn't create
-    a DB snapshot. If you don't enable this parameter, RDS creates a DB
-    snapshot before the DB instance is deleted. By default, skip isn't
-    enabled, and the DB snapshot is created.
-
-    Note:
-        If you don't enable this parameter, you must specify the
-        `FinalDBSnapshotIdentifier` parameter.
-
-    When a DB instance is in a failure state and has a status of `failed`,
-    `incompatible-restore`, or `incompatible-network`, RDS can delete the
-    instance only if you enable this parameter.
-
-    If you delete a read replica or an RDS Custom instance, you must enable
-    this setting.
-
-    This setting is required for RDS Custom.
-    """
-    final_db_snapshot_identifier: str | None
-    """
-    The `DBSnapshotIdentifier` of the new `DBSnapshot` created when the
-    `SkipFinalSnapshot` parameter is disabled.
-
-    Note:
-        If you enable this parameter and also enable SkipFinalShapshot, the
-        command results in an error.
-
-    This setting doesn't apply to RDS Custom.
-
-    Constraints:
-
-    - Must be 1 to 255 letters or numbers.
-
-    - First character must be a letter.
-
-    - Can't end with a hyphen or contain two consecutive hyphens.
-
-    - Can't be specified when deleting a read replica.
-    """
-    delete_automated_backups: bool | None
-    """
-    Specifies whether to remove automated backups immediately after the DB
-    instance is deleted. This parameter isn't case-sensitive. The default
-    is to remove automated backups immediately after the DB instance is
-    deleted.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBInstanceOutput(_SerdeShape):
-    """Dataclass for DeleteDBInstanceOutput structure."""
-
-    db_instance: DBInstance | None = ...
-    """
-    Contains the details of an Amazon RDS DB instance.
-
-    This data type is used as a response element in the operations
-    `CreateDBInstance`, `CreateDBInstanceReadReplica`, `DeleteDBInstance`,
-    `DescribeDBInstances`, `ModifyDBInstance`, `PromoteReadReplica`,
-    `RebootDBInstance`, `RestoreDBInstanceFromDBSnapshot`,
-    `RestoreDBInstanceFromS3`, `RestoreDBInstanceToPointInTime`,
-    `StartDBInstance`, and `StopDBInstance`.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBParameterGroupInput(_SerdeShape):
-    """"""
-
-    db_parameter_group_name: str | None = ...
-    """
-    The name of the DB parameter group.
-
-    Constraints:
-
-    - Must be the name of an existing DB parameter group
-
-    - You can't delete a default DB parameter group
-
-    - Can't be associated with any DB instances
-    """
-
-class DeleteDBParameterGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBParameterGroupInput`."""
-
-    db_parameter_group_name: Required[str]
-    """
-    The name of the DB parameter group.
-
-    Constraints:
-
-    - Must be the name of an existing DB parameter group
-
-    - You can't delete a default DB parameter group
-
-    - Can't be associated with any DB instances
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBParameterGroupOutput(_SerdeShape):
-    """Dataclass for DeleteDBParameterGroupOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBProxyEndpointInput(_SerdeShape):
-    """Dataclass for DeleteDBProxyEndpointInput structure."""
-
-    db_proxy_endpoint_name: str | None = ...
-    """The name of the DB proxy endpoint to delete."""
-
-class DeleteDBProxyEndpointInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBProxyEndpointInput`."""
-
-    db_proxy_endpoint_name: Required[str]
-    """The name of the DB proxy endpoint to delete."""
-
-@dataclass(kw_only=True)
-class DeleteDBProxyEndpointOutput(_SerdeShape):
-    """Dataclass for DeleteDBProxyEndpointOutput structure."""
-
-    db_proxy_endpoint: DBProxyEndpoint | None = ...
-    """
-    The data structure representing the details of the DB proxy endpoint
-    that you delete.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBProxyInput(_SerdeShape):
-    """Dataclass for DeleteDBProxyInput structure."""
-
-    db_proxy_name: str | None = ...
-    """The name of the DB proxy to delete."""
-
-class DeleteDBProxyInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBProxyInput`."""
-
-    db_proxy_name: Required[str]
-    """The name of the DB proxy to delete."""
-
-@dataclass(kw_only=True)
-class DeleteDBProxyOutput(_SerdeShape):
-    """Dataclass for DeleteDBProxyOutput structure."""
-
-    db_proxy: DBProxy | None = ...
-    """
-    The data structure representing the details of the DB proxy that you
-    delete.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBSecurityGroupInput(_SerdeShape):
-    """"""
-
-    db_security_group_name: str | None = ...
-    """
-    The name of the DB security group to delete.
-
-    Note:
-        You can't delete the default DB security group.
-
-    Constraints:
-
-    - Must be 1 to 255 letters, numbers, or hyphens.
-
-    - First character must be a letter
-
-    - Can't end with a hyphen or contain two consecutive hyphens
-
-    - Must not be \"Default\"
-    """
-
-class DeleteDBSecurityGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBSecurityGroupInput`."""
-
-    db_security_group_name: Required[str]
-    """
-    The name of the DB security group to delete.
-
-    Note:
-        You can't delete the default DB security group.
-
-    Constraints:
-
-    - Must be 1 to 255 letters, numbers, or hyphens.
-
-    - First character must be a letter
-
-    - Can't end with a hyphen or contain two consecutive hyphens
-
-    - Must not be \"Default\"
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBSecurityGroupOutput(_SerdeShape):
-    """Dataclass for DeleteDBSecurityGroupOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBShardGroupInput(_SerdeShape):
-    """Dataclass for DeleteDBShardGroupInput structure."""
-
-    db_shard_group_identifier: str | None = ...
-    """The name of the DB shard group to delete."""
-
-class DeleteDBShardGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBShardGroupInput`."""
-
-    db_shard_group_identifier: Required[str]
-    """The name of the DB shard group to delete."""
-
-@dataclass(kw_only=True)
-class DeleteDBShardGroupOutput(_SerdeShape):
-    """Contains the details for an Amazon RDS DB shard group."""
-
-    db_shard_group_resource_id: str | None = ...
-    """
-    The Amazon Web Services Region-unique, immutable identifier for the DB
-    shard group.
-    """
-    db_shard_group_identifier: str | None = ...
-    """The name of the DB shard group."""
-    db_cluster_identifier: str | None = ...
-    """The name of the primary DB cluster for the DB shard group."""
-    max_acu: float | None = ...
-    """
-    The maximum capacity of the DB shard group in Aurora capacity units
-    (ACUs).
-    """
-    min_acu: float | None = ...
-    """
-    The minimum capacity of the DB shard group in Aurora capacity units
-    (ACUs).
-    """
-    compute_redundancy: int | None = ...
-    """
-    Specifies whether to create standby DB shard groups for the DB shard
-    group. Valid values are the following:
-
-    - 0 - Creates a DB shard group without a standby DB shard group. This is
-      the default value.
-
-    - 1 - Creates a DB shard group with a standby DB shard group in a
-      different Availability Zone (AZ).
-
-    - 2 - Creates a DB shard group with two standby DB shard groups in two
-      different AZs.
-    """
-    status: str | None = ...
-    """The status of the DB shard group."""
-    publicly_accessible: bool | None = ...
-    """
-    Indicates whether the DB shard group is publicly accessible.
-
-    When the DB shard group is publicly accessible, its Domain Name System
-    (DNS) endpoint resolves to the private IP address from within the DB
-    shard group's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB shard group's VPC. Access to the DB
-    shard group is ultimately controlled by the security group it uses. That
-    public access isn't permitted if the security group assigned to the DB
-    shard group doesn't permit it.
-
-    When the DB shard group isn't publicly accessible, it is an internal DB
-    shard group with a DNS name that resolves to a private IP address.
-
-    For more information, see CreateDBShardGroup.
-
-    This setting is only for Aurora Limitless Database.
-    """
-    endpoint: str | None = ...
-    """The connection endpoint for the DB shard group."""
-    db_shard_group_arn: str | None = ...
-    """The Amazon Resource Name (ARN) for the DB shard group."""
-    tag_list: list[Tag] | None = ...
-    """
-    A list of tags.
-
-    For more information, see [Tagging Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
-    in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBSnapshotInput(_SerdeShape):
-    """"""
-
-    db_snapshot_identifier: str | None = ...
-    """
-    The DB snapshot identifier.
-
-    Constraints: Must be the name of an existing DB snapshot in the
-    `available` state.
-    """
-
-class DeleteDBSnapshotInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBSnapshotInput`."""
-
-    db_snapshot_identifier: Required[str]
-    """
-    The DB snapshot identifier.
-
-    Constraints: Must be the name of an existing DB snapshot in the
-    `available` state.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBSnapshotOutput(_SerdeShape):
-    """Dataclass for DeleteDBSnapshotOutput structure."""
-
-    db_snapshot: DBSnapshot | None = ...
-    """
-    Contains the details of an Amazon RDS DB snapshot.
-
-    This data type is used as a response element in the
-    `DescribeDBSnapshots` action.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBSubnetGroupInput(_SerdeShape):
-    """"""
-
-    db_subnet_group_name: str | None = ...
-    """
-    The name of the database subnet group to delete.
-
-    Note:
-        You can't delete the default subnet group.
-
-    Constraints: Must match the name of an existing DBSubnetGroup. Must not
-    be default.
-
-    Example: `mydbsubnetgroup`
-    """
-
-class DeleteDBSubnetGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteDBSubnetGroupInput`."""
-
-    db_subnet_group_name: Required[str]
-    """
-    The name of the database subnet group to delete.
-
-    Note:
-        You can't delete the default subnet group.
-
-    Constraints: Must match the name of an existing DBSubnetGroup. Must not
-    be default.
-
-    Example: `mydbsubnetgroup`
-    """
-
-@dataclass(kw_only=True)
-class DeleteDBSubnetGroupOutput(_SerdeShape):
-    """Dataclass for DeleteDBSubnetGroupOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteEventSubscriptionInput(_SerdeShape):
-    """"""
-
-    subscription_name: str | None = ...
-    """The name of the RDS event notification subscription you want to delete."""
-
-class DeleteEventSubscriptionInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteEventSubscriptionInput`."""
-
-    subscription_name: Required[str]
-    """The name of the RDS event notification subscription you want to delete."""
-
-@dataclass(kw_only=True)
-class DeleteEventSubscriptionOutput(_SerdeShape):
-    """Dataclass for DeleteEventSubscriptionOutput structure."""
-
-    event_subscription: EventSubscription | None = ...
-    """
-    Contains the results of a successful invocation of the
-    `DescribeEventSubscriptions` action.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteGlobalClusterInput(_SerdeShape):
-    """Dataclass for DeleteGlobalClusterInput structure."""
-
-    global_cluster_identifier: str | None = ...
-    """The cluster identifier of the global database cluster being deleted."""
-
-class DeleteGlobalClusterInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteGlobalClusterInput`."""
-
-    global_cluster_identifier: Required[str]
-    """The cluster identifier of the global database cluster being deleted."""
-
-@dataclass(kw_only=True)
-class DeleteGlobalClusterOutput(_SerdeShape):
-    """Dataclass for DeleteGlobalClusterOutput structure."""
-
-    global_cluster: GlobalCluster | None = ...
-    """A data type representing an Aurora global database."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteIntegrationInput(_SerdeShape):
-    """Dataclass for DeleteIntegrationInput structure."""
-
-    integration_identifier: str | None = ...
-    """The unique identifier of the integration."""
-
-class DeleteIntegrationInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteIntegrationInput`."""
-
-    integration_identifier: Required[str]
-    """The unique identifier of the integration."""
-
-@dataclass(kw_only=True)
-class DeleteIntegrationOutput(_SerdeShape):
-    """A zero-ETL integration with Amazon Redshift."""
-
-    source_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the database used as the source for
-    replication.
-    """
-    target_arn: str | None = ...
-    """
-    The ARN of the Redshift data warehouse used as the target for
-    replication.
-    """
-    integration_name: str | None = ...
-    """The name of the integration."""
-    integration_arn: str | None = ...
-    """The ARN of the integration."""
-    kms_key_id: str | None = ...
-    """
-    The Amazon Web Services Key Management System (Amazon Web Services KMS)
-    key identifier for the key used to to encrypt the integration.
-    """
-    additional_encryption_context: dict[str, str] | None = ...
-    """
-    The encryption context for the integration. For more information, see
-    [Encryption
-    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
-    in the *Amazon Web Services Key Management Service Developer Guide*.
-    """
-    status: str | None = ...
-    """The current status of the integration."""
-    tags: list[Tag] | None = ...
-    """
-    A list of tags.
-
-    For more information, see [Tagging Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
-    in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    data_filter: str | None = ...
-    """
-    Data filters for the integration. These filters determine which tables
-    from the source database are sent to the target Amazon Redshift data
-    warehouse.
-    """
-    description: str | None = ...
-    """A description of the integration."""
-    create_time: datetime | None = ...
-    """
-    The time when the integration was created, in Universal Coordinated Time
-    (UTC).
-    """
-    errors: list[IntegrationError] | None = ...
-    """Any errors associated with the integration."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteOptionGroupInput(_SerdeShape):
-    """"""
-
-    option_group_name: str | None = ...
-    """
-    The name of the option group to be deleted.
-
-    Note:
-        You can't delete default option groups.
-    """
-
-class DeleteOptionGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteOptionGroupInput`."""
-
-    option_group_name: Required[str]
-    """
-    The name of the option group to be deleted.
-
-    Note:
-        You can't delete default option groups.
-    """
-
-@dataclass(kw_only=True)
-class DeleteOptionGroupOutput(_SerdeShape):
-    """Dataclass for DeleteOptionGroupOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteTenantDatabaseInput(_SerdeShape):
-    """Dataclass for DeleteTenantDatabaseInput structure."""
-
-    db_instance_identifier: str | None = ...
-    """
-    The user-supplied identifier for the DB instance that contains the
-    tenant database that you want to delete.
-    """
-    tenant_db_name: str | None = ...
-    """
-    The user-supplied name of the tenant database that you want to remove
-    from your DB instance. Amazon RDS deletes the tenant database with this
-    name. This parameter isn't case-sensitive.
-    """
-    skip_final_snapshot: bool | None = ...
-    """
-    Specifies whether to skip the creation of a final DB snapshot before
-    removing the tenant database from your DB instance. If you enable this
-    parameter, RDS doesn't create a DB snapshot. If you don't enable this
-    parameter, RDS creates a DB snapshot before it deletes the tenant
-    database. By default, RDS doesn't skip the final snapshot. If you
-    don't enable this parameter, you must specify the
-    `FinalDBSnapshotIdentifier` parameter.
-    """
-    final_db_snapshot_identifier: str | None = ...
-    """
-    The `DBSnapshotIdentifier` of the new `DBSnapshot` created when the
-    `SkipFinalSnapshot` parameter is disabled.
-
-    Note:
-        If you enable this parameter and also enable `SkipFinalShapshot`, the
-        command results in an error.
-    """
-
-class DeleteTenantDatabaseInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteTenantDatabaseInput`."""
-
-    db_instance_identifier: Required[str]
-    """
-    The user-supplied identifier for the DB instance that contains the
-    tenant database that you want to delete.
-    """
-    tenant_db_name: Required[str]
-    """
-    The user-supplied name of the tenant database that you want to remove
-    from your DB instance. Amazon RDS deletes the tenant database with this
-    name. This parameter isn't case-sensitive.
-    """
-    skip_final_snapshot: bool | None
-    """
-    Specifies whether to skip the creation of a final DB snapshot before
-    removing the tenant database from your DB instance. If you enable this
-    parameter, RDS doesn't create a DB snapshot. If you don't enable this
-    parameter, RDS creates a DB snapshot before it deletes the tenant
-    database. By default, RDS doesn't skip the final snapshot. If you
-    don't enable this parameter, you must specify the
-    `FinalDBSnapshotIdentifier` parameter.
-    """
-    final_db_snapshot_identifier: str | None
-    """
-    The `DBSnapshotIdentifier` of the new `DBSnapshot` created when the
-    `SkipFinalSnapshot` parameter is disabled.
-
-    Note:
-        If you enable this parameter and also enable `SkipFinalShapshot`, the
-        command results in an error.
-    """
-
-@dataclass(kw_only=True)
-class DeleteTenantDatabaseOutput(_SerdeShape):
-    """Dataclass for DeleteTenantDatabaseOutput structure."""
-
-    tenant_database: TenantDatabase | None = ...
-    """
-    A tenant database in the DB instance. This data type is an element in
-    the response to the `DescribeTenantDatabases` action.
-    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to

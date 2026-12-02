@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .models import (
+        ArchiveProjectOutput,
         BatchDeleteAdvancedPromptOptimizationJobOutput,
         BatchDeleteEvaluationJobOutput,
         CancelAutomatedReasoningPolicyBuildWorkflowOutput,
@@ -39,8 +40,10 @@ if TYPE_CHECKING:
         CreateModelCustomizationJobOutput,
         CreateModelImportJobOutput,
         CreateModelInvocationJobOutput,
+        CreateProjectOutput,
         CreatePromptRouterOutput,
         CreateProvisionedModelThroughputOutput,
+        DeleteAccountDataRetentionStorageOutput,
         DeleteAutomatedReasoningPolicyBuildWorkflowOutput,
         DeleteAutomatedReasoningPolicyOutput,
         DeleteAutomatedReasoningPolicyTestCaseOutput,
@@ -53,12 +56,15 @@ if TYPE_CHECKING:
         DeleteInferenceProfileOutput,
         DeleteMarketplaceModelEndpointOutput,
         DeleteModelInvocationLoggingConfigurationOutput,
+        DeleteOrganizationDataRetentionStorageOutput,
+        DeleteProjectDataRetentionStorageOutput,
         DeletePromptRouterOutput,
         DeleteProvisionedModelThroughputOutput,
         DeleteResourcePolicyOutput,
         DeregisterMarketplaceModelEndpointOutput,
         ExportAutomatedReasoningPolicyVersionOutput,
         GetAccountDataRetentionOutput,
+        GetAccountDataRetentionStorageOutput,
         GetAdvancedPromptOptimizationJobOutput,
         GetAutomatedReasoningPolicyAnnotationsOutput,
         GetAutomatedReasoningPolicyBuildWorkflowOutput,
@@ -81,9 +87,16 @@ if TYPE_CHECKING:
         GetModelImportJobOutput,
         GetModelInvocationJobOutput,
         GetModelInvocationLoggingConfigurationOutput,
+        GetOrganizationDataRetentionStorageOutput,
+        GetProjectDataRetentionStorageOutput,
+        GetProjectOutput,
         GetPromptRouterOutput,
         GetProvisionedModelThroughputOutput,
         GetResourcePolicyOutput,
+        GetTrustedAccessProgramAccountEnrollmentOutput,
+        GetTrustedAccessProgramOrganizationEnrollmentOutput,
+        GetTrustedAccessProgramOutput,
+        GetTrustedAccessProgramProjectEnrollmentOutput,
         GetUseCaseForModelAccessOutput,
         ListAdvancedPromptOptimizationJobsOutput,
         ListAutomatedReasoningPoliciesOutput,
@@ -104,17 +117,28 @@ if TYPE_CHECKING:
         ListModelCustomizationJobsOutput,
         ListModelImportJobsOutput,
         ListModelInvocationJobsOutput,
+        ListProjectsOutput,
         ListPromptRoutersOutput,
         ListProvisionedModelThroughputsOutput,
         ListTagsForResourceOutput,
+        ListTrustedAccessProgramsOutput,
         PutAccountDataRetentionOutput,
+        PutAccountDataRetentionStorageOutput,
         PutEnforcedGuardrailConfigurationOutput,
         PutModelInvocationLoggingConfigurationOutput,
+        PutOrganizationDataRetentionStorageOutput,
+        PutProjectDataRetentionStorageOutput,
         PutResourcePolicyOutput,
+        PutTrustedAccessProgramAccountEnrollmentOutput,
+        PutTrustedAccessProgramOrganizationEnrollmentOutput,
+        PutTrustedAccessProgramProjectEnrollmentOutput,
         PutUseCaseForModelAccessOutput,
         RegisterMarketplaceModelEndpointOutput,
         StartAutomatedReasoningPolicyBuildWorkflowOutput,
         StartAutomatedReasoningPolicyTestWorkflowOutput,
+        StartTrustedAccessProgramAccountApplicationOutput,
+        StartTrustedAccessProgramOrganizationApplicationOutput,
+        StartTrustedAccessProgramProjectApplicationOutput,
         StopAdvancedPromptOptimizationJobOutput,
         StopEvaluationJobOutput,
         StopModelCustomizationJobOutput,
@@ -127,6 +151,7 @@ if TYPE_CHECKING:
         UpdateCustomModelDeploymentOutput,
         UpdateGuardrailOutput,
         UpdateMarketplaceModelEndpointOutput,
+        UpdateProjectOutput,
         UpdateProvisionedModelThroughputOutput,
     )
 
@@ -141,6 +166,49 @@ class BedrockClient(Client[BedrockConfig]):
     """
 
     _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
+
+    @_overload
+    def archive_project(
+        self,
+        request: _models.ArchiveProjectInput | _models.ArchiveProjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ArchiveProjectOutput: ...
+
+    @_overload
+    def archive_project(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ArchiveProjectInputDict],
+    ) -> ArchiveProjectOutput:
+        """
+        Archives a project. Archiving is terminal; there is no delete. Archiving
+        an already-archived project succeeds without effect. The default project
+        cannot be archived.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ArchiveProjectOutput`.
+        """
+
+    def archive_project(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ArchiveProjectOutput:
+        return self._invoke(
+            self._select_input(_models.ARCHIVE_PROJECT, args, kwargs),
+            _models.ARCHIVE_PROJECT,
+            [],
+            plugins,
+        )
 
     @_overload
     def batch_delete_advanced_prompt_optimization_job(
@@ -1093,6 +1161,48 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def create_project(
+        self,
+        request: _models.CreateProjectInput | _models.CreateProjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateProjectOutput: ...
+
+    @_overload
+    def create_project(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateProjectInputDict],
+    ) -> CreateProjectOutput:
+        """
+        Creates a project: a workload boundary within the account that inference
+        requests can be associated with.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateProjectOutput`.
+        """
+
+    def create_project(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateProjectOutput:
+        return self._invoke(
+            self._select_input(_models.CREATE_PROJECT, args, kwargs),
+            _models.CREATE_PROJECT,
+            [],
+            plugins,
+        )
+
+    @_overload
     def create_prompt_router(
         self,
         request: _models.CreatePromptRouterInput | _models.CreatePromptRouterInputDict,
@@ -1180,6 +1290,53 @@ class BedrockClient(Client[BedrockConfig]):
                 _models.CREATE_PROVISIONED_MODEL_THROUGHPUT, args, kwargs
             ),
             _models.CREATE_PROVISIONED_MODEL_THROUGHPUT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def delete_account_data_retention_storage(
+        self,
+        request: _models.DeleteAccountDataRetentionStorageInput
+        | _models.DeleteAccountDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteAccountDataRetentionStorageOutput: ...
+
+    @_overload
+    def delete_account_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteAccountDataRetentionStorageInputDict],
+    ) -> DeleteAccountDataRetentionStorageOutput:
+        """
+        Deletes your account's retention storage configuration for a model
+        provider. Deleting an absent configuration succeeds. You do not need to
+        participate in the program to delete the configuration. You can delete
+        it even if your account is ineligible or its eligibility is revoked.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteAccountDataRetentionStorageOutput`.
+        """
+
+    def delete_account_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteAccountDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.DELETE_ACCOUNT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.DELETE_ACCOUNT_DATA_RETENTION_STORAGE,
             [],
             plugins,
         )
@@ -1731,6 +1888,104 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def delete_organization_data_retention_storage(
+        self,
+        request: _models.DeleteOrganizationDataRetentionStorageInput
+        | _models.DeleteOrganizationDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteOrganizationDataRetentionStorageOutput: ...
+
+    @_overload
+    def delete_organization_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteOrganizationDataRetentionStorageInputDict],
+    ) -> DeleteOrganizationDataRetentionStorageOutput:
+        """
+        Deletes the organization's retention storage configuration for a model
+        provider. The caller must be the organization's management account or a
+        delegated administrator. Deleting an absent configuration succeeds; no
+        program participation is required to delete.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteOrganizationDataRetentionStorageOutput`.
+        """
+
+    def delete_organization_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteOrganizationDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.DELETE_ORGANIZATION_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.DELETE_ORGANIZATION_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def delete_project_data_retention_storage(
+        self,
+        request: _models.DeleteProjectDataRetentionStorageInput
+        | _models.DeleteProjectDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteProjectDataRetentionStorageOutput: ...
+
+    @_overload
+    def delete_project_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteProjectDataRetentionStorageInputDict],
+    ) -> DeleteProjectDataRetentionStorageOutput:
+        """
+        Deletes a project's retention storage configuration for a model
+        provider. Deleting an absent configuration on an active project
+        succeeds. If the project does not exist or your account does not own it,
+        the operation returns `ResourceNotFoundException`. For an archived
+        project, the operation returns `ValidationException`. You can read the
+        archived project's stored configuration until Amazon Bedrock purges the
+        project. You do not need to participate in the program to delete the
+        configuration.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteProjectDataRetentionStorageOutput`.
+        """
+
+    def delete_project_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteProjectDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.DELETE_PROJECT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.DELETE_PROJECT_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def delete_prompt_router(
         self,
         request: _models.DeletePromptRouterInput | _models.DeletePromptRouterInputDict,
@@ -1992,6 +2247,53 @@ class BedrockClient(Client[BedrockConfig]):
         return self._invoke(
             self._select_input(_models.GET_ACCOUNT_DATA_RETENTION, args, kwargs),
             _models.GET_ACCOUNT_DATA_RETENTION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_account_data_retention_storage(
+        self,
+        request: _models.GetAccountDataRetentionStorageInput
+        | _models.GetAccountDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetAccountDataRetentionStorageOutput: ...
+
+    @_overload
+    def get_account_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetAccountDataRetentionStorageInputDict],
+    ) -> GetAccountDataRetentionStorageOutput:
+        """
+        Returns your account's stored retention storage configuration for a
+        model provider. Amazon Bedrock determines whether the configuration
+        applies when processing an inference request. Returns
+        `ResourceNotFoundException` when no configuration exists.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetAccountDataRetentionStorageOutput`.
+        """
+
+    def get_account_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetAccountDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_ACCOUNT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.GET_ACCOUNT_DATA_RETENTION_STORAGE,
             [],
             plugins,
         )
@@ -2979,6 +3281,140 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def get_organization_data_retention_storage(
+        self,
+        request: _models.GetOrganizationDataRetentionStorageInput
+        | _models.GetOrganizationDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetOrganizationDataRetentionStorageOutput: ...
+
+    @_overload
+    def get_organization_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetOrganizationDataRetentionStorageInputDict],
+    ) -> GetOrganizationDataRetentionStorageOutput:
+        """
+        Returns the organization's retention storage configuration for a model
+        provider. The caller must be the organization's management account or a
+        delegated administrator. Returns ResourceNotFoundException when no
+        configuration exists.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetOrganizationDataRetentionStorageOutput`.
+        """
+
+    def get_organization_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetOrganizationDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_ORGANIZATION_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.GET_ORGANIZATION_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_project(
+        self,
+        request: _models.GetProjectInput | _models.GetProjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetProjectOutput: ...
+
+    @_overload
+    def get_project(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetProjectInputDict],
+    ) -> GetProjectOutput:
+        """
+        Retrieves a project.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetProjectOutput`.
+        """
+
+    def get_project(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetProjectOutput:
+        return self._invoke(
+            self._select_input(_models.GET_PROJECT, args, kwargs),
+            _models.GET_PROJECT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_project_data_retention_storage(
+        self,
+        request: _models.GetProjectDataRetentionStorageInput
+        | _models.GetProjectDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetProjectDataRetentionStorageOutput: ...
+
+    @_overload
+    def get_project_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetProjectDataRetentionStorageInputDict],
+    ) -> GetProjectDataRetentionStorageOutput:
+        """
+        Returns a project's retention storage configuration for a model
+        provider. Returns ResourceNotFoundException when the project does not
+        exist, is not owned by the calling account, or has no configuration.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetProjectDataRetentionStorageOutput`.
+        """
+
+    def get_project_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetProjectDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_PROJECT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.GET_PROJECT_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def get_prompt_router(
         self,
         request: _models.GetPromptRouterInput | _models.GetPromptRouterInputDict,
@@ -3102,6 +3538,203 @@ class BedrockClient(Client[BedrockConfig]):
         return self._invoke(
             self._select_input(_models.GET_RESOURCE_POLICY, args, kwargs),
             _models.GET_RESOURCE_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_trusted_access_program(
+        self,
+        request: _models.GetTrustedAccessProgramInput
+        | _models.GetTrustedAccessProgramInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTrustedAccessProgramOutput: ...
+
+    @_overload
+    def get_trusted_access_program(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetTrustedAccessProgramInputDict],
+    ) -> GetTrustedAccessProgramOutput:
+        """
+        Gets trusted access program details and resolves participation for your
+        account and its current organization. If you specify a project, Amazon
+        Bedrock resolves participation for the project, including inheritance
+        from the account and organization. Archived projects remain readable
+        until they expire. Returns the same flat summary as a
+        ListTrustedAccessPrograms item. An absent or invisible program returns
+        ResourceNotFoundException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTrustedAccessProgramOutput`.
+        """
+
+    def get_trusted_access_program(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTrustedAccessProgramOutput:
+        return self._invoke(
+            self._select_input(_models.GET_TRUSTED_ACCESS_PROGRAM, args, kwargs),
+            _models.GET_TRUSTED_ACCESS_PROGRAM,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_trusted_access_program_account_enrollment(
+        self,
+        request: _models.GetTrustedAccessProgramAccountEnrollmentInput
+        | _models.GetTrustedAccessProgramAccountEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTrustedAccessProgramAccountEnrollmentOutput: ...
+
+    @_overload
+    def get_trusted_access_program_account_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetTrustedAccessProgramAccountEnrollmentInputDict],
+    ) -> GetTrustedAccessProgramAccountEnrollmentOutput:
+        """
+        Gets the calling account's stored enrollment setting for a trusted
+        access program. The account is derived from the authenticated caller.
+        Use GetTrustedAccessProgram to retrieve the resolved participation
+        status, including organization inheritance. If no enrollment is stored,
+        returns inherit without timestamps.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTrustedAccessProgramAccountEnrollmentOutput`.
+        """
+
+    def get_trusted_access_program_account_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTrustedAccessProgramAccountEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT, args, kwargs
+            ),
+            _models.GET_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_trusted_access_program_organization_enrollment(
+        self,
+        request: _models.GetTrustedAccessProgramOrganizationEnrollmentInput
+        | _models.GetTrustedAccessProgramOrganizationEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTrustedAccessProgramOrganizationEnrollmentOutput: ...
+
+    @_overload
+    def get_trusted_access_program_organization_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.GetTrustedAccessProgramOrganizationEnrollmentInputDict
+        ],
+    ) -> GetTrustedAccessProgramOrganizationEnrollmentOutput:
+        """
+        Gets the current organization's stored enrollment setting for a trusted
+        access program. The organization and payer account are derived from the
+        authenticated context. Requires operation permission and
+        management-account or Bedrock-specific delegated-administrator
+        authority. The setting can differ from the caller's resolved status
+        returned by GetTrustedAccessProgram. If no enrollment is stored, returns
+        inherit without timestamps.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTrustedAccessProgramOrganizationEnrollmentOutput`.
+        """
+
+    def get_trusted_access_program_organization_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTrustedAccessProgramOrganizationEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT, args, kwargs
+            ),
+            _models.GET_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_trusted_access_program_project_enrollment(
+        self,
+        request: _models.GetTrustedAccessProgramProjectEnrollmentInput
+        | _models.GetTrustedAccessProgramProjectEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTrustedAccessProgramProjectEnrollmentOutput: ...
+
+    @_overload
+    def get_trusted_access_program_project_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetTrustedAccessProgramProjectEnrollmentInputDict],
+    ) -> GetTrustedAccessProgramProjectEnrollmentOutput:
+        """
+        Gets a named project's stored enrollment setting for a trusted access
+        program. The project must exist in this Region and be owned by the
+        calling account. Archived projects remain readable until they expire.
+        Use GetTrustedAccessProgram with projectIdentifier to retrieve resolved
+        participation, including account and organization inheritance. If no
+        enrollment is stored, returns inherit without timestamps.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTrustedAccessProgramProjectEnrollmentOutput`.
+        """
+
+    def get_trusted_access_program_project_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTrustedAccessProgramProjectEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT, args, kwargs
+            ),
+            _models.GET_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT,
             [],
             plugins,
         )
@@ -4021,6 +4654,51 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def list_projects(
+        self,
+        request: _models.ListProjectsInput | _models.ListProjectsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListProjectsOutput: ...
+
+    @_overload
+    def list_projects(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListProjectsInputDict],
+    ) -> ListProjectsOutput:
+        """
+        Lists the account's projects. Results are paginated: when the response
+        includes `nextToken`, pass it in the next request to fetch the following
+        page. Page size is 1-100, default 20. By default every project is
+        returned regardless of status; set `statusFilter` to list only active or
+        only archived projects.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListProjectsOutput`.
+        """
+
+    def list_projects(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListProjectsOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_PROJECTS, args, kwargs),
+            _models.LIST_PROJECTS,
+            [],
+            plugins,
+        )
+
+    @_overload
     def list_prompt_routers(
         self,
         request: _models.ListPromptRoutersInput | _models.ListPromptRoutersInputDict,
@@ -4157,6 +4835,53 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def list_trusted_access_programs(
+        self,
+        request: _models.ListTrustedAccessProgramsInput
+        | _models.ListTrustedAccessProgramsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListTrustedAccessProgramsOutput: ...
+
+    @_overload
+    def list_trusted_access_programs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListTrustedAccessProgramsInputDict],
+    ) -> ListTrustedAccessProgramsOutput:
+        """
+        Lists all trusted access programs visible to your account, ordered by
+        program ID. Amazon Bedrock resolves participation for your account and
+        its current organization. If you specify a project, Amazon Bedrock
+        resolves participation for the project, including inheritance from the
+        account and organization. Archived projects remain readable until they
+        expire. Amazon Bedrock returns all visible programs in one response.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListTrustedAccessProgramsOutput`.
+        """
+
+    def list_trusted_access_programs(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListTrustedAccessProgramsOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_TRUSTED_ACCESS_PROGRAMS, args, kwargs),
+            _models.LIST_TRUSTED_ACCESS_PROGRAMS,
+            [],
+            plugins,
+        )
+
+    @_overload
     def put_account_data_retention(
         self,
         request: _models.PutAccountDataRetentionInput
@@ -4194,6 +4919,60 @@ class BedrockClient(Client[BedrockConfig]):
         return self._invoke(
             self._select_input(_models.PUT_ACCOUNT_DATA_RETENTION, args, kwargs),
             _models.PUT_ACCOUNT_DATA_RETENTION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_account_data_retention_storage(
+        self,
+        request: _models.PutAccountDataRetentionStorageInput
+        | _models.PutAccountDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutAccountDataRetentionStorageOutput: ...
+
+    @_overload
+    def put_account_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutAccountDataRetentionStorageInputDict],
+    ) -> PutAccountDataRetentionStorageOutput:
+        """
+        Creates or replaces the calling account's retention storage record for
+        a model provider. Amazon Bedrock identifies the account from your
+        authenticated request. Requires resolved trusted access eligibility for
+        a storage-capable program of the provider at a covering scope; otherwise
+        returns ConflictException. Writes replace the whole record; the last
+        write wins.
+
+        For `customer_managed` destinations, Amazon Bedrock validates the
+        caller's and service's access to the bucket and key before saving the
+        configuration. The bucket and key must be in the AWS Region where you
+        register the configuration. Validation failures reject the write.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutAccountDataRetentionStorageOutput`.
+        """
+
+    def put_account_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutAccountDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_ACCOUNT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.PUT_ACCOUNT_DATA_RETENTION_STORAGE,
             [],
             plugins,
         )
@@ -4287,6 +5066,123 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def put_organization_data_retention_storage(
+        self,
+        request: _models.PutOrganizationDataRetentionStorageInput
+        | _models.PutOrganizationDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutOrganizationDataRetentionStorageOutput: ...
+
+    @_overload
+    def put_organization_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutOrganizationDataRetentionStorageInputDict],
+    ) -> PutOrganizationDataRetentionStorageOutput:
+        """
+        Creates or replaces the organization's retention storage record for a
+        model provider. The organization is resolved from the authenticated
+        caller's management context; the caller must be the organization's
+        management account or a delegated administrator. Requires resolved
+        organization-scope trusted access eligibility for a storage-capable
+        program of the provider; otherwise returns ConflictException. Writes
+        replace the whole record; the last write wins.
+
+        For `customer_managed` destinations, Amazon Bedrock validates the
+        caller's and service's access to the bucket and key before saving the
+        configuration. The bucket and key must be in the AWS Region where you
+        register the configuration. Validation failures reject the write.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutOrganizationDataRetentionStorageOutput`.
+        """
+
+    def put_organization_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutOrganizationDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_ORGANIZATION_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.PUT_ORGANIZATION_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_project_data_retention_storage(
+        self,
+        request: _models.PutProjectDataRetentionStorageInput
+        | _models.PutProjectDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutProjectDataRetentionStorageOutput: ...
+
+    @_overload
+    def put_project_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutProjectDataRetentionStorageInputDict],
+    ) -> PutProjectDataRetentionStorageOutput:
+        """
+        Creates or replaces a project's retention storage record for a model
+        provider. The project must be active in this AWS Region and owned by the
+        calling account. A missing or unowned project returns
+        `ResourceNotFoundException`; an archived project returns
+        `ValidationException`.
+
+        Requires applicable project, account, or organization approval for a
+        storage-capable trusted access program of the provider, with no
+        applicable revocation. Otherwise, the operation returns
+        `ConflictException`. Enrollment is not required to save the
+        configuration.
+
+        The request replaces the complete stored configuration. The last
+        successful write wins.
+
+        For `customer_managed` destinations, Amazon Bedrock validates the
+        caller's and service's access to the bucket and key before saving the
+        configuration. The bucket and key must be in the AWS Region where you
+        register the configuration. Validation failures reject the write.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutProjectDataRetentionStorageOutput`.
+        """
+
+    def put_project_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutProjectDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_PROJECT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.PUT_PROJECT_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def put_resource_policy(
         self,
         request: _models.PutResourcePolicyInput | _models.PutResourcePolicyInputDict,
@@ -4323,6 +5219,163 @@ class BedrockClient(Client[BedrockConfig]):
         return self._invoke(
             self._select_input(_models.PUT_RESOURCE_POLICY, args, kwargs),
             _models.PUT_RESOURCE_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_trusted_access_program_account_enrollment(
+        self,
+        request: _models.PutTrustedAccessProgramAccountEnrollmentInput
+        | _models.PutTrustedAccessProgramAccountEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutTrustedAccessProgramAccountEnrollmentOutput: ...
+
+    @_overload
+    def put_trusted_access_program_account_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutTrustedAccessProgramAccountEnrollmentInputDict],
+    ) -> PutTrustedAccessProgramAccountEnrollmentOutput:
+        """
+        Sets your account's enrollment preference for a trusted access program.
+        Amazon Bedrock identifies the account from your authenticated request.
+        To enable enrollment, your account needs applicable approval and no
+        applicable revocation, including when you repeat an enabled setting.
+        Otherwise, Amazon Bedrock returns `ConflictException` and preserves the
+        stored setting. With the required permissions, you can set `disabled` or
+        `inherit` even if your account is ineligible or its eligibility is
+        revoked.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutTrustedAccessProgramAccountEnrollmentOutput`.
+        """
+
+    def put_trusted_access_program_account_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutTrustedAccessProgramAccountEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT, args, kwargs
+            ),
+            _models.PUT_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_trusted_access_program_organization_enrollment(
+        self,
+        request: _models.PutTrustedAccessProgramOrganizationEnrollmentInput
+        | _models.PutTrustedAccessProgramOrganizationEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutTrustedAccessProgramOrganizationEnrollmentOutput: ...
+
+    @_overload
+    def put_trusted_access_program_organization_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.PutTrustedAccessProgramOrganizationEnrollmentInputDict
+        ],
+    ) -> PutTrustedAccessProgramOrganizationEnrollmentOutput:
+        """
+        Sets the current organization's enrollment preference for a trusted
+        access program. The organization and payer account are derived from the
+        authenticated context. Every write requires operation permission and
+        management-account or Bedrock-specific delegated-administrator
+        authority. Enabling requires approval and no revocation for the
+        organization, including when repeating an enabled setting; otherwise
+        returns ConflictException and preserves the stored setting. Account
+        approval alone is insufficient. If you have the required permissions,
+        you can set the enrollment preference to `disabled` or `inherit` even if
+        your organization is ineligible or its eligibility is revoked.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutTrustedAccessProgramOrganizationEnrollmentOutput`.
+        """
+
+    def put_trusted_access_program_organization_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutTrustedAccessProgramOrganizationEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT, args, kwargs
+            ),
+            _models.PUT_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_trusted_access_program_project_enrollment(
+        self,
+        request: _models.PutTrustedAccessProgramProjectEnrollmentInput
+        | _models.PutTrustedAccessProgramProjectEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutTrustedAccessProgramProjectEnrollmentOutput: ...
+
+    @_overload
+    def put_trusted_access_program_project_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutTrustedAccessProgramProjectEnrollmentInputDict],
+    ) -> PutTrustedAccessProgramProjectEnrollmentOutput:
+        """
+        Sets a named project's enrollment preference for a trusted access
+        program. The project must be active in this Region and owned by the
+        calling account. Enabling requires applicable project, account, or
+        organization approval and no applicable revocation, including when
+        repeating an enabled setting; otherwise returns ConflictException and
+        preserves the stored setting. Authorized disable and inherit writes are
+        allowed while ineligible or revoked. Archived projects reject all writes
+        with ValidationException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutTrustedAccessProgramProjectEnrollmentOutput`.
+        """
+
+    def put_trusted_access_program_project_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutTrustedAccessProgramProjectEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT, args, kwargs
+            ),
+            _models.PUT_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT,
             [],
             plugins,
         )
@@ -4502,6 +5555,159 @@ class BedrockClient(Client[BedrockConfig]):
                 _models.START_AUTOMATED_REASONING_POLICY_TEST_WORKFLOW, args, kwargs
             ),
             _models.START_AUTOMATED_REASONING_POLICY_TEST_WORKFLOW,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def start_trusted_access_program_account_application(
+        self,
+        request: _models.StartTrustedAccessProgramAccountApplicationInput
+        | _models.StartTrustedAccessProgramAccountApplicationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> StartTrustedAccessProgramAccountApplicationOutput: ...
+
+    @_overload
+    def start_trusted_access_program_account_application(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.StartTrustedAccessProgramAccountApplicationInputDict],
+    ) -> StartTrustedAccessProgramAccountApplicationOutput:
+        """
+        Prepare a provider application handoff for the calling account. This
+        does not submit an application, grant eligibility, or change enrollment.
+        Programs without self-service applications return ValidationException
+        with guidance to contact the AWS account team. Repeated calls can issue
+        fresh tokens. Successful responses use Cache-Control: no-store.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `StartTrustedAccessProgramAccountApplicationOutput`.
+        """
+
+    def start_trusted_access_program_account_application(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> StartTrustedAccessProgramAccountApplicationOutput:
+        return self._invoke(
+            self._select_input(
+                _models.START_TRUSTED_ACCESS_PROGRAM_ACCOUNT_APPLICATION, args, kwargs
+            ),
+            _models.START_TRUSTED_ACCESS_PROGRAM_ACCOUNT_APPLICATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def start_trusted_access_program_organization_application(
+        self,
+        request: _models.StartTrustedAccessProgramOrganizationApplicationInput
+        | _models.StartTrustedAccessProgramOrganizationApplicationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> StartTrustedAccessProgramOrganizationApplicationOutput: ...
+
+    @_overload
+    def start_trusted_access_program_organization_application(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.StartTrustedAccessProgramOrganizationApplicationInputDict
+        ],
+    ) -> StartTrustedAccessProgramOrganizationApplicationOutput:
+        """
+        Prepare a provider application handoff for the calling account's
+        current organization. Requires operation permission and
+        management-account or Bedrock-specific delegated-administrator
+        authority. This does not submit an application, grant eligibility, or
+        change enrollment. Programs without self-service applications return
+        ValidationException with guidance to contact the AWS account team.
+        Repeated calls can issue fresh tokens. Successful responses use
+        Cache-Control: no-store.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `StartTrustedAccessProgramOrganizationApplicationOutput`.
+        """
+
+    def start_trusted_access_program_organization_application(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> StartTrustedAccessProgramOrganizationApplicationOutput:
+        return self._invoke(
+            self._select_input(
+                _models.START_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_APPLICATION,
+                args,
+                kwargs,
+            ),
+            _models.START_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_APPLICATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def start_trusted_access_program_project_application(
+        self,
+        request: _models.StartTrustedAccessProgramProjectApplicationInput
+        | _models.StartTrustedAccessProgramProjectApplicationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> StartTrustedAccessProgramProjectApplicationOutput: ...
+
+    @_overload
+    def start_trusted_access_program_project_application(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.StartTrustedAccessProgramProjectApplicationInputDict],
+    ) -> StartTrustedAccessProgramProjectApplicationOutput:
+        """
+        Prepare a provider application handoff for a named project. The project
+        must be active in this Region and owned by the calling account. Archived
+        projects return ValidationException. This does not submit an
+        application, grant eligibility, or change enrollment. Programs without
+        self-service applications return ValidationException with guidance to
+        contact the AWS account team. Repeated calls can issue fresh tokens.
+        Successful responses use Cache-Control: no-store.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `StartTrustedAccessProgramProjectApplicationOutput`.
+        """
+
+    def start_trusted_access_program_project_application(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> StartTrustedAccessProgramProjectApplicationOutput:
+        return self._invoke(
+            self._select_input(
+                _models.START_TRUSTED_ACCESS_PROGRAM_PROJECT_APPLICATION, args, kwargs
+            ),
+            _models.START_TRUSTED_ACCESS_PROGRAM_PROJECT_APPLICATION,
             [],
             plugins,
         )
@@ -5066,6 +6272,49 @@ class BedrockClient(Client[BedrockConfig]):
         return self._invoke(
             self._select_input(_models.UPDATE_MARKETPLACE_MODEL_ENDPOINT, args, kwargs),
             _models.UPDATE_MARKETPLACE_MODEL_ENDPOINT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def update_project(
+        self,
+        request: _models.UpdateProjectInput | _models.UpdateProjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UpdateProjectOutput: ...
+
+    @_overload
+    def update_project(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UpdateProjectInputDict],
+    ) -> UpdateProjectOutput:
+        """
+        Updates one mutable project field per call: exactly one of `name` or
+        `dataRetention` must be set. The default project and archived projects
+        cannot be updated.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UpdateProjectOutput`.
+        """
+
+    def update_project(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UpdateProjectOutput:
+        return self._invoke(
+            self._select_input(_models.UPDATE_PROJECT, args, kwargs),
+            _models.UPDATE_PROJECT,
             [],
             plugins,
         )

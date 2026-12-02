@@ -29,6 +29,23 @@ class ServiceError(ModeledError):
     """
 
 @dataclass(kw_only=True)
+class AccessDeniedException(ServiceError, _SerdeShape):
+    """
+    You don't have sufficient permissions to perform this action. For a
+    custom voice that uses a customer managed key, Amazon Polly also returns
+    this exception if you don't have the required Amazon Web Services KMS
+    permissions on the key.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class AudioEvent(_SerdeShape):
     """Contains a chunk of synthesized audio data."""
 
@@ -38,12 +55,239 @@ class AudioEvent(_SerdeShape):
     `OutputFormat` parameter.
     """
 
+class AudioFormat(UnknownEnumMixin, StrEnum):
+    WAV = "wav"
+    FLAC = "flac"
+    OGG_VORBIS = "ogg_vorbis"
+    MP3 = "mp3"
+
 @dataclass(kw_only=True)
 class CloseStreamEvent(_SerdeShape):
     """
     Indicates the end of the input stream. After sending this event, the
     input stream will be closed and all audio will be returned.
     """
+
+@dataclass(kw_only=True)
+class ConflictException(ServiceError, _SerdeShape):
+    """
+    The request conflicts with the current state of the resource. For a
+    custom voice, the voice isn't in the status that the operation
+    requires. Check the status with `GetVoice`, and then try again.
+    """
+
+    resource_id: str
+    """The ID of the resource that the request conflicts with."""
+    resource_type: str
+    """The type of the resource that the request conflicts with."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateVoiceInput(_SerdeShape):
+    """Dataclass for CreateVoiceInput structure."""
+
+    name: str | None = ...
+    """
+    The name of the voice. Use the name to identify the voice in your
+    application. The name can contain letters, digits, hyphens, and
+    underscores, and can be up to 64 characters long. The name doesn't have
+    to be unique. The name isn't the voice ID, which Amazon Polly assigns.
+    """
+    language_code: str | None = ...
+    """
+    The language of the recordings, for example, `en-US`. Amazon Polly
+    doesn't detect the language from the recordings.
+    """
+    terms_accepted: bool = ...
+    """
+    Confirms the following two statements:
+
+    - \"I confirm that I have obtained all necessary consents required under
+      any applicable laws and regulations, including biometric privacy laws,
+      from the owner of this voice to clone these voice samples.\"
+
+    - \"I confirm that I will not use the generated content for any illegal,
+      fraudulent, or harmful purpose and reaffirm my obligation to abide by
+      the AWS Service Terms, Biometric Notice and Consent Terms, AWS
+      Responsible AI Policy, and AWS Acceptable Use Policy.\"
+
+    You can read the [AWS Service
+    Terms](https://aws.amazon.com/service-terms/), the [Biometric Notice and
+    Consent
+    Terms](https://aws.amazon.com/legal/biometric-notice-and-consent-terms/),
+    the [AWS Responsible AI
+    Policy](https://aws.amazon.com/ai/responsible-ai/policy/), and the [AWS
+    Acceptable Use Policy](https://aws.amazon.com/aup/) on the Amazon Web
+    Services website.
+
+    You must set this parameter to `true` to create a voice. Otherwise, the
+    request fails with `ValidationException`.
+    """
+    voice_creation_data: VoiceCreationData | None = ...
+    """The recordings that Amazon Polly uses to create the voice."""
+    customer_managed_encryption: CustomerManagedEncryption | None = ...
+    """
+    The customer managed key that you want Amazon Polly to encrypt the voice
+    with. If you omit this parameter, Amazon Polly encrypts the voice with
+    an Amazon Web Services owned key.
+    """
+    tags: dict[str, str] | None = ...
+    """
+    The tags that you apply to the voice to help you categorize and organize
+    it. Each tag consists of a key and an optional value, both of which you
+    define.
+    """
+    client_token: str | None = ...
+    """
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. If you don't specify a client token, the
+    Amazon Web Services SDKs generate one for you. If you retry a request
+    that succeeded with the same client token and the same parameters,
+    Amazon Polly returns the voice that the first request created and
+    doesn't create a second voice.
+
+    This field is autopopulated if not provided.
+    """
+
+class CreateVoiceInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateVoiceInput`."""
+
+    name: Required[str]
+    """
+    The name of the voice. Use the name to identify the voice in your
+    application. The name can contain letters, digits, hyphens, and
+    underscores, and can be up to 64 characters long. The name doesn't have
+    to be unique. The name isn't the voice ID, which Amazon Polly assigns.
+    """
+    language_code: Required[str]
+    """
+    The language of the recordings, for example, `en-US`. Amazon Polly
+    doesn't detect the language from the recordings.
+    """
+    terms_accepted: bool | None
+    """
+    Confirms the following two statements:
+
+    - \"I confirm that I have obtained all necessary consents required under
+      any applicable laws and regulations, including biometric privacy laws,
+      from the owner of this voice to clone these voice samples.\"
+
+    - \"I confirm that I will not use the generated content for any illegal,
+      fraudulent, or harmful purpose and reaffirm my obligation to abide by
+      the AWS Service Terms, Biometric Notice and Consent Terms, AWS
+      Responsible AI Policy, and AWS Acceptable Use Policy.\"
+
+    You can read the [AWS Service
+    Terms](https://aws.amazon.com/service-terms/), the [Biometric Notice and
+    Consent
+    Terms](https://aws.amazon.com/legal/biometric-notice-and-consent-terms/),
+    the [AWS Responsible AI
+    Policy](https://aws.amazon.com/ai/responsible-ai/policy/), and the [AWS
+    Acceptable Use Policy](https://aws.amazon.com/aup/) on the Amazon Web
+    Services website.
+
+    You must set this parameter to `true` to create a voice. Otherwise, the
+    request fails with `ValidationException`.
+    """
+    voice_creation_data: Required[VoiceCreationData | VoiceCreationDataDict]
+    """The recordings that Amazon Polly uses to create the voice."""
+    customer_managed_encryption: (
+        CustomerManagedEncryption | CustomerManagedEncryptionDict | None
+    )
+    """
+    The customer managed key that you want Amazon Polly to encrypt the voice
+    with. If you omit this parameter, Amazon Polly encrypts the voice with
+    an Amazon Web Services owned key.
+    """
+    tags: Mapping[str, str] | None
+    """
+    The tags that you apply to the voice to help you categorize and organize
+    it. Each tag consists of a key and an optional value, both of which you
+    define.
+    """
+    client_token: str | None
+    """
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. If you don't specify a client token, the
+    Amazon Web Services SDKs generate one for you. If you retry a request
+    that succeeded with the same client token and the same parameters,
+    Amazon Polly returns the voice that the first request created and
+    doesn't create a second voice.
+
+    This field is autopopulated if not provided.
+    """
+
+@dataclass(kw_only=True)
+class CreateVoiceOutput(_SerdeShape):
+    """Dataclass for CreateVoiceOutput structure."""
+
+    voice: Voice | None = ...
+    """The new voice, in `pending` status."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CustomerManagedEncryption(_SerdeShape):
+    """
+    The customer managed key that encrypts your custom voice. If you don't
+    specify a key, Amazon Polly encrypts the voice with an Amazon Web
+    Services owned key.
+    """
+
+    kms_key_arn: str
+    """
+    The Amazon Resource Name (ARN) of the key. The key must be a symmetric
+    encryption key in the same Amazon Web Services Region as the voice. To
+    create the voice, you need `kms:DescribeKey`, `kms:GenerateDataKey`, and
+    `kms:Decrypt` permissions on the key. To synthesize speech with the
+    voice, you need `kms:Decrypt` permission on the key.
+    """
+    encryption_context: dict[str, str] | None = ...
+    """
+    The key-value pairs that Amazon Polly includes as the encryption context
+    when it encrypts or decrypts the voice with the key. You can use these
+    pairs in key policy conditions. Don't use keys that start with `aws:`,
+    which are reserved.
+    """
+
+class CustomerManagedEncryptionDict(TypedDict, total=False):
+    """Dictionary form of `CustomerManagedEncryption`."""
+
+    kms_key_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the key. The key must be a symmetric
+    encryption key in the same Amazon Web Services Region as the voice. To
+    create the voice, you need `kms:DescribeKey`, `kms:GenerateDataKey`, and
+    `kms:Decrypt` permissions on the key. To synthesize speech with the
+    voice, you need `kms:Decrypt` permission on the key.
+    """
+    encryption_context: Mapping[str, str] | None
+    """
+    The key-value pairs that Amazon Polly includes as the encryption context
+    when it encrypts or decrypts the voice with the key. You can use these
+    pairs in key policy conditions. Don't use keys that start with `aws:`,
+    which are reserved.
+    """
+
+class CustomVoiceLanguageCode(UnknownEnumMixin, StrEnum):
+    DE_DE = "de-DE"
+    EN_US = "en-US"
+    ES_US = "es-US"
+    FR_FR = "fr-FR"
+    HI_IN = "hi-IN"
+    IT_IT = "it-IT"
+    PT_BR = "pt-BR"
 
 @dataclass(kw_only=True)
 class DeleteLexiconInput(_SerdeShape):
@@ -67,6 +311,37 @@ class DeleteLexiconInputDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class DeleteLexiconOutput(_SerdeShape):
     """Dataclass for DeleteLexiconOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteVoiceInput(_SerdeShape):
+    """Dataclass for DeleteVoiceInput structure."""
+
+    voice_id: str | None = ...
+    """
+    The ID of the custom voice to delete, for example, `vc-9a8fa85dd3`. You
+    can't specify the ARN of the voice.
+    """
+
+class DeleteVoiceInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteVoiceInput`."""
+
+    voice_id: Required[str]
+    """
+    The ID of the custom voice to delete, for example, `vc-9a8fa85dd3`. You
+    can't specify the ARN of the voice.
+    """
+
+@dataclass(kw_only=True)
+class DeleteVoiceOutput(_SerdeShape):
+    """Dataclass for DeleteVoiceOutput structure."""
 
     response_metadata: ResponseMetadata = ...
     """
@@ -248,6 +523,39 @@ class GetSpeechSynthesisTaskOutput(_SerdeShape):
     SynthesisTask object that provides information from the requested task,
     including output format, creation time, task status, and so on.
     """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetVoiceInput(_SerdeShape):
+    """Dataclass for GetVoiceInput structure."""
+
+    voice_id: str | None = ...
+    """
+    The ID of the custom voice that `CreateVoice` returned, for example,
+    `vc-9a8fa85dd3`. You can't specify the ARN of the voice.
+    """
+
+class GetVoiceInputDict(TypedDict, total=False):
+    """Dictionary form of `GetVoiceInput`."""
+
+    voice_id: Required[str]
+    """
+    The ID of the custom voice that `CreateVoice` returned, for example,
+    `vc-9a8fa85dd3`. You can't specify the ARN of the voice.
+    """
+
+@dataclass(kw_only=True)
+class GetVoiceOutput(_SerdeShape):
+    """Dataclass for GetVoiceOutput structure."""
+
+    voice: Voice | None = ...
+    """The custom voice."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -632,9 +940,8 @@ class ListTagsForResourceInput(_SerdeShape):
 
     resource_arn: str | None = ...
     """
-    The Amazon Resource Name (ARN) that identifies the resource for which to
-    list the tags. Currently, the only supported resource is an Amazon Polly
-    lexicon.
+    The Amazon Resource Name (ARN) of the resource to list the tags for. You
+    can tag Amazon Polly lexicons and custom voices.
     """
 
 class ListTagsForResourceInputDict(TypedDict, total=False):
@@ -642,9 +949,8 @@ class ListTagsForResourceInputDict(TypedDict, total=False):
 
     resource_arn: Required[str]
     """
-    The Amazon Resource Name (ARN) that identifies the resource for which to
-    list the tags. Currently, the only supported resource is an Amazon Polly
-    lexicon.
+    The Amazon Resource Name (ARN) of the resource to list the tags for. You
+    can tag Amazon Polly lexicons and custom voices.
     """
 
 @dataclass(kw_only=True)
@@ -767,13 +1073,85 @@ class PutLexiconOutput(_SerdeShape):
 class QuotaCode(UnknownEnumMixin, StrEnum):
     INPUT_STREAM_INBOUND_EVENT_TIMEOUT = "input-stream-inbound-event-timeout"
     INPUT_STREAM_TIMEOUT = "input-stream-timeout"
+    CUSTOM_VOICE_MAX_COUNT = "custom-voice-max-count"
+
+@dataclass(kw_only=True)
+class Recording(_SerdeShape):
+    """
+    A recording of the speaker whose voice you want to create. The recording
+    specifies its audio format and its audio source.
+    """
+
+    format: str
+    """
+    The audio format of the recording: `wav`, `flac`, `ogg_vorbis`, or
+    `mp3`. The format must match the audio data.
+    """
+    data: RecordingData
+    """
+    The audio source of the recording. Specify either an Amazon S3 object or
+    the audio data.
+    """
+
+class RecordingDict(TypedDict, total=False):
+    """Dictionary form of `Recording`."""
+
+    format: Required[str]
+    """
+    The audio format of the recording: `wav`, `flac`, `ogg_vorbis`, or
+    `mp3`. The format must match the audio data.
+    """
+    data: Required[RecordingData | RecordingDataDict]
+    """
+    The audio source of the recording. Specify either an Amazon S3 object or
+    the audio data.
+    """
+
+@dataclass(kw_only=True)
+class RecordingData(_SerdeShape):
+    """
+    The audio source of a recording. In a `CreateVoice` request, specify
+    exactly one of `S3Url` and `Bytes`. In a response, a recording that
+    Amazon Polly read from Amazon S3 includes its `S3Url`. A recording that
+    you passed as `Bytes` includes neither field, because Amazon Polly
+    doesn't return the audio.
+    """
+
+    s3_url: str | None = ...
+    """
+    The Amazon S3 URL of the audio object, in the form `s3://bucket/key`.
+    You need `s3:GetObject` permission on the object.
+    """
+    bytes_: bytes | None = ...
+    """
+    The audio data, passed directly in the request. The data must be in the
+    format that `Format` specifies and can be up to 5 MB. Amazon Polly
+    doesn't store the audio after it creates the voice, and doesn't return
+    this field in responses.
+    """
+
+class RecordingDataDict(TypedDict, total=False):
+    """Dictionary form of `RecordingData`."""
+
+    s3_url: str | None
+    """
+    The Amazon S3 URL of the audio object, in the form `s3://bucket/key`.
+    You need `s3:GetObject` permission on the object.
+    """
+    bytes_: bytes | None
+    """
+    The audio data, passed directly in the request. The data must be in the
+    format that `Format` specifies and can be up to 5 MB. Amazon Polly
+    doesn't store the audio after it creates the voice, and doesn't return
+    this field in responses.
+    """
 
 @dataclass(kw_only=True)
 class ResourceNotFoundException(ServiceError, _SerdeShape):
     """
     Amazon Polly can't find the specified resource. Verify that the
     resource exists in the Amazon Web Services account and Region of the
-    request and that its ARN is spelled correctly, and then try again.
+    request and that its ARN or ID is spelled correctly, and then try again.
     """
 
     resource_id: str
@@ -790,6 +1168,7 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
 
 class ResourceType(UnknownEnumMixin, StrEnum):
     LEXICON = "lexicon"
+    VOICE = "voice"
 
 class ServiceCode(UnknownEnumMixin, StrEnum):
     POLLY = "polly"
@@ -975,10 +1354,12 @@ class StartSpeechSynthesisStreamInput(_SerdeShape):
     """The audio frequency, specified in Hz."""
     voice_id: str | None = ...
     """
-    The voice to use in synthesis. To get a list of available voice IDs, use
-    the
+    The voice ID to use for the synthesis. To get a list of available voice
+    IDs, use the
     [DescribeVoices](https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html)
-    operation.
+    operation. To use a custom voice, specify the voice ID that
+    `CreateVoice` returned, for example, `vc-9a8fa85dd3`. You can't specify
+    the ARN of a voice.
     """
 
 class StartSpeechSynthesisStreamInputDict(TypedDict, total=False):
@@ -1013,10 +1394,12 @@ class StartSpeechSynthesisStreamInputDict(TypedDict, total=False):
     """The audio frequency, specified in Hz."""
     voice_id: Required[str]
     """
-    The voice to use in synthesis. To get a list of available voice IDs, use
-    the
+    The voice ID to use for the synthesis. To get a list of available voice
+    IDs, use the
     [DescribeVoices](https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html)
-    operation.
+    operation. To use a custom voice, specify the voice ID that
+    `CreateVoice` returned, for example, `vc-9a8fa85dd3`. You can't specify
+    the ARN of a voice.
     """
 
 @dataclass(kw_only=True)
@@ -1106,7 +1489,11 @@ class StartSpeechSynthesisTaskInput(_SerdeShape):
     value is plain text.
     """
     voice_id: str | None = ...
-    """Voice ID to use for the synthesis."""
+    """
+    The voice ID to use for the synthesis. To use a custom voice, specify
+    the voice ID that `CreateVoice` returned, for example, `vc-9a8fa85dd3`.
+    You can't specify the ARN of a voice.
+    """
 
 class StartSpeechSynthesisTaskInputDict(TypedDict, total=False):
     """Dictionary form of `StartSpeechSynthesisTaskInput`."""
@@ -1182,7 +1569,11 @@ class StartSpeechSynthesisTaskInputDict(TypedDict, total=False):
     value is plain text.
     """
     voice_id: Required[str]
-    """Voice ID to use for the synthesis."""
+    """
+    The voice ID to use for the synthesis. To use a custom voice, specify
+    the voice ID that `CreateVoice` returned, for example, `vc-9a8fa85dd3`.
+    You can't specify the ARN of a voice.
+    """
 
 @dataclass(kw_only=True)
 class StartSpeechSynthesisTaskOutput(_SerdeShape):
@@ -1386,10 +1777,12 @@ class SynthesizeSpeechInput(_SerdeShape):
     """
     voice_id: str | None = ...
     """
-    Voice ID to use for the synthesis. You can get a list of available voice
-    IDs by calling the
+    The voice ID to use for the synthesis. You can get a list of available
+    voice IDs by calling the
     [DescribeVoices](https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html)
-    operation.
+    operation. To use a custom voice, specify the voice ID that
+    `CreateVoice` returned, for example, `vc-9a8fa85dd3`. You can't specify
+    the ARN of a voice.
     """
 
 class SynthesizeSpeechInputDict(TypedDict, total=False):
@@ -1468,10 +1861,12 @@ class SynthesizeSpeechInputDict(TypedDict, total=False):
     """
     voice_id: Required[str]
     """
-    Voice ID to use for the synthesis. You can get a list of available voice
-    IDs by calling the
+    The voice ID to use for the synthesis. You can get a list of available
+    voice IDs by calling the
     [DescribeVoices](https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html)
-    operation.
+    operation. To use a custom voice, specify the voice ID that
+    `CreateVoice` returned, for example, `vc-9a8fa85dd3`. You can't specify
+    the ARN of a voice.
     """
 
 @dataclass(kw_only=True)
@@ -1523,8 +1918,8 @@ class TagResourceInput(_SerdeShape):
 
     resource_arn: str | None = ...
     """
-    The Amazon Resource Name (ARN) of the resource to which to add tags.
-    Currently, the only supported resource is an Amazon Polly lexicon.
+    The Amazon Resource Name (ARN) of the resource to add tags to. You can
+    tag Amazon Polly lexicons and custom voices.
     """
     tags: dict[str, str] | None = ...
     """
@@ -1538,8 +1933,8 @@ class TagResourceInputDict(TypedDict, total=False):
 
     resource_arn: Required[str]
     """
-    The Amazon Resource Name (ARN) of the resource to which to add tags.
-    Currently, the only supported resource is an Amazon Polly lexicon.
+    The Amazon Resource Name (ARN) of the resource to add tags to. You can
+    tag Amazon Polly lexicons and custom voices.
     """
     tags: Required[Mapping[str, str]]
     """
@@ -1687,8 +2082,8 @@ class UntagResourceInput(_SerdeShape):
 
     resource_arn: str | None = ...
     """
-    The Amazon Resource Name (ARN) of the resource from which to remove
-    tags. Currently, the only supported resource is an Amazon Polly lexicon.
+    The Amazon Resource Name (ARN) of the resource to remove tags from. You
+    can tag Amazon Polly lexicons and custom voices.
     """
     tag_keys: list[str] | None = ...
     """The keys of the tags to be removed."""
@@ -1698,8 +2093,8 @@ class UntagResourceInputDict(TypedDict, total=False):
 
     resource_arn: Required[str]
     """
-    The Amazon Resource Name (ARN) of the resource from which to remove
-    tags. Currently, the only supported resource is an Amazon Polly lexicon.
+    The Amazon Resource Name (ARN) of the resource to remove tags from. You
+    can tag Amazon Polly lexicons and custom voices.
     """
     tag_keys: Required[Sequence[str]]
     """The keys of the tags to be removed."""
@@ -1721,7 +2116,21 @@ class ValidationException(ServiceError, _SerdeShape):
     """The input fails to satisfy the constraints specified by the service."""
 
     reason: str
-    """The reason the request failed validation."""
+    """
+    The reason the request failed validation. If Amazon Polly can't use the
+    Amazon Web Services KMS key that you specified in `CreateVoice`,
+    `fields` names `CustomerManagedEncryption.KmsKeyArn` and the reason is
+    one of the following:
+
+    kmsKeyNotFound
+
+    :   No key with the specified ARN exists.
+
+    kmsKeyUnusable
+
+    :   The key is disabled, scheduled for deletion, or missing its key
+        material, or it isn't a symmetric encryption key.
+    """
     fields: list[ValidationExceptionField] | None = ...
     """The fields that caused the validation error."""
     response_metadata: ResponseMetadata = ...
@@ -1746,17 +2155,34 @@ class ValidationExceptionReason(UnknownEnumMixin, StrEnum):
     FIELD_VALIDATION_FAILED = "fieldValidationFailed"
     OTHER = "other"
     INVALID_INBOUND_EVENT = "invalidInboundEvent"
+    KMS_KEY_NOT_FOUND = "kmsKeyNotFound"
+    KMS_KEY_UNUSABLE = "kmsKeyUnusable"
 
 @dataclass(kw_only=True)
 class Voice(_SerdeShape):
-    """Description of the voice."""
+    """
+    Describes a voice. Amazon Polly provides voices, and you can create
+    custom voices with `CreateVoice`. `Origin` indicates whether Amazon
+    Polly provides the voice or you created it. `DescribeVoices` returns a
+    subset of the fields for each voice. `GetVoice` returns all fields of a
+    custom voice.
+    """
 
+    arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of a custom voice, in the form
+    `arn:partition:polly:region:account-id:voice/voice-id`. `CreateVoice`
+    and `GetVoice` return this field. Voices that Amazon Polly provides
+    don't have an ARN.
+    """
     gender: str | None = ...
-    """Gender of the voice."""
+    """The gender of the voice. Custom voices don't include this field."""
     id: str | None = ...
     """
-    Amazon Polly assigned voice ID. This is the ID that you specify when
-    calling the `SynthesizeSpeech` operation.
+    The voice ID that Amazon Polly assigns. You specify this ID when you
+    call the `SynthesizeSpeech` operation. For a custom voice, Amazon Polly
+    assigns an ID that consists of `vc-` followed by hexadecimal characters,
+    for example, `vc-9a8fa85dd3`.
     """
     language_code: str | None = ...
     """Language code of the voice."""
@@ -1764,8 +2190,45 @@ class Voice(_SerdeShape):
     """Human readable name of the language in English."""
     name: str | None = ...
     """
-    Name of the voice (for example, Salli, Kendra, etc.). This provides a
-    human readable voice name that you might display in your application.
+    The name of the voice, for example, Salli or Kendra. The name is
+    human-readable, and you might display it in your application. For a
+    custom voice, this is the `Name` that you specified in `CreateVoice`.
+    """
+    origin: str | None = ...
+    """
+    Indicates who provides the voice. The origin is one of the following:
+
+    aws
+
+    :   A voice that Amazon Polly provides.
+
+    customer
+
+    :   A custom voice that you created with `CreateVoice`.
+    """
+    status: str | None = ...
+    """
+    The status of a custom voice. Voices that Amazon Polly provides don't
+    include this field. The status is one of the following:
+
+    pending
+
+    :   Amazon Polly is creating the voice.
+
+    active
+
+    :   The voice is ready for speech synthesis.
+
+    failed
+
+    :   Amazon Polly couldn't create the voice. `StatusReason` describes
+        why.
+    """
+    status_reason: str | None = ...
+    """
+    Additional information about the status of a custom voice. When the
+    status is `failed`, this field describes why Amazon Polly couldn't
+    create the voice.
     """
     additional_language_codes: list[str] | None = ...
     """
@@ -1781,6 +2244,43 @@ class Voice(_SerdeShape):
     """
     Specifies which engines (`standard`, `neural`, `long-form` or
     `generative`) are supported by a given voice.
+    """
+    voice_creation_data: VoiceCreationData | None = ...
+    """
+    The data from which you created the custom voice. `CreateVoice` and
+    `GetVoice` return this field. The response doesn't include the audio: a
+    recording that Amazon Polly read from Amazon S3 includes its `S3Url`,
+    and a recording that you passed as `Bytes` has no fields in `Data`.
+    """
+    customer_managed_encryption: CustomerManagedEncryption | None = ...
+    """
+    The customer managed key that encrypts your custom voice. `CreateVoice`
+    and `GetVoice` return this field if you specified a key in
+    `CreateVoice`.
+    """
+    creation_time: datetime | None = ...
+    """
+    The date and time when you created the custom voice. Voices that Amazon
+    Polly provides don't include this field.
+    """
+
+@dataclass(kw_only=True)
+class VoiceCreationData(_SerdeShape):
+    """The audio that you provide to create a custom voice."""
+
+    recordings: list[Recording]
+    """
+    The recordings of the speaker. Each recording specifies its audio format
+    and its audio source.
+    """
+
+class VoiceCreationDataDict(TypedDict, total=False):
+    """Dictionary form of `VoiceCreationData`."""
+
+    recordings: Required[Sequence[Recording | RecordingDict]]
+    """
+    The recordings of the speaker. Each recording specifies its audio format
+    and its audio source.
     """
 
 class VoiceId(UnknownEnumMixin, StrEnum):
@@ -1901,12 +2401,24 @@ class VoiceId(UnknownEnumMixin, StrEnum):
     NATE = "Nate"
     TINA = "Tina"
 
+class VoiceOrigin(UnknownEnumMixin, StrEnum):
+    AWS = "aws"
+    CUSTOMER = "customer"
+
+class VoiceStatus(UnknownEnumMixin, StrEnum):
+    PENDING = "pending"
+    ACTIVE = "active"
+    FAILED = "failed"
+
+CREATE_VOICE: APIOperation[CreateVoiceInput, CreateVoiceOutput]
 DELETE_LEXICON: APIOperation[DeleteLexiconInput, DeleteLexiconOutput]
+DELETE_VOICE: APIOperation[DeleteVoiceInput, DeleteVoiceOutput]
 DESCRIBE_VOICES: APIOperation[DescribeVoicesInput, DescribeVoicesOutput]
 GET_LEXICON: APIOperation[GetLexiconInput, GetLexiconOutput]
 GET_SPEECH_SYNTHESIS_TASK: APIOperation[
     GetSpeechSynthesisTaskInput, GetSpeechSynthesisTaskOutput
 ]
+GET_VOICE: APIOperation[GetVoiceInput, GetVoiceOutput]
 LIST_LEXICONS: APIOperation[ListLexiconsInput, ListLexiconsOutput]
 LIST_SPEECH_SYNTHESIS_TASKS: APIOperation[
     ListSpeechSynthesisTasksInput, ListSpeechSynthesisTasksOutput
