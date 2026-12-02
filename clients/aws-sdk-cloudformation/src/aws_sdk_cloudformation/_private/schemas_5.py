@@ -85,7 +85,6 @@ _MR = "MaxResults"
 _SRDt = "StackResourceDrift"
 _EN = "ExportName"
 _OTN = "OriginalTypeName"
-_TTSD = "TypeTestsStatusDescription"
 _RTegi = "RegistrationToken"
 _DTRI = "DescribeTypeRegistrationInput"
 _RSegi = "RegistrationStatus"
@@ -186,6 +185,9 @@ _TSem = "TemplateSummary"
 _TSemp = "TemplateSummaries"
 _LGTO = "ListGeneratedTemplatesOutput"
 _LGT = "ListGeneratedTemplates"
+_HC = "HookCategory"
+_MANAGED = "MANAGED"
+_CUSTOM = "CUSTOM"
 _LHRTT = "ListHookResultsTargetType"
 _CS__ = "CHANGE_SET"
 _STACK = "STACK"
@@ -212,8 +214,6 @@ _SRc = "ScannedResource"
 _RRel = "RelatedResources"
 _LRSRRO = "ListResourceScanRelatedResourcesOutput"
 _LRSRR = "ListResourceScanRelatedResources"
-
-TYPE_TESTS_STATUS_DESCRIPTION: StaticSchema = (3, n0, _TTSD, 0)
 
 REGISTRATION_TOKEN: StaticSchema = (3, n0, _RTegi, 0)
 
@@ -984,6 +984,15 @@ TEMPLATE_SUMMARY: StaticSchema = (
 
 TEMPLATE_SUMMARIES: StaticSchema = (16, n0, _TSemp, 0, (_m,), ((TEMPLATE_SUMMARY, 0),))
 
+HOOK_CATEGORY: StaticSchema = (
+    14,
+    n0,
+    _HC,
+    0,
+    (_MANAGED, _CUSTOM),
+    ((-1, {_sV: _MANAGED}), (-1, {_sV: _CUSTOM})),
+)
+
 HOOK_RESULT_ID: StaticSchema = (3, n0, _HRI, 0)
 
 LIST_HOOK_RESULTS_TARGET_TYPE: StaticSchema = (
@@ -1005,13 +1014,14 @@ LIST_HOOK_RESULTS_INPUT: StaticSchema = (
     n0,
     _LHRI,
     {_s: None},
-    (_TT, _TI, _TA, _S, _NT),
+    (_TT, _TI, _TA, _S, _NT, _HC),
     (
         (LIST_HOOK_RESULTS_TARGET_TYPE, 0),
         (HOOK_RESULT_ID, 0),
         (HOOK_TYPE_ARN, 0),
         (lambda: schemas.HOOK_STATUS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
+        (HOOK_CATEGORY, 0),
     ),
 )
 
@@ -1044,7 +1054,7 @@ HOOK_RESULT_SUMMARY: StaticSchema = (
     n0,
     _HRS,
     0,
-    (_HRI, _IPn, _FM, _TN, _TVI, _TCVI, _S, _HSR, _IAn, _TT, _TI, _TA, _HET),
+    (_HRI, _IPn, _FM, _TN, _TVI, _TCVI, _S, _HSR, _IAn, _TT, _TI, _TA, _HET, _HC),
     (
         (lambda: schemas.HOOK_INVOCATION_ID, 0),
         (lambda: schemas.HOOK_INVOCATION_POINT, 0),
@@ -1059,6 +1069,7 @@ HOOK_RESULT_SUMMARY: StaticSchema = (
         (HOOK_RESULT_ID, 0),
         (HOOK_TYPE_ARN, 0),
         (HOOK_RESULT_ID, 0),
+        (HOOK_CATEGORY, 0),
     ),
 )
 

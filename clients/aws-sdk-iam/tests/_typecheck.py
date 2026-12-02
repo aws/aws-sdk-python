@@ -43,6 +43,10 @@ from aws_sdk_iam.models import (
     ChangePasswordOutput,
     ContextEntry,
     ContextEntryDict,
+    ContextProvider,
+    ContextProviderDict,
+    ContextProviderKeyDefinition,
+    ContextProviderKeyDefinitionDict,
     CreateAccessKeyInput,
     CreateAccessKeyInputDict,
     CreateAccessKeyOutput,
@@ -88,6 +92,15 @@ from aws_sdk_iam.models import (
     CreateVirtualMFADeviceInput,
     CreateVirtualMFADeviceInputDict,
     CreateVirtualMFADeviceOutput,
+    CreateWorkloadIdentityProviderInput,
+    CreateWorkloadIdentityProviderInputDict,
+    CreateWorkloadIdentityProviderOutboundSignerInput,
+    CreateWorkloadIdentityProviderOutboundSignerInputDict,
+    CreateWorkloadIdentityProviderOutboundSignerOutput,
+    CreateWorkloadIdentityProviderOutput,
+    CreateWorkloadIdentityTemplateInput,
+    CreateWorkloadIdentityTemplateInputDict,
+    CreateWorkloadIdentityTemplateOutput,
     DeactivateMFADeviceInput,
     DeactivateMFADeviceInputDict,
     DeactivateMFADeviceOutput,
@@ -163,6 +176,21 @@ from aws_sdk_iam.models import (
     DeleteVirtualMFADeviceInput,
     DeleteVirtualMFADeviceInputDict,
     DeleteVirtualMFADeviceOutput,
+    DeleteWorkloadIdentityProviderInput,
+    DeleteWorkloadIdentityProviderInputDict,
+    DeleteWorkloadIdentityProviderOutboundSignerInput,
+    DeleteWorkloadIdentityProviderOutboundSignerInputDict,
+    DeleteWorkloadIdentityProviderOutboundSignerOutput,
+    DeleteWorkloadIdentityProviderOutput,
+    DeleteWorkloadIdentityProviderResourcePolicyInput,
+    DeleteWorkloadIdentityProviderResourcePolicyInputDict,
+    DeleteWorkloadIdentityProviderResourcePolicyOutput,
+    DeleteWorkloadIdentityTemplateAttestationPolicyInput,
+    DeleteWorkloadIdentityTemplateAttestationPolicyInputDict,
+    DeleteWorkloadIdentityTemplateAttestationPolicyOutput,
+    DeleteWorkloadIdentityTemplateInput,
+    DeleteWorkloadIdentityTemplateInputDict,
+    DeleteWorkloadIdentityTemplateOutput,
     DeletionTaskFailureReasonType,
     DetachGroupPolicyInput,
     DetachGroupPolicyInputDict,
@@ -173,6 +201,9 @@ from aws_sdk_iam.models import (
     DetachUserPolicyInput,
     DetachUserPolicyInputDict,
     DetachUserPolicyOutput,
+    DisableOrganizationLevelResourcesInput,
+    DisableOrganizationLevelResourcesInputDict,
+    DisableOrganizationLevelResourcesOutput,
     DisableOrganizationsRootCredentialsManagementInput,
     DisableOrganizationsRootCredentialsManagementInputDict,
     DisableOrganizationsRootCredentialsManagementOutput,
@@ -182,9 +213,15 @@ from aws_sdk_iam.models import (
     DisableOutboundWebIdentityFederationInput,
     DisableOutboundWebIdentityFederationInputDict,
     DisableOutboundWebIdentityFederationOutput,
+    DisableWorkloadIdentityProviderOutboundSignerInput,
+    DisableWorkloadIdentityProviderOutboundSignerInputDict,
+    DisableWorkloadIdentityProviderOutboundSignerOutput,
     EnableMFADeviceInput,
     EnableMFADeviceInputDict,
     EnableMFADeviceOutput,
+    EnableOrganizationLevelResourcesInput,
+    EnableOrganizationLevelResourcesInputDict,
+    EnableOrganizationLevelResourcesOutput,
     EnableOrganizationsRootCredentialsManagementInput,
     EnableOrganizationsRootCredentialsManagementInputDict,
     EnableOrganizationsRootCredentialsManagementOutput,
@@ -194,6 +231,9 @@ from aws_sdk_iam.models import (
     EnableOutboundWebIdentityFederationInput,
     EnableOutboundWebIdentityFederationInputDict,
     EnableOutboundWebIdentityFederationOutput,
+    EnableWorkloadIdentityProviderOutboundSignerInput,
+    EnableWorkloadIdentityProviderOutboundSignerInputDict,
+    EnableWorkloadIdentityProviderOutboundSignerOutput,
     EntityDetails,
     EntityInfo,
     ErrorDetails,
@@ -300,6 +340,21 @@ from aws_sdk_iam.models import (
     GetUserPolicyInput,
     GetUserPolicyInputDict,
     GetUserPolicyOutput,
+    GetWorkloadIdentityProviderDeletionStatusInput,
+    GetWorkloadIdentityProviderDeletionStatusInputDict,
+    GetWorkloadIdentityProviderDeletionStatusOutput,
+    GetWorkloadIdentityProviderInput,
+    GetWorkloadIdentityProviderInputDict,
+    GetWorkloadIdentityProviderOutput,
+    GetWorkloadIdentityProviderResourcePolicyInput,
+    GetWorkloadIdentityProviderResourcePolicyInputDict,
+    GetWorkloadIdentityProviderResourcePolicyOutput,
+    GetWorkloadIdentityTemplateAttestationPolicyInput,
+    GetWorkloadIdentityTemplateAttestationPolicyInputDict,
+    GetWorkloadIdentityTemplateAttestationPolicyOutput,
+    GetWorkloadIdentityTemplateInput,
+    GetWorkloadIdentityTemplateInputDict,
+    GetWorkloadIdentityTemplateOutput,
     Group,
     GroupDetail,
     InlinePolicy,
@@ -415,6 +470,21 @@ from aws_sdk_iam.models import (
     ListVirtualMFADevicesInput,
     ListVirtualMFADevicesInputDict,
     ListVirtualMFADevicesOutput,
+    ListWorkloadIdentityProviderOutboundSignersInput,
+    ListWorkloadIdentityProviderOutboundSignersInputDict,
+    ListWorkloadIdentityProviderOutboundSignersOutput,
+    ListWorkloadIdentityProviderTagsInput,
+    ListWorkloadIdentityProviderTagsInputDict,
+    ListWorkloadIdentityProviderTagsOutput,
+    ListWorkloadIdentityProvidersInput,
+    ListWorkloadIdentityProvidersInputDict,
+    ListWorkloadIdentityProvidersOutput,
+    ListWorkloadIdentityTemplateTagsInput,
+    ListWorkloadIdentityTemplateTagsInputDict,
+    ListWorkloadIdentityTemplateTagsOutput,
+    ListWorkloadIdentityTemplatesInput,
+    ListWorkloadIdentityTemplatesInputDict,
+    ListWorkloadIdentityTemplatesOutput,
     LoginProfile,
     MFADevice,
     ManagedPolicyDetail,
@@ -454,6 +524,12 @@ from aws_sdk_iam.models import (
     PutUserPolicyInput,
     PutUserPolicyInputDict,
     PutUserPolicyOutput,
+    PutWorkloadIdentityProviderResourcePolicyInput,
+    PutWorkloadIdentityProviderResourcePolicyInputDict,
+    PutWorkloadIdentityProviderResourcePolicyOutput,
+    PutWorkloadIdentityTemplateAttestationPolicyInput,
+    PutWorkloadIdentityTemplateAttestationPolicyInputDict,
+    PutWorkloadIdentityTemplateAttestationPolicyOutput,
     RejectDelegationRequestInput,
     RejectDelegationRequestInputDict,
     RejectDelegationRequestOutput,
@@ -480,6 +556,7 @@ from aws_sdk_iam.models import (
     RoleLastUsed,
     RoleTemplateVersion,
     RoleUsageType,
+    SAMLKeyHashEntry,
     SAMLPrivateKey,
     SAMLProviderListEntry,
     SSHPublicKey,
@@ -534,6 +611,12 @@ from aws_sdk_iam.models import (
     TagUserInput,
     TagUserInputDict,
     TagUserOutput,
+    TagWorkloadIdentityProviderInput,
+    TagWorkloadIdentityProviderInputDict,
+    TagWorkloadIdentityProviderOutput,
+    TagWorkloadIdentityTemplateInput,
+    TagWorkloadIdentityTemplateInputDict,
+    TagWorkloadIdentityTemplateOutput,
     TrackedActionLastAccessed,
     UntagInstanceProfileInput,
     UntagInstanceProfileInputDict,
@@ -559,6 +642,12 @@ from aws_sdk_iam.models import (
     UntagUserInput,
     UntagUserInputDict,
     UntagUserOutput,
+    UntagWorkloadIdentityProviderInput,
+    UntagWorkloadIdentityProviderInputDict,
+    UntagWorkloadIdentityProviderOutput,
+    UntagWorkloadIdentityTemplateInput,
+    UntagWorkloadIdentityTemplateInputDict,
+    UntagWorkloadIdentityTemplateOutput,
     UpdateAccessKeyInput,
     UpdateAccessKeyInputDict,
     UpdateAccessKeyOutput,
@@ -577,6 +666,9 @@ from aws_sdk_iam.models import (
     UpdateLoginProfileInput,
     UpdateLoginProfileInputDict,
     UpdateLoginProfileOutput,
+    UpdateOpenIDConnectProviderInput,
+    UpdateOpenIDConnectProviderInputDict,
+    UpdateOpenIDConnectProviderOutput,
     UpdateOpenIDConnectProviderThumbprintInput,
     UpdateOpenIDConnectProviderThumbprintInputDict,
     UpdateOpenIDConnectProviderThumbprintOutput,
@@ -604,6 +696,9 @@ from aws_sdk_iam.models import (
     UpdateUserInput,
     UpdateUserInputDict,
     UpdateUserOutput,
+    UpdateWorkloadIdentityProviderOutboundSignerInput,
+    UpdateWorkloadIdentityProviderOutboundSignerInputDict,
+    UpdateWorkloadIdentityProviderOutboundSignerOutput,
     UploadSSHPublicKeyInput,
     UploadSSHPublicKeyInputDict,
     UploadSSHPublicKeyOutput,
@@ -616,6 +711,20 @@ from aws_sdk_iam.models import (
     User,
     UserDetail,
     VirtualMFADevice,
+    WorkloadIdentityJwtOutboundSignerDetail,
+    WorkloadIdentityJwtSignerConfiguration,
+    WorkloadIdentityOutboundSignerConfigurationDict,
+    WorkloadIdentityOutboundSignerSummary,
+    WorkloadIdentityOutboundSigners,
+    WorkloadIdentityPrivateCa,
+    WorkloadIdentityPrivateCaDict,
+    WorkloadIdentityProviderListEntry,
+    WorkloadIdentityReplacementValueEntry,
+    WorkloadIdentityReplacementValueEntryDict,
+    WorkloadIdentityTemplateDefinitionType,
+    WorkloadIdentityTemplateDefinitionTypeDict,
+    WorkloadIdentityTemplateSummary,
+    WorkloadIdentityX509OutboundSignerDetail,
 )
 
 
@@ -652,6 +761,8 @@ AttachUserPolicyOutput()
 ChangePasswordInput()
 ChangePasswordOutput()
 ContextEntry()
+ContextProvider(subject_source_key=_)
+ContextProviderKeyDefinition(source_key=_)
 CreateAccessKeyInput()
 CreateAccessKeyOutput(access_key=_)
 CreateAccountAliasInput()
@@ -682,6 +793,22 @@ CreateUserInput()
 CreateUserOutput()
 CreateVirtualMFADeviceInput()
 CreateVirtualMFADeviceOutput(virtual_mfa_device=_)
+CreateWorkloadIdentityProviderInput()
+CreateWorkloadIdentityProviderOutboundSignerInput()
+CreateWorkloadIdentityProviderOutboundSignerOutput()
+CreateWorkloadIdentityProviderOutput(
+    arn=_, resource_scope=_, provider_name=_, provider_id=_, scheme=_, create_date=_
+)
+CreateWorkloadIdentityTemplateInput()
+CreateWorkloadIdentityTemplateOutput(
+    name=_,
+    template_id=_,
+    resource_scope=_,
+    arn=_,
+    workload_identity_provider_arn=_,
+    path_pattern=_,
+    create_date=_,
+)
 DeactivateMFADeviceInput()
 DeactivateMFADeviceOutput()
 DelegationPermission()
@@ -732,6 +859,18 @@ DeleteUserPolicyInput()
 DeleteUserPolicyOutput()
 DeleteVirtualMFADeviceInput()
 DeleteVirtualMFADeviceOutput()
+DeleteWorkloadIdentityProviderInput()
+DeleteWorkloadIdentityProviderOutboundSignerInput()
+DeleteWorkloadIdentityProviderOutboundSignerOutput(
+    workload_identity_provider_arn=_, outbound_signer=_, status=_
+)
+DeleteWorkloadIdentityProviderOutput()
+DeleteWorkloadIdentityProviderResourcePolicyInput()
+DeleteWorkloadIdentityProviderResourcePolicyOutput()
+DeleteWorkloadIdentityTemplateAttestationPolicyInput()
+DeleteWorkloadIdentityTemplateAttestationPolicyOutput()
+DeleteWorkloadIdentityTemplateInput()
+DeleteWorkloadIdentityTemplateOutput(workload_identity_template_arn=_, status=_)
 DeletionTaskFailureReasonType()
 DetachGroupPolicyInput()
 DetachGroupPolicyOutput()
@@ -739,20 +878,28 @@ DetachRolePolicyInput()
 DetachRolePolicyOutput()
 DetachUserPolicyInput()
 DetachUserPolicyOutput()
+DisableOrganizationLevelResourcesInput()
+DisableOrganizationLevelResourcesOutput()
 DisableOrganizationsRootCredentialsManagementInput()
 DisableOrganizationsRootCredentialsManagementOutput()
 DisableOrganizationsRootSessionsInput()
 DisableOrganizationsRootSessionsOutput()
 DisableOutboundWebIdentityFederationInput()
 DisableOutboundWebIdentityFederationOutput()
+DisableWorkloadIdentityProviderOutboundSignerInput()
+DisableWorkloadIdentityProviderOutboundSignerOutput()
 EnableMFADeviceInput()
 EnableMFADeviceOutput()
+EnableOrganizationLevelResourcesInput()
+EnableOrganizationLevelResourcesOutput()
 EnableOrganizationsRootCredentialsManagementInput()
 EnableOrganizationsRootCredentialsManagementOutput()
 EnableOrganizationsRootSessionsInput()
 EnableOrganizationsRootSessionsOutput()
 EnableOutboundWebIdentityFederationInput()
 EnableOutboundWebIdentityFederationOutput()
+EnableWorkloadIdentityProviderOutboundSignerInput()
+EnableWorkloadIdentityProviderOutboundSignerOutput()
 EntityDetails(entity_info=_)
 EntityInfo(arn=_, name=_, type=_, id=_)
 ErrorDetails(message=_, code=_)
@@ -829,6 +976,30 @@ GetUserInput()
 GetUserOutput(user=_)
 GetUserPolicyInput()
 GetUserPolicyOutput(user_name=_, policy_name=_, policy_document=_)
+GetWorkloadIdentityProviderDeletionStatusInput()
+GetWorkloadIdentityProviderDeletionStatusOutput(
+    workload_identity_provider_arn=_, status=_
+)
+GetWorkloadIdentityProviderInput()
+GetWorkloadIdentityProviderOutput(
+    arn=_, resource_scope=_, provider_name=_, provider_id=_, scheme=_, create_date=_
+)
+GetWorkloadIdentityProviderResourcePolicyInput()
+GetWorkloadIdentityProviderResourcePolicyOutput(arn=_, policy_document=_)
+GetWorkloadIdentityTemplateAttestationPolicyInput()
+GetWorkloadIdentityTemplateAttestationPolicyOutput(
+    workload_identity_template_arn=_, attestation_policy=_
+)
+GetWorkloadIdentityTemplateInput()
+GetWorkloadIdentityTemplateOutput(
+    name=_,
+    template_id=_,
+    resource_scope=_,
+    arn=_,
+    workload_identity_provider_arn=_,
+    path_pattern=_,
+    create_date=_,
+)
 Group(path=_, group_name=_, group_id=_, arn=_, create_date=_)
 GroupDetail()
 InlinePolicy(policy_name=_, policy_document=_)
@@ -914,6 +1085,16 @@ ListUserTagsInput()
 ListUserTagsOutput(tags=_)
 ListVirtualMFADevicesInput()
 ListVirtualMFADevicesOutput(virtual_mfa_devices=_)
+ListWorkloadIdentityProviderOutboundSignersInput()
+ListWorkloadIdentityProviderOutboundSignersOutput(outbound_signers=_)
+ListWorkloadIdentityProvidersInput()
+ListWorkloadIdentityProvidersOutput(workload_identity_providers=_)
+ListWorkloadIdentityProviderTagsInput()
+ListWorkloadIdentityProviderTagsOutput(tags=_)
+ListWorkloadIdentityTemplatesInput()
+ListWorkloadIdentityTemplatesOutput(workload_identity_templates=_)
+ListWorkloadIdentityTemplateTagsInput()
+ListWorkloadIdentityTemplateTagsOutput(tags=_)
 LoginProfile(user_name=_, create_date=_)
 ManagedPolicyDetail()
 MFADevice(user_name=_, serial_number=_, enable_date=_)
@@ -944,6 +1125,10 @@ PutUserPermissionsBoundaryInput()
 PutUserPermissionsBoundaryOutput()
 PutUserPolicyInput()
 PutUserPolicyOutput()
+PutWorkloadIdentityProviderResourcePolicyInput()
+PutWorkloadIdentityProviderResourcePolicyOutput()
+PutWorkloadIdentityTemplateAttestationPolicyInput()
+PutWorkloadIdentityTemplateAttestationPolicyOutput()
 RejectDelegationRequestInput()
 RejectDelegationRequestOutput()
 RemoveClientIDFromOpenIDConnectProviderInput()
@@ -963,6 +1148,7 @@ RoleDetail()
 RoleLastUsed()
 RoleTemplateVersion()
 RoleUsageType()
+SAMLKeyHashEntry()
 SAMLPrivateKey()
 SAMLProviderListEntry()
 SendDelegationTokenInput()
@@ -1019,6 +1205,10 @@ TagServerCertificateOutput()
 TagTemplate(key=_, value=_)
 TagUserInput()
 TagUserOutput()
+TagWorkloadIdentityProviderInput()
+TagWorkloadIdentityProviderOutput()
+TagWorkloadIdentityTemplateInput()
+TagWorkloadIdentityTemplateOutput()
 TrackedActionLastAccessed()
 UntagInstanceProfileInput()
 UntagInstanceProfileOutput()
@@ -1036,6 +1226,10 @@ UntagServerCertificateInput()
 UntagServerCertificateOutput()
 UntagUserInput()
 UntagUserOutput()
+UntagWorkloadIdentityProviderInput()
+UntagWorkloadIdentityProviderOutput()
+UntagWorkloadIdentityTemplateInput()
+UntagWorkloadIdentityTemplateOutput()
 UpdateAccessKeyInput()
 UpdateAccessKeyOutput()
 UpdateAccountPasswordPolicyInput()
@@ -1048,6 +1242,8 @@ UpdateGroupInput()
 UpdateGroupOutput()
 UpdateLoginProfileInput()
 UpdateLoginProfileOutput()
+UpdateOpenIDConnectProviderInput()
+UpdateOpenIDConnectProviderOutput()
 UpdateOpenIDConnectProviderThumbprintInput()
 UpdateOpenIDConnectProviderThumbprintOutput()
 UpdateRoleDescriptionInput()
@@ -1066,6 +1262,8 @@ UpdateSSHPublicKeyInput()
 UpdateSSHPublicKeyOutput()
 UpdateUserInput()
 UpdateUserOutput()
+UpdateWorkloadIdentityProviderOutboundSignerInput()
+UpdateWorkloadIdentityProviderOutboundSignerOutput()
 UploadServerCertificateInput()
 UploadServerCertificateOutput()
 UploadSigningCertificateInput()
@@ -1075,6 +1273,25 @@ UploadSSHPublicKeyOutput()
 User(path=_, user_name=_, user_id=_, arn=_, create_date=_)
 UserDetail()
 VirtualMFADevice(serial_number=_)
+WorkloadIdentityJwtOutboundSignerDetail()
+WorkloadIdentityJwtSignerConfiguration(key_algorithm=_)
+WorkloadIdentityOutboundSigners()
+WorkloadIdentityOutboundSignerSummary(signer_type=_, start_signing_time=_)
+WorkloadIdentityPrivateCa(certificate_authority_id=_, account_id=_)
+WorkloadIdentityProviderListEntry(
+    arn=_, provider_name=_, provider_id=_, resource_scope=_, scheme=_, create_date=_
+)
+WorkloadIdentityReplacementValueEntry(values=_)
+WorkloadIdentityTemplateDefinitionType(template_definition_arn=_)
+WorkloadIdentityTemplateSummary(
+    name=_,
+    arn=_,
+    workload_identity_provider_arn=_,
+    resource_scope=_,
+    path_pattern=_,
+    create_date=_,
+)
+WorkloadIdentityX509OutboundSignerDetail()
 _params_0: AcceptDelegationRequestInputDict = {"delegation_request_id": _}
 _params_1: AcquireRoleInputDict = {"template_arn": _}
 _params_2: AddClientIDToOpenIDConnectProviderInputDict = {
@@ -1092,274 +1309,372 @@ _params_7: AttachRolePolicyInputDict = {"role_name": _, "policy_arn": _}
 _params_8: AttachUserPolicyInputDict = {"user_name": _, "policy_arn": _}
 _params_9: ChangePasswordInputDict = {"old_password": _, "new_password": _}
 _params_10: ContextEntryDict = {}
-_params_11: CreateAccessKeyInputDict = {}
-_params_12: CreateAccountAliasInputDict = {"account_alias": _}
-_params_13: CreateDelegationRequestInputDict = {
+_params_11: ContextProviderDict = {"subject_source_key": _}
+_params_12: ContextProviderKeyDefinitionDict = {"source_key": _}
+_params_13: CreateAccessKeyInputDict = {}
+_params_14: CreateAccountAliasInputDict = {"account_alias": _}
+_params_15: CreateDelegationRequestInputDict = {
     "description": _,
     "permissions": _,
     "requestor_workflow_id": _,
     "notification_channel": _,
     "session_duration": _,
 }
-_params_14: CreateGroupInputDict = {"group_name": _}
-_params_15: CreateInstanceProfileInputDict = {"instance_profile_name": _}
-_params_16: CreateLoginProfileInputDict = {}
-_params_17: CreateOpenIDConnectProviderInputDict = {"url": _}
-_params_18: CreatePolicyInputDict = {"policy_name": _, "policy_document": _}
-_params_19: CreatePolicyVersionInputDict = {"policy_arn": _, "policy_document": _}
-_params_20: CreateRoleInputDict = {"role_name": _, "assume_role_policy_document": _}
-_params_21: CreateSAMLProviderInputDict = {"saml_metadata_document": _, "name": _}
-_params_22: CreateServiceLinkedRoleInputDict = {"aws_service_name": _}
-_params_23: CreateServiceSpecificCredentialInputDict = {
+_params_16: CreateGroupInputDict = {"group_name": _}
+_params_17: CreateInstanceProfileInputDict = {"instance_profile_name": _}
+_params_18: CreateLoginProfileInputDict = {}
+_params_19: CreateOpenIDConnectProviderInputDict = {"url": _}
+_params_20: CreatePolicyInputDict = {"policy_name": _, "policy_document": _}
+_params_21: CreatePolicyVersionInputDict = {"policy_arn": _, "policy_document": _}
+_params_22: CreateRoleInputDict = {"role_name": _, "assume_role_policy_document": _}
+_params_23: CreateSAMLProviderInputDict = {"saml_metadata_document": _, "name": _}
+_params_24: CreateServiceLinkedRoleInputDict = {"aws_service_name": _}
+_params_25: CreateServiceSpecificCredentialInputDict = {
     "user_name": _,
     "service_name": _,
 }
-_params_24: CreateUserInputDict = {"user_name": _}
-_params_25: CreateVirtualMFADeviceInputDict = {"virtual_mfa_device_name": _}
-_params_26: DeactivateMFADeviceInputDict = {"serial_number": _}
-_params_27: DelegationPermissionDict = {}
-_params_28: DeleteAccessKeyInputDict = {"access_key_id": _}
-_params_29: DeleteAccountAliasInputDict = {"account_alias": _}
-_params_30: DeleteAccountPasswordPolicyInputDict = {}
-_params_31: DeleteGroupInputDict = {"group_name": _}
-_params_32: DeleteGroupPolicyInputDict = {"group_name": _, "policy_name": _}
-_params_33: DeleteInstanceProfileInputDict = {"instance_profile_name": _}
-_params_34: DeleteLoginProfileInputDict = {}
-_params_35: DeleteOpenIDConnectProviderInputDict = {"open_id_connect_provider_arn": _}
-_params_36: DeletePolicyInputDict = {"policy_arn": _}
-_params_37: DeletePolicyVersionInputDict = {"policy_arn": _, "version_id": _}
-_params_38: DeleteRoleInputDict = {"role_name": _}
-_params_39: DeleteRolePermissionsBoundaryInputDict = {"role_name": _}
-_params_40: DeleteRolePolicyInputDict = {"role_name": _, "policy_name": _}
-_params_41: DeleteSAMLProviderInputDict = {"saml_provider_arn": _}
-_params_42: DeleteServerCertificateInputDict = {"server_certificate_name": _}
-_params_43: DeleteServiceLinkedRoleInputDict = {"role_name": _}
-_params_44: DeleteServiceSpecificCredentialInputDict = {
+_params_26: CreateUserInputDict = {"user_name": _}
+_params_27: CreateVirtualMFADeviceInputDict = {"virtual_mfa_device_name": _}
+_params_28: CreateWorkloadIdentityProviderInputDict = {"provider_name": _, "scheme": _}
+_params_29: CreateWorkloadIdentityProviderOutboundSignerInputDict = {
+    "workload_identity_provider_arn": _,
+    "outbound_signer": _,
+}
+_params_30: CreateWorkloadIdentityTemplateInputDict = {}
+_params_31: DeactivateMFADeviceInputDict = {"serial_number": _}
+_params_32: DelegationPermissionDict = {}
+_params_33: DeleteAccessKeyInputDict = {"access_key_id": _}
+_params_34: DeleteAccountAliasInputDict = {"account_alias": _}
+_params_35: DeleteAccountPasswordPolicyInputDict = {}
+_params_36: DeleteGroupInputDict = {"group_name": _}
+_params_37: DeleteGroupPolicyInputDict = {"group_name": _, "policy_name": _}
+_params_38: DeleteInstanceProfileInputDict = {"instance_profile_name": _}
+_params_39: DeleteLoginProfileInputDict = {}
+_params_40: DeleteOpenIDConnectProviderInputDict = {"open_id_connect_provider_arn": _}
+_params_41: DeletePolicyInputDict = {"policy_arn": _}
+_params_42: DeletePolicyVersionInputDict = {"policy_arn": _, "version_id": _}
+_params_43: DeleteRoleInputDict = {"role_name": _}
+_params_44: DeleteRolePermissionsBoundaryInputDict = {"role_name": _}
+_params_45: DeleteRolePolicyInputDict = {"role_name": _, "policy_name": _}
+_params_46: DeleteSAMLProviderInputDict = {"saml_provider_arn": _}
+_params_47: DeleteServerCertificateInputDict = {"server_certificate_name": _}
+_params_48: DeleteServiceLinkedRoleInputDict = {"role_name": _}
+_params_49: DeleteServiceSpecificCredentialInputDict = {
     "service_specific_credential_id": _
 }
-_params_45: DeleteSigningCertificateInputDict = {"certificate_id": _}
-_params_46: DeleteSSHPublicKeyInputDict = {"user_name": _, "ssh_public_key_id": _}
-_params_47: DeleteUserInputDict = {"user_name": _}
-_params_48: DeleteUserPermissionsBoundaryInputDict = {"user_name": _}
-_params_49: DeleteUserPolicyInputDict = {"user_name": _, "policy_name": _}
-_params_50: DeleteVirtualMFADeviceInputDict = {"serial_number": _}
-_params_51: DetachGroupPolicyInputDict = {"group_name": _, "policy_arn": _}
-_params_52: DetachRolePolicyInputDict = {"role_name": _, "policy_arn": _}
-_params_53: DetachUserPolicyInputDict = {"user_name": _, "policy_arn": _}
-_params_54: DisableOrganizationsRootCredentialsManagementInputDict = {}
-_params_55: DisableOrganizationsRootSessionsInputDict = {}
-_params_56: DisableOutboundWebIdentityFederationInputDict = {}
-_params_57: EnableMFADeviceInputDict = {
+_params_50: DeleteSigningCertificateInputDict = {"certificate_id": _}
+_params_51: DeleteSSHPublicKeyInputDict = {"user_name": _, "ssh_public_key_id": _}
+_params_52: DeleteUserInputDict = {"user_name": _}
+_params_53: DeleteUserPermissionsBoundaryInputDict = {"user_name": _}
+_params_54: DeleteUserPolicyInputDict = {"user_name": _, "policy_name": _}
+_params_55: DeleteVirtualMFADeviceInputDict = {"serial_number": _}
+_params_56: DeleteWorkloadIdentityProviderInputDict = {
+    "workload_identity_provider_arn": _
+}
+_params_57: DeleteWorkloadIdentityProviderOutboundSignerInputDict = {
+    "workload_identity_provider_arn": _,
+    "outbound_signer": _,
+}
+_params_58: DeleteWorkloadIdentityProviderResourcePolicyInputDict = {
+    "workload_identity_provider_arn": _
+}
+_params_59: DeleteWorkloadIdentityTemplateAttestationPolicyInputDict = {
+    "workload_identity_template_arn": _
+}
+_params_60: DeleteWorkloadIdentityTemplateInputDict = {
+    "workload_identity_template_arn": _
+}
+_params_61: DetachGroupPolicyInputDict = {"group_name": _, "policy_arn": _}
+_params_62: DetachRolePolicyInputDict = {"role_name": _, "policy_arn": _}
+_params_63: DetachUserPolicyInputDict = {"user_name": _, "policy_arn": _}
+_params_64: DisableOrganizationLevelResourcesInputDict = {}
+_params_65: DisableOrganizationsRootCredentialsManagementInputDict = {}
+_params_66: DisableOrganizationsRootSessionsInputDict = {}
+_params_67: DisableOutboundWebIdentityFederationInputDict = {}
+_params_68: DisableWorkloadIdentityProviderOutboundSignerInputDict = {
+    "workload_identity_provider_arn": _,
+    "signer_type": _,
+}
+_params_69: EnableMFADeviceInputDict = {
     "user_name": _,
     "serial_number": _,
     "authentication_code1": _,
     "authentication_code2": _,
 }
-_params_58: EnableOrganizationsRootCredentialsManagementInputDict = {}
-_params_59: EnableOrganizationsRootSessionsInputDict = {}
-_params_60: EnableOutboundWebIdentityFederationInputDict = {}
-_params_61: GenerateCredentialReportInputDict = {}
-_params_62: GenerateOrganizationsAccessReportInputDict = {"entity_path": _}
-_params_63: GenerateServiceLastAccessedDetailsInputDict = {"arn": _}
-_params_64: GetAccessKeyLastUsedInputDict = {"access_key_id": _}
-_params_65: GetAccountAuthorizationDetailsInputDict = {}
-_params_66: GetAccountPasswordPolicyInputDict = {}
-_params_67: GetAccountPropertiesInputDict = {}
-_params_68: GetAccountSummaryInputDict = {}
-_params_69: GetContextKeysForCustomPolicyInputDict = {"policy_input_list": _}
-_params_70: GetContextKeysForPrincipalPolicyInputDict = {"policy_source_arn": _}
-_params_71: GetCredentialReportInputDict = {}
-_params_72: GetDelegationRequestInputDict = {"delegation_request_id": _}
-_params_73: GetGroupInputDict = {"group_name": _}
-_params_74: GetGroupPolicyInputDict = {"group_name": _, "policy_name": _}
-_params_75: GetHumanReadableSummaryInputDict = {"entity_arn": _}
-_params_76: GetInstanceProfileInputDict = {"instance_profile_name": _}
-_params_77: GetLoginProfileInputDict = {}
-_params_78: GetMFADeviceInputDict = {"serial_number": _}
-_params_79: GetOpenIDConnectProviderInputDict = {"open_id_connect_provider_arn": _}
-_params_80: GetOrganizationsAccessReportInputDict = {"job_id": _}
-_params_81: GetOutboundWebIdentityFederationInfoInputDict = {}
-_params_82: GetPolicyInputDict = {"policy_arn": _}
-_params_83: GetPolicyVersionInputDict = {"policy_arn": _, "version_id": _}
-_params_84: GetRoleInputDict = {"role_name": _}
-_params_85: GetRolePolicyInputDict = {"role_name": _, "policy_name": _}
-_params_86: GetRoleTemplateVersionInputDict = {"template_arn": _}
-_params_87: GetSAMLProviderInputDict = {"saml_provider_arn": _}
-_params_88: GetServerCertificateInputDict = {"server_certificate_name": _}
-_params_89: GetServiceLastAccessedDetailsInputDict = {"job_id": _}
-_params_90: GetServiceLastAccessedDetailsWithEntitiesInputDict = {
+_params_70: EnableOrganizationLevelResourcesInputDict = {}
+_params_71: EnableOrganizationsRootCredentialsManagementInputDict = {}
+_params_72: EnableOrganizationsRootSessionsInputDict = {}
+_params_73: EnableOutboundWebIdentityFederationInputDict = {}
+_params_74: EnableWorkloadIdentityProviderOutboundSignerInputDict = {
+    "workload_identity_provider_arn": _,
+    "signer_type": _,
+}
+_params_75: GenerateCredentialReportInputDict = {}
+_params_76: GenerateOrganizationsAccessReportInputDict = {"entity_path": _}
+_params_77: GenerateServiceLastAccessedDetailsInputDict = {"arn": _}
+_params_78: GetAccessKeyLastUsedInputDict = {"access_key_id": _}
+_params_79: GetAccountAuthorizationDetailsInputDict = {}
+_params_80: GetAccountPasswordPolicyInputDict = {}
+_params_81: GetAccountPropertiesInputDict = {}
+_params_82: GetAccountSummaryInputDict = {}
+_params_83: GetContextKeysForCustomPolicyInputDict = {"policy_input_list": _}
+_params_84: GetContextKeysForPrincipalPolicyInputDict = {"policy_source_arn": _}
+_params_85: GetCredentialReportInputDict = {}
+_params_86: GetDelegationRequestInputDict = {"delegation_request_id": _}
+_params_87: GetGroupInputDict = {"group_name": _}
+_params_88: GetGroupPolicyInputDict = {"group_name": _, "policy_name": _}
+_params_89: GetHumanReadableSummaryInputDict = {"entity_arn": _}
+_params_90: GetInstanceProfileInputDict = {"instance_profile_name": _}
+_params_91: GetLoginProfileInputDict = {}
+_params_92: GetMFADeviceInputDict = {"serial_number": _}
+_params_93: GetOpenIDConnectProviderInputDict = {"open_id_connect_provider_arn": _}
+_params_94: GetOrganizationsAccessReportInputDict = {"job_id": _}
+_params_95: GetOutboundWebIdentityFederationInfoInputDict = {}
+_params_96: GetPolicyInputDict = {"policy_arn": _}
+_params_97: GetPolicyVersionInputDict = {"policy_arn": _, "version_id": _}
+_params_98: GetRoleInputDict = {"role_name": _}
+_params_99: GetRolePolicyInputDict = {"role_name": _, "policy_name": _}
+_params_100: GetRoleTemplateVersionInputDict = {"template_arn": _}
+_params_101: GetSAMLProviderInputDict = {"saml_provider_arn": _}
+_params_102: GetServerCertificateInputDict = {"server_certificate_name": _}
+_params_103: GetServiceLastAccessedDetailsInputDict = {"job_id": _}
+_params_104: GetServiceLastAccessedDetailsWithEntitiesInputDict = {
     "job_id": _,
     "service_namespace": _,
 }
-_params_91: GetServiceLinkedRoleDeletionStatusInputDict = {"deletion_task_id": _}
-_params_92: GetSSHPublicKeyInputDict = {
+_params_105: GetServiceLinkedRoleDeletionStatusInputDict = {"deletion_task_id": _}
+_params_106: GetSSHPublicKeyInputDict = {
     "user_name": _,
     "ssh_public_key_id": _,
     "encoding": _,
 }
-_params_93: GetUserInputDict = {}
-_params_94: GetUserPolicyInputDict = {"user_name": _, "policy_name": _}
-_params_95: InlinePolicyIdentifierTypeDict = {
+_params_107: GetUserInputDict = {}
+_params_108: GetUserPolicyInputDict = {"user_name": _, "policy_name": _}
+_params_109: GetWorkloadIdentityProviderDeletionStatusInputDict = {
+    "deletion_task_id": _
+}
+_params_110: GetWorkloadIdentityProviderInputDict = {
+    "workload_identity_provider_arn": _
+}
+_params_111: GetWorkloadIdentityProviderResourcePolicyInputDict = {
+    "workload_identity_provider_arn": _
+}
+_params_112: GetWorkloadIdentityTemplateAttestationPolicyInputDict = {
+    "workload_identity_template_arn": _
+}
+_params_113: GetWorkloadIdentityTemplateInputDict = {
+    "workload_identity_template_arn": _
+}
+_params_114: InlinePolicyIdentifierTypeDict = {
     "policy_name": _,
     "attachment_type": _,
     "attachment_name": _,
 }
-_params_96: ListAccessKeysInputDict = {}
-_params_97: ListAccountAliasesInputDict = {}
-_params_98: ListAttachedGroupPoliciesInputDict = {"group_name": _}
-_params_99: ListAttachedRolePoliciesInputDict = {"role_name": _}
-_params_100: ListAttachedUserPoliciesInputDict = {"user_name": _}
-_params_101: ListDelegationRequestsInputDict = {}
-_params_102: ListEntitiesForPolicyInputDict = {"policy_arn": _}
-_params_103: ListGroupPoliciesInputDict = {"group_name": _}
-_params_104: ListGroupsForUserInputDict = {"user_name": _}
-_params_105: ListGroupsInputDict = {}
-_params_106: ListInstanceProfilesForRoleInputDict = {"role_name": _}
-_params_107: ListInstanceProfilesInputDict = {}
-_params_108: ListInstanceProfileTagsInputDict = {"instance_profile_name": _}
-_params_109: ListMFADevicesInputDict = {}
-_params_110: ListMFADeviceTagsInputDict = {"serial_number": _}
-_params_111: ListOpenIDConnectProvidersInputDict = {}
-_params_112: ListOpenIDConnectProviderTagsInputDict = {
+_params_115: ListAccessKeysInputDict = {}
+_params_116: ListAccountAliasesInputDict = {}
+_params_117: ListAttachedGroupPoliciesInputDict = {"group_name": _}
+_params_118: ListAttachedRolePoliciesInputDict = {"role_name": _}
+_params_119: ListAttachedUserPoliciesInputDict = {"user_name": _}
+_params_120: ListDelegationRequestsInputDict = {}
+_params_121: ListEntitiesForPolicyInputDict = {"policy_arn": _}
+_params_122: ListGroupPoliciesInputDict = {"group_name": _}
+_params_123: ListGroupsForUserInputDict = {"user_name": _}
+_params_124: ListGroupsInputDict = {}
+_params_125: ListInstanceProfilesForRoleInputDict = {"role_name": _}
+_params_126: ListInstanceProfilesInputDict = {}
+_params_127: ListInstanceProfileTagsInputDict = {"instance_profile_name": _}
+_params_128: ListMFADevicesInputDict = {}
+_params_129: ListMFADeviceTagsInputDict = {"serial_number": _}
+_params_130: ListOpenIDConnectProvidersInputDict = {}
+_params_131: ListOpenIDConnectProviderTagsInputDict = {
     "open_id_connect_provider_arn": _
 }
-_params_113: ListOrganizationsFeaturesInputDict = {}
-_params_114: ListPoliciesGrantingServiceAccessInputDict = {
+_params_132: ListOrganizationsFeaturesInputDict = {}
+_params_133: ListPoliciesGrantingServiceAccessInputDict = {
     "arn": _,
     "service_namespaces": _,
 }
-_params_115: ListPoliciesInputDict = {}
-_params_116: ListPolicyTagsInputDict = {"policy_arn": _}
-_params_117: ListPolicyVersionsInputDict = {"policy_arn": _}
-_params_118: ListRolePoliciesInputDict = {"role_name": _}
-_params_119: ListRolesInputDict = {}
-_params_120: ListRoleTagsInputDict = {"role_name": _}
-_params_121: ListSAMLProvidersInputDict = {}
-_params_122: ListSAMLProviderTagsInputDict = {"saml_provider_arn": _}
-_params_123: ListServerCertificatesInputDict = {}
-_params_124: ListServerCertificateTagsInputDict = {"server_certificate_name": _}
-_params_125: ListServiceSpecificCredentialsInputDict = {}
-_params_126: ListSigningCertificatesInputDict = {}
-_params_127: ListSSHPublicKeysInputDict = {}
-_params_128: ListUserPoliciesInputDict = {"user_name": _}
-_params_129: ListUsersInputDict = {}
-_params_130: ListUserTagsInputDict = {"user_name": _}
-_params_131: ListVirtualMFADevicesInputDict = {}
-_params_132: OrderedOrganizationPolicyTypeDict = {}
-_params_133: PolicyIdentifierDict = {"policy_type": _}
-_params_134: PolicyParameterDict = {}
-_params_135: PutAccountPropertiesInputDict = {"properties": _}
-_params_136: PutGroupPolicyInputDict = {
+_params_134: ListPoliciesInputDict = {}
+_params_135: ListPolicyTagsInputDict = {"policy_arn": _}
+_params_136: ListPolicyVersionsInputDict = {"policy_arn": _}
+_params_137: ListRolePoliciesInputDict = {"role_name": _}
+_params_138: ListRolesInputDict = {}
+_params_139: ListRoleTagsInputDict = {"role_name": _}
+_params_140: ListSAMLProvidersInputDict = {}
+_params_141: ListSAMLProviderTagsInputDict = {"saml_provider_arn": _}
+_params_142: ListServerCertificatesInputDict = {}
+_params_143: ListServerCertificateTagsInputDict = {"server_certificate_name": _}
+_params_144: ListServiceSpecificCredentialsInputDict = {}
+_params_145: ListSigningCertificatesInputDict = {}
+_params_146: ListSSHPublicKeysInputDict = {}
+_params_147: ListUserPoliciesInputDict = {"user_name": _}
+_params_148: ListUsersInputDict = {}
+_params_149: ListUserTagsInputDict = {"user_name": _}
+_params_150: ListVirtualMFADevicesInputDict = {}
+_params_151: ListWorkloadIdentityProviderOutboundSignersInputDict = {
+    "workload_identity_provider_arn": _
+}
+_params_152: ListWorkloadIdentityProvidersInputDict = {}
+_params_153: ListWorkloadIdentityProviderTagsInputDict = {
+    "workload_identity_provider_arn": _
+}
+_params_154: ListWorkloadIdentityTemplatesInputDict = {
+    "workload_identity_provider_arn": _
+}
+_params_155: ListWorkloadIdentityTemplateTagsInputDict = {
+    "workload_identity_template_arn": _
+}
+_params_156: OrderedOrganizationPolicyTypeDict = {}
+_params_157: PolicyIdentifierDict = {"policy_type": _}
+_params_158: PolicyParameterDict = {}
+_params_159: PutAccountPropertiesInputDict = {"properties": _}
+_params_160: PutGroupPolicyInputDict = {
     "group_name": _,
     "policy_name": _,
     "policy_document": _,
 }
-_params_137: PutRolePermissionsBoundaryInputDict = {
+_params_161: PutRolePermissionsBoundaryInputDict = {
     "role_name": _,
     "permissions_boundary": _,
 }
-_params_138: PutRolePolicyInputDict = {
+_params_162: PutRolePolicyInputDict = {
     "role_name": _,
     "policy_name": _,
     "policy_document": _,
 }
-_params_139: PutUserPermissionsBoundaryInputDict = {
+_params_163: PutUserPermissionsBoundaryInputDict = {
     "user_name": _,
     "permissions_boundary": _,
 }
-_params_140: PutUserPolicyInputDict = {
+_params_164: PutUserPolicyInputDict = {
     "user_name": _,
     "policy_name": _,
     "policy_document": _,
 }
-_params_141: RejectDelegationRequestInputDict = {"delegation_request_id": _}
-_params_142: RemoveClientIDFromOpenIDConnectProviderInputDict = {
+_params_165: PutWorkloadIdentityProviderResourcePolicyInputDict = {
+    "workload_identity_provider_arn": _,
+    "policy_document": _,
+}
+_params_166: PutWorkloadIdentityTemplateAttestationPolicyInputDict = {
+    "workload_identity_template_arn": _,
+    "attestation_policy": _,
+}
+_params_167: RejectDelegationRequestInputDict = {"delegation_request_id": _}
+_params_168: RemoveClientIDFromOpenIDConnectProviderInputDict = {
     "open_id_connect_provider_arn": _,
     "client_id": _,
 }
-_params_143: RemoveRoleFromInstanceProfileInputDict = {
+_params_169: RemoveRoleFromInstanceProfileInputDict = {
     "instance_profile_name": _,
     "role_name": _,
 }
-_params_144: RemoveUserFromGroupInputDict = {"group_name": _, "user_name": _}
-_params_145: ReplacementValueEntryDict = {"values": _}
-_params_146: ResetServiceSpecificCredentialInputDict = {
+_params_170: RemoveUserFromGroupInputDict = {"group_name": _, "user_name": _}
+_params_171: ReplacementValueEntryDict = {"values": _}
+_params_172: ResetServiceSpecificCredentialInputDict = {
     "service_specific_credential_id": _
 }
-_params_147: ResyncMFADeviceInputDict = {
+_params_173: ResyncMFADeviceInputDict = {
     "user_name": _,
     "serial_number": _,
     "authentication_code1": _,
     "authentication_code2": _,
 }
-_params_148: SendDelegationTokenInputDict = {"delegation_request_id": _}
-_params_149: SetDefaultPolicyVersionInputDict = {"policy_arn": _, "version_id": _}
-_params_150: SetSecurityTokenServicePreferencesInputDict = {
+_params_174: SendDelegationTokenInputDict = {"delegation_request_id": _}
+_params_175: SetDefaultPolicyVersionInputDict = {"policy_arn": _, "version_id": _}
+_params_176: SetSecurityTokenServicePreferencesInputDict = {
     "global_endpoint_token_version": _
 }
-_params_151: SimulateCustomPolicyInputDict = {"policy_input_list": _, "action_names": _}
-_params_152: SimulatePrincipalPolicyInputDict = {
+_params_177: SimulateCustomPolicyInputDict = {"policy_input_list": _, "action_names": _}
+_params_178: SimulatePrincipalPolicyInputDict = {
     "policy_source_arn": _,
     "action_names": _,
 }
-_params_153: TagDict = {"key": _, "value": _}
-_params_154: TagInstanceProfileInputDict = {"instance_profile_name": _, "tags": _}
-_params_155: TagMFADeviceInputDict = {"serial_number": _, "tags": _}
-_params_156: TagOpenIDConnectProviderInputDict = {
+_params_179: TagDict = {"key": _, "value": _}
+_params_180: TagInstanceProfileInputDict = {"instance_profile_name": _, "tags": _}
+_params_181: TagMFADeviceInputDict = {"serial_number": _, "tags": _}
+_params_182: TagOpenIDConnectProviderInputDict = {
     "open_id_connect_provider_arn": _,
     "tags": _,
 }
-_params_157: TagPolicyInputDict = {"policy_arn": _, "tags": _}
-_params_158: TagRoleInputDict = {"role_name": _, "tags": _}
-_params_159: TagSAMLProviderInputDict = {"saml_provider_arn": _, "tags": _}
-_params_160: TagServerCertificateInputDict = {"server_certificate_name": _, "tags": _}
-_params_161: TagUserInputDict = {"user_name": _, "tags": _}
-_params_162: UntagInstanceProfileInputDict = {"instance_profile_name": _, "tag_keys": _}
-_params_163: UntagMFADeviceInputDict = {"serial_number": _, "tag_keys": _}
-_params_164: UntagOpenIDConnectProviderInputDict = {
+_params_183: TagPolicyInputDict = {"policy_arn": _, "tags": _}
+_params_184: TagRoleInputDict = {"role_name": _, "tags": _}
+_params_185: TagSAMLProviderInputDict = {"saml_provider_arn": _, "tags": _}
+_params_186: TagServerCertificateInputDict = {"server_certificate_name": _, "tags": _}
+_params_187: TagUserInputDict = {"user_name": _, "tags": _}
+_params_188: TagWorkloadIdentityProviderInputDict = {
+    "workload_identity_provider_arn": _,
+    "tags": _,
+}
+_params_189: TagWorkloadIdentityTemplateInputDict = {
+    "workload_identity_template_arn": _,
+    "tags": _,
+}
+_params_190: UntagInstanceProfileInputDict = {"instance_profile_name": _, "tag_keys": _}
+_params_191: UntagMFADeviceInputDict = {"serial_number": _, "tag_keys": _}
+_params_192: UntagOpenIDConnectProviderInputDict = {
     "open_id_connect_provider_arn": _,
     "tag_keys": _,
 }
-_params_165: UntagPolicyInputDict = {"policy_arn": _, "tag_keys": _}
-_params_166: UntagRoleInputDict = {"role_name": _, "tag_keys": _}
-_params_167: UntagSAMLProviderInputDict = {"saml_provider_arn": _, "tag_keys": _}
-_params_168: UntagServerCertificateInputDict = {
+_params_193: UntagPolicyInputDict = {"policy_arn": _, "tag_keys": _}
+_params_194: UntagRoleInputDict = {"role_name": _, "tag_keys": _}
+_params_195: UntagSAMLProviderInputDict = {"saml_provider_arn": _, "tag_keys": _}
+_params_196: UntagServerCertificateInputDict = {
     "server_certificate_name": _,
     "tag_keys": _,
 }
-_params_169: UntagUserInputDict = {"user_name": _, "tag_keys": _}
-_params_170: UpdateAccessKeyInputDict = {"access_key_id": _, "status": _}
-_params_171: UpdateAccountPasswordPolicyInputDict = {}
-_params_172: UpdateAssumeRolePolicyInputDict = {"role_name": _, "policy_document": _}
-_params_173: UpdateDelegationRequestInputDict = {"delegation_request_id": _}
-_params_174: UpdateGroupInputDict = {"group_name": _}
-_params_175: UpdateLoginProfileInputDict = {"user_name": _}
-_params_176: UpdateOpenIDConnectProviderThumbprintInputDict = {
+_params_197: UntagUserInputDict = {"user_name": _, "tag_keys": _}
+_params_198: UntagWorkloadIdentityProviderInputDict = {
+    "workload_identity_provider_arn": _,
+    "tag_keys": _,
+}
+_params_199: UntagWorkloadIdentityTemplateInputDict = {
+    "workload_identity_template_arn": _,
+    "tag_keys": _,
+}
+_params_200: UpdateAccessKeyInputDict = {"access_key_id": _, "status": _}
+_params_201: UpdateAccountPasswordPolicyInputDict = {}
+_params_202: UpdateAssumeRolePolicyInputDict = {"role_name": _, "policy_document": _}
+_params_203: UpdateDelegationRequestInputDict = {"delegation_request_id": _}
+_params_204: UpdateGroupInputDict = {"group_name": _}
+_params_205: UpdateLoginProfileInputDict = {"user_name": _}
+_params_206: UpdateOpenIDConnectProviderInputDict = {"open_id_connect_provider_arn": _}
+_params_207: UpdateOpenIDConnectProviderThumbprintInputDict = {
     "open_id_connect_provider_arn": _,
     "thumbprint_list": _,
 }
-_params_177: UpdateRoleDescriptionInputDict = {"role_name": _, "description": _}
-_params_178: UpdateRoleInputDict = {"role_name": _}
-_params_179: UpdateSAMLProviderInputDict = {"saml_provider_arn": _}
-_params_180: UpdateServerCertificateInputDict = {"server_certificate_name": _}
-_params_181: UpdateServiceSpecificCredentialInputDict = {
+_params_208: UpdateRoleDescriptionInputDict = {"role_name": _, "description": _}
+_params_209: UpdateRoleInputDict = {"role_name": _}
+_params_210: UpdateSAMLProviderInputDict = {"saml_provider_arn": _}
+_params_211: UpdateServerCertificateInputDict = {"server_certificate_name": _}
+_params_212: UpdateServiceSpecificCredentialInputDict = {
     "service_specific_credential_id": _,
     "status": _,
 }
-_params_182: UpdateSigningCertificateInputDict = {"certificate_id": _, "status": _}
-_params_183: UpdateSSHPublicKeyInputDict = {
+_params_213: UpdateSigningCertificateInputDict = {"certificate_id": _, "status": _}
+_params_214: UpdateSSHPublicKeyInputDict = {
     "user_name": _,
     "ssh_public_key_id": _,
     "status": _,
 }
-_params_184: UpdateUserInputDict = {"user_name": _}
-_params_185: UploadServerCertificateInputDict = {
+_params_215: UpdateUserInputDict = {"user_name": _}
+_params_216: UpdateWorkloadIdentityProviderOutboundSignerInputDict = {
+    "workload_identity_provider_arn": _,
+    "outbound_signer": _,
+}
+_params_217: UploadServerCertificateInputDict = {
     "server_certificate_name": _,
     "certificate_body": _,
     "private_key": _,
 }
-_params_186: UploadSigningCertificateInputDict = {"certificate_body": _}
-_params_187: UploadSSHPublicKeyInputDict = {"user_name": _, "ssh_public_key_body": _}
+_params_218: UploadSigningCertificateInputDict = {"certificate_body": _}
+_params_219: UploadSSHPublicKeyInputDict = {"user_name": _, "ssh_public_key_body": _}
+_params_220: WorkloadIdentityOutboundSignerConfigurationDict = {"x509": _}
+_params_221: WorkloadIdentityPrivateCaDict = {
+    "certificate_authority_id": _,
+    "account_id": _,
+}
+_params_222: WorkloadIdentityReplacementValueEntryDict = {"values": _}
+_params_223: WorkloadIdentityTemplateDefinitionTypeDict = {"template_definition_arn": _}
 
 
 def _request[T](form: type[T]) -> T:
@@ -1504,6 +1819,38 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.create_virtual_mfa_device(**_request(CreateVirtualMFADeviceInputDict))
     await client.create_virtual_mfa_device(_request(CreateVirtualMFADeviceInput))
     await client.create_virtual_mfa_device(_request(CreateVirtualMFADeviceInputDict))
+    await client.create_workload_identity_provider(provider_name=_, scheme=_)
+    await client.create_workload_identity_provider(
+        **_request(CreateWorkloadIdentityProviderInputDict)
+    )
+    await client.create_workload_identity_provider(
+        _request(CreateWorkloadIdentityProviderInput)
+    )
+    await client.create_workload_identity_provider(
+        _request(CreateWorkloadIdentityProviderInputDict)
+    )
+    await client.create_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, outbound_signer=_
+    )
+    await client.create_workload_identity_provider_outbound_signer(
+        **_request(CreateWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    await client.create_workload_identity_provider_outbound_signer(
+        _request(CreateWorkloadIdentityProviderOutboundSignerInput)
+    )
+    await client.create_workload_identity_provider_outbound_signer(
+        _request(CreateWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    await client.create_workload_identity_template()
+    await client.create_workload_identity_template(
+        **_request(CreateWorkloadIdentityTemplateInputDict)
+    )
+    await client.create_workload_identity_template(
+        _request(CreateWorkloadIdentityTemplateInput)
+    )
+    await client.create_workload_identity_template(
+        _request(CreateWorkloadIdentityTemplateInputDict)
+    )
     await client.deactivate_mfa_device(serial_number=_)
     await client.deactivate_mfa_device(**_request(DeactivateMFADeviceInputDict))
     await client.deactivate_mfa_device(_request(DeactivateMFADeviceInput))
@@ -1634,6 +1981,62 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.delete_virtual_mfa_device(**_request(DeleteVirtualMFADeviceInputDict))
     await client.delete_virtual_mfa_device(_request(DeleteVirtualMFADeviceInput))
     await client.delete_virtual_mfa_device(_request(DeleteVirtualMFADeviceInputDict))
+    await client.delete_workload_identity_provider(workload_identity_provider_arn=_)
+    await client.delete_workload_identity_provider(
+        **_request(DeleteWorkloadIdentityProviderInputDict)
+    )
+    await client.delete_workload_identity_provider(
+        _request(DeleteWorkloadIdentityProviderInput)
+    )
+    await client.delete_workload_identity_provider(
+        _request(DeleteWorkloadIdentityProviderInputDict)
+    )
+    await client.delete_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, outbound_signer=_
+    )
+    await client.delete_workload_identity_provider_outbound_signer(
+        **_request(DeleteWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    await client.delete_workload_identity_provider_outbound_signer(
+        _request(DeleteWorkloadIdentityProviderOutboundSignerInput)
+    )
+    await client.delete_workload_identity_provider_outbound_signer(
+        _request(DeleteWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    await client.delete_workload_identity_provider_resource_policy(
+        workload_identity_provider_arn=_
+    )
+    await client.delete_workload_identity_provider_resource_policy(
+        **_request(DeleteWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    await client.delete_workload_identity_provider_resource_policy(
+        _request(DeleteWorkloadIdentityProviderResourcePolicyInput)
+    )
+    await client.delete_workload_identity_provider_resource_policy(
+        _request(DeleteWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    await client.delete_workload_identity_template(workload_identity_template_arn=_)
+    await client.delete_workload_identity_template(
+        **_request(DeleteWorkloadIdentityTemplateInputDict)
+    )
+    await client.delete_workload_identity_template(
+        _request(DeleteWorkloadIdentityTemplateInput)
+    )
+    await client.delete_workload_identity_template(
+        _request(DeleteWorkloadIdentityTemplateInputDict)
+    )
+    await client.delete_workload_identity_template_attestation_policy(
+        workload_identity_template_arn=_
+    )
+    await client.delete_workload_identity_template_attestation_policy(
+        **_request(DeleteWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
+    await client.delete_workload_identity_template_attestation_policy(
+        _request(DeleteWorkloadIdentityTemplateAttestationPolicyInput)
+    )
+    await client.delete_workload_identity_template_attestation_policy(
+        _request(DeleteWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
     await client.detach_group_policy(group_name=_, policy_arn=_)
     await client.detach_group_policy(**_request(DetachGroupPolicyInputDict))
     await client.detach_group_policy(_request(DetachGroupPolicyInput))
@@ -1646,6 +2049,16 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.detach_user_policy(**_request(DetachUserPolicyInputDict))
     await client.detach_user_policy(_request(DetachUserPolicyInput))
     await client.detach_user_policy(_request(DetachUserPolicyInputDict))
+    await client.disable_organization_level_resources()
+    await client.disable_organization_level_resources(
+        **_request(DisableOrganizationLevelResourcesInputDict)
+    )
+    await client.disable_organization_level_resources(
+        _request(DisableOrganizationLevelResourcesInput)
+    )
+    await client.disable_organization_level_resources(
+        _request(DisableOrganizationLevelResourcesInputDict)
+    )
     await client.disable_organizations_root_credentials_management()
     await client.disable_organizations_root_credentials_management(
         **_request(DisableOrganizationsRootCredentialsManagementInputDict)
@@ -1676,12 +2089,34 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.disable_outbound_web_identity_federation(
         _request(DisableOutboundWebIdentityFederationInputDict)
     )
+    await client.disable_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, signer_type=_
+    )
+    await client.disable_workload_identity_provider_outbound_signer(
+        **_request(DisableWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    await client.disable_workload_identity_provider_outbound_signer(
+        _request(DisableWorkloadIdentityProviderOutboundSignerInput)
+    )
+    await client.disable_workload_identity_provider_outbound_signer(
+        _request(DisableWorkloadIdentityProviderOutboundSignerInputDict)
+    )
     await client.enable_mfa_device(
         user_name=_, serial_number=_, authentication_code1=_, authentication_code2=_
     )
     await client.enable_mfa_device(**_request(EnableMFADeviceInputDict))
     await client.enable_mfa_device(_request(EnableMFADeviceInput))
     await client.enable_mfa_device(_request(EnableMFADeviceInputDict))
+    await client.enable_organization_level_resources()
+    await client.enable_organization_level_resources(
+        **_request(EnableOrganizationLevelResourcesInputDict)
+    )
+    await client.enable_organization_level_resources(
+        _request(EnableOrganizationLevelResourcesInput)
+    )
+    await client.enable_organization_level_resources(
+        _request(EnableOrganizationLevelResourcesInputDict)
+    )
     await client.enable_organizations_root_credentials_management()
     await client.enable_organizations_root_credentials_management(
         **_request(EnableOrganizationsRootCredentialsManagementInputDict)
@@ -1711,6 +2146,18 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     )
     await client.enable_outbound_web_identity_federation(
         _request(EnableOutboundWebIdentityFederationInputDict)
+    )
+    await client.enable_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, signer_type=_
+    )
+    await client.enable_workload_identity_provider_outbound_signer(
+        **_request(EnableWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    await client.enable_workload_identity_provider_outbound_signer(
+        _request(EnableWorkloadIdentityProviderOutboundSignerInput)
+    )
+    await client.enable_workload_identity_provider_outbound_signer(
+        _request(EnableWorkloadIdentityProviderOutboundSignerInputDict)
     )
     await client.generate_credential_report()
     await client.generate_credential_report(
@@ -1922,6 +2369,60 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.get_user_policy(**_request(GetUserPolicyInputDict))
     await client.get_user_policy(_request(GetUserPolicyInput))
     await client.get_user_policy(_request(GetUserPolicyInputDict))
+    await client.get_workload_identity_provider(workload_identity_provider_arn=_)
+    await client.get_workload_identity_provider(
+        **_request(GetWorkloadIdentityProviderInputDict)
+    )
+    await client.get_workload_identity_provider(
+        _request(GetWorkloadIdentityProviderInput)
+    )
+    await client.get_workload_identity_provider(
+        _request(GetWorkloadIdentityProviderInputDict)
+    )
+    await client.get_workload_identity_provider_deletion_status(deletion_task_id=_)
+    await client.get_workload_identity_provider_deletion_status(
+        **_request(GetWorkloadIdentityProviderDeletionStatusInputDict)
+    )
+    await client.get_workload_identity_provider_deletion_status(
+        _request(GetWorkloadIdentityProviderDeletionStatusInput)
+    )
+    await client.get_workload_identity_provider_deletion_status(
+        _request(GetWorkloadIdentityProviderDeletionStatusInputDict)
+    )
+    await client.get_workload_identity_provider_resource_policy(
+        workload_identity_provider_arn=_
+    )
+    await client.get_workload_identity_provider_resource_policy(
+        **_request(GetWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    await client.get_workload_identity_provider_resource_policy(
+        _request(GetWorkloadIdentityProviderResourcePolicyInput)
+    )
+    await client.get_workload_identity_provider_resource_policy(
+        _request(GetWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    await client.get_workload_identity_template(workload_identity_template_arn=_)
+    await client.get_workload_identity_template(
+        **_request(GetWorkloadIdentityTemplateInputDict)
+    )
+    await client.get_workload_identity_template(
+        _request(GetWorkloadIdentityTemplateInput)
+    )
+    await client.get_workload_identity_template(
+        _request(GetWorkloadIdentityTemplateInputDict)
+    )
+    await client.get_workload_identity_template_attestation_policy(
+        workload_identity_template_arn=_
+    )
+    await client.get_workload_identity_template_attestation_policy(
+        **_request(GetWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
+    await client.get_workload_identity_template_attestation_policy(
+        _request(GetWorkloadIdentityTemplateAttestationPolicyInput)
+    )
+    await client.get_workload_identity_template_attestation_policy(
+        _request(GetWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
     await client.list_access_keys()
     await client.list_access_keys(**_request(ListAccessKeysInputDict))
     await client.list_access_keys(_request(ListAccessKeysInput))
@@ -2118,6 +2619,58 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.list_virtual_mfa_devices(**_request(ListVirtualMFADevicesInputDict))
     await client.list_virtual_mfa_devices(_request(ListVirtualMFADevicesInput))
     await client.list_virtual_mfa_devices(_request(ListVirtualMFADevicesInputDict))
+    await client.list_workload_identity_provider_outbound_signers(
+        workload_identity_provider_arn=_
+    )
+    await client.list_workload_identity_provider_outbound_signers(
+        **_request(ListWorkloadIdentityProviderOutboundSignersInputDict)
+    )
+    await client.list_workload_identity_provider_outbound_signers(
+        _request(ListWorkloadIdentityProviderOutboundSignersInput)
+    )
+    await client.list_workload_identity_provider_outbound_signers(
+        _request(ListWorkloadIdentityProviderOutboundSignersInputDict)
+    )
+    await client.list_workload_identity_providers()
+    await client.list_workload_identity_providers(
+        **_request(ListWorkloadIdentityProvidersInputDict)
+    )
+    await client.list_workload_identity_providers(
+        _request(ListWorkloadIdentityProvidersInput)
+    )
+    await client.list_workload_identity_providers(
+        _request(ListWorkloadIdentityProvidersInputDict)
+    )
+    await client.list_workload_identity_provider_tags(workload_identity_provider_arn=_)
+    await client.list_workload_identity_provider_tags(
+        **_request(ListWorkloadIdentityProviderTagsInputDict)
+    )
+    await client.list_workload_identity_provider_tags(
+        _request(ListWorkloadIdentityProviderTagsInput)
+    )
+    await client.list_workload_identity_provider_tags(
+        _request(ListWorkloadIdentityProviderTagsInputDict)
+    )
+    await client.list_workload_identity_templates(workload_identity_provider_arn=_)
+    await client.list_workload_identity_templates(
+        **_request(ListWorkloadIdentityTemplatesInputDict)
+    )
+    await client.list_workload_identity_templates(
+        _request(ListWorkloadIdentityTemplatesInput)
+    )
+    await client.list_workload_identity_templates(
+        _request(ListWorkloadIdentityTemplatesInputDict)
+    )
+    await client.list_workload_identity_template_tags(workload_identity_template_arn=_)
+    await client.list_workload_identity_template_tags(
+        **_request(ListWorkloadIdentityTemplateTagsInputDict)
+    )
+    await client.list_workload_identity_template_tags(
+        _request(ListWorkloadIdentityTemplateTagsInput)
+    )
+    await client.list_workload_identity_template_tags(
+        _request(ListWorkloadIdentityTemplateTagsInputDict)
+    )
     await client.put_account_properties(properties=_)
     await client.put_account_properties(**_request(PutAccountPropertiesInputDict))
     await client.put_account_properties(_request(PutAccountPropertiesInput))
@@ -2154,6 +2707,30 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.put_user_policy(**_request(PutUserPolicyInputDict))
     await client.put_user_policy(_request(PutUserPolicyInput))
     await client.put_user_policy(_request(PutUserPolicyInputDict))
+    await client.put_workload_identity_provider_resource_policy(
+        workload_identity_provider_arn=_, policy_document=_
+    )
+    await client.put_workload_identity_provider_resource_policy(
+        **_request(PutWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    await client.put_workload_identity_provider_resource_policy(
+        _request(PutWorkloadIdentityProviderResourcePolicyInput)
+    )
+    await client.put_workload_identity_provider_resource_policy(
+        _request(PutWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    await client.put_workload_identity_template_attestation_policy(
+        workload_identity_template_arn=_, attestation_policy=_
+    )
+    await client.put_workload_identity_template_attestation_policy(
+        **_request(PutWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
+    await client.put_workload_identity_template_attestation_policy(
+        _request(PutWorkloadIdentityTemplateAttestationPolicyInput)
+    )
+    await client.put_workload_identity_template_attestation_policy(
+        _request(PutWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
     await client.reject_delegation_request(delegation_request_id=_)
     await client.reject_delegation_request(**_request(RejectDelegationRequestInputDict))
     await client.reject_delegation_request(_request(RejectDelegationRequestInput))
@@ -2264,6 +2841,30 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.tag_user(**_request(TagUserInputDict))
     await client.tag_user(_request(TagUserInput))
     await client.tag_user(_request(TagUserInputDict))
+    await client.tag_workload_identity_provider(
+        workload_identity_provider_arn=_, tags=_
+    )
+    await client.tag_workload_identity_provider(
+        **_request(TagWorkloadIdentityProviderInputDict)
+    )
+    await client.tag_workload_identity_provider(
+        _request(TagWorkloadIdentityProviderInput)
+    )
+    await client.tag_workload_identity_provider(
+        _request(TagWorkloadIdentityProviderInputDict)
+    )
+    await client.tag_workload_identity_template(
+        workload_identity_template_arn=_, tags=_
+    )
+    await client.tag_workload_identity_template(
+        **_request(TagWorkloadIdentityTemplateInputDict)
+    )
+    await client.tag_workload_identity_template(
+        _request(TagWorkloadIdentityTemplateInput)
+    )
+    await client.tag_workload_identity_template(
+        _request(TagWorkloadIdentityTemplateInputDict)
+    )
     await client.untag_instance_profile(instance_profile_name=_, tag_keys=_)
     await client.untag_instance_profile(**_request(UntagInstanceProfileInputDict))
     await client.untag_instance_profile(_request(UntagInstanceProfileInput))
@@ -2304,6 +2905,30 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.untag_user(**_request(UntagUserInputDict))
     await client.untag_user(_request(UntagUserInput))
     await client.untag_user(_request(UntagUserInputDict))
+    await client.untag_workload_identity_provider(
+        workload_identity_provider_arn=_, tag_keys=_
+    )
+    await client.untag_workload_identity_provider(
+        **_request(UntagWorkloadIdentityProviderInputDict)
+    )
+    await client.untag_workload_identity_provider(
+        _request(UntagWorkloadIdentityProviderInput)
+    )
+    await client.untag_workload_identity_provider(
+        _request(UntagWorkloadIdentityProviderInputDict)
+    )
+    await client.untag_workload_identity_template(
+        workload_identity_template_arn=_, tag_keys=_
+    )
+    await client.untag_workload_identity_template(
+        **_request(UntagWorkloadIdentityTemplateInputDict)
+    )
+    await client.untag_workload_identity_template(
+        _request(UntagWorkloadIdentityTemplateInput)
+    )
+    await client.untag_workload_identity_template(
+        _request(UntagWorkloadIdentityTemplateInputDict)
+    )
     await client.update_access_key(access_key_id=_, status=_)
     await client.update_access_key(**_request(UpdateAccessKeyInputDict))
     await client.update_access_key(_request(UpdateAccessKeyInput))
@@ -2334,6 +2959,16 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.update_login_profile(**_request(UpdateLoginProfileInputDict))
     await client.update_login_profile(_request(UpdateLoginProfileInput))
     await client.update_login_profile(_request(UpdateLoginProfileInputDict))
+    await client.update_open_id_connect_provider(open_id_connect_provider_arn=_)
+    await client.update_open_id_connect_provider(
+        **_request(UpdateOpenIDConnectProviderInputDict)
+    )
+    await client.update_open_id_connect_provider(
+        _request(UpdateOpenIDConnectProviderInput)
+    )
+    await client.update_open_id_connect_provider(
+        _request(UpdateOpenIDConnectProviderInputDict)
+    )
     await client.update_open_id_connect_provider_thumbprint(
         open_id_connect_provider_arn=_, thumbprint_list=_
     )
@@ -2388,6 +3023,18 @@ async def check_async_calls(client: AsyncIAMClient) -> None:
     await client.update_user(**_request(UpdateUserInputDict))
     await client.update_user(_request(UpdateUserInput))
     await client.update_user(_request(UpdateUserInputDict))
+    await client.update_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, outbound_signer=_
+    )
+    await client.update_workload_identity_provider_outbound_signer(
+        **_request(UpdateWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    await client.update_workload_identity_provider_outbound_signer(
+        _request(UpdateWorkloadIdentityProviderOutboundSignerInput)
+    )
+    await client.update_workload_identity_provider_outbound_signer(
+        _request(UpdateWorkloadIdentityProviderOutboundSignerInputDict)
+    )
     await client.upload_server_certificate(
         server_certificate_name=_, certificate_body=_, private_key=_
     )
@@ -2532,6 +3179,38 @@ def check_sync_calls(client: IAMClient) -> None:
     client.create_virtual_mfa_device(**_request(CreateVirtualMFADeviceInputDict))
     client.create_virtual_mfa_device(_request(CreateVirtualMFADeviceInput))
     client.create_virtual_mfa_device(_request(CreateVirtualMFADeviceInputDict))
+    client.create_workload_identity_provider(provider_name=_, scheme=_)
+    client.create_workload_identity_provider(
+        **_request(CreateWorkloadIdentityProviderInputDict)
+    )
+    client.create_workload_identity_provider(
+        _request(CreateWorkloadIdentityProviderInput)
+    )
+    client.create_workload_identity_provider(
+        _request(CreateWorkloadIdentityProviderInputDict)
+    )
+    client.create_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, outbound_signer=_
+    )
+    client.create_workload_identity_provider_outbound_signer(
+        **_request(CreateWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    client.create_workload_identity_provider_outbound_signer(
+        _request(CreateWorkloadIdentityProviderOutboundSignerInput)
+    )
+    client.create_workload_identity_provider_outbound_signer(
+        _request(CreateWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    client.create_workload_identity_template()
+    client.create_workload_identity_template(
+        **_request(CreateWorkloadIdentityTemplateInputDict)
+    )
+    client.create_workload_identity_template(
+        _request(CreateWorkloadIdentityTemplateInput)
+    )
+    client.create_workload_identity_template(
+        _request(CreateWorkloadIdentityTemplateInputDict)
+    )
     client.deactivate_mfa_device(serial_number=_)
     client.deactivate_mfa_device(**_request(DeactivateMFADeviceInputDict))
     client.deactivate_mfa_device(_request(DeactivateMFADeviceInput))
@@ -2654,6 +3333,62 @@ def check_sync_calls(client: IAMClient) -> None:
     client.delete_virtual_mfa_device(**_request(DeleteVirtualMFADeviceInputDict))
     client.delete_virtual_mfa_device(_request(DeleteVirtualMFADeviceInput))
     client.delete_virtual_mfa_device(_request(DeleteVirtualMFADeviceInputDict))
+    client.delete_workload_identity_provider(workload_identity_provider_arn=_)
+    client.delete_workload_identity_provider(
+        **_request(DeleteWorkloadIdentityProviderInputDict)
+    )
+    client.delete_workload_identity_provider(
+        _request(DeleteWorkloadIdentityProviderInput)
+    )
+    client.delete_workload_identity_provider(
+        _request(DeleteWorkloadIdentityProviderInputDict)
+    )
+    client.delete_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, outbound_signer=_
+    )
+    client.delete_workload_identity_provider_outbound_signer(
+        **_request(DeleteWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    client.delete_workload_identity_provider_outbound_signer(
+        _request(DeleteWorkloadIdentityProviderOutboundSignerInput)
+    )
+    client.delete_workload_identity_provider_outbound_signer(
+        _request(DeleteWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    client.delete_workload_identity_provider_resource_policy(
+        workload_identity_provider_arn=_
+    )
+    client.delete_workload_identity_provider_resource_policy(
+        **_request(DeleteWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    client.delete_workload_identity_provider_resource_policy(
+        _request(DeleteWorkloadIdentityProviderResourcePolicyInput)
+    )
+    client.delete_workload_identity_provider_resource_policy(
+        _request(DeleteWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    client.delete_workload_identity_template(workload_identity_template_arn=_)
+    client.delete_workload_identity_template(
+        **_request(DeleteWorkloadIdentityTemplateInputDict)
+    )
+    client.delete_workload_identity_template(
+        _request(DeleteWorkloadIdentityTemplateInput)
+    )
+    client.delete_workload_identity_template(
+        _request(DeleteWorkloadIdentityTemplateInputDict)
+    )
+    client.delete_workload_identity_template_attestation_policy(
+        workload_identity_template_arn=_
+    )
+    client.delete_workload_identity_template_attestation_policy(
+        **_request(DeleteWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
+    client.delete_workload_identity_template_attestation_policy(
+        _request(DeleteWorkloadIdentityTemplateAttestationPolicyInput)
+    )
+    client.delete_workload_identity_template_attestation_policy(
+        _request(DeleteWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
     client.detach_group_policy(group_name=_, policy_arn=_)
     client.detach_group_policy(**_request(DetachGroupPolicyInputDict))
     client.detach_group_policy(_request(DetachGroupPolicyInput))
@@ -2666,6 +3401,16 @@ def check_sync_calls(client: IAMClient) -> None:
     client.detach_user_policy(**_request(DetachUserPolicyInputDict))
     client.detach_user_policy(_request(DetachUserPolicyInput))
     client.detach_user_policy(_request(DetachUserPolicyInputDict))
+    client.disable_organization_level_resources()
+    client.disable_organization_level_resources(
+        **_request(DisableOrganizationLevelResourcesInputDict)
+    )
+    client.disable_organization_level_resources(
+        _request(DisableOrganizationLevelResourcesInput)
+    )
+    client.disable_organization_level_resources(
+        _request(DisableOrganizationLevelResourcesInputDict)
+    )
     client.disable_organizations_root_credentials_management()
     client.disable_organizations_root_credentials_management(
         **_request(DisableOrganizationsRootCredentialsManagementInputDict)
@@ -2696,12 +3441,34 @@ def check_sync_calls(client: IAMClient) -> None:
     client.disable_outbound_web_identity_federation(
         _request(DisableOutboundWebIdentityFederationInputDict)
     )
+    client.disable_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, signer_type=_
+    )
+    client.disable_workload_identity_provider_outbound_signer(
+        **_request(DisableWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    client.disable_workload_identity_provider_outbound_signer(
+        _request(DisableWorkloadIdentityProviderOutboundSignerInput)
+    )
+    client.disable_workload_identity_provider_outbound_signer(
+        _request(DisableWorkloadIdentityProviderOutboundSignerInputDict)
+    )
     client.enable_mfa_device(
         user_name=_, serial_number=_, authentication_code1=_, authentication_code2=_
     )
     client.enable_mfa_device(**_request(EnableMFADeviceInputDict))
     client.enable_mfa_device(_request(EnableMFADeviceInput))
     client.enable_mfa_device(_request(EnableMFADeviceInputDict))
+    client.enable_organization_level_resources()
+    client.enable_organization_level_resources(
+        **_request(EnableOrganizationLevelResourcesInputDict)
+    )
+    client.enable_organization_level_resources(
+        _request(EnableOrganizationLevelResourcesInput)
+    )
+    client.enable_organization_level_resources(
+        _request(EnableOrganizationLevelResourcesInputDict)
+    )
     client.enable_organizations_root_credentials_management()
     client.enable_organizations_root_credentials_management(
         **_request(EnableOrganizationsRootCredentialsManagementInputDict)
@@ -2731,6 +3498,18 @@ def check_sync_calls(client: IAMClient) -> None:
     )
     client.enable_outbound_web_identity_federation(
         _request(EnableOutboundWebIdentityFederationInputDict)
+    )
+    client.enable_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, signer_type=_
+    )
+    client.enable_workload_identity_provider_outbound_signer(
+        **_request(EnableWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    client.enable_workload_identity_provider_outbound_signer(
+        _request(EnableWorkloadIdentityProviderOutboundSignerInput)
+    )
+    client.enable_workload_identity_provider_outbound_signer(
+        _request(EnableWorkloadIdentityProviderOutboundSignerInputDict)
     )
     client.generate_credential_report()
     client.generate_credential_report(**_request(GenerateCredentialReportInputDict))
@@ -2928,6 +3707,56 @@ def check_sync_calls(client: IAMClient) -> None:
     client.get_user_policy(**_request(GetUserPolicyInputDict))
     client.get_user_policy(_request(GetUserPolicyInput))
     client.get_user_policy(_request(GetUserPolicyInputDict))
+    client.get_workload_identity_provider(workload_identity_provider_arn=_)
+    client.get_workload_identity_provider(
+        **_request(GetWorkloadIdentityProviderInputDict)
+    )
+    client.get_workload_identity_provider(_request(GetWorkloadIdentityProviderInput))
+    client.get_workload_identity_provider(
+        _request(GetWorkloadIdentityProviderInputDict)
+    )
+    client.get_workload_identity_provider_deletion_status(deletion_task_id=_)
+    client.get_workload_identity_provider_deletion_status(
+        **_request(GetWorkloadIdentityProviderDeletionStatusInputDict)
+    )
+    client.get_workload_identity_provider_deletion_status(
+        _request(GetWorkloadIdentityProviderDeletionStatusInput)
+    )
+    client.get_workload_identity_provider_deletion_status(
+        _request(GetWorkloadIdentityProviderDeletionStatusInputDict)
+    )
+    client.get_workload_identity_provider_resource_policy(
+        workload_identity_provider_arn=_
+    )
+    client.get_workload_identity_provider_resource_policy(
+        **_request(GetWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    client.get_workload_identity_provider_resource_policy(
+        _request(GetWorkloadIdentityProviderResourcePolicyInput)
+    )
+    client.get_workload_identity_provider_resource_policy(
+        _request(GetWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    client.get_workload_identity_template(workload_identity_template_arn=_)
+    client.get_workload_identity_template(
+        **_request(GetWorkloadIdentityTemplateInputDict)
+    )
+    client.get_workload_identity_template(_request(GetWorkloadIdentityTemplateInput))
+    client.get_workload_identity_template(
+        _request(GetWorkloadIdentityTemplateInputDict)
+    )
+    client.get_workload_identity_template_attestation_policy(
+        workload_identity_template_arn=_
+    )
+    client.get_workload_identity_template_attestation_policy(
+        **_request(GetWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
+    client.get_workload_identity_template_attestation_policy(
+        _request(GetWorkloadIdentityTemplateAttestationPolicyInput)
+    )
+    client.get_workload_identity_template_attestation_policy(
+        _request(GetWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
     client.list_access_keys()
     client.list_access_keys(**_request(ListAccessKeysInputDict))
     client.list_access_keys(_request(ListAccessKeysInput))
@@ -3096,6 +3925,58 @@ def check_sync_calls(client: IAMClient) -> None:
     client.list_virtual_mfa_devices(**_request(ListVirtualMFADevicesInputDict))
     client.list_virtual_mfa_devices(_request(ListVirtualMFADevicesInput))
     client.list_virtual_mfa_devices(_request(ListVirtualMFADevicesInputDict))
+    client.list_workload_identity_provider_outbound_signers(
+        workload_identity_provider_arn=_
+    )
+    client.list_workload_identity_provider_outbound_signers(
+        **_request(ListWorkloadIdentityProviderOutboundSignersInputDict)
+    )
+    client.list_workload_identity_provider_outbound_signers(
+        _request(ListWorkloadIdentityProviderOutboundSignersInput)
+    )
+    client.list_workload_identity_provider_outbound_signers(
+        _request(ListWorkloadIdentityProviderOutboundSignersInputDict)
+    )
+    client.list_workload_identity_providers()
+    client.list_workload_identity_providers(
+        **_request(ListWorkloadIdentityProvidersInputDict)
+    )
+    client.list_workload_identity_providers(
+        _request(ListWorkloadIdentityProvidersInput)
+    )
+    client.list_workload_identity_providers(
+        _request(ListWorkloadIdentityProvidersInputDict)
+    )
+    client.list_workload_identity_provider_tags(workload_identity_provider_arn=_)
+    client.list_workload_identity_provider_tags(
+        **_request(ListWorkloadIdentityProviderTagsInputDict)
+    )
+    client.list_workload_identity_provider_tags(
+        _request(ListWorkloadIdentityProviderTagsInput)
+    )
+    client.list_workload_identity_provider_tags(
+        _request(ListWorkloadIdentityProviderTagsInputDict)
+    )
+    client.list_workload_identity_templates(workload_identity_provider_arn=_)
+    client.list_workload_identity_templates(
+        **_request(ListWorkloadIdentityTemplatesInputDict)
+    )
+    client.list_workload_identity_templates(
+        _request(ListWorkloadIdentityTemplatesInput)
+    )
+    client.list_workload_identity_templates(
+        _request(ListWorkloadIdentityTemplatesInputDict)
+    )
+    client.list_workload_identity_template_tags(workload_identity_template_arn=_)
+    client.list_workload_identity_template_tags(
+        **_request(ListWorkloadIdentityTemplateTagsInputDict)
+    )
+    client.list_workload_identity_template_tags(
+        _request(ListWorkloadIdentityTemplateTagsInput)
+    )
+    client.list_workload_identity_template_tags(
+        _request(ListWorkloadIdentityTemplateTagsInputDict)
+    )
     client.put_account_properties(properties=_)
     client.put_account_properties(**_request(PutAccountPropertiesInputDict))
     client.put_account_properties(_request(PutAccountPropertiesInput))
@@ -3124,6 +4005,30 @@ def check_sync_calls(client: IAMClient) -> None:
     client.put_user_policy(**_request(PutUserPolicyInputDict))
     client.put_user_policy(_request(PutUserPolicyInput))
     client.put_user_policy(_request(PutUserPolicyInputDict))
+    client.put_workload_identity_provider_resource_policy(
+        workload_identity_provider_arn=_, policy_document=_
+    )
+    client.put_workload_identity_provider_resource_policy(
+        **_request(PutWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    client.put_workload_identity_provider_resource_policy(
+        _request(PutWorkloadIdentityProviderResourcePolicyInput)
+    )
+    client.put_workload_identity_provider_resource_policy(
+        _request(PutWorkloadIdentityProviderResourcePolicyInputDict)
+    )
+    client.put_workload_identity_template_attestation_policy(
+        workload_identity_template_arn=_, attestation_policy=_
+    )
+    client.put_workload_identity_template_attestation_policy(
+        **_request(PutWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
+    client.put_workload_identity_template_attestation_policy(
+        _request(PutWorkloadIdentityTemplateAttestationPolicyInput)
+    )
+    client.put_workload_identity_template_attestation_policy(
+        _request(PutWorkloadIdentityTemplateAttestationPolicyInputDict)
+    )
     client.reject_delegation_request(delegation_request_id=_)
     client.reject_delegation_request(**_request(RejectDelegationRequestInputDict))
     client.reject_delegation_request(_request(RejectDelegationRequestInput))
@@ -3228,6 +4133,22 @@ def check_sync_calls(client: IAMClient) -> None:
     client.tag_user(**_request(TagUserInputDict))
     client.tag_user(_request(TagUserInput))
     client.tag_user(_request(TagUserInputDict))
+    client.tag_workload_identity_provider(workload_identity_provider_arn=_, tags=_)
+    client.tag_workload_identity_provider(
+        **_request(TagWorkloadIdentityProviderInputDict)
+    )
+    client.tag_workload_identity_provider(_request(TagWorkloadIdentityProviderInput))
+    client.tag_workload_identity_provider(
+        _request(TagWorkloadIdentityProviderInputDict)
+    )
+    client.tag_workload_identity_template(workload_identity_template_arn=_, tags=_)
+    client.tag_workload_identity_template(
+        **_request(TagWorkloadIdentityTemplateInputDict)
+    )
+    client.tag_workload_identity_template(_request(TagWorkloadIdentityTemplateInput))
+    client.tag_workload_identity_template(
+        _request(TagWorkloadIdentityTemplateInputDict)
+    )
     client.untag_instance_profile(instance_profile_name=_, tag_keys=_)
     client.untag_instance_profile(**_request(UntagInstanceProfileInputDict))
     client.untag_instance_profile(_request(UntagInstanceProfileInput))
@@ -3262,6 +4183,30 @@ def check_sync_calls(client: IAMClient) -> None:
     client.untag_user(**_request(UntagUserInputDict))
     client.untag_user(_request(UntagUserInput))
     client.untag_user(_request(UntagUserInputDict))
+    client.untag_workload_identity_provider(
+        workload_identity_provider_arn=_, tag_keys=_
+    )
+    client.untag_workload_identity_provider(
+        **_request(UntagWorkloadIdentityProviderInputDict)
+    )
+    client.untag_workload_identity_provider(
+        _request(UntagWorkloadIdentityProviderInput)
+    )
+    client.untag_workload_identity_provider(
+        _request(UntagWorkloadIdentityProviderInputDict)
+    )
+    client.untag_workload_identity_template(
+        workload_identity_template_arn=_, tag_keys=_
+    )
+    client.untag_workload_identity_template(
+        **_request(UntagWorkloadIdentityTemplateInputDict)
+    )
+    client.untag_workload_identity_template(
+        _request(UntagWorkloadIdentityTemplateInput)
+    )
+    client.untag_workload_identity_template(
+        _request(UntagWorkloadIdentityTemplateInputDict)
+    )
     client.update_access_key(access_key_id=_, status=_)
     client.update_access_key(**_request(UpdateAccessKeyInputDict))
     client.update_access_key(_request(UpdateAccessKeyInput))
@@ -3290,6 +4235,14 @@ def check_sync_calls(client: IAMClient) -> None:
     client.update_login_profile(**_request(UpdateLoginProfileInputDict))
     client.update_login_profile(_request(UpdateLoginProfileInput))
     client.update_login_profile(_request(UpdateLoginProfileInputDict))
+    client.update_open_id_connect_provider(open_id_connect_provider_arn=_)
+    client.update_open_id_connect_provider(
+        **_request(UpdateOpenIDConnectProviderInputDict)
+    )
+    client.update_open_id_connect_provider(_request(UpdateOpenIDConnectProviderInput))
+    client.update_open_id_connect_provider(
+        _request(UpdateOpenIDConnectProviderInputDict)
+    )
     client.update_open_id_connect_provider_thumbprint(
         open_id_connect_provider_arn=_, thumbprint_list=_
     )
@@ -3342,6 +4295,18 @@ def check_sync_calls(client: IAMClient) -> None:
     client.update_user(**_request(UpdateUserInputDict))
     client.update_user(_request(UpdateUserInput))
     client.update_user(_request(UpdateUserInputDict))
+    client.update_workload_identity_provider_outbound_signer(
+        workload_identity_provider_arn=_, outbound_signer=_
+    )
+    client.update_workload_identity_provider_outbound_signer(
+        **_request(UpdateWorkloadIdentityProviderOutboundSignerInputDict)
+    )
+    client.update_workload_identity_provider_outbound_signer(
+        _request(UpdateWorkloadIdentityProviderOutboundSignerInput)
+    )
+    client.update_workload_identity_provider_outbound_signer(
+        _request(UpdateWorkloadIdentityProviderOutboundSignerInputDict)
+    )
     client.upload_server_certificate(
         server_certificate_name=_, certificate_body=_, private_key=_
     )

@@ -84,6 +84,10 @@ from ..models import (
     _SerdeShape,
 )
 
+class OriginAccessControlSigningProtocols(UnknownEnumMixin, StrEnum):
+    SIGV4 = "sigv4"
+    SIGV4A = "sigv4a"
+
 @dataclass(kw_only=True)
 class OriginAccessControlSummary(_SerdeShape):
     """A CloudFront origin access control."""
@@ -289,6 +293,17 @@ class OriginGroupsDict(TypedDict, total=False):
 class OriginGroupSelectionCriteria(UnknownEnumMixin, StrEnum):
     DEFAULT = "default"
     MEDIA_QUALITY_BASED = "media-quality-based"
+
+class OriginHttpVersion(UnknownEnumMixin, StrEnum):
+    """
+    HTTP version CloudFront uses for connections to a custom or VPC origin.
+    http2 negotiates HTTP/2 via ALPN, with automatic fallback to HTTP/1.1 if
+    the origin does not support HTTP/2. CloudFront uses HTTP/2 only over TLS
+    1.2 or later; otherwise it uses HTTP/1.1. When absent, HTTP/1.1 is used.
+    """
+
+    HTTP1_1 = "http1.1"
+    HTTP2 = "http2"
 
 @dataclass(kw_only=True)
 class OriginMtlsConfig(_SerdeShape):
@@ -3087,6 +3102,10 @@ class S3OriginConfigDict(TypedDict, total=False):
     in the *Amazon CloudFront Developer Guide*.
     """
 
+class ServeOn(UnknownEnumMixin, StrEnum):
+    ANY = "any"
+    ANYCAST_IP_LIST_ONLY = "anycast-ip-list-only"
+
 @dataclass(kw_only=True)
 class SessionStickinessConfig(_SerdeShape):
     """
@@ -5174,6 +5193,12 @@ class UpdateConnectionGroupInput(_SerdeShape):
     """The ID of the Anycast static IP list."""
     enabled: bool | None = ...
     """Whether the connection group is enabled."""
+    viewer_fallback: ViewerFallback | None = ...
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 class UpdateConnectionGroupInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateConnectionGroupInput`."""
@@ -5195,6 +5220,12 @@ class UpdateConnectionGroupInputDict(TypedDict, total=False):
     """The ID of the Anycast static IP list."""
     enabled: bool | None
     """Whether the connection group is enabled."""
+    viewer_fallback: ViewerFallback | ViewerFallbackDict | None
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 @dataclass(kw_only=True)
 class UpdateConnectionGroupOutput(_SerdeShape):
@@ -5354,6 +5385,19 @@ class UpdateDistributionTenantInput(_SerdeShape):
     enabled state. If you update the distribution tenant and it's not
     enabled, the distribution tenant won't serve traffic.
     """
+    on_domain_takeover: str | None = ...
+    """
+    Specifies whether CloudFront moves a domain in this request to this
+    distribution tenant when the domain is already associated with another
+    standard distribution or distribution tenant. Valid values are:
+
+    - `allow` -- CloudFront moves the domain to this distribution tenant
+      when the domain's DNS points to this distribution tenant.
+
+    - `reject` -- CloudFront doesn't move the domain, and the request fails
+      if the domain is associated with another resource. This is the default
+      if you don't specify a value.
+    """
 
 class UpdateDistributionTenantInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateDistributionTenantInput`."""
@@ -5400,6 +5444,19 @@ class UpdateDistributionTenantInputDict(TypedDict, total=False):
     Indicates whether the distribution tenant should be updated to an
     enabled state. If you update the distribution tenant and it's not
     enabled, the distribution tenant won't serve traffic.
+    """
+    on_domain_takeover: str | None
+    """
+    Specifies whether CloudFront moves a domain in this request to this
+    distribution tenant when the domain is already associated with another
+    standard distribution or distribution tenant. Valid values are:
+
+    - `allow` -- CloudFront moves the domain to this distribution tenant
+      when the domain's DNS points to this distribution tenant.
+
+    - `reject` -- CloudFront doesn't move the domain, and the request fails
+      if the domain is associated with another resource. This is the default
+      if you don't specify a value.
     """
 
 @dataclass(kw_only=True)
@@ -6530,6 +6587,30 @@ class ViewerCertificateDict(TypedDict, total=False):
     """
 
 @dataclass(kw_only=True)
+class ViewerFallback(_SerdeShape):
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI). You can specify one distribution per Anycast
+    static IP list.
+    """
+
+    distribution_id: str | None = ...
+    """
+    The ID of the distribution whose certificate CloudFront uses to
+    establish TLS connections for viewer requests that don't include SNI.
+    """
+
+class ViewerFallbackDict(TypedDict, total=False):
+    """Dictionary form of `ViewerFallback`."""
+
+    distribution_id: str | None
+    """
+    The ID of the distribution whose certificate CloudFront uses to
+    establish TLS connections for viewer requests that don't include SNI.
+    """
+
+@dataclass(kw_only=True)
 class ViewerMtlsConfig(_SerdeShape):
     """A viewer mTLS configuration."""
 
@@ -6625,6 +6706,25 @@ class VpcOriginConfig(_SerdeShape):
     only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout)
     in the *Amazon CloudFront Developer Guide*.
     """
+    origin_http_version: str | None = ...
+    """
+    The HTTP version that CloudFront uses for requests to the VPC origin for
+    this distribution. Valid values are `http1.1` and `http2`. If you don't
+    specify a value, CloudFront uses HTTP/1.1.
+
+    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
+    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
+    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
+    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
+
+    If you use a version of an AWS SDK or the AWS CLI that doesn't support
+    this field, an update that sends back a configuration you got from
+    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
+
+    For more information, see [Origin HTTP
+    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
+    in the *Amazon CloudFront Developer Guide*.
+    """
 
 class VpcOriginConfigDict(TypedDict, total=False):
     """Dictionary form of `VpcOriginConfig`."""
@@ -6655,6 +6755,25 @@ class VpcOriginConfigDict(TypedDict, total=False):
 
     For more information, see [Keep-alive timeout (custom origins
     only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout)
+    in the *Amazon CloudFront Developer Guide*.
+    """
+    origin_http_version: str | None
+    """
+    The HTTP version that CloudFront uses for requests to the VPC origin for
+    this distribution. Valid values are `http1.1` and `http2`. If you don't
+    specify a value, CloudFront uses HTTP/1.1.
+
+    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
+    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
+    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
+    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
+
+    If you use a version of an AWS SDK or the AWS CLI that doesn't support
+    this field, an update that sends back a configuration you got from
+    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
+
+    For more information, see [Origin HTTP
+    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
     in the *Amazon CloudFront Developer Guide*.
     """
 

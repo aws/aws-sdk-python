@@ -4965,6 +4965,10 @@ class NoSuchStreamingDistribution(ServiceError, _SerdeShape):
     optional.
     """
 
+class OnDomainTakeover(UnknownEnumMixin, StrEnum):
+    ALLOW = "allow"
+    REJECT = "reject"
+
 @dataclass(kw_only=True)
 class Origin(_SerdeShape):
     """
@@ -5408,7 +5412,3 @@ class OriginAccessControlSigningBehaviors(UnknownEnumMixin, StrEnum):
     ALWAYS = "always"
     NO_OVERRIDE = "no-override"
     ALWAYS_AMZ_AUTH = "always-amz-auth"
-
-class OriginAccessControlSigningProtocols(UnknownEnumMixin, StrEnum):
-    SIGV4 = "sigv4"
-    SIGV4A = "sigv4a"

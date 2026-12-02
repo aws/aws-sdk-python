@@ -15,7 +15,6 @@ _Q = "Quantity"
 _smi = "smithy.api#required"
 _I = "Items"
 _KGI = "KeyGroupId"
-_KG = "KeyGroup"
 _E = "Enabled"
 _St = "Status"
 _Id = "Id"
@@ -44,13 +43,14 @@ _CMo = "ConnectionMode"
 _VOI = "VpcOriginId"
 _OAIw = "OwnerAccountId"
 _WACLI = "WebACLId"
+_AILI = "AnycastIpListId"
 _Dis = "Distribution"
 _sP = "smithy.api#httpPayload"
 _Stag = "Stage"
 _CTr = "CreatedTime"
+_DI = "DistributionId"
 _Cu = "Customizations"
 _Do = "Domain"
-_DIi = "DistributionId"
 _Dom = "Domains"
 _CGI = "ConnectionGroupId"
 _DT = "DistributionTenant"
@@ -65,6 +65,11 @@ _DTI = "DistributionTenantId"
 _CAe = "CertificateArn"
 _AF = "AssociationFilter"
 _DLi = "DistributionList"
+_LDBAILII = "ListDistributionsByAnycastIpListIdInput"
+_cLDBAILIR = "com.amazonaws.cloudfront#ListDistributionsByAnycastIpListIdRequest"
+_LDBAILIO = "ListDistributionsByAnycastIpListIdOutput"
+_cLDBAILIRo = "com.amazonaws.cloudfront#ListDistributionsByAnycastIpListIdResult"
+_LDBAILI = "ListDistributionsByAnycastIpListId"
 _LDBCPII = "ListDistributionsByCachePolicyIdInput"
 _cLDBCPIR = "com.amazonaws.cloudfront#ListDistributionsByCachePolicyIdRequest"
 _DILS = "DistributionIdListSummary"
@@ -197,12 +202,55 @@ _cLIFDTRo = "com.amazonaws.cloudfront#ListInvalidationsForDistributionTenantResu
 _LIFDT = "ListInvalidationsForDistributionTenant"
 _LKGI = "ListKeyGroupsInput"
 _cLKGR = "com.amazonaws.cloudfront#ListKeyGroupsRequest"
-_KGS = "KeyGroupSummary"
-_KGSL = "KeyGroupSummaryList"
 _KGL = "KeyGroupList"
 _LKGO = "ListKeyGroupsOutput"
 _cLKGRo = "com.amazonaws.cloudfront#ListKeyGroupsResult"
 _LKG = "ListKeyGroups"
+
+LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LDBAILII,
+    {_sSI: _cLDBAILIR, _smit: None},
+    (_Ma, _MI, _AILI),
+    (
+        (lambda: schemas.STRING, {_sQ: _Ma}),
+        (lambda: schemas.INTEGER, {_sQ: _MI}),
+        (lambda: schemas.STRING, 9),
+    ),
+)
+
+LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LDBAILIO,
+    {_sSI: _cLDBAILIRo, _smith: None},
+    (_DLi,),
+    ((lambda: schemas.DISTRIBUTION_LIST, 16),),
+)
+
+LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID: StaticOperationSchema = (
+    23,
+    n0,
+    _LDBAILI,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2020-05-31/distributionsByAnycastIpListId/{AnycastIpListId}",
+                "code": 200,
+            }
+        )
+    },
+    LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID_INPUT,
+    LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED,
+        lambda: schemas.ENTITY_NOT_FOUND,
+        lambda: schemas.INVALID_ARGUMENT,
+        lambda: schemas.UNSUPPORTED_OPERATION,
+    ),
+)
 
 LIST_DISTRIBUTIONS_BY_CACHE_POLICY_ID_INPUT: StaticSchema = (
     18,
@@ -254,7 +302,7 @@ DISTRIBUTION_ID_LIST_SUMMARY: StaticSchema = (
     _DILS,
     0,
     (_m,),
-    ((lambda: schemas.STRING, {_sN: _DIi}),),
+    ((lambda: schemas.STRING, {_sN: _DI}),),
 )
 
 DISTRIBUTION_ID_LIST: StaticSchema = (
@@ -491,7 +539,7 @@ DISTRIBUTION_ID_OWNER: StaticSchema = (
     n0,
     _DIO,
     0,
-    (_DIi, _OAIw),
+    (_DI, _OAIw),
     ((lambda: schemas.STRING, 1), (lambda: schemas.STRING, 1)),
 )
 
@@ -739,7 +787,7 @@ DISTRIBUTION_TENANT_ASSOCIATION_FILTER: StaticSchema = (
     n0,
     _DTAF,
     0,
-    (_DIi, _CGI),
+    (_DI, _CGI),
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
@@ -788,7 +836,7 @@ DISTRIBUTION_TENANT_SUMMARY: StaticSchema = (
     n0,
     _DTSi,
     0,
-    (_Id, _DIi, _N, _Ar, _Dom, _CGI, _Cu, _CTr, _LMT, _ET, _E, _St),
+    (_Id, _DI, _N, _Ar, _Dom, _CGI, _Cu, _CTr, _LMT, _ET, _E, _St),
     (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.STRING, 1),
@@ -864,7 +912,7 @@ DISTRIBUTION_RESOURCE_ID: StaticSchema = (
     n0,
     _DRI,
     0,
-    (_DIi, _DTI),
+    (_DI, _DTI),
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
@@ -1149,7 +1197,7 @@ LIST_INVALIDATIONS_INPUT: StaticSchema = (
     n0,
     _LII,
     {_sSI: _cLIR, _smit: None},
-    (_DIi, _Ma, _MI),
+    (_DI, _Ma, _MI),
     (
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sQ: _Ma}),
@@ -1285,7 +1333,7 @@ LIST_KEY_GROUPS_OUTPUT: StaticSchema = (
     _LKGO,
     {_sSI: _cLKGRo, _smith: None},
     (_KGL,),
-    ((lambda: KEY_GROUP_LIST, 16),),
+    ((lambda: schemas.KEY_GROUP_LIST, 16),),
 )
 
 LIST_KEY_GROUPS: StaticOperationSchema = (
@@ -1300,36 +1348,4 @@ LIST_KEY_GROUPS: StaticOperationSchema = (
     LIST_KEY_GROUPS_INPUT,
     LIST_KEY_GROUPS_OUTPUT,
     (lambda: schemas.INVALID_ARGUMENT,),
-)
-
-KEY_GROUP_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _KGS,
-    0,
-    (_KG,),
-    ((lambda: schemas.KEY_GROUP, 1),),
-)
-
-KEY_GROUP_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _KGSL,
-    0,
-    (_m,),
-    ((KEY_GROUP_SUMMARY, {_sN: _KGS}),),
-)
-
-KEY_GROUP_LIST: StaticSchema = (
-    18,
-    n0,
-    _KGL,
-    0,
-    (_NM, _MI, _Q, _I),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER, 1),
-        (lambda: schemas.INTEGER, 1),
-        (KEY_GROUP_SUMMARY_LIST, 0),
-    ),
 )

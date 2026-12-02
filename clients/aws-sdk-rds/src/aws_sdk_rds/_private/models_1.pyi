@@ -12,21 +12,23 @@ from smithy_core.types import UnknownEnumMixin
 from ..models import (
     AccountQuota,
     BlueGreenDeployment,
+    Branch,
     Certificate,
     CharacterSet,
-    CloudwatchLogsExportConfiguration,
-    CloudwatchLogsExportConfigurationDict,
-    ConnectionPoolConfiguration,
-    ConnectionPoolConfigurationDict,
     CustomDBEngineVersionAMI,
     DBCapacityReservation,
     DBCluster,
     DBClusterAutomatedBackup,
     DBClusterBacktrack,
     DBClusterEndpoint,
+    DBClusterGroup,
+    DBClusterGroupAutomatedBackup,
+    DBClusterGroupAutomatedBackupMember,
+    DBClusterGroupSnapshot,
     DBClusterParameterGroup,
     DBClusterSnapshot,
     DBClusterSnapshotAttributesResult,
+    DBClusterSnapshotDataGroup,
     DBEngineVersion,
     DBInstance,
     DBInstanceAutomatedBackup,
@@ -38,50 +40,1984 @@ from ..models import (
     DBProxyTargetGroup,
     DBRecommendation,
     DBSecurityGroup,
-    DBSecurityGroupMembership,
     DBShardGroup,
     DBSnapshot,
     DBSnapshotAttributesResult,
     DBSnapshotTenantDatabase,
     DBSubnetGroup,
-    OptionConfiguration,
-    OptionConfigurationDict,
+    DataGroup,
+    DataGroupRestoreWindow,
     OptionGroup,
     OptionGroupOption,
-    OptionSetting,
     OrderableDBInstanceOption,
     Parameter,
-    ParameterDict,
-    PerformanceInsightsMetricQuery,
-    PerformanceIssueDetails,
-    ProcessorFeature,
-    ProcessorFeatureDict,
-    RecommendedActionUpdate,
-    RecommendedActionUpdateDict,
-    ReferenceDetails,
     ReservedDBInstance,
     ReservedDBInstancesOffering,
     ResourcePendingMaintenanceActions,
-    ScalingConfiguration,
-    ScalingConfigurationDict,
     ServerlessV2FeaturesSupport,
     ServerlessV2PlatformVersionInfo,
-    ServerlessV2ScalingConfiguration,
-    ServerlessV2ScalingConfigurationDict,
     ServiceError,
     SourceRegion,
     Tag,
-    TagSpecification,
-    TagSpecificationDict,
     TenantDatabase,
     Timezone,
     UpgradeTarget,
-    UserAuthConfig,
-    UserAuthConfigDict,
     ValidDBInstanceModificationsMessage,
-    VpcSecurityGroupMembership,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class DBSubnetGroupDoesNotCoverEnoughAZs(ServiceError, _SerdeShape):
+    """
+    Subnets in the DB subnet group should cover at least two Availability
+    Zones unless there is only one Availability Zone.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBSubnetGroupNotAllowedFault(ServiceError, _SerdeShape):
+    """
+    The DBSubnetGroup shouldn't be specified while creating read replicas
+    that lie in the same region as the source instance.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBSubnetGroupNotFoundFault(ServiceError, _SerdeShape):
+    """`DBSubnetGroupName` doesn't refer to an existing DB subnet group."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBSubnetGroupQuotaExceededFault(ServiceError, _SerdeShape):
+    """
+    The request would result in the user exceeding the allowed number of DB
+    subnet groups.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBSubnetQuotaExceededFault(ServiceError, _SerdeShape):
+    """
+    The request would result in the user exceeding the allowed number of
+    subnets in a DB subnet groups.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DBUpgradeDependencyFailureFault(ServiceError, _SerdeShape):
+    """
+    The DB upgrade failed because a resource the DB depends on can't be
+    modified.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+class DefaultAuthScheme(UnknownEnumMixin, StrEnum):
+    IAM_AUTH = "IAM_AUTH"
+    NONE = "NONE"
+
+@dataclass(kw_only=True)
+class DeleteBlueGreenDeploymentInput(_SerdeShape):
+    """Dataclass for DeleteBlueGreenDeploymentInput structure."""
+
+    blue_green_deployment_identifier: str | None = ...
+    """
+    The unique identifier of the blue/green deployment to delete. This
+    parameter isn't case-sensitive.
+
+    Constraints:
+
+    - Must match an existing blue/green deployment identifier.
+    """
+    delete_target: bool | None = ...
+    """
+    Specifies whether to delete the resources in the green environment. You
+    can't specify this option if the blue/green deployment
+    [status](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_BlueGreenDeployment.html)
+    is `SWITCHOVER_COMPLETED`.
+    """
+
+class DeleteBlueGreenDeploymentInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteBlueGreenDeploymentInput`."""
+
+    blue_green_deployment_identifier: Required[str]
+    """
+    The unique identifier of the blue/green deployment to delete. This
+    parameter isn't case-sensitive.
+
+    Constraints:
+
+    - Must match an existing blue/green deployment identifier.
+    """
+    delete_target: bool | None
+    """
+    Specifies whether to delete the resources in the green environment. You
+    can't specify this option if the blue/green deployment
+    [status](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_BlueGreenDeployment.html)
+    is `SWITCHOVER_COMPLETED`.
+    """
+
+@dataclass(kw_only=True)
+class DeleteBlueGreenDeploymentOutput(_SerdeShape):
+    """Dataclass for DeleteBlueGreenDeploymentOutput structure."""
+
+    blue_green_deployment: BlueGreenDeployment | None = ...
+    """
+    Details about a blue/green deployment.
+
+    For more information, see [Using Amazon RDS Blue/Green Deployments for
+    database
+    updates](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html)
+    in the *Amazon RDS User Guide* and [Using Amazon RDS Blue/Green
+    Deployments for database
+    updates](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments.html)
+    in the *Amazon Aurora User Guide*.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteBranchInput(_SerdeShape):
+    """Dataclass for DeleteBranchInput structure."""
+
+    branch_name: str | None = ...
+    """
+    The name or Amazon Resource Name (ARN) of the branch to delete. The
+    branch must belong to the DB cluster that you specify in
+    `DBClusterIdentifier`.
+
+    The following constraints apply to this parameter:
+
+    - A branch name must contain from 1 to 63 alphanumeric characters or
+      hyphens, and start with a letter.
+
+    - A branch ARN must be the ARN of a branch in your Amazon Web Services
+      account and Amazon Web Services Region.
+    """
+    db_cluster_identifier: str | None = ...
+    """
+    The name of the root DB cluster of the branch.
+
+    Constraints: Must match the name of an existing DB cluster.
+    """
+
+class DeleteBranchInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteBranchInput`."""
+
+    branch_name: Required[str]
+    """
+    The name or Amazon Resource Name (ARN) of the branch to delete. The
+    branch must belong to the DB cluster that you specify in
+    `DBClusterIdentifier`.
+
+    The following constraints apply to this parameter:
+
+    - A branch name must contain from 1 to 63 alphanumeric characters or
+      hyphens, and start with a letter.
+
+    - A branch ARN must be the ARN of a branch in your Amazon Web Services
+      account and Amazon Web Services Region.
+    """
+    db_cluster_identifier: Required[str]
+    """
+    The name of the root DB cluster of the branch.
+
+    Constraints: Must match the name of an existing DB cluster.
+    """
+
+@dataclass(kw_only=True)
+class DeleteBranchOutput(_SerdeShape):
+    """Dataclass for DeleteBranchOutput structure."""
+
+    branch: Branch | None = ...
+    """
+    Contains the details of a branch of an Aurora PostgreSQL DB cluster.
+
+    This data type is used as a response element in the `CreateBranch`,
+    `DeleteBranch`, and `DescribeBranches` actions.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteCustomDBEngineVersionInput(_SerdeShape):
+    """Dataclass for DeleteCustomDBEngineVersionInput structure."""
+
+    engine: str | None = ...
+    """
+    The database engine.
+
+    RDS Custom for Oracle supports the following values:
+
+    - `custom-oracle-ee`
+
+    - `custom-oracle-ee-cdb`
+
+    - `custom-oracle-se2`
+
+    - `custom-oracle-se2-cdb`
+
+    RDS Custom for SQL Server supports the following values:
+
+    - `custom-sqlserver-ee`
+
+    - `custom-sqlserver-se`
+
+    - `custom-sqlserver-web`
+
+    - `custom-sqlserver-dev`
+
+    RDS for SQL Server supports the following values:
+
+    - `sqlserver-ee` (Bring Your Own Media)
+
+    - `sqlserver-se` (Bring Your Own Media)
+
+    - `sqlserver-dev-ee`
+    """
+    engine_version: str | None = ...
+    """
+    The custom engine version (CEV) for your DB instance. This option is
+    required for RDS Custom, but optional for Amazon RDS. The combination of
+    `Engine` and `EngineVersion` is unique per customer per Amazon Web
+    Services Region.
+    """
+
+class DeleteCustomDBEngineVersionInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteCustomDBEngineVersionInput`."""
+
+    engine: Required[str]
+    """
+    The database engine.
+
+    RDS Custom for Oracle supports the following values:
+
+    - `custom-oracle-ee`
+
+    - `custom-oracle-ee-cdb`
+
+    - `custom-oracle-se2`
+
+    - `custom-oracle-se2-cdb`
+
+    RDS Custom for SQL Server supports the following values:
+
+    - `custom-sqlserver-ee`
+
+    - `custom-sqlserver-se`
+
+    - `custom-sqlserver-web`
+
+    - `custom-sqlserver-dev`
+
+    RDS for SQL Server supports the following values:
+
+    - `sqlserver-ee` (Bring Your Own Media)
+
+    - `sqlserver-se` (Bring Your Own Media)
+
+    - `sqlserver-dev-ee`
+    """
+    engine_version: Required[str]
+    """
+    The custom engine version (CEV) for your DB instance. This option is
+    required for RDS Custom, but optional for Amazon RDS. The combination of
+    `Engine` and `EngineVersion` is unique per customer per Amazon Web
+    Services Region.
+    """
+
+@dataclass(kw_only=True)
+class DeleteCustomDBEngineVersionOutput(_SerdeShape):
+    """
+    This data type is used as a response element in the action
+    `DescribeDBEngineVersions`.
+    """
+
+    engine: str | None = ...
+    """The name of the database engine."""
+    major_engine_version: str | None = ...
+    """The major engine version of the CEV."""
+    engine_version: str | None = ...
+    """The version number of the database engine."""
+    database_installation_files_s3_bucket_name: str | None = ...
+    """
+    The name of the Amazon S3 bucket that contains your database
+    installation files.
+    """
+    database_installation_files_s3_prefix: str | None = ...
+    """
+    The Amazon S3 directory that contains the database installation files.
+    If not specified, then no prefix is assumed.
+    """
+    database_installation_files: list[str] | None = ...
+    """
+    The database installation files (ISO and EXE) that were uploaded to
+    Amazon S3 and used to import the database engine version to Amazon RDS.
+    Returned for RDS for SQL Server engine versions (`sqlserver-ee`,
+    `sqlserver-se`, and `sqlserver-dev-ee`) created from customer-supplied
+    installation media.
+    """
+    custom_db_engine_version_manifest: str | None = ...
+    """
+    JSON string that lists the installation files and parameters that RDS
+    Custom uses to create a custom engine version (CEV). RDS Custom applies
+    the patches in the order in which they're listed in the manifest. You
+    can set the Oracle home, Oracle base, and UNIX/Linux user and group
+    using the installation parameters. For more information, see [JSON
+    fields in the CEV
+    manifest](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-cev.preparing.html#custom-cev.preparing.manifest.fields)
+    in the *Amazon RDS User Guide*.
+    """
+    db_parameter_group_family: str | None = ...
+    """The name of the DB parameter group family for the database engine."""
+    db_engine_description: str | None = ...
+    """The description of the database engine."""
+    db_engine_version_arn: str | None = ...
+    """The ARN of the custom engine version."""
+    db_engine_version_description: str | None = ...
+    """The description of the database engine version."""
+    default_character_set: CharacterSet | None = ...
+    """
+    The default character set for new instances of this engine version, if
+    the `CharacterSetName` parameter of the CreateDBInstance API isn't
+    specified.
+    """
+    failure_reason: str | None = ...
+    """
+    The reason that the custom engine version creation failed with an
+    `incompatible-installation-media` status. Applicable to RDS for SQL
+    Server engine versions (`sqlserver-ee`, `sqlserver-se`, and
+    `sqlserver-dev-ee`).
+    """
+    image: CustomDBEngineVersionAMI | None = ...
+    """The EC2 image"""
+    db_engine_media_type: str | None = ...
+    """
+    The source of the installation media for this engine version. A value of
+    `Customer Provided` indicates that the engine version was created from
+    customer-supplied installation media using
+    `CreateCustomDBEngineVersion`. Applicable to RDS Custom for SQL Server
+    and to RDS for SQL Server engine versions (`sqlserver-ee` and
+    `sqlserver-se` with the `bring-your-own-media` license model, and
+    `sqlserver-dev-ee`).
+    """
+    kms_key_id: str | None = ...
+    """
+    The Amazon Web Services KMS key identifier for an encrypted CEV. This
+    parameter is required for RDS Custom, but optional for Amazon RDS.
+    """
+    create_time: datetime | None = ...
+    """The creation time of the DB engine version."""
+    supported_character_sets: list[CharacterSet] | None = ...
+    """
+    A list of the character sets supported by this engine for the
+    `CharacterSetName` parameter of the `CreateDBInstance` operation.
+    """
+    supported_nchar_character_sets: list[CharacterSet] | None = ...
+    """
+    A list of the character sets supported by the Oracle DB engine for the
+    `NcharCharacterSetName` parameter of the `CreateDBInstance` operation.
+    """
+    valid_upgrade_target: list[UpgradeTarget] | None = ...
+    """
+    A list of engine versions that this database engine version can be
+    upgraded to.
+    """
+    supported_timezones: list[Timezone] | None = ...
+    """
+    A list of the time zones supported by this engine for the `Timezone`
+    parameter of the `CreateDBInstance` action.
+    """
+    exportable_log_types: list[str] | None = ...
+    """
+    The types of logs that the database engine has available for export to
+    CloudWatch Logs.
+    """
+    supports_log_exports_to_cloudwatch_logs: bool | None = ...
+    """
+    Indicates whether the engine version supports exporting the log types
+    specified by ExportableLogTypes to CloudWatch Logs.
+    """
+    supports_read_replica: bool | None = ...
+    """Indicates whether the database engine version supports read replicas."""
+    supported_engine_modes: list[str] | None = ...
+    """A list of the supported DB engine modes."""
+    supported_feature_names: list[str] | None = ...
+    """
+    A list of features supported by the DB engine.
+
+    The supported features vary by DB engine and DB engine version.
+
+    To determine the supported features for a specific DB engine and DB
+    engine version using the CLI, use the following command:
+
+    `aws rds describe-db-engine-versions --engine <engine_name> --engine-version <engine_version>`
+
+    For example, to determine the supported features for RDS for PostgreSQL
+    version 13.3 using the CLI, use the following command:
+
+    `aws rds describe-db-engine-versions --engine postgres --engine-version 13.3`
+
+    The supported features are listed under `SupportedFeatureNames` in the
+    output.
+    """
+    status: str | None = ...
+    """The status of the DB engine version, either `available` or `deprecated`."""
+    supports_parallel_query: bool | None = ...
+    """
+    Indicates whether you can use Aurora parallel query with a specific DB
+    engine version.
+    """
+    supports_global_databases: bool | None = ...
+    """
+    Indicates whether you can use Aurora global databases with a specific DB
+    engine version.
+    """
+    tag_list: list[Tag] | None = ...
+    """
+    A list of tags.
+
+    For more information, see [Tagging Amazon RDS
+    resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
+    in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS
+    resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
+    in the *Amazon Aurora User Guide*.
+    """
+    supports_babelfish: bool | None = ...
+    """
+    Indicates whether the engine version supports Babelfish for Aurora
+    PostgreSQL.
+    """
+    supports_limitless_database: bool | None = ...
+    """
+    Indicates whether the DB engine version supports Aurora Limitless
+    Database.
+    """
+    supports_certificate_rotation_without_restart: bool | None = ...
+    """
+    Indicates whether the engine version supports rotating the server
+    certificate without rebooting the DB instance.
+    """
+    supported_ca_certificate_identifiers: list[str] | None = ...
+    """
+    A list of the supported CA certificate identifiers.
+
+    For more information, see [Using SSL/TLS to encrypt a connection to a DB
+    instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
+    in the *Amazon RDS User Guide* and [Using SSL/TLS to encrypt a
+    connection to a DB
+    cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html)
+    in the *Amazon Aurora User Guide*.
+    """
+    supports_local_write_forwarding: bool | None = ...
+    """
+    Indicates whether the DB engine version supports forwarding write
+    operations from reader DB instances to the writer DB instance in the DB
+    cluster. By default, write operations aren't allowed on reader DB
+    instances.
+
+    Valid for: Aurora DB clusters only
+    """
+    supports_integrations: bool | None = ...
+    """
+    Indicates whether the DB engine version supports zero-ETL integrations
+    with Amazon Redshift.
+    """
+    supports_data_groups: bool | None = ...
+    """Specifies whether the DB engine version supports data groups."""
+    serverless_v2_features_support: ServerlessV2FeaturesSupport | None = ...
+    """
+    Specifies any Aurora Serverless v2 properties or limits that differ
+    between Aurora engine versions. You can test the values of this
+    attribute when deciding which Aurora version to use in a new or upgraded
+    DB cluster. You can also retrieve the version of an existing DB cluster
+    and check whether that version supports certain Aurora Serverless v2
+    features before you attempt to use those features.
+    """
+    supports_db_cluster_group: bool | None = ...
+    """
+    Indicates whether you can add DB clusters that run this DB engine
+    version to a DB cluster group.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDataGroupInput(_SerdeShape):
+    """Dataclass for DeleteDataGroupInput structure."""
+
+    data_group_identifier: str | None = ...
+    """
+    The data group to delete. You can specify:
+
+    - The data group identifier.
+
+    - The data group ARN.
+    """
+
+class DeleteDataGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDataGroupInput`."""
+
+    data_group_identifier: Required[str]
+    """
+    The data group to delete. You can specify:
+
+    - The data group identifier.
+
+    - The data group ARN.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDataGroupOutput(_SerdeShape):
+    """Dataclass for DeleteDataGroupOutput structure."""
+
+    data_group: DataGroup | None = ...
+    """
+    Describes a data group. A data group is a container for one or more
+    databases in an Aurora DB cluster that you manage as a single unit.
+
+    This data type is used as a response element in the `CreateDataGroup`,
+    `DeleteDataGroup`, `DescribeDataGroups`, `ModifyDataGroup`, and
+    `MoveDataGroup` actions.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterAutomatedBackupInput(_SerdeShape):
+    """Dataclass for DeleteDBClusterAutomatedBackupInput structure."""
+
+    db_cluster_resource_id: str | None = ...
+    """
+    The identifier for the source DB cluster, which can't be changed and
+    which is unique to an Amazon Web Services Region.
+    """
+
+class DeleteDBClusterAutomatedBackupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBClusterAutomatedBackupInput`."""
+
+    db_cluster_resource_id: Required[str]
+    """
+    The identifier for the source DB cluster, which can't be changed and
+    which is unique to an Amazon Web Services Region.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterAutomatedBackupOutput(_SerdeShape):
+    """Dataclass for DeleteDBClusterAutomatedBackupOutput structure."""
+
+    db_cluster_automated_backup: DBClusterAutomatedBackup | None = ...
+    """
+    An automated backup of a DB cluster. It consists of system backups,
+    transaction logs, and the database cluster properties that existed at
+    the time you deleted the source cluster.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterEndpointInput(_SerdeShape):
+    """Dataclass for DeleteDBClusterEndpointInput structure."""
+
+    db_cluster_endpoint_identifier: str | None = ...
+    """
+    The identifier associated with the custom endpoint. This parameter is
+    stored as a lowercase string.
+    """
+
+class DeleteDBClusterEndpointInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBClusterEndpointInput`."""
+
+    db_cluster_endpoint_identifier: Required[str]
+    """
+    The identifier associated with the custom endpoint. This parameter is
+    stored as a lowercase string.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterEndpointOutput(_SerdeShape):
+    """
+    This data type represents the information you need to connect to an
+    Amazon Aurora DB cluster. This data type is used as a response element
+    in the following actions:
+
+    - `CreateDBClusterEndpoint`
+
+    - `DescribeDBClusterEndpoints`
+
+    - `ModifyDBClusterEndpoint`
+
+    - `DeleteDBClusterEndpoint`
+
+    For the data structure that represents Amazon RDS DB instance endpoints,
+    see `Endpoint`.
+    """
+
+    db_cluster_endpoint_identifier: str | None = ...
+    """
+    The identifier associated with the endpoint. This parameter is stored as
+    a lowercase string.
+    """
+    db_cluster_identifier: str | None = ...
+    """
+    The DB cluster identifier of the DB cluster associated with the
+    endpoint. This parameter is stored as a lowercase string.
+    """
+    db_cluster_endpoint_resource_identifier: str | None = ...
+    """
+    A unique system-generated identifier for an endpoint. It remains the
+    same for the whole life of the endpoint.
+    """
+    endpoint: str | None = ...
+    """The DNS address of the endpoint."""
+    status: str | None = ...
+    """
+    The current status of the endpoint. One of: `creating`, `available`,
+    `deleting`, `inactive`, `modifying`. The `inactive` state applies to an
+    endpoint that can't be used for a certain kind of cluster, such as a
+    `writer` endpoint for a read-only secondary cluster in a global
+    database.
+    """
+    endpoint_type: str | None = ...
+    """The type of the endpoint. One of: `READER`, `WRITER`, `CUSTOM`."""
+    custom_endpoint_type: str | None = ...
+    """
+    The type associated with a custom endpoint. One of: `READER`, `WRITER`,
+    `ANY`.
+    """
+    static_members: list[str] | None = ...
+    """
+    List of DB instance identifiers that are part of the custom endpoint
+    group.
+    """
+    excluded_members: list[str] | None = ...
+    """
+    List of DB instance identifiers that aren't part of the custom endpoint
+    group. All other eligible instances are reachable through the custom
+    endpoint. Only relevant if the list of static members is empty.
+    """
+    db_cluster_endpoint_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for the endpoint."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterGroupAutomatedBackupInput(_SerdeShape):
+    """Dataclass for DeleteDBClusterGroupAutomatedBackupInput structure."""
+
+    db_cluster_group_resource_id: str | None = ...
+    """
+    The resource ID of the DB cluster group whose automated backups you want
+    to delete. The resource ID identifies the backups even after the DB
+    cluster group is deleted.
+    """
+
+class DeleteDBClusterGroupAutomatedBackupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBClusterGroupAutomatedBackupInput`."""
+
+    db_cluster_group_resource_id: Required[str]
+    """
+    The resource ID of the DB cluster group whose automated backups you want
+    to delete. The resource ID identifies the backups even after the DB
+    cluster group is deleted.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterGroupAutomatedBackupOutput(_SerdeShape):
+    """Dataclass for DeleteDBClusterGroupAutomatedBackupOutput structure."""
+
+    db_cluster_group_automated_backup: DBClusterGroupAutomatedBackup | None = ...
+    """The automated backup of the DB cluster group."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterGroupInput(_SerdeShape):
+    """Dataclass for DeleteDBClusterGroupInput structure."""
+
+    db_cluster_group_identifier: str | None = ...
+    """The identifier of the DB cluster group to delete."""
+    delete_automated_backups: bool | None = ...
+    """
+    Specifies whether to remove the automated backups of the DB cluster
+    group immediately after you delete the DB cluster group. If you keep
+    them, Amazon RDS retains them and you can restore from them with
+    `RestoreDBClusterGroupToPointInTime`.
+
+    The default is to remove the automated backups immediately after the DB
+    cluster group is deleted.
+    """
+
+class DeleteDBClusterGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBClusterGroupInput`."""
+
+    db_cluster_group_identifier: Required[str]
+    """The identifier of the DB cluster group to delete."""
+    delete_automated_backups: bool | None
+    """
+    Specifies whether to remove the automated backups of the DB cluster
+    group immediately after you delete the DB cluster group. If you keep
+    them, Amazon RDS retains them and you can restore from them with
+    `RestoreDBClusterGroupToPointInTime`.
+
+    The default is to remove the automated backups immediately after the DB
+    cluster group is deleted.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterGroupOutput(_SerdeShape):
+    """Dataclass for DeleteDBClusterGroupOutput structure."""
+
+    db_cluster_group: DBClusterGroup | None = ...
+    """
+    Describes a DB cluster group, including its settings, status, member DB
+    clusters, and routing endpoint.
+
+    This data type is used as a response element in the
+    `CreateDBClusterGroup`, `DeleteDBClusterGroup`,
+    `DescribeDBClusterGroups`, `ModifyDBClusterGroup`,
+    `RestoreDBClusterGroupFromSnapshot`, and
+    `RestoreDBClusterGroupToPointInTime` actions.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterGroupSnapshotInput(_SerdeShape):
+    """Dataclass for DeleteDBClusterGroupSnapshotInput structure."""
+
+    db_cluster_group_snapshot_identifier: str | None = ...
+    """The identifier of the DB cluster group snapshot to delete."""
+
+class DeleteDBClusterGroupSnapshotInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBClusterGroupSnapshotInput`."""
+
+    db_cluster_group_snapshot_identifier: Required[str]
+    """The identifier of the DB cluster group snapshot to delete."""
+
+@dataclass(kw_only=True)
+class DeleteDBClusterGroupSnapshotOutput(_SerdeShape):
+    """Dataclass for DeleteDBClusterGroupSnapshotOutput structure."""
+
+    db_cluster_group_snapshot: DBClusterGroupSnapshot | None = ...
+    """The DB cluster group snapshot."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterInput(_SerdeShape):
+    """"""
+
+    db_cluster_identifier: str | None = ...
+    """
+    The DB cluster identifier for the DB cluster to be deleted. This
+    parameter isn't case-sensitive.
+
+    Constraints:
+
+    - Must match an existing DBClusterIdentifier.
+    """
+    skip_final_snapshot: bool | None = ...
+    """
+    Specifies whether to skip the creation of a final DB cluster snapshot
+    before RDS deletes the DB cluster. If you set this value to `true`, RDS
+    doesn't create a final DB cluster snapshot. If you set this value to
+    `false` or don't specify it, RDS creates a DB cluster snapshot before
+    it deletes the DB cluster. By default, this parameter is disabled, so
+    RDS creates a final DB cluster snapshot.
+
+    Note:
+        If `SkipFinalSnapshot` is disabled, you must specify a value for the
+        `FinalDBSnapshotIdentifier` parameter.
+    """
+    final_db_snapshot_identifier: str | None = ...
+    """
+    The DB cluster snapshot identifier of the new DB cluster snapshot
+    created when `SkipFinalSnapshot` is disabled.
+
+    Note:
+        If you specify this parameter and also skip the creation of a final DB
+        cluster snapshot with the `SkipFinalShapshot` parameter, the request
+        results in an error.
+
+    Constraints:
+
+    - Must be 1 to 255 letters, numbers, or hyphens.
+
+    - First character must be a letter
+
+    - Can't end with a hyphen or contain two consecutive hyphens
+    """
+    delete_automated_backups: bool | None = ...
+    """
+    Specifies whether to remove automated backups immediately after the DB
+    cluster is deleted. This parameter isn't case-sensitive. The default is
+    to remove automated backups immediately after the DB cluster is deleted,
+    unless the Amazon Web Services Backup policy specifies a point-in-time
+    restore rule.
+    """
+    delete_db_instances: bool | None = ...
+    """
+    Specifies whether to delete all DB instances in the DB cluster together
+    with the DB cluster. If you set this value to `true`, RDS deletes every
+    DB instance in the DB cluster and then deletes the DB cluster. You
+    don't need to call `DeleteDBInstance` for each DB instance first. If
+    you set this value to `false` or don't specify it, RDS deletes the DB
+    cluster only after you delete each of its DB instances.
+
+    You must have permission to call `DeleteDBInstance` on every DB instance
+    in the DB cluster. If RDS can't delete a DB instance in the DB cluster,
+    the request fails and RDS doesn't delete the DB cluster or any of its
+    DB instances.
+
+    Constraints:
+
+    - You can't specify this parameter for a DB cluster that is a member of
+      an Aurora global database. Remove the DB cluster from the global
+      database first.
+
+    - You can't specify this parameter for an Aurora Limitless Database DB
+      cluster.
+
+    - Deletion protection must be turned off for the DB cluster.
+
+    - No DB instance in the DB cluster can be in the `deleting` state or be
+      switching over, be the blue DB instance of an active blue/green
+      deployment, or have an active zero-ETL integration.
+
+    - No DB instance in the DB cluster can be the source of an Aurora read
+      replica DB cluster, or have a read replica that is being created or a
+      cross-Region read replica that is being restored.
+
+    - The DB cluster can't be in the `stopping` state.
+
+    If the DB cluster doesn't contain any DB instances, RDS deletes the DB
+    cluster the same way as when you don't specify this parameter.
+
+    Default: `false`
+
+    Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB clusters
+    only
+    """
+
+class DeleteDBClusterInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBClusterInput`."""
+
+    db_cluster_identifier: Required[str]
+    """
+    The DB cluster identifier for the DB cluster to be deleted. This
+    parameter isn't case-sensitive.
+
+    Constraints:
+
+    - Must match an existing DBClusterIdentifier.
+    """
+    skip_final_snapshot: bool | None
+    """
+    Specifies whether to skip the creation of a final DB cluster snapshot
+    before RDS deletes the DB cluster. If you set this value to `true`, RDS
+    doesn't create a final DB cluster snapshot. If you set this value to
+    `false` or don't specify it, RDS creates a DB cluster snapshot before
+    it deletes the DB cluster. By default, this parameter is disabled, so
+    RDS creates a final DB cluster snapshot.
+
+    Note:
+        If `SkipFinalSnapshot` is disabled, you must specify a value for the
+        `FinalDBSnapshotIdentifier` parameter.
+    """
+    final_db_snapshot_identifier: str | None
+    """
+    The DB cluster snapshot identifier of the new DB cluster snapshot
+    created when `SkipFinalSnapshot` is disabled.
+
+    Note:
+        If you specify this parameter and also skip the creation of a final DB
+        cluster snapshot with the `SkipFinalShapshot` parameter, the request
+        results in an error.
+
+    Constraints:
+
+    - Must be 1 to 255 letters, numbers, or hyphens.
+
+    - First character must be a letter
+
+    - Can't end with a hyphen or contain two consecutive hyphens
+    """
+    delete_automated_backups: bool | None
+    """
+    Specifies whether to remove automated backups immediately after the DB
+    cluster is deleted. This parameter isn't case-sensitive. The default is
+    to remove automated backups immediately after the DB cluster is deleted,
+    unless the Amazon Web Services Backup policy specifies a point-in-time
+    restore rule.
+    """
+    delete_db_instances: bool | None
+    """
+    Specifies whether to delete all DB instances in the DB cluster together
+    with the DB cluster. If you set this value to `true`, RDS deletes every
+    DB instance in the DB cluster and then deletes the DB cluster. You
+    don't need to call `DeleteDBInstance` for each DB instance first. If
+    you set this value to `false` or don't specify it, RDS deletes the DB
+    cluster only after you delete each of its DB instances.
+
+    You must have permission to call `DeleteDBInstance` on every DB instance
+    in the DB cluster. If RDS can't delete a DB instance in the DB cluster,
+    the request fails and RDS doesn't delete the DB cluster or any of its
+    DB instances.
+
+    Constraints:
+
+    - You can't specify this parameter for a DB cluster that is a member of
+      an Aurora global database. Remove the DB cluster from the global
+      database first.
+
+    - You can't specify this parameter for an Aurora Limitless Database DB
+      cluster.
+
+    - Deletion protection must be turned off for the DB cluster.
+
+    - No DB instance in the DB cluster can be in the `deleting` state or be
+      switching over, be the blue DB instance of an active blue/green
+      deployment, or have an active zero-ETL integration.
+
+    - No DB instance in the DB cluster can be the source of an Aurora read
+      replica DB cluster, or have a read replica that is being created or a
+      cross-Region read replica that is being restored.
+
+    - The DB cluster can't be in the `stopping` state.
+
+    If the DB cluster doesn't contain any DB instances, RDS deletes the DB
+    cluster the same way as when you don't specify this parameter.
+
+    Default: `false`
+
+    Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB clusters
+    only
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterOutput(_SerdeShape):
+    """Dataclass for DeleteDBClusterOutput structure."""
+
+    db_cluster: DBCluster | None = ...
+    """
+    Contains the details of an Amazon Aurora DB cluster or Multi-AZ DB
+    cluster.
+
+    For an Amazon Aurora DB cluster, this data type is used as a response
+    element in the operations `CreateDBCluster`, `DeleteDBCluster`,
+    `DescribeDBClusters`, `FailoverDBCluster`, `ModifyDBCluster`,
+    `PromoteReadReplicaDBCluster`, `RestoreDBClusterFromS3`,
+    `RestoreDBClusterFromSnapshot`, `RestoreDBClusterToPointInTime`,
+    `StartDBCluster`, and `StopDBCluster`.
+
+    For a Multi-AZ DB cluster, this data type is used as a response element
+    in the operations `CreateDBCluster`, `DeleteDBCluster`,
+    `DescribeDBClusters`, `FailoverDBCluster`, `ModifyDBCluster`,
+    `RebootDBCluster`, `RestoreDBClusterFromSnapshot`, and
+    `RestoreDBClusterToPointInTime`.
+
+    For more information on Amazon Aurora DB clusters, see [What is Amazon
+    Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
+    in the *Amazon Aurora User Guide.*
+
+    For more information on Multi-AZ DB clusters, see [Multi-AZ deployments
+    with two readable standby DB
+    instances](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html)
+    in the *Amazon RDS User Guide.*
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterParameterGroupInput(_SerdeShape):
+    """"""
+
+    db_cluster_parameter_group_name: str | None = ...
+    """
+    The name of the DB cluster parameter group.
+
+    Constraints:
+
+    - Must be the name of an existing DB cluster parameter group.
+
+    - You can't delete a default DB cluster parameter group.
+
+    - Can't be associated with any DB clusters.
+    """
+
+class DeleteDBClusterParameterGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBClusterParameterGroupInput`."""
+
+    db_cluster_parameter_group_name: Required[str]
+    """
+    The name of the DB cluster parameter group.
+
+    Constraints:
+
+    - Must be the name of an existing DB cluster parameter group.
+
+    - You can't delete a default DB cluster parameter group.
+
+    - Can't be associated with any DB clusters.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterParameterGroupOutput(_SerdeShape):
+    """Dataclass for DeleteDBClusterParameterGroupOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterSnapshotInput(_SerdeShape):
+    """"""
+
+    db_cluster_snapshot_identifier: str | None = ...
+    """
+    The identifier of the DB cluster snapshot to delete.
+
+    Constraints: Must be the name of an existing DB cluster snapshot in the
+    `available` state.
+    """
+
+class DeleteDBClusterSnapshotInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBClusterSnapshotInput`."""
+
+    db_cluster_snapshot_identifier: Required[str]
+    """
+    The identifier of the DB cluster snapshot to delete.
+
+    Constraints: Must be the name of an existing DB cluster snapshot in the
+    `available` state.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBClusterSnapshotOutput(_SerdeShape):
+    """Dataclass for DeleteDBClusterSnapshotOutput structure."""
+
+    db_cluster_snapshot: DBClusterSnapshot | None = ...
+    """
+    Contains the details for an Amazon RDS DB cluster snapshot
+
+    This data type is used as a response element in the
+    `DescribeDBClusterSnapshots` action.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBInstanceAutomatedBackupInput(_SerdeShape):
+    """Parameter input for the `DeleteDBInstanceAutomatedBackup` operation."""
+
+    dbi_resource_id: str | None = ...
+    """
+    The identifier for the source DB instance, which can't be changed and
+    which is unique to an Amazon Web Services Region.
+    """
+    db_instance_automated_backups_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the automated backups to delete, for
+    example,
+    `arn:aws:rds:us-east-1:123456789012:auto-backup:ab-L2IJCEXJP7XQ7HOJ4SIEXAMPLE`.
+
+    This setting doesn't apply to RDS Custom.
+    """
+
+class DeleteDBInstanceAutomatedBackupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBInstanceAutomatedBackupInput`."""
+
+    dbi_resource_id: str | None
+    """
+    The identifier for the source DB instance, which can't be changed and
+    which is unique to an Amazon Web Services Region.
+    """
+    db_instance_automated_backups_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of the automated backups to delete, for
+    example,
+    `arn:aws:rds:us-east-1:123456789012:auto-backup:ab-L2IJCEXJP7XQ7HOJ4SIEXAMPLE`.
+
+    This setting doesn't apply to RDS Custom.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBInstanceAutomatedBackupOutput(_SerdeShape):
+    """Dataclass for DeleteDBInstanceAutomatedBackupOutput structure."""
+
+    db_instance_automated_backup: DBInstanceAutomatedBackup | None = ...
+    """
+    An automated backup of a DB instance. It consists of system backups,
+    transaction logs, and the database instance properties that existed at
+    the time you deleted the source instance.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBInstanceInput(_SerdeShape):
+    """"""
+
+    db_instance_identifier: str | None = ...
+    """
+    The DB instance identifier for the DB instance to be deleted. This
+    parameter isn't case-sensitive.
+
+    Constraints:
+
+    - Must match the name of an existing DB instance.
+    """
+    skip_final_snapshot: bool | None = ...
+    """
+    Specifies whether to skip the creation of a final DB snapshot before
+    deleting the instance. If you enable this parameter, RDS doesn't create
+    a DB snapshot. If you don't enable this parameter, RDS creates a DB
+    snapshot before the DB instance is deleted. By default, skip isn't
+    enabled, and the DB snapshot is created.
+
+    Note:
+        If you don't enable this parameter, you must specify the
+        `FinalDBSnapshotIdentifier` parameter.
+
+    When a DB instance is in a failure state and has a status of `failed`,
+    `incompatible-restore`, or `incompatible-network`, RDS can delete the
+    instance only if you enable this parameter.
+
+    If you delete a read replica or an RDS Custom instance, you must enable
+    this setting.
+
+    This setting is required for RDS Custom.
+    """
+    final_db_snapshot_identifier: str | None = ...
+    """
+    The `DBSnapshotIdentifier` of the new `DBSnapshot` created when the
+    `SkipFinalSnapshot` parameter is disabled.
+
+    Note:
+        If you enable this parameter and also enable SkipFinalShapshot, the
+        command results in an error.
+
+    This setting doesn't apply to RDS Custom.
+
+    Constraints:
+
+    - Must be 1 to 255 letters or numbers.
+
+    - First character must be a letter.
+
+    - Can't end with a hyphen or contain two consecutive hyphens.
+
+    - Can't be specified when deleting a read replica.
+    """
+    delete_automated_backups: bool | None = ...
+    """
+    Specifies whether to remove automated backups immediately after the DB
+    instance is deleted. This parameter isn't case-sensitive. The default
+    is to remove automated backups immediately after the DB instance is
+    deleted.
+    """
+
+class DeleteDBInstanceInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBInstanceInput`."""
+
+    db_instance_identifier: Required[str]
+    """
+    The DB instance identifier for the DB instance to be deleted. This
+    parameter isn't case-sensitive.
+
+    Constraints:
+
+    - Must match the name of an existing DB instance.
+    """
+    skip_final_snapshot: bool | None
+    """
+    Specifies whether to skip the creation of a final DB snapshot before
+    deleting the instance. If you enable this parameter, RDS doesn't create
+    a DB snapshot. If you don't enable this parameter, RDS creates a DB
+    snapshot before the DB instance is deleted. By default, skip isn't
+    enabled, and the DB snapshot is created.
+
+    Note:
+        If you don't enable this parameter, you must specify the
+        `FinalDBSnapshotIdentifier` parameter.
+
+    When a DB instance is in a failure state and has a status of `failed`,
+    `incompatible-restore`, or `incompatible-network`, RDS can delete the
+    instance only if you enable this parameter.
+
+    If you delete a read replica or an RDS Custom instance, you must enable
+    this setting.
+
+    This setting is required for RDS Custom.
+    """
+    final_db_snapshot_identifier: str | None
+    """
+    The `DBSnapshotIdentifier` of the new `DBSnapshot` created when the
+    `SkipFinalSnapshot` parameter is disabled.
+
+    Note:
+        If you enable this parameter and also enable SkipFinalShapshot, the
+        command results in an error.
+
+    This setting doesn't apply to RDS Custom.
+
+    Constraints:
+
+    - Must be 1 to 255 letters or numbers.
+
+    - First character must be a letter.
+
+    - Can't end with a hyphen or contain two consecutive hyphens.
+
+    - Can't be specified when deleting a read replica.
+    """
+    delete_automated_backups: bool | None
+    """
+    Specifies whether to remove automated backups immediately after the DB
+    instance is deleted. This parameter isn't case-sensitive. The default
+    is to remove automated backups immediately after the DB instance is
+    deleted.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBInstanceOutput(_SerdeShape):
+    """Dataclass for DeleteDBInstanceOutput structure."""
+
+    db_instance: DBInstance | None = ...
+    """
+    Contains the details of an Amazon RDS DB instance.
+
+    This data type is used as a response element in the operations
+    `CreateDBInstance`, `CreateDBInstanceReadReplica`, `DeleteDBInstance`,
+    `DescribeDBInstances`, `ModifyDBInstance`, `PromoteReadReplica`,
+    `RebootDBInstance`, `RestoreDBInstanceFromDBSnapshot`,
+    `RestoreDBInstanceFromS3`, `RestoreDBInstanceToPointInTime`,
+    `StartDBInstance`, and `StopDBInstance`.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBParameterGroupInput(_SerdeShape):
+    """"""
+
+    db_parameter_group_name: str | None = ...
+    """
+    The name of the DB parameter group.
+
+    Constraints:
+
+    - Must be the name of an existing DB parameter group
+
+    - You can't delete a default DB parameter group
+
+    - Can't be associated with any DB instances
+    """
+
+class DeleteDBParameterGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBParameterGroupInput`."""
+
+    db_parameter_group_name: Required[str]
+    """
+    The name of the DB parameter group.
+
+    Constraints:
+
+    - Must be the name of an existing DB parameter group
+
+    - You can't delete a default DB parameter group
+
+    - Can't be associated with any DB instances
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBParameterGroupOutput(_SerdeShape):
+    """Dataclass for DeleteDBParameterGroupOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBProxyEndpointInput(_SerdeShape):
+    """Dataclass for DeleteDBProxyEndpointInput structure."""
+
+    db_proxy_endpoint_name: str | None = ...
+    """The name of the DB proxy endpoint to delete."""
+
+class DeleteDBProxyEndpointInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBProxyEndpointInput`."""
+
+    db_proxy_endpoint_name: Required[str]
+    """The name of the DB proxy endpoint to delete."""
+
+@dataclass(kw_only=True)
+class DeleteDBProxyEndpointOutput(_SerdeShape):
+    """Dataclass for DeleteDBProxyEndpointOutput structure."""
+
+    db_proxy_endpoint: DBProxyEndpoint | None = ...
+    """
+    The data structure representing the details of the DB proxy endpoint
+    that you delete.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBProxyInput(_SerdeShape):
+    """Dataclass for DeleteDBProxyInput structure."""
+
+    db_proxy_name: str | None = ...
+    """The name of the DB proxy to delete."""
+
+class DeleteDBProxyInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBProxyInput`."""
+
+    db_proxy_name: Required[str]
+    """The name of the DB proxy to delete."""
+
+@dataclass(kw_only=True)
+class DeleteDBProxyOutput(_SerdeShape):
+    """Dataclass for DeleteDBProxyOutput structure."""
+
+    db_proxy: DBProxy | None = ...
+    """
+    The data structure representing the details of the DB proxy that you
+    delete.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBSecurityGroupInput(_SerdeShape):
+    """"""
+
+    db_security_group_name: str | None = ...
+    """
+    The name of the DB security group to delete.
+
+    Note:
+        You can't delete the default DB security group.
+
+    Constraints:
+
+    - Must be 1 to 255 letters, numbers, or hyphens.
+
+    - First character must be a letter
+
+    - Can't end with a hyphen or contain two consecutive hyphens
+
+    - Must not be \"Default\"
+    """
+
+class DeleteDBSecurityGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBSecurityGroupInput`."""
+
+    db_security_group_name: Required[str]
+    """
+    The name of the DB security group to delete.
+
+    Note:
+        You can't delete the default DB security group.
+
+    Constraints:
+
+    - Must be 1 to 255 letters, numbers, or hyphens.
+
+    - First character must be a letter
+
+    - Can't end with a hyphen or contain two consecutive hyphens
+
+    - Must not be \"Default\"
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBSecurityGroupOutput(_SerdeShape):
+    """Dataclass for DeleteDBSecurityGroupOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBShardGroupInput(_SerdeShape):
+    """Dataclass for DeleteDBShardGroupInput structure."""
+
+    db_shard_group_identifier: str | None = ...
+    """The name of the DB shard group to delete."""
+
+class DeleteDBShardGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBShardGroupInput`."""
+
+    db_shard_group_identifier: Required[str]
+    """The name of the DB shard group to delete."""
+
+@dataclass(kw_only=True)
+class DeleteDBShardGroupOutput(_SerdeShape):
+    """Contains the details for an Amazon RDS DB shard group."""
+
+    db_shard_group_resource_id: str | None = ...
+    """
+    The Amazon Web Services Region-unique, immutable identifier for the DB
+    shard group.
+    """
+    db_shard_group_identifier: str | None = ...
+    """The name of the DB shard group."""
+    db_cluster_identifier: str | None = ...
+    """The name of the primary DB cluster for the DB shard group."""
+    max_acu: float | None = ...
+    """
+    The maximum capacity of the DB shard group in Aurora capacity units
+    (ACUs).
+    """
+    min_acu: float | None = ...
+    """
+    The minimum capacity of the DB shard group in Aurora capacity units
+    (ACUs).
+    """
+    compute_redundancy: int | None = ...
+    """
+    Specifies whether to create standby DB shard groups for the DB shard
+    group. Valid values are the following:
+
+    - 0 - Creates a DB shard group without a standby DB shard group. This is
+      the default value.
+
+    - 1 - Creates a DB shard group with a standby DB shard group in a
+      different Availability Zone (AZ).
+
+    - 2 - Creates a DB shard group with two standby DB shard groups in two
+      different AZs.
+    """
+    status: str | None = ...
+    """The status of the DB shard group."""
+    publicly_accessible: bool | None = ...
+    """
+    Indicates whether the DB shard group is publicly accessible.
+
+    When the DB shard group is publicly accessible, its Domain Name System
+    (DNS) endpoint resolves to the private IP address from within the DB
+    shard group's virtual private cloud (VPC). It resolves to the public IP
+    address from outside of the DB shard group's VPC. Access to the DB
+    shard group is ultimately controlled by the security group it uses. That
+    public access isn't permitted if the security group assigned to the DB
+    shard group doesn't permit it.
+
+    When the DB shard group isn't publicly accessible, it is an internal DB
+    shard group with a DNS name that resolves to a private IP address.
+
+    For more information, see CreateDBShardGroup.
+
+    This setting is only for Aurora Limitless Database.
+    """
+    endpoint: str | None = ...
+    """The connection endpoint for the DB shard group."""
+    db_shard_group_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for the DB shard group."""
+    tag_list: list[Tag] | None = ...
+    """
+    A list of tags.
+
+    For more information, see [Tagging Amazon RDS
+    resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
+    in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS
+    resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
+    in the *Amazon Aurora User Guide*.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBSnapshotInput(_SerdeShape):
+    """"""
+
+    db_snapshot_identifier: str | None = ...
+    """
+    The DB snapshot identifier.
+
+    Constraints: Must be the name of an existing DB snapshot in the
+    `available` state.
+    """
+
+class DeleteDBSnapshotInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBSnapshotInput`."""
+
+    db_snapshot_identifier: Required[str]
+    """
+    The DB snapshot identifier.
+
+    Constraints: Must be the name of an existing DB snapshot in the
+    `available` state.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBSnapshotOutput(_SerdeShape):
+    """Dataclass for DeleteDBSnapshotOutput structure."""
+
+    db_snapshot: DBSnapshot | None = ...
+    """
+    Contains the details of an Amazon RDS DB snapshot.
+
+    This data type is used as a response element in the
+    `DescribeDBSnapshots` action.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBSubnetGroupInput(_SerdeShape):
+    """"""
+
+    db_subnet_group_name: str | None = ...
+    """
+    The name of the database subnet group to delete.
+
+    Note:
+        You can't delete the default subnet group.
+
+    Constraints: Must match the name of an existing DBSubnetGroup. Must not
+    be default.
+
+    Example: `mydbsubnetgroup`
+    """
+
+class DeleteDBSubnetGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteDBSubnetGroupInput`."""
+
+    db_subnet_group_name: Required[str]
+    """
+    The name of the database subnet group to delete.
+
+    Note:
+        You can't delete the default subnet group.
+
+    Constraints: Must match the name of an existing DBSubnetGroup. Must not
+    be default.
+
+    Example: `mydbsubnetgroup`
+    """
+
+@dataclass(kw_only=True)
+class DeleteDBSubnetGroupOutput(_SerdeShape):
+    """Dataclass for DeleteDBSubnetGroupOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteEventSubscriptionInput(_SerdeShape):
+    """"""
+
+    subscription_name: str | None = ...
+    """The name of the RDS event notification subscription you want to delete."""
+
+class DeleteEventSubscriptionInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteEventSubscriptionInput`."""
+
+    subscription_name: Required[str]
+    """The name of the RDS event notification subscription you want to delete."""
+
+@dataclass(kw_only=True)
+class DeleteEventSubscriptionOutput(_SerdeShape):
+    """Dataclass for DeleteEventSubscriptionOutput structure."""
+
+    event_subscription: EventSubscription | None = ...
+    """
+    Contains the results of a successful invocation of the
+    `DescribeEventSubscriptions` action.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteGlobalClusterInput(_SerdeShape):
+    """Dataclass for DeleteGlobalClusterInput structure."""
+
+    global_cluster_identifier: str | None = ...
+    """The cluster identifier of the global database cluster being deleted."""
+
+class DeleteGlobalClusterInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteGlobalClusterInput`."""
+
+    global_cluster_identifier: Required[str]
+    """The cluster identifier of the global database cluster being deleted."""
+
+@dataclass(kw_only=True)
+class DeleteGlobalClusterOutput(_SerdeShape):
+    """Dataclass for DeleteGlobalClusterOutput structure."""
+
+    global_cluster: GlobalCluster | None = ...
+    """A data type representing an Aurora global database."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteIntegrationInput(_SerdeShape):
+    """Dataclass for DeleteIntegrationInput structure."""
+
+    integration_identifier: str | None = ...
+    """The unique identifier of the integration."""
+
+class DeleteIntegrationInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteIntegrationInput`."""
+
+    integration_identifier: Required[str]
+    """The unique identifier of the integration."""
+
+@dataclass(kw_only=True)
+class DeleteIntegrationOutput(_SerdeShape):
+    """A zero-ETL integration with Amazon Redshift."""
+
+    source_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the database used as the source for
+    replication.
+    """
+    target_arn: str | None = ...
+    """
+    The ARN of the Redshift data warehouse used as the target for
+    replication.
+    """
+    integration_name: str | None = ...
+    """The name of the integration."""
+    integration_arn: str | None = ...
+    """The ARN of the integration."""
+    kms_key_id: str | None = ...
+    """
+    The Amazon Web Services Key Management System (Amazon Web Services KMS)
+    key identifier for the key used to to encrypt the integration.
+    """
+    additional_encryption_context: dict[str, str] | None = ...
+    """
+    The encryption context for the integration. For more information, see
+    [Encryption
+    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
+    in the *Amazon Web Services Key Management Service Developer Guide*.
+    """
+    status: str | None = ...
+    """The current status of the integration."""
+    tags: list[Tag] | None = ...
+    """
+    A list of tags.
+
+    For more information, see [Tagging Amazon RDS
+    resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
+    in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS
+    resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
+    in the *Amazon Aurora User Guide*.
+    """
+    error_message: str | None = ...
+    """A message describing any error that occurred for the integration."""
+    integration_create_time: datetime | None = ...
+    """
+    The time when the integration was created, in Universal Coordinated Time
+    (UTC).
+    """
+    data_filter: str | None = ...
+    """
+    Data filters for the integration. These filters determine which tables
+    from the source database are sent to the target Amazon Redshift data
+    warehouse.
+    """
+    description: str | None = ...
+    """A description of the integration."""
+    data_rules: str | None = ...
+    """Data rules for the integration, provided as a JSON string."""
+    create_time: datetime | None = ...
+    """
+    The time when the integration was created, in Universal Coordinated Time
+    (UTC).
+    """
+    errors: list[IntegrationError] | None = ...
+    """Any errors associated with the integration."""
+    statistics: IntegrationStatistics | None = ...
+    """
+    Replication statistics for the integration. The service returns this
+    field only for integrations with an Amazon S3 Tables target, and only
+    when you describe a single integration.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteOptionGroupInput(_SerdeShape):
+    """"""
+
+    option_group_name: str | None = ...
+    """
+    The name of the option group to be deleted.
+
+    Note:
+        You can't delete default option groups.
+    """
+
+class DeleteOptionGroupInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteOptionGroupInput`."""
+
+    option_group_name: Required[str]
+    """
+    The name of the option group to be deleted.
+
+    Note:
+        You can't delete default option groups.
+    """
+
+@dataclass(kw_only=True)
+class DeleteOptionGroupOutput(_SerdeShape):
+    """Dataclass for DeleteOptionGroupOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteTenantDatabaseInput(_SerdeShape):
+    """Dataclass for DeleteTenantDatabaseInput structure."""
+
+    db_instance_identifier: str | None = ...
+    """
+    The user-supplied identifier for the DB instance that contains the
+    tenant database that you want to delete.
+    """
+    tenant_db_name: str | None = ...
+    """
+    The user-supplied name of the tenant database that you want to remove
+    from your DB instance. Amazon RDS deletes the tenant database with this
+    name. This parameter isn't case-sensitive.
+    """
+    skip_final_snapshot: bool | None = ...
+    """
+    Specifies whether to skip the creation of a final DB snapshot before
+    removing the tenant database from your DB instance. If you enable this
+    parameter, RDS doesn't create a DB snapshot. If you don't enable this
+    parameter, RDS creates a DB snapshot before it deletes the tenant
+    database. By default, RDS doesn't skip the final snapshot. If you
+    don't enable this parameter, you must specify the
+    `FinalDBSnapshotIdentifier` parameter.
+    """
+    final_db_snapshot_identifier: str | None = ...
+    """
+    The `DBSnapshotIdentifier` of the new `DBSnapshot` created when the
+    `SkipFinalSnapshot` parameter is disabled.
+
+    Note:
+        If you enable this parameter and also enable `SkipFinalShapshot`, the
+        command results in an error.
+    """
+
+class DeleteTenantDatabaseInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteTenantDatabaseInput`."""
+
+    db_instance_identifier: Required[str]
+    """
+    The user-supplied identifier for the DB instance that contains the
+    tenant database that you want to delete.
+    """
+    tenant_db_name: Required[str]
+    """
+    The user-supplied name of the tenant database that you want to remove
+    from your DB instance. Amazon RDS deletes the tenant database with this
+    name. This parameter isn't case-sensitive.
+    """
+    skip_final_snapshot: bool | None
+    """
+    Specifies whether to skip the creation of a final DB snapshot before
+    removing the tenant database from your DB instance. If you enable this
+    parameter, RDS doesn't create a DB snapshot. If you don't enable this
+    parameter, RDS creates a DB snapshot before it deletes the tenant
+    database. By default, RDS doesn't skip the final snapshot. If you
+    don't enable this parameter, you must specify the
+    `FinalDBSnapshotIdentifier` parameter.
+    """
+    final_db_snapshot_identifier: str | None
+    """
+    The `DBSnapshotIdentifier` of the new `DBSnapshot` created when the
+    `SkipFinalSnapshot` parameter is disabled.
+
+    Note:
+        If you enable this parameter and also enable `SkipFinalShapshot`, the
+        command results in an error.
+    """
+
+@dataclass(kw_only=True)
+class DeleteTenantDatabaseOutput(_SerdeShape):
+    """Dataclass for DeleteTenantDatabaseOutput structure."""
+
+    tenant_database: TenantDatabase | None = ...
+    """
+    A tenant database in the DB instance. This data type is an element in
+    the response to the `DescribeTenantDatabases` action.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class DeregisterDBProxyTargetsInput(_SerdeShape):
@@ -293,6 +2229,154 @@ class DescribeBlueGreenDeploymentsOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class DescribeBranchesInput(_SerdeShape):
+    """Dataclass for DescribeBranchesInput structure."""
+
+    branch_name: str | None = ...
+    """
+    The branch to describe. If you specify it, the response includes only
+    that branch.
+
+    Specify either the Amazon Resource Name (ARN) of the branch, or the name
+    of the branch together with `DBClusterIdentifier`.
+
+    The following constraints apply to this parameter:
+
+    - A branch name must contain from 1 to 63 alphanumeric characters or
+      hyphens, and start with a letter.
+
+    - A branch ARN must be the ARN of a branch in your Amazon Web Services
+      account and Amazon Web Services Region.
+    """
+    db_cluster_identifier: str | None = ...
+    """
+    The name or Amazon Resource Name (ARN) of a root DB cluster. If you
+    specify it, the response includes only branches of that DB cluster.
+
+    Constraints: A DB cluster ARN must be the ARN of a DB cluster in your
+    Amazon Web Services account and Amazon Web Services Region.
+    """
+    filters: list[Filter] | None = ...
+    """
+    A filter that specifies one or more branches to describe.
+
+    Supported Filters:
+
+    - `root-db-cluster-identifier` -- Accepts DB cluster names and DB
+      cluster Amazon Resource Names (ARNs). The results list only includes
+      branches of these DB clusters.
+
+    - `source-branch` -- Accepts branch names and branch ARNs. The results
+      list only includes branches created from these branches.
+
+    - `status` -- Accepts branch statuses. The results list only includes
+      branches with these statuses. For the valid values, see `Status` in
+      `Branch`.
+
+    Each filter accepts up to 100 values.
+    """
+    marker: str | None = ...
+    """
+    An optional pagination token from a previous `DescribeBranches`
+    response. If you specify it, the response includes only records beyond
+    the marker, up to the value that you specify in `MaxRecords`.
+    """
+    max_records: int | None = ...
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the `MaxRecords` value that you specify, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: 100
+
+    Constraints: Minimum 20, maximum 100
+    """
+
+class DescribeBranchesInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeBranchesInput`."""
+
+    branch_name: str | None
+    """
+    The branch to describe. If you specify it, the response includes only
+    that branch.
+
+    Specify either the Amazon Resource Name (ARN) of the branch, or the name
+    of the branch together with `DBClusterIdentifier`.
+
+    The following constraints apply to this parameter:
+
+    - A branch name must contain from 1 to 63 alphanumeric characters or
+      hyphens, and start with a letter.
+
+    - A branch ARN must be the ARN of a branch in your Amazon Web Services
+      account and Amazon Web Services Region.
+    """
+    db_cluster_identifier: str | None
+    """
+    The name or Amazon Resource Name (ARN) of a root DB cluster. If you
+    specify it, the response includes only branches of that DB cluster.
+
+    Constraints: A DB cluster ARN must be the ARN of a DB cluster in your
+    Amazon Web Services account and Amazon Web Services Region.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    A filter that specifies one or more branches to describe.
+
+    Supported Filters:
+
+    - `root-db-cluster-identifier` -- Accepts DB cluster names and DB
+      cluster Amazon Resource Names (ARNs). The results list only includes
+      branches of these DB clusters.
+
+    - `source-branch` -- Accepts branch names and branch ARNs. The results
+      list only includes branches created from these branches.
+
+    - `status` -- Accepts branch statuses. The results list only includes
+      branches with these statuses. For the valid values, see `Status` in
+      `Branch`.
+
+    Each filter accepts up to 100 values.
+    """
+    marker: str | None
+    """
+    An optional pagination token from a previous `DescribeBranches`
+    response. If you specify it, the response includes only records beyond
+    the marker, up to the value that you specify in `MaxRecords`.
+    """
+    max_records: int | None
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the `MaxRecords` value that you specify, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: 100
+
+    Constraints: Minimum 20, maximum 100
+    """
+
+@dataclass(kw_only=True)
+class DescribeBranchesOutput(_SerdeShape):
+    """Dataclass for DescribeBranchesOutput structure."""
+
+    branches: list[Branch] | None = ...
+    """A list of branches."""
+    marker: str | None = ...
+    """
+    A pagination token. To get the next page of results, specify it as
+    `Marker` in your next `DescribeBranches` request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DescribeCertificatesInput(_SerdeShape):
     """"""
 
@@ -381,6 +2465,266 @@ class DescribeCertificatesOutput(_SerdeShape):
     `DescribeCertificates` request. If this parameter is specified, the
     response includes only records beyond the marker, up to the value
     specified by `MaxRecords` .
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDataGroupRestoreWindowsInput(_SerdeShape):
+    """Dataclass for DescribeDataGroupRestoreWindowsInput structure."""
+
+    data_group_identifier: str | None = ...
+    """
+    The data group to return restore windows for. You can specify:
+
+    - The data group identifier.
+
+    - The data group ARN.
+    """
+    db_cluster_automated_backups_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the automated backup of the DB cluster
+    to return data group restore windows for.
+
+    If you specify this parameter, you must also specify `RestoreToTime`.
+    """
+    restore_to_time: datetime | None = ...
+    """
+    The time to return restore windows for, in Universal Coordinated Time
+    (UTC).
+
+    If you specify `DataGroupIdentifier`, Amazon RDS returns the restore
+    window of the data group that contains this time. If you specify
+    `DBClusterAutomatedBackupsArn`, Amazon RDS returns the data groups that
+    the automated backup contains at this time.
+
+    Required if you specify `DBClusterAutomatedBackupsArn`.
+    """
+    max_records: int | None = ...
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: 100
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None = ...
+    """
+    An optional pagination token provided by a previous
+    `DescribeDataGroupRestoreWindows` request. If this parameter is
+    specified, the response includes only records beyond the marker, up to
+    the value specified by `MaxRecords`.
+    """
+
+class DescribeDataGroupRestoreWindowsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDataGroupRestoreWindowsInput`."""
+
+    data_group_identifier: str | None
+    """
+    The data group to return restore windows for. You can specify:
+
+    - The data group identifier.
+
+    - The data group ARN.
+    """
+    db_cluster_automated_backups_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of the automated backup of the DB cluster
+    to return data group restore windows for.
+
+    If you specify this parameter, you must also specify `RestoreToTime`.
+    """
+    restore_to_time: datetime | None
+    """
+    The time to return restore windows for, in Universal Coordinated Time
+    (UTC).
+
+    If you specify `DataGroupIdentifier`, Amazon RDS returns the restore
+    window of the data group that contains this time. If you specify
+    `DBClusterAutomatedBackupsArn`, Amazon RDS returns the data groups that
+    the automated backup contains at this time.
+
+    Required if you specify `DBClusterAutomatedBackupsArn`.
+    """
+    max_records: int | None
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: 100
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None
+    """
+    An optional pagination token provided by a previous
+    `DescribeDataGroupRestoreWindows` request. If this parameter is
+    specified, the response includes only records beyond the marker, up to
+    the value specified by `MaxRecords`.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDataGroupRestoreWindowsOutput(_SerdeShape):
+    """Dataclass for DescribeDataGroupRestoreWindowsOutput structure."""
+
+    data_group_restore_windows: list[DataGroupRestoreWindow] | None = ...
+    """A list of data group restore windows."""
+    marker: str | None = ...
+    """
+    A pagination token that can be used in a later
+    `DescribeDataGroupRestoreWindows` request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDataGroupsInput(_SerdeShape):
+    """Dataclass for DescribeDataGroupsInput structure."""
+
+    data_group_identifier: str | None = ...
+    """
+    The data group to describe. If you specify this parameter, Amazon RDS
+    returns only information about that data group. You can specify:
+
+    - The data group identifier.
+
+    - The data group ARN.
+    """
+    db_cluster_identifier: str | None = ...
+    """
+    The identifier of a DB cluster. If you specify this parameter, Amazon
+    RDS returns only the data groups in that DB cluster.
+    """
+    filters: list[Filter] | None = ...
+    """
+    A filter that specifies one or more data groups to describe.
+
+    Supported Filters:
+
+    - `datagroup-id` -- Accepts data group identifiers. The results list
+      only includes information about the data groups identified by these
+      identifiers.
+
+    - `datagroup-name` -- Accepts data group names. The results list only
+      includes information about the data groups with these names.
+
+    - `db-cluster-id` -- Accepts DB cluster identifiers and DB cluster
+      Amazon Resource Names (ARNs). The results list only includes
+      information about the data groups in the DB clusters identified by
+      these ARNs or identifiers.
+
+    - `target-db-cluster-id` -- Accepts DB cluster identifiers and DB
+      cluster ARNs. The results list only includes information about the
+      data groups that are being moved to the DB clusters identified by
+      these ARNs or identifiers.
+
+    - `datagroup-status` -- Accepts data group statuses. The results list
+      only includes information about the data groups with these statuses.
+    """
+    max_records: int | None = ...
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: 100
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None = ...
+    """
+    An optional pagination token provided by a previous `DescribeDataGroups`
+    request. If this parameter is specified, the response includes only
+    records beyond the marker, up to the value specified by `MaxRecords`.
+    """
+
+class DescribeDataGroupsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDataGroupsInput`."""
+
+    data_group_identifier: str | None
+    """
+    The data group to describe. If you specify this parameter, Amazon RDS
+    returns only information about that data group. You can specify:
+
+    - The data group identifier.
+
+    - The data group ARN.
+    """
+    db_cluster_identifier: str | None
+    """
+    The identifier of a DB cluster. If you specify this parameter, Amazon
+    RDS returns only the data groups in that DB cluster.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    A filter that specifies one or more data groups to describe.
+
+    Supported Filters:
+
+    - `datagroup-id` -- Accepts data group identifiers. The results list
+      only includes information about the data groups identified by these
+      identifiers.
+
+    - `datagroup-name` -- Accepts data group names. The results list only
+      includes information about the data groups with these names.
+
+    - `db-cluster-id` -- Accepts DB cluster identifiers and DB cluster
+      Amazon Resource Names (ARNs). The results list only includes
+      information about the data groups in the DB clusters identified by
+      these ARNs or identifiers.
+
+    - `target-db-cluster-id` -- Accepts DB cluster identifiers and DB
+      cluster ARNs. The results list only includes information about the
+      data groups that are being moved to the DB clusters identified by
+      these ARNs or identifiers.
+
+    - `datagroup-status` -- Accepts data group statuses. The results list
+      only includes information about the data groups with these statuses.
+    """
+    max_records: int | None
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: 100
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None
+    """
+    An optional pagination token provided by a previous `DescribeDataGroups`
+    request. If this parameter is specified, the response includes only
+    records beyond the marker, up to the value specified by `MaxRecords`.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDataGroupsOutput(_SerdeShape):
+    """Dataclass for DescribeDataGroupsOutput structure."""
+
+    data_groups: list[DataGroup] | None = ...
+    """A list of data groups."""
+    marker: str | None = ...
+    """
+    A pagination token that can be used in a later `DescribeDataGroups`
+    request.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -957,6 +3301,429 @@ class DescribeDBClusterEndpointsOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class DescribeDBClusterGroupAutomatedBackupMembersInput(_SerdeShape):
+    """
+    Dataclass for DescribeDBClusterGroupAutomatedBackupMembersInput
+    structure.
+    """
+
+    db_cluster_group_identifier: str | None = ...
+    """The identifier of the DB cluster group."""
+    db_cluster_group_resource_id: str | None = ...
+    """
+    The resource ID of the DB cluster group. Use the resource ID for a DB
+    cluster group that was deleted.
+    """
+    db_cluster_resource_id: str | None = ...
+    """
+    The resource ID of a DB cluster. If you specify it, Amazon RDS returns
+    only the backup members for that DB cluster.
+    """
+    restore_to_time: datetime | None = ...
+    """
+    The point in time for which to list the member DB clusters, in Universal
+    Coordinated Time (UTC). Amazon RDS returns the DB clusters that were
+    members of the DB cluster group at that time.
+
+    This parameter is required.
+
+    Constraints: Must be within the restore window of the automated backups
+    of the DB cluster group.
+    """
+    max_records: int | None = ...
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: If you don't specify this parameter, the response includes up
+    to 100 records.
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None = ...
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterGroupAutomatedBackupMembers` request. If this
+    parameter is specified, the response includes only records beyond the
+    marker, up to the value specified by `MaxRecords`.
+    """
+
+class DescribeDBClusterGroupAutomatedBackupMembersInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDBClusterGroupAutomatedBackupMembersInput`."""
+
+    db_cluster_group_identifier: str | None
+    """The identifier of the DB cluster group."""
+    db_cluster_group_resource_id: str | None
+    """
+    The resource ID of the DB cluster group. Use the resource ID for a DB
+    cluster group that was deleted.
+    """
+    db_cluster_resource_id: str | None
+    """
+    The resource ID of a DB cluster. If you specify it, Amazon RDS returns
+    only the backup members for that DB cluster.
+    """
+    restore_to_time: datetime | None
+    """
+    The point in time for which to list the member DB clusters, in Universal
+    Coordinated Time (UTC). Amazon RDS returns the DB clusters that were
+    members of the DB cluster group at that time.
+
+    This parameter is required.
+
+    Constraints: Must be within the restore window of the automated backups
+    of the DB cluster group.
+    """
+    max_records: int | None
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: If you don't specify this parameter, the response includes up
+    to 100 records.
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterGroupAutomatedBackupMembers` request. If this
+    parameter is specified, the response includes only records beyond the
+    marker, up to the value specified by `MaxRecords`.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDBClusterGroupAutomatedBackupMembersOutput(_SerdeShape):
+    """
+    Dataclass for DescribeDBClusterGroupAutomatedBackupMembersOutput
+    structure.
+    """
+
+    db_cluster_group_automated_backup_members: (
+        list[DBClusterGroupAutomatedBackupMember] | None
+    ) = ...
+    """
+    A list of the DB clusters that are covered by the automated backups of
+    the DB cluster group.
+    """
+    marker: str | None = ...
+    """
+    A pagination token that can be used in a later
+    `DescribeDBClusterGroupAutomatedBackupMembers` request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDBClusterGroupAutomatedBackupsInput(_SerdeShape):
+    """Dataclass for DescribeDBClusterGroupAutomatedBackupsInput structure."""
+
+    db_cluster_group_identifier: str | None = ...
+    """
+    The user-supplied identifier of the DB cluster group. If you specify it,
+    Amazon RDS returns the automated backups of DB cluster groups with this
+    identifier, including retained automated backups of deleted DB cluster
+    groups.
+
+    You can't specify both `DBClusterGroupIdentifier` and
+    `DBClusterGroupResourceId`.
+    """
+    db_cluster_group_resource_id: str | None = ...
+    """
+    The resource ID of the DB cluster group. Use the resource ID for a DB
+    cluster group that was deleted.
+    """
+    filters: list[Filter] | None = ...
+    """A filter that specifies one or more automated backups to describe."""
+    max_records: int | None = ...
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: If you don't specify this parameter, the response includes up
+    to 100 records.
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None = ...
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterGroupAutomatedBackups` request. If this parameter is
+    specified, the response includes only records beyond the marker, up to
+    the value specified by `MaxRecords`.
+    """
+
+class DescribeDBClusterGroupAutomatedBackupsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDBClusterGroupAutomatedBackupsInput`."""
+
+    db_cluster_group_identifier: str | None
+    """
+    The user-supplied identifier of the DB cluster group. If you specify it,
+    Amazon RDS returns the automated backups of DB cluster groups with this
+    identifier, including retained automated backups of deleted DB cluster
+    groups.
+
+    You can't specify both `DBClusterGroupIdentifier` and
+    `DBClusterGroupResourceId`.
+    """
+    db_cluster_group_resource_id: str | None
+    """
+    The resource ID of the DB cluster group. Use the resource ID for a DB
+    cluster group that was deleted.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """A filter that specifies one or more automated backups to describe."""
+    max_records: int | None
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: If you don't specify this parameter, the response includes up
+    to 100 records.
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterGroupAutomatedBackups` request. If this parameter is
+    specified, the response includes only records beyond the marker, up to
+    the value specified by `MaxRecords`.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDBClusterGroupAutomatedBackupsOutput(_SerdeShape):
+    """Dataclass for DescribeDBClusterGroupAutomatedBackupsOutput structure."""
+
+    db_cluster_group_automated_backups: list[DBClusterGroupAutomatedBackup] | None = ...
+    """A list of automated backups of DB cluster groups."""
+    marker: str | None = ...
+    """
+    A pagination token that can be used in a later
+    `DescribeDBClusterGroupAutomatedBackups` request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDBClusterGroupsInput(_SerdeShape):
+    """Dataclass for DescribeDBClusterGroupsInput structure."""
+
+    db_cluster_group_identifier: str | None = ...
+    """
+    The identifier of a DB cluster group. If you specify it, Amazon RDS
+    returns only information about that DB cluster group.
+    """
+    filters: list[Filter] | None = ...
+    """A filter that specifies one or more DB cluster groups to describe."""
+    max_records: int | None = ...
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: If you don't specify this parameter, the response includes up
+    to 100 records.
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None = ...
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterGroups` request. If this parameter is specified, the
+    response includes only records beyond the marker, up to the value
+    specified by `MaxRecords`.
+    """
+
+class DescribeDBClusterGroupsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDBClusterGroupsInput`."""
+
+    db_cluster_group_identifier: str | None
+    """
+    The identifier of a DB cluster group. If you specify it, Amazon RDS
+    returns only information about that DB cluster group.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """A filter that specifies one or more DB cluster groups to describe."""
+    max_records: int | None
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: If you don't specify this parameter, the response includes up
+    to 100 records.
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterGroups` request. If this parameter is specified, the
+    response includes only records beyond the marker, up to the value
+    specified by `MaxRecords`.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDBClusterGroupSnapshotsInput(_SerdeShape):
+    """Dataclass for DescribeDBClusterGroupSnapshotsInput structure."""
+
+    db_cluster_group_identifier: str | None = ...
+    """
+    The identifier of a DB cluster group. If you specify it, Amazon RDS
+    returns only snapshots of that DB cluster group.
+    """
+    db_cluster_group_snapshot_identifier: str | None = ...
+    """
+    The identifier of a DB cluster group snapshot. If you specify it, Amazon
+    RDS returns only information about that snapshot.
+    """
+    snapshot_type: str | None = ...
+    """
+    The type of DB cluster group snapshots to return.
+
+    Valid Values:
+
+    - `manual` - Snapshots that you created.
+
+    - `automated` - Snapshots that Amazon RDS created as automated backups.
+
+    - `awsbackup` - Snapshots that Amazon Web Services Backup created.
+    """
+    max_records: int | None = ...
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: If you don't specify this parameter, the response includes up
+    to 100 records.
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None = ...
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterGroupSnapshots` request. If this parameter is
+    specified, the response includes only records beyond the marker, up to
+    the value specified by `MaxRecords`.
+    """
+    filters: list[Filter] | None = ...
+    """
+    A filter that specifies one or more DB cluster group snapshots to
+    describe.
+    """
+
+class DescribeDBClusterGroupSnapshotsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDBClusterGroupSnapshotsInput`."""
+
+    db_cluster_group_identifier: str | None
+    """
+    The identifier of a DB cluster group. If you specify it, Amazon RDS
+    returns only snapshots of that DB cluster group.
+    """
+    db_cluster_group_snapshot_identifier: str | None
+    """
+    The identifier of a DB cluster group snapshot. If you specify it, Amazon
+    RDS returns only information about that snapshot.
+    """
+    snapshot_type: str | None
+    """
+    The type of DB cluster group snapshots to return.
+
+    Valid Values:
+
+    - `manual` - Snapshots that you created.
+
+    - `automated` - Snapshots that Amazon RDS created as automated backups.
+
+    - `awsbackup` - Snapshots that Amazon Web Services Backup created.
+    """
+    max_records: int | None
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: If you don't specify this parameter, the response includes up
+    to 100 records.
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterGroupSnapshots` request. If this parameter is
+    specified, the response includes only records beyond the marker, up to
+    the value specified by `MaxRecords`.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    A filter that specifies one or more DB cluster group snapshots to
+    describe.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDBClusterGroupSnapshotsOutput(_SerdeShape):
+    """Dataclass for DescribeDBClusterGroupSnapshotsOutput structure."""
+
+    db_cluster_group_snapshots: list[DBClusterGroupSnapshot] | None = ...
+    """A list of DB cluster group snapshots."""
+    marker: str | None = ...
+    """
+    A pagination token that can be used in a later
+    `DescribeDBClusterGroupSnapshots` request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDBClusterGroupsOutput(_SerdeShape):
+    """Dataclass for DescribeDBClusterGroupsOutput structure."""
+
+    db_cluster_groups: list[DBClusterGroup] | None = ...
+    """A list of DB cluster groups."""
+    marker: str | None = ...
+    """
+    A pagination token that can be used in a later `DescribeDBClusterGroups`
+    request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DescribeDBClusterParameterGroupsInput(_SerdeShape):
     """"""
 
@@ -1330,6 +4097,90 @@ class DescribeDBClusterSnapshotAttributesOutput(_SerdeShape):
     Web Services accounts to copy or restore a manual DB cluster snapshot.
     For more information, see the `ModifyDBClusterSnapshotAttribute` API
     action.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDBClusterSnapshotDataGroupsInput(_SerdeShape):
+    """Dataclass for DescribeDBClusterSnapshotDataGroupsInput structure."""
+
+    db_cluster_snapshot_identifier: str | None = ...
+    """
+    The identifier of a DB cluster snapshot. If you specify this parameter,
+    Amazon RDS returns only the data groups in that DB cluster snapshot.
+    """
+    data_group_identifier: str | None = ...
+    """
+    The identifier of a data group. If you specify this parameter, Amazon
+    RDS returns only the DB cluster snapshots that contain that data group.
+    """
+    max_records: int | None = ...
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: 100
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None = ...
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterSnapshotDataGroups` request. If this parameter is
+    specified, the response includes only records beyond the marker, up to
+    the value specified by `MaxRecords`.
+    """
+
+class DescribeDBClusterSnapshotDataGroupsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeDBClusterSnapshotDataGroupsInput`."""
+
+    db_cluster_snapshot_identifier: str | None
+    """
+    The identifier of a DB cluster snapshot. If you specify this parameter,
+    Amazon RDS returns only the data groups in that DB cluster snapshot.
+    """
+    data_group_identifier: str | None
+    """
+    The identifier of a data group. If you specify this parameter, Amazon
+    RDS returns only the DB cluster snapshots that contain that data group.
+    """
+    max_records: int | None
+    """
+    The maximum number of records to include in the response. If more
+    records exist than the specified `MaxRecords` value, the response
+    includes a pagination token called a marker that you can use to retrieve
+    the remaining results.
+
+    Default: 100
+
+    Constraints: Minimum 20, maximum 100.
+    """
+    marker: str | None
+    """
+    An optional pagination token provided by a previous
+    `DescribeDBClusterSnapshotDataGroups` request. If this parameter is
+    specified, the response includes only records beyond the marker, up to
+    the value specified by `MaxRecords`.
+    """
+
+@dataclass(kw_only=True)
+class DescribeDBClusterSnapshotDataGroupsOutput(_SerdeShape):
+    """Dataclass for DescribeDBClusterSnapshotDataGroupsOutput structure."""
+
+    db_cluster_snapshot_data_groups: list[DBClusterSnapshotDataGroup] | None = ...
+    """A list of the data groups in DB cluster snapshots."""
+    marker: str | None = ...
+    """
+    A pagination token that can be used in a later
+    `DescribeDBClusterSnapshotDataGroups` request.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -7447,6 +10298,18 @@ class InsufficientAvailableIPsInSubnetFault(ServiceError, _SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class InsufficientCapacityFault(ServiceError, _SerdeShape):
+    """There isn't enough capacity to create the branch. Try again later."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class InsufficientDBClusterCapacityFault(ServiceError, _SerdeShape):
     """The DB cluster doesn't have enough capacity for the current operation."""
 
@@ -7531,6 +10394,13 @@ class Integration(_SerdeShape):
     resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
     in the *Amazon Aurora User Guide*.
     """
+    error_message: str | None = ...
+    """A message describing any error that occurred for the integration."""
+    integration_create_time: datetime | None = ...
+    """
+    The time when the integration was created, in Universal Coordinated Time
+    (UTC).
+    """
     data_filter: str | None = ...
     """
     Data filters for the integration. These filters determine which tables
@@ -7539,6 +10409,8 @@ class Integration(_SerdeShape):
     """
     description: str | None = ...
     """A description of the integration."""
+    data_rules: str | None = ...
+    """Data rules for the integration, provided as a JSON string."""
     create_time: datetime | None = ...
     """
     The time when the integration was created, in Universal Coordinated Time
@@ -7546,6 +10418,12 @@ class Integration(_SerdeShape):
     """
     errors: list[IntegrationError] | None = ...
     """Any errors associated with the integration."""
+    statistics: IntegrationStatistics | None = ...
+    """
+    Replication statistics for the integration. The service returns this
+    field only for integrations with an Amazon S3 Tables target, and only
+    when you describe a single integration.
+    """
 
 @dataclass(kw_only=True)
 class IntegrationAlreadyExistsFault(ServiceError, _SerdeShape):
@@ -7612,6 +10490,26 @@ class IntegrationQuotaExceededFault(ServiceError, _SerdeShape):
     optional.
     """
 
+@dataclass(kw_only=True)
+class IntegrationStatistics(_SerdeShape):
+    """
+    Statistics for an integration with an Amazon S3 Tables target, such as
+    replication lag and table counts. The service returns them only when you
+    describe a single integration.
+    """
+
+    replication_lag_milliseconds: int | None = ...
+    """
+    The replication lag, in milliseconds, between the source and the Amazon
+    S3 Tables target.
+    """
+    tables_replicating: int | None = ...
+    """The number of tables that the integration is currently replicating."""
+    tables_errored: int | None = ...
+    """The number of tables that are in an error state."""
+    tables_dropped: int | None = ...
+    """The number of tables that the integration has dropped from replication."""
+
 class IntegrationStatus(UnknownEnumMixin, StrEnum):
     CREATING = "creating"
     ACTIVE = "active"
@@ -7637,8 +10535,50 @@ class InvalidBlueGreenDeploymentStateFault(ServiceError, _SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class InvalidBranchSourceFault(ServiceError, _SerdeShape):
+    """
+    You can't create a branch from the specified source because its
+    configuration doesn't support branches.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class InvalidBranchStateFault(ServiceError, _SerdeShape):
+    """The branch isn't in a valid state for the operation."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class InvalidCustomDBEngineVersionStateFault(ServiceError, _SerdeShape):
     """You can't delete the CEV."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class InvalidDataGroupStateFault(ServiceError, _SerdeShape):
+    """
+    The data group isn't in a valid state for the requested operation. Wait
+    until the data group is in a valid state and try again.
+    """
 
     response_metadata: ResponseMetadata = ...
     """
@@ -7696,6 +10636,42 @@ class InvalidDBClusterEndpointStateFault(ServiceError, _SerdeShape):
     The requested operation can't be performed on the endpoint while the
     endpoint is in this state.
     """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class InvalidDBClusterGroupAutomatedBackupStateFault(ServiceError, _SerdeShape):
+    """The automated backup of the DB cluster group isn't in a valid state."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class InvalidDBClusterGroupSnapshotStateFault(ServiceError, _SerdeShape):
+    """The DB cluster group snapshot isn't in a valid state."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class InvalidDBClusterGroupStateFault(ServiceError, _SerdeShape):
+    """The DB cluster group isn't in a valid state."""
 
     response_metadata: ResponseMetadata = ...
     """
@@ -7827,7326 +10803,4 @@ class InvalidDBShardGroupStateFault(ServiceError, _SerdeShape):
     recover the request identifiers a service's support team needs in order
     to investigate a call. Members of the metadata are individually
     optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidDBSnapshotStateFault(ServiceError, _SerdeShape):
-    """The state of the DB snapshot doesn't allow deletion."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidDBSubnetGroupFault(ServiceError, _SerdeShape):
-    """
-    The DBSubnetGroup doesn't belong to the same VPC as that of an existing
-    cross-region read replica of the same source instance.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidDBSubnetGroupStateFault(ServiceError, _SerdeShape):
-    """The DB subnet group cannot be deleted because it's in use."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidDBSubnetStateFault(ServiceError, _SerdeShape):
-    """The DB subnet isn't in the *available* state."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidEventSubscriptionStateFault(ServiceError, _SerdeShape):
-    """
-    This error can occur if someone else is modifying a subscription. You
-    should retry the action.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidExportOnlyFault(ServiceError, _SerdeShape):
-    """The export is invalid for exporting to an Amazon S3 bucket."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidExportSourceStateFault(ServiceError, _SerdeShape):
-    """
-    The state of the export snapshot is invalid for exporting to an Amazon
-    S3 bucket.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidExportTaskStateFault(ServiceError, _SerdeShape):
-    """You can't cancel an export task that has completed."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidGlobalClusterStateFault(ServiceError, _SerdeShape):
-    """
-    The global cluster is in an invalid state and can't perform the
-    requested operation.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidIntegrationStateFault(ServiceError, _SerdeShape):
-    """
-    The integration is in an invalid state and can't perform the requested
-    operation.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidOptionGroupStateFault(ServiceError, _SerdeShape):
-    """The option group isn't in the *available* state."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidResourceStateFault(ServiceError, _SerdeShape):
-    """
-    The operation can't be performed because another operation is in
-    progress.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidRestoreFault(ServiceError, _SerdeShape):
-    """Cannot restore from VPC backup to non-VPC DB instance."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidS3BucketFault(ServiceError, _SerdeShape):
-    """
-    The specified Amazon S3 bucket name can't be found or Amazon RDS isn't
-    authorized to access the specified Amazon S3 bucket. Verify the
-    **SourceS3BucketName** and **S3IngestionRoleArn** values and try again.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidSubnet(ServiceError, _SerdeShape):
-    """
-    The requested subnet is invalid, or multiple subnets were requested that
-    are not all in a common VPC.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidVPCNetworkStateFault(ServiceError, _SerdeShape):
-    """
-    The DB subnet group doesn't cover all Availability Zones after it's
-    created because of users' change.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class IPRange(_SerdeShape):
-    """
-    This data type is used as a response element in the
-    `DescribeDBSecurityGroups` action.
-    """
-
-    status: str | None = ...
-    """
-    The status of the IP range. Status can be \"authorizing\",
-    \"authorized\", \"revoking\", and \"revoked\".
-    """
-    cidrip: str | None = ...
-    """The IP range."""
-
-@dataclass(kw_only=True)
-class IssueDetails(_SerdeShape):
-    """
-    The details of an issue with your DB instances, DB clusters, and DB
-    parameter groups.
-    """
-
-    performance_issue_details: PerformanceIssueDetails | None = ...
-    """
-    A detailed description of the issue when the recommendation category is
-    `performance`.
-    """
-
-@dataclass(kw_only=True)
-class KMSKeyNotAccessibleFault(ServiceError, _SerdeShape):
-    """An error occurred accessing an Amazon Web Services KMS key."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-class LifecycleSupportName(UnknownEnumMixin, StrEnum):
-    OPEN_SOURCE_RDS_STANDARD_SUPPORT = "open-source-rds-standard-support"
-    OPEN_SOURCE_RDS_EXTENDED_SUPPORT = "open-source-rds-extended-support"
-
-@dataclass(kw_only=True)
-class LimitlessDatabase(_SerdeShape):
-    """Contains details for Aurora Limitless Database."""
-
-    status: str | None = ...
-    """The status of Aurora Limitless Database."""
-    min_required_acu: float | None = ...
-    """
-    The minimum required capacity for Aurora Limitless Database in Aurora
-    capacity units (ACUs).
-    """
-
-class LimitlessDatabaseStatus(UnknownEnumMixin, StrEnum):
-    ACTIVE = "active"
-    NOT_IN_USE = "not-in-use"
-    ENABLED = "enabled"
-    DISABLED = "disabled"
-    ENABLING = "enabling"
-    DISABLING = "disabling"
-    MODIFYING_MAX_CAPACITY = "modifying-max-capacity"
-    ERROR = "error"
-
-@dataclass(kw_only=True)
-class ListTagsForResourceInput(_SerdeShape):
-    """"""
-
-    resource_name: str | None = ...
-    """
-    The Amazon RDS resource with tags to be listed. This value is an Amazon
-    Resource Name (ARN). For information about creating an ARN, see
-    [Constructing an ARN for Amazon
-    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.ARN.html#USER_Tagging.ARN.Constructing)
-    in the *Amazon RDS User Guide*.
-    """
-    filters: list[Filter] | None = ...
-    """This parameter isn't currently supported."""
-
-class ListTagsForResourceInputDict(TypedDict, total=False):
-    """Dictionary form of `ListTagsForResourceInput`."""
-
-    resource_name: Required[str]
-    """
-    The Amazon RDS resource with tags to be listed. This value is an Amazon
-    Resource Name (ARN). For information about creating an ARN, see
-    [Constructing an ARN for Amazon
-    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.ARN.html#USER_Tagging.ARN.Constructing)
-    in the *Amazon RDS User Guide*.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """This parameter isn't currently supported."""
-
-@dataclass(kw_only=True)
-class ListTagsForResourceOutput(_SerdeShape):
-    """"""
-
-    tag_list: list[Tag] | None = ...
-    """List of tags returned by the `ListTagsForResource` operation."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-class LocalWriteForwardingStatus(UnknownEnumMixin, StrEnum):
-    ENABLED = "enabled"
-    DISABLED = "disabled"
-    ENABLING = "enabling"
-    DISABLING = "disabling"
-    REQUESTED = "requested"
-
-class MasterUserAuthenticationType(UnknownEnumMixin, StrEnum):
-    PASSWORD = "password"
-    IAM_DB_AUTH = "iam-db-auth"
-
-@dataclass(kw_only=True)
-class MasterUserSecret(_SerdeShape):
-    """
-    Contains the secret managed by RDS in Amazon Web Services Secrets
-    Manager for the master user password.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide* and [Password management with Amazon Web
-    Services Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html)
-    in the *Amazon Aurora User Guide.*
-    """
-
-    secret_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the secret."""
-    secret_status: str | None = ...
-    """
-    The status of the secret.
-
-    The possible status values include the following:
-
-    - `creating` - The secret is being created.
-
-    - `active` - The secret is available for normal use and rotation.
-
-    - `rotating` - The secret is being rotated.
-
-    - `impaired` - The secret can be used to access database credentials,
-      but it can't be rotated. A secret might have this status if, for
-      example, permissions are changed so that RDS can no longer access
-      either the secret or the KMS key for the secret.
-
-      When a secret has this status, you can correct the condition that
-      caused the status. Alternatively, modify the DB instance to turn off
-      automatic management of database credentials, and then modify the DB
-      instance again to turn on automatic management of database
-      credentials.
-    """
-    kms_key_id: str | None = ...
-    """
-    The Amazon Web Services KMS key identifier that is used to encrypt the
-    secret.
-    """
-
-@dataclass(kw_only=True)
-class MaxDBShardGroupLimitReached(ServiceError, _SerdeShape):
-    """
-    The maximum number of DB shard groups for your Amazon Web Services
-    account in the specified Amazon Web Services Region has been reached.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class Metric(_SerdeShape):
-    """The representation of a metric."""
-
-    name: str | None = ...
-    """The name of a metric."""
-    references: list[MetricReference] | None = ...
-    """A list of metric references (thresholds)."""
-    statistics_details: str | None = ...
-    """
-    The details of different statistics for a metric. The description might
-    contain markdown.
-    """
-    metric_query: MetricQuery | None = ...
-    """The query to retrieve metric data points."""
-
-@dataclass(kw_only=True)
-class MetricQuery(_SerdeShape):
-    """The query to retrieve metric data points."""
-
-    performance_insights_metric_query: PerformanceInsightsMetricQuery | None = ...
-    """
-    The Performance Insights query that you can use to retrieve Performance
-    Insights metric data points.
-    """
-
-@dataclass(kw_only=True)
-class MetricReference(_SerdeShape):
-    """The reference (threshold) for a metric."""
-
-    name: str | None = ...
-    """The name of the metric reference."""
-    reference_details: ReferenceDetails | None = ...
-    """The details of a performance issue."""
-
-@dataclass(kw_only=True)
-class MinimumEngineVersionPerAllowedValue(_SerdeShape):
-    """
-    The minimum DB engine version required for each corresponding allowed
-    value for an option setting.
-    """
-
-    allowed_value: str | None = ...
-    """The allowed value for an option setting."""
-    minimum_engine_version: str | None = ...
-    """The minimum DB engine version required for the allowed value."""
-
-@dataclass(kw_only=True)
-class ModifyActivityStreamInput(_SerdeShape):
-    """Dataclass for ModifyActivityStreamInput structure."""
-
-    resource_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the RDS for Oracle or Microsoft SQL
-    Server DB instance. For example,
-    `arn:aws:rds:us-east-1:12345667890:db:my-orcl-db`.
-    """
-    audit_policy_state: str | None = ...
-    """
-    The audit policy state. When a policy is unlocked, it is read/write.
-    When it is locked, it is read-only. You can edit your audit policy only
-    when the activity stream is unlocked or stopped.
-    """
-
-class ModifyActivityStreamInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyActivityStreamInput`."""
-
-    resource_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the RDS for Oracle or Microsoft SQL
-    Server DB instance. For example,
-    `arn:aws:rds:us-east-1:12345667890:db:my-orcl-db`.
-    """
-    audit_policy_state: str | None
-    """
-    The audit policy state. When a policy is unlocked, it is read/write.
-    When it is locked, it is read-only. You can edit your audit policy only
-    when the activity stream is unlocked or stopped.
-    """
-
-@dataclass(kw_only=True)
-class ModifyActivityStreamOutput(_SerdeShape):
-    """Dataclass for ModifyActivityStreamOutput structure."""
-
-    kms_key_id: str | None = ...
-    """
-    The Amazon Web Services KMS key identifier for encryption of messages in
-    the database activity stream.
-    """
-    kinesis_stream_name: str | None = ...
-    """
-    The name of the Amazon Kinesis data stream to be used for the database
-    activity stream.
-    """
-    status: str | None = ...
-    """The status of the modification to the database activity stream."""
-    mode: str | None = ...
-    """The mode of the database activity stream."""
-    engine_native_audit_fields_included: bool | None = ...
-    """
-    Indicates whether engine-native audit fields are included in the
-    database activity stream.
-    """
-    policy_status: str | None = ...
-    """
-    The status of the modification to the policy state of the database
-    activity stream.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyAdditionalStorageVolume(_SerdeShape):
-    """Contains details about the modification of an additional storage volume."""
-
-    volume_name: str | None = ...
-    """
-    The name of the additional storage volume that you want to modify.
-
-    Valid Values: `RDSDBDATA2 | RDSDBDATA3 | RDSDBDATA4`
-    """
-    allocated_storage: int | None = ...
-    """
-    The amount of storage allocated for the additional storage volume, in
-    gibibytes (GiB). The minimum is 20 GiB. The maximum is 65,536 GiB (64
-    TiB).
-    """
-    iops: int | None = ...
-    """
-    The number of I/O operations per second (IOPS) provisioned for the
-    additional storage volume. This setting is only supported for
-    Provisioned IOPS SSD (`io1` and `io2`) storage types.
-    """
-    max_allocated_storage: int | None = ...
-    """
-    The upper limit in gibibytes (GiB) to which RDS can automatically scale
-    the storage of the additional storage volume. You must provide a value
-    greater than or equal to `AllocatedStorage`.
-    """
-    storage_throughput: int | None = ...
-    """
-    The storage throughput value for the additional storage volume, in
-    mebibytes per second (MiBps). This setting applies only to the General
-    Purpose SSD (`gp3`) storage type.
-    """
-    storage_type: str | None = ...
-    """
-    The new storage type for the additional storage volume.
-
-    Valid Values: `GP3 | IO2`
-    """
-    set_for_delete: bool | None = ...
-    """
-    Indicates whether to delete the additional storage volume. The value
-    `true` schedules the volume for deletion. You can delete an additional
-    storage volume only when it doesn't contain database files or other
-    data.
-    """
-
-class ModifyAdditionalStorageVolumeDict(TypedDict, total=False):
-    """Dictionary form of `ModifyAdditionalStorageVolume`."""
-
-    volume_name: Required[str]
-    """
-    The name of the additional storage volume that you want to modify.
-
-    Valid Values: `RDSDBDATA2 | RDSDBDATA3 | RDSDBDATA4`
-    """
-    allocated_storage: int | None
-    """
-    The amount of storage allocated for the additional storage volume, in
-    gibibytes (GiB). The minimum is 20 GiB. The maximum is 65,536 GiB (64
-    TiB).
-    """
-    iops: int | None
-    """
-    The number of I/O operations per second (IOPS) provisioned for the
-    additional storage volume. This setting is only supported for
-    Provisioned IOPS SSD (`io1` and `io2`) storage types.
-    """
-    max_allocated_storage: int | None
-    """
-    The upper limit in gibibytes (GiB) to which RDS can automatically scale
-    the storage of the additional storage volume. You must provide a value
-    greater than or equal to `AllocatedStorage`.
-    """
-    storage_throughput: int | None
-    """
-    The storage throughput value for the additional storage volume, in
-    mebibytes per second (MiBps). This setting applies only to the General
-    Purpose SSD (`gp3`) storage type.
-    """
-    storage_type: str | None
-    """
-    The new storage type for the additional storage volume.
-
-    Valid Values: `GP3 | IO2`
-    """
-    set_for_delete: bool | None
-    """
-    Indicates whether to delete the additional storage volume. The value
-    `true` schedules the volume for deletion. You can delete an additional
-    storage volume only when it doesn't contain database files or other
-    data.
-    """
-
-@dataclass(kw_only=True)
-class ModifyCertificatesInput(_SerdeShape):
-    """Dataclass for ModifyCertificatesInput structure."""
-
-    certificate_identifier: str | None = ...
-    """
-    The new default certificate identifier to override the current one with.
-
-    To determine the valid values, use the `describe-certificates` CLI
-    command or the `DescribeCertificates` API operation.
-    """
-    remove_customer_override: bool | None = ...
-    """
-    Specifies whether to remove the override for the default certificate. If
-    the override is removed, the default certificate is the system default.
-    """
-
-class ModifyCertificatesInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyCertificatesInput`."""
-
-    certificate_identifier: str | None
-    """
-    The new default certificate identifier to override the current one with.
-
-    To determine the valid values, use the `describe-certificates` CLI
-    command or the `DescribeCertificates` API operation.
-    """
-    remove_customer_override: bool | None
-    """
-    Specifies whether to remove the override for the default certificate. If
-    the override is removed, the default certificate is the system default.
-    """
-
-@dataclass(kw_only=True)
-class ModifyCertificatesOutput(_SerdeShape):
-    """Dataclass for ModifyCertificatesOutput structure."""
-
-    certificate: Certificate | None = ...
-    """
-    A CA certificate for an Amazon Web Services account.
-
-    For more information, see [Using SSL/TLS to encrypt a connection to a DB
-    instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon RDS User Guide* and [Using SSL/TLS to encrypt a
-    connection to a DB
-    cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyCurrentDBClusterCapacityInput(_SerdeShape):
-    """Dataclass for ModifyCurrentDBClusterCapacityInput structure."""
-
-    db_cluster_identifier: str | None = ...
-    """
-    The DB cluster identifier for the cluster being modified. This parameter
-    isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the identifier of an existing DB cluster.
-    """
-    capacity: int | None = ...
-    """
-    The DB cluster capacity.
-
-    When you change the capacity of a paused Aurora Serverless v1 DB
-    cluster, it automatically resumes.
-
-    Constraints:
-
-    - For Aurora MySQL, valid capacity values are `1`, `2`, `4`, `8`, `16`,
-      `32`, `64`, `128`, and `256`.
-
-    - For Aurora PostgreSQL, valid capacity values are `2`, `4`, `8`, `16`,
-      `32`, `64`, `192`, and `384`.
-    """
-    seconds_before_timeout: int | None = ...
-    """
-    The amount of time, in seconds, that Aurora Serverless v1 tries to find
-    a scaling point to perform seamless scaling before enforcing the timeout
-    action. The default is 300.
-
-    Specify a value between 10 and 600 seconds.
-    """
-    timeout_action: str | None = ...
-    """
-    The action to take when the timeout is reached, either
-    `ForceApplyCapacityChange` or `RollbackCapacityChange`.
-
-    `ForceApplyCapacityChange`, the default, sets the capacity to the
-    specified value as soon as possible.
-
-    `RollbackCapacityChange` ignores the capacity change if a scaling point
-    isn't found in the timeout period.
-    """
-
-class ModifyCurrentDBClusterCapacityInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyCurrentDBClusterCapacityInput`."""
-
-    db_cluster_identifier: Required[str]
-    """
-    The DB cluster identifier for the cluster being modified. This parameter
-    isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the identifier of an existing DB cluster.
-    """
-    capacity: int | None
-    """
-    The DB cluster capacity.
-
-    When you change the capacity of a paused Aurora Serverless v1 DB
-    cluster, it automatically resumes.
-
-    Constraints:
-
-    - For Aurora MySQL, valid capacity values are `1`, `2`, `4`, `8`, `16`,
-      `32`, `64`, `128`, and `256`.
-
-    - For Aurora PostgreSQL, valid capacity values are `2`, `4`, `8`, `16`,
-      `32`, `64`, `192`, and `384`.
-    """
-    seconds_before_timeout: int | None
-    """
-    The amount of time, in seconds, that Aurora Serverless v1 tries to find
-    a scaling point to perform seamless scaling before enforcing the timeout
-    action. The default is 300.
-
-    Specify a value between 10 and 600 seconds.
-    """
-    timeout_action: str | None
-    """
-    The action to take when the timeout is reached, either
-    `ForceApplyCapacityChange` or `RollbackCapacityChange`.
-
-    `ForceApplyCapacityChange`, the default, sets the capacity to the
-    specified value as soon as possible.
-
-    `RollbackCapacityChange` ignores the capacity change if a scaling point
-    isn't found in the timeout period.
-    """
-
-@dataclass(kw_only=True)
-class ModifyCurrentDBClusterCapacityOutput(_SerdeShape):
-    """Dataclass for ModifyCurrentDBClusterCapacityOutput structure."""
-
-    db_cluster_identifier: str | None = ...
-    """
-    A user-supplied DB cluster identifier. This identifier is the unique key
-    that identifies a DB cluster.
-    """
-    pending_capacity: int | None = ...
-    """A value that specifies the capacity that the DB cluster scales to next."""
-    current_capacity: int | None = ...
-    """The current capacity of the DB cluster."""
-    seconds_before_timeout: int | None = ...
-    """
-    The number of seconds before a call to `ModifyCurrentDBClusterCapacity`
-    times out.
-    """
-    timeout_action: str | None = ...
-    """
-    The timeout action of a call to `ModifyCurrentDBClusterCapacity`, either
-    `ForceApplyCapacityChange` or `RollbackCapacityChange`.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyCustomDBEngineVersionInput(_SerdeShape):
-    """Dataclass for ModifyCustomDBEngineVersionInput structure."""
-
-    engine: str | None = ...
-    """
-    The database engine.
-
-    RDS Custom for Oracle supports the following values:
-
-    - `custom-oracle-ee`
-
-    - `custom-oracle-ee-cdb`
-
-    - `custom-oracle-se2`
-
-    - `custom-oracle-se2-cdb`
-
-    RDS Custom for SQL Server supports the following values:
-
-    - `custom-sqlserver-ee`
-
-    - `custom-sqlserver-se`
-
-    - `custom-sqlserver-web`
-
-    - `custom-sqlserver-dev`
-
-    RDS for SQL Server supports the following values:
-
-    - `sqlserver-ee` (Bring Your Own Media)
-
-    - `sqlserver-se` (Bring Your Own Media)
-
-    - `sqlserver-dev-ee`
-    """
-    engine_version: str | None = ...
-    """
-    The custom engine version (CEV) that you want to modify. This option is
-    required for RDS Custom for Oracle, but optional for Amazon RDS. The
-    combination of `Engine` and `EngineVersion` is unique per customer per
-    Amazon Web Services Region.
-    """
-    description: str | None = ...
-    """An optional description of your CEV."""
-    status: str | None = ...
-    """
-    The availability status to be assigned to the CEV. Valid values are as
-    follows:
-
-    available
-
-    :   You can use this CEV to create a new RDS Custom DB instance.
-
-    inactive
-
-    :   You can create a new RDS Custom instance by restoring a DB snapshot
-        with this CEV. You can't patch or create new instances with this
-        CEV.
-
-    You can change any status to any status. A typical reason to change
-    status is to prevent the accidental use of a CEV, or to make a
-    deprecated CEV eligible for use again. For example, you might change the
-    status of your CEV from `available` to `inactive`, and from `inactive`
-    back to `available`. To change the availability status of the CEV, it
-    must not currently be in use by an RDS Custom instance, snapshot, or
-    automated backup.
-    """
-
-class ModifyCustomDBEngineVersionInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyCustomDBEngineVersionInput`."""
-
-    engine: Required[str]
-    """
-    The database engine.
-
-    RDS Custom for Oracle supports the following values:
-
-    - `custom-oracle-ee`
-
-    - `custom-oracle-ee-cdb`
-
-    - `custom-oracle-se2`
-
-    - `custom-oracle-se2-cdb`
-
-    RDS Custom for SQL Server supports the following values:
-
-    - `custom-sqlserver-ee`
-
-    - `custom-sqlserver-se`
-
-    - `custom-sqlserver-web`
-
-    - `custom-sqlserver-dev`
-
-    RDS for SQL Server supports the following values:
-
-    - `sqlserver-ee` (Bring Your Own Media)
-
-    - `sqlserver-se` (Bring Your Own Media)
-
-    - `sqlserver-dev-ee`
-    """
-    engine_version: Required[str]
-    """
-    The custom engine version (CEV) that you want to modify. This option is
-    required for RDS Custom for Oracle, but optional for Amazon RDS. The
-    combination of `Engine` and `EngineVersion` is unique per customer per
-    Amazon Web Services Region.
-    """
-    description: str | None
-    """An optional description of your CEV."""
-    status: str | None
-    """
-    The availability status to be assigned to the CEV. Valid values are as
-    follows:
-
-    available
-
-    :   You can use this CEV to create a new RDS Custom DB instance.
-
-    inactive
-
-    :   You can create a new RDS Custom instance by restoring a DB snapshot
-        with this CEV. You can't patch or create new instances with this
-        CEV.
-
-    You can change any status to any status. A typical reason to change
-    status is to prevent the accidental use of a CEV, or to make a
-    deprecated CEV eligible for use again. For example, you might change the
-    status of your CEV from `available` to `inactive`, and from `inactive`
-    back to `available`. To change the availability status of the CEV, it
-    must not currently be in use by an RDS Custom instance, snapshot, or
-    automated backup.
-    """
-
-@dataclass(kw_only=True)
-class ModifyCustomDBEngineVersionOutput(_SerdeShape):
-    """
-    This data type is used as a response element in the action
-    `DescribeDBEngineVersions`.
-    """
-
-    engine: str | None = ...
-    """The name of the database engine."""
-    major_engine_version: str | None = ...
-    """The major engine version of the CEV."""
-    engine_version: str | None = ...
-    """The version number of the database engine."""
-    database_installation_files_s3_bucket_name: str | None = ...
-    """
-    The name of the Amazon S3 bucket that contains your database
-    installation files.
-    """
-    database_installation_files_s3_prefix: str | None = ...
-    """
-    The Amazon S3 directory that contains the database installation files.
-    If not specified, then no prefix is assumed.
-    """
-    database_installation_files: list[str] | None = ...
-    """
-    The database installation files (ISO and EXE) that were uploaded to
-    Amazon S3 and used to import the database engine version to Amazon RDS.
-    Returned for RDS for SQL Server engine versions (`sqlserver-ee`,
-    `sqlserver-se`, and `sqlserver-dev-ee`) created from customer-supplied
-    installation media.
-    """
-    custom_db_engine_version_manifest: str | None = ...
-    """
-    JSON string that lists the installation files and parameters that RDS
-    Custom uses to create a custom engine version (CEV). RDS Custom applies
-    the patches in the order in which they're listed in the manifest. You
-    can set the Oracle home, Oracle base, and UNIX/Linux user and group
-    using the installation parameters. For more information, see [JSON
-    fields in the CEV
-    manifest](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-cev.preparing.html#custom-cev.preparing.manifest.fields)
-    in the *Amazon RDS User Guide*.
-    """
-    db_parameter_group_family: str | None = ...
-    """The name of the DB parameter group family for the database engine."""
-    db_engine_description: str | None = ...
-    """The description of the database engine."""
-    db_engine_version_arn: str | None = ...
-    """The ARN of the custom engine version."""
-    db_engine_version_description: str | None = ...
-    """The description of the database engine version."""
-    default_character_set: CharacterSet | None = ...
-    """
-    The default character set for new instances of this engine version, if
-    the `CharacterSetName` parameter of the CreateDBInstance API isn't
-    specified.
-    """
-    failure_reason: str | None = ...
-    """
-    The reason that the custom engine version creation failed with an
-    `incompatible-installation-media` status. Applicable to RDS for SQL
-    Server engine versions (`sqlserver-ee`, `sqlserver-se`, and
-    `sqlserver-dev-ee`).
-    """
-    image: CustomDBEngineVersionAMI | None = ...
-    """The EC2 image"""
-    db_engine_media_type: str | None = ...
-    """
-    The source of the installation media for this engine version. A value of
-    `Customer Provided` indicates that the engine version was created from
-    customer-supplied installation media using
-    `CreateCustomDBEngineVersion`. Applicable to RDS Custom for SQL Server
-    and to RDS for SQL Server engine versions (`sqlserver-ee` and
-    `sqlserver-se` with the `bring-your-own-media` license model, and
-    `sqlserver-dev-ee`).
-    """
-    kms_key_id: str | None = ...
-    """
-    The Amazon Web Services KMS key identifier for an encrypted CEV. This
-    parameter is required for RDS Custom, but optional for Amazon RDS.
-    """
-    create_time: datetime | None = ...
-    """The creation time of the DB engine version."""
-    supported_character_sets: list[CharacterSet] | None = ...
-    """
-    A list of the character sets supported by this engine for the
-    `CharacterSetName` parameter of the `CreateDBInstance` operation.
-    """
-    supported_nchar_character_sets: list[CharacterSet] | None = ...
-    """
-    A list of the character sets supported by the Oracle DB engine for the
-    `NcharCharacterSetName` parameter of the `CreateDBInstance` operation.
-    """
-    valid_upgrade_target: list[UpgradeTarget] | None = ...
-    """
-    A list of engine versions that this database engine version can be
-    upgraded to.
-    """
-    supported_timezones: list[Timezone] | None = ...
-    """
-    A list of the time zones supported by this engine for the `Timezone`
-    parameter of the `CreateDBInstance` action.
-    """
-    exportable_log_types: list[str] | None = ...
-    """
-    The types of logs that the database engine has available for export to
-    CloudWatch Logs.
-    """
-    supports_log_exports_to_cloudwatch_logs: bool | None = ...
-    """
-    Indicates whether the engine version supports exporting the log types
-    specified by ExportableLogTypes to CloudWatch Logs.
-    """
-    supports_read_replica: bool | None = ...
-    """Indicates whether the database engine version supports read replicas."""
-    supported_engine_modes: list[str] | None = ...
-    """A list of the supported DB engine modes."""
-    supported_feature_names: list[str] | None = ...
-    """
-    A list of features supported by the DB engine.
-
-    The supported features vary by DB engine and DB engine version.
-
-    To determine the supported features for a specific DB engine and DB
-    engine version using the CLI, use the following command:
-
-    `aws rds describe-db-engine-versions --engine <engine_name> --engine-version <engine_version>`
-
-    For example, to determine the supported features for RDS for PostgreSQL
-    version 13.3 using the CLI, use the following command:
-
-    `aws rds describe-db-engine-versions --engine postgres --engine-version 13.3`
-
-    The supported features are listed under `SupportedFeatureNames` in the
-    output.
-    """
-    status: str | None = ...
-    """The status of the DB engine version, either `available` or `deprecated`."""
-    supports_parallel_query: bool | None = ...
-    """
-    Indicates whether you can use Aurora parallel query with a specific DB
-    engine version.
-    """
-    supports_global_databases: bool | None = ...
-    """
-    Indicates whether you can use Aurora global databases with a specific DB
-    engine version.
-    """
-    tag_list: list[Tag] | None = ...
-    """
-    A list of tags.
-
-    For more information, see [Tagging Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
-    in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    supports_babelfish: bool | None = ...
-    """
-    Indicates whether the engine version supports Babelfish for Aurora
-    PostgreSQL.
-    """
-    supports_limitless_database: bool | None = ...
-    """
-    Indicates whether the DB engine version supports Aurora Limitless
-    Database.
-    """
-    supports_certificate_rotation_without_restart: bool | None = ...
-    """
-    Indicates whether the engine version supports rotating the server
-    certificate without rebooting the DB instance.
-    """
-    supported_ca_certificate_identifiers: list[str] | None = ...
-    """
-    A list of the supported CA certificate identifiers.
-
-    For more information, see [Using SSL/TLS to encrypt a connection to a DB
-    instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon RDS User Guide* and [Using SSL/TLS to encrypt a
-    connection to a DB
-    cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    supports_local_write_forwarding: bool | None = ...
-    """
-    Indicates whether the DB engine version supports forwarding write
-    operations from reader DB instances to the writer DB instance in the DB
-    cluster. By default, write operations aren't allowed on reader DB
-    instances.
-
-    Valid for: Aurora DB clusters only
-    """
-    supports_integrations: bool | None = ...
-    """
-    Indicates whether the DB engine version supports zero-ETL integrations
-    with Amazon Redshift.
-    """
-    serverless_v2_features_support: ServerlessV2FeaturesSupport | None = ...
-    """
-    Specifies any Aurora Serverless v2 properties or limits that differ
-    between Aurora engine versions. You can test the values of this
-    attribute when deciding which Aurora version to use in a new or upgraded
-    DB cluster. You can also retrieve the version of an existing DB cluster
-    and check whether that version supports certain Aurora Serverless v2
-    features before you attempt to use those features.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBCapacityReservationInput(_SerdeShape):
-    """Dataclass for ModifyDBCapacityReservationInput structure."""
-
-    db_capacity_reservation_identifier: str | None = ...
-    """
-    The identifier or the name of the DB capacity reservation to modify. You
-    can specify the identifier, which has the prefix `dbcr-`, or the
-    reservation name.
-    """
-    capacity_per_availability_zone: int | None = ...
-    """
-    The new number of DB instances to reserve in each Availability Zone of
-    the reservation. Amazon RDS applies this number to every Availability
-    Zone of the reservation.
-
-    An increase reserves more capacity at the time of the request, so it can
-    fail when the Amazon Web Services Region has insufficient capacity.
-
-    This value multiplied by the number of Availability Zones counts against
-    the DB instances quota for your Amazon Web Services account in the
-    Amazon Web Services Region. Amazon RDS checks the quota only when you
-    increase the value.
-
-    Constraints:
-
-    - Minimum 1.
-
-    - Can't be less than the highest number of DB instances that use the
-      reservation in any single Availability Zone of the reservation. That
-      number includes a DB instance that holds a unit of reserved capacity
-      for a pending modification. To find that number for an Availability
-      Zone, subtract `AvailableCapacity` from
-      `ReservedCapacityPerAvailabilityZone`.
-
-    - During a capacity commitment, can't be less than
-      `CommittedCapacityPerAvailabilityZone`.
-    """
-    end_date_type: str | None = ...
-    """
-    The end date type for the reservation.
-
-    Valid Values:
-
-    - `limited` - The reservation has a specific end date. You must also
-      specify `EndDate`.
-
-    - `unlimited` - The reservation doesn't expire. Don't specify
-      `EndDate`.
-    """
-    end_date: datetime | None = ...
-    """
-    The new end date for the reservation, in Universal Coordinated Time
-    (UTC). Required when `EndDateType` is `limited`. Don't specify a value
-    when `EndDateType` is `unlimited`.
-
-    When you specify `EndDate`, you must also specify `EndDateType`.
-
-    Constraints:
-
-    - Must be a date and time in the future.
-
-    - During a capacity commitment, must be at or after `CommitmentEndDate`.
-    """
-
-class ModifyDBCapacityReservationInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBCapacityReservationInput`."""
-
-    db_capacity_reservation_identifier: Required[str]
-    """
-    The identifier or the name of the DB capacity reservation to modify. You
-    can specify the identifier, which has the prefix `dbcr-`, or the
-    reservation name.
-    """
-    capacity_per_availability_zone: int | None
-    """
-    The new number of DB instances to reserve in each Availability Zone of
-    the reservation. Amazon RDS applies this number to every Availability
-    Zone of the reservation.
-
-    An increase reserves more capacity at the time of the request, so it can
-    fail when the Amazon Web Services Region has insufficient capacity.
-
-    This value multiplied by the number of Availability Zones counts against
-    the DB instances quota for your Amazon Web Services account in the
-    Amazon Web Services Region. Amazon RDS checks the quota only when you
-    increase the value.
-
-    Constraints:
-
-    - Minimum 1.
-
-    - Can't be less than the highest number of DB instances that use the
-      reservation in any single Availability Zone of the reservation. That
-      number includes a DB instance that holds a unit of reserved capacity
-      for a pending modification. To find that number for an Availability
-      Zone, subtract `AvailableCapacity` from
-      `ReservedCapacityPerAvailabilityZone`.
-
-    - During a capacity commitment, can't be less than
-      `CommittedCapacityPerAvailabilityZone`.
-    """
-    end_date_type: str | None
-    """
-    The end date type for the reservation.
-
-    Valid Values:
-
-    - `limited` - The reservation has a specific end date. You must also
-      specify `EndDate`.
-
-    - `unlimited` - The reservation doesn't expire. Don't specify
-      `EndDate`.
-    """
-    end_date: datetime | None
-    """
-    The new end date for the reservation, in Universal Coordinated Time
-    (UTC). Required when `EndDateType` is `limited`. Don't specify a value
-    when `EndDateType` is `unlimited`.
-
-    When you specify `EndDate`, you must also specify `EndDateType`.
-
-    Constraints:
-
-    - Must be a date and time in the future.
-
-    - During a capacity commitment, must be at or after `CommitmentEndDate`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBCapacityReservationOutput(_SerdeShape):
-    """Dataclass for ModifyDBCapacityReservationOutput structure."""
-
-    db_capacity_reservation: DBCapacityReservation | None = ...
-    """Contains the details of the modified DB capacity reservation."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBClusterEndpointInput(_SerdeShape):
-    """Dataclass for ModifyDBClusterEndpointInput structure."""
-
-    db_cluster_endpoint_identifier: str | None = ...
-    """
-    The identifier of the endpoint to modify. This parameter is stored as a
-    lowercase string.
-    """
-    endpoint_type: str | None = ...
-    """The type of the endpoint. One of: `READER`, `WRITER`, `ANY`."""
-    static_members: list[str] | None = ...
-    """
-    List of DB instance identifiers that are part of the custom endpoint
-    group.
-    """
-    excluded_members: list[str] | None = ...
-    """
-    List of DB instance identifiers that aren't part of the custom endpoint
-    group. All other eligible instances are reachable through the custom
-    endpoint. Only relevant if the list of static members is empty.
-    """
-
-class ModifyDBClusterEndpointInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBClusterEndpointInput`."""
-
-    db_cluster_endpoint_identifier: Required[str]
-    """
-    The identifier of the endpoint to modify. This parameter is stored as a
-    lowercase string.
-    """
-    endpoint_type: str | None
-    """The type of the endpoint. One of: `READER`, `WRITER`, `ANY`."""
-    static_members: Sequence[str] | None
-    """
-    List of DB instance identifiers that are part of the custom endpoint
-    group.
-    """
-    excluded_members: Sequence[str] | None
-    """
-    List of DB instance identifiers that aren't part of the custom endpoint
-    group. All other eligible instances are reachable through the custom
-    endpoint. Only relevant if the list of static members is empty.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBClusterEndpointOutput(_SerdeShape):
-    """
-    This data type represents the information you need to connect to an
-    Amazon Aurora DB cluster. This data type is used as a response element
-    in the following actions:
-
-    - `CreateDBClusterEndpoint`
-
-    - `DescribeDBClusterEndpoints`
-
-    - `ModifyDBClusterEndpoint`
-
-    - `DeleteDBClusterEndpoint`
-
-    For the data structure that represents Amazon RDS DB instance endpoints,
-    see `Endpoint`.
-    """
-
-    db_cluster_endpoint_identifier: str | None = ...
-    """
-    The identifier associated with the endpoint. This parameter is stored as
-    a lowercase string.
-    """
-    db_cluster_identifier: str | None = ...
-    """
-    The DB cluster identifier of the DB cluster associated with the
-    endpoint. This parameter is stored as a lowercase string.
-    """
-    db_cluster_endpoint_resource_identifier: str | None = ...
-    """
-    A unique system-generated identifier for an endpoint. It remains the
-    same for the whole life of the endpoint.
-    """
-    endpoint: str | None = ...
-    """The DNS address of the endpoint."""
-    status: str | None = ...
-    """
-    The current status of the endpoint. One of: `creating`, `available`,
-    `deleting`, `inactive`, `modifying`. The `inactive` state applies to an
-    endpoint that can't be used for a certain kind of cluster, such as a
-    `writer` endpoint for a read-only secondary cluster in a global
-    database.
-    """
-    endpoint_type: str | None = ...
-    """The type of the endpoint. One of: `READER`, `WRITER`, `CUSTOM`."""
-    custom_endpoint_type: str | None = ...
-    """
-    The type associated with a custom endpoint. One of: `READER`, `WRITER`,
-    `ANY`.
-    """
-    static_members: list[str] | None = ...
-    """
-    List of DB instance identifiers that are part of the custom endpoint
-    group.
-    """
-    excluded_members: list[str] | None = ...
-    """
-    List of DB instance identifiers that aren't part of the custom endpoint
-    group. All other eligible instances are reachable through the custom
-    endpoint. Only relevant if the list of static members is empty.
-    """
-    db_cluster_endpoint_arn: str | None = ...
-    """The Amazon Resource Name (ARN) for the endpoint."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBClusterInput(_SerdeShape):
-    """"""
-
-    db_cluster_identifier: str | None = ...
-    """
-    The DB cluster identifier for the cluster being modified. This parameter
-    isn't case-sensitive.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - Must match the identifier of an existing DB cluster.
-    """
-    new_db_cluster_identifier: str | None = ...
-    """
-    The new DB cluster identifier for the DB cluster when renaming a DB
-    cluster. This value is stored as a lowercase string.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - Must contain from 1 to 63 letters, numbers, or hyphens.
-
-    - The first character must be a letter.
-
-    - Can't end with a hyphen or contain two consecutive hyphens.
-
-    Example: `my-cluster2`
-    """
-    apply_immediately: bool | None = ...
-    """
-    Specifies whether the modifications in this request are asynchronously
-    applied as soon as possible, regardless of the
-    `PreferredMaintenanceWindow` setting for the DB cluster. If this
-    parameter is disabled, changes to the DB cluster are applied during the
-    next maintenance window.
-
-    Most modifications can be applied immediately or during the next
-    scheduled maintenance window. Some modifications, such as turning on
-    deletion protection and changing the master password, are applied
-    immediately---regardless of when you choose to apply them.
-
-    By default, this parameter is disabled.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    backup_retention_period: int | None = ...
-    """
-    The number of days for which automated backups are retained. Specify a
-    minimum value of `1`.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Default: `1`
-
-    Constraints:
-
-    - Must be a value from 1 to 35.
-    """
-    db_cluster_parameter_group_name: str | None = ...
-    """
-    The name of the DB cluster parameter group to use for the DB cluster.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    vpc_security_group_ids: list[str] | None = ...
-    """
-    A list of EC2 VPC security groups to associate with this DB cluster.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    port: int | None = ...
-    """
-    The port number on which the DB cluster accepts connections.
-
-    Valid for Cluster Type: Aurora DB clusters only
-
-    Valid Values: `1150-65535`
-
-    Default: The same port as the original DB cluster.
-    """
-    master_user_password: str | None = ...
-    """
-    The new password for the master database user.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - Must contain from 8 to 41 characters.
-
-    - Can contain any printable ASCII character except \"/\", \"\"\", or
-      \"@\".
-
-    - Can't be specified if `ManageMasterUserPassword` is turned on.
-    """
-    option_group_name: str | None = ...
-    """
-    The option group to associate the DB cluster with.
-
-    DB clusters are associated with a default option group that can't be
-    modified.
-    """
-    preferred_backup_window: str | None = ...
-    """
-    The daily time range during which automated backups are created if
-    automated backups are enabled, using the `BackupRetentionPeriod`
-    parameter.
-
-    The default is a 30-minute window selected at random from an 8-hour
-    block of time for each Amazon Web Services Region. To view the time
-    blocks available, see [Backup
-    window](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html#Aurora.Managing.Backups.BackupWindow)
-    in the *Amazon Aurora User Guide*.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - Must be in the format `hh24:mi-hh24:mi`.
-
-    - Must be in Universal Coordinated Time (UTC).
-
-    - Must not conflict with the preferred maintenance window.
-
-    - Must be at least 30 minutes.
-    """
-    preferred_maintenance_window: str | None = ...
-    """
-    The weekly time range during which system maintenance can occur, in
-    Universal Coordinated Time (UTC).
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    The default is a 30-minute window selected at random from an 8-hour
-    block of time for each Amazon Web Services Region, occurring on a random
-    day of the week. To see the time blocks available, see [Adjusting the
-    Preferred DB Cluster Maintenance
-    Window](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_UpgradeDBInstance.Maintenance.html#AdjustingTheMaintenanceWindow.Aurora)
-    in the *Amazon Aurora User Guide*.
-
-    Constraints:
-
-    - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
-    - Days must be one of `Mon | Tue | Wed | Thu | Fri | Sat | Sun`.
-
-    - Must be in Universal Coordinated Time (UTC).
-
-    - Must be at least 30 minutes.
-    """
-    enable_iam_database_authentication: bool | None = ...
-    """
-    Specifies whether to enable mapping of Amazon Web Services Identity and
-    Access Management (IAM) accounts to database accounts. By default,
-    mapping isn't enabled.
-
-    For more information, see [IAM Database
-    Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html)
-    in the *Amazon Aurora User Guide* or [IAM database authentication for
-    MariaDB, MySQL, and
-    PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    backtrack_window: int | None = ...
-    """
-    The target backtrack window, in seconds. To disable backtracking, set
-    this value to `0`.
-
-    Valid for Cluster Type: Aurora MySQL DB clusters only
-
-    Default: `0`
-
-    Constraints:
-
-    - If specified, this value must be set to a number from 0 to 259,200 (72
-      hours).
-    """
-    cloudwatch_logs_export_configuration: CloudwatchLogsExportConfiguration | None = ...
-    """
-    The configuration setting for the log types to be enabled for export to
-    CloudWatch Logs for a specific DB cluster.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    The following values are valid for each DB engine:
-
-    - Aurora MySQL -
-      `audit | error | general | instance | slowquery | iam-db-auth-error`
-
-    - Aurora PostgreSQL - `instance | postgresql | iam-db-auth-error`
-
-    - RDS for MySQL - `error | general | slowquery | iam-db-auth-error`
-
-    - RDS for PostgreSQL - `postgresql | upgrade | iam-db-auth-error`
-
-    For more information about exporting CloudWatch Logs for Amazon RDS, see
-    [Publishing Database Logs to Amazon CloudWatch
-    Logs](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch)
-    in the *Amazon RDS User Guide*.
-
-    For more information about exporting CloudWatch Logs for Amazon Aurora,
-    see [Publishing Database Logs to Amazon CloudWatch
-    Logs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch)
-    in the *Amazon Aurora User Guide*.
-    """
-    engine_version: str | None = ...
-    """
-    The version number of the database engine to which you want to upgrade.
-    Changing this parameter results in an outage. The change is applied
-    during the next maintenance window unless `ApplyImmediately` is enabled.
-
-    If the cluster that you're modifying has one or more read replicas, all
-    replicas must be running an engine version that's the same or later
-    than the version you specify.
-
-    To list all of the available engine versions for Aurora MySQL, use the
-    following command:
-
-    `aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"`
-
-    To list all of the available engine versions for Aurora PostgreSQL, use
-    the following command:
-
-    `aws rds describe-db-engine-versions --engine aurora-postgresql --query "DBEngineVersions[].EngineVersion"`
-
-    To list all of the available engine versions for RDS for MySQL, use the
-    following command:
-
-    `aws rds describe-db-engine-versions --engine mysql --query "DBEngineVersions[].EngineVersion"`
-
-    To list all of the available engine versions for RDS for PostgreSQL, use
-    the following command:
-
-    `aws rds describe-db-engine-versions --engine postgres --query "DBEngineVersions[].EngineVersion"`
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    allow_major_version_upgrade: bool | None = ...
-    """
-    Specifies whether major version upgrades are allowed.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - You must allow major version upgrades when specifying a value for the
-      `EngineVersion` parameter that is a different major version than the
-      DB cluster's current version.
-    """
-    db_instance_parameter_group_name: str | None = ...
-    """
-    The name of the DB parameter group to apply to all instances of the DB
-    cluster.
-
-    Note:
-        When you apply a parameter group using the
-        `DBInstanceParameterGroupName` parameter, the DB cluster isn't rebooted
-        automatically. Also, parameter changes are applied immediately rather
-        than during the next maintenance window.
-
-    Valid for Cluster Type: Aurora DB clusters only
-
-    Default: The existing name setting
-
-    Constraints:
-
-    - The DB parameter group must be in the same DB parameter group family
-      as this DB cluster.
-
-    - The `DBInstanceParameterGroupName` parameter is valid in combination
-      with the `AllowMajorVersionUpgrade` parameter for a major version
-      upgrade only.
-    """
-    domain: str | None = ...
-    """
-    The Active Directory directory ID to move the DB cluster to. Specify
-    `none` to remove the cluster from its current domain. The domain must be
-    created prior to this operation.
-
-    For more information, see [Kerberos
-    Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/kerberos-authentication.html)
-    in the *Amazon Aurora User Guide*.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    domain_iam_role_name: str | None = ...
-    """
-    The name of the IAM role to use when making API calls to the Directory
-    Service.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    scaling_configuration: ScalingConfiguration | None = ...
-    """
-    The scaling properties of the DB cluster. You can only modify scaling
-    properties for DB clusters in `serverless` DB engine mode.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    deletion_protection: bool | None = ...
-    """
-    Specifies whether the DB cluster has deletion protection enabled. The
-    database can't be deleted when deletion protection is enabled. By
-    default, deletion protection isn't enabled.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    enable_http_endpoint: bool | None = ...
-    """
-    Specifies whether to enable the HTTP endpoint for an Aurora Serverless
-    v1 DB cluster. By default, the HTTP endpoint isn't enabled.
-
-    When enabled, the HTTP endpoint provides a connectionless web service
-    API (RDS Data API) for running SQL queries on the Aurora Serverless v1
-    DB cluster. You can also query your database from inside the RDS console
-    with the RDS query editor.
-
-    For more information, see [Using RDS Data
-    API](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html)
-    in the *Amazon Aurora User Guide*.
-
-    Note:
-        This parameter applies only to Aurora Serverless v1 DB clusters. To
-        enable or disable the HTTP endpoint for an Aurora Serverless v2 or
-        provisioned DB cluster, use the `EnableHttpEndpoint` and
-        `DisableHttpEndpoint` operations.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    copy_tags_to_snapshot: bool | None = ...
-    """
-    Specifies whether to copy all tags from the DB cluster to snapshots of
-    the DB cluster. The default is not to copy them.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    enable_global_write_forwarding: bool | None = ...
-    """
-    Specifies whether to enable this DB cluster to forward write operations
-    to the primary cluster of a global cluster (Aurora global database). By
-    default, write operations are not allowed on Aurora DB clusters that are
-    secondary clusters in an Aurora global database.
-
-    You can set this value only on Aurora DB clusters that are members of an
-    Aurora global database. With this parameter enabled, a secondary cluster
-    can forward writes to the current primary cluster, and the resulting
-    changes are replicated back to this cluster. For the primary DB cluster
-    of an Aurora global database, this value is used immediately if the
-    primary is demoted by a global cluster API operation, but it does
-    nothing until then.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    db_cluster_instance_class: str | None = ...
-    """
-    The compute and memory capacity of each DB instance in the Multi-AZ DB
-    cluster, for example `db.m6gd.xlarge`. Not all DB instance classes are
-    available in all Amazon Web Services Regions, or for all database
-    engines.
-
-    For the full list of DB instance classes and availability for your
-    engine, see [DB Instance
-    Class](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-    """
-    allocated_storage: int | None = ...
-    """
-    The amount of storage in gibibytes (GiB) to allocate to each DB instance
-    in the Multi-AZ DB cluster.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-    """
-    storage_type: str | None = ...
-    """
-    The storage type to associate with the DB cluster.
-
-    For information on storage types for Aurora DB clusters, see [Storage
-    configurations for Amazon Aurora DB
-    clusters](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html#aurora-storage-type).
-    For information on storage types for Multi-AZ DB clusters, see [Settings
-    for creating Multi-AZ DB
-    clusters](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/create-multi-az-db-cluster.html#create-multi-az-db-cluster-settings).
-
-    When specified for a Multi-AZ DB cluster, a value for the `Iops`
-    parameter is required.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Valid Values:
-
-    - Aurora DB clusters - `aurora | aurora-iopt1`
-
-    - Multi-AZ DB clusters - `io1 | io2 | gp3`
-
-    Default:
-
-    - Aurora DB clusters - `aurora`
-
-    - Multi-AZ DB clusters - `io1`
-    """
-    iops: int | None = ...
-    """
-    The amount of Provisioned IOPS (input/output operations per second) to
-    be initially allocated for each DB instance in the Multi-AZ DB cluster.
-
-    For information about valid IOPS values, see [Amazon RDS Provisioned
-    IOPS
-    storage](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#USER_PIOPS)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-
-    Constraints:
-
-    - Must be a multiple between .5 and 50 of the storage amount for the DB
-      cluster.
-    """
-    auto_minor_version_upgrade: bool | None = ...
-    """
-    Specifies whether minor engine upgrades are applied automatically to the
-    DB cluster during the maintenance window. By default, minor engine
-    upgrades are applied automatically.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters.
-
-    For more information about automatic minor version upgrades, see
-    [Automatically upgrading the minor engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html#USER_UpgradeDBInstance.Upgrading.AutoMinorVersionUpgrades).
-    """
-    network_type: str | None = ...
-    """
-    The network type of the DB cluster.
-
-    The network type is determined by the `DBSubnetGroup` specified for the
-    DB cluster. A `DBSubnetGroup` can support only the IPv4 protocol or the
-    IPv4 and the IPv6 protocols (`DUAL`).
-
-    For more information, see [Working with a DB instance in a
-    VPC](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)
-    in the *Amazon Aurora User Guide.*
-
-    Valid for Cluster Type: Aurora DB clusters only
-
-    Valid Values: `IPV4 | DUAL`
-    """
-    serverless_v2_scaling_configuration: ServerlessV2ScalingConfiguration | None = ...
-    """
-    Contains the scaling configuration of an Aurora Serverless v2 DB
-    cluster.
-
-    For more information, see [Using Amazon Aurora Serverless
-    v2](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    monitoring_interval: int | None = ...
-    """
-    The interval, in seconds, between points when Enhanced Monitoring
-    metrics are collected for the DB cluster. To turn off collecting
-    Enhanced Monitoring metrics, specify `0`.
-
-    If `MonitoringRoleArn` is specified, also set `MonitoringInterval` to a
-    value other than `0`.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-
-    Valid Values: `0 | 1 | 5 | 10 | 15 | 30 | 60`
-
-    Default: `0`
-    """
-    monitoring_role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) for the IAM role that permits RDS to send
-    Enhanced Monitoring metrics to Amazon CloudWatch Logs. An example is
-    `arn:aws:iam:123456789012:role/emaccess`. For information on creating a
-    monitoring role, see [To create an IAM role for Amazon RDS Enhanced
-    Monitoring](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Monitoring.html#USER_Monitoring.OS.IAMRole)
-    in the *Amazon RDS User Guide.*
-
-    If `MonitoringInterval` is set to a value other than `0`, supply a
-    `MonitoringRoleArn` value.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-    """
-    database_insights_mode: str | None = ...
-    """
-    Specifies the mode of Database Insights to enable for the DB cluster.
-
-    If you change the value from `standard` to `advanced`, you must set the
-    `PerformanceInsightsEnabled` parameter to `true` and the
-    `PerformanceInsightsRetentionPeriod` parameter to 465.
-
-    If you change the value from `advanced` to `standard`, you can set the
-    `PerformanceInsightsEnabled` parameter to `true` to collect detailed
-    database counter and per-query metrics.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    enable_performance_insights: bool | None = ...
-    """
-    Specifies whether to turn on Performance Insights for the DB cluster.
-
-    For more information, see [Using Amazon Performance
-    Insights](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    performance_insights_kms_key_id: str | None = ...
-    """
-    The Amazon Web Services KMS key identifier for encryption of Performance
-    Insights data.
-
-    The Amazon Web Services KMS key identifier is the key ARN, key ID, alias
-    ARN, or alias name for the KMS key.
-
-    If you don't specify a value for `PerformanceInsightsKMSKeyId`, then
-    Amazon RDS uses your default KMS key. There is a default KMS key for
-    your Amazon Web Services account. Your Amazon Web Services account has a
-    different default KMS key for each Amazon Web Services Region.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    performance_insights_retention_period: int | None = ...
-    """
-    The number of days to retain Performance Insights data.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Valid Values:
-
-    - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
-    - `731`
-
-    Default: `7` days
-
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS issues an error.
-    """
-    manage_master_user_password: bool | None = ...
-    """
-    Specifies whether to manage the master user password with Amazon Web
-    Services Secrets Manager.
-
-    If the DB cluster doesn't manage the master user password with Amazon
-    Web Services Secrets Manager, you can turn on this management. In this
-    case, you can't specify `MasterUserPassword`.
-
-    If the DB cluster already manages the master user password with Amazon
-    Web Services Secrets Manager, and you specify that the master user
-    password is not managed with Amazon Web Services Secrets Manager, then
-    you must specify `MasterUserPassword`. In this case, RDS deletes the
-    secret and uses the new password for the master user specified by
-    `MasterUserPassword`.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide* and [Password management with Amazon Web
-    Services Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html)
-    in the *Amazon Aurora User Guide.*
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    rotate_master_user_password: bool | None = ...
-    """
-    Specifies whether to rotate the secret managed by Amazon Web Services
-    Secrets Manager for the master user password.
-
-    This setting is valid only if the master user password is managed by RDS
-    in Amazon Web Services Secrets Manager for the DB cluster. The secret
-    value contains the updated password.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide* and [Password management with Amazon Web
-    Services Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html)
-    in the *Amazon Aurora User Guide.*
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - You must apply the change immediately when rotating the master user
-      password.
-    """
-    enable_local_write_forwarding: bool | None = ...
-    """
-    Specifies whether read replicas can forward write operations to the
-    writer DB instance in the DB cluster. By default, write operations
-    aren't allowed on reader DB instances.
-
-    Valid for: Aurora DB clusters only
-    """
-    master_user_secret_kms_key_id: str | None = ...
-    """
-    The Amazon Web Services KMS key identifier to encrypt a secret that is
-    automatically generated and managed in Amazon Web Services Secrets
-    Manager.
-
-    This setting is valid only if both of the following conditions are met:
-
-    - The DB cluster doesn't manage the master user password in Amazon Web
-      Services Secrets Manager.
-
-      If the DB cluster already manages the master user password in Amazon
-      Web Services Secrets Manager, you can't change the KMS key that is
-      used to encrypt the secret.
-
-    - You are turning on `ManageMasterUserPassword` to manage the master
-      user password in Amazon Web Services Secrets Manager.
-
-      If you are turning on `ManageMasterUserPassword` and don't specify
-      `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is
-      used to encrypt the secret. If the secret is in a different Amazon Web
-      Services account, then you can't use the `aws/secretsmanager` KMS key
-      to encrypt the secret, and you must use a customer managed KMS key.
-
-    The Amazon Web Services KMS key identifier is the key ARN, key ID, alias
-    ARN, or alias name for the KMS key. To use a KMS key in a different
-    Amazon Web Services account, specify the key ARN or alias ARN.
-
-    There is a default KMS key for your Amazon Web Services account. Your
-    Amazon Web Services account has a different default KMS key for each
-    Amazon Web Services Region.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    engine_mode: str | None = ...
-    """
-    The DB engine mode of the DB cluster, either `provisioned` or
-    `serverless`.
-
-    Note:
-        The DB engine mode can be modified only from `serverless` to
-        `provisioned`.
-
-    For more information, see
-    [CreateDBCluster](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBCluster.html).
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    allow_engine_mode_change: bool | None = ...
-    """
-    Specifies whether engine mode changes from `serverless` to `provisioned`
-    are allowed.
-
-    Valid for Cluster Type: Aurora Serverless v1 DB clusters only
-
-    Constraints:
-
-    - You must allow engine mode changes when specifying a different value
-      for the `EngineMode` parameter from the DB cluster's current engine
-      mode.
-    """
-    aws_backup_recovery_point_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the recovery point in Amazon Web
-    Services Backup.
-    """
-    enable_limitless_database: bool | None = ...
-    """
-    Specifies whether to enable Aurora Limitless Database. You must enable
-    Aurora Limitless Database to create a DB shard group.
-
-    Valid for: Aurora DB clusters only
-
-    Note:
-        This setting is no longer used. Instead use the `ClusterScalabilityType`
-        setting when you create your Aurora Limitless Database DB cluster.
-    """
-    ca_certificate_identifier: str | None = ...
-    """
-    The CA certificate identifier to use for the DB cluster's server
-    certificate.
-
-    For more information, see [Using SSL/TLS to encrypt a connection to a DB
-    instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Multi-AZ DB clusters
-    """
-    master_user_authentication_type: str | None = ...
-    """
-    Specifies the authentication type for the master user. With IAM master
-    user authentication, you can change the master DB user to use IAM
-    database authentication.
-
-    You can specify one of the following values:
-
-    - `password` - Use standard database authentication with a password.
-
-    - `iam-db-auth` - Use IAM database authentication for the master user.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
-    engines.
-    """
-    engine_lifecycle_support: str | None = ...
-    """
-    The lifecycle type for this DB cluster.
-
-    You can use this setting to enroll your DB cluster into Amazon RDS
-    Extended Support or to opt out. With RDS Extended Support, you can run
-    the selected major engine version on your DB cluster past the end of
-    standard support for that engine version. For more information, see the
-    following sections:
-
-    - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
-      in the *Amazon Aurora User Guide*
-
-    - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
-      in the *Amazon RDS User Guide*
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
-    """
-
-class ModifyDBClusterInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBClusterInput`."""
-
-    db_cluster_identifier: Required[str]
-    """
-    The DB cluster identifier for the cluster being modified. This parameter
-    isn't case-sensitive.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - Must match the identifier of an existing DB cluster.
-    """
-    new_db_cluster_identifier: str | None
-    """
-    The new DB cluster identifier for the DB cluster when renaming a DB
-    cluster. This value is stored as a lowercase string.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - Must contain from 1 to 63 letters, numbers, or hyphens.
-
-    - The first character must be a letter.
-
-    - Can't end with a hyphen or contain two consecutive hyphens.
-
-    Example: `my-cluster2`
-    """
-    apply_immediately: bool | None
-    """
-    Specifies whether the modifications in this request are asynchronously
-    applied as soon as possible, regardless of the
-    `PreferredMaintenanceWindow` setting for the DB cluster. If this
-    parameter is disabled, changes to the DB cluster are applied during the
-    next maintenance window.
-
-    Most modifications can be applied immediately or during the next
-    scheduled maintenance window. Some modifications, such as turning on
-    deletion protection and changing the master password, are applied
-    immediately---regardless of when you choose to apply them.
-
-    By default, this parameter is disabled.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    backup_retention_period: int | None
-    """
-    The number of days for which automated backups are retained. Specify a
-    minimum value of `1`.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Default: `1`
-
-    Constraints:
-
-    - Must be a value from 1 to 35.
-    """
-    db_cluster_parameter_group_name: str | None
-    """
-    The name of the DB cluster parameter group to use for the DB cluster.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    vpc_security_group_ids: Sequence[str] | None
-    """
-    A list of EC2 VPC security groups to associate with this DB cluster.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    port: int | None
-    """
-    The port number on which the DB cluster accepts connections.
-
-    Valid for Cluster Type: Aurora DB clusters only
-
-    Valid Values: `1150-65535`
-
-    Default: The same port as the original DB cluster.
-    """
-    master_user_password: str | None
-    """
-    The new password for the master database user.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - Must contain from 8 to 41 characters.
-
-    - Can contain any printable ASCII character except \"/\", \"\"\", or
-      \"@\".
-
-    - Can't be specified if `ManageMasterUserPassword` is turned on.
-    """
-    option_group_name: str | None
-    """
-    The option group to associate the DB cluster with.
-
-    DB clusters are associated with a default option group that can't be
-    modified.
-    """
-    preferred_backup_window: str | None
-    """
-    The daily time range during which automated backups are created if
-    automated backups are enabled, using the `BackupRetentionPeriod`
-    parameter.
-
-    The default is a 30-minute window selected at random from an 8-hour
-    block of time for each Amazon Web Services Region. To view the time
-    blocks available, see [Backup
-    window](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html#Aurora.Managing.Backups.BackupWindow)
-    in the *Amazon Aurora User Guide*.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - Must be in the format `hh24:mi-hh24:mi`.
-
-    - Must be in Universal Coordinated Time (UTC).
-
-    - Must not conflict with the preferred maintenance window.
-
-    - Must be at least 30 minutes.
-    """
-    preferred_maintenance_window: str | None
-    """
-    The weekly time range during which system maintenance can occur, in
-    Universal Coordinated Time (UTC).
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    The default is a 30-minute window selected at random from an 8-hour
-    block of time for each Amazon Web Services Region, occurring on a random
-    day of the week. To see the time blocks available, see [Adjusting the
-    Preferred DB Cluster Maintenance
-    Window](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_UpgradeDBInstance.Maintenance.html#AdjustingTheMaintenanceWindow.Aurora)
-    in the *Amazon Aurora User Guide*.
-
-    Constraints:
-
-    - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
-    - Days must be one of `Mon | Tue | Wed | Thu | Fri | Sat | Sun`.
-
-    - Must be in Universal Coordinated Time (UTC).
-
-    - Must be at least 30 minutes.
-    """
-    enable_iam_database_authentication: bool | None
-    """
-    Specifies whether to enable mapping of Amazon Web Services Identity and
-    Access Management (IAM) accounts to database accounts. By default,
-    mapping isn't enabled.
-
-    For more information, see [IAM Database
-    Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html)
-    in the *Amazon Aurora User Guide* or [IAM database authentication for
-    MariaDB, MySQL, and
-    PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    backtrack_window: int | None
-    """
-    The target backtrack window, in seconds. To disable backtracking, set
-    this value to `0`.
-
-    Valid for Cluster Type: Aurora MySQL DB clusters only
-
-    Default: `0`
-
-    Constraints:
-
-    - If specified, this value must be set to a number from 0 to 259,200 (72
-      hours).
-    """
-    cloudwatch_logs_export_configuration: (
-        CloudwatchLogsExportConfiguration | CloudwatchLogsExportConfigurationDict | None
-    )
-    """
-    The configuration setting for the log types to be enabled for export to
-    CloudWatch Logs for a specific DB cluster.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    The following values are valid for each DB engine:
-
-    - Aurora MySQL -
-      `audit | error | general | instance | slowquery | iam-db-auth-error`
-
-    - Aurora PostgreSQL - `instance | postgresql | iam-db-auth-error`
-
-    - RDS for MySQL - `error | general | slowquery | iam-db-auth-error`
-
-    - RDS for PostgreSQL - `postgresql | upgrade | iam-db-auth-error`
-
-    For more information about exporting CloudWatch Logs for Amazon RDS, see
-    [Publishing Database Logs to Amazon CloudWatch
-    Logs](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch)
-    in the *Amazon RDS User Guide*.
-
-    For more information about exporting CloudWatch Logs for Amazon Aurora,
-    see [Publishing Database Logs to Amazon CloudWatch
-    Logs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch)
-    in the *Amazon Aurora User Guide*.
-    """
-    engine_version: str | None
-    """
-    The version number of the database engine to which you want to upgrade.
-    Changing this parameter results in an outage. The change is applied
-    during the next maintenance window unless `ApplyImmediately` is enabled.
-
-    If the cluster that you're modifying has one or more read replicas, all
-    replicas must be running an engine version that's the same or later
-    than the version you specify.
-
-    To list all of the available engine versions for Aurora MySQL, use the
-    following command:
-
-    `aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"`
-
-    To list all of the available engine versions for Aurora PostgreSQL, use
-    the following command:
-
-    `aws rds describe-db-engine-versions --engine aurora-postgresql --query "DBEngineVersions[].EngineVersion"`
-
-    To list all of the available engine versions for RDS for MySQL, use the
-    following command:
-
-    `aws rds describe-db-engine-versions --engine mysql --query "DBEngineVersions[].EngineVersion"`
-
-    To list all of the available engine versions for RDS for PostgreSQL, use
-    the following command:
-
-    `aws rds describe-db-engine-versions --engine postgres --query "DBEngineVersions[].EngineVersion"`
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    allow_major_version_upgrade: bool | None
-    """
-    Specifies whether major version upgrades are allowed.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - You must allow major version upgrades when specifying a value for the
-      `EngineVersion` parameter that is a different major version than the
-      DB cluster's current version.
-    """
-    db_instance_parameter_group_name: str | None
-    """
-    The name of the DB parameter group to apply to all instances of the DB
-    cluster.
-
-    Note:
-        When you apply a parameter group using the
-        `DBInstanceParameterGroupName` parameter, the DB cluster isn't rebooted
-        automatically. Also, parameter changes are applied immediately rather
-        than during the next maintenance window.
-
-    Valid for Cluster Type: Aurora DB clusters only
-
-    Default: The existing name setting
-
-    Constraints:
-
-    - The DB parameter group must be in the same DB parameter group family
-      as this DB cluster.
-
-    - The `DBInstanceParameterGroupName` parameter is valid in combination
-      with the `AllowMajorVersionUpgrade` parameter for a major version
-      upgrade only.
-    """
-    domain: str | None
-    """
-    The Active Directory directory ID to move the DB cluster to. Specify
-    `none` to remove the cluster from its current domain. The domain must be
-    created prior to this operation.
-
-    For more information, see [Kerberos
-    Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/kerberos-authentication.html)
-    in the *Amazon Aurora User Guide*.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    domain_iam_role_name: str | None
-    """
-    The name of the IAM role to use when making API calls to the Directory
-    Service.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    scaling_configuration: ScalingConfiguration | ScalingConfigurationDict | None
-    """
-    The scaling properties of the DB cluster. You can only modify scaling
-    properties for DB clusters in `serverless` DB engine mode.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    deletion_protection: bool | None
-    """
-    Specifies whether the DB cluster has deletion protection enabled. The
-    database can't be deleted when deletion protection is enabled. By
-    default, deletion protection isn't enabled.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    enable_http_endpoint: bool | None
-    """
-    Specifies whether to enable the HTTP endpoint for an Aurora Serverless
-    v1 DB cluster. By default, the HTTP endpoint isn't enabled.
-
-    When enabled, the HTTP endpoint provides a connectionless web service
-    API (RDS Data API) for running SQL queries on the Aurora Serverless v1
-    DB cluster. You can also query your database from inside the RDS console
-    with the RDS query editor.
-
-    For more information, see [Using RDS Data
-    API](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html)
-    in the *Amazon Aurora User Guide*.
-
-    Note:
-        This parameter applies only to Aurora Serverless v1 DB clusters. To
-        enable or disable the HTTP endpoint for an Aurora Serverless v2 or
-        provisioned DB cluster, use the `EnableHttpEndpoint` and
-        `DisableHttpEndpoint` operations.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    copy_tags_to_snapshot: bool | None
-    """
-    Specifies whether to copy all tags from the DB cluster to snapshots of
-    the DB cluster. The default is not to copy them.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    enable_global_write_forwarding: bool | None
-    """
-    Specifies whether to enable this DB cluster to forward write operations
-    to the primary cluster of a global cluster (Aurora global database). By
-    default, write operations are not allowed on Aurora DB clusters that are
-    secondary clusters in an Aurora global database.
-
-    You can set this value only on Aurora DB clusters that are members of an
-    Aurora global database. With this parameter enabled, a secondary cluster
-    can forward writes to the current primary cluster, and the resulting
-    changes are replicated back to this cluster. For the primary DB cluster
-    of an Aurora global database, this value is used immediately if the
-    primary is demoted by a global cluster API operation, but it does
-    nothing until then.
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    db_cluster_instance_class: str | None
-    """
-    The compute and memory capacity of each DB instance in the Multi-AZ DB
-    cluster, for example `db.m6gd.xlarge`. Not all DB instance classes are
-    available in all Amazon Web Services Regions, or for all database
-    engines.
-
-    For the full list of DB instance classes and availability for your
-    engine, see [DB Instance
-    Class](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-    """
-    allocated_storage: int | None
-    """
-    The amount of storage in gibibytes (GiB) to allocate to each DB instance
-    in the Multi-AZ DB cluster.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-    """
-    storage_type: str | None
-    """
-    The storage type to associate with the DB cluster.
-
-    For information on storage types for Aurora DB clusters, see [Storage
-    configurations for Amazon Aurora DB
-    clusters](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html#aurora-storage-type).
-    For information on storage types for Multi-AZ DB clusters, see [Settings
-    for creating Multi-AZ DB
-    clusters](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/create-multi-az-db-cluster.html#create-multi-az-db-cluster-settings).
-
-    When specified for a Multi-AZ DB cluster, a value for the `Iops`
-    parameter is required.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Valid Values:
-
-    - Aurora DB clusters - `aurora | aurora-iopt1`
-
-    - Multi-AZ DB clusters - `io1 | io2 | gp3`
-
-    Default:
-
-    - Aurora DB clusters - `aurora`
-
-    - Multi-AZ DB clusters - `io1`
-    """
-    iops: int | None
-    """
-    The amount of Provisioned IOPS (input/output operations per second) to
-    be initially allocated for each DB instance in the Multi-AZ DB cluster.
-
-    For information about valid IOPS values, see [Amazon RDS Provisioned
-    IOPS
-    storage](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html#USER_PIOPS)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-
-    Constraints:
-
-    - Must be a multiple between .5 and 50 of the storage amount for the DB
-      cluster.
-    """
-    auto_minor_version_upgrade: bool | None
-    """
-    Specifies whether minor engine upgrades are applied automatically to the
-    DB cluster during the maintenance window. By default, minor engine
-    upgrades are applied automatically.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters.
-
-    For more information about automatic minor version upgrades, see
-    [Automatically upgrading the minor engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html#USER_UpgradeDBInstance.Upgrading.AutoMinorVersionUpgrades).
-    """
-    network_type: str | None
-    """
-    The network type of the DB cluster.
-
-    The network type is determined by the `DBSubnetGroup` specified for the
-    DB cluster. A `DBSubnetGroup` can support only the IPv4 protocol or the
-    IPv4 and the IPv6 protocols (`DUAL`).
-
-    For more information, see [Working with a DB instance in a
-    VPC](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)
-    in the *Amazon Aurora User Guide.*
-
-    Valid for Cluster Type: Aurora DB clusters only
-
-    Valid Values: `IPV4 | DUAL`
-    """
-    serverless_v2_scaling_configuration: (
-        ServerlessV2ScalingConfiguration | ServerlessV2ScalingConfigurationDict | None
-    )
-    """
-    Contains the scaling configuration of an Aurora Serverless v2 DB
-    cluster.
-
-    For more information, see [Using Amazon Aurora Serverless
-    v2](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    monitoring_interval: int | None
-    """
-    The interval, in seconds, between points when Enhanced Monitoring
-    metrics are collected for the DB cluster. To turn off collecting
-    Enhanced Monitoring metrics, specify `0`.
-
-    If `MonitoringRoleArn` is specified, also set `MonitoringInterval` to a
-    value other than `0`.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-
-    Valid Values: `0 | 1 | 5 | 10 | 15 | 30 | 60`
-
-    Default: `0`
-    """
-    monitoring_role_arn: str | None
-    """
-    The Amazon Resource Name (ARN) for the IAM role that permits RDS to send
-    Enhanced Monitoring metrics to Amazon CloudWatch Logs. An example is
-    `arn:aws:iam:123456789012:role/emaccess`. For information on creating a
-    monitoring role, see [To create an IAM role for Amazon RDS Enhanced
-    Monitoring](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Monitoring.html#USER_Monitoring.OS.IAMRole)
-    in the *Amazon RDS User Guide.*
-
-    If `MonitoringInterval` is set to a value other than `0`, supply a
-    `MonitoringRoleArn` value.
-
-    Valid for Cluster Type: Multi-AZ DB clusters only
-    """
-    database_insights_mode: str | None
-    """
-    Specifies the mode of Database Insights to enable for the DB cluster.
-
-    If you change the value from `standard` to `advanced`, you must set the
-    `PerformanceInsightsEnabled` parameter to `true` and the
-    `PerformanceInsightsRetentionPeriod` parameter to 465.
-
-    If you change the value from `advanced` to `standard`, you can set the
-    `PerformanceInsightsEnabled` parameter to `true` to collect detailed
-    database counter and per-query metrics.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    enable_performance_insights: bool | None
-    """
-    Specifies whether to turn on Performance Insights for the DB cluster.
-
-    For more information, see [Using Amazon Performance
-    Insights](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    performance_insights_kms_key_id: str | None
-    """
-    The Amazon Web Services KMS key identifier for encryption of Performance
-    Insights data.
-
-    The Amazon Web Services KMS key identifier is the key ARN, key ID, alias
-    ARN, or alias name for the KMS key.
-
-    If you don't specify a value for `PerformanceInsightsKMSKeyId`, then
-    Amazon RDS uses your default KMS key. There is a default KMS key for
-    your Amazon Web Services account. Your Amazon Web Services account has a
-    different default KMS key for each Amazon Web Services Region.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    performance_insights_retention_period: int | None
-    """
-    The number of days to retain Performance Insights data.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Valid Values:
-
-    - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
-    - `731`
-
-    Default: `7` days
-
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS issues an error.
-    """
-    manage_master_user_password: bool | None
-    """
-    Specifies whether to manage the master user password with Amazon Web
-    Services Secrets Manager.
-
-    If the DB cluster doesn't manage the master user password with Amazon
-    Web Services Secrets Manager, you can turn on this management. In this
-    case, you can't specify `MasterUserPassword`.
-
-    If the DB cluster already manages the master user password with Amazon
-    Web Services Secrets Manager, and you specify that the master user
-    password is not managed with Amazon Web Services Secrets Manager, then
-    you must specify `MasterUserPassword`. In this case, RDS deletes the
-    secret and uses the new password for the master user specified by
-    `MasterUserPassword`.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide* and [Password management with Amazon Web
-    Services Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html)
-    in the *Amazon Aurora User Guide.*
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    rotate_master_user_password: bool | None
-    """
-    Specifies whether to rotate the secret managed by Amazon Web Services
-    Secrets Manager for the master user password.
-
-    This setting is valid only if the master user password is managed by RDS
-    in Amazon Web Services Secrets Manager for the DB cluster. The secret
-    value contains the updated password.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide* and [Password management with Amazon Web
-    Services Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-secrets-manager.html)
-    in the *Amazon Aurora User Guide.*
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Constraints:
-
-    - You must apply the change immediately when rotating the master user
-      password.
-    """
-    enable_local_write_forwarding: bool | None
-    """
-    Specifies whether read replicas can forward write operations to the
-    writer DB instance in the DB cluster. By default, write operations
-    aren't allowed on reader DB instances.
-
-    Valid for: Aurora DB clusters only
-    """
-    master_user_secret_kms_key_id: str | None
-    """
-    The Amazon Web Services KMS key identifier to encrypt a secret that is
-    automatically generated and managed in Amazon Web Services Secrets
-    Manager.
-
-    This setting is valid only if both of the following conditions are met:
-
-    - The DB cluster doesn't manage the master user password in Amazon Web
-      Services Secrets Manager.
-
-      If the DB cluster already manages the master user password in Amazon
-      Web Services Secrets Manager, you can't change the KMS key that is
-      used to encrypt the secret.
-
-    - You are turning on `ManageMasterUserPassword` to manage the master
-      user password in Amazon Web Services Secrets Manager.
-
-      If you are turning on `ManageMasterUserPassword` and don't specify
-      `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is
-      used to encrypt the secret. If the secret is in a different Amazon Web
-      Services account, then you can't use the `aws/secretsmanager` KMS key
-      to encrypt the secret, and you must use a customer managed KMS key.
-
-    The Amazon Web Services KMS key identifier is the key ARN, key ID, alias
-    ARN, or alias name for the KMS key. To use a KMS key in a different
-    Amazon Web Services account, specify the key ARN or alias ARN.
-
-    There is a default KMS key for your Amazon Web Services account. Your
-    Amazon Web Services account has a different default KMS key for each
-    Amazon Web Services Region.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    """
-    engine_mode: str | None
-    """
-    The DB engine mode of the DB cluster, either `provisioned` or
-    `serverless`.
-
-    Note:
-        The DB engine mode can be modified only from `serverless` to
-        `provisioned`.
-
-    For more information, see
-    [CreateDBCluster](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBCluster.html).
-
-    Valid for Cluster Type: Aurora DB clusters only
-    """
-    allow_engine_mode_change: bool | None
-    """
-    Specifies whether engine mode changes from `serverless` to `provisioned`
-    are allowed.
-
-    Valid for Cluster Type: Aurora Serverless v1 DB clusters only
-
-    Constraints:
-
-    - You must allow engine mode changes when specifying a different value
-      for the `EngineMode` parameter from the DB cluster's current engine
-      mode.
-    """
-    aws_backup_recovery_point_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the recovery point in Amazon Web
-    Services Backup.
-    """
-    enable_limitless_database: bool | None
-    """
-    Specifies whether to enable Aurora Limitless Database. You must enable
-    Aurora Limitless Database to create a DB shard group.
-
-    Valid for: Aurora DB clusters only
-
-    Note:
-        This setting is no longer used. Instead use the `ClusterScalabilityType`
-        setting when you create your Aurora Limitless Database DB cluster.
-    """
-    ca_certificate_identifier: str | None
-    """
-    The CA certificate identifier to use for the DB cluster's server
-    certificate.
-
-    For more information, see [Using SSL/TLS to encrypt a connection to a DB
-    instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid for Cluster Type: Multi-AZ DB clusters
-    """
-    master_user_authentication_type: str | None
-    """
-    Specifies the authentication type for the master user. With IAM master
-    user authentication, you can change the master DB user to use IAM
-    database authentication.
-
-    You can specify one of the following values:
-
-    - `password` - Use standard database authentication with a password.
-
-    - `iam-db-auth` - Use IAM database authentication for the master user.
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
-    engines.
-    """
-    engine_lifecycle_support: str | None
-    """
-    The lifecycle type for this DB cluster.
-
-    You can use this setting to enroll your DB cluster into Amazon RDS
-    Extended Support or to opt out. With RDS Extended Support, you can run
-    the selected major engine version on your DB cluster past the end of
-    standard support for that engine version. For more information, see the
-    following sections:
-
-    - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
-      in the *Amazon Aurora User Guide*
-
-    - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
-      in the *Amazon RDS User Guide*
-
-    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-
-    Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBClusterOutput(_SerdeShape):
-    """Dataclass for ModifyDBClusterOutput structure."""
-
-    db_cluster: DBCluster | None = ...
-    """
-    Contains the details of an Amazon Aurora DB cluster or Multi-AZ DB
-    cluster.
-
-    For an Amazon Aurora DB cluster, this data type is used as a response
-    element in the operations `CreateDBCluster`, `DeleteDBCluster`,
-    `DescribeDBClusters`, `FailoverDBCluster`, `ModifyDBCluster`,
-    `PromoteReadReplicaDBCluster`, `RestoreDBClusterFromS3`,
-    `RestoreDBClusterFromSnapshot`, `RestoreDBClusterToPointInTime`,
-    `StartDBCluster`, and `StopDBCluster`.
-
-    For a Multi-AZ DB cluster, this data type is used as a response element
-    in the operations `CreateDBCluster`, `DeleteDBCluster`,
-    `DescribeDBClusters`, `FailoverDBCluster`, `ModifyDBCluster`,
-    `RebootDBCluster`, `RestoreDBClusterFromSnapshot`, and
-    `RestoreDBClusterToPointInTime`.
-
-    For more information on Amazon Aurora DB clusters, see [What is Amazon
-    Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
-    in the *Amazon Aurora User Guide.*
-
-    For more information on Multi-AZ DB clusters, see [Multi-AZ deployments
-    with two readable standby DB
-    instances](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html)
-    in the *Amazon RDS User Guide.*
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBClusterParameterGroupInput(_SerdeShape):
-    """"""
-
-    db_cluster_parameter_group_name: str | None = ...
-    """The name of the DB cluster parameter group to modify."""
-    parameters: list[Parameter] | None = ...
-    """
-    A list of parameters in the DB cluster parameter group to modify.
-
-    Valid Values (for the application method): `immediate | pending-reboot`
-
-    Note:
-        You can use the `immediate` value with dynamic parameters only. You can
-        use the `pending-reboot` value for both dynamic and static parameters.
-
-        When the application method is `immediate`, changes to dynamic
-        parameters are applied immediately to the DB clusters associated with
-        the parameter group. When the application method is `pending-reboot`,
-        changes to dynamic and static parameters are applied after a reboot
-        without failover to the DB clusters associated with the parameter group.
-    """
-
-class ModifyDBClusterParameterGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBClusterParameterGroupInput`."""
-
-    db_cluster_parameter_group_name: Required[str]
-    """The name of the DB cluster parameter group to modify."""
-    parameters: Required[Sequence[Parameter | ParameterDict]]
-    """
-    A list of parameters in the DB cluster parameter group to modify.
-
-    Valid Values (for the application method): `immediate | pending-reboot`
-
-    Note:
-        You can use the `immediate` value with dynamic parameters only. You can
-        use the `pending-reboot` value for both dynamic and static parameters.
-
-        When the application method is `immediate`, changes to dynamic
-        parameters are applied immediately to the DB clusters associated with
-        the parameter group. When the application method is `pending-reboot`,
-        changes to dynamic and static parameters are applied after a reboot
-        without failover to the DB clusters associated with the parameter group.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBClusterParameterGroupOutput(_SerdeShape):
-    """"""
-
-    db_cluster_parameter_group_name: str | None = ...
-    """
-    The name of the DB cluster parameter group.
-
-    Constraints:
-
-    - Must be 1 to 255 letters or numbers.
-
-    - First character must be a letter
-
-    - Can't end with a hyphen or contain two consecutive hyphens
-
-    Note:
-        This value is stored as a lowercase string.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBClusterSnapshotAttributeInput(_SerdeShape):
-    """"""
-
-    db_cluster_snapshot_identifier: str | None = ...
-    """The identifier for the DB cluster snapshot to modify the attributes for."""
-    attribute_name: str | None = ...
-    """
-    The name of the DB cluster snapshot attribute to modify.
-
-    To manage authorization for other Amazon Web Services accounts to copy
-    or restore a manual DB cluster snapshot, set this value to `restore`.
-
-    Note:
-        To view the list of attributes available to modify, use the
-        DescribeDBClusterSnapshotAttributes API operation.
-    """
-    values_to_add: list[str] | None = ...
-    """
-    A list of DB cluster snapshot attributes to add to the attribute
-    specified by `AttributeName`.
-
-    To authorize other Amazon Web Services accounts to copy or restore a
-    manual DB cluster snapshot, set this list to include one or more Amazon
-    Web Services account IDs, or `all` to make the manual DB cluster
-    snapshot restorable by any Amazon Web Services account. Do not add the
-    `all` value for any manual DB cluster snapshots that contain private
-    information that you don't want available to all Amazon Web Services
-    accounts.
-    """
-    values_to_remove: list[str] | None = ...
-    """
-    A list of DB cluster snapshot attributes to remove from the attribute
-    specified by `AttributeName`.
-
-    To remove authorization for other Amazon Web Services accounts to copy
-    or restore a manual DB cluster snapshot, set this list to include one or
-    more Amazon Web Services account identifiers, or `all` to remove
-    authorization for any Amazon Web Services account to copy or restore the
-    DB cluster snapshot. If you specify `all`, an Amazon Web Services
-    account whose account ID is explicitly added to the `restore` attribute
-    can still copy or restore a manual DB cluster snapshot.
-    """
-
-class ModifyDBClusterSnapshotAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBClusterSnapshotAttributeInput`."""
-
-    db_cluster_snapshot_identifier: Required[str]
-    """The identifier for the DB cluster snapshot to modify the attributes for."""
-    attribute_name: Required[str]
-    """
-    The name of the DB cluster snapshot attribute to modify.
-
-    To manage authorization for other Amazon Web Services accounts to copy
-    or restore a manual DB cluster snapshot, set this value to `restore`.
-
-    Note:
-        To view the list of attributes available to modify, use the
-        DescribeDBClusterSnapshotAttributes API operation.
-    """
-    values_to_add: Sequence[str] | None
-    """
-    A list of DB cluster snapshot attributes to add to the attribute
-    specified by `AttributeName`.
-
-    To authorize other Amazon Web Services accounts to copy or restore a
-    manual DB cluster snapshot, set this list to include one or more Amazon
-    Web Services account IDs, or `all` to make the manual DB cluster
-    snapshot restorable by any Amazon Web Services account. Do not add the
-    `all` value for any manual DB cluster snapshots that contain private
-    information that you don't want available to all Amazon Web Services
-    accounts.
-    """
-    values_to_remove: Sequence[str] | None
-    """
-    A list of DB cluster snapshot attributes to remove from the attribute
-    specified by `AttributeName`.
-
-    To remove authorization for other Amazon Web Services accounts to copy
-    or restore a manual DB cluster snapshot, set this list to include one or
-    more Amazon Web Services account identifiers, or `all` to remove
-    authorization for any Amazon Web Services account to copy or restore the
-    DB cluster snapshot. If you specify `all`, an Amazon Web Services
-    account whose account ID is explicitly added to the `restore` attribute
-    can still copy or restore a manual DB cluster snapshot.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBClusterSnapshotAttributeOutput(_SerdeShape):
-    """Dataclass for ModifyDBClusterSnapshotAttributeOutput structure."""
-
-    db_cluster_snapshot_attributes_result: (
-        DBClusterSnapshotAttributesResult | None
-    ) = ...
-    """
-    Contains the results of a successful call to the
-    `DescribeDBClusterSnapshotAttributes` API action.
-
-    Manual DB cluster snapshot attributes are used to authorize other Amazon
-    Web Services accounts to copy or restore a manual DB cluster snapshot.
-    For more information, see the `ModifyDBClusterSnapshotAttribute` API
-    action.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBInstanceInput(_SerdeShape):
-    """"""
-
-    db_instance_identifier: str | None = ...
-    """
-    The identifier of DB instance to modify. This value is stored as a
-    lowercase string.
-
-    Constraints:
-
-    - Must match the identifier of an existing DB instance.
-    """
-    allocated_storage: int | None = ...
-    """
-    The new amount of storage in gibibytes (GiB) to allocate for the DB
-    instance.
-
-    For RDS for Db2, MariaDB, RDS for MySQL, RDS for Oracle, and RDS for
-    PostgreSQL, the value supplied must be at least 10% greater than the
-    current value. Values that are not at least 10% greater than the
-    existing value are rounded up so that they are 10% greater than the
-    current value.
-
-    For the valid values for allocated storage for each engine, see
-    `CreateDBInstance`.
-
-    Constraints:
-
-    - When you increase the allocated storage for a DB instance that uses
-      Provisioned IOPS (`gp3`, `io1`, or `io2` storage type), you must also
-      specify the `Iops` parameter. You can use the current value for
-      `Iops`.
-    """
-    db_instance_class: str | None = ...
-    """
-    The new compute and memory capacity of the DB instance, for example
-    `db.m4.large`. Not all DB instance classes are available in all Amazon
-    Web Services Regions, or for all database engines. For the full list of
-    DB instance classes, and availability for your engine, see [DB Instance
-    Class](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html)
-    in the *Amazon RDS User Guide* or [Aurora DB instance
-    classes](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.DBInstanceClass.html)
-    in the *Amazon Aurora User Guide*. For RDS Custom, see [DB instance
-    class support for RDS Custom for
-    Oracle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-reqs-limits.html#custom-reqs-limits.instances)
-    and [DB instance class support for RDS Custom for SQL
-    Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-reqs-limits-MS.html#custom-reqs-limits.instancesMS).
-
-    If you modify the DB instance class, an outage occurs during the change.
-    The change is applied during the next maintenance window, unless you
-    specify `ApplyImmediately` in your request.
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - If you are modifying the DB instance class and upgrading the engine
-      version at the same time, the currently running engine version must be
-      supported on the specified DB instance class. Otherwise, the operation
-      returns an error. In this case, first run the operation to upgrade the
-      engine version, and then run it again to modify the DB instance class.
-    """
-    db_subnet_group_name: str | None = ...
-    """
-    The new DB subnet group for the DB instance. You can use this parameter
-    to move your DB instance to a different VPC. If your DB instance isn't
-    in a VPC, you can also use this parameter to move your DB instance into
-    a VPC. For more information, see [Working with a DB instance in a
-    VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html#USER_VPC.Non-VPC2VPC)
-    in the *Amazon RDS User Guide*.
-
-    Changing the subnet group causes an outage during the change. The change
-    is applied during the next maintenance window, unless you enable
-    `ApplyImmediately`.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Constraints:
-
-    - If supplied, must match existing DB subnet group.
-
-    Example: `mydbsubnetgroup`
-    """
-    db_security_groups: list[str] | None = ...
-    """
-    A list of DB security groups to authorize on this DB instance. Changing
-    this setting doesn't result in an outage and the change is
-    asynchronously applied as soon as possible.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Constraints:
-
-    - If supplied, must match existing DB security groups.
-    """
-    vpc_security_group_ids: list[str] | None = ...
-    """
-    A list of Amazon EC2 VPC security groups to associate with this DB
-    instance. This change is asynchronously applied as soon as possible.
-
-    This setting doesn't apply to the following DB instances:
-
-    - Amazon Aurora (The associated list of EC2 VPC security groups is
-      managed by the DB cluster. For more information, see
-      `ModifyDBCluster`.)
-
-    - RDS Custom
-
-    Constraints:
-
-    - If supplied, must match existing VPC security group IDs.
-    """
-    apply_immediately: bool | None = ...
-    """
-    Specifies whether the modifications in this request and any pending
-    modifications are asynchronously applied as soon as possible, regardless
-    of the `PreferredMaintenanceWindow` setting for the DB instance. By
-    default, this parameter is disabled.
-
-    If this parameter is disabled, changes to the DB instance are applied
-    during the next maintenance window. Some parameter changes can cause an
-    outage and are applied on the next call to RebootDBInstance, or the next
-    failure reboot. Review the table of parameters in [Modifying a DB
-    Instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html)
-    in the *Amazon RDS User Guide* to see the impact of enabling or
-    disabling `ApplyImmediately` for each modified parameter and to
-    determine when the changes are applied.
-    """
-    master_user_password: str | None = ...
-    """
-    The new password for the master user.
-
-    Changing this parameter doesn't result in an outage and the change is
-    asynchronously applied as soon as possible. Between the time of the
-    request and the completion of the request, the `MasterUserPassword`
-    element exists in the `PendingModifiedValues` element of the operation
-    response.
-
-    Note:
-        Amazon RDS API operations never return the password, so this operation
-        provides a way to regain access to a primary instance user if the
-        password is lost. This includes restoring privileges that might have
-        been accidentally revoked.
-
-    This setting doesn't apply to the following DB instances:
-
-    - Amazon Aurora
-
-      The password for the master user is managed by the DB cluster. For
-      more information, see `ModifyDBCluster`.
-
-    - RDS Custom
-
-    - RDS for Oracle CDBs in the multi-tenant configuration
-
-      Specify the master password in `ModifyTenantDatabase` instead.
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - Can't be specified if `ManageMasterUserPassword` is turned on.
-
-    - Can include any printable ASCII character except \"/\", \"\"\", or
-      \"@\". For RDS for Oracle, can't include the \"&\" (ampersand) or the
-      \"'\" (single quotes) character.
-
-    Length Constraints:
-
-    - RDS for Db2 - Must contain from 8 to 255 characters.
-
-    - RDS for MariaDB - Must contain from 8 to 41 characters.
-
-    - RDS for Microsoft SQL Server - Must contain from 8 to 128 characters.
-
-    - RDS for MySQL - Must contain from 8 to 41 characters.
-
-    - RDS for Oracle - Must contain from 8 to 30 characters.
-
-    - RDS for PostgreSQL - Must contain from 8 to 128 characters.
-    """
-    db_parameter_group_name: str | None = ...
-    """
-    The name of the DB parameter group to apply to the DB instance.
-
-    Changing this setting doesn't result in an outage. The parameter group
-    name itself is changed immediately, but the actual parameter changes are
-    not applied until you reboot the instance without failover. In this
-    case, the DB instance isn't rebooted automatically, and the parameter
-    changes aren't applied during the next maintenance window. However, if
-    you modify dynamic parameters in the newly associated DB parameter
-    group, these changes are applied immediately without a reboot.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - Must be in the same DB parameter group family as the DB instance.
-    """
-    backup_retention_period: int | None = ...
-    """
-    The number of days to retain automated backups. Setting this parameter
-    to a positive number enables backups. Setting this parameter to 0
-    disables automated backups.
-
-    Note:
-        Enabling and disabling backups can result in a brief I/O suspension that
-        lasts from a few seconds to a few minutes, depending on the size and
-        class of your DB instance.
-
-    These changes are applied during the next maintenance window unless the
-    `ApplyImmediately` parameter is enabled for this request. If you change
-    the parameter from one non-zero value to another non-zero value, the
-    change is asynchronously applied as soon as possible.
-
-    This setting doesn't apply to Amazon Aurora DB instances. The retention
-    period for automated backups is managed by the DB cluster. For more
-    information, see `ModifyDBCluster`.
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - Must be a value from 0 to 35.
-
-    - Can't be set to 0 if the DB instance is a source to read replicas.
-
-    - Can't be set to 0 for an RDS Custom for Oracle DB instance.
-    """
-    preferred_backup_window: str | None = ...
-    """
-    The daily time range during which automated backups are created if
-    automated backups are enabled, as determined by the
-    `BackupRetentionPeriod` parameter. Changing this parameter doesn't
-    result in an outage and the change is asynchronously applied as soon as
-    possible. The default is a 30-minute window selected at random from an
-    8-hour block of time for each Amazon Web Services Region. For more
-    information, see [Backup
-    window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow)
-    in the *Amazon RDS User Guide*.
-
-    This setting doesn't apply to Amazon Aurora DB instances. The daily
-    time range for creating automated backups is managed by the DB cluster.
-    For more information, see `ModifyDBCluster`.
-
-    Constraints:
-
-    - Must be in the format `hh24:mi-hh24:mi`.
-
-    - Must be in Universal Coordinated Time (UTC).
-
-    - Must not conflict with the preferred maintenance window.
-
-    - Must be at least 30 minutes.
-    """
-    preferred_maintenance_window: str | None = ...
-    """
-    The weekly time range during which system maintenance can occur, which
-    might result in an outage. Changing this parameter doesn't result in an
-    outage, except in the following situation, and the change is
-    asynchronously applied as soon as possible. If there are pending actions
-    that cause a reboot, and the maintenance window is changed to include
-    the current time, then changing this parameter causes a reboot of the DB
-    instance. If you change this window to the current time, there must be
-    at least 30 minutes between the current time and end of the window to
-    ensure pending changes are applied.
-
-    For more information, see [Amazon RDS Maintenance
-    Window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html#Concepts.DBMaintenance)
-    in the *Amazon RDS User Guide.*
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
-    - The day values must be `mon | tue | wed | thu | fri | sat | sun`.
-
-    - Must be in Universal Coordinated Time (UTC).
-
-    - Must not conflict with the preferred backup window.
-
-    - Must be at least 30 minutes.
-    """
-    multi_az: bool | None = ...
-    """
-    Specifies whether the DB instance is a Multi-AZ deployment. Changing
-    this parameter doesn't result in an outage. The change is applied
-    during the next maintenance window unless the `ApplyImmediately`
-    parameter is enabled for this request.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    engine_version: str | None = ...
-    """
-    The version number of the database engine to upgrade to. Changing this
-    parameter results in an outage and the change is applied during the next
-    maintenance window unless the `ApplyImmediately` parameter is enabled
-    for this request.
-
-    For major version upgrades, if a nondefault DB parameter group is
-    currently in use, a new DB parameter group in the DB parameter group
-    family for the new engine version must be specified. The new DB
-    parameter group can be the default for that DB parameter group family.
-
-    If you specify only a major version, Amazon RDS updates the DB instance
-    to the default minor version if the current minor version is lower. For
-    information about valid engine versions, see `CreateDBInstance`, or call
-    `DescribeDBEngineVersions`.
-
-    If the instance that you're modifying is acting as a read replica, the
-    engine version that you specify must be the same or higher than the
-    version that the source DB instance or cluster is running.
-
-    In RDS Custom for Oracle, this parameter is supported for read replicas
-    only if they are in the `PATCH_DB_FAILURE` lifecycle.
-
-    Constraints:
-
-    - If you are upgrading the engine version and modifying the DB instance
-      class at the same time, the currently running engine version must be
-      supported on the specified DB instance class. Otherwise, the operation
-      returns an error. In this case, first run the operation to upgrade the
-      engine version, and then run it again to modify the DB instance class.
-    """
-    allow_major_version_upgrade: bool | None = ...
-    """
-    Specifies whether major version upgrades are allowed. Changing this
-    parameter doesn't result in an outage and the change is asynchronously
-    applied as soon as possible.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Constraints:
-
-    - Major version upgrades must be allowed when specifying a value for the
-      `EngineVersion` parameter that's a different major version than the
-      DB instance's current version.
-    """
-    auto_minor_version_upgrade: bool | None = ...
-    """
-    Specifies whether minor version upgrades are applied automatically to
-    the DB instance during the maintenance window. An outage occurs when all
-    the following conditions are met:
-
-    - The automatic upgrade is enabled for the maintenance window.
-
-    - A newer minor version is available.
-
-    - RDS has enabled automatic patching for the engine version.
-
-    If any of the preceding conditions isn't met, Amazon RDS applies the
-    change as soon as possible and doesn't cause an outage.
-
-    For an RDS Custom DB instance, don't enable this setting. Otherwise,
-    the operation returns an error.
-
-    For more information about automatic minor version upgrades, see
-    [Automatically upgrading the minor engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html#USER_UpgradeDBInstance.Upgrading.AutoMinorVersionUpgrades).
-    """
-    license_model: str | None = ...
-    """
-    The license model for the DB instance.
-
-    This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.
-
-    Valid Values:
-
-    - RDS for Db2 - `bring-your-own-license`
-
-    - RDS for MariaDB - `general-public-license`
-
-    - RDS for Microsoft SQL Server -
-      `license-included | bring-your-own-media`
-
-    - RDS for MySQL - `general-public-license`
-
-    - RDS for Oracle - `bring-your-own-license | license-included`
-
-    - RDS for PostgreSQL - `postgresql-license`
-    """
-    iops: int | None = ...
-    """
-    The new Provisioned IOPS (I/O operations per second) value for the RDS
-    instance.
-
-    Changing this setting doesn't result in an outage and the change is
-    applied during the next maintenance window unless the `ApplyImmediately`
-    parameter is enabled for this request. If you are migrating from
-    Provisioned IOPS to standard storage, set this value to 0. The DB
-    instance will require a reboot for the change in storage type to take
-    effect.
-
-    If you choose to migrate your DB instance from using standard storage to
-    Provisioned IOPS (io1), or from Provisioned IOPS to standard storage,
-    the process can take time. The duration of the migration depends on
-    several factors such as database load, storage size, storage type
-    (standard or Provisioned IOPS), amount of IOPS provisioned (if any), and
-    the number of prior scale storage operations. Typical migration times
-    are under 24 hours, but the process can take up to several days in some
-    cases. During the migration, the DB instance is available for use, but
-    might experience performance degradation. While the migration takes
-    place, nightly backups for the instance are suspended. No other Amazon
-    RDS operations can take place for the instance, including modifying the
-    instance, rebooting the instance, deleting the instance, creating a read
-    replica for the instance, and creating a DB snapshot of the instance.
-
-    Constraints:
-
-    - For RDS for MariaDB, RDS for MySQL, RDS for Oracle, and RDS for
-      PostgreSQL - The value supplied must be at least 10% greater than the
-      current value. Values that are not at least 10% greater than the
-      existing value are rounded up so that they are 10% greater than the
-      current value.
-
-    - When you increase the Provisioned IOPS, you must also specify the
-      `AllocatedStorage` parameter. You can use the current value for
-      `AllocatedStorage`.
-
-    Default: Uses existing setting
-    """
-    storage_throughput: int | None = ...
-    """
-    The storage throughput value for the DB instance.
-
-    This setting applies only to the `gp3` storage type.
-
-    This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.
-    """
-    option_group_name: str | None = ...
-    """
-    The option group to associate the DB instance with.
-
-    Changing this parameter doesn't result in an outage, with one
-    exception. If the parameter change results in an option group that
-    enables OEM, it can cause a brief period, lasting less than a second,
-    during which new connections are rejected but existing connections
-    aren't interrupted.
-
-    The change is applied during the next maintenance window unless the
-    `ApplyImmediately` parameter is enabled for this request.
-
-    Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance after it is associated with a DB
-    instance.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    new_db_instance_identifier: str | None = ...
-    """
-    The new identifier for the DB instance when renaming a DB instance. When
-    you change the DB instance identifier, an instance reboot occurs
-    immediately if you enable `ApplyImmediately`, or will occur during the
-    next maintenance window if you disable `ApplyImmediately`. This value is
-    stored as a lowercase string.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Constraints:
-
-    - Must contain from 1 to 63 letters, numbers, or hyphens.
-
-    - The first character must be a letter.
-
-    - Can't end with a hyphen or contain two consecutive hyphens.
-
-    Example: `mydbinstance`
-    """
-    storage_type: str | None = ...
-    """
-    The storage type to associate with the DB instance.
-
-    If you specify `io1`, `io2`, or `gp3` you must also include a value for
-    the `Iops` parameter.
-
-    If you choose to migrate your DB instance from using standard storage to
-    gp2 (General Purpose SSD), gp3, or Provisioned IOPS (io1), or from these
-    storage types to standard storage, the process can take time. The
-    duration of the migration depends on several factors such as database
-    load, storage size, storage type (standard or Provisioned IOPS), amount
-    of IOPS provisioned (if any), and the number of prior scale storage
-    operations. Typical migration times are under 24 hours, but the process
-    can take up to several days in some cases. During the migration, the DB
-    instance is available for use, but might experience performance
-    degradation. While the migration takes place, nightly backups for the
-    instance are suspended. No other Amazon RDS operations can take place
-    for the instance, including modifying the instance, rebooting the
-    instance, deleting the instance, creating a read replica for the
-    instance, and creating a DB snapshot of the instance.
-
-    Valid Values: `gp2 | gp3 | io1 | io2 | standard`
-
-    Default: `io1`, if the `Iops` parameter is specified. Otherwise, `gp2`.
-    """
-    tde_credential_arn: str | None = ...
-    """
-    The ARN from the key store with which to associate the instance for TDE
-    encryption.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    tde_credential_password: str | None = ...
-    """
-    The password for the given ARN from the key store in order to access the
-    device.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    ca_certificate_identifier: str | None = ...
-    """
-    The CA certificate identifier to use for the DB instance's server
-    certificate.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    For more information, see [Using SSL/TLS to encrypt a connection to a DB
-    instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon RDS User Guide* and [Using SSL/TLS to encrypt a
-    connection to a DB
-    cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    domain: str | None = ...
-    """
-    The Active Directory directory ID to move the DB instance to. Specify
-    `none` to remove the instance from its current domain. You must create
-    the domain before this operation. Currently, you can create only Db2,
-    MySQL, Microsoft SQL Server, Oracle, and PostgreSQL DB instances in an
-    Active Directory Domain.
-
-    For more information, see [Kerberos
-    Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/kerberos-authentication.html)
-    in the *Amazon RDS User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    domain_fqdn: str | None = ...
-    """
-    The fully qualified domain name (FQDN) of an Active Directory domain.
-
-    Constraints:
-
-    - Can't be longer than 64 characters.
-
-    Example: `mymanagedADtest.mymanagedAD.mydomain`
-    """
-    domain_ou: str | None = ...
-    """
-    The Active Directory organizational unit for your DB instance to join.
-
-    Constraints:
-
-    - Must be in the distinguished name format.
-
-    Example:
-    `OU=mymanagedADtestOU,DC=mymanagedADtest,DC=mymanagedAD,DC=mydomain`
-    """
-    domain_auth_secret_arn: str | None = ...
-    """
-    The ARN for the Secrets Manager secret with the credentials for the user
-    joining the domain.
-
-    Example:
-    `arn:aws:secretsmanager:region:account-number:secret:myselfmanagedADtestsecret-123456`
-    """
-    domain_dns_ips: list[str] | None = ...
-    """
-    The IPv4 DNS IP addresses of your primary and secondary Active Directory
-    domain controllers.
-
-    Constraints:
-
-    - Two IP addresses must be provided. If there isn't a secondary domain
-      controller, use the IP address of the primary domain controller for
-      both entries in the list.
-
-    Example: `123.124.125.126,234.235.236.237`
-    """
-    disable_domain: bool | None = ...
-    """
-    Specifies whether to remove the DB instance from the Active Directory
-    domain.
-    """
-    copy_tags_to_snapshot: bool | None = ...
-    """
-    Specifies whether to copy all tags from the DB instance to snapshots of
-    the DB instance. By default, tags aren't copied.
-
-    This setting doesn't apply to Amazon Aurora DB instances. Copying tags
-    to snapshots is managed by the DB cluster. Setting this value for an
-    Aurora DB instance has no effect on the DB cluster setting. For more
-    information, see `ModifyDBCluster`.
-    """
-    monitoring_interval: int | None = ...
-    """
-    The interval, in seconds, between points when Enhanced Monitoring
-    metrics are collected for the DB instance. To disable collection of
-    Enhanced Monitoring metrics, specify `0`.
-
-    If `MonitoringRoleArn` is specified, set `MonitoringInterval` to a value
-    other than `0`.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Valid Values: `0 | 1 | 5 | 10 | 15 | 30 | 60`
-
-    Default: `0`
-    """
-    db_port_number: int | None = ...
-    """
-    The port number on which the database accepts connections.
-
-    The value of the `DBPortNumber` parameter must not match any of the port
-    values specified for options in the option group for the DB instance.
-
-    If you change the `DBPortNumber` value, your database restarts
-    regardless of the value of the `ApplyImmediately` parameter.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Valid Values: `1150-65535`
-
-    Default:
-
-    - Amazon Aurora - `3306`
-
-    - RDS for Db2 - `50000`
-
-    - RDS for MariaDB - `3306`
-
-    - RDS for Microsoft SQL Server - `1433`
-
-    - RDS for MySQL - `3306`
-
-    - RDS for Oracle - `1521`
-
-    - RDS for PostgreSQL - `5432`
-
-    Constraints:
-
-    - For RDS for Microsoft SQL Server, the value can't be `1234`, `1434`,
-      `3260`, `3343`, `3389`, `47001`, or `49152-49156`.
-    """
-    publicly_accessible: bool | None = ...
-    """
-    Specifies whether the DB instance is publicly accessible.
-
-    When the DB instance is publicly accessible and you connect from outside
-    of the DB instance's virtual private cloud (VPC), its Domain Name
-    System (DNS) endpoint resolves to the public IP address. When you
-    connect from within the same VPC as the DB instance, the endpoint
-    resolves to the private IP address. Access to the DB instance is
-    ultimately controlled by the security group it uses. That public access
-    isn't permitted if the security group assigned to the DB instance
-    doesn't permit it.
-
-    When the DB instance isn't publicly accessible, it is an internal DB
-    instance with a DNS name that resolves to a private IP address.
-
-    `PubliclyAccessible` only applies to DB instances in a VPC. The DB
-    instance must be part of a public subnet and `PubliclyAccessible` must
-    be enabled for it to be publicly accessible.
-
-    Changes to the `PubliclyAccessible` parameter are applied immediately
-    regardless of the value of the `ApplyImmediately` parameter.
-    """
-    monitoring_role_arn: str | None = ...
-    """
-    The ARN for the IAM role that permits RDS to send enhanced monitoring
-    metrics to Amazon CloudWatch Logs. For example,
-    `arn:aws:iam:123456789012:role/emaccess`. For information on creating a
-    monitoring role, see [To create an IAM role for Amazon RDS Enhanced
-    Monitoring](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Monitoring.html#USER_Monitoring.OS.IAMRole)
-    in the *Amazon RDS User Guide.*
-
-    If `MonitoringInterval` is set to a value other than `0`, supply a
-    `MonitoringRoleArn` value.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    domain_iam_role_name: str | None = ...
-    """
-    The name of the IAM role to use when making API calls to the Directory
-    Service.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    promotion_tier: int | None = ...
-    """
-    The order of priority in which an Aurora Replica is promoted to the
-    primary instance after a failure of the existing primary instance. For
-    more information, see [Fault Tolerance for an Aurora DB
-    Cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html#Aurora.Managing.FaultTolerance)
-    in the *Amazon Aurora User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Default: `1`
-
-    Valid Values: `0 - 15`
-    """
-    enable_iam_database_authentication: bool | None = ...
-    """
-    Specifies whether to enable mapping of Amazon Web Services Identity and
-    Access Management (IAM) accounts to database accounts. By default,
-    mapping isn't enabled.
-
-    This setting doesn't apply to Amazon Aurora. Mapping Amazon Web
-    Services IAM accounts to database accounts is managed by the DB cluster.
-
-    For more information about IAM database authentication, see [IAM
-    Database Authentication for MySQL and
-    PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html)
-    in the *Amazon RDS User Guide.*
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    database_insights_mode: str | None = ...
-    """
-    Specifies the mode of Database Insights to enable for the DB instance.
-
-    Note:
-        Aurora DB instances inherit this value from the DB cluster, so you
-        can't change this value.
-    """
-    enable_performance_insights: bool | None = ...
-    """
-    Specifies whether to enable Performance Insights for the DB instance.
-
-    For more information, see [Using Amazon Performance
-    Insights](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html)
-    in the *Amazon RDS User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    performance_insights_kms_key_id: str | None = ...
-    """
-    The Amazon Web Services KMS key identifier for encryption of Performance
-    Insights data.
-
-    The Amazon Web Services KMS key identifier is the key ARN, key ID, alias
-    ARN, or alias name for the KMS key.
-
-    If you don't specify a value for `PerformanceInsightsKMSKeyId`, then
-    Amazon RDS uses your default KMS key. There is a default KMS key for
-    your Amazon Web Services account. Your Amazon Web Services account has a
-    different default KMS key for each Amazon Web Services Region.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    performance_insights_retention_period: int | None = ...
-    """
-    The number of days to retain Performance Insights data.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Valid Values:
-
-    - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
-    - `731`
-
-    Default: `7` days
-
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS returns an error.
-    """
-    cloudwatch_logs_export_configuration: CloudwatchLogsExportConfiguration | None = ...
-    """
-    The log types to be enabled for export to CloudWatch Logs for a specific
-    DB instance.
-
-    A change to the `CloudwatchLogsExportConfiguration` parameter is always
-    applied to the DB instance immediately. Therefore, the
-    `ApplyImmediately` parameter has no effect.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    The following values are valid for each DB engine:
-
-    - Aurora MySQL -
-      `audit | error | general | slowquery | iam-db-auth-error`
-
-    - Aurora PostgreSQL - `postgresql | iam-db-auth-error`
-
-    - RDS for MySQL - `error | general | slowquery | iam-db-auth-error`
-
-    - RDS for PostgreSQL - `postgresql | upgrade | iam-db-auth-error`
-
-    For more information about exporting CloudWatch Logs for Amazon RDS, see
-    [Publishing Database Logs to Amazon CloudWatch
-    Logs](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch)
-    in the *Amazon RDS User Guide*.
-
-    For more information about exporting CloudWatch Logs for Amazon Aurora,
-    see [Publishing Database Logs to Amazon CloudWatch
-    Logs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch)
-    in the *Amazon Aurora User Guide*.
-    """
-    processor_features: list[ProcessorFeature] | None = ...
-    """
-    The number of CPU cores and the number of threads per core for the DB
-    instance class of the DB instance.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    use_default_processor_features: bool | None = ...
-    """
-    Specifies whether the DB instance class of the DB instance uses its
-    default processor features.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    deletion_protection: bool | None = ...
-    """
-    Specifies whether the DB instance has deletion protection enabled. The
-    database can't be deleted when deletion protection is enabled. By
-    default, deletion protection isn't enabled. For more information, see
-    [Deleting a DB
-    Instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html).
-
-    This setting doesn't apply to Amazon Aurora DB instances. You can
-    enable or disable deletion protection for the DB cluster. For more
-    information, see `ModifyDBCluster`. DB instances in a DB cluster can be
-    deleted even when deletion protection is enabled for the DB cluster.
-    """
-    max_allocated_storage: int | None = ...
-    """
-    The upper limit in gibibytes (GiB) to which Amazon RDS can automatically
-    scale the storage of the DB instance.
-
-    For more information about this setting, including limitations that
-    apply to it, see [Managing capacity automatically with Amazon RDS
-    storage
-    autoscaling](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html#USER_PIOPS.Autoscaling)
-    in the *Amazon RDS User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    certificate_rotation_restart: bool | None = ...
-    """
-    Specifies whether the DB instance is restarted when you rotate your
-    SSL/TLS certificate.
-
-    By default, the DB instance is restarted when you rotate your SSL/TLS
-    certificate. The certificate is not updated until the DB instance is
-    restarted.
-
-    Warning:
-        Set this parameter only if you are *not* using SSL/TLS to connect to the
-        DB instance.
-
-    If you are using SSL/TLS to connect to the DB instance, follow the
-    appropriate instructions for your DB engine to rotate your SSL/TLS
-    certificate:
-
-    - For more information about rotating your SSL/TLS certificate for RDS
-      DB engines, see [Rotating Your SSL/TLS
-      Certificate.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL-certificate-rotation.html)
-      in the *Amazon RDS User Guide.*
-
-    - For more information about rotating your SSL/TLS certificate for
-      Aurora DB engines, see [Rotating Your SSL/TLS
-      Certificate](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL-certificate-rotation.html)
-      in the *Amazon Aurora User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    replica_mode: str | None = ...
-    """
-    The open mode of a replica database.
-
-    This parameter is only supported for Db2 DB instances and Oracle DB
-    instances.
-
-    Db2
-
-    :   Standby DB replicas are included in Db2 Advanced Edition (AE), Db2
-        Community Edition (CE), and Db2 Standard Edition (SE). The main use
-        case for standby replicas is cross-Region disaster recovery. Because
-        it doesn't accept user connections, a standby replica can't serve
-        a read-only workload.
-
-        You can create a combination of standby and read-only DB replicas
-        for the same primary DB instance. For more information, see [Working
-        with replicas for Amazon RDS for
-        Db2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-replication.html)
-        in the *Amazon RDS User Guide*.
-
-        To create standby DB replicas for RDS for Db2, set this parameter to
-        `mounted`.
-
-    Oracle
-
-    :   Mounted DB replicas are included in Oracle Database Enterprise
-        Edition. The main use case for mounted replicas is cross-Region
-        disaster recovery. The primary database doesn't use Active Data
-        Guard to transmit information to the mounted replica. Because it
-        doesn't accept user connections, a mounted replica can't serve a
-        read-only workload.
-
-        You can create a combination of mounted and read-only DB replicas
-        for the same primary DB instance. For more information, see [Working
-        with read replicas for Amazon RDS for
-        Oracle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html)
-        in the *Amazon RDS User Guide*.
-
-        For RDS Custom, you must specify this parameter and set it to
-        `mounted`. The value won't be set by default. After replica
-        creation, you can manage the open mode manually.
-    """
-    automation_mode: str | None = ...
-    """
-    The automation mode of the RDS Custom DB instance. If `full`, the DB
-    instance automates monitoring and instance recovery. If `all paused`,
-    the instance pauses automation for the duration set by
-    `ResumeFullAutomationModeMinutes`.
-    """
-    resume_full_automation_mode_minutes: int | None = ...
-    """
-    The number of minutes to pause the automation. When the time period
-    ends, RDS Custom resumes full automation.
-
-    Default: `60`
-
-    Constraints:
-
-    - Must be at least 60.
-
-    - Must be no more than 1,440.
-    """
-    enable_customer_owned_ip: bool | None = ...
-    """
-    Specifies whether to enable a customer-owned IP address (CoIP) for an
-    RDS on Outposts DB instance.
-
-    A *CoIP* provides local or external connectivity to resources in your
-    Outpost subnets through your on-premises network. For some use cases, a
-    CoIP can provide lower latency for connections to the DB instance from
-    outside of its virtual private cloud (VPC) on your local network.
-
-    For more information about RDS on Outposts, see [Working with Amazon RDS
-    on Amazon Web Services
-    Outposts](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-on-outposts.html)
-    in the *Amazon RDS User Guide*.
-
-    For more information about CoIPs, see [Customer-owned IP
-    addresses](https://docs.aws.amazon.com/outposts/latest/userguide/routing.html#ip-addressing)
-    in the *Amazon Web Services Outposts User Guide*.
-    """
-    network_type: str | None = ...
-    """
-    The network type of the DB instance.
-
-    The network type is determined by the `DBSubnetGroup` specified for the
-    DB instance. A `DBSubnetGroup` can support only the IPv4 protocol or the
-    IPv4 and the IPv6 protocols (`DUAL`).
-
-    For more information, see [Working with a DB instance in a
-    VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)
-    in the *Amazon RDS User Guide.*
-
-    Valid Values: `IPV4 | DUAL`
-    """
-    aws_backup_recovery_point_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the recovery point in Amazon Web
-    Services Backup.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    manage_master_user_password: bool | None = ...
-    """
-    Specifies whether to manage the master user password with Amazon Web
-    Services Secrets Manager.
-
-    If the DB instance doesn't manage the master user password with Amazon
-    Web Services Secrets Manager, you can turn on this management. In this
-    case, you can't specify `MasterUserPassword`.
-
-    If the DB instance already manages the master user password with Amazon
-    Web Services Secrets Manager, and you specify that the master user
-    password is not managed with Amazon Web Services Secrets Manager, then
-    you must specify `MasterUserPassword`. In this case, Amazon RDS deletes
-    the secret and uses the new password for the master user specified by
-    `MasterUserPassword`.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide.*
-
-    Constraints:
-
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
-
-    - Can't specify for RDS for Oracle CDB instances in the multi-tenant
-      configuration. Use `ModifyTenantDatabase` instead.
-
-    - Can't specify the parameters `ManageMasterUserPassword` and
-      `MultiTenant` in the same operation.
-    """
-    rotate_master_user_password: bool | None = ...
-    """
-    Specifies whether to rotate the secret managed by Amazon Web Services
-    Secrets Manager for the master user password.
-
-    This setting is valid only if the master user password is managed by RDS
-    in Amazon Web Services Secrets Manager for the DB instance. The secret
-    value contains the updated password.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide.*
-
-    Constraints:
-
-    - You must apply the change immediately when rotating the master user
-      password.
-    """
-    master_user_secret_kms_key_id: str | None = ...
-    """
-    The Amazon Web Services KMS key identifier to encrypt a secret that is
-    automatically generated and managed in Amazon Web Services Secrets
-    Manager.
-
-    This setting is valid only if both of the following conditions are met:
-
-    - The DB instance doesn't manage the master user password in Amazon Web
-      Services Secrets Manager.
-
-      If the DB instance already manages the master user password in Amazon
-      Web Services Secrets Manager, you can't change the KMS key used to
-      encrypt the secret.
-
-    - You are turning on `ManageMasterUserPassword` to manage the master
-      user password in Amazon Web Services Secrets Manager.
-
-      If you are turning on `ManageMasterUserPassword` and don't specify
-      `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is
-      used to encrypt the secret. If the secret is in a different Amazon Web
-      Services account, then you can't use the `aws/secretsmanager` KMS key
-      to encrypt the secret, and you must use a customer managed KMS key.
-
-    The Amazon Web Services KMS key identifier is the key ARN, key ID, alias
-    ARN, or alias name for the KMS key. To use a KMS key in a different
-    Amazon Web Services account, specify the key ARN or alias ARN.
-
-    There is a default KMS key for your Amazon Web Services account. Your
-    Amazon Web Services account has a different default KMS key for each
-    Amazon Web Services Region.
-    """
-    multi_tenant: bool | None = ...
-    """
-    Specifies whether the to convert your DB instance from the single-tenant
-    conﬁguration to the multi-tenant conﬁguration. This parameter is
-    supported only for RDS for Oracle CDB instances.
-
-    During the conversion, RDS creates an initial tenant database and
-    associates the DB name, master user name, character set, and national
-    character set metadata with this database. The tags associated with the
-    instance also propagate to the initial tenant database. You can add more
-    tenant databases to your DB instance by using the `CreateTenantDatabase`
-    operation.
-
-    Warning:
-        The conversion to the multi-tenant configuration is permanent and
-        irreversible, so you can't later convert back to the single-tenant
-        configuration. When you specify this parameter, you must also specify
-        `ApplyImmediately`.
-    """
-    dedicated_log_volume: bool | None = ...
-    """
-    Indicates whether the DB instance has a dedicated log volume (DLV)
-    enabled.
-    """
-    engine: str | None = ...
-    """
-    The target Oracle DB engine when you convert a non-CDB to a CDB. This
-    intermediate step is necessary to upgrade an Oracle Database 19c non-CDB
-    to an Oracle Database 21c CDB.
-
-    Note the following requirements:
-
-    - Make sure that you specify `oracle-ee-cdb` or `oracle-se2-cdb`.
-
-    - Make sure that your DB engine runs Oracle Database 19c with an April
-      2021 or later RU.
-
-    Note the following limitations:
-
-    - You can't convert a CDB to a non-CDB.
-
-    - You can't convert a replica database.
-
-    - You can't convert a non-CDB to a CDB and upgrade the engine version
-      in the same command.
-
-    - You can't convert the existing custom parameter or option group when
-      it has options or parameters that are permanent or persistent. In this
-      situation, the DB instance reverts to the default option and parameter
-      group. To avoid reverting to the default, specify a new parameter
-      group with `--db-parameter-group-name` and a new option group with
-      `--option-group-name`.
-    """
-    additional_storage_volumes: list[ModifyAdditionalStorageVolume] | None = ...
-    """
-    A list of additional storage volumes to modify or delete for the DB
-    instance. You can create up to 3 additional storage volumes. Additional
-    storage volumes are supported for RDS for Oracle and RDS for SQL Server
-    DB instances only.
-    """
-    db_capacity_reservation_identifier: str | None = ...
-    """
-    The identifier or the name of the DB capacity reservation for the DB
-    instance to use. You can specify the identifier, which has the prefix
-    `dbcr-`, or the reservation name. After the modification completes, the
-    DB instance uses reserved capacity from this reservation.
-
-    You can't change the DB capacity reservation of a DB instance on its
-    own. A request that changes the reservation must also change the DB
-    instance class, the Multi-AZ setting, the license model, or the engine.
-    Therefore, this request always changes the configuration of the DB
-    instance.
-
-    If the DB instance already uses the reservation that you specify, this
-    requirement doesn't apply. You can then change another setting, such as
-    the Multi-AZ setting, and keep the reservation.
-
-    For a DB instance that uses no reservation, change `DBInstanceClass` to
-    the DB instance class that the reservation reserves. A reservation
-    reserves capacity for one DB instance class, so that change moves the DB
-    instance onto the reserved capacity. That change also resizes the DB
-    instance, which interrupts it.
-
-    If the DB instance already runs the DB instance class that the
-    reservation reserves, change `MultiAZ` or `LicenseModel` instead. Only
-    RDS for Oracle and RDS for Microsoft SQL Server accept a change of
-    license model, so `MultiAZ` is the remaining choice for every other
-    engine.
-
-    Warning:
-        If you don't specify this parameter, Amazon RDS moves the DB instance
-        to unreserved capacity, and it releases the reserved capacity that the
-        DB instance holds. A request that changes the DB instance class, the
-        Multi-AZ setting, the license model, or the engine moves the DB instance
-        to different hardware, and Amazon RDS places the DB instance on
-        unreserved capacity. Therefore, to keep the DB instance on reserved
-        capacity, specify this parameter in every request that changes any of
-        those settings.
-
-        The DB instance keeps its current reservation until Amazon RDS applies
-        the modification. Until then, the `DBCapacityReservationIdentifier`
-        field of the DB instance still reports that reservation, and
-        `PendingModifiedValues` reports no reservation. Amazon RDS releases the
-        reserved capacity when it moves the DB instance.
-
-    Constraints:
-
-    - If the request changes which DB capacity reservation the DB instance
-      uses, it must also set a new value for `DBInstanceClass`, `MultiAZ`,
-      `LicenseModel`, or `Engine`. The new value must differ from the
-      current value. The only engine change that `ModifyDBInstance` supports
-      is a conversion to the CDB architecture. Repeating the current value
-      doesn't satisfy this requirement. This requirement applies both when
-      the DB instance uses no reservation, and when it moves to a different
-      reservation.
-
-    - The reservation must reserve capacity for the DB instance class that
-      the DB instance uses after the modification, and for the database
-      engine of the DB instance. Therefore, when the request changes
-      `DBInstanceClass`, the reservation reserves capacity for a DB instance
-      class that the DB instance doesn't use today.
-
-    - The reservation must be in the `active` state, and it must not be past
-      its end date.
-
-    - The reservation must have available capacity in each Availability Zone
-      that the DB instance uses after the modification.
-
-    - The reservation must cover the Availability Zone of the DB instance,
-      except when the request changes the DB instance from Multi-AZ to
-      Single-AZ.
-
-    - For a Multi-AZ DB instance, the reservation must cover two or more
-      Availability Zones. A Multi-AZ DB instance uses one unit of reserved
-      capacity in each of two Availability Zones.
-
-    - If the DB instance is already Multi-AZ, the reservation must cover
-      both of its Availability Zones. If the request converts the DB
-      instance to Multi-AZ, the reservation must cover the current
-      Availability Zone of the DB instance, and Amazon RDS chooses the
-      second Availability Zone from the reservation.
-
-    - If the reservation reserves capacity for a specific license model, the
-      license model of the DB instance must match it. Amazon RDS checks the
-      license model only when the request specifies `LicenseModel`.
-
-    - You can't specify this parameter together with a change to
-      `DBSubnetGroupName`.
-
-    - You can't specify this parameter together with a change to both
-      `DBInstanceClass` and `LicenseModel`. Submit those changes as two
-      separate requests.
-
-    - Can't be specified together with a change to `DBInstanceClass` when
-      the request also changes the DB instance from Multi-AZ to Single-AZ.
-
-    - When the request changes the DB instance from Multi-AZ to Single-AZ,
-      the reservation must cover either the primary or the secondary
-      Availability Zone of the DB instance. Amazon RDS keeps the DB instance
-      in its primary Availability Zone, and it removes the standby replica.
-      Therefore, the primary Availability Zone keeps its unit of reserved
-      capacity, and the secondary Availability Zone releases its unit.
-
-    - Can't be specified together with `LicenseModel` while a modification
-      of the DB instance class or the Multi-AZ setting is pending.
-
-    - Can't be specified together with `DBInstanceClass` or `MultiAZ` while
-      a modification of the license model is pending.
-
-    - When a modification is already pending, the reservation must reserve
-      capacity for the DB instance as it will be after both the pending
-      modification and the requested modification complete.
-
-    - The DB subnet group must be in a VPC with default tenancy.
-
-    - The DB subnet group must cover each Availability Zone that the DB
-      instance uses.
-
-    - Isn't supported for an RDS on Outposts DB instance.
-
-    - If the reservation expires within one week, you must also enable
-      `ApplyImmediately`. Otherwise, choose a reservation with a later end
-      date.
-
-    - Amazon RDS holds a unit of reserved capacity for the DB instance when
-      it accepts the request, even when the modification waits for the
-      maintenance window.
-    """
-    tag_specifications: list[TagSpecification] | None = ...
-    """
-    Tags to assign to resources associated with the DB instance.
-
-    Valid Values:
-
-    - `auto-backup` - The DB instance's automated backup.
-    """
-    master_user_authentication_type: str | None = ...
-    """
-    Specifies the authentication type for the master user. With IAM master
-    user authentication, you can change the master DB user to use IAM
-    database authentication.
-
-    You can specify one of the following values:
-
-    - `password` - Use standard database authentication with a password.
-
-    - `iam-db-auth` - Use IAM database authentication for the master user.
-
-    This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
-    engines.
-    """
-    engine_lifecycle_support: str | None = ...
-    """
-    The lifecycle type for this DB instance.
-
-    This setting applies only to RDS for MySQL and RDS for PostgreSQL. For
-    Amazon Aurora DB instances, the engine lifecycle support is managed by
-    the DB cluster.
-
-    You can use this setting to enroll your DB instance into Amazon RDS
-    Extended Support or to opt out. With RDS Extended Support, you can run
-    the selected major engine version on your DB instance past the end of
-    standard support for that engine version. For more information, see
-    [Amazon RDS Extended Support with Amazon
-    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-
-class ModifyDBInstanceInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBInstanceInput`."""
-
-    db_instance_identifier: Required[str]
-    """
-    The identifier of DB instance to modify. This value is stored as a
-    lowercase string.
-
-    Constraints:
-
-    - Must match the identifier of an existing DB instance.
-    """
-    allocated_storage: int | None
-    """
-    The new amount of storage in gibibytes (GiB) to allocate for the DB
-    instance.
-
-    For RDS for Db2, MariaDB, RDS for MySQL, RDS for Oracle, and RDS for
-    PostgreSQL, the value supplied must be at least 10% greater than the
-    current value. Values that are not at least 10% greater than the
-    existing value are rounded up so that they are 10% greater than the
-    current value.
-
-    For the valid values for allocated storage for each engine, see
-    `CreateDBInstance`.
-
-    Constraints:
-
-    - When you increase the allocated storage for a DB instance that uses
-      Provisioned IOPS (`gp3`, `io1`, or `io2` storage type), you must also
-      specify the `Iops` parameter. You can use the current value for
-      `Iops`.
-    """
-    db_instance_class: str | None
-    """
-    The new compute and memory capacity of the DB instance, for example
-    `db.m4.large`. Not all DB instance classes are available in all Amazon
-    Web Services Regions, or for all database engines. For the full list of
-    DB instance classes, and availability for your engine, see [DB Instance
-    Class](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html)
-    in the *Amazon RDS User Guide* or [Aurora DB instance
-    classes](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.DBInstanceClass.html)
-    in the *Amazon Aurora User Guide*. For RDS Custom, see [DB instance
-    class support for RDS Custom for
-    Oracle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-reqs-limits.html#custom-reqs-limits.instances)
-    and [DB instance class support for RDS Custom for SQL
-    Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-reqs-limits-MS.html#custom-reqs-limits.instancesMS).
-
-    If you modify the DB instance class, an outage occurs during the change.
-    The change is applied during the next maintenance window, unless you
-    specify `ApplyImmediately` in your request.
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - If you are modifying the DB instance class and upgrading the engine
-      version at the same time, the currently running engine version must be
-      supported on the specified DB instance class. Otherwise, the operation
-      returns an error. In this case, first run the operation to upgrade the
-      engine version, and then run it again to modify the DB instance class.
-    """
-    db_subnet_group_name: str | None
-    """
-    The new DB subnet group for the DB instance. You can use this parameter
-    to move your DB instance to a different VPC. If your DB instance isn't
-    in a VPC, you can also use this parameter to move your DB instance into
-    a VPC. For more information, see [Working with a DB instance in a
-    VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html#USER_VPC.Non-VPC2VPC)
-    in the *Amazon RDS User Guide*.
-
-    Changing the subnet group causes an outage during the change. The change
-    is applied during the next maintenance window, unless you enable
-    `ApplyImmediately`.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Constraints:
-
-    - If supplied, must match existing DB subnet group.
-
-    Example: `mydbsubnetgroup`
-    """
-    db_security_groups: Sequence[str] | None
-    """
-    A list of DB security groups to authorize on this DB instance. Changing
-    this setting doesn't result in an outage and the change is
-    asynchronously applied as soon as possible.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Constraints:
-
-    - If supplied, must match existing DB security groups.
-    """
-    vpc_security_group_ids: Sequence[str] | None
-    """
-    A list of Amazon EC2 VPC security groups to associate with this DB
-    instance. This change is asynchronously applied as soon as possible.
-
-    This setting doesn't apply to the following DB instances:
-
-    - Amazon Aurora (The associated list of EC2 VPC security groups is
-      managed by the DB cluster. For more information, see
-      `ModifyDBCluster`.)
-
-    - RDS Custom
-
-    Constraints:
-
-    - If supplied, must match existing VPC security group IDs.
-    """
-    apply_immediately: bool | None
-    """
-    Specifies whether the modifications in this request and any pending
-    modifications are asynchronously applied as soon as possible, regardless
-    of the `PreferredMaintenanceWindow` setting for the DB instance. By
-    default, this parameter is disabled.
-
-    If this parameter is disabled, changes to the DB instance are applied
-    during the next maintenance window. Some parameter changes can cause an
-    outage and are applied on the next call to RebootDBInstance, or the next
-    failure reboot. Review the table of parameters in [Modifying a DB
-    Instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html)
-    in the *Amazon RDS User Guide* to see the impact of enabling or
-    disabling `ApplyImmediately` for each modified parameter and to
-    determine when the changes are applied.
-    """
-    master_user_password: str | None
-    """
-    The new password for the master user.
-
-    Changing this parameter doesn't result in an outage and the change is
-    asynchronously applied as soon as possible. Between the time of the
-    request and the completion of the request, the `MasterUserPassword`
-    element exists in the `PendingModifiedValues` element of the operation
-    response.
-
-    Note:
-        Amazon RDS API operations never return the password, so this operation
-        provides a way to regain access to a primary instance user if the
-        password is lost. This includes restoring privileges that might have
-        been accidentally revoked.
-
-    This setting doesn't apply to the following DB instances:
-
-    - Amazon Aurora
-
-      The password for the master user is managed by the DB cluster. For
-      more information, see `ModifyDBCluster`.
-
-    - RDS Custom
-
-    - RDS for Oracle CDBs in the multi-tenant configuration
-
-      Specify the master password in `ModifyTenantDatabase` instead.
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - Can't be specified if `ManageMasterUserPassword` is turned on.
-
-    - Can include any printable ASCII character except \"/\", \"\"\", or
-      \"@\". For RDS for Oracle, can't include the \"&\" (ampersand) or the
-      \"'\" (single quotes) character.
-
-    Length Constraints:
-
-    - RDS for Db2 - Must contain from 8 to 255 characters.
-
-    - RDS for MariaDB - Must contain from 8 to 41 characters.
-
-    - RDS for Microsoft SQL Server - Must contain from 8 to 128 characters.
-
-    - RDS for MySQL - Must contain from 8 to 41 characters.
-
-    - RDS for Oracle - Must contain from 8 to 30 characters.
-
-    - RDS for PostgreSQL - Must contain from 8 to 128 characters.
-    """
-    db_parameter_group_name: str | None
-    """
-    The name of the DB parameter group to apply to the DB instance.
-
-    Changing this setting doesn't result in an outage. The parameter group
-    name itself is changed immediately, but the actual parameter changes are
-    not applied until you reboot the instance without failover. In this
-    case, the DB instance isn't rebooted automatically, and the parameter
-    changes aren't applied during the next maintenance window. However, if
-    you modify dynamic parameters in the newly associated DB parameter
-    group, these changes are applied immediately without a reboot.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - Must be in the same DB parameter group family as the DB instance.
-    """
-    backup_retention_period: int | None
-    """
-    The number of days to retain automated backups. Setting this parameter
-    to a positive number enables backups. Setting this parameter to 0
-    disables automated backups.
-
-    Note:
-        Enabling and disabling backups can result in a brief I/O suspension that
-        lasts from a few seconds to a few minutes, depending on the size and
-        class of your DB instance.
-
-    These changes are applied during the next maintenance window unless the
-    `ApplyImmediately` parameter is enabled for this request. If you change
-    the parameter from one non-zero value to another non-zero value, the
-    change is asynchronously applied as soon as possible.
-
-    This setting doesn't apply to Amazon Aurora DB instances. The retention
-    period for automated backups is managed by the DB cluster. For more
-    information, see `ModifyDBCluster`.
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - Must be a value from 0 to 35.
-
-    - Can't be set to 0 if the DB instance is a source to read replicas.
-
-    - Can't be set to 0 for an RDS Custom for Oracle DB instance.
-    """
-    preferred_backup_window: str | None
-    """
-    The daily time range during which automated backups are created if
-    automated backups are enabled, as determined by the
-    `BackupRetentionPeriod` parameter. Changing this parameter doesn't
-    result in an outage and the change is asynchronously applied as soon as
-    possible. The default is a 30-minute window selected at random from an
-    8-hour block of time for each Amazon Web Services Region. For more
-    information, see [Backup
-    window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow)
-    in the *Amazon RDS User Guide*.
-
-    This setting doesn't apply to Amazon Aurora DB instances. The daily
-    time range for creating automated backups is managed by the DB cluster.
-    For more information, see `ModifyDBCluster`.
-
-    Constraints:
-
-    - Must be in the format `hh24:mi-hh24:mi`.
-
-    - Must be in Universal Coordinated Time (UTC).
-
-    - Must not conflict with the preferred maintenance window.
-
-    - Must be at least 30 minutes.
-    """
-    preferred_maintenance_window: str | None
-    """
-    The weekly time range during which system maintenance can occur, which
-    might result in an outage. Changing this parameter doesn't result in an
-    outage, except in the following situation, and the change is
-    asynchronously applied as soon as possible. If there are pending actions
-    that cause a reboot, and the maintenance window is changed to include
-    the current time, then changing this parameter causes a reboot of the DB
-    instance. If you change this window to the current time, there must be
-    at least 30 minutes between the current time and end of the window to
-    ensure pending changes are applied.
-
-    For more information, see [Amazon RDS Maintenance
-    Window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html#Concepts.DBMaintenance)
-    in the *Amazon RDS User Guide.*
-
-    Default: Uses existing setting
-
-    Constraints:
-
-    - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
-    - The day values must be `mon | tue | wed | thu | fri | sat | sun`.
-
-    - Must be in Universal Coordinated Time (UTC).
-
-    - Must not conflict with the preferred backup window.
-
-    - Must be at least 30 minutes.
-    """
-    multi_az: bool | None
-    """
-    Specifies whether the DB instance is a Multi-AZ deployment. Changing
-    this parameter doesn't result in an outage. The change is applied
-    during the next maintenance window unless the `ApplyImmediately`
-    parameter is enabled for this request.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    engine_version: str | None
-    """
-    The version number of the database engine to upgrade to. Changing this
-    parameter results in an outage and the change is applied during the next
-    maintenance window unless the `ApplyImmediately` parameter is enabled
-    for this request.
-
-    For major version upgrades, if a nondefault DB parameter group is
-    currently in use, a new DB parameter group in the DB parameter group
-    family for the new engine version must be specified. The new DB
-    parameter group can be the default for that DB parameter group family.
-
-    If you specify only a major version, Amazon RDS updates the DB instance
-    to the default minor version if the current minor version is lower. For
-    information about valid engine versions, see `CreateDBInstance`, or call
-    `DescribeDBEngineVersions`.
-
-    If the instance that you're modifying is acting as a read replica, the
-    engine version that you specify must be the same or higher than the
-    version that the source DB instance or cluster is running.
-
-    In RDS Custom for Oracle, this parameter is supported for read replicas
-    only if they are in the `PATCH_DB_FAILURE` lifecycle.
-
-    Constraints:
-
-    - If you are upgrading the engine version and modifying the DB instance
-      class at the same time, the currently running engine version must be
-      supported on the specified DB instance class. Otherwise, the operation
-      returns an error. In this case, first run the operation to upgrade the
-      engine version, and then run it again to modify the DB instance class.
-    """
-    allow_major_version_upgrade: bool | None
-    """
-    Specifies whether major version upgrades are allowed. Changing this
-    parameter doesn't result in an outage and the change is asynchronously
-    applied as soon as possible.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Constraints:
-
-    - Major version upgrades must be allowed when specifying a value for the
-      `EngineVersion` parameter that's a different major version than the
-      DB instance's current version.
-    """
-    auto_minor_version_upgrade: bool | None
-    """
-    Specifies whether minor version upgrades are applied automatically to
-    the DB instance during the maintenance window. An outage occurs when all
-    the following conditions are met:
-
-    - The automatic upgrade is enabled for the maintenance window.
-
-    - A newer minor version is available.
-
-    - RDS has enabled automatic patching for the engine version.
-
-    If any of the preceding conditions isn't met, Amazon RDS applies the
-    change as soon as possible and doesn't cause an outage.
-
-    For an RDS Custom DB instance, don't enable this setting. Otherwise,
-    the operation returns an error.
-
-    For more information about automatic minor version upgrades, see
-    [Automatically upgrading the minor engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html#USER_UpgradeDBInstance.Upgrading.AutoMinorVersionUpgrades).
-    """
-    license_model: str | None
-    """
-    The license model for the DB instance.
-
-    This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.
-
-    Valid Values:
-
-    - RDS for Db2 - `bring-your-own-license`
-
-    - RDS for MariaDB - `general-public-license`
-
-    - RDS for Microsoft SQL Server -
-      `license-included | bring-your-own-media`
-
-    - RDS for MySQL - `general-public-license`
-
-    - RDS for Oracle - `bring-your-own-license | license-included`
-
-    - RDS for PostgreSQL - `postgresql-license`
-    """
-    iops: int | None
-    """
-    The new Provisioned IOPS (I/O operations per second) value for the RDS
-    instance.
-
-    Changing this setting doesn't result in an outage and the change is
-    applied during the next maintenance window unless the `ApplyImmediately`
-    parameter is enabled for this request. If you are migrating from
-    Provisioned IOPS to standard storage, set this value to 0. The DB
-    instance will require a reboot for the change in storage type to take
-    effect.
-
-    If you choose to migrate your DB instance from using standard storage to
-    Provisioned IOPS (io1), or from Provisioned IOPS to standard storage,
-    the process can take time. The duration of the migration depends on
-    several factors such as database load, storage size, storage type
-    (standard or Provisioned IOPS), amount of IOPS provisioned (if any), and
-    the number of prior scale storage operations. Typical migration times
-    are under 24 hours, but the process can take up to several days in some
-    cases. During the migration, the DB instance is available for use, but
-    might experience performance degradation. While the migration takes
-    place, nightly backups for the instance are suspended. No other Amazon
-    RDS operations can take place for the instance, including modifying the
-    instance, rebooting the instance, deleting the instance, creating a read
-    replica for the instance, and creating a DB snapshot of the instance.
-
-    Constraints:
-
-    - For RDS for MariaDB, RDS for MySQL, RDS for Oracle, and RDS for
-      PostgreSQL - The value supplied must be at least 10% greater than the
-      current value. Values that are not at least 10% greater than the
-      existing value are rounded up so that they are 10% greater than the
-      current value.
-
-    - When you increase the Provisioned IOPS, you must also specify the
-      `AllocatedStorage` parameter. You can use the current value for
-      `AllocatedStorage`.
-
-    Default: Uses existing setting
-    """
-    storage_throughput: int | None
-    """
-    The storage throughput value for the DB instance.
-
-    This setting applies only to the `gp3` storage type.
-
-    This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.
-    """
-    option_group_name: str | None
-    """
-    The option group to associate the DB instance with.
-
-    Changing this parameter doesn't result in an outage, with one
-    exception. If the parameter change results in an option group that
-    enables OEM, it can cause a brief period, lasting less than a second,
-    during which new connections are rejected but existing connections
-    aren't interrupted.
-
-    The change is applied during the next maintenance window unless the
-    `ApplyImmediately` parameter is enabled for this request.
-
-    Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance after it is associated with a DB
-    instance.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    new_db_instance_identifier: str | None
-    """
-    The new identifier for the DB instance when renaming a DB instance. When
-    you change the DB instance identifier, an instance reboot occurs
-    immediately if you enable `ApplyImmediately`, or will occur during the
-    next maintenance window if you disable `ApplyImmediately`. This value is
-    stored as a lowercase string.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Constraints:
-
-    - Must contain from 1 to 63 letters, numbers, or hyphens.
-
-    - The first character must be a letter.
-
-    - Can't end with a hyphen or contain two consecutive hyphens.
-
-    Example: `mydbinstance`
-    """
-    storage_type: str | None
-    """
-    The storage type to associate with the DB instance.
-
-    If you specify `io1`, `io2`, or `gp3` you must also include a value for
-    the `Iops` parameter.
-
-    If you choose to migrate your DB instance from using standard storage to
-    gp2 (General Purpose SSD), gp3, or Provisioned IOPS (io1), or from these
-    storage types to standard storage, the process can take time. The
-    duration of the migration depends on several factors such as database
-    load, storage size, storage type (standard or Provisioned IOPS), amount
-    of IOPS provisioned (if any), and the number of prior scale storage
-    operations. Typical migration times are under 24 hours, but the process
-    can take up to several days in some cases. During the migration, the DB
-    instance is available for use, but might experience performance
-    degradation. While the migration takes place, nightly backups for the
-    instance are suspended. No other Amazon RDS operations can take place
-    for the instance, including modifying the instance, rebooting the
-    instance, deleting the instance, creating a read replica for the
-    instance, and creating a DB snapshot of the instance.
-
-    Valid Values: `gp2 | gp3 | io1 | io2 | standard`
-
-    Default: `io1`, if the `Iops` parameter is specified. Otherwise, `gp2`.
-    """
-    tde_credential_arn: str | None
-    """
-    The ARN from the key store with which to associate the instance for TDE
-    encryption.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    tde_credential_password: str | None
-    """
-    The password for the given ARN from the key store in order to access the
-    device.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    ca_certificate_identifier: str | None
-    """
-    The CA certificate identifier to use for the DB instance's server
-    certificate.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    For more information, see [Using SSL/TLS to encrypt a connection to a DB
-    instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon RDS User Guide* and [Using SSL/TLS to encrypt a
-    connection to a DB
-    cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    domain: str | None
-    """
-    The Active Directory directory ID to move the DB instance to. Specify
-    `none` to remove the instance from its current domain. You must create
-    the domain before this operation. Currently, you can create only Db2,
-    MySQL, Microsoft SQL Server, Oracle, and PostgreSQL DB instances in an
-    Active Directory Domain.
-
-    For more information, see [Kerberos
-    Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/kerberos-authentication.html)
-    in the *Amazon RDS User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    domain_fqdn: str | None
-    """
-    The fully qualified domain name (FQDN) of an Active Directory domain.
-
-    Constraints:
-
-    - Can't be longer than 64 characters.
-
-    Example: `mymanagedADtest.mymanagedAD.mydomain`
-    """
-    domain_ou: str | None
-    """
-    The Active Directory organizational unit for your DB instance to join.
-
-    Constraints:
-
-    - Must be in the distinguished name format.
-
-    Example:
-    `OU=mymanagedADtestOU,DC=mymanagedADtest,DC=mymanagedAD,DC=mydomain`
-    """
-    domain_auth_secret_arn: str | None
-    """
-    The ARN for the Secrets Manager secret with the credentials for the user
-    joining the domain.
-
-    Example:
-    `arn:aws:secretsmanager:region:account-number:secret:myselfmanagedADtestsecret-123456`
-    """
-    domain_dns_ips: Sequence[str] | None
-    """
-    The IPv4 DNS IP addresses of your primary and secondary Active Directory
-    domain controllers.
-
-    Constraints:
-
-    - Two IP addresses must be provided. If there isn't a secondary domain
-      controller, use the IP address of the primary domain controller for
-      both entries in the list.
-
-    Example: `123.124.125.126,234.235.236.237`
-    """
-    disable_domain: bool | None
-    """
-    Specifies whether to remove the DB instance from the Active Directory
-    domain.
-    """
-    copy_tags_to_snapshot: bool | None
-    """
-    Specifies whether to copy all tags from the DB instance to snapshots of
-    the DB instance. By default, tags aren't copied.
-
-    This setting doesn't apply to Amazon Aurora DB instances. Copying tags
-    to snapshots is managed by the DB cluster. Setting this value for an
-    Aurora DB instance has no effect on the DB cluster setting. For more
-    information, see `ModifyDBCluster`.
-    """
-    monitoring_interval: int | None
-    """
-    The interval, in seconds, between points when Enhanced Monitoring
-    metrics are collected for the DB instance. To disable collection of
-    Enhanced Monitoring metrics, specify `0`.
-
-    If `MonitoringRoleArn` is specified, set `MonitoringInterval` to a value
-    other than `0`.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Valid Values: `0 | 1 | 5 | 10 | 15 | 30 | 60`
-
-    Default: `0`
-    """
-    db_port_number: int | None
-    """
-    The port number on which the database accepts connections.
-
-    The value of the `DBPortNumber` parameter must not match any of the port
-    values specified for options in the option group for the DB instance.
-
-    If you change the `DBPortNumber` value, your database restarts
-    regardless of the value of the `ApplyImmediately` parameter.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Valid Values: `1150-65535`
-
-    Default:
-
-    - Amazon Aurora - `3306`
-
-    - RDS for Db2 - `50000`
-
-    - RDS for MariaDB - `3306`
-
-    - RDS for Microsoft SQL Server - `1433`
-
-    - RDS for MySQL - `3306`
-
-    - RDS for Oracle - `1521`
-
-    - RDS for PostgreSQL - `5432`
-
-    Constraints:
-
-    - For RDS for Microsoft SQL Server, the value can't be `1234`, `1434`,
-      `3260`, `3343`, `3389`, `47001`, or `49152-49156`.
-    """
-    publicly_accessible: bool | None
-    """
-    Specifies whether the DB instance is publicly accessible.
-
-    When the DB instance is publicly accessible and you connect from outside
-    of the DB instance's virtual private cloud (VPC), its Domain Name
-    System (DNS) endpoint resolves to the public IP address. When you
-    connect from within the same VPC as the DB instance, the endpoint
-    resolves to the private IP address. Access to the DB instance is
-    ultimately controlled by the security group it uses. That public access
-    isn't permitted if the security group assigned to the DB instance
-    doesn't permit it.
-
-    When the DB instance isn't publicly accessible, it is an internal DB
-    instance with a DNS name that resolves to a private IP address.
-
-    `PubliclyAccessible` only applies to DB instances in a VPC. The DB
-    instance must be part of a public subnet and `PubliclyAccessible` must
-    be enabled for it to be publicly accessible.
-
-    Changes to the `PubliclyAccessible` parameter are applied immediately
-    regardless of the value of the `ApplyImmediately` parameter.
-    """
-    monitoring_role_arn: str | None
-    """
-    The ARN for the IAM role that permits RDS to send enhanced monitoring
-    metrics to Amazon CloudWatch Logs. For example,
-    `arn:aws:iam:123456789012:role/emaccess`. For information on creating a
-    monitoring role, see [To create an IAM role for Amazon RDS Enhanced
-    Monitoring](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Monitoring.html#USER_Monitoring.OS.IAMRole)
-    in the *Amazon RDS User Guide.*
-
-    If `MonitoringInterval` is set to a value other than `0`, supply a
-    `MonitoringRoleArn` value.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    domain_iam_role_name: str | None
-    """
-    The name of the IAM role to use when making API calls to the Directory
-    Service.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    promotion_tier: int | None
-    """
-    The order of priority in which an Aurora Replica is promoted to the
-    primary instance after a failure of the existing primary instance. For
-    more information, see [Fault Tolerance for an Aurora DB
-    Cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html#Aurora.Managing.FaultTolerance)
-    in the *Amazon Aurora User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Default: `1`
-
-    Valid Values: `0 - 15`
-    """
-    enable_iam_database_authentication: bool | None
-    """
-    Specifies whether to enable mapping of Amazon Web Services Identity and
-    Access Management (IAM) accounts to database accounts. By default,
-    mapping isn't enabled.
-
-    This setting doesn't apply to Amazon Aurora. Mapping Amazon Web
-    Services IAM accounts to database accounts is managed by the DB cluster.
-
-    For more information about IAM database authentication, see [IAM
-    Database Authentication for MySQL and
-    PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html)
-    in the *Amazon RDS User Guide.*
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    database_insights_mode: str | None
-    """
-    Specifies the mode of Database Insights to enable for the DB instance.
-
-    Note:
-        Aurora DB instances inherit this value from the DB cluster, so you
-        can't change this value.
-    """
-    enable_performance_insights: bool | None
-    """
-    Specifies whether to enable Performance Insights for the DB instance.
-
-    For more information, see [Using Amazon Performance
-    Insights](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html)
-    in the *Amazon RDS User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    performance_insights_kms_key_id: str | None
-    """
-    The Amazon Web Services KMS key identifier for encryption of Performance
-    Insights data.
-
-    The Amazon Web Services KMS key identifier is the key ARN, key ID, alias
-    ARN, or alias name for the KMS key.
-
-    If you don't specify a value for `PerformanceInsightsKMSKeyId`, then
-    Amazon RDS uses your default KMS key. There is a default KMS key for
-    your Amazon Web Services account. Your Amazon Web Services account has a
-    different default KMS key for each Amazon Web Services Region.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    performance_insights_retention_period: int | None
-    """
-    The number of days to retain Performance Insights data.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    Valid Values:
-
-    - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
-    - `731`
-
-    Default: `7` days
-
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS returns an error.
-    """
-    cloudwatch_logs_export_configuration: (
-        CloudwatchLogsExportConfiguration | CloudwatchLogsExportConfigurationDict | None
-    )
-    """
-    The log types to be enabled for export to CloudWatch Logs for a specific
-    DB instance.
-
-    A change to the `CloudwatchLogsExportConfiguration` parameter is always
-    applied to the DB instance immediately. Therefore, the
-    `ApplyImmediately` parameter has no effect.
-
-    This setting doesn't apply to RDS Custom DB instances.
-
-    The following values are valid for each DB engine:
-
-    - Aurora MySQL -
-      `audit | error | general | slowquery | iam-db-auth-error`
-
-    - Aurora PostgreSQL - `postgresql | iam-db-auth-error`
-
-    - RDS for MySQL - `error | general | slowquery | iam-db-auth-error`
-
-    - RDS for PostgreSQL - `postgresql | upgrade | iam-db-auth-error`
-
-    For more information about exporting CloudWatch Logs for Amazon RDS, see
-    [Publishing Database Logs to Amazon CloudWatch
-    Logs](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch)
-    in the *Amazon RDS User Guide*.
-
-    For more information about exporting CloudWatch Logs for Amazon Aurora,
-    see [Publishing Database Logs to Amazon CloudWatch
-    Logs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_LogAccess.html#USER_LogAccess.Procedural.UploadtoCloudWatch)
-    in the *Amazon Aurora User Guide*.
-    """
-    processor_features: Sequence[ProcessorFeature | ProcessorFeatureDict] | None
-    """
-    The number of CPU cores and the number of threads per core for the DB
-    instance class of the DB instance.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    use_default_processor_features: bool | None
-    """
-    Specifies whether the DB instance class of the DB instance uses its
-    default processor features.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    deletion_protection: bool | None
-    """
-    Specifies whether the DB instance has deletion protection enabled. The
-    database can't be deleted when deletion protection is enabled. By
-    default, deletion protection isn't enabled. For more information, see
-    [Deleting a DB
-    Instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html).
-
-    This setting doesn't apply to Amazon Aurora DB instances. You can
-    enable or disable deletion protection for the DB cluster. For more
-    information, see `ModifyDBCluster`. DB instances in a DB cluster can be
-    deleted even when deletion protection is enabled for the DB cluster.
-    """
-    max_allocated_storage: int | None
-    """
-    The upper limit in gibibytes (GiB) to which Amazon RDS can automatically
-    scale the storage of the DB instance.
-
-    For more information about this setting, including limitations that
-    apply to it, see [Managing capacity automatically with Amazon RDS
-    storage
-    autoscaling](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html#USER_PIOPS.Autoscaling)
-    in the *Amazon RDS User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    certificate_rotation_restart: bool | None
-    """
-    Specifies whether the DB instance is restarted when you rotate your
-    SSL/TLS certificate.
-
-    By default, the DB instance is restarted when you rotate your SSL/TLS
-    certificate. The certificate is not updated until the DB instance is
-    restarted.
-
-    Warning:
-        Set this parameter only if you are *not* using SSL/TLS to connect to the
-        DB instance.
-
-    If you are using SSL/TLS to connect to the DB instance, follow the
-    appropriate instructions for your DB engine to rotate your SSL/TLS
-    certificate:
-
-    - For more information about rotating your SSL/TLS certificate for RDS
-      DB engines, see [Rotating Your SSL/TLS
-      Certificate.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL-certificate-rotation.html)
-      in the *Amazon RDS User Guide.*
-
-    - For more information about rotating your SSL/TLS certificate for
-      Aurora DB engines, see [Rotating Your SSL/TLS
-      Certificate](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL-certificate-rotation.html)
-      in the *Amazon Aurora User Guide*.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    replica_mode: str | None
-    """
-    The open mode of a replica database.
-
-    This parameter is only supported for Db2 DB instances and Oracle DB
-    instances.
-
-    Db2
-
-    :   Standby DB replicas are included in Db2 Advanced Edition (AE), Db2
-        Community Edition (CE), and Db2 Standard Edition (SE). The main use
-        case for standby replicas is cross-Region disaster recovery. Because
-        it doesn't accept user connections, a standby replica can't serve
-        a read-only workload.
-
-        You can create a combination of standby and read-only DB replicas
-        for the same primary DB instance. For more information, see [Working
-        with replicas for Amazon RDS for
-        Db2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-replication.html)
-        in the *Amazon RDS User Guide*.
-
-        To create standby DB replicas for RDS for Db2, set this parameter to
-        `mounted`.
-
-    Oracle
-
-    :   Mounted DB replicas are included in Oracle Database Enterprise
-        Edition. The main use case for mounted replicas is cross-Region
-        disaster recovery. The primary database doesn't use Active Data
-        Guard to transmit information to the mounted replica. Because it
-        doesn't accept user connections, a mounted replica can't serve a
-        read-only workload.
-
-        You can create a combination of mounted and read-only DB replicas
-        for the same primary DB instance. For more information, see [Working
-        with read replicas for Amazon RDS for
-        Oracle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html)
-        in the *Amazon RDS User Guide*.
-
-        For RDS Custom, you must specify this parameter and set it to
-        `mounted`. The value won't be set by default. After replica
-        creation, you can manage the open mode manually.
-    """
-    automation_mode: str | None
-    """
-    The automation mode of the RDS Custom DB instance. If `full`, the DB
-    instance automates monitoring and instance recovery. If `all paused`,
-    the instance pauses automation for the duration set by
-    `ResumeFullAutomationModeMinutes`.
-    """
-    resume_full_automation_mode_minutes: int | None
-    """
-    The number of minutes to pause the automation. When the time period
-    ends, RDS Custom resumes full automation.
-
-    Default: `60`
-
-    Constraints:
-
-    - Must be at least 60.
-
-    - Must be no more than 1,440.
-    """
-    enable_customer_owned_ip: bool | None
-    """
-    Specifies whether to enable a customer-owned IP address (CoIP) for an
-    RDS on Outposts DB instance.
-
-    A *CoIP* provides local or external connectivity to resources in your
-    Outpost subnets through your on-premises network. For some use cases, a
-    CoIP can provide lower latency for connections to the DB instance from
-    outside of its virtual private cloud (VPC) on your local network.
-
-    For more information about RDS on Outposts, see [Working with Amazon RDS
-    on Amazon Web Services
-    Outposts](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-on-outposts.html)
-    in the *Amazon RDS User Guide*.
-
-    For more information about CoIPs, see [Customer-owned IP
-    addresses](https://docs.aws.amazon.com/outposts/latest/userguide/routing.html#ip-addressing)
-    in the *Amazon Web Services Outposts User Guide*.
-    """
-    network_type: str | None
-    """
-    The network type of the DB instance.
-
-    The network type is determined by the `DBSubnetGroup` specified for the
-    DB instance. A `DBSubnetGroup` can support only the IPv4 protocol or the
-    IPv4 and the IPv6 protocols (`DUAL`).
-
-    For more information, see [Working with a DB instance in a
-    VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)
-    in the *Amazon RDS User Guide.*
-
-    Valid Values: `IPV4 | DUAL`
-    """
-    aws_backup_recovery_point_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the recovery point in Amazon Web
-    Services Backup.
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-    manage_master_user_password: bool | None
-    """
-    Specifies whether to manage the master user password with Amazon Web
-    Services Secrets Manager.
-
-    If the DB instance doesn't manage the master user password with Amazon
-    Web Services Secrets Manager, you can turn on this management. In this
-    case, you can't specify `MasterUserPassword`.
-
-    If the DB instance already manages the master user password with Amazon
-    Web Services Secrets Manager, and you specify that the master user
-    password is not managed with Amazon Web Services Secrets Manager, then
-    you must specify `MasterUserPassword`. In this case, Amazon RDS deletes
-    the secret and uses the new password for the master user specified by
-    `MasterUserPassword`.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide.*
-
-    Constraints:
-
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
-
-    - Can't specify for RDS for Oracle CDB instances in the multi-tenant
-      configuration. Use `ModifyTenantDatabase` instead.
-
-    - Can't specify the parameters `ManageMasterUserPassword` and
-      `MultiTenant` in the same operation.
-    """
-    rotate_master_user_password: bool | None
-    """
-    Specifies whether to rotate the secret managed by Amazon Web Services
-    Secrets Manager for the master user password.
-
-    This setting is valid only if the master user password is managed by RDS
-    in Amazon Web Services Secrets Manager for the DB instance. The secret
-    value contains the updated password.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide.*
-
-    Constraints:
-
-    - You must apply the change immediately when rotating the master user
-      password.
-    """
-    master_user_secret_kms_key_id: str | None
-    """
-    The Amazon Web Services KMS key identifier to encrypt a secret that is
-    automatically generated and managed in Amazon Web Services Secrets
-    Manager.
-
-    This setting is valid only if both of the following conditions are met:
-
-    - The DB instance doesn't manage the master user password in Amazon Web
-      Services Secrets Manager.
-
-      If the DB instance already manages the master user password in Amazon
-      Web Services Secrets Manager, you can't change the KMS key used to
-      encrypt the secret.
-
-    - You are turning on `ManageMasterUserPassword` to manage the master
-      user password in Amazon Web Services Secrets Manager.
-
-      If you are turning on `ManageMasterUserPassword` and don't specify
-      `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is
-      used to encrypt the secret. If the secret is in a different Amazon Web
-      Services account, then you can't use the `aws/secretsmanager` KMS key
-      to encrypt the secret, and you must use a customer managed KMS key.
-
-    The Amazon Web Services KMS key identifier is the key ARN, key ID, alias
-    ARN, or alias name for the KMS key. To use a KMS key in a different
-    Amazon Web Services account, specify the key ARN or alias ARN.
-
-    There is a default KMS key for your Amazon Web Services account. Your
-    Amazon Web Services account has a different default KMS key for each
-    Amazon Web Services Region.
-    """
-    multi_tenant: bool | None
-    """
-    Specifies whether the to convert your DB instance from the single-tenant
-    conﬁguration to the multi-tenant conﬁguration. This parameter is
-    supported only for RDS for Oracle CDB instances.
-
-    During the conversion, RDS creates an initial tenant database and
-    associates the DB name, master user name, character set, and national
-    character set metadata with this database. The tags associated with the
-    instance also propagate to the initial tenant database. You can add more
-    tenant databases to your DB instance by using the `CreateTenantDatabase`
-    operation.
-
-    Warning:
-        The conversion to the multi-tenant configuration is permanent and
-        irreversible, so you can't later convert back to the single-tenant
-        configuration. When you specify this parameter, you must also specify
-        `ApplyImmediately`.
-    """
-    dedicated_log_volume: bool | None
-    """
-    Indicates whether the DB instance has a dedicated log volume (DLV)
-    enabled.
-    """
-    engine: str | None
-    """
-    The target Oracle DB engine when you convert a non-CDB to a CDB. This
-    intermediate step is necessary to upgrade an Oracle Database 19c non-CDB
-    to an Oracle Database 21c CDB.
-
-    Note the following requirements:
-
-    - Make sure that you specify `oracle-ee-cdb` or `oracle-se2-cdb`.
-
-    - Make sure that your DB engine runs Oracle Database 19c with an April
-      2021 or later RU.
-
-    Note the following limitations:
-
-    - You can't convert a CDB to a non-CDB.
-
-    - You can't convert a replica database.
-
-    - You can't convert a non-CDB to a CDB and upgrade the engine version
-      in the same command.
-
-    - You can't convert the existing custom parameter or option group when
-      it has options or parameters that are permanent or persistent. In this
-      situation, the DB instance reverts to the default option and parameter
-      group. To avoid reverting to the default, specify a new parameter
-      group with `--db-parameter-group-name` and a new option group with
-      `--option-group-name`.
-    """
-    additional_storage_volumes: (
-        Sequence[ModifyAdditionalStorageVolume | ModifyAdditionalStorageVolumeDict]
-        | None
-    )
-    """
-    A list of additional storage volumes to modify or delete for the DB
-    instance. You can create up to 3 additional storage volumes. Additional
-    storage volumes are supported for RDS for Oracle and RDS for SQL Server
-    DB instances only.
-    """
-    db_capacity_reservation_identifier: str | None
-    """
-    The identifier or the name of the DB capacity reservation for the DB
-    instance to use. You can specify the identifier, which has the prefix
-    `dbcr-`, or the reservation name. After the modification completes, the
-    DB instance uses reserved capacity from this reservation.
-
-    You can't change the DB capacity reservation of a DB instance on its
-    own. A request that changes the reservation must also change the DB
-    instance class, the Multi-AZ setting, the license model, or the engine.
-    Therefore, this request always changes the configuration of the DB
-    instance.
-
-    If the DB instance already uses the reservation that you specify, this
-    requirement doesn't apply. You can then change another setting, such as
-    the Multi-AZ setting, and keep the reservation.
-
-    For a DB instance that uses no reservation, change `DBInstanceClass` to
-    the DB instance class that the reservation reserves. A reservation
-    reserves capacity for one DB instance class, so that change moves the DB
-    instance onto the reserved capacity. That change also resizes the DB
-    instance, which interrupts it.
-
-    If the DB instance already runs the DB instance class that the
-    reservation reserves, change `MultiAZ` or `LicenseModel` instead. Only
-    RDS for Oracle and RDS for Microsoft SQL Server accept a change of
-    license model, so `MultiAZ` is the remaining choice for every other
-    engine.
-
-    Warning:
-        If you don't specify this parameter, Amazon RDS moves the DB instance
-        to unreserved capacity, and it releases the reserved capacity that the
-        DB instance holds. A request that changes the DB instance class, the
-        Multi-AZ setting, the license model, or the engine moves the DB instance
-        to different hardware, and Amazon RDS places the DB instance on
-        unreserved capacity. Therefore, to keep the DB instance on reserved
-        capacity, specify this parameter in every request that changes any of
-        those settings.
-
-        The DB instance keeps its current reservation until Amazon RDS applies
-        the modification. Until then, the `DBCapacityReservationIdentifier`
-        field of the DB instance still reports that reservation, and
-        `PendingModifiedValues` reports no reservation. Amazon RDS releases the
-        reserved capacity when it moves the DB instance.
-
-    Constraints:
-
-    - If the request changes which DB capacity reservation the DB instance
-      uses, it must also set a new value for `DBInstanceClass`, `MultiAZ`,
-      `LicenseModel`, or `Engine`. The new value must differ from the
-      current value. The only engine change that `ModifyDBInstance` supports
-      is a conversion to the CDB architecture. Repeating the current value
-      doesn't satisfy this requirement. This requirement applies both when
-      the DB instance uses no reservation, and when it moves to a different
-      reservation.
-
-    - The reservation must reserve capacity for the DB instance class that
-      the DB instance uses after the modification, and for the database
-      engine of the DB instance. Therefore, when the request changes
-      `DBInstanceClass`, the reservation reserves capacity for a DB instance
-      class that the DB instance doesn't use today.
-
-    - The reservation must be in the `active` state, and it must not be past
-      its end date.
-
-    - The reservation must have available capacity in each Availability Zone
-      that the DB instance uses after the modification.
-
-    - The reservation must cover the Availability Zone of the DB instance,
-      except when the request changes the DB instance from Multi-AZ to
-      Single-AZ.
-
-    - For a Multi-AZ DB instance, the reservation must cover two or more
-      Availability Zones. A Multi-AZ DB instance uses one unit of reserved
-      capacity in each of two Availability Zones.
-
-    - If the DB instance is already Multi-AZ, the reservation must cover
-      both of its Availability Zones. If the request converts the DB
-      instance to Multi-AZ, the reservation must cover the current
-      Availability Zone of the DB instance, and Amazon RDS chooses the
-      second Availability Zone from the reservation.
-
-    - If the reservation reserves capacity for a specific license model, the
-      license model of the DB instance must match it. Amazon RDS checks the
-      license model only when the request specifies `LicenseModel`.
-
-    - You can't specify this parameter together with a change to
-      `DBSubnetGroupName`.
-
-    - You can't specify this parameter together with a change to both
-      `DBInstanceClass` and `LicenseModel`. Submit those changes as two
-      separate requests.
-
-    - Can't be specified together with a change to `DBInstanceClass` when
-      the request also changes the DB instance from Multi-AZ to Single-AZ.
-
-    - When the request changes the DB instance from Multi-AZ to Single-AZ,
-      the reservation must cover either the primary or the secondary
-      Availability Zone of the DB instance. Amazon RDS keeps the DB instance
-      in its primary Availability Zone, and it removes the standby replica.
-      Therefore, the primary Availability Zone keeps its unit of reserved
-      capacity, and the secondary Availability Zone releases its unit.
-
-    - Can't be specified together with `LicenseModel` while a modification
-      of the DB instance class or the Multi-AZ setting is pending.
-
-    - Can't be specified together with `DBInstanceClass` or `MultiAZ` while
-      a modification of the license model is pending.
-
-    - When a modification is already pending, the reservation must reserve
-      capacity for the DB instance as it will be after both the pending
-      modification and the requested modification complete.
-
-    - The DB subnet group must be in a VPC with default tenancy.
-
-    - The DB subnet group must cover each Availability Zone that the DB
-      instance uses.
-
-    - Isn't supported for an RDS on Outposts DB instance.
-
-    - If the reservation expires within one week, you must also enable
-      `ApplyImmediately`. Otherwise, choose a reservation with a later end
-      date.
-
-    - Amazon RDS holds a unit of reserved capacity for the DB instance when
-      it accepts the request, even when the modification waits for the
-      maintenance window.
-    """
-    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
-    """
-    Tags to assign to resources associated with the DB instance.
-
-    Valid Values:
-
-    - `auto-backup` - The DB instance's automated backup.
-    """
-    master_user_authentication_type: str | None
-    """
-    Specifies the authentication type for the master user. With IAM master
-    user authentication, you can change the master DB user to use IAM
-    database authentication.
-
-    You can specify one of the following values:
-
-    - `password` - Use standard database authentication with a password.
-
-    - `iam-db-auth` - Use IAM database authentication for the master user.
-
-    This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
-    engines.
-    """
-    engine_lifecycle_support: str | None
-    """
-    The lifecycle type for this DB instance.
-
-    This setting applies only to RDS for MySQL and RDS for PostgreSQL. For
-    Amazon Aurora DB instances, the engine lifecycle support is managed by
-    the DB cluster.
-
-    You can use this setting to enroll your DB instance into Amazon RDS
-    Extended Support or to opt out. With RDS Extended Support, you can run
-    the selected major engine version on your DB instance past the end of
-    standard support for that engine version. For more information, see
-    [Amazon RDS Extended Support with Amazon
-    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
-    in the *Amazon RDS User Guide*.
-
-    Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
-
-    This setting doesn't apply to RDS Custom DB instances.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBInstanceOutput(_SerdeShape):
-    """Dataclass for ModifyDBInstanceOutput structure."""
-
-    db_instance: DBInstance | None = ...
-    """
-    Contains the details of an Amazon RDS DB instance.
-
-    This data type is used as a response element in the operations
-    `CreateDBInstance`, `CreateDBInstanceReadReplica`, `DeleteDBInstance`,
-    `DescribeDBInstances`, `ModifyDBInstance`, `PromoteReadReplica`,
-    `RebootDBInstance`, `RestoreDBInstanceFromDBSnapshot`,
-    `RestoreDBInstanceFromS3`, `RestoreDBInstanceToPointInTime`,
-    `StartDBInstance`, and `StopDBInstance`.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBParameterGroupInput(_SerdeShape):
-    """"""
-
-    db_parameter_group_name: str | None = ...
-    """
-    The name of the DB parameter group.
-
-    Constraints:
-
-    - If supplied, must match the name of an existing `DBParameterGroup`.
-    """
-    parameters: list[Parameter] | None = ...
-    """
-    An array of parameter names, values, and the application methods for the
-    parameter update. At least one parameter name, value, and application
-    method must be supplied; later arguments are optional. A maximum of 20
-    parameters can be modified in a single request.
-
-    Valid Values (for the application method): `immediate | pending-reboot`
-
-    You can use the `immediate` value with dynamic parameters only. You can
-    use the `pending-reboot` value for both dynamic and static parameters.
-
-    When the application method is `immediate`, changes to dynamic
-    parameters are applied immediately to the DB instances associated with
-    the parameter group.
-
-    When the application method is `pending-reboot`, changes to dynamic and
-    static parameters are applied after a reboot without failover to the DB
-    instances associated with the parameter group.
-
-    Note:
-        You can't use `pending-reboot` with dynamic parameters on RDS for SQL
-        Server DB instances. Use `immediate`.
-
-    For more information on modifying DB parameters, see [Working with DB
-    parameter
-    groups](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.html)
-    in the *Amazon RDS User Guide*.
-    """
-
-class ModifyDBParameterGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBParameterGroupInput`."""
-
-    db_parameter_group_name: Required[str]
-    """
-    The name of the DB parameter group.
-
-    Constraints:
-
-    - If supplied, must match the name of an existing `DBParameterGroup`.
-    """
-    parameters: Required[Sequence[Parameter | ParameterDict]]
-    """
-    An array of parameter names, values, and the application methods for the
-    parameter update. At least one parameter name, value, and application
-    method must be supplied; later arguments are optional. A maximum of 20
-    parameters can be modified in a single request.
-
-    Valid Values (for the application method): `immediate | pending-reboot`
-
-    You can use the `immediate` value with dynamic parameters only. You can
-    use the `pending-reboot` value for both dynamic and static parameters.
-
-    When the application method is `immediate`, changes to dynamic
-    parameters are applied immediately to the DB instances associated with
-    the parameter group.
-
-    When the application method is `pending-reboot`, changes to dynamic and
-    static parameters are applied after a reboot without failover to the DB
-    instances associated with the parameter group.
-
-    Note:
-        You can't use `pending-reboot` with dynamic parameters on RDS for SQL
-        Server DB instances. Use `immediate`.
-
-    For more information on modifying DB parameters, see [Working with DB
-    parameter
-    groups](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.html)
-    in the *Amazon RDS User Guide*.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBParameterGroupOutput(_SerdeShape):
-    """
-    Contains the result of a successful invocation of the
-    `ModifyDBParameterGroup` or `ResetDBParameterGroup` operation.
-    """
-
-    db_parameter_group_name: str | None = ...
-    """The name of the DB parameter group."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBProxyEndpointInput(_SerdeShape):
-    """Dataclass for ModifyDBProxyEndpointInput structure."""
-
-    db_proxy_endpoint_name: str | None = ...
-    """
-    The name of the DB proxy sociated with the DB proxy endpoint that you
-    want to modify.
-    """
-    new_db_proxy_endpoint_name: str | None = ...
-    """
-    The new identifier for the `DBProxyEndpoint`. An identifier must begin
-    with a letter and must contain only ASCII letters, digits, and hyphens;
-    it can't end with a hyphen or contain two consecutive hyphens.
-    """
-    vpc_security_group_ids: list[str] | None = ...
-    """
-    The VPC security group IDs for the DB proxy endpoint. When the DB proxy
-    endpoint uses a different VPC than the original proxy, you also specify
-    a different set of security group IDs than for the original proxy.
-    """
-
-class ModifyDBProxyEndpointInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBProxyEndpointInput`."""
-
-    db_proxy_endpoint_name: Required[str]
-    """
-    The name of the DB proxy sociated with the DB proxy endpoint that you
-    want to modify.
-    """
-    new_db_proxy_endpoint_name: str | None
-    """
-    The new identifier for the `DBProxyEndpoint`. An identifier must begin
-    with a letter and must contain only ASCII letters, digits, and hyphens;
-    it can't end with a hyphen or contain two consecutive hyphens.
-    """
-    vpc_security_group_ids: Sequence[str] | None
-    """
-    The VPC security group IDs for the DB proxy endpoint. When the DB proxy
-    endpoint uses a different VPC than the original proxy, you also specify
-    a different set of security group IDs than for the original proxy.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBProxyEndpointOutput(_SerdeShape):
-    """Dataclass for ModifyDBProxyEndpointOutput structure."""
-
-    db_proxy_endpoint: DBProxyEndpoint | None = ...
-    """
-    The `DBProxyEndpoint` object representing the new settings for the DB
-    proxy endpoint.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBProxyInput(_SerdeShape):
-    """Dataclass for ModifyDBProxyInput structure."""
-
-    db_proxy_name: str | None = ...
-    """The identifier for the `DBProxy` to modify."""
-    new_db_proxy_name: str | None = ...
-    """
-    The new identifier for the `DBProxy`. An identifier must begin with a
-    letter and must contain only ASCII letters, digits, and hyphens; it
-    can't end with a hyphen or contain two consecutive hyphens.
-    """
-    default_auth_scheme: str | None = ...
-    """
-    The default authentication scheme that the proxy uses for client
-    connections to the proxy and connections from the proxy to the
-    underlying database. Valid values are `NONE` and `IAM_AUTH`. When set to
-    `IAM_AUTH`, the proxy uses end-to-end IAM authentication to connect to
-    the database.
-    """
-    auth: list[UserAuthConfig] | None = ...
-    """The new authentication settings for the `DBProxy`."""
-    require_tls: bool | None = ...
-    """
-    Whether Transport Layer Security (TLS) encryption is required for
-    connections to the proxy. By enabling this setting, you can enforce
-    encrypted TLS connections to the proxy, even if the associated database
-    doesn't use TLS.
-    """
-    idle_client_timeout: int | None = ...
-    """
-    The number of seconds that a connection to the proxy can be inactive
-    before the proxy disconnects it. You can set this value higher or lower
-    than the connection timeout limit for the associated database.
-    """
-    debug_logging: bool | None = ...
-    """
-    Specifies whether the proxy logs detailed connection and query
-    information. When you enable `DebugLogging`, the proxy captures
-    connection details and connection pool behavior from your queries. Debug
-    logging increases CloudWatch costs and can impact proxy performance.
-    Enable this option only when you need to troubleshoot connection or
-    performance issues.
-    """
-    role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the IAM role that the proxy uses to
-    access secrets in Amazon Web Services Secrets Manager.
-    """
-    security_groups: list[str] | None = ...
-    """The new list of security groups for the `DBProxy`."""
-
-class ModifyDBProxyInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBProxyInput`."""
-
-    db_proxy_name: Required[str]
-    """The identifier for the `DBProxy` to modify."""
-    new_db_proxy_name: str | None
-    """
-    The new identifier for the `DBProxy`. An identifier must begin with a
-    letter and must contain only ASCII letters, digits, and hyphens; it
-    can't end with a hyphen or contain two consecutive hyphens.
-    """
-    default_auth_scheme: str | None
-    """
-    The default authentication scheme that the proxy uses for client
-    connections to the proxy and connections from the proxy to the
-    underlying database. Valid values are `NONE` and `IAM_AUTH`. When set to
-    `IAM_AUTH`, the proxy uses end-to-end IAM authentication to connect to
-    the database.
-    """
-    auth: Sequence[UserAuthConfig | UserAuthConfigDict] | None
-    """The new authentication settings for the `DBProxy`."""
-    require_tls: bool | None
-    """
-    Whether Transport Layer Security (TLS) encryption is required for
-    connections to the proxy. By enabling this setting, you can enforce
-    encrypted TLS connections to the proxy, even if the associated database
-    doesn't use TLS.
-    """
-    idle_client_timeout: int | None
-    """
-    The number of seconds that a connection to the proxy can be inactive
-    before the proxy disconnects it. You can set this value higher or lower
-    than the connection timeout limit for the associated database.
-    """
-    debug_logging: bool | None
-    """
-    Specifies whether the proxy logs detailed connection and query
-    information. When you enable `DebugLogging`, the proxy captures
-    connection details and connection pool behavior from your queries. Debug
-    logging increases CloudWatch costs and can impact proxy performance.
-    Enable this option only when you need to troubleshoot connection or
-    performance issues.
-    """
-    role_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the IAM role that the proxy uses to
-    access secrets in Amazon Web Services Secrets Manager.
-    """
-    security_groups: Sequence[str] | None
-    """The new list of security groups for the `DBProxy`."""
-
-@dataclass(kw_only=True)
-class ModifyDBProxyOutput(_SerdeShape):
-    """Dataclass for ModifyDBProxyOutput structure."""
-
-    db_proxy: DBProxy | None = ...
-    """The `DBProxy` object representing the new settings for the proxy."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBProxyTargetGroupInput(_SerdeShape):
-    """Dataclass for ModifyDBProxyTargetGroupInput structure."""
-
-    target_group_name: str | None = ...
-    """The name of the target group to modify."""
-    db_proxy_name: str | None = ...
-    """The name of the proxy."""
-    connection_pool_config: ConnectionPoolConfiguration | None = ...
-    """
-    The settings that determine the size and behavior of the connection pool
-    for the target group.
-    """
-    new_name: str | None = ...
-    """
-    The new name for the modified `DBProxyTarget`. An identifier must begin
-    with a letter and must contain only ASCII letters, digits, and hyphens;
-    it can't end with a hyphen or contain two consecutive hyphens.
-
-    You can't rename the `default` target group.
-    """
-
-class ModifyDBProxyTargetGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBProxyTargetGroupInput`."""
-
-    target_group_name: Required[str]
-    """The name of the target group to modify."""
-    db_proxy_name: Required[str]
-    """The name of the proxy."""
-    connection_pool_config: (
-        ConnectionPoolConfiguration | ConnectionPoolConfigurationDict | None
-    )
-    """
-    The settings that determine the size and behavior of the connection pool
-    for the target group.
-    """
-    new_name: str | None
-    """
-    The new name for the modified `DBProxyTarget`. An identifier must begin
-    with a letter and must contain only ASCII letters, digits, and hyphens;
-    it can't end with a hyphen or contain two consecutive hyphens.
-
-    You can't rename the `default` target group.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBProxyTargetGroupOutput(_SerdeShape):
-    """Dataclass for ModifyDBProxyTargetGroupOutput structure."""
-
-    db_proxy_target_group: DBProxyTargetGroup | None = ...
-    """The settings of the modified `DBProxyTarget`."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBRecommendationInput(_SerdeShape):
-    """Dataclass for ModifyDBRecommendationInput structure."""
-
-    recommendation_id: str | None = ...
-    """The identifier of the recommendation to update."""
-    locale: str | None = ...
-    """The language of the modified recommendation."""
-    status: str | None = ...
-    """
-    The recommendation status to update.
-
-    Valid values:
-
-    - active
-
-    - dismissed
-    """
-    recommended_action_updates: list[RecommendedActionUpdate] | None = ...
-    """
-    The list of recommended action status to update. You can update multiple
-    recommended actions at one time.
-    """
-
-class ModifyDBRecommendationInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBRecommendationInput`."""
-
-    recommendation_id: Required[str]
-    """The identifier of the recommendation to update."""
-    locale: str | None
-    """The language of the modified recommendation."""
-    status: str | None
-    """
-    The recommendation status to update.
-
-    Valid values:
-
-    - active
-
-    - dismissed
-    """
-    recommended_action_updates: (
-        Sequence[RecommendedActionUpdate | RecommendedActionUpdateDict] | None
-    )
-    """
-    The list of recommended action status to update. You can update multiple
-    recommended actions at one time.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBRecommendationOutput(_SerdeShape):
-    """Dataclass for ModifyDBRecommendationOutput structure."""
-
-    db_recommendation: DBRecommendation | None = ...
-    """
-    The recommendation for your DB instances, DB clusters, and DB parameter
-    groups.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBShardGroupInput(_SerdeShape):
-    """Dataclass for ModifyDBShardGroupInput structure."""
-
-    db_shard_group_identifier: str | None = ...
-    """The name of the DB shard group to modify."""
-    max_acu: float | None = ...
-    """
-    The maximum capacity of the DB shard group in Aurora capacity units
-    (ACUs).
-    """
-    min_acu: float | None = ...
-    """
-    The minimum capacity of the DB shard group in Aurora capacity units
-    (ACUs).
-    """
-    compute_redundancy: int | None = ...
-    """
-    Specifies whether to create standby DB shard groups for the DB shard
-    group. Valid values are the following:
-
-    - 0 - Creates a DB shard group without a standby DB shard group. This is
-      the default value.
-
-    - 1 - Creates a DB shard group with a standby DB shard group in a
-      different Availability Zone (AZ).
-
-    - 2 - Creates a DB shard group with two standby DB shard groups in two
-      different AZs.
-    """
-
-class ModifyDBShardGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBShardGroupInput`."""
-
-    db_shard_group_identifier: Required[str]
-    """The name of the DB shard group to modify."""
-    max_acu: float | None
-    """
-    The maximum capacity of the DB shard group in Aurora capacity units
-    (ACUs).
-    """
-    min_acu: float | None
-    """
-    The minimum capacity of the DB shard group in Aurora capacity units
-    (ACUs).
-    """
-    compute_redundancy: int | None
-    """
-    Specifies whether to create standby DB shard groups for the DB shard
-    group. Valid values are the following:
-
-    - 0 - Creates a DB shard group without a standby DB shard group. This is
-      the default value.
-
-    - 1 - Creates a DB shard group with a standby DB shard group in a
-      different Availability Zone (AZ).
-
-    - 2 - Creates a DB shard group with two standby DB shard groups in two
-      different AZs.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBShardGroupOutput(_SerdeShape):
-    """Contains the details for an Amazon RDS DB shard group."""
-
-    db_shard_group_resource_id: str | None = ...
-    """
-    The Amazon Web Services Region-unique, immutable identifier for the DB
-    shard group.
-    """
-    db_shard_group_identifier: str | None = ...
-    """The name of the DB shard group."""
-    db_cluster_identifier: str | None = ...
-    """The name of the primary DB cluster for the DB shard group."""
-    max_acu: float | None = ...
-    """
-    The maximum capacity of the DB shard group in Aurora capacity units
-    (ACUs).
-    """
-    min_acu: float | None = ...
-    """
-    The minimum capacity of the DB shard group in Aurora capacity units
-    (ACUs).
-    """
-    compute_redundancy: int | None = ...
-    """
-    Specifies whether to create standby DB shard groups for the DB shard
-    group. Valid values are the following:
-
-    - 0 - Creates a DB shard group without a standby DB shard group. This is
-      the default value.
-
-    - 1 - Creates a DB shard group with a standby DB shard group in a
-      different Availability Zone (AZ).
-
-    - 2 - Creates a DB shard group with two standby DB shard groups in two
-      different AZs.
-    """
-    status: str | None = ...
-    """The status of the DB shard group."""
-    publicly_accessible: bool | None = ...
-    """
-    Indicates whether the DB shard group is publicly accessible.
-
-    When the DB shard group is publicly accessible, its Domain Name System
-    (DNS) endpoint resolves to the private IP address from within the DB
-    shard group's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB shard group's VPC. Access to the DB
-    shard group is ultimately controlled by the security group it uses. That
-    public access isn't permitted if the security group assigned to the DB
-    shard group doesn't permit it.
-
-    When the DB shard group isn't publicly accessible, it is an internal DB
-    shard group with a DNS name that resolves to a private IP address.
-
-    For more information, see CreateDBShardGroup.
-
-    This setting is only for Aurora Limitless Database.
-    """
-    endpoint: str | None = ...
-    """The connection endpoint for the DB shard group."""
-    db_shard_group_arn: str | None = ...
-    """The Amazon Resource Name (ARN) for the DB shard group."""
-    tag_list: list[Tag] | None = ...
-    """
-    A list of tags.
-
-    For more information, see [Tagging Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
-    in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBSnapshotAttributeInput(_SerdeShape):
-    """"""
-
-    db_snapshot_identifier: str | None = ...
-    """The identifier for the DB snapshot to modify the attributes for."""
-    attribute_name: str | None = ...
-    """
-    The name of the DB snapshot attribute to modify.
-
-    To manage authorization for other Amazon Web Services accounts to copy
-    or restore a manual DB snapshot, set this value to `restore`.
-
-    Note:
-        To view the list of attributes available to modify, use the
-        DescribeDBSnapshotAttributes API operation.
-    """
-    values_to_add: list[str] | None = ...
-    """
-    A list of DB snapshot attributes to add to the attribute specified by
-    `AttributeName`.
-
-    To authorize other Amazon Web Services accounts to copy or restore a
-    manual snapshot, set this list to include one or more Amazon Web
-    Services account IDs, or `all` to make the manual DB snapshot restorable
-    by any Amazon Web Services account. Do not add the `all` value for any
-    manual DB snapshots that contain private information that you don't
-    want available to all Amazon Web Services accounts.
-    """
-    values_to_remove: list[str] | None = ...
-    """
-    A list of DB snapshot attributes to remove from the attribute specified
-    by `AttributeName`.
-
-    To remove authorization for other Amazon Web Services accounts to copy
-    or restore a manual snapshot, set this list to include one or more
-    Amazon Web Services account identifiers, or `all` to remove
-    authorization for any Amazon Web Services account to copy or restore the
-    DB snapshot. If you specify `all`, an Amazon Web Services account whose
-    account ID is explicitly added to the `restore` attribute can still copy
-    or restore the manual DB snapshot.
-    """
-
-class ModifyDBSnapshotAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBSnapshotAttributeInput`."""
-
-    db_snapshot_identifier: Required[str]
-    """The identifier for the DB snapshot to modify the attributes for."""
-    attribute_name: Required[str]
-    """
-    The name of the DB snapshot attribute to modify.
-
-    To manage authorization for other Amazon Web Services accounts to copy
-    or restore a manual DB snapshot, set this value to `restore`.
-
-    Note:
-        To view the list of attributes available to modify, use the
-        DescribeDBSnapshotAttributes API operation.
-    """
-    values_to_add: Sequence[str] | None
-    """
-    A list of DB snapshot attributes to add to the attribute specified by
-    `AttributeName`.
-
-    To authorize other Amazon Web Services accounts to copy or restore a
-    manual snapshot, set this list to include one or more Amazon Web
-    Services account IDs, or `all` to make the manual DB snapshot restorable
-    by any Amazon Web Services account. Do not add the `all` value for any
-    manual DB snapshots that contain private information that you don't
-    want available to all Amazon Web Services accounts.
-    """
-    values_to_remove: Sequence[str] | None
-    """
-    A list of DB snapshot attributes to remove from the attribute specified
-    by `AttributeName`.
-
-    To remove authorization for other Amazon Web Services accounts to copy
-    or restore a manual snapshot, set this list to include one or more
-    Amazon Web Services account identifiers, or `all` to remove
-    authorization for any Amazon Web Services account to copy or restore the
-    DB snapshot. If you specify `all`, an Amazon Web Services account whose
-    account ID is explicitly added to the `restore` attribute can still copy
-    or restore the manual DB snapshot.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBSnapshotAttributeOutput(_SerdeShape):
-    """Dataclass for ModifyDBSnapshotAttributeOutput structure."""
-
-    db_snapshot_attributes_result: DBSnapshotAttributesResult | None = ...
-    """
-    Contains the results of a successful call to the
-    `DescribeDBSnapshotAttributes` API action.
-
-    Manual DB snapshot attributes are used to authorize other Amazon Web
-    Services accounts to copy or restore a manual DB snapshot. For more
-    information, see the `ModifyDBSnapshotAttribute` API action.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBSnapshotInput(_SerdeShape):
-    """Dataclass for ModifyDBSnapshotInput structure."""
-
-    db_snapshot_identifier: str | None = ...
-    """The identifier of the DB snapshot to modify."""
-    engine_version: str | None = ...
-    """
-    The engine version to upgrade the DB snapshot to.
-
-    The following are the database engines and engine versions that are
-    available when you upgrade a DB snapshot.
-
-    **MariaDB**
-
-    For the list of engine versions that are available for upgrading a DB
-    snapshot, see [Upgrading a MariaDB DB snapshot engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mariadb-upgrade-snapshot.html)
-    in the *Amazon RDS User Guide.*
-
-    **MySQL**
-
-    For the list of engine versions that are available for upgrading a DB
-    snapshot, see [Upgrading a MySQL DB snapshot engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mysql-upgrade-snapshot.html)
-    in the *Amazon RDS User Guide.*
-
-    **Oracle**
-
-    - `21.0.0.0.ru-2025-04.rur-2025-04.r1` (supported for
-      21.0.0.0.ru-2022-01.rur-2022-01.r1,
-      21.0.0.0.ru-2022-04.rur-2022-04.r1,
-      21.0.0.0.ru-2022-07.rur-2022-07.r1,
-      21.0.0.0.ru-2022-10.rur-2022-10.r1, 21.0.0.0.ru-2023-01.rur-2023-01.r1
-      and 21.0.0.0.ru-2023-01.rur-2023-01.r2 DB snapshots)
-
-    - `19.0.0.0.ru-2025-04.rur-2025-04.r1` (supported for
-      19.0.0.0.ru-2019-07.rur-2019-07.r1, 19.0.0.0.ru-2019-10.rur-2019-10.r1
-      and 0.0.0.ru-2020-01.rur-2020-01.r1 DB snapshots)
-
-    - `19.0.0.0.ru-2022-01.rur-2022-01.r1` (supported for 12.2.0.1 DB
-      snapshots)
-
-    - `19.0.0.0.ru-2022-07.rur-2022-07.r1` (supported for 12.1.0.2 DB
-      snapshots)
-
-    - `12.1.0.2.v8` (supported for 12.1.0.1 DB snapshots)
-
-    - `11.2.0.4.v12` (supported for 11.2.0.2 DB snapshots)
-
-    - `11.2.0.4.v11` (supported for 11.2.0.3 DB snapshots)
-
-    **PostgreSQL**
-
-    For the list of engine versions that are available for upgrading a DB
-    snapshot, see [Upgrading a PostgreSQL DB snapshot engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBSnapshot.PostgreSQL.html)
-    in the *Amazon RDS User Guide.*
-    """
-    option_group_name: str | None = ...
-    """
-    The option group to identify with the upgraded DB snapshot.
-
-    You can specify this parameter when you upgrade an Oracle DB snapshot.
-    The same option group considerations apply when upgrading a DB snapshot
-    as when upgrading a DB instance. For more information, see [Option group
-    considerations](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Oracle.html#USER_UpgradeDBInstance.Oracle.OGPG.OG)
-    in the *Amazon RDS User Guide.*
-    """
-
-class ModifyDBSnapshotInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBSnapshotInput`."""
-
-    db_snapshot_identifier: Required[str]
-    """The identifier of the DB snapshot to modify."""
-    engine_version: str | None
-    """
-    The engine version to upgrade the DB snapshot to.
-
-    The following are the database engines and engine versions that are
-    available when you upgrade a DB snapshot.
-
-    **MariaDB**
-
-    For the list of engine versions that are available for upgrading a DB
-    snapshot, see [Upgrading a MariaDB DB snapshot engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mariadb-upgrade-snapshot.html)
-    in the *Amazon RDS User Guide.*
-
-    **MySQL**
-
-    For the list of engine versions that are available for upgrading a DB
-    snapshot, see [Upgrading a MySQL DB snapshot engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mysql-upgrade-snapshot.html)
-    in the *Amazon RDS User Guide.*
-
-    **Oracle**
-
-    - `21.0.0.0.ru-2025-04.rur-2025-04.r1` (supported for
-      21.0.0.0.ru-2022-01.rur-2022-01.r1,
-      21.0.0.0.ru-2022-04.rur-2022-04.r1,
-      21.0.0.0.ru-2022-07.rur-2022-07.r1,
-      21.0.0.0.ru-2022-10.rur-2022-10.r1, 21.0.0.0.ru-2023-01.rur-2023-01.r1
-      and 21.0.0.0.ru-2023-01.rur-2023-01.r2 DB snapshots)
-
-    - `19.0.0.0.ru-2025-04.rur-2025-04.r1` (supported for
-      19.0.0.0.ru-2019-07.rur-2019-07.r1, 19.0.0.0.ru-2019-10.rur-2019-10.r1
-      and 0.0.0.ru-2020-01.rur-2020-01.r1 DB snapshots)
-
-    - `19.0.0.0.ru-2022-01.rur-2022-01.r1` (supported for 12.2.0.1 DB
-      snapshots)
-
-    - `19.0.0.0.ru-2022-07.rur-2022-07.r1` (supported for 12.1.0.2 DB
-      snapshots)
-
-    - `12.1.0.2.v8` (supported for 12.1.0.1 DB snapshots)
-
-    - `11.2.0.4.v12` (supported for 11.2.0.2 DB snapshots)
-
-    - `11.2.0.4.v11` (supported for 11.2.0.3 DB snapshots)
-
-    **PostgreSQL**
-
-    For the list of engine versions that are available for upgrading a DB
-    snapshot, see [Upgrading a PostgreSQL DB snapshot engine
-    version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBSnapshot.PostgreSQL.html)
-    in the *Amazon RDS User Guide.*
-    """
-    option_group_name: str | None
-    """
-    The option group to identify with the upgraded DB snapshot.
-
-    You can specify this parameter when you upgrade an Oracle DB snapshot.
-    The same option group considerations apply when upgrading a DB snapshot
-    as when upgrading a DB instance. For more information, see [Option group
-    considerations](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Oracle.html#USER_UpgradeDBInstance.Oracle.OGPG.OG)
-    in the *Amazon RDS User Guide.*
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBSnapshotOutput(_SerdeShape):
-    """Dataclass for ModifyDBSnapshotOutput structure."""
-
-    db_snapshot: DBSnapshot | None = ...
-    """
-    Contains the details of an Amazon RDS DB snapshot.
-
-    This data type is used as a response element in the
-    `DescribeDBSnapshots` action.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDBSubnetGroupInput(_SerdeShape):
-    """"""
-
-    db_subnet_group_name: str | None = ...
-    """
-    The name for the DB subnet group. This value is stored as a lowercase
-    string. You can't modify the default subnet group.
-
-    Constraints: Must match the name of an existing DBSubnetGroup. Must not
-    be default.
-
-    Example: `mydbsubnetgroup`
-    """
-    db_subnet_group_description: str | None = ...
-    """The description for the DB subnet group."""
-    subnet_ids: list[str] | None = ...
-    """The EC2 subnet IDs for the DB subnet group."""
-
-class ModifyDBSubnetGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDBSubnetGroupInput`."""
-
-    db_subnet_group_name: Required[str]
-    """
-    The name for the DB subnet group. This value is stored as a lowercase
-    string. You can't modify the default subnet group.
-
-    Constraints: Must match the name of an existing DBSubnetGroup. Must not
-    be default.
-
-    Example: `mydbsubnetgroup`
-    """
-    db_subnet_group_description: str | None
-    """The description for the DB subnet group."""
-    subnet_ids: Required[Sequence[str]]
-    """The EC2 subnet IDs for the DB subnet group."""
-
-@dataclass(kw_only=True)
-class ModifyDBSubnetGroupOutput(_SerdeShape):
-    """Dataclass for ModifyDBSubnetGroupOutput structure."""
-
-    db_subnet_group: DBSubnetGroup | None = ...
-    """
-    Contains the details of an Amazon RDS DB subnet group.
-
-    This data type is used as a response element in the
-    `DescribeDBSubnetGroups` action.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyEventSubscriptionInput(_SerdeShape):
-    """"""
-
-    subscription_name: str | None = ...
-    """The name of the RDS event notification subscription."""
-    sns_topic_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the SNS topic created for event
-    notification. The ARN is created by Amazon SNS when you create a topic
-    and subscribe to it.
-    """
-    source_type: str | None = ...
-    """
-    The type of source that is generating the events. For example, if you
-    want to be notified of events generated by a DB instance, you would set
-    this parameter to db-instance. For RDS Proxy events, specify `db-proxy`.
-    If this value isn't specified, all events are returned.
-
-    Valid
-    Values:` db-instance | db-cluster | db-parameter-group | db-security-group | db-snapshot | db-cluster-snapshot | db-proxy | zero-etl | custom-engine-version | blue-green-deployment `
-    """
-    event_categories: list[str] | None = ...
-    """
-    A list of event categories for a source type (`SourceType`) that you
-    want to subscribe to. You can see a list of the categories for a given
-    source type in
-    [Events](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Events.html)
-    in the *Amazon RDS User Guide* or by using the `DescribeEventCategories`
-    operation.
-    """
-    enabled: bool | None = ...
-    """Specifies whether to activate the subscription."""
-
-class ModifyEventSubscriptionInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyEventSubscriptionInput`."""
-
-    subscription_name: Required[str]
-    """The name of the RDS event notification subscription."""
-    sns_topic_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the SNS topic created for event
-    notification. The ARN is created by Amazon SNS when you create a topic
-    and subscribe to it.
-    """
-    source_type: str | None
-    """
-    The type of source that is generating the events. For example, if you
-    want to be notified of events generated by a DB instance, you would set
-    this parameter to db-instance. For RDS Proxy events, specify `db-proxy`.
-    If this value isn't specified, all events are returned.
-
-    Valid
-    Values:` db-instance | db-cluster | db-parameter-group | db-security-group | db-snapshot | db-cluster-snapshot | db-proxy | zero-etl | custom-engine-version | blue-green-deployment `
-    """
-    event_categories: Sequence[str] | None
-    """
-    A list of event categories for a source type (`SourceType`) that you
-    want to subscribe to. You can see a list of the categories for a given
-    source type in
-    [Events](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Events.html)
-    in the *Amazon RDS User Guide* or by using the `DescribeEventCategories`
-    operation.
-    """
-    enabled: bool | None
-    """Specifies whether to activate the subscription."""
-
-@dataclass(kw_only=True)
-class ModifyEventSubscriptionOutput(_SerdeShape):
-    """Dataclass for ModifyEventSubscriptionOutput structure."""
-
-    event_subscription: EventSubscription | None = ...
-    """
-    Contains the results of a successful invocation of the
-    `DescribeEventSubscriptions` action.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyGlobalClusterInput(_SerdeShape):
-    """Dataclass for ModifyGlobalClusterInput structure."""
-
-    global_cluster_identifier: str | None = ...
-    """
-    The cluster identifier for the global cluster to modify. This parameter
-    isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the identifier of an existing global database cluster.
-    """
-    new_global_cluster_identifier: str | None = ...
-    """
-    The new cluster identifier for the global database cluster. This value
-    is stored as a lowercase string.
-
-    Constraints:
-
-    - Must contain from 1 to 63 letters, numbers, or hyphens.
-
-    - The first character must be a letter.
-
-    - Can't end with a hyphen or contain two consecutive hyphens.
-
-    Example: `my-cluster2`
-    """
-    deletion_protection: bool | None = ...
-    """
-    Specifies whether to enable deletion protection for the global database
-    cluster. The global database cluster can't be deleted when deletion
-    protection is enabled.
-    """
-    engine_version: str | None = ...
-    """
-    The version number of the database engine to which you want to upgrade.
-
-    To list all of the available engine versions for `aurora-mysql` (for
-    MySQL-based Aurora global databases), use the following command:
-
-    `` aws rds describe-db-engine-versions --engine aurora-mysql --query '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]' ``
-
-    To list all of the available engine versions for `aurora-postgresql`
-    (for PostgreSQL-based Aurora global databases), use the following
-    command:
-
-    `` aws rds describe-db-engine-versions --engine aurora-postgresql --query '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]' ``
-    """
-    allow_major_version_upgrade: bool | None = ...
-    """
-    Specifies whether to allow major version upgrades.
-
-    Constraints: Must be enabled if you specify a value for the
-    `EngineVersion` parameter that's a different major version than the
-    global cluster's current version.
-
-    If you upgrade the major version of a global database, the cluster and
-    DB instance parameter groups are set to the default parameter groups for
-    the new version. Apply any custom parameter groups after completing the
-    upgrade.
-    """
-
-class ModifyGlobalClusterInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyGlobalClusterInput`."""
-
-    global_cluster_identifier: Required[str]
-    """
-    The cluster identifier for the global cluster to modify. This parameter
-    isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the identifier of an existing global database cluster.
-    """
-    new_global_cluster_identifier: str | None
-    """
-    The new cluster identifier for the global database cluster. This value
-    is stored as a lowercase string.
-
-    Constraints:
-
-    - Must contain from 1 to 63 letters, numbers, or hyphens.
-
-    - The first character must be a letter.
-
-    - Can't end with a hyphen or contain two consecutive hyphens.
-
-    Example: `my-cluster2`
-    """
-    deletion_protection: bool | None
-    """
-    Specifies whether to enable deletion protection for the global database
-    cluster. The global database cluster can't be deleted when deletion
-    protection is enabled.
-    """
-    engine_version: str | None
-    """
-    The version number of the database engine to which you want to upgrade.
-
-    To list all of the available engine versions for `aurora-mysql` (for
-    MySQL-based Aurora global databases), use the following command:
-
-    `` aws rds describe-db-engine-versions --engine aurora-mysql --query '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]' ``
-
-    To list all of the available engine versions for `aurora-postgresql`
-    (for PostgreSQL-based Aurora global databases), use the following
-    command:
-
-    `` aws rds describe-db-engine-versions --engine aurora-postgresql --query '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]' ``
-    """
-    allow_major_version_upgrade: bool | None
-    """
-    Specifies whether to allow major version upgrades.
-
-    Constraints: Must be enabled if you specify a value for the
-    `EngineVersion` parameter that's a different major version than the
-    global cluster's current version.
-
-    If you upgrade the major version of a global database, the cluster and
-    DB instance parameter groups are set to the default parameter groups for
-    the new version. Apply any custom parameter groups after completing the
-    upgrade.
-    """
-
-@dataclass(kw_only=True)
-class ModifyGlobalClusterOutput(_SerdeShape):
-    """Dataclass for ModifyGlobalClusterOutput structure."""
-
-    global_cluster: GlobalCluster | None = ...
-    """A data type representing an Aurora global database."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyIntegrationInput(_SerdeShape):
-    """Dataclass for ModifyIntegrationInput structure."""
-
-    integration_identifier: str | None = ...
-    """The unique identifier of the integration to modify."""
-    integration_name: str | None = ...
-    """A new name for the integration."""
-    data_filter: str | None = ...
-    """
-    A new data filter for the integration. For more information, see [Data
-    filtering for Aurora zero-ETL integrations with Amazon
-    Redshift](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Zero_ETL_Filtering.html)
-    or [Data filtering for Amazon RDS zero-ETL integrations with Amazon
-    Redshift](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/zero-etl.filtering.html).
-    """
-    description: str | None = ...
-    """A new description for the integration."""
-
-class ModifyIntegrationInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyIntegrationInput`."""
-
-    integration_identifier: Required[str]
-    """The unique identifier of the integration to modify."""
-    integration_name: str | None
-    """A new name for the integration."""
-    data_filter: str | None
-    """
-    A new data filter for the integration. For more information, see [Data
-    filtering for Aurora zero-ETL integrations with Amazon
-    Redshift](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Zero_ETL_Filtering.html)
-    or [Data filtering for Amazon RDS zero-ETL integrations with Amazon
-    Redshift](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/zero-etl.filtering.html).
-    """
-    description: str | None
-    """A new description for the integration."""
-
-@dataclass(kw_only=True)
-class ModifyIntegrationOutput(_SerdeShape):
-    """A zero-ETL integration with Amazon Redshift."""
-
-    source_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the database used as the source for
-    replication.
-    """
-    target_arn: str | None = ...
-    """
-    The ARN of the Redshift data warehouse used as the target for
-    replication.
-    """
-    integration_name: str | None = ...
-    """The name of the integration."""
-    integration_arn: str | None = ...
-    """The ARN of the integration."""
-    kms_key_id: str | None = ...
-    """
-    The Amazon Web Services Key Management System (Amazon Web Services KMS)
-    key identifier for the key used to to encrypt the integration.
-    """
-    additional_encryption_context: dict[str, str] | None = ...
-    """
-    The encryption context for the integration. For more information, see
-    [Encryption
-    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
-    in the *Amazon Web Services Key Management Service Developer Guide*.
-    """
-    status: str | None = ...
-    """The current status of the integration."""
-    tags: list[Tag] | None = ...
-    """
-    A list of tags.
-
-    For more information, see [Tagging Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html)
-    in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS
-    resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html)
-    in the *Amazon Aurora User Guide*.
-    """
-    data_filter: str | None = ...
-    """
-    Data filters for the integration. These filters determine which tables
-    from the source database are sent to the target Amazon Redshift data
-    warehouse.
-    """
-    description: str | None = ...
-    """A description of the integration."""
-    create_time: datetime | None = ...
-    """
-    The time when the integration was created, in Universal Coordinated Time
-    (UTC).
-    """
-    errors: list[IntegrationError] | None = ...
-    """Any errors associated with the integration."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyOptionGroupInput(_SerdeShape):
-    """"""
-
-    option_group_name: str | None = ...
-    """
-    The name of the option group to be modified.
-
-    Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance once it is associated with a DB
-    instance
-    """
-    options_to_include: list[OptionConfiguration] | None = ...
-    """
-    Options in this list are added to the option group or, if already
-    present, the specified configuration is used to update the existing
-    configuration.
-    """
-    options_to_remove: list[str] | None = ...
-    """Options in this list are removed from the option group."""
-    apply_immediately: bool | None = ...
-    """
-    Specifies whether to apply the change immediately or during the next
-    maintenance window for each instance associated with the option group.
-    """
-
-class ModifyOptionGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyOptionGroupInput`."""
-
-    option_group_name: Required[str]
-    """
-    The name of the option group to be modified.
-
-    Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance once it is associated with a DB
-    instance
-    """
-    options_to_include: Sequence[OptionConfiguration | OptionConfigurationDict] | None
-    """
-    Options in this list are added to the option group or, if already
-    present, the specified configuration is used to update the existing
-    configuration.
-    """
-    options_to_remove: Sequence[str] | None
-    """Options in this list are removed from the option group."""
-    apply_immediately: bool | None
-    """
-    Specifies whether to apply the change immediately or during the next
-    maintenance window for each instance associated with the option group.
-    """
-
-@dataclass(kw_only=True)
-class ModifyOptionGroupOutput(_SerdeShape):
-    """Dataclass for ModifyOptionGroupOutput structure."""
-
-    option_group: OptionGroup | None = ...
-    """"""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyTenantDatabaseInput(_SerdeShape):
-    """Dataclass for ModifyTenantDatabaseInput structure."""
-
-    db_instance_identifier: str | None = ...
-    """
-    The identifier of the DB instance that contains the tenant database that
-    you are modifying. This parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the identifier of an existing DB instance.
-    """
-    tenant_db_name: str | None = ...
-    """
-    The user-supplied name of the tenant database that you want to modify.
-    This parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the identifier of an existing tenant database.
-    """
-    master_user_password: str | None = ...
-    """
-    The new password for the master user of the specified tenant database in
-    your DB instance.
-
-    Note:
-        Amazon RDS operations never return the password, so this action provides
-        a way to regain access to a tenant database user if the password is
-        lost. This includes restoring privileges that might have been
-        accidentally revoked.
-
-    Constraints:
-
-    - Can include any printable ASCII character except `/`, `"` (double
-      quote), `@`, `&` (ampersand), and `'` (single quote).
-
-    Length constraints:
-
-    - Must contain between 8 and 30 characters.
-    """
-    new_tenant_db_name: str | None = ...
-    """
-    The new name of the tenant database when renaming a tenant database.
-    This parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Can't be the string null or any other reserved word.
-
-    - Can't be longer than 8 characters.
-    """
-    manage_master_user_password: bool | None = ...
-    """
-    Specifies whether to manage the master user password with Amazon Web
-    Services Secrets Manager.
-
-    If the tenant database doesn't manage the master user password with
-    Amazon Web Services Secrets Manager, you can turn on this management. In
-    this case, you can't specify `MasterUserPassword`.
-
-    If the tenant database already manages the master user password with
-    Amazon Web Services Secrets Manager, and you specify that the master
-    user password is not managed with Amazon Web Services Secrets Manager,
-    then you must specify `MasterUserPassword`. In this case, Amazon RDS
-    deletes the secret and uses the new password for the master user
-    specified by `MasterUserPassword`.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide.*
-
-    Constraints:
-
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
-    """
-    rotate_master_user_password: bool | None = ...
-    """
-    Specifies whether to rotate the secret managed by Amazon Web Services
-    Secrets Manager for the master user password.
-
-    This setting is valid only if the master user password is managed by RDS
-    in Amazon Web Services Secrets Manager for the DB instance. The secret
-    value contains the updated password.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide.*
-
-    Constraints:
-
-    - You must apply the change immediately when rotating the master user
-      password.
-    """
-    master_user_secret_kms_key_id: str | None = ...
-    """
-    The Amazon Web Services KMS key identifier to encrypt a secret that is
-    automatically generated and managed in Amazon Web Services Secrets
-    Manager.
-
-    This setting is valid only if both of the following conditions are met:
-
-    - The tenant database doesn't manage the master user password in Amazon
-      Web Services Secrets Manager.
-
-      If the tenant database already manages the master user password in
-      Amazon Web Services Secrets Manager, you can't change the KMS key
-      used to encrypt the secret.
-
-    - You're turning on `ManageMasterUserPassword` to manage the master
-      user password in Amazon Web Services Secrets Manager.
-
-      If you're turning on `ManageMasterUserPassword` and don't specify
-      `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is
-      used to encrypt the secret. If the secret is in a different Amazon Web
-      Services account, then you can't use the `aws/secretsmanager` KMS key
-      to encrypt the secret, and you must use a self-managed KMS key.
-
-    The Amazon Web Services KMS key identifier is any of the following:
-
-    - Key ARN
-
-    - Key ID
-
-    - Alias ARN
-
-    - Alias name for the KMS key
-
-    To use a KMS key in a different Amazon Web Services account, specify the
-    key ARN or alias ARN.
-
-    A default KMS key exists for your Amazon Web Services account. Your
-    Amazon Web Services account has a different default KMS key for each
-    Amazon Web Services Region.
-    """
-
-class ModifyTenantDatabaseInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyTenantDatabaseInput`."""
-
-    db_instance_identifier: Required[str]
-    """
-    The identifier of the DB instance that contains the tenant database that
-    you are modifying. This parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the identifier of an existing DB instance.
-    """
-    tenant_db_name: Required[str]
-    """
-    The user-supplied name of the tenant database that you want to modify.
-    This parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Must match the identifier of an existing tenant database.
-    """
-    master_user_password: str | None
-    """
-    The new password for the master user of the specified tenant database in
-    your DB instance.
-
-    Note:
-        Amazon RDS operations never return the password, so this action provides
-        a way to regain access to a tenant database user if the password is
-        lost. This includes restoring privileges that might have been
-        accidentally revoked.
-
-    Constraints:
-
-    - Can include any printable ASCII character except `/`, `"` (double
-      quote), `@`, `&` (ampersand), and `'` (single quote).
-
-    Length constraints:
-
-    - Must contain between 8 and 30 characters.
-    """
-    new_tenant_db_name: str | None
-    """
-    The new name of the tenant database when renaming a tenant database.
-    This parameter isn't case-sensitive.
-
-    Constraints:
-
-    - Can't be the string null or any other reserved word.
-
-    - Can't be longer than 8 characters.
-    """
-    manage_master_user_password: bool | None
-    """
-    Specifies whether to manage the master user password with Amazon Web
-    Services Secrets Manager.
-
-    If the tenant database doesn't manage the master user password with
-    Amazon Web Services Secrets Manager, you can turn on this management. In
-    this case, you can't specify `MasterUserPassword`.
-
-    If the tenant database already manages the master user password with
-    Amazon Web Services Secrets Manager, and you specify that the master
-    user password is not managed with Amazon Web Services Secrets Manager,
-    then you must specify `MasterUserPassword`. In this case, Amazon RDS
-    deletes the secret and uses the new password for the master user
-    specified by `MasterUserPassword`.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide.*
-
-    Constraints:
-
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
-    """
-    rotate_master_user_password: bool | None
-    """
-    Specifies whether to rotate the secret managed by Amazon Web Services
-    Secrets Manager for the master user password.
-
-    This setting is valid only if the master user password is managed by RDS
-    in Amazon Web Services Secrets Manager for the DB instance. The secret
-    value contains the updated password.
-
-    For more information, see [Password management with Amazon Web Services
-    Secrets
-    Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html)
-    in the *Amazon RDS User Guide.*
-
-    Constraints:
-
-    - You must apply the change immediately when rotating the master user
-      password.
-    """
-    master_user_secret_kms_key_id: str | None
-    """
-    The Amazon Web Services KMS key identifier to encrypt a secret that is
-    automatically generated and managed in Amazon Web Services Secrets
-    Manager.
-
-    This setting is valid only if both of the following conditions are met:
-
-    - The tenant database doesn't manage the master user password in Amazon
-      Web Services Secrets Manager.
-
-      If the tenant database already manages the master user password in
-      Amazon Web Services Secrets Manager, you can't change the KMS key
-      used to encrypt the secret.
-
-    - You're turning on `ManageMasterUserPassword` to manage the master
-      user password in Amazon Web Services Secrets Manager.
-
-      If you're turning on `ManageMasterUserPassword` and don't specify
-      `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is
-      used to encrypt the secret. If the secret is in a different Amazon Web
-      Services account, then you can't use the `aws/secretsmanager` KMS key
-      to encrypt the secret, and you must use a self-managed KMS key.
-
-    The Amazon Web Services KMS key identifier is any of the following:
-
-    - Key ARN
-
-    - Key ID
-
-    - Alias ARN
-
-    - Alias name for the KMS key
-
-    To use a KMS key in a different Amazon Web Services account, specify the
-    key ARN or alias ARN.
-
-    A default KMS key exists for your Amazon Web Services account. Your
-    Amazon Web Services account has a different default KMS key for each
-    Amazon Web Services Region.
-    """
-
-@dataclass(kw_only=True)
-class ModifyTenantDatabaseOutput(_SerdeShape):
-    """Dataclass for ModifyTenantDatabaseOutput structure."""
-
-    tenant_database: TenantDatabase | None = ...
-    """
-    A tenant database in the DB instance. This data type is an element in
-    the response to the `DescribeTenantDatabases` action.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class NetworkTypeNotSupported(ServiceError, _SerdeShape):
-    """
-    The network type is invalid for the DB instance. Valid nework type
-    values are `IPV4` and `DUAL`.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class Option(_SerdeShape):
-    """The details of an option."""
-
-    option_name: str | None = ...
-    """The name of the option."""
-    option_description: str | None = ...
-    """The description of the option."""
-    persistent: bool | None = ...
-    """Indicates whether this option is persistent."""
-    permanent: bool | None = ...
-    """Indicates whether this option is permanent."""
-    port: int | None = ...
-    """If required, the port configured for this option to use."""
-    option_version: str | None = ...
-    """The version of the option."""
-    option_settings: list[OptionSetting] | None = ...
-    """The option settings for this option."""
-    db_security_group_memberships: list[DBSecurityGroupMembership] | None = ...
-    """
-    If the option requires access to a port, then this DB security group
-    allows access to the port.
-    """
-    vpc_security_group_memberships: list[VpcSecurityGroupMembership] | None = ...
-    """
-    If the option requires access to a port, then this VPC security group
-    allows access to the port.
     """

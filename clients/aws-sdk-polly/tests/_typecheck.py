@@ -7,9 +7,17 @@ from aws_sdk_polly.client import PollyClient
 from aws_sdk_polly.models import (
     AudioEvent,
     CloseStreamEvent,
+    CreateVoiceInput,
+    CreateVoiceInputDict,
+    CreateVoiceOutput,
+    CustomerManagedEncryption,
+    CustomerManagedEncryptionDict,
     DeleteLexiconInput,
     DeleteLexiconInputDict,
     DeleteLexiconOutput,
+    DeleteVoiceInput,
+    DeleteVoiceInputDict,
+    DeleteVoiceOutput,
     DescribeVoicesInput,
     DescribeVoicesInputDict,
     DescribeVoicesOutput,
@@ -20,6 +28,9 @@ from aws_sdk_polly.models import (
     GetSpeechSynthesisTaskInput,
     GetSpeechSynthesisTaskInputDict,
     GetSpeechSynthesisTaskOutput,
+    GetVoiceInput,
+    GetVoiceInputDict,
+    GetVoiceOutput,
     Lexicon,
     LexiconAttributes,
     LexiconDescription,
@@ -35,6 +46,10 @@ from aws_sdk_polly.models import (
     PutLexiconInput,
     PutLexiconInputDict,
     PutLexiconOutput,
+    Recording,
+    RecordingData,
+    RecordingDataDict,
+    RecordingDict,
     StartSpeechSynthesisStreamInput,
     StartSpeechSynthesisStreamInputDict,
     StartSpeechSynthesisStreamOutput,
@@ -56,6 +71,8 @@ from aws_sdk_polly.models import (
     UntagResourceOutput,
     ValidationExceptionField,
     Voice,
+    VoiceCreationData,
+    VoiceCreationDataDict,
 )
 
 
@@ -67,8 +84,13 @@ _: Any = ...
 
 AudioEvent()
 CloseStreamEvent()
+CreateVoiceInput()
+CreateVoiceOutput()
+CustomerManagedEncryption(kms_key_arn=_)
 DeleteLexiconInput()
 DeleteLexiconOutput()
+DeleteVoiceInput()
+DeleteVoiceOutput()
 DescribeVoicesInput()
 DescribeVoicesOutput()
 FlushStreamConfiguration()
@@ -76,6 +98,8 @@ GetLexiconInput()
 GetLexiconOutput()
 GetSpeechSynthesisTaskInput()
 GetSpeechSynthesisTaskOutput()
+GetVoiceInput()
+GetVoiceOutput()
 Lexicon()
 LexiconAttributes()
 LexiconDescription()
@@ -87,6 +111,8 @@ ListTagsForResourceInput()
 ListTagsForResourceOutput()
 PutLexiconInput()
 PutLexiconOutput()
+Recording(format=_, data=_)
+RecordingData()
 StartSpeechSynthesisStreamInput()
 StartSpeechSynthesisStreamOutput()
 StartSpeechSynthesisTaskInput()
@@ -103,28 +129,40 @@ UntagResourceInput()
 UntagResourceOutput()
 ValidationExceptionField(name=_, message=_)
 Voice()
-_params_0: DeleteLexiconInputDict = {"name": _}
-_params_1: DescribeVoicesInputDict = {}
-_params_2: GetLexiconInputDict = {"name": _}
-_params_3: GetSpeechSynthesisTaskInputDict = {"task_id": _}
-_params_4: ListLexiconsInputDict = {}
-_params_5: ListSpeechSynthesisTasksInputDict = {}
-_params_6: ListTagsForResourceInputDict = {"resource_arn": _}
-_params_7: PutLexiconInputDict = {"name": _, "content": _}
-_params_8: StartSpeechSynthesisStreamInputDict = {
+VoiceCreationData(recordings=_)
+_params_0: CreateVoiceInputDict = {
+    "name": _,
+    "language_code": _,
+    "voice_creation_data": _,
+}
+_params_1: CustomerManagedEncryptionDict = {"kms_key_arn": _}
+_params_2: DeleteLexiconInputDict = {"name": _}
+_params_3: DeleteVoiceInputDict = {"voice_id": _}
+_params_4: DescribeVoicesInputDict = {}
+_params_5: GetLexiconInputDict = {"name": _}
+_params_6: GetSpeechSynthesisTaskInputDict = {"task_id": _}
+_params_7: GetVoiceInputDict = {"voice_id": _}
+_params_8: ListLexiconsInputDict = {}
+_params_9: ListSpeechSynthesisTasksInputDict = {}
+_params_10: ListTagsForResourceInputDict = {"resource_arn": _}
+_params_11: PutLexiconInputDict = {"name": _, "content": _}
+_params_12: RecordingDict = {"format": _, "data": _}
+_params_13: RecordingDataDict = {}
+_params_14: StartSpeechSynthesisStreamInputDict = {
     "engine": _,
     "output_format": _,
     "voice_id": _,
 }
-_params_9: StartSpeechSynthesisTaskInputDict = {
+_params_15: StartSpeechSynthesisTaskInputDict = {
     "output_format": _,
     "output_s3_bucket_name": _,
     "text": _,
     "voice_id": _,
 }
-_params_10: SynthesizeSpeechInputDict = {"output_format": _, "text": _, "voice_id": _}
-_params_11: TagResourceInputDict = {"resource_arn": _, "tags": _}
-_params_12: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_16: SynthesizeSpeechInputDict = {"output_format": _, "text": _, "voice_id": _}
+_params_17: TagResourceInputDict = {"resource_arn": _, "tags": _}
+_params_18: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_19: VoiceCreationDataDict = {"recordings": _}
 
 
 def _request[T](form: type[T]) -> T:
@@ -133,10 +171,18 @@ def _request[T](form: type[T]) -> T:
 
 async def check_async_calls(client: AsyncPollyClient) -> None:
     pass
+    await client.create_voice(name=_, language_code=_, voice_creation_data=_)
+    await client.create_voice(**_request(CreateVoiceInputDict))
+    await client.create_voice(_request(CreateVoiceInput))
+    await client.create_voice(_request(CreateVoiceInputDict))
     await client.delete_lexicon(name=_)
     await client.delete_lexicon(**_request(DeleteLexiconInputDict))
     await client.delete_lexicon(_request(DeleteLexiconInput))
     await client.delete_lexicon(_request(DeleteLexiconInputDict))
+    await client.delete_voice(voice_id=_)
+    await client.delete_voice(**_request(DeleteVoiceInputDict))
+    await client.delete_voice(_request(DeleteVoiceInput))
+    await client.delete_voice(_request(DeleteVoiceInputDict))
     await client.describe_voices()
     await client.describe_voices(**_request(DescribeVoicesInputDict))
     await client.describe_voices(_request(DescribeVoicesInput))
@@ -149,6 +195,10 @@ async def check_async_calls(client: AsyncPollyClient) -> None:
     await client.get_speech_synthesis_task(**_request(GetSpeechSynthesisTaskInputDict))
     await client.get_speech_synthesis_task(_request(GetSpeechSynthesisTaskInput))
     await client.get_speech_synthesis_task(_request(GetSpeechSynthesisTaskInputDict))
+    await client.get_voice(voice_id=_)
+    await client.get_voice(**_request(GetVoiceInputDict))
+    await client.get_voice(_request(GetVoiceInput))
+    await client.get_voice(_request(GetVoiceInputDict))
     await client.list_lexicons()
     await client.list_lexicons(**_request(ListLexiconsInputDict))
     await client.list_lexicons(_request(ListLexiconsInput))
@@ -205,10 +255,18 @@ async def check_async_calls(client: AsyncPollyClient) -> None:
 
 def check_sync_calls(client: PollyClient) -> None:
     pass
+    client.create_voice(name=_, language_code=_, voice_creation_data=_)
+    client.create_voice(**_request(CreateVoiceInputDict))
+    client.create_voice(_request(CreateVoiceInput))
+    client.create_voice(_request(CreateVoiceInputDict))
     client.delete_lexicon(name=_)
     client.delete_lexicon(**_request(DeleteLexiconInputDict))
     client.delete_lexicon(_request(DeleteLexiconInput))
     client.delete_lexicon(_request(DeleteLexiconInputDict))
+    client.delete_voice(voice_id=_)
+    client.delete_voice(**_request(DeleteVoiceInputDict))
+    client.delete_voice(_request(DeleteVoiceInput))
+    client.delete_voice(_request(DeleteVoiceInputDict))
     client.describe_voices()
     client.describe_voices(**_request(DescribeVoicesInputDict))
     client.describe_voices(_request(DescribeVoicesInput))
@@ -221,6 +279,10 @@ def check_sync_calls(client: PollyClient) -> None:
     client.get_speech_synthesis_task(**_request(GetSpeechSynthesisTaskInputDict))
     client.get_speech_synthesis_task(_request(GetSpeechSynthesisTaskInput))
     client.get_speech_synthesis_task(_request(GetSpeechSynthesisTaskInputDict))
+    client.get_voice(voice_id=_)
+    client.get_voice(**_request(GetVoiceInputDict))
+    client.get_voice(_request(GetVoiceInput))
+    client.get_voice(_request(GetVoiceInputDict))
     client.list_lexicons()
     client.list_lexicons(**_request(ListLexiconsInputDict))
     client.list_lexicons(_request(ListLexiconsInput))

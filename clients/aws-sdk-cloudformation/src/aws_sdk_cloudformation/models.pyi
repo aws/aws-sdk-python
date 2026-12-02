@@ -215,6 +215,7 @@ from ._private.models_0 import (
     GetTemplateSummaryInputDict as GetTemplateSummaryInputDict,
     GetTemplateSummaryOutput as GetTemplateSummaryOutput,
     HandlerErrorCode as HandlerErrorCode,
+    HookCategory as HookCategory,
     HookFailureMode as HookFailureMode,
     HookInvocationPoint as HookInvocationPoint,
     HookResultNotFoundException as HookResultNotFoundException,
@@ -340,10 +341,10 @@ from ._private.models_0 import (
     RegionConcurrencyType as RegionConcurrencyType,
     RegisterPublisherInput as RegisterPublisherInput,
     RegisterPublisherInputDict as RegisterPublisherInputDict,
-    RegisterPublisherOutput as RegisterPublisherOutput,
 )
 
 from ._private.models_1 import (
+    RegisterPublisherOutput as RegisterPublisherOutput,
     RegisterTypeInput as RegisterTypeInput,
     RegisterTypeInputDict as RegisterTypeInputDict,
     RegisterTypeOutput as RegisterTypeOutput,

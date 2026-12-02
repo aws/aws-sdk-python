@@ -11,21 +11,18 @@ n0 = "com.amazonaws.rds"
 _m = "member"
 _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
-_sO = "smithy.api#clientOptional"
-_sm = "smithy.api#required"
-_AS = "AllocatedStorage"
-_ST = "StorageThroughput"
-_STt = "StorageType"
 _sSI = "smithy.synthetic#originalShapeId"
-_smi = "smithy.api#input"
+_sm = "smithy.api#input"
+_smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
-_sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
 _aQE = "aws.protocols#awsQueryError"
 _me = "message"
+_sO = "smithy.api#clientOptional"
+_RA = "RoleArn"
 _DBII = "DBInstanceIdentifier"
 _SN = "SubscriptionName"
 _ES = "EventSubscription"
@@ -36,41 +33,26 @@ _E = "Enabled"
 _TL = "TagList"
 _Ta = "Tags"
 _D = "Description"
+_DBSGN = "DBSecurityGroupName"
+_DBSG = "DBSecurityGroup"
+_DBSGD = "DBSecurityGroupDescription"
 _VI = "VpcId"
-_AZ = "AvailabilityZone"
 _ac = "active"
 _p = "pending"
 _f = "failed"
 _En = "Engine"
-_LM = "LicenseModel"
 _SA = "SourceArn"
-_KKI = "KmsKeyId"
-_DBCPGN = "DBClusterParameterGroupName"
 _DBPGF = "DBParameterGroupFamily"
-_AZv = "AvailabilityZones"
 _SET = "StorageEncryptionType"
-_DBCS = "DBClusterSnapshot"
-_DBCSI = "DBClusterSnapshotIdentifier"
-_EMn = "EngineMode"
-_P = "Port"
-_CCT = "ClusterCreateTime"
 _MU = "MasterUsername"
 _EV = "EngineVersion"
 _SE = "StorageEncrypted"
-_BRP = "BackupRetentionPeriod"
-_PBW = "PreferredBackupWindow"
-_IAMDAE = "IAMDatabaseAuthenticationEnabled"
-_DCRI = "DbClusterResourceId"
+_DBPG = "DBParameterGroup"
+_DBPGN = "DBParameterGroupName"
 _OGN = "OptionGroupName"
-_ICT = "InstanceCreateTime"
-_Io = "Iops"
-_TCA = "TdeCredentialArn"
-_Enc = "Encrypted"
-_Ti = "Timezone"
+_DBS = "DBSnapshot"
+_DBSIn = "DBSnapshotIdentifier"
 _DRI = "DbiResourceId"
-_MT = "MultiTenant"
-_DLV = "DedicatedLogVolume"
-_ASVd = "AdditionalStorageVolumes"
 _OG = "OptionGroup"
 _OGD = "OptionGroupDescription"
 _EN = "EngineName"
@@ -78,79 +60,149 @@ _MEV = "MajorEngineVersion"
 _BGDI = "BlueGreenDeploymentIdentifier"
 _BGD = "BlueGreenDeployment"
 _CTr = "CreateTime"
-_CDBEVM = "CustomDBEngineVersionManifest"
-_DIFSBN = "DatabaseInstallationFilesS3BucketName"
-_DIFSP = "DatabaseInstallationFilesS3Prefix"
-_DIF = "DatabaseInstallationFiles"
+_BN = "BranchName"
+_SDBCI = "SourceDBClusterIdentifier"
+_CREATING = "CREATING"
+_cr = "creating"
+_AVAILABLE = "AVAILABLE"
+_av = "available"
+_DELETING = "DELETING"
+_de = "deleting"
+_FAILED = "FAILED"
+_IN = "INCOMPATIBLE_NETWORK"
+_in = "incompatible-network"
+_Br = "Branch"
+_DBSGu = "DBSubnetGroup"
+_End = "Endpoint"
 _KMSKI = "KMSKeyId"
 _CSN = "CharacterSetName"
-_SVFS = "ServerlessV2FeaturesSupport"
-_SEM = "SupportedEngineModes"
-_SPQ = "SupportsParallelQuery"
-_SGD = "SupportsGlobalDatabases"
-_SBu = "SupportsBabelfish"
-_SLD = "SupportsLimitlessDatabase"
-_SLWF = "SupportsLocalWriteForwarding"
-_SIu = "SupportsIntegrations"
-_cDBEV = "com.amazonaws.rds#DBEngineVersion"
-_DBED = "DBEngineDescription"
-_DBEVA = "DBEngineVersionArn"
-_DBEVD = "DBEngineVersionDescription"
-_DCS = "DefaultCharacterSet"
-_FR = "FailureReason"
-_Im = "Image"
-_DBEMT = "DBEngineMediaType"
-_SCS = "SupportedCharacterSets"
-_SNCS = "SupportedNcharCharacterSets"
-_VUT = "ValidUpgradeTarget"
-_STu = "SupportedTimezones"
-_ELT = "ExportableLogTypes"
-_SLETCL = "SupportsLogExportsToCloudwatchLogs"
-_SRR = "SupportsReadReplica"
-_SFN = "SupportedFeatureNames"
-_SCRWR = "SupportsCertificateRotationWithoutRestart"
-_SCACI = "SupportedCACertificateIdentifiers"
+_AEC = "AdditionalEncryptionContext"
+_ACTIVE = "ACTIVE"
+_MODIFYING = "MODIFYING"
+_mo = "modifying"
 _GCI = "GlobalClusterIdentifier"
 _DN = "DatabaseName"
+_VSGIp = "VpcSecurityGroupIds"
 _DBSGNu = "DBSubnetGroupName"
 _MUP = "MasterUserPassword"
+_PA = "PubliclyAccessible"
 _DP = "DeletionProtection"
 _MMUP = "ManageMasterUserPassword"
 _MUSKKI = "MasterUserSecretKmsKeyId"
 _ELS = "EngineLifecycleSupport"
-_ACTIVE = "ACTIVE"
+_ENABLED = "ENABLED"
+_DISABLED = "DISABLED"
 _MUS = "MasterUserSecret"
-_DBC = "DBCluster"
-_DBSGu = "DBSubnetGroup"
-_End = "Endpoint"
+_SAe = "SecretArn"
 _DBCA = "DBClusterArn"
 _PMV = "PendingModifiedValues"
 _GWFS = "GlobalWriteForwardingStatus"
-_ABRPA = "AwsBackupRecoveryPointArn"
-_DBCEI = "DBClusterEndpointIdentifier"
-_ET = "EndpointType"
-_SMt = "StaticMembers"
-_EMx = "ExcludedMembers"
-_cDBCE = "com.amazonaws.rds#DBClusterEndpoint"
-_DBCERI = "DBClusterEndpointResourceIdentifier"
-_CETu = "CustomEndpointType"
-_DBCEA = "DBClusterEndpointArn"
+_ENT = "EndpointNetworkType"
+_IPV = "IPV4"
+_IPV_ = "IPV6"
+_VSI = "VpcSubnetIds"
+_IRL = "INSUFFICIENT_RESOURCE_LIMITS"
+_irl = "insufficient-resource-limits"
 _NCSN = "NcharCharacterSetName"
-_BTa = "BackupTarget"
-_DBIABA = "DBInstanceAutomatedBackupsArn"
-_SIub = "SubnetIdentifier"
+_Ar = "Arn"
 _DBSGDu = "DBSubnetGroupDescription"
-_DBI = "DBInstance"
-_DBIA = "DBInstanceArn"
-_DBIABRn = "DBInstanceAutomatedBackupsReplications"
-_SDBCI = "SourceDBClusterIdentifier"
-_MODIFYING = "MODIFYING"
-_mod = "modifying"
-_CREATING = "CREATING"
-_cr = "creating"
-_DELETING = "DELETING"
-_de = "deleting"
-_SILu = "SubnetIdentifierList"
+_DBSGNAF = "DBSubnetGroupNotAllowedFault"
+_CDBPGIr = "CreateDBParameterGroupInput"
+_cCDBPGMo = "com.amazonaws.rds#CreateDBParameterGroupMessage"
+_CDBPGOr = "CreateDBParameterGroupOutput"
+_cCDBPGRo = "com.amazonaws.rds#CreateDBParameterGroupResult"
+_CDBPGr = "CreateDBParameterGroup"
+_ASu = "AuthScheme"
+_SECRETS = "SECRETS"
+_CPAT = "ClientPasswordAuthType"
+_MNP = "MYSQL_NATIVE_PASSWORD"
+_MCSP = "MYSQL_CACHING_SHA2_PASSWORD"
+_PSS = "POSTGRES_SCRAM_SHA_256"
+_PM = "POSTGRES_MD5"
+_SSA = "SQL_SERVER_AUTHENTICATION"
+_IAMAM = "IAMAuthMode"
+_REQUIRED = "REQUIRED"
+_AUN = "AuthUserName"
+_UAC = "UserAuthConfig"
+_UN = "UserName"
+_IAMA = "IAMAuth"
+_UACL = "UserAuthConfigList"
+_DBPN = "DBProxyName"
+_DAS = "DefaultAuthScheme"
+_IA = "IAM_AUTH"
+_NONE = "NONE"
+_EF = "EngineFamily"
+_MYSQL = "MYSQL"
+_POSTGRESQL = "POSTGRESQL"
+_SQLSERVER = "SQLSERVER"
+_TCNT = "TargetConnectionNetworkType"
+_CDBPI = "CreateDBProxyInput"
+_cCDBPR = "com.amazonaws.rds#CreateDBProxyRequest"
+_Au = "Auth"
+_RTLS = "RequireTLS"
+_ICTd = "IdleClientTimeout"
+_DL = "DebugLogging"
+_UACI = "UserAuthConfigInfo"
+_UACIL = "UserAuthConfigInfoList"
+_DBPS = "DBProxyStatus"
+_SUSPENDED = "SUSPENDED"
+_su = "suspended"
+_SUSPENDING = "SUSPENDING"
+_sus = "suspending"
+_REACTIVATING = "REACTIVATING"
+_rea = "reactivating"
+_DBP = "DBProxy"
+_DBPA = "DBProxyArn"
+_CDr = "CreatedDate"
+_UD = "UpdatedDate"
+_CDBPO = "CreateDBProxyOutput"
+_cCDBPRo = "com.amazonaws.rds#CreateDBProxyResponse"
+_DBPAEF = "DBProxyAlreadyExistsFault"
+_DBPQEF = "DBProxyQuotaExceededFault"
+_CDBP = "CreateDBProxy"
+_DBPEN = "DBProxyEndpointName"
+_DBPETR = "DBProxyEndpointTargetRole"
+_RW = "READ_WRITE"
+_RO = "READ_ONLY"
+_CDBPEI = "CreateDBProxyEndpointInput"
+_cCDBPER = "com.amazonaws.rds#CreateDBProxyEndpointRequest"
+_TR = "TargetRole"
+_DBPES = "DBProxyEndpointStatus"
+_DBPE = "DBProxyEndpoint"
+_DBPEA = "DBProxyEndpointArn"
+_ID = "IsDefault"
+_CDBPEO = "CreateDBProxyEndpointOutput"
+_cCDBPERo = "com.amazonaws.rds#CreateDBProxyEndpointResponse"
+_DBPEAEF = "DBProxyEndpointAlreadyExistsFault"
+_DBPEQEF = "DBProxyEndpointQuotaExceededFault"
+_IDBPSF = "InvalidDBProxyStateFault"
+_CDBPE = "CreateDBProxyEndpoint"
+_CDBSGI = "CreateDBSecurityGroupInput"
+_cCDBSGM = "com.amazonaws.rds#CreateDBSecurityGroupMessage"
+_CDBSGO = "CreateDBSecurityGroupOutput"
+_cCDBSGR = "com.amazonaws.rds#CreateDBSecurityGroupResult"
+_DBSGAEF = "DBSecurityGroupAlreadyExistsFault"
+_DBSGNSF = "DBSecurityGroupNotSupportedFault"
+_DBSGQEF = "DBSecurityGroupQuotaExceededFault"
+_CDBSG = "CreateDBSecurityGroup"
+_CDBSGIr = "CreateDBShardGroupInput"
+_cCDBSGMo = "com.amazonaws.rds#CreateDBShardGroupMessage"
+_DBSGI = "DBShardGroupIdentifier"
+_CR = "ComputeRedundancy"
+_MACU = "MaxACU"
+_MACUi = "MinACU"
+_CDBSGOr = "CreateDBShardGroupOutput"
+_cDBSG = "com.amazonaws.rds#DBShardGroup"
+_DBSGRI = "DBShardGroupResourceId"
+_DBSGAh = "DBShardGroupArn"
+_MDBSGLR = "MaxDBShardGroupLimitReached"
+_UDBEVF = "UnsupportedDBEngineVersionFault"
+_CDBSGr = "CreateDBShardGroup"
+_CDBSIr = "CreateDBSnapshotInput"
+_cCDBSMo = "com.amazonaws.rds#CreateDBSnapshotMessage"
+_CDBSOr = "CreateDBSnapshotOutput"
+_cCDBSRo = "com.amazonaws.rds#CreateDBSnapshotResult"
+_CDBSr = "CreateDBSnapshot"
 _CDBSGIre = "CreateDBSubnetGroupInput"
 _cCDBSGMom = "com.amazonaws.rds#CreateDBSubnetGroupMessage"
 _SIubn = "SubnetIds"
@@ -158,7 +210,6 @@ _CDBSGOre = "CreateDBSubnetGroupOutput"
 _cCDBSGRo = "com.amazonaws.rds#CreateDBSubnetGroupResult"
 _DBSGAEFu = "DBSubnetGroupAlreadyExistsFault"
 _DBSGQEFu = "DBSubnetGroupQuotaExceededFault"
-_DBSQEF = "DBSubnetQuotaExceededFault"
 _CDBSGre = "CreateDBSubnetGroup"
 _CESI = "CreateEventSubscriptionInput"
 _cCESM = "com.amazonaws.rds#CreateEventSubscriptionMessage"
@@ -205,30 +256,33 @@ _cCGCR = "com.amazonaws.rds#CreateGlobalClusterResult"
 _GCAEF = "GlobalClusterAlreadyExistsFault"
 _GCQEF = "GlobalClusterQuotaExceededFault"
 _CGC = "CreateGlobalCluster"
-_ECM = "EncryptionContextMap"
-_k = "key"
-_v = "value"
 _DFa = "DataFilter"
+_DR = "DataRules"
 _IDn = "IntegrationDescription"
 _INn = "IntegrationName"
 _CII = "CreateIntegrationInput"
 _cCIM = "com.amazonaws.rds#CreateIntegrationMessage"
 _TAa = "TargetArn"
-_AEC = "AdditionalEncryptionContext"
 _IE = "IntegrationError"
 _ECr = "ErrorCode"
 _EMr = "ErrorMessage"
 _IEL = "IntegrationErrorList"
 _IAn = "IntegrationArn"
-_ISn = "IntegrationStatus"
-_FAILED = "FAILED"
+_ISn = "IntegrationStatistics"
+_RLM = "ReplicationLagMilliseconds"
+_TRa = "TablesReplicating"
+_TE = "TablesErrored"
+_TD = "TablesDropped"
+_ISnt = "IntegrationStatus"
 _SYNCING = "SYNCING"
 _sy = "syncing"
 _NA = "NEEDS_ATTENTION"
 _na = "needs_attention"
 _CIO = "CreateIntegrationOutput"
 _cI = "com.amazonaws.rds#Integration"
+_ICTn = "IntegrationCreateTime"
 _Er = "Errors"
+_Stat = "Statistics"
 _IAEF = "IntegrationAlreadyExistsFault"
 _ICOF = "IntegrationConflictOperationFault"
 _IQEFn = "IntegrationQuotaExceededFault"
@@ -242,7 +296,7 @@ _CTDI = "CreateTenantDatabaseInput"
 _cCTDM = "com.amazonaws.rds#CreateTenantDatabaseMessage"
 _TDBN = "TenantDBName"
 _TDPMV = "TenantDatabasePendingModifiedValues"
-_TD = "TenantDatabase"
+_TDe = "TenantDatabase"
 _TDCT = "TenantDatabaseCreateTime"
 _TDRI = "TenantDatabaseResourceId"
 _TDARN = "TenantDatabaseARN"
@@ -256,78 +310,675 @@ _DTel = "DeleteTarget"
 _DBGDO = "DeleteBlueGreenDeploymentOutput"
 _cDBGDRo = "com.amazonaws.rds#DeleteBlueGreenDeploymentResponse"
 _DBGD = "DeleteBlueGreenDeployment"
-_DCDBEVI = "DeleteCustomDBEngineVersionInput"
-_cDCDBEVM = "com.amazonaws.rds#DeleteCustomDBEngineVersionMessage"
-_DCDBEVO = "DeleteCustomDBEngineVersionOutput"
-_DCDBEV = "DeleteCustomDBEngineVersion"
-_DBCABQEF = "DBClusterAutomatedBackupQuotaExceededFault"
-_DDBCI = "DeleteDBClusterInput"
-_cDDBCM = "com.amazonaws.rds#DeleteDBClusterMessage"
-_SFS = "SkipFinalSnapshot"
-_FDBSI = "FinalDBSnapshotIdentifier"
-_DAB = "DeleteAutomatedBackups"
-_DDBCO = "DeleteDBClusterOutput"
-_cDDBCR = "com.amazonaws.rds#DeleteDBClusterResult"
-_DDBC = "DeleteDBCluster"
-_DBCABNFF = "DBClusterAutomatedBackupNotFoundFault"
-_DDBCABI = "DeleteDBClusterAutomatedBackupInput"
-_cDDBCABM = "com.amazonaws.rds#DeleteDBClusterAutomatedBackupMessage"
-_RWe = "RestoreWindow"
-_ETa = "EarliestTime"
-_LT = "LatestTime"
-_DBCAB = "DBClusterAutomatedBackup"
-_DBCABA = "DBClusterAutomatedBackupsArn"
-_Re = "Region"
-_DDBCABO = "DeleteDBClusterAutomatedBackupOutput"
-_cDDBCABR = "com.amazonaws.rds#DeleteDBClusterAutomatedBackupResult"
-_IDBCABSF = "InvalidDBClusterAutomatedBackupStateFault"
-_DDBCAB = "DeleteDBClusterAutomatedBackup"
-_DBCENFF = "DBClusterEndpointNotFoundFault"
-_DDBCEI = "DeleteDBClusterEndpointInput"
-_cDDBCEM = "com.amazonaws.rds#DeleteDBClusterEndpointMessage"
-_DDBCEO = "DeleteDBClusterEndpointOutput"
-_DDBCE = "DeleteDBClusterEndpoint"
-_DDBCPGI = "DeleteDBClusterParameterGroupInput"
-_cDDBCPGM = "com.amazonaws.rds#DeleteDBClusterParameterGroupMessage"
-_DDBCPGO = "DeleteDBClusterParameterGroupOutput"
-_DDBCPG = "DeleteDBClusterParameterGroup"
-_DDBCSI = "DeleteDBClusterSnapshotInput"
-_cDDBCSM = "com.amazonaws.rds#DeleteDBClusterSnapshotMessage"
-_DDBCSO = "DeleteDBClusterSnapshotOutput"
-_cDDBCSR = "com.amazonaws.rds#DeleteDBClusterSnapshotResult"
-_DDBCS = "DeleteDBClusterSnapshot"
-_DBIABQEF = "DBInstanceAutomatedBackupQuotaExceededFault"
-_DDBII = "DeleteDBInstanceInput"
-_cDDBIM = "com.amazonaws.rds#DeleteDBInstanceMessage"
-_DDBIO = "DeleteDBInstanceOutput"
-_cDDBIR = "com.amazonaws.rds#DeleteDBInstanceResult"
-_DDBI = "DeleteDBInstance"
-_DDBIABI = "DeleteDBInstanceAutomatedBackupInput"
-_cDDBIABM = "com.amazonaws.rds#DeleteDBInstanceAutomatedBackupMessage"
-_DBIAB = "DBInstanceAutomatedBackup"
-_DDBIABO = "DeleteDBInstanceAutomatedBackupOutput"
-_cDDBIABR = "com.amazonaws.rds#DeleteDBInstanceAutomatedBackupResult"
-_DDBIAB = "DeleteDBInstanceAutomatedBackup"
+_DBIe = "DeleteBranchInput"
+_cDBM = "com.amazonaws.rds#DeleteBranchMessage"
+_DBO = "DeleteBranchOutput"
+_cDBR = "com.amazonaws.rds#DeleteBranchResult"
+_DB = "DeleteBranch"
+_DBPTGN = "DBProxyTargetGroupName"
 
-SUBNET_IDENTIFIER_LIST: StaticSchema = (
+DB_SUBNET_GROUP_NOT_ALLOWED_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBSGNAF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "DBSubnetGroupNotAllowedFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+CREATE_DB_PARAMETER_GROUP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBPGIr,
+    {_sSI: _cCDBPGMo, _sm: None},
+    (_DBPGN, _DBPGF, _D, _Ta),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_DB_PARAMETER_GROUP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBPGOr,
+    {_sSI: _cCDBPGRo, _smit: None},
+    (_DBPG,),
+    ((lambda: schemas.DB_PARAMETER_GROUP, 0),),
+)
+
+CREATE_DB_PARAMETER_GROUP: StaticOperationSchema = (
+    23,
+    n0,
+    _CDBPGr,
+    0,
+    CREATE_DB_PARAMETER_GROUP_INPUT,
+    CREATE_DB_PARAMETER_GROUP_OUTPUT,
+    (
+        lambda: schemas.DB_PARAMETER_GROUP_ALREADY_EXISTS_FAULT,
+        lambda: schemas.DB_PARAMETER_GROUP_QUOTA_EXCEEDED_FAULT,
+    ),
+)
+
+AUTH_SCHEME: StaticSchema = (14, n0, _ASu, 0, (_SECRETS,), ((-1, {_sV: _SECRETS}),))
+
+CLIENT_PASSWORD_AUTH_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CPAT,
+    0,
+    (_MNP, _MCSP, _PSS, _PM, _SSA),
+    (
+        (-1, {_sV: _MNP}),
+        (-1, {_sV: _MCSP}),
+        (-1, {_sV: _PSS}),
+        (-1, {_sV: _PM}),
+        (-1, {_sV: _SSA}),
+    ),
+)
+
+IAM_AUTH_MODE: StaticSchema = (
+    14,
+    n0,
+    _IAMAM,
+    0,
+    (_DISABLED, _REQUIRED, _ENABLED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _REQUIRED}), (-1, {_sV: _ENABLED})),
+)
+
+ARN: StaticSchema = (3, n0, _Ar, 0)
+
+AUTH_USER_NAME: StaticSchema = (3, n0, _AUN, 0)
+
+USER_AUTH_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _UAC,
+    0,
+    (_D, _UN, _ASu, _SAe, _IAMA, _CPAT),
+    (
+        (lambda: schemas.DESCRIPTION, 0),
+        (AUTH_USER_NAME, 0),
+        (AUTH_SCHEME, 0),
+        (ARN, 0),
+        (IAM_AUTH_MODE, 0),
+        (CLIENT_PASSWORD_AUTH_TYPE, 0),
+    ),
+)
+
+USER_AUTH_CONFIG_LIST: StaticSchema = (
     16,
     n0,
-    _SILu,
+    _UACL,
     0,
     (_m,),
-    ((lambda: schemas.STRING, {_sN: _SIub}),),
+    ((USER_AUTH_CONFIG, 0),),
+)
+
+DB_PROXY_NAME: StaticSchema = (3, n0, _DBPN, 0)
+
+DEFAULT_AUTH_SCHEME: StaticSchema = (
+    14,
+    n0,
+    _DAS,
+    0,
+    (_IA, _NONE),
+    ((-1, {_sV: _IA}), (-1, {_sV: _NONE})),
+)
+
+ENGINE_FAMILY: StaticSchema = (
+    14,
+    n0,
+    _EF,
+    0,
+    (_MYSQL, _POSTGRESQL, _SQLSERVER),
+    ((-1, {_sV: _MYSQL}), (-1, {_sV: _POSTGRESQL}), (-1, {_sV: _SQLSERVER})),
+)
+
+TARGET_CONNECTION_NETWORK_TYPE: StaticSchema = (
+    14,
+    n0,
+    _TCNT,
+    0,
+    (_IPV, _IPV_),
+    ((-1, {_sV: _IPV}), (-1, {_sV: _IPV_})),
+)
+
+CREATE_DB_PROXY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBPI,
+    {_sSI: _cCDBPR, _sm: None},
+    (_DBPN, _EF, _DAS, _Au, _RA, _VSI, _VSGIp, _RTLS, _ICTd, _DL, _Ta, _ENT, _TCNT),
+    (
+        (DB_PROXY_NAME, {_sO: None, _smi: None}),
+        (ENGINE_FAMILY, {_sO: None, _smi: None}),
+        (DEFAULT_AUTH_SCHEME, 0),
+        (USER_AUTH_CONFIG_LIST, 0),
+        (ARN, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING_LIST, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.ENDPOINT_NETWORK_TYPE, 0),
+        (TARGET_CONNECTION_NETWORK_TYPE, 0),
+    ),
+)
+
+CREATE_DB_PROXY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBPO,
+    {_sSI: _cCDBPRo, _smit: None},
+    (_DBP,),
+    ((lambda: DB_PROXY, 0),),
+)
+
+CREATE_DB_PROXY: StaticOperationSchema = (
+    23,
+    n0,
+    _CDBP,
+    0,
+    CREATE_DB_PROXY_INPUT,
+    CREATE_DB_PROXY_OUTPUT,
+    (
+        lambda: DB_PROXY_ALREADY_EXISTS_FAULT,
+        lambda: DB_PROXY_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.INVALID_SUBNET,
+    ),
+)
+
+USER_AUTH_CONFIG_INFO: StaticSchema = (
+    18,
+    n0,
+    _UACI,
+    0,
+    (_D, _UN, _ASu, _SAe, _IAMA, _CPAT),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (AUTH_SCHEME, 0),
+        (lambda: schemas.STRING, 0),
+        (IAM_AUTH_MODE, 0),
+        (CLIENT_PASSWORD_AUTH_TYPE, 0),
+    ),
+)
+
+USER_AUTH_CONFIG_INFO_LIST: StaticSchema = (
+    16,
+    n0,
+    _UACIL,
+    0,
+    (_m,),
+    ((USER_AUTH_CONFIG_INFO, 0),),
+)
+
+DB_PROXY_STATUS: StaticSchema = (
+    14,
+    n0,
+    _DBPS,
+    0,
+    (
+        _AVAILABLE,
+        _MODIFYING,
+        _IN,
+        _IRL,
+        _CREATING,
+        _DELETING,
+        _SUSPENDED,
+        _SUSPENDING,
+        _REACTIVATING,
+    ),
+    (
+        (-1, {_sV: _av}),
+        (-1, {_sV: _mo}),
+        (-1, {_sV: _in}),
+        (-1, {_sV: _irl}),
+        (-1, {_sV: _cr}),
+        (-1, {_sV: _de}),
+        (-1, {_sV: _su}),
+        (-1, {_sV: _sus}),
+        (-1, {_sV: _rea}),
+    ),
+)
+
+DB_PROXY: StaticSchema = (
+    18,
+    n0,
+    _DBP,
+    0,
+    (
+        _DBPN,
+        _DBPA,
+        _St,
+        _EF,
+        _VI,
+        _VSGIp,
+        _VSI,
+        _DAS,
+        _Au,
+        _RA,
+        _End,
+        _RTLS,
+        _ICTd,
+        _DL,
+        _CDr,
+        _UD,
+        _ENT,
+        _TCNT,
+    ),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (DB_PROXY_STATUS, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.STRING, 0),
+        (USER_AUTH_CONFIG_INFO_LIST, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (lambda: schemas.ENDPOINT_NETWORK_TYPE, 0),
+        (TARGET_CONNECTION_NETWORK_TYPE, 0),
+    ),
+)
+
+DB_PROXY_ALREADY_EXISTS_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBPAEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "DBProxyAlreadyExistsFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+DB_PROXY_QUOTA_EXCEEDED_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBPQEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "DBProxyQuotaExceededFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+DB_PROXY_ENDPOINT_NAME: StaticSchema = (3, n0, _DBPEN, 0)
+
+DB_PROXY_ENDPOINT_TARGET_ROLE: StaticSchema = (
+    14,
+    n0,
+    _DBPETR,
+    0,
+    (_RW, _RO),
+    ((-1, {_sV: _RW}), (-1, {_sV: _RO})),
+)
+
+CREATE_DB_PROXY_ENDPOINT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBPEI,
+    {_sSI: _cCDBPER, _sm: None},
+    (_DBPN, _DBPEN, _VSI, _VSGIp, _TR, _Ta, _ENT),
+    (
+        (DB_PROXY_NAME, {_sO: None, _smi: None}),
+        (DB_PROXY_ENDPOINT_NAME, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING_LIST, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING_LIST, 0),
+        (DB_PROXY_ENDPOINT_TARGET_ROLE, 0),
+        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.ENDPOINT_NETWORK_TYPE, 0),
+    ),
+)
+
+CREATE_DB_PROXY_ENDPOINT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBPEO,
+    {_sSI: _cCDBPERo, _smit: None},
+    (_DBPE,),
+    ((lambda: DB_PROXY_ENDPOINT, 0),),
+)
+
+CREATE_DB_PROXY_ENDPOINT: StaticOperationSchema = (
+    23,
+    n0,
+    _CDBPE,
+    0,
+    CREATE_DB_PROXY_ENDPOINT_INPUT,
+    CREATE_DB_PROXY_ENDPOINT_OUTPUT,
+    (
+        lambda: DB_PROXY_ENDPOINT_ALREADY_EXISTS_FAULT,
+        lambda: DB_PROXY_ENDPOINT_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.DB_PROXY_NOT_FOUND_FAULT,
+        lambda: INVALID_DB_PROXY_STATE_FAULT,
+        lambda: schemas.INVALID_SUBNET,
+    ),
+)
+
+DB_PROXY_ENDPOINT_STATUS: StaticSchema = (
+    14,
+    n0,
+    _DBPES,
+    0,
+    (_AVAILABLE, _MODIFYING, _IN, _IRL, _CREATING, _DELETING),
+    (
+        (-1, {_sV: _av}),
+        (-1, {_sV: _mo}),
+        (-1, {_sV: _in}),
+        (-1, {_sV: _irl}),
+        (-1, {_sV: _cr}),
+        (-1, {_sV: _de}),
+    ),
+)
+
+DB_PROXY_ENDPOINT: StaticSchema = (
+    18,
+    n0,
+    _DBPE,
+    0,
+    (_DBPEN, _DBPEA, _DBPN, _St, _VI, _VSGIp, _VSI, _End, _CDr, _TR, _ID, _ENT),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (DB_PROXY_ENDPOINT_STATUS, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (DB_PROXY_ENDPOINT_TARGET_ROLE, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.ENDPOINT_NETWORK_TYPE, 0),
+    ),
+)
+
+DB_PROXY_ENDPOINT_ALREADY_EXISTS_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBPEAEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "DBProxyEndpointAlreadyExistsFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+DB_PROXY_ENDPOINT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBPEQEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "DBProxyEndpointQuotaExceededFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+INVALID_DB_PROXY_STATE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _IDBPSF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidDBProxyStateFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+CREATE_DB_SECURITY_GROUP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBSGI,
+    {_sSI: _cCDBSGM, _sm: None},
+    (_DBSGN, _DBSGD, _Ta),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_DB_SECURITY_GROUP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBSGO,
+    {_sSI: _cCDBSGR, _smit: None},
+    (_DBSG,),
+    ((lambda: schemas.DB_SECURITY_GROUP, 0),),
+)
+
+CREATE_DB_SECURITY_GROUP: StaticOperationSchema = (
+    23,
+    n0,
+    _CDBSG,
+    0,
+    CREATE_DB_SECURITY_GROUP_INPUT,
+    CREATE_DB_SECURITY_GROUP_OUTPUT,
+    (
+        lambda: DB_SECURITY_GROUP_ALREADY_EXISTS_FAULT,
+        lambda: DB_SECURITY_GROUP_NOT_SUPPORTED_FAULT,
+        lambda: DB_SECURITY_GROUP_QUOTA_EXCEEDED_FAULT,
+    ),
+)
+
+DB_SECURITY_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBSGAEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "DBSecurityGroupAlreadyExists", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+DB_SECURITY_GROUP_NOT_SUPPORTED_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBSGNSF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "DBSecurityGroupNotSupported", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+DB_SECURITY_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBSGQEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "QuotaExceeded.DBSecurityGroup", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+CREATE_DB_SHARD_GROUP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBSGIr,
+    {_sSI: _cCDBSGMo, _sm: None},
+    (_DBSGI, _DBCI, _CR, _MACU, _MACUi, _PA, _Ta),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.DOUBLE_OPTIONAL, {_sO: None, _smi: None}),
+        (lambda: schemas.DOUBLE_OPTIONAL, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_DB_SHARD_GROUP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBSGOr,
+    {_sSI: _cDBSG, _smit: None},
+    (_DBSGRI, _DBSGI, _DBCI, _MACU, _MACUi, _CR, _St, _PA, _End, _DBSGAh, _TL),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.DB_SHARD_GROUP_IDENTIFIER, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.DOUBLE_OPTIONAL, 0),
+        (lambda: schemas.DOUBLE_OPTIONAL, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_DB_SHARD_GROUP: StaticOperationSchema = (
+    23,
+    n0,
+    _CDBSGr,
+    0,
+    CREATE_DB_SHARD_GROUP_INPUT,
+    CREATE_DB_SHARD_GROUP_OUTPUT,
+    (
+        lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,
+        lambda: schemas.DB_SHARD_GROUP_ALREADY_EXISTS_FAULT,
+        lambda: schemas.INVALID_DB_CLUSTER_STATE_FAULT,
+        lambda: schemas.INVALID_VPC_NETWORK_STATE_FAULT,
+        lambda: MAX_DB_SHARD_GROUP_LIMIT_REACHED,
+        lambda: schemas.NETWORK_TYPE_NOT_SUPPORTED,
+        lambda: UNSUPPORTED_DB_ENGINE_VERSION_FAULT,
+    ),
+)
+
+MAX_DB_SHARD_GROUP_LIMIT_REACHED: StaticSchema = (
+    18,
+    n0,
+    _MDBSGLR,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "MaxDBShardGroupLimitReached", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+UNSUPPORTED_DB_ENGINE_VERSION_FAULT: StaticSchema = (
+    18,
+    n0,
+    _UDBEVF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "UnsupportedDBEngineVersion", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+CREATE_DB_SNAPSHOT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBSIr,
+    {_sSI: _cCDBSMo, _sm: None},
+    (_DBSIn, _DBII, _Ta),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_DB_SNAPSHOT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CDBSOr,
+    {_sSI: _cCDBSRo, _smit: None},
+    (_DBS,),
+    ((lambda: schemas.DB_SNAPSHOT, 0),),
+)
+
+CREATE_DB_SNAPSHOT: StaticOperationSchema = (
+    23,
+    n0,
+    _CDBSr,
+    0,
+    CREATE_DB_SNAPSHOT_INPUT,
+    CREATE_DB_SNAPSHOT_OUTPUT,
+    (
+        lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT,
+        lambda: schemas.DB_SNAPSHOT_ALREADY_EXISTS_FAULT,
+        lambda: schemas.INVALID_DB_INSTANCE_STATE_FAULT,
+        lambda: schemas.SNAPSHOT_QUOTA_EXCEEDED_FAULT,
+    ),
 )
 
 CREATE_DB_SUBNET_GROUP_INPUT: StaticSchema = (
     18,
     n0,
     _CDBSGIre,
-    {_sSI: _cCDBSGMom, _smi: None},
+    {_sSI: _cCDBSGMom, _sm: None},
     (_DBSGNu, _DBSGDu, _SIubn, _Ta),
     (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (SUBNET_IDENTIFIER_LIST, {_sO: None, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.SUBNET_IDENTIFIER_LIST, {_sO: None, _smi: None}),
         (lambda: schemas.TAG_LIST, 0),
     ),
 )
@@ -352,7 +1003,7 @@ CREATE_DB_SUBNET_GROUP: StaticOperationSchema = (
         lambda: DB_SUBNET_GROUP_ALREADY_EXISTS_FAULT,
         lambda: schemas.DB_SUBNET_GROUP_DOES_NOT_COVER_ENOUGH_A_ZS,
         lambda: DB_SUBNET_GROUP_QUOTA_EXCEEDED_FAULT,
-        lambda: DB_SUBNET_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.DB_SUBNET_QUOTA_EXCEEDED_FAULT,
         lambda: schemas.INVALID_SUBNET,
     ),
 )
@@ -387,30 +1038,15 @@ DB_SUBNET_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
-DB_SUBNET_QUOTA_EXCEEDED_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBSQEF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "DBSubnetQuotaExceededFault", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
-
 CREATE_EVENT_SUBSCRIPTION_INPUT: StaticSchema = (
     18,
     n0,
     _CESI,
-    {_sSI: _cCESM, _smi: None},
+    {_sSI: _cCESM, _sm: None},
     (_SN, _STA, _STo, _ECv, _SIou, _E, _Ta),
     (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.EVENT_CATEGORIES_LIST, 0),
         (lambda: schemas.SOURCE_IDS_LIST, 0),
@@ -536,10 +1172,10 @@ CREATE_GLOBAL_CLUSTER_INPUT: StaticSchema = (
     18,
     n0,
     _CGCI,
-    {_sSI: _cCGCM, _smi: None},
+    {_sSI: _cCGCM, _sm: None},
     (_GCI, _SDBCI, _En, _EV, _ELS, _DP, _DN, _SE, _Ta),
     (
-        (lambda: schemas.GLOBAL_CLUSTER_IDENTIFIER, {_sO: None, _sm: None}),
+        (lambda: schemas.GLOBAL_CLUSTER_IDENTIFIER, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
@@ -713,16 +1349,9 @@ GLOBAL_CLUSTER_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
-ENCRYPTION_CONTEXT_MAP: StaticSchema = (
-    17,
-    n0,
-    _ECM,
-    0,
-    (_k, _v),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
 DATA_FILTER: StaticSchema = (3, n0, _DFa, 0)
+
+DATA_RULES: StaticSchema = (3, n0, _DR, 0)
 
 INTEGRATION_DESCRIPTION: StaticSchema = (3, n0, _IDn, 0)
 
@@ -734,17 +1363,18 @@ CREATE_INTEGRATION_INPUT: StaticSchema = (
     18,
     n0,
     _CII,
-    {_sSI: _cCIM, _smi: None},
-    (_SA, _TAa, _INn, _KMSKI, _AEC, _Ta, _DFa, _D),
+    {_sSI: _cCIM, _sm: None},
+    (_SA, _TAa, _INn, _KMSKI, _AEC, _Ta, _DFa, _D, _DR),
     (
-        (SOURCE_ARN, {_sO: None, _sm: None}),
-        (lambda: schemas.ARN, {_sO: None, _sm: None}),
-        (INTEGRATION_NAME, {_sO: None, _sm: None}),
+        (SOURCE_ARN, {_sO: None, _smi: None}),
+        (ARN, {_sO: None, _smi: None}),
+        (INTEGRATION_NAME, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
-        (ENCRYPTION_CONTEXT_MAP, 0),
+        (lambda: schemas.ENCRYPTION_CONTEXT_MAP, 0),
         (lambda: schemas.TAG_LIST, 0),
         (DATA_FILTER, 0),
         (INTEGRATION_DESCRIPTION, 0),
+        (DATA_RULES, 0),
     ),
 )
 
@@ -753,20 +1383,41 @@ CREATE_INTEGRATION_OUTPUT: StaticSchema = (
     n0,
     _CIO,
     {_sSI: _cI, _smit: None},
-    (_SA, _TAa, _INn, _IAn, _KMSKI, _AEC, _St, _Ta, _DFa, _D, _CTr, _Er),
+    (
+        _SA,
+        _TAa,
+        _INn,
+        _IAn,
+        _KMSKI,
+        _AEC,
+        _St,
+        _Ta,
+        _EMr,
+        _ICTn,
+        _DFa,
+        _D,
+        _DR,
+        _CTr,
+        _Er,
+        _Stat,
+    ),
     (
         (SOURCE_ARN, 0),
-        (lambda: schemas.ARN, 0),
+        (ARN, 0),
         (INTEGRATION_NAME, 0),
         (lambda: INTEGRATION_ARN, 0),
         (lambda: schemas.STRING, 0),
-        (ENCRYPTION_CONTEXT_MAP, 0),
+        (lambda: schemas.ENCRYPTION_CONTEXT_MAP, 0),
         (lambda: INTEGRATION_STATUS, 0),
         (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.T_STAMP, 0),
         (DATA_FILTER, 0),
         (INTEGRATION_DESCRIPTION, 0),
+        (DATA_RULES, 0),
         (lambda: schemas.T_STAMP, 0),
         (lambda: INTEGRATION_ERROR_LIST, 0),
+        (lambda: INTEGRATION_STATISTICS, 0),
     ),
 )
 
@@ -793,7 +1444,7 @@ INTEGRATION_ERROR: StaticSchema = (
     _IE,
     0,
     (_ECr, _EMr),
-    ((lambda: schemas.STRING, {_sO: None, _sm: None}), (lambda: schemas.STRING, 0)),
+    ((lambda: schemas.STRING, {_sO: None, _smi: None}), (lambda: schemas.STRING, 0)),
 )
 
 INTEGRATION_ERROR_LIST: StaticSchema = (
@@ -807,16 +1458,30 @@ INTEGRATION_ERROR_LIST: StaticSchema = (
 
 INTEGRATION_ARN: StaticSchema = (3, n0, _IAn, 0)
 
+INTEGRATION_STATISTICS: StaticSchema = (
+    18,
+    n0,
+    _ISn,
+    0,
+    (_RLM, _TRa, _TE, _TD),
+    (
+        (lambda: schemas.LONG_OPTIONAL, 0),
+        (lambda: schemas.LONG_OPTIONAL, 0),
+        (lambda: schemas.LONG_OPTIONAL, 0),
+        (lambda: schemas.LONG_OPTIONAL, 0),
+    ),
+)
+
 INTEGRATION_STATUS: StaticSchema = (
     14,
     n0,
-    _ISn,
+    _ISnt,
     0,
     (_CREATING, _ACTIVE, _MODIFYING, _FAILED, _DELETING, _SYNCING, _NA),
     (
         (-1, {_sV: _cr}),
         (-1, {_sV: _ac}),
-        (-1, {_sV: _mod}),
+        (-1, {_sV: _mo}),
         (-1, {_sV: _f}),
         (-1, {_sV: _de}),
         (-1, {_sV: _sy}),
@@ -873,13 +1538,13 @@ CREATE_OPTION_GROUP_INPUT: StaticSchema = (
     18,
     n0,
     _COGIr,
-    {_sSI: _cCOGMo, _smi: None},
+    {_sSI: _cCOGMo, _sm: None},
     (_OGN, _EN, _MEV, _OGD, _Ta),
     (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.TAG_LIST, 0),
     ),
 )
@@ -910,12 +1575,12 @@ CREATE_TENANT_DATABASE_INPUT: StaticSchema = (
     18,
     n0,
     _CTDI,
-    {_sSI: _cCTDM, _smi: None},
+    {_sSI: _cCTDM, _sm: None},
     (_DBII, _TDBN, _MU, _MUP, _CSN, _NCSN, _MMUP, _MUSKKI, _Ta),
     (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.SENSITIVE_STRING, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
@@ -930,7 +1595,7 @@ CREATE_TENANT_DATABASE_OUTPUT: StaticSchema = (
     n0,
     _CTDO,
     {_sSI: _cCTDR, _smit: None},
-    (_TD,),
+    (_TDe,),
     ((lambda: TENANT_DATABASE, 0),),
 )
 
@@ -962,7 +1627,7 @@ TENANT_DATABASE_PENDING_MODIFIED_VALUES: StaticSchema = (
 TENANT_DATABASE: StaticSchema = (
     18,
     n0,
-    _TD,
+    _TDe,
     0,
     (
         _TDCT,
@@ -1017,10 +1682,10 @@ DELETE_BLUE_GREEN_DEPLOYMENT_INPUT: StaticSchema = (
     18,
     n0,
     _DBGDI,
-    {_sSI: _cDBGDR, _smi: None},
+    {_sSI: _cDBGDR, _sm: None},
     (_BGDI, _DTel),
     (
-        (lambda: schemas.BLUE_GREEN_DEPLOYMENT_IDENTIFIER, {_sO: None, _sm: None}),
+        (lambda: schemas.BLUE_GREEN_DEPLOYMENT_IDENTIFIER, {_sO: None, _smi: None}),
         (lambda: schemas.BOOLEAN_OPTIONAL, 0),
     ),
 )
@@ -1047,598 +1712,39 @@ DELETE_BLUE_GREEN_DEPLOYMENT: StaticOperationSchema = (
     ),
 )
 
-DELETE_CUSTOM_DB_ENGINE_VERSION_INPUT: StaticSchema = (
+DELETE_BRANCH_INPUT: StaticSchema = (
     18,
     n0,
-    _DCDBEVI,
-    {_sSI: _cDCDBEVM, _smi: None},
-    (_En, _EV),
+    _DBIe,
+    {_sSI: _cDBM, _sm: None},
+    (_BN, _DBCI),
     (
-        (lambda: schemas.CUSTOM_ENGINE_NAME, {_sO: None, _sm: None}),
-        (lambda: schemas.CUSTOM_ENGINE_VERSION, {_sO: None, _sm: None}),
+        (lambda: schemas.BRANCH_SOURCE_IDENTIFIER, 1),
+        (lambda: schemas.BRANCH_SOURCE_IDENTIFIER, 1),
     ),
 )
 
-DELETE_CUSTOM_DB_ENGINE_VERSION_OUTPUT: StaticSchema = (
+DELETE_BRANCH_OUTPUT: StaticSchema = (
     18,
     n0,
-    _DCDBEVO,
-    {_sSI: _cDBEV, _smit: None},
-    (
-        _En,
-        _MEV,
-        _EV,
-        _DIFSBN,
-        _DIFSP,
-        _DIF,
-        _CDBEVM,
-        _DBPGF,
-        _DBED,
-        _DBEVA,
-        _DBEVD,
-        _DCS,
-        _FR,
-        _Im,
-        _DBEMT,
-        _KMSKI,
-        _CTr,
-        _SCS,
-        _SNCS,
-        _VUT,
-        _STu,
-        _ELT,
-        _SLETCL,
-        _SRR,
-        _SEM,
-        _SFN,
-        _St,
-        _SPQ,
-        _SGD,
-        _TL,
-        _SBu,
-        _SLD,
-        _SCRWR,
-        _SCACI,
-        _SLWF,
-        _SIu,
-        _SVFS,
-    ),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING_LIST, 0),
-        (lambda: schemas.CUSTOM_DB_ENGINE_VERSION_MANIFEST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.CHARACTER_SET, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.CUSTOM_DB_ENGINE_VERSION_AMI, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.SUPPORTED_CHARACTER_SETS_LIST, 0),
-        (lambda: schemas.SUPPORTED_CHARACTER_SETS_LIST, 0),
-        (lambda: schemas.VALID_UPGRADE_TARGET_LIST, 0),
-        (lambda: schemas.SUPPORTED_TIMEZONES_LIST, 0),
-        (lambda: schemas.LOG_TYPE_LIST, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.ENGINE_MODE_LIST, 0),
-        (lambda: schemas.FEATURE_NAME_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.TAG_LIST, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
-        (lambda: schemas.CA_CERTIFICATE_IDENTIFIERS_LIST, 0),
-        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.SERVERLESS_V2_FEATURES_SUPPORT, 0),
-    ),
+    _DBO,
+    {_sSI: _cDBR, _smit: None},
+    (_Br,),
+    ((lambda: schemas.BRANCH, 0),),
 )
 
-DELETE_CUSTOM_DB_ENGINE_VERSION: StaticOperationSchema = (
+DELETE_BRANCH: StaticOperationSchema = (
     23,
     n0,
-    _DCDBEV,
+    _DB,
     0,
-    DELETE_CUSTOM_DB_ENGINE_VERSION_INPUT,
-    DELETE_CUSTOM_DB_ENGINE_VERSION_OUTPUT,
+    DELETE_BRANCH_INPUT,
+    DELETE_BRANCH_OUTPUT,
     (
-        lambda: schemas.CUSTOM_DB_ENGINE_VERSION_NOT_FOUND_FAULT,
-        lambda: schemas.INVALID_CUSTOM_DB_ENGINE_VERSION_STATE_FAULT,
-    ),
-)
-
-DB_CLUSTER_AUTOMATED_BACKUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBCABQEF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {
-                "code": "DBClusterAutomatedBackupQuotaExceededFault",
-                "httpResponseCode": 400,
-            }
-        ),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
-
-DELETE_DB_CLUSTER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCI,
-    {_sSI: _cDDBCM, _smi: None},
-    (_DBCI, _SFS, _FDBSI, _DAB),
-    (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
-    ),
-)
-
-DELETE_DB_CLUSTER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCO,
-    {_sSI: _cDDBCR, _smit: None},
-    (_DBC,),
-    ((lambda: schemas.DB_CLUSTER, 0),),
-)
-
-DELETE_DB_CLUSTER: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBC,
-    0,
-    DELETE_DB_CLUSTER_INPUT,
-    DELETE_DB_CLUSTER_OUTPUT,
-    (
-        DB_CLUSTER_AUTOMATED_BACKUP_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.BRANCH_NOT_FOUND_FAULT,
         lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,
-        lambda: schemas.DB_CLUSTER_SNAPSHOT_ALREADY_EXISTS_FAULT,
-        lambda: schemas.INVALID_DB_CLUSTER_SNAPSHOT_STATE_FAULT,
-        lambda: schemas.INVALID_DB_CLUSTER_STATE_FAULT,
-        lambda: schemas.INVALID_GLOBAL_CLUSTER_STATE_FAULT,
-        lambda: schemas.KMS_KEY_NOT_ACCESSIBLE_FAULT,
-        lambda: schemas.SNAPSHOT_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.INVALID_BRANCH_STATE_FAULT,
     ),
 )
 
-DB_CLUSTER_AUTOMATED_BACKUP_NOT_FOUND_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBCABNFF,
-    {
-        _smith: _c,
-        _sE: 404,
-        _aQE: MappingProxyType(
-            {"code": "DBClusterAutomatedBackupNotFoundFault", "httpResponseCode": 404}
-        ),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
-
-DELETE_DB_CLUSTER_AUTOMATED_BACKUP_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCABI,
-    {_sSI: _cDDBCABM, _smi: None},
-    (_DCRI,),
-    ((lambda: schemas.STRING, {_sO: None, _sm: None}),),
-)
-
-DELETE_DB_CLUSTER_AUTOMATED_BACKUP_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCABO,
-    {_sSI: _cDDBCABR, _smit: None},
-    (_DBCAB,),
-    ((lambda: DB_CLUSTER_AUTOMATED_BACKUP, 0),),
-)
-
-DELETE_DB_CLUSTER_AUTOMATED_BACKUP: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBCAB,
-    0,
-    DELETE_DB_CLUSTER_AUTOMATED_BACKUP_INPUT,
-    DELETE_DB_CLUSTER_AUTOMATED_BACKUP_OUTPUT,
-    (
-        DB_CLUSTER_AUTOMATED_BACKUP_NOT_FOUND_FAULT,
-        lambda: INVALID_DB_CLUSTER_AUTOMATED_BACKUP_STATE_FAULT,
-    ),
-)
-
-RESTORE_WINDOW: StaticSchema = (
-    18,
-    n0,
-    _RWe,
-    0,
-    (_ETa, _LT),
-    ((lambda: schemas.T_STAMP, 0), (lambda: schemas.T_STAMP, 0)),
-)
-
-DB_CLUSTER_AUTOMATED_BACKUP: StaticSchema = (
-    18,
-    n0,
-    _DBCAB,
-    0,
-    (
-        _En,
-        _VI,
-        _DBCABA,
-        _DBCI,
-        _RWe,
-        _MU,
-        _DCRI,
-        _Re,
-        _LM,
-        _St,
-        _IAMDAE,
-        _CCT,
-        _SE,
-        _SET,
-        _AS,
-        _EV,
-        _DBCA,
-        _BRP,
-        _PBW,
-        _EMn,
-        _AZv,
-        _P,
-        _KKI,
-        _STt,
-        _Io,
-        _ST,
-        _ABRPA,
-        _TL,
-    ),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (RESTORE_WINDOW, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STORAGE_ENCRYPTION_TYPE, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.AVAILABILITY_ZONES, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-INVALID_DB_CLUSTER_AUTOMATED_BACKUP_STATE_FAULT: StaticSchema = (
-    18,
-    n0,
-    _IDBCABSF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {
-                "code": "InvalidDBClusterAutomatedBackupStateFault",
-                "httpResponseCode": 400,
-            }
-        ),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
-
-DB_CLUSTER_ENDPOINT_NOT_FOUND_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBCENFF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "DBClusterEndpointNotFoundFault", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
-
-DELETE_DB_CLUSTER_ENDPOINT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCEI,
-    {_sSI: _cDDBCEM, _smi: None},
-    (_DBCEI,),
-    ((lambda: schemas.STRING, {_sO: None, _sm: None}),),
-)
-
-DELETE_DB_CLUSTER_ENDPOINT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCEO,
-    {_sSI: _cDBCE, _smit: None},
-    (_DBCEI, _DBCI, _DBCERI, _End, _St, _ET, _CETu, _SMt, _EMx, _DBCEA),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING_LIST, 0),
-        (lambda: schemas.STRING_LIST, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DELETE_DB_CLUSTER_ENDPOINT: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBCE,
-    0,
-    DELETE_DB_CLUSTER_ENDPOINT_INPUT,
-    DELETE_DB_CLUSTER_ENDPOINT_OUTPUT,
-    (
-        DB_CLUSTER_ENDPOINT_NOT_FOUND_FAULT,
-        lambda: schemas.INVALID_DB_CLUSTER_ENDPOINT_STATE_FAULT,
-        lambda: schemas.INVALID_DB_CLUSTER_STATE_FAULT,
-    ),
-)
-
-DELETE_DB_CLUSTER_PARAMETER_GROUP_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCPGI,
-    {_sSI: _cDDBCPGM, _smi: None},
-    (_DBCPGN,),
-    ((lambda: schemas.STRING, {_sO: None, _sm: None}),),
-)
-
-DELETE_DB_CLUSTER_PARAMETER_GROUP_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCPGO,
-    {_sSI: _sU, _smit: None},
-)
-
-DELETE_DB_CLUSTER_PARAMETER_GROUP: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBCPG,
-    0,
-    DELETE_DB_CLUSTER_PARAMETER_GROUP_INPUT,
-    DELETE_DB_CLUSTER_PARAMETER_GROUP_OUTPUT,
-    (
-        lambda: schemas.DB_PARAMETER_GROUP_NOT_FOUND_FAULT,
-        lambda: schemas.INVALID_DB_PARAMETER_GROUP_STATE_FAULT,
-    ),
-)
-
-DELETE_DB_CLUSTER_SNAPSHOT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCSI,
-    {_sSI: _cDDBCSM, _smi: None},
-    (_DBCSI,),
-    ((lambda: schemas.STRING, {_sO: None, _sm: None}),),
-)
-
-DELETE_DB_CLUSTER_SNAPSHOT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBCSO,
-    {_sSI: _cDDBCSR, _smit: None},
-    (_DBCS,),
-    ((lambda: schemas.DB_CLUSTER_SNAPSHOT, 0),),
-)
-
-DELETE_DB_CLUSTER_SNAPSHOT: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBCS,
-    0,
-    DELETE_DB_CLUSTER_SNAPSHOT_INPUT,
-    DELETE_DB_CLUSTER_SNAPSHOT_OUTPUT,
-    (
-        lambda: schemas.DB_CLUSTER_SNAPSHOT_NOT_FOUND_FAULT,
-        lambda: schemas.INVALID_DB_CLUSTER_SNAPSHOT_STATE_FAULT,
-    ),
-)
-
-DB_INSTANCE_AUTOMATED_BACKUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBIABQEF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "DBInstanceAutomatedBackupQuotaExceeded", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
-
-DELETE_DB_INSTANCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBII,
-    {_sSI: _cDDBIM, _smi: None},
-    (_DBII, _SFS, _FDBSI, _DAB),
-    (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
-    ),
-)
-
-DELETE_DB_INSTANCE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBIO,
-    {_sSI: _cDDBIR, _smit: None},
-    (_DBI,),
-    ((lambda: schemas.DB_INSTANCE, 0),),
-)
-
-DELETE_DB_INSTANCE: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBI,
-    0,
-    DELETE_DB_INSTANCE_INPUT,
-    DELETE_DB_INSTANCE_OUTPUT,
-    (
-        DB_INSTANCE_AUTOMATED_BACKUP_QUOTA_EXCEEDED_FAULT,
-        lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT,
-        lambda: schemas.DB_SNAPSHOT_ALREADY_EXISTS_FAULT,
-        lambda: schemas.INVALID_DB_CLUSTER_STATE_FAULT,
-        lambda: schemas.INVALID_DB_INSTANCE_STATE_FAULT,
-        lambda: schemas.KMS_KEY_NOT_ACCESSIBLE_FAULT,
-        lambda: schemas.SNAPSHOT_QUOTA_EXCEEDED_FAULT,
-    ),
-)
-
-DELETE_DB_INSTANCE_AUTOMATED_BACKUP_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBIABI,
-    {_sSI: _cDDBIABM, _smi: None},
-    (_DRI, _DBIABA),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-DELETE_DB_INSTANCE_AUTOMATED_BACKUP_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBIABO,
-    {_sSI: _cDDBIABR, _smit: None},
-    (_DBIAB,),
-    ((lambda: DB_INSTANCE_AUTOMATED_BACKUP, 0),),
-)
-
-DELETE_DB_INSTANCE_AUTOMATED_BACKUP: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBIAB,
-    0,
-    DELETE_DB_INSTANCE_AUTOMATED_BACKUP_INPUT,
-    DELETE_DB_INSTANCE_AUTOMATED_BACKUP_OUTPUT,
-    (
-        lambda: schemas.DB_INSTANCE_AUTOMATED_BACKUP_NOT_FOUND_FAULT,
-        lambda: schemas.INVALID_DB_INSTANCE_AUTOMATED_BACKUP_STATE_FAULT,
-    ),
-)
-
-DB_INSTANCE_AUTOMATED_BACKUP: StaticSchema = (
-    18,
-    n0,
-    _DBIAB,
-    0,
-    (
-        _DBIA,
-        _DRI,
-        _Re,
-        _DBII,
-        _RWe,
-        _AS,
-        _St,
-        _P,
-        _AZ,
-        _VI,
-        _ICT,
-        _MU,
-        _En,
-        _EV,
-        _LM,
-        _Io,
-        _ST,
-        _OGN,
-        _TCA,
-        _Enc,
-        _SET,
-        _STt,
-        _KKI,
-        _Ti,
-        _IAMDAE,
-        _BRP,
-        _PBW,
-        _DBIABA,
-        _DBIABRn,
-        _BTa,
-        _MT,
-        _ABRPA,
-        _TL,
-        _DLV,
-        _ASVd,
-    ),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (RESTORE_WINDOW, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STORAGE_ENCRYPTION_TYPE, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.DB_INSTANCE_AUTOMATED_BACKUPS_REPLICATION_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TAG_LIST, 0),
-        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
-        (lambda: schemas.ADDITIONAL_STORAGE_VOLUMES_LIST, 0),
-    ),
-)
+DB_PROXY_TARGET_GROUP_NAME: StaticSchema = (3, n0, _DBPTGN, 0)

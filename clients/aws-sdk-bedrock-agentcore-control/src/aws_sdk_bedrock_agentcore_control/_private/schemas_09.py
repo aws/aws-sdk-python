@@ -10,6 +10,7 @@ from . import schemas
 n0 = "com.amazonaws.bedrockagentcorecontrol"
 _sm = "smithy.api#required"
 _k = "key"
+_v = "value"
 _n = "name"
 _d = "description"
 _mem = "member"
@@ -17,6 +18,7 @@ _sVm = "smithy.api#enumValue"
 _smi = "smithy.api#default"
 _smit = "smithy.api#sensitive"
 _mod = "model"
+_NONE = "NONE"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
@@ -41,9 +43,11 @@ _sQ = "smithy.api#httpQuery"
 _fR = "failureReason"
 _mR = "maxResults"
 _nT = "nextToken"
+_s_ = "s3"
 _a = "arn"
+_u = "uri"
 _STRING = "STRING"
-_ac = "action"
+_pa = "path"
 _aRN = "agentRuntimeName"
 _nC = "networkConfiguration"
 _aCu = "authorizerConfiguration"
@@ -52,20 +56,117 @@ _eV = "environmentVariables"
 _fC = "filesystemConfigurations"
 _ty = "type"
 _eRA = "executionRoleArn"
+_bAr = "browserArn"
+_no = "none"
 _oV = "optionalValue"
-_con = "configuration"
+_cIA = "codeInterpreterArn"
+_AG = "AGENTCORE_GATEWAY"
 _rAe = "resourceArn"
 _mT = "maxTokens"
+_te = "temperature"
+_tP = "topP"
 _mI = "modelId"
 _de = "definition"
-_le = "level"
-_MO = "METADATA_ONLY"
+_gA = "gatewayArn"
 _NUMBER = "NUMBER"
 _hI = "harnessId"
 _hN = "harnessName"
 _aCRE = "agentCoreRuntimeEnvironment"
 _tSi = "timeoutSeconds"
 _MA = "MemoryArn"
+_mCe = "messagesCount"
+_SUMMARIZATION = "SUMMARIZATION"
+_RESPONSES = "RESPONSES"
+_res = "responses"
+_CC__ = "CHAT_COMPLETIONS"
+_cc = "chat_completions"
+_aF = "apiFormat"
+_aPd = "additionalParams"
+_aKA = "apiKeyArn"
+_HLLMC = "HarnessLiteLlmModelConfig"
+_aB = "apiBase"
+_HOAAB = "HarnessOpenAiApiBase"
+_HOAAF = "HarnessOpenAiApiFormat"
+_HOAMC = "HarnessOpenAiModelConfig"
+_HMCa = "HarnessModelConfiguration"
+_bMC = "bedrockModelConfig"
+_oAMC = "openAiModelConfig"
+_gMC = "geminiModelConfig"
+_lLMC = "liteLlmModelConfig"
+_HASP = "HarnessAwsSkillPath"
+_HASPa = "HarnessAwsSkillPaths"
+_HSASS = "HarnessSkillAwsSkillsSource"
+_pat = "paths"
+_HSGA = "HarnessSkillGitAuth"
+_cAr = "credentialArn"
+_us = "username"
+_HSGU = "HarnessSkillGitUrl"
+_HSGS = "HarnessSkillGitSource"
+_ur = "url"
+_aut = "auth"
+_HSP = "HarnessSkillPath"
+_HSSU = "HarnessSkillS3Uri"
+_HSSS = "HarnessSkillS3Source"
+_HS = "HarnessSkill"
+_gi = "git"
+_aSw = "awsSkills"
+_HSa = "HarnessSkills"
+_STen = "SensitiveText"
+_HSCB = "HarnessSystemContentBlock"
+_tex = "text"
+_HSPa = "HarnessSystemPrompt"
+_HBA = "HarnessBrowserArn"
+_HACBC = "HarnessAgentCoreBrowserConfig"
+_HCIA = "HarnessCodeInterpreterArn"
+_HACCIC = "HarnessAgentCoreCodeInterpreterConfig"
+_HGOA = "HarnessGatewayOutboundAuth"
+_aIw = "awsIam"
+_oau = "oauth"
+_HACGC = "HarnessAgentCoreGatewayConfig"
+_oA = "outboundAuth"
+_HIFD = "HarnessInlineFunctionDescription"
+_HIFC = "HarnessInlineFunctionConfig"
+_iS = "inputSchema"
+_HHK = "HttpHeaderKey"
+_HHV = "HttpHeaderValue"
+_HHM = "HttpHeadersMap"
+_HRMOA = "HarnessRemoteMcpOutboundAuth"
+_HRMU = "HarnessRemoteMcpUrl"
+_HRMC = "HarnessRemoteMcpConfig"
+_h = "headers"
+_HTCa = "HarnessToolConfiguration"
+_rM = "remoteMcp"
+_aCB = "agentCoreBrowser"
+_aCG = "agentCoreGateway"
+_iF = "inlineFunction"
+_aCCI = "agentCoreCodeInterpreter"
+_HTN = "HarnessToolName"
+_HTT = "HarnessToolType"
+_RM = "REMOTE_MCP"
+_rm = "remote_mcp"
+_AB = "AGENTCORE_BROWSER"
+_ab = "agentcore_browser"
+_ag_ = "agentcore_gateway"
+_IF = "INLINE_FUNCTION"
+_if = "inline_function"
+_ACI = "AGENTCORE_CODE_INTERPRETER"
+_aci = "agentcore_code_interpreter"
+_HT = "HarnessTool"
+_confi = "config"
+_HTa = "HarnessTools"
+_HSWC = "HarnessSlidingWindowConfiguration"
+_HSC = "HarnessSummarizationConfiguration"
+_sRu = "summaryRatio"
+_pRM = "preserveRecentMessages"
+_sSP = "summarizationSystemPrompt"
+_HTSC = "HarnessTruncationStrategyConfiguration"
+_sW = "slidingWindow"
+_sum = "summarization"
+_HTS = "HarnessTruncationStrategy"
+_SW = "SLIDING_WINDOW"
+_sw = "sliding_window"
+_HTCar = "HarnessTruncationConfiguration"
+_strat = "strategy"
 _CHI = "CreateHarnessInput"
 _cCHR = "com.amazonaws.bedrockagentcorecontrol#CreateHarnessRequest"
 _env = "environment"
@@ -139,7 +240,7 @@ _aTP = "appendToPrompt"
 _EOECI = "EpisodicOverrideExtractionConfigurationInput"
 _De = "Definition"
 _LEIl = "LlmExtractionInstruction"
-_NV = "NumberValidation"
+_NVu = "NumberValidation"
 _mV = "minValue"
 _mVa = "maxValue"
 _SLV = "StringListValidation"
@@ -149,7 +250,7 @@ _SVt = "StringValidation"
 _V = "Validation"
 _sVt = "stringValidation"
 _sLV = "stringListValidation"
-_nV = "numberValidation"
+_nVu = "numberValidation"
 _LECl = "LlmExtractionConfig"
 _lEI = "llmExtractionInstruction"
 _va = "validation"
@@ -181,73 +282,336 @@ _MBTI = "MessageBasedTriggerInput"
 _mCes = "messageCount"
 _TBTI = "TimeBasedTriggerInput"
 _iST = "idleSessionTimeout"
-_TBTIo = "TokenBasedTriggerInput"
-_tC = "tokenCount"
-_TCI = "TriggerConditionInput"
-_mBT = "messageBasedTrigger"
-_tBT = "tokenBasedTrigger"
-_tBTi = "timeBasedTrigger"
-_TCIL = "TriggerConditionInputList"
-_SMCI = "SelfManagedConfigurationInput"
-_tCr = "triggerConditions"
-_iCnv = "invocationConfiguration"
-_hCWS = "historicalContextWindowSize"
-_SOCCI = "SemanticOverrideConsolidationConfigurationInput"
-_SOECI = "SemanticOverrideExtractionConfigurationInput"
-_SOCI = "SemanticOverrideConfigurationInput"
-_SOCCIu = "SummaryOverrideConsolidationConfigurationInput"
-_SOCIu = "SummaryOverrideConfigurationInput"
-_UPOCCI = "UserPreferenceOverrideConsolidationConfigurationInput"
-_UPOECI = "UserPreferenceOverrideExtractionConfigurationInput"
-_UPOCI = "UserPreferenceOverrideConfigurationInput"
-_CCIu = "CustomConfigurationInput"
-_sOe = "semanticOverride"
-_sOu = "summaryOverride"
-_uPO = "userPreferenceOverride"
-_eO = "episodicOverride"
-_sMC = "selfManagedConfiguration"
-_Nam = "Name"
-_REA = "RecordExpiryAction"
-_REMOVE = "REMOVE"
-_REDD = "RecordExpiryDurationDays"
-_RES = "RecordExpirySpecification"
-_rEDD = "recordExpiryDurationDays"
-_CMSI = "CustomMemoryStrategyInput"
-_rES = "recordExpirySpecification"
-_ERCI = "EpisodicReflectionConfigurationInput"
-_EMSI = "EpisodicMemoryStrategyInput"
-_rCef = "reflectionConfiguration"
-_SMSI = "SemanticMemoryStrategyInput"
-_SMSIu = "SummaryMemoryStrategyInput"
-_UPMSI = "UserPreferenceMemoryStrategyInput"
-_MSI = "MemoryStrategyInput"
-_sMS = "semanticMemoryStrategy"
-_sMSu = "summaryMemoryStrategy"
-_uPMS = "userPreferenceMemoryStrategy"
-_cMS = "customMemoryStrategy"
-_eMS = "episodicMemoryStrategy"
-_MSIL = "MemoryStrategyInputList"
-_NVK = "NamespaceVariableKey"
-_NAV = "NamespaceAllowedValue"
-_NAVL = "NamespaceAllowedValuesList"
-_NRP = "NamespaceRegexPattern"
-_NKV = "NamespaceKeyValidation"
-_rPe = "regexPattern"
-_NKE = "NamespaceKeyEntry"
-_NKL = "NamespaceKeysList"
-_CLo = "ContentLevel"
-_FC__ = "FULL_CONTENT"
-_CTo = "ContentType"
-_MR_ = "MEMORY_RECORDS"
-_CCont = "ContentConfiguration"
-_CCLo = "ContentConfigurationList"
-_KR = "KinesisResource"
-_dSA = "dataStreamArn"
-_cCon = "contentConfigurations"
-_SDR = "StreamDeliveryResource"
-_ki = "kinesis"
 
 MEMORY_ARN: StaticSchema = (3, n0, _MA, 0)
+
+HARNESS_LITE_LLM_MODEL_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HLLMC,
+    0,
+    (_mI, _aKA, _aB, _mT, _te, _tP, _aPd),
+    (
+        (lambda: schemas.MODEL_ID, 1),
+        (lambda: schemas.API_KEY_ARN, 0),
+        (lambda: schemas.HARNESS_LITE_LLM_API_BASE, 0),
+        (lambda: schemas.MAX_TOKENS, 0),
+        (lambda: schemas.TEMPERATURE, 0),
+        (lambda: schemas.TOP_P, 0),
+        (13, 0),
+    ),
+)
+
+HARNESS_OPEN_AI_API_BASE: StaticSchema = (3, n0, _HOAAB, 4)
+
+HARNESS_OPEN_AI_API_FORMAT: StaticSchema = (
+    14,
+    n0,
+    _HOAAF,
+    0,
+    (_CC__, _RESPONSES),
+    ((-1, {_sVm: _cc}), (-1, {_sVm: _res})),
+)
+
+HARNESS_OPEN_AI_MODEL_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HOAMC,
+    0,
+    (_mI, _aKA, _aB, _mT, _te, _tP, _aF, _aPd),
+    (
+        (lambda: schemas.MODEL_ID, 1),
+        (lambda: schemas.API_KEY_ARN, 1),
+        (HARNESS_OPEN_AI_API_BASE, 0),
+        (lambda: schemas.MAX_TOKENS, 0),
+        (lambda: schemas.TEMPERATURE, 0),
+        (lambda: schemas.TOP_P, 0),
+        (HARNESS_OPEN_AI_API_FORMAT, 0),
+        (13, 0),
+    ),
+)
+
+HARNESS_MODEL_CONFIGURATION: StaticSchema = (
+    19,
+    n0,
+    _HMCa,
+    0,
+    (_bMC, _oAMC, _gMC, _lLMC),
+    (
+        (lambda: schemas.HARNESS_BEDROCK_MODEL_CONFIG, 0),
+        (HARNESS_OPEN_AI_MODEL_CONFIG, 0),
+        (lambda: schemas.HARNESS_GEMINI_MODEL_CONFIG, 0),
+        (HARNESS_LITE_LLM_MODEL_CONFIG, 0),
+    ),
+)
+
+HARNESS_AWS_SKILL_PATH: StaticSchema = (3, n0, _HASP, 0)
+
+HARNESS_AWS_SKILL_PATHS: StaticSchema = (
+    16,
+    n0,
+    _HASPa,
+    0,
+    (_mem,),
+    ((HARNESS_AWS_SKILL_PATH, 0),),
+)
+
+HARNESS_SKILL_AWS_SKILLS_SOURCE: StaticSchema = (
+    18,
+    n0,
+    _HSASS,
+    0,
+    (_pat,),
+    ((HARNESS_AWS_SKILL_PATHS, 0),),
+)
+
+HARNESS_SKILL_GIT_AUTH: StaticSchema = (
+    18,
+    n0,
+    _HSGA,
+    0,
+    (_cAr, _us),
+    ((lambda: schemas.API_KEY_ARN, 1), (3, 0)),
+)
+
+HARNESS_SKILL_GIT_URL: StaticSchema = (3, n0, _HSGU, 0)
+
+HARNESS_SKILL_GIT_SOURCE: StaticSchema = (
+    18,
+    n0,
+    _HSGS,
+    0,
+    (_ur, _pa, _aut),
+    ((HARNESS_SKILL_GIT_URL, 1), (3, 0), (HARNESS_SKILL_GIT_AUTH, 0)),
+)
+
+HARNESS_SKILL_PATH: StaticSchema = (3, n0, _HSP, 0)
+
+HARNESS_SKILL_S3_URI: StaticSchema = (3, n0, _HSSU, 0)
+
+HARNESS_SKILL_S3_SOURCE: StaticSchema = (
+    18,
+    n0,
+    _HSSS,
+    0,
+    (_u,),
+    ((HARNESS_SKILL_S3_URI, 1),),
+)
+
+HARNESS_SKILL: StaticSchema = (
+    19,
+    n0,
+    _HS,
+    0,
+    (_pa, _s_, _gi, _aSw),
+    (
+        (HARNESS_SKILL_PATH, 0),
+        (HARNESS_SKILL_S3_SOURCE, 0),
+        (HARNESS_SKILL_GIT_SOURCE, 0),
+        (HARNESS_SKILL_AWS_SKILLS_SOURCE, 0),
+    ),
+)
+
+HARNESS_SKILLS: StaticSchema = (16, n0, _HSa, 0, (_mem,), ((HARNESS_SKILL, 0),))
+
+SENSITIVE_TEXT: StaticSchema = (3, n0, _STen, 4)
+
+HARNESS_SYSTEM_CONTENT_BLOCK: StaticSchema = (
+    19,
+    n0,
+    _HSCB,
+    0,
+    (_tex,),
+    ((SENSITIVE_TEXT, 0),),
+)
+
+HARNESS_SYSTEM_PROMPT: StaticSchema = (
+    16,
+    n0,
+    _HSPa,
+    0,
+    (_mem,),
+    ((HARNESS_SYSTEM_CONTENT_BLOCK, 0),),
+)
+
+HARNESS_BROWSER_ARN: StaticSchema = (3, n0, _HBA, 0)
+
+HARNESS_AGENT_CORE_BROWSER_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HACBC,
+    0,
+    (_bAr,),
+    ((HARNESS_BROWSER_ARN, 0),),
+)
+
+HARNESS_CODE_INTERPRETER_ARN: StaticSchema = (3, n0, _HCIA, 0)
+
+HARNESS_AGENT_CORE_CODE_INTERPRETER_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HACCIC,
+    0,
+    (_cIA,),
+    ((HARNESS_CODE_INTERPRETER_ARN, 0),),
+)
+
+HARNESS_GATEWAY_OUTBOUND_AUTH: StaticSchema = (
+    19,
+    n0,
+    _HGOA,
+    0,
+    (_aIw, _no, _oau),
+    ((-1, 0), (-1, 0), (lambda: schemas.O_AUTH_CREDENTIAL_PROVIDER, 0)),
+)
+
+HARNESS_AGENT_CORE_GATEWAY_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HACGC,
+    0,
+    (_gA, _oA),
+    ((lambda: schemas.GATEWAY_ARN, 1), (HARNESS_GATEWAY_OUTBOUND_AUTH, 0)),
+)
+
+HARNESS_INLINE_FUNCTION_DESCRIPTION: StaticSchema = (3, n0, _HIFD, 4)
+
+HARNESS_INLINE_FUNCTION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HIFC,
+    0,
+    (_d, _iS),
+    ((HARNESS_INLINE_FUNCTION_DESCRIPTION, 1), (lambda: schemas.SENSITIVE_JSON, 1)),
+)
+
+HTTP_HEADER_KEY: StaticSchema = (3, n0, _HHK, 0)
+
+HTTP_HEADER_VALUE: StaticSchema = (3, n0, _HHV, 0)
+
+HTTP_HEADERS_MAP: StaticSchema = (
+    17,
+    n0,
+    _HHM,
+    4,
+    (_k, _v),
+    ((HTTP_HEADER_KEY, 0), (HTTP_HEADER_VALUE, 0)),
+)
+
+HARNESS_REMOTE_MCP_OUTBOUND_AUTH: StaticSchema = (
+    19,
+    n0,
+    _HRMOA,
+    0,
+    (_aIw, _no),
+    ((lambda: schemas.IAM_CREDENTIAL_PROVIDER, 0), (-1, 0)),
+)
+
+HARNESS_REMOTE_MCP_URL: StaticSchema = (3, n0, _HRMU, 4)
+
+HARNESS_REMOTE_MCP_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HRMC,
+    0,
+    (_ur, _h, _oA),
+    (
+        (HARNESS_REMOTE_MCP_URL, 1),
+        (HTTP_HEADERS_MAP, 0),
+        (HARNESS_REMOTE_MCP_OUTBOUND_AUTH, 0),
+    ),
+)
+
+HARNESS_TOOL_CONFIGURATION: StaticSchema = (
+    19,
+    n0,
+    _HTCa,
+    0,
+    (_rM, _aCB, _aCG, _iF, _aCCI),
+    (
+        (HARNESS_REMOTE_MCP_CONFIG, 0),
+        (HARNESS_AGENT_CORE_BROWSER_CONFIG, 0),
+        (HARNESS_AGENT_CORE_GATEWAY_CONFIG, 0),
+        (HARNESS_INLINE_FUNCTION_CONFIG, 0),
+        (HARNESS_AGENT_CORE_CODE_INTERPRETER_CONFIG, 0),
+    ),
+)
+
+HARNESS_TOOL_NAME: StaticSchema = (3, n0, _HTN, 0)
+
+HARNESS_TOOL_TYPE: StaticSchema = (
+    14,
+    n0,
+    _HTT,
+    0,
+    (_RM, _AB, _AG, _IF, _ACI),
+    (
+        (-1, {_sVm: _rm}),
+        (-1, {_sVm: _ab}),
+        (-1, {_sVm: _ag_}),
+        (-1, {_sVm: _if}),
+        (-1, {_sVm: _aci}),
+    ),
+)
+
+HARNESS_TOOL: StaticSchema = (
+    18,
+    n0,
+    _HT,
+    0,
+    (_ty, _n, _confi),
+    ((HARNESS_TOOL_TYPE, 1), (HARNESS_TOOL_NAME, 0), (HARNESS_TOOL_CONFIGURATION, 0)),
+)
+
+HARNESS_TOOLS: StaticSchema = (16, n0, _HTa, 0, (_mem,), ((HARNESS_TOOL, 0),))
+
+HARNESS_SLIDING_WINDOW_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _HSWC,
+    0,
+    (_mCe,),
+    ((7, 0),),
+)
+
+HARNESS_SUMMARIZATION_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _HSC,
+    0,
+    (_sRu, _pRM, _sSP),
+    ((9, 0), (7, 0), (3, 0)),
+)
+
+HARNESS_TRUNCATION_STRATEGY_CONFIGURATION: StaticSchema = (
+    19,
+    n0,
+    _HTSC,
+    0,
+    (_sW, _sum),
+    (
+        (HARNESS_SLIDING_WINDOW_CONFIGURATION, 0),
+        (HARNESS_SUMMARIZATION_CONFIGURATION, 0),
+    ),
+)
+
+HARNESS_TRUNCATION_STRATEGY: StaticSchema = (
+    14,
+    n0,
+    _HTS,
+    0,
+    (_SW, _SUMMARIZATION, _NONE),
+    ((-1, {_sVm: _sw}), (-1, {_sVm: _sum}), (-1, {_sVm: _no})),
+)
+
+HARNESS_TRUNCATION_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _HTCar,
+    0,
+    (_strat, _confi),
+    ((HARNESS_TRUNCATION_STRATEGY, 1), (HARNESS_TRUNCATION_STRATEGY_CONFIGURATION, 0)),
+)
 
 CREATE_HARNESS_INPUT: StaticSchema = (
     18,
@@ -283,13 +647,13 @@ CREATE_HARNESS_INPUT: StaticSchema = (
         (lambda: schemas.HARNESS_ENVIRONMENT_ARTIFACT, 0),
         (lambda: schemas.ENVIRONMENT_VARIABLES_MAP, 0),
         (lambda: schemas.AUTHORIZER_CONFIGURATION, 0),
-        (lambda: schemas.HARNESS_MODEL_CONFIGURATION, 0),
-        (lambda: schemas.HARNESS_SYSTEM_PROMPT, 0),
-        (lambda: schemas.HARNESS_TOOLS, 0),
-        (lambda: schemas.HARNESS_SKILLS, 0),
+        (HARNESS_MODEL_CONFIGURATION, 0),
+        (HARNESS_SYSTEM_PROMPT, 0),
+        (HARNESS_TOOLS, 0),
+        (HARNESS_SKILLS, 0),
         (lambda: schemas.HARNESS_ALLOWED_TOOLS, 0),
         (lambda: schemas.HARNESS_MEMORY_CONFIGURATION, 0),
-        (lambda: schemas.HARNESS_TRUNCATION_CONFIGURATION, 0),
+        (HARNESS_TRUNCATION_CONFIGURATION, 0),
         (lambda: schemas.HARNESS_HOOKS, 0),
         (7, 0),
         (7, 0),
@@ -408,12 +772,12 @@ HARNESS: StaticSchema = (
         (lambda: schemas.ROLE_ARN, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.HARNESS_MODEL_CONFIGURATION, 1),
-        (lambda: schemas.HARNESS_SYSTEM_PROMPT, 1),
-        (lambda: schemas.HARNESS_TOOLS, 1),
-        (lambda: schemas.HARNESS_SKILLS, 1),
+        (HARNESS_MODEL_CONFIGURATION, 1),
+        (HARNESS_SYSTEM_PROMPT, 1),
+        (HARNESS_TOOLS, 1),
+        (HARNESS_SKILLS, 1),
         (lambda: schemas.HARNESS_ALLOWED_TOOLS, 1),
-        (lambda: schemas.HARNESS_TRUNCATION_CONFIGURATION, 1),
+        (HARNESS_TRUNCATION_CONFIGURATION, 1),
         (HARNESS_ENVIRONMENT_PROVIDER, 1),
         (lambda: schemas.HARNESS_ENVIRONMENT_ARTIFACT, 0),
         (lambda: schemas.ENVIRONMENT_VARIABLES_MAP, 0),
@@ -683,13 +1047,13 @@ UPDATE_HARNESS_INPUT: StaticSchema = (
         (UPDATED_HARNESS_ENVIRONMENT_ARTIFACT, 0),
         (lambda: schemas.ENVIRONMENT_VARIABLES_MAP, 0),
         (lambda: schemas.UPDATED_AUTHORIZER_CONFIGURATION, 0),
-        (lambda: schemas.HARNESS_MODEL_CONFIGURATION, 0),
-        (lambda: schemas.HARNESS_SYSTEM_PROMPT, 0),
-        (lambda: schemas.HARNESS_TOOLS, 0),
-        (lambda: schemas.HARNESS_SKILLS, 0),
+        (HARNESS_MODEL_CONFIGURATION, 0),
+        (HARNESS_SYSTEM_PROMPT, 0),
+        (HARNESS_TOOLS, 0),
+        (HARNESS_SKILLS, 0),
         (lambda: schemas.HARNESS_ALLOWED_TOOLS, 0),
         (UPDATED_HARNESS_MEMORY_CONFIGURATION, 0),
-        (lambda: schemas.HARNESS_TRUNCATION_CONFIGURATION, 0),
+        (HARNESS_TRUNCATION_CONFIGURATION, 0),
         (lambda: schemas.HARNESS_HOOKS, 0),
         (7, 0),
         (7, 0),
@@ -814,7 +1178,7 @@ DEFINITION: StaticSchema = (3, n0, _De, 4)
 
 LLM_EXTRACTION_INSTRUCTION: StaticSchema = (3, n0, _LEIl, 4)
 
-NUMBER_VALIDATION: StaticSchema = (18, n0, _NV, 0, (_mV, _mVa), ((10, 0), (10, 0)))
+NUMBER_VALIDATION: StaticSchema = (18, n0, _NVu, 0, (_mV, _mVa), ((10, 0), (10, 0)))
 
 STRING_LIST_VALIDATION: StaticSchema = (
     18,
@@ -839,7 +1203,7 @@ VALIDATION: StaticSchema = (
     n0,
     _V,
     0,
-    (_sVt, _sLV, _nV),
+    (_sVt, _sLV, _nVu),
     ((STRING_VALIDATION, 0), (STRING_LIST_VALIDATION, 0), (NUMBER_VALIDATION, 0)),
 )
 
@@ -953,366 +1317,3 @@ MESSAGE_BASED_TRIGGER_INPUT: StaticSchema = (
 )
 
 TIME_BASED_TRIGGER_INPUT: StaticSchema = (18, n0, _TBTI, 0, (_iST,), ((7, {_smi: 20}),))
-
-TOKEN_BASED_TRIGGER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _TBTIo,
-    0,
-    (_tC,),
-    ((7, {_smi: 5000}),),
-)
-
-TRIGGER_CONDITION_INPUT: StaticSchema = (
-    19,
-    n0,
-    _TCI,
-    0,
-    (_mBT, _tBT, _tBTi),
-    (
-        (MESSAGE_BASED_TRIGGER_INPUT, 0),
-        (TOKEN_BASED_TRIGGER_INPUT, 0),
-        (TIME_BASED_TRIGGER_INPUT, 0),
-    ),
-)
-
-TRIGGER_CONDITION_INPUT_LIST: StaticSchema = (
-    16,
-    n0,
-    _TCIL,
-    0,
-    (_mem,),
-    ((TRIGGER_CONDITION_INPUT, 0),),
-)
-
-SELF_MANAGED_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SMCI,
-    0,
-    (_tCr, _iCnv, _hCWS),
-    (
-        (TRIGGER_CONDITION_INPUT_LIST, 0),
-        (INVOCATION_CONFIGURATION_INPUT, 1),
-        (7, {_smi: 4}),
-    ),
-)
-
-SEMANTIC_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SOCCI,
-    0,
-    (_aTP, _mI),
-    ((PROMPT, 1), (3, 1)),
-)
-
-SEMANTIC_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SOECI,
-    0,
-    (_aTP, _mI),
-    ((PROMPT, 1), (3, 1)),
-)
-
-SEMANTIC_OVERRIDE_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SOCI,
-    0,
-    (_ext, _cons),
-    (
-        (SEMANTIC_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT, 0),
-        (SEMANTIC_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
-    ),
-)
-
-SUMMARY_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SOCCIu,
-    0,
-    (_aTP, _mI),
-    ((PROMPT, 1), (3, 1)),
-)
-
-SUMMARY_OVERRIDE_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SOCIu,
-    0,
-    (_cons,),
-    ((SUMMARY_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),),
-)
-
-USER_PREFERENCE_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UPOCCI,
-    0,
-    (_aTP, _mI),
-    ((PROMPT, 1), (3, 1)),
-)
-
-USER_PREFERENCE_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UPOECI,
-    0,
-    (_aTP, _mI),
-    ((PROMPT, 1), (3, 1)),
-)
-
-USER_PREFERENCE_OVERRIDE_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UPOCI,
-    0,
-    (_ext, _cons),
-    (
-        (USER_PREFERENCE_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT, 0),
-        (USER_PREFERENCE_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
-    ),
-)
-
-CUSTOM_CONFIGURATION_INPUT: StaticSchema = (
-    19,
-    n0,
-    _CCIu,
-    0,
-    (_sOe, _sOu, _uPO, _eO, _sMC),
-    (
-        (SEMANTIC_OVERRIDE_CONFIGURATION_INPUT, 0),
-        (SUMMARY_OVERRIDE_CONFIGURATION_INPUT, 0),
-        (USER_PREFERENCE_OVERRIDE_CONFIGURATION_INPUT, 0),
-        (EPISODIC_OVERRIDE_CONFIGURATION_INPUT, 0),
-        (SELF_MANAGED_CONFIGURATION_INPUT, 0),
-    ),
-)
-
-NAME: StaticSchema = (3, n0, _Nam, 0)
-
-RECORD_EXPIRY_ACTION: StaticSchema = (
-    14,
-    n0,
-    _REA,
-    0,
-    (_REMOVE,),
-    ((-1, {_sVm: _REMOVE}),),
-)
-
-RECORD_EXPIRY_DURATION_DAYS: StaticSchema = (7, n0, _REDD, 0)
-
-RECORD_EXPIRY_SPECIFICATION: StaticSchema = (
-    19,
-    n0,
-    _RES,
-    0,
-    (_rEDD, _ac),
-    ((RECORD_EXPIRY_DURATION_DAYS, 0), (RECORD_EXPIRY_ACTION, 0)),
-)
-
-CUSTOM_MEMORY_STRATEGY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CMSI,
-    0,
-    (_n, _d, _na, _nTa, _con, _mRS, _rES),
-    (
-        (NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (NAMESPACES_LIST, 0),
-        (NAMESPACES_LIST, 0),
-        (CUSTOM_CONFIGURATION_INPUT, 0),
-        (MEMORY_RECORD_SCHEMA, 0),
-        (RECORD_EXPIRY_SPECIFICATION, 0),
-    ),
-)
-
-EPISODIC_REFLECTION_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _ERCI,
-    0,
-    (_na, _nTa, _mRS),
-    ((NAMESPACES_LIST, 0), (NAMESPACES_LIST, 0), (MEMORY_RECORD_SCHEMA, 0)),
-)
-
-EPISODIC_MEMORY_STRATEGY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _EMSI,
-    0,
-    (_n, _d, _na, _nTa, _rCef, _mRS, _rES),
-    (
-        (NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (NAMESPACES_LIST, 0),
-        (NAMESPACES_LIST, 0),
-        (EPISODIC_REFLECTION_CONFIGURATION_INPUT, 0),
-        (MEMORY_RECORD_SCHEMA, 0),
-        (RECORD_EXPIRY_SPECIFICATION, 0),
-    ),
-)
-
-SEMANTIC_MEMORY_STRATEGY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SMSI,
-    0,
-    (_n, _d, _na, _nTa, _mRS, _rES),
-    (
-        (NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (NAMESPACES_LIST, 0),
-        (NAMESPACES_LIST, 0),
-        (MEMORY_RECORD_SCHEMA, 0),
-        (RECORD_EXPIRY_SPECIFICATION, 0),
-    ),
-)
-
-SUMMARY_MEMORY_STRATEGY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SMSIu,
-    0,
-    (_n, _d, _na, _nTa, _mRS, _rES),
-    (
-        (NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (NAMESPACES_LIST, 0),
-        (NAMESPACES_LIST, 0),
-        (MEMORY_RECORD_SCHEMA, 0),
-        (RECORD_EXPIRY_SPECIFICATION, 0),
-    ),
-)
-
-USER_PREFERENCE_MEMORY_STRATEGY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UPMSI,
-    0,
-    (_n, _d, _na, _nTa, _mRS, _rES),
-    (
-        (NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (NAMESPACES_LIST, 0),
-        (NAMESPACES_LIST, 0),
-        (MEMORY_RECORD_SCHEMA, 0),
-        (RECORD_EXPIRY_SPECIFICATION, 0),
-    ),
-)
-
-MEMORY_STRATEGY_INPUT: StaticSchema = (
-    19,
-    n0,
-    _MSI,
-    0,
-    (_sMS, _sMSu, _uPMS, _cMS, _eMS),
-    (
-        (SEMANTIC_MEMORY_STRATEGY_INPUT, 0),
-        (SUMMARY_MEMORY_STRATEGY_INPUT, 0),
-        (USER_PREFERENCE_MEMORY_STRATEGY_INPUT, 0),
-        (CUSTOM_MEMORY_STRATEGY_INPUT, 0),
-        (EPISODIC_MEMORY_STRATEGY_INPUT, 0),
-    ),
-)
-
-MEMORY_STRATEGY_INPUT_LIST: StaticSchema = (
-    16,
-    n0,
-    _MSIL,
-    0,
-    (_mem,),
-    ((MEMORY_STRATEGY_INPUT, 0),),
-)
-
-NAMESPACE_VARIABLE_KEY: StaticSchema = (3, n0, _NVK, 0)
-
-NAMESPACE_ALLOWED_VALUE: StaticSchema = (3, n0, _NAV, 0)
-
-NAMESPACE_ALLOWED_VALUES_LIST: StaticSchema = (
-    16,
-    n0,
-    _NAVL,
-    0,
-    (_mem,),
-    ((NAMESPACE_ALLOWED_VALUE, 0),),
-)
-
-NAMESPACE_REGEX_PATTERN: StaticSchema = (3, n0, _NRP, 0)
-
-NAMESPACE_KEY_VALIDATION: StaticSchema = (
-    18,
-    n0,
-    _NKV,
-    0,
-    (_aV, _rPe),
-    ((NAMESPACE_ALLOWED_VALUES_LIST, 0), (NAMESPACE_REGEX_PATTERN, 0)),
-)
-
-NAMESPACE_KEY_ENTRY: StaticSchema = (
-    18,
-    n0,
-    _NKE,
-    0,
-    (_k, _va),
-    ((NAMESPACE_VARIABLE_KEY, 1), (NAMESPACE_KEY_VALIDATION, 0)),
-)
-
-NAMESPACE_KEYS_LIST: StaticSchema = (
-    16,
-    n0,
-    _NKL,
-    0,
-    (_mem,),
-    ((NAMESPACE_KEY_ENTRY, 0),),
-)
-
-CONTENT_LEVEL: StaticSchema = (
-    14,
-    n0,
-    _CLo,
-    0,
-    (_MO, _FC__),
-    ((-1, {_sVm: _MO}), (-1, {_sVm: _FC__})),
-)
-
-CONTENT_TYPE: StaticSchema = (14, n0, _CTo, 0, (_MR_,), ((-1, {_sVm: _MR_}),))
-
-CONTENT_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _CCont,
-    0,
-    (_ty, _le),
-    ((CONTENT_TYPE, 1), (CONTENT_LEVEL, {_smi: _MO})),
-)
-
-CONTENT_CONFIGURATION_LIST: StaticSchema = (
-    16,
-    n0,
-    _CCLo,
-    0,
-    (_mem,),
-    ((CONTENT_CONFIGURATION, 0),),
-)
-
-KINESIS_RESOURCE: StaticSchema = (
-    18,
-    n0,
-    _KR,
-    0,
-    (_dSA, _cCon),
-    ((ARN, 1), (CONTENT_CONFIGURATION_LIST, 1)),
-)
-
-STREAM_DELIVERY_RESOURCE: StaticSchema = (
-    19,
-    n0,
-    _SDR,
-    0,
-    (_ki,),
-    ((KINESIS_RESOURCE, 0),),
-)

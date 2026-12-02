@@ -2901,6 +2901,14 @@ class AsyncCloudFormationClient(AsyncClient[AsyncCloudFormationConfig]):
         - `TargetId` and `TargetType`: Returns summaries for a specific Hook
           invocation target.
 
+        - `HookCategory` only: Returns summaries for the specified category.
+
+        - `HookCategory`, `TargetId`, and `TargetType` set to `CHANGE_SET`:
+          Returns summaries for the specified category and change set.
+
+        A response can contain no results and a `NextToken`. Continue calling
+        with `NextToken` until no token is returned.
+
         Args:
             plugins:
                 A list of callables that modify the configuration dynamically.

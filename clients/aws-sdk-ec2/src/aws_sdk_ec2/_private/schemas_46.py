@@ -12,1565 +12,1534 @@ _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
 _RT = "ResourceType"
-_im = "image"
-_vo = "volume"
-_TS = "TagSpecification"
 _rT = "resourceType"
-_Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _sO = "smithy.api#clientOptional"
 _smi = "smithy.api#required"
-_TSa = "TagSpecifications"
 _DR = "DryRun"
 _smit = "smithy.api#output"
-_R = "Return"
-_r = "return"
-_TGAI = "TransitGatewayAttachmentId"
-_CVEI = "ClientVpnEndpointId"
-_TGI = "TransitGatewayId"
-_tGAI = "transitGatewayAttachmentId"
-_tGI = "transitGatewayId"
 _St = "State"
 _st = "state"
-_SIu = "SubnetId"
-_sI = "subnetId"
 _RIe = "ResourceId"
 _rI = "resourceId"
-_As = "Associations"
-_asso = "associations"
-_Sta = "Status"
-_sta = "status"
-_TSag = "TagSet"
-_tS = "tagSet"
+_ROI = "ResourceOwnerId"
+_rOI = "resourceOwnerId"
 _VI = "VpcId"
-_dRr = "dryRun"
-_Id = "Id"
-_id = "id"
-_N = "Name"
-_nam = "name"
-_AZ = "AvailabilityZone"
-_aZ = "availabilityZone"
+_vI = "vpcId"
+_Ci = "Cidr"
+_ci = "cidr"
 _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
-_IT = "InstanceType"
-_iT = "instanceType"
+_II = "InstanceId"
+_PLI = "PrefixListId"
+_unm = "unmanaged"
 _Des = "Description"
-_PIAr = "PrivateIpAddress"
-_pIAr = "privateIpAddress"
-_SMt = "StatusMessage"
-_sMt = "statusMessage"
+_al = "alb"
+_rn = "rnat"
+_rd = "rds"
+_lnc = "lambda_network_connector"
+_lnc_ = "lambda-network-connector"
+_if = "igw_firewall"
+_if_ = "igw-firewall"
+_NBG = "NetworkBorderGroup"
+_nBG = "networkBorderGroup"
+_Asn = "Asn"
+_asn = "asn"
+_IPI = "IpamPoolId"
 _desc = "description"
-_OA = "OutpostArn"
-_CTl = "ClientToken"
-_KKI = "KmsKeyId"
-_SIn = "SnapshotId"
-_GIr = "GroupId"
-_TGRTI = "TransitGatewayRouteTableId"
-_IIm = "ImageId"
-_smith = "smithy.api#sensitive"
-_VIo = "VolumeId"
-_vIo = "volumeId"
-_VGI = "VpnGatewayId"
-_GN = "GroupName"
-_Prog = "Progress"
-_prog = "progress"
-_ITI = "ImportTaskId"
-_iTI = "importTaskId"
-_En = "Encrypted"
-_enc = "encrypted"
-_kKI = "kmsKeyId"
-_iIm = "imageId"
-_sIn = "snapshotId"
-_VT = "VolumeType"
-_SVI = "SourceVolumeId"
-_Io = "Iops"
-_Si = "Size"
-_Th = "Throughput"
-_Vo = "Volume"
-_oAu = "outpostArn"
-_sVI = "sourceVolumeId"
-_iop = "iops"
-_vT = "volumeType"
-_thr = "throughput"
-_Op = "Operator"
-_oper = "operator"
-_siz = "size"
-_CTr = "CreateTime"
-_cTr = "createTime"
-_Vol = "Volumes"
-_VSo = "VolumeSet"
-_vS = "volumeSet"
-_Ty = "Type"
-_DNe = "DeviceName"
-_CGIu = "CustomerGatewayId"
-_cGIu = "customerGatewayId"
-_ty = "type"
-_Pl = "Placement"
-_KN = "KeyName"
-_pla = "placement"
-_Pla = "Platform"
-_plat = "platform"
-_SBu = "S3Bucket"
-_SK = "S3Key"
-_KPI = "KeyPairId"
-_kPI = "keyPairId"
-_kN = "keyName"
-_KFe = "KeyFingerprint"
-_kF = "keyFingerprint"
-_LCA = "LicenseConfigurationArn"
-_Mon = "Monitoring"
-_IISB = "InstanceInitiatedShutdownBehavior"
-_UDs = "UserData"
-_LSic = "LicenseSpecifications"
-_monit = "monitoring"
-_iISB = "instanceInitiatedShutdownBehavior"
-_uDs = "userData"
-_SSna = "SnapshotSet"
-_Sn = "Snapshots"
-_sSn = "snapshotSet"
-_TGRTAI = "TransitGatewayRouteTableAnnouncementId"
-_tGRTAI = "transitGatewayRouteTableAnnouncementId"
-_VAGI = "VerifiedAccessGroupId"
-_PDo = "PolicyDocument"
-_VAEI = "VerifiedAccessEndpointId"
-_vAEI = "verifiedAccessEndpointId"
-_pDo = "policyDocument"
-_VCIp = "VpnConnectionId"
-_vCIp = "vpnConnectionId"
-_vGI = "vpnGatewayId"
+_ATdv = "AdvertisementType"
+_aTd = "advertisementType"
+_PIo = "PoolId"
+_pIo = "poolId"
+_iPI = "ipamPoolId"
+_IPAI = "IpamPoolAllocationId"
+_eip = "eip"
+_RR = "ResourceRegion"
+_rR = "resourceRegion"
+_ROe = "ResourceOwner"
+_rOe = "resourceOwner"
+_IIp = "IpamId"
+_IRDI = "IpamResourceDiscoveryId"
+_iRDI = "ipamResourceDiscoveryId"
+_iIp = "ipamId"
+_IIRAI = "IpamInternetRegistryAssociationId"
+_DIe = "DeltaId"
+_Pre = "Prefix"
+_pre = "prefix"
+_ST = "StartTime"
+_man = "managed"
+_Ve = "Version"
+_ver = "version"
+_cip = "create_in_progress"
+_cip_ = "create-in-progress"
+_cc_ = "create_complete"
+_cc__ = "create-complete"
+_dip_ = "delete_in_progress"
+_dip__ = "delete-in-progress"
+_dc_ = "delete_complete"
+_dc__ = "delete-complete"
+_uip = "update_in_progress"
+_uip_ = "update-in-progress"
+_uc = "update_complete"
+_uc_ = "update-complete"
+_ISI = "IpamScopeId"
+_val = "valid"
+_dc___ = "disable_complete"
+_dc____ = "disable-complete"
+_IPIp = "IpamPolicyId"
+_iPIp = "ipamPolicyId"
+_Loc = "Locale"
+_SIPI = "SourceIpamPoolId"
+_sIPI = "sourceIpamPoolId"
+_loc = "locale"
+_Ope = "Operation"
+_RTeso = "ResourceTag"
+_RTu = "RuleType"
+_SCt = "StaticCidr"
+_Condi = "Conditions"
+_Rul = "Rules"
+_IPLRI = "IpamPrefixListResolverId"
+_Asns = "Asns"
+_PMSA = "PermitMoreSpecificAnnouncements"
+_ML = "MaxLength"
+_iSI = "ipamScopeId"
+_LTD = "LaunchTemplateData"
+_lTD = "launchTemplateData"
+_Ent = "Entries"
+_ESn = "EntrySet"
+_eSn = "entrySet"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
 _MR = "MaxResults"
 _nT = "nextToken"
-_IMU = "ImportManifestUrl"
-_For = "Format"
-_fo = "format"
-_iMU = "importManifestUrl"
-_Im = "Image"
-_CTon = "ConversionTask"
-_IImp = "ImportInstance"
-_IVm = "ImportVolume"
-_IIma = "ImageIds"
-_BMo = "BootMode"
-_UO = "UsageOperation"
-_uO = "usageOperation"
-_Hy = "Hypervisor"
-_hy = "hypervisor"
-_Arc = "Architecture"
-_arch = "architecture"
-_Ima = "Images"
-_Ur = "Url"
-_UB = "UserBucket"
-_LTi = "LicenseType"
-_lTi = "licenseType"
-_SDna = "SnapshotDetails"
-_SDSn = "SnapshotDetailSet"
-_sDSn = "snapshotDetailSet"
-_lSic = "licenseSpecifications"
-_STDn = "SnapshotTaskDetail"
-_sTD = "snapshotTaskDetail"
-_GNr = "GroupNames"
-_SInap = "SnapshotIds"
-_compli = "compliance"
-_go = "governance"
-_GIrou = "GroupIds"
-_LSaun = "LaunchSpecification"
-_lSau = "launchSpecification"
-_VIol = "VolumeIds"
-_CRL = "CertificateRevocationList"
-_RNo = "RoleName"
-_VTOIA = "VpnTunnelOutsideIpAddress"
-_TGPTEL = "TransitGatewayPolicyTableEntryList"
-_GTGPLRI = "GetTransitGatewayPrefixListReferencesInput"
-_cGTGPLRR = "com.amazonaws.ec2#GetTransitGatewayPrefixListReferencesRequest"
-_TGPLRSr = "TransitGatewayPrefixListReferenceSet"
-_GTGPLRO = "GetTransitGatewayPrefixListReferencesOutput"
-_cGTGPLRRo = "com.amazonaws.ec2#GetTransitGatewayPrefixListReferencesResult"
-_TGPLRr = "TransitGatewayPrefixListReferences"
-_tGPLRS = "transitGatewayPrefixListReferenceSet"
-_GTGPLR = "GetTransitGatewayPrefixListReferences"
-_GTGRTAI = "GetTransitGatewayRouteTableAssociationsInput"
-_cGTGRTAR = "com.amazonaws.ec2#GetTransitGatewayRouteTableAssociationsRequest"
-_TGRTAra = "TransitGatewayRouteTableAssociation"
-_TGRTALr = "TransitGatewayRouteTableAssociationList"
-_GTGRTAO = "GetTransitGatewayRouteTableAssociationsOutput"
-_cGTGRTARo = "com.amazonaws.ec2#GetTransitGatewayRouteTableAssociationsResult"
-_GTGRTA = "GetTransitGatewayRouteTableAssociations"
-_GTGRTPI = "GetTransitGatewayRouteTablePropagationsInput"
-_cGTGRTPR = "com.amazonaws.ec2#GetTransitGatewayRouteTablePropagationsRequest"
-_TGRTP = "TransitGatewayRouteTablePropagation"
-_TGRTPL = "TransitGatewayRouteTablePropagationList"
-_GTGRTPO = "GetTransitGatewayRouteTablePropagationsOutput"
-_cGTGRTPRo = "com.amazonaws.ec2#GetTransitGatewayRouteTablePropagationsResult"
-_TGRTPr = "TransitGatewayRouteTablePropagations"
-_tGRTP = "transitGatewayRouteTablePropagations"
-_GTGRTP = "GetTransitGatewayRouteTablePropagations"
-_GVAEPI = "GetVerifiedAccessEndpointPolicyInput"
-_cGVAEPR = "com.amazonaws.ec2#GetVerifiedAccessEndpointPolicyRequest"
-_GVAEPO = "GetVerifiedAccessEndpointPolicyOutput"
-_cGVAEPRo = "com.amazonaws.ec2#GetVerifiedAccessEndpointPolicyResult"
-_PEo = "PolicyEnabled"
-_pEo = "policyEnabled"
-_GVAEP = "GetVerifiedAccessEndpointPolicy"
-_GVAETMR = "GetVerifiedAccessEndpointTargetsMaxResults"
-_GVAETI = "GetVerifiedAccessEndpointTargetsInput"
-_cGVAETR = "com.amazonaws.ec2#GetVerifiedAccessEndpointTargetsRequest"
-_VAETe = "VerifiedAccessEndpointTarget"
-_VAETIA = "VerifiedAccessEndpointTargetIpAddress"
-_vAETIA = "verifiedAccessEndpointTargetIpAddress"
-_VAETD = "VerifiedAccessEndpointTargetDns"
-_vAETD = "verifiedAccessEndpointTargetDns"
-_VAETL = "VerifiedAccessEndpointTargetList"
-_GVAETO = "GetVerifiedAccessEndpointTargetsOutput"
-_cGVAETRo = "com.amazonaws.ec2#GetVerifiedAccessEndpointTargetsResult"
-_VAETer = "VerifiedAccessEndpointTargets"
-_VAETS = "VerifiedAccessEndpointTargetSet"
-_vAETS = "verifiedAccessEndpointTargetSet"
-_GVAET = "GetVerifiedAccessEndpointTargets"
-_GVAGPI = "GetVerifiedAccessGroupPolicyInput"
-_cGVAGPR = "com.amazonaws.ec2#GetVerifiedAccessGroupPolicyRequest"
-_GVAGPO = "GetVerifiedAccessGroupPolicyOutput"
-_cGVAGPRo = "com.amazonaws.ec2#GetVerifiedAccessGroupPolicyResult"
-_GVAGP = "GetVerifiedAccessGroupPolicy"
-_GVRBEEMR = "GetVpcResourcesBlockingEncryptionEnforcementMaxResults"
-_GVRBEEI = "GetVpcResourcesBlockingEncryptionEnforcementInput"
-_cGVRBEER = "com.amazonaws.ec2#GetVpcResourcesBlockingEncryptionEnforcementRequest"
-_VENCR = "VpcEncryptionNonCompliantResource"
-_IEs = "IsExcludable"
-_iEs = "isExcludable"
-_VENCRL = "VpcEncryptionNonCompliantResourceList"
-_GVRBEEO = "GetVpcResourcesBlockingEncryptionEnforcementOutput"
-_cGVRBEERo = "com.amazonaws.ec2#GetVpcResourcesBlockingEncryptionEnforcementResult"
-_NCR = "NonCompliantResources"
-_NCRS = "NonCompliantResourceSet"
-_nCRS = "nonCompliantResourceSet"
-_GVRBEE = "GetVpcResourcesBlockingEncryptionEnforcement"
-_VCDTI = "VpnConnectionDeviceTypeId"
-_GVCDSCI = "GetVpnConnectionDeviceSampleConfigurationInput"
-_cGVCDSCR = "com.amazonaws.ec2#GetVpnConnectionDeviceSampleConfigurationRequest"
-_IKEVn = "InternetKeyExchangeVersion"
-_STam = "SampleType"
-_VCDSC = "VpnConnectionDeviceSampleConfiguration"
-_GVCDSCO = "GetVpnConnectionDeviceSampleConfigurationOutput"
-_cGVCDSCRo = "com.amazonaws.ec2#GetVpnConnectionDeviceSampleConfigurationResult"
-_vCDSC = "vpnConnectionDeviceSampleConfiguration"
-_GVCDSC = "GetVpnConnectionDeviceSampleConfiguration"
-_GVCDTI = "GetVpnConnectionDeviceTypesInput"
-_cGVCDTR = "com.amazonaws.ec2#GetVpnConnectionDeviceTypesRequest"
-_VCDT = "VpnConnectionDeviceType"
-_vCDTI = "vpnConnectionDeviceTypeId"
-_Ven = "Vendor"
-_ven = "vendor"
-_Sof = "Software"
-_sof = "software"
-_VCDTL = "VpnConnectionDeviceTypeList"
-_GVCDTO = "GetVpnConnectionDeviceTypesOutput"
-_cGVCDTRo = "com.amazonaws.ec2#GetVpnConnectionDeviceTypesResult"
-_VCDTp = "VpnConnectionDeviceTypes"
-_VCDTS = "VpnConnectionDeviceTypeSet"
-_vCDTS = "vpnConnectionDeviceTypeSet"
-_GVCDT = "GetVpnConnectionDeviceTypes"
-_GVTRSI = "GetVpnTunnelReplacementStatusInput"
-_cGVTRSR = "com.amazonaws.ec2#GetVpnTunnelReplacementStatusRequest"
-_MDai = "MaintenanceDetails"
-_PM = "PendingMaintenance"
-_pM = "pendingMaintenance"
-_MAAA = "MaintenanceAutoAppliedAfter"
-_mAAA = "maintenanceAutoAppliedAfter"
-_LMA = "LastMaintenanceApplied"
-_lMA = "lastMaintenanceApplied"
-_GVTRSO = "GetVpnTunnelReplacementStatusOutput"
-_cGVTRSRo = "com.amazonaws.ec2#GetVpnTunnelReplacementStatusResult"
-_vTOIA = "vpnTunnelOutsideIpAddress"
-_mDa = "maintenanceDetails"
-_GVTRS = "GetVpnTunnelReplacementStatus"
-_ICVCCRLI = "ImportClientVpnClientCertificateRevocationListInput"
-_cICVCCRLR = "com.amazonaws.ec2#ImportClientVpnClientCertificateRevocationListRequest"
-_ICVCCRLO = "ImportClientVpnClientCertificateRevocationListOutput"
-_cICVCCRLRo = "com.amazonaws.ec2#ImportClientVpnClientCertificateRevocationListResult"
-_ICVCCRL = "ImportClientVpnClientCertificateRevocationList"
-_CDl = "ClientData"
-_Comm = "Comment"
-_UEp = "UploadEnd"
-_USp = "UploadSize"
-_USpl = "UploadStart"
-_IDCm = "ImageDiskContainer"
-_IDCL = "ImageDiskContainerList"
-_IILCRm = "ImportImageLicenseConfigurationRequest"
-_IILSLRm = "ImportImageLicenseSpecificationListRequest"
-_III = "ImportImageInput"
-_cIIR = "com.amazonaws.ec2#ImportImageRequest"
-_DCisko = "DiskContainers"
-_DCiskon = "DiskContainer"
-_IIO = "ImportImageOutput"
-_cIIRo = "com.amazonaws.ec2#ImportImageResult"
-_IImpo = "ImportImage"
-_DIDis = "DiskImageDetail"
-_Byt = "Bytes"
-_byt = "bytes"
-_VDo = "VolumeDetail"
-_DIisk = "DiskImage"
-_DILi = "DiskImageList"
-_Da = "Data"
-_dat = "data"
-_IILS = "ImportInstanceLaunchSpecification"
-_AId = "AdditionalInfo"
-_aId = "additionalInfo"
-_IIIm = "ImportInstanceInput"
-_cIIRom = "com.amazonaws.ec2#ImportInstanceRequest"
-_DIiskm = "DiskImages"
-_dIis = "diskImage"
-_IIOm = "ImportInstanceOutput"
-_cIIRoma = "com.amazonaws.ec2#ImportInstanceResult"
-_cTonv = "conversionTask"
-_Blo = "Blob"
-_IKPI = "ImportKeyPairInput"
-_cIKPR = "com.amazonaws.ec2#ImportKeyPairRequest"
-_PKM = "PublicKeyMaterial"
-_pKM = "publicKeyMaterial"
-_IKPO = "ImportKeyPairOutput"
-_cIKPRo = "com.amazonaws.ec2#ImportKeyPairResult"
-_IKP = "ImportKeyPair"
-_SDCn = "SnapshotDiskContainer"
-_ISIm = "ImportSnapshotInput"
-_cISR = "com.amazonaws.ec2#ImportSnapshotRequest"
-_ISO = "ImportSnapshotOutput"
-_cISRo = "com.amazonaws.ec2#ImportSnapshotResult"
-_ISmpo = "ImportSnapshot"
-_IVI = "ImportVolumeInput"
-_cIVR = "com.amazonaws.ec2#ImportVolumeRequest"
-_IVO = "ImportVolumeOutput"
-_cIVRo = "com.amazonaws.ec2#ImportVolumeResult"
-_LIIRBMR = "ListImagesInRecycleBinMaxResults"
-_LIIRBI = "ListImagesInRecycleBinInput"
-_cLIIRBR = "com.amazonaws.ec2#ListImagesInRecycleBinRequest"
-_IRBI = "ImageRecycleBinInfo"
-_RBET = "RecycleBinEnterTime"
-_rBET = "recycleBinEnterTime"
-_RBETe = "RecycleBinExitTime"
-_rBETe = "recycleBinExitTime"
-_IRBIL = "ImageRecycleBinInfoList"
-_LIIRBO = "ListImagesInRecycleBinOutput"
-_cLIIRBRo = "com.amazonaws.ec2#ListImagesInRecycleBinResult"
-_ISmage = "ImageSet"
-_iSmage = "imageSet"
-_LIIRB = "ListImagesInRecycleBin"
-_LSIRBMR = "ListSnapshotsInRecycleBinMaxResults"
-_LSIRBI = "ListSnapshotsInRecycleBinInput"
-_cLSIRBR = "com.amazonaws.ec2#ListSnapshotsInRecycleBinRequest"
-_SRBI = "SnapshotRecycleBinInfo"
-_SRBIL = "SnapshotRecycleBinInfoList"
-_LSIRBO = "ListSnapshotsInRecycleBinOutput"
-_cLSIRBRo = "com.amazonaws.ec2#ListSnapshotsInRecycleBinResult"
-_LSIRB = "ListSnapshotsInRecycleBin"
-_LVIRBI = "ListVolumesInRecycleBinInput"
-_cLVIRBR = "com.amazonaws.ec2#ListVolumesInRecycleBinRequest"
-_VRBI = "VolumeRecycleBinInfo"
-_VRBIL = "VolumeRecycleBinInfoList"
-_LVIRBO = "ListVolumesInRecycleBinOutput"
-_cLVIRBRo = "com.amazonaws.ec2#ListVolumesInRecycleBinResult"
-_LVIRB = "ListVolumesInRecycleBin"
-_COPRHo = "CoolOffPeriodRequestHours"
-_RPRDe = "RetentionPeriodRequestDays"
-_LM = "LockMode"
+_ETnd = "EndTime"
+_inv = "invalid"
+_IPASp = "IpamPoolAllocationSet"
+_IPApam = "IpamPoolAllocations"
+_iPAS = "ipamPoolAllocationSet"
+_unk = "unknown"
+_OTI = "OrganizationTargetId"
+_ign = "ignored"
+_RCes = "ResourceCidr"
+_rCes = "resourceCidr"
+_RNes = "ResourceName"
+_rNes = "resourceName"
+_STa = "SampleTime"
+_sTa = "sampleTime"
+_RTesou = "ResourceTags"
+_RTSes = "ResourceTagSet"
+_rTSes = "resourceTagSet"
+_IUp = "IpUsage"
+_iU = "ipUsage"
+_IDRp = "IpamDiscoveredRoute"
+_IDRS = "IpamDiscoveredRouteSet"
+_GIIRAAI = "GetIpamInternetRegistryAssociationAsnsInput"
+_cGIIRAAR = "com.amazonaws.ec2#GetIpamInternetRegistryAssociationAsnsRequest"
+_IIRAAp = "IpamInternetRegistryAssociationAsn"
+_LOA = "LastObservedAt"
+_lOA = "lastObservedAt"
+_IIRAAS = "IpamInternetRegistryAssociationAsnSet"
+_GIIRAAO = "GetIpamInternetRegistryAssociationAsnsOutput"
+_cGIIRAARo = "com.amazonaws.ec2#GetIpamInternetRegistryAssociationAsnsResult"
+_IIRAApa = "IpamInternetRegistryAssociationAsns"
+_iIRAAS = "ipamInternetRegistryAssociationAsnSet"
+_GIIRAA = "GetIpamInternetRegistryAssociationAsns"
+_GIIRACI = "GetIpamInternetRegistryAssociationCidrsInput"
+_cGIIRACR = "com.amazonaws.ec2#GetIpamInternetRegistryAssociationCidrsRequest"
+_IIRAC = "IpamInternetRegistryAssociationCidr"
+_IIRACS = "IpamInternetRegistryAssociationCidrSet"
+_GIIRACO = "GetIpamInternetRegistryAssociationCidrsOutput"
+_cGIIRACRo = "com.amazonaws.ec2#GetIpamInternetRegistryAssociationCidrsResult"
+_IIRACp = "IpamInternetRegistryAssociationCidrs"
+_iIRACS = "ipamInternetRegistryAssociationCidrSet"
+_GIIRAC = "GetIpamInternetRegistryAssociationCidrs"
+_IPRT = "IpamPolicyResourceType"
+_GIPARI = "GetIpamPolicyAllocationRulesInput"
+_cGIPARR = "com.amazonaws.ec2#GetIpamPolicyAllocationRulesRequest"
+_IPARpa = "IpamPolicyAllocationRule"
+_IPARL = "IpamPolicyAllocationRuleList"
+_IPD = "IpamPolicyDocument"
+_ARllo = "AllocationRules"
+_ARSl = "AllocationRuleSet"
+_aRSl = "allocationRuleSet"
+_IPDS = "IpamPolicyDocumentSet"
+_GIPARO = "GetIpamPolicyAllocationRulesOutput"
+_cGIPARRo = "com.amazonaws.ec2#GetIpamPolicyAllocationRulesResult"
+_IPDp = "IpamPolicyDocuments"
+_iPDS = "ipamPolicyDocumentSet"
+_GIPAR = "GetIpamPolicyAllocationRules"
+_GIPOTI = "GetIpamPolicyOrganizationTargetsInput"
+_cGIPOTR = "com.amazonaws.ec2#GetIpamPolicyOrganizationTargetsRequest"
+_IPOT = "IpamPolicyOrganizationTarget"
+_oTI = "organizationTargetId"
+_IPOTS = "IpamPolicyOrganizationTargetSet"
+_GIPOTO = "GetIpamPolicyOrganizationTargetsOutput"
+_cGIPOTRo = "com.amazonaws.ec2#GetIpamPolicyOrganizationTargetsResult"
+_OTrg = "OrganizationTargets"
+_OTS = "OrganizationTargetSet"
+_oTS = "organizationTargetSet"
+_GIPOT = "GetIpamPolicyOrganizationTargets"
+_GIPAMR = "GetIpamPoolAllocationsMaxResults"
+_GIPAI = "GetIpamPoolAllocationsInput"
+_cGIPAR = "com.amazonaws.ec2#GetIpamPoolAllocationsRequest"
+_GIPAO = "GetIpamPoolAllocationsOutput"
+_cGIPARo = "com.amazonaws.ec2#GetIpamPoolAllocationsResult"
+_GIPA = "GetIpamPoolAllocations"
+_GIPCI = "GetIpamPoolCidrsInput"
+_cGIPCR = "com.amazonaws.ec2#GetIpamPoolCidrsRequest"
+_IPCSp = "IpamPoolCidrSet"
+_GIPCO = "GetIpamPoolCidrsOutput"
+_cGIPCRo = "com.amazonaws.ec2#GetIpamPoolCidrsResult"
+_IPCpam = "IpamPoolCidrs"
+_iPCS = "ipamPoolCidrSet"
+_GIPC = "GetIpamPoolCidrs"
+_GIPLRRI = "GetIpamPrefixListResolverRulesInput"
+_cGIPLRRR = "com.amazonaws.ec2#GetIpamPrefixListResolverRulesRequest"
+_IPLRRC = "IpamPrefixListResolverRuleCondition"
+_opera = "operation"
+_rTes = "resourceTag"
+_IPLRRCS = "IpamPrefixListResolverRuleConditionSet"
+_IPLRR = "IpamPrefixListResolverRule"
+_rTu = "ruleType"
+_sCta = "staticCidr"
+_CSond = "ConditionSet"
+_cSon = "conditionSet"
+_IPLRRS = "IpamPrefixListResolverRuleSet"
+_GIPLRRO = "GetIpamPrefixListResolverRulesOutput"
+_cGIPLRRRo = "com.amazonaws.ec2#GetIpamPrefixListResolverRulesResult"
+_RSu = "RuleSet"
+_rSu = "ruleSet"
+_GIPLRR = "GetIpamPrefixListResolverRules"
+_GIPLRVEI = "GetIpamPrefixListResolverVersionEntriesInput"
+_cGIPLRVER = "com.amazonaws.ec2#GetIpamPrefixListResolverVersionEntriesRequest"
+_IPLRV = "IpamPrefixListResolverVersion"
+_IPLRVE = "IpamPrefixListResolverVersionEntry"
+_IPLRVES = "IpamPrefixListResolverVersionEntrySet"
+_GIPLRVEO = "GetIpamPrefixListResolverVersionEntriesOutput"
+_cGIPLRVERo = "com.amazonaws.ec2#GetIpamPrefixListResolverVersionEntriesResult"
+_GIPLRVE = "GetIpamPrefixListResolverVersionEntries"
+_IPLRVNS = "IpamPrefixListResolverVersionNumberSet"
+_GIPLRVI = "GetIpamPrefixListResolverVersionsInput"
+_cGIPLRVR = "com.amazonaws.ec2#GetIpamPrefixListResolverVersionsRequest"
+_IPLRVp = "IpamPrefixListResolverVersions"
+_IPLRVS = "IpamPrefixListResolverVersionSet"
+_GIPLRVO = "GetIpamPrefixListResolverVersionsOutput"
+_cGIPLRVRo = "com.amazonaws.ec2#GetIpamPrefixListResolverVersionsResult"
+_iPLRVS = "ipamPrefixListResolverVersionSet"
+_GIPLRV = "GetIpamPrefixListResolverVersions"
+_GIRCI = "GetIpamResourceCidrsInput"
+_cGIRCR = "com.amazonaws.ec2#GetIpamResourceCidrsRequest"
+_IMS = "IpamManagementState"
+_IRC = "IpamResourceCidr"
+_CSom = "ComplianceStatus"
+_cSomp = "complianceStatus"
+_MSa = "ManagementState"
+_mSan = "managementState"
+_OSv = "OverlapStatus"
+_oSv = "overlapStatus"
+_IRCS = "IpamResourceCidrSet"
+_GIRCO = "GetIpamResourceCidrsOutput"
+_cGIRCRo = "com.amazonaws.ec2#GetIpamResourceCidrsResult"
+_IRCp = "IpamResourceCidrs"
+_iRCS = "ipamResourceCidrSet"
+_GIRC = "GetIpamResourceCidrs"
+_GIROAI = "GetIpamRouteOriginAuthorizationsInput"
+_cGIROAR = "com.amazonaws.ec2#GetIpamRouteOriginAuthorizationsRequest"
+_IROAI = "IpamRouteOriginAuthorizationInfo"
+_mL = "maxLength"
+_IROAIS = "IpamRouteOriginAuthorizationInfoSet"
+_GIROAO = "GetIpamRouteOriginAuthorizationsOutput"
+_cGIROARo = "com.amazonaws.ec2#GetIpamRouteOriginAuthorizationsResult"
+_IROA = "IpamRouteOriginAuthorizations"
+_IROAS = "IpamRouteOriginAuthorizationSet"
+_iROAS = "ipamRouteOriginAuthorizationSet"
+_GIROA = "GetIpamRouteOriginAuthorizations"
+_GIRPFI = "GetIpamRouteProtectionFindingsInput"
+_cGIRPFR = "com.amazonaws.ec2#GetIpamRouteProtectionFindingsRequest"
+_IROAp = "IpamRouteOriginAuthorization"
+_Mat = "Match"
+_mat = "match"
+_Expir = "Expiration"
+_expi = "expiration"
+_IRO = "IpamRouteOverlap"
+_DAet = "DetectedAt"
+_dAet = "detectedAt"
+_IROS = "IpamRouteOverlapSet"
+_IRSp = "IpamRpkiStatus"
+_IRSpa = "IpamRpkiStrength"
+_stri = "strict"
+_permi = "permissive"
+_IRPF = "IpamRouteProtectionFinding"
+_RSp = "RpkiStatus"
+_rSp = "rpkiStatus"
+_RSpk = "RpkiStrength"
+_rSpk = "rpkiStrength"
+_Roa = "Roas"
+_RSoa = "RoaSet"
+_rSoa = "roaSet"
+_ROou = "RouteOverlaps"
+_ROSo = "RouteOverlapSet"
+_rOSo = "routeOverlapSet"
+_RSTo = "RoaSampleTime"
+_rSTo = "roaSampleTime"
+_IRPFS = "IpamRouteProtectionFindingSet"
+_GIRPFO = "GetIpamRouteProtectionFindingsOutput"
+_cGIRPFRo = "com.amazonaws.ec2#GetIpamRouteProtectionFindingsResult"
+_RPF = "RouteProtectionFindings"
+_RPFS = "RouteProtectionFindingSet"
+_rPFS = "routeProtectionFindingSet"
+_GIRPF = "GetIpamRouteProtectionFindings"
+_COh = "ChronologicalOrder"
+_forw = "forward"
+_reve = "reverse"
+_GIRPRDI = "GetIpamRoutingPolicyRegistrationDeltasInput"
+_cGIRPRDR = "com.amazonaws.ec2#GetIpamRoutingPolicyRegistrationDeltasRequest"
+_IRPRDSp = "IpamRoutingPolicyRegistrationDeltaSet"
+_GIRPRDO = "GetIpamRoutingPolicyRegistrationDeltasOutput"
+_cGIRPRDRo = "com.amazonaws.ec2#GetIpamRoutingPolicyRegistrationDeltasResult"
+_IRPRDp = "IpamRoutingPolicyRegistrationDeltas"
+_iRPRDS = "ipamRoutingPolicyRegistrationDeltaSet"
+_GIRPRD = "GetIpamRoutingPolicyRegistrationDeltas"
+_GIRPRI = "GetIpamRoutingPolicyRegistrationsInput"
+_cGIRPRR = "com.amazonaws.ec2#GetIpamRoutingPolicyRegistrationsRequest"
+_IRPRS = "IpamRoutingPolicyRegistrationState"
+_pa________ = "pending_activate"
+_pa_________ = "pending-activate"
+_af______ = "activate_failed"
+_af_______ = "activate-failed"
+_IRPR = "IpamRoutingPolicyRegistration"
+_ASsne = "AsnSet"
+_aSsn = "asnSet"
+_pMSA = "permitMoreSpecificAnnouncements"
+_LDI = "LatestDeltaId"
+_lDI = "latestDeltaId"
+_IRPRSp = "IpamRoutingPolicyRegistrationSet"
+_GIRPRO = "GetIpamRoutingPolicyRegistrationsOutput"
+_cGIRPRRo = "com.amazonaws.ec2#GetIpamRoutingPolicyRegistrationsResult"
+_IRPRp = "IpamRoutingPolicyRegistrations"
+_iRPRS = "ipamRoutingPolicyRegistrationSet"
+_GIRPR = "GetIpamRoutingPolicyRegistrations"
+_GLTDI = "GetLaunchTemplateDataInput"
+_cGLTDR = "com.amazonaws.ec2#GetLaunchTemplateDataRequest"
+_GLTDO = "GetLaunchTemplateDataOutput"
+_cGLTDRo = "com.amazonaws.ec2#GetLaunchTemplateDataResult"
+_GLTD = "GetLaunchTemplateData"
+_GMPLAMR = "GetManagedPrefixListAssociationsMaxResults"
+_GMPLAI = "GetManagedPrefixListAssociationsInput"
+_cGMPLAR = "com.amazonaws.ec2#GetManagedPrefixListAssociationsRequest"
+_PLAr = "PrefixListAssociation"
+_PLAS = "PrefixListAssociationSet"
+_GMPLAO = "GetManagedPrefixListAssociationsOutput"
+_cGMPLARo = "com.amazonaws.ec2#GetManagedPrefixListAssociationsResult"
+_PLAre = "PrefixListAssociations"
+_pLAS = "prefixListAssociationSet"
+_GMPLA = "GetManagedPrefixListAssociations"
+_GMPLEI = "GetManagedPrefixListEntriesInput"
+_cGMPLER = "com.amazonaws.ec2#GetManagedPrefixListEntriesRequest"
+_TVa = "TargetVersion"
+_GMPLEO = "GetManagedPrefixListEntriesOutput"
+_cGMPLERo = "com.amazonaws.ec2#GetManagedPrefixListEntriesResult"
+_GMPLE = "GetManagedPrefixListEntries"
 
-TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_LIST: StaticSchema = (
+IPAM_DISCOVERED_ROUTE: StaticSchema = (
+    18,
+    n0,
+    _IDRp,
+    0,
+    (_IRDI, _RR, _ROI, _Ci, _Asn, _St, _ATdv, _NBG, _PIo, _IPI, _STa),
+    (
+        (lambda: schemas.IPAM_RESOURCE_DISCOVERY_ID, {_aQN: _IRDI, _sN: _iRDI}),
+        (lambda: schemas.STRING, {_aQN: _RR, _sN: _rR}),
+        (lambda: schemas.STRING, {_aQN: _ROI, _sN: _rOI}),
+        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
+        (lambda: schemas.STRING, {_aQN: _Asn, _sN: _asn}),
+        (lambda: schemas.IPAM_BYOIP_CIDR_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.IPAM_BYOIP_ADVERTISEMENT_TYPE, {_aQN: _ATdv, _sN: _aTd}),
+        (lambda: schemas.STRING, {_aQN: _NBG, _sN: _nBG}),
+        (lambda: schemas.STRING, {_aQN: _PIo, _sN: _pIo}),
+        (lambda: schemas.STRING, {_aQN: _IPI, _sN: _iPI}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _STa, _sN: _sTa}),
+    ),
+)
+
+IPAM_DISCOVERED_ROUTE_SET: StaticSchema = (
     16,
     n0,
-    _TGPTEL,
+    _IDRS,
     0,
     (_me,),
-    ((lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ENTRY, {_sN: _i}),),
+    ((IPAM_DISCOVERED_ROUTE, {_sN: _i}),),
 )
 
-GET_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCES_INPUT: StaticSchema = (
+GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_ASNS_INPUT: StaticSchema = (
     18,
     n0,
-    _GTGPLRI,
-    {_sSI: _cGTGPLRR, _sm: None},
-    (_TGRTI, _Fil, _MR, _NTex, _DR),
+    _GIIRAAI,
+    {_sSI: _cGIIRAAR, _sm: None},
+    (_DR, _IIRAI, _MR, _NTex, _Fil),
     (
-        (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-GET_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GTGPLRO,
-    {_sSI: _cGTGPLRRo, _smit: None},
-    (_TGPLRr, _NTex),
-    (
         (
-            lambda: TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE_SET,
-            {_aQN: _TGPLRSr, _sN: _tGPLRS},
+            lambda: schemas.IPAM_INTERNET_REGISTRY_ASSOCIATION_ID,
+            {_sO: None, _smi: None},
         ),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-GET_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCES: StaticOperationSchema = (
-    23,
-    n0,
-    _GTGPLR,
-    0,
-    GET_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCES_INPUT,
-    GET_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCES_OUTPUT,
-    (),
-)
-
-TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE_SET: StaticSchema = (
-    16,
-    n0,
-    _TGPLRSr,
-    0,
-    (_me,),
-    ((lambda: schemas.TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE, {_sN: _i}),),
-)
-
-GET_TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GTGRTAI,
-    {_sSI: _cGTGRTAR, _sm: None},
-    (_TGRTI, _Fil, _MR, _NTex, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-GET_TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GTGRTAO,
-    {_sSI: _cGTGRTARo, _smit: None},
-    (_As, _NTex),
-    (
-        (lambda: TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATION_LIST, {_aQN: _As, _sN: _asso}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-GET_TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _GTGRTA,
-    0,
-    GET_TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATIONS_INPUT,
-    GET_TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATIONS_OUTPUT,
-    (),
-)
-
-TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATION: StaticSchema = (
-    18,
-    n0,
-    _TGRTAra,
-    0,
-    (_TGAI, _RIe, _RT, _St),
-    (
-        (lambda: schemas.STRING, {_aQN: _TGAI, _sN: _tGAI}),
-        (lambda: schemas.STRING, {_aQN: _RIe, _sN: _rI}),
-        (
-            lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_RESOURCE_TYPE,
-            {_aQN: _RT, _sN: _rT},
-        ),
-        (lambda: schemas.TRANSIT_GATEWAY_ASSOCIATION_STATE, {_aQN: _St, _sN: _st}),
-    ),
-)
-
-TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATION_LIST: StaticSchema = (
-    16,
-    n0,
-    _TGRTALr,
-    0,
-    (_me,),
-    ((TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATION, {_sN: _i}),),
-)
-
-GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GTGRTPI,
-    {_sSI: _cGTGRTPR, _sm: None},
-    (_TGRTI, _Fil, _MR, _NTex, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GTGRTPO,
-    {_sSI: _cGTGRTPRo, _smit: None},
-    (_TGRTPr, _NTex),
-    (
-        (
-            lambda: TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATION_LIST,
-            {_aQN: _TGRTPr, _sN: _tGRTP},
-        ),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _GTGRTP,
-    0,
-    GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS_INPUT,
-    GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS_OUTPUT,
-    (),
-)
-
-TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATION: StaticSchema = (
-    18,
-    n0,
-    _TGRTP,
-    0,
-    (_TGAI, _RIe, _RT, _St, _TGRTAI),
-    (
-        (lambda: schemas.STRING, {_aQN: _TGAI, _sN: _tGAI}),
-        (lambda: schemas.STRING, {_aQN: _RIe, _sN: _rI}),
-        (
-            lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_RESOURCE_TYPE,
-            {_aQN: _RT, _sN: _rT},
-        ),
-        (lambda: schemas.TRANSIT_GATEWAY_PROPAGATION_STATE, {_aQN: _St, _sN: _st}),
-        (
-            lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_ID,
-            {_aQN: _TGRTAI, _sN: _tGRTAI},
-        ),
-    ),
-)
-
-TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATION_LIST: StaticSchema = (
-    16,
-    n0,
-    _TGRTPL,
-    0,
-    (_me,),
-    ((TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATION, {_sN: _i}),),
-)
-
-GET_VERIFIED_ACCESS_ENDPOINT_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GVAEPI,
-    {_sSI: _cGVAEPR, _sm: None},
-    (_VAEI, _DR),
-    (
-        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-GET_VERIFIED_ACCESS_ENDPOINT_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GVAEPO,
-    {_sSI: _cGVAEPRo, _smit: None},
-    (_PEo, _PDo),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _PEo, _sN: _pEo}),
-        (lambda: schemas.STRING, {_aQN: _PDo, _sN: _pDo}),
-    ),
-)
-
-GET_VERIFIED_ACCESS_ENDPOINT_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _GVAEP,
-    0,
-    GET_VERIFIED_ACCESS_ENDPOINT_POLICY_INPUT,
-    GET_VERIFIED_ACCESS_ENDPOINT_POLICY_OUTPUT,
-    (),
-)
-
-GET_VERIFIED_ACCESS_ENDPOINT_TARGETS_MAX_RESULTS: StaticSchema = (7, n0, _GVAETMR, 0)
-
-GET_VERIFIED_ACCESS_ENDPOINT_TARGETS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GVAETI,
-    {_sSI: _cGVAETR, _sm: None},
-    (_VAEI, _MR, _NTex, _DR),
-    (
-        (
-            lambda: schemas.VERIFIED_ACCESS_ENDPOINT_ID,
-            {_sN: _VAEI, _sO: None, _smi: None},
-        ),
-        (GET_VERIFIED_ACCESS_ENDPOINT_TARGETS_MAX_RESULTS, 0),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
     ),
 )
 
-GET_VERIFIED_ACCESS_ENDPOINT_TARGETS_OUTPUT: StaticSchema = (
+GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_ASNS_OUTPUT: StaticSchema = (
     18,
     n0,
-    _GVAETO,
-    {_sSI: _cGVAETRo, _smit: None},
-    (_VAETer, _NTex),
+    _GIIRAAO,
+    {_sSI: _cGIIRAARo, _smit: None},
+    (_NTex, _IIRAApa),
     (
-        (lambda: VERIFIED_ACCESS_ENDPOINT_TARGET_LIST, {_aQN: _VAETS, _sN: _vAETS}),
         (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-GET_VERIFIED_ACCESS_ENDPOINT_TARGETS: StaticOperationSchema = (
-    23,
-    n0,
-    _GVAET,
-    0,
-    GET_VERIFIED_ACCESS_ENDPOINT_TARGETS_INPUT,
-    GET_VERIFIED_ACCESS_ENDPOINT_TARGETS_OUTPUT,
-    (),
-)
-
-VERIFIED_ACCESS_ENDPOINT_TARGET: StaticSchema = (
-    18,
-    n0,
-    _VAETe,
-    0,
-    (_VAEI, _VAETIA, _VAETD),
-    (
-        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_ID, {_aQN: _VAEI, _sN: _vAEI}),
-        (lambda: schemas.STRING, {_aQN: _VAETIA, _sN: _vAETIA}),
-        (lambda: schemas.STRING, {_aQN: _VAETD, _sN: _vAETD}),
-    ),
-)
-
-VERIFIED_ACCESS_ENDPOINT_TARGET_LIST: StaticSchema = (
-    16,
-    n0,
-    _VAETL,
-    0,
-    (_me,),
-    ((VERIFIED_ACCESS_ENDPOINT_TARGET, {_sN: _i}),),
-)
-
-GET_VERIFIED_ACCESS_GROUP_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GVAGPI,
-    {_sSI: _cGVAGPR, _sm: None},
-    (_VAGI, _DR),
-    (
-        (lambda: schemas.VERIFIED_ACCESS_GROUP_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-GET_VERIFIED_ACCESS_GROUP_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GVAGPO,
-    {_sSI: _cGVAGPRo, _smit: None},
-    (_PEo, _PDo),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _PEo, _sN: _pEo}),
-        (lambda: schemas.STRING, {_aQN: _PDo, _sN: _pDo}),
-    ),
-)
-
-GET_VERIFIED_ACCESS_GROUP_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _GVAGP,
-    0,
-    GET_VERIFIED_ACCESS_GROUP_POLICY_INPUT,
-    GET_VERIFIED_ACCESS_GROUP_POLICY_OUTPUT,
-    (),
-)
-
-GET_VPC_RESOURCES_BLOCKING_ENCRYPTION_ENFORCEMENT_MAX_RESULTS: StaticSchema = (
-    7,
-    n0,
-    _GVRBEEMR,
-    0,
-)
-
-GET_VPC_RESOURCES_BLOCKING_ENCRYPTION_ENFORCEMENT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GVRBEEI,
-    {_sSI: _cGVRBEER, _sm: None},
-    (_VI, _MR, _NTex, _DR),
-    (
-        (lambda: schemas.VPC_ID, {_sO: None, _smi: None}),
-        (GET_VPC_RESOURCES_BLOCKING_ENCRYPTION_ENFORCEMENT_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-GET_VPC_RESOURCES_BLOCKING_ENCRYPTION_ENFORCEMENT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GVRBEEO,
-    {_sSI: _cGVRBEERo, _smit: None},
-    (_NCR, _NTex),
-    (
-        (lambda: VPC_ENCRYPTION_NON_COMPLIANT_RESOURCE_LIST, {_aQN: _NCRS, _sN: _nCRS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-GET_VPC_RESOURCES_BLOCKING_ENCRYPTION_ENFORCEMENT: StaticOperationSchema = (
-    23,
-    n0,
-    _GVRBEE,
-    0,
-    GET_VPC_RESOURCES_BLOCKING_ENCRYPTION_ENFORCEMENT_INPUT,
-    GET_VPC_RESOURCES_BLOCKING_ENCRYPTION_ENFORCEMENT_OUTPUT,
-    (),
-)
-
-VPC_ENCRYPTION_NON_COMPLIANT_RESOURCE: StaticSchema = (
-    18,
-    n0,
-    _VENCR,
-    0,
-    (_Id, _Ty, _Des, _IEs),
-    (
-        (lambda: schemas.STRING, {_aQN: _Id, _sN: _id}),
-        (lambda: schemas.STRING, {_aQN: _Ty, _sN: _ty}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.BOOLEAN, {_aQN: _IEs, _sN: _iEs}),
-    ),
-)
-
-VPC_ENCRYPTION_NON_COMPLIANT_RESOURCE_LIST: StaticSchema = (
-    16,
-    n0,
-    _VENCRL,
-    0,
-    (_me,),
-    ((VPC_ENCRYPTION_NON_COMPLIANT_RESOURCE, {_sN: _i}),),
-)
-
-VPN_CONNECTION_DEVICE_TYPE_ID: StaticSchema = (3, n0, _VCDTI, 0)
-
-GET_VPN_CONNECTION_DEVICE_SAMPLE_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GVCDSCI,
-    {_sSI: _cGVCDSCR, _sm: None},
-    (_VCIp, _VCDTI, _IKEVn, _STam, _DR),
-    (
-        (lambda: schemas.VPN_CONNECTION_ID, {_sO: None, _smi: None}),
-        (VPN_CONNECTION_DEVICE_TYPE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-GET_VPN_CONNECTION_DEVICE_SAMPLE_CONFIGURATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GVCDSCO,
-    {_sSI: _cGVCDSCRo, _smit: None},
-    (_VCDSC,),
-    (
         (
-            lambda: VPN_CONNECTION_DEVICE_SAMPLE_CONFIGURATION,
-            {_aQN: _VCDSC, _sN: _vCDSC},
+            lambda: IPAM_INTERNET_REGISTRY_ASSOCIATION_ASN_SET,
+            {_aQN: _IIRAAS, _sN: _iIRAAS},
         ),
     ),
 )
 
-GET_VPN_CONNECTION_DEVICE_SAMPLE_CONFIGURATION: StaticOperationSchema = (
+GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_ASNS: StaticOperationSchema = (
     23,
     n0,
-    _GVCDSC,
+    _GIIRAA,
     0,
-    GET_VPN_CONNECTION_DEVICE_SAMPLE_CONFIGURATION_INPUT,
-    GET_VPN_CONNECTION_DEVICE_SAMPLE_CONFIGURATION_OUTPUT,
+    GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_ASNS_INPUT,
+    GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_ASNS_OUTPUT,
     (),
 )
 
-VPN_CONNECTION_DEVICE_SAMPLE_CONFIGURATION: StaticSchema = (3, n0, _VCDSC, 4)
-
-GET_VPN_CONNECTION_DEVICE_TYPES_INPUT: StaticSchema = (
+IPAM_INTERNET_REGISTRY_ASSOCIATION_ASN: StaticSchema = (
     18,
     n0,
-    _GVCDTI,
-    {_sSI: _cGVCDTR, _sm: None},
-    (_MR, _NTex, _DR),
+    _IIRAAp,
+    0,
+    (_Asn, _LOA),
     (
-        (lambda: schemas.GVCD_MAX_RESULTS, 0),
+        (lambda: schemas.STRING, {_aQN: _Asn, _sN: _asn}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LOA, _sN: _lOA}),
+    ),
+)
+
+IPAM_INTERNET_REGISTRY_ASSOCIATION_ASN_SET: StaticSchema = (
+    16,
+    n0,
+    _IIRAAS,
+    0,
+    (_me,),
+    ((IPAM_INTERNET_REGISTRY_ASSOCIATION_ASN, {_sN: _i}),),
+)
+
+GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDRS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIIRACI,
+    {_sSI: _cGIIRACR, _sm: None},
+    (_DR, _IIRAI, _MR, _NTex, _Fil),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (
+            lambda: schemas.IPAM_INTERNET_REGISTRY_ASSOCIATION_ID,
+            {_sO: None, _smi: None},
+        ),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
     ),
 )
 
-GET_VPN_CONNECTION_DEVICE_TYPES_OUTPUT: StaticSchema = (
+GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDRS_OUTPUT: StaticSchema = (
     18,
     n0,
-    _GVCDTO,
-    {_sSI: _cGVCDTRo, _smit: None},
-    (_VCDTp, _NTex),
+    _GIIRACO,
+    {_sSI: _cGIIRACRo, _smit: None},
+    (_NTex, _IIRACp),
     (
-        (lambda: VPN_CONNECTION_DEVICE_TYPE_LIST, {_aQN: _VCDTS, _sN: _vCDTS}),
         (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-GET_VPN_CONNECTION_DEVICE_TYPES: StaticOperationSchema = (
-    23,
-    n0,
-    _GVCDT,
-    0,
-    GET_VPN_CONNECTION_DEVICE_TYPES_INPUT,
-    GET_VPN_CONNECTION_DEVICE_TYPES_OUTPUT,
-    (),
-)
-
-VPN_CONNECTION_DEVICE_TYPE: StaticSchema = (
-    18,
-    n0,
-    _VCDT,
-    0,
-    (_VCDTI, _Ven, _Pla, _Sof),
-    (
-        (lambda: schemas.STRING, {_aQN: _VCDTI, _sN: _vCDTI}),
-        (lambda: schemas.STRING, {_aQN: _Ven, _sN: _ven}),
-        (lambda: schemas.STRING, {_aQN: _Pla, _sN: _plat}),
-        (lambda: schemas.STRING, {_aQN: _Sof, _sN: _sof}),
-    ),
-)
-
-VPN_CONNECTION_DEVICE_TYPE_LIST: StaticSchema = (
-    16,
-    n0,
-    _VCDTL,
-    0,
-    (_me,),
-    ((VPN_CONNECTION_DEVICE_TYPE, {_sN: _i}),),
-)
-
-GET_VPN_TUNNEL_REPLACEMENT_STATUS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GVTRSI,
-    {_sSI: _cGVTRSR, _sm: None},
-    (_VCIp, _VTOIA, _DR),
-    (
-        (lambda: schemas.VPN_CONNECTION_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-GET_VPN_TUNNEL_REPLACEMENT_STATUS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GVTRSO,
-    {_sSI: _cGVTRSRo, _smit: None},
-    (_VCIp, _TGI, _CGIu, _VGI, _VTOIA, _MDai),
-    (
-        (lambda: schemas.VPN_CONNECTION_ID, {_aQN: _VCIp, _sN: _vCIp}),
-        (lambda: schemas.TRANSIT_GATEWAY_ID, {_aQN: _TGI, _sN: _tGI}),
-        (lambda: schemas.CUSTOMER_GATEWAY_ID, {_aQN: _CGIu, _sN: _cGIu}),
-        (lambda: schemas.VPN_GATEWAY_ID, {_aQN: _VGI, _sN: _vGI}),
-        (lambda: schemas.STRING, {_aQN: _VTOIA, _sN: _vTOIA}),
-        (lambda: MAINTENANCE_DETAILS, {_aQN: _MDai, _sN: _mDa}),
-    ),
-)
-
-GET_VPN_TUNNEL_REPLACEMENT_STATUS: StaticOperationSchema = (
-    23,
-    n0,
-    _GVTRS,
-    0,
-    GET_VPN_TUNNEL_REPLACEMENT_STATUS_INPUT,
-    GET_VPN_TUNNEL_REPLACEMENT_STATUS_OUTPUT,
-    (),
-)
-
-MAINTENANCE_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _MDai,
-    0,
-    (_PM, _MAAA, _LMA),
-    (
-        (lambda: schemas.STRING, {_aQN: _PM, _sN: _pM}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _MAAA, _sN: _mAAA}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LMA, _sN: _lMA}),
-    ),
-)
-
-IMPORT_CLIENT_VPN_CLIENT_CERTIFICATE_REVOCATION_LIST_INPUT: StaticSchema = (
-    18,
-    n0,
-    _ICVCCRLI,
-    {_sSI: _cICVCCRLR, _sm: None},
-    (_CVEI, _CRL, _DR),
-    (
-        (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-IMPORT_CLIENT_VPN_CLIENT_CERTIFICATE_REVOCATION_LIST_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _ICVCCRLO,
-    {_sSI: _cICVCCRLRo, _smit: None},
-    (_R,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
-)
-
-IMPORT_CLIENT_VPN_CLIENT_CERTIFICATE_REVOCATION_LIST: StaticOperationSchema = (
-    23,
-    n0,
-    _ICVCCRL,
-    0,
-    IMPORT_CLIENT_VPN_CLIENT_CERTIFICATE_REVOCATION_LIST_INPUT,
-    IMPORT_CLIENT_VPN_CLIENT_CERTIFICATE_REVOCATION_LIST_OUTPUT,
-    (),
-)
-
-CLIENT_DATA: StaticSchema = (
-    18,
-    n0,
-    _CDl,
-    0,
-    (_Comm, _UEp, _USp, _USpl),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.DATE_TIME, 0),
-        (lambda: schemas.DOUBLE, 0),
-        (lambda: schemas.DATE_TIME, 0),
-    ),
-)
-
-USER_BUCKET: StaticSchema = (
-    18,
-    n0,
-    _UB,
-    0,
-    (_SBu, _SK),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-IMAGE_DISK_CONTAINER: StaticSchema = (
-    18,
-    n0,
-    _IDCm,
-    0,
-    (_Des, _DNe, _For, _SIn, _Ur, _UB),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.SNAPSHOT_ID, 0),
-        (lambda: schemas.SENSITIVE_URL, 0),
-        (USER_BUCKET, 0),
-    ),
-)
-
-IMAGE_DISK_CONTAINER_LIST: StaticSchema = (
-    16,
-    n0,
-    _IDCL,
-    0,
-    (_me,),
-    ((IMAGE_DISK_CONTAINER, {_sN: _i}),),
-)
-
-IMPORT_IMAGE_LICENSE_CONFIGURATION_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _IILCRm,
-    0,
-    (_LCA,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_REQUEST: StaticSchema = (
-    16,
-    n0,
-    _IILSLRm,
-    0,
-    (_me,),
-    ((IMPORT_IMAGE_LICENSE_CONFIGURATION_REQUEST, {_sN: _i}),),
-)
-
-IMPORT_IMAGE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _III,
-    {_sSI: _cIIR, _sm: None},
-    (
-        _Arc,
-        _CDl,
-        _CTl,
-        _Des,
-        _DCisko,
-        _DR,
-        _En,
-        _Hy,
-        _KKI,
-        _LTi,
-        _Pla,
-        _RNo,
-        _LSic,
-        _TSa,
-        _UO,
-        _BMo,
-    ),
-    (
-        (lambda: schemas.STRING, 0),
-        (CLIENT_DATA, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (IMAGE_DISK_CONTAINER_LIST, {_sN: _DCiskon}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.KMS_KEY_ID, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_REQUEST, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOT_MODE_VALUES, 0),
-    ),
-)
-
-IMPORT_IMAGE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _IIO,
-    {_sSI: _cIIRo, _smit: None},
-    (
-        _Arc,
-        _Des,
-        _En,
-        _Hy,
-        _IIm,
-        _ITI,
-        _KKI,
-        _LTi,
-        _Pla,
-        _Prog,
-        _SDna,
-        _Sta,
-        _SMt,
-        _LSic,
-        _Tag,
-        _UO,
-    ),
-    (
-        (lambda: schemas.STRING, {_aQN: _Arc, _sN: _arch}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.BOOLEAN, {_aQN: _En, _sN: _enc}),
-        (lambda: schemas.STRING, {_aQN: _Hy, _sN: _hy}),
-        (lambda: schemas.STRING, {_aQN: _IIm, _sN: _iIm}),
-        (lambda: schemas.IMPORT_IMAGE_TASK_ID, {_aQN: _ITI, _sN: _iTI}),
-        (lambda: schemas.KMS_KEY_ID, {_aQN: _KKI, _sN: _kKI}),
-        (lambda: schemas.STRING, {_aQN: _LTi, _sN: _lTi}),
-        (lambda: schemas.STRING, {_aQN: _Pla, _sN: _plat}),
-        (lambda: schemas.STRING, {_aQN: _Prog, _sN: _prog}),
-        (lambda: schemas.SNAPSHOT_DETAIL_LIST, {_aQN: _SDSn, _sN: _sDSn}),
-        (lambda: schemas.STRING, {_aQN: _Sta, _sN: _sta}),
-        (lambda: schemas.STRING, {_aQN: _SMt, _sN: _sMt}),
         (
-            lambda: schemas.IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_RESPONSE,
-            {_aQN: _LSic, _sN: _lSic},
-        ),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.STRING, {_aQN: _UO, _sN: _uO}),
-    ),
-)
-
-IMPORT_IMAGE: StaticOperationSchema = (
-    23,
-    n0,
-    _IImpo,
-    0,
-    IMPORT_IMAGE_INPUT,
-    IMPORT_IMAGE_OUTPUT,
-    (),
-)
-
-DISK_IMAGE_DETAIL: StaticSchema = (
-    18,
-    n0,
-    _DIDis,
-    0,
-    (_For, _Byt, _IMU),
-    (
-        (
-            lambda: schemas.DISK_IMAGE_FORMAT,
-            {_aQN: _For, _sN: _fo, _sO: None, _smi: None},
-        ),
-        (lambda: schemas.LONG, {_aQN: _Byt, _sN: _byt, _sO: None, _smi: None}),
-        (
-            lambda: schemas.IMPORT_MANIFEST_URL,
-            {_aQN: _IMU, _sN: _iMU, _sO: None, _smi: None},
+            lambda: IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDR_SET,
+            {_aQN: _IIRACS, _sN: _iIRACS},
         ),
     ),
 )
 
-VOLUME_DETAIL: StaticSchema = (
-    18,
-    n0,
-    _VDo,
-    0,
-    (_Si,),
-    ((lambda: schemas.LONG, {_aQN: _Si, _sN: _siz, _sO: None, _smi: None}),),
-)
-
-DISK_IMAGE: StaticSchema = (
-    18,
-    n0,
-    _DIisk,
-    0,
-    (_Des, _Im, _Vo),
-    ((lambda: schemas.STRING, 0), (DISK_IMAGE_DETAIL, 0), (VOLUME_DETAIL, 0)),
-)
-
-DISK_IMAGE_LIST: StaticSchema = (16, n0, _DILi, 0, (_me,), ((DISK_IMAGE, 0),))
-
-USER_DATA: StaticSchema = (
-    18,
-    n0,
-    _UDs,
-    4,
-    (_Da,),
-    ((lambda: schemas.STRING, {_aQN: _Da, _sN: _dat}),),
-)
-
-IMPORT_INSTANCE_LAUNCH_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _IILS,
-    0,
-    (_Arc, _GNr, _GIrou, _AId, _UDs, _IT, _Pl, _Mon, _SIu, _IISB, _PIAr),
-    (
-        (lambda: schemas.ARCHITECTURE_VALUES, {_aQN: _Arc, _sN: _arch}),
-        (lambda: schemas.SECURITY_GROUP_STRING_LIST, {_sN: _GN}),
-        (lambda: schemas.SECURITY_GROUP_ID_STRING_LIST, {_sN: _GIr}),
-        (lambda: schemas.STRING, {_aQN: _AId, _sN: _aId}),
-        (USER_DATA, {_aQN: _UDs, _sN: _uDs}),
-        (lambda: schemas.INSTANCE_TYPE, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.PLACEMENT, {_aQN: _Pl, _sN: _pla}),
-        (lambda: schemas.BOOLEAN, {_aQN: _Mon, _sN: _monit}),
-        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
-        (lambda: schemas.SHUTDOWN_BEHAVIOR, {_aQN: _IISB, _sN: _iISB}),
-        (lambda: schemas.STRING, {_aQN: _PIAr, _sN: _pIAr}),
-    ),
-)
-
-IMPORT_INSTANCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _IIIm,
-    {_sSI: _cIIRom, _sm: None},
-    (_DR, _Des, _LSaun, _DIiskm, _Pla),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (IMPORT_INSTANCE_LAUNCH_SPECIFICATION, {_aQN: _LSaun, _sN: _lSau}),
-        (DISK_IMAGE_LIST, {_aQN: _DIisk, _sN: _dIis}),
-        (
-            lambda: schemas.PLATFORM_VALUES,
-            {_aQN: _Pla, _sN: _plat, _sO: None, _smi: None},
-        ),
-    ),
-)
-
-IMPORT_INSTANCE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _IIOm,
-    {_sSI: _cIIRoma, _smit: None},
-    (_CTon,),
-    ((lambda: schemas.CONVERSION_TASK, {_aQN: _CTon, _sN: _cTonv}),),
-)
-
-IMPORT_INSTANCE: StaticOperationSchema = (
+GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDRS: StaticOperationSchema = (
     23,
     n0,
-    _IImp,
+    _GIIRAC,
     0,
-    IMPORT_INSTANCE_INPUT,
-    IMPORT_INSTANCE_OUTPUT,
+    GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDRS_INPUT,
+    GET_IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDRS_OUTPUT,
     (),
 )
 
-BLOB: StaticSchema = (1, n0, _Blo, 0)
-
-IMPORT_KEY_PAIR_INPUT: StaticSchema = (
+IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDR: StaticSchema = (
     18,
     n0,
-    _IKPI,
-    {_sSI: _cIKPR, _sm: None},
-    (_TSa, _DR, _KN, _PKM),
-    (
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.STRING, {_aQN: _KN, _sN: _kN, _sO: None, _smi: None}),
-        (BLOB, {_aQN: _PKM, _sN: _pKM, _sO: None, _smi: None}),
-    ),
-)
-
-IMPORT_KEY_PAIR_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _IKPO,
-    {_sSI: _cIKPRo, _smit: None},
-    (_KFe, _KN, _KPI, _Tag),
-    (
-        (lambda: schemas.STRING, {_aQN: _KFe, _sN: _kF}),
-        (lambda: schemas.STRING, {_aQN: _KN, _sN: _kN}),
-        (lambda: schemas.STRING, {_aQN: _KPI, _sN: _kPI}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-IMPORT_KEY_PAIR: StaticOperationSchema = (
-    23,
-    n0,
-    _IKP,
+    _IIRAC,
     0,
-    IMPORT_KEY_PAIR_INPUT,
-    IMPORT_KEY_PAIR_OUTPUT,
-    (),
-)
-
-SNAPSHOT_DISK_CONTAINER: StaticSchema = (
-    18,
-    n0,
-    _SDCn,
-    0,
-    (_Des, _For, _Ur, _UB),
+    (_Ci, _LOA),
     (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.SENSITIVE_URL, 0),
-        (USER_BUCKET, 0),
+        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LOA, _sN: _lOA}),
     ),
 )
 
-IMPORT_SNAPSHOT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _ISIm,
-    {_sSI: _cISR, _sm: None},
-    (_CDl, _CTl, _Des, _DCiskon, _DR, _En, _KKI, _RNo, _TSa),
-    (
-        (CLIENT_DATA, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (SNAPSHOT_DISK_CONTAINER, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.KMS_KEY_ID, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-    ),
-)
-
-IMPORT_SNAPSHOT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _ISO,
-    {_sSI: _cISRo, _smit: None},
-    (_Des, _ITI, _STDn, _Tag),
-    (
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.STRING, {_aQN: _ITI, _sN: _iTI}),
-        (lambda: schemas.SNAPSHOT_TASK_DETAIL, {_aQN: _STDn, _sN: _sTD}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-IMPORT_SNAPSHOT: StaticOperationSchema = (
-    23,
-    n0,
-    _ISmpo,
-    0,
-    IMPORT_SNAPSHOT_INPUT,
-    IMPORT_SNAPSHOT_OUTPUT,
-    (),
-)
-
-IMPORT_VOLUME_INPUT: StaticSchema = (
-    18,
-    n0,
-    _IVI,
-    {_sSI: _cIVR, _sm: None},
-    (_AZI, _DR, _AZ, _Im, _Des, _Vo),
-    (
-        (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (DISK_IMAGE_DETAIL, {_aQN: _Im, _sN: _im, _sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (VOLUME_DETAIL, {_aQN: _Vo, _sN: _vo, _sO: None, _smi: None}),
-    ),
-)
-
-IMPORT_VOLUME_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _IVO,
-    {_sSI: _cIVRo, _smit: None},
-    (_CTon,),
-    ((lambda: schemas.CONVERSION_TASK, {_aQN: _CTon, _sN: _cTonv}),),
-)
-
-IMPORT_VOLUME: StaticOperationSchema = (
-    23,
-    n0,
-    _IVm,
-    0,
-    IMPORT_VOLUME_INPUT,
-    IMPORT_VOLUME_OUTPUT,
-    (),
-)
-
-LIST_IMAGES_IN_RECYCLE_BIN_MAX_RESULTS: StaticSchema = (7, n0, _LIIRBMR, 0)
-
-LIST_IMAGES_IN_RECYCLE_BIN_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LIIRBI,
-    {_sSI: _cLIIRBR, _sm: None},
-    (_IIma, _NTex, _MR, _DR),
-    (
-        (lambda: schemas.IMAGE_ID_STRING_LIST, {_sN: _IIm}),
-        (lambda: schemas.STRING, 0),
-        (LIST_IMAGES_IN_RECYCLE_BIN_MAX_RESULTS, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-LIST_IMAGES_IN_RECYCLE_BIN_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LIIRBO,
-    {_sSI: _cLIIRBRo, _smit: None},
-    (_Ima, _NTex),
-    (
-        (lambda: IMAGE_RECYCLE_BIN_INFO_LIST, {_aQN: _ISmage, _sN: _iSmage}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-LIST_IMAGES_IN_RECYCLE_BIN: StaticOperationSchema = (
-    23,
-    n0,
-    _LIIRB,
-    0,
-    LIST_IMAGES_IN_RECYCLE_BIN_INPUT,
-    LIST_IMAGES_IN_RECYCLE_BIN_OUTPUT,
-    (),
-)
-
-IMAGE_RECYCLE_BIN_INFO: StaticSchema = (
-    18,
-    n0,
-    _IRBI,
-    0,
-    (_IIm, _N, _Des, _RBET, _RBETe),
-    (
-        (lambda: schemas.STRING, {_aQN: _IIm, _sN: _iIm}),
-        (lambda: schemas.STRING, {_aQN: _N, _sN: _nam}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _RBET, _sN: _rBET}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _RBETe, _sN: _rBETe}),
-    ),
-)
-
-IMAGE_RECYCLE_BIN_INFO_LIST: StaticSchema = (
+IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDR_SET: StaticSchema = (
     16,
     n0,
-    _IRBIL,
+    _IIRACS,
     0,
     (_me,),
-    ((IMAGE_RECYCLE_BIN_INFO, {_sN: _i}),),
+    ((IPAM_INTERNET_REGISTRY_ASSOCIATION_CIDR, {_sN: _i}),),
 )
 
-LIST_SNAPSHOTS_IN_RECYCLE_BIN_MAX_RESULTS: StaticSchema = (7, n0, _LSIRBMR, 0)
-
-LIST_SNAPSHOTS_IN_RECYCLE_BIN_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LSIRBI,
-    {_sSI: _cLSIRBR, _sm: None},
-    (_MR, _NTex, _SInap, _DR),
-    (
-        (LIST_SNAPSHOTS_IN_RECYCLE_BIN_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.SNAPSHOT_ID_STRING_LIST, {_sN: _SIn}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-LIST_SNAPSHOTS_IN_RECYCLE_BIN_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LSIRBO,
-    {_sSI: _cLSIRBRo, _smit: None},
-    (_Sn, _NTex),
-    (
-        (lambda: SNAPSHOT_RECYCLE_BIN_INFO_LIST, {_aQN: _SSna, _sN: _sSn}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-LIST_SNAPSHOTS_IN_RECYCLE_BIN: StaticOperationSchema = (
-    23,
-    n0,
-    _LSIRB,
-    0,
-    LIST_SNAPSHOTS_IN_RECYCLE_BIN_INPUT,
-    LIST_SNAPSHOTS_IN_RECYCLE_BIN_OUTPUT,
-    (),
-)
-
-SNAPSHOT_RECYCLE_BIN_INFO: StaticSchema = (
-    18,
-    n0,
-    _SRBI,
-    0,
-    (_SIn, _RBET, _RBETe, _Des, _VIo),
-    (
-        (lambda: schemas.STRING, {_aQN: _SIn, _sN: _sIn}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _RBET, _sN: _rBET}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _RBETe, _sN: _rBETe}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.STRING, {_aQN: _VIo, _sN: _vIo}),
-    ),
-)
-
-SNAPSHOT_RECYCLE_BIN_INFO_LIST: StaticSchema = (
-    16,
-    n0,
-    _SRBIL,
-    0,
-    (_me,),
-    ((SNAPSHOT_RECYCLE_BIN_INFO, {_sN: _i}),),
-)
-
-LIST_VOLUMES_IN_RECYCLE_BIN_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LVIRBI,
-    {_sSI: _cLVIRBR, _sm: None},
-    (_VIol, _DR, _MR, _NTex),
-    (
-        (lambda: schemas.VOLUME_ID_STRING_LIST, {_sN: _VIo}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-LIST_VOLUMES_IN_RECYCLE_BIN_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LVIRBO,
-    {_sSI: _cLVIRBRo, _smit: None},
-    (_Vol, _NTex),
-    (
-        (lambda: VOLUME_RECYCLE_BIN_INFO_LIST, {_aQN: _VSo, _sN: _vS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-LIST_VOLUMES_IN_RECYCLE_BIN: StaticOperationSchema = (
-    23,
-    n0,
-    _LVIRB,
-    0,
-    LIST_VOLUMES_IN_RECYCLE_BIN_INPUT,
-    LIST_VOLUMES_IN_RECYCLE_BIN_OUTPUT,
-    (),
-)
-
-VOLUME_RECYCLE_BIN_INFO: StaticSchema = (
-    18,
-    n0,
-    _VRBI,
-    0,
-    (
-        _VIo,
-        _VT,
-        _St,
-        _Si,
-        _Io,
-        _Th,
-        _OA,
-        _AZ,
-        _AZI,
-        _SVI,
-        _SIn,
-        _Op,
-        _CTr,
-        _RBET,
-        _RBETe,
-    ),
-    (
-        (lambda: schemas.VOLUME_ID, {_aQN: _VIo, _sN: _vIo}),
-        (lambda: schemas.VOLUME_TYPE, {_aQN: _VT, _sN: _vT}),
-        (lambda: schemas.VOLUME_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.INTEGER, {_aQN: _Si, _sN: _siz}),
-        (lambda: schemas.INTEGER, {_aQN: _Io, _sN: _iop}),
-        (lambda: schemas.INTEGER, {_aQN: _Th, _sN: _thr}),
-        (lambda: schemas.STRING, {_aQN: _OA, _sN: _oAu}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
-        (lambda: schemas.STRING, {_aQN: _SVI, _sN: _sVI}),
-        (lambda: schemas.STRING, {_aQN: _SIn, _sN: _sIn}),
-        (lambda: schemas.OPERATOR_RESPONSE, {_aQN: _Op, _sN: _oper}),
-        (lambda: schemas.DATE_TIME, {_aQN: _CTr, _sN: _cTr}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _RBET, _sN: _rBET}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _RBETe, _sN: _rBETe}),
-    ),
-)
-
-VOLUME_RECYCLE_BIN_INFO_LIST: StaticSchema = (
-    16,
-    n0,
-    _VRBIL,
-    0,
-    (_me,),
-    ((VOLUME_RECYCLE_BIN_INFO, {_sN: _i}),),
-)
-
-COOL_OFF_PERIOD_REQUEST_HOURS: StaticSchema = (7, n0, _COPRHo, 0)
-
-RETENTION_PERIOD_REQUEST_DAYS: StaticSchema = (7, n0, _RPRDe, 0)
-
-LOCK_MODE: StaticSchema = (
+IPAM_POLICY_RESOURCE_TYPE: StaticSchema = (
     14,
     n0,
-    _LM,
+    _IPRT,
     0,
-    (_compli, _go),
-    ((-1, {_sV: _compli}), (-1, {_sV: _go})),
+    (_al, _eip, _rd, _rn, _lnc, _if),
+    (
+        (-1, {_sV: _al}),
+        (-1, {_sV: _eip}),
+        (-1, {_sV: _rd}),
+        (-1, {_sV: _rn}),
+        (-1, {_sV: _lnc_}),
+        (-1, {_sV: _if_}),
+    ),
+)
+
+GET_IPAM_POLICY_ALLOCATION_RULES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPARI,
+    {_sSI: _cGIPARR, _sm: None},
+    (_DR, _IPIp, _Fil, _Loc, _RT, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_POLICY_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.STRING, 0),
+        (IPAM_POLICY_RESOURCE_TYPE, 0),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_IPAM_POLICY_ALLOCATION_RULES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPARO,
+    {_sSI: _cGIPARRo, _smit: None},
+    (_IPDp, _NTex),
+    (
+        (lambda: IPAM_POLICY_DOCUMENT_SET, {_aQN: _IPDS, _sN: _iPDS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_POLICY_ALLOCATION_RULES: StaticOperationSchema = (
+    23,
+    n0,
+    _GIPAR,
+    0,
+    GET_IPAM_POLICY_ALLOCATION_RULES_INPUT,
+    GET_IPAM_POLICY_ALLOCATION_RULES_OUTPUT,
+    (),
+)
+
+IPAM_POLICY_ALLOCATION_RULE: StaticSchema = (
+    18,
+    n0,
+    _IPARpa,
+    0,
+    (_SIPI,),
+    ((lambda: schemas.IPAM_POOL_ID, {_aQN: _SIPI, _sN: _sIPI}),),
+)
+
+IPAM_POLICY_ALLOCATION_RULE_LIST: StaticSchema = (
+    16,
+    n0,
+    _IPARL,
+    0,
+    (_me,),
+    ((IPAM_POLICY_ALLOCATION_RULE, {_sN: _i}),),
+)
+
+IPAM_POLICY_DOCUMENT: StaticSchema = (
+    18,
+    n0,
+    _IPD,
+    0,
+    (_IPIp, _Loc, _RT, _ARllo),
+    (
+        (lambda: schemas.IPAM_POLICY_ID, {_aQN: _IPIp, _sN: _iPIp}),
+        (lambda: schemas.STRING, {_aQN: _Loc, _sN: _loc}),
+        (IPAM_POLICY_RESOURCE_TYPE, {_aQN: _RT, _sN: _rT}),
+        (IPAM_POLICY_ALLOCATION_RULE_LIST, {_aQN: _ARSl, _sN: _aRSl}),
+    ),
+)
+
+IPAM_POLICY_DOCUMENT_SET: StaticSchema = (
+    16,
+    n0,
+    _IPDS,
+    0,
+    (_me,),
+    ((IPAM_POLICY_DOCUMENT, {_sN: _i}),),
+)
+
+GET_IPAM_POLICY_ORGANIZATION_TARGETS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPOTI,
+    {_sSI: _cGIPOTR, _sm: None},
+    (_DR, _MR, _NTex, _IPIp, _Fil),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.IPAM_POLICY_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+    ),
+)
+
+GET_IPAM_POLICY_ORGANIZATION_TARGETS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPOTO,
+    {_sSI: _cGIPOTRo, _smit: None},
+    (_OTrg, _NTex),
+    (
+        (lambda: IPAM_POLICY_ORGANIZATION_TARGET_SET, {_aQN: _OTS, _sN: _oTS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_POLICY_ORGANIZATION_TARGETS: StaticOperationSchema = (
+    23,
+    n0,
+    _GIPOT,
+    0,
+    GET_IPAM_POLICY_ORGANIZATION_TARGETS_INPUT,
+    GET_IPAM_POLICY_ORGANIZATION_TARGETS_OUTPUT,
+    (),
+)
+
+IPAM_POLICY_ORGANIZATION_TARGET: StaticSchema = (
+    18,
+    n0,
+    _IPOT,
+    0,
+    (_OTI,),
+    ((lambda: schemas.STRING, {_aQN: _OTI, _sN: _oTI}),),
+)
+
+IPAM_POLICY_ORGANIZATION_TARGET_SET: StaticSchema = (
+    16,
+    n0,
+    _IPOTS,
+    0,
+    (_me,),
+    ((IPAM_POLICY_ORGANIZATION_TARGET, {_sN: _i}),),
+)
+
+GET_IPAM_POOL_ALLOCATIONS_MAX_RESULTS: StaticSchema = (7, n0, _GIPAMR, 0)
+
+GET_IPAM_POOL_ALLOCATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPAI,
+    {_sSI: _cGIPAR, _sm: None},
+    (_DR, _IPI, _IPAI, _Fil, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_POOL_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.IPAM_POOL_ALLOCATION_ID, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (GET_IPAM_POOL_ALLOCATIONS_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_IPAM_POOL_ALLOCATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPAO,
+    {_sSI: _cGIPARo, _smit: None},
+    (_IPApam, _NTex),
+    (
+        (lambda: schemas.IPAM_POOL_ALLOCATION_SET, {_aQN: _IPASp, _sN: _iPAS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_POOL_ALLOCATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _GIPA,
+    0,
+    GET_IPAM_POOL_ALLOCATIONS_INPUT,
+    GET_IPAM_POOL_ALLOCATIONS_OUTPUT,
+    (),
+)
+
+GET_IPAM_POOL_CIDRS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPCI,
+    {_sSI: _cGIPCR, _sm: None},
+    (_DR, _IPI, _Fil, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_POOL_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_IPAM_POOL_CIDRS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPCO,
+    {_sSI: _cGIPCRo, _smit: None},
+    (_IPCpam, _NTex),
+    (
+        (lambda: IPAM_POOL_CIDR_SET, {_aQN: _IPCSp, _sN: _iPCS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_POOL_CIDRS: StaticOperationSchema = (
+    23,
+    n0,
+    _GIPC,
+    0,
+    GET_IPAM_POOL_CIDRS_INPUT,
+    GET_IPAM_POOL_CIDRS_OUTPUT,
+    (),
+)
+
+IPAM_POOL_CIDR_SET: StaticSchema = (
+    16,
+    n0,
+    _IPCSp,
+    0,
+    (_me,),
+    ((lambda: schemas.IPAM_POOL_CIDR, {_sN: _i}),),
+)
+
+GET_IPAM_PREFIX_LIST_RESOLVER_RULES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPLRRI,
+    {_sSI: _cGIPLRRR, _sm: None},
+    (_DR, _IPLRI, _Fil, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_PREFIX_LIST_RESOLVER_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_IPAM_PREFIX_LIST_RESOLVER_RULES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPLRRO,
+    {_sSI: _cGIPLRRRo, _smit: None},
+    (_Rul, _NTex),
+    (
+        (lambda: IPAM_PREFIX_LIST_RESOLVER_RULE_SET, {_aQN: _RSu, _sN: _rSu}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_PREFIX_LIST_RESOLVER_RULES: StaticOperationSchema = (
+    23,
+    n0,
+    _GIPLRR,
+    0,
+    GET_IPAM_PREFIX_LIST_RESOLVER_RULES_INPUT,
+    GET_IPAM_PREFIX_LIST_RESOLVER_RULES_OUTPUT,
+    (),
+)
+
+IPAM_PREFIX_LIST_RESOLVER_RULE_CONDITION: StaticSchema = (
+    18,
+    n0,
+    _IPLRRC,
+    0,
+    (_Ope, _IPI, _RIe, _ROe, _RR, _RTeso, _Ci),
+    (
+        (
+            lambda: schemas.IPAM_PREFIX_LIST_RESOLVER_RULE_CONDITION_OPERATION,
+            {_aQN: _Ope, _sN: _opera},
+        ),
+        (lambda: schemas.STRING, {_aQN: _IPI, _sN: _iPI}),
+        (lambda: schemas.STRING, {_aQN: _RIe, _sN: _rI}),
+        (lambda: schemas.STRING, {_aQN: _ROe, _sN: _rOe}),
+        (lambda: schemas.STRING, {_aQN: _RR, _sN: _rR}),
+        (lambda: schemas.IPAM_RESOURCE_TAG, {_aQN: _RTeso, _sN: _rTes}),
+        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
+    ),
+)
+
+IPAM_PREFIX_LIST_RESOLVER_RULE_CONDITION_SET: StaticSchema = (
+    16,
+    n0,
+    _IPLRRCS,
+    0,
+    (_me,),
+    ((IPAM_PREFIX_LIST_RESOLVER_RULE_CONDITION, {_sN: _i}),),
+)
+
+IPAM_PREFIX_LIST_RESOLVER_RULE: StaticSchema = (
+    18,
+    n0,
+    _IPLRR,
+    0,
+    (_RTu, _SCt, _ISI, _RT, _Condi),
+    (
+        (lambda: schemas.IPAM_PREFIX_LIST_RESOLVER_RULE_TYPE, {_aQN: _RTu, _sN: _rTu}),
+        (lambda: schemas.STRING, {_aQN: _SCt, _sN: _sCta}),
+        (lambda: schemas.IPAM_SCOPE_ID, {_aQN: _ISI, _sN: _iSI}),
+        (lambda: schemas.IPAM_RESOURCE_TYPE, {_aQN: _RT, _sN: _rT}),
+        (IPAM_PREFIX_LIST_RESOLVER_RULE_CONDITION_SET, {_aQN: _CSond, _sN: _cSon}),
+    ),
+)
+
+IPAM_PREFIX_LIST_RESOLVER_RULE_SET: StaticSchema = (
+    16,
+    n0,
+    _IPLRRS,
+    0,
+    (_me,),
+    ((IPAM_PREFIX_LIST_RESOLVER_RULE, {_sN: _i}),),
+)
+
+GET_IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPLRVEI,
+    {_sSI: _cGIPLRVER, _sm: None},
+    (_DR, _IPLRI, _IPLRV, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_PREFIX_LIST_RESOLVER_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.LONG, {_sO: None, _smi: None}),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPLRVEO,
+    {_sSI: _cGIPLRVERo, _smit: None},
+    (_Ent, _NTex),
+    (
+        (lambda: IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRY_SET, {_aQN: _ESn, _sN: _eSn}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRIES: StaticOperationSchema = (
+    23,
+    n0,
+    _GIPLRVE,
+    0,
+    GET_IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRIES_INPUT,
+    GET_IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRIES_OUTPUT,
+    (),
+)
+
+IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRY: StaticSchema = (
+    18,
+    n0,
+    _IPLRVE,
+    0,
+    (_Ci,),
+    ((lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),),
+)
+
+IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRY_SET: StaticSchema = (
+    16,
+    n0,
+    _IPLRVES,
+    0,
+    (_me,),
+    ((IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRY, {_sN: _i}),),
+)
+
+IPAM_PREFIX_LIST_RESOLVER_VERSION_NUMBER_SET: StaticSchema = (
+    16,
+    n0,
+    _IPLRVNS,
+    0,
+    (_me,),
+    ((lambda: schemas.LONG, {_sN: _i}),),
+)
+
+GET_IPAM_PREFIX_LIST_RESOLVER_VERSIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPLRVI,
+    {_sSI: _cGIPLRVR, _sm: None},
+    (_DR, _IPLRI, _IPLRVp, _MR, _Fil, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_PREFIX_LIST_RESOLVER_ID, {_sO: None, _smi: None}),
+        (IPAM_PREFIX_LIST_RESOLVER_VERSION_NUMBER_SET, {_sN: _IPLRV}),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_IPAM_PREFIX_LIST_RESOLVER_VERSIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIPLRVO,
+    {_sSI: _cGIPLRVRo, _smit: None},
+    (_IPLRVp, _NTex),
+    (
+        (lambda: IPAM_PREFIX_LIST_RESOLVER_VERSION_SET, {_aQN: _IPLRVS, _sN: _iPLRVS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_PREFIX_LIST_RESOLVER_VERSIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _GIPLRV,
+    0,
+    GET_IPAM_PREFIX_LIST_RESOLVER_VERSIONS_INPUT,
+    GET_IPAM_PREFIX_LIST_RESOLVER_VERSIONS_OUTPUT,
+    (),
+)
+
+IPAM_PREFIX_LIST_RESOLVER_VERSION: StaticSchema = (
+    18,
+    n0,
+    _IPLRV,
+    0,
+    (_Ve,),
+    ((lambda: schemas.LONG, {_aQN: _Ve, _sN: _ver}),),
+)
+
+IPAM_PREFIX_LIST_RESOLVER_VERSION_SET: StaticSchema = (
+    16,
+    n0,
+    _IPLRVS,
+    0,
+    (_me,),
+    ((IPAM_PREFIX_LIST_RESOLVER_VERSION, {_sN: _i}),),
+)
+
+GET_IPAM_RESOURCE_CIDRS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIRCI,
+    {_sSI: _cGIRCR, _sm: None},
+    (_DR, _Fil, _MR, _NTex, _ISI, _IPI, _RIe, _RT, _RTeso, _ROe),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.IPAM_SCOPE_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.IPAM_POOL_ID, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.IPAM_RESOURCE_TYPE, 0),
+        (lambda: schemas.REQUEST_IPAM_RESOURCE_TAG, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+GET_IPAM_RESOURCE_CIDRS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIRCO,
+    {_sSI: _cGIRCRo, _smit: None},
+    (_NTex, _IRCp),
+    (
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+        (lambda: IPAM_RESOURCE_CIDR_SET, {_aQN: _IRCS, _sN: _iRCS}),
+    ),
+)
+
+GET_IPAM_RESOURCE_CIDRS: StaticOperationSchema = (
+    23,
+    n0,
+    _GIRC,
+    0,
+    GET_IPAM_RESOURCE_CIDRS_INPUT,
+    GET_IPAM_RESOURCE_CIDRS_OUTPUT,
+    (),
+)
+
+IPAM_MANAGEMENT_STATE: StaticSchema = (
+    14,
+    n0,
+    _IMS,
+    0,
+    (_man, _unm, _ign),
+    ((-1, {_sV: _man}), (-1, {_sV: _unm}), (-1, {_sV: _ign})),
+)
+
+IPAM_RESOURCE_CIDR: StaticSchema = (
+    18,
+    n0,
+    _IRC,
+    0,
+    (
+        _IIp,
+        _ISI,
+        _IPI,
+        _RR,
+        _ROI,
+        _RIe,
+        _RNes,
+        _RCes,
+        _RT,
+        _RTesou,
+        _IUp,
+        _CSom,
+        _MSa,
+        _OSv,
+        _VI,
+        _AZI,
+    ),
+    (
+        (lambda: schemas.IPAM_ID, {_aQN: _IIp, _sN: _iIp}),
+        (lambda: schemas.IPAM_SCOPE_ID, {_aQN: _ISI, _sN: _iSI}),
+        (lambda: schemas.IPAM_POOL_ID, {_aQN: _IPI, _sN: _iPI}),
+        (lambda: schemas.STRING, {_aQN: _RR, _sN: _rR}),
+        (lambda: schemas.STRING, {_aQN: _ROI, _sN: _rOI}),
+        (lambda: schemas.STRING, {_aQN: _RIe, _sN: _rI}),
+        (lambda: schemas.STRING, {_aQN: _RNes, _sN: _rNes}),
+        (lambda: schemas.STRING, {_aQN: _RCes, _sN: _rCes}),
+        (lambda: schemas.IPAM_RESOURCE_TYPE, {_aQN: _RT, _sN: _rT}),
+        (lambda: schemas.IPAM_RESOURCE_TAG_LIST, {_aQN: _RTSes, _sN: _rTSes}),
+        (lambda: schemas.BOXED_DOUBLE, {_aQN: _IUp, _sN: _iU}),
+        (lambda: schemas.IPAM_COMPLIANCE_STATUS, {_aQN: _CSom, _sN: _cSomp}),
+        (IPAM_MANAGEMENT_STATE, {_aQN: _MSa, _sN: _mSan}),
+        (lambda: schemas.IPAM_OVERLAP_STATUS, {_aQN: _OSv, _sN: _oSv}),
+        (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
+        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
+    ),
+)
+
+IPAM_RESOURCE_CIDR_SET: StaticSchema = (
+    16,
+    n0,
+    _IRCS,
+    0,
+    (_me,),
+    ((IPAM_RESOURCE_CIDR, {_sN: _i}),),
+)
+
+GET_IPAM_ROUTE_ORIGIN_AUTHORIZATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIROAI,
+    {_sSI: _cGIROAR, _sm: None},
+    (_DR, _IIRAI, _Ci, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (
+            lambda: schemas.IPAM_INTERNET_REGISTRY_ASSOCIATION_ID,
+            {_sO: None, _smi: None},
+        ),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_IPAM_ROUTE_ORIGIN_AUTHORIZATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIROAO,
+    {_sSI: _cGIROARo, _smit: None},
+    (_IROA, _NTex),
+    (
+        (lambda: IPAM_ROUTE_ORIGIN_AUTHORIZATION_INFO_SET, {_aQN: _IROAS, _sN: _iROAS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_ROUTE_ORIGIN_AUTHORIZATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _GIROA,
+    0,
+    GET_IPAM_ROUTE_ORIGIN_AUTHORIZATIONS_INPUT,
+    GET_IPAM_ROUTE_ORIGIN_AUTHORIZATIONS_OUTPUT,
+    (),
+)
+
+IPAM_ROUTE_ORIGIN_AUTHORIZATION_INFO: StaticSchema = (
+    18,
+    n0,
+    _IROAI,
+    0,
+    (_Ci, _Asn, _ML),
+    (
+        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
+        (lambda: schemas.STRING, {_aQN: _Asn, _sN: _asn}),
+        (lambda: schemas.INTEGER, {_aQN: _ML, _sN: _mL}),
+    ),
+)
+
+IPAM_ROUTE_ORIGIN_AUTHORIZATION_INFO_SET: StaticSchema = (
+    16,
+    n0,
+    _IROAIS,
+    0,
+    (_me,),
+    ((IPAM_ROUTE_ORIGIN_AUTHORIZATION_INFO, {_sN: _i}),),
+)
+
+GET_IPAM_ROUTE_PROTECTION_FINDINGS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIRPFI,
+    {_sSI: _cGIRPFR, _sm: None},
+    (_DR, _IIp, _Fil, _NTex, _MR),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+    ),
+)
+
+GET_IPAM_ROUTE_PROTECTION_FINDINGS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIRPFO,
+    {_sSI: _cGIRPFRo, _smit: None},
+    (_IIp, _RPF, _NTex),
+    (
+        (lambda: schemas.IPAM_ID, {_aQN: _IIp, _sN: _iIp}),
+        (lambda: IPAM_ROUTE_PROTECTION_FINDING_SET, {_aQN: _RPFS, _sN: _rPFS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_ROUTE_PROTECTION_FINDINGS: StaticOperationSchema = (
+    23,
+    n0,
+    _GIRPF,
+    0,
+    GET_IPAM_ROUTE_PROTECTION_FINDINGS_INPUT,
+    GET_IPAM_ROUTE_PROTECTION_FINDINGS_OUTPUT,
+    (),
+)
+
+IPAM_ROUTE_ORIGIN_AUTHORIZATION: StaticSchema = (
+    18,
+    n0,
+    _IROAp,
+    0,
+    (_Asn, _Pre, _ML, _Mat, _Expir),
+    (
+        (lambda: schemas.STRING, {_aQN: _Asn, _sN: _asn}),
+        (lambda: schemas.STRING, {_aQN: _Pre, _sN: _pre}),
+        (lambda: schemas.INTEGER, {_aQN: _ML, _sN: _mL}),
+        (lambda: schemas.BOOLEAN, {_aQN: _Mat, _sN: _mat}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _Expir, _sN: _expi}),
+    ),
+)
+
+IPAM_ROUTE_ORIGIN_AUTHORIZATION_SET: StaticSchema = (
+    16,
+    n0,
+    _IROAS,
+    0,
+    (_me,),
+    ((IPAM_ROUTE_ORIGIN_AUTHORIZATION, {_sN: _i}),),
+)
+
+IPAM_ROUTE_OVERLAP: StaticSchema = (
+    18,
+    n0,
+    _IRO,
+    0,
+    (_Pre, _Asn, _DAet),
+    (
+        (lambda: schemas.STRING, {_aQN: _Pre, _sN: _pre}),
+        (lambda: schemas.STRING, {_aQN: _Asn, _sN: _asn}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _DAet, _sN: _dAet}),
+    ),
+)
+
+IPAM_ROUTE_OVERLAP_SET: StaticSchema = (
+    16,
+    n0,
+    _IROS,
+    0,
+    (_me,),
+    ((IPAM_ROUTE_OVERLAP, {_sN: _i}),),
+)
+
+IPAM_RPKI_STATUS: StaticSchema = (
+    14,
+    n0,
+    _IRSp,
+    0,
+    (_val, _inv, _unk),
+    ((-1, {_sV: _val}), (-1, {_sV: _inv}), (-1, {_sV: _unk})),
+)
+
+IPAM_RPKI_STRENGTH: StaticSchema = (
+    14,
+    n0,
+    _IRSpa,
+    0,
+    (_stri, _permi),
+    ((-1, {_sV: _stri}), (-1, {_sV: _permi})),
+)
+
+IPAM_ROUTE_PROTECTION_FINDING: StaticSchema = (
+    18,
+    n0,
+    _IRPF,
+    0,
+    (
+        _ROI,
+        _RR,
+        _IPI,
+        _Ci,
+        _St,
+        _ATdv,
+        _NBG,
+        _PIo,
+        _Asn,
+        _RSp,
+        _RSpk,
+        _Roa,
+        _ROou,
+        _STa,
+        _RSTo,
+    ),
+    (
+        (lambda: schemas.STRING, {_aQN: _ROI, _sN: _rOI}),
+        (lambda: schemas.STRING, {_aQN: _RR, _sN: _rR}),
+        (lambda: schemas.IPAM_POOL_ID, {_aQN: _IPI, _sN: _iPI}),
+        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
+        (lambda: schemas.IPAM_BYOIP_CIDR_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.IPAM_BYOIP_ADVERTISEMENT_TYPE, {_aQN: _ATdv, _sN: _aTd}),
+        (lambda: schemas.STRING, {_aQN: _NBG, _sN: _nBG}),
+        (lambda: schemas.STRING, {_aQN: _PIo, _sN: _pIo}),
+        (lambda: schemas.STRING, {_aQN: _Asn, _sN: _asn}),
+        (IPAM_RPKI_STATUS, {_aQN: _RSp, _sN: _rSp}),
+        (IPAM_RPKI_STRENGTH, {_aQN: _RSpk, _sN: _rSpk}),
+        (IPAM_ROUTE_ORIGIN_AUTHORIZATION_SET, {_aQN: _RSoa, _sN: _rSoa}),
+        (IPAM_ROUTE_OVERLAP_SET, {_aQN: _ROSo, _sN: _rOSo}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _STa, _sN: _sTa}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _RSTo, _sN: _rSTo}),
+    ),
+)
+
+IPAM_ROUTE_PROTECTION_FINDING_SET: StaticSchema = (
+    16,
+    n0,
+    _IRPFS,
+    0,
+    (_me,),
+    ((IPAM_ROUTE_PROTECTION_FINDING, {_sN: _i}),),
+)
+
+CHRONOLOGICAL_ORDER: StaticSchema = (
+    14,
+    n0,
+    _COh,
+    0,
+    (_forw, _reve),
+    ((-1, {_sV: _forw}), (-1, {_sV: _reve})),
+)
+
+GET_IPAM_ROUTING_POLICY_REGISTRATION_DELTAS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIRPRDI,
+    {_sSI: _cGIRPRDR, _sm: None},
+    (_DR, _IIRAI, _DIe, _ST, _ETnd, _COh, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (
+            lambda: schemas.IPAM_INTERNET_REGISTRY_ASSOCIATION_ID,
+            {_sO: None, _smi: None},
+        ),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.MILLISECOND_DATE_TIME, 0),
+        (lambda: schemas.MILLISECOND_DATE_TIME, 0),
+        (CHRONOLOGICAL_ORDER, 0),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_IPAM_ROUTING_POLICY_REGISTRATION_DELTAS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIRPRDO,
+    {_sSI: _cGIRPRDRo, _smit: None},
+    (_IRPRDp, _NTex),
+    (
+        (
+            lambda: IPAM_ROUTING_POLICY_REGISTRATION_DELTA_SET,
+            {_aQN: _IRPRDSp, _sN: _iRPRDS},
+        ),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_ROUTING_POLICY_REGISTRATION_DELTAS: StaticOperationSchema = (
+    23,
+    n0,
+    _GIRPRD,
+    0,
+    GET_IPAM_ROUTING_POLICY_REGISTRATION_DELTAS_INPUT,
+    GET_IPAM_ROUTING_POLICY_REGISTRATION_DELTAS_OUTPUT,
+    (),
+)
+
+IPAM_ROUTING_POLICY_REGISTRATION_DELTA_SET: StaticSchema = (
+    16,
+    n0,
+    _IRPRDSp,
+    0,
+    (_me,),
+    ((lambda: schemas.IPAM_ROUTING_POLICY_REGISTRATION_DELTA, {_sN: _i}),),
+)
+
+GET_IPAM_ROUTING_POLICY_REGISTRATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIRPRI,
+    {_sSI: _cGIRPRR, _sm: None},
+    (_DR, _IIRAI, _Ci, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (
+            lambda: schemas.IPAM_INTERNET_REGISTRY_ASSOCIATION_ID,
+            {_sO: None, _smi: None},
+        ),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_IPAM_ROUTING_POLICY_REGISTRATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIRPRO,
+    {_sSI: _cGIRPRRo, _smit: None},
+    (_IRPRp, _NTex),
+    (
+        (lambda: IPAM_ROUTING_POLICY_REGISTRATION_SET, {_aQN: _IRPRSp, _sN: _iRPRS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_IPAM_ROUTING_POLICY_REGISTRATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _GIRPR,
+    0,
+    GET_IPAM_ROUTING_POLICY_REGISTRATIONS_INPUT,
+    GET_IPAM_ROUTING_POLICY_REGISTRATIONS_OUTPUT,
+    (),
+)
+
+IPAM_ROUTING_POLICY_REGISTRATION_STATE: StaticSchema = (
+    14,
+    n0,
+    _IRPRS,
+    0,
+    (_pa________, _af______, _cip, _cc_, _uip, _uc, _dip_, _dc_, _dc___),
+    (
+        (-1, {_sV: _pa_________}),
+        (-1, {_sV: _af_______}),
+        (-1, {_sV: _cip_}),
+        (-1, {_sV: _cc__}),
+        (-1, {_sV: _uip_}),
+        (-1, {_sV: _uc_}),
+        (-1, {_sV: _dip__}),
+        (-1, {_sV: _dc__}),
+        (-1, {_sV: _dc____}),
+    ),
+)
+
+IPAM_ROUTING_POLICY_REGISTRATION: StaticSchema = (
+    18,
+    n0,
+    _IRPR,
+    0,
+    (_Ci, _Asns, _PMSA, _ML, _Des, _LDI, _St),
+    (
+        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
+        (lambda: schemas.ASN_LIST, {_aQN: _ASsne, _sN: _aSsn}),
+        (lambda: schemas.BOXED_BOOLEAN, {_aQN: _PMSA, _sN: _pMSA}),
+        (
+            lambda: schemas.IPAM_ROUTING_POLICY_REGISTRATION_MAX_LENGTH,
+            {_aQN: _ML, _sN: _mL},
+        ),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.STRING, {_aQN: _LDI, _sN: _lDI}),
+        (IPAM_ROUTING_POLICY_REGISTRATION_STATE, {_aQN: _St, _sN: _st}),
+    ),
+)
+
+IPAM_ROUTING_POLICY_REGISTRATION_SET: StaticSchema = (
+    16,
+    n0,
+    _IRPRSp,
+    0,
+    (_me,),
+    ((IPAM_ROUTING_POLICY_REGISTRATION, {_sN: _i}),),
+)
+
+GET_LAUNCH_TEMPLATE_DATA_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GLTDI,
+    {_sSI: _cGLTDR, _sm: None},
+    (_DR, _II),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.INSTANCE_ID, {_sO: None, _smi: None}),
+    ),
+)
+
+GET_LAUNCH_TEMPLATE_DATA_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GLTDO,
+    {_sSI: _cGLTDRo, _smit: None},
+    (_LTD,),
+    ((lambda: schemas.RESPONSE_LAUNCH_TEMPLATE_DATA, {_aQN: _LTD, _sN: _lTD}),),
+)
+
+GET_LAUNCH_TEMPLATE_DATA: StaticOperationSchema = (
+    23,
+    n0,
+    _GLTD,
+    0,
+    GET_LAUNCH_TEMPLATE_DATA_INPUT,
+    GET_LAUNCH_TEMPLATE_DATA_OUTPUT,
+    (),
+)
+
+GET_MANAGED_PREFIX_LIST_ASSOCIATIONS_MAX_RESULTS: StaticSchema = (7, n0, _GMPLAMR, 0)
+
+GET_MANAGED_PREFIX_LIST_ASSOCIATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GMPLAI,
+    {_sSI: _cGMPLAR, _sm: None},
+    (_DR, _PLI, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.PREFIX_LIST_RESOURCE_ID, {_sO: None, _smi: None}),
+        (GET_MANAGED_PREFIX_LIST_ASSOCIATIONS_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_MANAGED_PREFIX_LIST_ASSOCIATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GMPLAO,
+    {_sSI: _cGMPLARo, _smit: None},
+    (_PLAre, _NTex),
+    (
+        (lambda: PREFIX_LIST_ASSOCIATION_SET, {_aQN: _PLAS, _sN: _pLAS}),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_MANAGED_PREFIX_LIST_ASSOCIATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _GMPLA,
+    0,
+    GET_MANAGED_PREFIX_LIST_ASSOCIATIONS_INPUT,
+    GET_MANAGED_PREFIX_LIST_ASSOCIATIONS_OUTPUT,
+    (),
+)
+
+PREFIX_LIST_ASSOCIATION: StaticSchema = (
+    18,
+    n0,
+    _PLAr,
+    0,
+    (_RIe, _ROe),
+    (
+        (lambda: schemas.STRING, {_aQN: _RIe, _sN: _rI}),
+        (lambda: schemas.STRING, {_aQN: _ROe, _sN: _rOe}),
+    ),
+)
+
+PREFIX_LIST_ASSOCIATION_SET: StaticSchema = (
+    16,
+    n0,
+    _PLAS,
+    0,
+    (_me,),
+    ((PREFIX_LIST_ASSOCIATION, {_sN: _i}),),
+)
+
+GET_MANAGED_PREFIX_LIST_ENTRIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GMPLEI,
+    {_sSI: _cGMPLER, _sm: None},
+    (_DR, _PLI, _TVa, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.PREFIX_LIST_RESOURCE_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.LONG, 0),
+        (lambda: schemas.PREFIX_LIST_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_MANAGED_PREFIX_LIST_ENTRIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GMPLEO,
+    {_sSI: _cGMPLERo, _smit: None},
+    (_Ent, _NTex),
+    (
+        (lambda: schemas.PREFIX_LIST_ENTRY_SET, {_aQN: _ESn, _sN: _eSn}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_MANAGED_PREFIX_LIST_ENTRIES: StaticOperationSchema = (
+    23,
+    n0,
+    _GMPLE,
+    0,
+    GET_MANAGED_PREFIX_LIST_ENTRIES_INPUT,
+    GET_MANAGED_PREFIX_LIST_ENTRIES_OUTPUT,
+    (),
 )

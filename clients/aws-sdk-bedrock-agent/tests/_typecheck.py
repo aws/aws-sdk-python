@@ -617,6 +617,7 @@ from aws_sdk_bedrock_agent.models import (
     TransformationFunctionDict,
     TransformationLambdaConfiguration,
     TransformationLambdaConfigurationDict,
+    TrustedIdentitySourceDict,
     UnfulfilledNodeInputFlowValidationDetails,
     UnknownConnectionConditionFlowValidationDetails,
     UnknownConnectionSourceFlowValidationDetails,
@@ -1793,19 +1794,20 @@ _params_250: ToolSpecificationDict = {"name": _, "input_schema": _}
 _params_251: TransformationDict = {"transformation_function": _, "step_to_apply": _}
 _params_252: TransformationFunctionDict = {"transformation_lambda_configuration": _}
 _params_253: TransformationLambdaConfigurationDict = {"lambda_arn": _}
-_params_254: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
-_params_255: UpdateAgentActionGroupInputDict = {
+_params_254: TrustedIdentitySourceDict = {"identity_store_arn": _}
+_params_255: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_256: UpdateAgentActionGroupInputDict = {
     "agent_id": _,
     "agent_version": _,
     "action_group_id": _,
     "action_group_name": _,
 }
-_params_256: UpdateAgentAliasInputDict = {
+_params_257: UpdateAgentAliasInputDict = {
     "agent_id": _,
     "agent_alias_id": _,
     "agent_alias_name": _,
 }
-_params_257: UpdateAgentCollaboratorInputDict = {
+_params_258: UpdateAgentCollaboratorInputDict = {
     "agent_id": _,
     "agent_version": _,
     "collaborator_id": _,
@@ -1813,60 +1815,60 @@ _params_257: UpdateAgentCollaboratorInputDict = {
     "collaborator_name": _,
     "collaboration_instruction": _,
 }
-_params_258: UpdateAgentInputDict = {
+_params_259: UpdateAgentInputDict = {
     "agent_id": _,
     "agent_name": _,
     "foundation_model": _,
     "agent_resource_role_arn": _,
 }
-_params_259: UpdateAgentKnowledgeBaseInputDict = {
+_params_260: UpdateAgentKnowledgeBaseInputDict = {
     "agent_id": _,
     "agent_version": _,
     "knowledge_base_id": _,
 }
-_params_260: UpdateDataSourceInputDict = {
+_params_261: UpdateDataSourceInputDict = {
     "knowledge_base_id": _,
     "data_source_id": _,
     "name": _,
     "data_source_configuration": _,
 }
-_params_261: UpdateFlowAliasInputDict = {
+_params_262: UpdateFlowAliasInputDict = {
     "name": _,
     "routing_configuration": _,
     "flow_identifier": _,
     "alias_identifier": _,
 }
-_params_262: UpdateFlowInputDict = {
+_params_263: UpdateFlowInputDict = {
     "name": _,
     "execution_role_arn": _,
     "flow_identifier": _,
 }
-_params_263: UpdateKnowledgeBaseInputDict = {
+_params_264: UpdateKnowledgeBaseInputDict = {
     "knowledge_base_id": _,
     "name": _,
     "role_arn": _,
     "knowledge_base_configuration": _,
 }
-_params_264: UpdatePromptInputDict = {"name": _, "prompt_identifier": _}
-_params_265: UpdateRetrievalInstructionInputDict = {
+_params_265: UpdatePromptInputDict = {"name": _, "prompt_identifier": _}
+_params_266: UpdateRetrievalInstructionInputDict = {
     "retrieval_instruction_id": _,
     "instruction": _,
 }
-_params_266: UrlConfigurationDict = {}
-_params_267: ValidateFlowDefinitionInputDict = {"definition": _}
-_params_268: VectorIngestionConfigurationDict = {}
-_params_269: VectorKnowledgeBaseConfigurationDict = {"embedding_model_arn": _}
-_params_270: VectorSearchBedrockRerankingConfigurationDict = {"model_configuration": _}
-_params_271: VectorSearchBedrockRerankingModelConfigurationDict = {"model_arn": _}
-_params_272: VectorSearchRerankingConfigurationDict = {"type": _}
-_params_273: VideoConfigurationDict = {"segmentation_configuration": _}
-_params_274: VideoExtractionConfigurationDict = {"video_extraction_status": _}
-_params_275: VideoSegmentationConfigurationDict = {"fixed_length_duration": _}
-_params_276: WebCrawlerConfigurationDict = {}
-_params_277: WebCrawlerLimitsDict = {}
-_params_278: WebDataSourceConfigurationDict = {"source_configuration": _}
-_params_279: WebSourceConfigurationDict = {"url_configuration": _}
-_params_280: WeeklyScheduleDict = {"day_of_week": _}
+_params_267: UrlConfigurationDict = {}
+_params_268: ValidateFlowDefinitionInputDict = {"definition": _}
+_params_269: VectorIngestionConfigurationDict = {}
+_params_270: VectorKnowledgeBaseConfigurationDict = {"embedding_model_arn": _}
+_params_271: VectorSearchBedrockRerankingConfigurationDict = {"model_configuration": _}
+_params_272: VectorSearchBedrockRerankingModelConfigurationDict = {"model_arn": _}
+_params_273: VectorSearchRerankingConfigurationDict = {"type": _}
+_params_274: VideoConfigurationDict = {"segmentation_configuration": _}
+_params_275: VideoExtractionConfigurationDict = {"video_extraction_status": _}
+_params_276: VideoSegmentationConfigurationDict = {"fixed_length_duration": _}
+_params_277: WebCrawlerConfigurationDict = {}
+_params_278: WebCrawlerLimitsDict = {}
+_params_279: WebDataSourceConfigurationDict = {"source_configuration": _}
+_params_280: WebSourceConfigurationDict = {"url_configuration": _}
+_params_281: WeeklyScheduleDict = {"day_of_week": _}
 
 
 def _request[T](form: type[T]) -> T:

@@ -21,10 +21,18 @@ from aws_sdk_bedrock_agentcore.models import (
     AgentTracesConfigDict,
     Amount,
     AmountDict,
+    AuthorizePaymentIntentInput,
+    AuthorizePaymentIntentInputDict,
+    AuthorizePaymentIntentOutput,
     AutomationStream,
     AutomationStreamUpdate,
     AutomationStreamUpdateDict,
     AvailableLimits,
+    AwsBillingPaymentOptions,
+    AwsBillingPaymentOptionsDict,
+    AwsBillingX402PaymentInput,
+    AwsBillingX402PaymentInputDict,
+    AwsBillingX402PaymentOutput,
     BasicAuth,
     BasicAuthDict,
     BatchCreateMemoryRecordsInput,
@@ -54,6 +62,13 @@ from aws_sdk_bedrock_agentcore.models import (
     BrowserProfileConfigurationDict,
     BrowserSessionStream,
     BrowserSessionSummary,
+    CancelPaymentIntentInput,
+    CancelPaymentIntentInputDict,
+    CancelPaymentIntentOutput,
+    Capture,
+    CapturePaymentIntentInput,
+    CapturePaymentIntentInputDict,
+    CapturePaymentIntentOutput,
     Certificate,
     CertificateDict,
     CertificateLocationDict,
@@ -97,12 +112,18 @@ from aws_sdk_bedrock_agentcore.models import (
     CreateABTestInput,
     CreateABTestInputDict,
     CreateABTestOutput,
+    CreateBuyerApprovalUrlInput,
+    CreateBuyerApprovalUrlInputDict,
+    CreateBuyerApprovalUrlOutput,
     CreateEventInput,
     CreateEventInputDict,
     CreateEventOutput,
     CreatePaymentInstrumentInput,
     CreatePaymentInstrumentInputDict,
     CreatePaymentInstrumentOutput,
+    CreatePaymentIntentInput,
+    CreatePaymentIntentInputDict,
+    CreatePaymentIntentOutput,
     CreatePaymentSessionInput,
     CreatePaymentSessionInputDict,
     CreatePaymentSessionOutput,
@@ -150,6 +171,8 @@ from aws_sdk_bedrock_agentcore.models import (
     Descriptors,
     DomainFilter,
     DomainFilterDict,
+    DpopJwk,
+    DpopJwkDict,
     EfsConfiguration,
     EfsConfigurationDict,
     EmbeddedCryptoWallet,
@@ -245,6 +268,9 @@ from aws_sdk_bedrock_agentcore.models import (
     GetPaymentInstrumentInput,
     GetPaymentInstrumentInputDict,
     GetPaymentInstrumentOutput,
+    GetPaymentIntentInput,
+    GetPaymentIntentInputDict,
+    GetPaymentIntentOutput,
     GetPaymentSessionInput,
     GetPaymentSessionInputDict,
     GetPaymentSessionOutput,
@@ -339,6 +365,9 @@ from aws_sdk_bedrock_agentcore.models import (
     IngestDataInputDict,
     IngestDataOutput,
     IngestPayloadTypeDict,
+    InitiatePaymentIntentInput,
+    InitiatePaymentIntentInputDict,
+    InitiatePaymentIntentOutput,
     InlineGroundTruth,
     InlineGroundTruthDict,
     InlineMemoryContent,
@@ -449,6 +478,8 @@ from aws_sdk_bedrock_agentcore.models import (
     MemoryRecordSummary,
     MemoryRecordUpdateInput,
     MemoryRecordUpdateInputDict,
+    Merchant,
+    MerchantDict,
     MessageMetadata,
     MetadataValueDict,
     MouseClickArguments,
@@ -477,11 +508,23 @@ from aws_sdk_bedrock_agentcore.models import (
     OnlineEvaluationTraceConfig,
     OnlineEvaluationTraceConfigDict,
     OutputConfigDict,
+    PayPalTokenRequestInput,
+    PayPalTokenRequestInputDict,
+    PayPalTokenResponseOutput,
     PayloadTypeDict,
     PaymentInputDict,
     PaymentInstrument,
     PaymentInstrumentDetailsDict,
     PaymentInstrumentSummary,
+    PaymentIntent,
+    PaymentIntentAmount,
+    PaymentIntentAmountBreakdown,
+    PaymentIntentAmountBreakdownDict,
+    PaymentIntentAmountDict,
+    PaymentIntentCheckoutDetails,
+    PaymentIntentCheckoutDetailsDict,
+    PaymentLineItem,
+    PaymentLineItemDict,
     PaymentSession,
     PaymentSessionSummary,
     PaymentTokenRequestInputDict,
@@ -587,6 +630,9 @@ from aws_sdk_bedrock_agentcore.models import (
     StripePrivyTokenRequestInput,
     StripePrivyTokenRequestInputDict,
     StripePrivyTokenResponseOutput,
+    StripeTokenRequestInput,
+    StripeTokenRequestInputDict,
+    StripeTokenResponseOutput,
     SystemPromptConfigDict,
     SystemPromptConfigurationBundle,
     SystemPromptConfigurationBundleDict,
@@ -646,6 +692,8 @@ from aws_sdk_bedrock_agentcore.models import (
     WebSearchFilters,
     WebSearchFiltersDict,
     WebSearchResult,
+    WebSearchUserLocation,
+    WebSearchUserLocationDict,
 )
 
 
@@ -686,9 +734,14 @@ AgentInsightSummary(
 )
 AgentSkillsDescriptor(skill_md=_)
 Amount(value=_, currency=_)
+AuthorizePaymentIntentInput()
+AuthorizePaymentIntentOutput(payment_intent=_)
 AutomationStream(stream_endpoint=_, stream_status=_)
 AutomationStreamUpdate()
 AvailableLimits()
+AwsBillingPaymentOptions()
+AwsBillingX402PaymentInput(version=_, payload=_)
+AwsBillingX402PaymentOutput(version=_, payment_token=_)
 BasicAuth(secret_arn=_)
 BatchCreateMemoryRecordsInput()
 BatchCreateMemoryRecordsOutput(successful_records=_, failed_records=_)
@@ -712,6 +765,11 @@ BrowserExtension(location=_)
 BrowserProfileConfiguration(profile_identifier=_)
 BrowserSessionStream(automation_stream=_)
 BrowserSessionSummary(browser_identifier=_, session_id=_, status=_, created_at=_)
+CancelPaymentIntentInput()
+CancelPaymentIntentOutput(payment_intent=_)
+Capture(capture_id=_, capture_amount=_, status=_, created_at=_, updated_at=_)
+CapturePaymentIntentInput()
+CapturePaymentIntentOutput(payment_intent=_, capture=_)
 Certificate(location=_)
 CloudWatchFilterConfig()
 CloudWatchLogsFilter(key=_, operator=_, value=_)
@@ -741,10 +799,16 @@ CreateABTestInput()
 CreateABTestOutput(
     ab_test_id=_, ab_test_arn=_, status=_, execution_status=_, created_at=_
 )
+CreateBuyerApprovalUrlInput()
+CreateBuyerApprovalUrlOutput(
+    payment_intent_id=_, payment_intent_version=_, buyer_approval_url=_, expires_at=_
+)
 CreateEventInput()
 CreateEventOutput(event=_)
 CreatePaymentInstrumentInput()
 CreatePaymentInstrumentOutput(payment_instrument=_)
+CreatePaymentIntentInput()
+CreatePaymentIntentOutput(payment_intent=_)
 CreatePaymentSessionInput()
 CreatePaymentSessionOutput(payment_session=_)
 CryptoX402PaymentInput(version=_, payload=_)
@@ -778,6 +842,7 @@ DeleteRecommendationInput()
 DeleteRecommendationOutput(recommendation_id=_, status=_)
 Descriptors()
 DomainFilter()
+DpopJwk(kty=_, crv=_, x=_, y=_)
 EfsConfiguration(access_point_arn=_, mount_path=_, file_system_arn=_)
 EmbeddedCryptoWallet(network=_, linked_accounts=_)
 EvaluateInput()
@@ -873,6 +938,8 @@ GetPaymentInstrumentBalanceInput()
 GetPaymentInstrumentBalanceOutput(payment_instrument_id=_, token_balance=_)
 GetPaymentInstrumentInput()
 GetPaymentInstrumentOutput(payment_instrument=_)
+GetPaymentIntentInput()
+GetPaymentIntentOutput(payment_intent=_)
 GetPaymentSessionInput()
 GetPaymentSessionOutput(payment_session=_)
 GetRecommendationInput()
@@ -934,6 +1001,14 @@ HarnessToolUseBlockStart(tool_use_id=_, name=_)
 IamCredentialProvider(service=_)
 IngestDataInput()
 IngestDataOutput(session_id=_)
+InitiatePaymentIntentInput()
+InitiatePaymentIntentOutput(
+    payment_manager_arn=_,
+    payment_connector_id=_,
+    payment_intent_id=_,
+    partner_intent_reference=_,
+    partner_intent_data=_,
+)
 InlineGroundTruth()
 InlineMemoryContent(payload=_)
 InputContentBlock(path=_)
@@ -1005,6 +1080,7 @@ MemoryRecordSummary(
     memory_record_id=_, content=_, memory_strategy_id=_, namespaces=_, created_at=_
 )
 MemoryRecordUpdateInput(memory_record_id=_, timestamp=_)
+Merchant(name=_)
 MessageMetadata(event_id=_, message_index=_)
 MouseClickArguments(x=_, y=_)
 MouseClickResult(status=_)
@@ -1042,6 +1118,21 @@ PaymentInstrumentSummary(
     created_at=_,
     updated_at=_,
 )
+PaymentIntent(
+    payment_intent_id=_,
+    payment_manager_arn=_,
+    version=_,
+    buyer_approval_status=_,
+    payment_connector_id=_,
+    checkout_details=_,
+    status=_,
+    created_at=_,
+    updated_at=_,
+)
+PaymentIntentAmount(value=_, currency=_)
+PaymentIntentAmountBreakdown()
+PaymentIntentCheckoutDetails(total_amount=_, merchant=_)
+PaymentLineItem(sku=_, quantity=_, amount=_)
 PaymentSession(
     payment_session_id=_,
     payment_manager_arn=_,
@@ -1058,6 +1149,8 @@ PaymentSessionSummary(
     created_at=_,
     updated_at=_,
 )
+PayPalTokenRequestInput()
+PayPalTokenResponseOutput(bearer_token=_)
 PerVariantOnlineEvaluationConfig(name=_, online_evaluation_config_arn=_)
 ProcessPaymentInput()
 ProcessPaymentOutput(
@@ -1179,6 +1272,8 @@ StopRuntimeSessionInput()
 StopRuntimeSessionOutput()
 StripePrivyTokenRequestInput(request_path=_, request_body=_)
 StripePrivyTokenResponseOutput(app_id=_, basic_auth_token=_)
+StripeTokenRequestInput()
+StripeTokenResponseOutput(bearer_token=_)
 SystemPromptConfigurationBundle(bundle_arn=_, version_id=_, system_prompt_json_path=_)
 SystemPromptRecommendationConfig(system_prompt=_, agent_traces=_)
 SystemPromptRecommendationResult()
@@ -1217,432 +1312,475 @@ VariantResult(variant_name=_, sample_size=_, mean=_, is_significant=_)
 ViewPort(width=_, height=_)
 WebSearchFilters()
 WebSearchResult(text=_)
+WebSearchUserLocation()
 Unit()
 _params_0: ABTestEvaluationConfigDict = {"online_evaluation_config_arn": _}
 _params_1: AgentCoreRuntimeInvocationDict = {"agent_runtime_endpoint_arn": _}
 _params_2: AgentInvocationConfigDict = {"agent_core_runtime": _}
 _params_3: AgentTracesConfigDict = {"session_spans": _}
 _params_4: AmountDict = {"value": _, "currency": _}
-_params_5: AutomationStreamUpdateDict = {}
-_params_6: BasicAuthDict = {"secret_arn": _}
-_params_7: BatchCreateMemoryRecordsInputDict = {"memory_id": _, "records": _}
-_params_8: BatchDeleteMemoryRecordsInputDict = {"memory_id": _, "records": _}
-_params_9: BatchEvaluationSourceConfigDict = {"batch_evaluation_arn": _}
-_params_10: BatchEvaluationTraceConfigDict = {"batch_evaluation_arn": _}
-_params_11: BatchUpdateMemoryRecordsInputDict = {"memory_id": _, "records": _}
-_params_12: BranchDict = {"name": _}
-_params_13: BranchFilterDict = {"name": _}
-_params_14: BrowserActionDict = {"mouse_click": _}
-_params_15: BrowserEnterprisePolicyDict = {"location": _}
-_params_16: BrowserExtensionDict = {"location": _}
-_params_17: BrowserProfileConfigurationDict = {"profile_identifier": _}
-_params_18: CertificateDict = {"location": _}
-_params_19: CertificateLocationDict = {"secrets_manager": _}
-_params_20: CloudWatchFilterConfigDict = {}
-_params_21: CloudWatchLogsFilterDict = {"key": _, "operator": _, "value": _}
-_params_22: CloudWatchLogsRuleDict = {}
-_params_23: CloudWatchLogsSourceDict = {"service_names": _}
-_params_24: CloudWatchLogsSourceConfigDict = {"service_names": _}
-_params_25: CloudWatchLogsTraceConfigDict = {
+_params_5: AuthorizePaymentIntentInputDict = {
+    "payment_manager_arn": _,
+    "payment_intent_id": _,
+}
+_params_6: AutomationStreamUpdateDict = {}
+_params_7: AwsBillingPaymentOptionsDict = {}
+_params_8: AwsBillingX402PaymentInputDict = {"version": _, "payload": _}
+_params_9: BasicAuthDict = {"secret_arn": _}
+_params_10: BatchCreateMemoryRecordsInputDict = {"memory_id": _, "records": _}
+_params_11: BatchDeleteMemoryRecordsInputDict = {"memory_id": _, "records": _}
+_params_12: BatchEvaluationSourceConfigDict = {"batch_evaluation_arn": _}
+_params_13: BatchEvaluationTraceConfigDict = {"batch_evaluation_arn": _}
+_params_14: BatchUpdateMemoryRecordsInputDict = {"memory_id": _, "records": _}
+_params_15: BranchDict = {"name": _}
+_params_16: BranchFilterDict = {"name": _}
+_params_17: BrowserActionDict = {"mouse_click": _}
+_params_18: BrowserEnterprisePolicyDict = {"location": _}
+_params_19: BrowserExtensionDict = {"location": _}
+_params_20: BrowserProfileConfigurationDict = {"profile_identifier": _}
+_params_21: CancelPaymentIntentInputDict = {
+    "payment_manager_arn": _,
+    "payment_intent_id": _,
+}
+_params_22: CapturePaymentIntentInputDict = {
+    "payment_manager_arn": _,
+    "payment_intent_id": _,
+}
+_params_23: CertificateDict = {"location": _}
+_params_24: CertificateLocationDict = {"secrets_manager": _}
+_params_25: CloudWatchFilterConfigDict = {}
+_params_26: CloudWatchLogsFilterDict = {"key": _, "operator": _, "value": _}
+_params_27: CloudWatchLogsRuleDict = {}
+_params_28: CloudWatchLogsSourceDict = {"service_names": _}
+_params_29: CloudWatchLogsSourceConfigDict = {"service_names": _}
+_params_30: CloudWatchLogsTraceConfigDict = {
     "log_group_arns": _,
     "service_names": _,
     "start_time": _,
     "end_time": _,
 }
-_params_26: CloudWatchOutputConfigDict = {}
-_params_27: CoinbaseCdpTokenRequestInputDict = {"request_method": _, "request_path": _}
-_params_28: CompleteResourceTokenAuthInputDict = {
+_params_31: CloudWatchOutputConfigDict = {}
+_params_32: CoinbaseCdpTokenRequestInputDict = {"request_method": _, "request_path": _}
+_params_33: CompleteResourceTokenAuthInputDict = {
     "user_identifier": _,
     "session_uri": _,
 }
-_params_29: ConfigurationBundleRefDict = {"bundle_arn": _, "bundle_version": _}
-_params_30: ConfigurationBundleToolEntryDict = {
+_params_34: ConfigurationBundleRefDict = {"bundle_arn": _, "bundle_version": _}
+_params_35: ConfigurationBundleToolEntryDict = {
     "tool_name": _,
     "tool_description_json_path": _,
 }
-_params_31: ContentDict = {"text": _}
-_params_32: ContentSourceDict = {"inline": _}
-_params_33: ContextDict = {"span_context": _}
-_params_34: ConversationalDict = {"content": _, "role": _}
-_params_35: CreateABTestInputDict = {
+_params_36: ContentDict = {"text": _}
+_params_37: ContentSourceDict = {"inline": _}
+_params_38: ContextDict = {"span_context": _}
+_params_39: ConversationalDict = {"content": _, "role": _}
+_params_40: CreateABTestInputDict = {
     "name": _,
     "gateway_arn": _,
     "variants": _,
     "evaluation_config": _,
     "role_arn": _,
 }
-_params_36: CreateEventInputDict = {
+_params_41: CreateBuyerApprovalUrlInputDict = {
+    "payment_manager_arn": _,
+    "payment_intent_id": _,
+    "parent_origin": _,
+}
+_params_42: CreateEventInputDict = {
     "memory_id": _,
     "actor_id": _,
     "event_timestamp": _,
     "payload": _,
 }
-_params_37: CreatePaymentInstrumentInputDict = {
+_params_43: CreatePaymentInstrumentInputDict = {
     "payment_manager_arn": _,
     "payment_connector_id": _,
     "payment_instrument_type": _,
     "payment_instrument_details": _,
 }
-_params_38: CreatePaymentSessionInputDict = {
+_params_44: CreatePaymentIntentInputDict = {
+    "payment_manager_arn": _,
+    "payment_connector_id": _,
+    "checkout_details": _,
+    "capture_strategy": _,
+}
+_params_45: CreatePaymentSessionInputDict = {
     "payment_manager_arn": _,
     "expiry_time_in_minutes": _,
 }
-_params_39: CryptoX402PaymentInputDict = {"version": _, "payload": _}
-_params_40: CustomDataIdentifierDict = {"name": _, "regex": _}
-_params_41: DatasetExecutionConfigDict = {"dataset": _, "agent_invocation": _}
-_params_42: DatasetSourceDict = {"dataset_id": _}
-_params_43: DataSourceConfigDict = {"cloud_watch_logs": _}
-_params_44: DeleteABTestInputDict = {"ab_test_id": _}
-_params_45: DeleteBatchEvaluationInputDict = {"batch_evaluation_id": _}
-_params_46: DeleteCapacityProviderSessionInputDict = {
+_params_46: CryptoX402PaymentInputDict = {"version": _, "payload": _}
+_params_47: CustomDataIdentifierDict = {"name": _, "regex": _}
+_params_48: DatasetExecutionConfigDict = {"dataset": _, "agent_invocation": _}
+_params_49: DatasetSourceDict = {"dataset_id": _}
+_params_50: DataSourceConfigDict = {"cloud_watch_logs": _}
+_params_51: DeleteABTestInputDict = {"ab_test_id": _}
+_params_52: DeleteBatchEvaluationInputDict = {"batch_evaluation_id": _}
+_params_53: DeleteCapacityProviderSessionInputDict = {
     "capacity_provider_id": _,
     "session_id": _,
 }
-_params_47: DeleteDatasetGenerationInputDict = {"dataset_id": _, "generation_id": _}
-_params_48: DeleteEventInputDict = {
+_params_54: DeleteDatasetGenerationInputDict = {"dataset_id": _, "generation_id": _}
+_params_55: DeleteEventInputDict = {
     "memory_id": _,
     "session_id": _,
     "event_id": _,
     "actor_id": _,
 }
-_params_49: DeleteMemoryRecordInputDict = {"memory_id": _, "memory_record_id": _}
-_params_50: DeletePaymentInstrumentInputDict = {
+_params_56: DeleteMemoryRecordInputDict = {"memory_id": _, "memory_record_id": _}
+_params_57: DeletePaymentInstrumentInputDict = {
     "payment_manager_arn": _,
     "payment_connector_id": _,
     "payment_instrument_id": _,
 }
-_params_51: DeletePaymentSessionInputDict = {
+_params_58: DeletePaymentSessionInputDict = {
     "payment_manager_arn": _,
     "payment_session_id": _,
 }
-_params_52: DeleteRecommendationInputDict = {"recommendation_id": _}
-_params_53: DomainFilterDict = {}
-_params_54: EfsConfigurationDict = {
+_params_59: DeleteRecommendationInputDict = {"recommendation_id": _}
+_params_60: DomainFilterDict = {}
+_params_61: DpopJwkDict = {"kty": _, "crv": _, "x": _, "y": _}
+_params_62: EfsConfigurationDict = {
     "access_point_arn": _,
     "mount_path": _,
     "file_system_arn": _,
 }
-_params_55: EmbeddedCryptoWalletDict = {"network": _, "linked_accounts": _}
-_params_56: EvaluateInputDict = {"evaluator_id": _, "evaluation_input": _}
-_params_57: EvaluationContentDict = {"text": _}
-_params_58: EvaluationExpectedTrajectoryDict = {}
-_params_59: EvaluationInputDict = {"session_spans": _}
-_params_60: EvaluationMetadataDict = {"session_metadata": _}
-_params_61: EvaluationReferenceInputDict = {"context": _}
-_params_62: EvaluationTargetDict = {"span_ids": _}
-_params_63: EvaluatorDict = {"evaluator_id": _}
-_params_64: EvaluatorFilterDict = {"evaluator_id": _, "operator": _, "value": _}
-_params_65: EventMetadataFilterExpressionDict = {"left": _, "operator": _}
-_params_66: ExternalProxyDict = {"server": _, "port": _}
-_params_67: ExtractionConfigDict = {}
-_params_68: ExtractionJobDict = {"job_id": _}
-_params_69: ExtractionJobFilterInputDict = {}
-_params_70: FilterInputDict = {}
-_params_71: FilterValueDict = {"string_value": _}
-_params_72: GatewayFilterDict = {}
-_params_73: GenerationAttributeFilterDict = {"key": _, "operator": _, "value": _}
-_params_74: GenerationFiltersDict = {}
-_params_75: GenerationFilterValueDict = {"string_value": _}
-_params_76: GenerationIdentifiersDict = {}
-_params_77: GenerationSamplingConfigDict = {}
-_params_78: GenerationSelectionDict = {"filters": _}
-_params_79: GenerationSourceDict = {"trace_generation": _}
-_params_80: GetABTestInputDict = {"ab_test_id": _}
-_params_81: GetAgentCardInputDict = {"agent_runtime_arn": _}
-_params_82: GetAgentInsightInputDict = {"application_name": _, "agent_insight_id": _}
-_params_83: GetBatchEvaluationInputDict = {"batch_evaluation_id": _}
-_params_84: GetBrowserSessionInputDict = {"browser_identifier": _, "session_id": _}
-_params_85: GetCodeInterpreterSessionInputDict = {
+_params_63: EmbeddedCryptoWalletDict = {"network": _, "linked_accounts": _}
+_params_64: EvaluateInputDict = {"evaluator_id": _, "evaluation_input": _}
+_params_65: EvaluationContentDict = {"text": _}
+_params_66: EvaluationExpectedTrajectoryDict = {}
+_params_67: EvaluationInputDict = {"session_spans": _}
+_params_68: EvaluationMetadataDict = {"session_metadata": _}
+_params_69: EvaluationReferenceInputDict = {"context": _}
+_params_70: EvaluationTargetDict = {"span_ids": _}
+_params_71: EvaluatorDict = {"evaluator_id": _}
+_params_72: EvaluatorFilterDict = {"evaluator_id": _, "operator": _, "value": _}
+_params_73: EventMetadataFilterExpressionDict = {"left": _, "operator": _}
+_params_74: ExternalProxyDict = {"server": _, "port": _}
+_params_75: ExtractionConfigDict = {}
+_params_76: ExtractionJobDict = {"job_id": _}
+_params_77: ExtractionJobFilterInputDict = {}
+_params_78: FilterInputDict = {}
+_params_79: FilterValueDict = {"string_value": _}
+_params_80: GatewayFilterDict = {}
+_params_81: GenerationAttributeFilterDict = {"key": _, "operator": _, "value": _}
+_params_82: GenerationFiltersDict = {}
+_params_83: GenerationFilterValueDict = {"string_value": _}
+_params_84: GenerationIdentifiersDict = {}
+_params_85: GenerationSamplingConfigDict = {}
+_params_86: GenerationSelectionDict = {"filters": _}
+_params_87: GenerationSourceDict = {"trace_generation": _}
+_params_88: GetABTestInputDict = {"ab_test_id": _}
+_params_89: GetAgentCardInputDict = {"agent_runtime_arn": _}
+_params_90: GetAgentInsightInputDict = {"application_name": _, "agent_insight_id": _}
+_params_91: GetBatchEvaluationInputDict = {"batch_evaluation_id": _}
+_params_92: GetBrowserSessionInputDict = {"browser_identifier": _, "session_id": _}
+_params_93: GetCodeInterpreterSessionInputDict = {
     "code_interpreter_identifier": _,
     "session_id": _,
 }
-_params_86: GetDatasetGenerationInputDict = {"dataset_id": _, "generation_id": _}
-_params_87: GetEventInputDict = {
+_params_94: GetDatasetGenerationInputDict = {"dataset_id": _, "generation_id": _}
+_params_95: GetEventInputDict = {
     "memory_id": _,
     "session_id": _,
     "actor_id": _,
     "event_id": _,
 }
-_params_88: GetMemoryRecordInputDict = {"memory_id": _, "memory_record_id": _}
-_params_89: GetPaymentInstrumentBalanceInputDict = {
+_params_96: GetMemoryRecordInputDict = {"memory_id": _, "memory_record_id": _}
+_params_97: GetPaymentInstrumentBalanceInputDict = {
     "payment_manager_arn": _,
     "payment_connector_id": _,
     "payment_instrument_id": _,
     "chain": _,
     "token": _,
 }
-_params_90: GetPaymentInstrumentInputDict = {
+_params_98: GetPaymentInstrumentInputDict = {
     "payment_manager_arn": _,
     "payment_instrument_id": _,
 }
-_params_91: GetPaymentSessionInputDict = {
+_params_99: GetPaymentIntentInputDict = {
+    "payment_manager_arn": _,
+    "payment_intent_id": _,
+}
+_params_100: GetPaymentSessionInputDict = {
     "payment_manager_arn": _,
     "payment_session_id": _,
 }
-_params_92: GetRecommendationInputDict = {"recommendation_id": _}
-_params_93: GetResourceApiKeyInputDict = {
+_params_101: GetRecommendationInputDict = {"recommendation_id": _}
+_params_102: GetResourceApiKeyInputDict = {
     "workload_identity_token": _,
     "resource_credential_provider_name": _,
 }
-_params_94: GetResourceOauth2TokenInputDict = {
+_params_103: GetResourceOauth2TokenInputDict = {
     "workload_identity_token": _,
     "resource_credential_provider_name": _,
     "scopes": _,
     "oauth2_flow": _,
 }
-_params_95: GetResourcePaymentTokenInputDict = {
+_params_104: GetResourcePaymentTokenInputDict = {
     "workload_identity_token": _,
     "resource_credential_provider_name": _,
     "payment_token_request": _,
 }
-_params_96: GetWorkloadAccessTokenForJWTInputDict = {
+_params_105: GetWorkloadAccessTokenForJWTInputDict = {
     "workload_name": _,
     "user_token": _,
 }
-_params_97: GetWorkloadAccessTokenForUserIdInputDict = {
+_params_106: GetWorkloadAccessTokenForUserIdInputDict = {
     "workload_name": _,
     "user_id": _,
 }
-_params_98: GetWorkloadAccessTokenInputDict = {"workload_name": _}
-_params_99: GroundTruthConfigDict = {"fields": _}
-_params_100: GroundTruthSourceDict = {"inline": _}
-_params_101: GroundTruthTurnDict = {}
-_params_102: GroundTruthTurnInputDict = {"prompt": _}
-_params_103: HarnessAgentCoreBrowserConfigDict = {}
-_params_104: HarnessAgentCoreCodeInterpreterConfigDict = {}
-_params_105: HarnessAgentCoreGatewayConfigDict = {"gateway_arn": _}
-_params_106: HarnessBedrockModelConfigDict = {"model_id": _}
-_params_107: HarnessContentBlockDict = {"text": _}
-_params_108: HarnessGatewayOutboundAuthDict = {"aws_iam": _}
-_params_109: HarnessGeminiModelConfigDict = {"model_id": _, "api_key_arn": _}
-_params_110: HarnessInlineFunctionConfigDict = {"description": _, "input_schema": _}
-_params_111: HarnessLiteLlmModelConfigDict = {"model_id": _}
-_params_112: HarnessMessageDict = {"role": _, "content": _}
-_params_113: HarnessModelConfigurationDict = {"bedrock_model_config": _}
-_params_114: HarnessOpenAiModelConfigDict = {"model_id": _, "api_key_arn": _}
-_params_115: HarnessReasoningContentBlockDict = {"reasoning_text": _}
-_params_116: HarnessReasoningTextBlockDict = {"text": _}
-_params_117: HarnessRemoteMcpConfigDict = {"url": _}
-_params_118: HarnessRemoteMcpOutboundAuthDict = {"aws_iam": _}
-_params_119: HarnessSkillDict = {"path": _}
-_params_120: HarnessSkillAwsSkillsSourceDict = {}
-_params_121: HarnessSkillGitAuthDict = {"credential_arn": _}
-_params_122: HarnessSkillGitSourceDict = {"url": _}
-_params_123: HarnessSkillS3SourceDict = {"uri": _}
-_params_124: HarnessSystemContentBlockDict = {"text": _}
-_params_125: HarnessToolDict = {"type": _}
-_params_126: HarnessToolConfigurationDict = {"remote_mcp": _}
-_params_127: HarnessToolResultBlockDict = {"tool_use_id": _, "content": _}
-_params_128: HarnessToolResultContentBlockDict = {"text": _}
-_params_129: HarnessToolUseBlockDict = {"name": _, "tool_use_id": _, "input": _}
-_params_130: IamCredentialProviderDict = {"service": _}
-_params_131: IngestDataInputDict = {
+_params_107: GetWorkloadAccessTokenInputDict = {"workload_name": _}
+_params_108: GroundTruthConfigDict = {"fields": _}
+_params_109: GroundTruthSourceDict = {"inline": _}
+_params_110: GroundTruthTurnDict = {}
+_params_111: GroundTruthTurnInputDict = {"prompt": _}
+_params_112: HarnessAgentCoreBrowserConfigDict = {}
+_params_113: HarnessAgentCoreCodeInterpreterConfigDict = {}
+_params_114: HarnessAgentCoreGatewayConfigDict = {"gateway_arn": _}
+_params_115: HarnessBedrockModelConfigDict = {"model_id": _}
+_params_116: HarnessContentBlockDict = {"text": _}
+_params_117: HarnessGatewayOutboundAuthDict = {"aws_iam": _}
+_params_118: HarnessGeminiModelConfigDict = {"model_id": _, "api_key_arn": _}
+_params_119: HarnessInlineFunctionConfigDict = {"description": _, "input_schema": _}
+_params_120: HarnessLiteLlmModelConfigDict = {"model_id": _}
+_params_121: HarnessMessageDict = {"role": _, "content": _}
+_params_122: HarnessModelConfigurationDict = {"bedrock_model_config": _}
+_params_123: HarnessOpenAiModelConfigDict = {"model_id": _, "api_key_arn": _}
+_params_124: HarnessReasoningContentBlockDict = {"reasoning_text": _}
+_params_125: HarnessReasoningTextBlockDict = {"text": _}
+_params_126: HarnessRemoteMcpConfigDict = {"url": _}
+_params_127: HarnessRemoteMcpOutboundAuthDict = {"aws_iam": _}
+_params_128: HarnessSkillDict = {"path": _}
+_params_129: HarnessSkillAwsSkillsSourceDict = {}
+_params_130: HarnessSkillGitAuthDict = {"credential_arn": _}
+_params_131: HarnessSkillGitSourceDict = {"url": _}
+_params_132: HarnessSkillS3SourceDict = {"uri": _}
+_params_133: HarnessSystemContentBlockDict = {"text": _}
+_params_134: HarnessToolDict = {"type": _}
+_params_135: HarnessToolConfigurationDict = {"remote_mcp": _}
+_params_136: HarnessToolResultBlockDict = {"tool_use_id": _, "content": _}
+_params_137: HarnessToolResultContentBlockDict = {"text": _}
+_params_138: HarnessToolUseBlockDict = {"name": _, "tool_use_id": _, "input": _}
+_params_139: IamCredentialProviderDict = {"service": _}
+_params_140: IngestDataInputDict = {
     "memory_id": _,
     "source": _,
     "content_timestamp": _,
     "actor_id": _,
 }
-_params_132: IngestPayloadTypeDict = {"conversational": _}
-_params_133: InlineGroundTruthDict = {}
-_params_134: InlineMemoryContentDict = {"payload": _}
-_params_135: InputContentBlockDict = {"path": _}
-_params_136: InsightDict = {"insight_id": _}
-_params_137: InvokeAgentRuntimeCommandInputDict = {"agent_runtime_arn": _, "body": _}
-_params_138: InvokeAgentRuntimeCommandRequestBodyDict = {"command": _}
-_params_139: InvokeAgentRuntimeInputDict = {"agent_runtime_arn": _, "payload": _}
-_params_140: InvokeBrowserInputDict = {
+_params_141: IngestPayloadTypeDict = {"conversational": _}
+_params_142: InitiatePaymentIntentInputDict = {
+    "payment_manager_arn": _,
+    "payment_intent_id": _,
+}
+_params_143: InlineGroundTruthDict = {}
+_params_144: InlineMemoryContentDict = {"payload": _}
+_params_145: InputContentBlockDict = {"path": _}
+_params_146: InsightDict = {"insight_id": _}
+_params_147: InvokeAgentRuntimeCommandInputDict = {"agent_runtime_arn": _, "body": _}
+_params_148: InvokeAgentRuntimeCommandRequestBodyDict = {"command": _}
+_params_149: InvokeAgentRuntimeInputDict = {"agent_runtime_arn": _, "payload": _}
+_params_150: InvokeBrowserInputDict = {
     "browser_identifier": _,
     "session_id": _,
     "action": _,
 }
-_params_141: InvokeCodeInterpreterInputDict = {
+_params_151: InvokeCodeInterpreterInputDict = {
     "code_interpreter_identifier": _,
     "name": _,
 }
-_params_142: InvokeHarnessInputDict = {
+_params_152: InvokeHarnessInputDict = {
     "harness_arn": _,
     "runtime_session_id": _,
     "messages": _,
 }
-_params_143: InvokeWebSearchInputDict = {"web_search_id": _, "search_query": _}
-_params_144: KeyPressArgumentsDict = {"key": _}
-_params_145: KeyShortcutArgumentsDict = {"keys": _}
-_params_146: KeyTypeArgumentsDict = {"text": _}
-_params_147: LeftExpressionDict = {"metadata_key": _}
-_params_148: LinkedAccountDict = {"email": _}
-_params_149: LinkedAccountDeveloperJwtDict = {"kid": _, "sub": _}
-_params_150: LinkedAccountEmailDict = {"email_address": _}
-_params_151: LinkedAccountOAuth2Dict = {"google": _}
-_params_152: LinkedAccountSmsDict = {"phone_number": _}
-_params_153: ListABTestsInputDict = {}
-_params_154: ListActorsInputDict = {"memory_id": _}
-_params_155: ListAgentInsightsInputDict = {}
-_params_156: ListBatchEvaluationsInputDict = {}
-_params_157: ListBrowserSessionsInputDict = {"browser_identifier": _}
-_params_158: ListCodeInterpreterSessionsInputDict = {"code_interpreter_identifier": _}
-_params_159: ListDatasetGenerationsInputDict = {"dataset_id": _}
-_params_160: ListEventsInputDict = {"memory_id": _, "session_id": _, "actor_id": _}
-_params_161: ListMemoryExtractionJobsInputDict = {"memory_id": _}
-_params_162: ListMemoryRecordsInputDict = {"memory_id": _}
-_params_163: ListPaymentInstrumentsInputDict = {"payment_manager_arn": _}
-_params_164: ListPaymentSessionsInputDict = {"payment_manager_arn": _}
-_params_165: ListRecommendationsInputDict = {}
-_params_166: ListSessionsInputDict = {"memory_id": _, "actor_id": _}
-_params_167: MemoryContentDict = {"text": _}
-_params_168: MemoryJsonDataDict = {"content": _}
-_params_169: MemoryMetadataFilterExpressionDict = {"left": _, "operator": _}
-_params_170: MemoryRecordCreateInputDict = {
+_params_153: InvokeWebSearchInputDict = {"web_search_id": _, "search_query": _}
+_params_154: KeyPressArgumentsDict = {"key": _}
+_params_155: KeyShortcutArgumentsDict = {"keys": _}
+_params_156: KeyTypeArgumentsDict = {"text": _}
+_params_157: LeftExpressionDict = {"metadata_key": _}
+_params_158: LinkedAccountDict = {"email": _}
+_params_159: LinkedAccountDeveloperJwtDict = {"kid": _, "sub": _}
+_params_160: LinkedAccountEmailDict = {"email_address": _}
+_params_161: LinkedAccountOAuth2Dict = {"google": _}
+_params_162: LinkedAccountSmsDict = {"phone_number": _}
+_params_163: ListABTestsInputDict = {}
+_params_164: ListActorsInputDict = {"memory_id": _}
+_params_165: ListAgentInsightsInputDict = {}
+_params_166: ListBatchEvaluationsInputDict = {}
+_params_167: ListBrowserSessionsInputDict = {"browser_identifier": _}
+_params_168: ListCodeInterpreterSessionsInputDict = {"code_interpreter_identifier": _}
+_params_169: ListDatasetGenerationsInputDict = {"dataset_id": _}
+_params_170: ListEventsInputDict = {"memory_id": _, "session_id": _, "actor_id": _}
+_params_171: ListMemoryExtractionJobsInputDict = {"memory_id": _}
+_params_172: ListMemoryRecordsInputDict = {"memory_id": _}
+_params_173: ListPaymentInstrumentsInputDict = {"payment_manager_arn": _}
+_params_174: ListPaymentSessionsInputDict = {"payment_manager_arn": _}
+_params_175: ListRecommendationsInputDict = {}
+_params_176: ListSessionsInputDict = {"memory_id": _, "actor_id": _}
+_params_177: MemoryContentDict = {"text": _}
+_params_178: MemoryJsonDataDict = {"content": _}
+_params_179: MemoryMetadataFilterExpressionDict = {"left": _, "operator": _}
+_params_180: MemoryRecordCreateInputDict = {
     "request_identifier": _,
     "namespaces": _,
     "content": _,
     "timestamp": _,
 }
-_params_171: MemoryRecordDeleteInputDict = {"memory_record_id": _}
-_params_172: MemoryRecordLeftExpressionDict = {"metadata_key": _}
-_params_173: MemoryRecordMetadataValueDict = {"string_value": _}
-_params_174: MemoryRecordRightExpressionDict = {"metadata_value": _}
-_params_175: MemoryRecordUpdateInputDict = {"memory_record_id": _, "timestamp": _}
-_params_176: MetadataValueDict = {"string_value": _}
-_params_177: MouseClickArgumentsDict = {"x": _, "y": _}
-_params_178: MouseDragArgumentsDict = {
+_params_181: MemoryRecordDeleteInputDict = {"memory_record_id": _}
+_params_182: MemoryRecordLeftExpressionDict = {"metadata_key": _}
+_params_183: MemoryRecordMetadataValueDict = {"string_value": _}
+_params_184: MemoryRecordRightExpressionDict = {"metadata_value": _}
+_params_185: MemoryRecordUpdateInputDict = {"memory_record_id": _, "timestamp": _}
+_params_186: MerchantDict = {"name": _}
+_params_187: MetadataValueDict = {"string_value": _}
+_params_188: MouseClickArgumentsDict = {"x": _, "y": _}
+_params_189: MouseDragArgumentsDict = {
     "end_x": _,
     "end_y": _,
     "start_x": _,
     "start_y": _,
 }
-_params_179: MouseMoveArgumentsDict = {"x": _, "y": _}
-_params_180: MouseScrollArgumentsDict = {"x": _, "y": _}
-_params_181: MppPaymentInputDict = {"version": _, "www_authenticate_headers": _}
-_params_182: OAuth2AuthenticationDict = {"sub": _}
-_params_183: OAuthCredentialProviderDict = {"provider_arn": _, "scopes": _}
-_params_184: OnlineEvaluationConfigSourceDict = {"online_evaluation_config_arn": _}
-_params_185: OnlineEvaluationSourceConfigDict = {"online_evaluation_config_arn": _}
-_params_186: OnlineEvaluationTraceConfigDict = {
+_params_190: MouseMoveArgumentsDict = {"x": _, "y": _}
+_params_191: MouseScrollArgumentsDict = {"x": _, "y": _}
+_params_192: MppPaymentInputDict = {"version": _, "www_authenticate_headers": _}
+_params_193: OAuth2AuthenticationDict = {"sub": _}
+_params_194: OAuthCredentialProviderDict = {"provider_arn": _, "scopes": _}
+_params_195: OnlineEvaluationConfigSourceDict = {"online_evaluation_config_arn": _}
+_params_196: OnlineEvaluationSourceConfigDict = {"online_evaluation_config_arn": _}
+_params_197: OnlineEvaluationTraceConfigDict = {
     "online_evaluation_config_arn": _,
     "start_time": _,
     "end_time": _,
 }
-_params_187: OutputConfigDict = {"cloud_watch_config": _}
-_params_188: PayloadTypeDict = {"conversational": _}
-_params_189: PaymentInputDict = {"crypto_x402": _}
-_params_190: PaymentInstrumentDetailsDict = {"embedded_crypto_wallet": _}
-_params_191: PaymentTokenRequestInputDict = {"coinbase_cdp_token_request": _}
-_params_192: PerVariantOnlineEvaluationConfigDict = {
+_params_198: OutputConfigDict = {"cloud_watch_config": _}
+_params_199: PayloadTypeDict = {"conversational": _}
+_params_200: PaymentInputDict = {"crypto_x402": _}
+_params_201: PaymentInstrumentDetailsDict = {"embedded_crypto_wallet": _}
+_params_202: PaymentIntentAmountDict = {"value": _, "currency": _}
+_params_203: PaymentIntentAmountBreakdownDict = {}
+_params_204: PaymentIntentCheckoutDetailsDict = {"total_amount": _, "merchant": _}
+_params_205: PaymentLineItemDict = {"sku": _, "quantity": _, "amount": _}
+_params_206: PaymentTokenRequestInputDict = {"coinbase_cdp_token_request": _}
+_params_207: PayPalTokenRequestInputDict = {}
+_params_208: PerVariantOnlineEvaluationConfigDict = {
     "name": _,
     "online_evaluation_config_arn": _,
 }
-_params_193: ProcessPaymentInputDict = {
+_params_209: ProcessPaymentInputDict = {
     "payment_manager_arn": _,
     "payment_session_id": _,
     "payment_instrument_id": _,
     "payment_type": _,
     "payment_input": _,
 }
-_params_194: ProxyDict = {"external_proxy": _}
-_params_195: ProxyBypassDict = {}
-_params_196: ProxyConfigurationDict = {"proxies": _}
-_params_197: ProxyCredentialsDict = {"basic_auth": _}
-_params_198: PublishedDateFilterDict = {}
-_params_199: RecommendationConfigDict = {"system_prompt_recommendation_config": _}
-_params_200: RecommendationEvaluationConfigDict = {"evaluators": _}
-_params_201: RecommendationEvaluatorReferenceDict = {"evaluator_arn": _}
-_params_202: RecordExpirySpecificationDict = {"record_expiry_duration_days": _}
-_params_203: RedactionConfigurationDict = {}
-_params_204: ResourceLocationDict = {"s3": _}
-_params_205: RetrieveMemoryRecordsInputDict = {"memory_id": _, "search_criteria": _}
-_params_206: RightExpressionDict = {"metadata_value": _}
-_params_207: S3FilesConfigurationDict = {
+_params_210: ProxyDict = {"external_proxy": _}
+_params_211: ProxyBypassDict = {}
+_params_212: ProxyConfigurationDict = {"proxies": _}
+_params_213: ProxyCredentialsDict = {"basic_auth": _}
+_params_214: PublishedDateFilterDict = {}
+_params_215: RecommendationConfigDict = {"system_prompt_recommendation_config": _}
+_params_216: RecommendationEvaluationConfigDict = {"evaluators": _}
+_params_217: RecommendationEvaluatorReferenceDict = {"evaluator_arn": _}
+_params_218: RecordExpirySpecificationDict = {"record_expiry_duration_days": _}
+_params_219: RedactionConfigurationDict = {}
+_params_220: ResourceLocationDict = {"s3": _}
+_params_221: RetrieveMemoryRecordsInputDict = {"memory_id": _, "search_criteria": _}
+_params_222: RightExpressionDict = {"metadata_value": _}
+_params_223: S3FilesConfigurationDict = {
     "access_point_arn": _,
     "mount_path": _,
     "file_system_arn": _,
 }
-_params_208: S3LocationDict = {"bucket": _, "prefix": _}
-_params_209: SaveBrowserSessionProfileInputDict = {
+_params_224: S3LocationDict = {"bucket": _, "prefix": _}
+_params_225: SaveBrowserSessionProfileInputDict = {
     "profile_identifier": _,
     "browser_identifier": _,
     "session_id": _,
 }
-_params_210: ScreenshotArgumentsDict = {}
-_params_211: SearchCriteriaDict = {"search_query": _}
-_params_212: SearchRegistryRecordsInputDict = {"search_query": _, "registry_ids": _}
-_params_213: SecretsManagerLocationDict = {"secret_arn": _}
-_params_214: SessionFilterDict = {}
-_params_215: SessionFilterConfigDict = {}
-_params_216: SessionLimitsDict = {"max_spend_amount": _}
-_params_217: SessionMetadataShapeDict = {"session_id": _}
-_params_218: SessionTraceIdsDict = {"session_id": _, "trace_ids": _}
-_params_219: SpanContextDict = {"session_id": _}
-_params_220: StartBatchEvaluationInputDict = {
+_params_226: ScreenshotArgumentsDict = {}
+_params_227: SearchCriteriaDict = {"search_query": _}
+_params_228: SearchRegistryRecordsInputDict = {"search_query": _, "registry_ids": _}
+_params_229: SecretsManagerLocationDict = {"secret_arn": _}
+_params_230: SessionFilterDict = {}
+_params_231: SessionFilterConfigDict = {}
+_params_232: SessionLimitsDict = {"max_spend_amount": _}
+_params_233: SessionMetadataShapeDict = {"session_id": _}
+_params_234: SessionTraceIdsDict = {"session_id": _, "trace_ids": _}
+_params_235: SpanContextDict = {"session_id": _}
+_params_236: StartBatchEvaluationInputDict = {
     "batch_evaluation_name": _,
     "data_source_config": _,
 }
-_params_221: StartBrowserSessionInputDict = {"browser_identifier": _}
-_params_222: StartCodeInterpreterSessionInputDict = {"code_interpreter_identifier": _}
-_params_223: StartDatasetGenerationInputDict = {"dataset_id": _, "name": _, "source": _}
-_params_224: StartMemoryExtractionJobInputDict = {"memory_id": _, "extraction_job": _}
-_params_225: StartRecommendationInputDict = {
+_params_237: StartBrowserSessionInputDict = {"browser_identifier": _}
+_params_238: StartCodeInterpreterSessionInputDict = {"code_interpreter_identifier": _}
+_params_239: StartDatasetGenerationInputDict = {"dataset_id": _, "name": _, "source": _}
+_params_240: StartMemoryExtractionJobInputDict = {"memory_id": _, "extraction_job": _}
+_params_241: StartRecommendationInputDict = {
     "name": _,
     "type": _,
     "recommendation_config": _,
 }
-_params_226: StopBatchEvaluationInputDict = {"batch_evaluation_id": _}
-_params_227: StopBrowserSessionInputDict = {"browser_identifier": _, "session_id": _}
-_params_228: StopCodeInterpreterSessionInputDict = {
+_params_242: StopBatchEvaluationInputDict = {"batch_evaluation_id": _}
+_params_243: StopBrowserSessionInputDict = {"browser_identifier": _, "session_id": _}
+_params_244: StopCodeInterpreterSessionInputDict = {
     "code_interpreter_identifier": _,
     "session_id": _,
 }
-_params_229: StopRuntimeSessionInputDict = {
+_params_245: StopRuntimeSessionInputDict = {
     "runtime_session_id": _,
     "agent_runtime_arn": _,
 }
-_params_230: StreamUpdateDict = {"automation_stream_update": _}
-_params_231: StripePrivyTokenRequestInputDict = {"request_path": _, "request_body": _}
-_params_232: SystemPromptConfigDict = {"text": _}
-_params_233: SystemPromptConfigurationBundleDict = {
+_params_246: StreamUpdateDict = {"automation_stream_update": _}
+_params_247: StripePrivyTokenRequestInputDict = {"request_path": _, "request_body": _}
+_params_248: StripeTokenRequestInputDict = {}
+_params_249: SystemPromptConfigDict = {"text": _}
+_params_250: SystemPromptConfigurationBundleDict = {
     "bundle_arn": _,
     "version_id": _,
     "system_prompt_json_path": _,
 }
-_params_234: SystemPromptRecommendationConfigDict = {
+_params_251: SystemPromptRecommendationConfigDict = {
     "system_prompt": _,
     "agent_traces": _,
 }
-_params_235: TargetRefDict = {"name": _}
-_params_236: ToolArgumentsDict = {}
-_params_237: ToolDescriptionConfigDict = {"text": _}
-_params_238: ToolDescriptionConfigurationBundleDict = {
+_params_252: TargetRefDict = {"name": _}
+_params_253: ToolArgumentsDict = {}
+_params_254: ToolDescriptionConfigDict = {"text": _}
+_params_255: ToolDescriptionConfigurationBundleDict = {
     "bundle_arn": _,
     "version_id": _,
     "tools": _,
 }
-_params_239: ToolDescriptionInputDict = {"tool_name": _, "tool_description": _}
-_params_240: ToolDescriptionRecommendationConfigDict = {
+_params_256: ToolDescriptionInputDict = {"tool_name": _, "tool_description": _}
+_params_257: ToolDescriptionRecommendationConfigDict = {
     "tool_description": _,
     "agent_traces": _,
 }
-_params_241: ToolDescriptionSourceDict = {"tool_description_text": _}
-_params_242: ToolDescriptionTextInputDict = {"tools": _}
-_params_243: ToolsFileSystemConfigurationDict = {"s3_files_configuration": _}
-_params_244: TraceGenerationSourceDict = {"source_config": _}
-_params_245: TraceSourceConfigDict = {"cloud_watch_logs": _}
-_params_246: TurnCountRangeDict = {}
-_params_247: UpdateABTestInputDict = {"ab_test_id": _}
-_params_248: UpdateAgentInsightInputDict = {
+_params_258: ToolDescriptionSourceDict = {"tool_description_text": _}
+_params_259: ToolDescriptionTextInputDict = {"tools": _}
+_params_260: ToolsFileSystemConfigurationDict = {"s3_files_configuration": _}
+_params_261: TraceGenerationSourceDict = {"source_config": _}
+_params_262: TraceSourceConfigDict = {"cloud_watch_logs": _}
+_params_263: TurnCountRangeDict = {}
+_params_264: UpdateABTestInputDict = {"ab_test_id": _}
+_params_265: UpdateAgentInsightInputDict = {
     "application_name": _,
     "agent_insight_id": _,
     "archive_status": _,
 }
-_params_249: UpdateBrowserStreamInputDict = {
+_params_266: UpdateBrowserStreamInputDict = {
     "browser_identifier": _,
     "session_id": _,
     "stream_update": _,
 }
-_params_250: UserIdentifierDict = {"user_token": _}
-_params_251: VariantDict = {"name": _, "weight": _, "variant_configuration": _}
-_params_252: VariantConfigurationDict = {}
-_params_253: ViewPortDict = {"width": _, "height": _}
-_params_254: WebSearchFiltersDict = {}
-_params_255: UnitDict = {}
+_params_267: UserIdentifierDict = {"user_token": _}
+_params_268: VariantDict = {"name": _, "weight": _, "variant_configuration": _}
+_params_269: VariantConfigurationDict = {}
+_params_270: ViewPortDict = {"width": _, "height": _}
+_params_271: WebSearchFiltersDict = {}
+_params_272: WebSearchUserLocationDict = {}
+_params_273: UnitDict = {}
 
 
 def _request[T](form: type[T]) -> T:
@@ -1651,6 +1789,10 @@ def _request[T](form: type[T]) -> T:
 
 async def check_async_calls(client: AsyncBedrockAgentCoreClient) -> None:
     pass
+    await client.authorize_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    await client.authorize_payment_intent(**_request(AuthorizePaymentIntentInputDict))
+    await client.authorize_payment_intent(_request(AuthorizePaymentIntentInput))
+    await client.authorize_payment_intent(_request(AuthorizePaymentIntentInputDict))
     await client.batch_create_memory_records(memory_id=_, records=_)
     await client.batch_create_memory_records(
         **_request(BatchCreateMemoryRecordsInputDict)
@@ -1675,6 +1817,14 @@ async def check_async_calls(client: AsyncBedrockAgentCoreClient) -> None:
     await client.batch_update_memory_records(
         _request(BatchUpdateMemoryRecordsInputDict)
     )
+    await client.cancel_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    await client.cancel_payment_intent(**_request(CancelPaymentIntentInputDict))
+    await client.cancel_payment_intent(_request(CancelPaymentIntentInput))
+    await client.cancel_payment_intent(_request(CancelPaymentIntentInputDict))
+    await client.capture_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    await client.capture_payment_intent(**_request(CapturePaymentIntentInputDict))
+    await client.capture_payment_intent(_request(CapturePaymentIntentInput))
+    await client.capture_payment_intent(_request(CapturePaymentIntentInputDict))
     await client.complete_resource_token_auth(user_identifier=_, session_uri=_)
     await client.complete_resource_token_auth(
         **_request(CompleteResourceTokenAuthInputDict)
@@ -1689,6 +1839,12 @@ async def check_async_calls(client: AsyncBedrockAgentCoreClient) -> None:
     await client.create_ab_test(**_request(CreateABTestInputDict))
     await client.create_ab_test(_request(CreateABTestInput))
     await client.create_ab_test(_request(CreateABTestInputDict))
+    await client.create_buyer_approval_url(
+        payment_manager_arn=_, payment_intent_id=_, parent_origin=_
+    )
+    await client.create_buyer_approval_url(**_request(CreateBuyerApprovalUrlInputDict))
+    await client.create_buyer_approval_url(_request(CreateBuyerApprovalUrlInput))
+    await client.create_buyer_approval_url(_request(CreateBuyerApprovalUrlInputDict))
     await client.create_event(memory_id=_, actor_id=_, event_timestamp=_, payload=_)
     await client.create_event(**_request(CreateEventInputDict))
     await client.create_event(_request(CreateEventInput))
@@ -1702,6 +1858,15 @@ async def check_async_calls(client: AsyncBedrockAgentCoreClient) -> None:
     await client.create_payment_instrument(**_request(CreatePaymentInstrumentInputDict))
     await client.create_payment_instrument(_request(CreatePaymentInstrumentInput))
     await client.create_payment_instrument(_request(CreatePaymentInstrumentInputDict))
+    await client.create_payment_intent(
+        payment_manager_arn=_,
+        payment_connector_id=_,
+        checkout_details=_,
+        capture_strategy=_,
+    )
+    await client.create_payment_intent(**_request(CreatePaymentIntentInputDict))
+    await client.create_payment_intent(_request(CreatePaymentIntentInput))
+    await client.create_payment_intent(_request(CreatePaymentIntentInputDict))
     await client.create_payment_session(payment_manager_arn=_, expiry_time_in_minutes=_)
     await client.create_payment_session(**_request(CreatePaymentSessionInputDict))
     await client.create_payment_session(_request(CreatePaymentSessionInput))
@@ -1816,6 +1981,10 @@ async def check_async_calls(client: AsyncBedrockAgentCoreClient) -> None:
     await client.get_payment_instrument_balance(
         _request(GetPaymentInstrumentBalanceInputDict)
     )
+    await client.get_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    await client.get_payment_intent(**_request(GetPaymentIntentInputDict))
+    await client.get_payment_intent(_request(GetPaymentIntentInput))
+    await client.get_payment_intent(_request(GetPaymentIntentInputDict))
     await client.get_payment_session(payment_manager_arn=_, payment_session_id=_)
     await client.get_payment_session(**_request(GetPaymentSessionInputDict))
     await client.get_payment_session(_request(GetPaymentSessionInput))
@@ -1877,6 +2046,10 @@ async def check_async_calls(client: AsyncBedrockAgentCoreClient) -> None:
     await client.ingest_data(**_request(IngestDataInputDict))
     await client.ingest_data(_request(IngestDataInput))
     await client.ingest_data(_request(IngestDataInputDict))
+    await client.initiate_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    await client.initiate_payment_intent(**_request(InitiatePaymentIntentInputDict))
+    await client.initiate_payment_intent(_request(InitiatePaymentIntentInput))
+    await client.initiate_payment_intent(_request(InitiatePaymentIntentInputDict))
     await client.invoke_agent_runtime(agent_runtime_arn=_, payload=_)
     await client.invoke_agent_runtime(**_request(InvokeAgentRuntimeInputDict))
     await client.invoke_agent_runtime(_request(InvokeAgentRuntimeInput))
@@ -2077,6 +2250,10 @@ async def check_async_calls(client: AsyncBedrockAgentCoreClient) -> None:
 
 def check_sync_calls(client: BedrockAgentCoreClient) -> None:
     pass
+    client.authorize_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    client.authorize_payment_intent(**_request(AuthorizePaymentIntentInputDict))
+    client.authorize_payment_intent(_request(AuthorizePaymentIntentInput))
+    client.authorize_payment_intent(_request(AuthorizePaymentIntentInputDict))
     client.batch_create_memory_records(memory_id=_, records=_)
     client.batch_create_memory_records(**_request(BatchCreateMemoryRecordsInputDict))
     client.batch_create_memory_records(_request(BatchCreateMemoryRecordsInput))
@@ -2089,6 +2266,14 @@ def check_sync_calls(client: BedrockAgentCoreClient) -> None:
     client.batch_update_memory_records(**_request(BatchUpdateMemoryRecordsInputDict))
     client.batch_update_memory_records(_request(BatchUpdateMemoryRecordsInput))
     client.batch_update_memory_records(_request(BatchUpdateMemoryRecordsInputDict))
+    client.cancel_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    client.cancel_payment_intent(**_request(CancelPaymentIntentInputDict))
+    client.cancel_payment_intent(_request(CancelPaymentIntentInput))
+    client.cancel_payment_intent(_request(CancelPaymentIntentInputDict))
+    client.capture_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    client.capture_payment_intent(**_request(CapturePaymentIntentInputDict))
+    client.capture_payment_intent(_request(CapturePaymentIntentInput))
+    client.capture_payment_intent(_request(CapturePaymentIntentInputDict))
     client.complete_resource_token_auth(user_identifier=_, session_uri=_)
     client.complete_resource_token_auth(**_request(CompleteResourceTokenAuthInputDict))
     client.complete_resource_token_auth(_request(CompleteResourceTokenAuthInput))
@@ -2099,6 +2284,12 @@ def check_sync_calls(client: BedrockAgentCoreClient) -> None:
     client.create_ab_test(**_request(CreateABTestInputDict))
     client.create_ab_test(_request(CreateABTestInput))
     client.create_ab_test(_request(CreateABTestInputDict))
+    client.create_buyer_approval_url(
+        payment_manager_arn=_, payment_intent_id=_, parent_origin=_
+    )
+    client.create_buyer_approval_url(**_request(CreateBuyerApprovalUrlInputDict))
+    client.create_buyer_approval_url(_request(CreateBuyerApprovalUrlInput))
+    client.create_buyer_approval_url(_request(CreateBuyerApprovalUrlInputDict))
     client.create_event(memory_id=_, actor_id=_, event_timestamp=_, payload=_)
     client.create_event(**_request(CreateEventInputDict))
     client.create_event(_request(CreateEventInput))
@@ -2112,6 +2303,15 @@ def check_sync_calls(client: BedrockAgentCoreClient) -> None:
     client.create_payment_instrument(**_request(CreatePaymentInstrumentInputDict))
     client.create_payment_instrument(_request(CreatePaymentInstrumentInput))
     client.create_payment_instrument(_request(CreatePaymentInstrumentInputDict))
+    client.create_payment_intent(
+        payment_manager_arn=_,
+        payment_connector_id=_,
+        checkout_details=_,
+        capture_strategy=_,
+    )
+    client.create_payment_intent(**_request(CreatePaymentIntentInputDict))
+    client.create_payment_intent(_request(CreatePaymentIntentInput))
+    client.create_payment_intent(_request(CreatePaymentIntentInputDict))
     client.create_payment_session(payment_manager_arn=_, expiry_time_in_minutes=_)
     client.create_payment_session(**_request(CreatePaymentSessionInputDict))
     client.create_payment_session(_request(CreatePaymentSessionInput))
@@ -2218,6 +2418,10 @@ def check_sync_calls(client: BedrockAgentCoreClient) -> None:
     client.get_payment_instrument_balance(
         _request(GetPaymentInstrumentBalanceInputDict)
     )
+    client.get_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    client.get_payment_intent(**_request(GetPaymentIntentInputDict))
+    client.get_payment_intent(_request(GetPaymentIntentInput))
+    client.get_payment_intent(_request(GetPaymentIntentInputDict))
     client.get_payment_session(payment_manager_arn=_, payment_session_id=_)
     client.get_payment_session(**_request(GetPaymentSessionInputDict))
     client.get_payment_session(_request(GetPaymentSessionInput))
@@ -2277,6 +2481,10 @@ def check_sync_calls(client: BedrockAgentCoreClient) -> None:
     client.ingest_data(**_request(IngestDataInputDict))
     client.ingest_data(_request(IngestDataInput))
     client.ingest_data(_request(IngestDataInputDict))
+    client.initiate_payment_intent(payment_manager_arn=_, payment_intent_id=_)
+    client.initiate_payment_intent(**_request(InitiatePaymentIntentInputDict))
+    client.initiate_payment_intent(_request(InitiatePaymentIntentInput))
+    client.initiate_payment_intent(_request(InitiatePaymentIntentInputDict))
     client.invoke_agent_runtime(agent_runtime_arn=_, payload=_)
     client.invoke_agent_runtime(**_request(InvokeAgentRuntimeInputDict))
     client.invoke_agent_runtime(_request(InvokeAgentRuntimeInput))

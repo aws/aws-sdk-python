@@ -631,6 +631,7 @@ class Category(UnknownEnumMixin, StrEnum):
     ACTIVATED = "ACTIVATED"
     THIRD_PARTY = "THIRD_PARTY"
     AWS_TYPES = "AWS_TYPES"
+    AWS_MANAGED = "AWS_MANAGED"
 
 @dataclass(kw_only=True)
 class CFNRegistryException(ServiceError, _SerdeShape):
@@ -1328,20 +1329,20 @@ class CreateChangeSetInput(_SerdeShape):
     [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html)
     API operation must not be specified. This must be one of these values:
 
-    - `DELETE` - Deletes the change set if the stack creation fails. This is
+    - `DELETE` -- Deletes the stack if the stack creation fails. This is
       only valid when the `ChangeSetType` parameter is set to `CREATE`. If
       the deletion of the stack fails, the status of the stack is
       `DELETE_FAILED`.
 
-    - `DO_NOTHING` - if the stack creation fails, do nothing. This is
+    - `DO_NOTHING` -- If the stack creation fails, do nothing. This is
       equivalent to specifying `true` for the `DisableRollback` parameter to
       the
       [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html)
       API operation.
 
-    - `ROLLBACK` - if the stack creation fails, roll back the stack. This is
-      equivalent to specifying `false` for the `DisableRollback` parameter
-      to the
+    - `ROLLBACK` -- If the stack creation fails, roll back the stack. This
+      is equivalent to specifying `false` for the `DisableRollback`
+      parameter to the
       [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html)
       API operation.
 
@@ -1629,20 +1630,20 @@ class CreateChangeSetInputDict(TypedDict, total=False):
     [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html)
     API operation must not be specified. This must be one of these values:
 
-    - `DELETE` - Deletes the change set if the stack creation fails. This is
+    - `DELETE` -- Deletes the stack if the stack creation fails. This is
       only valid when the `ChangeSetType` parameter is set to `CREATE`. If
       the deletion of the stack fails, the status of the stack is
       `DELETE_FAILED`.
 
-    - `DO_NOTHING` - if the stack creation fails, do nothing. This is
+    - `DO_NOTHING` -- If the stack creation fails, do nothing. This is
       equivalent to specifying `true` for the `DisableRollback` parameter to
       the
       [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html)
       API operation.
 
-    - `ROLLBACK` - if the stack creation fails, roll back the stack. This is
-      equivalent to specifying `false` for the `DisableRollback` parameter
-      to the
+    - `ROLLBACK` -- If the stack creation fails, roll back the stack. This
+      is equivalent to specifying `false` for the `DisableRollback`
+      parameter to the
       [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html)
       API operation.
 
@@ -2725,15 +2726,21 @@ class CreateStackSetInput(_SerdeShape):
       macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
 
       Warning:
-        StackSets with service-managed permissions don't currently support
-        the use of macros in templates. (This includes the
+        With service-managed permissions, CloudFormation can process macros,
+        nested stacks, and transforms in your StackSet template only when you
+        provide a custom execution role template. (Macros include the
         [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
         and
         [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
-        transforms, which are macros hosted by CloudFormation.) Even if you
-        specify this capability for a StackSet with service-managed
-        permissions, if you reference a macro in your template the StackSet
-        operation will fail.
+        transforms, which are macros hosted by CloudFormation.) The default
+        service-managed execution role can't provision them: if you reference
+        a macro in your template, the StackSet operation fails even when you
+        specify this capability.
+
+        To use macros, nested stacks, or transforms with service-managed
+        permissions, specify a custom execution role template in
+        `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and specify
+        both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
     """
     tags: list[Tag] | None = ...
     """
@@ -2763,16 +2770,19 @@ class CreateStackSetInput(_SerdeShape):
     """
     execution_role_name: str | None = ...
     """
-    The name of the IAM execution role to use to create the StackSet. If you
-    do not specify an execution role, CloudFormation uses the
-    `AWSCloudFormationStackSetExecutionRole` role for the StackSet
-    operation.
+    The name of the IAM execution role that CloudFormation uses for StackSet
+    operations in your target accounts.
 
-    Specify an IAM role only if you are using customized execution roles to
-    control which stack resources users and groups can include in their
-    StackSets.
+    [Self-managed permissions] If you do not specify an execution role,
+    CloudFormation uses the `AWSCloudFormationStackSetExecutionRole` role
+    for the StackSet operation. Specify an IAM role only if you are using
+    customized execution roles to control which stack resources users and
+    groups can include in their StackSets.
 
-    Valid only if the permissions model is `SELF_MANAGED`.
+    [Service-managed permissions] Set this name when you use custom
+    execution roles. The role that your custom execution role template
+    provisions in your target accounts must have this same name, and the
+    name must begin with `stacksets-exec-custom-`.
     """
     permission_model: str | None = ...
     """
@@ -2845,6 +2855,34 @@ class CreateStackSetInput(_SerdeShape):
     """
     Describes whether CloudFormation performs non-conflicting operations
     concurrently and queues conflicting operations.
+    """
+    execution_role_template_body: str | None = ...
+    """
+    The body of the template that creates a custom execution role in target
+    accounts. This parameter applies only when the permissions model is
+    `SERVICE_MANAGED`.
+
+    Conditional: Specify either `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`, but not both. If you don't specify either,
+    CloudFormation uses the default service-managed execution role in target
+    accounts.
+    """
+    execution_role_template_url: str | None = ...
+    """
+    The URL of an Amazon S3 object that contains the template that creates a
+    custom execution role in target accounts. This parameter applies only
+    when the permissions model is `SERVICE_MANAGED`.
+
+    Conditional: Specify either `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`, but not both. If you don't specify either,
+    CloudFormation uses the default service-managed execution role in target
+    accounts.
+    """
+    stack_set_output_bucket: str | None = ...
+    """
+    The name of the Amazon S3 bucket that stores the execution role stack
+    template body. CloudFormation uses this bucket only when you specify a
+    custom execution role template.
     """
 
 class CreateStackSetInputDict(TypedDict, total=False):
@@ -2947,15 +2985,21 @@ class CreateStackSetInputDict(TypedDict, total=False):
       macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
 
       Warning:
-        StackSets with service-managed permissions don't currently support
-        the use of macros in templates. (This includes the
+        With service-managed permissions, CloudFormation can process macros,
+        nested stacks, and transforms in your StackSet template only when you
+        provide a custom execution role template. (Macros include the
         [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
         and
         [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
-        transforms, which are macros hosted by CloudFormation.) Even if you
-        specify this capability for a StackSet with service-managed
-        permissions, if you reference a macro in your template the StackSet
-        operation will fail.
+        transforms, which are macros hosted by CloudFormation.) The default
+        service-managed execution role can't provision them: if you reference
+        a macro in your template, the StackSet operation fails even when you
+        specify this capability.
+
+        To use macros, nested stacks, or transforms with service-managed
+        permissions, specify a custom execution role template in
+        `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and specify
+        both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -2985,16 +3029,19 @@ class CreateStackSetInputDict(TypedDict, total=False):
     """
     execution_role_name: str | None
     """
-    The name of the IAM execution role to use to create the StackSet. If you
-    do not specify an execution role, CloudFormation uses the
-    `AWSCloudFormationStackSetExecutionRole` role for the StackSet
-    operation.
+    The name of the IAM execution role that CloudFormation uses for StackSet
+    operations in your target accounts.
 
-    Specify an IAM role only if you are using customized execution roles to
-    control which stack resources users and groups can include in their
-    StackSets.
+    [Self-managed permissions] If you do not specify an execution role,
+    CloudFormation uses the `AWSCloudFormationStackSetExecutionRole` role
+    for the StackSet operation. Specify an IAM role only if you are using
+    customized execution roles to control which stack resources users and
+    groups can include in their StackSets.
 
-    Valid only if the permissions model is `SELF_MANAGED`.
+    [Service-managed permissions] Set this name when you use custom
+    execution roles. The role that your custom execution role template
+    provisions in your target accounts must have this same name, and the
+    name must begin with `stacksets-exec-custom-`.
     """
     permission_model: str | None
     """
@@ -3067,6 +3114,34 @@ class CreateStackSetInputDict(TypedDict, total=False):
     """
     Describes whether CloudFormation performs non-conflicting operations
     concurrently and queues conflicting operations.
+    """
+    execution_role_template_body: str | None
+    """
+    The body of the template that creates a custom execution role in target
+    accounts. This parameter applies only when the permissions model is
+    `SERVICE_MANAGED`.
+
+    Conditional: Specify either `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`, but not both. If you don't specify either,
+    CloudFormation uses the default service-managed execution role in target
+    accounts.
+    """
+    execution_role_template_url: str | None
+    """
+    The URL of an Amazon S3 object that contains the template that creates a
+    custom execution role in target accounts. This parameter applies only
+    when the permissions model is `SERVICE_MANAGED`.
+
+    Conditional: Specify either `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`, but not both. If you don't specify either,
+    CloudFormation uses the default service-managed execution role in target
+    accounts.
+    """
+    stack_set_output_bucket: str | None
+    """
+    The name of the Amazon S3 bucket that stores the execution role stack
+    template body. CloudFormation uses this bucket only when you specify a
+    custom execution role template.
     """
 
 @dataclass(kw_only=True)
@@ -4153,20 +4228,20 @@ class DescribeChangeSetOutput(_SerdeShape):
     [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html)
     API operation must not be specified. This must be one of these values:
 
-    - `DELETE` - Deletes the change set if the stack creation fails. This is
+    - `DELETE` -- Deletes the stack if the stack creation fails. This is
       only valid when the `ChangeSetType` parameter is set to `CREATE`. If
       the deletion of the stack fails, the status of the stack is
       `DELETE_FAILED`.
 
-    - `DO_NOTHING` - if the stack creation fails, do nothing. This is
+    - `DO_NOTHING` -- If the stack creation fails, do nothing. This is
       equivalent to specifying `true` for the `DisableRollback` parameter to
       the
       [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html)
       API operation.
 
-    - `ROLLBACK` - if the stack creation fails, roll back the stack. This is
-      equivalent to specifying `false` for the `DisableRollback` parameter
-      to the
+    - `ROLLBACK` -- If the stack creation fails, roll back the stack. This
+      is equivalent to specifying `false` for the `DisableRollback`
+      parameter to the
       [ExecuteChangeSet](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html)
       API operation.
     """
@@ -6732,6 +6807,10 @@ class HandlerErrorCode(UnknownEnumMixin, StrEnum):
     UNKNOWN = "Unknown"
     UNSUPPORTED_TARGET = "UnsupportedTarget"
 
+class HookCategory(UnknownEnumMixin, StrEnum):
+    MANAGED = "MANAGED"
+    CUSTOM = "CUSTOM"
+
 class HookFailureMode(UnknownEnumMixin, StrEnum):
     FAIL = "FAIL"
     WARN = "WARN"
@@ -6809,6 +6888,8 @@ class HookResultSummary(_SerdeShape):
     Only shown in responses when the request does not specify `TargetType`
     and `TargetId` filters.
     """
+    hook_category: str | None = ...
+    """The category of the Hook, either `MANAGED` or `CUSTOM`."""
 
 class HookStatus(UnknownEnumMixin, StrEnum):
     HOOK_IN_PROGRESS = "HOOK_IN_PROGRESS"
@@ -7234,6 +7315,21 @@ class ListHookResultsInput(_SerdeShape):
     The token for the next set of items to return. (You received this token
     from a previous call.)
     """
+    hook_category: str | None = ...
+    """
+    Filters results by Hook category. Can be used alone or with a
+    `CHANGE_SET` target. Can't be used with `TypeArn` or `Status`. Valid
+    values are:
+
+    MANAGED
+
+    :   Results from Hooks managed by Amazon Web Services.
+
+    CUSTOM
+
+    :   Results from all other Hooks, including Amazon Web Services
+        published Hooks that you activate.
+    """
 
 class ListHookResultsInputDict(TypedDict, total=False):
     """Dictionary form of `ListHookResultsInput`."""
@@ -7280,6 +7376,21 @@ class ListHookResultsInputDict(TypedDict, total=False):
     """
     The token for the next set of items to return. (You received this token
     from a previous call.)
+    """
+    hook_category: str | None
+    """
+    Filters results by Hook category. Can be used alone or with a
+    `CHANGE_SET` target. Can't be used with `TypeArn` or `Status`. Valid
+    values are:
+
+    MANAGED
+
+    :   Results from Hooks managed by Amazon Web Services.
+
+    CUSTOM
+
+    :   Results from all other Hooks, including Amazon Web Services
+        published Hooks that you activate.
     """
 
 @dataclass(kw_only=True)
@@ -9846,21 +9957,4 @@ class RegisterPublisherInputDict(TypedDict, total=False):
     publish CloudFormation
     extensions](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html#publish-extension-prereqs)
     in the *CloudFormation Command Line Interface (CLI) User Guide*.
-    """
-
-@dataclass(kw_only=True)
-class RegisterPublisherOutput(_SerdeShape):
-    """Dataclass for RegisterPublisherOutput structure."""
-
-    publisher_id: str | None = ...
-    """
-    The ID assigned this account by CloudFormation for publishing
-    extensions.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
     """

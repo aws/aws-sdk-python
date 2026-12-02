@@ -61,14 +61,22 @@ if TYPE_CHECKING:
         GetAccessKeyInfoOutput,
         GetCallerIdentityInput,
         GetCallerIdentityOutput,
+        GetCertificateInput,
+        GetCertificateOutput,
         GetDelegatedAccessTokenInput,
         GetDelegatedAccessTokenOutput,
         GetFederationTokenInput,
         GetFederationTokenOutput,
+        GetScopedCredentialsInput,
+        GetScopedCredentialsOutput,
         GetSessionTokenInput,
         GetSessionTokenOutput,
+        GetTrustBundlesInput,
+        GetTrustBundlesOutput,
         GetWebIdentityTokenInput,
         GetWebIdentityTokenOutput,
+        IssueWorkloadIdentityContextInput,
+        IssueWorkloadIdentityContextOutput,
     )
 
     _ServiceInterceptor = Union[
@@ -83,12 +91,21 @@ if TYPE_CHECKING:
         ],
         Interceptor[GetAccessKeyInfoInput, GetAccessKeyInfoOutput, Any, Any],
         Interceptor[GetCallerIdentityInput, GetCallerIdentityOutput, Any, Any],
+        Interceptor[GetCertificateInput, GetCertificateOutput, Any, Any],
         Interceptor[
             GetDelegatedAccessTokenInput, GetDelegatedAccessTokenOutput, Any, Any
         ],
         Interceptor[GetFederationTokenInput, GetFederationTokenOutput, Any, Any],
+        Interceptor[GetScopedCredentialsInput, GetScopedCredentialsOutput, Any, Any],
         Interceptor[GetSessionTokenInput, GetSessionTokenOutput, Any, Any],
+        Interceptor[GetTrustBundlesInput, GetTrustBundlesOutput, Any, Any],
         Interceptor[GetWebIdentityTokenInput, GetWebIdentityTokenOutput, Any, Any],
+        Interceptor[
+            IssueWorkloadIdentityContextInput,
+            IssueWorkloadIdentityContextOutput,
+            Any,
+            Any,
+        ],
     ]
 else:
     _ServiceInterceptor = Any

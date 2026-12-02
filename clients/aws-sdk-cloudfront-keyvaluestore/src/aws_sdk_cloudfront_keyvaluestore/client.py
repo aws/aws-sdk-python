@@ -34,8 +34,10 @@ logger = logging.getLogger(__name__)
 
 class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
     """
-    Amazon CloudFront KeyValueStore Service to View and Update Data in a KVS
-    Resource
+    You can use Amazon CloudFront KeyValueStore to view and update data in a
+    key value store resource. For more information, see [Using CloudFront
+    KeyValueStore](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html)
+    in the *Amazon CloudFront Developer Guide*.
     """
 
     _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
@@ -58,7 +60,7 @@ class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
         **kwargs: _Unpack[_models.DeleteKeyInputDict],
     ) -> DeleteKeyOutput:
         """
-        Deletes the key value pair specified by the key.
+        Deletes the key-value pair specified by the key.
 
         Args:
             plugins:
@@ -100,7 +102,7 @@ class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
         **kwargs: _Unpack[_models.DescribeKeyValueStoreInputDict],
     ) -> DescribeKeyValueStoreOutput:
         """
-        Returns metadata information about Key Value Store.
+        Returns metadata information about the key value store.
 
         Args:
             plugins:
@@ -141,7 +143,7 @@ class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
         **kwargs: _Unpack[_models.GetKeyInputDict],
     ) -> GetKeyOutput:
         """
-        Returns a key value pair.
+        Returns a key-value pair.
 
         Args:
             plugins:
@@ -182,7 +184,7 @@ class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
         **kwargs: _Unpack[_models.ListKeysInputDict],
     ) -> ListKeysOutput:
         """
-        Returns a list of key value pairs.
+        Returns a list of key-value pairs.
 
         Args:
             plugins:
@@ -223,7 +225,7 @@ class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
         **kwargs: _Unpack[_models.PutKeyInputDict],
     ) -> PutKeyOutput:
         """
-        Creates a new key value pair or replaces the value of an existing key.
+        Creates a new key-value pair or replaces the value of an existing key.
 
         Args:
             plugins:
@@ -264,7 +266,7 @@ class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
         **kwargs: _Unpack[_models.UpdateKeysInputDict],
     ) -> UpdateKeysOutput:
         """
-        Puts or Deletes multiple key value pairs in a single, all-or-nothing
+        Puts or deletes multiple key-value pairs in a single, all-or-nothing
         operation.
 
         Args:

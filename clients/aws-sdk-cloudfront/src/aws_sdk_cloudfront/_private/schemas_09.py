@@ -17,6 +17,7 @@ _Me = "Message"
 _Q = "Quantity"
 _smi = "smithy.api#required"
 _I = "Items"
+_KG = "KeyGroup"
 _E = "Enabled"
 _A = "Aliases"
 _IAT = "IpAddressType"
@@ -68,12 +69,15 @@ _OACOTr = "OriginAccessControlOriginType"
 _ORP = "OriginRequestPolicy"
 _EK = "EncodedKey"
 _RHP = "ResponseHeadersPolicy"
-_SO = "S3Origin"
+_SOr = "S3Origin"
 _NOCC = "NumberOfCaCertificates"
 _Rea = "Reason"
 _AIc = "AccountId"
 _RA = "ResourceArn"
 _PDo = "PolicyDocument"
+_KGS = "KeyGroupSummary"
+_KGSL = "KeyGroupSummaryList"
+_KGL = "KeyGroupList"
 _LKVSI = "ListKeyValueStoresInput"
 _cLKVSR = "com.amazonaws.cloudfront#ListKeyValueStoresRequest"
 _KVSSL = "KeyValueStoreSummaryList"
@@ -213,6 +217,38 @@ _cUCPR = "com.amazonaws.cloudfront#UpdateCachePolicyRequest"
 _UCPO = "UpdateCachePolicyOutput"
 _cUCPRo = "com.amazonaws.cloudfront#UpdateCachePolicyResult"
 _UCP = "UpdateCachePolicy"
+
+KEY_GROUP_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _KGS,
+    0,
+    (_KG,),
+    ((lambda: schemas.KEY_GROUP, 1),),
+)
+
+KEY_GROUP_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _KGSL,
+    0,
+    (_m,),
+    ((KEY_GROUP_SUMMARY, {_sN: _KGS}),),
+)
+
+KEY_GROUP_LIST: StaticSchema = (
+    18,
+    n0,
+    _KGL,
+    0,
+    (_NM, _MI, _Q, _I),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.INTEGER, 1),
+        (lambda: schemas.INTEGER, 1),
+        (KEY_GROUP_SUMMARY_LIST, 0),
+    ),
+)
 
 LIST_KEY_VALUE_STORES_INPUT: StaticSchema = (
     18,
@@ -679,7 +715,7 @@ STREAMING_DISTRIBUTION_SUMMARY: StaticSchema = (
     n0,
     _SDS,
     0,
-    (_Id, _ARN, _St, _LMT, _DN, _SO, _A, _TS, _Comm, _PC, _E),
+    (_Id, _ARN, _St, _LMT, _DN, _SOr, _A, _TS, _Comm, _PC, _E),
     (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.STRING, 1),

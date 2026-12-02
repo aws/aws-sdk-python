@@ -35,6 +35,23 @@ from ..models import (
 )
 
 @dataclass(kw_only=True)
+class RegisterPublisherOutput(_SerdeShape):
+    """Dataclass for RegisterPublisherOutput structure."""
+
+    publisher_id: str | None = ...
+    """
+    The ID assigned this account by CloudFormation for publishing
+    extensions.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class RegisterTypeInput(_SerdeShape):
     """Dataclass for RegisterTypeInput structure."""
 
@@ -3049,6 +3066,12 @@ class StackSet(_SerdeShape):
     stack instances deployed in. The Amazon Web Services Regions list output
     is in no particular order.
     """
+    stack_set_output_bucket_path: str | None = ...
+    """
+    The Amazon S3 bucket path where CloudFormation stores the execution role
+    stack template body. CloudFormation uses this bucket only when you
+    specify a custom execution role template.
+    """
 
 @dataclass(kw_only=True)
 class StackSetAutoDeploymentTargetSummary(_SerdeShape):
@@ -4488,21 +4511,34 @@ class TypeFilters(_SerdeShape):
     """
     The category of extensions to return.
 
-    - `REGISTERED`: Private extensions that have been registered for this
-      account and Region.
+    REGISTERED
 
-    - `ACTIVATED`: Public extensions that have been activated for this
-      account and Region.
+    :   Private extensions that have been registered for this account and
+        Region.
 
-    - `THIRD_PARTY`: Extensions available for use from publishers other than
-      Amazon. This includes:
+    ACTIVATED
 
-      - Private extensions registered in the account.
+    :   Public extensions that have been activated for this account and
+        Region.
 
-      - Public extensions from publishers other than Amazon, whether
-        activated or not.
+    THIRD_PARTY
 
-    - `AWS_TYPES`: Extensions available for use from Amazon.
+    :   Extensions available for use from publishers other than Amazon. This
+        includes:
+
+        - Private extensions registered in the account.
+
+        - Public extensions from publishers other than Amazon, whether
+          activated or not.
+
+    AWS_TYPES
+
+    :   Extensions available for use from Amazon.
+
+    AWS_MANAGED
+
+    :   Hooks managed by Amazon. Use with `Type` set to `HOOK` and
+        `Visibility` set to `PUBLIC`.
     """
     publisher_id: str | None = ...
     """
@@ -4521,21 +4557,34 @@ class TypeFiltersDict(TypedDict, total=False):
     """
     The category of extensions to return.
 
-    - `REGISTERED`: Private extensions that have been registered for this
-      account and Region.
+    REGISTERED
 
-    - `ACTIVATED`: Public extensions that have been activated for this
-      account and Region.
+    :   Private extensions that have been registered for this account and
+        Region.
 
-    - `THIRD_PARTY`: Extensions available for use from publishers other than
-      Amazon. This includes:
+    ACTIVATED
 
-      - Private extensions registered in the account.
+    :   Public extensions that have been activated for this account and
+        Region.
 
-      - Public extensions from publishers other than Amazon, whether
-        activated or not.
+    THIRD_PARTY
 
-    - `AWS_TYPES`: Extensions available for use from Amazon.
+    :   Extensions available for use from publishers other than Amazon. This
+        includes:
+
+        - Private extensions registered in the account.
+
+        - Public extensions from publishers other than Amazon, whether
+          activated or not.
+
+    AWS_TYPES
+
+    :   Extensions available for use from Amazon.
+
+    AWS_MANAGED
+
+    :   Hooks managed by Amazon. Use with `Type` set to `HOOK` and
+        `Visibility` set to `PUBLIC`.
     """
     publisher_id: str | None
     """
@@ -5731,15 +5780,21 @@ class UpdateStackSetInput(_SerdeShape):
       macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
 
       Warning:
-        StackSets with service-managed permissions do not currently support
-        the use of macros in templates. (This includes the
+        With service-managed permissions, CloudFormation can process macros,
+        nested stacks, and transforms in your StackSet template only when you
+        provide a custom execution role template. (Macros include the
         [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
         and
         [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
-        transforms, which are macros hosted by CloudFormation.) Even if you
-        specify this capability for a StackSet with service-managed
-        permissions, if you reference a macro in your template the StackSet
-        operation will fail.
+        transforms, which are macros hosted by CloudFormation.) The default
+        service-managed execution role can't provision them: if you reference
+        a macro in your template, the StackSet operation fails even when you
+        specify this capability.
+
+        To use macros, nested stacks, or transforms with service-managed
+        permissions, specify a custom execution role template in
+        `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and specify
+        both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
     """
     tags: list[Tag] | None = ...
     """
@@ -5794,20 +5849,28 @@ class UpdateStackSetInput(_SerdeShape):
     """
     execution_role_name: str | None = ...
     """
+    The name of the IAM execution role that CloudFormation uses for StackSet
+    operations in your target accounts.
+
     [Self-managed permissions] The name of the IAM execution role to use
     to update the stack set. If you do not specify an execution role,
     CloudFormation uses the `AWSCloudFormationStackSetExecutionRole` role
-    for the StackSet operation.
-
-    Specify an IAM role only if you are using customized execution roles to
-    control which stack resources users and groups can include in their
-    StackSets.
+    for the StackSet operation. Specify an IAM role only if you are using
+    customized execution roles to control which stack resources users and
+    groups can include in their StackSets.
 
     If you specify a customized execution role, CloudFormation uses that
     role to update the stack. If you do not specify a customized execution
     role, CloudFormation performs the update using the role previously
     associated with the StackSet, so long as you have permissions to perform
     operations on the StackSet.
+
+    [Service-managed permissions] Set this name when you use custom
+    execution roles. The role that your custom execution role template
+    provisions in your target accounts must have this same name, and the
+    name must begin with `stacksets-exec-custom-`. You don't need to
+    specify this parameter if an execution role name is already configured
+    for the StackSet and you aren't changing it.
     """
     deployment_targets: DeploymentTargets | None = ...
     """
@@ -5933,6 +5996,42 @@ class UpdateStackSetInput(_SerdeShape):
     Describes whether CloudFormation performs non-conflicting operations
     concurrently and queues conflicting operations.
     """
+    execution_role_template_body: str | None = ...
+    """
+    The body of the template that creates or updates a custom execution role
+    in target accounts. This parameter applies only when the permissions
+    model is `SERVICE_MANAGED`.
+
+    Conditional: Specify either `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`, but not both. If you don't specify either,
+    CloudFormation uses the default service-managed execution role in target
+    accounts.
+    """
+    execution_role_template_url: str | None = ...
+    """
+    The URL of an Amazon S3 object that contains the template that creates
+    or updates a custom execution role in target accounts. This parameter
+    applies only when the permissions model is `SERVICE_MANAGED`.
+
+    Conditional: Specify either `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`, but not both. If you don't specify either,
+    CloudFormation uses the default service-managed execution role in target
+    accounts.
+    """
+    use_admin_execution_role: bool | None = ...
+    """
+    Specifies whether CloudFormation uses the default service-managed
+    execution role instead of a custom execution role in target accounts. If
+    you set this to `true`, CloudFormation ignores any custom execution role
+    template specified in `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`.
+    """
+    stack_set_output_bucket: str | None = ...
+    """
+    The name of the Amazon S3 bucket that stores the execution role stack
+    template body. CloudFormation uses this bucket only when you specify a
+    custom execution role template.
+    """
 
 class UpdateStackSetInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateStackSetInput`."""
@@ -6026,15 +6125,21 @@ class UpdateStackSetInputDict(TypedDict, total=False):
       macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
 
       Warning:
-        StackSets with service-managed permissions do not currently support
-        the use of macros in templates. (This includes the
+        With service-managed permissions, CloudFormation can process macros,
+        nested stacks, and transforms in your StackSet template only when you
+        provide a custom execution role template. (Macros include the
         [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
         and
         [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
-        transforms, which are macros hosted by CloudFormation.) Even if you
-        specify this capability for a StackSet with service-managed
-        permissions, if you reference a macro in your template the StackSet
-        operation will fail.
+        transforms, which are macros hosted by CloudFormation.) The default
+        service-managed execution role can't provision them: if you reference
+        a macro in your template, the StackSet operation fails even when you
+        specify this capability.
+
+        To use macros, nested stacks, or transforms with service-managed
+        permissions, specify a custom execution role template in
+        `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and specify
+        both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -6091,20 +6196,28 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     """
     execution_role_name: str | None
     """
+    The name of the IAM execution role that CloudFormation uses for StackSet
+    operations in your target accounts.
+
     [Self-managed permissions] The name of the IAM execution role to use
     to update the stack set. If you do not specify an execution role,
     CloudFormation uses the `AWSCloudFormationStackSetExecutionRole` role
-    for the StackSet operation.
-
-    Specify an IAM role only if you are using customized execution roles to
-    control which stack resources users and groups can include in their
-    StackSets.
+    for the StackSet operation. Specify an IAM role only if you are using
+    customized execution roles to control which stack resources users and
+    groups can include in their StackSets.
 
     If you specify a customized execution role, CloudFormation uses that
     role to update the stack. If you do not specify a customized execution
     role, CloudFormation performs the update using the role previously
     associated with the StackSet, so long as you have permissions to perform
     operations on the StackSet.
+
+    [Service-managed permissions] Set this name when you use custom
+    execution roles. The role that your custom execution role template
+    provisions in your target accounts must have this same name, and the
+    name must begin with `stacksets-exec-custom-`. You don't need to
+    specify this parameter if an execution role name is already configured
+    for the StackSet and you aren't changing it.
     """
     deployment_targets: DeploymentTargets | DeploymentTargetsDict | None
     """
@@ -6229,6 +6342,42 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     """
     Describes whether CloudFormation performs non-conflicting operations
     concurrently and queues conflicting operations.
+    """
+    execution_role_template_body: str | None
+    """
+    The body of the template that creates or updates a custom execution role
+    in target accounts. This parameter applies only when the permissions
+    model is `SERVICE_MANAGED`.
+
+    Conditional: Specify either `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`, but not both. If you don't specify either,
+    CloudFormation uses the default service-managed execution role in target
+    accounts.
+    """
+    execution_role_template_url: str | None
+    """
+    The URL of an Amazon S3 object that contains the template that creates
+    or updates a custom execution role in target accounts. This parameter
+    applies only when the permissions model is `SERVICE_MANAGED`.
+
+    Conditional: Specify either `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`, but not both. If you don't specify either,
+    CloudFormation uses the default service-managed execution role in target
+    accounts.
+    """
+    use_admin_execution_role: bool | None
+    """
+    Specifies whether CloudFormation uses the default service-managed
+    execution role instead of a custom execution role in target accounts. If
+    you set this to `true`, CloudFormation ignores any custom execution role
+    template specified in `ExecutionRoleTemplateBody` or
+    `ExecutionRoleTemplateUrl`.
+    """
+    stack_set_output_bucket: str | None
+    """
+    The name of the Amazon S3 bucket that stores the execution role stack
+    template body. CloudFormation uses this bucket only when you specify a
+    custom execution role template.
     """
 
 @dataclass(kw_only=True)

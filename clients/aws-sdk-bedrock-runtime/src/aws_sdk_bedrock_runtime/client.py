@@ -113,8 +113,8 @@ class BedrockRuntimeClient(Client[BedrockRuntimeConfig]):
         models. If a model has unique inference parameters, you can also pass
         those unique parameters to the model.
 
-        Amazon Bedrock doesn't store any text, images, or documents that you
-        provide as content. The data is only used to generate the response.
+        Data retention for this request depends on the applicable account or
+        project configuration and the model's data retention policy.
 
         You can submit a prompt by including it in the `messages` field,
         specifying the `modelId` of a foundation model or inference profile to
@@ -140,7 +140,10 @@ class BedrockRuntimeClient(Client[BedrockRuntimeConfig]):
         For example code, see *Converse API examples* in the *Amazon Bedrock
         User Guide*.
 
-        This operation requires permission for the `bedrock:InvokeModel` action.
+        This operation requires permission for the `bedrock:InvokeModel` action
+        on both the inference target and the project. If you omit
+        `projectIdentifier` or specify `default`, this includes permission on
+        the default project for your account.
 
         Warning:
             To deny all inference access to resources that you specify in the
@@ -359,7 +362,10 @@ class BedrockRuntimeClient(Client[BedrockRuntimeConfig]):
         For example code, see *Invoke model code examples* in the *Amazon
         Bedrock User Guide*.
 
-        This operation requires permission for the `bedrock:InvokeModel` action.
+        This operation requires permission for the `bedrock:InvokeModel` action
+        on both the inference target and the project. If you omit
+        `projectIdentifier` or specify `default`, this includes permission on
+        the default project for your account.
 
         Warning:
             To deny all inference access to resources that you specify in the

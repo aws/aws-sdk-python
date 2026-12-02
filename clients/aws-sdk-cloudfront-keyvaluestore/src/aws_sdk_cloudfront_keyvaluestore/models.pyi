@@ -54,42 +54,44 @@ class DeleteKeyInput(_SerdeShape):
     """Dataclass for DeleteKeyInput structure."""
 
     kvs_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     key: str | None = ...
     """The key to delete."""
     if_match: str | None = ...
     """
-    The current version (ETag) of the Key Value Store that you are deleting
-    keys from, which you can get using DescribeKeyValueStore.
+    The current version (`ETag`) of the key value store that you are
+    deleting keys from, which you can get by using the
+    `DescribeKeyValueStore` API operation.
     """
 
 class DeleteKeyInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteKeyInput`."""
 
     kvs_arn: Required[str]
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     key: Required[str]
     """The key to delete."""
     if_match: Required[str]
     """
-    The current version (ETag) of the Key Value Store that you are deleting
-    keys from, which you can get using DescribeKeyValueStore.
+    The current version (`ETag`) of the key value store that you are
+    deleting keys from, which you can get by using the
+    `DescribeKeyValueStore` API operation.
     """
 
 @dataclass(kw_only=True)
 class DeleteKeyOutput(_SerdeShape):
-    """Metadata information about a Key Value Store."""
+    """Metadata information about a key value store."""
 
     item_count: int
     """
-    Number of key value pairs in the Key Value Store after the successful
+    Number of key-value pairs in the key value store after the successful
     delete.
     """
     total_size_in_bytes: int
-    """Total size of the Key Value Store after the successful delete, in bytes."""
+    """Total size of the key value store after the successful delete, in bytes."""
     e_tag: str
     """
-    The current version identifier of the Key Value Store after the
+    The current version identifier of the key value store after the
     successful delete.
     """
     response_metadata: ResponseMetadata = ...
@@ -105,50 +107,50 @@ class DeleteKeyRequestListItem(_SerdeShape):
     """List item for keys to delete."""
 
     key: str
-    """The key of the key value pair to be deleted."""
+    """The key of the key-value pair to be deleted."""
 
 class DeleteKeyRequestListItemDict(TypedDict, total=False):
     """Dictionary form of `DeleteKeyRequestListItem`."""
 
     key: Required[str]
-    """The key of the key value pair to be deleted."""
+    """The key of the key-value pair to be deleted."""
 
 @dataclass(kw_only=True)
 class DescribeKeyValueStoreInput(_SerdeShape):
     """Dataclass for DescribeKeyValueStoreInput structure."""
 
     kvs_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
 
 class DescribeKeyValueStoreInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeKeyValueStoreInput`."""
 
     kvs_arn: Required[str]
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
 
 @dataclass(kw_only=True)
 class DescribeKeyValueStoreOutput(_SerdeShape):
-    """Metadata information about a Key Value Store."""
+    """Metadata information about a key value store."""
 
     item_count: int
-    """Number of key value pairs in the Key Value Store."""
+    """Number of key-value pairs in the key value store."""
     total_size_in_bytes: int
-    """Total size of the Key Value Store in bytes."""
+    """Total size of the key value store in bytes."""
     kvs_arn: str
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     created: datetime
-    """Date and time when the Key Value Store was created."""
+    """Date and time when the key value store was created."""
     e_tag: str
-    """The version identifier for the current version of the Key Value Store."""
+    """The version identifier for the current version of the key value store."""
     last_modified: datetime | None = ...
     """
-    Date and time when the key value pairs in the Key Value Store was last
+    Date and time when the key-value pairs in the key value store was last
     modified.
     """
     status: str | None = ...
-    """The current status of the Key Value Store."""
+    """The current status of the key value store."""
     failure_reason: str | None = ...
-    """The reason for Key Value Store creation failure."""
+    """The reason why the key value store wasn't created."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -162,7 +164,7 @@ class GetKeyInput(_SerdeShape):
     """Dataclass for GetKeyInput structure."""
 
     kvs_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     key: str | None = ...
     """The key to get."""
 
@@ -170,22 +172,22 @@ class GetKeyInputDict(TypedDict, total=False):
     """Dictionary form of `GetKeyInput`."""
 
     kvs_arn: Required[str]
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     key: Required[str]
     """The key to get."""
 
 @dataclass(kw_only=True)
 class GetKeyOutput(_SerdeShape):
-    """A key value pair."""
+    """A key-value pair."""
 
     key: str
-    """The key of the key value pair."""
+    """The key of the key-value pair."""
     value: str
-    """The value of the key value pair."""
+    """The value of the key-value pair."""
     item_count: int
-    """Number of key value pairs in the Key Value Store."""
+    """Number of key-value pairs in the key value store."""
     total_size_in_bytes: int
-    """Total size of the Key Value Store in bytes."""
+    """Total size of the key value store in bytes."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -211,10 +213,10 @@ class ListKeysInput(_SerdeShape):
     """Dataclass for ListKeysInput structure."""
 
     kvs_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     next_token: str | None = ...
     """
-    If nextToken is returned in the response, there are more results
+    If `nextToken` is returned in the response, there are more results
     available. Make the next call using the returned token to retrieve the
     next page.
     """
@@ -228,10 +230,10 @@ class ListKeysInputDict(TypedDict, total=False):
     """Dictionary form of `ListKeysInput`."""
 
     kvs_arn: Required[str]
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     next_token: str | None
     """
-    If nextToken is returned in the response, there are more results
+    If `nextToken` is returned in the response, there are more results
     available. Make the next call using the returned token to retrieve the
     next page.
     """
@@ -247,12 +249,12 @@ class ListKeysOutput(_SerdeShape):
 
     next_token: str | None = ...
     """
-    If nextToken is returned in the response, there are more results
+    If `nextToken` is returned in the response, there are more results
     available. Make the next call using the returned token to retrieve the
     next page.
     """
     items: list[ListKeysResponseListItem] | None = ...
-    """Key value pairs"""
+    """The key-value pairs."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -263,27 +265,28 @@ class ListKeysOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ListKeysResponseListItem(_SerdeShape):
-    """A key value pair."""
+    """A key-value pair."""
 
     key: str
-    """The key of the key value pair."""
+    """The key of the key-value pair."""
     value: str
-    """The value of the key value pair."""
+    """The value of the key-value pair."""
 
 @dataclass(kw_only=True)
 class PutKeyInput(_SerdeShape):
-    """A key value pair."""
+    """A key-value pair."""
 
     key: str | None = ...
     """The key to put."""
     value: str | None = ...
     """The value to put."""
     kvs_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     if_match: str | None = ...
     """
-    The current version (ETag) of the Key Value Store that you are putting
-    keys into, which you can get using DescribeKeyValueStore.
+    The current version (`ETag`) of the key value store that you are putting
+    keys into, which you can get by using the `DescribeKeyValueStore` API
+    operation.
     """
 
 class PutKeyInputDict(TypedDict, total=False):
@@ -294,27 +297,28 @@ class PutKeyInputDict(TypedDict, total=False):
     value: Required[str]
     """The value to put."""
     kvs_arn: Required[str]
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     if_match: Required[str]
     """
-    The current version (ETag) of the Key Value Store that you are putting
-    keys into, which you can get using DescribeKeyValueStore.
+    The current version (`ETag`) of the key value store that you are putting
+    keys into, which you can get by using the `DescribeKeyValueStore` API
+    operation.
     """
 
 @dataclass(kw_only=True)
 class PutKeyOutput(_SerdeShape):
-    """Metadata information about a Key Value Store."""
+    """Metadata information about a key value store."""
 
     item_count: int
     """
-    Number of key value pairs in the Key Value Store after the successful
+    Number of key-value pairs in the key value store after the successful
     put.
     """
     total_size_in_bytes: int
-    """Total size of the Key Value Store after the successful put, in bytes."""
+    """Total size of the key value store after the successful put, in bytes."""
     e_tag: str
     """
-    The current version identifier of the Key Value Store after the
+    The current version identifier of the key value store after the
     successful put.
     """
     response_metadata: ResponseMetadata = ...
@@ -327,20 +331,20 @@ class PutKeyOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class PutKeyRequestListItem(_SerdeShape):
-    """List item for key value pair to put."""
+    """List item for key-value pair to put."""
 
     key: str
-    """The key of the key value pair list item to put."""
+    """The key of the key-value pair list item to put."""
     value: str
-    """The value for the key value pair to put."""
+    """The value for the key-value pair to put."""
 
 class PutKeyRequestListItemDict(TypedDict, total=False):
     """Dictionary form of `PutKeyRequestListItem`."""
 
     key: Required[str]
-    """The key of the key value pair list item to put."""
+    """The key of the key-value pair list item to put."""
     value: Required[str]
-    """The value for the key value pair to put."""
+    """The value for the key-value pair to put."""
 
 @dataclass(kw_only=True)
 class ResourceNotFoundException(ServiceError, _SerdeShape):
@@ -371,14 +375,15 @@ class UpdateKeysInput(_SerdeShape):
     """Dataclass for UpdateKeysInput structure."""
 
     kvs_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     if_match: str | None = ...
     """
-    The current version (ETag) of the Key Value Store that you are updating
-    keys of, which you can get using DescribeKeyValueStore.
+    The current version (`ETag`) of the key value store that you are
+    updating keys of, which you can get by using the `DescribeKeyValueStore`
+    API operation.
     """
     puts: list[PutKeyRequestListItem] | None = ...
-    """List of key value pairs to put."""
+    """List of key-value pairs to put."""
     deletes: list[DeleteKeyRequestListItem] | None = ...
     """List of keys to delete."""
 
@@ -386,31 +391,32 @@ class UpdateKeysInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateKeysInput`."""
 
     kvs_arn: Required[str]
-    """The Amazon Resource Name (ARN) of the Key Value Store."""
+    """The Amazon Resource Name (ARN) of the key value store."""
     if_match: Required[str]
     """
-    The current version (ETag) of the Key Value Store that you are updating
-    keys of, which you can get using DescribeKeyValueStore.
+    The current version (`ETag`) of the key value store that you are
+    updating keys of, which you can get by using the `DescribeKeyValueStore`
+    API operation.
     """
     puts: Sequence[PutKeyRequestListItem | PutKeyRequestListItemDict] | None
-    """List of key value pairs to put."""
+    """List of key-value pairs to put."""
     deletes: Sequence[DeleteKeyRequestListItem | DeleteKeyRequestListItemDict] | None
     """List of keys to delete."""
 
 @dataclass(kw_only=True)
 class UpdateKeysOutput(_SerdeShape):
-    """Metadata information about a Key Value Store."""
+    """Metadata information about a key value store."""
 
     item_count: int
     """
-    Number of key value pairs in the Key Value Store after the successful
+    Number of key-value pairs in the key value store after the successful
     update.
     """
     total_size_in_bytes: int
-    """Total size of the Key Value Store after the successful update, in bytes."""
+    """Total size of the key value store after the successful update, in bytes."""
     e_tag: str
     """
-    The current version identifier of the Key Value Store after the
+    The current version identifier of the key value store after the
     successful update.
     """
     response_metadata: ResponseMetadata = ...

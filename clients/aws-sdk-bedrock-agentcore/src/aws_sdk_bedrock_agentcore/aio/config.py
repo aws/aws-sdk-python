@@ -52,20 +52,30 @@ from ..auth import HTTPAuthSchemeResolver
 if TYPE_CHECKING:
     from smithy_core.interceptors import Interceptor
     from ..models import (
+        AuthorizePaymentIntentInput,
+        AuthorizePaymentIntentOutput,
         BatchCreateMemoryRecordsInput,
         BatchCreateMemoryRecordsOutput,
         BatchDeleteMemoryRecordsInput,
         BatchDeleteMemoryRecordsOutput,
         BatchUpdateMemoryRecordsInput,
         BatchUpdateMemoryRecordsOutput,
+        CancelPaymentIntentInput,
+        CancelPaymentIntentOutput,
+        CapturePaymentIntentInput,
+        CapturePaymentIntentOutput,
         CompleteResourceTokenAuthInput,
         CompleteResourceTokenAuthOutput,
         CreateABTestInput,
         CreateABTestOutput,
+        CreateBuyerApprovalUrlInput,
+        CreateBuyerApprovalUrlOutput,
         CreateEventInput,
         CreateEventOutput,
         CreatePaymentInstrumentInput,
         CreatePaymentInstrumentOutput,
+        CreatePaymentIntentInput,
+        CreatePaymentIntentOutput,
         CreatePaymentSessionInput,
         CreatePaymentSessionOutput,
         DeleteABTestInput,
@@ -110,6 +120,8 @@ if TYPE_CHECKING:
         GetPaymentInstrumentBalanceOutput,
         GetPaymentInstrumentInput,
         GetPaymentInstrumentOutput,
+        GetPaymentIntentInput,
+        GetPaymentIntentOutput,
         GetPaymentSessionInput,
         GetPaymentSessionOutput,
         GetRecommendationInput,
@@ -128,6 +140,8 @@ if TYPE_CHECKING:
         GetWorkloadAccessTokenOutput,
         IngestDataInput,
         IngestDataOutput,
+        InitiatePaymentIntentInput,
+        InitiatePaymentIntentOutput,
         InvokeAgentRuntimeCommandInput,
         InvokeAgentRuntimeCommandOutput,
         InvokeAgentRuntimeInput,
@@ -206,6 +220,9 @@ if TYPE_CHECKING:
 
     _ServiceInterceptor = Union[
         Interceptor[
+            AuthorizePaymentIntentInput, AuthorizePaymentIntentOutput, Any, Any
+        ],
+        Interceptor[
             BatchCreateMemoryRecordsInput, BatchCreateMemoryRecordsOutput, Any, Any
         ],
         Interceptor[
@@ -214,14 +231,20 @@ if TYPE_CHECKING:
         Interceptor[
             BatchUpdateMemoryRecordsInput, BatchUpdateMemoryRecordsOutput, Any, Any
         ],
+        Interceptor[CancelPaymentIntentInput, CancelPaymentIntentOutput, Any, Any],
+        Interceptor[CapturePaymentIntentInput, CapturePaymentIntentOutput, Any, Any],
         Interceptor[
             CompleteResourceTokenAuthInput, CompleteResourceTokenAuthOutput, Any, Any
         ],
         Interceptor[CreateABTestInput, CreateABTestOutput, Any, Any],
+        Interceptor[
+            CreateBuyerApprovalUrlInput, CreateBuyerApprovalUrlOutput, Any, Any
+        ],
         Interceptor[CreateEventInput, CreateEventOutput, Any, Any],
         Interceptor[
             CreatePaymentInstrumentInput, CreatePaymentInstrumentOutput, Any, Any
         ],
+        Interceptor[CreatePaymentIntentInput, CreatePaymentIntentOutput, Any, Any],
         Interceptor[CreatePaymentSessionInput, CreatePaymentSessionOutput, Any, Any],
         Interceptor[DeleteABTestInput, DeleteABTestOutput, Any, Any],
         Interceptor[DeleteBatchEvaluationInput, DeleteBatchEvaluationOutput, Any, Any],
@@ -260,6 +283,7 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[GetPaymentIntentInput, GetPaymentIntentOutput, Any, Any],
         Interceptor[GetPaymentSessionInput, GetPaymentSessionOutput, Any, Any],
         Interceptor[GetRecommendationInput, GetRecommendationOutput, Any, Any],
         Interceptor[GetResourceApiKeyInput, GetResourceApiKeyOutput, Any, Any],
@@ -285,6 +309,7 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[IngestDataInput, IngestDataOutput, Any, Any],
+        Interceptor[InitiatePaymentIntentInput, InitiatePaymentIntentOutput, Any, Any],
         Interceptor[InvokeAgentRuntimeInput, InvokeAgentRuntimeOutput, Any, Any],
         Interceptor[
             InvokeAgentRuntimeCommandInput, InvokeAgentRuntimeCommandOutput, Any, Any

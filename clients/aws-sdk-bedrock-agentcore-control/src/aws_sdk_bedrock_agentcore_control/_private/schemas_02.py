@@ -26,10 +26,7 @@ _smith = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
 _cT = "clientToken"
 _sT = "smithy.api#idempotencyToken"
-_CREATING = "CREATING"
 _DELETING = "DELETING"
-_CF = "CREATE_FAILED"
-_DF = "DELETE_FAILED"
 _smithy = "smithy.api#output"
 _st = "status"
 _smithya = "smithy.api#http"
@@ -41,7 +38,6 @@ _aRA = "agentRuntimeArn"
 _cA = "createdAt"
 _sQ = "smithy.api#httpQuery"
 _lUA = "lastUpdatedAt"
-_fR = "failureReason"
 _mR = "maxResults"
 _nT = "nextToken"
 _s_ = "s3"
@@ -52,6 +48,7 @@ _aPA = "accessPointArn"
 _PUBLIC = "PUBLIC"
 _VPC = "VPC"
 _nM = "networkMode"
+_aRN = "agentRuntimeName"
 _aRAg = "agentRuntimeArtifact"
 _rA = "roleArn"
 _nC = "networkConfiguration"
@@ -63,11 +60,26 @@ _hC = "hooksConfiguration"
 _eV = "environmentVariables"
 _fC = "filesystemConfigurations"
 _cPC = "capacityProviderConfiguration"
+_cCp = "cpuConfigurations"
 _pV = "platformVersion"
 _aP = "allowedPorts"
 _rC = "resourceConfigurations"
+_wITA = "workloadIdentityTemplateArn"
 _wID = "workloadIdentityDetails"
 _mC = "metadataConfiguration"
+_LARI = "ListAgentRuntimesInput"
+_cLARR = "com.amazonaws.bedrockagentcorecontrol#ListAgentRuntimesRequest"
+_AR = "AgentRuntime"
+_ARg = "AgentRuntimes"
+_LARO = "ListAgentRuntimesOutput"
+_cLARRo = "com.amazonaws.bedrockagentcorecontrol#ListAgentRuntimesResponse"
+_aR = "agentRuntimes"
+_LAR = "ListAgentRuntimes"
+_LARVI = "ListAgentRuntimeVersionsInput"
+_cLARVR = "com.amazonaws.bedrockagentcorecontrol#ListAgentRuntimeVersionsRequest"
+_LARVO = "ListAgentRuntimeVersionsOutput"
+_cLARVRo = "com.amazonaws.bedrockagentcorecontrol#ListAgentRuntimeVersionsResponse"
+_LARV = "ListAgentRuntimeVersions"
 _UARI = "UpdateAgentRuntimeInput"
 _cUARR = "com.amazonaws.bedrockagentcorecontrol#UpdateAgentRuntimeRequest"
 _UARO = "UpdateAgentRuntimeOutput"
@@ -173,7 +185,6 @@ _lSA = "lastSavedAt"
 _DBP = "DeleteBrowserProfile"
 _GBPI = "GetBrowserProfileInput"
 _cGBPR = "com.amazonaws.bedrockagentcorecontrol#GetBrowserProfileRequest"
-_BI = "BrowserId"
 _BSI = "BrowserSessionId"
 _GBPO = "GetBrowserProfileOutput"
 _cGBPRo = "com.amazonaws.bedrockagentcorecontrol#GetBrowserProfileResponse"
@@ -211,7 +222,6 @@ _TFSC = "ToolsFileSystemConfiguration"
 _sFC = "s3FilesConfiguration"
 _eCf = "efsConfiguration"
 _TFSCo = "ToolsFileSystemConfigurations"
-_SN = "SandboxName"
 _BNM = "BrowserNetworkMode"
 _BNC = "BrowserNetworkConfiguration"
 _vC = "vpcConfig"
@@ -224,53 +234,112 @@ _re = "recording"
 _bS = "browserSigning"
 _ePn = "enterprisePolicies"
 _ce = "certificates"
-_BA = "BrowserArn"
-_BS = "BrowserStatus"
 _CBO = "CreateBrowserOutput"
 _cCBRo = "com.amazonaws.bedrockagentcorecontrol#CreateBrowserResponse"
 _bI = "browserId"
 _bAr = "browserArn"
 _CB = "CreateBrowser"
-_DBI = "DeleteBrowserInput"
-_cDBR = "com.amazonaws.bedrockagentcorecontrol#DeleteBrowserRequest"
-_DBO = "DeleteBrowserOutput"
-_cDBRo = "com.amazonaws.bedrockagentcorecontrol#DeleteBrowserResponse"
-_DB = "DeleteBrowser"
-_GBI = "GetBrowserInput"
-_cGBR = "com.amazonaws.bedrockagentcorecontrol#GetBrowserRequest"
-_BSCO = "BrowserSigningConfigOutput"
-_GBO = "GetBrowserOutput"
-_cGBRo = "com.amazonaws.bedrockagentcorecontrol#GetBrowserResponse"
-_GB = "GetBrowser"
-_RT = "ResourceType"
-_SYSTEM = "SYSTEM"
-_CUSTOM = "CUSTOM"
-_CPVT = "CredentialProviderVendorType"
-_GO = "GoogleOauth2"
-_GOi = "GithubOauth2"
-_SOl = "SlackOauth2"
-_SOa = "SalesforceOauth2"
-_MOi = "MicrosoftOauth2"
-_COu = "CustomOauth2"
-_AOt = "AtlassianOauth2"
-_LOi = "LinkedinOauth2"
-_XO = "XOauth2"
-_OO = "OktaOauth2"
-_OLO = "OneLoginOauth2"
-_POO = "PingOneOauth2"
-_FOa = "FacebookOauth2"
-_YO = "YandexOauth2"
-_RO = "RedditOauth2"
-_ZO = "ZoomOauth2"
-_TO = "TwitchOauth2"
-_SOp = "SpotifyOauth2"
-_DOr = "DropboxOauth2"
-_NO = "NotionOauth2"
-_HO = "HubspotOauth2"
-_CAO = "CyberArkOauth2"
-_FAO = "FusionAuthOauth2"
-_AOu = "Auth0Oauth2"
-_COo = "CognitoOauth2"
+
+LIST_AGENT_RUNTIMES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LARI,
+    {_sSI: _cLARR, _smith: None},
+    (_mR, _nT),
+    (
+        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
+        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
+    ),
+)
+
+LIST_AGENT_RUNTIMES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LARO,
+    {_sSI: _cLARRo, _smithy: None},
+    (_aR, _nT),
+    ((lambda: AGENT_RUNTIMES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_AGENT_RUNTIMES: StaticOperationSchema = (
+    23,
+    n0,
+    _LAR,
+    {_smithya: MappingProxyType({"code": 200, "method": "POST", "uri": "/runtimes/"})},
+    LIST_AGENT_RUNTIMES_INPUT,
+    LIST_AGENT_RUNTIMES_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+AGENT_RUNTIME: StaticSchema = (
+    18,
+    n0,
+    _AR,
+    0,
+    (_aRA, _aRI, _aRV, _aRN, _d, _lUA, _st),
+    (
+        (lambda: schemas.AGENT_RUNTIME_ARN, 1),
+        (lambda: schemas.AGENT_RUNTIME_ID, 1),
+        (lambda: schemas.AGENT_RUNTIME_VERSION, 1),
+        (lambda: schemas.AGENT_RUNTIME_NAME, 1),
+        (lambda: schemas.DESCRIPTION, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.AGENT_RUNTIME_STATUS, 1),
+    ),
+)
+
+AGENT_RUNTIMES: StaticSchema = (16, n0, _ARg, 0, (_mem,), ((AGENT_RUNTIME, 0),))
+
+LIST_AGENT_RUNTIME_VERSIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LARVI,
+    {_sSI: _cLARVR, _smith: None},
+    (_aRI, _mR, _nT),
+    (
+        (lambda: schemas.AGENT_RUNTIME_ID, 9),
+        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
+        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
+    ),
+)
+
+LIST_AGENT_RUNTIME_VERSIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LARVO,
+    {_sSI: _cLARVRo, _smithy: None},
+    (_aR, _nT),
+    ((AGENT_RUNTIMES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_AGENT_RUNTIME_VERSIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _LARV,
+    {
+        _smithya: MappingProxyType(
+            {
+                "code": 200,
+                "method": "POST",
+                "uri": "/runtimes/{agentRuntimeId}/versions/",
+            }
+        )
+    },
+    LIST_AGENT_RUNTIME_VERSIONS_INPUT,
+    LIST_AGENT_RUNTIME_VERSIONS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 UPDATE_AGENT_RUNTIME_INPUT: StaticSchema = (
     18,
@@ -296,6 +365,8 @@ UPDATE_AGENT_RUNTIME_INPUT: StaticSchema = (
         _aP,
         _rC,
         _cT,
+        _cCp,
+        _wITA,
     ),
     (
         (lambda: schemas.AGENT_RUNTIME_ID, 9),
@@ -316,6 +387,8 @@ UPDATE_AGENT_RUNTIME_INPUT: StaticSchema = (
         (lambda: schemas.ALLOWED_PORTS, 0),
         (lambda: schemas.RESOURCE_CONFIGURATIONS, 0),
         (lambda: schemas.CLIENT_TOKEN, 2),
+        (lambda: schemas.CPU_CONFIGURATIONS, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
     ),
 )
 
@@ -324,11 +397,12 @@ UPDATE_AGENT_RUNTIME_OUTPUT: StaticSchema = (
     n0,
     _UARO,
     {_sSI: _cUARRo, _smithy: None},
-    (_aRA, _aRI, _wID, _aRV, _cA, _lUA, _st),
+    (_aRA, _aRI, _wID, _wITA, _aRV, _cA, _lUA, _st),
     (
         (lambda: schemas.AGENT_RUNTIME_ARN, 1),
         (lambda: schemas.AGENT_RUNTIME_ID, 1),
         (lambda: schemas.WORKLOAD_IDENTITY_DETAILS, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
         (lambda: schemas.AGENT_RUNTIME_VERSION, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
@@ -922,7 +996,7 @@ GET_BROWSER_PROFILE_OUTPUT: StaticSchema = (
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 0),
         (lambda: BROWSER_SESSION_ID, 0),
-        (lambda: BROWSER_ID, 0),
+        (lambda: schemas.BROWSER_ID, 0),
     ),
 )
 
@@ -945,8 +1019,6 @@ GET_BROWSER_PROFILE: StaticOperationSchema = (
         lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )
-
-BROWSER_ID: StaticSchema = (3, n0, _BI, 0)
 
 BROWSER_SESSION_ID: StaticSchema = (3, n0, _BSI, 0)
 
@@ -1007,7 +1079,7 @@ BROWSER_PROFILE_SUMMARY: StaticSchema = (
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 0),
         (BROWSER_SESSION_ID, 0),
-        (BROWSER_ID, 0),
+        (lambda: schemas.BROWSER_ID, 0),
     ),
 )
 
@@ -1137,8 +1209,6 @@ TOOLS_FILE_SYSTEM_CONFIGURATIONS: StaticSchema = (
     ((TOOLS_FILE_SYSTEM_CONFIGURATION, 0),),
 )
 
-SANDBOX_NAME: StaticSchema = (3, n0, _SN, 0)
-
 BROWSER_NETWORK_MODE: StaticSchema = (
     14,
     n0,
@@ -1176,7 +1246,7 @@ CREATE_BROWSER_INPUT: StaticSchema = (
     {_sSI: _cCBR, _smith: None},
     (_n, _d, _eRA, _nC, _re, _bS, _ePn, _ce, _fC, _cT, _t),
     (
-        (SANDBOX_NAME, 1),
+        (lambda: schemas.SANDBOX_NAME, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ROLE_ARN, 0),
         (BROWSER_NETWORK_CONFIGURATION, 1),
@@ -1197,10 +1267,10 @@ CREATE_BROWSER_OUTPUT: StaticSchema = (
     {_sSI: _cCBRo, _smithy: None},
     (_bI, _bAr, _cA, _st),
     (
-        (BROWSER_ID, 1),
-        (lambda: BROWSER_ARN, 1),
+        (lambda: schemas.BROWSER_ID, 1),
+        (lambda: schemas.BROWSER_ARN, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: BROWSER_STATUS, 1),
+        (lambda: schemas.BROWSER_STATUS, 1),
     ),
 )
 
@@ -1218,196 +1288,5 @@ CREATE_BROWSER: StaticOperationSchema = (
         lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-BROWSER_ARN: StaticSchema = (3, n0, _BA, 0)
-
-BROWSER_STATUS: StaticSchema = (
-    14,
-    n0,
-    _BS,
-    0,
-    (_CREATING, _CF, _READY, _DELETING, _DF, _DELETED),
-    (
-        (-1, {_sVm: _CREATING}),
-        (-1, {_sVm: _CF}),
-        (-1, {_sVm: _READY}),
-        (-1, {_sVm: _DELETING}),
-        (-1, {_sVm: _DF}),
-        (-1, {_sVm: _DELETED}),
-    ),
-)
-
-DELETE_BROWSER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DBI,
-    {_sSI: _cDBR, _smith: None},
-    (_bI, _cT),
-    ((BROWSER_ID, 9), (lambda: schemas.CLIENT_TOKEN, {_sQ: _cT, _sT: None})),
-)
-
-DELETE_BROWSER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DBO,
-    {_sSI: _cDBRo, _smithy: None},
-    (_bI, _st, _lUA),
-    ((BROWSER_ID, 1), (BROWSER_STATUS, 1), (lambda: schemas.DATE_TIMESTAMP, 1)),
-)
-
-DELETE_BROWSER: StaticOperationSchema = (
-    23,
-    n0,
-    _DB,
-    {
-        _smithya: MappingProxyType(
-            {"code": 202, "method": "DELETE", "uri": "/browsers/{browserId}"}
-        )
-    },
-    DELETE_BROWSER_INPUT,
-    DELETE_BROWSER_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GET_BROWSER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GBI,
-    {_sSI: _cGBR, _smith: None},
-    (_bI,),
-    ((BROWSER_ID, 9),),
-)
-
-GET_BROWSER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GBO,
-    {_sSI: _cGBRo, _smithy: None},
-    (_bI, _bAr, _n, _d, _eRA, _nC, _re, _bS, _ePn, _ce, _fC, _st, _fR, _cA, _lUA),
-    (
-        (BROWSER_ID, 1),
-        (BROWSER_ARN, 1),
-        (SANDBOX_NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (BROWSER_NETWORK_CONFIGURATION, 1),
-        (RECORDING_CONFIG, 0),
-        (lambda: BROWSER_SIGNING_CONFIG_OUTPUT, 0),
-        (BROWSER_ENTERPRISE_POLICIES, 0),
-        (CERTIFICATES, 0),
-        (TOOLS_FILE_SYSTEM_CONFIGURATIONS, 0),
-        (BROWSER_STATUS, 1),
-        (3, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-    ),
-)
-
-GET_BROWSER: StaticOperationSchema = (
-    23,
-    n0,
-    _GB,
-    {
-        _smithya: MappingProxyType(
-            {"code": 200, "method": "GET", "uri": "/browsers/{browserId}"}
-        )
-    },
-    GET_BROWSER_INPUT,
-    GET_BROWSER_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-    ),
-)
-
-BROWSER_SIGNING_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _BSCO,
-    0,
-    (_en,),
-    ((2, {_smi: False, _sm: None}),),
-)
-
-RESOURCE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _RT,
-    0,
-    (_SYSTEM, _CUSTOM),
-    ((-1, {_sVm: _SYSTEM}), (-1, {_sVm: _CUSTOM})),
-)
-
-CREDENTIAL_PROVIDER_VENDOR_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CPVT,
-    0,
-    (
-        _GO,
-        _GOi,
-        _SOl,
-        _SOa,
-        _MOi,
-        _COu,
-        _AOt,
-        _LOi,
-        _XO,
-        _OO,
-        _OLO,
-        _POO,
-        _FOa,
-        _YO,
-        _RO,
-        _ZO,
-        _TO,
-        _SOp,
-        _DOr,
-        _NO,
-        _HO,
-        _CAO,
-        _FAO,
-        _AOu,
-        _COo,
-    ),
-    (
-        (-1, {_sVm: _GO}),
-        (-1, {_sVm: _GOi}),
-        (-1, {_sVm: _SOl}),
-        (-1, {_sVm: _SOa}),
-        (-1, {_sVm: _MOi}),
-        (-1, {_sVm: _COu}),
-        (-1, {_sVm: _AOt}),
-        (-1, {_sVm: _LOi}),
-        (-1, {_sVm: _XO}),
-        (-1, {_sVm: _OO}),
-        (-1, {_sVm: _OLO}),
-        (-1, {_sVm: _POO}),
-        (-1, {_sVm: _FOa}),
-        (-1, {_sVm: _YO}),
-        (-1, {_sVm: _RO}),
-        (-1, {_sVm: _ZO}),
-        (-1, {_sVm: _TO}),
-        (-1, {_sVm: _SOp}),
-        (-1, {_sVm: _DOr}),
-        (-1, {_sVm: _NO}),
-        (-1, {_sVm: _HO}),
-        (-1, {_sVm: _CAO}),
-        (-1, {_sVm: _FAO}),
-        (-1, {_sVm: _AOu}),
-        (-1, {_sVm: _COo}),
     ),
 )

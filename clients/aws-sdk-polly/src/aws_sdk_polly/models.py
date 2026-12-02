@@ -20,10 +20,19 @@ _registry = ModelRegistry(
     _schemas,
     renames={},
     index={
+        "AccessDeniedException": "ACCESS_DENIED_EXCEPTION",
         "AudioEvent": "AUDIO_EVENT",
+        "AudioFormat": "AUDIO_FORMAT",
         "CloseStreamEvent": "CLOSE_STREAM_EVENT",
+        "ConflictException": "CONFLICT_EXCEPTION",
+        "CreateVoiceInput": "CREATE_VOICE_INPUT",
+        "CreateVoiceOutput": "CREATE_VOICE_OUTPUT",
+        "CustomerManagedEncryption": "CUSTOMER_MANAGED_ENCRYPTION",
+        "CustomVoiceLanguageCode": "CUSTOM_VOICE_LANGUAGE_CODE",
         "DeleteLexiconInput": "DELETE_LEXICON_INPUT",
         "DeleteLexiconOutput": "DELETE_LEXICON_OUTPUT",
+        "DeleteVoiceInput": "DELETE_VOICE_INPUT",
+        "DeleteVoiceOutput": "DELETE_VOICE_OUTPUT",
         "DescribeVoicesInput": "DESCRIBE_VOICES_INPUT",
         "DescribeVoicesOutput": "DESCRIBE_VOICES_OUTPUT",
         "Engine": "ENGINE",
@@ -34,6 +43,8 @@ _registry = ModelRegistry(
         "GetLexiconOutput": "GET_LEXICON_OUTPUT",
         "GetSpeechSynthesisTaskInput": "GET_SPEECH_SYNTHESIS_TASK_INPUT",
         "GetSpeechSynthesisTaskOutput": "GET_SPEECH_SYNTHESIS_TASK_OUTPUT",
+        "GetVoiceInput": "GET_VOICE_INPUT",
+        "GetVoiceOutput": "GET_VOICE_OUTPUT",
         "InvalidLexiconException": "INVALID_LEXICON_EXCEPTION",
         "InvalidNextTokenException": "INVALID_NEXT_TOKEN_EXCEPTION",
         "InvalidS3BucketException": "INVALID_S3_BUCKET_EXCEPTION",
@@ -63,6 +74,8 @@ _registry = ModelRegistry(
         "PutLexiconInput": "PUT_LEXICON_INPUT",
         "PutLexiconOutput": "PUT_LEXICON_OUTPUT",
         "QuotaCode": "QUOTA_CODE",
+        "Recording": "RECORDING",
+        "RecordingData": "RECORDING_DATA",
         "ResourceNotFoundException": "RESOURCE_NOT_FOUND_EXCEPTION",
         "ResourceType": "RESOURCE_TYPE",
         "ServiceCode": "SERVICE_CODE",
@@ -108,14 +121,26 @@ _registry = ModelRegistry(
         "ValidationExceptionField": "VALIDATION_EXCEPTION_FIELD",
         "ValidationExceptionReason": "VALIDATION_EXCEPTION_REASON",
         "Voice": "VOICE",
+        "VoiceCreationData": "VOICE_CREATION_DATA",
         "VoiceId": "VOICE_ID",
+        "VoiceOrigin": "VOICE_ORIGIN",
+        "VoiceStatus": "VOICE_STATUS",
     },
     shape_names=frozenset(
         {
+            "AccessDeniedException",
             "AudioEvent",
+            "AudioFormat",
             "CloseStreamEvent",
+            "ConflictException",
+            "CreateVoiceInput",
+            "CreateVoiceOutput",
+            "CustomVoiceLanguageCode",
+            "CustomerManagedEncryption",
             "DeleteLexiconInput",
             "DeleteLexiconOutput",
+            "DeleteVoiceInput",
+            "DeleteVoiceOutput",
             "DescribeVoicesInput",
             "DescribeVoicesOutput",
             "Engine",
@@ -126,6 +151,8 @@ _registry = ModelRegistry(
             "GetLexiconOutput",
             "GetSpeechSynthesisTaskInput",
             "GetSpeechSynthesisTaskOutput",
+            "GetVoiceInput",
+            "GetVoiceOutput",
             "InvalidLexiconException",
             "InvalidNextTokenException",
             "InvalidS3BucketException",
@@ -155,6 +182,8 @@ _registry = ModelRegistry(
             "PutLexiconInput",
             "PutLexiconOutput",
             "QuotaCode",
+            "Recording",
+            "RecordingData",
             "ResourceNotFoundException",
             "ResourceType",
             "ServiceCode",
@@ -190,7 +219,10 @@ _registry = ModelRegistry(
             "ValidationExceptionField",
             "ValidationExceptionReason",
             "Voice",
+            "VoiceCreationData",
             "VoiceId",
+            "VoiceOrigin",
+            "VoiceStatus",
         }
     ),
     service_error="ServiceError",
@@ -198,10 +230,13 @@ _registry = ModelRegistry(
 
 _operation_data = {}
 _operation_names = (
+    "CREATE_VOICE",
     "DELETE_LEXICON",
+    "DELETE_VOICE",
     "DESCRIBE_VOICES",
     "GET_LEXICON",
     "GET_SPEECH_SYNTHESIS_TASK",
+    "GET_VOICE",
     "LIST_LEXICONS",
     "LIST_SPEECH_SYNTHESIS_TASKS",
     "LIST_TAGS_FOR_RESOURCE",
@@ -236,11 +271,37 @@ def __dir__():
     return sorted({*globals(), *_operation_names})
 
 
+_operation_data["CREATE_VOICE"] = (
+    "CREATE_VOICE",
+    (
+        "com.amazonaws.polly#AccessDeniedException",
+        "com.amazonaws.polly#InvalidTagParameterException",
+        "com.amazonaws.polly#ServiceFailureException",
+        "com.amazonaws.polly#ServiceQuotaExceededException",
+        "com.amazonaws.polly#ThrottlingException",
+        "com.amazonaws.polly#TooManyTagsException",
+        "com.amazonaws.polly#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DELETE_LEXICON"] = (
     "DELETE_LEXICON",
     (
         "com.amazonaws.polly#LexiconNotFoundException",
         "com.amazonaws.polly#ServiceFailureException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_VOICE"] = (
+    "DELETE_VOICE",
+    (
+        "com.amazonaws.polly#ConflictException",
+        "com.amazonaws.polly#ResourceNotFoundException",
+        "com.amazonaws.polly#ServiceFailureException",
+        "com.amazonaws.polly#ThrottlingException",
+        "com.amazonaws.polly#ValidationException",
     ),
     ("aws.auth#sigv4",),
 )
@@ -269,6 +330,17 @@ _operation_data["GET_SPEECH_SYNTHESIS_TASK"] = (
         "com.amazonaws.polly#InvalidTaskIdException",
         "com.amazonaws.polly#ServiceFailureException",
         "com.amazonaws.polly#SynthesisTaskNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_VOICE"] = (
+    "GET_VOICE",
+    (
+        "com.amazonaws.polly#ResourceNotFoundException",
+        "com.amazonaws.polly#ServiceFailureException",
+        "com.amazonaws.polly#ThrottlingException",
+        "com.amazonaws.polly#ValidationException",
     ),
     ("aws.auth#sigv4",),
 )
@@ -323,6 +395,8 @@ _operation_data["PUT_LEXICON"] = (
 _operation_data["START_SPEECH_SYNTHESIS_STREAM"] = (
     "START_SPEECH_SYNTHESIS_STREAM",
     (
+        "com.amazonaws.polly#ConflictException",
+        "com.amazonaws.polly#ResourceNotFoundException",
         "com.amazonaws.polly#ServiceFailureException",
         "com.amazonaws.polly#ServiceQuotaExceededException",
         "com.amazonaws.polly#ThrottlingException",
@@ -334,6 +408,7 @@ _operation_data["START_SPEECH_SYNTHESIS_STREAM"] = (
 _operation_data["START_SPEECH_SYNTHESIS_TASK"] = (
     "START_SPEECH_SYNTHESIS_TASK",
     (
+        "com.amazonaws.polly#ConflictException",
         "com.amazonaws.polly#EngineNotSupportedException",
         "com.amazonaws.polly#InvalidS3BucketException",
         "com.amazonaws.polly#InvalidS3KeyException",
@@ -343,6 +418,7 @@ _operation_data["START_SPEECH_SYNTHESIS_TASK"] = (
         "com.amazonaws.polly#LanguageNotSupportedException",
         "com.amazonaws.polly#LexiconNotFoundException",
         "com.amazonaws.polly#MarksNotSupportedForFormatException",
+        "com.amazonaws.polly#ResourceNotFoundException",
         "com.amazonaws.polly#ServiceFailureException",
         "com.amazonaws.polly#SsmlMarksNotSupportedForTextTypeException",
         "com.amazonaws.polly#TextLengthExceededException",
@@ -353,12 +429,14 @@ _operation_data["START_SPEECH_SYNTHESIS_TASK"] = (
 _operation_data["SYNTHESIZE_SPEECH"] = (
     "SYNTHESIZE_SPEECH",
     (
+        "com.amazonaws.polly#ConflictException",
         "com.amazonaws.polly#EngineNotSupportedException",
         "com.amazonaws.polly#InvalidSampleRateException",
         "com.amazonaws.polly#InvalidSsmlException",
         "com.amazonaws.polly#LanguageNotSupportedException",
         "com.amazonaws.polly#LexiconNotFoundException",
         "com.amazonaws.polly#MarksNotSupportedForFormatException",
+        "com.amazonaws.polly#ResourceNotFoundException",
         "com.amazonaws.polly#ServiceFailureException",
         "com.amazonaws.polly#SsmlMarksNotSupportedForTextTypeException",
         "com.amazonaws.polly#TextLengthExceededException",

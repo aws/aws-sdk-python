@@ -18,29 +18,20 @@ from ..models import (
     ActorSummary,
     AffectedSession,
     AgentInsightSummary,
-    AgentTracesConfig,
-    AgentTracesConfigDict,
     Amount,
     AmountDict,
-    AutomationStreamUpdate,
-    AutomationStreamUpdateDict,
     AvailableLimits,
+    AwsBillingX402PaymentInput,
+    AwsBillingX402PaymentInputDict,
+    AwsBillingX402PaymentOutput,
     BasicAuth,
     BasicAuthDict,
     BatchEvaluationSummary,
     BrowserAction,
     BrowserActionDict,
     BrowserActionResult,
-    BrowserEnterprisePolicy,
-    BrowserEnterprisePolicyDict,
-    BrowserExtension,
-    BrowserExtensionDict,
-    BrowserProfileConfiguration,
-    BrowserProfileConfigurationDict,
-    BrowserSessionStream,
     BrowserSessionSummary,
-    Certificate,
-    CertificateDict,
+    Capture,
     CloudWatchOutputConfig,
     CloudWatchOutputConfigDict,
     CodeInterpreterSessionSummary,
@@ -59,10 +50,6 @@ from ..models import (
     CryptoX402PaymentOutput,
     CustomDataIdentifier,
     CustomDataIdentifierDict,
-    DataSourceConfig,
-    DataSourceConfigDict,
-    DatasetExecutionConfig,
-    DatasetExecutionConfigDict,
     DatasetGenerationSummary,
     Descriptors,
     EmbeddedCryptoWallet,
@@ -71,24 +58,16 @@ from ..models import (
     EvaluationContentDict,
     EvaluationExpectedTrajectory,
     EvaluationExpectedTrajectoryDict,
-    EvaluationMetadata,
-    EvaluationMetadataDict,
-    Evaluator,
-    EvaluatorDict,
     Event,
     ExternalProxy,
     ExternalProxyDict,
     ExtractionConfig,
     ExtractionConfigDict,
-    ExtractionJob,
-    ExtractionJobDict,
     ExtractionJobFilterInput,
     ExtractionJobFilterInputDict,
     ExtractionJobMetadata,
     FilterInput,
     FilterInputDict,
-    GenerationSource,
-    GenerationSourceDict,
     GroundTruthSource,
     GroundTruthSourceDict,
     GroundTruthTurn,
@@ -99,38 +78,616 @@ from ..models import (
     HarnessAgentCoreCodeInterpreterConfigDict,
     HarnessAgentCoreGatewayConfig,
     HarnessAgentCoreGatewayConfigDict,
+    HarnessBedrockModelConfig,
+    HarnessBedrockModelConfigDict,
+    HarnessContentBlock,
     HarnessContentBlockDeltaEvent,
-    HarnessContentBlockStartEvent,
-    HarnessContentBlockStopEvent,
-    HarnessHookEvent,
-    HarnessInlineFunctionConfig,
-    HarnessInlineFunctionConfigDict,
-    HarnessMessage,
-    HarnessMessageDict,
-    HarnessMessageStartEvent,
-    HarnessMessageStopEvent,
-    HarnessMetadataEvent,
-    HarnessModelConfiguration,
-    HarnessModelConfigurationDict,
-    HarnessRemoteMcpConfig,
-    HarnessRemoteMcpConfigDict,
+    HarnessContentBlockDict,
+    HarnessContentBlockStart,
     ServiceError,
+    StripePrivyTokenRequestInput,
+    StripePrivyTokenRequestInputDict,
+    StripePrivyTokenResponseOutput,
+    StripeTokenRequestInput,
+    StripeTokenRequestInputDict,
+    StripeTokenResponseOutput,
+    SystemPromptRecommendationConfig,
+    SystemPromptRecommendationConfigDict,
+    SystemPromptRecommendationResult,
+    ThrottlingException,
+    ToolArguments,
+    ToolArgumentsDict,
     ToolDescriptionRecommendationConfig,
     ToolDescriptionRecommendationConfigDict,
     ToolDescriptionRecommendationResult,
     ToolsDefinition,
-    ToolsFileSystemConfiguration,
-    ToolsFileSystemConfigurationDict,
     Unit,
     UnitDict,
     ValidationException,
-    ViewPort,
-    ViewPortDict,
     WebSearchFilters,
     WebSearchFiltersDict,
     WebSearchResult,
+    WebSearchUserLocation,
+    WebSearchUserLocationDict,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class HarnessContentBlockStartEvent(_SerdeShape):
+    """Event indicating the start of a content block."""
+
+    content_block_index: int
+    """The index of the content block within the message."""
+    start: HarnessContentBlockStart
+    """The content block start payload."""
+
+@dataclass(kw_only=True)
+class HarnessContentBlockStopEvent(_SerdeShape):
+    """Event indicating the end of a content block."""
+
+    content_block_index: int
+    """The index of the content block that ended."""
+
+class HarnessConversationRole(UnknownEnumMixin, StrEnum):
+    USER = "user"
+    ASSISTANT = "assistant"
+
+@dataclass
+class HarnessGatewayOutboundAuthAwsIam(_SerdeShape):
+    """SigV4-sign requests using the agent's execution role."""
+
+    value: Unit
+
+@dataclass
+class HarnessGatewayOutboundAuthNone(_SerdeShape):
+    """No authentication."""
+
+    value: Unit
+
+@dataclass
+class HarnessGatewayOutboundAuthOauth(_SerdeShape):
+    """
+    OAuth 2.0 authentication via AgentCore Identity.
+
+    The `AUTHORIZATION_CODE` grant type is not supported for outbound
+    authentication from a harness to an AgentCore Gateway, even when
+    `defaultReturnUrl` is specified.
+    """
+
+    value: OAuthCredentialProvider
+
+@dataclass
+class HarnessGatewayOutboundAuthUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+HarnessGatewayOutboundAuth = Union[
+    HarnessGatewayOutboundAuthAwsIam
+    | HarnessGatewayOutboundAuthNone
+    | HarnessGatewayOutboundAuthOauth
+    | HarnessGatewayOutboundAuthUnknown
+]
+"""Authentication method for calling a Gateway."""
+
+class _HarnessGatewayOutboundAuthDeserializer:
+    def deserialize(
+        self, deserializer: ShapeDeserializer
+    ) -> HarnessGatewayOutboundAuth: ...
+
+class HarnessGatewayOutboundAuthAwsIamDict(TypedDict):
+    aws_iam: Unit | UnitDict
+    """SigV4-sign requests using the agent's execution role."""
+
+class HarnessGatewayOutboundAuthNoneDict(TypedDict):
+    none: Unit | UnitDict
+    """No authentication."""
+
+class HarnessGatewayOutboundAuthOauthDict(TypedDict):
+    oauth: OAuthCredentialProvider | OAuthCredentialProviderDict
+    """
+    OAuth 2.0 authentication via AgentCore Identity.
+
+    The `AUTHORIZATION_CODE` grant type is not supported for outbound
+    authentication from a harness to an AgentCore Gateway, even when
+    `defaultReturnUrl` is specified.
+    """
+
+HarnessGatewayOutboundAuthDict = Union[
+    HarnessGatewayOutboundAuthAwsIamDict
+    | HarnessGatewayOutboundAuthNoneDict
+    | HarnessGatewayOutboundAuthOauthDict
+]
+"""
+Dictionary form of `HarnessGatewayOutboundAuth`, setting exactly one
+variant.
+"""
+
+@dataclass(kw_only=True)
+class HarnessGeminiModelConfig(_SerdeShape):
+    """
+    Configuration for a Google Gemini model provider. Requires an API key
+    stored in AgentCore Identity.
+    """
+
+    model_id: str
+    """The Gemini model ID."""
+    api_key_arn: str
+    """The ARN of your Gemini API key on AgentCore Identity."""
+    max_tokens: int | None = ...
+    """
+    The maximum number of tokens to allow in the generated response per
+    iteration.
+    """
+    temperature: float | None = ...
+    """The temperature to set when calling the model."""
+    top_p: float | None = ...
+    """The topP set when calling the model."""
+    top_k: int | None = ...
+    """The topK set when calling the model."""
+    additional_params: Document | None = ...
+    """
+    Provider-specific parameters passed through to the Gemini model provider
+    unchanged.
+    """
+
+class HarnessGeminiModelConfigDict(TypedDict, total=False):
+    """Dictionary form of `HarnessGeminiModelConfig`."""
+
+    model_id: Required[str]
+    """The Gemini model ID."""
+    api_key_arn: Required[str]
+    """The ARN of your Gemini API key on AgentCore Identity."""
+    max_tokens: int | None
+    """
+    The maximum number of tokens to allow in the generated response per
+    iteration.
+    """
+    temperature: float | None
+    """The temperature to set when calling the model."""
+    top_p: float | None
+    """The topP set when calling the model."""
+    top_k: int | None
+    """The topK set when calling the model."""
+    additional_params: Document | None
+    """
+    Provider-specific parameters passed through to the Gemini model provider
+    unchanged.
+    """
+
+class HarnessHookDecision(UnknownEnumMixin, StrEnum):
+    ALLOW = "allow"
+    DENY = "deny"
+
+@dataclass(kw_only=True)
+class HarnessHookEvent(_SerdeShape):
+    """
+    A lifecycle hook event emitted in the invocation stream for visibility
+    into hook decisions.
+    """
+
+    hook_event_id: str
+    """The unique identifier for this hook event."""
+    name: str
+    """The name of the hook that ran."""
+    type: str
+    """The type of lifecycle hook event."""
+    decision: str | None = ...
+    """
+    The decision applied to the hook event. This field is present only for
+    blocking Lambda targets.
+    """
+    reason: str | None = ...
+    """The optional reason for the applied decision."""
+
+class HarnessHookEventType(UnknownEnumMixin, StrEnum):
+    BEFORE_TOOL_CALL = "before_tool_call"
+    AFTER_TOOL_CALL = "after_tool_call"
+    BEFORE_INVOCATION = "before_invocation"
+    AFTER_INVOCATION = "after_invocation"
+
+@dataclass(kw_only=True)
+class HarnessInlineFunctionConfig(_SerdeShape):
+    """
+    Configuration for an inline function tool. When the agent calls this
+    tool, the tool call is returned to the caller for external execution.
+    """
+
+    description: str
+    """Description of what the tool does, provided to the model."""
+    input_schema: Document
+    """JSON Schema describing the tool's input parameters."""
+
+class HarnessInlineFunctionConfigDict(TypedDict, total=False):
+    """Dictionary form of `HarnessInlineFunctionConfig`."""
+
+    description: Required[str]
+    """Description of what the tool does, provided to the model."""
+    input_schema: Required[Document]
+    """JSON Schema describing the tool's input parameters."""
+
+@dataclass(kw_only=True)
+class HarnessLiteLlmModelConfig(_SerdeShape):
+    """
+    Configuration for a LiteLLM model provider, enabling connection to
+    third-party model providers.
+    """
+
+    model_id: str
+    """The LiteLLM model identifier (e.g., \"anthropic/claude-3-sonnet\")."""
+    api_key_arn: str | None = ...
+    """
+    The ARN of the API key in AgentCore Identity for authenticating with the
+    model provider.
+    """
+    api_base: str | None = ...
+    """The base URL for the model provider's API endpoint."""
+    max_tokens: int | None = ...
+    """
+    The maximum number of tokens to allow in the generated response per
+    iteration.
+    """
+    temperature: float | None = ...
+    """The temperature to set when calling the model."""
+    top_p: float | None = ...
+    """The topP set when calling the model."""
+    additional_params: Document | None = ...
+    """
+    Provider-specific parameters passed through to the model provider
+    unchanged.
+    """
+
+class HarnessLiteLlmModelConfigDict(TypedDict, total=False):
+    """Dictionary form of `HarnessLiteLlmModelConfig`."""
+
+    model_id: Required[str]
+    """The LiteLLM model identifier (e.g., \"anthropic/claude-3-sonnet\")."""
+    api_key_arn: str | None
+    """
+    The ARN of the API key in AgentCore Identity for authenticating with the
+    model provider.
+    """
+    api_base: str | None
+    """The base URL for the model provider's API endpoint."""
+    max_tokens: int | None
+    """
+    The maximum number of tokens to allow in the generated response per
+    iteration.
+    """
+    temperature: float | None
+    """The temperature to set when calling the model."""
+    top_p: float | None
+    """The topP set when calling the model."""
+    additional_params: Document | None
+    """
+    Provider-specific parameters passed through to the model provider
+    unchanged.
+    """
+
+@dataclass(kw_only=True)
+class HarnessMessage(_SerdeShape):
+    """A message in the conversation."""
+
+    role: str
+    """The role of the message sender."""
+    content: list[HarnessContentBlock]
+    """The content blocks of the message."""
+
+class HarnessMessageDict(TypedDict, total=False):
+    """Dictionary form of `HarnessMessage`."""
+
+    role: Required[str]
+    """The role of the message sender."""
+    content: Required[Sequence[HarnessContentBlock | HarnessContentBlockDict]]
+    """The content blocks of the message."""
+
+@dataclass(kw_only=True)
+class HarnessMessageStartEvent(_SerdeShape):
+    """Event indicating the start of a message."""
+
+    role: str
+    """The role of the message sender."""
+
+@dataclass(kw_only=True)
+class HarnessMessageStopEvent(_SerdeShape):
+    """Event indicating the end of a message."""
+
+    stop_reason: str
+    """The reason the agent stopped generating."""
+
+@dataclass(kw_only=True)
+class HarnessMetadataEvent(_SerdeShape):
+    """Token usage and latency metrics for the invocation."""
+
+    usage: HarnessTokenUsage
+    """Token usage counts."""
+    metrics: HarnessStreamMetrics
+    """Latency metrics."""
+
+@dataclass
+class HarnessModelConfigurationBedrockModelConfig(_SerdeShape):
+    """Configuration for an Amazon Bedrock model."""
+
+    value: HarnessBedrockModelConfig
+
+@dataclass
+class HarnessModelConfigurationOpenAiModelConfig(_SerdeShape):
+    """Configuration for an OpenAI model."""
+
+    value: HarnessOpenAiModelConfig
+
+@dataclass
+class HarnessModelConfigurationGeminiModelConfig(_SerdeShape):
+    """Configuration for a Google Gemini model."""
+
+    value: HarnessGeminiModelConfig
+
+@dataclass
+class HarnessModelConfigurationLiteLlmModelConfig(_SerdeShape):
+    """
+    The LiteLLM model configuration for connecting to third-party model
+    providers.
+    """
+
+    value: HarnessLiteLlmModelConfig
+
+@dataclass
+class HarnessModelConfigurationUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+HarnessModelConfiguration = Union[
+    HarnessModelConfigurationBedrockModelConfig
+    | HarnessModelConfigurationOpenAiModelConfig
+    | HarnessModelConfigurationGeminiModelConfig
+    | HarnessModelConfigurationLiteLlmModelConfig
+    | HarnessModelConfigurationUnknown
+]
+"""Specification of which model to use."""
+
+class _HarnessModelConfigurationDeserializer:
+    def deserialize(
+        self, deserializer: ShapeDeserializer
+    ) -> HarnessModelConfiguration: ...
+
+class HarnessModelConfigurationBedrockModelConfigDict(TypedDict):
+    bedrock_model_config: HarnessBedrockModelConfig | HarnessBedrockModelConfigDict
+    """Configuration for an Amazon Bedrock model."""
+
+class HarnessModelConfigurationOpenAiModelConfigDict(TypedDict):
+    open_ai_model_config: HarnessOpenAiModelConfig | HarnessOpenAiModelConfigDict
+    """Configuration for an OpenAI model."""
+
+class HarnessModelConfigurationGeminiModelConfigDict(TypedDict):
+    gemini_model_config: HarnessGeminiModelConfig | HarnessGeminiModelConfigDict
+    """Configuration for a Google Gemini model."""
+
+class HarnessModelConfigurationLiteLlmModelConfigDict(TypedDict):
+    lite_llm_model_config: HarnessLiteLlmModelConfig | HarnessLiteLlmModelConfigDict
+    """
+    The LiteLLM model configuration for connecting to third-party model
+    providers.
+    """
+
+HarnessModelConfigurationDict = Union[
+    HarnessModelConfigurationBedrockModelConfigDict
+    | HarnessModelConfigurationOpenAiModelConfigDict
+    | HarnessModelConfigurationGeminiModelConfigDict
+    | HarnessModelConfigurationLiteLlmModelConfigDict
+]
+"""
+Dictionary form of `HarnessModelConfiguration`, setting exactly one
+variant.
+"""
+
+class HarnessOpenAiApiFormat(UnknownEnumMixin, StrEnum):
+    CHAT_COMPLETIONS = "chat_completions"
+    """Use the Chat Completions API format."""
+    RESPONSES = "responses"
+    """Use the Responses API format."""
+
+@dataclass(kw_only=True)
+class HarnessOpenAiModelConfig(_SerdeShape):
+    """
+    Configuration for an OpenAI model provider. Requires an API key stored
+    in AgentCore Identity.
+    """
+
+    model_id: str
+    """The OpenAI model ID."""
+    api_key_arn: str
+    """The ARN of your OpenAI API key on AgentCore Identity."""
+    api_base: str | None = ...
+    """Optional custom endpoint URL for an OpenAI-compatible endpoint."""
+    max_tokens: int | None = ...
+    """
+    The maximum number of tokens to allow in the generated response per
+    iteration.
+    """
+    temperature: float | None = ...
+    """The temperature to set when calling the model."""
+    top_p: float | None = ...
+    """The topP set when calling the model."""
+    api_format: str | None = ...
+    """The API format to use when calling the OpenAI provider."""
+    additional_params: Document | None = ...
+    """
+    Provider-specific parameters passed through to the model provider
+    unchanged.
+    """
+
+class HarnessOpenAiModelConfigDict(TypedDict, total=False):
+    """Dictionary form of `HarnessOpenAiModelConfig`."""
+
+    model_id: Required[str]
+    """The OpenAI model ID."""
+    api_key_arn: Required[str]
+    """The ARN of your OpenAI API key on AgentCore Identity."""
+    api_base: str | None
+    """Optional custom endpoint URL for an OpenAI-compatible endpoint."""
+    max_tokens: int | None
+    """
+    The maximum number of tokens to allow in the generated response per
+    iteration.
+    """
+    temperature: float | None
+    """The temperature to set when calling the model."""
+    top_p: float | None
+    """The topP set when calling the model."""
+    api_format: str | None
+    """The API format to use when calling the OpenAI provider."""
+    additional_params: Document | None
+    """
+    Provider-specific parameters passed through to the model provider
+    unchanged.
+    """
+
+@dataclass
+class HarnessReasoningContentBlockReasoningText(_SerdeShape):
+    """The reasoning text."""
+
+    value: HarnessReasoningTextBlock
+
+@dataclass
+class HarnessReasoningContentBlockRedactedContent(_SerdeShape):
+    """Redacted reasoning content."""
+
+    value: bytes
+
+@dataclass
+class HarnessReasoningContentBlockUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+HarnessReasoningContentBlock = Union[
+    HarnessReasoningContentBlockReasoningText
+    | HarnessReasoningContentBlockRedactedContent
+    | HarnessReasoningContentBlockUnknown
+]
+"""Reasoning content from the model."""
+
+class _HarnessReasoningContentBlockDeserializer:
+    def deserialize(
+        self, deserializer: ShapeDeserializer
+    ) -> HarnessReasoningContentBlock: ...
+
+class HarnessReasoningContentBlockReasoningTextDict(TypedDict):
+    reasoning_text: HarnessReasoningTextBlock | HarnessReasoningTextBlockDict
+    """The reasoning text."""
+
+class HarnessReasoningContentBlockRedactedContentDict(TypedDict):
+    redacted_content: bytes
+    """Redacted reasoning content."""
+
+HarnessReasoningContentBlockDict = Union[
+    HarnessReasoningContentBlockReasoningTextDict
+    | HarnessReasoningContentBlockRedactedContentDict
+]
+"""
+Dictionary form of `HarnessReasoningContentBlock`, setting exactly one
+variant.
+"""
+
+@dataclass
+class HarnessReasoningContentBlockDeltaText(_SerdeShape):
+    """Reasoning text delta."""
+
+    value: str
+
+@dataclass
+class HarnessReasoningContentBlockDeltaRedactedContent(_SerdeShape):
+    """Redacted reasoning content."""
+
+    value: bytes
+
+@dataclass
+class HarnessReasoningContentBlockDeltaSignature(_SerdeShape):
+    """Signature for the reasoning content."""
+
+    value: str
+
+@dataclass
+class HarnessReasoningContentBlockDeltaUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+HarnessReasoningContentBlockDelta = Union[
+    HarnessReasoningContentBlockDeltaText
+    | HarnessReasoningContentBlockDeltaRedactedContent
+    | HarnessReasoningContentBlockDeltaSignature
+    | HarnessReasoningContentBlockDeltaUnknown
+]
+"""A delta update to a reasoning content block."""
+
+class _HarnessReasoningContentBlockDeltaDeserializer:
+    def deserialize(
+        self, deserializer: ShapeDeserializer
+    ) -> HarnessReasoningContentBlockDelta: ...
+
+@dataclass(kw_only=True)
+class HarnessReasoningTextBlock(_SerdeShape):
+    """A block of reasoning text from the model."""
+
+    text: str
+    """The reasoning text."""
+    signature: str | None = ...
+    """Signature for verifying the reasoning content."""
+
+class HarnessReasoningTextBlockDict(TypedDict, total=False):
+    """Dictionary form of `HarnessReasoningTextBlock`."""
+
+    text: Required[str]
+    """The reasoning text."""
+    signature: str | None
+    """Signature for verifying the reasoning content."""
+
+@dataclass(kw_only=True)
+class HarnessRemoteMcpConfig(_SerdeShape):
+    """Configuration for connecting to a remote MCP server."""
+
+    url: str
+    """URL of the MCP endpoint."""
+    headers: dict[str, str] | None = ...
+    """Custom headers to include when connecting to the remote MCP server."""
+    outbound_auth: HarnessRemoteMcpOutboundAuth | None = ...
+    """
+    How the harness authenticates to this MCP server. Defaults to no
+    authentication.
+    """
+
+class HarnessRemoteMcpConfigDict(TypedDict, total=False):
+    """Dictionary form of `HarnessRemoteMcpConfig`."""
+
+    url: Required[str]
+    """URL of the MCP endpoint."""
+    headers: Mapping[str, str] | None
+    """Custom headers to include when connecting to the remote MCP server."""
+    outbound_auth: (
+        HarnessRemoteMcpOutboundAuth | HarnessRemoteMcpOutboundAuthDict | None
+    )
+    """
+    How the harness authenticates to this MCP server. Defaults to no
+    authentication.
+    """
 
 @dataclass
 class HarnessRemoteMcpOutboundAuthAwsIam(_SerdeShape):
@@ -905,6 +1462,69 @@ IngestPayloadTypeDict = Union[
     IngestPayloadTypeConversationalDict | IngestPayloadTypeJsonDict
 ]
 """Dictionary form of `IngestPayloadType`, setting exactly one variant."""
+
+@dataclass(kw_only=True)
+class InitiatePaymentIntentInput(_SerdeShape):
+    """Request structure for initiating a payment intent with a connector"""
+
+    user_id: str | None = ...
+    """The user ID associated with this payment intent."""
+    agent_name: str | None = ...
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: str | None = ...
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: str | None = ...
+    """The ID of the payment intent to initiate."""
+    client_token: str | None = ...
+    """
+    Idempotency token to ensure request uniqueness. This field is
+    autopopulated if not provided.
+    """
+
+class InitiatePaymentIntentInputDict(TypedDict, total=False):
+    """Dictionary form of `InitiatePaymentIntentInput`."""
+
+    user_id: str | None
+    """The user ID associated with this payment intent."""
+    agent_name: str | None
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: Required[str]
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: Required[str]
+    """The ID of the payment intent to initiate."""
+    client_token: str | None
+    """
+    Idempotency token to ensure request uniqueness. This field is
+    autopopulated if not provided.
+    """
+
+@dataclass(kw_only=True)
+class InitiatePaymentIntentOutput(_SerdeShape):
+    """Response structure for initiating a payment intent"""
+
+    payment_manager_arn: str
+    """The ARN of the payment manager."""
+    payment_connector_id: str
+    """The ID of the payment connector that was initiated."""
+    payment_intent_id: str
+    """The ID of the payment intent that was initiated."""
+    partner_intent_reference: str
+    """The partner reference identifier needed for frontend rendering."""
+    partner_intent_data: Document
+    """
+    Partner intent data needed for frontend rendering (stringified JSON or
+    encrypted string). For the SETUP capture strategy (save-and-reuse), this
+    carries the Stripe-hosted Checkout Session URL the buyer opens to save a
+    payment method with no charge --- the setup Checkout Session is created
+    here, during InitiatePaymentIntent, not at CreatePaymentIntent.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class InlineGroundTruth(_SerdeShape):
@@ -2093,6 +2713,17 @@ class InvokeWebSearchInput(_SerdeShape):
     """The maximum number of results to return. Defaults to 25."""
     filters: WebSearchFilters | None = ...
     """The filters to apply to the search results."""
+    user_location: WebSearchUserLocation | None = ...
+    """
+    `userLocation` may allow for Web Search results to be refined for that
+    location. This is done by supplying a `country`. The field is optional.
+
+    The value is checked against assigned ISO 3166-1 alpha-2 codes, so
+    unassigned and user-assigned codes such as `UK` and `XK`, empty or
+    whitespace-only values are rejected. An omitted value is treated as
+    absent. Without location, as a fallback Web Search may use your query to
+    localize results or default to `en_US`.
+    """
 
 class InvokeWebSearchInputDict(TypedDict, total=False):
     """Dictionary form of `InvokeWebSearchInput`."""
@@ -2108,6 +2739,17 @@ class InvokeWebSearchInputDict(TypedDict, total=False):
     """The maximum number of results to return. Defaults to 25."""
     filters: WebSearchFilters | WebSearchFiltersDict | None
     """The filters to apply to the search results."""
+    user_location: WebSearchUserLocation | WebSearchUserLocationDict | None
+    """
+    `userLocation` may allow for Web Search results to be refined for that
+    location. This is done by supplying a `country`. The field is optional.
+
+    The value is checked against assigned ISO 3166-1 alpha-2 codes, so
+    unassigned and user-assigned codes such as `UK` and `XK`, empty or
+    whitespace-only values are rejected. An omitted value is treated as
+    absent. Without location, as a fallback Web Search may use your query to
+    localize results or default to `en_US`.
+    """
 
 @dataclass(kw_only=True)
 class InvokeWebSearchOutput(_SerdeShape):
@@ -2122,6 +2764,18 @@ class InvokeWebSearchOutput(_SerdeShape):
     to investigate a call. Members of the metadata are individually
     optional.
     """
+
+class JwkEllipticCurve(UnknownEnumMixin, StrEnum):
+    """The elliptic curve of a JSON Web Key."""
+
+    P256 = "P-256"
+    P384 = "P-384"
+    P521 = "P-521"
+
+class JwkKeyType(UnknownEnumMixin, StrEnum):
+    """The JSON Web Key type."""
+
+    EC = "EC"
 
 @dataclass(kw_only=True)
 class KeyPressArguments(_SerdeShape):
@@ -3878,6 +4532,39 @@ class MemoryRecordUpdateInputDict(TypedDict, total=False):
     """Metadata key-value pairs to be stored with the memory record."""
 
 @dataclass(kw_only=True)
+class Merchant(_SerdeShape):
+    """
+    A merchant (payee) that receives the payment. Copied into the Payment
+    Mandate `payee` from trusted server state when the buyer confirms; the
+    agent does not supply it at authorization.
+    """
+
+    name: str
+    """
+    The merchant name. The widget shows it to the buyer on the Trusted
+    Surface.
+    """
+    website: str | None = ...
+    """
+    The optional website URL. The widget shows it so the buyer can confirm
+    the payee.
+    """
+
+class MerchantDict(TypedDict, total=False):
+    """Dictionary form of `Merchant`."""
+
+    name: Required[str]
+    """
+    The merchant name. The widget shows it to the buyer on the Trusted
+    Surface.
+    """
+    website: str | None
+    """
+    The optional website URL. The widget shows it so the buyer can confirm
+    the payee.
+    """
+
+@dataclass(kw_only=True)
 class MessageMetadata(_SerdeShape):
     """Metadata information associated with this message."""
 
@@ -4436,6 +5123,16 @@ class PaymentInputMpp(_SerdeShape):
     value: MppPaymentInput
 
 @dataclass
+class PaymentInputAwsBillingX402(_SerdeShape):
+    """
+    Input for an Amazon Web Services Billing x402 payment, which pays an
+    Amazon Web Services Marketplace seller's quote and charges it to the
+    Amazon Web Services account that owns the payment manager.
+    """
+
+    value: AwsBillingX402PaymentInput
+
+@dataclass
 class PaymentInputUnknown(_SerdeShape):
     """
     Represents an unknown variant. If you receive this value, you will need
@@ -4445,7 +5142,12 @@ class PaymentInputUnknown(_SerdeShape):
 
     tag: str
 
-PaymentInput = Union[PaymentInputCryptoX402 | PaymentInputMpp | PaymentInputUnknown]
+PaymentInput = Union[
+    PaymentInputCryptoX402
+    | PaymentInputMpp
+    | PaymentInputAwsBillingX402
+    | PaymentInputUnknown
+]
 """The payment input details, which vary by payment type."""
 
 class _PaymentInputDeserializer:
@@ -4464,7 +5166,17 @@ class PaymentInputMppDict(TypedDict):
     Provide exactly one challenge per request.
     """
 
-PaymentInputDict = Union[PaymentInputCryptoX402Dict | PaymentInputMppDict]
+class PaymentInputAwsBillingX402Dict(TypedDict):
+    aws_billing_x402: AwsBillingX402PaymentInput | AwsBillingX402PaymentInputDict
+    """
+    Input for an Amazon Web Services Billing x402 payment, which pays an
+    Amazon Web Services Marketplace seller's quote and charges it to the
+    Amazon Web Services account that owns the payment manager.
+    """
+
+PaymentInputDict = Union[
+    PaymentInputCryptoX402Dict | PaymentInputMppDict | PaymentInputAwsBillingX402Dict
+]
 """Dictionary form of `PaymentInput`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
@@ -4561,6 +5273,279 @@ class PaymentInstrumentType(UnknownEnumMixin, StrEnum):
 
     EMBEDDED_CRYPTO_WALLET = "EMBEDDED_CRYPTO_WALLET"
 
+@dataclass(kw_only=True)
+class PaymentIntent(_SerdeShape):
+    """Represents a payment intent"""
+
+    payment_intent_id: str
+    """The unique identifier for this payment intent."""
+    payment_manager_arn: str
+    """The ARN of the payment manager that owns this payment intent."""
+    version: int
+    """The immutable version represented by this response."""
+    buyer_approval_status: str
+    """Buyer Approval state for the current PaymentIntent version."""
+    payment_connector_id: str
+    """The single connector selected when this payment intent was created."""
+    checkout_details: PaymentIntentCheckoutDetails
+    """The checkout details for this payment intent."""
+    status: str
+    """The current status of this payment intent."""
+    capture_strategy: str | None = ...
+    """
+    The capture timing strategy for this intent (INSTANT | FUTURE). Set at
+    CreatePaymentIntent.
+    """
+    authorized_amount: PaymentIntentAmount | None = ...
+    """
+    The amount held at Authorize (for FUTURE); normally equal to
+    checkoutDetails.totalAmount.
+    """
+    captured_amount: PaymentIntentAmount | None = ...
+    """The cumulative amount captured across all captures (aggregate roll-up)."""
+    partner_intent_reference: str | None = ...
+    """The PSP session reference created by InitiatePaymentIntent."""
+    partner_authorization_reference: str | None = ...
+    """
+    The provider authorization reference produced at Authorize (Stripe pi_,
+    PayPal authorization_id, Amazon Pay chargeId). Consumed by
+    CapturePaymentIntent and CancelPaymentIntent.
+    """
+    captures: list[Capture] | None = ...
+    """
+    The captures created against this intent (populated on Get). Empty until
+    first capture.
+    """
+    created_at: datetime
+    """The timestamp when this payment intent was created."""
+    updated_at: datetime
+    """The timestamp when this payment intent was last updated."""
+
+@dataclass(kw_only=True)
+class PaymentIntentAmount(_SerdeShape):
+    """
+    Money amount with currency for payment intents, captures, and the
+    mandates and buyer approvals that bind to them. Separate from
+    `Amount`, which payment sessions use, so the currencies supported for
+    traditional commerce can grow without widening session budgets.
+    """
+
+    value: str
+    """The numeric value of the amount."""
+    currency: str
+    """The currency code for this amount."""
+
+class PaymentIntentAmountDict(TypedDict, total=False):
+    """Dictionary form of `PaymentIntentAmount`."""
+
+    value: Required[str]
+    """The numeric value of the amount."""
+    currency: Required[str]
+    """The currency code for this amount."""
+
+@dataclass(kw_only=True)
+class PaymentIntentAmountBreakdown(_SerdeShape):
+    """
+    The non-item parts of a payment intent's total. Each amount is
+    optional, must be zero or more, and must be in the same currency as
+    `totalAmount`.
+    """
+
+    shipping: PaymentIntentAmount | None = ...
+    """The shipping charge for the order."""
+    tax: PaymentIntentAmount | None = ...
+    """The tax charged on the order."""
+    discount: PaymentIntentAmount | None = ...
+    """
+    The discount applied to the order, as a positive amount that is
+    subtracted from the total.
+    """
+
+class PaymentIntentAmountBreakdownDict(TypedDict, total=False):
+    """Dictionary form of `PaymentIntentAmountBreakdown`."""
+
+    shipping: PaymentIntentAmount | PaymentIntentAmountDict | None
+    """The shipping charge for the order."""
+    tax: PaymentIntentAmount | PaymentIntentAmountDict | None
+    """The tax charged on the order."""
+    discount: PaymentIntentAmount | PaymentIntentAmountDict | None
+    """
+    The discount applied to the order, as a positive amount that is
+    subtracted from the total.
+    """
+
+@dataclass(kw_only=True)
+class PaymentIntentCheckoutDetails(_SerdeShape):
+    """Checkout details for a payment intent"""
+
+    line_items: list[PaymentLineItem] | None = ...
+    """
+    The line items included in this payment intent. When present, the
+    service requires the sum of `amount` × `quantity` across them, plus
+    `amountBreakdown.shipping` and `amountBreakdown.tax`, minus
+    `amountBreakdown.discount`, to equal `totalAmount`, or, for a SETUP
+    intent whose `totalAmount` is an UPTO ceiling, not to exceed it.
+    """
+    total_amount: PaymentIntentAmount
+    """The total amount for this payment intent."""
+    amount_breakdown: PaymentIntentAmountBreakdown | None = ...
+    """
+    The shipping, tax and discount that make up `totalAmount` alongside
+    the line items. Optional; absent means none of them apply.
+    """
+    amount_mode: str | None = ...
+    """
+    How to interpret totalAmount. EXACT (default) charges totalAmount
+    exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse
+    flow: off-session charges accumulate up to it, and the service rejects
+    any charge that would take the total above it. Optional; absent means
+    EXACT, so existing callers are unaffected.
+    """
+    return_url: str | None = ...
+    """The URL to redirect to after payment selection."""
+    reference_id: str | None = ...
+    """
+    The merchant's reference identifier. The service sends it to the
+    payment provider. Optional.
+    """
+    merchant: Merchant
+    """
+    The merchant (payee) that receives this payment. The service copies it
+    into the Payment Mandate `payee` when the buyer confirms, so the payee
+    is trusted server state --- the agent does not supply it at
+    authorization.
+    """
+
+class PaymentIntentCheckoutDetailsDict(TypedDict, total=False):
+    """Dictionary form of `PaymentIntentCheckoutDetails`."""
+
+    line_items: Sequence[PaymentLineItem | PaymentLineItemDict] | None
+    """
+    The line items included in this payment intent. When present, the
+    service requires the sum of `amount` × `quantity` across them, plus
+    `amountBreakdown.shipping` and `amountBreakdown.tax`, minus
+    `amountBreakdown.discount`, to equal `totalAmount`, or, for a SETUP
+    intent whose `totalAmount` is an UPTO ceiling, not to exceed it.
+    """
+    total_amount: Required[PaymentIntentAmount | PaymentIntentAmountDict]
+    """The total amount for this payment intent."""
+    amount_breakdown: (
+        PaymentIntentAmountBreakdown | PaymentIntentAmountBreakdownDict | None
+    )
+    """
+    The shipping, tax and discount that make up `totalAmount` alongside
+    the line items. Optional; absent means none of them apply.
+    """
+    amount_mode: str | None
+    """
+    How to interpret totalAmount. EXACT (default) charges totalAmount
+    exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse
+    flow: off-session charges accumulate up to it, and the service rejects
+    any charge that would take the total above it. Optional; absent means
+    EXACT, so existing callers are unaffected.
+    """
+    return_url: str | None
+    """The URL to redirect to after payment selection."""
+    reference_id: str | None
+    """
+    The merchant's reference identifier. The service sends it to the
+    payment provider. Optional.
+    """
+    merchant: Required[Merchant | MerchantDict]
+    """
+    The merchant (payee) that receives this payment. The service copies it
+    into the Payment Mandate `payee` when the buyer confirms, so the payee
+    is trusted server state --- the agent does not supply it at
+    authorization.
+    """
+
+class PaymentIntentCurrency(UnknownEnumMixin, StrEnum):
+    """
+    Currency codes supported for payment intents. The charge currency must
+    be one the merchant's payment partner account accepts.
+    """
+
+    USD = "USD"
+    EUR = "EUR"
+
+class PaymentIntentStatus(UnknownEnumMixin, StrEnum):
+    """The status of a payment intent"""
+
+    CREATED = "CREATED"
+    """Payment intent has been created."""
+    INITIATED = "INITIATED"
+    """Payment intent has been initiated with a partner."""
+    AUTHORIZED = "AUTHORIZED"
+    """
+    Funds have been authorized (held) but not yet captured (FUTURE capture
+    strategy).
+    """
+    PARTIALLY_CAPTURED = "PARTIALLY_CAPTURED"
+    """
+    Part of the authorized funds has been captured; further captures may
+    follow. For SETUP (save-and-reuse), part of the UPTO ceiling has been
+    charged off-session; further charges may follow until the ceiling is
+    reached.
+    """
+    CAPTURED = "CAPTURED"
+    """Funds have been captured."""
+    FAILED = "FAILED"
+    """The payment failed (decline, authorization expiry, or terminal error)."""
+    CANCELLED = "CANCELLED"
+    """
+    Payment intent has been cancelled (abandoned before authorization, or
+    authorization voided).
+    """
+    SAVE_PENDING = "SAVE_PENDING"
+    """
+    SETUP (save-and-reuse): the Stripe-hosted setup Checkout Session was
+    created at InitiatePaymentIntent and is waiting for the buyer to save a
+    payment method.
+    """
+    SAVED = "SAVED"
+    """
+    SETUP (save-and-reuse): a payment method was saved and can be charged
+    off-session later.
+    """
+    SAVE_FAILED = "SAVE_FAILED"
+    """
+    SETUP (save-and-reuse): the buyer abandoned or failed the hosted save.
+    Terminal.
+    """
+    REAUTH_REQUIRED = "REAUTH_REQUIRED"
+    """
+    SETUP (save-and-reuse): the first off-session charge needs the buyer to
+    authenticate again. Terminal. A later charge that needs authentication
+    fails without changing a PARTIALLY_CAPTURED intent.
+    """
+    PAYMENT_DECLINED = "PAYMENT_DECLINED"
+    """
+    SETUP (save-and-reuse): the first off-session charge against the saved
+    method was declined. Terminal. A later declined charge fails without
+    changing a PARTIALLY_CAPTURED intent.
+    """
+
+@dataclass(kw_only=True)
+class PaymentLineItem(_SerdeShape):
+    """A line item in a payment intent"""
+
+    sku: str
+    """The SKU identifier for this line item."""
+    quantity: int
+    """The quantity of this line item. Defaults to 1 if not specified."""
+    amount: PaymentIntentAmount
+    """The unit price of one item. The line total is `amount` × `quantity`."""
+
+class PaymentLineItemDict(TypedDict, total=False):
+    """Dictionary form of `PaymentLineItem`."""
+
+    sku: Required[str]
+    """The SKU identifier for this line item."""
+    quantity: Required[int]
+    """The quantity of this line item. Defaults to 1 if not specified."""
+    amount: Required[PaymentIntentAmount | PaymentIntentAmountDict]
+    """The unit price of one item. The line total is `amount` × `quantity`."""
+
 @dataclass
 class PaymentOutputCryptoX402(_SerdeShape):
     """Output from a crypto X402 payment."""
@@ -4574,6 +5559,12 @@ class PaymentOutputMpp(_SerdeShape):
     value: MppPaymentOutput
 
 @dataclass
+class PaymentOutputAwsBillingX402(_SerdeShape):
+    """Output from an Amazon Web Services Billing x402 payment."""
+
+    value: AwsBillingX402PaymentOutput
+
+@dataclass
 class PaymentOutputUnknown(_SerdeShape):
     """
     Represents an unknown variant. If you receive this value, you will need
@@ -4583,7 +5574,12 @@ class PaymentOutputUnknown(_SerdeShape):
 
     tag: str
 
-PaymentOutput = Union[PaymentOutputCryptoX402 | PaymentOutputMpp | PaymentOutputUnknown]
+PaymentOutput = Union[
+    PaymentOutputCryptoX402
+    | PaymentOutputMpp
+    | PaymentOutputAwsBillingX402
+    | PaymentOutputUnknown
+]
 """The payment output details, which vary by payment type."""
 
 class _PaymentOutputDeserializer:
@@ -4652,6 +5648,21 @@ class PaymentTokenRequestInputStripePrivyTokenRequest(_SerdeShape):
     value: StripePrivyTokenRequestInput
 
 @dataclass
+class PaymentTokenRequestInputStripeTokenRequest(_SerdeShape):
+    """
+    Request for the Stripe restricted key that the credential provider
+    stores.
+    """
+
+    value: StripeTokenRequestInput
+
+@dataclass
+class PaymentTokenRequestInputPayPalTokenRequest(_SerdeShape):
+    """Request for a short-lived PayPal OAuth2 access token."""
+
+    value: PayPalTokenRequestInput
+
+@dataclass
 class PaymentTokenRequestInputUnknown(_SerdeShape):
     """
     Represents an unknown variant. If you receive this value, you will need
@@ -4664,6 +5675,8 @@ class PaymentTokenRequestInputUnknown(_SerdeShape):
 PaymentTokenRequestInput = Union[
     PaymentTokenRequestInputCoinbaseCdpTokenRequest
     | PaymentTokenRequestInputStripePrivyTokenRequest
+    | PaymentTokenRequestInputStripeTokenRequest
+    | PaymentTokenRequestInputPayPalTokenRequest
     | PaymentTokenRequestInputUnknown
 ]
 """Vendor-specific token request configuration."""
@@ -4685,9 +5698,22 @@ class PaymentTokenRequestInputStripePrivyTokenRequestDict(TypedDict):
     )
     """The Stripe Privy token request."""
 
+class PaymentTokenRequestInputStripeTokenRequestDict(TypedDict):
+    stripe_token_request: StripeTokenRequestInput | StripeTokenRequestInputDict
+    """
+    Request for the Stripe restricted key that the credential provider
+    stores.
+    """
+
+class PaymentTokenRequestInputPayPalTokenRequestDict(TypedDict):
+    pay_pal_token_request: PayPalTokenRequestInput | PayPalTokenRequestInputDict
+    """Request for a short-lived PayPal OAuth2 access token."""
+
 PaymentTokenRequestInputDict = Union[
     PaymentTokenRequestInputCoinbaseCdpTokenRequestDict
     | PaymentTokenRequestInputStripePrivyTokenRequestDict
+    | PaymentTokenRequestInputStripeTokenRequestDict
+    | PaymentTokenRequestInputPayPalTokenRequestDict
 ]
 """
 Dictionary form of `PaymentTokenRequestInput`, setting exactly one
@@ -4707,6 +5733,21 @@ class PaymentTokenResponseOutputStripePrivyTokenResponse(_SerdeShape):
     value: StripePrivyTokenResponseOutput
 
 @dataclass
+class PaymentTokenResponseOutputStripeTokenResponse(_SerdeShape):
+    """The Stripe restricted key that the credential provider stores."""
+
+    value: StripeTokenResponseOutput
+
+@dataclass
+class PaymentTokenResponseOutputPayPalTokenResponse(_SerdeShape):
+    """
+    The short-lived PayPal OAuth2 access token and the environment it is
+    valid in.
+    """
+
+    value: PayPalTokenResponseOutput
+
+@dataclass
 class PaymentTokenResponseOutputUnknown(_SerdeShape):
     """
     Represents an unknown variant. If you receive this value, you will need
@@ -4719,6 +5760,8 @@ class PaymentTokenResponseOutputUnknown(_SerdeShape):
 PaymentTokenResponseOutput = Union[
     PaymentTokenResponseOutputCoinbaseCdpTokenResponse
     | PaymentTokenResponseOutputStripePrivyTokenResponse
+    | PaymentTokenResponseOutputStripeTokenResponse
+    | PaymentTokenResponseOutputPayPalTokenResponse
     | PaymentTokenResponseOutputUnknown
 ]
 """Vendor-specific token response configuration."""
@@ -4733,6 +5776,54 @@ class PaymentType(UnknownEnumMixin, StrEnum):
 
     CRYPTO_X402 = "CRYPTO_X402"
     MPP = "MPP"
+    AWS_BILLING_X402 = "AWS_BILLING_X402"
+
+class PayPalEnvironmentType(UnknownEnumMixin, StrEnum):
+    """
+    PayPal API environment. LIVE for production (api-m.paypal.com), SANDBOX
+    for test (api-m.sandbox.paypal.com).
+    """
+
+    LIVE = "LIVE"
+    SANDBOX = "SANDBOX"
+
+@dataclass(kw_only=True)
+class PayPalTokenRequestInput(_SerdeShape):
+    """
+    PayPal token request. Takes no parameters. The service mints a
+    short-lived OAuth2 bearer from the credential provider's PayPal client
+    ID and client secret.
+    """
+
+class PayPalTokenRequestInputDict(TypedDict, total=False):
+    """Dictionary form of `PayPalTokenRequestInput`."""
+
+@dataclass(kw_only=True)
+class PayPalTokenResponseOutput(_SerdeShape):
+    """
+    PayPal token response carrying the short-lived OAuth2 bearer and the
+    environment it is valid in.
+    """
+
+    bearer_token: str
+    """
+    Bearer credential for the Authorization header. A short-lived OAuth2
+    access token minted from the merchant's clientId/clientSecret. The
+    caller applies it as `Authorization: Bearer `<bearertoken>`{=html}`.
+    """
+    token_expiry: int | None = ...
+    """Unix timestamp (seconds) when the bearer token expires."""
+    scope: str | None = ...
+    """
+    Space-delimited OAuth2 scopes granted to the token, when PayPal returns
+    them.
+    """
+    environment: str | None = ...
+    """
+    The provider's PayPal environment. The bearer is valid only against
+    this environment's API: https://api-m.paypal.com for LIVE,
+    https://api-m.sandbox.paypal.com for SANDBOX.
+    """
 
 @dataclass(kw_only=True)
 class PerVariantOnlineEvaluationConfig(_SerdeShape):
@@ -4773,7 +5864,14 @@ class ProcessPaymentInput(_SerdeShape):
     payment_session_id: str | None = ...
     """The ID of the payment session."""
     payment_instrument_id: str | None = ...
-    """The ID of the payment instrument to use."""
+    """
+    The ID of the payment instrument to use. For the `CRYPTO_X402` and `MPP`
+    payment types, specify the ID of a payment instrument that you created.
+    For the `AWS_BILLING_X402` payment type, specify the service-managed
+    instrument ID `aws.agentcorepayments.awsbilling.v1`. You don't create
+    this instrument; it's available for any payment manager that has an
+    Amazon Web Services Billing payment connector.
+    """
     payment_type: str | None = ...
     """The type of payment to process."""
     payment_input: PaymentInput | None = ...
@@ -4798,7 +5896,14 @@ class ProcessPaymentInputDict(TypedDict, total=False):
     payment_session_id: Required[str]
     """The ID of the payment session."""
     payment_instrument_id: Required[str]
-    """The ID of the payment instrument to use."""
+    """
+    The ID of the payment instrument to use. For the `CRYPTO_X402` and `MPP`
+    payment types, specify the ID of a payment instrument that you created.
+    For the `AWS_BILLING_X402` payment type, specify the service-managed
+    instrument ID `aws.agentcorepayments.awsbilling.v1`. You don't create
+    this instrument; it's available for any payment manager that has an
+    Amazon Web Services Billing payment connector.
+    """
     payment_type: Required[str]
     """The type of payment to process."""
     payment_input: Required[PaymentInput | PaymentInputDict]
@@ -4822,7 +5927,11 @@ class ProcessPaymentOutput(_SerdeShape):
     payment_session_id: str
     """The ID of the payment session used."""
     payment_instrument_id: str
-    """The ID of the payment instrument used."""
+    """
+    The ID of the payment instrument used. For the `AWS_BILLING_X402`
+    payment type, this is the service-managed instrument ID
+    `aws.agentcorepayments.awsbilling.v1`.
+    """
     payment_type: str
     """The type of payment processed."""
     status: str
@@ -4995,9 +6104,9 @@ class PublishedDateFilter(_SerdeShape):
     published_before: datetime | None = ...
     """
     The latest publication time of the results, inclusive. A date without a
-    time, such as one passed to the AWS CLI, means midnight UTC. To include
-    a whole day, use the last second of that day, for example
-    `2026-01-31T23:59:59Z`.
+    time, such as one passed to the Amazon Web Services CLI, means midnight
+    UTC. To include a whole day, use the last second of that day, for
+    example `2026-01-31T23:59:59Z`.
     """
 
 class PublishedDateFilterDict(TypedDict, total=False):
@@ -5008,9 +6117,9 @@ class PublishedDateFilterDict(TypedDict, total=False):
     published_before: datetime | None
     """
     The latest publication time of the results, inclusive. A date without a
-    time, such as one passed to the AWS CLI, means midnight UTC. To include
-    a whole day, use the last second of that day, for example
-    `2026-01-31T23:59:59Z`.
+    time, such as one passed to the Amazon Web Services CLI, means midnight
+    UTC. To include a whole day, use the last second of that day, for
+    example `2026-01-31T23:59:59Z`.
     """
 
 @dataclass
@@ -6368,1349 +7477,3 @@ class SkillMdDefinition(_SerdeShape):
 
     inline_content: str | None = ...
     """The inline markdown content of the skill definition."""
-
-@dataclass(kw_only=True)
-class SpanContext(_SerdeShape):
-    """
-    The contextual information that uniquely identifies a span within the
-    distributed tracing system. Contains session, trace, and span
-    identifiers used to correlate evaluation results with specific agent
-    execution points.
-    """
-
-    session_id: str
-    """
-    The unique identifier of the session containing this span. Sessions
-    represent complete conversation flows and are detected using
-    configurable `SessionTimeoutMinutes` (default 15 minutes).
-    """
-    trace_id: str | None = ...
-    """
-    The unique identifier of the trace containing this span. Traces
-    represent individual request-response interactions within a session and
-    group related spans together.
-    """
-    span_id: str | None = ...
-    """
-    The unique identifier of the specific span being referenced. Spans
-    represent individual operations like tool calls, model invocations, or
-    other discrete actions within the agent's execution.
-    """
-
-class SpanContextDict(TypedDict, total=False):
-    """Dictionary form of `SpanContext`."""
-
-    session_id: Required[str]
-    """
-    The unique identifier of the session containing this span. Sessions
-    represent complete conversation flows and are detected using
-    configurable `SessionTimeoutMinutes` (default 15 minutes).
-    """
-    trace_id: str | None
-    """
-    The unique identifier of the trace containing this span. Traces
-    represent individual request-response interactions within a session and
-    group related spans together.
-    """
-    span_id: str | None
-    """
-    The unique identifier of the specific span being referenced. Spans
-    represent individual operations like tool calls, model invocations, or
-    other discrete actions within the agent's execution.
-    """
-
-@dataclass(kw_only=True)
-class StartBatchEvaluationInput(_SerdeShape):
-    """Dataclass for StartBatchEvaluationInput structure."""
-
-    batch_evaluation_name: str | None = ...
-    """The name of the batch evaluation. Must be unique within your account."""
-    evaluators: list[Evaluator] | None = ...
-    """
-    The list of evaluators to apply during the batch evaluation. Can include
-    both built-in evaluators and custom evaluators. Maximum of 10
-    evaluators.
-    """
-    insights: list[Insight] | None = ...
-    """
-    The list of insight analyses to run against sessions during the batch
-    evaluation. Maximum of 10 insights.
-    """
-    data_source_config: DataSourceConfig | None = ...
-    """
-    The data source configuration that specifies where to pull agent session
-    traces from for evaluation.
-    """
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, the service ignores the request, but does not return an error.
-
-    This field is autopopulated if not provided.
-    """
-    evaluation_metadata: EvaluationMetadata | None = ...
-    """
-    Optional metadata for the evaluation, including session-specific ground
-    truth data and test scenario identifiers.
-    """
-    tags: dict[str, str] | None = ...
-    """A map of tag keys and values to associate with the batch evaluation."""
-    kms_key_arn: str | None = ...
-    """
-    The ARN of the KMS key used to encrypt evaluation data. If provided,
-    customer data is encrypted at rest with the specified key.
-    """
-    description: str | None = ...
-    """The description of the batch evaluation."""
-    output_config: OutputConfig | None = ...
-    """Output destination configuration."""
-    dataset_execution_config: DatasetExecutionConfig | None = ...
-    """
-    The configuration for running the scenarios in a dataset against an
-    agent before evaluating the resulting sessions. When you specify this
-    field, the batch evaluation runs each scenario in the dataset against
-    the agent. It then evaluates the sessions that the agent produces. You
-    must also specify `evaluators` and a `dataSourceConfig` that uses
-    `cloudWatchLogs`. Configure `cloudWatchLogs` with the service name and
-    log groups that the agent uses for its traces. You can't specify
-    `insights` or an `onlineEvaluationConfigSource` data source with this
-    field.
-    """
-
-class StartBatchEvaluationInputDict(TypedDict, total=False):
-    """Dictionary form of `StartBatchEvaluationInput`."""
-
-    batch_evaluation_name: Required[str]
-    """The name of the batch evaluation. Must be unique within your account."""
-    evaluators: Sequence[Evaluator | EvaluatorDict] | None
-    """
-    The list of evaluators to apply during the batch evaluation. Can include
-    both built-in evaluators and custom evaluators. Maximum of 10
-    evaluators.
-    """
-    insights: Sequence[Insight | InsightDict] | None
-    """
-    The list of insight analyses to run against sessions during the batch
-    evaluation. Maximum of 10 insights.
-    """
-    data_source_config: Required[DataSourceConfig | DataSourceConfigDict]
-    """
-    The data source configuration that specifies where to pull agent session
-    traces from for evaluation.
-    """
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, the service ignores the request, but does not return an error.
-
-    This field is autopopulated if not provided.
-    """
-    evaluation_metadata: EvaluationMetadata | EvaluationMetadataDict | None
-    """
-    Optional metadata for the evaluation, including session-specific ground
-    truth data and test scenario identifiers.
-    """
-    tags: Mapping[str, str] | None
-    """A map of tag keys and values to associate with the batch evaluation."""
-    kms_key_arn: str | None
-    """
-    The ARN of the KMS key used to encrypt evaluation data. If provided,
-    customer data is encrypted at rest with the specified key.
-    """
-    description: str | None
-    """The description of the batch evaluation."""
-    output_config: OutputConfig | OutputConfigDict | None
-    """Output destination configuration."""
-    dataset_execution_config: DatasetExecutionConfig | DatasetExecutionConfigDict | None
-    """
-    The configuration for running the scenarios in a dataset against an
-    agent before evaluating the resulting sessions. When you specify this
-    field, the batch evaluation runs each scenario in the dataset against
-    the agent. It then evaluates the sessions that the agent produces. You
-    must also specify `evaluators` and a `dataSourceConfig` that uses
-    `cloudWatchLogs`. Configure `cloudWatchLogs` with the service name and
-    log groups that the agent uses for its traces. You can't specify
-    `insights` or an `onlineEvaluationConfigSource` data source with this
-    field.
-    """
-
-@dataclass(kw_only=True)
-class StartBatchEvaluationOutput(_SerdeShape):
-    """Dataclass for StartBatchEvaluationOutput structure."""
-
-    batch_evaluation_id: str
-    """The unique identifier of the created batch evaluation."""
-    batch_evaluation_arn: str
-    """The Amazon Resource Name (ARN) of the created batch evaluation."""
-    batch_evaluation_name: str
-    """The name of the batch evaluation."""
-    evaluators: list[Evaluator] | None = ...
-    """The list of evaluators applied during the batch evaluation."""
-    insights: list[Insight] | None = ...
-    """The list of insight analyses applied during the batch evaluation."""
-    status: str
-    """The status of the batch evaluation."""
-    created_at: datetime
-    """The timestamp when the batch evaluation was created."""
-    output_config: OutputConfig | None = ...
-    """
-    The output configuration specifying where evaluation results are
-    written.
-    """
-    tags: dict[str, str] | None = ...
-    """The tags associated with the batch evaluation."""
-    kms_key_arn: str | None = ...
-    """The ARN of the KMS key used to encrypt evaluation data."""
-    description: str | None = ...
-    """The description of the batch evaluation."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class StartBrowserSessionInput(_SerdeShape):
-    """Dataclass for StartBrowserSessionInput structure."""
-
-    trace_id: str | None = ...
-    """The trace identifier for request tracking."""
-    trace_parent: str | None = ...
-    """The parent trace information for distributed tracing."""
-    browser_identifier: str | None = ...
-    """
-    The unique identifier of the browser to use for this session. This
-    identifier specifies which browser environment to initialize for the
-    session.
-    """
-    name: str | None = ...
-    """
-    The name of the browser session. This name helps you identify and manage
-    the session. The name does not need to be unique.
-    """
-    session_timeout_seconds: int = ...
-    """
-    The duration in seconds (time-to-live) after which the session
-    automatically terminates, regardless of ongoing activity. Defaults to
-    3600 seconds (1 hour). Recommended minimum: 60 seconds. Maximum allowed:
-    28,800 seconds (8 hours).
-    """
-    view_port: ViewPort | None = ...
-    """
-    The dimensions of the browser viewport for this session. This determines
-    the visible area of the web content and affects how web pages are
-    rendered. If not specified, Amazon Bedrock AgentCore uses a default
-    viewport size.
-    """
-    extensions: list[BrowserExtension] | None = ...
-    """A list of browser extensions to load into the browser session."""
-    profile_configuration: BrowserProfileConfiguration | None = ...
-    """
-    The browser profile configuration to use for this session. A browser
-    profile contains persistent data such as cookies and local storage that
-    can be reused across multiple browser sessions. If specified, the
-    session initializes with the profile's stored data, enabling continuity
-    for tasks that require authentication or personalized settings.
-    """
-    proxy_configuration: ProxyConfiguration | None = ...
-    """
-    Optional proxy configuration for routing browser traffic through
-    customer-specified proxy servers. When provided, enables HTTP Basic
-    authentication via Amazon Web Services Secrets Manager and domain-based
-    routing rules. Requires `secretsmanager:GetSecretValue` IAM permission
-    for the specified secret ARNs.
-    """
-    enterprise_policies: list[BrowserEnterprisePolicy] | None = ...
-    """A list of files containing enterprise policies for the browser."""
-    certificates: list[Certificate] | None = ...
-    """A list of certificates to install in the browser session."""
-    filesystem_configurations: list[ToolsFileSystemConfiguration] | None = ...
-    """
-    The file system configurations to mount into the browser session. Use
-    these configurations to mount your own Amazon Simple Storage Service
-    (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access
-    points. Your session can then read and write your data. If you don't
-    specify this field, no additional file systems are mounted.
-    """
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, Amazon Bedrock AgentCore ignores the request, but does not
-    return an error. This parameter helps prevent the creation of duplicate
-    sessions if there are temporary network issues.
-
-    This field is autopopulated if not provided.
-    """
-
-class StartBrowserSessionInputDict(TypedDict, total=False):
-    """Dictionary form of `StartBrowserSessionInput`."""
-
-    trace_id: str | None
-    """The trace identifier for request tracking."""
-    trace_parent: str | None
-    """The parent trace information for distributed tracing."""
-    browser_identifier: Required[str]
-    """
-    The unique identifier of the browser to use for this session. This
-    identifier specifies which browser environment to initialize for the
-    session.
-    """
-    name: str | None
-    """
-    The name of the browser session. This name helps you identify and manage
-    the session. The name does not need to be unique.
-    """
-    session_timeout_seconds: int | None
-    """
-    The duration in seconds (time-to-live) after which the session
-    automatically terminates, regardless of ongoing activity. Defaults to
-    3600 seconds (1 hour). Recommended minimum: 60 seconds. Maximum allowed:
-    28,800 seconds (8 hours).
-    """
-    view_port: ViewPort | ViewPortDict | None
-    """
-    The dimensions of the browser viewport for this session. This determines
-    the visible area of the web content and affects how web pages are
-    rendered. If not specified, Amazon Bedrock AgentCore uses a default
-    viewport size.
-    """
-    extensions: Sequence[BrowserExtension | BrowserExtensionDict] | None
-    """A list of browser extensions to load into the browser session."""
-    profile_configuration: (
-        BrowserProfileConfiguration | BrowserProfileConfigurationDict | None
-    )
-    """
-    The browser profile configuration to use for this session. A browser
-    profile contains persistent data such as cookies and local storage that
-    can be reused across multiple browser sessions. If specified, the
-    session initializes with the profile's stored data, enabling continuity
-    for tasks that require authentication or personalized settings.
-    """
-    proxy_configuration: ProxyConfiguration | ProxyConfigurationDict | None
-    """
-    Optional proxy configuration for routing browser traffic through
-    customer-specified proxy servers. When provided, enables HTTP Basic
-    authentication via Amazon Web Services Secrets Manager and domain-based
-    routing rules. Requires `secretsmanager:GetSecretValue` IAM permission
-    for the specified secret ARNs.
-    """
-    enterprise_policies: (
-        Sequence[BrowserEnterprisePolicy | BrowserEnterprisePolicyDict] | None
-    )
-    """A list of files containing enterprise policies for the browser."""
-    certificates: Sequence[Certificate | CertificateDict] | None
-    """A list of certificates to install in the browser session."""
-    filesystem_configurations: (
-        Sequence[ToolsFileSystemConfiguration | ToolsFileSystemConfigurationDict] | None
-    )
-    """
-    The file system configurations to mount into the browser session. Use
-    these configurations to mount your own Amazon Simple Storage Service
-    (Amazon S3) Files or Amazon Elastic File System (Amazon EFS) access
-    points. Your session can then read and write your data. If you don't
-    specify this field, no additional file systems are mounted.
-    """
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, Amazon Bedrock AgentCore ignores the request, but does not
-    return an error. This parameter helps prevent the creation of duplicate
-    sessions if there are temporary network issues.
-
-    This field is autopopulated if not provided.
-    """
-
-@dataclass(kw_only=True)
-class StartBrowserSessionOutput(_SerdeShape):
-    """Dataclass for StartBrowserSessionOutput structure."""
-
-    browser_identifier: str
-    """The identifier of the browser."""
-    session_id: str
-    """The unique identifier of the created browser session."""
-    created_at: datetime
-    """The timestamp when the browser session was created."""
-    streams: BrowserSessionStream | None = ...
-    """
-    The streams associated with this browser session. These include the
-    automation stream and live view stream.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class StartCodeInterpreterSessionInput(_SerdeShape):
-    """Dataclass for StartCodeInterpreterSessionInput structure."""
-
-    trace_id: str | None = ...
-    """The trace identifier for request tracking."""
-    trace_parent: str | None = ...
-    """The parent trace information for distributed tracing."""
-    code_interpreter_identifier: str | None = ...
-    """
-    The unique identifier of the code interpreter to use for this session.
-    This identifier specifies which code interpreter environment to
-    initialize for the session.
-    """
-    name: str | None = ...
-    """
-    The name of the code interpreter session. This name helps you identify
-    and manage the session. The name does not need to be unique.
-    """
-    session_timeout_seconds: int = ...
-    """
-    The duration in seconds (time-to-live) after which the session
-    automatically terminates, regardless of ongoing activity. Defaults to
-    900 seconds (15 minutes). Recommended minimum: 60 seconds. Maximum
-    allowed: 28,800 seconds (8 hours).
-    """
-    certificates: list[Certificate] | None = ...
-    """A list of certificates to install in the code interpreter session."""
-    filesystem_configurations: list[ToolsFileSystemConfiguration] | None = ...
-    """
-    The file system configurations to mount into the code interpreter
-    session. Use these configurations to mount your own Amazon Simple
-    Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon
-    EFS) access points. Your session can then read and write your data. If
-    you don't specify this field, no additional file systems are mounted.
-    """
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, Amazon Bedrock AgentCore ignores the request, but does not
-    return an error. This parameter helps prevent the creation of duplicate
-    sessions if there are temporary network issues.
-
-    This field is autopopulated if not provided.
-    """
-
-class StartCodeInterpreterSessionInputDict(TypedDict, total=False):
-    """Dictionary form of `StartCodeInterpreterSessionInput`."""
-
-    trace_id: str | None
-    """The trace identifier for request tracking."""
-    trace_parent: str | None
-    """The parent trace information for distributed tracing."""
-    code_interpreter_identifier: Required[str]
-    """
-    The unique identifier of the code interpreter to use for this session.
-    This identifier specifies which code interpreter environment to
-    initialize for the session.
-    """
-    name: str | None
-    """
-    The name of the code interpreter session. This name helps you identify
-    and manage the session. The name does not need to be unique.
-    """
-    session_timeout_seconds: int | None
-    """
-    The duration in seconds (time-to-live) after which the session
-    automatically terminates, regardless of ongoing activity. Defaults to
-    900 seconds (15 minutes). Recommended minimum: 60 seconds. Maximum
-    allowed: 28,800 seconds (8 hours).
-    """
-    certificates: Sequence[Certificate | CertificateDict] | None
-    """A list of certificates to install in the code interpreter session."""
-    filesystem_configurations: (
-        Sequence[ToolsFileSystemConfiguration | ToolsFileSystemConfigurationDict] | None
-    )
-    """
-    The file system configurations to mount into the code interpreter
-    session. Use these configurations to mount your own Amazon Simple
-    Storage Service (Amazon S3) Files or Amazon Elastic File System (Amazon
-    EFS) access points. Your session can then read and write your data. If
-    you don't specify this field, no additional file systems are mounted.
-    """
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, Amazon Bedrock AgentCore ignores the request, but does not
-    return an error. This parameter helps prevent the creation of duplicate
-    sessions if there are temporary network issues.
-
-    This field is autopopulated if not provided.
-    """
-
-@dataclass(kw_only=True)
-class StartCodeInterpreterSessionOutput(_SerdeShape):
-    """Dataclass for StartCodeInterpreterSessionOutput structure."""
-
-    code_interpreter_identifier: str
-    """The identifier of the code interpreter."""
-    session_id: str
-    """The unique identifier of the created code interpreter session."""
-    created_at: datetime
-    """The time at which the code interpreter session was created."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class StartDatasetGenerationInput(_SerdeShape):
-    """Dataclass for StartDatasetGenerationInput structure."""
-
-    dataset_id: str | None = ...
-    """
-    The unique identifier of the dataset to add the generated examples to.
-    The dataset must be `ACTIVE`.
-    """
-    name: str | None = ...
-    """
-    The name of the dataset generation. The generation ID starts with this
-    name.
-    """
-    description: str | None = ...
-    """A description of the dataset generation."""
-    scenario_type: str | None = ...
-    """
-    The type of scenario to generate. If you don't specify a value, the
-    generation produces `DYNAMIC` scenarios.
-    """
-    source: GenerationSource | None = ...
-    """
-    Where the generation reads sessions from, and how it selects, samples,
-    labels and redacts them.
-    """
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, the service ignores the request, but does not return an error.
-
-    This field is autopopulated if not provided.
-    """
-
-class StartDatasetGenerationInputDict(TypedDict, total=False):
-    """Dictionary form of `StartDatasetGenerationInput`."""
-
-    dataset_id: Required[str]
-    """
-    The unique identifier of the dataset to add the generated examples to.
-    The dataset must be `ACTIVE`.
-    """
-    name: Required[str]
-    """
-    The name of the dataset generation. The generation ID starts with this
-    name.
-    """
-    description: str | None
-    """A description of the dataset generation."""
-    scenario_type: str | None
-    """
-    The type of scenario to generate. If you don't specify a value, the
-    generation produces `DYNAMIC` scenarios.
-    """
-    source: Required[GenerationSource | GenerationSourceDict]
-    """
-    Where the generation reads sessions from, and how it selects, samples,
-    labels and redacts them.
-    """
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, the service ignores the request, but does not return an error.
-
-    This field is autopopulated if not provided.
-    """
-
-@dataclass(kw_only=True)
-class StartDatasetGenerationOutput(_SerdeShape):
-    """Dataclass for StartDatasetGenerationOutput structure."""
-
-    generation_id: str
-    """The unique identifier of the dataset generation."""
-    name: str
-    """The name of the dataset generation."""
-    dataset_id: str
-    """The unique identifier of the dataset."""
-    status: str
-    """The status of the dataset generation."""
-    created_at: datetime
-    """The time at which the dataset generation started."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class StartMemoryExtractionJobInput(_SerdeShape):
-    """Dataclass for StartMemoryExtractionJobInput structure."""
-
-    memory_id: str | None = ...
-    """The unique identifier of the memory for which to start extraction jobs."""
-    extraction_job: ExtractionJob | None = ...
-    """Extraction job to start in this operation."""
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure idempotent processing of
-    the request.
-
-    This field is autopopulated if not provided.
-    """
-
-class StartMemoryExtractionJobInputDict(TypedDict, total=False):
-    """Dictionary form of `StartMemoryExtractionJobInput`."""
-
-    memory_id: Required[str]
-    """The unique identifier of the memory for which to start extraction jobs."""
-    extraction_job: Required[ExtractionJob | ExtractionJobDict]
-    """Extraction job to start in this operation."""
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure idempotent processing of
-    the request.
-
-    This field is autopopulated if not provided.
-    """
-
-@dataclass(kw_only=True)
-class StartMemoryExtractionJobOutput(_SerdeShape):
-    """Dataclass for StartMemoryExtractionJobOutput structure."""
-
-    job_id: str
-    """Extraction Job ID that was attempted to start."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class StartRecommendationInput(_SerdeShape):
-    """Dataclass for StartRecommendationInput structure."""
-
-    name: str | None = ...
-    """The name of the recommendation. Must be unique within your account."""
-    description: str | None = ...
-    """The description of the recommendation."""
-    type: str | None = ...
-    """
-    The type of recommendation to generate. Valid values are
-    `SYSTEM_PROMPT_RECOMMENDATION` for system prompt optimization or
-    `TOOL_DESCRIPTION_RECOMMENDATION` for tool description optimization.
-    """
-    recommendation_config: RecommendationConfig | None = ...
-    """
-    The configuration for the recommendation, including the input to
-    optimize, agent traces to analyze, and evaluation settings.
-    """
-    kms_key_arn: str | None = ...
-    """
-    The ARN of the KMS key used to encrypt recommendation data. If provided,
-    customer data is encrypted at rest with the specified key.
-    """
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, the service ignores the request, but does not return an error.
-
-    This field is autopopulated if not provided.
-    """
-    tags: dict[str, str] | None = ...
-    """A map of tag keys and values to associate with the recommendation."""
-
-class StartRecommendationInputDict(TypedDict, total=False):
-    """Dictionary form of `StartRecommendationInput`."""
-
-    name: Required[str]
-    """The name of the recommendation. Must be unique within your account."""
-    description: str | None
-    """The description of the recommendation."""
-    type: Required[str]
-    """
-    The type of recommendation to generate. Valid values are
-    `SYSTEM_PROMPT_RECOMMENDATION` for system prompt optimization or
-    `TOOL_DESCRIPTION_RECOMMENDATION` for tool description optimization.
-    """
-    recommendation_config: Required[RecommendationConfig | RecommendationConfigDict]
-    """
-    The configuration for the recommendation, including the input to
-    optimize, agent traces to analyze, and evaluation settings.
-    """
-    kms_key_arn: str | None
-    """
-    The ARN of the KMS key used to encrypt recommendation data. If provided,
-    customer data is encrypted at rest with the specified key.
-    """
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, the service ignores the request, but does not return an error.
-
-    This field is autopopulated if not provided.
-    """
-    tags: Mapping[str, str] | None
-    """A map of tag keys and values to associate with the recommendation."""
-
-@dataclass(kw_only=True)
-class StartRecommendationOutput(_SerdeShape):
-    """Dataclass for StartRecommendationOutput structure."""
-
-    recommendation_id: str
-    """The unique identifier of the created recommendation."""
-    recommendation_arn: str
-    """The Amazon Resource Name (ARN) of the created recommendation."""
-    name: str
-    """The name of the recommendation."""
-    description: str | None = ...
-    """The description of the recommendation."""
-    type: str
-    """The type of recommendation."""
-    recommendation_config: RecommendationConfig
-    """The configuration for the recommendation."""
-    status: str
-    """The status of the recommendation."""
-    created_at: datetime
-    """The timestamp when the recommendation was created."""
-    updated_at: datetime
-    """The timestamp when the recommendation was last updated."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class StopBatchEvaluationInput(_SerdeShape):
-    """Dataclass for StopBatchEvaluationInput structure."""
-
-    batch_evaluation_id: str | None = ...
-    """The unique identifier of the batch evaluation to stop."""
-
-class StopBatchEvaluationInputDict(TypedDict, total=False):
-    """Dictionary form of `StopBatchEvaluationInput`."""
-
-    batch_evaluation_id: Required[str]
-    """The unique identifier of the batch evaluation to stop."""
-
-@dataclass(kw_only=True)
-class StopBatchEvaluationOutput(_SerdeShape):
-    """Dataclass for StopBatchEvaluationOutput structure."""
-
-    batch_evaluation_id: str
-    """The unique identifier of the stopped batch evaluation."""
-    batch_evaluation_arn: str
-    """The Amazon Resource Name (ARN) of the stopped batch evaluation."""
-    status: str
-    """The status of the batch evaluation after the stop request."""
-    description: str | None = ...
-    """The description of the batch evaluation."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class StopBrowserSessionInput(_SerdeShape):
-    """Dataclass for StopBrowserSessionInput structure."""
-
-    trace_id: str | None = ...
-    """The trace identifier for request tracking."""
-    trace_parent: str | None = ...
-    """The parent trace information for distributed tracing."""
-    browser_identifier: str | None = ...
-    """The unique identifier of the browser associated with the session."""
-    session_id: str | None = ...
-    """The unique identifier of the browser session to stop."""
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, Amazon Bedrock AgentCore ignores the request, but does not
-    return an error.
-
-    This field is autopopulated if not provided.
-    """
-
-class StopBrowserSessionInputDict(TypedDict, total=False):
-    """Dictionary form of `StopBrowserSessionInput`."""
-
-    trace_id: str | None
-    """The trace identifier for request tracking."""
-    trace_parent: str | None
-    """The parent trace information for distributed tracing."""
-    browser_identifier: Required[str]
-    """The unique identifier of the browser associated with the session."""
-    session_id: Required[str]
-    """The unique identifier of the browser session to stop."""
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, Amazon Bedrock AgentCore ignores the request, but does not
-    return an error.
-
-    This field is autopopulated if not provided.
-    """
-
-@dataclass(kw_only=True)
-class StopBrowserSessionOutput(_SerdeShape):
-    """Dataclass for StopBrowserSessionOutput structure."""
-
-    browser_identifier: str
-    """The identifier of the browser."""
-    session_id: str
-    """The identifier of the browser session."""
-    last_updated_at: datetime
-    """The time at which the browser session was last updated."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class StopCodeInterpreterSessionInput(_SerdeShape):
-    """Dataclass for StopCodeInterpreterSessionInput structure."""
-
-    trace_id: str | None = ...
-    """The trace identifier for request tracking."""
-    trace_parent: str | None = ...
-    """The parent trace information for distributed tracing."""
-    code_interpreter_identifier: str | None = ...
-    """
-    The unique identifier of the code interpreter associated with the
-    session.
-    """
-    session_id: str | None = ...
-    """The unique identifier of the code interpreter session to stop."""
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, Amazon Bedrock AgentCore ignores the request, but does not
-    return an error.
-
-    This field is autopopulated if not provided.
-    """
-
-class StopCodeInterpreterSessionInputDict(TypedDict, total=False):
-    """Dictionary form of `StopCodeInterpreterSessionInput`."""
-
-    trace_id: str | None
-    """The trace identifier for request tracking."""
-    trace_parent: str | None
-    """The parent trace information for distributed tracing."""
-    code_interpreter_identifier: Required[str]
-    """
-    The unique identifier of the code interpreter associated with the
-    session.
-    """
-    session_id: Required[str]
-    """The unique identifier of the code interpreter session to stop."""
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If this token matches a previous
-    request, Amazon Bedrock AgentCore ignores the request, but does not
-    return an error.
-
-    This field is autopopulated if not provided.
-    """
-
-@dataclass(kw_only=True)
-class StopCodeInterpreterSessionOutput(_SerdeShape):
-    """Dataclass for StopCodeInterpreterSessionOutput structure."""
-
-    code_interpreter_identifier: str
-    """The identifier of the code interpreter."""
-    session_id: str
-    """The identifier of the code interpreter session."""
-    last_updated_at: datetime
-    """The timestamp when the code interpreter session was last updated."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class StopRuntimeSessionInput(_SerdeShape):
-    """Dataclass for StopRuntimeSessionInput structure."""
-
-    runtime_session_id: str | None = ...
-    """The ID of the session that you want to stop."""
-    agent_runtime_arn: str | None = ...
-    """The ARN of the agent that contains the session that you want to stop."""
-    qualifier: str | None = ...
-    """
-    Optional qualifier to specify an agent alias, such as `prod`code> or
-    `dev`. If you don't provide a value, the DEFAULT alias is used.
-    """
-    client_token: str | None = ...
-    """
-    Idempotent token used to identify the request. If you use the same token
-    with multiple requests, the same response is returned. Use ClientToken
-    to prevent the same request from being processed more than once.
-
-    This field is autopopulated if not provided.
-    """
-
-class StopRuntimeSessionInputDict(TypedDict, total=False):
-    """Dictionary form of `StopRuntimeSessionInput`."""
-
-    runtime_session_id: Required[str]
-    """The ID of the session that you want to stop."""
-    agent_runtime_arn: Required[str]
-    """The ARN of the agent that contains the session that you want to stop."""
-    qualifier: str | None
-    """
-    Optional qualifier to specify an agent alias, such as `prod`code> or
-    `dev`. If you don't provide a value, the DEFAULT alias is used.
-    """
-    client_token: str | None
-    """
-    Idempotent token used to identify the request. If you use the same token
-    with multiple requests, the same response is returned. Use ClientToken
-    to prevent the same request from being processed more than once.
-
-    This field is autopopulated if not provided.
-    """
-
-@dataclass(kw_only=True)
-class StopRuntimeSessionOutput(_SerdeShape):
-    """Dataclass for StopRuntimeSessionOutput structure."""
-
-    runtime_session_id: str | None = ...
-    """The ID of the session that you requested to stop."""
-    status_code: int | None = ...
-    """The status code of the request to stop the session."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass
-class StreamUpdateAutomationStreamUpdate(_SerdeShape):
-    """The update to an automation stream."""
-
-    value: AutomationStreamUpdate
-
-@dataclass
-class StreamUpdateUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-StreamUpdate = Union[StreamUpdateAutomationStreamUpdate | StreamUpdateUnknown]
-"""Contains information about an update to a stream."""
-
-class _StreamUpdateDeserializer:
-    def deserialize(self, deserializer: ShapeDeserializer) -> StreamUpdate: ...
-
-class StreamUpdateAutomationStreamUpdateDict(TypedDict):
-    automation_stream_update: AutomationStreamUpdate | AutomationStreamUpdateDict
-    """The update to an automation stream."""
-
-StreamUpdateDict = Union[StreamUpdateAutomationStreamUpdateDict]
-"""Dictionary form of `StreamUpdate`, setting exactly one variant."""
-
-@dataclass(kw_only=True)
-class StripePrivyTokenRequestInput(_SerdeShape):
-    """Stripe Privy token request parameters."""
-
-    request_host: str | None = ...
-    """The host for the Privy API request. Defaults to \"api.privy.io\"."""
-    request_path: str
-    """The path of the Stripe Privy API request."""
-    request_body: str
-    """Request body JSON for the Privy API call."""
-    include_authorization_signature: bool = ...
-    """Set to true to generate privy-authorization-signature."""
-
-class StripePrivyTokenRequestInputDict(TypedDict, total=False):
-    """Dictionary form of `StripePrivyTokenRequestInput`."""
-
-    request_host: str | None
-    """The host for the Privy API request. Defaults to \"api.privy.io\"."""
-    request_path: Required[str]
-    """The path of the Stripe Privy API request."""
-    request_body: Required[str]
-    """Request body JSON for the Privy API call."""
-    include_authorization_signature: bool | None
-    """Set to true to generate privy-authorization-signature."""
-
-@dataclass(kw_only=True)
-class StripePrivyTokenResponseOutput(_SerdeShape):
-    """
-    Stripe Privy token response containing appId, basicAuthToken, and
-    optionally authorizationSignature.
-    """
-
-    authorization_signature: str | None = ...
-    """
-    Base64-encoded ECDSA P-256 authorization signature (only present when
-    includeAuthorizationSignature is true).
-    """
-    request_expiry: int | None = ...
-    """Unix timestamp in milliseconds when the authorization signature expires."""
-    app_id: str
-    """The Privy app ID for the privy-app-id header."""
-    basic_auth_token: str
-    """
-    Base64-encoded Basic Auth token (appId:appSecret) for the Authorization
-    header.
-    """
-
-@dataclass(kw_only=True)
-class SubscriptionRequiredException(ServiceError, _SerdeShape):
-    """
-    Returned when you attempt a wallet operation against a Coinbase
-    Marketplace connector whose account does not hold an active Marketplace
-    subscription and is not within the legacy exception period. Subscribe to
-    the Marketplace listing before you retry the operation.
-    """
-
-    subscription_url: str | None = ...
-    """The URL to the Marketplace listing where you can subscribe."""
-    product_name: str | None = ...
-    """The name of the product that requires a Marketplace subscription."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass
-class SystemPromptConfigText(_SerdeShape):
-    """The system prompt text provided inline."""
-
-    value: str
-
-@dataclass
-class SystemPromptConfigConfigurationBundle(_SerdeShape):
-    """The system prompt sourced from a configuration bundle version."""
-
-    value: SystemPromptConfigurationBundle
-
-@dataclass
-class SystemPromptConfigUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-SystemPromptConfig = Union[
-    SystemPromptConfigText
-    | SystemPromptConfigConfigurationBundle
-    | SystemPromptConfigUnknown
-]
-"""
-The system prompt input, either as inline text or from a configuration
-bundle.
-"""
-
-class _SystemPromptConfigDeserializer:
-    def deserialize(self, deserializer: ShapeDeserializer) -> SystemPromptConfig: ...
-
-class SystemPromptConfigTextDict(TypedDict):
-    text: str
-    """The system prompt text provided inline."""
-
-class SystemPromptConfigConfigurationBundleDict(TypedDict):
-    configuration_bundle: (
-        SystemPromptConfigurationBundle | SystemPromptConfigurationBundleDict
-    )
-    """The system prompt sourced from a configuration bundle version."""
-
-SystemPromptConfigDict = Union[
-    SystemPromptConfigTextDict | SystemPromptConfigConfigurationBundleDict
-]
-"""Dictionary form of `SystemPromptConfig`, setting exactly one variant."""
-
-@dataclass(kw_only=True)
-class SystemPromptConfigurationBundle(_SerdeShape):
-    """A system prompt sourced from a configuration bundle version."""
-
-    bundle_arn: str
-    """The Amazon Resource Name (ARN) of the configuration bundle."""
-    version_id: str
-    """The version identifier of the configuration bundle."""
-    system_prompt_json_path: str
-    """
-    The JSON path within the configuration bundle that contains the system
-    prompt.
-    """
-
-class SystemPromptConfigurationBundleDict(TypedDict, total=False):
-    """Dictionary form of `SystemPromptConfigurationBundle`."""
-
-    bundle_arn: Required[str]
-    """The Amazon Resource Name (ARN) of the configuration bundle."""
-    version_id: Required[str]
-    """The version identifier of the configuration bundle."""
-    system_prompt_json_path: Required[str]
-    """
-    The JSON path within the configuration bundle that contains the system
-    prompt.
-    """
-
-@dataclass(kw_only=True)
-class SystemPromptRecommendationConfig(_SerdeShape):
-    """Configuration for generating system prompt optimization recommendations."""
-
-    system_prompt: SystemPromptConfig
-    """The current system prompt to optimize."""
-    agent_traces: AgentTracesConfig
-    """The agent traces to analyze for generating recommendations."""
-    evaluation_config: RecommendationEvaluationConfig | None = ...
-    """
-    The evaluation configuration specifying which evaluator to use for
-    assessing recommendation quality.
-    """
-
-class SystemPromptRecommendationConfigDict(TypedDict, total=False):
-    """Dictionary form of `SystemPromptRecommendationConfig`."""
-
-    system_prompt: Required[SystemPromptConfig | SystemPromptConfigDict]
-    """The current system prompt to optimize."""
-    agent_traces: Required[AgentTracesConfig | AgentTracesConfigDict]
-    """The agent traces to analyze for generating recommendations."""
-    evaluation_config: (
-        RecommendationEvaluationConfig | RecommendationEvaluationConfigDict | None
-    )
-    """
-    The evaluation configuration specifying which evaluator to use for
-    assessing recommendation quality.
-    """
-
-@dataclass(kw_only=True)
-class SystemPromptRecommendationResult(_SerdeShape):
-    """
-    The result of a system prompt recommendation, containing the optimized
-    prompt.
-    """
-
-    recommended_system_prompt: str | None = ...
-    """The optimized system prompt text generated by the recommendation."""
-    configuration_bundle: RecommendationResultConfigurationBundle | None = ...
-    """
-    The configuration bundle containing the recommended system prompt, if
-    the input was sourced from a configuration bundle.
-    """
-    explanation: str | None = ...
-    """
-    An explanation of why the recommendation was generated and what patterns
-    were identified in the agent traces.
-    """
-    error_code: str | None = ...
-    """The error code if the recommendation failed."""
-    error_message: str | None = ...
-    """The error message if the recommendation failed."""
-
-@dataclass(kw_only=True)
-class TargetRef(_SerdeShape):
-    """A reference to a gateway target."""
-
-    name: str
-    """The name of the gateway target."""
-
-class TargetRefDict(TypedDict, total=False):
-    """Dictionary form of `TargetRef`."""
-
-    name: Required[str]
-    """The name of the gateway target."""
-
-class TaskStatus(UnknownEnumMixin, StrEnum):
-    SUBMITTED = "submitted"
-    WORKING = "working"
-    COMPLETED = "completed"
-    CANCELED = "canceled"
-    FAILED = "failed"
-
-@dataclass(kw_only=True)
-class ThrottledException(ServiceError, _SerdeShape):
-    """
-    The request was denied due to request throttling. Reduce the frequency
-    of requests and try again.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ThrottlingException(ServiceError, _SerdeShape):
-    """
-    The exception that occurs when the request was denied due to request
-    throttling. This happens when you exceed the allowed request rate for an
-    operation. Reduce the frequency of requests or implement exponential
-    backoff retry logic in your application.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class TokenBalance(_SerdeShape):
-    """A single token balance entry."""
-
-    amount: str
-    """
-    Raw balance in the smallest denomination (e.g., USDC base units where 1
-    USDC = 1000000).
-    """
-    decimals: int
-    """Number of decimal places for the token (e.g., 6 for USDC)."""
-    token: str
-    """The supported token for this balance."""
-    network: str
-    """The blockchain network family (ETHEREUM or SOLANA)."""
-    chain: str
-    """The specific blockchain chain."""
-
-@dataclass(kw_only=True)
-class TokenUsage(_SerdeShape):
-    """
-    The token consumption statistics for language model operations during
-    evaluation. Provides detailed breakdown of input, output, and total
-    tokens used for cost tracking and performance monitoring.
-    """
-
-    input_tokens: int | None = ...
-    """
-    The number of tokens consumed for input processing during the
-    evaluation. Includes tokens from the evaluation prompt, agent traces,
-    and any additional context provided to the evaluator model.
-    """
-    output_tokens: int | None = ...
-    """
-    The number of tokens generated by the evaluator model in its response.
-    Includes tokens for the score, explanation, and any additional output
-    produced during the evaluation process.
-    """
-    total_tokens: int | None = ...
-    """
-    The total number of tokens consumed during the evaluation, calculated as
-    the sum of input and output tokens. Used for cost calculation and rate
-    limiting within the service limits.
-    """
-
-@dataclass(kw_only=True)
-class ToolArguments(_SerdeShape):
-    """
-    The collection of arguments that specify the operation to perform and
-    its parameters when invoking a tool in Amazon Bedrock AgentCore.
-    Different tools require different arguments, and this structure provides
-    a flexible way to pass the appropriate arguments to each tool type.
-    """
-
-    code: str | None = ...
-    """
-    The code to execute in a code interpreter session. This is the source
-    code in the specified programming language that will be executed by the
-    code interpreter.
-    """
-    language: str | None = ...
-    """
-    The programming language of the code to execute. This tells the code
-    interpreter which language runtime to use for execution.
-    """
-    clear_context: bool | None = ...
-    """Whether to clear the context for the tool."""
-    command: str | None = ...
-    """The command to execute with the tool."""
-    path: str | None = ...
-    """The path for the tool operation."""
-    paths: list[str] | None = ...
-    """The paths for the tool operation."""
-    content: list[InputContentBlock] | None = ...
-    """The content for the tool operation."""
-    directory_path: str | None = ...
-    """The directory path for the tool operation."""
-    task_id: str | None = ...
-    """The identifier of the task for the tool operation."""
-    runtime: str | None = ...
-    """
-    The runtime environment to use for code execution. If not specified,
-    defaults to `deno` for JavaScript and TypeScript.
-    """
-
-class ToolArgumentsDict(TypedDict, total=False):
-    """Dictionary form of `ToolArguments`."""
-
-    code: str | None
-    """
-    The code to execute in a code interpreter session. This is the source
-    code in the specified programming language that will be executed by the
-    code interpreter.
-    """
-    language: str | None
-    """
-    The programming language of the code to execute. This tells the code
-    interpreter which language runtime to use for execution.
-    """
-    clear_context: bool | None
-    """Whether to clear the context for the tool."""
-    command: str | None
-    """The command to execute with the tool."""
-    path: str | None
-    """The path for the tool operation."""
-    paths: Sequence[str] | None
-    """The paths for the tool operation."""
-    content: Sequence[InputContentBlock | InputContentBlockDict] | None
-    """The content for the tool operation."""
-    directory_path: str | None
-    """The directory path for the tool operation."""
-    task_id: str | None
-    """The identifier of the task for the tool operation."""
-    runtime: str | None
-    """
-    The runtime environment to use for code execution. If not specified,
-    defaults to `deno` for JavaScript and TypeScript.
-    """

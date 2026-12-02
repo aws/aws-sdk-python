@@ -26,6 +26,7 @@ if TYPE_CHECKING:
         AcceptTransitGatewayClientVpnAttachmentOutput,
         AcceptTransitGatewayMulticastDomainAssociationsOutput,
         AcceptTransitGatewayPeeringAttachmentOutput,
+        AcceptTransitGatewaySseConnectAttachmentOutput,
         AcceptTransitGatewayVpcAttachmentOutput,
         AcceptVpcEndpointConnectionsOutput,
         AcceptVpcPeeringConnectionOutput,
@@ -155,6 +156,9 @@ if TYPE_CHECKING:
         CreateRouteServerOutput,
         CreateRouteServerPeerOutput,
         CreateRouteTableOutput,
+        CreateSecondaryNetworkAclAssociationOutput,
+        CreateSecondaryNetworkAclEntriesOutput,
+        CreateSecondaryNetworkAclOutput,
         CreateSecondaryNetworkOutput,
         CreateSecondarySubnetOutput,
         CreateSecurityGroupOutput,
@@ -188,6 +192,12 @@ if TYPE_CHECKING:
         CreateVerifiedAccessGroupOutput,
         CreateVerifiedAccessInstanceOutput,
         CreateVerifiedAccessTrustProviderOutput,
+        CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput,
+        CreateVirtualEdgeNetworkGatewayOutput,
+        CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput,
+        CreateVirtualEdgeNetworkGatewayRouteTableOutput,
+        CreateVirtualEdgeNetworkGatewayRoutesOutput,
+        CreateVirtualEdgeNetworkRouteServerPeerOutput,
         CreateVolumeOutput,
         CreateVpcBlockPublicAccessExclusionOutput,
         CreateVpcEncryptionControlOutput,
@@ -257,6 +267,9 @@ if TYPE_CHECKING:
         DeleteRouteServerOutput,
         DeleteRouteServerPeerOutput,
         DeleteRouteTableOutput,
+        DeleteSecondaryNetworkAclAssociationOutput,
+        DeleteSecondaryNetworkAclEntriesOutput,
+        DeleteSecondaryNetworkAclOutput,
         DeleteSecondaryNetworkOutput,
         DeleteSecondarySubnetOutput,
         DeleteSecurityGroupOutput,
@@ -289,6 +302,12 @@ if TYPE_CHECKING:
         DeleteVerifiedAccessGroupOutput,
         DeleteVerifiedAccessInstanceOutput,
         DeleteVerifiedAccessTrustProviderOutput,
+        DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput,
+        DeleteVirtualEdgeNetworkGatewayOutput,
+        DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput,
+        DeleteVirtualEdgeNetworkGatewayRouteTableOutput,
+        DeleteVirtualEdgeNetworkGatewayRoutesOutput,
+        DeleteVirtualEdgeNetworkRouteServerPeerOutput,
         DeleteVolumeOutput,
         DeleteVpcBlockPublicAccessExclusionOutput,
         DeleteVpcEncryptionControlOutput,
@@ -442,6 +461,9 @@ if TYPE_CHECKING:
         DescribeScheduledInstanceAvailabilityOutput,
         DescribeScheduledInstancesOutput,
         DescribeSecondaryInterfacesOutput,
+        DescribeSecondaryNetworkAclAssociationsOutput,
+        DescribeSecondaryNetworkAclEntriesOutput,
+        DescribeSecondaryNetworkAclsOutput,
         DescribeSecondaryNetworksOutput,
         DescribeSecondarySubnetsOutput,
         DescribeSecurityGroupReferencesOutput,
@@ -484,6 +506,14 @@ if TYPE_CHECKING:
         DescribeVerifiedAccessInstanceLoggingConfigurationsOutput,
         DescribeVerifiedAccessInstancesOutput,
         DescribeVerifiedAccessTrustProvidersOutput,
+        DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput,
+        DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+        DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput,
+        DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput,
+        DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+        DescribeVirtualEdgeNetworkGatewayRoutesOutput,
+        DescribeVirtualEdgeNetworkGatewaysOutput,
+        DescribeVirtualEdgeNetworkRouteServerPeersOutput,
         DescribeVolumeAttributeOutput,
         DescribeVolumeStatusOutput,
         DescribeVolumesModificationsOutput,
@@ -586,6 +616,7 @@ if TYPE_CHECKING:
         ExportImageOutput,
         ExportTransitGatewayRoutesOutput,
         ExportVerifiedAccessInstanceClientConfigurationOutput,
+        FailoverVolumesOutput,
         GetActiveVpnTunnelStatusOutput,
         GetAllowedImagesSettingsOutput,
         GetAssociatedEnclaveCertificateIamRolesOutput,
@@ -790,6 +821,7 @@ if TYPE_CHECKING:
         RejectTransitGatewayClientVpnAttachmentOutput,
         RejectTransitGatewayMulticastDomainAssociationsOutput,
         RejectTransitGatewayPeeringAttachmentOutput,
+        RejectTransitGatewaySseConnectAttachmentOutput,
         RejectTransitGatewayVpcAttachmentOutput,
         RejectVpcEndpointConnectionsOutput,
         RejectVpcPeeringConnectionOutput,
@@ -1173,6 +1205,56 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
                 _models.ACCEPT_TRANSIT_GATEWAY_PEERING_ATTACHMENT, args, kwargs
             ),
             _models.ACCEPT_TRANSIT_GATEWAY_PEERING_ATTACHMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def accept_transit_gateway_sse_connect_attachment(
+        self,
+        request: _models.AcceptTransitGatewaySseConnectAttachmentInput
+        | _models.AcceptTransitGatewaySseConnectAttachmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> AcceptTransitGatewaySseConnectAttachmentOutput: ...
+
+    @_overload
+    async def accept_transit_gateway_sse_connect_attachment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.AcceptTransitGatewaySseConnectAttachmentInputDict],
+    ) -> AcceptTransitGatewaySseConnectAttachmentOutput:
+        """
+        Accepts an SSE Connect attachment to a transit gateway. To use this
+        operation, you must have ownership of the transit gateway and must have
+        shared it with the SSE Connect owner using Amazon Web Services Resource
+        Access Manager (Amazon Web Services RAM).
+
+        The attachment must be in the `pendingAcceptance` state. To reject the
+        attachment, use RejectTransitGatewaySseConnectAttachment.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `AcceptTransitGatewaySseConnectAttachmentOutput`.
+        """
+
+    async def accept_transit_gateway_sse_connect_attachment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> AcceptTransitGatewaySseConnectAttachmentOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.ACCEPT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT, args, kwargs
+            ),
+            _models.ACCEPT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT,
             [],
             plugins,
         )
@@ -8035,9 +8117,6 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
         """
         Creates a secondary network.
 
-        The allowed size for a secondary network CIDR block is between /28
-        netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses).
-
         Args:
             plugins:
                 A list of callables that modify the configuration dynamically.
@@ -8055,6 +8134,155 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
         return await self._invoke(
             self._select_input(_models.CREATE_SECONDARY_NETWORK, args, kwargs),
             _models.CREATE_SECONDARY_NETWORK,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_secondary_network_acl(
+        self,
+        request: _models.CreateSecondaryNetworkAclInput
+        | _models.CreateSecondaryNetworkAclInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateSecondaryNetworkAclOutput: ...
+
+    @_overload
+    async def create_secondary_network_acl(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateSecondaryNetworkAclInputDict],
+    ) -> CreateSecondaryNetworkAclOutput:
+        """
+        Creates a secondary network ACL in a secondary network.
+
+        A secondary network ACL provides stateless filtering of inbound and
+        outbound traffic for the secondary subnets that it is associated with.
+
+        A secondary network ACL doesn't filter traffic between instances in the
+        same secondary subnet. Traffic that matches no entry is denied. This
+        operation is supported only for `virtual-edge` secondary networks.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateSecondaryNetworkAclOutput`.
+        """
+
+    async def create_secondary_network_acl(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateSecondaryNetworkAclOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_SECONDARY_NETWORK_ACL, args, kwargs),
+            _models.CREATE_SECONDARY_NETWORK_ACL,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_secondary_network_acl_association(
+        self,
+        request: _models.CreateSecondaryNetworkAclAssociationInput
+        | _models.CreateSecondaryNetworkAclAssociationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateSecondaryNetworkAclAssociationOutput: ...
+
+    @_overload
+    async def create_secondary_network_acl_association(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateSecondaryNetworkAclAssociationInputDict],
+    ) -> CreateSecondaryNetworkAclAssociationOutput:
+        """
+        Associates a secondary network ACL with a secondary subnet. The
+        secondary network ACL and the secondary subnet must belong to the same
+        secondary network. The address family of the secondary network ACL must
+        match the address family of the secondary subnet's CIDR block. This
+        operation is supported only for secondary subnets in `virtual-edge`
+        secondary networks.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateSecondaryNetworkAclAssociationOutput`.
+        """
+
+    async def create_secondary_network_acl_association(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateSecondaryNetworkAclAssociationOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.CREATE_SECONDARY_NETWORK_ACL_ASSOCIATION, args, kwargs
+            ),
+            _models.CREATE_SECONDARY_NETWORK_ACL_ASSOCIATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_secondary_network_acl_entries(
+        self,
+        request: _models.CreateSecondaryNetworkAclEntriesInput
+        | _models.CreateSecondaryNetworkAclEntriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateSecondaryNetworkAclEntriesOutput: ...
+
+    @_overload
+    async def create_secondary_network_acl_entries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateSecondaryNetworkAclEntriesInputDict],
+    ) -> CreateSecondaryNetworkAclEntriesOutput:
+        """
+        Creates one or more entries in a secondary network ACL.
+
+        Each secondary network ACL has a set of numbered ingress entries and a
+        separate set of numbered egress entries. When determining whether a
+        packet is allowed in or out of a secondary subnet that is associated
+        with the secondary network ACL, we process the entries in ascending
+        order by rule number. Each entry must have a unique combination of
+        direction and rule number in the secondary network ACL.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateSecondaryNetworkAclEntriesOutput`.
+        """
+
+    async def create_secondary_network_acl_entries(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateSecondaryNetworkAclEntriesOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.CREATE_SECONDARY_NETWORK_ACL_ENTRIES, args, kwargs
+            ),
+            _models.CREATE_SECONDARY_NETWORK_ACL_ENTRIES,
             [],
             plugins,
         )
@@ -8084,10 +8312,13 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
         existing secondary subnet in the secondary network. After you create a
         secondary subnet, you can't change its CIDR block.
 
-        The allowed size for a secondary subnet CIDR block is between /28
-        netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses).
-        Amazon reserves the first four IP addresses and the last IP address in
-        each secondary subnet for internal use.
+        For an IPv4 CIDR block, the allowed size is between /28 netmask and /12
+        netmask. For an IPv6 CIDR block, the allowed size is between /44 netmask
+        and /64 netmask. Amazon Web Services reserves IP addresses in each
+        secondary subnet for internal use. In an `rdma` secondary subnet, Amazon
+        Web Services reserves the first four IP addresses and the last IP
+        address. In a `virtual-edge` secondary subnet, Amazon Web Services
+        reserves the first five IP addresses and the last IP address.
 
         Args:
             plugins:
@@ -9693,6 +9924,314 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
                 _models.CREATE_VERIFIED_ACCESS_TRUST_PROVIDER, args, kwargs
             ),
             _models.CREATE_VERIFIED_ACCESS_TRUST_PROVIDER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_virtual_edge_network_gateway(
+        self,
+        request: _models.CreateVirtualEdgeNetworkGatewayInput
+        | _models.CreateVirtualEdgeNetworkGatewayInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateVirtualEdgeNetworkGatewayOutput: ...
+
+    @_overload
+    async def create_virtual_edge_network_gateway(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateVirtualEdgeNetworkGatewayInputDict],
+    ) -> CreateVirtualEdgeNetworkGatewayOutput:
+        """
+        Creates a virtual edge network gateway in a secondary network.
+
+        The secondary network must have the network type `virtual-edge`. The
+        virtual edge network gateway is in the same Availability Zone as the
+        secondary network.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateVirtualEdgeNetworkGatewayOutput`.
+        """
+
+    async def create_virtual_edge_network_gateway(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateVirtualEdgeNetworkGatewayOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY, args, kwargs
+            ),
+            _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_virtual_edge_network_gateway_allowed_advertisement(
+        self,
+        request: _models.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput
+        | _models.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput: ...
+
+    @_overload
+    async def create_virtual_edge_network_gateway_allowed_advertisement(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict
+        ],
+    ) -> CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput:
+        """
+        Creates an allowed advertisement for a virtual edge network gateway.
+
+        An allowed advertisement specifies a CIDR block that the virtual edge
+        network gateway is allowed to advertise, and where the CIDR block can be
+        advertised.
+
+        Specify one of the following combinations:
+
+        - `IpamPoolId` and exactly one of `Ipv4CidrBlock` or `Ipv6CidrBlock`, to
+          allow a CIDR block from an IPAM pool.
+
+        - Exactly one of `Ipv4NetmaskLength` or `Ipv6NetmaskLength`, without
+          `IpamPoolId` or a CIDR block, to have Amazon allocate a CIDR block of
+          that size for you.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput`.
+        """
+
+    async def create_virtual_edge_network_gateway_allowed_advertisement(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT,
+                args,
+                kwargs,
+            ),
+            _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_virtual_edge_network_gateway_routes(
+        self,
+        request: _models.CreateVirtualEdgeNetworkGatewayRoutesInput
+        | _models.CreateVirtualEdgeNetworkGatewayRoutesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateVirtualEdgeNetworkGatewayRoutesOutput: ...
+
+    @_overload
+    async def create_virtual_edge_network_gateway_routes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateVirtualEdgeNetworkGatewayRoutesInputDict],
+    ) -> CreateVirtualEdgeNetworkGatewayRoutesOutput:
+        """
+        Creates one or more static routes in a virtual edge network gateway
+        route table.
+
+        The request creates all of the specified routes or none of them. Each
+        destination CIDR block must be unique in the request and must not
+        already exist in the route table.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateVirtualEdgeNetworkGatewayRoutesOutput`.
+        """
+
+    async def create_virtual_edge_network_gateway_routes(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateVirtualEdgeNetworkGatewayRoutesOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES, args, kwargs
+            ),
+            _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_virtual_edge_network_gateway_route_table(
+        self,
+        request: _models.CreateVirtualEdgeNetworkGatewayRouteTableInput
+        | _models.CreateVirtualEdgeNetworkGatewayRouteTableInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateVirtualEdgeNetworkGatewayRouteTableOutput: ...
+
+    @_overload
+    async def create_virtual_edge_network_gateway_route_table(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateVirtualEdgeNetworkGatewayRouteTableInputDict],
+    ) -> CreateVirtualEdgeNetworkGatewayRouteTableOutput:
+        """
+        Creates a route table for a virtual edge network gateway.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateVirtualEdgeNetworkGatewayRouteTableOutput`.
+        """
+
+    async def create_virtual_edge_network_gateway_route_table(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateVirtualEdgeNetworkGatewayRouteTableOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE, args, kwargs
+            ),
+            _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_virtual_edge_network_gateway_route_table_association(
+        self,
+        request: _models.CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput
+        | _models.CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput: ...
+
+    @_overload
+    async def create_virtual_edge_network_gateway_route_table_association(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict
+        ],
+    ) -> CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput:
+        """
+        Associates a virtual edge network gateway route table with a secondary
+        subnet.
+
+        The secondary subnet must be in the same secondary network as the route
+        table. The address family of the route table must match the address
+        family of the secondary subnet CIDR block.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput`.
+        """
+
+    async def create_virtual_edge_network_gateway_route_table_association(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION,
+                args,
+                kwargs,
+            ),
+            _models.CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_virtual_edge_network_route_server_peer(
+        self,
+        request: _models.CreateVirtualEdgeNetworkRouteServerPeerInput
+        | _models.CreateVirtualEdgeNetworkRouteServerPeerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateVirtualEdgeNetworkRouteServerPeerOutput: ...
+
+    @_overload
+    async def create_virtual_edge_network_route_server_peer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateVirtualEdgeNetworkRouteServerPeerInputDict],
+    ) -> CreateVirtualEdgeNetworkRouteServerPeerOutput:
+        """
+        Creates a virtual edge network route server peer in a secondary subnet.
+
+        A route server peer authorizes Border Gateway Protocol (BGP) sessions
+        between a route server endpoint and your instances that run a BGP daemon
+        in the secondary subnet.
+
+        Each secondary subnet has two route server endpoints, `endpoint-1` and
+        `endpoint-2`. Each route server peer connects to one endpoint, so for
+        redundancy, create a route server peer for each endpoint with the same
+        settings.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateVirtualEdgeNetworkRouteServerPeerOutput`.
+        """
+
+    async def create_virtual_edge_network_route_server_peer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateVirtualEdgeNetworkRouteServerPeerOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.CREATE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER, args, kwargs
+            ),
+            _models.CREATE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER,
             [],
             plugins,
         )
@@ -12989,8 +13528,9 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
         **kwargs: _Unpack[_models.DeleteSecondaryNetworkInputDict],
     ) -> DeleteSecondaryNetworkOutput:
         """
-        Deletes a secondary network. You must delete all secondary subnets in
-        the secondary network before you can delete the secondary network.
+        Deletes a secondary network. You must delete all secondary subnets,
+        virtual edge network gateways, and secondary network ACLs in the
+        secondary network before you can delete the secondary network.
 
         Args:
             plugins:
@@ -13009,6 +13549,144 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
         return await self._invoke(
             self._select_input(_models.DELETE_SECONDARY_NETWORK, args, kwargs),
             _models.DELETE_SECONDARY_NETWORK,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_secondary_network_acl(
+        self,
+        request: _models.DeleteSecondaryNetworkAclInput
+        | _models.DeleteSecondaryNetworkAclInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteSecondaryNetworkAclOutput: ...
+
+    @_overload
+    async def delete_secondary_network_acl(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteSecondaryNetworkAclInputDict],
+    ) -> DeleteSecondaryNetworkAclOutput:
+        """
+        Deletes a secondary network ACL. You must delete all associations for
+        the secondary network ACL before you can delete it. You don't need to
+        delete its entries first.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteSecondaryNetworkAclOutput`.
+        """
+
+    async def delete_secondary_network_acl(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteSecondaryNetworkAclOutput:
+        return await self._invoke(
+            self._select_input(_models.DELETE_SECONDARY_NETWORK_ACL, args, kwargs),
+            _models.DELETE_SECONDARY_NETWORK_ACL,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_secondary_network_acl_association(
+        self,
+        request: _models.DeleteSecondaryNetworkAclAssociationInput
+        | _models.DeleteSecondaryNetworkAclAssociationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteSecondaryNetworkAclAssociationOutput: ...
+
+    @_overload
+    async def delete_secondary_network_acl_association(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteSecondaryNetworkAclAssociationInputDict],
+    ) -> DeleteSecondaryNetworkAclAssociationOutput:
+        """
+        Deletes an association between a secondary network ACL and a secondary
+        subnet.
+
+        A secondary subnet that isn't associated with a secondary network ACL
+        denies all inbound and outbound traffic.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteSecondaryNetworkAclAssociationOutput`.
+        """
+
+    async def delete_secondary_network_acl_association(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteSecondaryNetworkAclAssociationOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_SECONDARY_NETWORK_ACL_ASSOCIATION, args, kwargs
+            ),
+            _models.DELETE_SECONDARY_NETWORK_ACL_ASSOCIATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_secondary_network_acl_entries(
+        self,
+        request: _models.DeleteSecondaryNetworkAclEntriesInput
+        | _models.DeleteSecondaryNetworkAclEntriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteSecondaryNetworkAclEntriesOutput: ...
+
+    @_overload
+    async def delete_secondary_network_acl_entries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteSecondaryNetworkAclEntriesInputDict],
+    ) -> DeleteSecondaryNetworkAclEntriesOutput:
+        """
+        Deletes one or more entries from a secondary network ACL.
+
+        You identify each entry by its direction and rule number.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteSecondaryNetworkAclEntriesOutput`.
+        """
+
+    async def delete_secondary_network_acl_entries(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteSecondaryNetworkAclEntriesOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_SECONDARY_NETWORK_ACL_ENTRIES, args, kwargs
+            ),
+            _models.DELETE_SECONDARY_NETWORK_ACL_ENTRIES,
             [],
             plugins,
         )
@@ -13034,6 +13712,10 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
         """
         Deletes a secondary subnet. A secondary subnet must not contain any
         secondary interfaces prior to deletion.
+
+        A `virtual-edge` secondary subnet also must not have a route table
+        association, route server peers, or a secondary network ACL association
+        prior to deletion.
 
         Args:
             plugins:
@@ -14385,6 +15067,294 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
                 _models.DELETE_VERIFIED_ACCESS_TRUST_PROVIDER, args, kwargs
             ),
             _models.DELETE_VERIFIED_ACCESS_TRUST_PROVIDER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_virtual_edge_network_gateway(
+        self,
+        request: _models.DeleteVirtualEdgeNetworkGatewayInput
+        | _models.DeleteVirtualEdgeNetworkGatewayInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteVirtualEdgeNetworkGatewayOutput: ...
+
+    @_overload
+    async def delete_virtual_edge_network_gateway(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteVirtualEdgeNetworkGatewayInputDict],
+    ) -> DeleteVirtualEdgeNetworkGatewayOutput:
+        """
+        Deletes a virtual edge network gateway. A virtual edge network gateway
+        must not have any route tables or allowed advertisements prior to
+        deletion.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteVirtualEdgeNetworkGatewayOutput`.
+        """
+
+    async def delete_virtual_edge_network_gateway(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteVirtualEdgeNetworkGatewayOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY, args, kwargs
+            ),
+            _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_virtual_edge_network_gateway_allowed_advertisement(
+        self,
+        request: _models.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput
+        | _models.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput: ...
+
+    @_overload
+    async def delete_virtual_edge_network_gateway_allowed_advertisement(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict
+        ],
+    ) -> DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput:
+        """
+        Deletes an allowed advertisement from a virtual edge network gateway.
+
+        An allowed advertisement is identified by the ID of the virtual edge
+        network gateway and its CIDR block.
+
+        An allowed advertisement must not be used by a secondary subnet, and
+        must not cover an advertised route, prior to deletion.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput`.
+        """
+
+    async def delete_virtual_edge_network_gateway_allowed_advertisement(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT,
+                args,
+                kwargs,
+            ),
+            _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_virtual_edge_network_gateway_routes(
+        self,
+        request: _models.DeleteVirtualEdgeNetworkGatewayRoutesInput
+        | _models.DeleteVirtualEdgeNetworkGatewayRoutesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteVirtualEdgeNetworkGatewayRoutesOutput: ...
+
+    @_overload
+    async def delete_virtual_edge_network_gateway_routes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteVirtualEdgeNetworkGatewayRoutesInputDict],
+    ) -> DeleteVirtualEdgeNetworkGatewayRoutesOutput:
+        """
+        Deletes one or more static routes from a virtual edge network gateway
+        route table.
+
+        You identify each route by its destination CIDR block. Route deletions
+        are atomic: either all of the specified routes are deleted or none of
+        them are.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteVirtualEdgeNetworkGatewayRoutesOutput`.
+        """
+
+    async def delete_virtual_edge_network_gateway_routes(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteVirtualEdgeNetworkGatewayRoutesOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES, args, kwargs
+            ),
+            _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_virtual_edge_network_gateway_route_table(
+        self,
+        request: _models.DeleteVirtualEdgeNetworkGatewayRouteTableInput
+        | _models.DeleteVirtualEdgeNetworkGatewayRouteTableInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteVirtualEdgeNetworkGatewayRouteTableOutput: ...
+
+    @_overload
+    async def delete_virtual_edge_network_gateway_route_table(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteVirtualEdgeNetworkGatewayRouteTableInputDict],
+    ) -> DeleteVirtualEdgeNetworkGatewayRouteTableOutput:
+        """
+        Deletes a virtual edge network gateway route table. A route table must
+        not have any route table associations prior to deletion. You don't need
+        to delete the routes in the route table first.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteVirtualEdgeNetworkGatewayRouteTableOutput`.
+        """
+
+    async def delete_virtual_edge_network_gateway_route_table(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteVirtualEdgeNetworkGatewayRouteTableOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE, args, kwargs
+            ),
+            _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_virtual_edge_network_gateway_route_table_association(
+        self,
+        request: _models.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput
+        | _models.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput: ...
+
+    @_overload
+    async def delete_virtual_edge_network_gateway_route_table_association(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict
+        ],
+    ) -> DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput:
+        """
+        Deletes an association between a virtual edge network gateway route
+        table and a secondary subnet.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput`.
+        """
+
+    async def delete_virtual_edge_network_gateway_route_table_association(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION,
+                args,
+                kwargs,
+            ),
+            _models.DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_virtual_edge_network_route_server_peer(
+        self,
+        request: _models.DeleteVirtualEdgeNetworkRouteServerPeerInput
+        | _models.DeleteVirtualEdgeNetworkRouteServerPeerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteVirtualEdgeNetworkRouteServerPeerOutput: ...
+
+    @_overload
+    async def delete_virtual_edge_network_route_server_peer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteVirtualEdgeNetworkRouteServerPeerInputDict],
+    ) -> DeleteVirtualEdgeNetworkRouteServerPeerOutput:
+        """
+        Deletes a virtual edge network route server peer.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteVirtualEdgeNetworkRouteServerPeerOutput`.
+        """
+
+    async def delete_virtual_edge_network_route_server_peer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteVirtualEdgeNetworkRouteServerPeerOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER, args, kwargs
+            ),
+            _models.DELETE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER,
             [],
             plugins,
         )
@@ -21883,6 +22853,136 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
         )
 
     @_overload
+    async def describe_secondary_network_acl_associations(
+        self,
+        request: _models.DescribeSecondaryNetworkAclAssociationsInput
+        | _models.DescribeSecondaryNetworkAclAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeSecondaryNetworkAclAssociationsOutput: ...
+
+    @_overload
+    async def describe_secondary_network_acl_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclAssociationsInputDict],
+    ) -> DescribeSecondaryNetworkAclAssociationsOutput:
+        """
+        Describes one or more secondary network ACL associations.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeSecondaryNetworkAclAssociationsOutput`.
+        """
+
+    async def describe_secondary_network_acl_associations(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeSecondaryNetworkAclAssociationsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS, args, kwargs
+            ),
+            _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_secondary_network_acl_entries(
+        self,
+        request: _models.DescribeSecondaryNetworkAclEntriesInput
+        | _models.DescribeSecondaryNetworkAclEntriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeSecondaryNetworkAclEntriesOutput: ...
+
+    @_overload
+    async def describe_secondary_network_acl_entries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclEntriesInputDict],
+    ) -> DescribeSecondaryNetworkAclEntriesOutput:
+        """
+        Describes the entries in your secondary network ACLs.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeSecondaryNetworkAclEntriesOutput`.
+        """
+
+    async def describe_secondary_network_acl_entries(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeSecondaryNetworkAclEntriesOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_SECONDARY_NETWORK_ACL_ENTRIES, args, kwargs
+            ),
+            _models.DESCRIBE_SECONDARY_NETWORK_ACL_ENTRIES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_secondary_network_acls(
+        self,
+        request: _models.DescribeSecondaryNetworkAclsInput
+        | _models.DescribeSecondaryNetworkAclsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeSecondaryNetworkAclsOutput: ...
+
+    @_overload
+    async def describe_secondary_network_acls(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclsInputDict],
+    ) -> DescribeSecondaryNetworkAclsOutput:
+        """
+        Describes one or more secondary network ACLs.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeSecondaryNetworkAclsOutput`.
+        """
+
+    async def describe_secondary_network_acls(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeSecondaryNetworkAclsOutput:
+        return await self._invoke(
+            self._select_input(_models.DESCRIBE_SECONDARY_NETWORK_ACLS, args, kwargs),
+            _models.DESCRIBE_SECONDARY_NETWORK_ACLS,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def describe_secondary_networks(
         self,
         request: _models.DescribeSecondaryNetworksInput
@@ -23852,6 +24952,402 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
                 _models.DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS, args, kwargs
             ),
             _models.DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_allowed_advertisements(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput
+        | _models.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput: ...
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_allowed_advertisements(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInputDict
+        ],
+    ) -> DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput:
+        """
+        Describes the allowed advertisements for your virtual edge network
+        gateways.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput`.
+        """
+
+    async def describe_virtual_edge_network_gateway_allowed_advertisements(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS,
+                args,
+                kwargs,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_routes(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRoutesInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRoutesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeVirtualEdgeNetworkGatewayRoutesOutput: ...
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_routes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkGatewayRoutesInputDict],
+    ) -> DescribeVirtualEdgeNetworkGatewayRoutesOutput:
+        """
+        Describes the static routes in your virtual edge network gateway route
+        tables.
+
+        This operation returns only static routes. For more information about
+        viewing all routes in a route table, including routes learned from route
+        server peers, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeVirtualEdgeNetworkGatewayRoutesOutput`.
+        """
+
+    async def describe_virtual_edge_network_gateway_routes(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeVirtualEdgeNetworkGatewayRoutesOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES, args, kwargs
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_route_table_associations(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput: ...
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_route_table_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict
+        ],
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput:
+        """
+        Describes one or more virtual edge network gateway route table
+        associations.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput`.
+        """
+
+    async def describe_virtual_edge_network_gateway_route_table_associations(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+                args,
+                kwargs,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_route_table_fib(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTableFibInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput: ...
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_route_table_fib(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict
+        ],
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput:
+        """
+        Describes the forwarding information base (FIB) of a virtual edge
+        network gateway route table.
+
+        The FIB contains the routes that are applied to traffic. For more
+        information about viewing all candidate routes, including routes that
+        are filtered out of the FIB, see
+        DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput`.
+        """
+
+    async def describe_virtual_edge_network_gateway_route_table_fib(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_FIB,
+                args,
+                kwargs,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_FIB,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_route_table_rib(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTableRibInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput: ...
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_route_table_rib(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict
+        ],
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput:
+        """
+        Describes the routing information base (RIB) of a virtual edge network
+        gateway route table.
+
+        The RIB contains all candidate routes for the route table, including
+        static routes and routes learned from route server peers. For each
+        route, `filtered` indicates whether the route is filtered out of the
+        forwarding information base (FIB), and `filteredReason` indicates why.
+        To view only the routes that are applied to traffic, use
+        DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput`.
+        """
+
+    async def describe_virtual_edge_network_gateway_route_table_rib(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_RIB,
+                args,
+                kwargs,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_RIB,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_route_tables(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTablesOutput: ...
+
+    @_overload
+    async def describe_virtual_edge_network_gateway_route_tables(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict
+        ],
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTablesOutput:
+        """
+        Describes one or more virtual edge network gateway route tables.
+
+        To view the routes in a route table, use
+        DescribeVirtualEdgeNetworkGatewayRoutes,
+        DescribeVirtualEdgeNetworkGatewayRouteTableRib, or
+        DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeVirtualEdgeNetworkGatewayRouteTablesOutput`.
+        """
+
+    async def describe_virtual_edge_network_gateway_route_tables(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeVirtualEdgeNetworkGatewayRouteTablesOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES, args, kwargs
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_virtual_edge_network_gateways(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewaysInput
+        | _models.DescribeVirtualEdgeNetworkGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeVirtualEdgeNetworkGatewaysOutput: ...
+
+    @_overload
+    async def describe_virtual_edge_network_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkGatewaysInputDict],
+    ) -> DescribeVirtualEdgeNetworkGatewaysOutput:
+        """
+        Describes one or more virtual edge network gateways.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeVirtualEdgeNetworkGatewaysOutput`.
+        """
+
+    async def describe_virtual_edge_network_gateways(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeVirtualEdgeNetworkGatewaysOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS, args, kwargs
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def describe_virtual_edge_network_route_server_peers(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkRouteServerPeersInput
+        | _models.DescribeVirtualEdgeNetworkRouteServerPeersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DescribeVirtualEdgeNetworkRouteServerPeersOutput: ...
+
+    @_overload
+    async def describe_virtual_edge_network_route_server_peers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkRouteServerPeersInputDict],
+    ) -> DescribeVirtualEdgeNetworkRouteServerPeersOutput:
+        """
+        Describes one or more virtual edge network route server peers.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DescribeVirtualEdgeNetworkRouteServerPeersOutput`.
+        """
+
+    async def describe_virtual_edge_network_route_server_peers(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DescribeVirtualEdgeNetworkRouteServerPeersOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS, args, kwargs
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
             [],
             plugins,
         )
@@ -28897,6 +30393,70 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
                 kwargs,
             ),
             _models.EXPORT_VERIFIED_ACCESS_INSTANCE_CLIENT_CONFIGURATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def failover_volumes(
+        self,
+        request: _models.FailoverVolumesInput | _models.FailoverVolumesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> FailoverVolumesOutput: ...
+
+    @_overload
+    async def failover_volumes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.FailoverVolumesInputDict],
+    ) -> FailoverVolumesOutput:
+        """
+        Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS
+        volume, or fails over all Multi-AZ volumes that are attached to an
+        instance and have their active replica in the instance's Availability
+        Zone. During a failover, EBS promotes the standby replica to the active
+        replica. After the failover, the volume's active and standby
+        Availability Zones are swapped.
+
+        Specify either a `VolumeId` or an `InstanceId`:
+
+        - `VolumeId`: Fails over the specified volume.
+
+        - `InstanceId`: Fails over all Multi-AZ volumes that are attached to the
+          instance and have their active replica in the instance's Availability
+          Zone. The following attached volumes are not failed over:
+
+          - Volumes that are not Multi-AZ volumes.
+
+          - Multi-AZ volumes whose standby replica is in the instance's
+            Availability Zone.
+
+          When you specify `InstanceId`, all of the volumes fail over together,
+          and the failover is crash-consistent across all of the volumes. The
+          failover is atomic: either all of the volumes fail over, or none of
+          them do.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `FailoverVolumesOutput`.
+        """
+
+    async def failover_volumes(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> FailoverVolumesOutput:
+        return await self._invoke(
+            self._select_input(_models.FAILOVER_VOLUMES, args, kwargs),
+            _models.FAILOVER_VOLUMES,
             [],
             plugins,
         )
@@ -39063,6 +40623,56 @@ class AsyncEC2Client(AsyncClient[AsyncEC2Config]):
                 _models.REJECT_TRANSIT_GATEWAY_PEERING_ATTACHMENT, args, kwargs
             ),
             _models.REJECT_TRANSIT_GATEWAY_PEERING_ATTACHMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def reject_transit_gateway_sse_connect_attachment(
+        self,
+        request: _models.RejectTransitGatewaySseConnectAttachmentInput
+        | _models.RejectTransitGatewaySseConnectAttachmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> RejectTransitGatewaySseConnectAttachmentOutput: ...
+
+    @_overload
+    async def reject_transit_gateway_sse_connect_attachment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.RejectTransitGatewaySseConnectAttachmentInputDict],
+    ) -> RejectTransitGatewaySseConnectAttachmentOutput:
+        """
+        Rejects an SSE Connect attachment to a transit gateway. To use this
+        operation, you must have ownership of the transit gateway and must have
+        shared it with the SSE Connect owner using Amazon Web Services Resource
+        Access Manager (Amazon Web Services RAM).
+
+        The attachment must be in the `pendingAcceptance` state. To accept the
+        attachment, use AcceptTransitGatewaySseConnectAttachment.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `RejectTransitGatewaySseConnectAttachmentOutput`.
+        """
+
+    async def reject_transit_gateway_sse_connect_attachment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> RejectTransitGatewaySseConnectAttachmentOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.REJECT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT, args, kwargs
+            ),
+            _models.REJECT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT,
             [],
             plugins,
         )

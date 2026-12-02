@@ -18,7 +18,12 @@ class ServiceError(ModeledError):
 
 _registry = ModelRegistry(
     _schemas,
-    renames={},
+    renames={
+        "InvalidAttestationDocumentReason": "INVALID_ATTESTATION_DOCUMENT_REASON",
+        "InvalidWorkloadIdentityConfigurationReason": "INVALID_WORKLOAD_IDENTITY_CONFIGURATION_REASON",
+        "WebIdentityTokenSubjectModeType": "WEB_IDENTITY_TOKEN_SUBJECT_MODE_TYPE",
+        "WebIdentityTokenTypeType": "WEB_IDENTITY_TOKEN_TYPE_TYPE",
+    },
     index={
         "AssumedRoleUser": "ASSUMED_ROLE_USER",
         "AssumeRoleInput": "ASSUME_ROLE_INPUT",
@@ -39,27 +44,53 @@ _registry = ModelRegistry(
         "GetAccessKeyInfoOutput": "GET_ACCESS_KEY_INFO_OUTPUT",
         "GetCallerIdentityInput": "GET_CALLER_IDENTITY_INPUT",
         "GetCallerIdentityOutput": "GET_CALLER_IDENTITY_OUTPUT",
+        "GetCertificateInput": "GET_CERTIFICATE_INPUT",
+        "GetCertificateOutput": "GET_CERTIFICATE_OUTPUT",
         "GetDelegatedAccessTokenInput": "GET_DELEGATED_ACCESS_TOKEN_INPUT",
         "GetDelegatedAccessTokenOutput": "GET_DELEGATED_ACCESS_TOKEN_OUTPUT",
         "GetFederationTokenInput": "GET_FEDERATION_TOKEN_INPUT",
         "GetFederationTokenOutput": "GET_FEDERATION_TOKEN_OUTPUT",
+        "GetScopedCredentialsInput": "GET_SCOPED_CREDENTIALS_INPUT",
+        "GetScopedCredentialsOutput": "GET_SCOPED_CREDENTIALS_OUTPUT",
         "GetSessionTokenInput": "GET_SESSION_TOKEN_INPUT",
         "GetSessionTokenOutput": "GET_SESSION_TOKEN_OUTPUT",
+        "GetTrustBundlesInput": "GET_TRUST_BUNDLES_INPUT",
+        "GetTrustBundlesOutput": "GET_TRUST_BUNDLES_OUTPUT",
         "GetWebIdentityTokenInput": "GET_WEB_IDENTITY_TOKEN_INPUT",
         "GetWebIdentityTokenOutput": "GET_WEB_IDENTITY_TOKEN_OUTPUT",
         "IDPCommunicationErrorException": "IDP_COMMUNICATION_ERROR_EXCEPTION",
         "IDPRejectedClaimException": "IDP_REJECTED_CLAIM_EXCEPTION",
+        "InsufficientSessionLifetimeException": "INSUFFICIENT_SESSION_LIFETIME_EXCEPTION",
+        "InvalidAttestationDocumentException": "INVALID_ATTESTATION_DOCUMENT_EXCEPTION",
+        "invalidAttestationDocumentReason": "INVALID_ATTESTATION_DOCUMENT_REASON",
         "InvalidAuthorizationMessageException": "INVALID_AUTHORIZATION_MESSAGE_EXCEPTION",
+        "InvalidContextAssertionException": "INVALID_CONTEXT_ASSERTION_EXCEPTION",
         "InvalidIdentityTokenException": "INVALID_IDENTITY_TOKEN_EXCEPTION",
+        "InvalidSubjectCredentialsException": "INVALID_SUBJECT_CREDENTIALS_EXCEPTION",
+        "InvalidWorkloadIdentityConfigurationException": "INVALID_WORKLOAD_IDENTITY_CONFIGURATION_EXCEPTION",
+        "invalidWorkloadIdentityConfigurationReason": "INVALID_WORKLOAD_IDENTITY_CONFIGURATION_REASON",
+        "IssueWorkloadIdentityContextInput": "ISSUE_WORKLOAD_IDENTITY_CONTEXT_INPUT",
+        "IssueWorkloadIdentityContextOutput": "ISSUE_WORKLOAD_IDENTITY_CONTEXT_OUTPUT",
         "JWTPayloadSizeExceededException": "JWT_PAYLOAD_SIZE_EXCEEDED_EXCEPTION",
+        "MalformedCertificateSigningRequestException": "MALFORMED_CERTIFICATE_SIGNING_REQUEST_EXCEPTION",
         "MalformedPolicyDocumentException": "MALFORMED_POLICY_DOCUMENT_EXCEPTION",
+        "OriginIdentity": "ORIGIN_IDENTITY",
         "OutboundWebIdentityFederationDisabledException": "OUTBOUND_WEB_IDENTITY_FEDERATION_DISABLED_EXCEPTION",
         "PackedPolicyTooLargeException": "PACKED_POLICY_TOO_LARGE_EXCEPTION",
         "PolicyDescriptorType": "POLICY_DESCRIPTOR_TYPE",
         "ProvidedContext": "PROVIDED_CONTEXT",
+        "RegionalSignerUnavailableException": "REGIONAL_SIGNER_UNAVAILABLE_EXCEPTION",
         "RegionDisabledException": "REGION_DISABLED_EXCEPTION",
+        "ResourceNotFoundException": "RESOURCE_NOT_FOUND_EXCEPTION",
+        "ScopedSession": "SCOPED_SESSION",
         "SessionDurationEscalationException": "SESSION_DURATION_ESCALATION_EXCEPTION",
+        "SignerNotConfiguredException": "SIGNER_NOT_CONFIGURED_EXCEPTION",
         "Tag": "TAG",
+        "TransactionContext": "TRANSACTION_CONTEXT",
+        "TrustBundleEntry": "TRUST_BUNDLE_ENTRY",
+        "TrustedIdentityPropagationContext": "TRUSTED_IDENTITY_PROPAGATION_CONTEXT",
+        "webIdentityTokenSubjectModeType": "WEB_IDENTITY_TOKEN_SUBJECT_MODE_TYPE",
+        "webIdentityTokenTypeType": "WEB_IDENTITY_TOKEN_TYPE_TYPE",
     },
     shape_names=frozenset(
         {
@@ -82,27 +113,53 @@ _registry = ModelRegistry(
             "GetAccessKeyInfoOutput",
             "GetCallerIdentityInput",
             "GetCallerIdentityOutput",
+            "GetCertificateInput",
+            "GetCertificateOutput",
             "GetDelegatedAccessTokenInput",
             "GetDelegatedAccessTokenOutput",
             "GetFederationTokenInput",
             "GetFederationTokenOutput",
+            "GetScopedCredentialsInput",
+            "GetScopedCredentialsOutput",
             "GetSessionTokenInput",
             "GetSessionTokenOutput",
+            "GetTrustBundlesInput",
+            "GetTrustBundlesOutput",
             "GetWebIdentityTokenInput",
             "GetWebIdentityTokenOutput",
             "IDPCommunicationErrorException",
             "IDPRejectedClaimException",
+            "InsufficientSessionLifetimeException",
+            "InvalidAttestationDocumentException",
             "InvalidAuthorizationMessageException",
+            "InvalidContextAssertionException",
             "InvalidIdentityTokenException",
+            "InvalidSubjectCredentialsException",
+            "InvalidWorkloadIdentityConfigurationException",
+            "IssueWorkloadIdentityContextInput",
+            "IssueWorkloadIdentityContextOutput",
             "JWTPayloadSizeExceededException",
+            "MalformedCertificateSigningRequestException",
             "MalformedPolicyDocumentException",
+            "OriginIdentity",
             "OutboundWebIdentityFederationDisabledException",
             "PackedPolicyTooLargeException",
             "PolicyDescriptorType",
             "ProvidedContext",
             "RegionDisabledException",
+            "RegionalSignerUnavailableException",
+            "ResourceNotFoundException",
+            "ScopedSession",
             "SessionDurationEscalationException",
+            "SignerNotConfiguredException",
             "Tag",
+            "TransactionContext",
+            "TrustBundleEntry",
+            "TrustedIdentityPropagationContext",
+            "invalidAttestationDocumentReason",
+            "invalidWorkloadIdentityConfigurationReason",
+            "webIdentityTokenSubjectModeType",
+            "webIdentityTokenTypeType",
         }
     ),
     service_error="ServiceError",
@@ -117,10 +174,14 @@ _operation_names = (
     "DECODE_AUTHORIZATION_MESSAGE",
     "GET_ACCESS_KEY_INFO",
     "GET_CALLER_IDENTITY",
+    "GET_CERTIFICATE",
     "GET_DELEGATED_ACCESS_TOKEN",
     "GET_FEDERATION_TOKEN",
+    "GET_SCOPED_CREDENTIALS",
     "GET_SESSION_TOKEN",
+    "GET_TRUST_BUNDLES",
     "GET_WEB_IDENTITY_TOKEN",
+    "ISSUE_WORKLOAD_IDENTITY_CONTEXT",
 )
 for _operation_name in _operation_names:
     globals().pop(_operation_name, None)
@@ -150,6 +211,7 @@ _operation_data["ASSUME_ROLE"] = (
     "ASSUME_ROLE",
     (
         "com.amazonaws.sts#ExpiredTokenException",
+        "com.amazonaws.sts#InvalidContextAssertionException",
         "com.amazonaws.sts#MalformedPolicyDocumentException",
         "com.amazonaws.sts#PackedPolicyTooLargeException",
         "com.amazonaws.sts#RegionDisabledException",
@@ -211,6 +273,16 @@ _operation_data["GET_CALLER_IDENTITY"] = (
     ("aws.auth#sigv4", "aws.auth#sigv4a"),
 )
 
+_operation_data["GET_CERTIFICATE"] = (
+    "GET_CERTIFICATE",
+    (
+        "com.amazonaws.sts#MalformedCertificateSigningRequestException",
+        "com.amazonaws.sts#RegionalSignerUnavailableException",
+        "com.amazonaws.sts#SignerNotConfiguredException",
+    ),
+    ("aws.auth#sigv4", "aws.auth#sigv4a"),
+)
+
 _operation_data["GET_DELEGATED_ACCESS_TOKEN"] = (
     "GET_DELEGATED_ACCESS_TOKEN",
     (
@@ -231,9 +303,26 @@ _operation_data["GET_FEDERATION_TOKEN"] = (
     ("aws.auth#sigv4", "aws.auth#sigv4a"),
 )
 
+_operation_data["GET_SCOPED_CREDENTIALS"] = (
+    "GET_SCOPED_CREDENTIALS",
+    (
+        "com.amazonaws.sts#InsufficientSessionLifetimeException",
+        "com.amazonaws.sts#InvalidSubjectCredentialsException",
+        "com.amazonaws.sts#MalformedPolicyDocumentException",
+        "com.amazonaws.sts#PackedPolicyTooLargeException",
+    ),
+    ("aws.auth#sigv4", "aws.auth#sigv4a"),
+)
+
 _operation_data["GET_SESSION_TOKEN"] = (
     "GET_SESSION_TOKEN",
     ("com.amazonaws.sts#RegionDisabledException",),
+    ("aws.auth#sigv4", "aws.auth#sigv4a"),
+)
+
+_operation_data["GET_TRUST_BUNDLES"] = (
+    "GET_TRUST_BUNDLES",
+    ("com.amazonaws.sts#ResourceNotFoundException",),
     ("aws.auth#sigv4", "aws.auth#sigv4a"),
 )
 
@@ -242,7 +331,18 @@ _operation_data["GET_WEB_IDENTITY_TOKEN"] = (
     (
         "com.amazonaws.sts#JWTPayloadSizeExceededException",
         "com.amazonaws.sts#OutboundWebIdentityFederationDisabledException",
+        "com.amazonaws.sts#RegionalSignerUnavailableException",
         "com.amazonaws.sts#SessionDurationEscalationException",
+        "com.amazonaws.sts#SignerNotConfiguredException",
+    ),
+    ("aws.auth#sigv4", "aws.auth#sigv4a"),
+)
+
+_operation_data["ISSUE_WORKLOAD_IDENTITY_CONTEXT"] = (
+    "ISSUE_WORKLOAD_IDENTITY_CONTEXT",
+    (
+        "com.amazonaws.sts#InvalidAttestationDocumentException",
+        "com.amazonaws.sts#InvalidWorkloadIdentityConfigurationException",
     ),
     ("aws.auth#sigv4", "aws.auth#sigv4a"),
 )
