@@ -280,10 +280,11 @@ def fetch_metadata(
         raise _IMDSRequestError(
             f"IMDS returned {status} for path '{path}'.",
             status=status,
-            # Any other failure is retried. A 404 means the path doesn't exist and a 403
-            # that access is denied, which a retry can't change. A 401 means the token
-            # was rejected, so a retry with a new token can pass.
-            is_retry_safe=status not in (403, 404),
+            # Any other failure is retried. A 404 means the path doesn't exist, which a
+            # retry can't change. A 401 means the token was rejected, so a retry with a
+            # new token can pass. A 403 is retried as well, because the client SEP exempts
+            # only a 404.
+            is_retry_safe=status != 404,
         )
     return body.decode("utf-8")
 
@@ -302,7 +303,7 @@ def get_metadata(
 
     Retries follow ``config.retry_strategy``. A failed request is safe to retry
     except a token request answered with 400 or 403 and a metadata request answered
-    with 403 or 404, which are raised at once. A response that can't be decoded is
+    with 404, which are raised at once. A response that can't be decoded is
     also raised at once.
     """
     strategy = config.retry_strategy
