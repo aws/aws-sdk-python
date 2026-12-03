@@ -446,8 +446,8 @@ def test_get_does_not_retry_token_client_errors(status: int) -> None:
     sleep.assert_not_called()
 
 
-@pytest.mark.parametrize("status", [403, 404])
-def test_get_does_not_retry_metadata_client_errors(status: int) -> None:
+@pytest.mark.parametrize("status", [404])
+def test_get_does_not_retry_metadata_not_found(status: int) -> None:
     http_client = Mock()
     http_client.send.side_effect = [_token(), _response(status)]
 
@@ -541,7 +541,7 @@ def test_get_retries_other_token_failures(status: int) -> None:
     assert [r.method for r in _requests(http_client)] == ["PUT", "PUT", "GET"]
 
 
-@pytest.mark.parametrize("status", [400, 405, 429])
+@pytest.mark.parametrize("status", [400, 403, 405, 429])
 def test_get_retries_other_metadata_failures(status: int) -> None:
     http_client = Mock()
     http_client.send.side_effect = [
