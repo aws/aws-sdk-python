@@ -22,6 +22,7 @@ from aws_sdk_dynamodb.models import (
     TableStatus,
     Tag,
 )
+from retries import dynamodb_retry_strategy
 from waiters import wait_until, wait_until_gone
 
 REGION = "us-west-2"
@@ -61,12 +62,16 @@ def table_input(name: str) -> CreateTableInput:
 
 
 async def create_async_client() -> AsyncDynamoDBClient:
-    config = await AsyncDynamoDBConfig.resolve(region=REGION)
+    config = await AsyncDynamoDBConfig.resolve(
+        region=REGION, retry_strategy=dynamodb_retry_strategy()
+    )
     return AsyncDynamoDBClient(config=config)
 
 
 def create_sync_client() -> DynamoDBClient:
-    config = DynamoDBConfig.resolve(region=REGION)
+    config = DynamoDBConfig.resolve(
+        region=REGION, retry_strategy=dynamodb_retry_strategy()
+    )
     return DynamoDBClient(config=config)
 
 
