@@ -24,6 +24,7 @@ CHANGE_TYPES_ORDER = {
     "enhancement": 3,
     "bugfix": 4,
     "dependency": 5,
+    "alignment": 6,
 }
 CHANGE_TYPES = tuple(CHANGE_TYPES_ORDER.keys())
 
