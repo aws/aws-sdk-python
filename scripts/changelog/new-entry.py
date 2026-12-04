@@ -87,6 +87,7 @@ def main():
             "breaking",
             "dependency",
             "api-change",
+            "alignment",
             "summary",
         ),
         required=True,
