@@ -7,7 +7,7 @@ SMITHY_PYTHON ?= ../smithy-python
 # Clients per gradle build in `make clients`; lower it if the build runs out of heap.
 BATCH_SIZE ?= 25
 
-.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration \
+.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
@@ -32,6 +32,7 @@ INTEGRATION_SKIP := clients/aws-sdk-qbusiness
 
 static-analysis:
 	$(MAKE) meta-package-check
+	$(MAKE) wwr
 	uv run --no-project --python $(PYTHON_VERSION) python scripts/project-checks/project_checks.py \
 		$(RUFF_VERSION) $(PYRIGHT_VERSION) $(PYTHON_VERSION) $(PROJECTS)
 	$(MAKE) aio-check
@@ -92,6 +93,26 @@ clients:
 # CODEGEN_SYNC_CHANGELOG.md for every generated client.
 fragments:
 	uv run --no-project --python $(PYTHON_VERSION) python codegen/gen_fragments.py
+
+what-will-release: ## Catches a repo that cannot release, and shows what a release would publish and why.
+	uv run --no-project --python $(PYTHON_VERSION) python scripts/release/plan.py $(WWR_ARGS)
+
+wwr: what-will-release ## Short alias for what-will-release.
+
+wwr-json: ## Gives release tooling the release plan as JSON on stdout, with no table or make echo to strip.
+	@uv run --no-project --python $(PYTHON_VERSION) python scripts/release/plan.py --json -
+
+# Lets a lockstep minor release when clients have no change of their own, since the
+# planner rejects a lockstep release in which a client has no fragment.
+alignment-fragments: ## Writes the alignment fragment that lets clients without changes join a lockstep release.
+	@set -e; \
+	minor=$$(uv run --no-project --python $(PYTHON_VERSION) python scripts/release/plan.py --next-minor); \
+	for p in clients/*; do \
+		[ $$(basename $$p) = aws-sdk-python ] && continue; \
+		ls $$p/.changes/next-release/*.json >/dev/null 2>&1 && continue; \
+		python3 scripts/changelog/new-entry.py -t alignment -p $$(basename $$p) \
+			-d "Aligned with the $$minor release of the AWS SDK clients."; \
+	done
 
 ########################## Granular targets below ##########################
 
