@@ -10,16 +10,9 @@ from typing import cast
 
 import pytest
 from aws_sdk_iam.aio.client import AsyncIAMClient
-from aws_sdk_iam.client import IAMClient
-from aws_sdk_iam.models import (
-    DeleteRoleInput,
-    DeleteRolePolicyInput,
-    DeleteUserInput,
-    ListRolePoliciesInput,
-)
 from dual_mode import MODES, Mode, open_client
 
-from . import create_async_client, create_sync_client
+from . import create_async_client, create_sync_client, delete_entities
 
 
 @dataclass
@@ -49,17 +42,4 @@ def cleanup() -> Iterator[Cleanup]:
         yield created
     finally:
         with create_sync_client() as client:
-            for user in created.users:
-                client.delete_user(DeleteUserInput(user_name=user))
-            for role in created.roles:
-                _delete_role(client, role)
-
-
-def _delete_role(client: IAMClient, role: str) -> None:
-    # A role with inline policies cannot be deleted.
-    policies = client.list_role_policies(ListRolePoliciesInput(role_name=role))
-    for policy in policies.policy_names:
-        client.delete_role_policy(
-            DeleteRolePolicyInput(role_name=role, policy_name=policy)
-        )
-    client.delete_role(DeleteRoleInput(role_name=role))
+            delete_entities(client, created.users, created.roles)
