@@ -44,7 +44,9 @@ SLOW_TIMEOUT_SECONDS = 300
 # together share it. One run holds a stream in those states only while its suite runs,
 # which took 10 to 13 s in six logged runs, so 100 runs that start at once drain through
 # the five places in about 100 * 13 / 5 = 260 s. The deadline leaves twice that with the
-# waits rounded up.
+# waits rounded up. CreateStream and DeleteStream each get this deadline, so with the
+# 300 s waits for ACTIVE, for the shards and for the deletion, the fixture can take up
+# to 2100 s.
 STREAM_LIMIT_DEADLINE_SECONDS = 600.0
 
 # CreateStream and DeleteStream report each limit as a LimitExceededException, and only

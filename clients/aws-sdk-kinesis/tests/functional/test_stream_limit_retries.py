@@ -43,9 +43,13 @@ IN_FLIGHT_LIMIT = _error(
     " simultaneously be in CREATING or DELETING for the account 123456789012."
     " Limit: 5.",
 )
-# The per-account call rate, in the form that Kinesis reports it for other operations.
+# The per-account call rate. Not captured from the service: the wording is assumed, and
+# the matcher accepts any LimitExceededException message that starts with
+# "Rate exceeded for ".
 RATE_LIMIT = _error("LimitExceededException", "Rate exceeded for account 123456789012.")
-# Caps that no wait clears.
+# Caps that no wait clears. Not captured from the service: the wording is written from
+# the Kinesis quotas page, and the matcher rejects any message without the in-flight
+# or rate text.
 SHARD_CAP = _error(
     "LimitExceededException",
     "This request would exceed the shard limit for the account 123456789012 in"
@@ -208,11 +212,11 @@ def test_create_waits_out_the_call_rate(
         _expect_active(controller)
         _expect_delete(controller)
 
-        with _stream(client, NAME, sleep=clock.sleep, clock=clock, rand=lambda: 1.0):
+        with _stream(client, NAME, sleep=clock.sleep, clock=clock, rand=lambda: 0.5):
             pass
 
     assert _operations(controller).count("CreateStream") == 2
-    assert clock.sleeps == [15.0]
+    assert clock.sleeps == [7.5]
 
 
 @pytest.mark.parametrize("body", [SHARD_CAP, ON_DEMAND_CAP, IN_USE])
@@ -392,3 +396,34 @@ def test_is_stream_limit_rejects_another_error_type(
                 pass
 
     assert is_stream_limit(caught.value) is False
+
+
+def test_delete_runs_when_the_wait_for_active_fails(
+    client: KinesisClient, pipeline_sleeps: list[float]
+) -> None:
+    """A stream whose wait for ACTIVE fails is still deleted."""
+    clock = FakeClock()
+    with mock(client) as controller:
+        _expect_create(controller)
+        controller.expect_request(
+            headers=_target("DescribeStreamSummary")
+        ).respond_with(400, JSON, RATE_LIMIT)
+        _expect_delete(controller)
+
+        with pytest.raises(LimitExceededException):
+            with _stream(client, NAME, sleep=clock.sleep, clock=clock):
+                pytest.fail("the stream was yielded")
+
+    assert _operations(controller).count("DeleteStream") == 1
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "This request would exceed the shard limit. Rate exceeded for account x.",
+        "Rate exceeded",
+    ],
+)
+def test_is_stream_limit_rate_needs_the_start_of_the_message(message: str) -> None:
+    """The rate text counts only at the start of the message."""
+    assert is_stream_limit(LimitExceededException(message=message)) is False
