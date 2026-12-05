@@ -22,7 +22,8 @@ JOB_LIMIT_MESSAGE = (
 )
 THROTTLE_MESSAGE = (
     "Unknown error for operation com.amazonaws.transcribestreaming"
-    "#StartMedicalScribeStream - status: 400, code: ThrottlingException"
+    "#StartMedicalScribeStream - status: 400 - id: "
+    "com.amazonaws.transcribestreaming#ThrottlingException"
 )
 
 
