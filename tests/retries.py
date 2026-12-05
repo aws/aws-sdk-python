@@ -29,12 +29,20 @@ from smithy_core.retries import (
 
 _logger = logging.getLogger(__name__)
 
-# The released pipeline attaches response_metadata only after the retry loop, so the
-# status reads None when the strategy decides, and the error keeps no body or code.
-# The message is the only signal.
-_IAM_THROTTLE = re.compile(
-    r"Unknown error for operation com\.amazonaws\.iam#\w+ - status: 400, code: Throttling"
-)
+
+def _query_throttle(namespace: str) -> re.Pattern[str]:
+    # The released pipeline attaches response_metadata only after the retry loop, so
+    # the status reads None when the strategy decides, and the error keeps no body or
+    # code. The message is the only signal. IAM and RDS both send an awsQuery
+    # ErrorResponse with the code Throttling that neither of them models.
+    return re.compile(
+        rf"Unknown error for operation com\.amazonaws\.{namespace}#\w+"
+        r" - status: 400, code: Throttling"
+    )
+
+
+_IAM_THROTTLE = _query_throttle("iam")
+_RDS_THROTTLE = _query_throttle("rds")
 
 # DynamoDB models ThrottlingException only on data plane operations. A control plane
 # throttle names a ThrottlingException in its body, and the released client drops a
@@ -167,6 +175,11 @@ def is_iam_throttle(error: CallError) -> bool:
     return type(error) is CallError and bool(_IAM_THROTTLE.fullmatch(error.message))
 
 
+def is_rds_throttle(error: CallError) -> bool:
+    """Whether the error is RDS's unmodeled ``Throttling`` HTTP 400."""
+    return type(error) is CallError and bool(_RDS_THROTTLE.fullmatch(error.message))
+
+
 def is_dynamodb_control_plane_throttle(error: CallError) -> bool:
     """Whether the error is an unmodeled HTTP 400 on one of the five DynamoDB control
     plane operations that the integration tests call.
@@ -191,6 +204,35 @@ def iam_retry_strategy(
     """
     return ThrottleRetryStrategy(
         is_throttle=is_iam_throttle,
+        max_attempts=3,
+        throttle_max_attempts=10,
+        backoff_strategy=ExponentialRetryBackoffStrategy(
+            backoff_scale_value=0.05,
+            max_backoff=_MAX_BACKOFF,
+            jitter_type=ExponentialBackoffJitterType.FULL,
+            random=random,
+        ),
+        random=random,
+    )
+
+
+def rds_retry_strategy(
+    *, random: Callable[[], float] = random.random
+) -> ThrottleRetryStrategy:
+    """A new strategy for one RDS client: 10 attempts on a throttle.
+
+    RDS meters every API action of an account and Region in one token bucket that
+    refills 12 tokens a second, so a throttle clears once the callers back off. With no
+    x-amz-retry-after in the responses, the throttle waits add up to at most 111 s;
+    that header can add up to 5 s to each wait.
+
+    Other errors keep the standard defaults of 3 attempts and a 50 ms backoff base, the
+    counts of a client with max_attempts and retry_mode unset in the environment
+    (AWS_MAX_ATTEMPTS, AWS_RETRY_MODE) and in the profile. A client with this strategy
+    still reads and validates those settings but no longer applies them to retries.
+    """
+    return ThrottleRetryStrategy(
+        is_throttle=is_rds_throttle,
         max_attempts=3,
         throttle_max_attempts=10,
         backoff_strategy=ExponentialRetryBackoffStrategy(
