@@ -1,14 +1,46 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
+import asyncio
+import logging
+import random
+import time
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 
 from aws_sdk_transcribe_streaming.aio.client import AsyncTranscribeStreamingClient
 from aws_sdk_transcribe_streaming.aio.config import AsyncTranscribeStreamingConfig
+from aws_sdk_transcribe_streaming.models import (
+    BadRequestException,
+    LimitExceededException,
+)
 from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
+from smithy_core.exceptions import CallError
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 AUDIO_FILE = Path(__file__).parent / "assets" / "test.wav"
+
+_logger = logging.getLogger(__name__)
+
+# Maximum time to retry a BadRequestException, which Transcribe returns until the new
+# IAM role has propagated.
+ROLE_PROPAGATION_TIMEOUT = 300.0
+# Time, counted from the first session, during which a LimitExceededException or a
+# throttle starts a new session. The last session can add up to SESSION_TIMEOUT.
+# Builds that start together share the account's quota of concurrent MedicalScribe
+# post-stream analytics jobs, 1 by default. 1500 s comes from a model, not a
+# measurement: if each job holds the quota for about 11 s, 100 builds take 1100 s to
+# pass through one job at a time, before the jittered waits. In the model's worst case
+# (tests starting 1321 s into the step, this wait at 1500 s plus a 60 s session, the
+# clinical note wait at its 300 s timeout) the test ends about 4 minutes before the
+# 60 minute CodeBuild step timeout.
+QUOTA_TIMEOUT = 1500.0
+# The backoff: full jitter on a 5 s base that doubles up to 60 s, so builds that are
+# refused at the same moment do not all try again at the same moment.
+RETRY_BACKOFF_BASE = 5.0
+RETRY_BACKOFF_CAP = 60.0
+# Maximum time of one session, which takes about 8 s, the length of the audio file.
+SESSION_TIMEOUT = 60.0
 
 
 async def create_transcribe_client(
@@ -24,3 +56,62 @@ async def create_transcribe_client(
     return AsyncTranscribeStreamingClient(
         config=await AsyncTranscribeStreamingConfig.resolve(**overrides)
     )
+
+
+def _retry_timeout(error: Exception) -> float | None:
+    """How long ``retry_session`` retries the error, or None to raise it at once."""
+    if isinstance(error, BadRequestException):
+        return ROLE_PROPAGATION_TIMEOUT
+    if isinstance(error, LimitExceededException):
+        return QUOTA_TIMEOUT
+    # ThrottlingException is not modeled in the error registry, so it surfaces as a
+    # generic CallError with is_throttling_error=False. Match by error id in message.
+    if isinstance(error, CallError) and "ThrottlingException" in str(error):
+        return QUOTA_TIMEOUT
+    return None
+
+
+async def retry_session[T](
+    run: Callable[[], Awaitable[T]],
+    *,
+    sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+    clock: Callable[[], float] = time.monotonic,
+    rand: Callable[[], float] = random.random,
+    session_timeout: float = SESSION_TIMEOUT,
+) -> T:
+    """Repeats ``run`` while it raises an error that a wait can clear.
+
+    A BadRequestException is retried up to ROLE_PROPAGATION_TIMEOUT, and a
+    LimitExceededException or a throttle up to QUOTA_TIMEOUT. Each wait is
+    ``rand() * min(RETRY_BACKOFF_BASE * 2 ** (n - 1), RETRY_BACKOFF_CAP)``, clamped to the time left before the error's timeout, counted from the first call.
+    At the timeout the last error is raised. Any other error is raised at once, and a
+    call that runs longer than ``session_timeout`` raises TimeoutError.
+    """
+    start = clock()
+    attempts = 0
+    while True:
+        attempts += 1
+        try:
+            async with asyncio.timeout(session_timeout):
+                return await run()
+        except Exception as e:
+            timeout = _retry_timeout(e)
+            if timeout is None:
+                raise
+            elapsed = clock() - start
+            remaining = timeout - elapsed
+            if remaining <= 0:
+                e.add_note(
+                    f"retry_session waited {elapsed:.0f} s over {attempts} attempts, "
+                    f"up to its timeout of {timeout:.0f} s for this error"
+                )
+                raise
+            wait = min(
+                rand()
+                * min(RETRY_BACKOFF_BASE * 2 ** (attempts - 1), RETRY_BACKOFF_CAP),
+                remaining,
+            )
+            _logger.warning(
+                "Session attempt %d failed, retrying in %.1f s: %r", attempts, wait, e
+            )
+            await sleep(wait)
