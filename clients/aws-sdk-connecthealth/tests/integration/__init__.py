@@ -2,11 +2,17 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 
+import boto3
+from botocore.config import Config
 from aws_sdk_connecthealth.aio.client import AsyncConnectHealthClient
 from aws_sdk_connecthealth.aio.config import AsyncConnectHealthConfig
 from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
 from smithy_http.aio.interfaces import AsyncHTTPClient
+
+if TYPE_CHECKING:
+    from types_boto3_s3 import S3Client
 
 REGION = "us-east-1"
 AUDIO_FILE = Path(__file__).parent / "assets" / "test.wav"
@@ -27,3 +33,12 @@ async def create_connecthealth_client(
     return AsyncConnectHealthClient(
         config=await AsyncConnectHealthConfig.resolve(**overrides)
     )
+
+
+# The retry setting of the boto3 clients of the Lex and Transcribe fixtures, explained in
+# clients/aws-sdk-transcribe-streaming/tests/integration/__init__.py.
+_RETRY_CONFIG = Config(retries={"mode": "standard", "total_max_attempts": 10})
+
+
+def create_s3_client(session: boto3.Session) -> "S3Client":
+    return session.client("s3", region_name=REGION, config=_RETRY_CONFIG)

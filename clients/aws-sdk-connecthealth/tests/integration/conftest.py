@@ -24,7 +24,12 @@ if TYPE_CHECKING:
 from aws_sdk_connecthealth.aio.client import AsyncConnectHealthClient
 from aws_sdk_connecthealth.models import SubscriptionStatus
 
-from . import REGION, ConnectHealthResources, create_connecthealth_client
+from . import (
+    REGION,
+    ConnectHealthResources,
+    create_connecthealth_client,
+    create_s3_client,
+)
 
 # Tags applied to all resources so orphaned resources from interrupted
 # test runs can be discovered and cleaned up.
@@ -143,7 +148,7 @@ async def connecthealth_resources() -> AsyncIterator[ConnectHealthResources]:
     domain_name = f"integ-test-connecthealth-domain-{unique_suffix}"
     bucket_name = f"integ-test-connecthealth-bucket-{unique_suffix}"
 
-    s3_client: S3Client = boto3.client("s3", region_name=REGION)
+    s3_client: S3Client = create_s3_client(boto3.Session())
     async with await create_connecthealth_client(REGION) as client:
         domain_id: str | None = None
         subscription_id: str | None = None
