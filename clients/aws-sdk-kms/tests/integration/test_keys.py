@@ -19,7 +19,7 @@ from aws_sdk_kms.models import (
 )
 from waiters import wait_until, wait_until_gone
 
-from . import unique_alias_name
+from . import retry_while_key_propagates, unique_alias_name
 
 
 async def test_encrypt_decrypt_round_trips_binary_with_context(
@@ -29,15 +29,18 @@ async def test_encrypt_decrypt_round_trips_binary_with_context(
     plaintext = os.urandom(512)
     context = {"purpose": "integ", "unicode": "caf\u00e9"}
 
-    encrypted = await kms.encrypt(
-        EncryptInput(key_id=key_id, plaintext=plaintext, encryption_context=context)
+    encrypted = await retry_while_key_propagates(
+        lambda: kms.encrypt(
+            EncryptInput(key_id=key_id, plaintext=plaintext, encryption_context=context)
+        )
     )
-    assert encrypted.ciphertext_blob is not None
-    assert encrypted.ciphertext_blob != plaintext
+    ciphertext = encrypted.ciphertext_blob
+    assert ciphertext is not None
+    assert ciphertext != plaintext
 
-    decrypted = await kms.decrypt(
-        DecryptInput(
-            ciphertext_blob=encrypted.ciphertext_blob, encryption_context=context
+    decrypted = await retry_while_key_propagates(
+        lambda: kms.decrypt(
+            DecryptInput(ciphertext_blob=ciphertext, encryption_context=context)
         )
     )
 
@@ -49,18 +52,22 @@ async def test_decrypt_with_wrong_encryption_context_is_rejected(
     kms: AsyncKMSClient, key_id: str
 ) -> None:
     """Verifies decrypting under a different encryption context raises InvalidCiphertextException."""
-    encrypted = await kms.encrypt(
-        EncryptInput(
-            key_id=key_id, plaintext=b"secret", encryption_context={"purpose": "a"}
+    encrypted = await retry_while_key_propagates(
+        lambda: kms.encrypt(
+            EncryptInput(
+                key_id=key_id, plaintext=b"secret", encryption_context={"purpose": "a"}
+            )
         )
     )
-    assert encrypted.ciphertext_blob is not None
+    ciphertext = encrypted.ciphertext_blob
+    assert ciphertext is not None
 
     with pytest.raises(InvalidCiphertextException):
-        await kms.decrypt(
-            DecryptInput(
-                ciphertext_blob=encrypted.ciphertext_blob,
-                encryption_context={"purpose": "b"},
+        await retry_while_key_propagates(
+            lambda: kms.decrypt(
+                DecryptInput(
+                    ciphertext_blob=ciphertext, encryption_context={"purpose": "b"}
+                )
             )
         )
 
