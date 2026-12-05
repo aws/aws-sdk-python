@@ -6,13 +6,22 @@ import random
 import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
+import boto3
+from botocore.config import Config
 from aws_sdk_lex_runtime_v2.aio.client import AsyncLexRuntimeV2Client
 from aws_sdk_lex_runtime_v2.aio.config import AsyncLexRuntimeV2Config
 from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
 from smithy_http.aio.interfaces import AsyncHTTPClient
 from retries import retry_on_quota
+
+# The stubs are a pyright-only test dependency; the annotations using them are
+# never evaluated at runtime.
+if TYPE_CHECKING:
+    from types_boto3_iam import IAMClient
+    from types_boto3_lexv2_models import LexModelsV2Client
+    from types_boto3_sts import STSClient
 
 BOT_ALIAS_ID = "TSTALIASID"
 LOCALE_ID = "en_US"
@@ -30,6 +39,29 @@ async def create_lex_client(
         overrides["transport"] = transport
     return AsyncLexRuntimeV2Client(
         config=await AsyncLexRuntimeV2Config.resolve(**overrides)
+    )
+
+
+# Runs that start together share the account's IAM and Lex request rates, and botocore's
+# default of 3 attempts gives up on a throttle after waits of at most 3 s. The standard
+# mode retries throttles (Throttling, ThrottlingException, HTTP 429 and others) with full
+# jitter on a 1 s base that doubles up to 20 s. With no x-amz-retry-after header in the
+# responses, the 9 waits of 10 attempts add up to at most 111 s; that header can add up
+# to 5 s to each wait. 10 is the throttle budget of the smithy IAM clients in
+# tests/retries.py. Transient errors, such as HTTP 500, 502, 503 and 504 or a lost
+# connection, get up to the same 10 attempts on a 50 ms base. Set here, the mode and the
+# count win over AWS_RETRY_MODE, AWS_MAX_ATTEMPTS and the profile.
+_RETRY_CONFIG = Config(retries={"mode": "standard", "total_max_attempts": 10})
+
+
+def create_boto3_clients(
+    session: boto3.Session,
+) -> tuple["IAMClient", "LexModelsV2Client", "STSClient"]:
+    """Create the boto3 IAM, lexv2-models and STS clients of the bot fixture."""
+    return (
+        session.client("iam", config=_RETRY_CONFIG),
+        session.client("lexv2-models", region_name=REGION, config=_RETRY_CONFIG),
+        session.client("sts", config=_RETRY_CONFIG),
     )
 
 
