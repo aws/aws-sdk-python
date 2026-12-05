@@ -64,10 +64,15 @@ INTEGRATION_JOBS ?= 4
 INTEGRATION_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/integration,%,$(wildcard $(addsuffix /tests/integration,$(PROJECTS)))))
 # Keeps each project's output together; needs GNU make 4.0 or later.
 OUTPUT_SYNC := $(if $(filter output-sync,$(.FEATURES)),--output-sync=target)
+# In CodeBuild each build runs the projects in its own order, seeded by its build id,
+# so builds that start together usually start on different projects instead of all on the same ones.
+INTEGRATION_ORDER = uv run --no-project --python $(PYTHON_VERSION) python scripts/integration-order/integration_order.py
 
 test-integration:
 	@start=$$(date +%s); \
-	$(MAKE) --no-print-directory -k -j$(INTEGRATION_JOBS) $(OUTPUT_SYNC) $(addprefix integration/,$(INTEGRATION_PROJECTS)); \
+	targets=$$($(INTEGRATION_ORDER) $(addprefix integration/,$(INTEGRATION_PROJECTS))) || exit; \
+	echo "== integration order: $$targets"; \
+	$(MAKE) --no-print-directory -k -j$(INTEGRATION_JOBS) $(OUTPUT_SYNC) $$targets; \
 	status=$$?; \
 	echo "== test-integration finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
 	exit $$status
