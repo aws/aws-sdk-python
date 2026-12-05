@@ -97,8 +97,8 @@ async def test_retries_a_throttle_with_the_async_client(sleeps: list[float]) -> 
     assert sleeps == [1.0, 2.0]
 
 
-def test_gives_up_after_10_attempts_with_a_note(sleeps: list[float]) -> None:
-    """A throttle that never ends raises the original error after 10 attempts."""
+def test_gives_up_after_30_attempts_with_a_note(sleeps: list[float]) -> None:
+    """A throttle that never ends raises the original error after 30 attempts."""
     client = _client()
     controller = mock(client)
     controller.expect_request().respond_with(400, XML_HEADERS, THROTTLE)
@@ -107,9 +107,9 @@ def test_gives_up_after_10_attempts_with_a_note(sleeps: list[float]) -> None:
         client.delete_user(DeleteUserInput(user_name="u"))
 
     assert caught.value.message.endswith("#DeleteUser - status: 400, code: Throttling")
-    assert "gave up after 10 attempts" in "".join(caught.value.__notes__)
-    assert len(controller.requests) == 10
-    assert sleeps == [1.0, 2.0, 4.0, 8.0, 16.0, 20.0, 20.0, 20.0, 20.0]
+    assert "gave up after 30 attempts" in "".join(caught.value.__notes__)
+    assert len(controller.requests) == 30
+    assert sleeps == [1.0, 2.0, 4.0, 8.0, 16.0, *[20.0] * 24]
 
 
 def test_makes_one_request_and_no_wait_without_a_throttle(

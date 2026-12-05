@@ -151,13 +151,15 @@ def is_dynamodb_control_plane_throttle(error: CallError) -> bool:
     )
 
 
+# IAM and RDS give a throttle 30 attempts. With 100 builds in one account, RDS throttled
+# calls for about 210 s; the waits of 30 attempts add up to 255.5 s on average.
 def iam_retry_strategy(
     *, random: Callable[[], float] = random.random
 ) -> ThrottleRetryStrategy:
-    """A new strategy for one IAM client: 10 attempts on a throttle.
+    """A new strategy for one IAM client: 30 attempts on a throttle.
 
     With no x-amz-retry-after in the responses, the throttle waits add up to at most
-    111 s; that header can add up to 5 s to each wait.
+    511 s; that header can add up to 5 s to each wait.
 
     Other errors keep the standard defaults of 3 attempts and a 50 ms backoff base, the
     counts of a client with max_attempts and retry_mode unset in the environment
@@ -167,7 +169,7 @@ def iam_retry_strategy(
     return ThrottleRetryStrategy(
         is_throttle=is_iam_throttle,
         max_attempts=3,
-        throttle_max_attempts=10,
+        throttle_max_attempts=30,
         backoff_strategy=ExponentialRetryBackoffStrategy(
             backoff_scale_value=0.05,
             max_backoff=_MAX_BACKOFF,
@@ -181,12 +183,12 @@ def iam_retry_strategy(
 def rds_retry_strategy(
     *, random: Callable[[], float] = random.random
 ) -> ThrottleRetryStrategy:
-    """A new strategy for one RDS client: 10 attempts on a throttle.
+    """A new strategy for one RDS client: 30 attempts on a throttle.
 
     By default, RDS meters every API action of an account and Region in one token
     bucket that refills 12 tokens a second, so a throttle clears once the callers back
     off. With no x-amz-retry-after in the responses, the throttle waits add up to at
-    most 111 s; that header can add up to 5 s to each wait.
+    most 511 s; that header can add up to 5 s to each wait.
 
     Other errors keep the standard defaults of 3 attempts and a 50 ms backoff base, the
     counts of a client with max_attempts and retry_mode unset in the environment
@@ -196,7 +198,7 @@ def rds_retry_strategy(
     return ThrottleRetryStrategy(
         is_throttle=is_rds_throttle,
         max_attempts=3,
-        throttle_max_attempts=10,
+        throttle_max_attempts=30,
         backoff_strategy=ExponentialRetryBackoffStrategy(
             backoff_scale_value=0.05,
             max_backoff=_MAX_BACKOFF,
