@@ -33,8 +33,8 @@ REGION = "us-east-1"
 
 _logger = logging.getLogger(__name__)
 
-# Maximum time to retry a BadRequestException, which Transcribe returns until the new
-# IAM role has propagated.
+# Time, counted from the first session, during which a BadRequestException, which
+# Transcribe returns until the new IAM role has propagated, starts a new session.
 ROLE_PROPAGATION_TIMEOUT = 300.0
 # Time, counted from the first session, during which a LimitExceededException or a
 # throttle starts a new session. The last session can add up to SESSION_TIMEOUT.
@@ -70,14 +70,15 @@ async def create_transcribe_client(
 
 
 # Runs that start together share the account's IAM request rate, and botocore's default
-# of 3 attempts gives up on a throttle after waits of at most 3 s. The standard mode
-# retries throttles (Throttling, SlowDown, HTTP 429 and others) with full jitter on a
-# 1 s base that doubles up to 20 s. With no x-amz-retry-after header in the responses,
-# the 9 waits of 10 attempts add up to at most 111 s; that header can add up to 5 s to
-# each wait. 10 is the throttle budget of the smithy IAM clients in tests/retries.py.
-# Transient errors, such as HTTP 500, 502, 503 and 504 or a lost connection, get up to
-# the same 10 attempts on a 50 ms base. Set here, the mode and the count win over
-# AWS_RETRY_MODE, AWS_MAX_ATTEMPTS and the profile.
+# of 3 attempts gives up on a throttle after waits of at most 3 s when no
+# x-amz-retry-after header comes back. The standard mode retries throttles (Throttling,
+# SlowDown, HTTP 429 and others) with full jitter on a 1 s base that doubles up to 20 s.
+# With no x-amz-retry-after header in the responses, the 9 waits of 10 attempts add up
+# to at most 111 s; that header can add up to 5 s to each wait. 10 is the throttle
+# budget of the smithy IAM clients in tests/retries.py. Transient errors, such as HTTP
+# 500, 502, 503 and 504 or a lost connection, get up to the same 10 attempts on a 50 ms
+# base. Set here, the mode and the count win over AWS_RETRY_MODE, AWS_MAX_ATTEMPTS and
+# the profile.
 _RETRY_CONFIG = Config(retries={"mode": "standard", "total_max_attempts": 10})
 
 
@@ -117,7 +118,8 @@ async def retry_session[T](
 
     A BadRequestException is retried up to ROLE_PROPAGATION_TIMEOUT, and a
     LimitExceededException or a throttle up to QUOTA_TIMEOUT. Each wait is
-    ``rand() * min(RETRY_BACKOFF_BASE * 2 ** (n - 1), RETRY_BACKOFF_CAP)``, clamped to the time left before the error's timeout, counted from the first call.
+    ``rand() * min(RETRY_BACKOFF_BASE * 2 ** (n - 1), RETRY_BACKOFF_CAP)``, clamped to
+    the time left before the error's timeout, counted from the first call.
     At the timeout the last error is raised. Any other error is raised at once, and a
     call that runs longer than ``session_timeout`` raises TimeoutError.
     """
@@ -136,8 +138,8 @@ async def retry_session[T](
             remaining = timeout - elapsed
             if remaining <= 0:
                 e.add_note(
-                    f"retry_session waited {elapsed:.0f} s over {attempts} attempts, "
-                    f"up to its timeout of {timeout:.0f} s for this error"
+                    f"retry_session gave up after {elapsed:.0f} s and {attempts} "
+                    f"attempts, past its timeout of {timeout:.0f} s for this error"
                 )
                 raise
             wait = min(
