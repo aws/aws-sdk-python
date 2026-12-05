@@ -97,8 +97,8 @@ async def test_retries_a_throttle_with_the_async_client(sleeps: list[float]) -> 
     assert sleeps == [1.0, 2.0]
 
 
-def test_gives_up_after_10_attempts_with_a_note(sleeps: list[float]) -> None:
-    """A throttle that never ends raises the original error after 10 attempts."""
+def test_gives_up_after_30_attempts_with_a_note(sleeps: list[float]) -> None:
+    """A throttle that never ends raises the original error after 30 attempts."""
     client = _client()
     controller = mock(client)
     controller.expect_request().respond_with(400, XML_HEADERS, THROTTLE)
@@ -107,9 +107,9 @@ def test_gives_up_after_10_attempts_with_a_note(sleeps: list[float]) -> None:
         client.delete_user(DeleteUserInput(user_name="u"))
 
     assert caught.value.message.endswith("#DeleteUser - status: 400, code: Throttling")
-    assert "gave up after 10 attempts" in "".join(caught.value.__notes__)
-    assert len(controller.requests) == 10
-    assert sleeps == [1.0, 2.0, 4.0, 8.0, 16.0, 20.0, 20.0, 20.0, 20.0]
+    assert "gave up after 30 attempts" in "".join(caught.value.__notes__)
+    assert len(controller.requests) == 30
+    assert sleeps == [1.0, 2.0, 4.0, 8.0, 16.0, *[20.0] * 24]
 
 
 def test_makes_one_request_and_no_wait_without_a_throttle(
@@ -254,26 +254,26 @@ def test_a_throttle_keeps_the_count_of_timeouts_before_it(
     assert sleeps == [0.05, 0.1, 4.0]
 
 
-def test_a_timeout_on_attempt_10_after_9_throttles_ends_the_call(
+def test_a_timeout_on_attempt_30_after_29_throttles_ends_the_call(
     sleeps: list[float], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Nine throttles and then a connection timeout on attempt 10: the call ends with
-    no attempt 11, because a call makes at most 10 attempts in all.
+    """Twenty-nine throttles and then a connection timeout on attempt 30: the call ends
+    with no attempt 31, because a call makes at most 30 attempts in all.
     """
     client = _client()
     controller = mock(client)
     expectation = controller.expect_request()
-    for _ in range(9):
+    for _ in range(29):
         expectation = expectation.respond_with(400, XML_HEADERS, THROTTLE)
     expectation.respond_with(200, XML_HEADERS, OK)
-    sent = _time_out_on(client, monkeypatch, {10})
+    sent = _time_out_on(client, monkeypatch, {30})
 
     with pytest.raises(ClientTimeoutError):
         client.delete_user(DeleteUserInput(user_name="u"))
 
-    assert sent == list(range(1, 11))
-    assert len(controller.requests) == 9
-    assert sleeps == [1.0, 2.0, 4.0, 8.0, 16.0, 20.0, 20.0, 20.0, 20.0]
+    assert sent == list(range(1, 31))
+    assert len(controller.requests) == 29
+    assert sleeps == [1.0, 2.0, 4.0, 8.0, 16.0, *[20.0] * 24]
 
 
 def test_keeps_retrying_throttles_over_many_calls() -> None:

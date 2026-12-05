@@ -74,11 +74,10 @@ async def create_transcribe_client(
 # x-amz-retry-after header comes back. The standard mode retries throttles (Throttling,
 # SlowDown, HTTP 429 and others) with full jitter on a 1 s base that doubles up to 20 s.
 # With no x-amz-retry-after header in the responses, the 9 waits of 10 attempts add up
-# to at most 111 s; that header can add up to 5 s to each wait. 10 is the throttle
-# budget of the smithy IAM clients in tests/retries.py. Transient errors, such as HTTP
-# 500, 502, 503 and 504 or a lost connection, get up to the same 10 attempts on a 50 ms
-# base. Set here, the mode and the count win over AWS_RETRY_MODE, AWS_MAX_ATTEMPTS and
-# the profile.
+# to at most 111 s; that header can add up to 5 s to each wait. Transient errors, such
+# as HTTP 500, 502, 503 and 504 or a lost connection, get up to the same 10 attempts on
+# a 50 ms base. Set here, the mode and the count win over AWS_RETRY_MODE,
+# AWS_MAX_ATTEMPTS and the profile.
 _RETRY_CONFIG = Config(retries={"mode": "standard", "total_max_attempts": 10})
 
 
