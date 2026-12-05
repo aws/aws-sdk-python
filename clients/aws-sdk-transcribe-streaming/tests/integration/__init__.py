@@ -7,7 +7,10 @@ import random
 import time
 from collections.abc import Awaitable, Callable
 from pathlib import Path
+from typing import TYPE_CHECKING
 
+import boto3
+from botocore.config import Config
 from aws_sdk_transcribe_streaming.aio.client import AsyncTranscribeStreamingClient
 from aws_sdk_transcribe_streaming.aio.config import AsyncTranscribeStreamingConfig
 from aws_sdk_transcribe_streaming.models import (
@@ -18,7 +21,15 @@ from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
 from smithy_core.exceptions import CallError
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
+# The stubs are a pyright-only test dependency; the annotations using them are
+# never evaluated at runtime.
+if TYPE_CHECKING:
+    from types_boto3_iam import IAMClient
+    from types_boto3_s3 import S3Client
+    from types_boto3_sts import STSClient
+
 AUDIO_FILE = Path(__file__).parent / "assets" / "test.wav"
+REGION = "us-east-1"
 
 _logger = logging.getLogger(__name__)
 
@@ -55,6 +66,29 @@ async def create_transcribe_client(
         overrides["transport"] = transport
     return AsyncTranscribeStreamingClient(
         config=await AsyncTranscribeStreamingConfig.resolve(**overrides)
+    )
+
+
+# Runs that start together share the account's IAM request rate, and botocore's default
+# of 3 attempts gives up on a throttle after waits of at most 3 s. The standard mode
+# retries throttles (Throttling, SlowDown, HTTP 429 and others) with full jitter on a
+# 1 s base that doubles up to 20 s. With no x-amz-retry-after header in the responses,
+# the 9 waits of 10 attempts add up to at most 111 s; that header can add up to 5 s to
+# each wait. 10 is the throttle budget of the smithy IAM clients in tests/retries.py.
+# Transient errors, such as HTTP 500, 502, 503 and 504 or a lost connection, get up to
+# the same 10 attempts on a 50 ms base. Set here, the mode and the count win over
+# AWS_RETRY_MODE, AWS_MAX_ATTEMPTS and the profile.
+_RETRY_CONFIG = Config(retries={"mode": "standard", "total_max_attempts": 10})
+
+
+def create_boto3_clients(
+    session: boto3.Session,
+) -> tuple["IAMClient", "S3Client", "STSClient"]:
+    """Create the boto3 IAM, S3 and STS clients of the HealthScribe fixture."""
+    return (
+        session.client("iam", config=_RETRY_CONFIG),
+        session.client("s3", region_name=REGION, config=_RETRY_CONFIG),
+        session.client("sts", config=_RETRY_CONFIG),
     )
 
 
