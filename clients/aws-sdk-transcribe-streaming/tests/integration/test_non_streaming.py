@@ -8,11 +8,9 @@ import time
 import uuid
 
 from aws_sdk_transcribe_streaming.models import (
-    BadRequestException,
     ClinicalNoteGenerationSettings,
     GetMedicalScribeStreamOutput,
     LanguageCode,
-    LimitExceededException,
     MediaEncoding,
     MedicalScribeAudioEvent,
     MedicalScribeConfigurationEvent,
@@ -23,20 +21,14 @@ from aws_sdk_transcribe_streaming.models import (
     MedicalScribeSessionControlEvent,
     MedicalScribeSessionControlEventType,
 )
-from smithy_core.exceptions import CallError
 from smithy_http.aio.crt import AWSCRTHTTPClient
 
-from . import AUDIO_FILE, create_transcribe_client
+from . import AUDIO_FILE, create_transcribe_client, retry_session
 
 SAMPLE_RATE = 16000
 BYTES_PER_SAMPLE = 2
 CHANNEL_NUMS = 1
 CHUNK_SIZE = 1024 * 8
-
-# Maximum time to wait for IAM role propagation across services.
-ROLE_PROPAGATION_TIMEOUT = 300
-# Delay between retries while waiting for IAM role propagation.
-ROLE_PROPAGATION_RETRY_DELAY = 5
 
 # Maximum time to wait for clinical note generation after the stream ends.
 CLINICAL_NOTE_TIMEOUT = 300
@@ -154,35 +146,12 @@ async def test_get_medical_scribe_stream(
     role has propagated, or until the timeout is reached. Also retries on
     LimitExceededException (post-stream analytics job quota) and
     ThrottlingException (concurrent session limit) which can occur when
-    multiple test runs execute in parallel.
+    multiple test runs execute in parallel, with a jittered backoff and a
+    longer timeout (see retry_session).
     """
     role_arn, s3_bucket = healthscribe_resources
 
-    last_error: BadRequestException | LimitExceededException | CallError | None = None
-    session_id: str | None = None
-    try:
-        async with asyncio.timeout(ROLE_PROPAGATION_TIMEOUT):
-            while True:
-                try:
-                    session_id = await _run_medical_scribe_session(role_arn, s3_bucket)
-                    break
-                except (BadRequestException, LimitExceededException) as e:
-                    # BadRequestException: IAM role not yet propagated.
-                    # LimitExceededException: post-stream analytics job quota exceeded
-                    last_error = e
-                    await asyncio.sleep(ROLE_PROPAGATION_RETRY_DELAY)
-                except CallError as e:
-                    # ThrottlingException is not modeled in the error registry,
-                    # so it surfaces as a generic CallError with
-                    # is_throttling_error=False. Match by error id in message.
-                    if "ThrottlingException" in str(e):
-                        last_error = e
-                        await asyncio.sleep(ROLE_PROPAGATION_RETRY_DELAY)
-                    else:
-                        raise
-    except TimeoutError:
-        assert last_error is not None
-        raise last_error
-
-    assert session_id is not None
+    session_id = await retry_session(
+        lambda: _run_medical_scribe_session(role_arn, s3_bucket)
+    )
     await _wait_for_clinical_note(session_id)
