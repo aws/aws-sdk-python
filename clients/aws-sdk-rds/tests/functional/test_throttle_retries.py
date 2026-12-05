@@ -29,7 +29,9 @@ from ..integration import create_async_client, create_sync_client
 XML_HEADERS = {"content-type": "text/xml"}
 NAMESPACE = "http://rds.amazonaws.com/doc/2014-10-31/"
 
-# The body RDS sends when the account's request rate is exceeded.
+# A throttle body from a CI run of these tests. The log cut it after "<Code>Thro" and
+# picked up again at "Rate exceeded</Message>". The bytes in between are rebuilt from
+# the code in the error message (Throttling) and the awsQuery error form.
 THROTTLE = (
     f'<ErrorResponse xmlns="{NAMESPACE}">\n'
     "  <Error>\n"
@@ -274,3 +276,30 @@ async def test_each_async_integration_client_gets_its_own_strategy(
 
     assert len(controller.requests) == 2
     assert len(sleeps) == 1
+
+
+def test_jitters_the_throttle_wait(sleeps: list[float]) -> None:
+    """With a random value of 0.5, the first throttle wait is 0.5 s."""
+    strategy = rds_retry_strategy(random=lambda: 0.5)
+    client = RDSClient(RDSConfig.resolve(region="us-west-2", retry_strategy=strategy))
+    controller = mock(client)
+    controller.expect_request().respond_with(400, XML_HEADERS, THROTTLE).respond_with(
+        200, XML_HEADERS, MODIFY_OK
+    )
+
+    client.modify_db_parameter_group(_modify())
+
+    assert sleeps == [0.5]
+
+
+def test_rejects_a_subclass_of_call_error() -> None:
+    """Only a plain CallError is an RDS throttle."""
+
+    class _Subclass(CallError):
+        pass
+
+    message = (
+        "Unknown error for operation com.amazonaws.rds#ModifyDBParameterGroup"
+        " - status: 400, code: Throttling"
+    )
+    assert not is_rds_throttle(_Subclass(message))

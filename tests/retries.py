@@ -183,10 +183,10 @@ def rds_retry_strategy(
 ) -> ThrottleRetryStrategy:
     """A new strategy for one RDS client: 10 attempts on a throttle.
 
-    RDS meters every API action of an account and Region in one token bucket that
-    refills 12 tokens a second, so a throttle clears once the callers back off. With no
-    x-amz-retry-after in the responses, the throttle waits add up to at most 111 s;
-    that header can add up to 5 s to each wait.
+    By default, RDS meters every API action of an account and Region in one token
+    bucket that refills 12 tokens a second, so a throttle clears once the callers back
+    off. With no x-amz-retry-after in the responses, the throttle waits add up to at
+    most 111 s; that header can add up to 5 s to each wait.
 
     Other errors keep the standard defaults of 3 attempts and a 50 ms backoff base, the
     counts of a client with max_attempts and retry_mode unset in the environment
