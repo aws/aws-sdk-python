@@ -146,8 +146,9 @@ async def test_get_medical_scribe_stream(
     role has propagated, or until the timeout is reached. Also retries on
     LimitExceededException (post-stream analytics job quota) and
     ThrottlingException (concurrent session limit) which can occur when
-    multiple test runs execute in parallel, with a jittered backoff and a
-    longer timeout (see retry_session).
+    multiple test runs execute in parallel. The waits are jittered, and the
+    quota and the throttle are retried for longer than the role (see
+    retry_session).
     """
     role_arn, s3_bucket = healthscribe_resources
 
