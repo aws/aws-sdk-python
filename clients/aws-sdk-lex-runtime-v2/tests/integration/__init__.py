@@ -6,10 +6,11 @@ import random
 import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import boto3
 from botocore.config import Config
+from botocore.exceptions import WaiterError
 from aws_sdk_lex_runtime_v2.aio.client import AsyncLexRuntimeV2Client
 from aws_sdk_lex_runtime_v2.aio.config import AsyncLexRuntimeV2Config
 from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
@@ -117,6 +118,15 @@ def _create_lex_bot(
     return response["botId"]
 
 
+# The wait for the built locale. With 100 builds in one account, the locale of one bot
+# was not built after the 35 polls of the default waiter (344 s), and the other 99
+# locales were built in 20 s to 71 s; whether that build ended later is not known. The
+# waiter gets 90 polls, 10 s apart, so that it ends near 900 s, the deadline of the
+# quota wait before it.
+_LOCALE_BUILD_POLL_SECONDS = 10
+_LOCALE_BUILD_MAX_POLLS = 90
+
+
 def _build_lex_bot(
     lex_client: Any,
     bot_id: str,
@@ -191,9 +201,30 @@ def _build_lex_bot(
         clock=clock,
         rand=rand,
     )
-    lex_client.get_waiter("bot_locale_built").wait(
-        botId=bot_id, botVersion="DRAFT", localeId=LOCALE_ID
-    )
+    try:
+        lex_client.get_waiter("bot_locale_built").wait(
+            botId=bot_id,
+            botVersion="DRAFT",
+            localeId=LOCALE_ID,
+            WaiterConfig={
+                "Delay": _LOCALE_BUILD_POLL_SECONDS,
+                "MaxAttempts": _LOCALE_BUILD_MAX_POLLS,
+            },
+        )
+    except WaiterError as e:
+        last_response = cast(dict[str, Any], e.last_response)
+        status = last_response.get("botLocaleStatus")
+        if status is None:
+            e.add_note(
+                f"The last DescribeBotLocale response of bot {bot_id} held no "
+                "botLocaleStatus"
+            )
+        else:
+            e.add_note(
+                f"The last botLocaleStatus that Lex returned for bot {bot_id} "
+                f"was {status}"
+            )
+        raise
 
 
 def _delete_lex_bot(

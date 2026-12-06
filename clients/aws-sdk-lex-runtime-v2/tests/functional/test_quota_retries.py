@@ -4,6 +4,7 @@
 """The integration tests' wait on the Lex locale build quota, with stubbed boto3 clients."""
 
 import logging
+import time
 from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime
@@ -11,6 +12,7 @@ from typing import TYPE_CHECKING, Any
 
 import boto3
 import pytest
+from botocore.exceptions import WaiterError
 from botocore.stub import ANY, Stubber
 from retries import retry_on_quota
 
@@ -412,3 +414,104 @@ def test_failed_bot_creation_still_deletes_the_role(
         # No DeleteBot was queued, so a call to it would fail the stubber.
         iam_stub.assert_no_pending_responses()
         lex_stub.assert_no_pending_responses()
+
+
+@pytest.fixture
+def waiter_sleeps(monkeypatch: pytest.MonkeyPatch) -> list[float]:
+    """Records the waits of botocore's waiters, which call time.sleep, instead of
+    waiting.
+    """
+    recorded: list[float] = []
+    monkeypatch.setattr(time, "sleep", recorded.append)
+    return recorded
+
+
+def _build_with_polls(stubbed: Stubbed, polls: list[dict[str, str]]) -> None:
+    """Lex accepts the build, and each DescribeBotLocale poll of its wait answers in
+    turn.
+    """
+    stubbed.lex_stub.add_response("build_bot_locale", {})
+    for poll in polls:
+        stubbed.lex_stub.add_response("describe_bot_locale", poll)
+
+
+def _run_fixture(stubbed: Stubbed) -> None:
+    clock = FakeClock()
+    with _lex_bot(
+        stubbed.iam, stubbed.lex, stubbed.sts, "suffix", sleep=clock.sleep, clock=clock
+    ):
+        pass
+    assert clock.sleeps == []
+
+
+def test_locale_build_waits_past_the_35_polls_of_the_default_waiter(
+    stubbed: Stubbed, waiter_sleeps: list[float]
+) -> None:
+    """36 polls that read Building and then one that reads Built pass: the wait has 90
+    polls, and the default waiter stops at 35.
+    """
+    _build_with_polls(
+        stubbed, [{"botLocaleStatus": "Building"}] * 36 + [{"botLocaleStatus": "Built"}]
+    )
+    stubbed.expect_teardown()
+
+    _run_fixture(stubbed)
+
+    # The 37 polls were all made: the stubber holds no answer that was not used.
+    stubbed.lex_stub.assert_no_pending_responses()
+    assert waiter_sleeps == [10] * 36
+
+
+def test_locale_build_that_never_ends_raises_after_90_polls_with_the_last_status(
+    stubbed: Stubbed, waiter_sleeps: list[float]
+) -> None:
+    """A locale that never reads Built ends the wait after 90 polls with the
+    WaiterError of botocore, a note with the last status, and the bot and the role
+    deleted.
+    """
+    _build_with_polls(stubbed, [{"botLocaleStatus": "ReadyExpressTesting"}] * 90)
+    stubbed.expect_teardown()
+
+    with pytest.raises(WaiterError) as caught:
+        _run_fixture(stubbed)
+
+    assert "Max attempts exceeded" in str(caught.value)
+    assert "ReadyExpressTesting" in "".join(caught.value.__notes__)
+    assert waiter_sleeps == [10] * 89
+    # DeleteBot and DeleteRole were called.
+    stubbed.lex_stub.assert_no_pending_responses()
+    stubbed.iam_stub.assert_no_pending_responses()
+
+
+def test_failed_locale_build_ends_the_wait_at_that_poll(
+    stubbed: Stubbed, waiter_sleeps: list[float]
+) -> None:
+    """The status Failed at poll 2 ends the wait at that poll, with a note that names
+    Failed, and the bot is still deleted.
+    """
+    _build_with_polls(
+        stubbed, [{"botLocaleStatus": "Building"}, {"botLocaleStatus": "Failed"}]
+    )
+    stubbed.expect_teardown()
+
+    with pytest.raises(WaiterError) as caught:
+        _run_fixture(stubbed)
+
+    assert "Failed" in "".join(caught.value.__notes__)
+    assert waiter_sleeps == [10]
+    stubbed.lex_stub.assert_no_pending_responses()
+    stubbed.iam_stub.assert_no_pending_responses()
+
+
+def test_note_says_when_the_last_poll_holds_no_status(
+    stubbed: Stubbed, waiter_sleeps: list[float]
+) -> None:
+    """When the polls hold no botLocaleStatus, the note of the WaiterError says so."""
+    _build_with_polls(stubbed, [{}] * 90)
+    stubbed.expect_teardown()
+
+    with pytest.raises(WaiterError) as caught:
+        _run_fixture(stubbed)
+
+    assert "held no botLocaleStatus" in "".join(caught.value.__notes__)
+    assert waiter_sleeps == [10] * 89
