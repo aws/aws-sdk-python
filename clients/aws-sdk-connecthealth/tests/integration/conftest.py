@@ -9,8 +9,11 @@ fixture provides ``(domain_id, subscription_id, output_s3_uri)``.
 """
 
 import asyncio
+import random
+import re
+import time
 import uuid
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import TYPE_CHECKING, Any
 
 import boto3
@@ -22,7 +25,13 @@ if TYPE_CHECKING:
     from types_boto3_s3 import S3Client
 
 from aws_sdk_connecthealth.aio.client import AsyncConnectHealthClient
-from aws_sdk_connecthealth.models import SubscriptionStatus
+from aws_sdk_connecthealth.models import (
+    CreateDomainOutput,
+    ServiceQuotaExceededException,
+    SubscriptionStatus,
+    ValidationException,
+)
+from smithy_core.exceptions import CallError
 
 from . import (
     REGION,
@@ -37,6 +46,13 @@ _TAGS = {"Purpose": "IntegTest"}
 
 _SUBSCRIPTION_POLL_INTERVAL_SECONDS = 5
 _SUBSCRIPTION_POLL_TIMEOUT_SECONDS = 300
+
+_DOMAIN_LIMIT_TIMEOUT_SECONDS = 300.0
+_DOMAIN_LIMIT_BACKOFF_BASE = 1.0
+_DOMAIN_LIMIT_BACKOFF_CAP = 20.0
+# The text of an error that the operation does not model names its id, as in
+# "... - id: com.amazonaws.connecthealth#ValidationException - reason: 400".
+_VALIDATION_ERROR_ID = re.compile(r" - id: \S*#ValidationException\b")
 
 
 async def _wait_for_subscription_inactive(
@@ -65,6 +81,64 @@ async def _wait_for_subscription_inactive(
     raise TimeoutError(f"Subscription {subscription_id} did not reach INACTIVE in time")
 
 
+def _is_domain_limit(error: Exception) -> bool:
+    if isinstance(error, (ValidationException, ServiceQuotaExceededException)):
+        return True
+    return isinstance(error, CallError) and bool(
+        _VALIDATION_ERROR_ID.search(error.message)
+    )
+
+
+async def _create_domain_within_limit(
+    client: AsyncConnectHealthClient,
+    domain_name: str,
+    *,
+    sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+    clock: Callable[[], float] = time.monotonic,
+    rand: Callable[[], float] = random.random,
+) -> CreateDomainOutput:
+    """Create a Domain, and wait out the domain limit of the test account.
+
+    The test account can hold 10 domains, and builds that run at the same time share
+    that limit. When it is reached, CreateDomain answers HTTP 400 with a
+    ValidationException. The SDK does not carry the service message of this error, so
+    each ValidationException of CreateDomain counts as the domain limit, and so does
+    a ServiceQuotaExceededException.
+
+    Such an error starts a new call after a wait of
+    ``rand() * min(1 * 2 ** (n - 1), 20)`` seconds after call n, clamped to the time
+    left before 300 s have passed since the first call. At 300 s the last error is
+    raised with a note. Each other error is raised at once.
+    """
+    start = clock()
+    calls = 0
+    while True:
+        calls += 1
+        try:
+            return await client.create_domain(name=domain_name, tags=_TAGS)
+        except Exception as e:
+            if not _is_domain_limit(e):
+                raise
+            elapsed = clock() - start
+            remaining = _DOMAIN_LIMIT_TIMEOUT_SECONDS - elapsed
+            if remaining <= 0:
+                e.add_note(
+                    f"CreateDomain still met the domain limit after {calls} calls "
+                    f"and {elapsed:.0f} s, the end of its "
+                    f"{_DOMAIN_LIMIT_TIMEOUT_SECONDS:.0f} s wait"
+                )
+                raise
+            wait = min(
+                rand()
+                * min(
+                    _DOMAIN_LIMIT_BACKOFF_BASE * 2 ** (calls - 1),
+                    _DOMAIN_LIMIT_BACKOFF_CAP,
+                ),
+                remaining,
+            )
+            await sleep(wait)
+
+
 async def _create_connecthealth_resources(
     client: AsyncConnectHealthClient, domain_name: str
 ) -> tuple[str, str]:
@@ -77,7 +151,7 @@ async def _create_connecthealth_resources(
     Returns:
         Tuple of (domain_id, subscription_id).
     """
-    domain_response = await client.create_domain(name=domain_name, tags=_TAGS)
+    domain_response = await _create_domain_within_limit(client, domain_name)
     domain_id = domain_response.domain_id
 
     subscription_response = await client.create_subscription(domain_id=domain_id)
