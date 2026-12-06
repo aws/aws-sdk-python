@@ -234,5 +234,9 @@ async def connecthealth_resources() -> AsyncIterator[ConnectHealthResources]:
             output_s3_uri = f"s3://{bucket_name}/clinical-notes/"
             yield domain_id, subscription_id, output_s3_uri
         finally:
-            await _delete_connecthealth_resources(client, domain_id, subscription_id)
-            _delete_s3_bucket(s3_client, bucket_name)
+            try:
+                await _delete_connecthealth_resources(
+                    client, domain_id, subscription_id
+                )
+            finally:
+                _delete_s3_bucket(s3_client, bucket_name)
