@@ -30,6 +30,7 @@ META_PACKAGE = "aws-sdk-python"
 DEFAULT_BATCH_SIZE = 25
 POINTER = CODEGEN_DIR / "smithy-python.toml"
 PINNED_DIR = CODEGEN_DIR / ".smithy-python"
+WRAPPER_RETRY_KEYS = ("retries", "retryBackOffMs")
 
 # Paths codegen never emits; they survive the pre-generation delete. A path codegen
 # does emit but that must differ from codegen output belongs in codegen/integrations,
@@ -132,6 +133,7 @@ def _pinned_codegen(commit: str) -> Iterator[list[str]]:
     previous = os.environ.get("SMITHY_PYTHON")
     os.environ["SMITHY_PYTHON"] = str(worktree)
     try:
+        _copy_wrapper_retries(worktree / "codegen")
         marker = m2 / "smithy-python-commit"
         if not (marker.exists() and marker.read_text() == commit):
             print(f"publishing smithy-python codegen at {commit}")
@@ -158,6 +160,32 @@ def _pinned_codegen(commit: str) -> Iterator[list[str]]:
         subprocess.run(
             [*git, "worktree", "remove", "--force", str(worktree)], check=True
         )
+
+
+def _copy_wrapper_retries(codegen: Path) -> None:
+    # The pinned smithy-python wrapper may download its Gradle distribution with no
+    # retry, so it gets the retry settings of this repository's wrapper.
+    ours = _wrapper_properties(CODEGEN_DIR)
+    settings = {k: ours[k] for k in WRAPPER_RETRY_KEYS if k in ours}
+    path = codegen / "gradle" / "wrapper" / "gradle-wrapper.properties"
+    lines = []
+    for line in path.read_text().splitlines():
+        key = line.split("=", 1)[0].strip()
+        if key in settings:
+            line = f"{key}={settings.pop(key)}"
+        lines.append(line)
+    lines += [f"{k}={v}" for k, v in settings.items()]
+    path.write_text("\n".join(lines) + "\n")
+
+
+def _wrapper_properties(codegen: Path) -> dict[str, str]:
+    path = codegen / "gradle" / "wrapper" / "gradle-wrapper.properties"
+    props = {}
+    for line in path.read_text().splitlines():
+        if "=" in line and not line.lstrip().startswith("#"):
+            key, value = line.split("=", 1)
+            props[key.strip()] = value.strip()
+    return props
 
 
 def _smithy_python() -> Path:
