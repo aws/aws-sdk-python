@@ -156,15 +156,31 @@ def test_throttled_put_role_policy_is_retried_until_it_succeeds(
     _create_iam_role(clients.iam, ROLE_NAME, BUCKET_NAME)
 
     assert len(role.requests) == 1
-    assert policy.attempt_headers() == _expected_attempts(7, 10)
+    assert policy.attempt_headers() == _expected_attempts(7, 30)
     # Each wait is full jitter on the throttle backoff: 1 s, doubled each time.
     assert len(clients.sleep.waits) == 6
     for n, wait in enumerate(clients.sleep.waits):
         assert 0 <= wait <= 2**n
 
 
-def test_throttle_that_never_ends_fails_after_10_attempts(clients: Clients) -> None:
-    """A PutRolePolicy that is throttled at every attempt raises after 10 of them."""
+def test_put_role_policy_throttled_29_times_succeeds_at_attempt_30(
+    clients: Clients,
+) -> None:
+    """29 IAM throttles at PutRolePolicy and then a success create the role."""
+    clients.answer(clients.iam, Wire("CreateRole", [IAM_ROLE_CREATED]))
+    policy = clients.answer(
+        clients.iam, Wire("PutRolePolicy", [IAM_THROTTLE] * 29 + [IAM_POLICY_PUT])
+    )
+
+    _create_iam_role(clients.iam, ROLE_NAME, BUCKET_NAME)
+
+    assert policy.attempt_headers() == _expected_attempts(30, 30)
+    assert len(policy.requests) == 30
+    assert len(clients.sleep.waits) == 29
+
+
+def test_throttle_that_never_ends_fails_after_30_attempts(clients: Clients) -> None:
+    """A PutRolePolicy that is throttled at every attempt raises after 30 of them."""
     clients.answer(clients.iam, Wire("CreateRole", [IAM_ROLE_CREATED]))
     policy = clients.answer(clients.iam, Wire("PutRolePolicy", [IAM_THROTTLE]))
 
@@ -172,13 +188,13 @@ def test_throttle_that_never_ends_fails_after_10_attempts(clients: Clients) -> N
         _create_iam_role(clients.iam, ROLE_NAME, BUCKET_NAME)
 
     assert caught.value.response.get("Error", {}).get("Code") == "Throttling"
-    assert "reached max retries: 9" in str(caught.value)
-    assert policy.attempt_headers() == _expected_attempts(10, 10)
-    # Without an x-amz-retry-after header, botocore caps each wait at 20 s, so the 9
-    # waits add up to 111 s or less.
-    assert len(clients.sleep.waits) == 9
+    assert "reached max retries: 29" in str(caught.value)
+    assert policy.attempt_headers() == _expected_attempts(30, 30)
+    # Without an x-amz-retry-after header, botocore caps each wait at 20 s, so the 29
+    # waits add up to 511 s or less.
+    assert len(clients.sleep.waits) == 29
     assert all(wait <= 20 for wait in clients.sleep.waits)
-    assert sum(clients.sleep.waits) <= 111
+    assert sum(clients.sleep.waits) <= 511
 
 
 def test_other_error_is_raised_after_one_attempt(clients: Clients) -> None:
@@ -190,12 +206,12 @@ def test_other_error_is_raised_after_one_attempt(clients: Clients) -> None:
         _create_iam_role(clients.iam, ROLE_NAME, BUCKET_NAME)
 
     assert caught.value.response.get("Error", {}).get("Code") == "AccessDenied"
-    assert policy.attempt_headers() == _expected_attempts(1, 10)
+    assert policy.attempt_headers() == _expected_attempts(1, 30)
     assert clients.sleep.waits == []
 
 
 def test_s3_client_has_the_same_retries(clients: Clients) -> None:
-    """An S3 SlowDown at PutBucketTagging, the fixture's tag call, gets 10 attempts."""
+    """An S3 SlowDown at PutBucketTagging, the fixture's tag call, gets 30 attempts."""
     slow_down: Response = (
         503,
         {"content-type": "application/xml"},
@@ -211,11 +227,11 @@ def test_s3_client_has_the_same_retries(clients: Clients) -> None:
         )
 
     assert caught.value.response.get("Error", {}).get("Code") == "SlowDown"
-    assert tagging.attempt_headers() == _expected_attempts(10, 10)
+    assert tagging.attempt_headers() == _expected_attempts(30, 30)
 
 
 def test_sts_client_has_the_same_retries(clients: Clients) -> None:
-    """GetCallerIdentity, the fixture's first call, gets the same 10 attempts."""
+    """GetCallerIdentity, the fixture's first call, gets the same 30 attempts."""
     throttle: Response = (
         400,
         {"content-type": "text/xml"},
@@ -228,4 +244,4 @@ def test_sts_client_has_the_same_retries(clients: Clients) -> None:
     with pytest.raises(ClientError):
         clients.sts.get_caller_identity()
 
-    assert identity.attempt_headers() == _expected_attempts(10, 10)
+    assert identity.attempt_headers() == _expected_attempts(30, 30)

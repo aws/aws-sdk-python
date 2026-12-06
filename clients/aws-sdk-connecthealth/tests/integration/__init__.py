@@ -37,7 +37,7 @@ async def create_connecthealth_client(
 
 # The retry setting of the boto3 clients of the Lex and Transcribe fixtures, explained in
 # clients/aws-sdk-transcribe-streaming/tests/integration/__init__.py.
-_RETRY_CONFIG = Config(retries={"mode": "standard", "total_max_attempts": 10})
+_RETRY_CONFIG = Config(retries={"mode": "standard", "total_max_attempts": 30})
 
 
 def create_s3_client(session: boto3.Session) -> "S3Client":

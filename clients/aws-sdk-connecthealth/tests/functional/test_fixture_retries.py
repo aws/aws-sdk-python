@@ -119,10 +119,20 @@ def test_throttled_create_bucket_is_retried_until_it_succeeds(s3: S3) -> None:
 
     _create_s3_bucket(s3.client, BUCKET_NAME)
 
-    assert create.attempt_headers() == _expected_attempts(7, 10)
+    assert create.attempt_headers() == _expected_attempts(7, 30)
     assert len(s3.sleep.waits) == 6
     for n, wait in enumerate(s3.sleep.waits):
         assert 0 <= wait <= 2**n
+
+
+def test_create_bucket_throttled_29_times_succeeds_at_attempt_30(s3: S3) -> None:
+    create = s3.answer(Wire("CreateBucket", [S3_SLOW_DOWN] * 29 + [S3_BUCKET_CREATED]))
+
+    _create_s3_bucket(s3.client, BUCKET_NAME)
+
+    assert create.attempt_headers() == _expected_attempts(30, 30)
+    assert len(create.requests) == 30
+    assert len(s3.sleep.waits) == 29
 
 
 def test_throttled_list_objects_is_retried_until_the_bucket_is_deleted(s3: S3) -> None:
@@ -131,20 +141,20 @@ def test_throttled_list_objects_is_retried_until_the_bucket_is_deleted(s3: S3) -
 
     _delete_s3_bucket(s3.client, BUCKET_NAME)
 
-    assert listing.attempt_headers() == _expected_attempts(4, 10)
-    assert delete.attempt_headers() == _expected_attempts(1, 10)
+    assert listing.attempt_headers() == _expected_attempts(4, 30)
+    assert delete.attempt_headers() == _expected_attempts(1, 30)
 
 
-def test_throttle_that_never_ends_fails_after_10_attempts(s3: S3) -> None:
+def test_throttle_that_never_ends_fails_after_30_attempts(s3: S3) -> None:
     create = s3.answer(Wire("CreateBucket", [S3_SLOW_DOWN]))
 
     with pytest.raises(ClientError) as caught:
         _create_s3_bucket(s3.client, BUCKET_NAME)
 
     assert caught.value.response.get("Error", {}).get("Code") == "SlowDown"
-    assert "reached max retries: 9" in str(caught.value)
-    assert create.attempt_headers() == _expected_attempts(10, 10)
-    assert len(s3.sleep.waits) == 9
+    assert "reached max retries: 29" in str(caught.value)
+    assert create.attempt_headers() == _expected_attempts(30, 30)
+    assert len(s3.sleep.waits) == 29
 
 
 def test_other_error_is_raised_after_one_attempt(s3: S3) -> None:
@@ -154,5 +164,5 @@ def test_other_error_is_raised_after_one_attempt(s3: S3) -> None:
         _create_s3_bucket(s3.client, BUCKET_NAME)
 
     assert caught.value.response.get("Error", {}).get("Code") == "AccessDenied"
-    assert create.attempt_headers() == _expected_attempts(1, 10)
+    assert create.attempt_headers() == _expected_attempts(1, 30)
     assert s3.sleep.waits == []
