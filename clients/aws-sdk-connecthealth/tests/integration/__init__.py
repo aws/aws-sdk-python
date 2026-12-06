@@ -10,6 +10,7 @@ from aws_sdk_connecthealth.aio.client import AsyncConnectHealthClient
 from aws_sdk_connecthealth.aio.config import AsyncConnectHealthConfig
 from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
 from smithy_http.aio.interfaces import AsyncHTTPClient
+from retries import connecthealth_retry_strategy
 
 if TYPE_CHECKING:
     from types_boto3_s3 import S3Client
@@ -27,6 +28,7 @@ async def create_connecthealth_client(
     overrides: AsyncAwsConfigOverrides = {
         "endpoint_uri": f"https://health-agent.{region}.api.aws",
         "region": region,
+        "retry_strategy": connecthealth_retry_strategy(),
     }
     if transport is not None:
         overrides["transport"] = transport

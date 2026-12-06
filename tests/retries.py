@@ -44,6 +44,15 @@ def _query_throttle(namespace: str) -> re.Pattern[str]:
 _IAM_THROTTLE = _query_throttle("iam")
 _RDS_THROTTLE = _query_throttle("rds")
 
+# Connect Health answers a throttle with an HTTP 429 TooManyRequestsException, which
+# the client package does not model, so the client raises a plain CallError that
+# names the error id.
+_CONNECTHEALTH_THROTTLE = re.compile(
+    r"Unknown error for operation com\.amazonaws\.connecthealth#\w+"
+    r" - status: \d+ - id: com\.amazonaws\.connecthealth#TooManyRequestsException"
+    r"(?: - reason: .*)?"
+)
+
 # DynamoDB models ThrottlingException only on data plane operations. A control plane
 # throttle names a ThrottlingException in its body, and the released client drops a
 # body type the operation does not model, so an unmodeled 400 on these operations with
@@ -180,6 +189,13 @@ def is_rds_throttle(error: CallError) -> bool:
     return type(error) is CallError and bool(_RDS_THROTTLE.fullmatch(error.message))
 
 
+def is_connecthealth_throttle(error: CallError) -> bool:
+    """Whether the error is Connect Health's unmodeled ``TooManyRequestsException``."""
+    return type(error) is CallError and bool(
+        _CONNECTHEALTH_THROTTLE.fullmatch(error.message)
+    )
+
+
 def is_dynamodb_control_plane_throttle(error: CallError) -> bool:
     """Whether the error is an unmodeled HTTP 400 on one of the five DynamoDB control
     plane operations that the integration tests call.
@@ -235,6 +251,35 @@ def rds_retry_strategy(
     """
     return ThrottleRetryStrategy(
         is_throttle=is_rds_throttle,
+        max_attempts=3,
+        throttle_max_attempts=30,
+        backoff_strategy=ExponentialRetryBackoffStrategy(
+            backoff_scale_value=0.05,
+            max_backoff=_MAX_BACKOFF,
+            jitter_type=ExponentialBackoffJitterType.FULL,
+            random=random,
+        ),
+        random=random,
+    )
+
+
+def connecthealth_retry_strategy(
+    *, random: Callable[[], float] = random.random
+) -> ThrottleRetryStrategy:
+    """A new strategy for one Connect Health client: 30 attempts on a throttle.
+
+    With 100 builds in one account, one build was throttled on each of the 3 attempts
+    of DeactivateSubscription in the teardown, and its domain stayed in the account,
+    which can hold 10 domains. With no x-amz-retry-after in the responses, the throttle
+    waits add up to at most 511 s; that header can add up to 5 s to each wait.
+
+    Other errors keep the standard defaults of 3 attempts and a 50 ms backoff base, the
+    counts of a client with max_attempts and retry_mode unset in the environment
+    (AWS_MAX_ATTEMPTS, AWS_RETRY_MODE) and in the profile. A client with this strategy
+    still reads and validates those settings but no longer applies them to retries.
+    """
+    return ThrottleRetryStrategy(
+        is_throttle=is_connecthealth_throttle,
         max_attempts=3,
         throttle_max_attempts=30,
         backoff_strategy=ExponentialRetryBackoffStrategy(
