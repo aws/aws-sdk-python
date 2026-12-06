@@ -15,7 +15,7 @@ from aws_sdk_iam.models import DeleteUserInput, NoSuchEntityException
 from retries import ThrottleRetryStrategy, iam_retry_strategy, is_iam_throttle
 from smithy_core.aio.client import AsyncRequestPipeline
 from smithy_core.client import RequestPipeline
-from smithy_core.exceptions import CallError
+from smithy_core.exceptions import CallError, ClientTimeoutError
 from smithy_test import mock
 from smithy_test.aio import mock_async
 
@@ -170,6 +170,110 @@ def test_keeps_3_attempts_for_other_retryable_errors(
     assert len(controller.requests) == 3
     assert sleeps == [0.05, 0.1]
     assert [r for r in caplog.records if r.name == "retries"] == []
+
+
+def _time_out_on(
+    client: Any, monkeypatch: pytest.MonkeyPatch, timeouts: set[int]
+) -> list[int]:
+    """Makes each send whose number is in ``timeouts`` raise TimeoutError, which the
+    pipeline raises as a ClientTimeoutError, and returns the numbers of the sends.
+    """
+    transport = client._config.transport
+    send = transport.send
+    sent: list[int] = []
+
+    def send_or_time_out(*args: Any, **kwargs: Any) -> Any:
+        sent.append(len(sent) + 1)
+        if sent[-1] in timeouts:
+            raise TimeoutError("connection timeout")
+        return send(*args, **kwargs)
+
+    monkeypatch.setattr(transport, "send", send_or_time_out)
+    return sent
+
+
+def test_retries_a_timeout_after_two_throttles(
+    sleeps: list[float], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two throttles and then a connection timeout: the timeout is retried, and its
+    wait is the first wait of the 50 ms base.
+    """
+    client = _client()
+    controller = mock(client)
+    controller.expect_request().respond_with(400, XML_HEADERS, THROTTLE).respond_with(
+        400, XML_HEADERS, THROTTLE
+    ).respond_with(200, XML_HEADERS, OK)
+    sent = _time_out_on(client, monkeypatch, {3})
+
+    client.delete_user(DeleteUserInput(user_name="u"))
+
+    assert sent == [1, 2, 3, 4]
+    assert len(controller.requests) == 3
+    assert sleeps == [1.0, 2.0, 0.05]
+
+
+def test_gives_up_on_the_third_timeout_after_two_throttles(
+    sleeps: list[float], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """After two throttles, three connection timeouts end the call: the timeouts
+    keep their 3 attempts.
+    """
+    client = _client()
+    controller = mock(client)
+    controller.expect_request().respond_with(400, XML_HEADERS, THROTTLE).respond_with(
+        400, XML_HEADERS, THROTTLE
+    )
+    sent = _time_out_on(client, monkeypatch, {3, 4, 5})
+
+    with pytest.raises(ClientTimeoutError):
+        client.delete_user(DeleteUserInput(user_name="u"))
+
+    assert sent == [1, 2, 3, 4, 5]
+    assert sleeps == [1.0, 2.0, 0.05, 0.1]
+
+
+def test_a_throttle_keeps_the_count_of_timeouts_before_it(
+    sleeps: list[float], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two connection timeouts, a throttle, and then a third timeout: the third
+    timeout ends the call at attempt 4, because the throttle does not set the count
+    of timeouts back to 0.
+    """
+    client = _client()
+    controller = mock(client)
+    controller.expect_request().respond_with(400, XML_HEADERS, THROTTLE).respond_with(
+        200, XML_HEADERS, OK
+    )
+    sent = _time_out_on(client, monkeypatch, {1, 2, 4, 5})
+
+    with pytest.raises(ClientTimeoutError):
+        client.delete_user(DeleteUserInput(user_name="u"))
+
+    assert sent == [1, 2, 3, 4]
+    assert len(controller.requests) == 1
+    assert sleeps == [0.05, 0.1, 4.0]
+
+
+def test_a_timeout_on_attempt_10_after_9_throttles_ends_the_call(
+    sleeps: list[float], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Nine throttles and then a connection timeout on attempt 10: the call ends with
+    no attempt 11, because a call makes at most 10 attempts in all.
+    """
+    client = _client()
+    controller = mock(client)
+    expectation = controller.expect_request()
+    for _ in range(9):
+        expectation = expectation.respond_with(400, XML_HEADERS, THROTTLE)
+    expectation.respond_with(200, XML_HEADERS, OK)
+    sent = _time_out_on(client, monkeypatch, {10})
+
+    with pytest.raises(ClientTimeoutError):
+        client.delete_user(DeleteUserInput(user_name="u"))
+
+    assert sent == list(range(1, 11))
+    assert len(controller.requests) == 9
+    assert sleeps == [1.0, 2.0, 4.0, 8.0, 16.0, 20.0, 20.0, 20.0, 20.0]
 
 
 def test_keeps_retrying_throttles_over_many_calls() -> None:
