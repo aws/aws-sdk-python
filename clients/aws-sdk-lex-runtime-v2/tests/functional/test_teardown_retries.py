@@ -154,15 +154,31 @@ def test_throttled_delete_role_is_retried_until_it_succeeds(clients: Clients) ->
     _delete_lex_bot(clients.iam, clients.lex, ROLE_NAME, BOT_ID)
 
     assert len(bot.requests) == 1
-    assert role.attempt_headers() == _expected_attempts(7, 10)
+    assert role.attempt_headers() == _expected_attempts(7, 30)
     # Each wait is full jitter on the throttle backoff: 1 s, doubled each time.
     assert len(clients.sleep.waits) == 6
     for n, wait in enumerate(clients.sleep.waits):
         assert 0 <= wait <= 2**n
 
 
-def test_throttle_that_never_ends_fails_after_10_attempts(clients: Clients) -> None:
-    """A DeleteRole that is throttled at every attempt raises after 10 of them."""
+def test_delete_role_throttled_29_times_succeeds_at_attempt_30(
+    clients: Clients,
+) -> None:
+    """29 IAM throttles at DeleteRole and then a success end the teardown clean."""
+    clients.answer(clients.lex, Wire("DeleteBot", [LEX_DELETING]))
+    role = clients.answer(
+        clients.iam, Wire("DeleteRole", [IAM_THROTTLE] * 29 + [IAM_DELETED])
+    )
+
+    _delete_lex_bot(clients.iam, clients.lex, ROLE_NAME, BOT_ID)
+
+    assert role.attempt_headers() == _expected_attempts(30, 30)
+    assert len(role.requests) == 30
+    assert len(clients.sleep.waits) == 29
+
+
+def test_throttle_that_never_ends_fails_after_30_attempts(clients: Clients) -> None:
+    """A DeleteRole that is throttled at every attempt raises after 30 of them."""
     clients.answer(clients.lex, Wire("DeleteBot", [LEX_DELETING]))
     role = clients.answer(clients.iam, Wire("DeleteRole", [IAM_THROTTLE]))
 
@@ -170,12 +186,12 @@ def test_throttle_that_never_ends_fails_after_10_attempts(clients: Clients) -> N
         _delete_lex_bot(clients.iam, clients.lex, ROLE_NAME, BOT_ID)
 
     assert caught.value.response.get("Error", {}).get("Code") == "Throttling"
-    assert "reached max retries: 9" in str(caught.value)
-    assert role.attempt_headers() == _expected_attempts(10, 10)
-    # The waits are capped at 20 s, so the 9 waits add up to at most 111 s.
-    assert len(clients.sleep.waits) == 9
+    assert "reached max retries: 29" in str(caught.value)
+    assert role.attempt_headers() == _expected_attempts(30, 30)
+    # The waits are capped at 20 s, so the 29 waits add up to at most 511 s.
+    assert len(clients.sleep.waits) == 29
     assert all(wait <= 20 for wait in clients.sleep.waits)
-    assert sum(clients.sleep.waits) <= 111
+    assert sum(clients.sleep.waits) <= 511
 
 
 def test_other_error_is_raised_after_one_attempt(clients: Clients) -> None:
@@ -186,7 +202,7 @@ def test_other_error_is_raised_after_one_attempt(clients: Clients) -> None:
     with pytest.raises(clients.iam.exceptions.DeleteConflictException):
         _delete_lex_bot(clients.iam, clients.lex, ROLE_NAME, BOT_ID)
 
-    assert role.attempt_headers() == _expected_attempts(1, 10)
+    assert role.attempt_headers() == _expected_attempts(1, 30)
     assert clients.sleep.waits == []
 
 
@@ -199,7 +215,7 @@ def test_throttled_delete_bot_is_retried(clients: Clients) -> None:
 
     _delete_lex_bot(clients.iam, clients.lex, ROLE_NAME, BOT_ID)
 
-    assert bot.attempt_headers() == _expected_attempts(5, 10)
+    assert bot.attempt_headers() == _expected_attempts(5, 30)
     assert len(role.requests) == 1
 
 
@@ -215,12 +231,12 @@ def test_delete_bot_that_stays_throttled_still_deletes_the_role(
     with pytest.raises(clients.lex.exceptions.ThrottlingException):
         _delete_lex_bot(clients.iam, clients.lex, ROLE_NAME, BOT_ID)
 
-    assert len(bot.requests) == 10
+    assert len(bot.requests) == 30
     assert len(role.requests) == 3
 
 
 def test_sts_client_has_the_same_retries(clients: Clients) -> None:
-    """GetCallerIdentity, the fixture's first call, gets the same 10 attempts."""
+    """GetCallerIdentity, the fixture's first call, gets the same 30 attempts."""
     throttle: Response = (
         400,
         {"content-type": "text/xml"},
@@ -233,4 +249,4 @@ def test_sts_client_has_the_same_retries(clients: Clients) -> None:
     with pytest.raises(ClientError):
         clients.sts.get_caller_identity()
 
-    assert identity.attempt_headers() == _expected_attempts(10, 10)
+    assert identity.attempt_headers() == _expected_attempts(30, 30)
