@@ -15,6 +15,7 @@ import random
 import re
 import time
 from collections.abc import Callable
+from dataclasses import dataclass
 
 from smithy_core.exceptions import CallError, RetryError
 from smithy_core.interfaces.retries import RetryBackoffStrategy, RetryToken
@@ -63,15 +64,27 @@ _MAX_BACKOFF = 20.0
 _RETRY_QUOTA_CAPACITY = 10_000
 
 
+@dataclass(kw_only=True)
+class _ThrottleRetryToken(StandardRetryToken):
+    """A retry token that also carries the count of failed attempts of the call whose
+    error was not a throttle.
+    """
+
+    other_errors: int = 0
+
+
 class ThrottleRetryStrategy(StandardRetryStrategy):
     """Retries the throttles that ``is_throttle`` names with the SDK's throttle backoff.
 
     A matched error is marked retry safe and as a throttle, and gets up to
-    ``throttle_max_attempts`` attempts. Every other error keeps ``max_attempts``, the
-    count the client uses today with max_attempts and retry_mode unset, in the
-    environment (AWS_MAX_ATTEMPTS, AWS_RETRY_MODE) and in the profile. A client with
-    this strategy still reads and validates those settings but no longer applies
-    them to retries.
+    ``throttle_max_attempts`` attempts. A retry-safe error that is not a throttle is
+    retried while fewer than ``max_attempts`` minus 1 such errors came before it in the
+    call, and its backoff counts only those errors: the retries of throttles are not
+    part of that count. A call makes at most ``throttle_max_attempts`` attempts in all.
+    ``max_attempts`` is the count the client uses today with max_attempts and
+    retry_mode unset, in the environment (AWS_MAX_ATTEMPTS, AWS_RETRY_MODE) and in the
+    profile. A client with this strategy still reads and validates those settings but
+    no longer applies them to retries.
     """
 
     def __init__(
@@ -101,13 +114,33 @@ class ThrottleRetryStrategy(StandardRetryStrategy):
         self, *, token_to_renew: RetryToken, error: Exception
     ) -> StandardRetryToken:
         attempts = token_to_renew.retry_count + 1
+        other_errors = (
+            token_to_renew.other_errors
+            if isinstance(token_to_renew, _ThrottleRetryToken)
+            else 0
+        )
         if not (isinstance(error, CallError) and self._is_throttle(error)):
-            if attempts >= self._default_max_attempts:
+            other_errors += 1
+            if attempts >= self.max_attempts:
+                raise RetryError(
+                    f"Reached maximum number of allowed attempts: {self.max_attempts}"
+                ) from error
+            if other_errors >= self._default_max_attempts:
                 raise RetryError(
                     f"Reached maximum number of allowed attempts: {self._default_max_attempts}"
                 ) from error
-            return super().refresh_retry_token_for_retry(
-                token_to_renew=token_to_renew, error=error
+            # The backoff of this error counts only the errors that are not throttles.
+            own = super().refresh_retry_token_for_retry(
+                token_to_renew=StandardRetryToken(
+                    retry_count=other_errors - 1, retry_delay=0
+                ),
+                error=error,
+            )
+            return _ThrottleRetryToken(
+                retry_count=attempts,
+                retry_delay=own.retry_delay,
+                quota_acquired=own.quota_acquired,
+                other_errors=other_errors,
             )
 
         error.is_retry_safe = True
@@ -129,7 +162,12 @@ class ThrottleRetryStrategy(StandardRetryStrategy):
             token.retry_delay,
             error.message,
         )
-        return token
+        return _ThrottleRetryToken(
+            retry_count=token.retry_count,
+            retry_delay=token.retry_delay,
+            quota_acquired=token.quota_acquired,
+            other_errors=other_errors,
+        )
 
 
 def is_iam_throttle(error: CallError) -> bool:
