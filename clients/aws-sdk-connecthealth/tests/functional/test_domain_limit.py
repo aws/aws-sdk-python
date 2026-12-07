@@ -16,15 +16,15 @@ from smithy_core.exceptions import CallError
 from ..integration.conftest import _create_domain_within_limit
 
 DOMAIN_NAME = "integ-test-connecthealth-domain-suffix"
-WAVE_ERROR = (
+ERROR_TEXT = (
     "Unknown error for operation com.amazonaws.connecthealth#CreateDomain"
     " - status: 400 - id: com.amazonaws.connecthealth#ValidationException"
     " - reason: 400"
 )
 
 
-def _wave_error() -> Exception:
-    return CallError(WAVE_ERROR)
+def _call_error() -> Exception:
+    return CallError(ERROR_TEXT)
 
 
 def _validation_exception() -> Exception:
@@ -80,7 +80,7 @@ async def _create(client: FakeClient, clock: FakeClock, rand: float) -> Any:
 
 
 @pytest.mark.parametrize(
-    "refusal", [_wave_error, _validation_exception, _quota_exception]
+    "refusal", [_call_error, _validation_exception, _quota_exception]
 )
 async def test_domain_limit_is_waited_out(refusal: Callable[[], Exception]) -> None:
     answer = object()
@@ -98,13 +98,13 @@ async def test_domain_limit_is_waited_out(refusal: Callable[[], Exception]) -> N
 
 
 async def test_domain_limit_that_never_ends_raises_at_300_s() -> None:
-    client = FakeClient([_wave_error])
+    client = FakeClient([_call_error])
     clock = FakeClock()
 
     with pytest.raises(CallError) as caught:
         await _create(client, clock, 1.0)
 
-    assert caught.value.message == WAVE_ERROR
+    assert caught.value.message == ERROR_TEXT
     assert clock.waits == [1.0, 2.0, 4.0, 8.0, 16.0, *[20.0] * 13, 9.0]
     assert clock.now == 300
     assert len(client.calls) == 20

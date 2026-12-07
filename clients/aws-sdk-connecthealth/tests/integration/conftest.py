@@ -107,8 +107,8 @@ async def _create_domain_within_limit(
 
     Such an error starts a new call after a wait of
     ``rand() * min(1 * 2 ** (n - 1), 20)`` seconds after call n, clamped to the time
-    left before 300 s have passed since the first call. At 300 s the last error is
-    raised with a note. Each other error is raised at once.
+    left before 300 s have passed since the first call. The first such error after
+    those 300 s is raised with a note. Each other error is raised at once.
     """
     start = clock()
     calls = 0

@@ -277,7 +277,7 @@ def test_a_timeout_on_attempt_30_after_29_throttles_ends_the_call(
 
 
 def test_keeps_retrying_throttles_over_many_calls() -> None:
-    """The retry quota does not run out before the attempt cap on a throttled client."""
+    """The retry quota does not run out over 50 calls with 9 throttles each."""
     strategy = iam_retry_strategy(random=lambda: 0.0)
     throttle = CallError(
         "Unknown error for operation com.amazonaws.iam#DeleteUser"

@@ -23,8 +23,8 @@ JSON_HEADERS = {"content-type": "application/json"}
 THROTTLE_HEADERS = {**JSON_HEADERS, "x-amzn-errortype": "TooManyRequestsException"}
 VALIDATION_HEADERS = {**JSON_HEADERS, "x-amzn-errortype": "ValidationException"}
 THROTTLE_BODY = json.dumps({"message": "Rate exceeded"})
-# The text of the throttle that ended a build of the wave.
-WAVE_THROTTLE = (
+# The text of a throttle that ended a build.
+THROTTLE_TEXT = (
     "Unknown error for operation com.amazonaws.connecthealth#DeactivateSubscription"
     " - status: 429 - id: com.amazonaws.connecthealth#TooManyRequestsException"
     " - reason: 429"
@@ -132,7 +132,7 @@ async def test_teardown_deletes_the_bucket_when_the_connecthealth_delete_fails(
     deletes the bucket, and the error comes out of the fixture.
     """
     client = _fake_connecthealth_client(
-        **{failing_call: AsyncMock(side_effect=CallError(WAVE_THROTTLE))}
+        **{failing_call: AsyncMock(side_effect=CallError(THROTTLE_TEXT))}
     )
     s3 = MagicMock()
     s3.get_paginator.return_value.paginate.return_value = []
@@ -161,7 +161,7 @@ async def test_teardown_deletes_the_bucket_when_the_connecthealth_delete_fails(
     with pytest.raises(CallError) as caught:
         await anext(resources)
 
-    assert caught.value.message == WAVE_THROTTLE
+    assert caught.value.message == THROTTLE_TEXT
     s3.delete_bucket.assert_called_once()
     if failing_call == "deactivate_subscription":
         client.delete_domain.assert_not_called()

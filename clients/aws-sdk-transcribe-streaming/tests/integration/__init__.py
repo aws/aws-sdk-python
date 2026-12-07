@@ -42,9 +42,10 @@ ROLE_PROPAGATION_TIMEOUT = 300.0
 # post-stream analytics jobs, 1 by default. 1500 s comes from a model, not a
 # measurement: if each job holds the quota for about 11 s, 100 builds take 1100 s to
 # pass through one job at a time, before the jittered waits. In the model's worst case
-# (tests starting 1321 s into the step, this wait at 1500 s plus a 60 s session, the
-# clinical note wait at its 300 s timeout) the test ends about 4 minutes before the
-# 60 minute CodeBuild step timeout.
+# the test ends 3343 s into the step, about 4 minutes before the 60 minute CodeBuild
+# step timeout: the tests start 1321 s into the step, this wait starts 160 s later,
+# the wait (1500 s), one more session (60 s) and the clinical note wait (300 s) run
+# to their limits, and the teardown takes 2 s.
 QUOTA_TIMEOUT = 1500.0
 # The backoff: full jitter on a 5 s base that doubles up to 60 s, so builds that are
 # refused at the same moment do not all try again at the same moment.
@@ -119,8 +120,9 @@ async def retry_session[T](
     LimitExceededException or a throttle up to QUOTA_TIMEOUT. Each wait is
     ``rand() * min(RETRY_BACKOFF_BASE * 2 ** (n - 1), RETRY_BACKOFF_CAP)``, clamped to
     the time left before the error's timeout, counted from the first call.
-    At the timeout the last error is raised. Any other error is raised at once, and a
-    call that runs longer than ``session_timeout`` raises TimeoutError.
+    The first such error after its timeout is raised with a note. Any other error is
+    raised at once, and a call that runs longer than ``session_timeout`` raises
+    TimeoutError.
     """
     start = clock()
     attempts = 0
