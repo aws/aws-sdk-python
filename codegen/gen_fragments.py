@@ -94,12 +94,14 @@ def _base_commit() -> str:
 
 
 def _fragment_type(name: str, base: str) -> str:
-    head = _pyproject_at(name, base)
+    before = _pyproject_at(name, base)
     # A client absent from the base has no baseline to have moved from.
-    if head is None:
+    if before is None:
         return "enhancement"
     after = _read_pyproject(CLIENTS / name / "pyproject.toml")
-    return "feature" if _smithy_series(head) != _smithy_series(after) else "enhancement"
+    return (
+        "feature" if _smithy_series(before) != _smithy_series(after) else "enhancement"
+    )
 
 
 def _pyproject_at(name: str, base: str) -> dict[str, Any] | None:

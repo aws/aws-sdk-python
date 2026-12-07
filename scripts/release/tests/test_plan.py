@@ -120,6 +120,52 @@ def test_client_major_other_than_0_or_4_is_invalid(
     ]
 
 
+def write_pyproject(root: Path, directory: str, name: str, body: str) -> Path:
+    path = root / directory / name
+    (path / ".changes" / "next-release").mkdir(parents=True)
+    (path / "pyproject.toml").write_text(f'[project]\nname = "{name}"\n{body}')
+    return path
+
+
+def test_missing_version_is_reported(tmp_path: Path) -> None:
+    write_pyproject(tmp_path, "clients", "aws-sdk-a", "")
+
+    with pytest.raises(InvalidState) as error:
+        plan_release(tmp_path)
+
+    assert error.value.problems == [
+        "aws-sdk-a: no version in pyproject.toml and no hatch version path"
+    ]
+
+
+def test_missing_dunder_version_is_reported(tmp_path: Path) -> None:
+    path = write_pyproject(
+        tmp_path,
+        "packages",
+        "aws-credentials-x",
+        'dynamic = ["version"]\n[tool.hatch.version]\npath = "init.py"\n',
+    )
+    (path / "init.py").write_text("")
+
+    with pytest.raises(InvalidState) as error:
+        plan_release(tmp_path)
+
+    assert error.value.problems == ["aws-credentials-x: no __version__ in init.py"]
+
+
+def test_malformed_versions_are_reported_together(tmp_path: Path) -> None:
+    write_pyproject(tmp_path, "clients", "aws-sdk-a", 'version = "0.13"\n')
+    write_pyproject(tmp_path, "clients", "aws-sdk-b", 'version = "0.13.1rc1"\n')
+
+    with pytest.raises(InvalidState) as error:
+        plan_release(tmp_path)
+
+    assert error.value.problems == [
+        "aws-sdk-a: version '0.13' is not major.minor.patch",
+        "aws-sdk-b: version '0.13.1rc1' is not major.minor.patch",
+    ]
+
+
 def test_exact_pin_of_an_in_repo_package_is_invalid(tmp_path: Path) -> None:
     add_package(tmp_path, "clients", "aws-sdk-a", "0.13.1", ("api-change",))
     add_package(

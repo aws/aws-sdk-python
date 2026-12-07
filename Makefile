@@ -49,6 +49,7 @@ test-unit:
 		echo "== $$p"; \
 		$(UV_RUN) $$p --group test pytest $$p/tests/unit; \
 	done
+	uv run --no-project --python $(PYTHON_VERSION) --with pytest python -m pytest scripts/release/tests -q
 
 test-functional:
 	# pytest exits 5 when a generated protocol test file has no cases.
