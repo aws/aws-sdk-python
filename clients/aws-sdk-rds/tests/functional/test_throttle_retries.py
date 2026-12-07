@@ -20,7 +20,7 @@ from aws_sdk_rds.models import (
 from retries import ThrottleRetryStrategy, is_rds_throttle, rds_retry_strategy
 from smithy_core.aio.client import AsyncRequestPipeline
 from smithy_core.client import RequestPipeline
-from smithy_core.exceptions import CallError
+from smithy_core.exceptions import CallError, ClientTimeoutError
 from smithy_test import mock
 from smithy_test.aio import mock_async
 
@@ -221,6 +221,66 @@ def test_keeps_3_attempts_for_other_retryable_errors(
     assert len(controller.requests) == 3
     assert sleeps == [0.05, 0.1]
     assert [r for r in caplog.records if r.name == "retries"] == []
+
+
+def _time_out_on(
+    client: Any, monkeypatch: pytest.MonkeyPatch, timeouts: set[int]
+) -> list[int]:
+    """Makes each send whose number is in ``timeouts`` raise TimeoutError, which the
+    pipeline raises as a ClientTimeoutError, and returns the numbers of the sends.
+    """
+    transport = client._config.transport
+    send = transport.send
+    sent: list[int] = []
+
+    def send_or_time_out(*args: Any, **kwargs: Any) -> Any:
+        sent.append(len(sent) + 1)
+        if sent[-1] in timeouts:
+            raise TimeoutError("connection timeout")
+        return send(*args, **kwargs)
+
+    monkeypatch.setattr(transport, "send", send_or_time_out)
+    return sent
+
+
+def test_retries_a_timeout_after_two_throttles(
+    sleeps: list[float], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two throttles and then a connection timeout: the timeout is retried, and its
+    wait is the first wait of the 50 ms base.
+    """
+    client = _client()
+    controller = mock(client)
+    controller.expect_request().respond_with(400, XML_HEADERS, THROTTLE).respond_with(
+        400, XML_HEADERS, THROTTLE
+    ).respond_with(200, XML_HEADERS, MODIFY_OK)
+    sent = _time_out_on(client, monkeypatch, {3})
+
+    client.modify_db_parameter_group(_modify())
+
+    assert sent == [1, 2, 3, 4]
+    assert len(controller.requests) == 3
+    assert sleeps == [1.0, 2.0, 0.05]
+
+
+def test_gives_up_on_the_third_timeout_after_two_throttles(
+    sleeps: list[float], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """After two throttles, three connection timeouts end the call: the timeouts
+    keep their 3 attempts.
+    """
+    client = _client()
+    controller = mock(client)
+    controller.expect_request().respond_with(400, XML_HEADERS, THROTTLE).respond_with(
+        400, XML_HEADERS, THROTTLE
+    )
+    sent = _time_out_on(client, monkeypatch, {3, 4, 5})
+
+    with pytest.raises(ClientTimeoutError):
+        client.modify_db_parameter_group(_modify())
+
+    assert sent == [1, 2, 3, 4, 5]
+    assert sleeps == [1.0, 2.0, 0.05, 0.1]
 
 
 @pytest.mark.parametrize(
