@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.13.2
+
+### Dependencies
+* Add support for the `aws-sdk-sso-oidc` client.
+* Add support for the `aws-sdk-sso` client.
+
 ## v0.13.1
 
 ### Enhancements

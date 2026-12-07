@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.2
+
+### API Changes
+* Adds support for queues on on-demand streams with new CreateQueue, UpdateQueue, DeleteQueue, DescribeQueue, ListQueues, ReceiveQueueRecords, AcknowledgeQueueRecords, and UpdateQueueRecordsVisibility APIs, plus four dead-letter APIs, for Amazon Kinesis Data Streams.
+
 ## v0.13.1
 
 ### Enhancements

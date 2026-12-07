@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "type": "dependency",
+      "description": "Add support for the `aws-sdk-sso-oidc` client."
+    },
+    {
+      "type": "dependency",
+      "description": "Add support for the `aws-sdk-sso` client."
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.1
+
+### Enhancements
+* Export `IMDSClient` and `IMDSTokenCache` from the package root, matching `AsyncIMDSClient` and `AsyncIMDSTokenCache` in `aws_credentials_imds.aio`. Previously they were only importable from `aws_credentials_imds.client`.
+
 ## v0.5.0
 
 ### Breaking Changes
