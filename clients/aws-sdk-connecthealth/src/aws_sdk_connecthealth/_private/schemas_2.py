@@ -18,8 +18,8 @@ _a = "arn"
 _st = "status"
 _cA = "createdAt"
 _smit = "smithy.api#output"
-_smith = "smithy.api#http"
-_smithy = "smithy.api#sensitive"
+_smithy = "smithy.api#http"
+_smithya = "smithy.api#sensitive"
 _me = "member"
 _n = "name"
 _cTl = "clientToken"
@@ -43,7 +43,7 @@ _te = "text"
 _pC = "patientContext"
 _eCn = "encounterContext"
 _oDC = "outputDataConfig"
-_smithya = "smithy.api#endpoint"
+_smithyap = "smithy.api#endpoint"
 _sIes = "sessionId"
 _cIh = "channelId"
 _e = "enabled"
@@ -92,7 +92,7 @@ _MSSCET = "MedicalScribeSessionControlEventType"
 _EOS = "END_OF_SESSION"
 _MSSCE = "MedicalScribeSessionControlEvent"
 _MSIS = "MedicalScribeInputStream"
-_smithyap = "smithy.api#streaming"
+_smithyapi = "smithy.api#streaming"
 _aE = "audioEvent"
 _bAE = "binaryAudioEvent"
 _sCE = "sessionControlEvent"
@@ -210,7 +210,7 @@ _CH = "ConnectHealth"
 _aw = "aws.auth#sigv4"
 _aws = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
-_smithyapi = "smithy.api#cors"
+_smithyapic = "smithy.api#cors"
 
 DOMAIN_SUMMARY: StaticSchema = (
     18,
@@ -252,7 +252,7 @@ LIST_SUBSCRIPTIONS: StaticOperationSchema = (
     n0,
     _LS,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {"method": "GET", "uri": "/domains/{domainId}/subscriptions"}
         )
     },
@@ -298,7 +298,7 @@ LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
     n0,
     _LTFR,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {"uri": "/tags/{resourceArn}", "method": "GET", "code": 200}
         )
     },
@@ -342,8 +342,8 @@ START_MEDICAL_CODING_JOB: StaticOperationSchema = (
     n0,
     _SMCJ,
     {
-        _smithya: MappingProxyType({"hostPrefix": "runtime."}),
-        _smith: MappingProxyType(
+        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithy: MappingProxyType(
             {
                 "code": 200,
                 "method": "POST",
@@ -457,7 +457,7 @@ MEDICAL_SCRIBE_INPUT_STREAM: StaticSchema = (
     19,
     n0,
     _MSIS,
-    {_smithyap: None},
+    {_smithyapi: None},
     (_aE, _bAE, _sCE, _cE),
     (
         (MEDICAL_SCRIBE_AUDIO_EVENT, 0),
@@ -510,8 +510,8 @@ START_MEDICAL_SCRIBE_LISTENING_SESSION: StaticOperationSchema = (
     n0,
     _SMSLS,
     {
-        _smithya: MappingProxyType({"hostPrefix": "streaming."}),
-        _smith: MappingProxyType({"uri": "/medical-scribe-stream/", "method": "POST"}),
+        _smithyap: MappingProxyType({"hostPrefix": "streaming."}),
+        _smithy: MappingProxyType({"uri": "/medical-scribe-stream/", "method": "POST"}),
     },
     START_MEDICAL_SCRIBE_LISTENING_SESSION_INPUT,
     START_MEDICAL_SCRIBE_LISTENING_SESSION_OUTPUT,
@@ -695,7 +695,7 @@ MEDICAL_SCRIBE_OUTPUT_STREAM: StaticSchema = (
     19,
     n0,
     _MSOS,
-    {_smithyap: None},
+    {_smithyapi: None},
     (_tE, _iFE, _vE, _pCE, _cEh),
     (
         (MEDICAL_SCRIBE_TRANSCRIPT_EVENT, 0),
@@ -738,8 +738,8 @@ START_PATIENT_INSIGHTS_JOB: StaticOperationSchema = (
     n0,
     _SPIJ,
     {
-        _smithya: MappingProxyType({"hostPrefix": "runtime."}),
-        _smith: MappingProxyType(
+        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithy: MappingProxyType(
             {
                 "code": 200,
                 "method": "POST",
@@ -797,8 +797,8 @@ SUBMIT_FEEDBACK: StaticOperationSchema = (
     n0,
     _SF,
     {
-        _smithya: MappingProxyType({"hostPrefix": "runtime."}),
-        _smith: MappingProxyType(
+        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithy: MappingProxyType(
             {"code": 202, "method": "POST", "uri": "/domain/{domainId}/feedback"}
         ),
     },
@@ -829,7 +829,7 @@ TAG_RESOURCE: StaticOperationSchema = (
     n0,
     _TR,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {"uri": "/tags/{resourceArn}", "method": "POST", "code": 204}
         )
     },
@@ -856,7 +856,7 @@ UNTAG_RESOURCE: StaticOperationSchema = (
     n0,
     _UR,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {"uri": "/tags/{resourceArn}", "method": "DELETE", "code": 204}
         )
     },
@@ -880,7 +880,7 @@ CONNECT_HEALTH: StaticSchema = (
             }
         ),
         _aJ: MappingProxyType({"http": ("h2", "http/1.1"), "eventStreamHttp": ("h2",)}),
-        _smithyapi: MappingProxyType(
+        _smithyapic: MappingProxyType(
             {
                 "origin": "*",
                 "additionalAllowedHeaders": (

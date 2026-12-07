@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Required, TypedDict
 
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -1120,12 +1120,12 @@ class ModeNotSupportedException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1134,12 +1134,12 @@ class NoPublishedVersionException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1533,12 +1533,12 @@ class PolicyLengthExceededException(ServiceError, _SerdeShape):
     """
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1556,12 +1556,12 @@ class PreconditionFailedException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1645,12 +1645,12 @@ class ProvisionedConcurrencyConfigNotFoundException(ServiceError, _SerdeShape):
     """The specified configuration does not exist."""
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class ProvisionedConcurrencyStatusEnum(UnknownEnumMixin, StrEnum):
@@ -1729,12 +1729,12 @@ class PublicPolicyException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2899,12 +2899,12 @@ class RecursiveInvocationException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class RecursiveLoop(UnknownEnumMixin, StrEnum):
@@ -3048,12 +3048,12 @@ class RequestTooLargeException(ServiceError, _SerdeShape):
     """
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3076,12 +3076,12 @@ class ResourceConflictException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3093,12 +3093,12 @@ class ResourceInUseException(ServiceError, _SerdeShape):
     """
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3106,12 +3106,12 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
     """The resource specified in the request does not exist."""
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3123,12 +3123,12 @@ class ResourceNotReadyException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class ResponseStreamingInvocationType(UnknownEnumMixin, StrEnum):
@@ -3262,12 +3262,12 @@ class RuntimeAliasDeletedException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """Indicates the exception type for a deleted runtime alias."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3291,12 +3291,12 @@ class RuntimeVersionDeletedException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """Indicates the exception type for a deleted runtime version."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3372,12 +3372,12 @@ class S3FilesMountConnectivityException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3389,12 +3389,12 @@ class S3FilesMountFailureException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3406,12 +3406,12 @@ class S3FilesMountTimeoutException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class S3ObjectStorageMode(UnknownEnumMixin, StrEnum):
@@ -3667,12 +3667,12 @@ class SerializedRequestEntityTooLargeException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The error type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3680,12 +3680,12 @@ class ServiceException(ServiceError, _SerdeShape):
     """The Lambda service encountered an internal error."""
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3701,12 +3701,12 @@ class ServiceQuotaExceededException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3748,12 +3748,12 @@ class SnapStartException(ServiceError, _SerdeShape):
     """
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3766,12 +3766,12 @@ class SnapStartNotReadyException(ServiceError, _SerdeShape):
     """
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class SnapStartOptimizationStatus(UnknownEnumMixin, StrEnum):
@@ -3791,12 +3791,12 @@ class SnapStartRegenerationFailureException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The exception type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3825,12 +3825,12 @@ class SnapStartTimeoutException(ServiceError, _SerdeShape):
     """Lambda couldn't restore the snapshot within the timeout limit."""
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4184,12 +4184,12 @@ class SubnetIPAddressLimitReachedException(ServiceError, _SerdeShape):
     """
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class SystemLogLevel(UnknownEnumMixin, StrEnum):
@@ -4315,12 +4315,12 @@ class TooManyRequestsException(ServiceError, _SerdeShape):
     """The number of seconds the caller should wait before retrying."""
     type: str | None = ...
     reason: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4364,12 +4364,12 @@ class UnsupportedMediaTypeException(ServiceError, _SerdeShape):
     """The content type of the `Invoke` request body is not JSON."""
 
     type: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5608,7 +5608,7 @@ class UpdateFunctionConfigurationInput(_SerdeShape):
     """
     The amount of time (in seconds) that Lambda allows a function to run
     before stopping it. The default is 3 seconds, and the maximum allowed
-    value is 900 seconds. For functions using Lambda Managed Instances,
+    value is 1,800 seconds. For functions using Lambda Managed Instances,
     asynchronous invocations and event source mapping invocations (except
     Amazon MQ and Amazon DocumentDB) support a maximum allowed value of
     5,400 seconds (90 minutes). For more information, see [Lambda execution
@@ -5793,7 +5793,7 @@ class UpdateFunctionConfigurationInputDict(TypedDict, total=False):
     """
     The amount of time (in seconds) that Lambda allows a function to run
     before stopping it. The default is 3 seconds, and the maximum allowed
-    value is 900 seconds. For functions using Lambda Managed Instances,
+    value is 1,800 seconds. For functions using Lambda Managed Instances,
     asynchronous invocations and event source mapping invocations (except
     Amazon MQ and Amazon DocumentDB) support a maximum allowed value of
     5,400 seconds (90 minutes). For more information, see [Lambda execution

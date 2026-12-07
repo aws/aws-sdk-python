@@ -19,11 +19,11 @@ _st = "status"
 _cA = "createdAt"
 _smit = "smithy.api#output"
 _su = "subscription"
-_smith = "smithy.api#http"
+_smithy = "smithy.api#http"
 _IP = "IN_PROGRESS"
 _FAILED = "FAILED"
 _COMPLETED = "COMPLETED"
-_smithy = "smithy.api#sensitive"
+_smithya = "smithy.api#sensitive"
 _me = "member"
 _i = "items"
 _sOP = "s3OutputPath"
@@ -95,7 +95,7 @@ _eCn = "encounterContext"
 _oDC = "outputDataConfig"
 _mCO = "medicalCodingOutput"
 _GMCJ = "GetMedicalCodingJob"
-_smithya = "smithy.api#endpoint"
+_smithyap = "smithy.api#endpoint"
 _SSI = "ScribeSessionId"
 _GMSLSI = "GetMedicalScribeListeningSessionInput"
 _sIes = "sessionId"
@@ -253,7 +253,7 @@ GET_DOMAIN: StaticOperationSchema = (
     23,
     n0,
     _GDe,
-    {_smith: MappingProxyType({"method": "GET", "uri": "/domain/{domainId}"})},
+    {_smithy: MappingProxyType({"method": "GET", "uri": "/domain/{domainId}"})},
     GET_DOMAIN_INPUT,
     GET_DOMAIN_OUTPUT,
     (lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,),
@@ -297,8 +297,8 @@ GET_MEDICAL_CODING_JOB: StaticOperationSchema = (
     n0,
     _GMCJ,
     {
-        _smithya: MappingProxyType({"hostPrefix": "runtime."}),
-        _smith: MappingProxyType(
+        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithy: MappingProxyType(
             {
                 "code": 200,
                 "method": "GET",
@@ -444,8 +444,8 @@ GET_MEDICAL_SCRIBE_LISTENING_SESSION: StaticOperationSchema = (
     n0,
     _GMSLS,
     {
-        _smithya: MappingProxyType({"hostPrefix": "streaming."}),
-        _smith: MappingProxyType(
+        _smithyap: MappingProxyType({"hostPrefix": "streaming."}),
+        _smithy: MappingProxyType(
             {
                 "uri": "/medical-scribe-stream/domain/{domainId}/subscription/{subscriptionId}/session/{sessionId}",
                 "method": "GET",
@@ -632,8 +632,8 @@ GET_PATIENT_INSIGHTS_JOB: StaticOperationSchema = (
     n0,
     _GPIJ,
     {
-        _smithya: MappingProxyType({"hostPrefix": "runtime."}),
-        _smith: MappingProxyType(
+        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithy: MappingProxyType(
             {
                 "code": 200,
                 "method": "GET",
@@ -761,7 +761,7 @@ GET_SUBSCRIPTION: StaticOperationSchema = (
     n0,
     _GS,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/domains/{domainId}/subscriptions/{subscriptionId}",
@@ -806,7 +806,7 @@ LIST_DATASETS: StaticOperationSchema = (
     n0,
     _LD,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {"code": 200, "method": "GET", "uri": "/domains/{domainId}/datasets"}
         )
     },
@@ -863,7 +863,7 @@ LIST_DOMAINS: StaticOperationSchema = (
     23,
     n0,
     _LDi,
-    {_smith: MappingProxyType({"method": "GET", "uri": "/domain"})},
+    {_smithy: MappingProxyType({"method": "GET", "uri": "/domain"})},
     LIST_DOMAINS_INPUT,
     LIST_DOMAINS_OUTPUT,
     (),

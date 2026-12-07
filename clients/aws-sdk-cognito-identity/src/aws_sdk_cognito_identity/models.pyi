@@ -8,7 +8,7 @@ from typing import Required, Self, TypedDict
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.exceptions import ModeledError
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
@@ -86,12 +86,12 @@ class CognitoIdentityProviderDict(TypedDict, total=False):
 class ConcurrentModificationException(ServiceError, _SerdeShape):
     """Thrown if there are parallel requests to modify a resource."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -394,12 +394,12 @@ class DeveloperUserAlreadyRegisteredException(ServiceError, _SerdeShape):
     Cognito under a different identity ID.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class ErrorCode(UnknownEnumMixin, StrEnum):
@@ -413,12 +413,12 @@ class ExternalServiceException(ServiceError, _SerdeShape):
     is not responding
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -832,12 +832,12 @@ class InternalErrorException(ServiceError, _SerdeShape):
     request.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -855,36 +855,36 @@ class InvalidIdentityPoolConfigurationException(ServiceError, _SerdeShape):
     permissions to `cognito-identity.amazonaws.com`.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidParameterException(ServiceError, _SerdeShape):
     """Thrown for missing or bad input parameter(s)."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class LimitExceededException(ServiceError, _SerdeShape):
     """Thrown when the total number of user pools has exceeded a preset limit."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1205,12 +1205,12 @@ class MergeDeveloperIdentitiesOutput(_SerdeShape):
 class NotAuthorizedException(ServiceError, _SerdeShape):
     """Thrown when a user is not authorized to access the requested resource."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1220,12 +1220,12 @@ class ResourceConflictException(ServiceError, _SerdeShape):
     another account.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1235,12 +1235,12 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
     does not exist.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1471,12 +1471,12 @@ class TagResourceOutput(_SerdeShape):
 class TooManyRequestsException(ServiceError, _SerdeShape):
     """Thrown when a request is throttled."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)

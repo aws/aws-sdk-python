@@ -11,1432 +11,1604 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
-_Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _sO = "smithy.api#clientOptional"
 _smi = "smithy.api#required"
 _DR = "DryRun"
-_p = "pending"
 _smit = "smithy.api#output"
-_CRI = "CapacityReservationId"
-_IC = "InstanceCount"
-_OI = "OfferingId"
-_av = "available"
+_R = "Return"
+_r = "return"
+_TGAI = "TransitGatewayAttachmentId"
 _St = "State"
 _st = "state"
-_fa = "failed"
+_TGMDI = "TransitGatewayMulticastDomainId"
+_tGMDI = "transitGatewayMulticastDomainId"
+_C = "Code"
+_co = "code"
 _Me = "Message"
 _mes = "message"
-_TSag = "TagSet"
-_tS = "tagSet"
+_TGVA = "TransitGatewayVpcAttachment"
+_VI = "VpcId"
+_tGVA = "transitGatewayVpcAttachment"
+_VEI = "VpcEndpointId"
+_SIe = "ServiceId"
+_VEIp = "VpcEndpointIds"
+_Un = "Unsuccessful"
+_un = "unsuccessful"
 _dRr = "dryRun"
-_PENDING = "PENDING"
-_act = "active"
-_ex = "expired"
-_N = "Name"
-_nam = "name"
-_AZ = "AvailabilityZone"
-_aZ = "availabilityZone"
-_AZI = "AvailabilityZoneId"
-_aZI = "availabilityZoneId"
-_AZv = "AvailabilityZones"
-_De = "Destination"
-_des = "destination"
-_Sou = "Source"
-_so = "source"
-_IT = "InstanceType"
-_iT = "instanceType"
-_Ro = "Role"
-_RNe = "RegionName"
-_NBG = "NetworkBorderGroup"
-_nBG = "networkBorderGroup"
-_FAILED = "FAILED"
-_ASCI = "ApplicationStatusCheckId"
-_GN = "GroupName"
-_gN = "groupName"
-_BIu = "BundleId"
-_can = "cancelled"
-_iC = "instanceCount"
-_CC = "CurrencyCode"
-_cC = "currencyCode"
-_CD = "CreateDate"
-_cD = "createDate"
-_CTr = "CreateTime"
-_cTr = "createTime"
-_OF = "OutputFormat"
-_Sch = "Schedule"
-_SBN = "S3BucketName"
-_SBP = "S3BucketPrefix"
-_CMDEI = "CapacityManagerDataExportId"
-_cMDEI = "capacityManagerDataExportId"
-_Ten = "Tenancy"
-_ED = "EndDate"
-_SDt = "StartDate"
-_sDt = "startDate"
-_eD = "endDate"
-_CBI = "CapacityBlockId"
-_sch = "scheduled"
-_pp__ = "payment_pending"
-_pp___ = "payment-pending"
-_pf____ = "payment_failed"
-_pf_____ = "payment-failed"
-_unav = "unavailable"
-_cRI = "capacityReservationId"
-_ten = "tenancy"
-_cBI = "capacityBlockId"
-_ip_____ = "in-progress"
-_CRIS = "CapacityReservationIdSet"
-_CRIa = "CapacityReservationIds"
-_rNe = "regionName"
-_Metr = "Metric"
-_Fi = "Filter"
-_Fil = "Filters"
-_NTex = "NextToken"
-_MR = "MaxResults"
-_nT = "nextToken"
-_id_ = "insufficient-data"
-_ok = "ok"
-_imp = "impaired"
-_ASCIp = "ApplicationStatusCheckIds"
-_DASCMR = "DescribeApplicationStatusChecksMaxResults"
-_DASCIe = "DescribeApplicationStatusChecksInput"
-_cDASCRom = "com.amazonaws.ec2#DescribeApplicationStatusChecksRequest"
-_IAnc = "IncludeAll"
-_ASCRS = "ApplicationStatusCheckResponseSet"
-_DASCOe = "DescribeApplicationStatusChecksOutput"
-_cDASCRoma = "com.amazonaws.ec2#DescribeApplicationStatusChecksResult"
-_ASCpp = "ApplicationStatusChecks"
-_ASCS = "ApplicationStatusCheckSet"
-_aSCS = "applicationStatusCheckSet"
-_DASCe = "DescribeApplicationStatusChecks"
-_ZISL = "ZoneIdStringList"
-_ZI = "ZoneId"
-_ZNSL = "ZoneNameStringList"
-_ZN = "ZoneName"
-_DAZIe = "DescribeAvailabilityZonesInput"
-_cDAZR = "com.amazonaws.ec2#DescribeAvailabilityZonesRequest"
-_ZNo = "ZoneNames"
-_ZIo = "ZoneIds"
-_AAZ = "AllAvailabilityZones"
-_AZG = "AvailabilityZoneGeography"
-_AZGL = "AvailabilityZoneGeographyList"
-_AZM = "AvailabilityZoneMessage"
-_AZML = "AvailabilityZoneMessageList"
-_AZOIS = "AvailabilityZoneOptInStatus"
-_oinr = "opt_in_not_required"
-_oinr_ = "opt-in-not-required"
-_oi_ = "opted_in"
-_oi__ = "opted-in"
-_noi = "not_opted_in"
-_noi_ = "not-opted-in"
-_AZSv = "AvailabilityZoneState"
-_infor = "information"
-_cons = "constrained"
-_AZSG = "AvailabilityZoneSubGeography"
-_AZSGL = "AvailabilityZoneSubGeographyList"
-_OIS = "OptInStatus"
-_oIS = "optInStatus"
-_Mes = "Messages"
-_MSes = "MessageSet"
-_mSe = "messageSet"
-_zN = "zoneName"
-_zI = "zoneId"
-_ZT = "ZoneType"
-_zT = "zoneType"
-_PZN = "ParentZoneName"
-_pZN = "parentZoneName"
-_PZI = "ParentZoneId"
-_pZI = "parentZoneId"
-_GLN = "GroupLongName"
-_gLN = "groupLongName"
-_Ge = "Geography"
-_GSe = "GeographySet"
-_gSe = "geographySet"
-_SGu = "SubGeography"
-_SGSu = "SubGeographySet"
-_sGSu = "subGeographySet"
-_ZS = "ZoneState"
-_zS = "zoneState"
-_AZL = "AvailabilityZoneList"
-_DAZO = "DescribeAvailabilityZonesOutput"
-_cDAZRo = "com.amazonaws.ec2#DescribeAvailabilityZonesResult"
-_AZIva = "AvailabilityZoneInfo"
-_aZIv = "availabilityZoneInfo"
-_DAZe = "DescribeAvailabilityZones"
-_MRP = "MaxResultsParam"
-_DANPMSI = "DescribeAwsNetworkPerformanceMetricSubscriptionsInput"
-_cDANPMSR = "com.amazonaws.ec2#DescribeAwsNetworkPerformanceMetricSubscriptionsRequest"
-_MTe = "MetricType"
-_al__ = "aggregate_latency"
-_al___ = "aggregate-latency"
-_PTer = "PeriodType"
-_fm = "five_minutes"
-_fm_ = "five-minutes"
-_fm__ = "fifteen_minutes"
-_fm___ = "fifteen-minutes"
-_oh = "one_hour"
-_oh_ = "one-hour"
-_th_ = "three_hours"
-_th__ = "three-hours"
-_od__ = "one_day"
-_od___ = "one-day"
-_ow_ = "one_week"
-_ow__ = "one-week"
-_STta = "StatisticType"
-_p_____________ = "p50"
-_Subs = "Subscription"
-_met = "metric"
-_Stati = "Statistic"
-_stati = "statistic"
-_Per = "Period"
-_peri = "period"
-_SLu = "SubscriptionList"
-_DANPMSO = "DescribeAwsNetworkPerformanceMetricSubscriptionsOutput"
-_cDANPMSRo = "com.amazonaws.ec2#DescribeAwsNetworkPerformanceMetricSubscriptionsResult"
-_Subsc = "Subscriptions"
-_SSub = "SubscriptionSet"
-_sSu = "subscriptionSet"
-_DANPMS = "DescribeAwsNetworkPerformanceMetricSubscriptions"
-_BISL = "BundleIdStringList"
-_DBTI = "DescribeBundleTasksInput"
-_cDBTR = "com.amazonaws.ec2#DescribeBundleTasksRequest"
-_BIund = "BundleIds"
-_BTL = "BundleTaskList"
-_DBTO = "DescribeBundleTasksOutput"
-_cDBTRo = "com.amazonaws.ec2#DescribeBundleTasksResult"
-_BTu = "BundleTasks"
-_BITS = "BundleInstanceTasksSet"
-_bITS = "bundleInstanceTasksSet"
-_DBT = "DescribeBundleTasks"
-_DBCMR = "DescribeByoipCidrsMaxResults"
-_DBCIe = "DescribeByoipCidrsInput"
-_cDBCRom = "com.amazonaws.ec2#DescribeByoipCidrsRequest"
-_BCSy = "ByoipCidrSet"
-_DBCOe = "DescribeByoipCidrsOutput"
-_cDBCRoma = "com.amazonaws.ec2#DescribeByoipCidrsResult"
-_BCy = "ByoipCidrs"
-_bCS = "byoipCidrSet"
-_DBCe = "DescribeByoipCidrs"
-_DFCMR = "DescribeFutureCapacityMaxResults"
-_DCBEHI = "DescribeCapacityBlockExtensionHistoryInput"
-_cDCBEHR = "com.amazonaws.ec2#DescribeCapacityBlockExtensionHistoryRequest"
-_CBES = "CapacityBlockExtensionStatus"
-_PP = "PAYMENT_PENDING"
-_PF___ = "PAYMENT_FAILED"
-_PS_ = "PAYMENT_SUCCEEDED"
-_ps = "payment-succeeded"
-_CBE = "CapacityBlockExtension"
-_CBEOI = "CapacityBlockExtensionOfferingId"
-_cBEOI = "capacityBlockExtensionOfferingId"
-_CBEDH = "CapacityBlockExtensionDurationHours"
-_cBEDH = "capacityBlockExtensionDurationHours"
-_cBES = "capacityBlockExtensionStatus"
-_CBEPD = "CapacityBlockExtensionPurchaseDate"
-_cBEPD = "capacityBlockExtensionPurchaseDate"
-_CBESD = "CapacityBlockExtensionStartDate"
-_cBESD = "capacityBlockExtensionStartDate"
-_CBEED = "CapacityBlockExtensionEndDate"
-_cBEED = "capacityBlockExtensionEndDate"
-_UF = "UpfrontFee"
-_uF = "upfrontFee"
-_CBESa = "CapacityBlockExtensionSet"
-_DCBEHO = "DescribeCapacityBlockExtensionHistoryOutput"
-_cDCBEHRo = "com.amazonaws.ec2#DescribeCapacityBlockExtensionHistoryResult"
-_CBEa = "CapacityBlockExtensions"
-_cBESa = "capacityBlockExtensionSet"
-_DCBEH = "DescribeCapacityBlockExtensionHistory"
-_DCBEOMR = "DescribeCapacityBlockExtensionOfferingsMaxResults"
-_DCBEOI = "DescribeCapacityBlockExtensionOfferingsInput"
-_cDCBEOR = "com.amazonaws.ec2#DescribeCapacityBlockExtensionOfferingsRequest"
-_CBEO = "CapacityBlockExtensionOffering"
-_CBEOS = "CapacityBlockExtensionOfferingSet"
-_DCBEOO = "DescribeCapacityBlockExtensionOfferingsOutput"
-_cDCBEORo = "com.amazonaws.ec2#DescribeCapacityBlockExtensionOfferingsResult"
-_CBEOa = "CapacityBlockExtensionOfferings"
-_cBEOS = "capacityBlockExtensionOfferingSet"
-_DCBEO = "DescribeCapacityBlockExtensionOfferings"
-_CBITP = "CapacityBlockInstanceTypePreference"
-_CBITPS = "CapacityBlockInstanceTypePreferenceSet"
-_DCBOMR = "DescribeCapacityBlockOfferingsMaxResults"
-_DCBOI = "DescribeCapacityBlockOfferingsInput"
-_cDCBOR = "com.amazonaws.ec2#DescribeCapacityBlockOfferingsRequest"
-_SDR = "StartDateRange"
-_EDR = "EndDateRange"
-_CDH = "CapacityDurationHours"
-_UTl = "UltraserverType"
-_UC = "UltraserverCount"
-_ITP = "InstanceTypePreferences"
-_ITPn = "InstanceTypePreference"
-_CBOS = "CapacityBlockOfferingSegment"
-_CBDH = "CapacityBlockDurationHours"
-_cBDH = "capacityBlockDurationHours"
-_CBDM = "CapacityBlockDurationMinutes"
-_cBDM = "capacityBlockDurationMinutes"
-_CBOSS = "CapacityBlockOfferingSegmentSet"
-_CBO = "CapacityBlockOffering"
-_CBOI = "CapacityBlockOfferingId"
-_cBOI = "capacityBlockOfferingId"
-_uTl = "ultraserverType"
-_uC = "ultraserverCount"
-_CBOSa = "CapacityBlockOfferingSegments"
-_cBOSS = "capacityBlockOfferingSegmentSet"
-_CBOSap = "CapacityBlockOfferingSet"
-_DCBOO = "DescribeCapacityBlockOfferingsOutput"
-_cDCBORo = "com.amazonaws.ec2#DescribeCapacityBlockOfferingsResult"
-_CBOa = "CapacityBlockOfferings"
-_cBOS = "capacityBlockOfferingSet"
-_DCBO = "DescribeCapacityBlockOfferings"
-_CBIa = "CapacityBlockIds"
-_DCBMR = "DescribeCapacityBlocksMaxResults"
-_DCBI = "DescribeCapacityBlocksInput"
-_cDCBR = "com.amazonaws.ec2#DescribeCapacityBlocksRequest"
-_CBRS = "CapacityBlockResourceState"
-_CBa = "CapacityBlock"
-_cRIS = "capacityReservationIdSet"
-_CBSa = "CapacityBlockSet"
-_DCBOe = "DescribeCapacityBlocksOutput"
-_cDCBRo = "com.amazonaws.ec2#DescribeCapacityBlocksResult"
-_CBap = "CapacityBlocks"
-_cBSa = "capacityBlockSet"
-_DCBe = "DescribeCapacityBlocks"
-_DCBSMR = "DescribeCapacityBlockStatusMaxResults"
-_DCBSI = "DescribeCapacityBlockStatusInput"
-_cDCBSR = "com.amazonaws.ec2#DescribeCapacityBlockStatusRequest"
-_CRSap = "CapacityReservationStatus"
-_TCo = "TotalCapacity"
-_tC = "totalCapacity"
-_TAC = "TotalAvailableCapacity"
-_tAC = "totalAvailableCapacity"
-_TUC = "TotalUnavailableCapacity"
-_tUC = "totalUnavailableCapacity"
-_CRSS = "CapacityReservationStatusSet"
-_CBIS = "CapacityBlockInterconnectStatus"
-_id__ = "insufficient_data"
-_CBSap = "CapacityBlockStatus"
-_ISnt = "InterconnectStatus"
-_iSnt = "interconnectStatus"
-_CRSapa = "CapacityReservationStatuses"
-_cRSS = "capacityReservationStatusSet"
-_CBSS = "CapacityBlockStatusSet"
-_DCBSO = "DescribeCapacityBlockStatusOutput"
-_cDCBSRo = "com.amazonaws.ec2#DescribeCapacityBlockStatusResult"
-_CBSapa = "CapacityBlockStatuses"
-_cBSS = "capacityBlockStatusSet"
-_DCBS = "DescribeCapacityBlockStatus"
-_CMDEIS = "CapacityManagerDataExportIdSet"
-_DCMDERMR = "DescribeCapacityManagerDataExportsRequestMaxResults"
-_DCMDEIe = "DescribeCapacityManagerDataExportsInput"
-_cDCMDERom = "com.amazonaws.ec2#DescribeCapacityManagerDataExportsRequest"
-_CMDEIa = "CapacityManagerDataExportIds"
-_CMDES = "CapacityManagerDataExportStatus"
-_IP_ = "IN_PROGRESS"
-_DELIVERED = "DELIVERED"
-_deli = "delivered"
-_CMDER = "CapacityManagerDataExportResponse"
-_sBN = "s3BucketName"
-_sBP = "s3BucketPrefix"
-_sche = "schedule"
-_oF = "outputFormat"
-_LDS = "LatestDeliveryStatus"
-_lDS = "latestDeliveryStatus"
-_LDSM = "LatestDeliveryStatusMessage"
-_lDSM = "latestDeliveryStatusMessage"
-_LDSLU = "LatestDeliveryS3LocationUri"
-_lDSLU = "latestDeliveryS3LocationUri"
-_LDTa = "LatestDeliveryTime"
-_lDT = "latestDeliveryTime"
-_CMDERS = "CapacityManagerDataExportResponseSet"
-_DCMDEOe = "DescribeCapacityManagerDataExportsOutput"
-_cDCMDERoma = "com.amazonaws.ec2#DescribeCapacityManagerDataExportsResult"
-_CMDE = "CapacityManagerDataExports"
-_CMDESa = "CapacityManagerDataExportSet"
-_cMDES = "capacityManagerDataExportSet"
-_DCMDEe = "DescribeCapacityManagerDataExports"
-_DCRBRRMR = "DescribeCapacityReservationBillingRequestsRequestMaxResults"
-_CRal = "CallerRole"
-_oo = "odcr_owner"
-_oo_ = "odcr-owner"
-_urbo = "unused_reservation_billing_owner"
-_urbo_ = "unused-reservation-billing-owner"
-_DCRBRI = "DescribeCapacityReservationBillingRequestsInput"
-_cDCRBRR = "com.amazonaws.ec2#DescribeCapacityReservationBillingRequestsRequest"
-_CRIap = "CapacityReservationInfo"
-_CRBRSa = "CapacityReservationBillingRequestSet"
-_DCRBRO = "DescribeCapacityReservationBillingRequestsOutput"
-_cDCRBRRo = "com.amazonaws.ec2#DescribeCapacityReservationBillingRequestsResult"
-_CRBRa = "CapacityReservationBillingRequests"
-_cRBRS = "capacityReservationBillingRequestSet"
-_DCRBR = "DescribeCapacityReservationBillingRequests"
+_VPCI = "VpcPeeringConnectionId"
+_vPCI = "vpcPeeringConnectionId"
+_ICB = "Ipv6CidrBlock"
+_Ci = "Cidr"
+_ci = "cidr"
+_Asn = "Asn"
+_asn = "asn"
+_SMt = "StatusMessage"
+_sMt = "statusMessage"
+_IPI = "IpamPoolId"
+_dep = "deprovisioned"
+_fd__ = "failed_deprovision"
+_fd___ = "failed-deprovision"
+_fp__ = "failed_provision"
+_fp___ = "failed-provision"
+_pd__ = "pending_deprovision"
+_pd___ = "pending-deprovision"
+_pp = "pending_provision"
+_pp_ = "pending-provision"
+_prov = "provisioned"
+_BC = "ByoipCidr"
+_PIo = "PoolId"
+_pIo = "poolId"
+_bC = "byoipCidr"
+_CTl = "ClientToken"
+_cTl = "clientToken"
+_NL = "NetmaskLength"
+_sT = "smithy.api#idempotencyToken"
+_sU = "smithy.api#Unit"
+_IIp = "IpamId"
+_iIp = "ipamId"
+_SIn = "SnapshotId"
+_FR = "FailureReason"
+_fR = "failureReason"
+_IIm = "ImageId"
+_VAII = "VerifiedAccessInstanceId"
+_VATPI = "VerifiedAccessTrustProviderId"
+_VAI = "VerifiedAccessInstance"
+_VATPe = "VerifiedAccessTrustProvider"
+_vATP = "verifiedAccessTrustProvider"
+_vAI = "verifiedAccessInstance"
+_VIo = "VolumeId"
+_VGI = "VpnGatewayId"
+_sIn = "snapshotId"
+_DCB = "DestinationCidrBlock"
+_VECI = "VpcEncryptionControlId"
+_VEC = "VpcEncryptionControl"
+_NIIe = "NetworkInterfaceIds"
+_succe = "success"
+_ICBp = "Ipv4CidrBlock"
+_TGRTAI = "TransitGatewayRouteTableAnnouncementId"
+_TGRTA = "TransitGatewayRouteTableAnnouncement"
+_tGRTA = "transitGatewayRouteTableAnnouncement"
+_VAGI = "VerifiedAccessGroupId"
+_VAE = "VerifiedAccessEndpoint"
+_VAEI = "VerifiedAccessEndpointId"
+_vAE = "verifiedAccessEndpoint"
+_VAG = "VerifiedAccessGroup"
+_vAG = "verifiedAccessGroup"
+_VENGI = "VirtualEdgeNetworkGatewayId"
+_VENG = "VirtualEdgeNetworkGateway"
+_vENG = "virtualEdgeNetworkGateway"
+_VENGAA = "VirtualEdgeNetworkGatewayAllowedAdvertisement"
+_vENGAA = "virtualEdgeNetworkGatewayAllowedAdvertisement"
+_IDCB = "Ipv4DestinationCidrBlock"
+_IDCBp = "Ipv6DestinationCidrBlock"
+_VENGRTI = "VirtualEdgeNetworkGatewayRouteTableId"
+_VENGRi = "VirtualEdgeNetworkGatewayRoutes"
+_VENGRS = "VirtualEdgeNetworkGatewayRouteSet"
+_vENGRS = "virtualEdgeNetworkGatewayRouteSet"
+_VENGRTi = "VirtualEdgeNetworkGatewayRouteTable"
+_vENGRT = "virtualEdgeNetworkGatewayRouteTable"
+_VENGRTAI = "VirtualEdgeNetworkGatewayRouteTableAssociationId"
+_VENGRTAi = "VirtualEdgeNetworkGatewayRouteTableAssociation"
+_vENGRTAi = "virtualEdgeNetworkGatewayRouteTableAssociation"
+_VENRSPI = "VirtualEdgeNetworkRouteServerPeerId"
+_VENRSP = "VirtualEdgeNetworkRouteServerPeer"
+_vENRSP = "virtualEdgeNetworkRouteServerPeer"
+_VBPAE = "VpcBlockPublicAccessExclusion"
+_EIx = "ExclusionId"
+_vBPAE = "vpcBlockPublicAccessExclusion"
+_vEC = "vpcEncryptionControl"
+_CNIo = "ConnectionNotificationId"
+_VCI = "VpnConcentratorId"
+_VCIp = "VpnConnectionId"
+_RCe = "ReturnCode"
+_rC = "returnCode"
+_DTGRTAI = "DeleteTransitGatewayRouteTableAnnouncementInput"
+_cDTGRTAR = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableAnnouncementRequest"
+_DTGRTAO = "DeleteTransitGatewayRouteTableAnnouncementOutput"
+_cDTGRTARo = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableAnnouncementResult"
+_DTGRTA = "DeleteTransitGatewayRouteTableAnnouncement"
+_DTGVAI = "DeleteTransitGatewayVpcAttachmentInput"
+_cDTGVAR = "com.amazonaws.ec2#DeleteTransitGatewayVpcAttachmentRequest"
+_DTGVAO = "DeleteTransitGatewayVpcAttachmentOutput"
+_cDTGVARo = "com.amazonaws.ec2#DeleteTransitGatewayVpcAttachmentResult"
+_DTGVA = "DeleteTransitGatewayVpcAttachment"
+_DVAEI = "DeleteVerifiedAccessEndpointInput"
+_cDVAER = "com.amazonaws.ec2#DeleteVerifiedAccessEndpointRequest"
+_DVAEO = "DeleteVerifiedAccessEndpointOutput"
+_cDVAERo = "com.amazonaws.ec2#DeleteVerifiedAccessEndpointResult"
+_DVAE = "DeleteVerifiedAccessEndpoint"
+_DVAGI = "DeleteVerifiedAccessGroupInput"
+_cDVAGR = "com.amazonaws.ec2#DeleteVerifiedAccessGroupRequest"
+_DVAGO = "DeleteVerifiedAccessGroupOutput"
+_cDVAGRo = "com.amazonaws.ec2#DeleteVerifiedAccessGroupResult"
+_DVAG = "DeleteVerifiedAccessGroup"
+_DVAII = "DeleteVerifiedAccessInstanceInput"
+_cDVAIR = "com.amazonaws.ec2#DeleteVerifiedAccessInstanceRequest"
+_DVAIO = "DeleteVerifiedAccessInstanceOutput"
+_cDVAIRo = "com.amazonaws.ec2#DeleteVerifiedAccessInstanceResult"
+_DVAI = "DeleteVerifiedAccessInstance"
+_DVATPI = "DeleteVerifiedAccessTrustProviderInput"
+_cDVATPR = "com.amazonaws.ec2#DeleteVerifiedAccessTrustProviderRequest"
+_DVATPO = "DeleteVerifiedAccessTrustProviderOutput"
+_cDVATPRo = "com.amazonaws.ec2#DeleteVerifiedAccessTrustProviderResult"
+_DVATP = "DeleteVerifiedAccessTrustProvider"
+_DVENGI = "DeleteVirtualEdgeNetworkGatewayInput"
+_cDVENGR = "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRequest"
+_DVENGO = "DeleteVirtualEdgeNetworkGatewayOutput"
+_cDVENGRo = "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayResult"
+_DVENG = "DeleteVirtualEdgeNetworkGateway"
+_DVENGAAI = "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput"
+_cDVENGAAR = (
+    "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest"
+)
+_DVENGAAO = "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput"
+_cDVENGAARo = (
+    "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult"
+)
+_DVENGAA = "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement"
+_VENGDCBL = "VirtualEdgeNetworkGatewayDestinationCidrBlockList"
+_DVENGRI = "DeleteVirtualEdgeNetworkGatewayRoutesInput"
+_cDVENGRR = "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutesRequest"
+_IDCBpv = "Ipv4DestinationCidrBlocks"
+_IDCBpve = "Ipv6DestinationCidrBlocks"
+_DVENGRO = "DeleteVirtualEdgeNetworkGatewayRoutesOutput"
+_cDVENGRRo = "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutesResult"
+_DVENGR = "DeleteVirtualEdgeNetworkGatewayRoutes"
+_DVENGRTI = "DeleteVirtualEdgeNetworkGatewayRouteTableInput"
+_cDVENGRTR = "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableRequest"
+_DVENGRTO = "DeleteVirtualEdgeNetworkGatewayRouteTableOutput"
+_cDVENGRTRo = "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableResult"
+_DVENGRT = "DeleteVirtualEdgeNetworkGatewayRouteTable"
+_DVENGRTAI = "DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput"
+_cDVENGRTAR = (
+    "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest"
+)
+_DVENGRTAO = "DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput"
+_cDVENGRTARo = (
+    "com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult"
+)
+_DVENGRTA = "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation"
+_DVENRSPI = "DeleteVirtualEdgeNetworkRouteServerPeerInput"
+_cDVENRSPR = "com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeerRequest"
+_DVENRSPO = "DeleteVirtualEdgeNetworkRouteServerPeerOutput"
+_cDVENRSPRo = "com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeerResult"
+_DVENRSP = "DeleteVirtualEdgeNetworkRouteServerPeer"
+_DVI = "DeleteVolumeInput"
+_cDVR = "com.amazonaws.ec2#DeleteVolumeRequest"
+_DVO = "DeleteVolumeOutput"
+_DVel = "DeleteVolume"
+_DVIe = "DeleteVpcInput"
+_cDVRo = "com.amazonaws.ec2#DeleteVpcRequest"
+_DVOe = "DeleteVpcOutput"
+_DVele = "DeleteVpc"
+_DVBPAEI = "DeleteVpcBlockPublicAccessExclusionInput"
+_cDVBPAER = "com.amazonaws.ec2#DeleteVpcBlockPublicAccessExclusionRequest"
+_DVBPAEO = "DeleteVpcBlockPublicAccessExclusionOutput"
+_cDVBPAERo = "com.amazonaws.ec2#DeleteVpcBlockPublicAccessExclusionResult"
+_DVBPAE = "DeleteVpcBlockPublicAccessExclusion"
+_DVECI = "DeleteVpcEncryptionControlInput"
+_cDVECR = "com.amazonaws.ec2#DeleteVpcEncryptionControlRequest"
+_DVECO = "DeleteVpcEncryptionControlOutput"
+_cDVECRo = "com.amazonaws.ec2#DeleteVpcEncryptionControlResult"
+_DVEC = "DeleteVpcEncryptionControl"
+_CNIL = "ConnectionNotificationIdsList"
+_DVECNI = "DeleteVpcEndpointConnectionNotificationsInput"
+_cDVECNR = "com.amazonaws.ec2#DeleteVpcEndpointConnectionNotificationsRequest"
+_CNIon = "ConnectionNotificationIds"
+_DVECNO = "DeleteVpcEndpointConnectionNotificationsOutput"
+_cDVECNRo = "com.amazonaws.ec2#DeleteVpcEndpointConnectionNotificationsResult"
+_DVECN = "DeleteVpcEndpointConnectionNotifications"
+_DVEI = "DeleteVpcEndpointsInput"
+_cDVER = "com.amazonaws.ec2#DeleteVpcEndpointsRequest"
+_DVEO = "DeleteVpcEndpointsOutput"
+_cDVERo = "com.amazonaws.ec2#DeleteVpcEndpointsResult"
+_DVE = "DeleteVpcEndpoints"
+_VESILp = "VpcEndpointServiceIdList"
+_DVESCI = "DeleteVpcEndpointServiceConfigurationsInput"
+_cDVESCR = "com.amazonaws.ec2#DeleteVpcEndpointServiceConfigurationsRequest"
+_SIer = "ServiceIds"
+_DVESCO = "DeleteVpcEndpointServiceConfigurationsOutput"
+_cDVESCRo = "com.amazonaws.ec2#DeleteVpcEndpointServiceConfigurationsResult"
+_DVESC = "DeleteVpcEndpointServiceConfigurations"
+_DVPCI = "DeleteVpcPeeringConnectionInput"
+_cDVPCR = "com.amazonaws.ec2#DeleteVpcPeeringConnectionRequest"
+_DVPCO = "DeleteVpcPeeringConnectionOutput"
+_cDVPCRo = "com.amazonaws.ec2#DeleteVpcPeeringConnectionResult"
+_DVPC = "DeleteVpcPeeringConnection"
+_DVCI = "DeleteVpnConcentratorInput"
+_cDVCR = "com.amazonaws.ec2#DeleteVpnConcentratorRequest"
+_DVCO = "DeleteVpnConcentratorOutput"
+_cDVCRo = "com.amazonaws.ec2#DeleteVpnConcentratorResult"
+_DVC = "DeleteVpnConcentrator"
+_DVCIe = "DeleteVpnConnectionInput"
+_cDVCRom = "com.amazonaws.ec2#DeleteVpnConnectionRequest"
+_DVCOe = "DeleteVpnConnectionOutput"
+_DVCe = "DeleteVpnConnection"
+_DVCRI = "DeleteVpnConnectionRouteInput"
+_cDVCRR = "com.amazonaws.ec2#DeleteVpnConnectionRouteRequest"
+_DVCRO = "DeleteVpnConnectionRouteOutput"
+_DVCR = "DeleteVpnConnectionRoute"
+_DVGI = "DeleteVpnGatewayInput"
+_cDVGR = "com.amazonaws.ec2#DeleteVpnGatewayRequest"
+_DVGO = "DeleteVpnGatewayOutput"
+_DVG = "DeleteVpnGateway"
+_DBCI = "DeprovisionByoipCidrInput"
+_cDBCR = "com.amazonaws.ec2#DeprovisionByoipCidrRequest"
+_DBCO = "DeprovisionByoipCidrOutput"
+_cDBCRo = "com.amazonaws.ec2#DeprovisionByoipCidrResult"
+_DBC = "DeprovisionByoipCidr"
+_DIBI = "DeprovisionIpamByoasnInput"
+_cDIBR = "com.amazonaws.ec2#DeprovisionIpamByoasnRequest"
+_ASsn = "AsnState"
+_By = "Byoasn"
+_DIBO = "DeprovisionIpamByoasnOutput"
+_cDIBRo = "com.amazonaws.ec2#DeprovisionIpamByoasnResult"
+_by = "byoasn"
+_DIB = "DeprovisionIpamByoasn"
+_DIPCI = "DeprovisionIpamPoolCidrInput"
+_cDIPCR = "com.amazonaws.ec2#DeprovisionIpamPoolCidrRequest"
+_IPCFC = "IpamPoolCidrFailureCode"
+_cna = "cidr_not_available"
+_cna_ = "cidr-not-available"
+_le = "limit_exceeded"
+_le_ = "limit-exceeded"
+_IPCFR = "IpamPoolCidrFailureReason"
+_IPCIp = "IpamPoolCidrId"
+_IPCS = "IpamPoolCidrState"
+_pi_ = "pending_import"
+_pi__ = "pending-import"
+_fi__ = "failed_import"
+_fi___ = "failed-import"
+_IPCpa = "IpamPoolCidr"
+_iPCI = "ipamPoolCidrId"
+_nL = "netmaskLength"
+_DIPCO = "DeprovisionIpamPoolCidrOutput"
+_cDIPCRo = "com.amazonaws.ec2#DeprovisionIpamPoolCidrResult"
+_iPCpa = "ipamPoolCidr"
+_DIPC = "DeprovisionIpamPoolCidr"
+_DPIPCI = "DeprovisionPublicIpv4PoolCidrInput"
+_cDPIPCR = "com.amazonaws.ec2#DeprovisionPublicIpv4PoolCidrRequest"
+_DASe = "DeprovisionedAddressSet"
+_DPIPCO = "DeprovisionPublicIpv4PoolCidrOutput"
+_cDPIPCRo = "com.amazonaws.ec2#DeprovisionPublicIpv4PoolCidrResult"
+_DAep = "DeprovisionedAddresses"
+_dASe = "deprovisionedAddressSet"
+_DPIPC = "DeprovisionPublicIpv4PoolCidr"
+_DIIe = "DeregisterImageInput"
+_cDIRom = "com.amazonaws.ec2#DeregisterImageRequest"
+_DASel = "DeleteAssociatedSnapshots"
+_SRC = "SnapshotReturnCodes"
+_SUCCESS = "SUCCESS"
+_WS = "WARN_SKIPPED"
+_ski = "skipped"
+_EMP = "ERROR_MISSING_PERMISSIONS"
+_mp = "missing-permissions"
+_ECIE = "ERROR_CODE_INTERNAL_ERROR"
+_ie____ = "internal-error"
+_ECCE = "ERROR_CODE_CLIENT_ERROR"
+_ce = "client-error"
+_DSRC = "DeleteSnapshotReturnCode"
+_DSRS = "DeleteSnapshotResultSet"
+_DIOe = "DeregisterImageOutput"
+_cDIRoma = "com.amazonaws.ec2#DeregisterImageResult"
+_DSR = "DeleteSnapshotResults"
+_dSRS = "deleteSnapshotResultSet"
+_DIer = "DeregisterImage"
+_ITKS = "InstanceTagKeySet"
+_DITAR = "DeregisterInstanceTagAttributeRequest"
+_IATOI = "IncludeAllTagsOfInstance"
+_ITK = "InstanceTagKeys"
+_ITKn = "InstanceTagKey"
+_DIENAI = "DeregisterInstanceEventNotificationAttributesInput"
+_cDIENAR = "com.amazonaws.ec2#DeregisterInstanceEventNotificationAttributesRequest"
+_ITA = "InstanceTagAttribute"
+_ITNA = "InstanceTagNotificationAttribute"
+_iTKS = "instanceTagKeySet"
+_iATOI = "includeAllTagsOfInstance"
+_DIENAO = "DeregisterInstanceEventNotificationAttributesOutput"
+_cDIENARo = "com.amazonaws.ec2#DeregisterInstanceEventNotificationAttributesResult"
+_iTA = "instanceTagAttribute"
+_DIENA = "DeregisterInstanceEventNotificationAttributes"
+_TGNIIL = "TransitGatewayNetworkInterfaceIdList"
+_DTGMGMI = "DeregisterTransitGatewayMulticastGroupMembersInput"
+_cDTGMGMR = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupMembersRequest"
+_GIA = "GroupIpAddress"
+_TGMDGM = "TransitGatewayMulticastDeregisteredGroupMembers"
+_DNIIe = "DeregisteredNetworkInterfaceIds"
+_dNII = "deregisteredNetworkInterfaceIds"
+_gIA = "groupIpAddress"
+_DTGMGMO = "DeregisterTransitGatewayMulticastGroupMembersOutput"
+_cDTGMGMRo = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupMembersResult"
+_DMGM = "DeregisteredMulticastGroupMembers"
+_dMGM = "deregisteredMulticastGroupMembers"
+_DTGMGM = "DeregisterTransitGatewayMulticastGroupMembers"
+_DTGMGSI = "DeregisterTransitGatewayMulticastGroupSourcesInput"
+_cDTGMGSR = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupSourcesRequest"
+_DTGMGSO = "DeregisterTransitGatewayMulticastGroupSourcesOutput"
+_cDTGMGSRo = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupSourcesResult"
+_DMGS = "DeregisteredMulticastGroupSources"
+_dMGS = "deregisteredMulticastGroupSources"
+_DTGMGS = "DeregisterTransitGatewayMulticastGroupSources"
 
-DESCRIBE_APPLICATION_STATUS_CHECKS_MAX_RESULTS: StaticSchema = (7, n0, _DASCMR, 0)
-
-DESCRIBE_APPLICATION_STATUS_CHECKS_INPUT: StaticSchema = (
+DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_INPUT: StaticSchema = (
     18,
     n0,
-    _DASCIe,
-    {_sSI: _cDASCRom, _sm: None},
-    (_ASCIp, _Fil, _MR, _NTex, _IAnc, _DR),
-    (
-        (lambda: schemas.APPLICATION_STATUS_CHECK_ID_LIST, {_sN: _ASCI}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (DESCRIBE_APPLICATION_STATUS_CHECKS_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DESCRIBE_APPLICATION_STATUS_CHECKS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DASCOe,
-    {_sSI: _cDASCRoma, _smit: None},
-    (_ASCpp, _NTex),
-    (
-        (lambda: APPLICATION_STATUS_CHECK_RESPONSE_SET, {_aQN: _ASCS, _sN: _aSCS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_APPLICATION_STATUS_CHECKS: StaticOperationSchema = (
-    23,
-    n0,
-    _DASCe,
-    0,
-    DESCRIBE_APPLICATION_STATUS_CHECKS_INPUT,
-    DESCRIBE_APPLICATION_STATUS_CHECKS_OUTPUT,
-    (),
-)
-
-APPLICATION_STATUS_CHECK_RESPONSE_SET: StaticSchema = (
-    16,
-    n0,
-    _ASCRS,
-    0,
-    (_me,),
-    ((lambda: schemas.APPLICATION_STATUS_CHECK_RESPONSE_OBJECT, {_sN: _i}),),
-)
-
-ZONE_ID_STRING_LIST: StaticSchema = (
-    16,
-    n0,
-    _ZISL,
-    0,
-    (_me,),
-    ((lambda: schemas.STRING, {_sN: _ZI}),),
-)
-
-ZONE_NAME_STRING_LIST: StaticSchema = (
-    16,
-    n0,
-    _ZNSL,
-    0,
-    (_me,),
-    ((lambda: schemas.STRING, {_sN: _ZN}),),
-)
-
-DESCRIBE_AVAILABILITY_ZONES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAZIe,
-    {_sSI: _cDAZR, _sm: None},
-    (_ZNo, _ZIo, _AAZ, _DR, _Fil),
-    (
-        (ZONE_NAME_STRING_LIST, {_sN: _ZN}),
-        (ZONE_ID_STRING_LIST, {_sN: _ZI}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-    ),
-)
-
-DESCRIBE_AVAILABILITY_ZONES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAZO,
-    {_sSI: _cDAZRo, _smit: None},
-    (_AZv,),
-    ((lambda: AVAILABILITY_ZONE_LIST, {_aQN: _AZIva, _sN: _aZIv}),),
-)
-
-DESCRIBE_AVAILABILITY_ZONES: StaticOperationSchema = (
-    23,
-    n0,
-    _DAZe,
-    0,
-    DESCRIBE_AVAILABILITY_ZONES_INPUT,
-    DESCRIBE_AVAILABILITY_ZONES_OUTPUT,
-    (),
-)
-
-AVAILABILITY_ZONE_GEOGRAPHY: StaticSchema = (
-    18,
-    n0,
-    _AZG,
-    0,
-    (_N,),
-    ((lambda: schemas.STRING, {_aQN: _N, _sN: _nam}),),
-)
-
-AVAILABILITY_ZONE_GEOGRAPHY_LIST: StaticSchema = (
-    16,
-    n0,
-    _AZGL,
-    0,
-    (_me,),
-    ((AVAILABILITY_ZONE_GEOGRAPHY, {_sN: _i}),),
-)
-
-AVAILABILITY_ZONE_MESSAGE: StaticSchema = (
-    18,
-    n0,
-    _AZM,
-    0,
-    (_Me,),
-    ((lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),),
-)
-
-AVAILABILITY_ZONE_MESSAGE_LIST: StaticSchema = (
-    16,
-    n0,
-    _AZML,
-    0,
-    (_me,),
-    ((AVAILABILITY_ZONE_MESSAGE, {_sN: _i}),),
-)
-
-AVAILABILITY_ZONE_OPT_IN_STATUS: StaticSchema = (
-    14,
-    n0,
-    _AZOIS,
-    0,
-    (_oinr, _oi_, _noi),
-    ((-1, {_sV: _oinr_}), (-1, {_sV: _oi__}), (-1, {_sV: _noi_})),
-)
-
-AVAILABILITY_ZONE_STATE: StaticSchema = (
-    14,
-    n0,
-    _AZSv,
-    0,
-    (_av, _infor, _imp, _unav, _cons),
-    (
-        (-1, {_sV: _av}),
-        (-1, {_sV: _infor}),
-        (-1, {_sV: _imp}),
-        (-1, {_sV: _unav}),
-        (-1, {_sV: _cons}),
-    ),
-)
-
-AVAILABILITY_ZONE_SUB_GEOGRAPHY: StaticSchema = (
-    18,
-    n0,
-    _AZSG,
-    0,
-    (_N,),
-    ((lambda: schemas.STRING, {_aQN: _N, _sN: _nam}),),
-)
-
-AVAILABILITY_ZONE_SUB_GEOGRAPHY_LIST: StaticSchema = (
-    16,
-    n0,
-    _AZSGL,
-    0,
-    (_me,),
-    ((AVAILABILITY_ZONE_SUB_GEOGRAPHY, {_sN: _i}),),
-)
-
-AVAILABILITY_ZONE: StaticSchema = (
-    18,
-    n0,
-    _AZ,
-    0,
-    (_OIS, _Mes, _RNe, _ZN, _ZI, _GN, _NBG, _ZT, _PZN, _PZI, _GLN, _Ge, _SGu, _St),
-    (
-        (AVAILABILITY_ZONE_OPT_IN_STATUS, {_aQN: _OIS, _sN: _oIS}),
-        (AVAILABILITY_ZONE_MESSAGE_LIST, {_aQN: _MSes, _sN: _mSe}),
-        (lambda: schemas.STRING, {_aQN: _RNe, _sN: _rNe}),
-        (lambda: schemas.STRING, {_aQN: _ZN, _sN: _zN}),
-        (lambda: schemas.STRING, {_aQN: _ZI, _sN: _zI}),
-        (lambda: schemas.STRING, {_aQN: _GN, _sN: _gN}),
-        (lambda: schemas.STRING, {_aQN: _NBG, _sN: _nBG}),
-        (lambda: schemas.STRING, {_aQN: _ZT, _sN: _zT}),
-        (lambda: schemas.STRING, {_aQN: _PZN, _sN: _pZN}),
-        (lambda: schemas.STRING, {_aQN: _PZI, _sN: _pZI}),
-        (lambda: schemas.STRING, {_aQN: _GLN, _sN: _gLN}),
-        (AVAILABILITY_ZONE_GEOGRAPHY_LIST, {_aQN: _GSe, _sN: _gSe}),
-        (AVAILABILITY_ZONE_SUB_GEOGRAPHY_LIST, {_aQN: _SGSu, _sN: _sGSu}),
-        (AVAILABILITY_ZONE_STATE, {_aQN: _ZS, _sN: _zS}),
-    ),
-)
-
-AVAILABILITY_ZONE_LIST: StaticSchema = (
-    16,
-    n0,
-    _AZL,
-    0,
-    (_me,),
-    ((AVAILABILITY_ZONE, {_sN: _i}),),
-)
-
-MAX_RESULTS_PARAM: StaticSchema = (7, n0, _MRP, 0)
-
-DESCRIBE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DANPMSI,
-    {_sSI: _cDANPMSR, _sm: None},
-    (_MR, _NTex, _Fil, _DR),
-    (
-        (MAX_RESULTS_PARAM, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DESCRIBE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DANPMSO,
-    {_sSI: _cDANPMSRo, _smit: None},
-    (_NTex, _Subsc),
-    (
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: SUBSCRIPTION_LIST, {_aQN: _SSub, _sN: _sSu}),
-    ),
-)
-
-DESCRIBE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _DANPMS,
-    0,
-    DESCRIBE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTIONS_INPUT,
-    DESCRIBE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTIONS_OUTPUT,
-    (),
-)
-
-METRIC_TYPE: StaticSchema = (14, n0, _MTe, 0, (_al__,), ((-1, {_sV: _al___}),))
-
-PERIOD_TYPE: StaticSchema = (
-    14,
-    n0,
-    _PTer,
-    0,
-    (_fm, _fm__, _oh, _th_, _od__, _ow_),
-    (
-        (-1, {_sV: _fm_}),
-        (-1, {_sV: _fm___}),
-        (-1, {_sV: _oh_}),
-        (-1, {_sV: _th__}),
-        (-1, {_sV: _od___}),
-        (-1, {_sV: _ow__}),
-    ),
-)
-
-STATISTIC_TYPE: StaticSchema = (
-    14,
-    n0,
-    _STta,
-    0,
-    (_p_____________,),
-    ((-1, {_sV: _p_____________}),),
-)
-
-SUBSCRIPTION: StaticSchema = (
-    18,
-    n0,
-    _Subs,
-    0,
-    (_Sou, _De, _Metr, _Stati, _Per),
-    (
-        (lambda: schemas.STRING, {_aQN: _Sou, _sN: _so}),
-        (lambda: schemas.STRING, {_aQN: _De, _sN: _des}),
-        (METRIC_TYPE, {_aQN: _Metr, _sN: _met}),
-        (STATISTIC_TYPE, {_aQN: _Stati, _sN: _stati}),
-        (PERIOD_TYPE, {_aQN: _Per, _sN: _peri}),
-    ),
-)
-
-SUBSCRIPTION_LIST: StaticSchema = (
-    16,
-    n0,
-    _SLu,
-    0,
-    (_me,),
-    ((SUBSCRIPTION, {_sN: _i}),),
-)
-
-BUNDLE_ID_STRING_LIST: StaticSchema = (
-    16,
-    n0,
-    _BISL,
-    0,
-    (_me,),
-    ((lambda: schemas.BUNDLE_ID, {_sN: _BIu}),),
-)
-
-DESCRIBE_BUNDLE_TASKS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DBTI,
-    {_sSI: _cDBTR, _sm: None},
-    (_BIund, _DR, _Fil),
-    (
-        (BUNDLE_ID_STRING_LIST, {_sN: _BIu}),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-    ),
-)
-
-DESCRIBE_BUNDLE_TASKS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DBTO,
-    {_sSI: _cDBTRo, _smit: None},
-    (_BTu,),
-    ((lambda: BUNDLE_TASK_LIST, {_aQN: _BITS, _sN: _bITS}),),
-)
-
-DESCRIBE_BUNDLE_TASKS: StaticOperationSchema = (
-    23,
-    n0,
-    _DBT,
-    0,
-    DESCRIBE_BUNDLE_TASKS_INPUT,
-    DESCRIBE_BUNDLE_TASKS_OUTPUT,
-    (),
-)
-
-BUNDLE_TASK_LIST: StaticSchema = (
-    16,
-    n0,
-    _BTL,
-    0,
-    (_me,),
-    ((lambda: schemas.BUNDLE_TASK, {_sN: _i}),),
-)
-
-DESCRIBE_BYOIP_CIDRS_MAX_RESULTS: StaticSchema = (7, n0, _DBCMR, 0)
-
-DESCRIBE_BYOIP_CIDRS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DBCIe,
-    {_sSI: _cDBCRom, _sm: None},
-    (_DR, _MR, _NTex),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (DESCRIBE_BYOIP_CIDRS_MAX_RESULTS, {_sO: None, _smi: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-DESCRIBE_BYOIP_CIDRS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DBCOe,
-    {_sSI: _cDBCRoma, _smit: None},
-    (_BCy, _NTex),
-    (
-        (lambda: BYOIP_CIDR_SET, {_aQN: _BCSy, _sN: _bCS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_BYOIP_CIDRS: StaticOperationSchema = (
-    23,
-    n0,
-    _DBCe,
-    0,
-    DESCRIBE_BYOIP_CIDRS_INPUT,
-    DESCRIBE_BYOIP_CIDRS_OUTPUT,
-    (),
-)
-
-BYOIP_CIDR_SET: StaticSchema = (
-    16,
-    n0,
-    _BCSy,
-    0,
-    (_me,),
-    ((lambda: schemas.BYOIP_CIDR, {_sN: _i}),),
-)
-
-DESCRIBE_FUTURE_CAPACITY_MAX_RESULTS: StaticSchema = (7, n0, _DFCMR, 0)
-
-DESCRIBE_CAPACITY_BLOCK_EXTENSION_HISTORY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBEHI,
-    {_sSI: _cDCBEHR, _sm: None},
-    (_CRIa, _NTex, _MR, _Fil, _DR),
-    (
-        (lambda: schemas.CAPACITY_RESERVATION_ID_SET, {_sN: _CRI}),
-        (lambda: schemas.STRING, 0),
-        (DESCRIBE_FUTURE_CAPACITY_MAX_RESULTS, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCK_EXTENSION_HISTORY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBEHO,
-    {_sSI: _cDCBEHRo, _smit: None},
-    (_CBEa, _NTex),
-    (
-        (lambda: CAPACITY_BLOCK_EXTENSION_SET, {_aQN: _CBESa, _sN: _cBESa}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCK_EXTENSION_HISTORY: StaticOperationSchema = (
-    23,
-    n0,
-    _DCBEH,
-    0,
-    DESCRIBE_CAPACITY_BLOCK_EXTENSION_HISTORY_INPUT,
-    DESCRIBE_CAPACITY_BLOCK_EXTENSION_HISTORY_OUTPUT,
-    (),
-)
-
-OFFERING_ID: StaticSchema = (3, n0, _OI, 0)
-
-CAPACITY_BLOCK_EXTENSION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _CBES,
-    0,
-    (_PP, _PF___, _PS_),
-    ((-1, {_sV: _pp___}), (-1, {_sV: _pf_____}), (-1, {_sV: _ps})),
-)
-
-CAPACITY_BLOCK_EXTENSION: StaticSchema = (
-    18,
-    n0,
-    _CBE,
-    0,
-    (
-        _CRI,
-        _IT,
-        _IC,
-        _AZ,
-        _AZI,
-        _CBEOI,
-        _CBEDH,
-        _CBES,
-        _CBEPD,
-        _CBESD,
-        _CBEED,
-        _UF,
-        _CC,
-        _ZT,
-    ),
-    (
-        (lambda: schemas.CAPACITY_RESERVATION_ID, {_aQN: _CRI, _sN: _cRI}),
-        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.INTEGER, {_aQN: _IC, _sN: _iC}),
-        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
-        (OFFERING_ID, {_aQN: _CBEOI, _sN: _cBEOI}),
-        (lambda: schemas.INTEGER, {_aQN: _CBEDH, _sN: _cBEDH}),
-        (CAPACITY_BLOCK_EXTENSION_STATUS, {_aQN: _CBES, _sN: _cBES}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CBEPD, _sN: _cBEPD}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CBESD, _sN: _cBESD}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CBEED, _sN: _cBEED}),
-        (lambda: schemas.STRING, {_aQN: _UF, _sN: _uF}),
-        (lambda: schemas.STRING, {_aQN: _CC, _sN: _cC}),
-        (lambda: schemas.STRING, {_aQN: _ZT, _sN: _zT}),
-    ),
-)
-
-CAPACITY_BLOCK_EXTENSION_SET: StaticSchema = (
-    16,
-    n0,
-    _CBESa,
-    0,
-    (_me,),
-    ((CAPACITY_BLOCK_EXTENSION, {_sN: _i}),),
-)
-
-DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS_MAX_RESULTS: StaticSchema = (
-    7,
-    n0,
-    _DCBEOMR,
-    0,
-)
-
-DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBEOI,
-    {_sSI: _cDCBEOR, _sm: None},
-    (_DR, _CBEDH, _CRI, _NTex, _MR),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.INTEGER, {_sO: None, _smi: None}),
-        (lambda: schemas.CAPACITY_RESERVATION_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 0),
-        (DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS_MAX_RESULTS, 0),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBEOO,
-    {_sSI: _cDCBEORo, _smit: None},
-    (_CBEOa, _NTex),
-    (
-        (lambda: CAPACITY_BLOCK_EXTENSION_OFFERING_SET, {_aQN: _CBEOS, _sN: _cBEOS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS: StaticOperationSchema = (
-    23,
-    n0,
-    _DCBEO,
-    0,
-    DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS_INPUT,
-    DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS_OUTPUT,
-    (),
-)
-
-CAPACITY_BLOCK_EXTENSION_OFFERING: StaticSchema = (
-    18,
-    n0,
-    _CBEO,
-    0,
-    (_CBEOI, _IT, _IC, _AZ, _AZI, _SDt, _CBESD, _CBEED, _CBEDH, _UF, _CC, _Ten, _ZT),
-    (
-        (OFFERING_ID, {_aQN: _CBEOI, _sN: _cBEOI}),
-        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.INTEGER, {_aQN: _IC, _sN: _iC}),
-        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _SDt, _sN: _sDt}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CBESD, _sN: _cBESD}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CBEED, _sN: _cBEED}),
-        (lambda: schemas.INTEGER, {_aQN: _CBEDH, _sN: _cBEDH}),
-        (lambda: schemas.STRING, {_aQN: _UF, _sN: _uF}),
-        (lambda: schemas.STRING, {_aQN: _CC, _sN: _cC}),
-        (lambda: schemas.CAPACITY_RESERVATION_TENANCY, {_aQN: _Ten, _sN: _ten}),
-        (lambda: schemas.STRING, {_aQN: _ZT, _sN: _zT}),
-    ),
-)
-
-CAPACITY_BLOCK_EXTENSION_OFFERING_SET: StaticSchema = (
-    16,
-    n0,
-    _CBEOS,
-    0,
-    (_me,),
-    ((CAPACITY_BLOCK_EXTENSION_OFFERING, {_sN: _i}),),
-)
-
-CAPACITY_BLOCK_INSTANCE_TYPE_PREFERENCE: StaticSchema = (
-    18,
-    n0,
-    _CBITP,
-    0,
-    (_IT,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-CAPACITY_BLOCK_INSTANCE_TYPE_PREFERENCE_SET: StaticSchema = (
-    16,
-    n0,
-    _CBITPS,
-    0,
-    (_me,),
-    ((CAPACITY_BLOCK_INSTANCE_TYPE_PREFERENCE, {_sN: _i}),),
-)
-
-DESCRIBE_CAPACITY_BLOCK_OFFERINGS_MAX_RESULTS: StaticSchema = (7, n0, _DCBOMR, 0)
-
-DESCRIBE_CAPACITY_BLOCK_OFFERINGS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBOI,
-    {_sSI: _cDCBOR, _sm: None},
-    (_DR, _IT, _IC, _SDR, _EDR, _CDH, _NTex, _MR, _UTl, _UC, _AAZ, _ITP),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.MILLISECOND_DATE_TIME, 0),
-        (lambda: schemas.MILLISECOND_DATE_TIME, 0),
-        (lambda: schemas.INTEGER, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 0),
-        (DESCRIBE_CAPACITY_BLOCK_OFFERINGS_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (CAPACITY_BLOCK_INSTANCE_TYPE_PREFERENCE_SET, {_sN: _ITPn}),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCK_OFFERINGS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBOO,
-    {_sSI: _cDCBORo, _smit: None},
-    (_CBOa, _NTex),
-    (
-        (lambda: CAPACITY_BLOCK_OFFERING_SET, {_aQN: _CBOSap, _sN: _cBOS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCK_OFFERINGS: StaticOperationSchema = (
-    23,
-    n0,
-    _DCBO,
-    0,
-    DESCRIBE_CAPACITY_BLOCK_OFFERINGS_INPUT,
-    DESCRIBE_CAPACITY_BLOCK_OFFERINGS_OUTPUT,
-    (),
-)
-
-CAPACITY_BLOCK_OFFERING_SEGMENT: StaticSchema = (
-    18,
-    n0,
-    _CBOS,
-    0,
-    (_IT, _AZ, _AZI, _IC, _SDt, _ED, _CBDH, _CBDM, _UF, _CC, _ZT),
-    (
-        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
-        (lambda: schemas.INTEGER, {_aQN: _IC, _sN: _iC}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _SDt, _sN: _sDt}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ED, _sN: _eD}),
-        (lambda: schemas.INTEGER, {_aQN: _CBDH, _sN: _cBDH}),
-        (lambda: schemas.INTEGER, {_aQN: _CBDM, _sN: _cBDM}),
-        (lambda: schemas.STRING, {_aQN: _UF, _sN: _uF}),
-        (lambda: schemas.STRING, {_aQN: _CC, _sN: _cC}),
-        (lambda: schemas.STRING, {_aQN: _ZT, _sN: _zT}),
-    ),
-)
-
-CAPACITY_BLOCK_OFFERING_SEGMENT_SET: StaticSchema = (
-    16,
-    n0,
-    _CBOSS,
-    0,
-    (_me,),
-    ((CAPACITY_BLOCK_OFFERING_SEGMENT, {_sN: _i}),),
-)
-
-CAPACITY_BLOCK_OFFERING: StaticSchema = (
-    18,
-    n0,
-    _CBO,
-    0,
-    (
-        _CBOI,
-        _IT,
-        _AZ,
-        _IC,
-        _SDt,
-        _ED,
-        _CBDH,
-        _UF,
-        _CC,
-        _Ten,
-        _UTl,
-        _UC,
-        _CBDM,
-        _ZT,
-        _CBOSa,
-    ),
-    (
-        (OFFERING_ID, {_aQN: _CBOI, _sN: _cBOI}),
-        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.INTEGER, {_aQN: _IC, _sN: _iC}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _SDt, _sN: _sDt}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ED, _sN: _eD}),
-        (lambda: schemas.INTEGER, {_aQN: _CBDH, _sN: _cBDH}),
-        (lambda: schemas.STRING, {_aQN: _UF, _sN: _uF}),
-        (lambda: schemas.STRING, {_aQN: _CC, _sN: _cC}),
-        (lambda: schemas.CAPACITY_RESERVATION_TENANCY, {_aQN: _Ten, _sN: _ten}),
-        (lambda: schemas.STRING, {_aQN: _UTl, _sN: _uTl}),
-        (lambda: schemas.BOXED_INTEGER, {_aQN: _UC, _sN: _uC}),
-        (lambda: schemas.INTEGER, {_aQN: _CBDM, _sN: _cBDM}),
-        (lambda: schemas.STRING, {_aQN: _ZT, _sN: _zT}),
-        (CAPACITY_BLOCK_OFFERING_SEGMENT_SET, {_aQN: _CBOSS, _sN: _cBOSS}),
-    ),
-)
-
-CAPACITY_BLOCK_OFFERING_SET: StaticSchema = (
-    16,
-    n0,
-    _CBOSap,
-    0,
-    (_me,),
-    ((CAPACITY_BLOCK_OFFERING, {_sN: _i}),),
-)
-
-CAPACITY_BLOCK_IDS: StaticSchema = (
-    16,
-    n0,
-    _CBIa,
-    0,
-    (_me,),
-    ((lambda: schemas.CAPACITY_BLOCK_ID, {_sN: _i}),),
-)
-
-DESCRIBE_CAPACITY_BLOCKS_MAX_RESULTS: StaticSchema = (7, n0, _DCBMR, 0)
-
-DESCRIBE_CAPACITY_BLOCKS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBI,
-    {_sSI: _cDCBR, _sm: None},
-    (_CBIa, _NTex, _MR, _Fil, _DR),
-    (
-        (CAPACITY_BLOCK_IDS, {_sN: _CBI}),
-        (lambda: schemas.STRING, 0),
-        (DESCRIBE_CAPACITY_BLOCKS_MAX_RESULTS, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCKS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBOe,
-    {_sSI: _cDCBRo, _smit: None},
-    (_CBap, _NTex),
-    (
-        (lambda: CAPACITY_BLOCK_SET, {_aQN: _CBSa, _sN: _cBSa}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCKS: StaticOperationSchema = (
-    23,
-    n0,
-    _DCBe,
-    0,
-    DESCRIBE_CAPACITY_BLOCKS_INPUT,
-    DESCRIBE_CAPACITY_BLOCKS_OUTPUT,
-    (),
-)
-
-CAPACITY_BLOCK_RESOURCE_STATE: StaticSchema = (
-    14,
-    n0,
-    _CBRS,
-    0,
-    (_act, _ex, _unav, _can, _fa, _sch, _pp__, _pf____),
-    (
-        (-1, {_sV: _act}),
-        (-1, {_sV: _ex}),
-        (-1, {_sV: _unav}),
-        (-1, {_sV: _can}),
-        (-1, {_sV: _fa}),
-        (-1, {_sV: _sch}),
-        (-1, {_sV: _pp___}),
-        (-1, {_sV: _pf_____}),
-    ),
-)
-
-CAPACITY_BLOCK: StaticSchema = (
-    18,
-    n0,
-    _CBa,
-    0,
-    (_CBI, _UTl, _AZ, _AZI, _CRIa, _SDt, _ED, _CD, _St, _Tag),
-    (
-        (lambda: schemas.CAPACITY_BLOCK_ID, {_aQN: _CBI, _sN: _cBI}),
-        (lambda: schemas.STRING, {_aQN: _UTl, _sN: _uTl}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
-        (lambda: schemas.CAPACITY_RESERVATION_ID_SET, {_aQN: _CRIS, _sN: _cRIS}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _SDt, _sN: _sDt}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ED, _sN: _eD}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CD, _sN: _cD}),
-        (CAPACITY_BLOCK_RESOURCE_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-CAPACITY_BLOCK_SET: StaticSchema = (
-    16,
-    n0,
-    _CBSa,
-    0,
-    (_me,),
-    ((CAPACITY_BLOCK, {_sN: _i}),),
-)
-
-DESCRIBE_CAPACITY_BLOCK_STATUS_MAX_RESULTS: StaticSchema = (7, n0, _DCBSMR, 0)
-
-DESCRIBE_CAPACITY_BLOCK_STATUS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBSI,
-    {_sSI: _cDCBSR, _sm: None},
-    (_CBIa, _NTex, _MR, _Fil, _DR),
-    (
-        (CAPACITY_BLOCK_IDS, {_sN: _CBI}),
-        (lambda: schemas.STRING, 0),
-        (DESCRIBE_CAPACITY_BLOCK_STATUS_MAX_RESULTS, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCK_STATUS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCBSO,
-    {_sSI: _cDCBSRo, _smit: None},
-    (_CBSapa, _NTex),
-    (
-        (lambda: CAPACITY_BLOCK_STATUS_SET, {_aQN: _CBSS, _sN: _cBSS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_CAPACITY_BLOCK_STATUS: StaticOperationSchema = (
-    23,
-    n0,
-    _DCBS,
-    0,
-    DESCRIBE_CAPACITY_BLOCK_STATUS_INPUT,
-    DESCRIBE_CAPACITY_BLOCK_STATUS_OUTPUT,
-    (),
-)
-
-CAPACITY_RESERVATION_STATUS: StaticSchema = (
-    18,
-    n0,
-    _CRSap,
-    0,
-    (_CRI, _TCo, _TAC, _TUC),
-    (
-        (lambda: schemas.CAPACITY_RESERVATION_ID, {_aQN: _CRI, _sN: _cRI}),
-        (lambda: schemas.INTEGER, {_aQN: _TCo, _sN: _tC}),
-        (lambda: schemas.INTEGER, {_aQN: _TAC, _sN: _tAC}),
-        (lambda: schemas.INTEGER, {_aQN: _TUC, _sN: _tUC}),
-    ),
-)
-
-CAPACITY_RESERVATION_STATUS_SET: StaticSchema = (
-    16,
-    n0,
-    _CRSS,
-    0,
-    (_me,),
-    ((CAPACITY_RESERVATION_STATUS, {_sN: _i}),),
-)
-
-CAPACITY_BLOCK_INTERCONNECT_STATUS: StaticSchema = (
-    14,
-    n0,
-    _CBIS,
-    0,
-    (_ok, _imp, _id__),
-    ((-1, {_sV: _ok}), (-1, {_sV: _imp}), (-1, {_sV: _id_})),
-)
-
-CAPACITY_BLOCK_STATUS: StaticSchema = (
-    18,
-    n0,
-    _CBSap,
-    0,
-    (_CBI, _ISnt, _TCo, _TAC, _TUC, _CRSapa),
-    (
-        (lambda: schemas.CAPACITY_BLOCK_ID, {_aQN: _CBI, _sN: _cBI}),
-        (CAPACITY_BLOCK_INTERCONNECT_STATUS, {_aQN: _ISnt, _sN: _iSnt}),
-        (lambda: schemas.INTEGER, {_aQN: _TCo, _sN: _tC}),
-        (lambda: schemas.INTEGER, {_aQN: _TAC, _sN: _tAC}),
-        (lambda: schemas.INTEGER, {_aQN: _TUC, _sN: _tUC}),
-        (CAPACITY_RESERVATION_STATUS_SET, {_aQN: _CRSS, _sN: _cRSS}),
-    ),
-)
-
-CAPACITY_BLOCK_STATUS_SET: StaticSchema = (
-    16,
-    n0,
-    _CBSS,
-    0,
-    (_me,),
-    ((CAPACITY_BLOCK_STATUS, {_sN: _i}),),
-)
-
-CAPACITY_MANAGER_DATA_EXPORT_ID_SET: StaticSchema = (
-    16,
-    n0,
-    _CMDEIS,
-    0,
-    (_me,),
-    ((lambda: schemas.CAPACITY_MANAGER_DATA_EXPORT_ID, {_sN: _i}),),
-)
-
-DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS_REQUEST_MAX_RESULTS: StaticSchema = (
-    7,
-    n0,
-    _DCMDERMR,
-    0,
-)
-
-DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCMDEIe,
-    {_sSI: _cDCMDERom, _sm: None},
-    (_CMDEIa, _MR, _NTex, _DR, _Fil),
-    (
-        (CAPACITY_MANAGER_DATA_EXPORT_ID_SET, {_sN: _CMDEI}),
-        (DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS_REQUEST_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-    ),
-)
-
-DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCMDEOe,
-    {_sSI: _cDCMDERoma, _smit: None},
-    (_CMDE, _NTex),
+    _DTGRTAI,
+    {_sSI: _cDTGRTAR, _sm: None},
+    (_TGRTAI, _DR),
     (
         (
-            lambda: CAPACITY_MANAGER_DATA_EXPORT_RESPONSE_SET,
-            {_aQN: _CMDESa, _sN: _cMDES},
+            lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_ID,
+            {_sO: None, _smi: None},
         ),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS: StaticOperationSchema = (
-    23,
-    n0,
-    _DCMDEe,
-    0,
-    DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS_INPUT,
-    DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS_OUTPUT,
-    (),
-)
-
-CAPACITY_MANAGER_DATA_EXPORT_STATUS: StaticSchema = (
-    14,
-    n0,
-    _CMDES,
-    0,
-    (_PENDING, _IP_, _DELIVERED, _FAILED),
-    ((-1, {_sV: _p}), (-1, {_sV: _ip_____}), (-1, {_sV: _deli}), (-1, {_sV: _fa})),
-)
-
-CAPACITY_MANAGER_DATA_EXPORT_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _CMDER,
-    0,
-    (_CMDEI, _SBN, _SBP, _Sch, _OF, _CTr, _LDS, _LDSM, _LDSLU, _LDTa, _Tag),
-    (
-        (lambda: schemas.CAPACITY_MANAGER_DATA_EXPORT_ID, {_aQN: _CMDEI, _sN: _cMDEI}),
-        (lambda: schemas.STRING, {_aQN: _SBN, _sN: _sBN}),
-        (lambda: schemas.STRING, {_aQN: _SBP, _sN: _sBP}),
-        (lambda: schemas.SCHEDULE, {_aQN: _Sch, _sN: _sche}),
-        (lambda: schemas.OUTPUT_FORMAT, {_aQN: _OF, _sN: _oF}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CTr, _sN: _cTr}),
-        (CAPACITY_MANAGER_DATA_EXPORT_STATUS, {_aQN: _LDS, _sN: _lDS}),
-        (lambda: schemas.STRING, {_aQN: _LDSM, _sN: _lDSM}),
-        (lambda: schemas.STRING, {_aQN: _LDSLU, _sN: _lDSLU}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LDTa, _sN: _lDT}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-CAPACITY_MANAGER_DATA_EXPORT_RESPONSE_SET: StaticSchema = (
-    16,
-    n0,
-    _CMDERS,
-    0,
-    (_me,),
-    ((CAPACITY_MANAGER_DATA_EXPORT_RESPONSE, {_sN: _i}),),
-)
-
-DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS_REQUEST_MAX_RESULTS: StaticSchema = (
-    7,
-    n0,
-    _DCRBRRMR,
-    0,
-)
-
-CALLER_ROLE: StaticSchema = (
-    14,
-    n0,
-    _CRal,
-    0,
-    (_oo, _urbo),
-    ((-1, {_sV: _oo_}), (-1, {_sV: _urbo_})),
-)
-
-DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCRBRI,
-    {_sSI: _cDCRBRR, _sm: None},
-    (_CRIa, _Ro, _NTex, _MR, _Fil, _DR),
-    (
-        (lambda: schemas.CAPACITY_RESERVATION_ID_SET, {_sN: _CRI}),
-        (CALLER_ROLE, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 0),
-        (DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS_REQUEST_MAX_RESULTS, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
 
-DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS_OUTPUT: StaticSchema = (
+DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_OUTPUT: StaticSchema = (
     18,
     n0,
-    _DCRBRO,
-    {_sSI: _cDCRBRRo, _smit: None},
-    (_NTex, _CRBRa),
+    _DTGRTAO,
+    {_sSI: _cDTGRTARo, _smit: None},
+    (_TGRTA,),
     (
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
         (
-            lambda: schemas.CAPACITY_RESERVATION_BILLING_REQUEST_SET,
-            {_aQN: _CRBRSa, _sN: _cRBRS},
+            lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT,
+            {_aQN: _TGRTA, _sN: _tGRTA},
         ),
     ),
 )
 
-DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS: StaticOperationSchema = (
+DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT: StaticOperationSchema = (
     23,
     n0,
-    _DCRBR,
+    _DTGRTA,
     0,
-    DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS_INPUT,
-    DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS_OUTPUT,
+    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_INPUT,
+    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_OUTPUT,
     (),
 )
 
-CAPACITY_RESERVATION_INFO: StaticSchema = (
+DELETE_TRANSIT_GATEWAY_VPC_ATTACHMENT_INPUT: StaticSchema = (
     18,
     n0,
-    _CRIap,
-    0,
-    (_IT, _AZ, _Ten, _AZI),
+    _DTGVAI,
+    {_sSI: _cDTGVAR, _sm: None},
+    (_TGAI, _DR),
     (
-        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.CAPACITY_RESERVATION_TENANCY, {_aQN: _Ten, _sN: _ten}),
-        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
     ),
+)
+
+DELETE_TRANSIT_GATEWAY_VPC_ATTACHMENT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGVAO,
+    {_sSI: _cDTGVARo, _smit: None},
+    (_TGVA,),
+    ((lambda: schemas.TRANSIT_GATEWAY_VPC_ATTACHMENT, {_aQN: _TGVA, _sN: _tGVA}),),
+)
+
+DELETE_TRANSIT_GATEWAY_VPC_ATTACHMENT: StaticOperationSchema = (
+    23,
+    n0,
+    _DTGVA,
+    0,
+    DELETE_TRANSIT_GATEWAY_VPC_ATTACHMENT_INPUT,
+    DELETE_TRANSIT_GATEWAY_VPC_ATTACHMENT_OUTPUT,
+    (),
+)
+
+DELETE_VERIFIED_ACCESS_ENDPOINT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVAEI,
+    {_sSI: _cDVAER, _sm: None},
+    (_VAEI, _CTl, _DR),
+    (
+        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_VERIFIED_ACCESS_ENDPOINT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVAEO,
+    {_sSI: _cDVAERo, _smit: None},
+    (_VAE,),
+    ((lambda: schemas.VERIFIED_ACCESS_ENDPOINT, {_aQN: _VAE, _sN: _vAE}),),
+)
+
+DELETE_VERIFIED_ACCESS_ENDPOINT: StaticOperationSchema = (
+    23,
+    n0,
+    _DVAE,
+    0,
+    DELETE_VERIFIED_ACCESS_ENDPOINT_INPUT,
+    DELETE_VERIFIED_ACCESS_ENDPOINT_OUTPUT,
+    (),
+)
+
+DELETE_VERIFIED_ACCESS_GROUP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVAGI,
+    {_sSI: _cDVAGR, _sm: None},
+    (_VAGI, _CTl, _DR),
+    (
+        (lambda: schemas.VERIFIED_ACCESS_GROUP_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_VERIFIED_ACCESS_GROUP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVAGO,
+    {_sSI: _cDVAGRo, _smit: None},
+    (_VAG,),
+    ((lambda: schemas.VERIFIED_ACCESS_GROUP, {_aQN: _VAG, _sN: _vAG}),),
+)
+
+DELETE_VERIFIED_ACCESS_GROUP: StaticOperationSchema = (
+    23,
+    n0,
+    _DVAG,
+    0,
+    DELETE_VERIFIED_ACCESS_GROUP_INPUT,
+    DELETE_VERIFIED_ACCESS_GROUP_OUTPUT,
+    (),
+)
+
+DELETE_VERIFIED_ACCESS_INSTANCE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVAII,
+    {_sSI: _cDVAIR, _sm: None},
+    (_VAII, _DR, _CTl),
+    (
+        (lambda: schemas.VERIFIED_ACCESS_INSTANCE_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 2),
+    ),
+)
+
+DELETE_VERIFIED_ACCESS_INSTANCE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVAIO,
+    {_sSI: _cDVAIRo, _smit: None},
+    (_VAI,),
+    ((lambda: schemas.VERIFIED_ACCESS_INSTANCE, {_aQN: _VAI, _sN: _vAI}),),
+)
+
+DELETE_VERIFIED_ACCESS_INSTANCE: StaticOperationSchema = (
+    23,
+    n0,
+    _DVAI,
+    0,
+    DELETE_VERIFIED_ACCESS_INSTANCE_INPUT,
+    DELETE_VERIFIED_ACCESS_INSTANCE_OUTPUT,
+    (),
+)
+
+DELETE_VERIFIED_ACCESS_TRUST_PROVIDER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVATPI,
+    {_sSI: _cDVATPR, _sm: None},
+    (_VATPI, _DR, _CTl),
+    (
+        (lambda: schemas.VERIFIED_ACCESS_TRUST_PROVIDER_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 2),
+    ),
+)
+
+DELETE_VERIFIED_ACCESS_TRUST_PROVIDER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVATPO,
+    {_sSI: _cDVATPRo, _smit: None},
+    (_VATPe,),
+    ((lambda: schemas.VERIFIED_ACCESS_TRUST_PROVIDER, {_aQN: _VATPe, _sN: _vATP}),),
+)
+
+DELETE_VERIFIED_ACCESS_TRUST_PROVIDER: StaticOperationSchema = (
+    23,
+    n0,
+    _DVATP,
+    0,
+    DELETE_VERIFIED_ACCESS_TRUST_PROVIDER_INPUT,
+    DELETE_VERIFIED_ACCESS_TRUST_PROVIDER_OUTPUT,
+    (),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGI,
+    {_sSI: _cDVENGR, _sm: None},
+    (_CTl, _VENGI, _DR),
+    (
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGO,
+    {_sSI: _cDVENGRo, _smit: None},
+    (_VENG, _CTl),
+    (
+        (lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY, {_aQN: _VENG, _sN: _vENG}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY: StaticOperationSchema = (
+    23,
+    n0,
+    _DVENG,
+    0,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_INPUT,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_OUTPUT,
+    (),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGAAI,
+    {_sSI: _cDVENGAAR, _sm: None},
+    (_VENGI, _DR, _ICBp, _ICB),
+    (
+        (lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGAAO,
+    {_sSI: _cDVENGAARo, _smit: None},
+    (_VENGAA,),
+    (
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT,
+            {_aQN: _VENGAA, _sN: _vENGAA},
+        ),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT: StaticOperationSchema = (
+    23,
+    n0,
+    _DVENGAA,
+    0,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT_INPUT,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT_OUTPUT,
+    (),
+)
+
+VIRTUAL_EDGE_NETWORK_GATEWAY_DESTINATION_CIDR_BLOCK_LIST: StaticSchema = (
+    16,
+    n0,
+    _VENGDCBL,
+    0,
+    (_me,),
+    ((lambda: schemas.STRING, {_sN: _i}),),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGRI,
+    {_sSI: _cDVENGRR, _sm: None},
+    (_VENGRTI, _DR, _IDCBpv, _IDCBpve),
+    (
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ID,
+            {_sO: None, _smi: None},
+        ),
+        (lambda: schemas.BOOLEAN, 0),
+        (VIRTUAL_EDGE_NETWORK_GATEWAY_DESTINATION_CIDR_BLOCK_LIST, {_sN: _IDCB}),
+        (VIRTUAL_EDGE_NETWORK_GATEWAY_DESTINATION_CIDR_BLOCK_LIST, {_sN: _IDCBp}),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGRO,
+    {_sSI: _cDVENGRRo, _smit: None},
+    (_VENGRi,),
+    (
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_LIST,
+            {_aQN: _VENGRS, _sN: _vENGRS},
+        ),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _DVENGR,
+    0,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_INPUT,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_OUTPUT,
+    (),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGRTI,
+    {_sSI: _cDVENGRTR, _sm: None},
+    (_CTl, _VENGRTI, _DR),
+    (
+        (lambda: schemas.STRING, 2),
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ID,
+            {_sO: None, _smi: None},
+        ),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGRTO,
+    {_sSI: _cDVENGRTRo, _smit: None},
+    (_VENGRTi, _CTl),
+    (
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE,
+            {_aQN: _VENGRTi, _sN: _vENGRT},
+        ),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE: StaticOperationSchema = (
+    23,
+    n0,
+    _DVENGRT,
+    0,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_INPUT,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_OUTPUT,
+    (),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGRTAI,
+    {_sSI: _cDVENGRTAR, _sm: None},
+    (_CTl, _VENGRTAI, _DR),
+    (
+        (lambda: schemas.STRING, 2),
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION_ID,
+            {_sO: None, _smi: None},
+        ),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGRTAO,
+    {_sSI: _cDVENGRTARo, _smit: None},
+    (_VENGRTAi, _CTl),
+    (
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION,
+            {_aQN: _VENGRTAi, _sN: _vENGRTAi},
+        ),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION: StaticOperationSchema = (
+    23,
+    n0,
+    _DVENGRTA,
+    0,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION_INPUT,
+    DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION_OUTPUT,
+    (),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENRSPI,
+    {_sSI: _cDVENRSPR, _sm: None},
+    (_CTl, _VENRSPI, _DR),
+    (
+        (lambda: schemas.STRING, 2),
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ID,
+            {_sO: None, _smi: None},
+        ),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENRSPO,
+    {_sSI: _cDVENRSPRo, _smit: None},
+    (_VENRSP, _CTl),
+    (
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER,
+            {_aQN: _VENRSP, _sN: _vENRSP},
+        ),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+DELETE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER: StaticOperationSchema = (
+    23,
+    n0,
+    _DVENRSP,
+    0,
+    DELETE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_INPUT,
+    DELETE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_OUTPUT,
+    (),
+)
+
+DELETE_VOLUME_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVI,
+    {_sSI: _cDVR, _sm: None},
+    (_VIo, _DR),
+    (
+        (lambda: schemas.VOLUME_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+    ),
+)
+
+DELETE_VOLUME_OUTPUT: StaticSchema = (18, n0, _DVO, {_sSI: _sU, _smit: None})
+
+DELETE_VOLUME: StaticOperationSchema = (
+    23,
+    n0,
+    _DVel,
+    0,
+    DELETE_VOLUME_INPUT,
+    DELETE_VOLUME_OUTPUT,
+    (),
+)
+
+DELETE_VPC_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVIe,
+    {_sSI: _cDVRo, _sm: None},
+    (_VI, _DR),
+    (
+        (lambda: schemas.VPC_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+    ),
+)
+
+DELETE_VPC_OUTPUT: StaticSchema = (18, n0, _DVOe, {_sSI: _sU, _smit: None})
+
+DELETE_VPC: StaticOperationSchema = (
+    23,
+    n0,
+    _DVele,
+    0,
+    DELETE_VPC_INPUT,
+    DELETE_VPC_OUTPUT,
+    (),
+)
+
+DELETE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVBPAEI,
+    {_sSI: _cDVBPAER, _sm: None},
+    (_DR, _EIx),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_ID, {_sO: None, _smi: None}),
+    ),
+)
+
+DELETE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVBPAEO,
+    {_sSI: _cDVBPAERo, _smit: None},
+    (_VBPAE,),
+    ((lambda: schemas.VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION, {_aQN: _VBPAE, _sN: _vBPAE}),),
+)
+
+DELETE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION: StaticOperationSchema = (
+    23,
+    n0,
+    _DVBPAE,
+    0,
+    DELETE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_INPUT,
+    DELETE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_OUTPUT,
+    (),
+)
+
+DELETE_VPC_ENCRYPTION_CONTROL_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVECI,
+    {_sSI: _cDVECR, _sm: None},
+    (_DR, _VECI),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_ID, {_sO: None, _smi: None}),
+    ),
+)
+
+DELETE_VPC_ENCRYPTION_CONTROL_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVECO,
+    {_sSI: _cDVECRo, _smit: None},
+    (_VEC,),
+    ((lambda: schemas.VPC_ENCRYPTION_CONTROL, {_aQN: _VEC, _sN: _vEC}),),
+)
+
+DELETE_VPC_ENCRYPTION_CONTROL: StaticOperationSchema = (
+    23,
+    n0,
+    _DVEC,
+    0,
+    DELETE_VPC_ENCRYPTION_CONTROL_INPUT,
+    DELETE_VPC_ENCRYPTION_CONTROL_OUTPUT,
+    (),
+)
+
+CONNECTION_NOTIFICATION_ID: StaticSchema = (3, n0, _CNIo, 0)
+
+CONNECTION_NOTIFICATION_IDS_LIST: StaticSchema = (
+    16,
+    n0,
+    _CNIL,
+    0,
+    (_me,),
+    ((CONNECTION_NOTIFICATION_ID, {_sN: _i}),),
+)
+
+DELETE_VPC_ENDPOINT_CONNECTION_NOTIFICATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVECNI,
+    {_sSI: _cDVECNR, _sm: None},
+    (_DR, _CNIon),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (CONNECTION_NOTIFICATION_IDS_LIST, {_sN: _CNIo, _sO: None, _smi: None}),
+    ),
+)
+
+DELETE_VPC_ENDPOINT_CONNECTION_NOTIFICATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVECNO,
+    {_sSI: _cDVECNRo, _smit: None},
+    (_Un,),
+    ((lambda: schemas.UNSUCCESSFUL_ITEM_SET, {_aQN: _Un, _sN: _un}),),
+)
+
+DELETE_VPC_ENDPOINT_CONNECTION_NOTIFICATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _DVECN,
+    0,
+    DELETE_VPC_ENDPOINT_CONNECTION_NOTIFICATIONS_INPUT,
+    DELETE_VPC_ENDPOINT_CONNECTION_NOTIFICATIONS_OUTPUT,
+    (),
+)
+
+DELETE_VPC_ENDPOINTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVEI,
+    {_sSI: _cDVER, _sm: None},
+    (_DR, _VEIp),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VPC_ENDPOINT_ID_LIST, {_sN: _VEI, _sO: None, _smi: None}),
+    ),
+)
+
+DELETE_VPC_ENDPOINTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVEO,
+    {_sSI: _cDVERo, _smit: None},
+    (_Un,),
+    ((lambda: schemas.UNSUCCESSFUL_ITEM_SET, {_aQN: _Un, _sN: _un}),),
+)
+
+DELETE_VPC_ENDPOINTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DVE,
+    0,
+    DELETE_VPC_ENDPOINTS_INPUT,
+    DELETE_VPC_ENDPOINTS_OUTPUT,
+    (),
+)
+
+VPC_ENDPOINT_SERVICE_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _VESILp,
+    0,
+    (_me,),
+    ((lambda: schemas.VPC_ENDPOINT_SERVICE_ID, {_sN: _i}),),
+)
+
+DELETE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVESCI,
+    {_sSI: _cDVESCR, _sm: None},
+    (_DR, _SIer),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (VPC_ENDPOINT_SERVICE_ID_LIST, {_sN: _SIe, _sO: None, _smi: None}),
+    ),
+)
+
+DELETE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVESCO,
+    {_sSI: _cDVESCRo, _smit: None},
+    (_Un,),
+    ((lambda: schemas.UNSUCCESSFUL_ITEM_SET, {_aQN: _Un, _sN: _un}),),
+)
+
+DELETE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _DVESC,
+    0,
+    DELETE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS_INPUT,
+    DELETE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS_OUTPUT,
+    (),
+)
+
+DELETE_VPC_PEERING_CONNECTION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVPCI,
+    {_sSI: _cDVPCR, _sm: None},
+    (_DR, _VPCI),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+        (
+            lambda: schemas.VPC_PEERING_CONNECTION_ID,
+            {_aQN: _VPCI, _sN: _vPCI, _sO: None, _smi: None},
+        ),
+    ),
+)
+
+DELETE_VPC_PEERING_CONNECTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVPCO,
+    {_sSI: _cDVPCRo, _smit: None},
+    (_R,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
+)
+
+DELETE_VPC_PEERING_CONNECTION: StaticOperationSchema = (
+    23,
+    n0,
+    _DVPC,
+    0,
+    DELETE_VPC_PEERING_CONNECTION_INPUT,
+    DELETE_VPC_PEERING_CONNECTION_OUTPUT,
+    (),
+)
+
+DELETE_VPN_CONCENTRATOR_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVCI,
+    {_sSI: _cDVCR, _sm: None},
+    (_VCI, _DR),
+    (
+        (lambda: schemas.VPN_CONCENTRATOR_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_VPN_CONCENTRATOR_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVCO,
+    {_sSI: _cDVCRo, _smit: None},
+    (_R,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
+)
+
+DELETE_VPN_CONCENTRATOR: StaticOperationSchema = (
+    23,
+    n0,
+    _DVC,
+    0,
+    DELETE_VPN_CONCENTRATOR_INPUT,
+    DELETE_VPN_CONCENTRATOR_OUTPUT,
+    (),
+)
+
+DELETE_VPN_CONNECTION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVCIe,
+    {_sSI: _cDVCRom, _sm: None},
+    (_VCIp, _DR),
+    (
+        (lambda: schemas.VPN_CONNECTION_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+    ),
+)
+
+DELETE_VPN_CONNECTION_OUTPUT: StaticSchema = (18, n0, _DVCOe, {_sSI: _sU, _smit: None})
+
+DELETE_VPN_CONNECTION: StaticOperationSchema = (
+    23,
+    n0,
+    _DVCe,
+    0,
+    DELETE_VPN_CONNECTION_INPUT,
+    DELETE_VPN_CONNECTION_OUTPUT,
+    (),
+)
+
+DELETE_VPN_CONNECTION_ROUTE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVCRI,
+    {_sSI: _cDVCRR, _sm: None},
+    (_DCB, _VCIp),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.VPN_CONNECTION_ID, {_sO: None, _smi: None}),
+    ),
+)
+
+DELETE_VPN_CONNECTION_ROUTE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVCRO,
+    {_sSI: _sU, _smit: None},
+)
+
+DELETE_VPN_CONNECTION_ROUTE: StaticOperationSchema = (
+    23,
+    n0,
+    _DVCR,
+    0,
+    DELETE_VPN_CONNECTION_ROUTE_INPUT,
+    DELETE_VPN_CONNECTION_ROUTE_OUTPUT,
+    (),
+)
+
+DELETE_VPN_GATEWAY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVGI,
+    {_sSI: _cDVGR, _sm: None},
+    (_VGI, _DR),
+    (
+        (lambda: schemas.VPN_GATEWAY_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+    ),
+)
+
+DELETE_VPN_GATEWAY_OUTPUT: StaticSchema = (18, n0, _DVGO, {_sSI: _sU, _smit: None})
+
+DELETE_VPN_GATEWAY: StaticOperationSchema = (
+    23,
+    n0,
+    _DVG,
+    0,
+    DELETE_VPN_GATEWAY_INPUT,
+    DELETE_VPN_GATEWAY_OUTPUT,
+    (),
+)
+
+DEPROVISION_BYOIP_CIDR_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DBCI,
+    {_sSI: _cDBCR, _sm: None},
+    (_Ci, _DR),
+    ((lambda: schemas.STRING, {_sO: None, _smi: None}), (lambda: schemas.BOOLEAN, 0)),
+)
+
+DEPROVISION_BYOIP_CIDR_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DBCO,
+    {_sSI: _cDBCRo, _smit: None},
+    (_BC,),
+    ((lambda: schemas.BYOIP_CIDR, {_aQN: _BC, _sN: _bC}),),
+)
+
+DEPROVISION_BYOIP_CIDR: StaticOperationSchema = (
+    23,
+    n0,
+    _DBC,
+    0,
+    DEPROVISION_BYOIP_CIDR_INPUT,
+    DEPROVISION_BYOIP_CIDR_OUTPUT,
+    (),
+)
+
+DEPROVISION_IPAM_BYOASN_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIBI,
+    {_sSI: _cDIBR, _sm: None},
+    (_DR, _IIp, _Asn),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+    ),
+)
+
+DEPROVISION_IPAM_BYOASN_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIBO,
+    {_sSI: _cDIBRo, _smit: None},
+    (_By,),
+    ((lambda: BYOASN, {_aQN: _By, _sN: _by}),),
+)
+
+DEPROVISION_IPAM_BYOASN: StaticOperationSchema = (
+    23,
+    n0,
+    _DIB,
+    0,
+    DEPROVISION_IPAM_BYOASN_INPUT,
+    DEPROVISION_IPAM_BYOASN_OUTPUT,
+    (),
+)
+
+ASN_STATE: StaticSchema = (
+    14,
+    n0,
+    _ASsn,
+    0,
+    (_dep, _fd__, _fp__, _pd__, _pp, _prov),
+    (
+        (-1, {_sV: _dep}),
+        (-1, {_sV: _fd___}),
+        (-1, {_sV: _fp___}),
+        (-1, {_sV: _pd___}),
+        (-1, {_sV: _pp_}),
+        (-1, {_sV: _prov}),
+    ),
+)
+
+BYOASN: StaticSchema = (
+    18,
+    n0,
+    _By,
+    0,
+    (_Asn, _IIp, _SMt, _St),
+    (
+        (lambda: schemas.STRING, {_aQN: _Asn, _sN: _asn}),
+        (lambda: schemas.IPAM_ID, {_aQN: _IIp, _sN: _iIp}),
+        (lambda: schemas.STRING, {_aQN: _SMt, _sN: _sMt}),
+        (ASN_STATE, {_aQN: _St, _sN: _st}),
+    ),
+)
+
+DEPROVISION_IPAM_POOL_CIDR_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIPCI,
+    {_sSI: _cDIPCR, _sm: None},
+    (_DR, _IPI, _Ci),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPAM_POOL_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DEPROVISION_IPAM_POOL_CIDR_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIPCO,
+    {_sSI: _cDIPCRo, _smit: None},
+    (_IPCpa,),
+    ((lambda: IPAM_POOL_CIDR, {_aQN: _IPCpa, _sN: _iPCpa}),),
+)
+
+DEPROVISION_IPAM_POOL_CIDR: StaticOperationSchema = (
+    23,
+    n0,
+    _DIPC,
+    0,
+    DEPROVISION_IPAM_POOL_CIDR_INPUT,
+    DEPROVISION_IPAM_POOL_CIDR_OUTPUT,
+    (),
+)
+
+IPAM_POOL_CIDR_FAILURE_CODE: StaticSchema = (
+    14,
+    n0,
+    _IPCFC,
+    0,
+    (_cna, _le),
+    ((-1, {_sV: _cna_}), (-1, {_sV: _le_})),
+)
+
+IPAM_POOL_CIDR_FAILURE_REASON: StaticSchema = (
+    18,
+    n0,
+    _IPCFR,
+    0,
+    (_C, _Me),
+    (
+        (IPAM_POOL_CIDR_FAILURE_CODE, {_aQN: _C, _sN: _co}),
+        (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
+    ),
+)
+
+IPAM_POOL_CIDR_ID: StaticSchema = (3, n0, _IPCIp, 0)
+
+IPAM_POOL_CIDR_STATE: StaticSchema = (
+    14,
+    n0,
+    _IPCS,
+    0,
+    (_pp, _prov, _fp__, _pd__, _dep, _fd__, _pi_, _fi__),
+    (
+        (-1, {_sV: _pp_}),
+        (-1, {_sV: _prov}),
+        (-1, {_sV: _fp___}),
+        (-1, {_sV: _pd___}),
+        (-1, {_sV: _dep}),
+        (-1, {_sV: _fd___}),
+        (-1, {_sV: _pi__}),
+        (-1, {_sV: _fi___}),
+    ),
+)
+
+IPAM_POOL_CIDR: StaticSchema = (
+    18,
+    n0,
+    _IPCpa,
+    0,
+    (_Ci, _St, _FR, _IPCIp, _NL),
+    (
+        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
+        (IPAM_POOL_CIDR_STATE, {_aQN: _St, _sN: _st}),
+        (IPAM_POOL_CIDR_FAILURE_REASON, {_aQN: _FR, _sN: _fR}),
+        (IPAM_POOL_CIDR_ID, {_aQN: _IPCIp, _sN: _iPCI}),
+        (lambda: schemas.INTEGER, {_aQN: _NL, _sN: _nL}),
+    ),
+)
+
+DEPROVISION_PUBLIC_IPV4_POOL_CIDR_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DPIPCI,
+    {_sSI: _cDPIPCR, _sm: None},
+    (_DR, _PIo, _Ci),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.IPV4_POOL_EC2_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+    ),
+)
+
+DEPROVISION_PUBLIC_IPV4_POOL_CIDR_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DPIPCO,
+    {_sSI: _cDPIPCRo, _smit: None},
+    (_PIo, _DAep),
+    (
+        (lambda: schemas.IPV4_POOL_EC2_ID, {_aQN: _PIo, _sN: _pIo}),
+        (lambda: DEPROVISIONED_ADDRESS_SET, {_aQN: _DASe, _sN: _dASe}),
+    ),
+)
+
+DEPROVISION_PUBLIC_IPV4_POOL_CIDR: StaticOperationSchema = (
+    23,
+    n0,
+    _DPIPC,
+    0,
+    DEPROVISION_PUBLIC_IPV4_POOL_CIDR_INPUT,
+    DEPROVISION_PUBLIC_IPV4_POOL_CIDR_OUTPUT,
+    (),
+)
+
+DEPROVISIONED_ADDRESS_SET: StaticSchema = (
+    16,
+    n0,
+    _DASe,
+    0,
+    (_me,),
+    ((lambda: schemas.STRING, {_sN: _i}),),
+)
+
+DEREGISTER_IMAGE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIIe,
+    {_sSI: _cDIRom, _sm: None},
+    (_IIm, _DASel, _DR),
+    (
+        (lambda: schemas.IMAGE_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+    ),
+)
+
+DEREGISTER_IMAGE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIOe,
+    {_sSI: _cDIRoma, _smit: None},
+    (_R, _DSR),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),
+        (lambda: DELETE_SNAPSHOT_RESULT_SET, {_aQN: _DSRS, _sN: _dSRS}),
+    ),
+)
+
+DEREGISTER_IMAGE: StaticOperationSchema = (
+    23,
+    n0,
+    _DIer,
+    0,
+    DEREGISTER_IMAGE_INPUT,
+    DEREGISTER_IMAGE_OUTPUT,
+    (),
+)
+
+SNAPSHOT_RETURN_CODES: StaticSchema = (
+    14,
+    n0,
+    _SRC,
+    0,
+    (_SUCCESS, _WS, _EMP, _ECIE, _ECCE),
+    (
+        (-1, {_sV: _succe}),
+        (-1, {_sV: _ski}),
+        (-1, {_sV: _mp}),
+        (-1, {_sV: _ie____}),
+        (-1, {_sV: _ce}),
+    ),
+)
+
+DELETE_SNAPSHOT_RETURN_CODE: StaticSchema = (
+    18,
+    n0,
+    _DSRC,
+    0,
+    (_SIn, _RCe),
+    (
+        (lambda: schemas.SNAPSHOT_ID, {_aQN: _SIn, _sN: _sIn}),
+        (SNAPSHOT_RETURN_CODES, {_aQN: _RCe, _sN: _rC}),
+    ),
+)
+
+DELETE_SNAPSHOT_RESULT_SET: StaticSchema = (
+    16,
+    n0,
+    _DSRS,
+    0,
+    (_me,),
+    ((DELETE_SNAPSHOT_RETURN_CODE, {_sN: _i}),),
+)
+
+INSTANCE_TAG_KEY_SET: StaticSchema = (
+    16,
+    n0,
+    _ITKS,
+    0,
+    (_me,),
+    ((lambda: schemas.STRING, {_sN: _i}),),
+)
+
+DEREGISTER_INSTANCE_TAG_ATTRIBUTE_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _DITAR,
+    0,
+    (_IATOI, _ITK),
+    ((lambda: schemas.BOOLEAN, 0), (INSTANCE_TAG_KEY_SET, {_sN: _ITKn})),
+)
+
+DEREGISTER_INSTANCE_EVENT_NOTIFICATION_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIENAI,
+    {_sSI: _cDIENAR, _sm: None},
+    (_DR, _ITA),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (DEREGISTER_INSTANCE_TAG_ATTRIBUTE_REQUEST, {_sO: None, _smi: None}),
+    ),
+)
+
+DEREGISTER_INSTANCE_EVENT_NOTIFICATION_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIENAO,
+    {_sSI: _cDIENARo, _smit: None},
+    (_ITA,),
+    ((lambda: INSTANCE_TAG_NOTIFICATION_ATTRIBUTE, {_aQN: _ITA, _sN: _iTA}),),
+)
+
+DEREGISTER_INSTANCE_EVENT_NOTIFICATION_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _DIENA,
+    0,
+    DEREGISTER_INSTANCE_EVENT_NOTIFICATION_ATTRIBUTES_INPUT,
+    DEREGISTER_INSTANCE_EVENT_NOTIFICATION_ATTRIBUTES_OUTPUT,
+    (),
+)
+
+INSTANCE_TAG_NOTIFICATION_ATTRIBUTE: StaticSchema = (
+    18,
+    n0,
+    _ITNA,
+    0,
+    (_ITK, _IATOI),
+    (
+        (INSTANCE_TAG_KEY_SET, {_aQN: _ITKS, _sN: _iTKS}),
+        (lambda: schemas.BOOLEAN, {_aQN: _IATOI, _sN: _iATOI}),
+    ),
+)
+
+TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _TGNIIL,
+    0,
+    (_me,),
+    ((lambda: schemas.NETWORK_INTERFACE_ID, {_sN: _i}),),
+)
+
+DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGMGMI,
+    {_sSI: _cDTGMGMR, _sm: None},
+    (_TGMDI, _GIA, _NIIe, _DR),
+    (
+        (lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN_ID, 0),
+        (lambda: schemas.STRING, 0),
+        (TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGMGMO,
+    {_sSI: _cDTGMGMRo, _smit: None},
+    (_DMGM,),
+    (
+        (
+            lambda: TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_MEMBERS,
+            {_aQN: _DMGM, _sN: _dMGM},
+        ),
+    ),
+)
+
+DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS: StaticOperationSchema = (
+    23,
+    n0,
+    _DTGMGM,
+    0,
+    DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS_INPUT,
+    DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS_OUTPUT,
+    (),
+)
+
+TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_MEMBERS: StaticSchema = (
+    18,
+    n0,
+    _TGMDGM,
+    0,
+    (_TGMDI, _DNIIe, _GIA),
+    (
+        (lambda: schemas.STRING, {_aQN: _TGMDI, _sN: _tGMDI}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _DNIIe, _sN: _dNII}),
+        (lambda: schemas.STRING, {_aQN: _GIA, _sN: _gIA}),
+    ),
+)
+
+DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGMGSI,
+    {_sSI: _cDTGMGSR, _sm: None},
+    (_TGMDI, _GIA, _NIIe, _DR),
+    (
+        (lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN_ID, 0),
+        (lambda: schemas.STRING, 0),
+        (TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGMGSO,
+    {_sSI: _cDTGMGSRo, _smit: None},
+    (_DMGS,),
+    (
+        (
+            lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_SOURCES,
+            {_aQN: _DMGS, _sN: _dMGS},
+        ),
+    ),
+)
+
+DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES: StaticOperationSchema = (
+    23,
+    n0,
+    _DTGMGS,
+    0,
+    DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_INPUT,
+    DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_OUTPUT,
+    (),
 )

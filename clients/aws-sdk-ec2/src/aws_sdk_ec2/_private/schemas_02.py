@@ -56,9 +56,11 @@ _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
+_TGA = "TransitGatewayAttachment"
 _VI = "VpcId"
 _vI = "vpcId"
 _SIe = "ServiceId"
+_er = "error"
 _dRr = "dryRun"
 _VPCI = "VpcPeeringConnectionId"
 _vPCI = "vpcPeeringConnectionId"
@@ -68,6 +70,7 @@ _AZ = "AvailabilityZone"
 _aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
+_EOIGI = "EgressOnlyInternetGatewayId"
 _II = "InstanceId"
 _iI = "instanceId"
 _NGI = "NatGatewayId"
@@ -78,13 +81,56 @@ _CGI = "CarrierGatewayId"
 _SGI = "SecurityGroupId"
 _AS = "AddressSet"
 _VE = "VpcEndpoint"
-_TGA = "TransitGatewayAttachment"
-_AV = "AttributeValue"
 _AKER = "AdditionalKeyExchangeRound"
 _aKER = "additionalKeyExchangeRound"
 _KEM = "KeyExchangeMethod"
+_IHS = "InstanceHealthStatus"
+_HS = "HEALTHY_STATUS"
+_he = "healthy"
+_US = "UNHEALTHY_STATUS"
+_unh = "unhealthy"
+_AIc = "ActiveInstance"
 _IT = "InstanceType"
 _iT = "instanceType"
+_SIRI = "SpotInstanceRequestId"
+_sIRI = "spotInstanceRequestId"
+_IHn = "InstanceHealth"
+_iHn = "instanceHealth"
+_AIS = "ActiveInstanceSet"
+_VTPS = "VpnTunnelProvisioningStatus"
+_AVTS = "ActiveVpnTunnelStatus"
+_PEA = "Phase1EncryptionAlgorithm"
+_pEA = "phase1EncryptionAlgorithm"
+_PEAh = "Phase2EncryptionAlgorithm"
+_pEAh = "phase2EncryptionAlgorithm"
+_PIA = "Phase1IntegrityAlgorithm"
+_pIA = "phase1IntegrityAlgorithm"
+_PIAh = "Phase2IntegrityAlgorithm"
+_pIAh = "phase2IntegrityAlgorithm"
+_PDHG = "Phase1DHGroup"
+_pDHG = "phase1DHGroup"
+_PDHGh = "Phase2DHGroup"
+_pDHGh = "phase2DHGroup"
+_IV = "IkeVersion"
+_iV = "ikeVersion"
+_PSr = "ProvisioningStatus"
+_pSr = "provisioningStatus"
+_PSRr = "ProvisioningStatusReason"
+_pSR = "provisioningStatusReason"
+_PAKE = "Phase1AdditionalKeyExchanges"
+_PAKES = "Phase1AdditionalKeyExchangeSet"
+_pAKES = "phase1AdditionalKeyExchangeSet"
+_PAKEh = "Phase2AdditionalKeyExchanges"
+_PAKESh = "Phase2AdditionalKeyExchangeSet"
+_pAKESh = "phase2AdditionalKeyExchangeSet"
+_ASc = "ActivityStatus"
+_ERROR = "ERROR"
+_PF_ = "PENDING_FULFILLMENT"
+_pf = "pending_fulfillment"
+_PT = "PENDING_TERMINATION"
+_pt = "pending_termination"
+_FULFILLED = "FULFILLED"
+_fu = "fulfilled"
 _PTe = "PermissionType"
 _PTr = "PrincipalType"
 _Al = "All"
@@ -135,6 +181,10 @@ _al = "alb"
 _nl = "nlb"
 _rn = "rnat"
 _rd = "rds"
+_lnc = "lambda_network_connector"
+_lnc_ = "lambda-network-connector"
+_if = "igw_firewall"
+_if_ = "igw-firewall"
 _AIs = "AssociationId"
 _aIs = "associationId"
 _Do = "Domain"
@@ -166,6 +216,8 @@ _pRU = "ptrRecordUpdate"
 _AANd = "AddressAttributeName"
 _dn = "domain_name"
 _dn_ = "domain-name"
+_ipv = "ipv4"
+_ipv_ = "ipv6"
 _AL = "AddressList"
 _AMRd = "AddressMaxResults"
 _ATL = "AddressTransferList"
@@ -221,11 +273,6 @@ _ABC = "AdvertiseByoipCidr"
 _Af = "Affinity"
 _def = "default"
 _ho = "host"
-_ASE = "AggregationStatusEnum"
-_INCLUDED = "INCLUDED"
-_inc = "included"
-_EXCLUDED = "EXCLUDED"
-_excl = "excluded"
 _AAI = "AllocateAddressInput"
 _cAAR = "com.amazonaws.ec2#AllocateAddressRequest"
 _AAO = "AllocateAddressOutput"
@@ -277,6 +324,8 @@ _cu = "custom"
 _eip = "eip"
 _ail = "anycast_ip_list"
 _ail_ = "anycast-ip-list"
+_vengaa = "virtual_edge_network_gateway_allowed_advertisement"
+_vengaa_ = "virtual-edge-network-gateway-allowed-advertisement"
 _IPA = "IpamPoolAllocation"
 _iPAI = "ipamPoolAllocationId"
 _RR = "ResourceRegion"
@@ -411,43 +460,13 @@ _aRll = "allowReassociation"
 _AAOs = "AssociateAddressOutput"
 _cAARoma = "com.amazonaws.ec2#AssociateAddressResult"
 _AAss = "AssociateAddress"
-_ASCI = "ApplicationStatusCheckId"
 _IIL = "InstanceIdList"
 _CTKVRP = "CustomTagKeyValueRequestPair"
-_CKVPRS = "CustomKeyValuePairRequestSet"
-_AASCI = "AssociateApplicationStatusCheckInput"
-_cAASCR = "com.amazonaws.ec2#AssociateApplicationStatusCheckRequest"
-_TTA = "TargetTagAssociations"
-_TTAa = "TargetTagAssociation"
-_IIn = "InstanceIds"
-_SARO = "SuccessfulAssociationResponseObject"
-_aSCI = "applicationStatusCheckId"
-_ATs = "AssociationType"
-_aTs = "associationType"
-_AVs = "AssociationValue"
-_aVs = "associationValue"
-_SARS = "SuccessfulAssociationResponseSet"
-_UARO = "UnsuccessfulAssociationResponseObject"
-_UARS = "UnsuccessfulAssociationResponseSet"
-_AASCO = "AssociateApplicationStatusCheckOutput"
-_cAASCRo = "com.amazonaws.ec2#AssociateApplicationStatusCheckResult"
-_SR = "SuccessfulResults"
-_SRS = "SuccessfulResultSet"
-_sRS = "successfulResultSet"
-_UR = "UnsuccessfulResults"
-_URS = "UnsuccessfulResultSet"
-_uRS = "unsuccessfulResultSet"
-_AASC = "AssociateApplicationStatusCheck"
+_RGI = "RouteGatewayId"
 _GIr = "GroupId"
 _GISL = "GroupIdStringList"
 _gIr = "groupId"
-_at = "attaching"
-_att = "attached"
-_det = "detaching"
-_deta = "detached"
-_VGI = "VpnGatewayId"
-_ASt = "AttachmentStatus"
-_VA = "VpcAttachment"
+_smith = "smithy.api#sensitive"
 _UIGP = "UserIdGroupPair"
 _UIs = "UserId"
 _uI = "userId"
@@ -455,12 +474,92 @@ _GN = "GroupName"
 _gN = "groupName"
 _PSe = "PeeringStatus"
 _pSe = "peeringStatus"
-_SGN = "SecurityGroupName"
+_W = "Windows"
 _ded = "dedicated"
 _Ten = "Tenancy"
-_GT = "GatewayType"
-_i_________________________________________________________________________ = "ipsec_1"
-_ips = "ipsec.1"
+_SMC = "SensitiveMacCredentials"
+_PGN = "PlacementGroupName"
+_FIl = "FleetId"
+_PV = "PlatformValues"
+_IAT = "IpAddressType"
+_du = "dualstack"
+
+INSTANCE_HEALTH_STATUS: StaticSchema = (
+    14,
+    n0,
+    _IHS,
+    0,
+    (_HS, _US),
+    ((-1, {_sV: _he}), (-1, {_sV: _unh})),
+)
+
+ACTIVE_INSTANCE: StaticSchema = (
+    18,
+    n0,
+    _AIc,
+    0,
+    (_II, _IT, _SIRI, _IHn),
+    (
+        (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
+        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
+        (lambda: schemas.STRING, {_aQN: _SIRI, _sN: _sIRI}),
+        (INSTANCE_HEALTH_STATUS, {_aQN: _IHn, _sN: _iHn}),
+    ),
+)
+
+ACTIVE_INSTANCE_SET: StaticSchema = (
+    16,
+    n0,
+    _AIS,
+    0,
+    (_me,),
+    ((ACTIVE_INSTANCE, {_sN: _i}),),
+)
+
+VPN_TUNNEL_PROVISIONING_STATUS: StaticSchema = (
+    14,
+    n0,
+    _VTPS,
+    0,
+    (_av, _p, _fa),
+    ((-1, {_sV: _av}), (-1, {_sV: _p}), (-1, {_sV: _fa})),
+)
+
+ACTIVE_VPN_TUNNEL_STATUS: StaticSchema = (
+    18,
+    n0,
+    _AVTS,
+    0,
+    (_PEA, _PEAh, _PIA, _PIAh, _PDHG, _PDHGh, _IV, _PSr, _PSRr, _PAKE, _PAKEh),
+    (
+        (lambda: schemas.STRING, {_aQN: _PEA, _sN: _pEA}),
+        (lambda: schemas.STRING, {_aQN: _PEAh, _sN: _pEAh}),
+        (lambda: schemas.STRING, {_aQN: _PIA, _sN: _pIA}),
+        (lambda: schemas.STRING, {_aQN: _PIAh, _sN: _pIAh}),
+        (lambda: schemas.INTEGER, {_aQN: _PDHG, _sN: _pDHG}),
+        (lambda: schemas.INTEGER, {_aQN: _PDHGh, _sN: _pDHGh}),
+        (lambda: schemas.STRING, {_aQN: _IV, _sN: _iV}),
+        (VPN_TUNNEL_PROVISIONING_STATUS, {_aQN: _PSr, _sN: _pSr}),
+        (lambda: schemas.STRING, {_aQN: _PSRr, _sN: _pSR}),
+        (
+            lambda: schemas.ACTIVE_ADDITIONAL_KEY_EXCHANGES_LIST,
+            {_aQN: _PAKES, _sN: _pAKES},
+        ),
+        (
+            lambda: schemas.ACTIVE_ADDITIONAL_KEY_EXCHANGES_LIST,
+            {_aQN: _PAKESh, _sN: _pAKESh},
+        ),
+    ),
+)
+
+ACTIVITY_STATUS: StaticSchema = (
+    14,
+    n0,
+    _ASc,
+    0,
+    (_ERROR, _PF_, _PT, _FULFILLED),
+    ((-1, {_sV: _er}), (-1, {_sV: _pf}), (-1, {_sV: _pt}), (-1, {_sV: _fu})),
+)
 
 PERMISSION_TYPE: StaticSchema = (
     14,
@@ -672,8 +771,15 @@ SERVICE_MANAGED: StaticSchema = (
     n0,
     _SM,
     0,
-    (_al, _nl, _rn, _rd),
-    ((-1, {_sV: _al}), (-1, {_sV: _nl}), (-1, {_sV: _rn}), (-1, {_sV: _rd})),
+    (_al, _nl, _rn, _rd, _lnc, _if),
+    (
+        (-1, {_sV: _al}),
+        (-1, {_sV: _nl}),
+        (-1, {_sV: _rn}),
+        (-1, {_sV: _rd}),
+        (-1, {_sV: _lnc_}),
+        (-1, {_sV: _if_}),
+    ),
 )
 
 ADDRESS: StaticSchema = (
@@ -885,15 +991,6 @@ AFFINITY: StaticSchema = (
     ((-1, {_sV: _def}), (-1, {_sV: _ho})),
 )
 
-AGGREGATION_STATUS_ENUM: StaticSchema = (
-    14,
-    n0,
-    _ASE,
-    0,
-    (_INCLUDED, _EXCLUDED),
-    ((-1, {_sV: _inc}), (-1, {_sV: _excl})),
-)
-
 ALLOCATE_ADDRESS_INPUT: StaticSchema = (
     18,
     n0,
@@ -1097,7 +1194,7 @@ IPAM_POOL_ALLOCATION_RESOURCE_TYPE: StaticSchema = (
     n0,
     _IPART,
     0,
-    (_ip_, _vp, _epip, _cu, _su, _eip, _ail),
+    (_ip_, _vp, _epip, _cu, _su, _eip, _ail, _vengaa),
     (
         (-1, {_sV: _ip__}),
         (-1, {_sV: _vp}),
@@ -1106,6 +1203,7 @@ IPAM_POOL_ALLOCATION_RESOURCE_TYPE: StaticSchema = (
         (-1, {_sV: _su}),
         (-1, {_sV: _eip}),
         (-1, {_sV: _ail_}),
+        (-1, {_sV: _vengaa_}),
     ),
 )
 
@@ -1583,96 +1681,7 @@ CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR: StaticSchema = (
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
-CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
-    16,
-    n0,
-    _CKVPRS,
-    0,
-    (_me,),
-    ((CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
-)
-
-ASSOCIATE_APPLICATION_STATUS_CHECK_INPUT: StaticSchema = (
-    18,
-    n0,
-    _AASCI,
-    {_sSI: _cAASCR, _sm: None},
-    (_ASCI, _TTA, _IIn, _CTl, _DR),
-    (
-        (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_sO: None, _smi: None}),
-        (CUSTOM_KEY_VALUE_PAIR_REQUEST_SET, {_sN: _TTAa}),
-        (INSTANCE_ID_LIST, {_sN: _II}),
-        (lambda: schemas.STRING, 2),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-ASSOCIATE_APPLICATION_STATUS_CHECK_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _AASCO,
-    {_sSI: _cAASCRo, _smit: None},
-    (_SR, _UR),
-    (
-        (lambda: SUCCESSFUL_ASSOCIATION_RESPONSE_SET, {_aQN: _SRS, _sN: _sRS}),
-        (lambda: UNSUCCESSFUL_ASSOCIATION_RESPONSE_SET, {_aQN: _URS, _sN: _uRS}),
-    ),
-)
-
-ASSOCIATE_APPLICATION_STATUS_CHECK: StaticOperationSchema = (
-    23,
-    n0,
-    _AASC,
-    0,
-    ASSOCIATE_APPLICATION_STATUS_CHECK_INPUT,
-    ASSOCIATE_APPLICATION_STATUS_CHECK_OUTPUT,
-    (),
-)
-
-SUCCESSFUL_ASSOCIATION_RESPONSE_OBJECT: StaticSchema = (
-    18,
-    n0,
-    _SARO,
-    0,
-    (_ASCI, _ATs, _AVs),
-    (
-        (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_aQN: _ASCI, _sN: _aSCI}),
-        (lambda: schemas.STRING, {_aQN: _ATs, _sN: _aTs}),
-        (lambda: schemas.STRING, {_aQN: _AVs, _sN: _aVs}),
-    ),
-)
-
-SUCCESSFUL_ASSOCIATION_RESPONSE_SET: StaticSchema = (
-    16,
-    n0,
-    _SARS,
-    0,
-    (_me,),
-    ((SUCCESSFUL_ASSOCIATION_RESPONSE_OBJECT, {_sN: _i}),),
-)
-
-UNSUCCESSFUL_ASSOCIATION_RESPONSE_OBJECT: StaticSchema = (
-    18,
-    n0,
-    _UARO,
-    0,
-    (_ASCI, _ATs, _AVs, _Rea),
-    (
-        (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_aQN: _ASCI, _sN: _aSCI}),
-        (lambda: schemas.STRING, {_aQN: _ATs, _sN: _aTs}),
-        (lambda: schemas.STRING, {_aQN: _AVs, _sN: _aVs}),
-        (lambda: schemas.STRING, {_aQN: _Rea, _sN: _rea}),
-    ),
-)
-
-UNSUCCESSFUL_ASSOCIATION_RESPONSE_SET: StaticSchema = (
-    16,
-    n0,
-    _UARS,
-    0,
-    (_me,),
-    ((UNSUCCESSFUL_ASSOCIATION_RESPONSE_OBJECT, {_sN: _i}),),
-)
+ROUTE_GATEWAY_ID: StaticSchema = (3, n0, _RGI, 0)
 
 GROUP_ID_STRING_LIST: StaticSchema = (
     16,
@@ -1681,29 +1690,6 @@ GROUP_ID_STRING_LIST: StaticSchema = (
     0,
     (_me,),
     ((SECURITY_GROUP_ID, {_sN: _gIr}),),
-)
-
-VPN_GATEWAY_ID: StaticSchema = (3, n0, _VGI, 0)
-
-ATTACHMENT_STATUS: StaticSchema = (
-    14,
-    n0,
-    _ASt,
-    0,
-    (_at, _att, _det, _deta),
-    ((-1, {_sV: _at}), (-1, {_sV: _att}), (-1, {_sV: _det}), (-1, {_sV: _deta})),
-)
-
-VPC_ATTACHMENT: StaticSchema = (
-    18,
-    n0,
-    _VA,
-    0,
-    (_VI, _St),
-    (
-        (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
-        (ATTACHMENT_STATUS, {_aQN: _St, _sN: _st}),
-    ),
 )
 
 USER_ID_GROUP_PAIR: StaticSchema = (
@@ -1723,18 +1709,7 @@ USER_ID_GROUP_PAIR: StaticSchema = (
     ),
 )
 
-SECURITY_GROUP_NAME: StaticSchema = (3, n0, _SGN, 0)
-
 CARRIER_GATEWAY_ID: StaticSchema = (3, n0, _CGI, 0)
-
-GATEWAY_TYPE: StaticSchema = (
-    14,
-    n0,
-    _GT,
-    0,
-    (_i_________________________________________________________________________,),
-    ((-1, {_sV: _ips}),),
-)
 
 TENANCY: StaticSchema = (
     14,
@@ -1745,11 +1720,21 @@ TENANCY: StaticSchema = (
     ((-1, {_sV: _def}), (-1, {_sV: _ded}), (-1, {_sV: _ho})),
 )
 
-ATTRIBUTE_VALUE: StaticSchema = (
-    18,
+SENSITIVE_MAC_CREDENTIALS: StaticSchema = (3, n0, _SMC, 4)
+
+EGRESS_ONLY_INTERNET_GATEWAY_ID: StaticSchema = (3, n0, _EOIGI, 0)
+
+PLACEMENT_GROUP_NAME: StaticSchema = (3, n0, _PGN, 0)
+
+FLEET_ID: StaticSchema = (3, n0, _FIl, 0)
+
+PLATFORM_VALUES: StaticSchema = (14, n0, _PV, 0, (_W,), ((-1, {_sV: _W}),))
+
+IP_ADDRESS_TYPE: StaticSchema = (
+    14,
     n0,
-    _AV,
+    _IAT,
     0,
-    (_Va,),
-    ((lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),),
+    (_ipv, _du, _ipv_),
+    ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_})),
 )

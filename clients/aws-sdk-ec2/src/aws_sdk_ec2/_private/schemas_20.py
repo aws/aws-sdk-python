@@ -11,6 +11,7 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
+_vp = "vpc"
 _Va = "Value"
 _va = "value"
 _TS = "TagSpecification"
@@ -21,1599 +22,1544 @@ _sO = "smithy.api#clientOptional"
 _smi = "smithy.api#required"
 _TSa = "TagSpecifications"
 _DR = "DryRun"
-_p = "pending"
 _smit = "smithy.api#output"
-_R = "Return"
-_r = "return"
-_CVEI = "ClientVpnEndpointId"
-_av = "available"
-_de = "deleting"
-_del = "deleted"
+_TGAI = "TransitGatewayAttachmentId"
 _TGI = "TransitGatewayId"
+_tGAI = "transitGatewayAttachmentId"
 _tGI = "transitGatewayId"
 _St = "State"
 _st = "state"
-_as = "associating"
-_ass = "associated"
-_di = "disassociating"
+_SI = "SubnetIds"
 _fa = "failed"
-_mo = "modifying"
+_SIu = "SubnetId"
+_sI = "subnetId"
+_OIw = "OwnerId"
+_oI = "ownerId"
+_Re = "Region"
+_reg = "region"
 _C = "Code"
 _co = "code"
 _Me = "Message"
 _mes = "message"
-_O = "Options"
-_o = "options"
 _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
-_E = "Error"
-_er = "error"
-_Un = "Unsuccessful"
-_un = "unsuccessful"
+_VI = "VpcId"
+_vI = "vpcId"
+_VEI = "VpcEndpointId"
+_SIe = "ServiceId"
 _dRr = "dryRun"
-_act = "active"
-_Ci = "Cidr"
+_CB = "CidrBlock"
+_ICB = "Ipv6CidrBlock"
+_MRM = "MultipathResilienceMode"
+_AMR = "AllowMultipathResilience"
+_VPC = "VpcPeeringConnection"
+_vPC = "vpcPeeringConnection"
+_N = "Name"
+_nam = "name"
+_RAe = "ResourceArn"
+_SN = "ServiceName"
+_sNe = "serviceName"
 _AZ = "AvailabilityZone"
 _aZ = "availabilityZone"
-_EOIGI = "EgressOnlyInternetGatewayId"
-_CGI = "CarrierGatewayId"
-_CNA = "CoreNetworkArn"
-_cNA = "coreNetworkArn"
-_VC = "VpnConnection"
-_vC = "vpnConnection"
-_VG = "VpnGateway"
-_vG = "vpnGateway"
-_Sou = "Source"
-_so = "source"
-_PAKE = "Phase1AdditionalKeyExchanges"
-_PAKES = "Phase1AdditionalKeyExchangeSet"
-_pAKES = "phase1AdditionalKeyExchangeSet"
-_PAKEh = "Phase2AdditionalKeyExchanges"
-_PAKESh = "Phase2AdditionalKeyExchangeSet"
-_pAKESh = "phase2AdditionalKeyExchangeSet"
-_SMt = "StatusMessage"
-_sMt = "statusMessage"
+_AZI = "AvailabilityZoneId"
+_aZI = "availabilityZoneId"
+_SGI = "SecurityGroupId"
+_AZv = "AvailabilityZones"
+_AZS = "AvailabilityZoneSet"
+_aZS = "availabilityZoneSet"
+_AZIv = "AvailabilityZoneIds"
+_AZIS = "AvailabilityZoneIdSet"
+_aZIS = "availabilityZoneIdSet"
+_Vp = "Vpc"
+_VE = "VpcEndpoint"
+_vE = "vpcEndpoint"
+_Reso = "Resource"
+_Mo = "Mode"
+_LUT = "LastUpdateTimestamp"
+_lUT = "lastUpdateTimestamp"
+_sIe = "serviceId"
+_Rea = "Reason"
+_rea = "reason"
+_ipv = "ipv4"
+_ipv_ = "ipv6"
+_OA = "OutpostArn"
 _CTl = "ClientToken"
+_cTl = "clientToken"
 _sT = "smithy.api#idempotencyToken"
-_FAILED = "FAILED"
-_ASCI = "ApplicationStatusCheckId"
-_DOI = "DhcpOptionsId"
-_sU = "smithy.api#Unit"
-_CAe = "CertificateArn"
-_IEWI = "InstanceEventWindowId"
-_IEWS = "InstanceEventWindowState"
-_iEWI = "instanceEventWindowId"
-_ACTIVE = "ACTIVE"
-_IGI = "InternetGatewayId"
-_iGI = "internetGatewayId"
-_smith = "smithy.api#sensitive"
-_VGI = "VpnGatewayId"
-_SUBMITTED = "SUBMITTED"
-_subm = "submitted"
-_MODIFYING = "MODIFYING"
-_CFS = "CurrentFleetState"
-_cFS = "currentFleetState"
-_PFS = "PreviousFleetState"
-_pFS = "previousFleetState"
-_RIep = "ReportId"
-_TIe = "TerminateInstances"
-_UE = "UNEXPECTED_ERROR"
-_uE = "unexpectedError"
-_FII = "FpgaImageId"
+_SGIe = "SecurityGroupIds"
+_IPp = "Ipv6Prefixes"
+_IPpvr = "Ipv4Prefixes"
+_KKI = "KmsKeyId"
+_SIn = "SnapshotId"
+_FR = "FailureReason"
+_fR = "failureReason"
+_sco = "scope"
+_RTIo = "RouteTableId"
+_GIr = "GroupId"
+_IIPI = "Ipv6IpamPoolId"
+_INL = "Ipv6NetmaskLength"
+_ICBNBG = "Ipv6CidrBlockNetworkBorderGroup"
+_IPpvo = "Ipv6Pool"
+_IIPIp = "Ipv4IpamPoolId"
+_INLp = "Ipv4NetmaskLength"
+_APICB = "AmazonProvidedIpv6CidrBlock"
+_aPICB = "amazonProvidedIpv6CidrBlock"
+_gIr = "groupId"
+_G = "Groups"
+_Sc = "Scope"
+_VIo = "VolumeId"
+_vIo = "volumeId"
+_GN = "GroupName"
+_gN = "groupName"
+_En = "Encrypted"
+_enc = "encrypted"
+_kKI = "kmsKeyId"
+_sIn = "snapshotId"
+_VT = "VolumeType"
+_SVI = "SourceVolumeId"
+_Io = "Iops"
+_Si = "Size"
+_MAE = "MultiAttachEnabled"
+_Th = "Throughput"
+_TOA = "TrimOnAttach"
+_oAu = "outpostArn"
+_sVI = "sourceVolumeId"
+_iop = "iops"
+_vT = "volumeType"
+_FRa = "FastRestored"
+_fRa = "fastRestored"
+_mAE = "multiAttachEnabled"
+_thr = "throughput"
+_STs = "SseType"
+_sTs = "sseType"
+_Op = "Operator"
+_oper = "operator"
+_VIR = "VolumeInitializationRate"
+_vIR = "volumeInitializationRate"
+_VAol = "VolumeArn"
+_vA = "volumeArn"
+_MAZC = "MultiAvailabilityZoneConfiguration"
+_mAZC = "multiAvailabilityZoneConfiguration"
+_tOA = "trimOnAttach"
+_siz = "size"
+_CTr = "CreateTime"
+_cTr = "createTime"
 _Att = "Attachments"
-_ASCp = "ApplicationStatusCheck"
-_aSC = "applicationStatusCheck"
-_CMDEI = "CapacityManagerDataExportId"
-_cMDEI = "capacityManagerDataExportId"
-_CGa = "CarrierGateway"
-_cGa = "carrierGateway"
+_AStt = "AttachmentSet"
+_aSt = "attachmentSet"
 _Ty = "Type"
-_DCB = "DestinationCidrBlock"
-_TVSI = "TargetVpcSubnetId"
-_CPIo = "CoipPoolId"
-_CCo = "CoipCidr"
-_cCo = "coipCidr"
-_CP = "CoipPool"
-_cP = "coipPool"
-_cAe = "certificateArn"
-_CGIu = "CustomerGatewayId"
-_cGIu = "customerGatewayId"
+_Ena = "Enabled"
+_DN = "DnsName"
+_dN = "dnsName"
+_i_________________________________________________________________________ = "ipsec_1"
+_ips = "ipsec.1"
 _ty = "type"
-_FIl = "FleetId"
-_fIl = "fleetId"
-_FLI = "FlowLogIds"
-_ICEI = "InstanceConnectEndpointId"
-_ICE = "InstanceConnectEndpoint"
-_iCE = "instanceConnectEndpoint"
-_dCB = "destinationCidrBlock"
-_DELETED = "DELETED"
+_VEC = "VpcEncryptionControl"
+_ITnst = "InstanceTenancy"
+_iTns = "instanceTenancy"
+_IAT = "IpAddressType"
+_du = "dualstack"
+_NIIS = "NetworkInterfaceIdSet"
+_Ip = "Ipv4"
+_cip = "create_in_progress"
+_cip_ = "create-in-progress"
+_cc_ = "create_complete"
+_cc__ = "create-complete"
+_cf________________________ = "create_failed"
+_cf_________________________ = "create-failed"
+_dip_ = "delete_in_progress"
+_dip__ = "delete-in-progress"
+_dc_ = "delete_complete"
+_dc__ = "delete-complete"
+_uip = "update_in_progress"
+_uip_ = "update-in-progress"
+_uc = "update_complete"
+_uc_ = "update-complete"
+_uf = "update_failed"
+_uf_ = "update-failed"
+_NIIe = "NetworkInterfaceIds"
+_nIIS = "networkInterfaceIdSet"
+_iAT = "ipAddressType"
+_dip___ = "disable_in_progress"
+_dip____ = "disable-in-progress"
+_dc___ = "disable_complete"
+_dc____ = "disable-complete"
+_SSIe = "SecondarySubnetId"
+_GS = "GroupSet"
+_gS = "groupSet"
+_IPSpv = "Ipv4PrefixSet"
+_iPS = "ipv4PrefixSet"
+_IPSpvr = "Ipv6PrefixSet"
+_iPSp = "ipv6PrefixSet"
+_sSIe = "secondarySubnetId"
+_SRt = "StateReason"
+_sRt = "stateReason"
+_vEI = "vpcEndpointId"
+_PDNr = "PrivateDnsName"
+_pDNr = "privateDnsName"
+_RMe = "RequesterManaged"
+_rMe = "requesterManaged"
 _ASA = "AmazonSideAsn"
 _aSA = "amazonSideAsn"
-_UP__ = "UP"
-_DOWN = "DOWN"
-_Rout = "Routes"
-_TTGAI = "TransportTransitGatewayAttachmentId"
-_tTGAI = "transportTransitGatewayAttachmentId"
+_RSE = "RouteServerEndpoint"
+_rSE = "routeServerEndpoint"
+_BO = "BgpOptions"
+_bO = "bgpOptions"
+_NLBA = "NetworkLoadBalancerArn"
+_PRee = "PeerRegion"
+_PDo = "PolicyDocument"
+_SISu = "SubnetIdSet"
+_sISu = "subnetIdSet"
+_IPAR = "Ipv4PeerAddressRange"
+_IPARp = "Ipv6PeerAddressRange"
+_VENRSPI = "VirtualEdgeNetworkRouteServerPeerId"
+_VENRSP = "VirtualEdgeNetworkRouteServerPeer"
+_vENRSPI = "virtualEdgeNetworkRouteServerPeerId"
+_VENRSPA = "VirtualEdgeNetworkRouteServerPeerArn"
+_vENRSPA = "virtualEdgeNetworkRouteServerPeerArn"
+_iPAR = "ipv4PeerAddressRange"
+_iPARp = "ipv6PeerAddressRange"
+_CVIr = "CreateVolumeInput"
+_cCVRom = "com.amazonaws.ec2#CreateVolumeRequest"
+_CVOr = "CreateVolumeOutput"
+_cV = "com.amazonaws.ec2#Volume"
+_CVr = "CreateVolume"
+_VECC = "VpcEncryptionControlConfiguration"
+_IGE = "InternetGatewayExclusion"
+_EOIGE = "EgressOnlyInternetGatewayExclusion"
+_NGE = "NatGatewayExclusion"
+_VPGE = "VirtualPrivateGatewayExclusion"
+_VPE = "VpcPeeringExclusion"
+_LE = "LambdaExclusion"
+_VLE = "VpcLatticeExclusion"
+_EFSE = "ElasticFileSystemExclusion"
+_GAE = "GlobalAcceleratorExclusion"
+_AGVE = "ApiGatewayV2Exclusion"
+_CVIre = "CreateVpcInput"
+_cCVRoma = "com.amazonaws.ec2#CreateVpcRequest"
+_CVOre = "CreateVpcOutput"
+_cCVRomam = "com.amazonaws.ec2#CreateVpcResult"
+_CVre = "CreateVpc"
+_IGEM = "InternetGatewayExclusionMode"
+_ab = "allow_bidirectional"
+_ab_ = "allow-bidirectional"
+_ae__ = "allow_egress"
+_ae___ = "allow-egress"
+_CVBPAEI = "CreateVpcBlockPublicAccessExclusionInput"
+_cCVBPAER = "com.amazonaws.ec2#CreateVpcBlockPublicAccessExclusionRequest"
+_VBPAEI = "VpcBlockPublicAccessExclusionId"
+_VBPAES = "VpcBlockPublicAccessExclusionState"
+_VBPAE = "VpcBlockPublicAccessExclusion"
+_EIx = "ExclusionId"
+_eIx = "exclusionId"
+_iGEM = "internetGatewayExclusionMode"
+_rAe = "resourceArn"
+_CTrea = "CreationTimestamp"
+_cTre = "creationTimestamp"
+_DTele = "DeletionTimestamp"
+_dTel = "deletionTimestamp"
+_CVBPAEO = "CreateVpcBlockPublicAccessExclusionOutput"
+_cCVBPAERo = "com.amazonaws.ec2#CreateVpcBlockPublicAccessExclusionResult"
+_vBPAE = "vpcBlockPublicAccessExclusion"
+_CVBPAE = "CreateVpcBlockPublicAccessExclusion"
+_CVECI = "CreateVpcEncryptionControlInput"
+_cCVECR = "com.amazonaws.ec2#CreateVpcEncryptionControlRequest"
+_CVECO = "CreateVpcEncryptionControlOutput"
+_cCVECRo = "com.amazonaws.ec2#CreateVpcEncryptionControlResult"
+_vEC = "vpcEncryptionControl"
+_CVEC = "CreateVpcEncryptionControl"
+_DRIT = "DnsRecordIpType"
+_sd = "service_defined"
+_sd_ = "service-defined"
+_PDSDS = "PrivateDnsSpecifiedDomainSet"
+_DOS = "DnsOptionsSpecification"
+_PDOFIRE = "PrivateDnsOnlyForInboundResolverEndpoint"
+_PDP = "PrivateDnsPreference"
+_PDSD = "PrivateDnsSpecifiedDomains"
+_PDSDr = "PrivateDnsSpecifiedDomain"
+_RCA = "ResourceConfigurationArn"
+_VERTIL = "VpcEndpointRouteTableIdList"
+_VESGIL = "VpcEndpointSecurityGroupIdList"
+_SNAer = "ServiceNetworkArn"
+_SCu = "SubnetConfiguration"
+_Ipv = "Ipv6"
+_SCL = "SubnetConfigurationsList"
+_VESIL = "VpcEndpointSubnetIdList"
+_VET = "VpcEndpointType"
+_Inter = "Interface"
+_Ga = "Gateway"
+_GLB = "GatewayLoadBalancer"
+_SNer = "ServiceNetwork"
+_Tu = "Tunnel"
+_CVEIr = "CreateVpcEndpointInput"
+_cCVER = "com.amazonaws.ec2#CreateVpcEndpointRequest"
+_RTIou = "RouteTableIds"
+_DOn = "DnsOptions"
+_PDE = "PrivateDnsEnabled"
+_SCub = "SubnetConfigurations"
+_SRe = "ServiceRegion"
+_DE = "DnsEntry"
+_HZI = "HostedZoneId"
+_hZI = "hostedZoneId"
+_DES = "DnsEntrySet"
+_dRIT = "dnsRecordIpType"
+_pDOFIRE = "privateDnsOnlyForInboundResolverEndpoint"
+_pDP = "privateDnsPreference"
+_pDSDS = "privateDnsSpecifiedDomainSet"
+_SGIec = "SecurityGroupIdentifier"
+_GIS = "GroupIdentifierSet"
+_SIP = "SubnetIpPrefixes"
+_IPpre = "IpPrefixes"
+_IPSpr = "IpPrefixSet"
+_iPSpr = "ipPrefixSet"
+_SIPL = "SubnetIpPrefixesList"
+_LEa = "LastError"
+_PRT = "PayerResponsibilityType"
+_VEA = "VpcEndpointAccount"
+_vea = "vpc-endpoint-account"
+_RGAe = "ResourceGatewayAccount"
+_rga = "resource-gateway-account"
+_VESA = "VpcEndpointServiceAccount"
+_vesa = "vpc-endpoint-service-account"
+_PRSa = "PayerResponsibilityScope"
+_VECp = "VpcEndpointCharges"
+_vec____ = "vpc-endpoint-charges"
+_RGC = "ResourceGatewayCharges"
+_rgc = "resource-gateway-charges"
+_PRE = "PayerResponsibilityEntry"
+_pRT = "payerResponsibilityType"
+_PRSay = "PayerResponsibilitySet"
+_PAen = "PendingAcceptance"
+_Pen = "Pending"
+_Av = "Available"
+_Del = "Deleting"
+_Dele = "Deleted"
+_Rej = "Rejected"
+_Fai = "Failed"
+_Expi = "Expired"
+_Par = "Partial"
+_vET = "vpcEndpointType"
+_pDo = "policyDocument"
+_RTIS = "RouteTableIdSet"
+_rTIS = "routeTableIdSet"
+_dOn = "dnsOptions"
+_pDE = "privateDnsEnabled"
+_DEn = "DnsEntries"
+_dES = "dnsEntrySet"
+_lE = "lastError"
+_sNAer = "serviceNetworkArn"
+_rCA = "resourceConfigurationArn"
+_sRe = "serviceRegion"
+_PRa = "PayerResponsibilities"
+_pRSa = "payerResponsibilitySet"
+_CVEO = "CreateVpcEndpointOutput"
+_cCVERo = "com.amazonaws.ec2#CreateVpcEndpointResult"
+_CVE = "CreateVpcEndpoint"
+_CVECNI = "CreateVpcEndpointConnectionNotificationInput"
+_cCVECNR = "com.amazonaws.ec2#CreateVpcEndpointConnectionNotificationRequest"
+_CNAon = "ConnectionNotificationArn"
+_CEo = "ConnectionEvents"
+_CNS = "ConnectionNotificationState"
+_Dis = "Disabled"
+_CNT = "ConnectionNotificationType"
+_Top = "Topic"
+_CNo = "ConnectionNotification"
+_CNIo = "ConnectionNotificationId"
+_cNIo = "connectionNotificationId"
+_cNT = "connectionNotificationType"
+_cNAo = "connectionNotificationArn"
+_cEo = "connectionEvents"
+_cNS = "connectionNotificationState"
+_CVECNO = "CreateVpcEndpointConnectionNotificationOutput"
+_cCVECNRo = "com.amazonaws.ec2#CreateVpcEndpointConnectionNotificationResult"
+_cN = "connectionNotification"
+_CVECN = "CreateVpcEndpointConnectionNotification"
+_CVESCI = "CreateVpcEndpointServiceConfigurationInput"
+_cCVESCR = "com.amazonaws.ec2#CreateVpcEndpointServiceConfigurationRequest"
+_ARc = "AcceptanceRequired"
+_NLBAe = "NetworkLoadBalancerArns"
+_GLBA = "GatewayLoadBalancerArns"
+_GLBAa = "GatewayLoadBalancerArn"
+_SIAT = "SupportedIpAddressTypes"
+_SIATu = "SupportedIpAddressType"
+_SRu = "SupportedRegions"
+_SRup = "SupportedRegion"
+_PRay = "PayerResponsibility"
+_SOe = "ServiceOwner"
+_DNS = "DnsNameState"
+_PVe = "PendingVerification"
+_pV = "pendingVerification"
+_Ver = "Verified"
+_veri = "verified"
+_PDNC = "PrivateDnsNameConfiguration"
+_SSer = "ServiceState"
+_STe = "ServiceType"
+_STD = "ServiceTypeDetail"
+_sTe = "serviceType"
+_STDS = "ServiceTypeDetailSet"
+_SCT = "ServiceConnectivityType"
+_SRD = "SupportedRegionDetail"
+_sSer = "serviceState"
+_SRSu = "SupportedRegionSet"
+_SCe = "ServiceConfiguration"
+_aRc = "acceptanceRequired"
+_MVE = "ManagesVpcEndpoints"
+_mVE = "managesVpcEndpoints"
+_NLBAS = "NetworkLoadBalancerArnSet"
+_nLBAS = "networkLoadBalancerArnSet"
+_GLBAS = "GatewayLoadBalancerArnSet"
+_gLBAS = "gatewayLoadBalancerArnSet"
+_SIATS = "SupportedIpAddressTypeSet"
+_sIATS = "supportedIpAddressTypeSet"
+_BEDN = "BaseEndpointDnsNames"
+_BEDNS = "BaseEndpointDnsNameSet"
+_bEDNS = "baseEndpointDnsNameSet"
+_pDNC = "privateDnsNameConfiguration"
+_pRa = "payerResponsibility"
+_sRSu = "supportedRegionSet"
+_RAE = "RemoteAccessEnabled"
+_rAE = "remoteAccessEnabled"
+_CVESCO = "CreateVpcEndpointServiceConfigurationOutput"
+_cCVESCRo = "com.amazonaws.ec2#CreateVpcEndpointServiceConfigurationResult"
+_sCe = "serviceConfiguration"
+_CVESCr = "CreateVpcEndpointServiceConfiguration"
+_CPCOR = "CreatePeeringConnectionOptionsRequest"
+_CVPCI = "CreateVpcPeeringConnectionInput"
+_cCVPCR = "com.amazonaws.ec2#CreateVpcPeeringConnectionRequest"
+_RPCO = "RequesterPeeringConnectionOptions"
+_PVI = "PeerVpcId"
+_pVI = "peerVpcId"
+_POI = "PeerOwnerId"
+_pOI = "peerOwnerId"
+_CVPCO = "CreateVpcPeeringConnectionOutput"
+_cCVPCRo = "com.amazonaws.ec2#CreateVpcPeeringConnectionResult"
+_CVPC = "CreateVpcPeeringConnection"
+_VCT = "VpnConcentratorType"
+_CVCI = "CreateVpnConcentratorInput"
+_cCVCR = "com.amazonaws.ec2#CreateVpnConcentratorRequest"
+_VCp = "VpnConcentrator"
 _VCI = "VpnConcentratorId"
 _vCI = "vpnConcentratorId"
-_TIIV = "TunnelInsideIpVersion"
-_LEo = "LogEnabled"
-_LGA = "LogGroupArn"
-_LOF = "LogOutputFormat"
-_BLE = "BgpLogEnabled"
-_BLGA = "BgpLogGroupArn"
-_BLOF = "BgpLogOutputFormat"
-_CWLO = "CloudWatchLogOptions"
-_pSK = "preSharedKey"
-_TICu = "TunnelInsideCidr"
-_TIIC = "TunnelInsideIpv6Cidr"
-_PSK = "PreSharedKey"
-_PLSh = "Phase1LifetimeSeconds"
-_PLSha = "Phase2LifetimeSeconds"
-_RMTS = "RekeyMarginTimeSeconds"
-_RFP = "RekeyFuzzPercentage"
-_RWS = "ReplayWindowSize"
-_PEAha = "Phase1EncryptionAlgorithms"
-_PEAhas = "Phase2EncryptionAlgorithms"
-_PIAha = "Phase1IntegrityAlgorithms"
-_PIAhas = "Phase2IntegrityAlgorithms"
-_PDHGN = "Phase1DHGroupNumbers"
-_PDHGNha = "Phase2DHGroupNumbers"
-_SAt = "StartupAction"
-_LO = "LogOptions"
-_ETLC = "EnableTunnelLifecycleControl"
-_VTOSL = "VpnTunnelOptionsSpecificationsList"
-_VCOS = "VpnConnectionOptionsSpecification"
-_EAna = "EnableAcceleration"
-_TO = "TunnelOptions"
-_LINC = "LocalIpv4NetworkCidr"
-_RINC = "RemoteIpv4NetworkCidr"
-_LINCo = "LocalIpv6NetworkCidr"
-_RINCe = "RemoteIpv6NetworkCidr"
-_OIAT = "OutsideIpAddressType"
-_TB = "TunnelBandwidth"
-_SRO = "StaticRoutesOnly"
-_sRO = "staticRoutesOnly"
-_CVCIr = "CreateVpnConnectionInput"
-_cCVCRom = "com.amazonaws.ec2#CreateVpnConnectionRequest"
-_PSKS = "PreSharedKeyStorage"
-_cGC = "customerGatewayConfiguration"
-_GAS = "GatewayAssociationState"
-_na___ = "not_associated"
-_na____ = "not-associated"
-_IKEVLV = "IKEVersionsListValue"
-_IKEVL = "IKEVersionsList"
-_lEo = "logEnabled"
-_lGA = "logGroupArn"
-_lOF = "logOutputFormat"
-_bLE = "bgpLogEnabled"
-_bLGA = "bgpLogGroupArn"
-_bLOF = "bgpLogOutputFormat"
-_VTLO = "VpnTunnelLogOptions"
-_cWLO = "cloudWatchLogOptions"
-_PDHGNLV = "Phase1DHGroupNumbersListValue"
-_PDHGNL = "Phase1DHGroupNumbersList"
-_PEALV = "Phase1EncryptionAlgorithmsListValue"
-_PEAL = "Phase1EncryptionAlgorithmsList"
-_PIALV = "Phase1IntegrityAlgorithmsListValue"
-_PIAL = "Phase1IntegrityAlgorithmsList"
-_PDHGNLVh = "Phase2DHGroupNumbersListValue"
-_PDHGNLh = "Phase2DHGroupNumbersList"
-_PEALVh = "Phase2EncryptionAlgorithmsListValue"
-_PEALh = "Phase2EncryptionAlgorithmsList"
-_PIALVh = "Phase2IntegrityAlgorithmsListValue"
-_PIALh = "Phase2IntegrityAlgorithmsList"
-_TOu = "TunnelOption"
-_OIA = "OutsideIpAddress"
-_oIA = "outsideIpAddress"
-_tICu = "tunnelInsideCidr"
-_tIIC = "tunnelInsideIpv6Cidr"
-_pLS = "phase1LifetimeSeconds"
-_pLSh = "phase2LifetimeSeconds"
-_rMTS = "rekeyMarginTimeSeconds"
-_rFP = "rekeyFuzzPercentage"
-_rWS = "replayWindowSize"
-_DTS = "DpdTimeoutSeconds"
-_dTS = "dpdTimeoutSeconds"
-_DTA = "DpdTimeoutAction"
-_dTA = "dpdTimeoutAction"
-_PEAS = "Phase1EncryptionAlgorithmSet"
-_pEAS = "phase1EncryptionAlgorithmSet"
-_PEASh = "Phase2EncryptionAlgorithmSet"
-_pEASh = "phase2EncryptionAlgorithmSet"
-_PIASh = "Phase1IntegrityAlgorithmSet"
-_pIASh = "phase1IntegrityAlgorithmSet"
-_PIASha = "Phase2IntegrityAlgorithmSet"
-_pIASha = "phase2IntegrityAlgorithmSet"
-_PDHGNS = "Phase1DHGroupNumberSet"
-_pDHGNS = "phase1DHGroupNumberSet"
-_PDHGNSh = "Phase2DHGroupNumberSet"
-_pDHGNSh = "phase2DHGroupNumberSet"
-_IVk = "IkeVersions"
-_IVS = "IkeVersionSet"
-_iVS = "ikeVersionSet"
-_sAt = "startupAction"
-_lO = "logOptions"
-_eTLC = "enableTunnelLifecycleControl"
-_TOL = "TunnelOptionsList"
-_VCO = "VpnConnectionOptions"
-_eAn = "enableAcceleration"
-_lINC = "localIpv4NetworkCidr"
-_rINC = "remoteIpv4NetworkCidr"
-_lINCo = "localIpv6NetworkCidr"
-_rINCe = "remoteIpv6NetworkCidr"
-_oIAT = "outsideIpAddressType"
-_tIIV = "tunnelInsideIpVersion"
-_TOS = "TunnelOptionSet"
-_tOS = "tunnelOptionSet"
-_tB = "tunnelBandwidth"
-_VSRS = "VpnStaticRouteSource"
-_Stat = "Static"
-_VSpn = "VpnState"
-_VSR = "VpnStaticRoute"
-_VSRL = "VpnStaticRouteList"
-_TSe = "TelemetryStatus"
-_VTg = "VgwTelemetry"
-_ARC = "AcceptedRouteCount"
-_aRC = "acceptedRouteCount"
-_LSC = "LastStatusChange"
-_lSC = "lastStatusChange"
-_VTL = "VgwTelemetryList"
-_Ca = "Category"
-_cat = "category"
-_CNAA = "CoreNetworkAttachmentArn"
-_cNAA = "coreNetworkAttachmentArn"
-_gAS = "gatewayAssociationState"
-_rout = "routes"
-_vTg = "vgwTelemetry"
-_PSKA = "PreSharedKeyArn"
-_pSKA = "preSharedKeyArn"
-_VCIp = "VpnConnectionId"
-_vCIp = "vpnConnectionId"
-_CGC = "CustomerGatewayConfiguration"
-_vGI = "vpnGatewayId"
-_CVCOr = "CreateVpnConnectionOutput"
-_cCVCRoma = "com.amazonaws.ec2#CreateVpnConnectionResult"
-_CVCr = "CreateVpnConnection"
-_CVCRI = "CreateVpnConnectionRouteInput"
-_cCVCRR = "com.amazonaws.ec2#CreateVpnConnectionRouteRequest"
-_CVCRO = "CreateVpnConnectionRouteOutput"
-_CVCR = "CreateVpnConnectionRoute"
-_CVGI = "CreateVpnGatewayInput"
-_cCVGR = "com.amazonaws.ec2#CreateVpnGatewayRequest"
-_VALp = "VpcAttachmentList"
-_VAp = "VpcAttachments"
-_attac = "attachments"
-_CVGO = "CreateVpnGatewayOutput"
-_cCVGRo = "com.amazonaws.ec2#CreateVpnGatewayResult"
-_CVG = "CreateVpnGateway"
-_DASCI = "DeleteApplicationStatusCheckInput"
-_cDASCR = "com.amazonaws.ec2#DeleteApplicationStatusCheckRequest"
-_DASCO = "DeleteApplicationStatusCheckOutput"
-_cDASCRo = "com.amazonaws.ec2#DeleteApplicationStatusCheckResult"
-_DASC = "DeleteApplicationStatusCheck"
-_DCMDEI = "DeleteCapacityManagerDataExportInput"
-_cDCMDER = "com.amazonaws.ec2#DeleteCapacityManagerDataExportRequest"
-_DCMDEO = "DeleteCapacityManagerDataExportOutput"
-_cDCMDERo = "com.amazonaws.ec2#DeleteCapacityManagerDataExportResult"
-_DCMDE = "DeleteCapacityManagerDataExport"
-_DCGI = "DeleteCarrierGatewayInput"
-_cDCGR = "com.amazonaws.ec2#DeleteCarrierGatewayRequest"
-_DCGO = "DeleteCarrierGatewayOutput"
-_cDCGRo = "com.amazonaws.ec2#DeleteCarrierGatewayResult"
-_DCG = "DeleteCarrierGateway"
-_DCVEI = "DeleteClientVpnEndpointInput"
-_cDCVER = "com.amazonaws.ec2#DeleteClientVpnEndpointRequest"
-_DCVEO = "DeleteClientVpnEndpointOutput"
-_cDCVERo = "com.amazonaws.ec2#DeleteClientVpnEndpointResult"
-_DCVE = "DeleteClientVpnEndpoint"
-_DCVEAPI = "DeleteClientVpnEndpointAuthorizationPolicyInput"
-_cDCVEAPR = "com.amazonaws.ec2#DeleteClientVpnEndpointAuthorizationPolicyRequest"
-_DCVEAPO = "DeleteClientVpnEndpointAuthorizationPolicyOutput"
-_cDCVEAPRo = "com.amazonaws.ec2#DeleteClientVpnEndpointAuthorizationPolicyResult"
-_DCVEAP = "DeleteClientVpnEndpointAuthorizationPolicy"
-_DCVRI = "DeleteClientVpnRouteInput"
-_cDCVRR = "com.amazonaws.ec2#DeleteClientVpnRouteRequest"
-_DCVRO = "DeleteClientVpnRouteOutput"
-_cDCVRRo = "com.amazonaws.ec2#DeleteClientVpnRouteResult"
-_DCVR = "DeleteClientVpnRoute"
-_DCCI = "DeleteCoipCidrInput"
-_cDCCR = "com.amazonaws.ec2#DeleteCoipCidrRequest"
-_DCCO = "DeleteCoipCidrOutput"
-_cDCCRo = "com.amazonaws.ec2#DeleteCoipCidrResult"
-_DCC = "DeleteCoipCidr"
-_DCPI = "DeleteCoipPoolInput"
-_cDCPR = "com.amazonaws.ec2#DeleteCoipPoolRequest"
-_DCPO = "DeleteCoipPoolOutput"
-_cDCPRo = "com.amazonaws.ec2#DeleteCoipPoolResult"
-_DCP = "DeleteCoipPool"
-_DCGIe = "DeleteCustomerGatewayInput"
-_cDCGRom = "com.amazonaws.ec2#DeleteCustomerGatewayRequest"
-_DCGOe = "DeleteCustomerGatewayOutput"
-_DCGe = "DeleteCustomerGateway"
-_DDOIe = "DeleteDhcpOptionsInput"
-_cDDOR = "com.amazonaws.ec2#DeleteDhcpOptionsRequest"
-_DDOO = "DeleteDhcpOptionsOutput"
-_DDO = "DeleteDhcpOptions"
-_DEOIGI = "DeleteEgressOnlyInternetGatewayInput"
-_cDEOIGR = "com.amazonaws.ec2#DeleteEgressOnlyInternetGatewayRequest"
-_DEOIGO = "DeleteEgressOnlyInternetGatewayOutput"
-_cDEOIGRo = "com.amazonaws.ec2#DeleteEgressOnlyInternetGatewayResult"
-_RCe = "ReturnCode"
-_rC = "returnCode"
-_DEOIG = "DeleteEgressOnlyInternetGateway"
-_FISl = "FleetIdSet"
-_DFI = "DeleteFleetsInput"
-_cDFR = "com.amazonaws.ec2#DeleteFleetsRequest"
-_FIle = "FleetIds"
-_FSC = "FleetStateCode"
-_DR_ = "DELETED_RUNNING"
-_dr = "deleted_running"
-_DTI = "DELETED_TERMINATING_INSTANCES"
-_dt_ = "deleted_terminating"
-_DFSI = "DeleteFleetSuccessItem"
-_DFSS = "DeleteFleetSuccessSet"
-_DFEC = "DeleteFleetErrorCode"
-_FIDNE = "FLEET_ID_DOES_NOT_EXIST"
-_fIDNE = "fleetIdDoesNotExist"
-_FIM = "FLEET_ID_MALFORMED"
-_fIM = "fleetIdMalformed"
-_FNIDS = "FLEET_NOT_IN_DELETABLE_STATE"
-_fNIDS = "fleetNotInDeletableState"
-_DFE = "DeleteFleetError"
-_DFEI = "DeleteFleetErrorItem"
-_DFES = "DeleteFleetErrorSet"
-_DFO = "DeleteFleetsOutput"
-_cDFRo = "com.amazonaws.ec2#DeleteFleetsResult"
-_SFD = "SuccessfulFleetDeletions"
-_SFDS = "SuccessfulFleetDeletionSet"
-_sFDS = "successfulFleetDeletionSet"
-_UFD = "UnsuccessfulFleetDeletions"
-_UFDS = "UnsuccessfulFleetDeletionSet"
-_uFDS = "unsuccessfulFleetDeletionSet"
-_DFe = "DeleteFleets"
-_VFLI = "VpcFlowLogId"
-_FLIL = "FlowLogIdList"
-_DFLI = "DeleteFlowLogsInput"
-_cDFLR = "com.amazonaws.ec2#DeleteFlowLogsRequest"
-_FLIl = "FlowLogId"
-_DFLO = "DeleteFlowLogsOutput"
-_cDFLRo = "com.amazonaws.ec2#DeleteFlowLogsResult"
-_DFL = "DeleteFlowLogs"
-_DFII = "DeleteFpgaImageInput"
-_cDFIR = "com.amazonaws.ec2#DeleteFpgaImageRequest"
-_DFIO = "DeleteFpgaImageOutput"
-_cDFIRo = "com.amazonaws.ec2#DeleteFpgaImageResult"
-_DFIe = "DeleteFpgaImage"
-_DIURI = "DeleteImageUsageReportInput"
-_cDIURR = "com.amazonaws.ec2#DeleteImageUsageReportRequest"
-_DIURO = "DeleteImageUsageReportOutput"
-_cDIURRo = "com.amazonaws.ec2#DeleteImageUsageReportResult"
-_DIUR = "DeleteImageUsageReport"
-_DICEI = "DeleteInstanceConnectEndpointInput"
-_cDICER = "com.amazonaws.ec2#DeleteInstanceConnectEndpointRequest"
-_DICEO = "DeleteInstanceConnectEndpointOutput"
-_cDICERo = "com.amazonaws.ec2#DeleteInstanceConnectEndpointResult"
-_DICE = "DeleteInstanceConnectEndpoint"
-_DIEWI = "DeleteInstanceEventWindowInput"
-_cDIEWR = "com.amazonaws.ec2#DeleteInstanceEventWindowRequest"
-_FD = "ForceDelete"
-_IEWSC = "InstanceEventWindowStateChange"
-_DIEWO = "DeleteInstanceEventWindowOutput"
-_cDIEWRo = "com.amazonaws.ec2#DeleteInstanceEventWindowResult"
-_iEWS = "instanceEventWindowState"
-_DIEW = "DeleteInstanceEventWindow"
-_DIGI = "DeleteInternetGatewayInput"
-_cDIGR = "com.amazonaws.ec2#DeleteInternetGatewayRequest"
-_DIGO = "DeleteInternetGatewayOutput"
-_DIG = "DeleteInternetGateway"
+_CVCO = "CreateVpnConcentratorOutput"
+_cCVCRo = "com.amazonaws.ec2#CreateVpnConcentratorResult"
+_vCp = "vpnConcentrator"
+_CVC = "CreateVpnConcentrator"
 
-CUSTOMER_GATEWAY_ID: StaticSchema = (3, n0, _CGIu, 0)
+VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ID: StaticSchema = (3, n0, _VENRSPI, 0)
 
-VPN_TUNNEL_OPTIONS_SPECIFICATIONS_LIST: StaticSchema = (
-    16,
-    n0,
-    _VTOSL,
-    0,
-    (_me,),
-    ((lambda: schemas.VPN_TUNNEL_OPTIONS_SPECIFICATION, 0),),
-)
-
-VPN_CONNECTION_OPTIONS_SPECIFICATION: StaticSchema = (
+VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER: StaticSchema = (
     18,
     n0,
-    _VCOS,
-    0,
-    (_EAna, _TIIV, _TO, _LINC, _RINC, _LINCo, _RINCe, _OIAT, _TTGAI, _TB, _SRO),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.TUNNEL_INSIDE_IP_VERSION, 0),
-        (VPN_TUNNEL_OPTIONS_SPECIFICATIONS_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID, 0),
-        (lambda: schemas.VPN_TUNNEL_BANDWIDTH, 0),
-        (lambda: schemas.BOOLEAN, {_aQN: _SRO, _sN: _sRO}),
-    ),
-)
-
-CREATE_VPN_CONNECTION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CVCIr,
-    {_sSI: _cCVCRom, _sm: None},
-    (_CGIu, _Ty, _VGI, _TGI, _VCI, _TSa, _PSKS, _DR, _O),
-    (
-        (CUSTOMER_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.VPN_GATEWAY_ID, 0),
-        (lambda: schemas.TRANSIT_GATEWAY_ID, 0),
-        (lambda: schemas.VPN_CONCENTRATOR_ID, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (VPN_CONNECTION_OPTIONS_SPECIFICATION, {_aQN: _O, _sN: _o}),
-    ),
-)
-
-CREATE_VPN_CONNECTION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CVCOr,
-    {_sSI: _cCVCRoma, _smit: None},
-    (_VC,),
-    ((lambda: VPN_CONNECTION, {_aQN: _VC, _sN: _vC}),),
-)
-
-CREATE_VPN_CONNECTION: StaticOperationSchema = (
-    23,
-    n0,
-    _CVCr,
-    0,
-    CREATE_VPN_CONNECTION_INPUT,
-    CREATE_VPN_CONNECTION_OUTPUT,
-    (),
-)
-
-CUSTOMER_GATEWAY_CONFIGURATION: StaticSchema = (3, n0, _cGC, 4)
-
-GATEWAY_ASSOCIATION_STATE: StaticSchema = (
-    14,
-    n0,
-    _GAS,
-    0,
-    (_ass, _na___, _as, _di),
-    ((-1, {_sV: _ass}), (-1, {_sV: _na____}), (-1, {_sV: _as}), (-1, {_sV: _di})),
-)
-
-IKE_VERSIONS_LIST_VALUE: StaticSchema = (
-    18,
-    n0,
-    _IKEVLV,
-    0,
-    (_Va,),
-    ((lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),),
-)
-
-IKE_VERSIONS_LIST: StaticSchema = (
-    16,
-    n0,
-    _IKEVL,
-    0,
-    (_me,),
-    ((IKE_VERSIONS_LIST_VALUE, {_sN: _i}),),
-)
-
-CLOUD_WATCH_LOG_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _CWLO,
-    0,
-    (_LEo, _LGA, _LOF, _BLE, _BLGA, _BLOF),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _LEo, _sN: _lEo}),
-        (lambda: schemas.STRING, {_aQN: _LGA, _sN: _lGA}),
-        (lambda: schemas.STRING, {_aQN: _LOF, _sN: _lOF}),
-        (lambda: schemas.BOOLEAN, {_aQN: _BLE, _sN: _bLE}),
-        (lambda: schemas.STRING, {_aQN: _BLGA, _sN: _bLGA}),
-        (lambda: schemas.STRING, {_aQN: _BLOF, _sN: _bLOF}),
-    ),
-)
-
-VPN_TUNNEL_LOG_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _VTLO,
-    0,
-    (_CWLO,),
-    ((CLOUD_WATCH_LOG_OPTIONS, {_aQN: _CWLO, _sN: _cWLO}),),
-)
-
-PHASE1_DH_GROUP_NUMBERS_LIST_VALUE: StaticSchema = (
-    18,
-    n0,
-    _PDHGNLV,
-    0,
-    (_Va,),
-    ((lambda: schemas.INTEGER, {_aQN: _Va, _sN: _va}),),
-)
-
-PHASE1_DH_GROUP_NUMBERS_LIST: StaticSchema = (
-    16,
-    n0,
-    _PDHGNL,
-    0,
-    (_me,),
-    ((PHASE1_DH_GROUP_NUMBERS_LIST_VALUE, {_sN: _i}),),
-)
-
-PHASE1_ENCRYPTION_ALGORITHMS_LIST_VALUE: StaticSchema = (
-    18,
-    n0,
-    _PEALV,
-    0,
-    (_Va,),
-    ((lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),),
-)
-
-PHASE1_ENCRYPTION_ALGORITHMS_LIST: StaticSchema = (
-    16,
-    n0,
-    _PEAL,
-    0,
-    (_me,),
-    ((PHASE1_ENCRYPTION_ALGORITHMS_LIST_VALUE, {_sN: _i}),),
-)
-
-PHASE1_INTEGRITY_ALGORITHMS_LIST_VALUE: StaticSchema = (
-    18,
-    n0,
-    _PIALV,
-    0,
-    (_Va,),
-    ((lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),),
-)
-
-PHASE1_INTEGRITY_ALGORITHMS_LIST: StaticSchema = (
-    16,
-    n0,
-    _PIAL,
-    0,
-    (_me,),
-    ((PHASE1_INTEGRITY_ALGORITHMS_LIST_VALUE, {_sN: _i}),),
-)
-
-PHASE2_DH_GROUP_NUMBERS_LIST_VALUE: StaticSchema = (
-    18,
-    n0,
-    _PDHGNLVh,
-    0,
-    (_Va,),
-    ((lambda: schemas.INTEGER, {_aQN: _Va, _sN: _va}),),
-)
-
-PHASE2_DH_GROUP_NUMBERS_LIST: StaticSchema = (
-    16,
-    n0,
-    _PDHGNLh,
-    0,
-    (_me,),
-    ((PHASE2_DH_GROUP_NUMBERS_LIST_VALUE, {_sN: _i}),),
-)
-
-PHASE2_ENCRYPTION_ALGORITHMS_LIST_VALUE: StaticSchema = (
-    18,
-    n0,
-    _PEALVh,
-    0,
-    (_Va,),
-    ((lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),),
-)
-
-PHASE2_ENCRYPTION_ALGORITHMS_LIST: StaticSchema = (
-    16,
-    n0,
-    _PEALh,
-    0,
-    (_me,),
-    ((PHASE2_ENCRYPTION_ALGORITHMS_LIST_VALUE, {_sN: _i}),),
-)
-
-PHASE2_INTEGRITY_ALGORITHMS_LIST_VALUE: StaticSchema = (
-    18,
-    n0,
-    _PIALVh,
-    0,
-    (_Va,),
-    ((lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),),
-)
-
-PHASE2_INTEGRITY_ALGORITHMS_LIST: StaticSchema = (
-    16,
-    n0,
-    _PIALh,
-    0,
-    (_me,),
-    ((PHASE2_INTEGRITY_ALGORITHMS_LIST_VALUE, {_sN: _i}),),
-)
-
-TUNNEL_OPTION: StaticSchema = (
-    18,
-    n0,
-    _TOu,
+    _VENRSP,
     0,
     (
-        _OIA,
-        _TICu,
-        _TIIC,
-        _PSK,
-        _PLSh,
-        _PLSha,
-        _RMTS,
-        _RFP,
-        _RWS,
-        _DTS,
-        _DTA,
-        _PEAha,
-        _PEAhas,
-        _PIAha,
-        _PIAhas,
-        _PDHGN,
-        _PDHGNha,
-        _IVk,
-        _SAt,
-        _LO,
-        _ETLC,
-        _PAKE,
-        _PAKEh,
-    ),
-    (
-        (lambda: schemas.STRING, {_aQN: _OIA, _sN: _oIA}),
-        (lambda: schemas.STRING, {_aQN: _TICu, _sN: _tICu}),
-        (lambda: schemas.STRING, {_aQN: _TIIC, _sN: _tIIC}),
-        (lambda: schemas.PRE_SHARED_KEY, {_aQN: _PSK, _sN: _pSK}),
-        (lambda: schemas.INTEGER, {_aQN: _PLSh, _sN: _pLS}),
-        (lambda: schemas.INTEGER, {_aQN: _PLSha, _sN: _pLSh}),
-        (lambda: schemas.INTEGER, {_aQN: _RMTS, _sN: _rMTS}),
-        (lambda: schemas.INTEGER, {_aQN: _RFP, _sN: _rFP}),
-        (lambda: schemas.INTEGER, {_aQN: _RWS, _sN: _rWS}),
-        (lambda: schemas.INTEGER, {_aQN: _DTS, _sN: _dTS}),
-        (lambda: schemas.STRING, {_aQN: _DTA, _sN: _dTA}),
-        (PHASE1_ENCRYPTION_ALGORITHMS_LIST, {_aQN: _PEAS, _sN: _pEAS}),
-        (PHASE2_ENCRYPTION_ALGORITHMS_LIST, {_aQN: _PEASh, _sN: _pEASh}),
-        (PHASE1_INTEGRITY_ALGORITHMS_LIST, {_aQN: _PIASh, _sN: _pIASh}),
-        (PHASE2_INTEGRITY_ALGORITHMS_LIST, {_aQN: _PIASha, _sN: _pIASha}),
-        (PHASE1_DH_GROUP_NUMBERS_LIST, {_aQN: _PDHGNS, _sN: _pDHGNS}),
-        (PHASE2_DH_GROUP_NUMBERS_LIST, {_aQN: _PDHGNSh, _sN: _pDHGNSh}),
-        (IKE_VERSIONS_LIST, {_aQN: _IVS, _sN: _iVS}),
-        (lambda: schemas.STRING, {_aQN: _SAt, _sN: _sAt}),
-        (VPN_TUNNEL_LOG_OPTIONS, {_aQN: _LO, _sN: _lO}),
-        (lambda: schemas.BOOLEAN, {_aQN: _ETLC, _sN: _eTLC}),
-        (lambda: schemas.ADDITIONAL_KEY_EXCHANGES_LIST, {_aQN: _PAKES, _sN: _pAKES}),
-        (lambda: schemas.ADDITIONAL_KEY_EXCHANGES_LIST, {_aQN: _PAKESh, _sN: _pAKESh}),
-    ),
-)
-
-TUNNEL_OPTIONS_LIST: StaticSchema = (
-    16,
-    n0,
-    _TOL,
-    0,
-    (_me,),
-    ((TUNNEL_OPTION, {_sN: _i}),),
-)
-
-VPN_CONNECTION_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _VCO,
-    0,
-    (_EAna, _SRO, _LINC, _RINC, _LINCo, _RINCe, _OIAT, _TTGAI, _TIIV, _TO, _TB),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _EAna, _sN: _eAn}),
-        (lambda: schemas.BOOLEAN, {_aQN: _SRO, _sN: _sRO}),
-        (lambda: schemas.STRING, {_aQN: _LINC, _sN: _lINC}),
-        (lambda: schemas.STRING, {_aQN: _RINC, _sN: _rINC}),
-        (lambda: schemas.STRING, {_aQN: _LINCo, _sN: _lINCo}),
-        (lambda: schemas.STRING, {_aQN: _RINCe, _sN: _rINCe}),
-        (lambda: schemas.STRING, {_aQN: _OIAT, _sN: _oIAT}),
-        (lambda: schemas.STRING, {_aQN: _TTGAI, _sN: _tTGAI}),
-        (lambda: schemas.TUNNEL_INSIDE_IP_VERSION, {_aQN: _TIIV, _sN: _tIIV}),
-        (TUNNEL_OPTIONS_LIST, {_aQN: _TOS, _sN: _tOS}),
-        (lambda: schemas.VPN_TUNNEL_BANDWIDTH, {_aQN: _TB, _sN: _tB}),
-    ),
-)
-
-VPN_STATIC_ROUTE_SOURCE: StaticSchema = (
-    14,
-    n0,
-    _VSRS,
-    0,
-    (_Stat,),
-    ((-1, {_sV: _Stat}),),
-)
-
-VPN_STATE: StaticSchema = (
-    14,
-    n0,
-    _VSpn,
-    0,
-    (_p, _av, _de, _del),
-    ((-1, {_sV: _p}), (-1, {_sV: _av}), (-1, {_sV: _de}), (-1, {_sV: _del})),
-)
-
-VPN_STATIC_ROUTE: StaticSchema = (
-    18,
-    n0,
-    _VSR,
-    0,
-    (_DCB, _Sou, _St),
-    (
-        (lambda: schemas.STRING, {_aQN: _DCB, _sN: _dCB}),
-        (VPN_STATIC_ROUTE_SOURCE, {_aQN: _Sou, _sN: _so}),
-        (VPN_STATE, {_aQN: _St, _sN: _st}),
-    ),
-)
-
-VPN_STATIC_ROUTE_LIST: StaticSchema = (
-    16,
-    n0,
-    _VSRL,
-    0,
-    (_me,),
-    ((VPN_STATIC_ROUTE, {_sN: _i}),),
-)
-
-TELEMETRY_STATUS: StaticSchema = (
-    14,
-    n0,
-    _TSe,
-    0,
-    (_UP__, _DOWN),
-    ((-1, {_sV: _UP__}), (-1, {_sV: _DOWN})),
-)
-
-VGW_TELEMETRY: StaticSchema = (
-    18,
-    n0,
-    _VTg,
-    0,
-    (_ARC, _LSC, _OIA, _Sta, _SMt, _CAe),
-    (
-        (lambda: schemas.INTEGER, {_aQN: _ARC, _sN: _aRC}),
-        (lambda: schemas.DATE_TIME, {_aQN: _LSC, _sN: _lSC}),
-        (lambda: schemas.STRING, {_aQN: _OIA, _sN: _oIA}),
-        (TELEMETRY_STATUS, {_aQN: _Sta, _sN: _sta}),
-        (lambda: schemas.STRING, {_aQN: _SMt, _sN: _sMt}),
-        (lambda: schemas.STRING, {_aQN: _CAe, _sN: _cAe}),
-    ),
-)
-
-VGW_TELEMETRY_LIST: StaticSchema = (
-    16,
-    n0,
-    _VTL,
-    0,
-    (_me,),
-    ((VGW_TELEMETRY, {_sN: _i}),),
-)
-
-VPN_CONNECTION: StaticSchema = (
-    18,
-    n0,
-    _VC,
-    0,
-    (
-        _Ca,
-        _TGI,
-        _VCI,
-        _CNA,
-        _CNAA,
-        _GAS,
-        _O,
-        _Rout,
-        _Tag,
-        _VTg,
-        _PSKA,
-        _VCIp,
+        _VENRSPI,
+        _VENRSPA,
+        _SSIe,
+        _OIw,
+        _AZI,
+        _AZ,
+        _ASA,
+        _IPAR,
+        _IPARp,
+        _BO,
         _St,
-        _CGC,
-        _Ty,
-        _CGIu,
-        _VGI,
+        _SRt,
+        _Tag,
+        _RSE,
     ),
     (
-        (lambda: schemas.STRING, {_aQN: _Ca, _sN: _cat}),
-        (lambda: schemas.STRING, {_aQN: _TGI, _sN: _tGI}),
-        (lambda: schemas.STRING, {_aQN: _VCI, _sN: _vCI}),
-        (lambda: schemas.STRING, {_aQN: _CNA, _sN: _cNA}),
-        (lambda: schemas.STRING, {_aQN: _CNAA, _sN: _cNAA}),
-        (GATEWAY_ASSOCIATION_STATE, {_aQN: _GAS, _sN: _gAS}),
-        (VPN_CONNECTION_OPTIONS, {_aQN: _O, _sN: _o}),
-        (VPN_STATIC_ROUTE_LIST, {_aQN: _Rout, _sN: _rout}),
+        (VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ID, {_aQN: _VENRSPI, _sN: _vENRSPI}),
+        (lambda: schemas.STRING, {_aQN: _VENRSPA, _sN: _vENRSPA}),
+        (lambda: schemas.SECONDARY_SUBNET_ID, {_aQN: _SSIe, _sN: _sSIe}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.LONG, {_aQN: _ASA, _sN: _aSA}),
+        (lambda: schemas.STRING, {_aQN: _IPAR, _sN: _iPAR}),
+        (lambda: schemas.STRING, {_aQN: _IPARp, _sN: _iPARp}),
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BGP_OPTIONS,
+            {_aQN: _BO, _sN: _bO},
+        ),
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_STATE,
+            {_aQN: _St, _sN: _st},
+        ),
+        (lambda: schemas.STRING, {_aQN: _SRt, _sN: _sRt}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (VGW_TELEMETRY_LIST, {_aQN: _VTg, _sN: _vTg}),
-        (lambda: schemas.STRING, {_aQN: _PSKA, _sN: _pSKA}),
-        (lambda: schemas.STRING, {_aQN: _VCIp, _sN: _vCIp}),
-        (VPN_STATE, {_aQN: _St, _sN: _st}),
-        (CUSTOMER_GATEWAY_CONFIGURATION, {_aQN: _CGC, _sN: _cGC}),
-        (lambda: schemas.GATEWAY_TYPE, {_aQN: _Ty, _sN: _ty}),
-        (lambda: schemas.STRING, {_aQN: _CGIu, _sN: _cGIu}),
-        (lambda: schemas.STRING, {_aQN: _VGI, _sN: _vGI}),
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ENDPOINT,
+            {_aQN: _RSE, _sN: _rSE},
+        ),
     ),
 )
 
-VPN_CONNECTION_ID: StaticSchema = (3, n0, _VCIp, 0)
-
-CREATE_VPN_CONNECTION_ROUTE_INPUT: StaticSchema = (
+CREATE_VOLUME_INPUT: StaticSchema = (
     18,
     n0,
-    _CVCRI,
-    {_sSI: _cCVCRR, _sm: None},
-    (_DCB, _VCIp),
+    _CVIr,
+    {_sSI: _cCVRom, _sm: None},
     (
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (VPN_CONNECTION_ID, {_sO: None, _smi: None}),
+        _AZ,
+        _AZI,
+        _En,
+        _Io,
+        _KKI,
+        _OA,
+        _Si,
+        _SIn,
+        _VT,
+        _TSa,
+        _MAE,
+        _Th,
+        _CTl,
+        _VIR,
+        _Op,
+        _MAZC,
+        _TOA,
+        _DR,
+    ),
+    (
+        (lambda: schemas.AVAILABILITY_ZONE_NAME, 0),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
+        (lambda: schemas.BOOLEAN, {_aQN: _En, _sN: _enc}),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.SNAPSHOT_ID, 0),
+        (lambda: schemas.VOLUME_TYPE, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.OPERATOR_REQUEST, 0),
+        (lambda: schemas.MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION_REQUEST, 0),
+        (lambda: schemas.TRIM_ON_ATTACH, 0),
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
     ),
 )
 
-CREATE_VPN_CONNECTION_ROUTE_OUTPUT: StaticSchema = (
+CREATE_VOLUME_OUTPUT: StaticSchema = (
     18,
     n0,
-    _CVCRO,
-    {_sSI: _sU, _smit: None},
+    _CVOr,
+    {_sSI: _cV, _smit: None},
+    (
+        _AZI,
+        _OA,
+        _SVI,
+        _Io,
+        _Tag,
+        _VT,
+        _FRa,
+        _MAE,
+        _Th,
+        _STs,
+        _Op,
+        _VIR,
+        _VAol,
+        _OIw,
+        _MAZC,
+        _TOA,
+        _VIo,
+        _Si,
+        _SIn,
+        _AZ,
+        _St,
+        _CTr,
+        _Att,
+        _En,
+        _KKI,
+    ),
+    (
+        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.STRING, {_aQN: _OA, _sN: _oAu}),
+        (lambda: schemas.STRING, {_aQN: _SVI, _sN: _sVI}),
+        (lambda: schemas.INTEGER, {_aQN: _Io, _sN: _iop}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.VOLUME_TYPE, {_aQN: _VT, _sN: _vT}),
+        (lambda: schemas.BOOLEAN, {_aQN: _FRa, _sN: _fRa}),
+        (lambda: schemas.BOOLEAN, {_aQN: _MAE, _sN: _mAE}),
+        (lambda: schemas.INTEGER, {_aQN: _Th, _sN: _thr}),
+        (lambda: schemas.SSE_TYPE, {_aQN: _STs, _sN: _sTs}),
+        (lambda: schemas.OPERATOR_RESPONSE, {_aQN: _Op, _sN: _oper}),
+        (lambda: schemas.INTEGER, {_aQN: _VIR, _sN: _vIR}),
+        (lambda: schemas.STRING, {_aQN: _VAol, _sN: _vA}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (
+            lambda: schemas.MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION,
+            {_aQN: _MAZC, _sN: _mAZC},
+        ),
+        (lambda: schemas.TRIM_ON_ATTACH, {_aQN: _TOA, _sN: _tOA}),
+        (lambda: schemas.STRING, {_aQN: _VIo, _sN: _vIo}),
+        (lambda: schemas.INTEGER, {_aQN: _Si, _sN: _siz}),
+        (lambda: schemas.STRING, {_aQN: _SIn, _sN: _sIn}),
+        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.VOLUME_STATE, {_aQN: _Sta, _sN: _sta}),
+        (lambda: schemas.DATE_TIME, {_aQN: _CTr, _sN: _cTr}),
+        (lambda: schemas.VOLUME_ATTACHMENT_LIST, {_aQN: _AStt, _sN: _aSt}),
+        (lambda: schemas.BOOLEAN, {_aQN: _En, _sN: _enc}),
+        (lambda: schemas.STRING, {_aQN: _KKI, _sN: _kKI}),
+    ),
 )
 
-CREATE_VPN_CONNECTION_ROUTE: StaticOperationSchema = (
+CREATE_VOLUME: StaticOperationSchema = (
     23,
     n0,
-    _CVCR,
+    _CVr,
     0,
-    CREATE_VPN_CONNECTION_ROUTE_INPUT,
-    CREATE_VPN_CONNECTION_ROUTE_OUTPUT,
+    CREATE_VOLUME_INPUT,
+    CREATE_VOLUME_OUTPUT,
     (),
 )
 
-CREATE_VPN_GATEWAY_INPUT: StaticSchema = (
+VPC_ENCRYPTION_CONTROL_CONFIGURATION: StaticSchema = (
     18,
     n0,
-    _CVGI,
-    {_sSI: _cCVGR, _sm: None},
-    (_AZ, _Ty, _TSa, _ASA, _DR),
+    _VECC,
+    0,
+    (_Mo, _IGE, _EOIGE, _NGE, _VPGE, _VPE, _LE, _VLE, _EFSE, _GAE, _AGVE),
+    (
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_MODE, {_sO: None, _smi: None}),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+        (lambda: schemas.VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT, 0),
+    ),
+)
+
+CREATE_VPC_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CVIre,
+    {_sSI: _cCVRoma, _sm: None},
+    (
+        _CB,
+        _IPpvo,
+        _ICB,
+        _IIPIp,
+        _INLp,
+        _IIPI,
+        _INL,
+        _ICBNBG,
+        _VEC,
+        _TSa,
+        _DR,
+        _ITnst,
+        _APICB,
+    ),
     (
         (lambda: schemas.STRING, 0),
-        (lambda: schemas.GATEWAY_TYPE, {_sO: None, _smi: None}),
+        (lambda: schemas.IPV6_POOL_EC2_ID, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.IPAM_POOL_ID, 0),
+        (lambda: schemas.NETMASK_LENGTH, 0),
+        (lambda: schemas.IPAM_POOL_ID, 0),
+        (lambda: schemas.NETMASK_LENGTH, 0),
+        (lambda: schemas.STRING, 0),
+        (VPC_ENCRYPTION_CONTROL_CONFIGURATION, 0),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.LONG, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+        (lambda: schemas.TENANCY, {_aQN: _ITnst, _sN: _iTns}),
+        (lambda: schemas.BOOLEAN, {_aQN: _APICB, _sN: _aPICB}),
     ),
 )
 
-CREATE_VPN_GATEWAY_OUTPUT: StaticSchema = (
+CREATE_VPC_OUTPUT: StaticSchema = (
     18,
     n0,
-    _CVGO,
-    {_sSI: _cCVGRo, _smit: None},
-    (_VG,),
-    ((lambda: VPN_GATEWAY, {_aQN: _VG, _sN: _vG}),),
+    _CVOre,
+    {_sSI: _cCVRomam, _smit: None},
+    (_Vp,),
+    ((lambda: schemas.VPC, {_aQN: _Vp, _sN: _vp}),),
 )
 
-CREATE_VPN_GATEWAY: StaticOperationSchema = (
+CREATE_VPC: StaticOperationSchema = (
     23,
     n0,
-    _CVG,
+    _CVre,
     0,
-    CREATE_VPN_GATEWAY_INPUT,
-    CREATE_VPN_GATEWAY_OUTPUT,
+    CREATE_VPC_INPUT,
+    CREATE_VPC_OUTPUT,
     (),
 )
 
-VPC_ATTACHMENT_LIST: StaticSchema = (
-    16,
+INTERNET_GATEWAY_EXCLUSION_MODE: StaticSchema = (
+    14,
     n0,
-    _VALp,
+    _IGEM,
     0,
-    (_me,),
-    ((lambda: schemas.VPC_ATTACHMENT, {_sN: _i}),),
+    (_ab, _ae__),
+    ((-1, {_sV: _ab_}), (-1, {_sV: _ae___})),
 )
 
-VPN_GATEWAY: StaticSchema = (
+CREATE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_INPUT: StaticSchema = (
     18,
     n0,
-    _VG,
-    0,
-    (_ASA, _Tag, _VGI, _St, _Ty, _AZ, _VAp),
+    _CVBPAEI,
+    {_sSI: _cCVBPAER, _sm: None},
+    (_DR, _SIu, _VI, _IGEM, _TSa),
     (
-        (lambda: schemas.LONG, {_aQN: _ASA, _sN: _aSA}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.STRING, {_aQN: _VGI, _sN: _vGI}),
-        (VPN_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.GATEWAY_TYPE, {_aQN: _Ty, _sN: _ty}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (VPC_ATTACHMENT_LIST, {_aQN: _Att, _sN: _attac}),
-    ),
-)
-
-DELETE_APPLICATION_STATUS_CHECK_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DASCI,
-    {_sSI: _cDASCR, _sm: None},
-    (_ASCI, _CTl, _DR),
-    (
-        (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 2),
         (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_APPLICATION_STATUS_CHECK_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DASCO,
-    {_sSI: _cDASCRo, _smit: None},
-    (_ASCp,),
-    (
-        (
-            lambda: schemas.APPLICATION_STATUS_CHECK_RESPONSE_OBJECT,
-            {_aQN: _ASCp, _sN: _aSC},
-        ),
-    ),
-)
-
-DELETE_APPLICATION_STATUS_CHECK: StaticOperationSchema = (
-    23,
-    n0,
-    _DASC,
-    0,
-    DELETE_APPLICATION_STATUS_CHECK_INPUT,
-    DELETE_APPLICATION_STATUS_CHECK_OUTPUT,
-    (),
-)
-
-DELETE_CAPACITY_MANAGER_DATA_EXPORT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCMDEI,
-    {_sSI: _cDCMDER, _sm: None},
-    (_CMDEI, _DR),
-    (
-        (lambda: schemas.CAPACITY_MANAGER_DATA_EXPORT_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_CAPACITY_MANAGER_DATA_EXPORT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCMDEO,
-    {_sSI: _cDCMDERo, _smit: None},
-    (_CMDEI,),
-    ((lambda: schemas.CAPACITY_MANAGER_DATA_EXPORT_ID, {_aQN: _CMDEI, _sN: _cMDEI}),),
-)
-
-DELETE_CAPACITY_MANAGER_DATA_EXPORT: StaticOperationSchema = (
-    23,
-    n0,
-    _DCMDE,
-    0,
-    DELETE_CAPACITY_MANAGER_DATA_EXPORT_INPUT,
-    DELETE_CAPACITY_MANAGER_DATA_EXPORT_OUTPUT,
-    (),
-)
-
-DELETE_CARRIER_GATEWAY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCGI,
-    {_sSI: _cDCGR, _sm: None},
-    (_CGI, _DR),
-    (
-        (lambda: schemas.CARRIER_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_CARRIER_GATEWAY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCGO,
-    {_sSI: _cDCGRo, _smit: None},
-    (_CGa,),
-    ((lambda: schemas.CARRIER_GATEWAY, {_aQN: _CGa, _sN: _cGa}),),
-)
-
-DELETE_CARRIER_GATEWAY: StaticOperationSchema = (
-    23,
-    n0,
-    _DCG,
-    0,
-    DELETE_CARRIER_GATEWAY_INPUT,
-    DELETE_CARRIER_GATEWAY_OUTPUT,
-    (),
-)
-
-DELETE_CLIENT_VPN_ENDPOINT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCVEI,
-    {_sSI: _cDCVER, _sm: None},
-    (_CVEI, _DR),
-    (
-        (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_CLIENT_VPN_ENDPOINT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCVEO,
-    {_sSI: _cDCVERo, _smit: None},
-    (_Sta,),
-    ((lambda: schemas.CLIENT_VPN_ENDPOINT_STATUS, {_aQN: _Sta, _sN: _sta}),),
-)
-
-DELETE_CLIENT_VPN_ENDPOINT: StaticOperationSchema = (
-    23,
-    n0,
-    _DCVE,
-    0,
-    DELETE_CLIENT_VPN_ENDPOINT_INPUT,
-    DELETE_CLIENT_VPN_ENDPOINT_OUTPUT,
-    (),
-)
-
-DELETE_CLIENT_VPN_ENDPOINT_AUTHORIZATION_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCVEAPI,
-    {_sSI: _cDCVEAPR, _sm: None},
-    (_CVEI, _DR),
-    (
-        (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_CLIENT_VPN_ENDPOINT_AUTHORIZATION_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCVEAPO,
-    {_sSI: _cDCVEAPRo, _smit: None},
-    (_Sta,),
-    (
-        (
-            lambda: schemas.CLIENT_VPN_AUTHORIZATION_POLICY_STATUS,
-            {_aQN: _Sta, _sN: _sta},
-        ),
-    ),
-)
-
-DELETE_CLIENT_VPN_ENDPOINT_AUTHORIZATION_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _DCVEAP,
-    0,
-    DELETE_CLIENT_VPN_ENDPOINT_AUTHORIZATION_POLICY_INPUT,
-    DELETE_CLIENT_VPN_ENDPOINT_AUTHORIZATION_POLICY_OUTPUT,
-    (),
-)
-
-DELETE_CLIENT_VPN_ROUTE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCVRI,
-    {_sSI: _cDCVRR, _sm: None},
-    (_CVEI, _TVSI, _DCB, _DR),
-    (
-        (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
         (lambda: schemas.SUBNET_ID, 0),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VPC_ID, 0),
+        (INTERNET_GATEWAY_EXCLUSION_MODE, {_sO: None, _smi: None}),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
     ),
 )
 
-DELETE_CLIENT_VPN_ROUTE_OUTPUT: StaticSchema = (
+CREATE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_OUTPUT: StaticSchema = (
     18,
     n0,
-    _DCVRO,
-    {_sSI: _cDCVRRo, _smit: None},
-    (_Sta,),
-    ((lambda: schemas.CLIENT_VPN_ROUTE_STATUS, {_aQN: _Sta, _sN: _sta}),),
+    _CVBPAEO,
+    {_sSI: _cCVBPAERo, _smit: None},
+    (_VBPAE,),
+    ((lambda: VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION, {_aQN: _VBPAE, _sN: _vBPAE}),),
 )
 
-DELETE_CLIENT_VPN_ROUTE: StaticOperationSchema = (
+CREATE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION: StaticOperationSchema = (
     23,
     n0,
-    _DCVR,
+    _CVBPAE,
     0,
-    DELETE_CLIENT_VPN_ROUTE_INPUT,
-    DELETE_CLIENT_VPN_ROUTE_OUTPUT,
+    CREATE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_INPUT,
+    CREATE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_OUTPUT,
     (),
 )
 
-DELETE_COIP_CIDR_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCCI,
-    {_sSI: _cDCCR, _sm: None},
-    (_Ci, _CPIo, _DR),
-    (
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.IPV4_POOL_COIP_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
+VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_ID: StaticSchema = (3, n0, _VBPAEI, 0)
 
-DELETE_COIP_CIDR_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCCO,
-    {_sSI: _cDCCRo, _smit: None},
-    (_CCo,),
-    ((lambda: schemas.COIP_CIDR, {_aQN: _CCo, _sN: _cCo}),),
-)
-
-DELETE_COIP_CIDR: StaticOperationSchema = (
-    23,
-    n0,
-    _DCC,
-    0,
-    DELETE_COIP_CIDR_INPUT,
-    DELETE_COIP_CIDR_OUTPUT,
-    (),
-)
-
-DELETE_COIP_POOL_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCPI,
-    {_sSI: _cDCPR, _sm: None},
-    (_CPIo, _DR),
-    (
-        (lambda: schemas.IPV4_POOL_COIP_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_COIP_POOL_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCPO,
-    {_sSI: _cDCPRo, _smit: None},
-    (_CP,),
-    ((lambda: schemas.COIP_POOL, {_aQN: _CP, _sN: _cP}),),
-)
-
-DELETE_COIP_POOL: StaticOperationSchema = (
-    23,
-    n0,
-    _DCP,
-    0,
-    DELETE_COIP_POOL_INPUT,
-    DELETE_COIP_POOL_OUTPUT,
-    (),
-)
-
-DELETE_CUSTOMER_GATEWAY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCGIe,
-    {_sSI: _cDCGRom, _sm: None},
-    (_CGIu, _DR),
-    (
-        (CUSTOMER_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-    ),
-)
-
-DELETE_CUSTOMER_GATEWAY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCGOe,
-    {_sSI: _sU, _smit: None},
-)
-
-DELETE_CUSTOMER_GATEWAY: StaticOperationSchema = (
-    23,
-    n0,
-    _DCGe,
-    0,
-    DELETE_CUSTOMER_GATEWAY_INPUT,
-    DELETE_CUSTOMER_GATEWAY_OUTPUT,
-    (),
-)
-
-DHCP_OPTIONS_ID: StaticSchema = (3, n0, _DOI, 0)
-
-DELETE_DHCP_OPTIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDOIe,
-    {_sSI: _cDDOR, _sm: None},
-    (_DOI, _DR),
-    (
-        (DHCP_OPTIONS_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-    ),
-)
-
-DELETE_DHCP_OPTIONS_OUTPUT: StaticSchema = (18, n0, _DDOO, {_sSI: _sU, _smit: None})
-
-DELETE_DHCP_OPTIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDO,
-    0,
-    DELETE_DHCP_OPTIONS_INPUT,
-    DELETE_DHCP_OPTIONS_OUTPUT,
-    (),
-)
-
-DELETE_EGRESS_ONLY_INTERNET_GATEWAY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DEOIGI,
-    {_sSI: _cDEOIGR, _sm: None},
-    (_DR, _EOIGI),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.EGRESS_ONLY_INTERNET_GATEWAY_ID, {_sO: None, _smi: None}),
-    ),
-)
-
-DELETE_EGRESS_ONLY_INTERNET_GATEWAY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DEOIGO,
-    {_sSI: _cDEOIGRo, _smit: None},
-    (_RCe,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _RCe, _sN: _rC}),),
-)
-
-DELETE_EGRESS_ONLY_INTERNET_GATEWAY: StaticOperationSchema = (
-    23,
-    n0,
-    _DEOIG,
-    0,
-    DELETE_EGRESS_ONLY_INTERNET_GATEWAY_INPUT,
-    DELETE_EGRESS_ONLY_INTERNET_GATEWAY_OUTPUT,
-    (),
-)
-
-FLEET_ID_SET: StaticSchema = (
-    16,
-    n0,
-    _FISl,
-    0,
-    (_me,),
-    ((lambda: schemas.FLEET_ID, 0),),
-)
-
-DELETE_FLEETS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DFI,
-    {_sSI: _cDFR, _sm: None},
-    (_DR, _FIle, _TIe),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (FLEET_ID_SET, {_sN: _FIl, _sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, {_sO: None, _smi: None}),
-    ),
-)
-
-DELETE_FLEETS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DFO,
-    {_sSI: _cDFRo, _smit: None},
-    (_SFD, _UFD),
-    (
-        (lambda: DELETE_FLEET_SUCCESS_SET, {_aQN: _SFDS, _sN: _sFDS}),
-        (lambda: DELETE_FLEET_ERROR_SET, {_aQN: _UFDS, _sN: _uFDS}),
-    ),
-)
-
-DELETE_FLEETS: StaticOperationSchema = (
-    23,
-    n0,
-    _DFe,
-    0,
-    DELETE_FLEETS_INPUT,
-    DELETE_FLEETS_OUTPUT,
-    (),
-)
-
-FLEET_STATE_CODE: StaticSchema = (
+VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_STATE: StaticSchema = (
     14,
     n0,
-    _FSC,
+    _VBPAES,
     0,
-    (_SUBMITTED, _ACTIVE, _DELETED, _FAILED, _DR_, _DTI, _MODIFYING),
     (
-        (-1, {_sV: _subm}),
-        (-1, {_sV: _act}),
-        (-1, {_sV: _del}),
-        (-1, {_sV: _fa}),
-        (-1, {_sV: _dr}),
-        (-1, {_sV: _dt_}),
-        (-1, {_sV: _mo}),
+        _cip,
+        _cc_,
+        _cf________________________,
+        _uip,
+        _uc,
+        _uf,
+        _dip_,
+        _dc_,
+        _dip___,
+        _dc___,
+    ),
+    (
+        (-1, {_sV: _cip_}),
+        (-1, {_sV: _cc__}),
+        (-1, {_sV: _cf_________________________}),
+        (-1, {_sV: _uip_}),
+        (-1, {_sV: _uc_}),
+        (-1, {_sV: _uf_}),
+        (-1, {_sV: _dip__}),
+        (-1, {_sV: _dc__}),
+        (-1, {_sV: _dip____}),
+        (-1, {_sV: _dc____}),
     ),
 )
 
-DELETE_FLEET_SUCCESS_ITEM: StaticSchema = (
+VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION: StaticSchema = (
     18,
     n0,
-    _DFSI,
+    _VBPAE,
     0,
-    (_CFS, _PFS, _FIl),
+    (_EIx, _IGEM, _RAe, _St, _Rea, _CTrea, _LUT, _DTele, _Tag),
     (
-        (FLEET_STATE_CODE, {_aQN: _CFS, _sN: _cFS}),
-        (FLEET_STATE_CODE, {_aQN: _PFS, _sN: _pFS}),
-        (lambda: schemas.FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
+        (VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_ID, {_aQN: _EIx, _sN: _eIx}),
+        (INTERNET_GATEWAY_EXCLUSION_MODE, {_aQN: _IGEM, _sN: _iGEM}),
+        (lambda: schemas.RESOURCE_ARN, {_aQN: _RAe, _sN: _rAe}),
+        (VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _Rea, _sN: _rea}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CTrea, _sN: _cTre}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LUT, _sN: _lUT}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _DTele, _sN: _dTel}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
     ),
 )
 
-DELETE_FLEET_SUCCESS_SET: StaticSchema = (
-    16,
+CREATE_VPC_ENCRYPTION_CONTROL_INPUT: StaticSchema = (
+    18,
     n0,
-    _DFSS,
-    0,
-    (_me,),
-    ((DELETE_FLEET_SUCCESS_ITEM, {_sN: _i}),),
+    _CVECI,
+    {_sSI: _cCVECR, _sm: None},
+    (_DR, _VI, _TSa),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VPC_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+    ),
 )
 
-DELETE_FLEET_ERROR_CODE: StaticSchema = (
+CREATE_VPC_ENCRYPTION_CONTROL_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CVECO,
+    {_sSI: _cCVECRo, _smit: None},
+    (_VEC,),
+    ((lambda: schemas.VPC_ENCRYPTION_CONTROL, {_aQN: _VEC, _sN: _vEC}),),
+)
+
+CREATE_VPC_ENCRYPTION_CONTROL: StaticOperationSchema = (
+    23,
+    n0,
+    _CVEC,
+    0,
+    CREATE_VPC_ENCRYPTION_CONTROL_INPUT,
+    CREATE_VPC_ENCRYPTION_CONTROL_OUTPUT,
+    (),
+)
+
+DNS_RECORD_IP_TYPE: StaticSchema = (
     14,
     n0,
-    _DFEC,
+    _DRIT,
     0,
-    (_FIDNE, _FIM, _FNIDS, _UE),
-    ((-1, {_sV: _fIDNE}), (-1, {_sV: _fIM}), (-1, {_sV: _fNIDS}), (-1, {_sV: _uE})),
+    (_ipv, _du, _ipv_, _sd),
+    ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_}), (-1, {_sV: _sd_})),
 )
 
-DELETE_FLEET_ERROR: StaticSchema = (
+PRIVATE_DNS_SPECIFIED_DOMAIN_SET: StaticSchema = (
+    16,
+    n0,
+    _PDSDS,
+    0,
+    (_me,),
+    ((lambda: schemas.STRING, {_sN: _i}),),
+)
+
+DNS_OPTIONS_SPECIFICATION: StaticSchema = (
     18,
     n0,
-    _DFE,
+    _DOS,
     0,
-    (_C, _Me),
+    (_DRIT, _PDOFIRE, _PDP, _PDSD),
     (
-        (DELETE_FLEET_ERROR_CODE, {_aQN: _C, _sN: _co}),
+        (DNS_RECORD_IP_TYPE, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 0),
+        (PRIVATE_DNS_SPECIFIED_DOMAIN_SET, {_sN: _PDSDr}),
+    ),
+)
+
+RESOURCE_CONFIGURATION_ARN: StaticSchema = (3, n0, _RCA, 0)
+
+VPC_ENDPOINT_ROUTE_TABLE_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _VERTIL,
+    0,
+    (_me,),
+    ((lambda: schemas.ROUTE_TABLE_ID, {_sN: _i}),),
+)
+
+VPC_ENDPOINT_SECURITY_GROUP_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _VESGIL,
+    0,
+    (_me,),
+    ((lambda: schemas.SECURITY_GROUP_ID, {_sN: _i}),),
+)
+
+SERVICE_NETWORK_ARN: StaticSchema = (3, n0, _SNAer, 0)
+
+SUBNET_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _SCu,
+    0,
+    (_SIu, _Ip, _Ipv),
+    (
+        (lambda: schemas.SUBNET_ID, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+SUBNET_CONFIGURATIONS_LIST: StaticSchema = (
+    16,
+    n0,
+    _SCL,
+    0,
+    (_me,),
+    ((SUBNET_CONFIGURATION, {_sN: _i}),),
+)
+
+VPC_ENDPOINT_SUBNET_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _VESIL,
+    0,
+    (_me,),
+    ((lambda: schemas.SUBNET_ID, {_sN: _i}),),
+)
+
+VPC_ENDPOINT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _VET,
+    0,
+    (_Inter, _Ga, _GLB, _Reso, _SNer, _Tu),
+    (
+        (-1, {_sV: _Inter}),
+        (-1, {_sV: _Ga}),
+        (-1, {_sV: _GLB}),
+        (-1, {_sV: _Reso}),
+        (-1, {_sV: _SNer}),
+        (-1, {_sV: _Tu}),
+    ),
+)
+
+CREATE_VPC_ENDPOINT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CVEIr,
+    {_sSI: _cCVER, _sm: None},
+    (
+        _DR,
+        _VET,
+        _VI,
+        _SN,
+        _PDo,
+        _RTIou,
+        _SI,
+        _SGIe,
+        _IAT,
+        _DOn,
+        _CTl,
+        _PDE,
+        _TSa,
+        _SCub,
+        _SNAer,
+        _RCA,
+        _SRe,
+    ),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (VPC_ENDPOINT_TYPE, 0),
+        (lambda: schemas.VPC_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (VPC_ENDPOINT_ROUTE_TABLE_ID_LIST, {_sN: _RTIo}),
+        (VPC_ENDPOINT_SUBNET_ID_LIST, {_sN: _SIu}),
+        (VPC_ENDPOINT_SECURITY_GROUP_ID_LIST, {_sN: _SGI}),
+        (lambda: schemas.IP_ADDRESS_TYPE, 0),
+        (DNS_OPTIONS_SPECIFICATION, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (SUBNET_CONFIGURATIONS_LIST, {_sN: _SCu}),
+        (SERVICE_NETWORK_ARN, 0),
+        (RESOURCE_CONFIGURATION_ARN, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+CREATE_VPC_ENDPOINT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CVEO,
+    {_sSI: _cCVERo, _smit: None},
+    (_VE, _CTl),
+    (
+        (lambda: VPC_ENDPOINT, {_aQN: _VE, _sN: _vE}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_VPC_ENDPOINT: StaticOperationSchema = (
+    23,
+    n0,
+    _CVE,
+    0,
+    CREATE_VPC_ENDPOINT_INPUT,
+    CREATE_VPC_ENDPOINT_OUTPUT,
+    (),
+)
+
+DNS_ENTRY: StaticSchema = (
+    18,
+    n0,
+    _DE,
+    0,
+    (_DN, _HZI),
+    (
+        (lambda: schemas.STRING, {_aQN: _DN, _sN: _dN}),
+        (lambda: schemas.STRING, {_aQN: _HZI, _sN: _hZI}),
+    ),
+)
+
+DNS_ENTRY_SET: StaticSchema = (16, n0, _DES, 0, (_me,), ((DNS_ENTRY, {_sN: _i}),))
+
+DNS_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _DOn,
+    0,
+    (_DRIT, _PDOFIRE, _PDP, _PDSD),
+    (
+        (DNS_RECORD_IP_TYPE, {_aQN: _DRIT, _sN: _dRIT}),
+        (lambda: schemas.BOOLEAN, {_aQN: _PDOFIRE, _sN: _pDOFIRE}),
+        (lambda: schemas.STRING, {_aQN: _PDP, _sN: _pDP}),
+        (PRIVATE_DNS_SPECIFIED_DOMAIN_SET, {_aQN: _PDSDS, _sN: _pDSDS}),
+    ),
+)
+
+SECURITY_GROUP_IDENTIFIER: StaticSchema = (
+    18,
+    n0,
+    _SGIec,
+    0,
+    (_GIr, _GN),
+    (
+        (lambda: schemas.STRING, {_aQN: _GIr, _sN: _gIr}),
+        (lambda: schemas.STRING, {_aQN: _GN, _sN: _gN}),
+    ),
+)
+
+GROUP_IDENTIFIER_SET: StaticSchema = (
+    16,
+    n0,
+    _GIS,
+    0,
+    (_me,),
+    ((SECURITY_GROUP_IDENTIFIER, {_sN: _i}),),
+)
+
+SUBNET_IP_PREFIXES: StaticSchema = (
+    18,
+    n0,
+    _SIP,
+    0,
+    (_SIu, _IPpre),
+    (
+        (lambda: schemas.STRING, {_aQN: _SIu, _sN: _sI}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _IPSpr, _sN: _iPSpr}),
+    ),
+)
+
+SUBNET_IP_PREFIXES_LIST: StaticSchema = (
+    16,
+    n0,
+    _SIPL,
+    0,
+    (_me,),
+    ((SUBNET_IP_PREFIXES, {_sN: _i}),),
+)
+
+LAST_ERROR: StaticSchema = (
+    18,
+    n0,
+    _LEa,
+    0,
+    (_Me, _C),
+    (
         (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
+        (lambda: schemas.STRING, {_aQN: _C, _sN: _co}),
     ),
 )
 
-DELETE_FLEET_ERROR_ITEM: StaticSchema = (
+PAYER_RESPONSIBILITY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _PRT,
+    0,
+    (_VEA, _RGAe, _VESA),
+    ((-1, {_sV: _vea}), (-1, {_sV: _rga}), (-1, {_sV: _vesa})),
+)
+
+PAYER_RESPONSIBILITY_SCOPE: StaticSchema = (
+    14,
+    n0,
+    _PRSa,
+    0,
+    (_VECp, _RGC),
+    ((-1, {_sV: _vec____}), (-1, {_sV: _rgc})),
+)
+
+PAYER_RESPONSIBILITY_ENTRY: StaticSchema = (
     18,
     n0,
-    _DFEI,
+    _PRE,
     0,
-    (_E, _FIl),
+    (_Sc, _PRT),
     (
-        (DELETE_FLEET_ERROR, {_aQN: _E, _sN: _er}),
-        (lambda: schemas.FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
+        (PAYER_RESPONSIBILITY_SCOPE, {_aQN: _Sc, _sN: _sco}),
+        (PAYER_RESPONSIBILITY_TYPE, {_aQN: _PRT, _sN: _pRT}),
     ),
 )
 
-DELETE_FLEET_ERROR_SET: StaticSchema = (
+PAYER_RESPONSIBILITY_SET: StaticSchema = (
     16,
     n0,
-    _DFES,
+    _PRSay,
     0,
     (_me,),
-    ((DELETE_FLEET_ERROR_ITEM, {_sN: _i}),),
+    ((PAYER_RESPONSIBILITY_ENTRY, {_sN: _i}),),
 )
 
-VPC_FLOW_LOG_ID: StaticSchema = (3, n0, _VFLI, 0)
+STATE: StaticSchema = (
+    14,
+    n0,
+    _St,
+    0,
+    (_PAen, _Pen, _Av, _Del, _Dele, _Rej, _Fai, _Expi, _Par),
+    (
+        (-1, {_sV: _PAen}),
+        (-1, {_sV: _Pen}),
+        (-1, {_sV: _Av}),
+        (-1, {_sV: _Del}),
+        (-1, {_sV: _Dele}),
+        (-1, {_sV: _Rej}),
+        (-1, {_sV: _Fai}),
+        (-1, {_sV: _Expi}),
+        (-1, {_sV: _Par}),
+    ),
+)
 
-FLOW_LOG_ID_LIST: StaticSchema = (
+VPC_ENDPOINT: StaticSchema = (
+    18,
+    n0,
+    _VE,
+    0,
+    (
+        _VEI,
+        _VET,
+        _VI,
+        _SN,
+        _St,
+        _PDo,
+        _RTIou,
+        _SI,
+        _G,
+        _IAT,
+        _DOn,
+        _PDE,
+        _RMe,
+        _NIIe,
+        _DEn,
+        _CTrea,
+        _Tag,
+        _OIw,
+        _LEa,
+        _IPpvr,
+        _IPp,
+        _FR,
+        _SNAer,
+        _RCA,
+        _SRe,
+        _PRa,
+    ),
+    (
+        (lambda: schemas.STRING, {_aQN: _VEI, _sN: _vEI}),
+        (VPC_ENDPOINT_TYPE, {_aQN: _VET, _sN: _vET}),
+        (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
+        (lambda: schemas.STRING, {_aQN: _SN, _sN: _sNe}),
+        (STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _PDo, _sN: _pDo}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _RTIS, _sN: _rTIS}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _SISu, _sN: _sISu}),
+        (GROUP_IDENTIFIER_SET, {_aQN: _GS, _sN: _gS}),
+        (lambda: schemas.IP_ADDRESS_TYPE, {_aQN: _IAT, _sN: _iAT}),
+        (DNS_OPTIONS, {_aQN: _DOn, _sN: _dOn}),
+        (lambda: schemas.BOOLEAN, {_aQN: _PDE, _sN: _pDE}),
+        (lambda: schemas.BOOLEAN, {_aQN: _RMe, _sN: _rMe}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _NIIS, _sN: _nIIS}),
+        (DNS_ENTRY_SET, {_aQN: _DES, _sN: _dES}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CTrea, _sN: _cTre}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (LAST_ERROR, {_aQN: _LEa, _sN: _lE}),
+        (SUBNET_IP_PREFIXES_LIST, {_aQN: _IPSpv, _sN: _iPS}),
+        (SUBNET_IP_PREFIXES_LIST, {_aQN: _IPSpvr, _sN: _iPSp}),
+        (lambda: schemas.STRING, {_aQN: _FR, _sN: _fR}),
+        (SERVICE_NETWORK_ARN, {_aQN: _SNAer, _sN: _sNAer}),
+        (RESOURCE_CONFIGURATION_ARN, {_aQN: _RCA, _sN: _rCA}),
+        (lambda: schemas.STRING, {_aQN: _SRe, _sN: _sRe}),
+        (PAYER_RESPONSIBILITY_SET, {_aQN: _PRSay, _sN: _pRSa}),
+    ),
+)
+
+CREATE_VPC_ENDPOINT_CONNECTION_NOTIFICATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CVECNI,
+    {_sSI: _cCVECNR, _sm: None},
+    (_DR, _SIe, _VEI, _CNAon, _CEo, _CTl),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VPC_ENDPOINT_SERVICE_ID, 0),
+        (lambda: schemas.VPC_ENDPOINT_ID, 0),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.VALUE_STRING_LIST, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+CREATE_VPC_ENDPOINT_CONNECTION_NOTIFICATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CVECNO,
+    {_sSI: _cCVECNRo, _smit: None},
+    (_CNo, _CTl),
+    (
+        (lambda: CONNECTION_NOTIFICATION, {_aQN: _CNo, _sN: _cN}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_VPC_ENDPOINT_CONNECTION_NOTIFICATION: StaticOperationSchema = (
+    23,
+    n0,
+    _CVECN,
+    0,
+    CREATE_VPC_ENDPOINT_CONNECTION_NOTIFICATION_INPUT,
+    CREATE_VPC_ENDPOINT_CONNECTION_NOTIFICATION_OUTPUT,
+    (),
+)
+
+CONNECTION_NOTIFICATION_STATE: StaticSchema = (
+    14,
+    n0,
+    _CNS,
+    0,
+    (_Ena, _Dis),
+    ((-1, {_sV: _Ena}), (-1, {_sV: _Dis})),
+)
+
+CONNECTION_NOTIFICATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CNT,
+    0,
+    (_Top,),
+    ((-1, {_sV: _Top}),),
+)
+
+CONNECTION_NOTIFICATION: StaticSchema = (
+    18,
+    n0,
+    _CNo,
+    0,
+    (_CNIo, _SIe, _VEI, _CNT, _CNAon, _CEo, _CNS, _SRe),
+    (
+        (lambda: schemas.STRING, {_aQN: _CNIo, _sN: _cNIo}),
+        (lambda: schemas.STRING, {_aQN: _SIe, _sN: _sIe}),
+        (lambda: schemas.STRING, {_aQN: _VEI, _sN: _vEI}),
+        (CONNECTION_NOTIFICATION_TYPE, {_aQN: _CNT, _sN: _cNT}),
+        (lambda: schemas.STRING, {_aQN: _CNAon, _sN: _cNAo}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _CEo, _sN: _cEo}),
+        (CONNECTION_NOTIFICATION_STATE, {_aQN: _CNS, _sN: _cNS}),
+        (lambda: schemas.STRING, {_aQN: _SRe, _sN: _sRe}),
+    ),
+)
+
+CREATE_VPC_ENDPOINT_SERVICE_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CVESCI,
+    {_sSI: _cCVESCR, _sm: None},
+    (_DR, _ARc, _PDNr, _NLBAe, _GLBA, _SIAT, _SRu, _CTl, _TSa),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.VALUE_STRING_LIST, {_sN: _NLBA}),
+        (lambda: schemas.VALUE_STRING_LIST, {_sN: _GLBAa}),
+        (lambda: schemas.VALUE_STRING_LIST, {_sN: _SIATu}),
+        (lambda: schemas.VALUE_STRING_LIST, {_sN: _SRup}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+    ),
+)
+
+CREATE_VPC_ENDPOINT_SERVICE_CONFIGURATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CVESCO,
+    {_sSI: _cCVESCRo, _smit: None},
+    (_SCe, _CTl),
+    (
+        (lambda: SERVICE_CONFIGURATION, {_aQN: _SCe, _sN: _sCe}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_VPC_ENDPOINT_SERVICE_CONFIGURATION: StaticOperationSchema = (
+    23,
+    n0,
+    _CVESCr,
+    0,
+    CREATE_VPC_ENDPOINT_SERVICE_CONFIGURATION_INPUT,
+    CREATE_VPC_ENDPOINT_SERVICE_CONFIGURATION_OUTPUT,
+    (),
+)
+
+PAYER_RESPONSIBILITY: StaticSchema = (14, n0, _PRay, 0, (_SOe,), ((-1, {_sV: _SOe}),))
+
+DNS_NAME_STATE: StaticSchema = (
+    14,
+    n0,
+    _DNS,
+    0,
+    (_PVe, _Ver, _Fai),
+    ((-1, {_sV: _pV}), (-1, {_sV: _veri}), (-1, {_sV: _fa})),
+)
+
+PRIVATE_DNS_NAME_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _PDNC,
+    0,
+    (_St, _Ty, _Va, _N),
+    (
+        (DNS_NAME_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _Ty, _sN: _ty}),
+        (lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),
+        (lambda: schemas.STRING, {_aQN: _N, _sN: _nam}),
+    ),
+)
+
+SERVICE_STATE: StaticSchema = (
+    14,
+    n0,
+    _SSer,
+    0,
+    (_Pen, _Av, _Del, _Dele, _Fai),
+    (
+        (-1, {_sV: _Pen}),
+        (-1, {_sV: _Av}),
+        (-1, {_sV: _Del}),
+        (-1, {_sV: _Dele}),
+        (-1, {_sV: _Fai}),
+    ),
+)
+
+SERVICE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _STe,
+    0,
+    (_Inter, _Ga, _GLB),
+    ((-1, {_sV: _Inter}), (-1, {_sV: _Ga}), (-1, {_sV: _GLB})),
+)
+
+SERVICE_TYPE_DETAIL: StaticSchema = (
+    18,
+    n0,
+    _STD,
+    0,
+    (_STe,),
+    ((SERVICE_TYPE, {_aQN: _STe, _sN: _sTe}),),
+)
+
+SERVICE_TYPE_DETAIL_SET: StaticSchema = (
     16,
     n0,
-    _FLIL,
+    _STDS,
     0,
     (_me,),
-    ((VPC_FLOW_LOG_ID, {_sN: _i}),),
+    ((SERVICE_TYPE_DETAIL, {_sN: _i}),),
 )
 
-DELETE_FLOW_LOGS_INPUT: StaticSchema = (
+SERVICE_CONNECTIVITY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _SCT,
+    0,
+    (_ipv, _ipv_),
+    ((-1, {_sV: _ipv}), (-1, {_sV: _ipv_})),
+)
+
+SUPPORTED_IP_ADDRESS_TYPES: StaticSchema = (
+    16,
+    n0,
+    _SIAT,
+    0,
+    (_me,),
+    ((SERVICE_CONNECTIVITY_TYPE, {_sN: _i}),),
+)
+
+SUPPORTED_REGION_DETAIL: StaticSchema = (
     18,
     n0,
-    _DFLI,
-    {_sSI: _cDFLR, _sm: None},
-    (_DR, _FLI),
+    _SRD,
+    0,
+    (_Re, _SSer),
     (
-        (lambda: schemas.BOOLEAN, 0),
-        (FLOW_LOG_ID_LIST, {_sN: _FLIl, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _Re, _sN: _reg}),
+        (lambda: schemas.STRING, {_aQN: _SSer, _sN: _sSer}),
     ),
 )
 
-DELETE_FLOW_LOGS_OUTPUT: StaticSchema = (
-    18,
+SUPPORTED_REGION_SET: StaticSchema = (
+    16,
     n0,
-    _DFLO,
-    {_sSI: _cDFLRo, _smit: None},
-    (_Un,),
-    ((lambda: schemas.UNSUCCESSFUL_ITEM_SET, {_aQN: _Un, _sN: _un}),),
-)
-
-DELETE_FLOW_LOGS: StaticOperationSchema = (
-    23,
-    n0,
-    _DFL,
+    _SRSu,
     0,
-    DELETE_FLOW_LOGS_INPUT,
-    DELETE_FLOW_LOGS_OUTPUT,
-    (),
+    (_me,),
+    ((SUPPORTED_REGION_DETAIL, {_sN: _i}),),
 )
 
-DELETE_FPGA_IMAGE_INPUT: StaticSchema = (
+SERVICE_CONFIGURATION: StaticSchema = (
     18,
     n0,
-    _DFII,
-    {_sSI: _cDFIR, _sm: None},
-    (_DR, _FII),
+    _SCe,
+    0,
     (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.FPGA_IMAGE_ID, {_sO: None, _smi: None}),
+        _STe,
+        _SIe,
+        _SN,
+        _SSer,
+        _AZIv,
+        _AZv,
+        _ARc,
+        _MVE,
+        _NLBAe,
+        _GLBA,
+        _SIAT,
+        _BEDN,
+        _PDNr,
+        _PDNC,
+        _PRay,
+        _Tag,
+        _SRu,
+        _RAE,
+    ),
+    (
+        (SERVICE_TYPE_DETAIL_SET, {_aQN: _STe, _sN: _sTe}),
+        (lambda: schemas.STRING, {_aQN: _SIe, _sN: _sIe}),
+        (lambda: schemas.STRING, {_aQN: _SN, _sN: _sNe}),
+        (SERVICE_STATE, {_aQN: _SSer, _sN: _sSer}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _AZIS, _sN: _aZIS}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _AZS, _sN: _aZS}),
+        (lambda: schemas.BOOLEAN, {_aQN: _ARc, _sN: _aRc}),
+        (lambda: schemas.BOOLEAN, {_aQN: _MVE, _sN: _mVE}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _NLBAS, _sN: _nLBAS}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _GLBAS, _sN: _gLBAS}),
+        (SUPPORTED_IP_ADDRESS_TYPES, {_aQN: _SIATS, _sN: _sIATS}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _BEDNS, _sN: _bEDNS}),
+        (lambda: schemas.STRING, {_aQN: _PDNr, _sN: _pDNr}),
+        (PRIVATE_DNS_NAME_CONFIGURATION, {_aQN: _PDNC, _sN: _pDNC}),
+        (PAYER_RESPONSIBILITY, {_aQN: _PRay, _sN: _pRa}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (SUPPORTED_REGION_SET, {_aQN: _SRSu, _sN: _sRSu}),
+        (lambda: schemas.BOOLEAN, {_aQN: _RAE, _sN: _rAE}),
     ),
 )
 
-DELETE_FPGA_IMAGE_OUTPUT: StaticSchema = (
+CREATE_PEERING_CONNECTION_OPTIONS_REQUEST: StaticSchema = (
     18,
     n0,
-    _DFIO,
-    {_sSI: _cDFIRo, _smit: None},
-    (_R,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
-)
-
-DELETE_FPGA_IMAGE: StaticOperationSchema = (
-    23,
-    n0,
-    _DFIe,
+    _CPCOR,
     0,
-    DELETE_FPGA_IMAGE_INPUT,
-    DELETE_FPGA_IMAGE_OUTPUT,
-    (),
+    (_AMR, _MRM),
+    ((lambda: schemas.BOOLEAN, 0), (lambda: schemas.MULTIPATH_RESILIENCE_MODE, 0)),
 )
 
-DELETE_IMAGE_USAGE_REPORT_INPUT: StaticSchema = (
+CREATE_VPC_PEERING_CONNECTION_INPUT: StaticSchema = (
     18,
     n0,
-    _DIURI,
-    {_sSI: _cDIURR, _sm: None},
-    (_RIep, _DR),
+    _CVPCI,
+    {_sSI: _cCVPCR, _sm: None},
+    (_PRee, _TSa, _RPCO, _DR, _VI, _PVI, _POI),
     (
-        (lambda: schemas.IMAGE_USAGE_REPORT_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_IMAGE_USAGE_REPORT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DIURO,
-    {_sSI: _cDIURRo, _smit: None},
-    (_R,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
-)
-
-DELETE_IMAGE_USAGE_REPORT: StaticOperationSchema = (
-    23,
-    n0,
-    _DIUR,
-    0,
-    DELETE_IMAGE_USAGE_REPORT_INPUT,
-    DELETE_IMAGE_USAGE_REPORT_OUTPUT,
-    (),
-)
-
-DELETE_INSTANCE_CONNECT_ENDPOINT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DICEI,
-    {_sSI: _cDICER, _sm: None},
-    (_DR, _ICEI),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.INSTANCE_CONNECT_ENDPOINT_ID, {_sO: None, _smi: None}),
-    ),
-)
-
-DELETE_INSTANCE_CONNECT_ENDPOINT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DICEO,
-    {_sSI: _cDICERo, _smit: None},
-    (_ICE,),
-    ((lambda: schemas.EC2_INSTANCE_CONNECT_ENDPOINT, {_aQN: _ICE, _sN: _iCE}),),
-)
-
-DELETE_INSTANCE_CONNECT_ENDPOINT: StaticOperationSchema = (
-    23,
-    n0,
-    _DICE,
-    0,
-    DELETE_INSTANCE_CONNECT_ENDPOINT_INPUT,
-    DELETE_INSTANCE_CONNECT_ENDPOINT_OUTPUT,
-    (),
-)
-
-DELETE_INSTANCE_EVENT_WINDOW_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DIEWI,
-    {_sSI: _cDIEWR, _sm: None},
-    (_DR, _FD, _IEWI),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.INSTANCE_EVENT_WINDOW_ID, {_sN: _IEWI, _sO: None, _smi: None}),
-    ),
-)
-
-DELETE_INSTANCE_EVENT_WINDOW_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DIEWO,
-    {_sSI: _cDIEWRo, _smit: None},
-    (_IEWS,),
-    ((lambda: INSTANCE_EVENT_WINDOW_STATE_CHANGE, {_aQN: _IEWS, _sN: _iEWS}),),
-)
-
-DELETE_INSTANCE_EVENT_WINDOW: StaticOperationSchema = (
-    23,
-    n0,
-    _DIEW,
-    0,
-    DELETE_INSTANCE_EVENT_WINDOW_INPUT,
-    DELETE_INSTANCE_EVENT_WINDOW_OUTPUT,
-    (),
-)
-
-INSTANCE_EVENT_WINDOW_STATE_CHANGE: StaticSchema = (
-    18,
-    n0,
-    _IEWSC,
-    0,
-    (_IEWI, _St),
-    (
-        (lambda: schemas.INSTANCE_EVENT_WINDOW_ID, {_aQN: _IEWI, _sN: _iEWI}),
-        (lambda: schemas.INSTANCE_EVENT_WINDOW_STATE, {_aQN: _St, _sN: _st}),
-    ),
-)
-
-DELETE_INTERNET_GATEWAY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DIGI,
-    {_sSI: _cDIGR, _sm: None},
-    (_DR, _IGI),
-    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (CREATE_PEERING_CONNECTION_OPTIONS_REQUEST, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (
-            lambda: schemas.INTERNET_GATEWAY_ID,
-            {_aQN: _IGI, _sN: _iGI, _sO: None, _smi: None},
-        ),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _PVI, _sN: _pVI}),
+        (lambda: schemas.STRING, {_aQN: _POI, _sN: _pOI}),
     ),
 )
 
-DELETE_INTERNET_GATEWAY_OUTPUT: StaticSchema = (18, n0, _DIGO, {_sSI: _sU, _smit: None})
+CREATE_VPC_PEERING_CONNECTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CVPCO,
+    {_sSI: _cCVPCRo, _smit: None},
+    (_VPC,),
+    ((lambda: schemas.VPC_PEERING_CONNECTION, {_aQN: _VPC, _sN: _vPC}),),
+)
 
-DELETE_INTERNET_GATEWAY: StaticOperationSchema = (
+CREATE_VPC_PEERING_CONNECTION: StaticOperationSchema = (
     23,
     n0,
-    _DIG,
+    _CVPC,
     0,
-    DELETE_INTERNET_GATEWAY_INPUT,
-    DELETE_INTERNET_GATEWAY_OUTPUT,
+    CREATE_VPC_PEERING_CONNECTION_INPUT,
+    CREATE_VPC_PEERING_CONNECTION_OUTPUT,
     (),
+)
+
+VPN_CONCENTRATOR_TYPE: StaticSchema = (
+    14,
+    n0,
+    _VCT,
+    0,
+    (_i_________________________________________________________________________,),
+    ((-1, {_sV: _ips}),),
+)
+
+CREATE_VPN_CONCENTRATOR_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CVCI,
+    {_sSI: _cCVCR, _sm: None},
+    (_Ty, _TGI, _TSa, _DR),
+    (
+        (VPN_CONCENTRATOR_TYPE, {_sO: None, _smi: None}),
+        (lambda: schemas.TRANSIT_GATEWAY_ID, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+CREATE_VPN_CONCENTRATOR_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CVCO,
+    {_sSI: _cCVCRo, _smit: None},
+    (_VCp,),
+    ((lambda: VPN_CONCENTRATOR, {_aQN: _VCp, _sN: _vCp}),),
+)
+
+CREATE_VPN_CONCENTRATOR: StaticOperationSchema = (
+    23,
+    n0,
+    _CVC,
+    0,
+    CREATE_VPN_CONCENTRATOR_INPUT,
+    CREATE_VPN_CONCENTRATOR_OUTPUT,
+    (),
+)
+
+VPN_CONCENTRATOR: StaticSchema = (
+    18,
+    n0,
+    _VCp,
+    0,
+    (_VCI, _St, _TGI, _TGAI, _Ty, _Tag),
+    (
+        (lambda: schemas.STRING, {_aQN: _VCI, _sN: _vCI}),
+        (lambda: schemas.STRING, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _TGI, _sN: _tGI}),
+        (lambda: schemas.STRING, {_aQN: _TGAI, _sN: _tGAI}),
+        (lambda: schemas.STRING, {_aQN: _Ty, _sN: _ty}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
 )

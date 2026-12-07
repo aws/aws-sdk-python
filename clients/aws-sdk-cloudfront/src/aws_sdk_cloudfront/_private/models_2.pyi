@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Required, TypedDict
 
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -83,6 +83,10 @@ from ..models import (
     ServiceError,
     _SerdeShape,
 )
+
+class OriginAccessControlSigningProtocols(UnknownEnumMixin, StrEnum):
+    SIGV4 = "sigv4"
+    SIGV4A = "sigv4a"
 
 @dataclass(kw_only=True)
 class OriginAccessControlSummary(_SerdeShape):
@@ -290,6 +294,17 @@ class OriginGroupSelectionCriteria(UnknownEnumMixin, StrEnum):
     DEFAULT = "default"
     MEDIA_QUALITY_BASED = "media-quality-based"
 
+class OriginHttpVersion(UnknownEnumMixin, StrEnum):
+    """
+    HTTP version CloudFront uses for connections to a custom or VPC origin.
+    http2 negotiates HTTP/2 via ALPN, with automatic fallback to HTTP/1.1 if
+    the origin does not support HTTP/2. CloudFront uses HTTP/2 only over TLS
+    1.2 or later; otherwise it uses HTTP/1.1. When absent, HTTP/1.1 is used.
+    """
+
+    HTTP1_1 = "http1.1"
+    HTTP2 = "http2"
+
 @dataclass(kw_only=True)
 class OriginMtlsConfig(_SerdeShape):
     """
@@ -360,12 +375,12 @@ class OriginRequestPolicyAlreadyExists(ServiceError, _SerdeShape):
     `UpdateOriginRequestPolicy`.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -588,12 +603,12 @@ class OriginRequestPolicyInUse(ServiceError, _SerdeShape):
     more cache behaviors.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1114,12 +1129,12 @@ class PreconditionFailed(ServiceError, _SerdeShape):
     `false`.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class PriceClass(UnknownEnumMixin, StrEnum):
@@ -1158,12 +1173,12 @@ class PublicKey(_SerdeShape):
 class PublicKeyAlreadyExists(ServiceError, _SerdeShape):
     """The specified public key already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1227,12 +1242,12 @@ class PublicKeyConfigDict(TypedDict, total=False):
 class PublicKeyInUse(ServiceError, _SerdeShape):
     """The specified public key is in use."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1453,12 +1468,12 @@ class QueryArgProfileConfigDict(TypedDict, total=False):
 class QueryArgProfileEmpty(ServiceError, _SerdeShape):
     """No profile specified for the field-level encryption query argument."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1591,12 +1606,12 @@ class RealtimeLogConfigAlreadyExists(ServiceError, _SerdeShape):
     configuration, use `UpdateRealtimeLogConfig`.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1606,12 +1621,12 @@ class RealtimeLogConfigInUse(ServiceError, _SerdeShape):
     one or more cache behaviors.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1621,12 +1636,12 @@ class RealtimeLogConfigOwnerMismatch(ServiceError, _SerdeShape):
     Web Services account.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1693,24 +1708,24 @@ class ReferrerPolicyList(UnknownEnumMixin, StrEnum):
 class ResourceInUse(ServiceError, _SerdeShape):
     """Cannot delete this resource because it is in use."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class ResourceNotDisabled(ServiceError, _SerdeShape):
     """The specified CloudFront resource hasn't been disabled yet."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1904,12 +1919,12 @@ class ResponseHeadersPolicyAlreadyExists(ServiceError, _SerdeShape):
     use `UpdateResponseHeadersPolicy`.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2358,12 +2373,12 @@ class ResponseHeadersPolicyInUse(ServiceError, _SerdeShape):
     or more cache behaviors in a CloudFront distribution.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3087,6 +3102,10 @@ class S3OriginConfigDict(TypedDict, total=False):
     in the *Amazon CloudFront Developer Guide*.
     """
 
+class ServeOn(UnknownEnumMixin, StrEnum):
+    ANY = "any"
+    ANYCAST_IP_LIST_ONLY = "anycast-ip-list-only"
+
 @dataclass(kw_only=True)
 class SessionStickinessConfig(_SerdeShape):
     """
@@ -3186,12 +3205,12 @@ class StagingDistributionInUse(ServiceError, _SerdeShape):
     exists.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3276,12 +3295,12 @@ class StreamingDistributionAlreadyExists(ServiceError, _SerdeShape):
     with is associated with another distribution
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3455,12 +3474,12 @@ class StreamingDistributionNotDisabled(ServiceError, _SerdeShape):
     the distribution before you can delete it.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3770,12 +3789,12 @@ class TestConnectionFunctionOutput(_SerdeShape):
 class TestFunctionFailed(ServiceError, _SerdeShape):
     """The CloudFront function failed."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3889,24 +3908,24 @@ class TooLongCSPInResponseHeadersPolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class TooManyCacheBehaviors(ServiceError, _SerdeShape):
     """You cannot create more cache behaviors for the distribution."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3918,24 +3937,24 @@ class TooManyCachePolicies(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class TooManyCertificates(ServiceError, _SerdeShape):
     """You cannot create anymore custom SSL/TLS certificates."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3945,12 +3964,12 @@ class TooManyCloudFrontOriginAccessIdentities(ServiceError, _SerdeShape):
     origin access identities allowed.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3960,12 +3979,12 @@ class TooManyContinuousDeploymentPolicies(ServiceError, _SerdeShape):
     for this Amazon Web Services account.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3975,12 +3994,12 @@ class TooManyCookieNamesInWhiteList(ServiceError, _SerdeShape):
     allowed per cache behavior.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3992,12 +4011,12 @@ class TooManyCookiesInCachePolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4009,12 +4028,12 @@ class TooManyCookiesInOriginRequestPolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4028,24 +4047,24 @@ class TooManyCustomHeadersInResponseHeadersPolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class TooManyDistributionCNAMEs(ServiceError, _SerdeShape):
     """Your request contains more CNAMEs than are allowed per distribution."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4055,12 +4074,12 @@ class TooManyDistributions(ServiceError, _SerdeShape):
     distributions allowed.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4072,12 +4091,12 @@ class TooManyDistributionsAssociatedToCachePolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4089,12 +4108,12 @@ class TooManyDistributionsAssociatedToFieldLevelEncryptionConfig(
     specified configuration for field-level encryption.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4106,12 +4125,12 @@ class TooManyDistributionsAssociatedToKeyGroup(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4125,12 +4144,12 @@ class TooManyDistributionsAssociatedToOriginAccessControl(ServiceError, _SerdeSh
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4142,12 +4161,12 @@ class TooManyDistributionsAssociatedToOriginRequestPolicy(ServiceError, _SerdeSh
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4161,12 +4180,12 @@ class TooManyDistributionsAssociatedToResponseHeadersPolicy(ServiceError, _Serde
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4178,12 +4197,12 @@ class TooManyDistributionsWithFunctionAssociations(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4193,12 +4212,12 @@ class TooManyDistributionsWithLambdaAssociations(ServiceError, _SerdeShape):
     with Lambda@Edge function associations per owner to be exceeded.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4208,12 +4227,12 @@ class TooManyDistributionsWithSingleFunctionARN(ServiceError, _SerdeShape):
     specified Lambda@Edge function.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4223,12 +4242,12 @@ class TooManyFieldLevelEncryptionConfigs(ServiceError, _SerdeShape):
     been created.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4238,12 +4257,12 @@ class TooManyFieldLevelEncryptionContentTypeProfiles(ServiceError, _SerdeShape):
     have been created.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4253,12 +4272,12 @@ class TooManyFieldLevelEncryptionEncryptionEntities(ServiceError, _SerdeShape):
     have been created.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4268,12 +4287,12 @@ class TooManyFieldLevelEncryptionFieldPatterns(ServiceError, _SerdeShape):
     been created.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4283,12 +4302,12 @@ class TooManyFieldLevelEncryptionProfiles(ServiceError, _SerdeShape):
     created.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4298,12 +4317,12 @@ class TooManyFieldLevelEncryptionQueryArgProfiles(ServiceError, _SerdeShape):
     been created.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4315,12 +4334,12 @@ class TooManyFunctionAssociations(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4332,12 +4351,12 @@ class TooManyFunctions(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4349,24 +4368,24 @@ class TooManyHeadersInCachePolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class TooManyHeadersInForwardedValues(ServiceError, _SerdeShape):
     """Your request contains too many headers in forwarded values."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4378,12 +4397,12 @@ class TooManyHeadersInOriginRequestPolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4393,12 +4412,12 @@ class TooManyInvalidationsInProgress(ServiceError, _SerdeShape):
     invalidation batch requests, or invalidation objects.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4410,12 +4429,12 @@ class TooManyKeyGroups(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4427,12 +4446,12 @@ class TooManyKeyGroupsAssociatedToDistribution(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4442,12 +4461,12 @@ class TooManyLambdaFunctionAssociations(ServiceError, _SerdeShape):
     allowed per distribution.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4461,24 +4480,24 @@ class TooManyOriginAccessControls(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class TooManyOriginCustomHeaders(ServiceError, _SerdeShape):
     """Your request contains too many origin custom headers."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4488,12 +4507,12 @@ class TooManyOriginGroupsPerDistribution(ServiceError, _SerdeShape):
     origin groups allowed.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4505,24 +4524,24 @@ class TooManyOriginRequestPolicies(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class TooManyOrigins(ServiceError, _SerdeShape):
     """You cannot create more origins for the distribution."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4532,12 +4551,12 @@ class TooManyPublicKeys(ServiceError, _SerdeShape):
     created. To create a new public key, delete one of the existing keys.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4549,24 +4568,24 @@ class TooManyPublicKeysInKeyGroup(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class TooManyQueryStringParameters(ServiceError, _SerdeShape):
     """Your request contains too many query string parameters."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4578,12 +4597,12 @@ class TooManyQueryStringsInCachePolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4595,12 +4614,12 @@ class TooManyQueryStringsInOriginRequestPolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4612,12 +4631,12 @@ class TooManyRealtimeLogConfigs(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4631,12 +4650,12 @@ class TooManyRemoveHeadersInResponseHeadersPolicy(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4650,24 +4669,24 @@ class TooManyResponseHeadersPolicies(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class TooManyStreamingDistributionCNAMEs(ServiceError, _SerdeShape):
     """Your request contains more CNAMEs than are allowed per distribution."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4677,12 +4696,12 @@ class TooManyStreamingDistributions(ServiceError, _SerdeShape):
     streaming distributions allowed.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4692,12 +4711,12 @@ class TooManyTrustedSigners(ServiceError, _SerdeShape):
     distribution.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4733,12 +4752,12 @@ class TrafficConfigDict(TypedDict, total=False):
 class TrustedKeyGroupDoesNotExist(ServiceError, _SerdeShape):
     """The specified key group does not exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4777,12 +4796,12 @@ class TrustedKeyGroupsDict(TypedDict, total=False):
 class TrustedSignerDoesNotExist(ServiceError, _SerdeShape):
     """One or more of your trusted signers don't exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4890,12 +4909,12 @@ class TrustStoreSummary(_SerdeShape):
 class UnsupportedOperation(ServiceError, _SerdeShape):
     """This operation is not supported in this Amazon Web Services Region."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5174,6 +5193,12 @@ class UpdateConnectionGroupInput(_SerdeShape):
     """The ID of the Anycast static IP list."""
     enabled: bool | None = ...
     """Whether the connection group is enabled."""
+    viewer_fallback: ViewerFallback | None = ...
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 class UpdateConnectionGroupInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateConnectionGroupInput`."""
@@ -5195,6 +5220,12 @@ class UpdateConnectionGroupInputDict(TypedDict, total=False):
     """The ID of the Anycast static IP list."""
     enabled: bool | None
     """Whether the connection group is enabled."""
+    viewer_fallback: ViewerFallback | ViewerFallbackDict | None
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 @dataclass(kw_only=True)
 class UpdateConnectionGroupOutput(_SerdeShape):
@@ -5354,6 +5385,19 @@ class UpdateDistributionTenantInput(_SerdeShape):
     enabled state. If you update the distribution tenant and it's not
     enabled, the distribution tenant won't serve traffic.
     """
+    on_domain_takeover: str | None = ...
+    """
+    Specifies whether CloudFront moves a domain in this request to this
+    distribution tenant when the domain is already associated with another
+    standard distribution or distribution tenant. Valid values are:
+
+    - `allow` -- CloudFront moves the domain to this distribution tenant
+      when the domain's DNS points to this distribution tenant.
+
+    - `reject` -- CloudFront doesn't move the domain, and the request fails
+      if the domain is associated with another resource. This is the default
+      if you don't specify a value.
+    """
 
 class UpdateDistributionTenantInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateDistributionTenantInput`."""
@@ -5400,6 +5444,19 @@ class UpdateDistributionTenantInputDict(TypedDict, total=False):
     Indicates whether the distribution tenant should be updated to an
     enabled state. If you update the distribution tenant and it's not
     enabled, the distribution tenant won't serve traffic.
+    """
+    on_domain_takeover: str | None
+    """
+    Specifies whether CloudFront moves a domain in this request to this
+    distribution tenant when the domain is already associated with another
+    standard distribution or distribution tenant. Valid values are:
+
+    - `allow` -- CloudFront moves the domain to this distribution tenant
+      when the domain's DNS points to this distribution tenant.
+
+    - `reject` -- CloudFront doesn't move the domain, and the request fails
+      if the domain is associated with another resource. This is the default
+      if you don't specify a value.
     """
 
 @dataclass(kw_only=True)
@@ -6530,6 +6587,30 @@ class ViewerCertificateDict(TypedDict, total=False):
     """
 
 @dataclass(kw_only=True)
+class ViewerFallback(_SerdeShape):
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI). You can specify one distribution per Anycast
+    static IP list.
+    """
+
+    distribution_id: str | None = ...
+    """
+    The ID of the distribution whose certificate CloudFront uses to
+    establish TLS connections for viewer requests that don't include SNI.
+    """
+
+class ViewerFallbackDict(TypedDict, total=False):
+    """Dictionary form of `ViewerFallback`."""
+
+    distribution_id: str | None
+    """
+    The ID of the distribution whose certificate CloudFront uses to
+    establish TLS connections for viewer requests that don't include SNI.
+    """
+
+@dataclass(kw_only=True)
 class ViewerMtlsConfig(_SerdeShape):
     """A viewer mTLS configuration."""
 
@@ -6625,6 +6706,25 @@ class VpcOriginConfig(_SerdeShape):
     only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout)
     in the *Amazon CloudFront Developer Guide*.
     """
+    origin_http_version: str | None = ...
+    """
+    The HTTP version that CloudFront uses for requests to the VPC origin for
+    this distribution. Valid values are `http1.1` and `http2`. If you don't
+    specify a value, CloudFront uses HTTP/1.1.
+
+    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
+    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
+    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
+    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
+
+    If you use a version of an AWS SDK or the AWS CLI that doesn't support
+    this field, an update that sends back a configuration you got from
+    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
+
+    For more information, see [Origin HTTP
+    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
+    in the *Amazon CloudFront Developer Guide*.
+    """
 
 class VpcOriginConfigDict(TypedDict, total=False):
     """Dictionary form of `VpcOriginConfig`."""
@@ -6655,6 +6755,25 @@ class VpcOriginConfigDict(TypedDict, total=False):
 
     For more information, see [Keep-alive timeout (custom origins
     only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout)
+    in the *Amazon CloudFront Developer Guide*.
+    """
+    origin_http_version: str | None
+    """
+    The HTTP version that CloudFront uses for requests to the VPC origin for
+    this distribution. Valid values are `http1.1` and `http2`. If you don't
+    specify a value, CloudFront uses HTTP/1.1.
+
+    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
+    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
+    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
+    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
+
+    If you use a version of an AWS SDK or the AWS CLI that doesn't support
+    this field, an update that sends back a configuration you got from
+    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
+
+    For more information, see [Origin HTTP
+    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
     in the *Amazon CloudFront Developer Guide*.
     """
 

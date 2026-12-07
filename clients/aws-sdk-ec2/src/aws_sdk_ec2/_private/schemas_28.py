@@ -12,8 +12,7 @@ _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
 _RT = "ResourceType"
-_Va = "Value"
-_va = "value"
+_s = "snapshot"
 _rT = "resourceType"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -22,1506 +21,1555 @@ _sO = "smithy.api#clientOptional"
 _smi = "smithy.api#required"
 _DR = "DryRun"
 _p = "pending"
-_d = "disabled"
 _smit = "smithy.api#output"
+_OI = "OfferingId"
 _av = "available"
 _St = "State"
 _st = "state"
 _CT = "CreationTime"
 _cT = "creationTime"
 _fa = "failed"
+_RIe = "ResourceId"
+_rI = "resourceId"
 _OIw = "OwnerId"
+_oI = "ownerId"
 _en = "enabled"
-_Sta = "Status"
-_sta = "status"
+_C = "Code"
+_co = "code"
+_Me = "Message"
+_mes = "message"
 _TSag = "TagSet"
 _tS = "tagSet"
+_ena = "enabling"
+_disab = "disabling"
 _er = "error"
-_dRr = "dryRun"
-_ET = "ExpirationTime"
-_eT = "expirationTime"
-_Ar = "Arn"
-_ar = "arn"
 _N = "Name"
 _nam = "name"
+_AZ = "AvailabilityZone"
+_aZ = "availabilityZone"
+_AZI = "AvailabilityZoneId"
+_aZI = "availabilityZoneId"
 _II = "InstanceId"
 _iI = "instanceId"
-_RTe = "ResourceTypes"
-_RTS = "ResourceTypeSet"
-_rTS = "resourceTypeSet"
 _IT = "InstanceType"
 _iT = "instanceType"
+_AIS = "ActiveInstanceSet"
+_ASc = "ActivityStatus"
+_ERROR = "ERROR"
+_PF_ = "PENDING_FULFILLMENT"
+_pf = "pending_fulfillment"
+_PT = "PENDING_TERMINATION"
+_pt = "pending_termination"
+_FULFILLED = "FULFILLED"
+_fu = "fulfilled"
 _Des = "Description"
-_SMt = "StatusMessage"
-_sMt = "statusMessage"
 _desc = "description"
-_KKI = "KmsKeyId"
+_IF = "InstanceFamily"
+_CTl = "ClientToken"
+_cTl = "clientToken"
+_ASll = "AllocationStrategy"
+_IIn = "InstanceIds"
+_Ti = "Timestamp"
+_ti = "timestamp"
 _SIn = "SnapshotId"
-_G = "Groups"
+_pu = "public"
 _IIm = "ImageId"
-_WK = "WatermarkKey"
-_wK = "watermarkKey"
-_smith = "smithy.api#sensitive"
-_VIo = "VolumeId"
-_ECI = "EbsCardIndex"
-_DOT = "DeleteOnTermination"
-_dOT = "deleteOnTermination"
-_ARs = "AssociatedResource"
-_aRs = "associatedResource"
-_eCI = "ebsCardIndex"
-_vIo = "volumeId"
-_ATtt = "AttachTime"
-_aTtt = "attachTime"
-_Prog = "Progress"
-_prog = "progress"
-_RIep = "ReportId"
-_ITI = "ImportTaskId"
-_iTI = "importTaskId"
-_En = "Encrypted"
-_enc = "encrypted"
-_kKI = "kmsKeyId"
-_SII = "SourceImageId"
+_UIs = "UserId"
+_uI = "userId"
+_ST = "StartTime"
+_sTt = "startTime"
+_UT = "UpdateTime"
+_uT = "updateTime"
+_CC = "CurrencyCode"
+_cC = "currencyCode"
+_PCr = "ProductCode"
+_FII = "FpgaImageId"
+_fII = "fpgaImageId"
 _iIm = "imageId"
 _sIn = "snapshotId"
-_Op = "Operator"
-_oper = "operator"
-_EO = "EbsOptimized"
-_eO = "ebsOptimized"
-_ITSn = "InstanceTypeSpecification"
-_Ena = "Enabled"
-_DNe = "DeviceName"
-_dNe = "deviceName"
-_Eb = "Ebs"
-_BDM = "BlockDeviceMapping"
-_BDMl = "BlockDeviceMappings"
-_eb = "ebs"
+_CTr = "CreateTime"
+_cTr = "createTime"
+_unav = "unavailable"
+_TTC = "TotalTargetCapacity"
+_FCu = "FulfilledCapacity"
+_fCu = "fulfilledCapacity"
+_tTC = "totalTargetCapacity"
+_aSl = "allocationStrategy"
+_Ty = "Type"
+_ty = "type"
+_LTI = "LaunchTemplateId"
+_LTN = "LaunchTemplateName"
+_Ve = "Version"
+_LTS = "LaunchTemplateSpecification"
+_Ov = "Overrides"
+_USs = "UsageStrategy"
+_CRO = "CapacityReservationOptions"
+_SIT = "SingleInstanceType"
+_SAZi = "SingleAvailabilityZone"
+_MTC = "MinTargetCapacity"
+_MTP = "MaxTotalPrice"
+_MTa = "MarketTypes"
+_RTese = "ReservationTypes"
+_RCFO = "ReservedCapacityFallbackOptions"
+_RSep = "ReplacementStrategy"
+_TD = "TerminationDelay"
+_CRapa = "CapacityRebalance"
+_MS = "MaintenanceStrategies"
+_IIB = "InstanceInterruptionBehavior"
+_IPTUC = "InstancePoolsToUseCount"
+_DTCT = "DefaultTargetCapacityType"
+_TCUT = "TargetCapacityUnitType"
+_ODTC = "OnDemandTargetCapacity"
+_STC = "SpotTargetCapacity"
+_SO = "SpotOptions"
+_ODO = "OnDemandOptions"
+_RCO = "ReservedCapacityOptions"
+_ECTP = "ExcessCapacityTerminationPolicy"
+_LTC = "LaunchTemplateConfigs"
+_TCS = "TargetCapacitySpecification"
+_TIWE = "TerminateInstancesWithExpiration"
+_VF = "ValidFrom"
+_VU = "ValidUntil"
+_RUI = "ReplaceUnhealthyInstances"
+_Con = "Context"
+_lTI = "launchTemplateId"
+_lTN = "launchTemplateName"
+_ver = "version"
+_iF = "instanceFamily"
+_lTS = "launchTemplateSpecification"
+_ov = "overrides"
+_LTAO = "LaunchTemplateAndOverrides"
+_lTAO = "launchTemplateAndOverrides"
+_Li = "Lifecycle"
+_lif = "lifecycle"
+_ECr = "ErrorCode"
+_eCr = "errorCode"
+_EM = "ErrorMessage"
+_eM = "errorMessage"
+_FIl = "FleetId"
+_iIns = "instanceIds"
 _Pla = "Platform"
 _plat = "platform"
-_ue = "uefi"
-_bDM = "blockDeviceMapping"
-_ON = "OptionName"
-_OV = "OptionValues"
-_OVp = "OptionValue"
-_RTO = "ResourceTypeOptions"
-_RTOe = "ResourceTypeOption"
-_AIcc = "AccountIds"
-_AIcco = "AccountId"
-_rIe = "reportId"
-_ICEI = "InstanceConnectEndpointId"
-_SBu = "S3Bucket"
-_sB = "s3Bucket"
-_SK = "S3Key"
-_sK = "s3Key"
-_KI = "KernelId"
-_LCA = "LicenseConfigurationArn"
-_RIa = "RamdiskId"
-_DAT = "DisableApiTermination"
-_IISB = "InstanceInitiatedShutdownBehavior"
-_UDs = "UserData"
-_LSic = "LicenseSpecifications"
-_EOn = "EnclaveOptions"
-_DASi = "DisableApiStop"
-_lCA = "licenseConfigurationArn"
-_GS = "GroupSet"
-_gS = "groupSet"
-_kI = "kernelId"
-_dAT = "disableApiTermination"
-_iISB = "instanceInitiatedShutdownBehavior"
-_uDs = "userData"
-_eOn = "enclaveOptions"
-_dASi = "disableApiStop"
-_SRt = "StateReason"
-_sRt = "stateReason"
-_SDC = "SourceDestCheck"
-_sDC = "sourceDestCheck"
+_fIl = "fleetId"
+_Er = "Errors"
+_ESr = "ErrorSet"
+_eSr = "errorSet"
+_Ins = "Instances"
+_FIS = "FleetInstanceSet"
+_fIS = "fleetInstanceSet"
+_FF = "FileFormat"
+_HCPi = "HiveCompatiblePartitions"
+_PHP = "PerHourPartition"
+_LDT = "LogDestinationType"
+_TKa = "TagKeys"
+_TTr = "TrafficType"
+_DLPA = "DeliverLogsPermissionArn"
+_DCAR = "DeliverCrossAccountRole"
+_LGN = "LogGroupName"
+_LD = "LogDestination"
+_LF = "LogFormat"
+_MAI = "MaxAggregationInterval"
+_DOe = "DestinationOptions"
+_TFS = "TagFieldSpecifications"
+_FLI = "FlowLogIds"
+_FIGI = "FpgaImageGlobalId"
+_fIGI = "fpgaImageGlobalId"
+_LT = "LaunchTemplate"
+_lT = "launchTemplate"
+_vU = "validUntil"
+_iIB = "instanceInterruptionBehavior"
+_sOp = "spotOptions"
+_OAwn = "OwnerAlias"
+_oAw = "ownerAlias"
 _Ow = "Owner"
+_Dur = "Duration"
+_dur = "duration"
+_FIle = "FleetIds"
+_FLIl = "FlowLogId"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
 _Attr = "Attribute"
 _MR = "MaxResults"
 _nT = "nextToken"
-_For = "Format"
-_fo = "format"
-_Im = "Image"
-_RIepo = "ReportIds"
+_DFLII = "DescribeFastLaunchImagesInput"
+_cDFLIR = "com.amazonaws.ec2#DescribeFastLaunchImagesRequest"
 _IIma = "ImageIds"
+_FLLTSR = "FastLaunchLaunchTemplateSpecificationResponse"
+_FLRTa = "FastLaunchResourceType"
+_SNAPSHOT = "SNAPSHOT"
+_FLSCR = "FastLaunchSnapshotConfigurationResponse"
+_TRC = "TargetResourceCount"
+_tRC = "targetResourceCount"
+_FLSC = "FastLaunchStateCode"
+_ef____ = "enabling_failed"
+_ef_____ = "enabling-failed"
+_ef______ = "enabled_failed"
+_ef_______ = "enabled-failed"
+_df________ = "disabling_failed"
+_df_________ = "disabling-failed"
+_DFLISI = "DescribeFastLaunchImagesSuccessItem"
+_SCn = "SnapshotConfiguration"
+_sCn = "snapshotConfiguration"
+_MPLax = "MaxParallelLaunches"
+_mPLa = "maxParallelLaunches"
+_STR = "StateTransitionReason"
+_sTR = "stateTransitionReason"
+_STT = "StateTransitionTime"
+_sTT = "stateTransitionTime"
+_DFLISS = "DescribeFastLaunchImagesSuccessSet"
+_DFLIO = "DescribeFastLaunchImagesOutput"
+_cDFLIRo = "com.amazonaws.ec2#DescribeFastLaunchImagesResult"
+_FLIa = "FastLaunchImages"
+_FLISa = "FastLaunchImageSet"
+_fLISa = "fastLaunchImageSet"
+_DFLIe = "DescribeFastLaunchImages"
+_DFSRMR = "DescribeFastSnapshotRestoresMaxResults"
+_DFSRI = "DescribeFastSnapshotRestoresInput"
+_cDFSRR = "com.amazonaws.ec2#DescribeFastSnapshotRestoresRequest"
+_DFSRSI = "DescribeFastSnapshotRestoreSuccessItem"
+_ETna = "EnablingTime"
+_eTna = "enablingTime"
+_OT = "OptimizingTime"
+_oT = "optimizingTime"
+_ETnab = "EnabledTime"
+_eTnab = "enabledTime"
+_DTi = "DisablingTime"
+_dTi = "disablingTime"
+_DTis = "DisabledTime"
+_dTis = "disabledTime"
+_DFSRSS = "DescribeFastSnapshotRestoreSuccessSet"
+_DFSRO = "DescribeFastSnapshotRestoresOutput"
+_cDFSRRo = "com.amazonaws.ec2#DescribeFastSnapshotRestoresResult"
+_FSRa = "FastSnapshotRestores"
+_FSRS = "FastSnapshotRestoreSet"
+_fSRS = "fastSnapshotRestoreSet"
+_DFSR = "DescribeFastSnapshotRestores"
+_FET = "FleetEventType"
+_IC__ = "INSTANCE_CHANGE"
+_ic__ = "instance-change"
+_FC_ = "FLEET_CHANGE"
+_fc = "fleet-change"
+_SE = "SERVICE_ERROR"
+_se__ = "service-error"
+_DFHI = "DescribeFleetHistoryInput"
+_cDFHR = "com.amazonaws.ec2#DescribeFleetHistoryRequest"
+_ETv = "EventType"
+_EIv = "EventInformation"
+_EDv = "EventDescription"
+_eDv = "eventDescription"
+_EST = "EventSubType"
+_eST = "eventSubType"
+_HRE = "HistoryRecordEntry"
+_eIv = "eventInformation"
+_eTv = "eventType"
+_HRS = "HistoryRecordSet"
+_DFHO = "DescribeFleetHistoryOutput"
+_cDFHRo = "com.amazonaws.ec2#DescribeFleetHistoryResult"
+_HRi = "HistoryRecords"
+_hRS = "historyRecordSet"
+_LET = "LastEvaluatedTime"
+_lET = "lastEvaluatedTime"
+_DFH = "DescribeFleetHistory"
+_DFIIe = "DescribeFleetInstancesInput"
+_cDFIRom = "com.amazonaws.ec2#DescribeFleetInstancesRequest"
+_DFIOe = "DescribeFleetInstancesOutput"
+_cDFIRoma = "com.amazonaws.ec2#DescribeFleetInstancesResult"
+_AIct = "ActiveInstances"
+_aIS = "activeInstanceSet"
+_DFIes = "DescribeFleetInstances"
+_DFIesc = "DescribeFleetsInput"
+_cDFRom = "com.amazonaws.ec2#DescribeFleetsRequest"
+_FASl = "FleetActivityStatus"
+_DFEe = "DescribeFleetError"
+_DFESe = "DescribeFleetsErrorSet"
+_DFIescr = "DescribeFleetsInstances"
+_DFIS = "DescribeFleetsInstancesSet"
+_FLTOL = "FleetLaunchTemplateOverridesList"
+_FLTC = "FleetLaunchTemplateConfig"
+_FLTCL = "FleetLaunchTemplateConfigList"
+_uS = "usageStrategy"
+_cRO = "capacityReservationOptions"
+_sITi = "singleInstanceType"
+_sAZ = "singleAvailabilityZone"
+_mTC = "minTargetCapacity"
+_mTP = "maxTotalPrice"
+_RTL = "ReservationTypeList"
+_MTS = "MarketTypeSet"
+_mTS = "marketTypeSet"
+_RTSe = "ReservationTypeSet"
+_rTSe = "reservationTypeSet"
+_rCFO = "reservedCapacityFallbackOptions"
+_FSCR = "FleetSpotCapacityRebalance"
+_rSepl = "replacementStrategy"
+_tDe = "terminationDelay"
+_FSMS = "FleetSpotMaintenanceStrategies"
+_cRap = "capacityRebalance"
+_mSa = "maintenanceStrategies"
+_iPTUC = "instancePoolsToUseCount"
+_oDTC = "onDemandTargetCapacity"
+_sTC = "spotTargetCapacity"
+_dTCT = "defaultTargetCapacityType"
+_tCUT = "targetCapacityUnitType"
+_FDl = "FleetData"
+_aSc = "activityStatus"
+_FS = "FleetState"
+_fS = "fleetState"
+_eCTP = "excessCapacityTerminationPolicy"
+_FODC = "FulfilledOnDemandCapacity"
+_fODC = "fulfilledOnDemandCapacity"
+_lTC = "launchTemplateConfigs"
+_tCS = "targetCapacitySpecification"
+_tIWE = "terminateInstancesWithExpiration"
+_vF = "validFrom"
+_rUI = "replaceUnhealthyInstances"
+_oDO = "onDemandOptions"
+_rCO = "reservedCapacityOptions"
+_cont = "context"
+_FSl = "FleetSet"
+_DFOe = "DescribeFleetsOutput"
+_cDFRoma = "com.amazonaws.ec2#DescribeFleetsResult"
+_Fl = "Fleets"
+_fSl = "fleetSet"
+_DFes = "DescribeFleets"
+_DFLIes = "DescribeFlowLogsInput"
+_cDFLRom = "com.amazonaws.ec2#DescribeFlowLogsRequest"
+_DORe = "DestinationOptionsResponse"
+_fF = "fileFormat"
+_hCP = "hiveCompatiblePartitions"
+_pHP = "perHourPartition"
+_TFSRa = "TagFieldSpecificationResponse"
+_TKS = "TagKeySet"
+_tKS = "tagKeySet"
+_TFSLRa = "TagFieldSpecificationListResponse"
+_FLl = "FlowLog"
+_DLEM = "DeliverLogsErrorMessage"
+_dLEM = "deliverLogsErrorMessage"
+_dLPA = "deliverLogsPermissionArn"
+_dCAR = "deliverCrossAccountRole"
+_DLS = "DeliverLogsStatus"
+_dLS = "deliverLogsStatus"
+_fLI = "flowLogId"
+_FLS = "FlowLogStatus"
+_fLS = "flowLogStatus"
+_lGN = "logGroupName"
+_tTra = "trafficType"
+_lDTo = "logDestinationType"
+_lD = "logDestination"
+_lF = "logFormat"
+_mAI = "maxAggregationInterval"
+_dOe = "destinationOptions"
+_TFSS = "TagFieldSpecificationSet"
+_tFSS = "tagFieldSpecificationSet"
+_FLSl = "FlowLogSet"
+_DFLOe = "DescribeFlowLogsOutput"
+_cDFLRoma = "com.amazonaws.ec2#DescribeFlowLogsResult"
+_FLlo = "FlowLogs"
+_fLSl = "flowLogSet"
+_DFLe = "DescribeFlowLogs"
+_FIAN = "FpgaImageAttributeName"
+_lPo = "loadPermission"
 _pCr = "productCodes"
+_DFIAI = "DescribeFpgaImageAttributeInput"
+_cDFIAR = "com.amazonaws.ec2#DescribeFpgaImageAttributeRequest"
+_PGe = "PermissionGroup"
+_all_ = "all"
+_LPo = "LoadPermission"
+_Gr = "Group"
+_gro = "group"
+_LPL = "LoadPermissionList"
+_PCV = "ProductCodeValues"
+_devp = "devpay"
+_mar = "marketplace"
+_PCIr = "ProductCodeId"
+_pCro = "productCode"
+_PCT = "ProductCodeType"
+_PCLr = "ProductCodeList"
+_FIA = "FpgaImageAttribute"
+_LPoa = "LoadPermissions"
+_lPoa = "loadPermissions"
 _PCro = "ProductCodes"
+_DFIAO = "DescribeFpgaImageAttributeOutput"
+_cDFIARo = "com.amazonaws.ec2#DescribeFpgaImageAttributeResult"
+_fIA = "fpgaImageAttribute"
+_DFIA = "DescribeFpgaImageAttribute"
+_FIIL = "FpgaImageIdList"
+_DFIMR = "DescribeFpgaImagesMaxResults"
+_DFIIes = "DescribeFpgaImagesInput"
+_cDFIRomam = "com.amazonaws.ec2#DescribeFpgaImagesRequest"
+_FIIp = "FpgaImageIds"
 _Own = "Owners"
+_ITL = "InstanceTypesList"
+_PIc = "PciId"
+_DIev = "DeviceId"
+_VIe = "VendorId"
+_SIub = "SubsystemId"
+_SVIu = "SubsystemVendorId"
+_FISC = "FpgaImageStateCode"
+_FISp = "FpgaImageState"
+_FIp = "FpgaImage"
+_SVh = "ShellVersion"
+_sVh = "shellVersion"
+_pIc = "pciId"
+_tags = "tags"
 _Pu = "Public"
-_ker = "kernel"
-_ramd = "ramdisk"
-_sNS = "sriovNetSupport"
-_bMo = "bootMode"
-_tSp = "tpmSupport"
-_lLT = "lastLaunchedTime"
-_iSm = "imdsSupport"
-_dPer = "deregistrationProtection"
-_Ker = "Kernel"
-_Ra = "Ramdisk"
-_SNSr = "SriovNetSupport"
-_BMo = "BootMode"
-_TSp = "TpmSupport"
-_LLT = "LastLaunchedTime"
-_ISm = "ImdsSupport"
-_DPer = "DeregistrationProtection"
-_DIRMR = "DescribeImageReferencesMaxResults"
-_IRRT = "ImageReferenceResourceType"
-_EI_ = "EC2_INSTANCE"
-_eIc = "ec2:Instance"
-_ELT = "EC2_LAUNCH_TEMPLATE"
-_eLT = "ec2:LaunchTemplate"
-_SP_ = "SSM_PARAMETER"
-_sPs = "ssm:Parameter"
-_IBIR = "IMAGE_BUILDER_IMAGE_RECIPE"
-_iIR = "imagebuilder:ImageRecipe"
-_IBCR = "IMAGE_BUILDER_CONTAINER_RECIPE"
-_iCR = "imagebuilder:ContainerRecipe"
-_IRON = "ImageReferenceOptionName"
-_SN_ = "STATE_NAME"
-_sn__ = "state-name"
-_VD_ = "VERSION_DEPTH"
-_vd = "version-depth"
-_RTOV = "ResourceTypeOptionValue"
-_RTOVL = "ResourceTypeOptionValuesList"
-_RTOL = "ResourceTypeOptionList"
-_RTRe = "ResourceTypeRequest"
-_RTRL = "ResourceTypeRequestList"
-_DIRI = "DescribeImageReferencesInput"
-_cDIRR = "com.amazonaws.ec2#DescribeImageReferencesRequest"
-_IART = "IncludeAllResourceTypes"
-_IRm = "ImageReference"
-_IRLm = "ImageReferenceList"
-_DIRO = "DescribeImageReferencesOutput"
-_cDIRRo = "com.amazonaws.ec2#DescribeImageReferencesResult"
-_IRma = "ImageReferences"
-_IRS = "ImageReferenceSet"
-_iRS = "imageReferenceSet"
-_DIR = "DescribeImageReferences"
-_EBSL = "ExecutableByStringList"
-_EBx = "ExecutableBy"
-_DIIes = "DescribeImagesInput"
-_cDIRomam = "com.amazonaws.ec2#DescribeImagesRequest"
-_EU = "ExecutableUsers"
-_IDn = "IncludeDeprecated"
-_IDnc = "IncludeDisabled"
-_BMV = "BootModeValues"
-_lb__ = "legacy_bios"
-_lb___ = "legacy-bios"
-_up__ = "uefi_preferred"
-_up___ = "uefi-preferred"
-_HTy = "HypervisorType"
-_ovm = "ovm"
-_xen = "xen"
-_ITV = "ImageTypeValues"
-_mach = "machine"
-_IW = "ImageWatermark"
-_SIR = "SourceImageRegion"
-_sIR = "sourceImageRegion"
-_sII = "sourceImageId"
-_SICT = "SourceImageCreationTime"
-_sICT = "sourceImageCreationTime"
-_WCT = "WatermarkCreationTime"
-_wCT = "watermarkCreationTime"
-_IWL = "ImageWatermarkList"
-_ISVm = "ImdsSupportValues"
-_v______ = "v2_0"
-_v_______ = "v2.0"
-_ITIn = "InstanceTypeItem"
-_SITS = "SupportedInstanceTypeSet"
-_UITS = "UnsupportedInstanceTypeSet"
-_SITu = "SupportedInstanceTypes"
-_sITS = "supportedInstanceTypeSet"
-_UIT = "UnsupportedInstanceTypes"
-_uITS = "unsupportedInstanceTypeSet"
-_DTev = "DeviceType"
-_is__ = "instance_store"
-_is___ = "instance-store"
-_SRc = "ScanResults"
-_HFSL = "HighestFindingSeverityLabel"
-_hFSL = "highestFindingSeverityLabel"
-_FSD = "FindingScanDate"
-_fSD = "findingScanDate"
-_IFAS = "InformationalFixAvailableSince"
-_iFAS = "informationalFixAvailableSince"
-_LFAS = "LowFixAvailableSince"
-_lFAS = "lowFixAvailableSince"
-_MFAS = "MediumFixAvailableSince"
-_mFAS = "mediumFixAvailableSince"
-_HFAS = "HighFixAvailableSince"
-_hFAS = "highFixAvailableSince"
-_CFAS = "CriticalFixAvailableSince"
-_cFAS = "criticalFixAvailableSince"
-_ISma = "ImageState"
-_inv = "invalid"
-_der = "deregistered"
-_tran = "transient"
-_TSV = "TpmSupportValues"
-_VTi = "VirtualizationType"
-_PDl = "PlatformDetails"
-_pDl = "platformDetails"
-_UO = "UsageOperation"
-_uO = "usageOperation"
-_ESna = "EnaSupport"
-_eSna = "enaSupport"
-_Hy = "Hypervisor"
-_hy = "hypervisor"
-_IOA = "ImageOwnerAlias"
-_iOA = "imageOwnerAlias"
-_RDN = "RootDeviceName"
-_rDN = "rootDeviceName"
-_RDT = "RootDeviceType"
-_rDT = "rootDeviceType"
-_vTi = "virtualizationType"
-_DTep = "DeprecationTime"
-_dTep = "deprecationTime"
-_SIIo = "SourceInstanceId"
-_sIIo = "sourceInstanceId"
-_IAm = "ImageAllowed"
-_iAm = "imageAllowed"
-_FTE = "FreeTierEligible"
-_fTE = "freeTierEligible"
-_PSPN = "PublicSsmParameterName"
-_pSPN = "publicSsmParameterName"
-_IWm = "ImageWatermarks"
-_IWS = "ImageWatermarkSet"
-_iWS = "imageWatermarkSet"
-_sRc = "scanResults"
-_iTS = "instanceTypeSpecification"
-_ILm = "ImageLocation"
-_iL = "imageLocation"
-_iSma = "imageState"
-_IOIm = "ImageOwnerId"
-_iOIm = "imageOwnerId"
-_CDre = "CreationDate"
-_cDre = "creationDate"
-_IPsu = "IsPublic"
-_iPsu = "isPublic"
-_Arc = "Architecture"
-_arch = "architecture"
-_ITm = "ImageType"
-_iTm = "imageType"
-_rIa = "ramdiskId"
-_ILma = "ImageList"
-_DIOes = "DescribeImagesOutput"
-_cDIRomama = "com.amazonaws.ec2#DescribeImagesResult"
-_Ima = "Images"
-_ISmag = "ImagesSet"
-_iSmag = "imagesSet"
-_DIesc = "DescribeImages"
-_DIURIISL = "DescribeImageUsageReportsImageIdStringList"
-_DIUREMR = "DescribeImageUsageReportEntriesMaxResults"
-_IURISL = "ImageUsageReportIdStringList"
-_DIUREI = "DescribeImageUsageReportEntriesInput"
-_cDIURER = "com.amazonaws.ec2#DescribeImageUsageReportEntriesRequest"
-_IURE = "ImageUsageReportEntry"
-_UCs = "UsageCount"
-_uCs = "usageCount"
-_aIc = "accountId"
-_RCT = "ReportCreationTime"
-_rCT = "reportCreationTime"
-_IUREL = "ImageUsageReportEntryList"
-_DIUREO = "DescribeImageUsageReportEntriesOutput"
-_cDIURERo = "com.amazonaws.ec2#DescribeImageUsageReportEntriesResult"
-_IUREm = "ImageUsageReportEntries"
-_IURES = "ImageUsageReportEntrySet"
-_iURES = "imageUsageReportEntrySet"
-_DIURE = "DescribeImageUsageReportEntries"
-_DIURMR = "DescribeImageUsageReportsMaxResults"
-_DIURIe = "DescribeImageUsageReportsInput"
-_cDIURRom = "com.amazonaws.ec2#DescribeImageUsageReportsRequest"
-_UIL = "UserIdList"
-_IURTO = "ImageUsageResourceTypeOption"
-_oN = "optionName"
-_OVS = "OptionValueSet"
-_oVS = "optionValueSet"
-_IURTOL = "ImageUsageResourceTypeOptionList"
-_IURT = "ImageUsageResourceType"
-_RTOS = "ResourceTypeOptionSet"
-_rTOS = "resourceTypeOptionSet"
-_IURTL = "ImageUsageResourceTypeList"
-_IURS = "ImageUsageReportState"
-_IURSR = "ImageUsageReportStateReason"
-_IUR = "ImageUsageReport"
-_AISc = "AccountIdSet"
-_aISc = "accountIdSet"
-_IURL = "ImageUsageReportList"
-_DIUROe = "DescribeImageUsageReportsOutput"
-_cDIURRoma = "com.amazonaws.ec2#DescribeImageUsageReportsResult"
-_IURm = "ImageUsageReports"
-_IURSm = "ImageUsageReportSet"
-_iURS = "imageUsageReportSet"
-_DIURe = "DescribeImageUsageReports"
-_IITI = "ImportImageTaskId"
-_ITIL = "ImportTaskIdList"
-_DIITI = "DescribeImportImageTasksInput"
-_cDIITR = "com.amazonaws.ec2#DescribeImportImageTasksRequest"
-_ITIm = "ImportTaskIds"
-_IILCR = "ImportImageLicenseConfigurationResponse"
-_IILSLR = "ImportImageLicenseSpecificationListResponse"
-_SU = "SensitiveUrl"
-_UBD = "UserBucketDetails"
-_SDn = "SnapshotDetail"
-_DISi = "DiskImageSize"
-_dIS = "diskImageSize"
-_Ur = "Url"
-_ur = "url"
-_UB = "UserBucket"
-_uB = "userBucket"
-_SDL = "SnapshotDetailList"
-_IIT = "ImportImageTask"
-_LTi = "LicenseType"
-_lTi = "licenseType"
-_SDna = "SnapshotDetails"
-_SDSn = "SnapshotDetailSet"
-_sDSn = "snapshotDetailSet"
-_lSic = "licenseSpecifications"
-_IITL = "ImportImageTaskList"
-_DIITO = "DescribeImportImageTasksOutput"
-_cDIITRo = "com.amazonaws.ec2#DescribeImportImageTasksResult"
-_IITm = "ImportImageTasks"
-_IITS = "ImportImageTaskSet"
-_iITS = "importImageTaskSet"
-_DIIT = "DescribeImportImageTasks"
-_ISTI = "ImportSnapshotTaskId"
-_ISTIL = "ImportSnapshotTaskIdList"
-_DISTI = "DescribeImportSnapshotTasksInput"
-_cDISTR = "com.amazonaws.ec2#DescribeImportSnapshotTasksRequest"
-_STDn = "SnapshotTaskDetail"
-_ISTm = "ImportSnapshotTask"
-_sTD = "snapshotTaskDetail"
-_ISTL = "ImportSnapshotTaskList"
-_DISTO = "DescribeImportSnapshotTasksOutput"
-_cDISTRo = "com.amazonaws.ec2#DescribeImportSnapshotTasksResult"
-_ISTmp = "ImportSnapshotTasks"
-_ISTS = "ImportSnapshotTaskSet"
-_iSTS = "importSnapshotTaskSet"
-_DIST = "DescribeImportSnapshotTasks"
-_IANn = "InstanceAttributeName"
-_DIAIe = "DescribeInstanceAttributeInput"
-_cDIARo = "com.amazonaws.ec2#DescribeInstanceAttributeRequest"
-_attr = "attribute"
-_EIBD = "EbsInstanceBlockDevice"
-_VOIo = "VolumeOwnerId"
-_vOIo = "volumeOwnerId"
-_IBDM = "InstanceBlockDeviceMapping"
-_IBDML = "InstanceBlockDeviceMappingList"
-_ABV = "AttributeBooleanValue"
-_DIAOe = "DescribeInstanceAttributeOutput"
-_cIAom = "com.amazonaws.ec2#InstanceAttribute"
-_DIAe = "DescribeInstanceAttribute"
-_ICEMR = "InstanceConnectEndpointMaxResults"
-_DICEIe = "DescribeInstanceConnectEndpointsInput"
-_cDICERom = "com.amazonaws.ec2#DescribeInstanceConnectEndpointsRequest"
-_ICEIn = "InstanceConnectEndpointIds"
-_ICES = "InstanceConnectEndpointSet"
-_DICEOe = "DescribeInstanceConnectEndpointsOutput"
-_cDICERoma = "com.amazonaws.ec2#DescribeInstanceConnectEndpointsResult"
-_ICEn = "InstanceConnectEndpoints"
-_iCES = "instanceConnectEndpointSet"
-_DICEe = "DescribeInstanceConnectEndpoints"
+_DRSa = "DataRetentionSupport"
+_dRS = "dataRetentionSupport"
+_ITnsta = "InstanceTypes"
+_iTnst = "instanceTypes"
+_FIL = "FpgaImageList"
+_DFIOes = "DescribeFpgaImagesOutput"
+_cDFIRomama = "com.amazonaws.ec2#DescribeFpgaImagesResult"
+_FIpg = "FpgaImages"
+_FISpg = "FpgaImageSet"
+_fISp = "fpgaImageSet"
+_DFIescri = "DescribeFpgaImages"
+_DHRMR = "DescribeHostReservationsMaxResults"
+_DHROI = "DescribeHostReservationOfferingsInput"
+_cDHROR = "com.amazonaws.ec2#DescribeHostReservationOfferingsRequest"
+_MDa = "MaxDuration"
+_MDi = "MinDuration"
+_POa = "PaymentOption"
+_AU = "ALL_UPFRONT"
+_AUl = "AllUpfront"
+_PU_ = "PARTIAL_UPFRONT"
+_PUa = "PartialUpfront"
+_NU = "NO_UPFRONT"
+_NUo = "NoUpfront"
+_HOo = "HostOffering"
+_HP = "HourlyPrice"
+_hP = "hourlyPrice"
+_oIf = "offeringId"
+_pOa = "paymentOption"
+_UPp = "UpfrontPrice"
+_uPp = "upfrontPrice"
+_HOS = "HostOfferingSet"
+_DHROO = "DescribeHostReservationOfferingsOutput"
+_cDHRORo = "com.amazonaws.ec2#DescribeHostReservationOfferingsResult"
+_OS = "OfferingSet"
+_oS = "offeringSet"
+_DHRO = "DescribeHostReservationOfferings"
+_HRI = "HostReservationId"
+_HRIS = "HostReservationIdSet"
+_DHRI = "DescribeHostReservationsInput"
+_cDHRR = "com.amazonaws.ec2#DescribeHostReservationsRequest"
+_RHIS = "ResponseHostIdSet"
+_HRSo = "HostReservationSet"
+_DHROe = "DescribeHostReservationsOutput"
+_cDHRRo = "com.amazonaws.ec2#DescribeHostReservationsResult"
+_hRSo = "hostReservationSet"
+_DHR = "DescribeHostReservations"
 
-DESCRIBE_IMAGE_REFERENCES_MAX_RESULTS: StaticSchema = (7, n0, _DIRMR, 0)
+FPGA_IMAGE_ID: StaticSchema = (3, n0, _FII, 0)
 
-IMAGE_REFERENCE_RESOURCE_TYPE: StaticSchema = (
-    14,
+DESCRIBE_FAST_LAUNCH_IMAGES_INPUT: StaticSchema = (
+    18,
     n0,
-    _IRRT,
-    0,
-    (_EI_, _ELT, _SP_, _IBIR, _IBCR),
+    _DFLII,
+    {_sSI: _cDFLIR, _sm: None},
+    (_IIma, _Fil, _MR, _NTex, _DR),
     (
-        (-1, {_sV: _eIc}),
-        (-1, {_sV: _eLT}),
-        (-1, {_sV: _sPs}),
-        (-1, {_sV: _iIR}),
-        (-1, {_sV: _iCR}),
-    ),
-)
-
-IMAGE_REFERENCE_OPTION_NAME: StaticSchema = (
-    14,
-    n0,
-    _IRON,
-    0,
-    (_SN_, _VD_),
-    ((-1, {_sV: _sn__}), (-1, {_sV: _vd})),
-)
-
-RESOURCE_TYPE_OPTION_VALUE: StaticSchema = (3, n0, _RTOV, 0)
-
-RESOURCE_TYPE_OPTION_VALUES_LIST: StaticSchema = (
-    16,
-    n0,
-    _RTOVL,
-    0,
-    (_me,),
-    ((RESOURCE_TYPE_OPTION_VALUE, 0),),
-)
-
-RESOURCE_TYPE_OPTION: StaticSchema = (
-    18,
-    n0,
-    _RTOe,
-    0,
-    (_ON, _OV),
-    ((IMAGE_REFERENCE_OPTION_NAME, 0), (RESOURCE_TYPE_OPTION_VALUES_LIST, {_sN: _OVp})),
-)
-
-RESOURCE_TYPE_OPTION_LIST: StaticSchema = (
-    16,
-    n0,
-    _RTOL,
-    0,
-    (_me,),
-    ((RESOURCE_TYPE_OPTION, 0),),
-)
-
-RESOURCE_TYPE_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _RTRe,
-    0,
-    (_RT, _RTO),
-    ((IMAGE_REFERENCE_RESOURCE_TYPE, 0), (RESOURCE_TYPE_OPTION_LIST, {_sN: _RTOe})),
-)
-
-RESOURCE_TYPE_REQUEST_LIST: StaticSchema = (
-    16,
-    n0,
-    _RTRL,
-    0,
-    (_me,),
-    ((RESOURCE_TYPE_REQUEST, 0),),
-)
-
-DESCRIBE_IMAGE_REFERENCES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DIRI,
-    {_sSI: _cDIRR, _sm: None},
-    (_IIma, _IART, _RTe, _NTex, _DR, _MR),
-    (
-        (
-            lambda: schemas.DESCRIBE_IMAGE_REFERENCES_IMAGE_ID_STRING_LIST,
-            {_sN: _IIm, _sO: None, _smi: None},
-        ),
+        (lambda: schemas.FAST_LAUNCH_IMAGE_ID_LIST, {_sN: _IIm}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.DESCRIBE_FAST_LAUNCH_IMAGES_REQUEST_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
         (lambda: schemas.BOOLEAN, 0),
-        (RESOURCE_TYPE_REQUEST_LIST, {_sN: _RT}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (DESCRIBE_IMAGE_REFERENCES_MAX_RESULTS, 0),
     ),
 )
 
-DESCRIBE_IMAGE_REFERENCES_OUTPUT: StaticSchema = (
+DESCRIBE_FAST_LAUNCH_IMAGES_OUTPUT: StaticSchema = (
     18,
     n0,
-    _DIRO,
-    {_sSI: _cDIRRo, _smit: None},
-    (_NTex, _IRma),
+    _DFLIO,
+    {_sSI: _cDFLIRo, _smit: None},
+    (_FLIa, _NTex),
     (
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: IMAGE_REFERENCE_LIST, {_aQN: _IRS, _sN: _iRS}),
+        (lambda: DESCRIBE_FAST_LAUNCH_IMAGES_SUCCESS_SET, {_aQN: _FLISa, _sN: _fLISa}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
     ),
 )
 
-DESCRIBE_IMAGE_REFERENCES: StaticOperationSchema = (
+DESCRIBE_FAST_LAUNCH_IMAGES: StaticOperationSchema = (
     23,
     n0,
-    _DIR,
+    _DFLIe,
     0,
-    DESCRIBE_IMAGE_REFERENCES_INPUT,
-    DESCRIBE_IMAGE_REFERENCES_OUTPUT,
+    DESCRIBE_FAST_LAUNCH_IMAGES_INPUT,
+    DESCRIBE_FAST_LAUNCH_IMAGES_OUTPUT,
     (),
 )
 
-IMAGE_REFERENCE: StaticSchema = (
+FAST_LAUNCH_LAUNCH_TEMPLATE_SPECIFICATION_RESPONSE: StaticSchema = (
     18,
     n0,
-    _IRm,
+    _FLLTSR,
     0,
-    (_IIm, _RT, _Ar),
+    (_LTI, _LTN, _Ve),
     (
-        (lambda: schemas.IMAGE_ID, {_aQN: _IIm, _sN: _iIm}),
-        (IMAGE_REFERENCE_RESOURCE_TYPE, {_aQN: _RT, _sN: _rT}),
-        (lambda: schemas.STRING, {_aQN: _Ar, _sN: _ar}),
+        (lambda: schemas.LAUNCH_TEMPLATE_ID, {_aQN: _LTI, _sN: _lTI}),
+        (lambda: schemas.STRING, {_aQN: _LTN, _sN: _lTN}),
+        (lambda: schemas.STRING, {_aQN: _Ve, _sN: _ver}),
     ),
 )
 
-IMAGE_REFERENCE_LIST: StaticSchema = (
-    16,
+FAST_LAUNCH_RESOURCE_TYPE: StaticSchema = (
+    14,
     n0,
-    _IRLm,
+    _FLRTa,
     0,
-    (_me,),
-    ((IMAGE_REFERENCE, {_sN: _i}),),
+    (_SNAPSHOT,),
+    ((-1, {_sV: _s}),),
 )
 
-EXECUTABLE_BY_STRING_LIST: StaticSchema = (
-    16,
-    n0,
-    _EBSL,
-    0,
-    (_me,),
-    ((lambda: schemas.STRING, {_sN: _EBx}),),
-)
-
-DESCRIBE_IMAGES_INPUT: StaticSchema = (
+FAST_LAUNCH_SNAPSHOT_CONFIGURATION_RESPONSE: StaticSchema = (
     18,
     n0,
-    _DIIes,
-    {_sSI: _cDIRomam, _sm: None},
-    (_EU, _IIma, _Own, _IDn, _IDnc, _MR, _NTex, _DR, _Fil),
+    _FLSCR,
+    0,
+    (_TRC,),
+    ((lambda: schemas.INTEGER, {_aQN: _TRC, _sN: _tRC}),),
+)
+
+FAST_LAUNCH_STATE_CODE: StaticSchema = (
+    14,
+    n0,
+    _FLSC,
+    0,
+    (_ena, _ef____, _en, _ef______, _disab, _df________),
     (
-        (EXECUTABLE_BY_STRING_LIST, {_sN: _EBx}),
-        (lambda: schemas.IMAGE_ID_STRING_LIST, {_sN: _IIm}),
-        (lambda: schemas.OWNER_STRING_LIST, {_sN: _Ow}),
+        (-1, {_sV: _ena}),
+        (-1, {_sV: _ef_____}),
+        (-1, {_sV: _en}),
+        (-1, {_sV: _ef_______}),
+        (-1, {_sV: _disab}),
+        (-1, {_sV: _df_________}),
+    ),
+)
+
+DESCRIBE_FAST_LAUNCH_IMAGES_SUCCESS_ITEM: StaticSchema = (
+    18,
+    n0,
+    _DFLISI,
+    0,
+    (_IIm, _RT, _SCn, _LT, _MPLax, _OIw, _St, _STR, _STT),
+    (
+        (lambda: schemas.IMAGE_ID, {_aQN: _IIm, _sN: _iIm}),
+        (FAST_LAUNCH_RESOURCE_TYPE, {_aQN: _RT, _sN: _rT}),
+        (FAST_LAUNCH_SNAPSHOT_CONFIGURATION_RESPONSE, {_aQN: _SCn, _sN: _sCn}),
+        (FAST_LAUNCH_LAUNCH_TEMPLATE_SPECIFICATION_RESPONSE, {_aQN: _LT, _sN: _lT}),
+        (lambda: schemas.INTEGER, {_aQN: _MPLax, _sN: _mPLa}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (FAST_LAUNCH_STATE_CODE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _STR, _sN: _sTR}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _STT, _sN: _sTT}),
+    ),
+)
+
+DESCRIBE_FAST_LAUNCH_IMAGES_SUCCESS_SET: StaticSchema = (
+    16,
+    n0,
+    _DFLISS,
+    0,
+    (_me,),
+    ((DESCRIBE_FAST_LAUNCH_IMAGES_SUCCESS_ITEM, {_sN: _i}),),
+)
+
+DESCRIBE_FAST_SNAPSHOT_RESTORES_MAX_RESULTS: StaticSchema = (7, n0, _DFSRMR, 0)
+
+DESCRIBE_FAST_SNAPSHOT_RESTORES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DFSRI,
+    {_sSI: _cDFSRR, _sm: None},
+    (_Fil, _MR, _NTex, _DR),
+    (
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (DESCRIBE_FAST_SNAPSHOT_RESTORES_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
         (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DESCRIBE_FAST_SNAPSHOT_RESTORES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DFSRO,
+    {_sSI: _cDFSRRo, _smit: None},
+    (_FSRa, _NTex),
+    (
+        (lambda: DESCRIBE_FAST_SNAPSHOT_RESTORE_SUCCESS_SET, {_aQN: _FSRS, _sN: _fSRS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_FAST_SNAPSHOT_RESTORES: StaticOperationSchema = (
+    23,
+    n0,
+    _DFSR,
+    0,
+    DESCRIBE_FAST_SNAPSHOT_RESTORES_INPUT,
+    DESCRIBE_FAST_SNAPSHOT_RESTORES_OUTPUT,
+    (),
+)
+
+DESCRIBE_FAST_SNAPSHOT_RESTORE_SUCCESS_ITEM: StaticSchema = (
+    18,
+    n0,
+    _DFSRSI,
+    0,
+    (_SIn, _AZ, _AZI, _St, _STR, _OIw, _OAwn, _ETna, _OT, _ETnab, _DTi, _DTis),
+    (
+        (lambda: schemas.STRING, {_aQN: _SIn, _sN: _sIn}),
+        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.FAST_SNAPSHOT_RESTORE_STATE_CODE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _STR, _sN: _sTR}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.STRING, {_aQN: _OAwn, _sN: _oAw}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ETna, _sN: _eTna}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _OT, _sN: _oT}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ETnab, _sN: _eTnab}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _DTi, _sN: _dTi}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _DTis, _sN: _dTis}),
+    ),
+)
+
+DESCRIBE_FAST_SNAPSHOT_RESTORE_SUCCESS_SET: StaticSchema = (
+    16,
+    n0,
+    _DFSRSS,
+    0,
+    (_me,),
+    ((DESCRIBE_FAST_SNAPSHOT_RESTORE_SUCCESS_ITEM, {_sN: _i}),),
+)
+
+FLEET_EVENT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _FET,
+    0,
+    (_IC__, _FC_, _SE),
+    ((-1, {_sV: _ic__}), (-1, {_sV: _fc}), (-1, {_sV: _se__})),
+)
+
+DESCRIBE_FLEET_HISTORY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DFHI,
+    {_sSI: _cDFHR, _sm: None},
+    (_DR, _ETv, _MR, _NTex, _FIl, _ST),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (FLEET_EVENT_TYPE, 0),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FLEET_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.DATE_TIME, {_sO: None, _smi: None}),
+    ),
+)
+
+DESCRIBE_FLEET_HISTORY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DFHO,
+    {_sSI: _cDFHRo, _smit: None},
+    (_HRi, _LET, _NTex, _FIl, _ST),
+    (
+        (lambda: HISTORY_RECORD_SET, {_aQN: _HRS, _sN: _hRS}),
+        (lambda: schemas.DATE_TIME, {_aQN: _LET, _sN: _lET}),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+        (lambda: schemas.FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
+        (lambda: schemas.DATE_TIME, {_aQN: _ST, _sN: _sTt}),
+    ),
+)
+
+DESCRIBE_FLEET_HISTORY: StaticOperationSchema = (
+    23,
+    n0,
+    _DFH,
+    0,
+    DESCRIBE_FLEET_HISTORY_INPUT,
+    DESCRIBE_FLEET_HISTORY_OUTPUT,
+    (),
+)
+
+EVENT_INFORMATION: StaticSchema = (
+    18,
+    n0,
+    _EIv,
+    0,
+    (_EDv, _EST, _II),
+    (
+        (lambda: schemas.STRING, {_aQN: _EDv, _sN: _eDv}),
+        (lambda: schemas.STRING, {_aQN: _EST, _sN: _eST}),
+        (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
+    ),
+)
+
+HISTORY_RECORD_ENTRY: StaticSchema = (
+    18,
+    n0,
+    _HRE,
+    0,
+    (_EIv, _ETv, _Ti),
+    (
+        (EVENT_INFORMATION, {_aQN: _EIv, _sN: _eIv}),
+        (FLEET_EVENT_TYPE, {_aQN: _ETv, _sN: _eTv}),
+        (lambda: schemas.DATE_TIME, {_aQN: _Ti, _sN: _ti}),
+    ),
+)
+
+HISTORY_RECORD_SET: StaticSchema = (
+    16,
+    n0,
+    _HRS,
+    0,
+    (_me,),
+    ((HISTORY_RECORD_ENTRY, {_sN: _i}),),
+)
+
+DESCRIBE_FLEET_INSTANCES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DFIIe,
+    {_sSI: _cDFIRom, _sm: None},
+    (_DR, _MR, _NTex, _FIl, _Fil),
+    (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+        (lambda: schemas.FLEET_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
     ),
 )
 
-DESCRIBE_IMAGES_OUTPUT: StaticSchema = (
+DESCRIBE_FLEET_INSTANCES_OUTPUT: StaticSchema = (
     18,
     n0,
-    _DIOes,
-    {_sSI: _cDIRomama, _smit: None},
-    (_NTex, _Ima),
+    _DFIOe,
+    {_sSI: _cDFIRoma, _smit: None},
+    (_AIct, _NTex, _FIl),
     (
+        (lambda: schemas.ACTIVE_INSTANCE_SET, {_aQN: _AIS, _sN: _aIS}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: IMAGE_LIST, {_aQN: _ISmag, _sN: _iSmag}),
+        (lambda: schemas.FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
     ),
 )
 
-DESCRIBE_IMAGES: StaticOperationSchema = (
+DESCRIBE_FLEET_INSTANCES: StaticOperationSchema = (
     23,
     n0,
-    _DIesc,
+    _DFIes,
     0,
-    DESCRIBE_IMAGES_INPUT,
-    DESCRIBE_IMAGES_OUTPUT,
+    DESCRIBE_FLEET_INSTANCES_INPUT,
+    DESCRIBE_FLEET_INSTANCES_OUTPUT,
     (),
 )
 
-BOOT_MODE_VALUES: StaticSchema = (
-    14,
-    n0,
-    _BMV,
-    0,
-    (_lb__, _ue, _up__),
-    ((-1, {_sV: _lb___}), (-1, {_sV: _ue}), (-1, {_sV: _up___})),
-)
-
-HYPERVISOR_TYPE: StaticSchema = (
-    14,
-    n0,
-    _HTy,
-    0,
-    (_ovm, _xen),
-    ((-1, {_sV: _ovm}), (-1, {_sV: _xen})),
-)
-
-IMAGE_TYPE_VALUES: StaticSchema = (
-    14,
-    n0,
-    _ITV,
-    0,
-    (_mach, _ker, _ramd),
-    ((-1, {_sV: _mach}), (-1, {_sV: _ker}), (-1, {_sV: _ramd})),
-)
-
-IMAGE_WATERMARK: StaticSchema = (
+DESCRIBE_FLEETS_INPUT: StaticSchema = (
     18,
     n0,
-    _IW,
-    0,
-    (_WK, _SIR, _SII, _SICT, _WCT),
+    _DFIesc,
+    {_sSI: _cDFRom, _sm: None},
+    (_DR, _MR, _NTex, _FIle, _Fil),
     (
-        (lambda: schemas.STRING, {_aQN: _WK, _sN: _wK}),
-        (lambda: schemas.STRING, {_aQN: _SIR, _sN: _sIR}),
-        (lambda: schemas.STRING, {_aQN: _SII, _sN: _sII}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _SICT, _sN: _sICT}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _WCT, _sN: _wCT}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FLEET_ID_SET, {_sN: _FIl}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
     ),
 )
 
-IMAGE_WATERMARK_LIST: StaticSchema = (
+DESCRIBE_FLEETS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DFOe,
+    {_sSI: _cDFRoma, _smit: None},
+    (_NTex, _Fl),
+    (
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+        (lambda: FLEET_SET, {_aQN: _FSl, _sN: _fSl}),
+    ),
+)
+
+DESCRIBE_FLEETS: StaticOperationSchema = (
+    23,
+    n0,
+    _DFes,
+    0,
+    DESCRIBE_FLEETS_INPUT,
+    DESCRIBE_FLEETS_OUTPUT,
+    (),
+)
+
+FLEET_ACTIVITY_STATUS: StaticSchema = (
+    14,
+    n0,
+    _FASl,
+    0,
+    (_ERROR, _PF_, _PT, _FULFILLED),
+    ((-1, {_sV: _er}), (-1, {_sV: _pf}), (-1, {_sV: _pt}), (-1, {_sV: _fu})),
+)
+
+DESCRIBE_FLEET_ERROR: StaticSchema = (
+    18,
+    n0,
+    _DFEe,
+    0,
+    (_LTAO, _Li, _ECr, _EM),
+    (
+        (
+            lambda: schemas.LAUNCH_TEMPLATE_AND_OVERRIDES_RESPONSE,
+            {_aQN: _LTAO, _sN: _lTAO},
+        ),
+        (lambda: schemas.INSTANCE_LIFECYCLE, {_aQN: _Li, _sN: _lif}),
+        (lambda: schemas.STRING, {_aQN: _ECr, _sN: _eCr}),
+        (lambda: schemas.STRING, {_aQN: _EM, _sN: _eM}),
+    ),
+)
+
+DESCRIBE_FLEETS_ERROR_SET: StaticSchema = (
     16,
     n0,
-    _IWL,
+    _DFESe,
     0,
     (_me,),
-    ((IMAGE_WATERMARK, {_sN: _i}),),
+    ((DESCRIBE_FLEET_ERROR, {_sN: _i}),),
 )
 
-IMDS_SUPPORT_VALUES: StaticSchema = (
-    14,
-    n0,
-    _ISVm,
-    0,
-    (_v______,),
-    ((-1, {_sV: _v_______}),),
-)
-
-INSTANCE_TYPE_ITEM: StaticSchema = (
+DESCRIBE_FLEETS_INSTANCES: StaticSchema = (
     18,
     n0,
-    _ITIn,
+    _DFIescr,
     0,
-    (_IT,),
-    ((lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),),
-)
-
-SUPPORTED_INSTANCE_TYPE_SET: StaticSchema = (
-    16,
-    n0,
-    _SITS,
-    0,
-    (_me,),
-    ((INSTANCE_TYPE_ITEM, {_sN: _i}),),
-)
-
-UNSUPPORTED_INSTANCE_TYPE_SET: StaticSchema = (
-    16,
-    n0,
-    _UITS,
-    0,
-    (_me,),
-    ((INSTANCE_TYPE_ITEM, {_sN: _i}),),
-)
-
-INSTANCE_TYPE_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _ITSn,
-    0,
-    (_SITu, _UIT),
+    (_LTAO, _Li, _IIn, _IT, _Pla),
     (
-        (SUPPORTED_INSTANCE_TYPE_SET, {_aQN: _SITS, _sN: _sITS}),
-        (UNSUPPORTED_INSTANCE_TYPE_SET, {_aQN: _UITS, _sN: _uITS}),
-    ),
-)
-
-DEVICE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _DTev,
-    0,
-    (_eb, _is__),
-    ((-1, {_sV: _eb}), (-1, {_sV: _is___})),
-)
-
-SCAN_RESULTS: StaticSchema = (
-    18,
-    n0,
-    _SRc,
-    0,
-    (_HFSL, _FSD, _IFAS, _LFAS, _MFAS, _HFAS, _CFAS),
-    (
-        (lambda: schemas.SEVERITY_LABEL, {_aQN: _HFSL, _sN: _hFSL}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _FSD, _sN: _fSD}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _IFAS, _sN: _iFAS}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LFAS, _sN: _lFAS}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _MFAS, _sN: _mFAS}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _HFAS, _sN: _hFAS}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CFAS, _sN: _cFAS}),
-    ),
-)
-
-IMAGE_STATE: StaticSchema = (
-    14,
-    n0,
-    _ISma,
-    0,
-    (_p, _av, _inv, _der, _tran, _fa, _er, _d),
-    (
-        (-1, {_sV: _p}),
-        (-1, {_sV: _av}),
-        (-1, {_sV: _inv}),
-        (-1, {_sV: _der}),
-        (-1, {_sV: _tran}),
-        (-1, {_sV: _fa}),
-        (-1, {_sV: _er}),
-        (-1, {_sV: _d}),
-    ),
-)
-
-TPM_SUPPORT_VALUES: StaticSchema = (
-    14,
-    n0,
-    _TSV,
-    0,
-    (_v______,),
-    ((-1, {_sV: _v_______}),),
-)
-
-IMAGE: StaticSchema = (
-    18,
-    n0,
-    _Im,
-    0,
-    (
-        _PDl,
-        _UO,
-        _BDMl,
-        _Des,
-        _ESna,
-        _Hy,
-        _IOA,
-        _N,
-        _RDN,
-        _RDT,
-        _SNSr,
-        _SRt,
-        _Tag,
-        _VTi,
-        _BMo,
-        _TSp,
-        _DTep,
-        _ISm,
-        _SIIo,
-        _DPer,
-        _LLT,
-        _IAm,
-        _SII,
-        _SIR,
-        _FTE,
-        _PSPN,
-        _IWm,
-        _SRc,
-        _ITSn,
-        _IIm,
-        _ILm,
-        _St,
-        _OIw,
-        _CDre,
-        _Pu,
-        _PCro,
-        _Arc,
-        _ITm,
-        _KI,
-        _RIa,
-        _Pla,
-    ),
-    (
-        (lambda: schemas.STRING, {_aQN: _PDl, _sN: _pDl}),
-        (lambda: schemas.STRING, {_aQN: _UO, _sN: _uO}),
-        (lambda: schemas.BLOCK_DEVICE_MAPPING_LIST, {_aQN: _BDM, _sN: _bDM}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.BOOLEAN, {_aQN: _ESna, _sN: _eSna}),
-        (HYPERVISOR_TYPE, {_aQN: _Hy, _sN: _hy}),
-        (lambda: schemas.STRING, {_aQN: _IOA, _sN: _iOA}),
-        (lambda: schemas.STRING, {_aQN: _N, _sN: _nam}),
-        (lambda: schemas.STRING, {_aQN: _RDN, _sN: _rDN}),
-        (DEVICE_TYPE, {_aQN: _RDT, _sN: _rDT}),
-        (lambda: schemas.STRING, {_aQN: _SNSr, _sN: _sNS}),
-        (lambda: schemas.STATE_REASON, {_aQN: _SRt, _sN: _sRt}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.VIRTUALIZATION_TYPE, {_aQN: _VTi, _sN: _vTi}),
-        (BOOT_MODE_VALUES, {_aQN: _BMo, _sN: _bMo}),
-        (TPM_SUPPORT_VALUES, {_aQN: _TSp, _sN: _tSp}),
-        (lambda: schemas.STRING, {_aQN: _DTep, _sN: _dTep}),
-        (IMDS_SUPPORT_VALUES, {_aQN: _ISm, _sN: _iSm}),
-        (lambda: schemas.STRING, {_aQN: _SIIo, _sN: _sIIo}),
-        (lambda: schemas.STRING, {_aQN: _DPer, _sN: _dPer}),
-        (lambda: schemas.STRING, {_aQN: _LLT, _sN: _lLT}),
-        (lambda: schemas.BOOLEAN, {_aQN: _IAm, _sN: _iAm}),
-        (lambda: schemas.STRING, {_aQN: _SII, _sN: _sII}),
-        (lambda: schemas.STRING, {_aQN: _SIR, _sN: _sIR}),
-        (lambda: schemas.BOOLEAN, {_aQN: _FTE, _sN: _fTE}),
-        (lambda: schemas.STRING, {_aQN: _PSPN, _sN: _pSPN}),
-        (IMAGE_WATERMARK_LIST, {_aQN: _IWS, _sN: _iWS}),
-        (SCAN_RESULTS, {_aQN: _SRc, _sN: _sRc}),
-        (INSTANCE_TYPE_SPECIFICATION, {_aQN: _ITSn, _sN: _iTS}),
-        (lambda: schemas.STRING, {_aQN: _IIm, _sN: _iIm}),
-        (lambda: schemas.STRING, {_aQN: _ILm, _sN: _iL}),
-        (IMAGE_STATE, {_aQN: _ISma, _sN: _iSma}),
-        (lambda: schemas.STRING, {_aQN: _IOIm, _sN: _iOIm}),
-        (lambda: schemas.STRING, {_aQN: _CDre, _sN: _cDre}),
-        (lambda: schemas.BOOLEAN, {_aQN: _IPsu, _sN: _iPsu}),
-        (lambda: schemas.PRODUCT_CODE_LIST, {_aQN: _PCro, _sN: _pCr}),
-        (lambda: schemas.ARCHITECTURE_VALUES, {_aQN: _Arc, _sN: _arch}),
-        (IMAGE_TYPE_VALUES, {_aQN: _ITm, _sN: _iTm}),
-        (lambda: schemas.STRING, {_aQN: _KI, _sN: _kI}),
-        (lambda: schemas.STRING, {_aQN: _RIa, _sN: _rIa}),
+        (
+            lambda: schemas.LAUNCH_TEMPLATE_AND_OVERRIDES_RESPONSE,
+            {_aQN: _LTAO, _sN: _lTAO},
+        ),
+        (lambda: schemas.INSTANCE_LIFECYCLE, {_aQN: _Li, _sN: _lif}),
+        (lambda: schemas.INSTANCE_IDS_SET, {_aQN: _IIn, _sN: _iIns}),
+        (lambda: schemas.INSTANCE_TYPE, {_aQN: _IT, _sN: _iT}),
         (lambda: schemas.PLATFORM_VALUES, {_aQN: _Pla, _sN: _plat}),
     ),
 )
 
-IMAGE_LIST: StaticSchema = (16, n0, _ILma, 0, (_me,), ((IMAGE, {_sN: _i}),))
-
-DESCRIBE_IMAGE_USAGE_REPORTS_IMAGE_ID_STRING_LIST: StaticSchema = (
+DESCRIBE_FLEETS_INSTANCES_SET: StaticSchema = (
     16,
     n0,
-    _DIURIISL,
+    _DFIS,
     0,
     (_me,),
-    ((lambda: schemas.IMAGE_ID, 0),),
+    ((DESCRIBE_FLEETS_INSTANCES, {_sN: _i}),),
 )
 
-DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES_MAX_RESULTS: StaticSchema = (7, n0, _DIUREMR, 0)
-
-IMAGE_USAGE_REPORT_ID_STRING_LIST: StaticSchema = (
+FLEET_LAUNCH_TEMPLATE_OVERRIDES_LIST: StaticSchema = (
     16,
     n0,
-    _IURISL,
+    _FLTOL,
     0,
     (_me,),
-    ((lambda: schemas.IMAGE_USAGE_REPORT_ID, 0),),
+    ((lambda: schemas.FLEET_LAUNCH_TEMPLATE_OVERRIDES, {_sN: _i}),),
 )
 
-DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES_INPUT: StaticSchema = (
+FLEET_LAUNCH_TEMPLATE_CONFIG: StaticSchema = (
     18,
     n0,
-    _DIUREI,
-    {_sSI: _cDIURER, _sm: None},
-    (_IIma, _RIepo, _NTex, _Fil, _DR, _MR),
+    _FLTC,
+    0,
+    (_LTS, _Ov),
     (
-        (DESCRIBE_IMAGE_USAGE_REPORTS_IMAGE_ID_STRING_LIST, {_sN: _IIm}),
-        (IMAGE_USAGE_REPORT_ID_STRING_LIST, {_sN: _RIep}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.FLEET_LAUNCH_TEMPLATE_SPECIFICATION, {_aQN: _LTS, _sN: _lTS}),
+        (FLEET_LAUNCH_TEMPLATE_OVERRIDES_LIST, {_aQN: _Ov, _sN: _ov}),
+    ),
+)
+
+FLEET_LAUNCH_TEMPLATE_CONFIG_LIST: StaticSchema = (
+    16,
+    n0,
+    _FLTCL,
+    0,
+    (_me,),
+    ((FLEET_LAUNCH_TEMPLATE_CONFIG, {_sN: _i}),),
+)
+
+CAPACITY_RESERVATION_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _CRO,
+    0,
+    (_USs,),
+    (
+        (
+            lambda: schemas.FLEET_CAPACITY_RESERVATION_USAGE_STRATEGY,
+            {_aQN: _USs, _sN: _uS},
+        ),
+    ),
+)
+
+ON_DEMAND_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _ODO,
+    0,
+    (_ASll, _CRO, _SIT, _SAZi, _MTC, _MTP),
+    (
+        (lambda: schemas.FLEET_ON_DEMAND_ALLOCATION_STRATEGY, {_aQN: _ASll, _sN: _aSl}),
+        (CAPACITY_RESERVATION_OPTIONS, {_aQN: _CRO, _sN: _cRO}),
+        (lambda: schemas.BOOLEAN, {_aQN: _SIT, _sN: _sITi}),
+        (lambda: schemas.BOOLEAN, {_aQN: _SAZi, _sN: _sAZ}),
+        (lambda: schemas.INTEGER, {_aQN: _MTC, _sN: _mTC}),
+        (lambda: schemas.STRING, {_aQN: _MTP, _sN: _mTP}),
+    ),
+)
+
+RESERVATION_TYPE_LIST: StaticSchema = (
+    16,
+    n0,
+    _RTL,
+    0,
+    (_me,),
+    ((lambda: schemas.FLEET_RESERVATION_TYPE, {_sN: _i}),),
+)
+
+RESERVED_CAPACITY_FALLBACK_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _RCFO,
+    0,
+    (_MTa,),
+    (
+        (
+            lambda: schemas.RESERVED_CAPACITY_FALLBACK_MARKET_TYPE_LIST,
+            {_aQN: _MTS, _sN: _mTS},
+        ),
+    ),
+)
+
+RESERVED_CAPACITY_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _RCO,
+    0,
+    (_ASll, _RTese, _RCFO),
+    (
+        (
+            lambda: schemas.RESERVED_CAPACITY_ALLOCATION_STRATEGY,
+            {_aQN: _ASll, _sN: _aSl},
+        ),
+        (RESERVATION_TYPE_LIST, {_aQN: _RTSe, _sN: _rTSe}),
+        (RESERVED_CAPACITY_FALLBACK_OPTIONS, {_aQN: _RCFO, _sN: _rCFO}),
+    ),
+)
+
+FLEET_SPOT_CAPACITY_REBALANCE: StaticSchema = (
+    18,
+    n0,
+    _FSCR,
+    0,
+    (_RSep, _TD),
+    (
+        (lambda: schemas.FLEET_REPLACEMENT_STRATEGY, {_aQN: _RSep, _sN: _rSepl}),
+        (lambda: schemas.INTEGER, {_aQN: _TD, _sN: _tDe}),
+    ),
+)
+
+FLEET_SPOT_MAINTENANCE_STRATEGIES: StaticSchema = (
+    18,
+    n0,
+    _FSMS,
+    0,
+    (_CRapa,),
+    ((FLEET_SPOT_CAPACITY_REBALANCE, {_aQN: _CRapa, _sN: _cRap}),),
+)
+
+SPOT_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _SO,
+    0,
+    (_ASll, _MS, _IIB, _IPTUC, _SIT, _SAZi, _MTC, _MTP),
+    (
+        (lambda: schemas.SPOT_ALLOCATION_STRATEGY, {_aQN: _ASll, _sN: _aSl}),
+        (FLEET_SPOT_MAINTENANCE_STRATEGIES, {_aQN: _MS, _sN: _mSa}),
+        (lambda: schemas.SPOT_INSTANCE_INTERRUPTION_BEHAVIOR, {_aQN: _IIB, _sN: _iIB}),
+        (lambda: schemas.INTEGER, {_aQN: _IPTUC, _sN: _iPTUC}),
+        (lambda: schemas.BOOLEAN, {_aQN: _SIT, _sN: _sITi}),
+        (lambda: schemas.BOOLEAN, {_aQN: _SAZi, _sN: _sAZ}),
+        (lambda: schemas.INTEGER, {_aQN: _MTC, _sN: _mTC}),
+        (lambda: schemas.STRING, {_aQN: _MTP, _sN: _mTP}),
+    ),
+)
+
+TARGET_CAPACITY_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _TCS,
+    0,
+    (_TTC, _ODTC, _STC, _DTCT, _TCUT),
+    (
+        (lambda: schemas.INTEGER, {_aQN: _TTC, _sN: _tTC}),
+        (lambda: schemas.INTEGER, {_aQN: _ODTC, _sN: _oDTC}),
+        (lambda: schemas.INTEGER, {_aQN: _STC, _sN: _sTC}),
+        (lambda: schemas.DEFAULT_TARGET_CAPACITY_TYPE, {_aQN: _DTCT, _sN: _dTCT}),
+        (lambda: schemas.TARGET_CAPACITY_UNIT_TYPE, {_aQN: _TCUT, _sN: _tCUT}),
+    ),
+)
+
+FLEET_DATA: StaticSchema = (
+    18,
+    n0,
+    _FDl,
+    0,
+    (
+        _ASc,
+        _CTr,
+        _FIl,
+        _FS,
+        _CTl,
+        _ECTP,
+        _FCu,
+        _FODC,
+        _LTC,
+        _TCS,
+        _TIWE,
+        _Ty,
+        _VF,
+        _VU,
+        _RUI,
+        _SO,
+        _ODO,
+        _RCO,
+        _Tag,
+        _Er,
+        _Ins,
+        _Con,
+    ),
+    (
+        (FLEET_ACTIVITY_STATUS, {_aQN: _ASc, _sN: _aSc}),
+        (lambda: schemas.DATE_TIME, {_aQN: _CTr, _sN: _cTr}),
+        (lambda: schemas.FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
+        (lambda: schemas.FLEET_STATE_CODE, {_aQN: _FS, _sN: _fS}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+        (
+            lambda: schemas.FLEET_EXCESS_CAPACITY_TERMINATION_POLICY,
+            {_aQN: _ECTP, _sN: _eCTP},
+        ),
+        (lambda: schemas.DOUBLE, {_aQN: _FCu, _sN: _fCu}),
+        (lambda: schemas.DOUBLE, {_aQN: _FODC, _sN: _fODC}),
+        (FLEET_LAUNCH_TEMPLATE_CONFIG_LIST, {_aQN: _LTC, _sN: _lTC}),
+        (TARGET_CAPACITY_SPECIFICATION, {_aQN: _TCS, _sN: _tCS}),
+        (lambda: schemas.BOOLEAN, {_aQN: _TIWE, _sN: _tIWE}),
+        (lambda: schemas.FLEET_TYPE, {_aQN: _Ty, _sN: _ty}),
+        (lambda: schemas.DATE_TIME, {_aQN: _VF, _sN: _vF}),
+        (lambda: schemas.DATE_TIME, {_aQN: _VU, _sN: _vU}),
+        (lambda: schemas.BOOLEAN, {_aQN: _RUI, _sN: _rUI}),
+        (SPOT_OPTIONS, {_aQN: _SO, _sN: _sOp}),
+        (ON_DEMAND_OPTIONS, {_aQN: _ODO, _sN: _oDO}),
+        (RESERVED_CAPACITY_OPTIONS, {_aQN: _RCO, _sN: _rCO}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (DESCRIBE_FLEETS_ERROR_SET, {_aQN: _ESr, _sN: _eSr}),
+        (DESCRIBE_FLEETS_INSTANCES_SET, {_aQN: _FIS, _sN: _fIS}),
+        (lambda: schemas.STRING, {_aQN: _Con, _sN: _cont}),
+    ),
+)
+
+FLEET_SET: StaticSchema = (16, n0, _FSl, 0, (_me,), ((FLEET_DATA, {_sN: _i}),))
+
+DESCRIBE_FLOW_LOGS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DFLIes,
+    {_sSI: _cDFLRom, _sm: None},
+    (_DR, _Fi, _FLI, _MR, _NTex),
+    (
         (lambda: schemas.BOOLEAN, 0),
-        (DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES_MAX_RESULTS, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.FLOW_LOG_ID_LIST, {_sN: _FLIl}),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, 0),
     ),
 )
 
-DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES_OUTPUT: StaticSchema = (
+DESCRIBE_FLOW_LOGS_OUTPUT: StaticSchema = (
     18,
     n0,
-    _DIUREO,
-    {_sSI: _cDIURERo, _smit: None},
-    (_NTex, _IUREm),
+    _DFLOe,
+    {_sSI: _cDFLRoma, _smit: None},
+    (_FLlo, _NTex),
     (
+        (lambda: FLOW_LOG_SET, {_aQN: _FLSl, _sN: _fLSl}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: IMAGE_USAGE_REPORT_ENTRY_LIST, {_aQN: _IURES, _sN: _iURES}),
     ),
 )
 
-DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES: StaticOperationSchema = (
+DESCRIBE_FLOW_LOGS: StaticOperationSchema = (
     23,
     n0,
-    _DIURE,
+    _DFLe,
     0,
-    DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES_INPUT,
-    DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES_OUTPUT,
+    DESCRIBE_FLOW_LOGS_INPUT,
+    DESCRIBE_FLOW_LOGS_OUTPUT,
     (),
 )
 
-IMAGE_USAGE_REPORT_ENTRY: StaticSchema = (
+DESTINATION_OPTIONS_RESPONSE: StaticSchema = (
     18,
     n0,
-    _IURE,
+    _DORe,
     0,
-    (_RT, _RIep, _UCs, _AIcco, _IIm, _RCT),
+    (_FF, _HCPi, _PHP),
     (
-        (lambda: schemas.IMAGE_USAGE_RESOURCE_TYPE_NAME, {_aQN: _RT, _sN: _rT}),
-        (lambda: schemas.IMAGE_USAGE_REPORT_ID, {_aQN: _RIep, _sN: _rIe}),
-        (lambda: schemas.LONG, {_aQN: _UCs, _sN: _uCs}),
-        (lambda: schemas.STRING, {_aQN: _AIcco, _sN: _aIc}),
-        (lambda: schemas.IMAGE_ID, {_aQN: _IIm, _sN: _iIm}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _RCT, _sN: _rCT}),
+        (lambda: schemas.DESTINATION_FILE_FORMAT, {_aQN: _FF, _sN: _fF}),
+        (lambda: schemas.BOOLEAN, {_aQN: _HCPi, _sN: _hCP}),
+        (lambda: schemas.BOOLEAN, {_aQN: _PHP, _sN: _pHP}),
     ),
 )
 
-IMAGE_USAGE_REPORT_ENTRY_LIST: StaticSchema = (
+TAG_FIELD_SPECIFICATION_RESPONSE: StaticSchema = (
+    18,
+    n0,
+    _TFSRa,
+    0,
+    (_RT, _TKa),
+    (
+        (lambda: schemas.TAGGABLE_RESOURCE_TYPE, {_aQN: _RT, _sN: _rT}),
+        (lambda: schemas.TAG_KEY_LIST, {_aQN: _TKS, _sN: _tKS}),
+    ),
+)
+
+TAG_FIELD_SPECIFICATION_LIST_RESPONSE: StaticSchema = (
     16,
     n0,
-    _IUREL,
+    _TFSLRa,
     0,
     (_me,),
-    ((IMAGE_USAGE_REPORT_ENTRY, {_sN: _i}),),
+    ((TAG_FIELD_SPECIFICATION_RESPONSE, {_sN: _i}),),
 )
 
-DESCRIBE_IMAGE_USAGE_REPORTS_MAX_RESULTS: StaticSchema = (7, n0, _DIURMR, 0)
-
-DESCRIBE_IMAGE_USAGE_REPORTS_INPUT: StaticSchema = (
+FLOW_LOG: StaticSchema = (
     18,
     n0,
-    _DIURIe,
-    {_sSI: _cDIURRom, _sm: None},
-    (_IIma, _RIepo, _NTex, _Fil, _DR, _MR),
+    _FLl,
+    0,
     (
-        (DESCRIBE_IMAGE_USAGE_REPORTS_IMAGE_ID_STRING_LIST, {_sN: _IIm}),
-        (IMAGE_USAGE_REPORT_ID_STRING_LIST, {_sN: _RIep}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        _CT,
+        _DLEM,
+        _DLPA,
+        _DCAR,
+        _DLS,
+        _FLIl,
+        _FLS,
+        _LGN,
+        _RIe,
+        _TTr,
+        _LDT,
+        _LD,
+        _LF,
+        _Tag,
+        _MAI,
+        _DOe,
+        _TFS,
+    ),
+    (
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CT, _sN: _cT}),
+        (lambda: schemas.STRING, {_aQN: _DLEM, _sN: _dLEM}),
+        (lambda: schemas.STRING, {_aQN: _DLPA, _sN: _dLPA}),
+        (lambda: schemas.STRING, {_aQN: _DCAR, _sN: _dCAR}),
+        (lambda: schemas.STRING, {_aQN: _DLS, _sN: _dLS}),
+        (lambda: schemas.STRING, {_aQN: _FLIl, _sN: _fLI}),
+        (lambda: schemas.STRING, {_aQN: _FLS, _sN: _fLS}),
+        (lambda: schemas.STRING, {_aQN: _LGN, _sN: _lGN}),
+        (lambda: schemas.STRING, {_aQN: _RIe, _sN: _rI}),
+        (lambda: schemas.TRAFFIC_TYPE, {_aQN: _TTr, _sN: _tTra}),
+        (lambda: schemas.LOG_DESTINATION_TYPE, {_aQN: _LDT, _sN: _lDTo}),
+        (lambda: schemas.STRING, {_aQN: _LD, _sN: _lD}),
+        (lambda: schemas.STRING, {_aQN: _LF, _sN: _lF}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.INTEGER, {_aQN: _MAI, _sN: _mAI}),
+        (DESTINATION_OPTIONS_RESPONSE, {_aQN: _DOe, _sN: _dOe}),
+        (TAG_FIELD_SPECIFICATION_LIST_RESPONSE, {_aQN: _TFSS, _sN: _tFSS}),
+    ),
+)
+
+FLOW_LOG_SET: StaticSchema = (16, n0, _FLSl, 0, (_me,), ((FLOW_LOG, {_sN: _i}),))
+
+FPGA_IMAGE_ATTRIBUTE_NAME: StaticSchema = (
+    14,
+    n0,
+    _FIAN,
+    0,
+    (_desc, _nam, _lPo, _pCr),
+    ((-1, {_sV: _desc}), (-1, {_sV: _nam}), (-1, {_sV: _lPo}), (-1, {_sV: _pCr})),
+)
+
+DESCRIBE_FPGA_IMAGE_ATTRIBUTE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DFIAI,
+    {_sSI: _cDFIAR, _sm: None},
+    (_DR, _FII, _Attr),
+    (
         (lambda: schemas.BOOLEAN, 0),
-        (DESCRIBE_IMAGE_USAGE_REPORTS_MAX_RESULTS, 0),
+        (FPGA_IMAGE_ID, {_sO: None, _smi: None}),
+        (FPGA_IMAGE_ATTRIBUTE_NAME, {_sO: None, _smi: None}),
     ),
 )
 
-DESCRIBE_IMAGE_USAGE_REPORTS_OUTPUT: StaticSchema = (
+DESCRIBE_FPGA_IMAGE_ATTRIBUTE_OUTPUT: StaticSchema = (
     18,
     n0,
-    _DIUROe,
-    {_sSI: _cDIURRoma, _smit: None},
-    (_NTex, _IURm),
-    (
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: IMAGE_USAGE_REPORT_LIST, {_aQN: _IURSm, _sN: _iURS}),
-    ),
+    _DFIAO,
+    {_sSI: _cDFIARo, _smit: None},
+    (_FIA,),
+    ((lambda: FPGA_IMAGE_ATTRIBUTE, {_aQN: _FIA, _sN: _fIA}),),
 )
 
-DESCRIBE_IMAGE_USAGE_REPORTS: StaticOperationSchema = (
+DESCRIBE_FPGA_IMAGE_ATTRIBUTE: StaticOperationSchema = (
     23,
     n0,
-    _DIURe,
+    _DFIA,
     0,
-    DESCRIBE_IMAGE_USAGE_REPORTS_INPUT,
-    DESCRIBE_IMAGE_USAGE_REPORTS_OUTPUT,
+    DESCRIBE_FPGA_IMAGE_ATTRIBUTE_INPUT,
+    DESCRIBE_FPGA_IMAGE_ATTRIBUTE_OUTPUT,
     (),
 )
 
-USER_ID_LIST: StaticSchema = (
+PERMISSION_GROUP: StaticSchema = (14, n0, _PGe, 0, (_all_,), ((-1, {_sV: _all_}),))
+
+LOAD_PERMISSION: StaticSchema = (
+    18,
+    n0,
+    _LPo,
+    0,
+    (_UIs, _Gr),
+    (
+        (lambda: schemas.STRING, {_aQN: _UIs, _sN: _uI}),
+        (PERMISSION_GROUP, {_aQN: _Gr, _sN: _gro}),
+    ),
+)
+
+LOAD_PERMISSION_LIST: StaticSchema = (
     16,
     n0,
-    _UIL,
+    _LPL,
+    0,
+    (_me,),
+    ((LOAD_PERMISSION, {_sN: _i}),),
+)
+
+PRODUCT_CODE_VALUES: StaticSchema = (
+    14,
+    n0,
+    _PCV,
+    0,
+    (_devp, _mar),
+    ((-1, {_sV: _devp}), (-1, {_sV: _mar})),
+)
+
+PRODUCT_CODE: StaticSchema = (
+    18,
+    n0,
+    _PCr,
+    0,
+    (_PCIr, _PCT),
+    (
+        (lambda: schemas.STRING, {_aQN: _PCr, _sN: _pCro}),
+        (PRODUCT_CODE_VALUES, {_aQN: _Ty, _sN: _ty}),
+    ),
+)
+
+PRODUCT_CODE_LIST: StaticSchema = (
+    16,
+    n0,
+    _PCLr,
+    0,
+    (_me,),
+    ((PRODUCT_CODE, {_sN: _i}),),
+)
+
+FPGA_IMAGE_ATTRIBUTE: StaticSchema = (
+    18,
+    n0,
+    _FIA,
+    0,
+    (_FII, _N, _Des, _LPoa, _PCro),
+    (
+        (lambda: schemas.STRING, {_aQN: _FII, _sN: _fII}),
+        (lambda: schemas.STRING, {_aQN: _N, _sN: _nam}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (LOAD_PERMISSION_LIST, {_aQN: _LPoa, _sN: _lPoa}),
+        (PRODUCT_CODE_LIST, {_aQN: _PCro, _sN: _pCr}),
+    ),
+)
+
+FPGA_IMAGE_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _FIIL,
+    0,
+    (_me,),
+    ((FPGA_IMAGE_ID, {_sN: _i}),),
+)
+
+DESCRIBE_FPGA_IMAGES_MAX_RESULTS: StaticSchema = (7, n0, _DFIMR, 0)
+
+DESCRIBE_FPGA_IMAGES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DFIIes,
+    {_sSI: _cDFIRomam, _sm: None},
+    (_DR, _FIIp, _Own, _Fil, _NTex, _MR),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (FPGA_IMAGE_ID_LIST, {_sN: _FII}),
+        (lambda: schemas.OWNER_STRING_LIST, {_sN: _Ow}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (DESCRIBE_FPGA_IMAGES_MAX_RESULTS, 0),
+    ),
+)
+
+DESCRIBE_FPGA_IMAGES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DFIOes,
+    {_sSI: _cDFIRomama, _smit: None},
+    (_FIpg, _NTex),
+    (
+        (lambda: FPGA_IMAGE_LIST, {_aQN: _FISpg, _sN: _fISp}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_FPGA_IMAGES: StaticOperationSchema = (
+    23,
+    n0,
+    _DFIescri,
+    0,
+    DESCRIBE_FPGA_IMAGES_INPUT,
+    DESCRIBE_FPGA_IMAGES_OUTPUT,
+    (),
+)
+
+INSTANCE_TYPES_LIST: StaticSchema = (
+    16,
+    n0,
+    _ITL,
     0,
     (_me,),
     ((lambda: schemas.STRING, {_sN: _i}),),
 )
 
-IMAGE_USAGE_RESOURCE_TYPE_OPTION: StaticSchema = (
+PCI_ID: StaticSchema = (
     18,
     n0,
-    _IURTO,
+    _PIc,
     0,
-    (_ON, _OV),
+    (_DIev, _VIe, _SIub, _SVIu),
     (
-        (lambda: schemas.STRING, {_aQN: _ON, _sN: _oN}),
-        (
-            lambda: schemas.IMAGE_USAGE_RESOURCE_TYPE_OPTION_VALUES_LIST,
-            {_aQN: _OVS, _sN: _oVS},
-        ),
-    ),
-)
-
-IMAGE_USAGE_RESOURCE_TYPE_OPTION_LIST: StaticSchema = (
-    16,
-    n0,
-    _IURTOL,
-    0,
-    (_me,),
-    ((IMAGE_USAGE_RESOURCE_TYPE_OPTION, {_sN: _i}),),
-)
-
-IMAGE_USAGE_RESOURCE_TYPE: StaticSchema = (
-    18,
-    n0,
-    _IURT,
-    0,
-    (_RT, _RTO),
-    (
-        (lambda: schemas.IMAGE_USAGE_RESOURCE_TYPE_NAME, {_aQN: _RT, _sN: _rT}),
-        (IMAGE_USAGE_RESOURCE_TYPE_OPTION_LIST, {_aQN: _RTOS, _sN: _rTOS}),
-    ),
-)
-
-IMAGE_USAGE_RESOURCE_TYPE_LIST: StaticSchema = (
-    16,
-    n0,
-    _IURTL,
-    0,
-    (_me,),
-    ((IMAGE_USAGE_RESOURCE_TYPE, {_sN: _i}),),
-)
-
-IMAGE_USAGE_REPORT_STATE: StaticSchema = (3, n0, _IURS, 0)
-
-IMAGE_USAGE_REPORT_STATE_REASON: StaticSchema = (3, n0, _IURSR, 0)
-
-IMAGE_USAGE_REPORT: StaticSchema = (
-    18,
-    n0,
-    _IUR,
-    0,
-    (_IIm, _RIep, _RTe, _AIcc, _St, _SRt, _CT, _ET, _Tag),
-    (
-        (lambda: schemas.IMAGE_ID, {_aQN: _IIm, _sN: _iIm}),
-        (lambda: schemas.IMAGE_USAGE_REPORT_ID, {_aQN: _RIep, _sN: _rIe}),
-        (IMAGE_USAGE_RESOURCE_TYPE_LIST, {_aQN: _RTS, _sN: _rTS}),
-        (USER_ID_LIST, {_aQN: _AISc, _sN: _aISc}),
-        (IMAGE_USAGE_REPORT_STATE, {_aQN: _St, _sN: _st}),
-        (IMAGE_USAGE_REPORT_STATE_REASON, {_aQN: _SRt, _sN: _sRt}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CT, _sN: _cT}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ET, _sN: _eT}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-IMAGE_USAGE_REPORT_LIST: StaticSchema = (
-    16,
-    n0,
-    _IURL,
-    0,
-    (_me,),
-    ((IMAGE_USAGE_REPORT, {_sN: _i}),),
-)
-
-IMPORT_IMAGE_TASK_ID: StaticSchema = (3, n0, _IITI, 0)
-
-IMPORT_TASK_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _ITIL,
-    0,
-    (_me,),
-    ((IMPORT_IMAGE_TASK_ID, {_sN: _ITI}),),
-)
-
-DESCRIBE_IMPORT_IMAGE_TASKS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DIITI,
-    {_sSI: _cDIITR, _sm: None},
-    (_DR, _Fil, _ITIm, _MR, _NTex),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fil}),
-        (IMPORT_TASK_ID_LIST, {_sN: _ITI}),
-        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
     ),
 )
 
-DESCRIBE_IMPORT_IMAGE_TASKS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DIITO,
-    {_sSI: _cDIITRo, _smit: None},
-    (_IITm, _NTex),
-    (
-        (lambda: IMPORT_IMAGE_TASK_LIST, {_aQN: _IITS, _sN: _iITS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_IMPORT_IMAGE_TASKS: StaticOperationSchema = (
-    23,
-    n0,
-    _DIIT,
-    0,
-    DESCRIBE_IMPORT_IMAGE_TASKS_INPUT,
-    DESCRIBE_IMPORT_IMAGE_TASKS_OUTPUT,
-    (),
-)
-
-IMPORT_IMAGE_LICENSE_CONFIGURATION_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _IILCR,
-    0,
-    (_LCA,),
-    ((lambda: schemas.STRING, {_aQN: _LCA, _sN: _lCA}),),
-)
-
-IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_RESPONSE: StaticSchema = (
-    16,
-    n0,
-    _IILSLR,
-    0,
-    (_me,),
-    ((IMPORT_IMAGE_LICENSE_CONFIGURATION_RESPONSE, {_sN: _i}),),
-)
-
-SENSITIVE_URL: StaticSchema = (3, n0, _SU, 4)
-
-USER_BUCKET_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _UBD,
-    0,
-    (_SBu, _SK),
-    (
-        (lambda: schemas.STRING, {_aQN: _SBu, _sN: _sB}),
-        (lambda: schemas.STRING, {_aQN: _SK, _sN: _sK}),
-    ),
-)
-
-SNAPSHOT_DETAIL: StaticSchema = (
-    18,
-    n0,
-    _SDn,
-    0,
-    (_Des, _DNe, _DISi, _For, _Prog, _SIn, _Sta, _SMt, _Ur, _UB),
-    (
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.STRING, {_aQN: _DNe, _sN: _dNe}),
-        (lambda: schemas.DOUBLE, {_aQN: _DISi, _sN: _dIS}),
-        (lambda: schemas.STRING, {_aQN: _For, _sN: _fo}),
-        (lambda: schemas.STRING, {_aQN: _Prog, _sN: _prog}),
-        (lambda: schemas.STRING, {_aQN: _SIn, _sN: _sIn}),
-        (lambda: schemas.STRING, {_aQN: _Sta, _sN: _sta}),
-        (lambda: schemas.STRING, {_aQN: _SMt, _sN: _sMt}),
-        (SENSITIVE_URL, {_aQN: _Ur, _sN: _ur}),
-        (USER_BUCKET_DETAILS, {_aQN: _UB, _sN: _uB}),
-    ),
-)
-
-SNAPSHOT_DETAIL_LIST: StaticSchema = (
-    16,
-    n0,
-    _SDL,
-    0,
-    (_me,),
-    ((SNAPSHOT_DETAIL, {_sN: _i}),),
-)
-
-IMPORT_IMAGE_TASK: StaticSchema = (
-    18,
-    n0,
-    _IIT,
-    0,
-    (
-        _Arc,
-        _Des,
-        _En,
-        _Hy,
-        _IIm,
-        _ITI,
-        _KKI,
-        _LTi,
-        _Pla,
-        _Prog,
-        _SDna,
-        _Sta,
-        _SMt,
-        _Tag,
-        _LSic,
-        _UO,
-        _BMo,
-    ),
-    (
-        (lambda: schemas.STRING, {_aQN: _Arc, _sN: _arch}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.BOOLEAN, {_aQN: _En, _sN: _enc}),
-        (lambda: schemas.STRING, {_aQN: _Hy, _sN: _hy}),
-        (lambda: schemas.STRING, {_aQN: _IIm, _sN: _iIm}),
-        (lambda: schemas.STRING, {_aQN: _ITI, _sN: _iTI}),
-        (lambda: schemas.STRING, {_aQN: _KKI, _sN: _kKI}),
-        (lambda: schemas.STRING, {_aQN: _LTi, _sN: _lTi}),
-        (lambda: schemas.STRING, {_aQN: _Pla, _sN: _plat}),
-        (lambda: schemas.STRING, {_aQN: _Prog, _sN: _prog}),
-        (SNAPSHOT_DETAIL_LIST, {_aQN: _SDSn, _sN: _sDSn}),
-        (lambda: schemas.STRING, {_aQN: _Sta, _sN: _sta}),
-        (lambda: schemas.STRING, {_aQN: _SMt, _sN: _sMt}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_RESPONSE, {_aQN: _LSic, _sN: _lSic}),
-        (lambda: schemas.STRING, {_aQN: _UO, _sN: _uO}),
-        (BOOT_MODE_VALUES, {_aQN: _BMo, _sN: _bMo}),
-    ),
-)
-
-IMPORT_IMAGE_TASK_LIST: StaticSchema = (
-    16,
-    n0,
-    _IITL,
-    0,
-    (_me,),
-    ((IMPORT_IMAGE_TASK, {_sN: _i}),),
-)
-
-IMPORT_SNAPSHOT_TASK_ID: StaticSchema = (3, n0, _ISTI, 0)
-
-IMPORT_SNAPSHOT_TASK_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _ISTIL,
-    0,
-    (_me,),
-    ((IMPORT_SNAPSHOT_TASK_ID, {_sN: _ITI}),),
-)
-
-DESCRIBE_IMPORT_SNAPSHOT_TASKS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DISTI,
-    {_sSI: _cDISTR, _sm: None},
-    (_DR, _Fil, _ITIm, _MR, _NTex),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fil}),
-        (IMPORT_SNAPSHOT_TASK_ID_LIST, {_sN: _ITI}),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_IMPORT_SNAPSHOT_TASKS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DISTO,
-    {_sSI: _cDISTRo, _smit: None},
-    (_ISTmp, _NTex),
-    (
-        (lambda: IMPORT_SNAPSHOT_TASK_LIST, {_aQN: _ISTS, _sN: _iSTS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_IMPORT_SNAPSHOT_TASKS: StaticOperationSchema = (
-    23,
-    n0,
-    _DIST,
-    0,
-    DESCRIBE_IMPORT_SNAPSHOT_TASKS_INPUT,
-    DESCRIBE_IMPORT_SNAPSHOT_TASKS_OUTPUT,
-    (),
-)
-
-SNAPSHOT_TASK_DETAIL: StaticSchema = (
-    18,
-    n0,
-    _STDn,
-    0,
-    (_Des, _DISi, _En, _For, _KKI, _Prog, _SIn, _Sta, _SMt, _Ur, _UB),
-    (
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.DOUBLE, {_aQN: _DISi, _sN: _dIS}),
-        (lambda: schemas.BOOLEAN, {_aQN: _En, _sN: _enc}),
-        (lambda: schemas.STRING, {_aQN: _For, _sN: _fo}),
-        (lambda: schemas.STRING, {_aQN: _KKI, _sN: _kKI}),
-        (lambda: schemas.STRING, {_aQN: _Prog, _sN: _prog}),
-        (lambda: schemas.STRING, {_aQN: _SIn, _sN: _sIn}),
-        (lambda: schemas.STRING, {_aQN: _Sta, _sN: _sta}),
-        (lambda: schemas.STRING, {_aQN: _SMt, _sN: _sMt}),
-        (SENSITIVE_URL, {_aQN: _Ur, _sN: _ur}),
-        (USER_BUCKET_DETAILS, {_aQN: _UB, _sN: _uB}),
-    ),
-)
-
-IMPORT_SNAPSHOT_TASK: StaticSchema = (
-    18,
-    n0,
-    _ISTm,
-    0,
-    (_Des, _ITI, _STDn, _Tag),
-    (
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.STRING, {_aQN: _ITI, _sN: _iTI}),
-        (SNAPSHOT_TASK_DETAIL, {_aQN: _STDn, _sN: _sTD}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-IMPORT_SNAPSHOT_TASK_LIST: StaticSchema = (
-    16,
-    n0,
-    _ISTL,
-    0,
-    (_me,),
-    ((IMPORT_SNAPSHOT_TASK, {_sN: _i}),),
-)
-
-INSTANCE_ATTRIBUTE_NAME: StaticSchema = (
+FPGA_IMAGE_STATE_CODE: StaticSchema = (
     14,
     n0,
-    _IANn,
+    _FISC,
+    0,
+    (_p, _fa, _av, _unav),
+    ((-1, {_sV: _p}), (-1, {_sV: _fa}), (-1, {_sV: _av}), (-1, {_sV: _unav})),
+)
+
+FPGA_IMAGE_STATE: StaticSchema = (
+    18,
+    n0,
+    _FISp,
+    0,
+    (_C, _Me),
+    (
+        (FPGA_IMAGE_STATE_CODE, {_aQN: _C, _sN: _co}),
+        (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
+    ),
+)
+
+FPGA_IMAGE: StaticSchema = (
+    18,
+    n0,
+    _FIp,
     0,
     (
-        _iT,
-        _ker,
-        _ramd,
-        _uDs,
-        _dAT,
-        _iISB,
-        _rDN,
-        _bDM,
-        _pCr,
-        _sDC,
-        _gS,
-        _eO,
-        _sNS,
-        _eSna,
-        _eOn,
-        _dASi,
-    ),
-    (
-        (-1, {_sV: _iT}),
-        (-1, {_sV: _ker}),
-        (-1, {_sV: _ramd}),
-        (-1, {_sV: _uDs}),
-        (-1, {_sV: _dAT}),
-        (-1, {_sV: _iISB}),
-        (-1, {_sV: _rDN}),
-        (-1, {_sV: _bDM}),
-        (-1, {_sV: _pCr}),
-        (-1, {_sV: _sDC}),
-        (-1, {_sV: _gS}),
-        (-1, {_sV: _eO}),
-        (-1, {_sV: _sNS}),
-        (-1, {_sV: _eSna}),
-        (-1, {_sV: _eOn}),
-        (-1, {_sV: _dASi}),
-    ),
-)
-
-DESCRIBE_INSTANCE_ATTRIBUTE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DIAIe,
-    {_sSI: _cDIARo, _sm: None},
-    (_DR, _II, _Attr),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
-        (INSTANCE_ATTRIBUTE_NAME, {_aQN: _Attr, _sN: _attr, _sO: None, _smi: None}),
-    ),
-)
-
-DESCRIBE_INSTANCE_ATTRIBUTE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DIAOe,
-    {_sSI: _cIAom, _smit: None},
-    (
-        _BDMl,
-        _DAT,
-        _ESna,
-        _EOn,
-        _EO,
-        _II,
-        _IISB,
-        _IT,
-        _KI,
+        _FII,
+        _FIGI,
+        _N,
+        _Des,
+        _SVh,
+        _PIc,
+        _St,
+        _CTr,
+        _UT,
+        _OIw,
+        _OAwn,
         _PCro,
-        _RIa,
-        _RDN,
-        _SDC,
-        _SNSr,
-        _UDs,
-        _DASi,
-        _G,
+        _Tag,
+        _Pu,
+        _DRSa,
+        _ITnsta,
     ),
     (
-        (lambda: INSTANCE_BLOCK_DEVICE_MAPPING_LIST, {_aQN: _BDM, _sN: _bDM}),
-        (lambda: ATTRIBUTE_BOOLEAN_VALUE, {_aQN: _DAT, _sN: _dAT}),
-        (lambda: ATTRIBUTE_BOOLEAN_VALUE, {_aQN: _ESna, _sN: _eSna}),
-        (lambda: ENCLAVE_OPTIONS, {_aQN: _EOn, _sN: _eOn}),
-        (lambda: ATTRIBUTE_BOOLEAN_VALUE, {_aQN: _EO, _sN: _eO}),
-        (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
-        (lambda: schemas.ATTRIBUTE_VALUE, {_aQN: _IISB, _sN: _iISB}),
-        (lambda: schemas.ATTRIBUTE_VALUE, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.ATTRIBUTE_VALUE, {_aQN: _Ker, _sN: _ker}),
-        (lambda: schemas.PRODUCT_CODE_LIST, {_aQN: _PCro, _sN: _pCr}),
-        (lambda: schemas.ATTRIBUTE_VALUE, {_aQN: _Ra, _sN: _ramd}),
-        (lambda: schemas.ATTRIBUTE_VALUE, {_aQN: _RDN, _sN: _rDN}),
-        (lambda: ATTRIBUTE_BOOLEAN_VALUE, {_aQN: _SDC, _sN: _sDC}),
-        (lambda: schemas.ATTRIBUTE_VALUE, {_aQN: _SNSr, _sN: _sNS}),
-        (lambda: schemas.ATTRIBUTE_VALUE, {_aQN: _UDs, _sN: _uDs}),
-        (lambda: ATTRIBUTE_BOOLEAN_VALUE, {_aQN: _DASi, _sN: _dASi}),
-        (lambda: schemas.GROUP_IDENTIFIER_LIST, {_aQN: _GS, _sN: _gS}),
+        (lambda: schemas.STRING, {_aQN: _FII, _sN: _fII}),
+        (lambda: schemas.STRING, {_aQN: _FIGI, _sN: _fIGI}),
+        (lambda: schemas.STRING, {_aQN: _N, _sN: _nam}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.STRING, {_aQN: _SVh, _sN: _sVh}),
+        (PCI_ID, {_aQN: _PIc, _sN: _pIc}),
+        (FPGA_IMAGE_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.DATE_TIME, {_aQN: _CTr, _sN: _cTr}),
+        (lambda: schemas.DATE_TIME, {_aQN: _UT, _sN: _uT}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.STRING, {_aQN: _OAwn, _sN: _oAw}),
+        (PRODUCT_CODE_LIST, {_aQN: _PCro, _sN: _pCr}),
+        (lambda: schemas.TAG_LIST, {_aQN: _Tag, _sN: _tags}),
+        (lambda: schemas.BOOLEAN, {_aQN: _Pu, _sN: _pu}),
+        (lambda: schemas.BOOLEAN, {_aQN: _DRSa, _sN: _dRS}),
+        (INSTANCE_TYPES_LIST, {_aQN: _ITnsta, _sN: _iTnst}),
     ),
 )
 
-DESCRIBE_INSTANCE_ATTRIBUTE: StaticOperationSchema = (
+FPGA_IMAGE_LIST: StaticSchema = (16, n0, _FIL, 0, (_me,), ((FPGA_IMAGE, {_sN: _i}),))
+
+DESCRIBE_HOST_RESERVATIONS_MAX_RESULTS: StaticSchema = (7, n0, _DHRMR, 0)
+
+DESCRIBE_HOST_RESERVATION_OFFERINGS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DHROI,
+    {_sSI: _cDHROR, _sm: None},
+    (_Fi, _MDa, _MR, _MDi, _NTex, _OI),
+    (
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER, 0),
+        (DESCRIBE_HOST_RESERVATIONS_MAX_RESULTS, 0),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.OFFERING_ID, 0),
+    ),
+)
+
+DESCRIBE_HOST_RESERVATION_OFFERINGS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DHROO,
+    {_sSI: _cDHRORo, _smit: None},
+    (_NTex, _OS),
+    (
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+        (lambda: HOST_OFFERING_SET, {_aQN: _OS, _sN: _oS}),
+    ),
+)
+
+DESCRIBE_HOST_RESERVATION_OFFERINGS: StaticOperationSchema = (
     23,
     n0,
-    _DIAe,
+    _DHRO,
     0,
-    DESCRIBE_INSTANCE_ATTRIBUTE_INPUT,
-    DESCRIBE_INSTANCE_ATTRIBUTE_OUTPUT,
+    DESCRIBE_HOST_RESERVATION_OFFERINGS_INPUT,
+    DESCRIBE_HOST_RESERVATION_OFFERINGS_OUTPUT,
     (),
 )
 
-EBS_INSTANCE_BLOCK_DEVICE: StaticSchema = (
+PAYMENT_OPTION: StaticSchema = (
+    14,
+    n0,
+    _POa,
+    0,
+    (_AU, _PU_, _NU),
+    ((-1, {_sV: _AUl}), (-1, {_sV: _PUa}), (-1, {_sV: _NUo})),
+)
+
+HOST_OFFERING: StaticSchema = (
     18,
     n0,
-    _EIBD,
+    _HOo,
     0,
-    (_ATtt, _DOT, _Sta, _VIo, _ARs, _VOIo, _Op, _ECI),
+    (_CC, _Dur, _HP, _IF, _OI, _POa, _UPp),
     (
-        (lambda: schemas.DATE_TIME, {_aQN: _ATtt, _sN: _aTtt}),
-        (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
-        (lambda: schemas.ATTACHMENT_STATUS, {_aQN: _Sta, _sN: _sta}),
-        (lambda: schemas.STRING, {_aQN: _VIo, _sN: _vIo}),
-        (lambda: schemas.STRING, {_aQN: _ARs, _sN: _aRs}),
-        (lambda: schemas.STRING, {_aQN: _VOIo, _sN: _vOIo}),
-        (lambda: schemas.OPERATOR_RESPONSE, {_aQN: _Op, _sN: _oper}),
-        (lambda: schemas.INTEGER, {_aQN: _ECI, _sN: _eCI}),
+        (lambda: schemas.CURRENCY_CODE_VALUES, {_aQN: _CC, _sN: _cC}),
+        (lambda: schemas.INTEGER, {_aQN: _Dur, _sN: _dur}),
+        (lambda: schemas.STRING, {_aQN: _HP, _sN: _hP}),
+        (lambda: schemas.STRING, {_aQN: _IF, _sN: _iF}),
+        (lambda: schemas.OFFERING_ID, {_aQN: _OI, _sN: _oIf}),
+        (PAYMENT_OPTION, {_aQN: _POa, _sN: _pOa}),
+        (lambda: schemas.STRING, {_aQN: _UPp, _sN: _uPp}),
     ),
 )
 
-INSTANCE_BLOCK_DEVICE_MAPPING: StaticSchema = (
-    18,
-    n0,
-    _IBDM,
-    0,
-    (_DNe, _Eb),
-    (
-        (lambda: schemas.STRING, {_aQN: _DNe, _sN: _dNe}),
-        (EBS_INSTANCE_BLOCK_DEVICE, {_aQN: _Eb, _sN: _eb}),
-    ),
-)
-
-INSTANCE_BLOCK_DEVICE_MAPPING_LIST: StaticSchema = (
+HOST_OFFERING_SET: StaticSchema = (
     16,
     n0,
-    _IBDML,
+    _HOS,
     0,
     (_me,),
-    ((INSTANCE_BLOCK_DEVICE_MAPPING, {_sN: _i}),),
+    ((HOST_OFFERING, {_sN: _i}),),
 )
 
-ATTRIBUTE_BOOLEAN_VALUE: StaticSchema = (
-    18,
+HOST_RESERVATION_ID: StaticSchema = (3, n0, _HRI, 0)
+
+HOST_RESERVATION_ID_SET: StaticSchema = (
+    16,
     n0,
-    _ABV,
+    _HRIS,
     0,
-    (_Va,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _Va, _sN: _va}),),
+    (_me,),
+    ((HOST_RESERVATION_ID, {_sN: _i}),),
 )
 
-ENCLAVE_OPTIONS: StaticSchema = (
+DESCRIBE_HOST_RESERVATIONS_INPUT: StaticSchema = (
     18,
     n0,
-    _EOn,
-    0,
-    (_Ena,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _Ena, _sN: _en}),),
-)
-
-INSTANCE_CONNECT_ENDPOINT_MAX_RESULTS: StaticSchema = (7, n0, _ICEMR, 0)
-
-DESCRIBE_INSTANCE_CONNECT_ENDPOINTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DICEIe,
-    {_sSI: _cDICERom, _sm: None},
-    (_DR, _MR, _NTex, _Fil, _ICEIn),
+    _DHRI,
+    {_sSI: _cDHRR, _sm: None},
+    (_Fi, _HRIS, _MR, _NTex),
     (
-        (lambda: schemas.BOOLEAN, 0),
-        (INSTANCE_CONNECT_ENDPOINT_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.VALUE_STRING_LIST, {_sN: _ICEI}),
+        (lambda: schemas.FILTER_LIST, 0),
+        (HOST_RESERVATION_ID_SET, 0),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, 0),
     ),
 )
 
-DESCRIBE_INSTANCE_CONNECT_ENDPOINTS_OUTPUT: StaticSchema = (
+DESCRIBE_HOST_RESERVATIONS_OUTPUT: StaticSchema = (
     18,
     n0,
-    _DICEOe,
-    {_sSI: _cDICERoma, _smit: None},
-    (_ICEn, _NTex),
+    _DHROe,
+    {_sSI: _cDHRRo, _smit: None},
+    (_HRSo, _NTex),
     (
-        (lambda: schemas.INSTANCE_CONNECT_ENDPOINT_SET, {_aQN: _ICES, _sN: _iCES}),
-        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+        (lambda: schemas.HOST_RESERVATION_SET, {_aQN: _HRSo, _sN: _hRSo}),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
 
-DESCRIBE_INSTANCE_CONNECT_ENDPOINTS: StaticOperationSchema = (
+DESCRIBE_HOST_RESERVATIONS: StaticOperationSchema = (
     23,
     n0,
-    _DICEe,
+    _DHR,
     0,
-    DESCRIBE_INSTANCE_CONNECT_ENDPOINTS_INPUT,
-    DESCRIBE_INSTANCE_CONNECT_ENDPOINTS_OUTPUT,
+    DESCRIBE_HOST_RESERVATIONS_INPUT,
+    DESCRIBE_HOST_RESERVATIONS_OUTPUT,
     (),
+)
+
+RESPONSE_HOST_ID_SET: StaticSchema = (
+    16,
+    n0,
+    _RHIS,
+    0,
+    (_me,),
+    ((lambda: schemas.STRING, {_sN: _i}),),
 )

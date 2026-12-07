@@ -5,21 +5,24 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
+from smithy_http.identity import TokenIdentity
+from smithy_http.identity.token import StaticTokenResolver
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import BedrockConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .models import (
+        ArchiveProjectOutput,
         BatchDeleteAdvancedPromptOptimizationJobOutput,
         BatchDeleteEvaluationJobOutput,
         CancelAutomatedReasoningPolicyBuildWorkflowOutput,
@@ -39,8 +42,10 @@ if TYPE_CHECKING:
         CreateModelCustomizationJobOutput,
         CreateModelImportJobOutput,
         CreateModelInvocationJobOutput,
+        CreateProjectOutput,
         CreatePromptRouterOutput,
         CreateProvisionedModelThroughputOutput,
+        DeleteAccountDataRetentionStorageOutput,
         DeleteAutomatedReasoningPolicyBuildWorkflowOutput,
         DeleteAutomatedReasoningPolicyOutput,
         DeleteAutomatedReasoningPolicyTestCaseOutput,
@@ -53,12 +58,15 @@ if TYPE_CHECKING:
         DeleteInferenceProfileOutput,
         DeleteMarketplaceModelEndpointOutput,
         DeleteModelInvocationLoggingConfigurationOutput,
+        DeleteOrganizationDataRetentionStorageOutput,
+        DeleteProjectDataRetentionStorageOutput,
         DeletePromptRouterOutput,
         DeleteProvisionedModelThroughputOutput,
         DeleteResourcePolicyOutput,
         DeregisterMarketplaceModelEndpointOutput,
         ExportAutomatedReasoningPolicyVersionOutput,
         GetAccountDataRetentionOutput,
+        GetAccountDataRetentionStorageOutput,
         GetAdvancedPromptOptimizationJobOutput,
         GetAutomatedReasoningPolicyAnnotationsOutput,
         GetAutomatedReasoningPolicyBuildWorkflowOutput,
@@ -81,9 +89,16 @@ if TYPE_CHECKING:
         GetModelImportJobOutput,
         GetModelInvocationJobOutput,
         GetModelInvocationLoggingConfigurationOutput,
+        GetOrganizationDataRetentionStorageOutput,
+        GetProjectDataRetentionStorageOutput,
+        GetProjectOutput,
         GetPromptRouterOutput,
         GetProvisionedModelThroughputOutput,
         GetResourcePolicyOutput,
+        GetTrustedAccessProgramAccountEnrollmentOutput,
+        GetTrustedAccessProgramOrganizationEnrollmentOutput,
+        GetTrustedAccessProgramOutput,
+        GetTrustedAccessProgramProjectEnrollmentOutput,
         GetUseCaseForModelAccessOutput,
         ListAdvancedPromptOptimizationJobsOutput,
         ListAutomatedReasoningPoliciesOutput,
@@ -104,17 +119,28 @@ if TYPE_CHECKING:
         ListModelCustomizationJobsOutput,
         ListModelImportJobsOutput,
         ListModelInvocationJobsOutput,
+        ListProjectsOutput,
         ListPromptRoutersOutput,
         ListProvisionedModelThroughputsOutput,
         ListTagsForResourceOutput,
+        ListTrustedAccessProgramsOutput,
         PutAccountDataRetentionOutput,
+        PutAccountDataRetentionStorageOutput,
         PutEnforcedGuardrailConfigurationOutput,
         PutModelInvocationLoggingConfigurationOutput,
+        PutOrganizationDataRetentionStorageOutput,
+        PutProjectDataRetentionStorageOutput,
         PutResourcePolicyOutput,
+        PutTrustedAccessProgramAccountEnrollmentOutput,
+        PutTrustedAccessProgramOrganizationEnrollmentOutput,
+        PutTrustedAccessProgramProjectEnrollmentOutput,
         PutUseCaseForModelAccessOutput,
         RegisterMarketplaceModelEndpointOutput,
         StartAutomatedReasoningPolicyBuildWorkflowOutput,
         StartAutomatedReasoningPolicyTestWorkflowOutput,
+        StartTrustedAccessProgramAccountApplicationOutput,
+        StartTrustedAccessProgramOrganizationApplicationOutput,
+        StartTrustedAccessProgramProjectApplicationOutput,
         StopAdvancedPromptOptimizationJobOutput,
         StopEvaluationJobOutput,
         StopModelCustomizationJobOutput,
@@ -127,6 +153,7 @@ if TYPE_CHECKING:
         UpdateCustomModelDeploymentOutput,
         UpdateGuardrailOutput,
         UpdateMarketplaceModelEndpointOutput,
+        UpdateProjectOutput,
         UpdateProvisionedModelThroughputOutput,
     )
 
@@ -134,13 +161,54 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class BedrockClient(Client[BedrockConfig]):
+class BedrockClient(AwsClient[BedrockConfig]):
     """
     Describes the API operations for creating, managing, fine-turning, and
     evaluating Amazon Bedrock models.
     """
 
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
+    @_overload
+    def archive_project(
+        self,
+        request: _models.ArchiveProjectInput | _models.ArchiveProjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ArchiveProjectOutput: ...
+
+    @_overload
+    def archive_project(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ArchiveProjectInputDict],
+    ) -> ArchiveProjectOutput:
+        """
+        Archives a project. Archiving is terminal; there is no delete. Archiving
+        an already-archived project succeeds without effect. The default project
+        cannot be archived.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ArchiveProjectOutput`.
+        """
+
+    def archive_project(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ArchiveProjectOutput:
+        return self._invoke(
+            self._select_input(_models.ARCHIVE_PROJECT, args, kwargs),
+            _models.ARCHIVE_PROJECT,
+            [],
+            plugins,
+        )
 
     @_overload
     def batch_delete_advanced_prompt_optimization_job(
@@ -1093,6 +1161,48 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def create_project(
+        self,
+        request: _models.CreateProjectInput | _models.CreateProjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateProjectOutput: ...
+
+    @_overload
+    def create_project(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateProjectInputDict],
+    ) -> CreateProjectOutput:
+        """
+        Creates a project: a workload boundary within the account that inference
+        requests can be associated with.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateProjectOutput`.
+        """
+
+    def create_project(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateProjectOutput:
+        return self._invoke(
+            self._select_input(_models.CREATE_PROJECT, args, kwargs),
+            _models.CREATE_PROJECT,
+            [],
+            plugins,
+        )
+
+    @_overload
     def create_prompt_router(
         self,
         request: _models.CreatePromptRouterInput | _models.CreatePromptRouterInputDict,
@@ -1180,6 +1290,53 @@ class BedrockClient(Client[BedrockConfig]):
                 _models.CREATE_PROVISIONED_MODEL_THROUGHPUT, args, kwargs
             ),
             _models.CREATE_PROVISIONED_MODEL_THROUGHPUT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def delete_account_data_retention_storage(
+        self,
+        request: _models.DeleteAccountDataRetentionStorageInput
+        | _models.DeleteAccountDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteAccountDataRetentionStorageOutput: ...
+
+    @_overload
+    def delete_account_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteAccountDataRetentionStorageInputDict],
+    ) -> DeleteAccountDataRetentionStorageOutput:
+        """
+        Deletes your account's retention storage configuration for a model
+        provider. Deleting an absent configuration succeeds. You do not need to
+        participate in the program to delete the configuration. You can delete
+        it even if your account is ineligible or its eligibility is revoked.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteAccountDataRetentionStorageOutput`.
+        """
+
+    def delete_account_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteAccountDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.DELETE_ACCOUNT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.DELETE_ACCOUNT_DATA_RETENTION_STORAGE,
             [],
             plugins,
         )
@@ -1731,6 +1888,104 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def delete_organization_data_retention_storage(
+        self,
+        request: _models.DeleteOrganizationDataRetentionStorageInput
+        | _models.DeleteOrganizationDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteOrganizationDataRetentionStorageOutput: ...
+
+    @_overload
+    def delete_organization_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteOrganizationDataRetentionStorageInputDict],
+    ) -> DeleteOrganizationDataRetentionStorageOutput:
+        """
+        Deletes the organization's retention storage configuration for a model
+        provider. The caller must be the organization's management account or a
+        delegated administrator. Deleting an absent configuration succeeds; no
+        program participation is required to delete.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteOrganizationDataRetentionStorageOutput`.
+        """
+
+    def delete_organization_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteOrganizationDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.DELETE_ORGANIZATION_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.DELETE_ORGANIZATION_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def delete_project_data_retention_storage(
+        self,
+        request: _models.DeleteProjectDataRetentionStorageInput
+        | _models.DeleteProjectDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteProjectDataRetentionStorageOutput: ...
+
+    @_overload
+    def delete_project_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteProjectDataRetentionStorageInputDict],
+    ) -> DeleteProjectDataRetentionStorageOutput:
+        """
+        Deletes a project's retention storage configuration for a model
+        provider. Deleting an absent configuration on an active project
+        succeeds. If the project does not exist or your account does not own it,
+        the operation returns `ResourceNotFoundException`. For an archived
+        project, the operation returns `ValidationException`. You can read the
+        archived project's stored configuration until Amazon Bedrock purges the
+        project. You do not need to participate in the program to delete the
+        configuration.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteProjectDataRetentionStorageOutput`.
+        """
+
+    def delete_project_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteProjectDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.DELETE_PROJECT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.DELETE_PROJECT_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def delete_prompt_router(
         self,
         request: _models.DeletePromptRouterInput | _models.DeletePromptRouterInputDict,
@@ -1992,6 +2247,53 @@ class BedrockClient(Client[BedrockConfig]):
         return self._invoke(
             self._select_input(_models.GET_ACCOUNT_DATA_RETENTION, args, kwargs),
             _models.GET_ACCOUNT_DATA_RETENTION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_account_data_retention_storage(
+        self,
+        request: _models.GetAccountDataRetentionStorageInput
+        | _models.GetAccountDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetAccountDataRetentionStorageOutput: ...
+
+    @_overload
+    def get_account_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetAccountDataRetentionStorageInputDict],
+    ) -> GetAccountDataRetentionStorageOutput:
+        """
+        Returns your account's stored retention storage configuration for a
+        model provider. Amazon Bedrock determines whether the configuration
+        applies when processing an inference request. Returns
+        `ResourceNotFoundException` when no configuration exists.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetAccountDataRetentionStorageOutput`.
+        """
+
+    def get_account_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetAccountDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_ACCOUNT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.GET_ACCOUNT_DATA_RETENTION_STORAGE,
             [],
             plugins,
         )
@@ -2979,6 +3281,140 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def get_organization_data_retention_storage(
+        self,
+        request: _models.GetOrganizationDataRetentionStorageInput
+        | _models.GetOrganizationDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetOrganizationDataRetentionStorageOutput: ...
+
+    @_overload
+    def get_organization_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetOrganizationDataRetentionStorageInputDict],
+    ) -> GetOrganizationDataRetentionStorageOutput:
+        """
+        Returns the organization's retention storage configuration for a model
+        provider. The caller must be the organization's management account or a
+        delegated administrator. Returns ResourceNotFoundException when no
+        configuration exists.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetOrganizationDataRetentionStorageOutput`.
+        """
+
+    def get_organization_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetOrganizationDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_ORGANIZATION_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.GET_ORGANIZATION_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_project(
+        self,
+        request: _models.GetProjectInput | _models.GetProjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetProjectOutput: ...
+
+    @_overload
+    def get_project(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetProjectInputDict],
+    ) -> GetProjectOutput:
+        """
+        Retrieves a project.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetProjectOutput`.
+        """
+
+    def get_project(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetProjectOutput:
+        return self._invoke(
+            self._select_input(_models.GET_PROJECT, args, kwargs),
+            _models.GET_PROJECT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_project_data_retention_storage(
+        self,
+        request: _models.GetProjectDataRetentionStorageInput
+        | _models.GetProjectDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetProjectDataRetentionStorageOutput: ...
+
+    @_overload
+    def get_project_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetProjectDataRetentionStorageInputDict],
+    ) -> GetProjectDataRetentionStorageOutput:
+        """
+        Returns a project's retention storage configuration for a model
+        provider. Returns ResourceNotFoundException when the project does not
+        exist, is not owned by the calling account, or has no configuration.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetProjectDataRetentionStorageOutput`.
+        """
+
+    def get_project_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetProjectDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_PROJECT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.GET_PROJECT_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def get_prompt_router(
         self,
         request: _models.GetPromptRouterInput | _models.GetPromptRouterInputDict,
@@ -3107,6 +3543,203 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def get_trusted_access_program(
+        self,
+        request: _models.GetTrustedAccessProgramInput
+        | _models.GetTrustedAccessProgramInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTrustedAccessProgramOutput: ...
+
+    @_overload
+    def get_trusted_access_program(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetTrustedAccessProgramInputDict],
+    ) -> GetTrustedAccessProgramOutput:
+        """
+        Gets trusted access program details and resolves participation for your
+        account and its current organization. If you specify a project, Amazon
+        Bedrock resolves participation for the project, including inheritance
+        from the account and organization. Archived projects remain readable
+        until they expire. Returns the same flat summary as a
+        ListTrustedAccessPrograms item. An absent or invisible program returns
+        ResourceNotFoundException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTrustedAccessProgramOutput`.
+        """
+
+    def get_trusted_access_program(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTrustedAccessProgramOutput:
+        return self._invoke(
+            self._select_input(_models.GET_TRUSTED_ACCESS_PROGRAM, args, kwargs),
+            _models.GET_TRUSTED_ACCESS_PROGRAM,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_trusted_access_program_account_enrollment(
+        self,
+        request: _models.GetTrustedAccessProgramAccountEnrollmentInput
+        | _models.GetTrustedAccessProgramAccountEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTrustedAccessProgramAccountEnrollmentOutput: ...
+
+    @_overload
+    def get_trusted_access_program_account_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetTrustedAccessProgramAccountEnrollmentInputDict],
+    ) -> GetTrustedAccessProgramAccountEnrollmentOutput:
+        """
+        Gets the calling account's stored enrollment setting for a trusted
+        access program. The account is derived from the authenticated caller.
+        Use GetTrustedAccessProgram to retrieve the resolved participation
+        status, including organization inheritance. If no enrollment is stored,
+        returns inherit without timestamps.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTrustedAccessProgramAccountEnrollmentOutput`.
+        """
+
+    def get_trusted_access_program_account_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTrustedAccessProgramAccountEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT, args, kwargs
+            ),
+            _models.GET_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_trusted_access_program_organization_enrollment(
+        self,
+        request: _models.GetTrustedAccessProgramOrganizationEnrollmentInput
+        | _models.GetTrustedAccessProgramOrganizationEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTrustedAccessProgramOrganizationEnrollmentOutput: ...
+
+    @_overload
+    def get_trusted_access_program_organization_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.GetTrustedAccessProgramOrganizationEnrollmentInputDict
+        ],
+    ) -> GetTrustedAccessProgramOrganizationEnrollmentOutput:
+        """
+        Gets the current organization's stored enrollment setting for a trusted
+        access program. The organization and payer account are derived from the
+        authenticated context. Requires operation permission and
+        management-account or Bedrock-specific delegated-administrator
+        authority. The setting can differ from the caller's resolved status
+        returned by GetTrustedAccessProgram. If no enrollment is stored, returns
+        inherit without timestamps.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTrustedAccessProgramOrganizationEnrollmentOutput`.
+        """
+
+    def get_trusted_access_program_organization_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTrustedAccessProgramOrganizationEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT, args, kwargs
+            ),
+            _models.GET_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_trusted_access_program_project_enrollment(
+        self,
+        request: _models.GetTrustedAccessProgramProjectEnrollmentInput
+        | _models.GetTrustedAccessProgramProjectEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTrustedAccessProgramProjectEnrollmentOutput: ...
+
+    @_overload
+    def get_trusted_access_program_project_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetTrustedAccessProgramProjectEnrollmentInputDict],
+    ) -> GetTrustedAccessProgramProjectEnrollmentOutput:
+        """
+        Gets a named project's stored enrollment setting for a trusted access
+        program. The project must exist in this Region and be owned by the
+        calling account. Archived projects remain readable until they expire.
+        Use GetTrustedAccessProgram with projectIdentifier to retrieve resolved
+        participation, including account and organization inheritance. If no
+        enrollment is stored, returns inherit without timestamps.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTrustedAccessProgramProjectEnrollmentOutput`.
+        """
+
+    def get_trusted_access_program_project_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTrustedAccessProgramProjectEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.GET_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT, args, kwargs
+            ),
+            _models.GET_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
     def get_use_case_for_model_access(
         self,
         request: _models.GetUseCaseForModelAccessInput
@@ -3193,6 +3826,79 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_advanced_prompt_optimization_jobs(
+        self,
+        request: _models.ListAdvancedPromptOptimizationJobsInput
+        | _models.ListAdvancedPromptOptimizationJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListAdvancedPromptOptimizationJobsOutput,
+        _models.AdvancedPromptOptimizationJobSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_advanced_prompt_optimization_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAdvancedPromptOptimizationJobsInputDict],
+    ) -> ItemPaginator[
+        _models.ListAdvancedPromptOptimizationJobsOutput,
+        _models.AdvancedPromptOptimizationJobSummary,
+    ]:
+        """
+        Iterates the pages of the ListAdvancedPromptOptimizationJobs operation.
+
+        Takes the same request as `list_advanced_prompt_optimization_jobs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAdvancedPromptOptimizationJobsOutput` pages.
+        """
+
+    def paginate_list_advanced_prompt_optimization_jobs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListAdvancedPromptOptimizationJobsOutput,
+        _models.AdvancedPromptOptimizationJobSummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_ADVANCED_PROMPT_OPTIMIZATION_JOBS, args, kwargs
+                ),
+                _models.LIST_ADVANCED_PROMPT_OPTIMIZATION_JOBS,
+            ),
+            self.list_advanced_prompt_optimization_jobs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("job_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_automated_reasoning_policies(
         self,
         request: _models.ListAutomatedReasoningPoliciesInput
@@ -3234,6 +3940,79 @@ class BedrockClient(Client[BedrockConfig]):
             _models.LIST_AUTOMATED_REASONING_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_automated_reasoning_policies(
+        self,
+        request: _models.ListAutomatedReasoningPoliciesInput
+        | _models.ListAutomatedReasoningPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPoliciesOutput,
+        _models.AutomatedReasoningPolicySummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_automated_reasoning_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAutomatedReasoningPoliciesInputDict],
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPoliciesOutput,
+        _models.AutomatedReasoningPolicySummary,
+    ]:
+        """
+        Iterates the pages of the ListAutomatedReasoningPolicies operation.
+
+        Takes the same request as `list_automated_reasoning_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAutomatedReasoningPoliciesOutput` pages.
+        """
+
+    def paginate_list_automated_reasoning_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPoliciesOutput,
+        _models.AutomatedReasoningPolicySummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_AUTOMATED_REASONING_POLICIES, args, kwargs
+                ),
+                _models.LIST_AUTOMATED_REASONING_POLICIES,
+            ),
+            self.list_automated_reasoning_policies,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("automated_reasoning_policy_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3279,6 +4058,81 @@ class BedrockClient(Client[BedrockConfig]):
             _models.LIST_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOWS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_automated_reasoning_policy_build_workflows(
+        self,
+        request: _models.ListAutomatedReasoningPolicyBuildWorkflowsInput
+        | _models.ListAutomatedReasoningPolicyBuildWorkflowsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPolicyBuildWorkflowsOutput,
+        _models.AutomatedReasoningPolicyBuildWorkflowSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_automated_reasoning_policy_build_workflows(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAutomatedReasoningPolicyBuildWorkflowsInputDict],
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPolicyBuildWorkflowsOutput,
+        _models.AutomatedReasoningPolicyBuildWorkflowSummary,
+    ]:
+        """
+        Iterates the pages of the ListAutomatedReasoningPolicyBuildWorkflows operation.
+
+        Takes the same request as `list_automated_reasoning_policy_build_workflows`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAutomatedReasoningPolicyBuildWorkflowsOutput` pages.
+        """
+
+    def paginate_list_automated_reasoning_policy_build_workflows(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPolicyBuildWorkflowsOutput,
+        _models.AutomatedReasoningPolicyBuildWorkflowSummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOWS,
+                    args,
+                    kwargs,
+                ),
+                _models.LIST_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOWS,
+            ),
+            self.list_automated_reasoning_policy_build_workflows,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("automated_reasoning_policy_build_workflow_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3328,6 +4182,79 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_automated_reasoning_policy_test_cases(
+        self,
+        request: _models.ListAutomatedReasoningPolicyTestCasesInput
+        | _models.ListAutomatedReasoningPolicyTestCasesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPolicyTestCasesOutput,
+        _models.AutomatedReasoningPolicyTestCase,
+    ]: ...
+
+    @_overload
+    def paginate_list_automated_reasoning_policy_test_cases(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAutomatedReasoningPolicyTestCasesInputDict],
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPolicyTestCasesOutput,
+        _models.AutomatedReasoningPolicyTestCase,
+    ]:
+        """
+        Iterates the pages of the ListAutomatedReasoningPolicyTestCases operation.
+
+        Takes the same request as `list_automated_reasoning_policy_test_cases`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAutomatedReasoningPolicyTestCasesOutput` pages.
+        """
+
+    def paginate_list_automated_reasoning_policy_test_cases(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPolicyTestCasesOutput,
+        _models.AutomatedReasoningPolicyTestCase,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_AUTOMATED_REASONING_POLICY_TEST_CASES, args, kwargs
+                ),
+                _models.LIST_AUTOMATED_REASONING_POLICY_TEST_CASES,
+            ),
+            self.list_automated_reasoning_policy_test_cases,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("test_cases",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_automated_reasoning_policy_test_results(
         self,
         request: _models.ListAutomatedReasoningPolicyTestResultsInput
@@ -3370,6 +4297,79 @@ class BedrockClient(Client[BedrockConfig]):
             _models.LIST_AUTOMATED_REASONING_POLICY_TEST_RESULTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_automated_reasoning_policy_test_results(
+        self,
+        request: _models.ListAutomatedReasoningPolicyTestResultsInput
+        | _models.ListAutomatedReasoningPolicyTestResultsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPolicyTestResultsOutput,
+        _models.AutomatedReasoningPolicyTestResult,
+    ]: ...
+
+    @_overload
+    def paginate_list_automated_reasoning_policy_test_results(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAutomatedReasoningPolicyTestResultsInputDict],
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPolicyTestResultsOutput,
+        _models.AutomatedReasoningPolicyTestResult,
+    ]:
+        """
+        Iterates the pages of the ListAutomatedReasoningPolicyTestResults operation.
+
+        Takes the same request as `list_automated_reasoning_policy_test_results`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAutomatedReasoningPolicyTestResultsOutput` pages.
+        """
+
+    def paginate_list_automated_reasoning_policy_test_results(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListAutomatedReasoningPolicyTestResultsOutput,
+        _models.AutomatedReasoningPolicyTestResult,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_AUTOMATED_REASONING_POLICY_TEST_RESULTS, args, kwargs
+                ),
+                _models.LIST_AUTOMATED_REASONING_POLICY_TEST_RESULTS,
+            ),
+            self.list_automated_reasoning_policy_test_results,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("test_results",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3429,6 +4429,74 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_custom_model_deployments(
+        self,
+        request: _models.ListCustomModelDeploymentsInput
+        | _models.ListCustomModelDeploymentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListCustomModelDeploymentsOutput, _models.CustomModelDeploymentSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_custom_model_deployments(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCustomModelDeploymentsInputDict],
+    ) -> ItemPaginator[
+        _models.ListCustomModelDeploymentsOutput, _models.CustomModelDeploymentSummary
+    ]:
+        """
+        Iterates the pages of the ListCustomModelDeployments operation.
+
+        Takes the same request as `list_custom_model_deployments`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCustomModelDeploymentsOutput` pages.
+        """
+
+    def paginate_list_custom_model_deployments(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListCustomModelDeploymentsOutput, _models.CustomModelDeploymentSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CUSTOM_MODEL_DEPLOYMENTS, args, kwargs),
+                _models.LIST_CUSTOM_MODEL_DEPLOYMENTS,
+            ),
+            self.list_custom_model_deployments,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("model_deployment_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_custom_models(
         self,
         request: _models.ListCustomModelsInput | _models.ListCustomModelsInputDict,
@@ -3476,6 +4544,67 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_custom_models(
+        self,
+        request: _models.ListCustomModelsInput | _models.ListCustomModelsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListCustomModelsOutput, _models.CustomModelSummary]: ...
+
+    @_overload
+    def paginate_list_custom_models(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCustomModelsInputDict],
+    ) -> ItemPaginator[_models.ListCustomModelsOutput, _models.CustomModelSummary]:
+        """
+        Iterates the pages of the ListCustomModels operation.
+
+        Takes the same request as `list_custom_models`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCustomModelsOutput` pages.
+        """
+
+    def paginate_list_custom_models(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListCustomModelsOutput, _models.CustomModelSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CUSTOM_MODELS, args, kwargs),
+                _models.LIST_CUSTOM_MODELS,
+            ),
+            self.list_custom_models,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("model_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_enforced_guardrails_configuration(
         self,
         request: _models.ListEnforcedGuardrailsConfigurationInput
@@ -3520,6 +4649,79 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_enforced_guardrails_configuration(
+        self,
+        request: _models.ListEnforcedGuardrailsConfigurationInput
+        | _models.ListEnforcedGuardrailsConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListEnforcedGuardrailsConfigurationOutput,
+        _models.AccountEnforcedGuardrailOutputConfiguration,
+    ]: ...
+
+    @_overload
+    def paginate_list_enforced_guardrails_configuration(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListEnforcedGuardrailsConfigurationInputDict],
+    ) -> ItemPaginator[
+        _models.ListEnforcedGuardrailsConfigurationOutput,
+        _models.AccountEnforcedGuardrailOutputConfiguration,
+    ]:
+        """
+        Iterates the pages of the ListEnforcedGuardrailsConfiguration operation.
+
+        Takes the same request as `list_enforced_guardrails_configuration`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListEnforcedGuardrailsConfigurationOutput` pages.
+        """
+
+    def paginate_list_enforced_guardrails_configuration(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListEnforcedGuardrailsConfigurationOutput,
+        _models.AccountEnforcedGuardrailOutputConfiguration,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_ENFORCED_GUARDRAILS_CONFIGURATION, args, kwargs
+                ),
+                _models.LIST_ENFORCED_GUARDRAILS_CONFIGURATION,
+            ),
+            self.list_enforced_guardrails_configuration,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("guardrails_config",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_evaluation_jobs(
         self,
         request: _models.ListEvaluationJobsInput | _models.ListEvaluationJobsInputDict,
@@ -3558,6 +4760,67 @@ class BedrockClient(Client[BedrockConfig]):
             _models.LIST_EVALUATION_JOBS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_evaluation_jobs(
+        self,
+        request: _models.ListEvaluationJobsInput | _models.ListEvaluationJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListEvaluationJobsOutput, _models.EvaluationSummary]: ...
+
+    @_overload
+    def paginate_list_evaluation_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListEvaluationJobsInputDict],
+    ) -> ItemPaginator[_models.ListEvaluationJobsOutput, _models.EvaluationSummary]:
+        """
+        Iterates the pages of the ListEvaluationJobs operation.
+
+        Takes the same request as `list_evaluation_jobs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListEvaluationJobsOutput` pages.
+        """
+
+    def paginate_list_evaluation_jobs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListEvaluationJobsOutput, _models.EvaluationSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_EVALUATION_JOBS, args, kwargs),
+                _models.LIST_EVALUATION_JOBS,
+            ),
+            self.list_evaluation_jobs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("job_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3701,6 +4964,67 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_guardrails(
+        self,
+        request: _models.ListGuardrailsInput | _models.ListGuardrailsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListGuardrailsOutput, _models.GuardrailSummary]: ...
+
+    @_overload
+    def paginate_list_guardrails(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGuardrailsInputDict],
+    ) -> ItemPaginator[_models.ListGuardrailsOutput, _models.GuardrailSummary]:
+        """
+        Iterates the pages of the ListGuardrails operation.
+
+        Takes the same request as `list_guardrails`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGuardrailsOutput` pages.
+        """
+
+    def paginate_list_guardrails(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListGuardrailsOutput, _models.GuardrailSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GUARDRAILS, args, kwargs),
+                _models.LIST_GUARDRAILS,
+            ),
+            self.list_guardrails,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("guardrails",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_imported_models(
         self,
         request: _models.ListImportedModelsInput | _models.ListImportedModelsInputDict,
@@ -3744,6 +5068,69 @@ class BedrockClient(Client[BedrockConfig]):
             _models.LIST_IMPORTED_MODELS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_imported_models(
+        self,
+        request: _models.ListImportedModelsInput | _models.ListImportedModelsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListImportedModelsOutput, _models.ImportedModelSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_imported_models(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListImportedModelsInputDict],
+    ) -> ItemPaginator[_models.ListImportedModelsOutput, _models.ImportedModelSummary]:
+        """
+        Iterates the pages of the ListImportedModels operation.
+
+        Takes the same request as `list_imported_models`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListImportedModelsOutput` pages.
+        """
+
+    def paginate_list_imported_models(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListImportedModelsOutput, _models.ImportedModelSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_IMPORTED_MODELS, args, kwargs),
+                _models.LIST_IMPORTED_MODELS,
+            ),
+            self.list_imported_models,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("model_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3793,6 +5180,74 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_inference_profiles(
+        self,
+        request: _models.ListInferenceProfilesInput
+        | _models.ListInferenceProfilesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListInferenceProfilesOutput, _models.InferenceProfileSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_inference_profiles(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInferenceProfilesInputDict],
+    ) -> ItemPaginator[
+        _models.ListInferenceProfilesOutput, _models.InferenceProfileSummary
+    ]:
+        """
+        Iterates the pages of the ListInferenceProfiles operation.
+
+        Takes the same request as `list_inference_profiles`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInferenceProfilesOutput` pages.
+        """
+
+    def paginate_list_inference_profiles(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListInferenceProfilesOutput, _models.InferenceProfileSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INFERENCE_PROFILES, args, kwargs),
+                _models.LIST_INFERENCE_PROFILES,
+            ),
+            self.list_inference_profiles,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("inference_profile_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_marketplace_model_endpoints(
         self,
         request: _models.ListMarketplaceModelEndpointsInput
@@ -3833,6 +5288,79 @@ class BedrockClient(Client[BedrockConfig]):
             _models.LIST_MARKETPLACE_MODEL_ENDPOINTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_marketplace_model_endpoints(
+        self,
+        request: _models.ListMarketplaceModelEndpointsInput
+        | _models.ListMarketplaceModelEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListMarketplaceModelEndpointsOutput,
+        _models.MarketplaceModelEndpointSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_marketplace_model_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListMarketplaceModelEndpointsInputDict],
+    ) -> ItemPaginator[
+        _models.ListMarketplaceModelEndpointsOutput,
+        _models.MarketplaceModelEndpointSummary,
+    ]:
+        """
+        Iterates the pages of the ListMarketplaceModelEndpoints operation.
+
+        Takes the same request as `list_marketplace_model_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListMarketplaceModelEndpointsOutput` pages.
+        """
+
+    def paginate_list_marketplace_model_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListMarketplaceModelEndpointsOutput,
+        _models.MarketplaceModelEndpointSummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_MARKETPLACE_MODEL_ENDPOINTS, args, kwargs
+                ),
+                _models.LIST_MARKETPLACE_MODEL_ENDPOINTS,
+            ),
+            self.list_marketplace_model_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("marketplace_model_endpoints",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3879,6 +5407,69 @@ class BedrockClient(Client[BedrockConfig]):
             _models.LIST_MODEL_COPY_JOBS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_model_copy_jobs(
+        self,
+        request: _models.ListModelCopyJobsInput | _models.ListModelCopyJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListModelCopyJobsOutput, _models.ModelCopyJobSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_model_copy_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListModelCopyJobsInputDict],
+    ) -> ItemPaginator[_models.ListModelCopyJobsOutput, _models.ModelCopyJobSummary]:
+        """
+        Iterates the pages of the ListModelCopyJobs operation.
+
+        Takes the same request as `list_model_copy_jobs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListModelCopyJobsOutput` pages.
+        """
+
+    def paginate_list_model_copy_jobs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListModelCopyJobsOutput, _models.ModelCopyJobSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MODEL_COPY_JOBS, args, kwargs),
+                _models.LIST_MODEL_COPY_JOBS,
+            ),
+            self.list_model_copy_jobs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("model_copy_job_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3930,6 +5521,74 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_model_customization_jobs(
+        self,
+        request: _models.ListModelCustomizationJobsInput
+        | _models.ListModelCustomizationJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListModelCustomizationJobsOutput, _models.ModelCustomizationJobSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_model_customization_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListModelCustomizationJobsInputDict],
+    ) -> ItemPaginator[
+        _models.ListModelCustomizationJobsOutput, _models.ModelCustomizationJobSummary
+    ]:
+        """
+        Iterates the pages of the ListModelCustomizationJobs operation.
+
+        Takes the same request as `list_model_customization_jobs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListModelCustomizationJobsOutput` pages.
+        """
+
+    def paginate_list_model_customization_jobs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListModelCustomizationJobsOutput, _models.ModelCustomizationJobSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MODEL_CUSTOMIZATION_JOBS, args, kwargs),
+                _models.LIST_MODEL_CUSTOMIZATION_JOBS,
+            ),
+            self.list_model_customization_jobs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("model_customization_job_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_model_import_jobs(
         self,
         request: _models.ListModelImportJobsInput
@@ -3977,6 +5636,74 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_model_import_jobs(
+        self,
+        request: _models.ListModelImportJobsInput
+        | _models.ListModelImportJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListModelImportJobsOutput, _models.ModelImportJobSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_model_import_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListModelImportJobsInputDict],
+    ) -> ItemPaginator[
+        _models.ListModelImportJobsOutput, _models.ModelImportJobSummary
+    ]:
+        """
+        Iterates the pages of the ListModelImportJobs operation.
+
+        Takes the same request as `list_model_import_jobs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListModelImportJobsOutput` pages.
+        """
+
+    def paginate_list_model_import_jobs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListModelImportJobsOutput, _models.ModelImportJobSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MODEL_IMPORT_JOBS, args, kwargs),
+                _models.LIST_MODEL_IMPORT_JOBS,
+            ),
+            self.list_model_import_jobs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("model_import_job_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_model_invocation_jobs(
         self,
         request: _models.ListModelInvocationJobsInput
@@ -4021,6 +5748,180 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_model_invocation_jobs(
+        self,
+        request: _models.ListModelInvocationJobsInput
+        | _models.ListModelInvocationJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListModelInvocationJobsOutput, _models.ModelInvocationJobSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_model_invocation_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListModelInvocationJobsInputDict],
+    ) -> ItemPaginator[
+        _models.ListModelInvocationJobsOutput, _models.ModelInvocationJobSummary
+    ]:
+        """
+        Iterates the pages of the ListModelInvocationJobs operation.
+
+        Takes the same request as `list_model_invocation_jobs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListModelInvocationJobsOutput` pages.
+        """
+
+    def paginate_list_model_invocation_jobs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListModelInvocationJobsOutput, _models.ModelInvocationJobSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MODEL_INVOCATION_JOBS, args, kwargs),
+                _models.LIST_MODEL_INVOCATION_JOBS,
+            ),
+            self.list_model_invocation_jobs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("invocation_job_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def list_projects(
+        self,
+        request: _models.ListProjectsInput | _models.ListProjectsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListProjectsOutput: ...
+
+    @_overload
+    def list_projects(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListProjectsInputDict],
+    ) -> ListProjectsOutput:
+        """
+        Lists the account's projects. Results are paginated: when the response
+        includes `nextToken`, pass it in the next request to fetch the following
+        page. Page size is 1-100, default 20. By default every project is
+        returned regardless of status; set `statusFilter` to list only active or
+        only archived projects.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListProjectsOutput`.
+        """
+
+    def list_projects(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListProjectsOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_PROJECTS, args, kwargs),
+            _models.LIST_PROJECTS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_projects(
+        self,
+        request: _models.ListProjectsInput | _models.ListProjectsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListProjectsOutput, _models.ProjectSummary]: ...
+
+    @_overload
+    def paginate_list_projects(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListProjectsInputDict],
+    ) -> ItemPaginator[_models.ListProjectsOutput, _models.ProjectSummary]:
+        """
+        Iterates the pages of the ListProjects operation.
+
+        Takes the same request as `list_projects`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListProjectsOutput` pages.
+        """
+
+    def paginate_list_projects(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListProjectsOutput, _models.ProjectSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PROJECTS, args, kwargs),
+                _models.LIST_PROJECTS,
+            ),
+            self.list_projects,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("project_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_prompt_routers(
         self,
         request: _models.ListPromptRoutersInput | _models.ListPromptRoutersInputDict,
@@ -4059,6 +5960,69 @@ class BedrockClient(Client[BedrockConfig]):
             _models.LIST_PROMPT_ROUTERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_prompt_routers(
+        self,
+        request: _models.ListPromptRoutersInput | _models.ListPromptRoutersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListPromptRoutersOutput, _models.PromptRouterSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_prompt_routers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPromptRoutersInputDict],
+    ) -> ItemPaginator[_models.ListPromptRoutersOutput, _models.PromptRouterSummary]:
+        """
+        Iterates the pages of the ListPromptRouters operation.
+
+        Takes the same request as `list_prompt_routers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPromptRoutersOutput` pages.
+        """
+
+    def paginate_list_prompt_routers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListPromptRoutersOutput, _models.PromptRouterSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PROMPT_ROUTERS, args, kwargs),
+                _models.LIST_PROMPT_ROUTERS,
+            ),
+            self.list_prompt_routers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("prompt_router_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4110,6 +6074,76 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def paginate_list_provisioned_model_throughputs(
+        self,
+        request: _models.ListProvisionedModelThroughputsInput
+        | _models.ListProvisionedModelThroughputsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListProvisionedModelThroughputsOutput, _models.ProvisionedModelSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_provisioned_model_throughputs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListProvisionedModelThroughputsInputDict],
+    ) -> ItemPaginator[
+        _models.ListProvisionedModelThroughputsOutput, _models.ProvisionedModelSummary
+    ]:
+        """
+        Iterates the pages of the ListProvisionedModelThroughputs operation.
+
+        Takes the same request as `list_provisioned_model_throughputs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListProvisionedModelThroughputsOutput` pages.
+        """
+
+    def paginate_list_provisioned_model_throughputs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListProvisionedModelThroughputsOutput, _models.ProvisionedModelSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_PROVISIONED_MODEL_THROUGHPUTS, args, kwargs
+                ),
+                _models.LIST_PROVISIONED_MODEL_THROUGHPUTS,
+            ),
+            self.list_provisioned_model_throughputs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("provisioned_model_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_tags_for_resource(
         self,
         request: _models.ListTagsForResourceInput
@@ -4157,6 +6191,121 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def list_trusted_access_programs(
+        self,
+        request: _models.ListTrustedAccessProgramsInput
+        | _models.ListTrustedAccessProgramsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListTrustedAccessProgramsOutput: ...
+
+    @_overload
+    def list_trusted_access_programs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListTrustedAccessProgramsInputDict],
+    ) -> ListTrustedAccessProgramsOutput:
+        """
+        Lists all trusted access programs visible to your account, ordered by
+        program ID. Amazon Bedrock resolves participation for your account and
+        its current organization. If you specify a project, Amazon Bedrock
+        resolves participation for the project, including inheritance from the
+        account and organization. Archived projects remain readable until they
+        expire. Amazon Bedrock returns all visible programs in one response.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListTrustedAccessProgramsOutput`.
+        """
+
+    def list_trusted_access_programs(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListTrustedAccessProgramsOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_TRUSTED_ACCESS_PROGRAMS, args, kwargs),
+            _models.LIST_TRUSTED_ACCESS_PROGRAMS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_trusted_access_programs(
+        self,
+        request: _models.ListTrustedAccessProgramsInput
+        | _models.ListTrustedAccessProgramsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListTrustedAccessProgramsOutput, _models.TrustedAccessProgramSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_trusted_access_programs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTrustedAccessProgramsInputDict],
+    ) -> ItemPaginator[
+        _models.ListTrustedAccessProgramsOutput, _models.TrustedAccessProgramSummary
+    ]:
+        """
+        Iterates the pages of the ListTrustedAccessPrograms operation.
+
+        Takes the same request as `list_trusted_access_programs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTrustedAccessProgramsOutput` pages.
+        """
+
+    def paginate_list_trusted_access_programs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListTrustedAccessProgramsOutput, _models.TrustedAccessProgramSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TRUSTED_ACCESS_PROGRAMS, args, kwargs),
+                _models.LIST_TRUSTED_ACCESS_PROGRAMS,
+            ),
+            self.list_trusted_access_programs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("program_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def put_account_data_retention(
         self,
         request: _models.PutAccountDataRetentionInput
@@ -4194,6 +6343,60 @@ class BedrockClient(Client[BedrockConfig]):
         return self._invoke(
             self._select_input(_models.PUT_ACCOUNT_DATA_RETENTION, args, kwargs),
             _models.PUT_ACCOUNT_DATA_RETENTION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_account_data_retention_storage(
+        self,
+        request: _models.PutAccountDataRetentionStorageInput
+        | _models.PutAccountDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutAccountDataRetentionStorageOutput: ...
+
+    @_overload
+    def put_account_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutAccountDataRetentionStorageInputDict],
+    ) -> PutAccountDataRetentionStorageOutput:
+        """
+        Creates or replaces the calling account's retention storage record for
+        a model provider. Amazon Bedrock identifies the account from your
+        authenticated request. Requires resolved trusted access eligibility for
+        a storage-capable program of the provider at a covering scope; otherwise
+        returns ConflictException. Writes replace the whole record; the last
+        write wins.
+
+        For `customer_managed` destinations, Amazon Bedrock validates the
+        caller's and service's access to the bucket and key before saving the
+        configuration. The bucket and key must be in the AWS Region where you
+        register the configuration. Validation failures reject the write.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutAccountDataRetentionStorageOutput`.
+        """
+
+    def put_account_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutAccountDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_ACCOUNT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.PUT_ACCOUNT_DATA_RETENTION_STORAGE,
             [],
             plugins,
         )
@@ -4287,6 +6490,123 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def put_organization_data_retention_storage(
+        self,
+        request: _models.PutOrganizationDataRetentionStorageInput
+        | _models.PutOrganizationDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutOrganizationDataRetentionStorageOutput: ...
+
+    @_overload
+    def put_organization_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutOrganizationDataRetentionStorageInputDict],
+    ) -> PutOrganizationDataRetentionStorageOutput:
+        """
+        Creates or replaces the organization's retention storage record for a
+        model provider. The organization is resolved from the authenticated
+        caller's management context; the caller must be the organization's
+        management account or a delegated administrator. Requires resolved
+        organization-scope trusted access eligibility for a storage-capable
+        program of the provider; otherwise returns ConflictException. Writes
+        replace the whole record; the last write wins.
+
+        For `customer_managed` destinations, Amazon Bedrock validates the
+        caller's and service's access to the bucket and key before saving the
+        configuration. The bucket and key must be in the AWS Region where you
+        register the configuration. Validation failures reject the write.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutOrganizationDataRetentionStorageOutput`.
+        """
+
+    def put_organization_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutOrganizationDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_ORGANIZATION_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.PUT_ORGANIZATION_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_project_data_retention_storage(
+        self,
+        request: _models.PutProjectDataRetentionStorageInput
+        | _models.PutProjectDataRetentionStorageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutProjectDataRetentionStorageOutput: ...
+
+    @_overload
+    def put_project_data_retention_storage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutProjectDataRetentionStorageInputDict],
+    ) -> PutProjectDataRetentionStorageOutput:
+        """
+        Creates or replaces a project's retention storage record for a model
+        provider. The project must be active in this AWS Region and owned by the
+        calling account. A missing or unowned project returns
+        `ResourceNotFoundException`; an archived project returns
+        `ValidationException`.
+
+        Requires applicable project, account, or organization approval for a
+        storage-capable trusted access program of the provider, with no
+        applicable revocation. Otherwise, the operation returns
+        `ConflictException`. Enrollment is not required to save the
+        configuration.
+
+        The request replaces the complete stored configuration. The last
+        successful write wins.
+
+        For `customer_managed` destinations, Amazon Bedrock validates the
+        caller's and service's access to the bucket and key before saving the
+        configuration. The bucket and key must be in the AWS Region where you
+        register the configuration. Validation failures reject the write.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutProjectDataRetentionStorageOutput`.
+        """
+
+    def put_project_data_retention_storage(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutProjectDataRetentionStorageOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_PROJECT_DATA_RETENTION_STORAGE, args, kwargs
+            ),
+            _models.PUT_PROJECT_DATA_RETENTION_STORAGE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def put_resource_policy(
         self,
         request: _models.PutResourcePolicyInput | _models.PutResourcePolicyInputDict,
@@ -4323,6 +6643,163 @@ class BedrockClient(Client[BedrockConfig]):
         return self._invoke(
             self._select_input(_models.PUT_RESOURCE_POLICY, args, kwargs),
             _models.PUT_RESOURCE_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_trusted_access_program_account_enrollment(
+        self,
+        request: _models.PutTrustedAccessProgramAccountEnrollmentInput
+        | _models.PutTrustedAccessProgramAccountEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutTrustedAccessProgramAccountEnrollmentOutput: ...
+
+    @_overload
+    def put_trusted_access_program_account_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutTrustedAccessProgramAccountEnrollmentInputDict],
+    ) -> PutTrustedAccessProgramAccountEnrollmentOutput:
+        """
+        Sets your account's enrollment preference for a trusted access program.
+        Amazon Bedrock identifies the account from your authenticated request.
+        To enable enrollment, your account needs applicable approval and no
+        applicable revocation, including when you repeat an enabled setting.
+        Otherwise, Amazon Bedrock returns `ConflictException` and preserves the
+        stored setting. With the required permissions, you can set `disabled` or
+        `inherit` even if your account is ineligible or its eligibility is
+        revoked.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutTrustedAccessProgramAccountEnrollmentOutput`.
+        """
+
+    def put_trusted_access_program_account_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutTrustedAccessProgramAccountEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT, args, kwargs
+            ),
+            _models.PUT_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_trusted_access_program_organization_enrollment(
+        self,
+        request: _models.PutTrustedAccessProgramOrganizationEnrollmentInput
+        | _models.PutTrustedAccessProgramOrganizationEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutTrustedAccessProgramOrganizationEnrollmentOutput: ...
+
+    @_overload
+    def put_trusted_access_program_organization_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.PutTrustedAccessProgramOrganizationEnrollmentInputDict
+        ],
+    ) -> PutTrustedAccessProgramOrganizationEnrollmentOutput:
+        """
+        Sets the current organization's enrollment preference for a trusted
+        access program. The organization and payer account are derived from the
+        authenticated context. Every write requires operation permission and
+        management-account or Bedrock-specific delegated-administrator
+        authority. Enabling requires approval and no revocation for the
+        organization, including when repeating an enabled setting; otherwise
+        returns ConflictException and preserves the stored setting. Account
+        approval alone is insufficient. If you have the required permissions,
+        you can set the enrollment preference to `disabled` or `inherit` even if
+        your organization is ineligible or its eligibility is revoked.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutTrustedAccessProgramOrganizationEnrollmentOutput`.
+        """
+
+    def put_trusted_access_program_organization_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutTrustedAccessProgramOrganizationEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT, args, kwargs
+            ),
+            _models.PUT_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_trusted_access_program_project_enrollment(
+        self,
+        request: _models.PutTrustedAccessProgramProjectEnrollmentInput
+        | _models.PutTrustedAccessProgramProjectEnrollmentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutTrustedAccessProgramProjectEnrollmentOutput: ...
+
+    @_overload
+    def put_trusted_access_program_project_enrollment(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutTrustedAccessProgramProjectEnrollmentInputDict],
+    ) -> PutTrustedAccessProgramProjectEnrollmentOutput:
+        """
+        Sets a named project's enrollment preference for a trusted access
+        program. The project must be active in this Region and owned by the
+        calling account. Enabling requires applicable project, account, or
+        organization approval and no applicable revocation, including when
+        repeating an enabled setting; otherwise returns ConflictException and
+        preserves the stored setting. Authorized disable and inherit writes are
+        allowed while ineligible or revoked. Archived projects reject all writes
+        with ValidationException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutTrustedAccessProgramProjectEnrollmentOutput`.
+        """
+
+    def put_trusted_access_program_project_enrollment(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutTrustedAccessProgramProjectEnrollmentOutput:
+        return self._invoke(
+            self._select_input(
+                _models.PUT_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT, args, kwargs
+            ),
+            _models.PUT_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT,
             [],
             plugins,
         )
@@ -4502,6 +6979,159 @@ class BedrockClient(Client[BedrockConfig]):
                 _models.START_AUTOMATED_REASONING_POLICY_TEST_WORKFLOW, args, kwargs
             ),
             _models.START_AUTOMATED_REASONING_POLICY_TEST_WORKFLOW,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def start_trusted_access_program_account_application(
+        self,
+        request: _models.StartTrustedAccessProgramAccountApplicationInput
+        | _models.StartTrustedAccessProgramAccountApplicationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> StartTrustedAccessProgramAccountApplicationOutput: ...
+
+    @_overload
+    def start_trusted_access_program_account_application(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.StartTrustedAccessProgramAccountApplicationInputDict],
+    ) -> StartTrustedAccessProgramAccountApplicationOutput:
+        """
+        Prepare a provider application handoff for the calling account. This
+        does not submit an application, grant eligibility, or change enrollment.
+        Programs without self-service applications return ValidationException
+        with guidance to contact the AWS account team. Repeated calls can issue
+        fresh tokens. Successful responses use Cache-Control: no-store.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `StartTrustedAccessProgramAccountApplicationOutput`.
+        """
+
+    def start_trusted_access_program_account_application(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> StartTrustedAccessProgramAccountApplicationOutput:
+        return self._invoke(
+            self._select_input(
+                _models.START_TRUSTED_ACCESS_PROGRAM_ACCOUNT_APPLICATION, args, kwargs
+            ),
+            _models.START_TRUSTED_ACCESS_PROGRAM_ACCOUNT_APPLICATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def start_trusted_access_program_organization_application(
+        self,
+        request: _models.StartTrustedAccessProgramOrganizationApplicationInput
+        | _models.StartTrustedAccessProgramOrganizationApplicationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> StartTrustedAccessProgramOrganizationApplicationOutput: ...
+
+    @_overload
+    def start_trusted_access_program_organization_application(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.StartTrustedAccessProgramOrganizationApplicationInputDict
+        ],
+    ) -> StartTrustedAccessProgramOrganizationApplicationOutput:
+        """
+        Prepare a provider application handoff for the calling account's
+        current organization. Requires operation permission and
+        management-account or Bedrock-specific delegated-administrator
+        authority. This does not submit an application, grant eligibility, or
+        change enrollment. Programs without self-service applications return
+        ValidationException with guidance to contact the AWS account team.
+        Repeated calls can issue fresh tokens. Successful responses use
+        Cache-Control: no-store.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `StartTrustedAccessProgramOrganizationApplicationOutput`.
+        """
+
+    def start_trusted_access_program_organization_application(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> StartTrustedAccessProgramOrganizationApplicationOutput:
+        return self._invoke(
+            self._select_input(
+                _models.START_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_APPLICATION,
+                args,
+                kwargs,
+            ),
+            _models.START_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_APPLICATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def start_trusted_access_program_project_application(
+        self,
+        request: _models.StartTrustedAccessProgramProjectApplicationInput
+        | _models.StartTrustedAccessProgramProjectApplicationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> StartTrustedAccessProgramProjectApplicationOutput: ...
+
+    @_overload
+    def start_trusted_access_program_project_application(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.StartTrustedAccessProgramProjectApplicationInputDict],
+    ) -> StartTrustedAccessProgramProjectApplicationOutput:
+        """
+        Prepare a provider application handoff for a named project. The project
+        must be active in this Region and owned by the calling account. Archived
+        projects return ValidationException. This does not submit an
+        application, grant eligibility, or change enrollment. Programs without
+        self-service applications return ValidationException with guidance to
+        contact the AWS account team. Repeated calls can issue fresh tokens.
+        Successful responses use Cache-Control: no-store.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `StartTrustedAccessProgramProjectApplicationOutput`.
+        """
+
+    def start_trusted_access_program_project_application(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> StartTrustedAccessProgramProjectApplicationOutput:
+        return self._invoke(
+            self._select_input(
+                _models.START_TRUSTED_ACCESS_PROGRAM_PROJECT_APPLICATION, args, kwargs
+            ),
+            _models.START_TRUSTED_ACCESS_PROGRAM_PROJECT_APPLICATION,
             [],
             plugins,
         )
@@ -5071,6 +7701,49 @@ class BedrockClient(Client[BedrockConfig]):
         )
 
     @_overload
+    def update_project(
+        self,
+        request: _models.UpdateProjectInput | _models.UpdateProjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UpdateProjectOutput: ...
+
+    @_overload
+    def update_project(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UpdateProjectInputDict],
+    ) -> UpdateProjectOutput:
+        """
+        Updates one mutable project field per call: exactly one of `name` or
+        `dataRetention` must be set. The default project and archived projects
+        cannot be updated.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UpdateProjectOutput`.
+        """
+
+    def update_project(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UpdateProjectOutput:
+        return self._invoke(
+            self._select_input(_models.UPDATE_PROJECT, args, kwargs),
+            _models.UPDATE_PROJECT,
+            [],
+            plugins,
+        )
+
+    @_overload
     def update_provisioned_model_throughput(
         self,
         request: _models.UpdateProvisionedModelThroughputInput
@@ -5123,13 +7796,7 @@ class BedrockClient(Client[BedrockConfig]):
 
     def _post_setup(self, config: BedrockConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -5137,3 +7804,31 @@ class BedrockClient(Client[BedrockConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+        if config.token_identity_resolver is None:
+            if config.token is not None:
+                config.token_identity_resolver = StaticTokenResolver()
+            else:
+                config_file, profile_name = self._profile_overrides(config)
+                config.token_identity_resolver = IdentityChain.create(
+                    TokenIdentity,
+                    config_file=config_file,
+                    profile_name=profile_name,
+                    region_override=config.region,
+                    http_client=cast(HTTPClient | None, config.transport),
+                )
+
+    def _profile_overrides(
+        self, config: BedrockConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "Bedrock"
+    _sdk_version = __version__

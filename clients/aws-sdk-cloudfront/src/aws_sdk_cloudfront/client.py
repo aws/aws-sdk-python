@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
+from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import CloudFrontConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -193,7 +194,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class CloudFrontClient(Client[CloudFrontConfig]):
+class CloudFrontClient(AwsClient[CloudFrontConfig]):
     """
     This is the *Amazon CloudFront API Reference*. This guide is for
     developers who need detailed information about CloudFront API actions,
@@ -201,8 +202,6 @@ class CloudFrontClient(Client[CloudFrontConfig]):
     features, see the [Amazon CloudFront Developer
     Guide](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html).
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def associate_alias(
@@ -3451,6 +3450,80 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def wait_until_distribution_deployed(
+        self,
+        request: _models.GetDistributionInput | _models.GetDistributionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetDistributionOutput | None: ...
+
+    @_overload
+    def wait_until_distribution_deployed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetDistributionInputDict],
+    ) -> _models.GetDistributionOutput | None:
+        """
+        Wait until a distribution is deployed.
+
+        Polls `get_distribution` until the DistributionDeployed waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 60.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 2100.
+
+        Returns:
+            The matching `GetDistributionOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_distribution_deployed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetDistributionOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_DISTRIBUTION, args, kwargs),
+                _models.GET_DISTRIBUTION,
+            ),
+            _models.GET_DISTRIBUTION,
+            self.get_distribution,
+            "DistributionDeployed",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def get_distribution_config(
         self,
         request: _models.GetDistributionConfigInput
@@ -3835,6 +3908,80 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def wait_until_invalidation_completed(
+        self,
+        request: _models.GetInvalidationInput | _models.GetInvalidationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetInvalidationOutput | None: ...
+
+    @_overload
+    def wait_until_invalidation_completed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetInvalidationInputDict],
+    ) -> _models.GetInvalidationOutput | None:
+        """
+        Wait until an invalidation has completed.
+
+        Polls `get_invalidation` until the InvalidationCompleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 600.
+
+        Returns:
+            The matching `GetInvalidationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_invalidation_completed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetInvalidationOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_INVALIDATION, args, kwargs),
+                _models.GET_INVALIDATION,
+            ),
+            _models.GET_INVALIDATION,
+            self.get_invalidation,
+            "InvalidationCompleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def get_invalidation_for_distribution_tenant(
         self,
         request: _models.GetInvalidationForDistributionTenantInput
@@ -3877,6 +4024,83 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.GET_INVALIDATION_FOR_DISTRIBUTION_TENANT,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_invalidation_for_distribution_tenant_completed(
+        self,
+        request: _models.GetInvalidationForDistributionTenantInput
+        | _models.GetInvalidationForDistributionTenantInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetInvalidationForDistributionTenantOutput | None: ...
+
+    @_overload
+    def wait_until_invalidation_for_distribution_tenant_completed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetInvalidationForDistributionTenantInputDict],
+    ) -> _models.GetInvalidationForDistributionTenantOutput | None:
+        """
+        Wait until an invalidation for distribution tenant has completed.
+
+        Polls `get_invalidation_for_distribution_tenant` until the InvalidationForDistributionTenantCompleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 600.
+
+        Returns:
+            The matching `GetInvalidationForDistributionTenantOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_invalidation_for_distribution_tenant_completed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetInvalidationForDistributionTenantOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.GET_INVALIDATION_FOR_DISTRIBUTION_TENANT, args, kwargs
+                ),
+                _models.GET_INVALIDATION_FOR_DISTRIBUTION_TENANT,
+            ),
+            _models.GET_INVALIDATION_FOR_DISTRIBUTION_TENANT,
+            self.get_invalidation_for_distribution_tenant,
+            "InvalidationForDistributionTenantCompleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -4563,6 +4787,81 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def wait_until_streaming_distribution_deployed(
+        self,
+        request: _models.GetStreamingDistributionInput
+        | _models.GetStreamingDistributionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetStreamingDistributionOutput | None: ...
+
+    @_overload
+    def wait_until_streaming_distribution_deployed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetStreamingDistributionInputDict],
+    ) -> _models.GetStreamingDistributionOutput | None:
+        """
+        Wait until a streaming distribution is deployed.
+
+        Polls `get_streaming_distribution` until the StreamingDistributionDeployed waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 60.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1500.
+
+        Returns:
+            The matching `GetStreamingDistributionOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_streaming_distribution_deployed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetStreamingDistributionOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_STREAMING_DISTRIBUTION, args, kwargs),
+                _models.GET_STREAMING_DISTRIBUTION,
+            ),
+            _models.GET_STREAMING_DISTRIBUTION,
+            self.get_streaming_distribution,
+            "StreamingDistributionDeployed",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def get_streaming_distribution_config(
         self,
         request: _models.GetStreamingDistributionConfigInput
@@ -4824,6 +5123,79 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def paginate_list_cloud_front_origin_access_identities(
+        self,
+        request: _models.ListCloudFrontOriginAccessIdentitiesInput
+        | _models.ListCloudFrontOriginAccessIdentitiesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListCloudFrontOriginAccessIdentitiesOutput,
+        _models.CloudFrontOriginAccessIdentitySummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_cloud_front_origin_access_identities(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCloudFrontOriginAccessIdentitiesInputDict],
+    ) -> ItemPaginator[
+        _models.ListCloudFrontOriginAccessIdentitiesOutput,
+        _models.CloudFrontOriginAccessIdentitySummary,
+    ]:
+        """
+        Iterates the pages of the ListCloudFrontOriginAccessIdentities operation.
+
+        Takes the same request as `list_cloud_front_origin_access_identities`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCloudFrontOriginAccessIdentitiesOutput` pages.
+        """
+
+    def paginate_list_cloud_front_origin_access_identities(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListCloudFrontOriginAccessIdentitiesOutput,
+        _models.CloudFrontOriginAccessIdentitySummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITIES, args, kwargs
+                ),
+                _models.LIST_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITIES,
+            ),
+            self.list_cloud_front_origin_access_identities,
+            plugins,
+            input_token="marker",
+            output_token=("cloud_front_origin_access_identity_list", "next_marker"),
+            items=("cloud_front_origin_access_identity_list", "items"),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_conflicting_aliases(
         self,
         request: _models.ListConflictingAliasesInput
@@ -4949,6 +5321,74 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def paginate_list_connection_functions(
+        self,
+        request: _models.ListConnectionFunctionsInput
+        | _models.ListConnectionFunctionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListConnectionFunctionsOutput, _models.ConnectionFunctionSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_connection_functions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListConnectionFunctionsInputDict],
+    ) -> ItemPaginator[
+        _models.ListConnectionFunctionsOutput, _models.ConnectionFunctionSummary
+    ]:
+        """
+        Iterates the pages of the ListConnectionFunctions operation.
+
+        Takes the same request as `list_connection_functions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListConnectionFunctionsOutput` pages.
+        """
+
+    def paginate_list_connection_functions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListConnectionFunctionsOutput, _models.ConnectionFunctionSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CONNECTION_FUNCTIONS, args, kwargs),
+                _models.LIST_CONNECTION_FUNCTIONS,
+            ),
+            self.list_connection_functions,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("connection_functions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_connection_groups(
         self,
         request: _models.ListConnectionGroupsInput
@@ -4988,6 +5428,74 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.LIST_CONNECTION_GROUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_connection_groups(
+        self,
+        request: _models.ListConnectionGroupsInput
+        | _models.ListConnectionGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListConnectionGroupsOutput, _models.ConnectionGroupSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_connection_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListConnectionGroupsInputDict],
+    ) -> ItemPaginator[
+        _models.ListConnectionGroupsOutput, _models.ConnectionGroupSummary
+    ]:
+        """
+        Iterates the pages of the ListConnectionGroups operation.
+
+        Takes the same request as `list_connection_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListConnectionGroupsOutput` pages.
+        """
+
+    def paginate_list_connection_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListConnectionGroupsOutput, _models.ConnectionGroupSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CONNECTION_GROUPS, args, kwargs),
+                _models.LIST_CONNECTION_GROUPS,
+            ),
+            self.list_connection_groups,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("connection_groups",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5081,6 +5589,69 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.LIST_DISTRIBUTIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_distributions(
+        self,
+        request: _models.ListDistributionsInput | _models.ListDistributionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListDistributionsOutput, _models.DistributionSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_distributions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDistributionsInputDict],
+    ) -> ItemPaginator[_models.ListDistributionsOutput, _models.DistributionSummary]:
+        """
+        Iterates the pages of the ListDistributions operation.
+
+        Takes the same request as `list_distributions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDistributionsOutput` pages.
+        """
+
+    def paginate_list_distributions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListDistributionsOutput, _models.DistributionSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DISTRIBUTIONS, args, kwargs),
+                _models.LIST_DISTRIBUTIONS,
+            ),
+            self.list_distributions,
+            plugins,
+            input_token="marker",
+            output_token=("distribution_list", "next_marker"),
+            items=("distribution_list", "items"),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5225,6 +5796,76 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def paginate_list_distributions_by_connection_function(
+        self,
+        request: _models.ListDistributionsByConnectionFunctionInput
+        | _models.ListDistributionsByConnectionFunctionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListDistributionsByConnectionFunctionOutput, _models.DistributionSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_distributions_by_connection_function(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDistributionsByConnectionFunctionInputDict],
+    ) -> ItemPaginator[
+        _models.ListDistributionsByConnectionFunctionOutput, _models.DistributionSummary
+    ]:
+        """
+        Iterates the pages of the ListDistributionsByConnectionFunction operation.
+
+        Takes the same request as `list_distributions_by_connection_function`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDistributionsByConnectionFunctionOutput` pages.
+        """
+
+    def paginate_list_distributions_by_connection_function(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListDistributionsByConnectionFunctionOutput, _models.DistributionSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_DISTRIBUTIONS_BY_CONNECTION_FUNCTION, args, kwargs
+                ),
+                _models.LIST_DISTRIBUTIONS_BY_CONNECTION_FUNCTION,
+            ),
+            self.list_distributions_by_connection_function,
+            plugins,
+            input_token="marker",
+            output_token=("distribution_list", "next_marker"),
+            items=("distribution_list", "items"),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_distributions_by_connection_mode(
         self,
         request: _models.ListDistributionsByConnectionModeInput
@@ -5266,6 +5907,76 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.LIST_DISTRIBUTIONS_BY_CONNECTION_MODE,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_distributions_by_connection_mode(
+        self,
+        request: _models.ListDistributionsByConnectionModeInput
+        | _models.ListDistributionsByConnectionModeInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListDistributionsByConnectionModeOutput, _models.DistributionSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_distributions_by_connection_mode(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDistributionsByConnectionModeInputDict],
+    ) -> ItemPaginator[
+        _models.ListDistributionsByConnectionModeOutput, _models.DistributionSummary
+    ]:
+        """
+        Iterates the pages of the ListDistributionsByConnectionMode operation.
+
+        Takes the same request as `list_distributions_by_connection_mode`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDistributionsByConnectionModeOutput` pages.
+        """
+
+    def paginate_list_distributions_by_connection_mode(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListDistributionsByConnectionModeOutput, _models.DistributionSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_DISTRIBUTIONS_BY_CONNECTION_MODE, args, kwargs
+                ),
+                _models.LIST_DISTRIBUTIONS_BY_CONNECTION_MODE,
+            ),
+            self.list_distributions_by_connection_mode,
+            plugins,
+            input_token="marker",
+            output_token=("distribution_list", "next_marker"),
+            items=("distribution_list", "items"),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5567,6 +6278,76 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def paginate_list_distributions_by_trust_store(
+        self,
+        request: _models.ListDistributionsByTrustStoreInput
+        | _models.ListDistributionsByTrustStoreInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListDistributionsByTrustStoreOutput, _models.DistributionSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_distributions_by_trust_store(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDistributionsByTrustStoreInputDict],
+    ) -> ItemPaginator[
+        _models.ListDistributionsByTrustStoreOutput, _models.DistributionSummary
+    ]:
+        """
+        Iterates the pages of the ListDistributionsByTrustStore operation.
+
+        Takes the same request as `list_distributions_by_trust_store`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDistributionsByTrustStoreOutput` pages.
+        """
+
+    def paginate_list_distributions_by_trust_store(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListDistributionsByTrustStoreOutput, _models.DistributionSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_DISTRIBUTIONS_BY_TRUST_STORE, args, kwargs
+                ),
+                _models.LIST_DISTRIBUTIONS_BY_TRUST_STORE,
+            ),
+            self.list_distributions_by_trust_store,
+            plugins,
+            input_token="marker",
+            output_token=("distribution_list", "next_marker"),
+            items=("distribution_list", "items"),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_distributions_by_vpc_origin_id(
         self,
         request: _models.ListDistributionsByVpcOriginIdInput
@@ -5695,6 +6476,74 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def paginate_list_distribution_tenants(
+        self,
+        request: _models.ListDistributionTenantsInput
+        | _models.ListDistributionTenantsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListDistributionTenantsOutput, _models.DistributionTenantSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_distribution_tenants(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDistributionTenantsInputDict],
+    ) -> ItemPaginator[
+        _models.ListDistributionTenantsOutput, _models.DistributionTenantSummary
+    ]:
+        """
+        Iterates the pages of the ListDistributionTenants operation.
+
+        Takes the same request as `list_distribution_tenants`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDistributionTenantsOutput` pages.
+        """
+
+    def paginate_list_distribution_tenants(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListDistributionTenantsOutput, _models.DistributionTenantSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DISTRIBUTION_TENANTS, args, kwargs),
+                _models.LIST_DISTRIBUTION_TENANTS,
+            ),
+            self.list_distribution_tenants,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("distribution_tenant_list",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_distribution_tenants_by_customization(
         self,
         request: _models.ListDistributionTenantsByCustomizationInput
@@ -5739,6 +6588,79 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.LIST_DISTRIBUTION_TENANTS_BY_CUSTOMIZATION,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_distribution_tenants_by_customization(
+        self,
+        request: _models.ListDistributionTenantsByCustomizationInput
+        | _models.ListDistributionTenantsByCustomizationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListDistributionTenantsByCustomizationOutput,
+        _models.DistributionTenantSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_distribution_tenants_by_customization(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDistributionTenantsByCustomizationInputDict],
+    ) -> ItemPaginator[
+        _models.ListDistributionTenantsByCustomizationOutput,
+        _models.DistributionTenantSummary,
+    ]:
+        """
+        Iterates the pages of the ListDistributionTenantsByCustomization operation.
+
+        Takes the same request as `list_distribution_tenants_by_customization`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDistributionTenantsByCustomizationOutput` pages.
+        """
+
+    def paginate_list_distribution_tenants_by_customization(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListDistributionTenantsByCustomizationOutput,
+        _models.DistributionTenantSummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_DISTRIBUTION_TENANTS_BY_CUSTOMIZATION, args, kwargs
+                ),
+                _models.LIST_DISTRIBUTION_TENANTS_BY_CUSTOMIZATION,
+            ),
+            self.list_distribution_tenants_by_customization,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("distribution_tenant_list",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5823,6 +6745,68 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.LIST_DOMAIN_CONFLICTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_domain_conflicts(
+        self,
+        request: _models.ListDomainConflictsInput
+        | _models.ListDomainConflictsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListDomainConflictsOutput, _models.DomainConflict]: ...
+
+    @_overload
+    def paginate_list_domain_conflicts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDomainConflictsInputDict],
+    ) -> ItemPaginator[_models.ListDomainConflictsOutput, _models.DomainConflict]:
+        """
+        Iterates the pages of the ListDomainConflicts operation.
+
+        Takes the same request as `list_domain_conflicts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDomainConflictsOutput` pages.
+        """
+
+    def paginate_list_domain_conflicts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListDomainConflictsOutput, _models.DomainConflict]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DOMAIN_CONFLICTS, args, kwargs),
+                _models.LIST_DOMAIN_CONFLICTS,
+            ),
+            self.list_domain_conflicts,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("domain_conflicts",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6009,6 +6993,69 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def paginate_list_invalidations(
+        self,
+        request: _models.ListInvalidationsInput | _models.ListInvalidationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListInvalidationsOutput, _models.InvalidationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_invalidations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInvalidationsInputDict],
+    ) -> ItemPaginator[_models.ListInvalidationsOutput, _models.InvalidationSummary]:
+        """
+        Iterates the pages of the ListInvalidations operation.
+
+        Takes the same request as `list_invalidations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInvalidationsOutput` pages.
+        """
+
+    def paginate_list_invalidations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListInvalidationsOutput, _models.InvalidationSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INVALIDATIONS, args, kwargs),
+                _models.LIST_INVALIDATIONS,
+            ),
+            self.list_invalidations,
+            plugins,
+            input_token="marker",
+            output_token=("invalidation_list", "next_marker"),
+            items=("invalidation_list", "items"),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_invalidations_for_distribution_tenant(
         self,
         request: _models.ListInvalidationsForDistributionTenantInput
@@ -6050,6 +7097,79 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.LIST_INVALIDATIONS_FOR_DISTRIBUTION_TENANT,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_invalidations_for_distribution_tenant(
+        self,
+        request: _models.ListInvalidationsForDistributionTenantInput
+        | _models.ListInvalidationsForDistributionTenantInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListInvalidationsForDistributionTenantOutput,
+        _models.InvalidationSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_invalidations_for_distribution_tenant(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInvalidationsForDistributionTenantInputDict],
+    ) -> ItemPaginator[
+        _models.ListInvalidationsForDistributionTenantOutput,
+        _models.InvalidationSummary,
+    ]:
+        """
+        Iterates the pages of the ListInvalidationsForDistributionTenant operation.
+
+        Takes the same request as `list_invalidations_for_distribution_tenant`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInvalidationsForDistributionTenantOutput` pages.
+        """
+
+    def paginate_list_invalidations_for_distribution_tenant(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListInvalidationsForDistributionTenantOutput,
+        _models.InvalidationSummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_INVALIDATIONS_FOR_DISTRIBUTION_TENANT, args, kwargs
+                ),
+                _models.LIST_INVALIDATIONS_FOR_DISTRIBUTION_TENANT,
+            ),
+            self.list_invalidations_for_distribution_tenant,
+            plugins,
+            input_token="marker",
+            output_token=("invalidation_list", "next_marker"),
+            items=("invalidation_list", "items"),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6142,6 +7262,67 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def paginate_list_key_value_stores(
+        self,
+        request: _models.ListKeyValueStoresInput | _models.ListKeyValueStoresInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListKeyValueStoresOutput, _models.KeyValueStore]: ...
+
+    @_overload
+    def paginate_list_key_value_stores(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListKeyValueStoresInputDict],
+    ) -> ItemPaginator[_models.ListKeyValueStoresOutput, _models.KeyValueStore]:
+        """
+        Iterates the pages of the ListKeyValueStores operation.
+
+        Takes the same request as `list_key_value_stores`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListKeyValueStoresOutput` pages.
+        """
+
+    def paginate_list_key_value_stores(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListKeyValueStoresOutput, _models.KeyValueStore]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_KEY_VALUE_STORES, args, kwargs),
+                _models.LIST_KEY_VALUE_STORES,
+            ),
+            self.list_key_value_stores,
+            plugins,
+            input_token="marker",
+            output_token=("key_value_store_list", "next_marker"),
+            items=("key_value_store_list", "items"),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_origin_access_controls(
         self,
         request: _models.ListOriginAccessControlsInput
@@ -6194,6 +7375,74 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.LIST_ORIGIN_ACCESS_CONTROLS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_origin_access_controls(
+        self,
+        request: _models.ListOriginAccessControlsInput
+        | _models.ListOriginAccessControlsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListOriginAccessControlsOutput, _models.OriginAccessControlSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_origin_access_controls(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListOriginAccessControlsInputDict],
+    ) -> ItemPaginator[
+        _models.ListOriginAccessControlsOutput, _models.OriginAccessControlSummary
+    ]:
+        """
+        Iterates the pages of the ListOriginAccessControls operation.
+
+        Takes the same request as `list_origin_access_controls`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListOriginAccessControlsOutput` pages.
+        """
+
+    def paginate_list_origin_access_controls(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListOriginAccessControlsOutput, _models.OriginAccessControlSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ORIGIN_ACCESS_CONTROLS, args, kwargs),
+                _models.LIST_ORIGIN_ACCESS_CONTROLS,
+            ),
+            self.list_origin_access_controls,
+            plugins,
+            input_token="marker",
+            output_token=("origin_access_control_list", "next_marker"),
+            items=("origin_access_control_list", "items"),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6289,6 +7538,67 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.LIST_PUBLIC_KEYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_public_keys(
+        self,
+        request: _models.ListPublicKeysInput | _models.ListPublicKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListPublicKeysOutput, _models.PublicKeySummary]: ...
+
+    @_overload
+    def paginate_list_public_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPublicKeysInputDict],
+    ) -> ItemPaginator[_models.ListPublicKeysOutput, _models.PublicKeySummary]:
+        """
+        Iterates the pages of the ListPublicKeys operation.
+
+        Takes the same request as `list_public_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPublicKeysOutput` pages.
+        """
+
+    def paginate_list_public_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListPublicKeysOutput, _models.PublicKeySummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PUBLIC_KEYS, args, kwargs),
+                _models.LIST_PUBLIC_KEYS,
+            ),
+            self.list_public_keys,
+            plugins,
+            input_token="marker",
+            output_token=("public_key_list", "next_marker"),
+            items=("public_key_list", "items"),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6436,6 +7746,74 @@ class CloudFrontClient(Client[CloudFrontConfig]):
         )
 
     @_overload
+    def paginate_list_streaming_distributions(
+        self,
+        request: _models.ListStreamingDistributionsInput
+        | _models.ListStreamingDistributionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListStreamingDistributionsOutput, _models.StreamingDistributionSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_streaming_distributions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStreamingDistributionsInputDict],
+    ) -> ItemPaginator[
+        _models.ListStreamingDistributionsOutput, _models.StreamingDistributionSummary
+    ]:
+        """
+        Iterates the pages of the ListStreamingDistributions operation.
+
+        Takes the same request as `list_streaming_distributions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStreamingDistributionsOutput` pages.
+        """
+
+    def paginate_list_streaming_distributions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListStreamingDistributionsOutput, _models.StreamingDistributionSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_STREAMING_DISTRIBUTIONS, args, kwargs),
+                _models.LIST_STREAMING_DISTRIBUTIONS,
+            ),
+            self.list_streaming_distributions,
+            plugins,
+            input_token="marker",
+            output_token=("streaming_distribution_list", "next_marker"),
+            items=("streaming_distribution_list", "items"),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_tags_for_resource(
         self,
         request: _models.ListTagsForResourceInput
@@ -6519,6 +7897,67 @@ class CloudFrontClient(Client[CloudFrontConfig]):
             _models.LIST_TRUST_STORES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_trust_stores(
+        self,
+        request: _models.ListTrustStoresInput | _models.ListTrustStoresInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListTrustStoresOutput, _models.TrustStoreSummary]: ...
+
+    @_overload
+    def paginate_list_trust_stores(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTrustStoresInputDict],
+    ) -> ItemPaginator[_models.ListTrustStoresOutput, _models.TrustStoreSummary]:
+        """
+        Iterates the pages of the ListTrustStores operation.
+
+        Takes the same request as `list_trust_stores`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTrustStoresOutput` pages.
+        """
+
+    def paginate_list_trust_stores(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListTrustStoresOutput, _models.TrustStoreSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TRUST_STORES, args, kwargs),
+                _models.LIST_TRUST_STORES,
+            ),
+            self.list_trust_stores,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("trust_store_list",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8069,13 +9508,7 @@ class CloudFrontClient(Client[CloudFrontConfig]):
 
     def _post_setup(self, config: CloudFrontConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -8083,3 +9516,18 @@ class CloudFrontClient(Client[CloudFrontConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: CloudFrontConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "CloudFront"
+    _sdk_version = __version__

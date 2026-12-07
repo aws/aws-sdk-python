@@ -5,16 +5,15 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncBedrockDataAutomationRuntimeConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -33,11 +32,9 @@ logger = logging.getLogger(__name__)
 
 
 class AsyncBedrockDataAutomationRuntimeClient(
-    AsyncClient[AsyncBedrockDataAutomationRuntimeConfig]
+    AsyncAwsClient[AsyncBedrockDataAutomationRuntimeConfig]
 ):
     """Amazon Bedrock Data Automation Runtime"""
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def get_data_automation_status(
@@ -296,13 +293,7 @@ class AsyncBedrockDataAutomationRuntimeClient(
         self, config: AsyncBedrockDataAutomationRuntimeConfig
     ) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -310,3 +301,18 @@ class AsyncBedrockDataAutomationRuntimeClient(
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncBedrockDataAutomationRuntimeConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "Bedrock_Data_Automation_Runtime"
+    _sdk_version = __version__

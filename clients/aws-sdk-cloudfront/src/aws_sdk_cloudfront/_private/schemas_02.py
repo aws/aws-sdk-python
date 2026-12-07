@@ -44,7 +44,6 @@ _CPC = "CachePolicyConfig"
 _Comm = "Comment"
 _CPa = "CachePolicy"
 _T = "Type"
-_Ce = "Certificate"
 _smithya = "smithy.api#sensitive"
 _L = "Location"
 _RT = "RestrictionType"
@@ -139,6 +138,7 @@ _CCFO = "CreateConnectionFunctionOutput"
 _cCCFRo = "com.amazonaws.cloudfront#CreateConnectionFunctionResult"
 _ESLE = "EntitySizeLimitExceeded"
 _CCF = "CreateConnectionFunction"
+_VF = "ViewerFallback"
 _CCGI = "CreateConnectionGroupInput"
 _cCCGR = "com.amazonaws.cloudfront#CreateConnectionGroupRequest"
 _IE = "Ipv6Enabled"
@@ -190,13 +190,9 @@ _ov = "override"
 _dis = "disable"
 _WAC = "WebAclCustomization"
 _Ac = "Action"
-_Cu = "Customizations"
-_WA = "WebAcl"
-_GRe = "GeoRestrictions"
 _KVSC = "KeyValueStoreComment"
 _KVSN = "KeyValueStoreName"
 _KVS = "KeyValueStore"
-_TMSDCNAME = "TooManyStreamingDistributionCNAMEs"
 _VIAT = "VpcIpAddressType"
 _NSFE = "NoSuchFunctionExists"
 _NSMS = "NoSuchMonitoringSubscription"
@@ -807,13 +803,14 @@ CREATE_CONNECTION_GROUP_INPUT: StaticSchema = (
     n0,
     _CCGI,
     {_sSI: _cCCGR, _smit: None},
-    (_N, _IE, _Tag, _AILI, _E),
+    (_N, _IE, _Tag, _AILI, _E, _VF),
     (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.BOOLEAN, 0),
         (TAGS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VIEWER_FALLBACK, 0),
     ),
 )
 
@@ -852,7 +849,7 @@ CONNECTION_GROUP: StaticSchema = (
     n0,
     _CG,
     0,
-    (_Id, _N, _Ar, _CTr, _LMT, _Tag, _IE, _RE, _AILI, _St, _E, _ID),
+    (_Id, _N, _Ar, _CTr, _LMT, _Tag, _IE, _RE, _AILI, _St, _E, _ID, _VF),
     (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
@@ -866,6 +863,7 @@ CONNECTION_GROUP: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VIEWER_FALLBACK, 0),
     ),
 )
 
@@ -1207,19 +1205,6 @@ WEB_ACL_CUSTOMIZATION: StaticSchema = (
     ((CUSTOMIZATION_ACTION_TYPE, 1), (lambda: schemas.STRING, 0)),
 )
 
-CUSTOMIZATIONS: StaticSchema = (
-    18,
-    n0,
-    _Cu,
-    0,
-    (_WA, _Ce, _GRe),
-    (
-        (WEB_ACL_CUSTOMIZATION, 0),
-        (lambda: schemas.CERTIFICATE, 0),
-        (GEO_RESTRICTION_CUSTOMIZATION, 0),
-    ),
-)
-
 KEY_VALUE_STORE_COMMENT: StaticSchema = (3, n0, _KVSC, 0)
 
 KEY_VALUE_STORE_NAME: StaticSchema = (3, n0, _KVSN, 0)
@@ -1238,15 +1223,6 @@ KEY_VALUE_STORE: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.TIMESTAMP, 1),
     ),
-)
-
-TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES: StaticSchema = (
-    18,
-    n0,
-    _TMSDCNAME,
-    {_sm: _c, _sE: 400},
-    (_Me,),
-    ((lambda: schemas.STRING, 0),),
 )
 
 VPC_IP_ADDRESS_TYPE: StaticSchema = (

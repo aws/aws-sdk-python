@@ -2,8 +2,6 @@
 
 from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
-from . import schemas
-
 
 n0 = "com.amazonaws.ec2"
 _I = "Integer"
@@ -302,8 +300,20 @@ _asc = "application_status_check"
 _asc_ = "application-status-check"
 _crmq = "capacity_reservation_modification_quote"
 _crmq_ = "capacity-reservation-modification-quote"
+_sna = "secondary_network_acl"
+_sna_ = "secondary-network-acl"
+_snaa = "secondary_network_acl_association"
+_snaa_ = "secondary-network-acl-association"
 _mc = "metric_category"
 _mc_ = "metric-category"
+_veng = "virtual_edge_network_gateway"
+_veng_ = "virtual-edge-network-gateway"
+_vengrt = "virtual_edge_network_gateway_route_table"
+_vengrt_ = "virtual-edge-network-gateway-route-table"
+_vengrta = "virtual_edge_network_gateway_route_table_association"
+_vengrta_ = "virtual-edge-network-gateway-route-table-association"
+_venrsp = "virtual_edge_network_route_server_peer"
+_venrsp_ = "virtual-edge-network-route-server-peer"
 _Ta = "Tag"
 _Ke = "Key"
 _ke = "key"
@@ -414,6 +424,8 @@ _nf = "network_function"
 _nf_ = "network-function"
 _cv = "client_vpn"
 _cv_ = "client-vpn"
+_sc = "sse_connect"
+_sc_ = "sse-connect"
 _TGMDAS = "TransitGatewayMulitcastDomainAssociationState"
 _pA = "pendingAcceptance"
 _as = "associating"
@@ -498,6 +510,28 @@ _ATGPAO = "AcceptTransitGatewayPeeringAttachmentOutput"
 _cATGPARo = "com.amazonaws.ec2#AcceptTransitGatewayPeeringAttachmentResult"
 _tGPA = "transitGatewayPeeringAttachment"
 _ATGPA = "AcceptTransitGatewayPeeringAttachment"
+_ATGSCAI = "AcceptTransitGatewaySseConnectAttachmentInput"
+_cATGSCAR = "com.amazonaws.ec2#AcceptTransitGatewaySseConnectAttachmentRequest"
+_TGASr = "TransitGatewayAssociationState"
+_TGAA = "TransitGatewayAttachmentAssociation"
+_TGRTI = "TransitGatewayRouteTableId"
+_tGRTI = "transitGatewayRouteTableId"
+_TGPTI = "TransitGatewayPolicyTableId"
+_tGPTI = "transitGatewayPolicyTableId"
+_TGANGSS = "TransitGatewayAttachmentNatGatewaySupportState"
+_ena = "enabling"
+_disab = "disabling"
+_TGA = "TransitGatewayAttachment"
+_TGOI = "TransitGatewayOwnerId"
+_tGOI = "transitGatewayOwnerId"
+_Ass = "Association"
+_assoc = "association"
+_NGS = "NatGatewaySupport"
+_nGS = "natGatewaySupport"
+_ATGSCAO = "AcceptTransitGatewaySseConnectAttachmentOutput"
+_cATGSCARo = "com.amazonaws.ec2#AcceptTransitGatewaySseConnectAttachmentResult"
+_tGA = "transitGatewayAttachment"
+_ATGSCA = "AcceptTransitGatewaySseConnectAttachment"
 _ATGVAI = "AcceptTransitGatewayVpcAttachmentInput"
 _cATGVAR = "com.amazonaws.ec2#AcceptTransitGatewayVpcAttachmentRequest"
 _AMSV = "ApplianceModeSupportValue"
@@ -524,39 +558,10 @@ _cATGVARo = "com.amazonaws.ec2#AcceptTransitGatewayVpcAttachmentResult"
 _tGVA = "transitGatewayVpcAttachment"
 _ATGVA = "AcceptTransitGatewayVpcAttachment"
 _VESI = "VpcEndpointServiceId"
-_TGAIL = "TransitGatewayAttachmentIdList"
 _VEI = "VpcEndpointId"
 _VEIL = "VpcEndpointIdList"
-_AVECI = "AcceptVpcEndpointConnectionsInput"
-_cAVECR = "com.amazonaws.ec2#AcceptVpcEndpointConnectionsRequest"
-_SIe = "ServiceId"
-_VEIp = "VpcEndpointIds"
-_TGAIr = "TransitGatewayAttachmentIds"
-_UIE = "UnsuccessfulItemError"
-_UI = "UnsuccessfulItem"
-_E = "Error"
-_er = "error"
-_UIS = "UnsuccessfulItemSet"
-_AVECO = "AcceptVpcEndpointConnectionsOutput"
-_cAVECRo = "com.amazonaws.ec2#AcceptVpcEndpointConnectionsResult"
-_Un = "Unsuccessful"
-_un = "unsuccessful"
-_AVEC = "AcceptVpcEndpointConnections"
-_VPCIWR = "VpcPeeringConnectionIdWithResolver"
-_AVPCI = "AcceptVpcPeeringConnectionInput"
-_cAVPCR = "com.amazonaws.ec2#AcceptVpcPeeringConnectionRequest"
-_dRr = "dryRun"
-_VPCI = "VpcPeeringConnectionId"
-_vPCI = "vpcPeeringConnectionId"
-_CB = "CidrBlock"
-_cB = "cidrBlock"
 _MRM = "MultipathResilienceMode"
 _AO = "ALWAYS_ON"
-_VPC = "VpcPeeringConnection"
-_AVPCO = "AcceptVpcPeeringConnectionOutput"
-_cAVPCRo = "com.amazonaws.ec2#AcceptVpcPeeringConnectionResult"
-_vPC = "vpcPeeringConnection"
-_AVPC = "AcceptVpcPeeringConnection"
 _PR = "PortRange"
 _F = "From"
 _fr = "from"
@@ -571,8 +576,6 @@ _NIASAI = "NetworkInsightsAccessScopeAnalysisId"
 _NIASI = "NetworkInsightsAccessScopeId"
 _AID = "AccountID"
 _VECES = "VpcEncryptionControlExclusionState"
-_ena = "enabling"
-_disab = "disabling"
 _MB = "ManagedBy"
 _acc = "account"
 _dp = "declarative_policy"
@@ -598,17 +601,22 @@ _RTIo = "RouteTableId"
 _SGVAS = "SecurityGroupVpcAssociationState"
 _df_ = "disassociation_failed"
 _df__ = "disassociation-failed"
-_TGPTI = "TransitGatewayPolicyTableId"
-_TGASr = "TransitGatewayAssociationState"
 _TGPTA = "TransitGatewayPolicyTableAssociation"
-_tGPTI = "transitGatewayPolicyTableId"
-_TGRTI = "TransitGatewayRouteTableId"
 _TGAr = "TransitGatewayAssociation"
-_tGRTI = "transitGatewayRouteTableId"
 _TIAI = "TrunkInterfaceAssociationId"
 _IPEIp = "Ipv6PoolEc2Id"
 _IGI = "InternetGatewayId"
 _VAII = "VerifiedAccessInstanceId"
+_BI = "BoxedInteger"
+_VIo = "VolumeId"
+_at = "attaching"
+_att = "attached"
+_det = "detaching"
+_deta = "detached"
+_VGI = "VpnGatewayId"
+_ASt = "AttachmentStatus"
+_VA = "VpcAttachment"
+_SGN = "SecurityGroupName"
 
 INTEGER: StaticSchema = (7, n0, _I, 0)
 
@@ -871,7 +879,13 @@ RESOURCE_TYPE: StaticSchema = (
         _crcq,
         _asc,
         _crmq,
+        _sna,
+        _snaa,
         _mc,
+        _veng,
+        _vengrt,
+        _vengrta,
+        _venrsp,
     ),
     (
         (-1, {_sV: _cr_}),
@@ -987,7 +1001,13 @@ RESOURCE_TYPE: StaticSchema = (
         (-1, {_sV: _crcq_}),
         (-1, {_sV: _asc_}),
         (-1, {_sV: _crmq_}),
+        (-1, {_sV: _sna_}),
+        (-1, {_sV: _snaa_}),
         (-1, {_sV: _mc_}),
+        (-1, {_sV: _veng_}),
+        (-1, {_sV: _vengrt_}),
+        (-1, {_sV: _vengrta_}),
+        (-1, {_sV: _venrsp_}),
     ),
 )
 
@@ -1280,7 +1300,7 @@ TRANSIT_GATEWAY_ATTACHMENT_RESOURCE_TYPE: StaticSchema = (
     n0,
     _TGART,
     0,
-    (_vp, _vpn, _vc__, _dcg, _c, _pe, _tp, _nf, _cv),
+    (_vp, _vpn, _vc__, _dcg, _c, _pe, _tp, _nf, _cv, _sc),
     (
         (-1, {_sV: _vp}),
         (-1, {_sV: _vpn}),
@@ -1291,6 +1311,7 @@ TRANSIT_GATEWAY_ATTACHMENT_RESOURCE_TYPE: StaticSchema = (
         (-1, {_sV: _tp_}),
         (-1, {_sV: _nf_}),
         (-1, {_sV: _cv_}),
+        (-1, {_sV: _sc_}),
     ),
 )
 
@@ -1495,6 +1516,86 @@ TRANSIT_GATEWAY_PEERING_ATTACHMENT: StaticSchema = (
     ),
 )
 
+ACCEPT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ATGSCAI,
+    {_sSI: _cATGSCAR, _sm: None},
+    (_TGAI, _DR),
+    ((TRANSIT_GATEWAY_ATTACHMENT_ID, {_sO: None, _smi: None}), (BOOLEAN, 0)),
+)
+
+ACCEPT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ATGSCAO,
+    {_sSI: _cATGSCARo, _smit: None},
+    (_TGA,),
+    ((lambda: TRANSIT_GATEWAY_ATTACHMENT, {_aQN: _TGA, _sN: _tGA}),),
+)
+
+ACCEPT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT: StaticOperationSchema = (
+    23,
+    n0,
+    _ATGSCA,
+    0,
+    ACCEPT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT_INPUT,
+    ACCEPT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT_OUTPUT,
+    (),
+)
+
+TRANSIT_GATEWAY_ASSOCIATION_STATE: StaticSchema = (
+    14,
+    n0,
+    _TGASr,
+    0,
+    (_as, _ass, _di, _dis),
+    ((-1, {_sV: _as}), (-1, {_sV: _ass}), (-1, {_sV: _di}), (-1, {_sV: _dis})),
+)
+
+TRANSIT_GATEWAY_ATTACHMENT_ASSOCIATION: StaticSchema = (
+    18,
+    n0,
+    _TGAA,
+    0,
+    (_TGRTI, _TGPTI, _St),
+    (
+        (STRING, {_aQN: _TGRTI, _sN: _tGRTI}),
+        (STRING, {_aQN: _TGPTI, _sN: _tGPTI}),
+        (TRANSIT_GATEWAY_ASSOCIATION_STATE, {_aQN: _St, _sN: _st}),
+    ),
+)
+
+TRANSIT_GATEWAY_ATTACHMENT_NAT_GATEWAY_SUPPORT_STATE: StaticSchema = (
+    14,
+    n0,
+    _TGANGSS,
+    0,
+    (_en, _d, _ena, _disab),
+    ((-1, {_sV: _en}), (-1, {_sV: _d}), (-1, {_sV: _ena}), (-1, {_sV: _disab})),
+)
+
+TRANSIT_GATEWAY_ATTACHMENT: StaticSchema = (
+    18,
+    n0,
+    _TGA,
+    0,
+    (_TGAI, _TGI, _TGOI, _ROI, _RT, _RIe, _St, _Ass, _CT, _Tag, _NGS),
+    (
+        (STRING, {_aQN: _TGAI, _sN: _tGAI}),
+        (STRING, {_aQN: _TGI, _sN: _tGI}),
+        (STRING, {_aQN: _TGOI, _sN: _tGOI}),
+        (STRING, {_aQN: _ROI, _sN: _rOI}),
+        (TRANSIT_GATEWAY_ATTACHMENT_RESOURCE_TYPE, {_aQN: _RT, _sN: _rT}),
+        (STRING, {_aQN: _RIe, _sN: _rI}),
+        (TRANSIT_GATEWAY_ATTACHMENT_STATE, {_aQN: _St, _sN: _st}),
+        (TRANSIT_GATEWAY_ATTACHMENT_ASSOCIATION, {_aQN: _Ass, _sN: _assoc}),
+        (DATE_TIME, {_aQN: _CT, _sN: _cT}),
+        (TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (TRANSIT_GATEWAY_ATTACHMENT_NAT_GATEWAY_SUPPORT_STATE, {_aQN: _NGS, _sN: _nGS}),
+    ),
+)
+
 ACCEPT_TRANSIT_GATEWAY_VPC_ATTACHMENT_INPUT: StaticSchema = (
     18,
     n0,
@@ -1594,15 +1695,6 @@ TRANSIT_GATEWAY_VPC_ATTACHMENT: StaticSchema = (
 
 VPC_ENDPOINT_SERVICE_ID: StaticSchema = (3, n0, _VESI, 0)
 
-TRANSIT_GATEWAY_ATTACHMENT_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _TGAIL,
-    0,
-    (_me,),
-    ((TRANSIT_GATEWAY_ATTACHMENT_ID, {_sN: _i}),),
-)
-
 VPC_ENDPOINT_ID: StaticSchema = (3, n0, _VEI, 0)
 
 VPC_ENDPOINT_ID_LIST: StaticSchema = (
@@ -1613,104 +1705,6 @@ VPC_ENDPOINT_ID_LIST: StaticSchema = (
     (_me,),
     ((VPC_ENDPOINT_ID, {_sN: _i}),),
 )
-
-ACCEPT_VPC_ENDPOINT_CONNECTIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _AVECI,
-    {_sSI: _cAVECR, _sm: None},
-    (_DR, _SIe, _VEIp, _TGAIr),
-    (
-        (BOOLEAN, 0),
-        (VPC_ENDPOINT_SERVICE_ID, {_sO: None, _smi: None}),
-        (VPC_ENDPOINT_ID_LIST, {_sN: _VEI, _sO: None, _smi: None}),
-        (TRANSIT_GATEWAY_ATTACHMENT_ID_LIST, {_sN: _TGAI}),
-    ),
-)
-
-ACCEPT_VPC_ENDPOINT_CONNECTIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _AVECO,
-    {_sSI: _cAVECRo, _smit: None},
-    (_Un,),
-    ((lambda: UNSUCCESSFUL_ITEM_SET, {_aQN: _Un, _sN: _un}),),
-)
-
-ACCEPT_VPC_ENDPOINT_CONNECTIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _AVEC,
-    0,
-    ACCEPT_VPC_ENDPOINT_CONNECTIONS_INPUT,
-    ACCEPT_VPC_ENDPOINT_CONNECTIONS_OUTPUT,
-    (),
-)
-
-UNSUCCESSFUL_ITEM_ERROR: StaticSchema = (
-    18,
-    n0,
-    _UIE,
-    0,
-    (_C, _Me),
-    ((STRING, {_aQN: _C, _sN: _co}), (STRING, {_aQN: _Me, _sN: _mes})),
-)
-
-UNSUCCESSFUL_ITEM: StaticSchema = (
-    18,
-    n0,
-    _UI,
-    0,
-    (_E, _RIe),
-    ((UNSUCCESSFUL_ITEM_ERROR, {_aQN: _E, _sN: _er}), (STRING, {_aQN: _RIe, _sN: _rI})),
-)
-
-UNSUCCESSFUL_ITEM_SET: StaticSchema = (
-    16,
-    n0,
-    _UIS,
-    0,
-    (_me,),
-    ((UNSUCCESSFUL_ITEM, {_sN: _i}),),
-)
-
-VPC_PEERING_CONNECTION_ID_WITH_RESOLVER: StaticSchema = (3, n0, _VPCIWR, 0)
-
-ACCEPT_VPC_PEERING_CONNECTION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _AVPCI,
-    {_sSI: _cAVPCR, _sm: None},
-    (_DR, _VPCI),
-    (
-        (BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (
-            VPC_PEERING_CONNECTION_ID_WITH_RESOLVER,
-            {_aQN: _VPCI, _sN: _vPCI, _sO: None, _smi: None},
-        ),
-    ),
-)
-
-ACCEPT_VPC_PEERING_CONNECTION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _AVPCO,
-    {_sSI: _cAVPCRo, _smit: None},
-    (_VPC,),
-    ((lambda: schemas.VPC_PEERING_CONNECTION, {_aQN: _VPC, _sN: _vPC}),),
-)
-
-ACCEPT_VPC_PEERING_CONNECTION: StaticOperationSchema = (
-    23,
-    n0,
-    _AVPC,
-    0,
-    ACCEPT_VPC_PEERING_CONNECTION_INPUT,
-    ACCEPT_VPC_PEERING_CONNECTION_OUTPUT,
-    (),
-)
-
-CIDR_BLOCK: StaticSchema = (18, n0, _CB, 0, (_CB,), ((STRING, {_aQN: _CB, _sN: _cB}),))
 
 MULTIPATH_RESILIENCE_MODE: StaticSchema = (
     14,
@@ -1815,15 +1809,6 @@ SECURITY_GROUP_VPC_ASSOCIATION_STATE: StaticSchema = (
 
 TRANSIT_GATEWAY_POLICY_TABLE_ID: StaticSchema = (3, n0, _TGPTI, 0)
 
-TRANSIT_GATEWAY_ASSOCIATION_STATE: StaticSchema = (
-    14,
-    n0,
-    _TGASr,
-    0,
-    (_as, _ass, _di, _dis),
-    ((-1, {_sV: _as}), (-1, {_sV: _ass}), (-1, {_sV: _di}), (-1, {_sV: _dis})),
-)
-
 TRANSIT_GATEWAY_POLICY_TABLE_ASSOCIATION: StaticSchema = (
     18,
     n0,
@@ -1863,3 +1848,29 @@ IPV6_POOL_EC2_ID: StaticSchema = (3, n0, _IPEIp, 0)
 INTERNET_GATEWAY_ID: StaticSchema = (3, n0, _IGI, 0)
 
 VERIFIED_ACCESS_INSTANCE_ID: StaticSchema = (3, n0, _VAII, 0)
+
+BOXED_INTEGER: StaticSchema = (7, n0, _BI, 0)
+
+VOLUME_ID: StaticSchema = (3, n0, _VIo, 0)
+
+VPN_GATEWAY_ID: StaticSchema = (3, n0, _VGI, 0)
+
+ATTACHMENT_STATUS: StaticSchema = (
+    14,
+    n0,
+    _ASt,
+    0,
+    (_at, _att, _det, _deta),
+    ((-1, {_sV: _at}), (-1, {_sV: _att}), (-1, {_sV: _det}), (-1, {_sV: _deta})),
+)
+
+VPC_ATTACHMENT: StaticSchema = (
+    18,
+    n0,
+    _VA,
+    0,
+    (_VI, _St),
+    ((STRING, {_aQN: _VI, _sN: _vI}), (ATTACHMENT_STATUS, {_aQN: _St, _sN: _st})),
+)
+
+SECURITY_GROUP_NAME: StaticSchema = (3, n0, _SGN, 0)

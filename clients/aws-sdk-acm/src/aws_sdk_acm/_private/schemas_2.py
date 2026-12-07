@@ -10,33 +10,37 @@ from . import schemas
 n0 = "com.amazonaws.acm"
 _s = "smithy.api#error"
 _c = "client"
-_CKPO = "CertificateKeyPairOrigin"
+_M = "Message"
+_m = "member"
 _sV = "smithy.api#enumValue"
-_RE = "RenewalEligibility"
-_VM = "ValidationMethod"
-_ACM = "AcmCertificateMetadata"
-_CA = "CreatedAt"
-_E = "Exported"
-_IA = "ImportedAt"
+_INCLUDE = "INCLUDE"
+_EXCLUDE = "EXCLUDE"
+_AS = "AccountScope"
+_Mo = "Mode"
+_sm = "smithy.api#required"
+_V = "Value"
+_ENABLED = "ENABLED"
+_DISABLED = "DISABLED"
+_ACME = "ACME"
+_FAILED = "FAILED"
+_CT = "CertificateType"
+_IMPORTED = "IMPORTED"
 _IU = "InUse"
-_IAs = "IssuedAt"
-_RA = "RevokedAt"
 _S = "Status"
-_T = "Type"
-_EO = "ExportOption"
-_MB = "ManagedBy"
 _AEA = "AcmeEndpointArn"
 _AEABA = "AcmeExternalAccountBindingArn"
-_m = "member"
+_smi = "smithy.api#sensitive"
+_AAc = "AcmeAccount"
 _AU = "AccountUrl"
 _ADVA = "AcmeDomainValidationArn"
-_DN = "DomainName"
+_IF = "INTERNAL_FAILURE"
 _RR = "ResourceRecord"
-_smi = "smithy.api#required"
-_V = "Value"
-_CAe = "CertificateAuthority"
-_AB = "AuthorizationBehavior"
-_Co = "Contact"
+_ADV = "AcmeDomainValidation"
+_UA = "UpdatedAt"
+_ACTIVE = "ACTIVE"
+_AE = "AcmeEndpoint"
+_OTHER = "OTHER"
+_CAA = "CertificateAuthorityArn"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _CAer = "CertificateArn"
@@ -45,217 +49,1437 @@ _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
 _me = "message"
 _sCP = "smithy.rules#staticContextParams"
+_CCe = "CertificateChain"
 _VEa = "ValidationEmails"
 _VD = "ValidationDomain"
-_VS = "ValidationStatus"
 _KA = "KeyAlgorithm"
-_DVO = "DomainValidationOptions"
-_RRe = "RevocationReason"
-_SAN = "SubjectAlternativeNames"
-_Sub = "Subject"
-_I = "Issuer"
-_NBo = "NotBefore"
-_NA = "NotAfter"
-_KUe = "KeyUsages"
-_EKUx = "ExtendedKeyUsages"
-_CAA = "CertificateAuthorityArn"
-_O = "Options"
-_SN = "SerialNumber"
-_CN = "CommonName"
-_DNn = "DnsName"
-_CKPOe = "CertificateKeyPairOrigins"
-_PO = "PrevalidationOptions"
-_ITd = "IdempotencyToken"
-_smithy = "smithy.api#default"
+_EAB = "ExternalAccountBinding"
+_DMCAI = "DeleteMemberCertificateAuthorityInput"
+_PDTID = "PermanentDeletionTimeInDays"
+_DMCAO = "DeleteMemberCertificateAuthorityOutput"
+_DMCA = "DeleteMemberCertificateAuthority"
+_DAAI = "DescribeAcmeAccountInput"
+_cDAAR = "com.amazonaws.acm#DescribeAcmeAccountRequest"
+_DAAO = "DescribeAcmeAccountOutput"
+_cDAARo = "com.amazonaws.acm#DescribeAcmeAccountResponse"
+_DAA = "DescribeAcmeAccount"
+_DADVIe = "DescribeAcmeDomainValidationInput"
+_cDADVRo = "com.amazonaws.acm#DescribeAcmeDomainValidationRequest"
+_DADVOe = "DescribeAcmeDomainValidationOutput"
+_cDADVRom = "com.amazonaws.acm#DescribeAcmeDomainValidationResponse"
+_DADVe = "DescribeAcmeDomainValidation"
+_smithyw = "smithy.waiters#waitable"
+_DAEIe = "DescribeAcmeEndpointInput"
+_cDAERo = "com.amazonaws.acm#DescribeAcmeEndpointRequest"
+_DAEOe = "DescribeAcmeEndpointOutput"
+_cDAERom = "com.amazonaws.acm#DescribeAcmeEndpointResponse"
+_DAEe = "DescribeAcmeEndpoint"
+_DAEABIe = "DescribeAcmeExternalAccountBindingInput"
+_cDAEABRo = "com.amazonaws.acm#DescribeAcmeExternalAccountBindingRequest"
+_DAEABOe = "DescribeAcmeExternalAccountBindingOutput"
+_cDAEABRom = "com.amazonaws.acm#DescribeAcmeExternalAccountBindingResponse"
+_DAEABe = "DescribeAcmeExternalAccountBinding"
+_DCIe = "DescribeCertificateInput"
+_cDCRo = "com.amazonaws.acm#DescribeCertificateRequest"
+_DCOe = "DescribeCertificateOutput"
+_cDCRom = "com.amazonaws.acm#DescribeCertificateResponse"
+_Ce = "Certificate"
+_DCe = "DescribeCertificate"
+_PB = "PassphraseBlob"
+_ECI = "ExportCertificateInput"
+_cECR = "com.amazonaws.acm#ExportCertificateRequest"
+_Pa = "Passphrase"
+_PK = "PrivateKey"
+_ECO = "ExportCertificateOutput"
+_cECRo = "com.amazonaws.acm#ExportCertificateResponse"
+_EC = "ExportCertificate"
+_GACI = "GetAccountConfigurationInput"
+_PI = "PositiveInteger"
+_EEC = "ExpiryEventsConfiguration"
+_DBE = "DaysBeforeExpiry"
+_GACO = "GetAccountConfigurationOutput"
+_cGACR = "com.amazonaws.acm#GetAccountConfigurationResponse"
 _EE = "ExpiryEvents"
+_GAC = "GetAccountConfiguration"
+_GAEABCI = "GetAcmeExternalAccountBindingCredentialsInput"
+_cGAEABCR = "com.amazonaws.acm#GetAcmeExternalAccountBindingCredentialsRequest"
+_MK = "MacKey"
+_GAEABCO = "GetAcmeExternalAccountBindingCredentialsOutput"
+_cGAEABCRo = "com.amazonaws.acm#GetAcmeExternalAccountBindingCredentialsResponse"
+_KI = "KeyId"
+_GAEABC = "GetAcmeExternalAccountBindingCredentials"
+_GCI = "GetCertificateInput"
+_cGCR = "com.amazonaws.acm#GetCertificateRequest"
+_GCO = "GetCertificateOutput"
+_cGCRo = "com.amazonaws.acm#GetCertificateResponse"
+_GC = "GetCertificate"
+_GICI = "GetInventoryConfigurationInput"
+_INC = "InventoryNotificationChannel"
+_SNS = "SNS"
+_INF = "InventoryNotificationFrequency"
+_ONCE = "ONCE"
+_DAILY = "DAILY"
+_WEEKLY = "WEEKLY"
+_INTA = "InventoryNotificationTopicArn"
+_IEN = "InventoryExpiryNotification"
+_Ena = "Enabled"
+_Ch = "Channel"
+_TA = "TopicArn"
+_LTD = "LeadTimeDays"
+_Fr = "Frequency"
+_Re = "Region"
+_ITn = "InventoryTier"
+_ESSENTIALS = "ESSENTIALS"
+_PRO = "PRO"
+_ITSC = "InventoryTierScheduledChange"
+_Ti = "Tier"
+_EAf = "EffectiveAt"
+_ITS = "InventoryTierStatus"
+_PENDING = "PENDING"
+_ITC = "InventoryTierConfiguration"
+_SC = "ScheduledChange"
+_INDSC = "InventoryNotificationDeliveryStatusCode"
+_PV_ = "PENDING_VERIFICATION"
+_VERIFIED = "VERIFIED"
+_VF = "VERIFICATION_FAILED"
+_DELIVERED = "DELIVERED"
+_DF = "DELIVERY_FAILED"
+_INDS = "InventoryNotificationDeliveryStatus"
+_PS = "ProvisioningStatus"
+_ENABLING = "ENABLING"
+_DISABLING = "DISABLING"
+_PSRC = "ProvisioningStatusReasonCode"
+_TAD = "TRUSTED_ACCESS_DISABLED"
+_PSR = "ProvisioningStatusReason"
+_Cod = "Code"
+_LMS = "LifecycleManagementStatus"
+_LMC = "LifecycleManagementConfiguration"
+_RSM = "RegionalScopeMode"
+_AR = "ALL_REGIONS"
+_RL = "RegionList"
+_RSeg = "RegionalScope"
+_Reg = "Regions"
+_IS = "InventoryStatus"
+_IC = "InventoryConfiguration"
+_DRD = "DataRetentionDays"
+_HRo = "HomeRegion"
+_LM = "LifecycleManagement"
+_EN = "ExpiryNotification"
+_LDS = "LastDeliveryStatus"
+_GICO = "GetInventoryConfigurationOutput"
+_Con = "Configuration"
+_GIC = "GetInventoryConfiguration"
+_IEWO = "InventoryExpiryWindowOptions"
+_IHFSGB = "InventoryHighestFindingSeverityGroupBy"
+_CT_ = "CERTIFICATE_TYPE"
+_IHFSO = "InventoryHighestFindingSeverityOptions"
+_GB = "GroupBy"
+_IIUO = "InventoryInUseOptions"
+_IITO = "InventoryIssuanceTypeOptions"
+_IKAO = "InventoryKeyAlgorithmOptions"
+_IRO = "InventoryRegionOptions"
+_IAR = "InventoryAggregateRequest"
+_EW = "ExpiryWindow"
+_ITs = "IssuanceType"
+_HFS = "HighestFindingSeverity"
+_IARL = "InventoryAggregateRequestList"
+_GIII = "GetInventoryInsightsInput"
+_RAeq = "RequestedAggregates"
+_IAn = "InventoryAggregate"
+_EW_ = "EXPIRY_WINDOW"
+_IT_ = "ISSUANCE_TYPE"
+_REGION = "REGION"
+_IU__ = "IN_USE"
+_KA__ = "KEY_ALGORITHM"
+_HFS_ = "HIGHEST_FINDING_SEVERITY"
+_ICT = "InventoryCertificateType"
+_PT_ = "PUBLIC_TLS"
+_PT__ = "PRIVATE_TLS"
+_IAG = "InventoryAggregateGroup"
+_Cou = "Count"
+_MD = "MinDays"
+_MDa = "MaxDays"
+_IAGL = "InventoryAggregateGroupList"
+_ICTG = "InventoryCertificateTypeGroup"
+_CCer = "CertificateCount"
+_G = "Groups"
+_ICTGL = "InventoryCertificateTypeGroupList"
+_IAS = "InventoryAggregateStatus"
+_COMPLETE = "COMPLETE"
+_IARn = "InventoryAggregateResult"
+_Ag = "Aggregate"
+_OC = "OtherCount"
+_CTG = "CertificateTypeGroups"
+_IARLn = "InventoryAggregateResultList"
+_GIIO = "GetInventoryInsightsOutput"
+_Agg = "Aggregates"
+_GII = "GetInventoryInsights"
+_PKB = "PrivateKeyBlob"
+_ICI = "ImportCertificateInput"
+_cICR = "com.amazonaws.acm#ImportCertificateRequest"
+_ICO = "ImportCertificateOutput"
+_cICRo = "com.amazonaws.acm#ImportCertificateResponse"
+_ICm = "ImportCertificate"
+_LAAI = "ListAcmeAccountsInput"
+_cLAAR = "com.amazonaws.acm#ListAcmeAccountsRequest"
 _NT = "NextToken"
 _MR = "MaxResults"
+_LAAO = "ListAcmeAccountsOutput"
+_cLAARo = "com.amazonaws.acm#ListAcmeAccountsResponse"
+_AAcm = "AcmeAccounts"
+_LAA = "ListAcmeAccounts"
+_LADVI = "ListAcmeDomainValidationsInput"
+_cLADVR = "com.amazonaws.acm#ListAcmeDomainValidationsRequest"
+_LADVO = "ListAcmeDomainValidationsOutput"
+_cLADVRo = "com.amazonaws.acm#ListAcmeDomainValidationsResponse"
+_ADVc = "AcmeDomainValidations"
+_LADV = "ListAcmeDomainValidations"
+_LAEI = "ListAcmeEndpointsInput"
+_cLAER = "com.amazonaws.acm#ListAcmeEndpointsRequest"
+_LAEO = "ListAcmeEndpointsOutput"
+_cLAERo = "com.amazonaws.acm#ListAcmeEndpointsResponse"
+_AEc = "AcmeEndpoints"
+_LAE = "ListAcmeEndpoints"
+_LAEABI = "ListAcmeExternalAccountBindingsInput"
+_cLAEABR = "com.amazonaws.acm#ListAcmeExternalAccountBindingsRequest"
+_LAEABO = "ListAcmeExternalAccountBindingsOutput"
+_cLAEABRo = "com.amazonaws.acm#ListAcmeExternalAccountBindingsResponse"
+_EABx = "ExternalAccountBindings"
+_LAEAB = "ListAcmeExternalAccountBindings"
 _IAEn = "InvalidArgsException"
 _MI = "MaxItems"
 _LCDVI = "ListCertificateDomainValidationsInput"
 _cLCDVR = "com.amazonaws.acm#ListCertificateDomainValidationsRequest"
 _DVC = "DnsValidationChallenge"
 _EVC = "EmailValidationChallenge"
-_VC = "ValidationChallenge"
-_VCa = "ValidationConfiguration"
-_DVS = "DomainValidationSummary"
-_AVC = "ActiveValidationConfiguration"
-_RVC = "RequestedValidationConfiguration"
 _DVSL = "DomainValidationSummaryList"
 _LCDVO = "ListCertificateDomainValidationsOutput"
 _cLCDVRo = "com.amazonaws.acm#ListCertificateDomainValidationsResponse"
 _LCDV = "ListCertificateDomainValidations"
-_CSe = "CertificateStatuses"
-_EKUFL = "ExtendedKeyUsageFilterList"
-_KAL = "KeyAlgorithmList"
-_KUFL = "KeyUsageFilterList"
-_Fi = "Filters"
-_eKU = "extendedKeyUsage"
-_kU = "keyUsage"
-_kT = "keyTypes"
-_eO = "exportOption"
-_mB = "managedBy"
-_SB = "SortBy"
-_CA_ = "CREATED_AT"
-_SO = "SortOrder"
-_ASCENDING = "ASCENDING"
-_DESCENDING = "DESCENDING"
-_LCI = "ListCertificatesInput"
-_cLCR = "com.amazonaws.acm#ListCertificatesRequest"
-_In = "Includes"
-_EKUNx = "ExtendedKeyUsageNames"
-_KUNe = "KeyUsageNames"
-_CSer = "CertificateSummary"
-_SANS = "SubjectAlternativeNameSummaries"
-_HASAN = "HasAdditionalSubjectAlternativeNames"
-_CSL = "CertificateSummaryList"
-_LCO = "ListCertificatesOutput"
-_cLCRo = "com.amazonaws.acm#ListCertificatesResponse"
-_LC = "ListCertificates"
-_LTFCI = "ListTagsForCertificateInput"
-_cLTFCR = "com.amazonaws.acm#ListTagsForCertificateRequest"
-_LTFCO = "ListTagsForCertificateOutput"
-_cLTFCRo = "com.amazonaws.acm#ListTagsForCertificateResponse"
-_LTFC = "ListTagsForCertificate"
-_LTFRI = "ListTagsForResourceInput"
-_cLTFRR = "com.amazonaws.acm#ListTagsForResourceRequest"
-_RAes = "ResourceArn"
-_LTFRO = "ListTagsForResourceOutput"
-_cLTFRRo = "com.amazonaws.acm#ListTagsForResourceResponse"
-_LTFR = "ListTagsForResource"
-_PACI = "PutAccountConfigurationInput"
-_cPACR = "com.amazonaws.acm#PutAccountConfigurationRequest"
-_PACO = "PutAccountConfigurationOutput"
-_PAC = "PutAccountConfiguration"
-_RTFCI = "RemoveTagsFromCertificateInput"
-_cRTFCR = "com.amazonaws.acm#RemoveTagsFromCertificateRequest"
-_RTFCO = "RemoveTagsFromCertificateOutput"
-_RTFC = "RemoveTagsFromCertificate"
-_RCI = "RenewCertificateInput"
-_cRCR = "com.amazonaws.acm#RenewCertificateRequest"
-_RCO = "RenewCertificateOutput"
-_RC = "RenewCertificate"
-_IDVOE = "InvalidDomainValidationOptionsException"
-_PAc = "PcaArn"
-_DVOo = "DomainValidationOption"
-_DVOL = "DomainValidationOptionList"
-_RCIe = "RequestCertificateInput"
-_cRCRo = "com.amazonaws.acm#RequestCertificateRequest"
-_RCOe = "RequestCertificateOutput"
-_cRCRom = "com.amazonaws.acm#RequestCertificateResponse"
-_RCe = "RequestCertificate"
-_ISEn = "InvalidStateException"
-_RVEI = "ResendValidationEmailInput"
-_cRVER = "com.amazonaws.acm#ResendValidationEmailRequest"
-_D = "Domain"
-_RVEO = "ResendValidationEmailOutput"
-_RVE = "ResendValidationEmail"
-_RAAI = "RevokeAcmeAccountInput"
-_cRAAR = "com.amazonaws.acm#RevokeAcmeAccountRequest"
-_RAAO = "RevokeAcmeAccountOutput"
-_RAA = "RevokeAcmeAccount"
-_RAEABI = "RevokeAcmeExternalAccountBindingInput"
-_cRAEABR = "com.amazonaws.acm#RevokeAcmeExternalAccountBindingRequest"
-_RAEABO = "RevokeAcmeExternalAccountBindingOutput"
-_RAEAB = "RevokeAcmeExternalAccountBinding"
-_RCIev = "RevokeCertificateInput"
-_cRCRoma = "com.amazonaws.acm#RevokeCertificateRequest"
-_RCOev = "RevokeCertificateOutput"
-_cRCRomam = "com.amazonaws.acm#RevokeCertificateResponse"
-_RCev = "RevokeCertificate"
-_SMR = "SearchMaxResults"
-_SCSB = "SearchCertificatesSortBy"
-_NA_ = "NOT_AFTER"
-_STATUS = "STATUS"
-_RS_ = "RENEWAL_STATUS"
-_EXPORTED = "EXPORTED"
-_IU__ = "IN_USE"
-_NB_ = "NOT_BEFORE"
-_KA__ = "KEY_ALGORITHM"
-_TYPE = "TYPE"
-_CA__ = "CERTIFICATE_ARN"
-_CN_ = "COMMON_NAME"
-_RA_ = "REVOKED_AT"
-_RE_ = "RENEWAL_ELIGIBILITY"
-_IA_ = "ISSUED_AT"
-_MB_ = "MANAGED_BY"
-_EO___ = "EXPORT_OPTION"
-_VM_ = "VALIDATION_METHOD"
-_IA__ = "IMPORTED_AT"
-_AEA_ = "ACME_ENDPOINT_ARN"
-_AAI_ = "ACME_ACCOUNT_ID"
-_CKPO_ = "CERTIFICATE_KEY_PAIR_ORIGIN"
-_SCSO = "SearchCertificatesSortOrder"
-_CM = "CertificateMetadata"
-_CAu = "CustomAttribute"
-_OI = "ObjectIdentifier"
-_CAL = "CustomAttributeList"
-_DCL = "DomainComponentList"
-_DNi = "DistinguishedName"
-_DCo = "DomainComponents"
-_Cou = "Country"
-_CAus = "CustomAttributes"
-_DNQ = "DistinguishedNameQualifier"
-_GQ = "GenerationQualifier"
-_GN = "GivenName"
-_Ini = "Initials"
-_L = "Locality"
-_Or = "Organization"
-_OU = "OrganizationalUnit"
-_Ps = "Pseudonym"
-_Stat = "State"
-_Sur = "Surname"
-_Ti = "Title"
-_ON = "OtherName"
-_GNe = "GeneralName"
-_DNir = "DirectoryName"
-_IAp = "IpAddress"
-_RI = "RegisteredId"
-_RN = "Rfc822Name"
-_URI = "UniformResourceIdentifier"
-_GNL = "GeneralNameList"
-_XA = "X509Attributes"
-_CSR = "CertificateSearchResult"
-_CSRL = "CertificateSearchResultList"
-_SCO = "SearchCertificatesOutput"
-_cSCR = "com.amazonaws.acm#SearchCertificatesResponse"
-_Re = "Results"
-_TRI = "TagResourceInput"
-_cTRR = "com.amazonaws.acm#TagResourceRequest"
-_TRO = "TagResourceOutput"
-_TRa = "TagResource"
-_TKL = "TagKeyList"
-_URIn = "UntagResourceInput"
-_cURR = "com.amazonaws.acm#UntagResourceRequest"
-_TKa = "TagKeys"
-_URO = "UntagResourceOutput"
-_UR = "UntagResource"
-_UADVI = "UpdateAcmeDomainValidationInput"
-_cUADVR = "com.amazonaws.acm#UpdateAcmeDomainValidationRequest"
-_UADVO = "UpdateAcmeDomainValidationOutput"
-_UADV = "UpdateAcmeDomainValidation"
-_UAEI = "UpdateAcmeEndpointInput"
-_cUAER = "com.amazonaws.acm#UpdateAcmeEndpointRequest"
-_UAEO = "UpdateAcmeEndpointOutput"
-_UAE = "UpdateAcmeEndpoint"
-_UCOI = "UpdateCertificateOptionsInput"
-_cUCOR = "com.amazonaws.acm#UpdateCertificateOptionsRequest"
-_UCOO = "UpdateCertificateOptionsOutput"
-_UCO = "UpdateCertificateOptions"
-_CFS = "CertificateFilterStatement"
-_An = "And"
-_Or_ = "Or"
-_No = "Not"
-_Fil = "Filter"
-_CFSL = "CertificateFilterStatementList"
-_SCI = "SearchCertificatesInput"
-_cSCRo = "com.amazonaws.acm#SearchCertificatesRequest"
-_FSi = "FilterStatement"
-_SC = "SearchCertificates"
-_CMe = "CertificateManager"
-_a = "aws.auth#sigv4"
-_a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
+
+DELETE_MEMBER_CERTIFICATE_AUTHORITY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DMCAI,
+    {_smit: None},
+    (_CAA, _PDTID),
+    ((lambda: schemas.MEMBER_CERTIFICATE_AUTHORITY_ARN, 1), (7, 0)),
+)
+
+DELETE_MEMBER_CERTIFICATE_AUTHORITY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DMCAO,
+    {_smith: None},
+)
+
+DELETE_MEMBER_CERTIFICATE_AUTHORITY: StaticOperationSchema = (
+    23,
+    n0,
+    _DMCA,
+    {
+        _sCP: MappingProxyType(
+            {"ServiceType": MappingProxyType({"value": "ACM-INVENTORY"})}
+        )
+    },
+    DELETE_MEMBER_CERTIFICATE_AUTHORITY_INPUT,
+    DELETE_MEMBER_CERTIFICATE_AUTHORITY_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+DESCRIBE_ACME_ACCOUNT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAAI,
+    {_sSI: _cDAAR, _smit: None},
+    (_AEA, _AU),
+    ((lambda: schemas.ACME_ENDPOINT_ARN, 1), (3, 1)),
+)
+
+DESCRIBE_ACME_ACCOUNT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAAO,
+    {_sSI: _cDAARo, _smith: None},
+    (_AAc,),
+    ((lambda: schemas.ACME_ACCOUNT, 0),),
+)
+
+DESCRIBE_ACME_ACCOUNT: StaticOperationSchema = (
+    23,
+    n0,
+    _DAA,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
+    DESCRIBE_ACME_ACCOUNT_INPUT,
+    DESCRIBE_ACME_ACCOUNT_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+DESCRIBE_ACME_DOMAIN_VALIDATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DADVIe,
+    {_sSI: _cDADVRo, _smit: None},
+    (_ADVA,),
+    ((lambda: schemas.ACME_DOMAIN_VALIDATION_ARN, 1),),
+)
+
+DESCRIBE_ACME_DOMAIN_VALIDATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DADVOe,
+    {_sSI: _cDADVRom, _smith: None},
+    (_ADV,),
+    ((lambda: schemas.ACME_DOMAIN_VALIDATION, 0),),
+)
+
+DESCRIBE_ACME_DOMAIN_VALIDATION: StaticOperationSchema = (
+    23,
+    n0,
+    _DADVe,
+    {
+        _sCP: MappingProxyType(
+            {"ServiceType": MappingProxyType({"value": "ACM-ACME"})}
+        ),
+        _smithyw: MappingProxyType(
+            {
+                "AcmeDomainValidationValidated": MappingProxyType(
+                    {
+                        "documentation": "Wait until an ACME domain validation reaches a terminal validation state.",
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeDomainValidation.Status",
+                                                    "expected": "VALID",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeDomainValidation.Status",
+                                                    "expected": "INVALID",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeDomainValidation.Status",
+                                                    "expected": "VALIDATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                    }
+                ),
+                "AcmeDomainValidationDeleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until an ACME domain validation has been deleted.",
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeDomainValidation.Status",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                    }
+                ),
+            }
+        ),
+    },
+    DESCRIBE_ACME_DOMAIN_VALIDATION_INPUT,
+    DESCRIBE_ACME_DOMAIN_VALIDATION_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+DESCRIBE_ACME_ENDPOINT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAEIe,
+    {_sSI: _cDAERo, _smit: None},
+    (_AEA,),
+    ((lambda: schemas.ACME_ENDPOINT_ARN, 1),),
+)
+
+DESCRIBE_ACME_ENDPOINT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAEOe,
+    {_sSI: _cDAERom, _smith: None},
+    (_AE,),
+    ((lambda: schemas.ACME_ENDPOINT, 0),),
+)
+
+DESCRIBE_ACME_ENDPOINT: StaticOperationSchema = (
+    23,
+    n0,
+    _DAEe,
+    {
+        _sCP: MappingProxyType(
+            {"ServiceType": MappingProxyType({"value": "ACM-ACME"})}
+        ),
+        _smithyw: MappingProxyType(
+            {
+                "AcmeEndpointActive": MappingProxyType(
+                    {
+                        "documentation": "Wait until an ACME endpoint has finished provisioning and is ACTIVE.",
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeEndpoint.Status",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeEndpoint.Status",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeEndpoint.Status",
+                                                    "expected": "CREATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                    }
+                ),
+                "AcmeEndpointDeleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until an ACME endpoint has been deleted.",
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeEndpoint.Status",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                    }
+                ),
+            }
+        ),
+    },
+    DESCRIBE_ACME_ENDPOINT_INPUT,
+    DESCRIBE_ACME_ENDPOINT_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+DESCRIBE_ACME_EXTERNAL_ACCOUNT_BINDING_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAEABIe,
+    {_sSI: _cDAEABRo, _smit: None},
+    (_AEABA,),
+    ((lambda: schemas.ACME_EXTERNAL_ACCOUNT_BINDING_ARN, 1),),
+)
+
+DESCRIBE_ACME_EXTERNAL_ACCOUNT_BINDING_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAEABOe,
+    {_sSI: _cDAEABRom, _smith: None},
+    (_EAB,),
+    ((lambda: schemas.ACME_EXTERNAL_ACCOUNT_BINDING, 0),),
+)
+
+DESCRIBE_ACME_EXTERNAL_ACCOUNT_BINDING: StaticOperationSchema = (
+    23,
+    n0,
+    _DAEABe,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
+    DESCRIBE_ACME_EXTERNAL_ACCOUNT_BINDING_INPUT,
+    DESCRIBE_ACME_EXTERNAL_ACCOUNT_BINDING_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+DESCRIBE_CERTIFICATE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCIe,
+    {_sSI: _cDCRo, _smit: None},
+    (_CAer,),
+    ((lambda: schemas.ARN, 1),),
+)
+
+DESCRIBE_CERTIFICATE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCOe,
+    {_sSI: _cDCRom, _smith: None},
+    (_Ce,),
+    ((lambda: schemas.CERTIFICATE_DETAIL, 0),),
+)
+
+DESCRIBE_CERTIFICATE: StaticOperationSchema = (
+    23,
+    n0,
+    _DCe,
+    {
+        _sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})}),
+        _smithyw: MappingProxyType(
+            {
+                "CertificateValidated": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Certificate.DomainValidationOptions[].ValidationStatus",
+                                                    "expected": "SUCCESS",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Certificate.DomainValidationOptions[].ValidationStatus",
+                                                    "expected": "PENDING_VALIDATION",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Certificate.Status",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 60,
+                    }
+                )
+            }
+        ),
+    },
+    DESCRIBE_CERTIFICATE_INPUT,
+    DESCRIBE_CERTIFICATE_OUTPUT,
+    (
+        lambda: schemas.INVALID_ARN_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+PASSPHRASE_BLOB: StaticSchema = (1, n0, _PB, 4)
+
+EXPORT_CERTIFICATE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ECI,
+    {_sSI: _cECR, _smit: None},
+    (_CAer, _Pa),
+    ((lambda: schemas.ARN, 1), (PASSPHRASE_BLOB, 1)),
+)
+
+EXPORT_CERTIFICATE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ECO,
+    {_sSI: _cECRo, _smith: None},
+    (_Ce, _CCe, _PK),
+    (
+        (lambda: schemas.CERTIFICATE_BODY, 0),
+        (lambda: schemas.CERTIFICATE_CHAIN, 0),
+        (lambda: PRIVATE_KEY, 0),
+    ),
+)
+
+EXPORT_CERTIFICATE: StaticOperationSchema = (
+    23,
+    n0,
+    _EC,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
+    EXPORT_CERTIFICATE_INPUT,
+    EXPORT_CERTIFICATE_OUTPUT,
+    (
+        lambda: schemas.INVALID_ARN_EXCEPTION,
+        lambda: schemas.REQUEST_IN_PROGRESS_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+PRIVATE_KEY: StaticSchema = (3, n0, _PK, 4)
+
+GET_ACCOUNT_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GACI,
+    {_sSI: _sU, _smit: None},
+)
+
+GET_ACCOUNT_CONFIGURATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GACO,
+    {_sSI: _cGACR, _smith: None},
+    (_EE,),
+    ((lambda: EXPIRY_EVENTS_CONFIGURATION, 0),),
+)
+
+GET_ACCOUNT_CONFIGURATION: StaticOperationSchema = (
+    23,
+    n0,
+    _GAC,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
+    GET_ACCOUNT_CONFIGURATION_INPUT,
+    GET_ACCOUNT_CONFIGURATION_OUTPUT,
+    (lambda: schemas.ACCESS_DENIED_EXCEPTION, lambda: schemas.THROTTLING_EXCEPTION),
+)
+
+POSITIVE_INTEGER: StaticSchema = (7, n0, _PI, 0)
+
+EXPIRY_EVENTS_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _EEC,
+    0,
+    (_DBE,),
+    ((POSITIVE_INTEGER, 0),),
+)
+
+GET_ACME_EXTERNAL_ACCOUNT_BINDING_CREDENTIALS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GAEABCI,
+    {_sSI: _cGAEABCR, _smit: None},
+    (_AEABA,),
+    ((lambda: schemas.ACME_EXTERNAL_ACCOUNT_BINDING_ARN, 1),),
+)
+
+GET_ACME_EXTERNAL_ACCOUNT_BINDING_CREDENTIALS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GAEABCO,
+    {_sSI: _cGAEABCRo, _smith: None},
+    (_KI, _MK),
+    ((3, 0), (lambda: MAC_KEY, 0)),
+)
+
+GET_ACME_EXTERNAL_ACCOUNT_BINDING_CREDENTIALS: StaticOperationSchema = (
+    23,
+    n0,
+    _GAEABC,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
+    GET_ACME_EXTERNAL_ACCOUNT_BINDING_CREDENTIALS_INPUT,
+    GET_ACME_EXTERNAL_ACCOUNT_BINDING_CREDENTIALS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+MAC_KEY: StaticSchema = (3, n0, _MK, 4)
+
+GET_CERTIFICATE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GCI,
+    {_sSI: _cGCR, _smit: None},
+    (_CAer,),
+    ((lambda: schemas.ARN, 1),),
+)
+
+GET_CERTIFICATE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GCO,
+    {_sSI: _cGCRo, _smith: None},
+    (_Ce, _CCe),
+    ((lambda: schemas.CERTIFICATE_BODY, 0), (lambda: schemas.CERTIFICATE_CHAIN, 0)),
+)
+
+GET_CERTIFICATE: StaticOperationSchema = (
+    23,
+    n0,
+    _GC,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
+    GET_CERTIFICATE_INPUT,
+    GET_CERTIFICATE_OUTPUT,
+    (
+        lambda: schemas.INVALID_ARN_EXCEPTION,
+        lambda: schemas.REQUEST_IN_PROGRESS_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+GET_INVENTORY_CONFIGURATION_INPUT: StaticSchema = (18, n0, _GICI, {_smit: None})
+
+GET_INVENTORY_CONFIGURATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GICO,
+    {_smith: None},
+    (_Con,),
+    ((lambda: INVENTORY_CONFIGURATION, 1),),
+)
+
+GET_INVENTORY_CONFIGURATION: StaticOperationSchema = (
+    23,
+    n0,
+    _GIC,
+    {
+        _sCP: MappingProxyType(
+            {"ServiceType": MappingProxyType({"value": "ACM-INVENTORY"})}
+        )
+    },
+    GET_INVENTORY_CONFIGURATION_INPUT,
+    GET_INVENTORY_CONFIGURATION_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+    ),
+)
+
+INVENTORY_NOTIFICATION_CHANNEL: StaticSchema = (
+    14,
+    n0,
+    _INC,
+    0,
+    (_SNS,),
+    ((-1, {_sV: _SNS}),),
+)
+
+INVENTORY_NOTIFICATION_FREQUENCY: StaticSchema = (
+    14,
+    n0,
+    _INF,
+    0,
+    (_ONCE, _DAILY, _WEEKLY),
+    ((-1, {_sV: _ONCE}), (-1, {_sV: _DAILY}), (-1, {_sV: _WEEKLY})),
+)
+
+INVENTORY_NOTIFICATION_TOPIC_ARN: StaticSchema = (3, n0, _INTA, 0)
+
+INVENTORY_EXPIRY_NOTIFICATION: StaticSchema = (
+    18,
+    n0,
+    _IEN,
+    0,
+    (_Ena, _Ch, _TA, _LTD, _Fr),
+    (
+        (lambda: schemas.INVENTORY_BOOLEAN, 0),
+        (INVENTORY_NOTIFICATION_CHANNEL, 0),
+        (INVENTORY_NOTIFICATION_TOPIC_ARN, 0),
+        (7, 0),
+        (INVENTORY_NOTIFICATION_FREQUENCY, 0),
+    ),
+)
+
+INVENTORY_TIER: StaticSchema = (
+    14,
+    n0,
+    _ITn,
+    0,
+    (_ESSENTIALS, _PRO),
+    ((-1, {_sV: _ESSENTIALS}), (-1, {_sV: _PRO})),
+)
+
+INVENTORY_TIER_SCHEDULED_CHANGE: StaticSchema = (
+    18,
+    n0,
+    _ITSC,
+    0,
+    (_Ti, _EAf),
+    ((INVENTORY_TIER, 0), (4, 1)),
+)
+
+INVENTORY_TIER_STATUS: StaticSchema = (
+    14,
+    n0,
+    _ITS,
+    0,
+    (_PENDING, _ACTIVE),
+    ((-1, {_sV: _PENDING}), (-1, {_sV: _ACTIVE})),
+)
+
+INVENTORY_TIER_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _ITC,
+    0,
+    (_Ti, _S, _SC),
+    (
+        (INVENTORY_TIER, 1),
+        (INVENTORY_TIER_STATUS, 1),
+        (INVENTORY_TIER_SCHEDULED_CHANGE, 0),
+    ),
+)
+
+INVENTORY_NOTIFICATION_DELIVERY_STATUS_CODE: StaticSchema = (
+    14,
+    n0,
+    _INDSC,
+    0,
+    (_PV_, _VERIFIED, _VF, _DELIVERED, _DF),
+    (
+        (-1, {_sV: _PV_}),
+        (-1, {_sV: _VERIFIED}),
+        (-1, {_sV: _VF}),
+        (-1, {_sV: _DELIVERED}),
+        (-1, {_sV: _DF}),
+    ),
+)
+
+INVENTORY_NOTIFICATION_DELIVERY_STATUS: StaticSchema = (
+    18,
+    n0,
+    _INDS,
+    0,
+    (_S, _UA, _M),
+    ((INVENTORY_NOTIFICATION_DELIVERY_STATUS_CODE, 1), (4, 0), (3, 0)),
+)
+
+PROVISIONING_STATUS: StaticSchema = (
+    14,
+    n0,
+    _PS,
+    0,
+    (_ENABLING, _ENABLED, _DISABLING, _DISABLED, _FAILED),
+    (
+        (-1, {_sV: _ENABLING}),
+        (-1, {_sV: _ENABLED}),
+        (-1, {_sV: _DISABLING}),
+        (-1, {_sV: _DISABLED}),
+        (-1, {_sV: _FAILED}),
+    ),
+)
+
+PROVISIONING_STATUS_REASON_CODE: StaticSchema = (
+    14,
+    n0,
+    _PSRC,
+    0,
+    (_TAD, _IF),
+    ((-1, {_sV: _TAD}), (-1, {_sV: _IF})),
+)
+
+PROVISIONING_STATUS_REASON: StaticSchema = (
+    18,
+    n0,
+    _PSR,
+    0,
+    (_Cod, _M),
+    ((PROVISIONING_STATUS_REASON_CODE, 1), (3, 0)),
+)
+
+LIFECYCLE_MANAGEMENT_STATUS: StaticSchema = (
+    14,
+    n0,
+    _LMS,
+    0,
+    (_ENABLED, _DISABLED),
+    ((-1, {_sV: _ENABLED}), (-1, {_sV: _DISABLED})),
+)
+
+LIFECYCLE_MANAGEMENT_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _LMC,
+    0,
+    (_S, _PS, _PSR),
+    (
+        (LIFECYCLE_MANAGEMENT_STATUS, 1),
+        (PROVISIONING_STATUS, 1),
+        (PROVISIONING_STATUS_REASON, 0),
+    ),
+)
+
+REGIONAL_SCOPE_MODE: StaticSchema = (
+    14,
+    n0,
+    _RSM,
+    0,
+    (_AR, _INCLUDE, _EXCLUDE),
+    ((-1, {_sV: _AR}), (-1, {_sV: _INCLUDE}), (-1, {_sV: _EXCLUDE})),
+)
+
+REGION_LIST: StaticSchema = (16, n0, _RL, 0, (_m,), ((lambda: schemas.REGION, 0),))
+
+REGIONAL_SCOPE: StaticSchema = (
+    18,
+    n0,
+    _RSeg,
+    0,
+    (_Mo, _Reg),
+    ((REGIONAL_SCOPE_MODE, 1), (REGION_LIST, 0)),
+)
+
+INVENTORY_STATUS: StaticSchema = (
+    14,
+    n0,
+    _IS,
+    0,
+    (_ENABLED, _DISABLED),
+    ((-1, {_sV: _ENABLED}), (-1, {_sV: _DISABLED})),
+)
+
+INVENTORY_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _IC,
+    0,
+    (_RSeg, _AS, _DRD, _S, _PS, _PSR, _HRo, _LM, _EN, _LDS, _ITC),
+    (
+        (REGIONAL_SCOPE, 1),
+        (lambda: schemas.ACCOUNT_SCOPE, 1),
+        (7, 1),
+        (INVENTORY_STATUS, 1),
+        (PROVISIONING_STATUS, 1),
+        (PROVISIONING_STATUS_REASON, 0),
+        (lambda: schemas.REGION, 1),
+        (LIFECYCLE_MANAGEMENT_CONFIGURATION, 1),
+        (INVENTORY_EXPIRY_NOTIFICATION, 1),
+        (INVENTORY_NOTIFICATION_DELIVERY_STATUS, 0),
+        (INVENTORY_TIER_CONFIGURATION, 0),
+    ),
+)
+
+INVENTORY_EXPIRY_WINDOW_OPTIONS: StaticSchema = (18, n0, _IEWO, 0)
+
+INVENTORY_HIGHEST_FINDING_SEVERITY_GROUP_BY: StaticSchema = (
+    14,
+    n0,
+    _IHFSGB,
+    0,
+    (_CT_,),
+    ((-1, {_sV: _CT_}),),
+)
+
+INVENTORY_HIGHEST_FINDING_SEVERITY_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _IHFSO,
+    0,
+    (_GB,),
+    ((INVENTORY_HIGHEST_FINDING_SEVERITY_GROUP_BY, 0),),
+)
+
+INVENTORY_IN_USE_OPTIONS: StaticSchema = (18, n0, _IIUO, 0)
+
+INVENTORY_ISSUANCE_TYPE_OPTIONS: StaticSchema = (18, n0, _IITO, 0)
+
+INVENTORY_KEY_ALGORITHM_OPTIONS: StaticSchema = (18, n0, _IKAO, 0)
+
+INVENTORY_REGION_OPTIONS: StaticSchema = (18, n0, _IRO, 0)
+
+INVENTORY_AGGREGATE_REQUEST: StaticSchema = (
+    19,
+    n0,
+    _IAR,
+    0,
+    (_EW, _ITs, _Re, _IU, _KA, _HFS),
+    (
+        (INVENTORY_EXPIRY_WINDOW_OPTIONS, 0),
+        (INVENTORY_ISSUANCE_TYPE_OPTIONS, 0),
+        (INVENTORY_REGION_OPTIONS, 0),
+        (INVENTORY_IN_USE_OPTIONS, 0),
+        (INVENTORY_KEY_ALGORITHM_OPTIONS, 0),
+        (INVENTORY_HIGHEST_FINDING_SEVERITY_OPTIONS, 0),
+    ),
+)
+
+INVENTORY_AGGREGATE_REQUEST_LIST: StaticSchema = (
+    16,
+    n0,
+    _IARL,
+    0,
+    (_m,),
+    ((INVENTORY_AGGREGATE_REQUEST, 0),),
+)
+
+GET_INVENTORY_INSIGHTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GIII,
+    {_smit: None},
+    (_RAeq,),
+    ((INVENTORY_AGGREGATE_REQUEST_LIST, 1),),
+)
+
+GET_INVENTORY_INSIGHTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GIIO,
+    {_smith: None},
+    (_CCer, _UA, _Agg),
+    ((8, 1), (4, 0), (lambda: INVENTORY_AGGREGATE_RESULT_LIST, 1)),
+)
+
+GET_INVENTORY_INSIGHTS: StaticOperationSchema = (
+    23,
+    n0,
+    _GII,
+    {
+        _sCP: MappingProxyType(
+            {"ServiceType": MappingProxyType({"value": "ACM-INVENTORY"})}
+        )
+    },
+    GET_INVENTORY_INSIGHTS_INPUT,
+    GET_INVENTORY_INSIGHTS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+INVENTORY_AGGREGATE: StaticSchema = (
+    14,
+    n0,
+    _IAn,
+    0,
+    (_EW_, _IT_, _REGION, _IU__, _KA__, _HFS_),
+    (
+        (-1, {_sV: _EW_}),
+        (-1, {_sV: _IT_}),
+        (-1, {_sV: _REGION}),
+        (-1, {_sV: _IU__}),
+        (-1, {_sV: _KA__}),
+        (-1, {_sV: _HFS_}),
+    ),
+)
+
+INVENTORY_CERTIFICATE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _ICT,
+    0,
+    (_PT_, _PT__, _ACME, _IMPORTED, _OTHER),
+    (
+        (-1, {_sV: _PT_}),
+        (-1, {_sV: _PT__}),
+        (-1, {_sV: _ACME}),
+        (-1, {_sV: _IMPORTED}),
+        (-1, {_sV: _OTHER}),
+    ),
+)
+
+INVENTORY_AGGREGATE_GROUP: StaticSchema = (
+    18,
+    n0,
+    _IAG,
+    0,
+    (_V, _Cou, _MD, _MDa),
+    ((3, 0), (8, 1), (7, 0), (7, 0)),
+)
+
+INVENTORY_AGGREGATE_GROUP_LIST: StaticSchema = (
+    16,
+    n0,
+    _IAGL,
+    0,
+    (_m,),
+    ((INVENTORY_AGGREGATE_GROUP, 0),),
+)
+
+INVENTORY_CERTIFICATE_TYPE_GROUP: StaticSchema = (
+    18,
+    n0,
+    _ICTG,
+    0,
+    (_CT, _CCer, _G),
+    ((INVENTORY_CERTIFICATE_TYPE, 1), (8, 1), (INVENTORY_AGGREGATE_GROUP_LIST, 1)),
+)
+
+INVENTORY_CERTIFICATE_TYPE_GROUP_LIST: StaticSchema = (
+    16,
+    n0,
+    _ICTGL,
+    0,
+    (_m,),
+    ((INVENTORY_CERTIFICATE_TYPE_GROUP, 0),),
+)
+
+INVENTORY_AGGREGATE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _IAS,
+    0,
+    (_COMPLETE, _FAILED),
+    ((-1, {_sV: _COMPLETE}), (-1, {_sV: _FAILED})),
+)
+
+INVENTORY_AGGREGATE_RESULT: StaticSchema = (
+    18,
+    n0,
+    _IARn,
+    0,
+    (_Ag, _S, _UA, _G, _OC, _CTG),
+    (
+        (INVENTORY_AGGREGATE, 1),
+        (INVENTORY_AGGREGATE_STATUS, 1),
+        (4, 0),
+        (INVENTORY_AGGREGATE_GROUP_LIST, 0),
+        (8, 0),
+        (INVENTORY_CERTIFICATE_TYPE_GROUP_LIST, 0),
+    ),
+)
+
+INVENTORY_AGGREGATE_RESULT_LIST: StaticSchema = (
+    16,
+    n0,
+    _IARLn,
+    0,
+    (_m,),
+    ((INVENTORY_AGGREGATE_RESULT, 0),),
+)
+
+PRIVATE_KEY_BLOB: StaticSchema = (1, n0, _PKB, 4)
+
+IMPORT_CERTIFICATE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ICI,
+    {_sSI: _cICR, _smit: None},
+    (_CAer, _Ce, _PK, _CCe, _Tag),
+    (
+        (lambda: schemas.ARN, 0),
+        (lambda: schemas.CERTIFICATE_BODY_BLOB, 1),
+        (PRIVATE_KEY_BLOB, 1),
+        (lambda: schemas.CERTIFICATE_CHAIN_BLOB, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+IMPORT_CERTIFICATE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ICO,
+    {_sSI: _cICRo, _smith: None},
+    (_CAer,),
+    ((lambda: schemas.ARN, 0),),
+)
+
+IMPORT_CERTIFICATE: StaticOperationSchema = (
+    23,
+    n0,
+    _ICm,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
+    IMPORT_CERTIFICATE_INPUT,
+    IMPORT_CERTIFICATE_OUTPUT,
+    (
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INVALID_ARN_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.INVALID_TAG_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TAG_POLICY_EXCEPTION,
+        lambda: schemas.TOO_MANY_TAGS_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+LIST_ACME_ACCOUNTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LAAI,
+    {_sSI: _cLAAR, _smit: None},
+    (_NT, _MR, _AEA),
+    ((3, 0), (7, 0), (lambda: schemas.ACME_ENDPOINT_ARN, 1)),
+)
+
+LIST_ACME_ACCOUNTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LAAO,
+    {_sSI: _cLAARo, _smith: None},
+    (_AAcm, _NT),
+    ((lambda: schemas.ACME_ACCOUNT_LIST, 0), (3, 0)),
+)
+
+LIST_ACME_ACCOUNTS: StaticOperationSchema = (
+    23,
+    n0,
+    _LAA,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
+    LIST_ACME_ACCOUNTS_INPUT,
+    LIST_ACME_ACCOUNTS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+LIST_ACME_DOMAIN_VALIDATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LADVI,
+    {_sSI: _cLADVR, _smit: None},
+    (_NT, _MR, _AEA),
+    ((3, 0), (7, 0), (lambda: schemas.ACME_ENDPOINT_ARN, 1)),
+)
+
+LIST_ACME_DOMAIN_VALIDATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LADVO,
+    {_sSI: _cLADVRo, _smith: None},
+    (_ADVc, _NT),
+    ((lambda: schemas.ACME_DOMAIN_VALIDATION_LIST, 0), (3, 0)),
+)
+
+LIST_ACME_DOMAIN_VALIDATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _LADV,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
+    LIST_ACME_DOMAIN_VALIDATIONS_INPUT,
+    LIST_ACME_DOMAIN_VALIDATIONS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+LIST_ACME_ENDPOINTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LAEI,
+    {_sSI: _cLAER, _smit: None},
+    (_NT, _MR),
+    ((3, 0), (7, 0)),
+)
+
+LIST_ACME_ENDPOINTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LAEO,
+    {_sSI: _cLAERo, _smith: None},
+    (_AEc, _NT),
+    ((lambda: schemas.ACME_ENDPOINT_LIST, 0), (3, 0)),
+)
+
+LIST_ACME_ENDPOINTS: StaticOperationSchema = (
+    23,
+    n0,
+    _LAE,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
+    LIST_ACME_ENDPOINTS_INPUT,
+    LIST_ACME_ENDPOINTS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LAEABI,
+    {_sSI: _cLAEABR, _smit: None},
+    (_NT, _MR, _AEA),
+    ((3, 0), (7, 0), (lambda: schemas.ACME_ENDPOINT_ARN, 1)),
+)
+
+LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LAEABO,
+    {_sSI: _cLAEABRo, _smith: None},
+    (_EABx, _NT),
+    ((lambda: schemas.ACME_EXTERNAL_ACCOUNT_BINDING_LIST, 0), (3, 0)),
+)
+
+LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS: StaticOperationSchema = (
+    23,
+    n0,
+    _LAEAB,
+    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
+    LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS_INPUT,
+    LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 INVALID_ARGS_EXCEPTION: StaticSchema = (
     18,
@@ -268,15 +1492,17 @@ INVALID_ARGS_EXCEPTION: StaticSchema = (
 
 MAX_ITEMS: StaticSchema = (7, n0, _MI, 0)
 
-NEXT_TOKEN: StaticSchema = (3, n0, _NT, 0)
-
 LIST_CERTIFICATE_DOMAIN_VALIDATIONS_INPUT: StaticSchema = (
     18,
     n0,
     _LCDVI,
     {_sSI: _cLCDVR, _smit: None},
     (_CAer, _NT, _MI),
-    ((lambda: schemas.CERTIFICATE_ARN, 1), (NEXT_TOKEN, 0), (MAX_ITEMS, 0)),
+    (
+        (lambda: schemas.CERTIFICATE_ARN, 1),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (MAX_ITEMS, 0),
+    ),
 )
 
 LIST_CERTIFICATE_DOMAIN_VALIDATIONS_OUTPUT: StaticSchema = (
@@ -285,7 +1511,10 @@ LIST_CERTIFICATE_DOMAIN_VALIDATIONS_OUTPUT: StaticSchema = (
     _LCDVO,
     {_sSI: _cLCDVRo, _smith: None},
     (_DVSL, _NT),
-    ((lambda: DOMAIN_VALIDATION_SUMMARY_LIST, 0), (NEXT_TOKEN, 0)),
+    (
+        (lambda: schemas.DOMAIN_VALIDATION_SUMMARY_LIST, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
 )
 
 LIST_CERTIFICATE_DOMAIN_VALIDATIONS: StaticOperationSchema = (
@@ -322,1034 +1551,4 @@ EMAIL_VALIDATION_CHALLENGE: StaticSchema = (
         (lambda: schemas.VALIDATION_EMAIL_LIST, 0),
         (lambda: schemas.DOMAIN_NAME_STRING, 0),
     ),
-)
-
-VALIDATION_CHALLENGE: StaticSchema = (
-    19,
-    n0,
-    _VC,
-    0,
-    (_EVC, _DVC),
-    ((EMAIL_VALIDATION_CHALLENGE, 0), (DNS_VALIDATION_CHALLENGE, 0)),
-)
-
-VALIDATION_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _VCa,
-    0,
-    (_VM, _VC, _VS),
-    (
-        (lambda: schemas.VALIDATION_METHOD, 0),
-        (VALIDATION_CHALLENGE, 0),
-        (lambda: schemas.DOMAIN_STATUS, 0),
-    ),
-)
-
-DOMAIN_VALIDATION_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _DVS,
-    0,
-    (_DN, _AVC, _RVC),
-    (
-        (lambda: schemas.DOMAIN_NAME_STRING, 1),
-        (VALIDATION_CONFIGURATION, 0),
-        (VALIDATION_CONFIGURATION, 0),
-    ),
-)
-
-DOMAIN_VALIDATION_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _DVSL,
-    0,
-    (_m,),
-    ((DOMAIN_VALIDATION_SUMMARY, 0),),
-)
-
-CERTIFICATE_STATUSES: StaticSchema = (
-    16,
-    n0,
-    _CSe,
-    0,
-    (_m,),
-    ((lambda: schemas.CERTIFICATE_STATUS, 0),),
-)
-
-EXTENDED_KEY_USAGE_FILTER_LIST: StaticSchema = (
-    16,
-    n0,
-    _EKUFL,
-    0,
-    (_m,),
-    ((lambda: schemas.EXTENDED_KEY_USAGE_NAME, 0),),
-)
-
-KEY_ALGORITHM_LIST: StaticSchema = (
-    16,
-    n0,
-    _KAL,
-    0,
-    (_m,),
-    ((lambda: schemas.KEY_ALGORITHM, 0),),
-)
-
-KEY_USAGE_FILTER_LIST: StaticSchema = (
-    16,
-    n0,
-    _KUFL,
-    0,
-    (_m,),
-    ((lambda: schemas.KEY_USAGE_NAME, 0),),
-)
-
-FILTERS: StaticSchema = (
-    18,
-    n0,
-    _Fi,
-    0,
-    (_eKU, _kU, _kT, _eO, _mB),
-    (
-        (EXTENDED_KEY_USAGE_FILTER_LIST, 0),
-        (KEY_USAGE_FILTER_LIST, 0),
-        (KEY_ALGORITHM_LIST, 0),
-        (lambda: schemas.CERTIFICATE_EXPORT, 0),
-        (lambda: schemas.CERTIFICATE_MANAGED_BY, 0),
-    ),
-)
-
-SORT_BY: StaticSchema = (14, n0, _SB, 0, (_CA_,), ((-1, {_sV: _CA_}),))
-
-SORT_ORDER: StaticSchema = (
-    14,
-    n0,
-    _SO,
-    0,
-    (_ASCENDING, _DESCENDING),
-    ((-1, {_sV: _ASCENDING}), (-1, {_sV: _DESCENDING})),
-)
-
-LIST_CERTIFICATES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LCI,
-    {_sSI: _cLCR, _smit: None},
-    (_CSe, _CKPOe, _In, _NT, _MI, _SB, _SO),
-    (
-        (CERTIFICATE_STATUSES, 0),
-        (lambda: schemas.CERTIFICATE_KEY_PAIR_ORIGINS, 0),
-        (FILTERS, 0),
-        (NEXT_TOKEN, 0),
-        (MAX_ITEMS, 0),
-        (SORT_BY, 0),
-        (SORT_ORDER, 0),
-    ),
-)
-
-LIST_CERTIFICATES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LCO,
-    {_sSI: _cLCRo, _smith: None},
-    (_NT, _CSL),
-    ((NEXT_TOKEN, 0), (lambda: CERTIFICATE_SUMMARY_LIST, 0)),
-)
-
-LIST_CERTIFICATES: StaticOperationSchema = (
-    23,
-    n0,
-    _LC,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    LIST_CERTIFICATES_INPUT,
-    LIST_CERTIFICATES_OUTPUT,
-    (INVALID_ARGS_EXCEPTION, lambda: schemas.VALIDATION_EXCEPTION),
-)
-
-EXTENDED_KEY_USAGE_NAMES: StaticSchema = (
-    16,
-    n0,
-    _EKUNx,
-    0,
-    (_m,),
-    ((lambda: schemas.EXTENDED_KEY_USAGE_NAME, 0),),
-)
-
-KEY_USAGE_NAMES: StaticSchema = (
-    16,
-    n0,
-    _KUNe,
-    0,
-    (_m,),
-    ((lambda: schemas.KEY_USAGE_NAME, 0),),
-)
-
-CERTIFICATE_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _CSer,
-    0,
-    (
-        _CAer,
-        _DN,
-        _SANS,
-        _HASAN,
-        _S,
-        _T,
-        _KA,
-        _KUe,
-        _EKUx,
-        _EO,
-        _IU,
-        _E,
-        _RE,
-        _NBo,
-        _NA,
-        _CA,
-        _IAs,
-        _IA,
-        _RA,
-        _MB,
-        _CKPO,
-    ),
-    (
-        (lambda: schemas.ARN, 0),
-        (lambda: schemas.DOMAIN_NAME_STRING, 0),
-        (lambda: schemas.DOMAIN_LIST, 0),
-        (lambda: schemas.NULLABLE_BOOLEAN, 0),
-        (lambda: schemas.CERTIFICATE_STATUS, 0),
-        (lambda: schemas.CERTIFICATE_TYPE, 0),
-        (lambda: schemas.KEY_ALGORITHM, 0),
-        (KEY_USAGE_NAMES, 0),
-        (EXTENDED_KEY_USAGE_NAMES, 0),
-        (lambda: schemas.CERTIFICATE_EXPORT, 0),
-        (lambda: schemas.NULLABLE_BOOLEAN, 0),
-        (lambda: schemas.NULLABLE_BOOLEAN, 0),
-        (lambda: schemas.RENEWAL_ELIGIBILITY, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.CERTIFICATE_MANAGED_BY, 0),
-        (lambda: schemas.CERTIFICATE_KEY_PAIR_ORIGIN, 0),
-    ),
-)
-
-CERTIFICATE_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _CSL,
-    0,
-    (_m,),
-    ((CERTIFICATE_SUMMARY, 0),),
-)
-
-LIST_TAGS_FOR_CERTIFICATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LTFCI,
-    {_sSI: _cLTFCR, _smit: None},
-    (_CAer,),
-    ((lambda: schemas.ARN, 1),),
-)
-
-LIST_TAGS_FOR_CERTIFICATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LTFCO,
-    {_sSI: _cLTFCRo, _smith: None},
-    (_Tag,),
-    ((lambda: schemas.TAG_LIST, 0),),
-)
-
-LIST_TAGS_FOR_CERTIFICATE: StaticOperationSchema = (
-    23,
-    n0,
-    _LTFC,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    LIST_TAGS_FOR_CERTIFICATE_INPUT,
-    LIST_TAGS_FOR_CERTIFICATE_OUTPUT,
-    (
-        lambda: schemas.INVALID_ARN_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-LIST_TAGS_FOR_RESOURCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LTFRI,
-    {_sSI: _cLTFRR, _smit: None},
-    (_RAes,),
-    ((lambda: schemas.ARN, 1),),
-)
-
-LIST_TAGS_FOR_RESOURCE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LTFRO,
-    {_sSI: _cLTFRRo, _smith: None},
-    (_Tag,),
-    ((lambda: schemas.TAG_LIST, 0),),
-)
-
-LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
-    23,
-    n0,
-    _LTFR,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    LIST_TAGS_FOR_RESOURCE_INPUT,
-    LIST_TAGS_FOR_RESOURCE_OUTPUT,
-    (
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-IDEMPOTENCY_TOKEN: StaticSchema = (3, n0, _ITd, 0)
-
-PUT_ACCOUNT_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PACI,
-    {_sSI: _cPACR, _smit: None},
-    (_EE, _ITd),
-    ((lambda: schemas.EXPIRY_EVENTS_CONFIGURATION, 0), (IDEMPOTENCY_TOKEN, 1)),
-)
-
-PUT_ACCOUNT_CONFIGURATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PACO,
-    {_sSI: _sU, _smith: None},
-)
-
-PUT_ACCOUNT_CONFIGURATION: StaticOperationSchema = (
-    23,
-    n0,
-    _PAC,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    PUT_ACCOUNT_CONFIGURATION_INPUT,
-    PUT_ACCOUNT_CONFIGURATION_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-REMOVE_TAGS_FROM_CERTIFICATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _RTFCI,
-    {_sSI: _cRTFCR, _smit: None},
-    (_CAer, _Tag),
-    ((lambda: schemas.ARN, 1), (lambda: schemas.TAG_LIST, 1)),
-)
-
-REMOVE_TAGS_FROM_CERTIFICATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _RTFCO,
-    {_sSI: _sU, _smith: None},
-)
-
-REMOVE_TAGS_FROM_CERTIFICATE: StaticOperationSchema = (
-    23,
-    n0,
-    _RTFC,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    REMOVE_TAGS_FROM_CERTIFICATE_INPUT,
-    REMOVE_TAGS_FROM_CERTIFICATE_OUTPUT,
-    (
-        lambda: schemas.INVALID_ARN_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.INVALID_TAG_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.TAG_POLICY_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-RENEW_CERTIFICATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _RCI,
-    {_sSI: _cRCR, _smit: None},
-    (_CAer,),
-    ((lambda: schemas.ARN, 1),),
-)
-
-RENEW_CERTIFICATE_OUTPUT: StaticSchema = (18, n0, _RCO, {_sSI: _sU, _smith: None})
-
-RENEW_CERTIFICATE: StaticOperationSchema = (
-    23,
-    n0,
-    _RC,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    RENEW_CERTIFICATE_INPUT,
-    RENEW_CERTIFICATE_OUTPUT,
-    (
-        lambda: schemas.INVALID_ARN_EXCEPTION,
-        lambda: schemas.REQUEST_IN_PROGRESS_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-INVALID_DOMAIN_VALIDATION_OPTIONS_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _IDVOE,
-    {_s: _c},
-    (_me,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-PCA_ARN: StaticSchema = (3, n0, _PAc, 0)
-
-DOMAIN_VALIDATION_OPTION: StaticSchema = (
-    18,
-    n0,
-    _DVOo,
-    0,
-    (_DN, _VD),
-    ((lambda: schemas.DOMAIN_NAME_STRING, 1), (lambda: schemas.DOMAIN_NAME_STRING, 1)),
-)
-
-DOMAIN_VALIDATION_OPTION_LIST: StaticSchema = (
-    16,
-    n0,
-    _DVOL,
-    0,
-    (_m,),
-    ((DOMAIN_VALIDATION_OPTION, 0),),
-)
-
-REQUEST_CERTIFICATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _RCIe,
-    {_sSI: _cRCRo, _smit: None},
-    (_DN, _VM, _SAN, _ITd, _DVO, _O, _CAA, _Tag, _KA, _MB),
-    (
-        (lambda: schemas.DOMAIN_NAME_STRING, 1),
-        (lambda: schemas.VALIDATION_METHOD, 0),
-        (lambda: schemas.DOMAIN_LIST, 0),
-        (IDEMPOTENCY_TOKEN, 0),
-        (DOMAIN_VALIDATION_OPTION_LIST, 0),
-        (lambda: schemas.CERTIFICATE_OPTIONS, 0),
-        (PCA_ARN, 0),
-        (lambda: schemas.TAG_LIST, 0),
-        (lambda: schemas.KEY_ALGORITHM, 0),
-        (lambda: schemas.CERTIFICATE_MANAGED_BY, 0),
-    ),
-)
-
-REQUEST_CERTIFICATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _RCOe,
-    {_sSI: _cRCRom, _smith: None},
-    (_CAer,),
-    ((lambda: schemas.ARN, 0),),
-)
-
-REQUEST_CERTIFICATE: StaticOperationSchema = (
-    23,
-    n0,
-    _RCe,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    REQUEST_CERTIFICATE_INPUT,
-    REQUEST_CERTIFICATE_OUTPUT,
-    (
-        lambda: schemas.INVALID_ARN_EXCEPTION,
-        INVALID_DOMAIN_VALIDATION_OPTIONS_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.INVALID_TAG_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.TAG_POLICY_EXCEPTION,
-        lambda: schemas.TOO_MANY_TAGS_EXCEPTION,
-    ),
-)
-
-INVALID_STATE_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _ISEn,
-    {_s: _c},
-    (_me,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-RESEND_VALIDATION_EMAIL_INPUT: StaticSchema = (
-    18,
-    n0,
-    _RVEI,
-    {_sSI: _cRVER, _smit: None},
-    (_CAer, _D, _VD),
-    (
-        (lambda: schemas.ARN, 1),
-        (lambda: schemas.DOMAIN_NAME_STRING, 1),
-        (lambda: schemas.DOMAIN_NAME_STRING, 1),
-    ),
-)
-
-RESEND_VALIDATION_EMAIL_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _RVEO,
-    {_sSI: _sU, _smith: None},
-)
-
-RESEND_VALIDATION_EMAIL: StaticOperationSchema = (
-    23,
-    n0,
-    _RVE,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    RESEND_VALIDATION_EMAIL_INPUT,
-    RESEND_VALIDATION_EMAIL_OUTPUT,
-    (
-        lambda: schemas.INVALID_ARN_EXCEPTION,
-        INVALID_DOMAIN_VALIDATION_OPTIONS_EXCEPTION,
-        INVALID_STATE_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-REVOKE_ACME_ACCOUNT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _RAAI,
-    {_sSI: _cRAAR, _smit: None},
-    (_AEA, _AU),
-    ((lambda: schemas.ACME_ENDPOINT_ARN, 1), (3, 1)),
-)
-
-REVOKE_ACME_ACCOUNT_OUTPUT: StaticSchema = (18, n0, _RAAO, {_sSI: _sU, _smith: None})
-
-REVOKE_ACME_ACCOUNT: StaticOperationSchema = (
-    23,
-    n0,
-    _RAA,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
-    REVOKE_ACME_ACCOUNT_INPUT,
-    REVOKE_ACME_ACCOUNT_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-REVOKE_ACME_EXTERNAL_ACCOUNT_BINDING_INPUT: StaticSchema = (
-    18,
-    n0,
-    _RAEABI,
-    {_sSI: _cRAEABR, _smit: None},
-    (_AEABA,),
-    ((lambda: schemas.ACME_EXTERNAL_ACCOUNT_BINDING_ARN, 1),),
-)
-
-REVOKE_ACME_EXTERNAL_ACCOUNT_BINDING_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _RAEABO,
-    {_sSI: _sU, _smith: None},
-)
-
-REVOKE_ACME_EXTERNAL_ACCOUNT_BINDING: StaticOperationSchema = (
-    23,
-    n0,
-    _RAEAB,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
-    REVOKE_ACME_EXTERNAL_ACCOUNT_BINDING_INPUT,
-    REVOKE_ACME_EXTERNAL_ACCOUNT_BINDING_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-REVOKE_CERTIFICATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _RCIev,
-    {_sSI: _cRCRoma, _smit: None},
-    (_CAer, _RRe),
-    ((lambda: schemas.ARN, 1), (lambda: schemas.REVOCATION_REASON, 1)),
-)
-
-REVOKE_CERTIFICATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _RCOev,
-    {_sSI: _cRCRomam, _smith: None},
-    (_CAer,),
-    ((lambda: schemas.ARN, 0),),
-)
-
-REVOKE_CERTIFICATE: StaticOperationSchema = (
-    23,
-    n0,
-    _RCev,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    REVOKE_CERTIFICATE_INPUT,
-    REVOKE_CERTIFICATE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INVALID_ARN_EXCEPTION,
-        lambda: schemas.RESOURCE_IN_USE_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-SEARCH_MAX_RESULTS: StaticSchema = (7, n0, _SMR, {_smithy: 100})
-
-SEARCH_CERTIFICATES_SORT_BY: StaticSchema = (
-    14,
-    n0,
-    _SCSB,
-    0,
-    (
-        _CA_,
-        _NA_,
-        _STATUS,
-        _RS_,
-        _EXPORTED,
-        _IU__,
-        _NB_,
-        _KA__,
-        _TYPE,
-        _CA__,
-        _CN_,
-        _RA_,
-        _RE_,
-        _IA_,
-        _MB_,
-        _EO___,
-        _VM_,
-        _IA__,
-        _AEA_,
-        _AAI_,
-        _CKPO_,
-    ),
-    (
-        (-1, {_sV: _CA_}),
-        (-1, {_sV: _NA_}),
-        (-1, {_sV: _STATUS}),
-        (-1, {_sV: _RS_}),
-        (-1, {_sV: _EXPORTED}),
-        (-1, {_sV: _IU__}),
-        (-1, {_sV: _NB_}),
-        (-1, {_sV: _KA__}),
-        (-1, {_sV: _TYPE}),
-        (-1, {_sV: _CA__}),
-        (-1, {_sV: _CN_}),
-        (-1, {_sV: _RA_}),
-        (-1, {_sV: _RE_}),
-        (-1, {_sV: _IA_}),
-        (-1, {_sV: _MB_}),
-        (-1, {_sV: _EO___}),
-        (-1, {_sV: _VM_}),
-        (-1, {_sV: _IA__}),
-        (-1, {_sV: _AEA_}),
-        (-1, {_sV: _AAI_}),
-        (-1, {_sV: _CKPO_}),
-    ),
-)
-
-SEARCH_CERTIFICATES_SORT_ORDER: StaticSchema = (
-    14,
-    n0,
-    _SCSO,
-    0,
-    (_ASCENDING, _DESCENDING),
-    ((-1, {_sV: _ASCENDING}), (-1, {_sV: _DESCENDING})),
-)
-
-CERTIFICATE_METADATA: StaticSchema = (
-    19,
-    n0,
-    _CM,
-    0,
-    (_ACM,),
-    ((lambda: schemas.ACM_CERTIFICATE_METADATA, 0),),
-)
-
-CUSTOM_ATTRIBUTE: StaticSchema = (
-    18,
-    n0,
-    _CAu,
-    0,
-    (_OI, _V),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-CUSTOM_ATTRIBUTE_LIST: StaticSchema = (16, n0, _CAL, 0, (_m,), ((CUSTOM_ATTRIBUTE, 0),))
-
-DOMAIN_COMPONENT_LIST: StaticSchema = (
-    16,
-    n0,
-    _DCL,
-    0,
-    (_m,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-DISTINGUISHED_NAME: StaticSchema = (
-    18,
-    n0,
-    _DNi,
-    0,
-    (
-        _CN,
-        _DCo,
-        _Cou,
-        _CAus,
-        _DNQ,
-        _GQ,
-        _GN,
-        _Ini,
-        _L,
-        _Or,
-        _OU,
-        _Ps,
-        _SN,
-        _Stat,
-        _Sur,
-        _Ti,
-    ),
-    (
-        (lambda: schemas.STRING, 0),
-        (DOMAIN_COMPONENT_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (CUSTOM_ATTRIBUTE_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-OTHER_NAME: StaticSchema = (
-    18,
-    n0,
-    _ON,
-    0,
-    (_OI, _V),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-GENERAL_NAME: StaticSchema = (
-    19,
-    n0,
-    _GNe,
-    0,
-    (_DNir, _DNn, _IAp, _ON, _RI, _RN, _URI),
-    (
-        (DISTINGUISHED_NAME, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (OTHER_NAME, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-GENERAL_NAME_LIST: StaticSchema = (16, n0, _GNL, 0, (_m,), ((GENERAL_NAME, 0),))
-
-X509_ATTRIBUTES: StaticSchema = (
-    18,
-    n0,
-    _XA,
-    0,
-    (_I, _Sub, _SAN, _EKUx, _KA, _KUe, _SN, _NA, _NBo),
-    (
-        (DISTINGUISHED_NAME, 0),
-        (DISTINGUISHED_NAME, 0),
-        (GENERAL_NAME_LIST, 0),
-        (EXTENDED_KEY_USAGE_NAMES, 0),
-        (lambda: schemas.KEY_ALGORITHM, 0),
-        (KEY_USAGE_NAMES, 0),
-        (lambda: schemas.SERIAL_NUMBER, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-    ),
-)
-
-CERTIFICATE_SEARCH_RESULT: StaticSchema = (
-    18,
-    n0,
-    _CSR,
-    0,
-    (_CAer, _XA, _CM),
-    ((lambda: schemas.ARN, 0), (X509_ATTRIBUTES, 0), (CERTIFICATE_METADATA, 0)),
-)
-
-CERTIFICATE_SEARCH_RESULT_LIST: StaticSchema = (
-    16,
-    n0,
-    _CSRL,
-    0,
-    (_m,),
-    ((CERTIFICATE_SEARCH_RESULT, 0),),
-)
-
-SEARCH_CERTIFICATES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _SCO,
-    {_sSI: _cSCR, _smith: None},
-    (_Re, _NT),
-    ((CERTIFICATE_SEARCH_RESULT_LIST, 0), (NEXT_TOKEN, 0)),
-)
-
-SEARCH_CERTIFICATES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _SCI,
-    {_sSI: _cSCRo, _smit: None},
-    (_FSi, _MR, _NT, _SB, _SO),
-    (
-        (lambda: CERTIFICATE_FILTER_STATEMENT, 0),
-        (SEARCH_MAX_RESULTS, {_smithy: 100}),
-        (NEXT_TOKEN, 0),
-        (SEARCH_CERTIFICATES_SORT_BY, {_smithy: _CA_}),
-        (SEARCH_CERTIFICATES_SORT_ORDER, {_smithy: _ASCENDING}),
-    ),
-)
-
-SEARCH_CERTIFICATES: StaticOperationSchema = (
-    23,
-    n0,
-    _SC,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    SEARCH_CERTIFICATES_INPUT,
-    SEARCH_CERTIFICATES_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-TAG_RESOURCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _TRI,
-    {_sSI: _cTRR, _smit: None},
-    (_RAes, _Tag),
-    ((lambda: schemas.ARN, 1), (lambda: schemas.TAG_LIST, 1)),
-)
-
-TAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _TRO, {_sSI: _sU, _smith: None})
-
-TAG_RESOURCE: StaticOperationSchema = (
-    23,
-    n0,
-    _TRa,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    TAG_RESOURCE_INPUT,
-    TAG_RESOURCE_OUTPUT,
-    (
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-TAG_KEY_LIST: StaticSchema = (16, n0, _TKL, 0, (_m,), ((lambda: schemas.TAG_KEY, 0),))
-
-UNTAG_RESOURCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _URIn,
-    {_sSI: _cURR, _smit: None},
-    (_RAes, _TKa),
-    ((lambda: schemas.ARN, 1), (TAG_KEY_LIST, 1)),
-)
-
-UNTAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _URO, {_sSI: _sU, _smith: None})
-
-UNTAG_RESOURCE: StaticOperationSchema = (
-    23,
-    n0,
-    _UR,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    UNTAG_RESOURCE_INPUT,
-    UNTAG_RESOURCE_OUTPUT,
-    (
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-UPDATE_ACME_DOMAIN_VALIDATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UADVI,
-    {_sSI: _cUADVR, _smit: None},
-    (_ADVA, _PO),
-    (
-        (lambda: schemas.ACME_DOMAIN_VALIDATION_ARN, 1),
-        (lambda: schemas.PREVALIDATION_OPTIONS, 0),
-    ),
-)
-
-UPDATE_ACME_DOMAIN_VALIDATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UADVO,
-    {_sSI: _sU, _smith: None},
-)
-
-UPDATE_ACME_DOMAIN_VALIDATION: StaticOperationSchema = (
-    23,
-    n0,
-    _UADV,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
-    UPDATE_ACME_DOMAIN_VALIDATION_INPUT,
-    UPDATE_ACME_DOMAIN_VALIDATION_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-UPDATE_ACME_ENDPOINT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UAEI,
-    {_sSI: _cUAER, _smit: None},
-    (_AEA, _AB, _Co, _CAe),
-    (
-        (lambda: schemas.ACME_ENDPOINT_ARN, 1),
-        (lambda: schemas.ACME_AUTHORIZATION_BEHAVIOR, 0),
-        (lambda: schemas.ACME_CONTACT, 0),
-        (lambda: schemas.CERTIFICATE_AUTHORITY, 0),
-    ),
-)
-
-UPDATE_ACME_ENDPOINT_OUTPUT: StaticSchema = (18, n0, _UAEO, {_sSI: _sU, _smith: None})
-
-UPDATE_ACME_ENDPOINT: StaticOperationSchema = (
-    23,
-    n0,
-    _UAE,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
-    UPDATE_ACME_ENDPOINT_INPUT,
-    UPDATE_ACME_ENDPOINT_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-UPDATE_CERTIFICATE_OPTIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UCOI,
-    {_sSI: _cUCOR, _smit: None},
-    (_CAer, _O),
-    ((lambda: schemas.ARN, 1), (lambda: schemas.CERTIFICATE_OPTIONS, 1)),
-)
-
-UPDATE_CERTIFICATE_OPTIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UCOO,
-    {_sSI: _sU, _smith: None},
-)
-
-UPDATE_CERTIFICATE_OPTIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _UCO,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
-    UPDATE_CERTIFICATE_OPTIONS_INPUT,
-    UPDATE_CERTIFICATE_OPTIONS_OUTPUT,
-    (
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INVALID_ARN_EXCEPTION,
-        INVALID_STATE_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-CERTIFICATE_FILTER_STATEMENT: StaticSchema = (
-    19,
-    n0,
-    _CFS,
-    0,
-    (_An, _Or_, _No, _Fil),
-    (
-        (lambda: CERTIFICATE_FILTER_STATEMENT_LIST, 0),
-        (lambda: CERTIFICATE_FILTER_STATEMENT_LIST, 0),
-        (lambda: CERTIFICATE_FILTER_STATEMENT, 0),
-        (lambda: schemas.CERTIFICATE_FILTER, 0),
-    ),
-)
-
-CERTIFICATE_FILTER_STATEMENT_LIST: StaticSchema = (
-    16,
-    n0,
-    _CFSL,
-    0,
-    (_m,),
-    ((CERTIFICATE_FILTER_STATEMENT, 0),),
-)
-
-CERTIFICATE_MANAGER: StaticSchema = (
-    21,
-    n0,
-    _CMe,
-    {
-        _a: MappingProxyType({"name": "acm"}),
-        _a_: None,
-        _aw: MappingProxyType(
-            {
-                "sdkId": "ACM",
-                "endpointPrefix": "acm",
-                "arnNamespace": "acm",
-                "cloudTrailEventSource": "acm.amazonaws.com",
-                "cloudFormationName": "CertificateManager",
-            }
-        ),
-    },
 )

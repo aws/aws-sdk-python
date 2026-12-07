@@ -212,6 +212,7 @@ _OP = "OperationPreferences"
 _sT = "smithy.api#idempotencyToken"
 _CSIO = "CreateStackInstancesOutput"
 _OIAEE = "OperationIdAlreadyExistsException"
+_OIPE = "OperationInProgressException"
 _CSIre = "CreateStackInstances"
 _SRI = "StackRefactorId"
 _ICSSE = "InvalidChangeSetStatusException"
@@ -1022,7 +1023,7 @@ CREATE_STACK_INSTANCES: StaticOperationSchema = (
         lambda: schemas.INVALID_OPERATION_EXCEPTION,
         LIMIT_EXCEEDED_EXCEPTION,
         lambda: OPERATION_ID_ALREADY_EXISTS_EXCEPTION,
-        lambda: schemas.OPERATION_IN_PROGRESS_EXCEPTION,
+        lambda: OPERATION_IN_PROGRESS_EXCEPTION,
         lambda: schemas.STACK_SET_NOT_FOUND_EXCEPTION,
         lambda: schemas.STALE_REQUEST_EXCEPTION,
     ),
@@ -1037,6 +1038,21 @@ OPERATION_ID_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
         _sE: 409,
         _aQE: MappingProxyType(
             {"code": "OperationIdAlreadyExistsException", "httpResponseCode": 409}
+        ),
+    },
+    (_M,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
+
+OPERATION_IN_PROGRESS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _OIPE,
+    {
+        _smi: _c,
+        _sE: 409,
+        _aQE: MappingProxyType(
+            {"code": "OperationInProgressException", "httpResponseCode": 409}
         ),
     },
     (_M,),

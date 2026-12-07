@@ -50,6 +50,7 @@ _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
+_disab = "disabling"
 _VI = "VpcId"
 _vI = "vpcId"
 _dRr = "dryRun"
@@ -126,7 +127,6 @@ _ju = "jumpcloud"
 _TPT = "TrustProviderType"
 _TI = "TenantId"
 _PSKU = "PublicSigningKeyUrl"
-_smith = "smithy.api#sensitive"
 _SMta = "StateMessage"
 _sMta = "stateMessage"
 _CRFI = "CapacityReservationFleetId"
@@ -201,7 +201,7 @@ _fa____ = "federated-authentication"
 _CVAR = "ClientVpnAuthenticationRequest"
 _Ty = "Type"
 _ADc = "ActiveDirectory"
-_MA = "MutualAuthentication"
+_MAu = "MutualAuthentication"
 _FA = "FederatedAuthentication"
 _CVARL = "ClientVpnAuthenticationRequestList"
 _CCO = "ClientConnectOptions"
@@ -289,14 +289,7 @@ _cCCGRom = "com.amazonaws.ec2#CreateCustomerGatewayRequest"
 _BA = "BgpAsn"
 _DNe = "DeviceName"
 _BAE = "BgpAsnExtended"
-_cAe = "certificateArn"
-_dNe = "deviceName"
-_bAE = "bgpAsnExtended"
-_CGIu = "CustomerGatewayId"
-_cGIu = "customerGatewayId"
 _ty = "type"
-_iApd = "ipAddress"
-_bA = "bgpAsn"
 _CCGOr = "CreateCustomerGatewayOutput"
 _cCCGRoma = "com.amazonaws.ec2#CreateCustomerGatewayResult"
 _CCGr = "CreateCustomerGateway"
@@ -312,6 +305,14 @@ _BPAS = "BlockPublicAccessStates"
 _IGBM = "InternetGatewayBlockMode"
 _iGBM = "internetGatewayBlockMode"
 _SICBAS = "SubnetIpv6CidrBlockAssociationSet"
+_NFCT = "NetworkFirewallConnectivityType"
+_fle = "flexible"
+_oo = "outbound_only"
+_oo_ = "outbound-only"
+_bid = "bidirectional"
+_exclu = "exclude"
+_au_ = "az_unsupported"
+_au__ = "az-unsupported"
 _HT = "HostnameType"
 _PDNOOL = "PrivateDnsNameOptionsOnLaunch"
 _hT = "hostnameType"
@@ -337,6 +338,7 @@ _eDn = "enableDns64"
 _iN = "ipv6Native"
 _pDNOOL = "privateDnsNameOptionsOnLaunch"
 _bPAS = "blockPublicAccessStates"
+_nFCT = "networkFirewallConnectivityType"
 _AIAC = "AvailableIpAddressCount"
 _aIAC = "availableIpAddressCount"
 _DFA = "DefaultForAz"
@@ -371,6 +373,14 @@ _vECI = "vpcEncryptionControlId"
 _RE = "ResourceExclusions"
 _rE = "resourceExclusions"
 _VICBAS = "VpcIpv6CidrBlockAssociationSet"
+_FAi = "FirewallArn"
+_FMi = "FirewallMode"
+_FOS = "FirewallOnboardingStatus"
+_NFA = "NetworkFirewallAssociation"
+_fA = "firewallArn"
+_fOS = "firewallOnboardingStatus"
+_fMi = "firewallMode"
+_NFAS = "NetworkFirewallAssociationSet"
 _VSp = "VpcState"
 _ITnst = "InstanceTenancy"
 _iTns = "instanceTenancy"
@@ -378,31 +388,15 @@ _CBAS = "CidrBlockAssociationSet"
 _cBAS = "cidrBlockAssociationSet"
 _ECn = "EncryptionControl"
 _eCn = "encryptionControl"
+_NFAe = "NetworkFirewallAssociations"
+_nFAS = "networkFirewallAssociationSet"
 _dOI = "dhcpOptionsId"
 _CDVO = "CreateDefaultVpcOutput"
 _cCDVRo = "com.amazonaws.ec2#CreateDefaultVpcResult"
 _CDV = "CreateDefaultVpc"
-_SMC = "SensitiveMacCredentials"
 _CDMVOTI = "CreateDelegateMacVolumeOwnershipTaskInput"
 _cCDMVOTR = "com.amazonaws.ec2#CreateDelegateMacVolumeOwnershipTaskRequest"
 _MCa = "MacCredentials"
-_MMTI = "MacModificationTaskId"
-_MSIPSS = "MacSystemIntegrityProtectionSettingStatus"
-_MSIPC = "MacSystemIntegrityProtectionConfiguration"
-_AIp = "AppleInternal"
-_aIp = "appleInternal"
-_BSa = "BaseSystem"
-_bS = "baseSystem"
-_DReb = "DebuggingRestrictions"
-_dReb = "debuggingRestrictions"
-_DTR = "DTraceRestrictions"
-_dTR = "dTraceRestrictions"
-_FPi = "FilesystemProtections"
-_fPi = "filesystemProtections"
-_KS = "KextSigning"
-_kS = "kextSigning"
-_NP = "NvramProtections"
-_nP = "nvramProtections"
 _MMT = "MacModificationTask"
 _CDMVOTO = "CreateDelegateMacVolumeOwnershipTaskOutput"
 _cCDMVOTRo = "com.amazonaws.ec2#CreateDelegateMacVolumeOwnershipTaskResult"
@@ -633,7 +627,7 @@ CLIENT_VPN_AUTHENTICATION_REQUEST: StaticSchema = (
     n0,
     _CVAR,
     0,
-    (_Ty, _ADc, _MA, _FA),
+    (_Ty, _ADc, _MAu, _FA),
     (
         (CLIENT_VPN_AUTHENTICATION_TYPE, 0),
         (DIRECTORY_SERVICE_AUTHENTICATION_REQUEST, 0),
@@ -1086,7 +1080,7 @@ CREATE_CUSTOMER_GATEWAY_OUTPUT: StaticSchema = (
     _CCGOr,
     {_sSI: _cCCGRoma, _smit: None},
     (_CG,),
-    ((lambda: CUSTOMER_GATEWAY, {_aQN: _CG, _sN: _cG}),),
+    ((lambda: schemas.CUSTOMER_GATEWAY, {_aQN: _CG, _sN: _cG}),),
 )
 
 CREATE_CUSTOMER_GATEWAY: StaticOperationSchema = (
@@ -1097,25 +1091,6 @@ CREATE_CUSTOMER_GATEWAY: StaticOperationSchema = (
     CREATE_CUSTOMER_GATEWAY_INPUT,
     CREATE_CUSTOMER_GATEWAY_OUTPUT,
     (),
-)
-
-CUSTOMER_GATEWAY: StaticSchema = (
-    18,
-    n0,
-    _CG,
-    0,
-    (_CAe, _DNe, _Tag, _BAE, _CGIu, _St, _Ty, _IA, _BA),
-    (
-        (lambda: schemas.STRING, {_aQN: _CAe, _sN: _cAe}),
-        (lambda: schemas.STRING, {_aQN: _DNe, _sN: _dNe}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.STRING, {_aQN: _BAE, _sN: _bAE}),
-        (lambda: schemas.STRING, {_aQN: _CGIu, _sN: _cGIu}),
-        (lambda: schemas.STRING, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.STRING, {_aQN: _Ty, _sN: _ty}),
-        (lambda: schemas.STRING, {_aQN: _IA, _sN: _iApd}),
-        (lambda: schemas.STRING, {_aQN: _BA, _sN: _bA}),
-    ),
 )
 
 CREATE_DEFAULT_SUBNET_INPUT: StaticSchema = (
@@ -1178,6 +1153,21 @@ SUBNET_IPV6_CIDR_BLOCK_ASSOCIATION_SET: StaticSchema = (
     ((lambda: schemas.SUBNET_IPV6_CIDR_BLOCK_ASSOCIATION, {_sN: _i}),),
 )
 
+NETWORK_FIREWALL_CONNECTIVITY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _NFCT,
+    0,
+    (_fle, _oo, _bid, _exclu, _au_),
+    (
+        (-1, {_sV: _fle}),
+        (-1, {_sV: _oo_}),
+        (-1, {_sV: _bid}),
+        (-1, {_sV: _exclu}),
+        (-1, {_sV: _au__}),
+    ),
+)
+
 PRIVATE_DNS_NAME_OPTIONS_ON_LAUNCH: StaticSchema = (
     18,
     n0,
@@ -1227,6 +1217,7 @@ SUBNET: StaticSchema = (
         _PDNOOL,
         _BPAS,
         _Ty,
+        _NFCT,
         _SIu,
         _St,
         _VI,
@@ -1252,6 +1243,7 @@ SUBNET: StaticSchema = (
         (PRIVATE_DNS_NAME_OPTIONS_ON_LAUNCH, {_aQN: _PDNOOL, _sN: _pDNOOL}),
         (BLOCK_PUBLIC_ACCESS_STATES, {_aQN: _BPAS, _sN: _bPAS}),
         (lambda: schemas.STRING, {_aQN: _Ty, _sN: _ty}),
+        (NETWORK_FIREWALL_CONNECTIVITY_TYPE, {_aQN: _NFCT, _sN: _nFCT}),
         (lambda: schemas.STRING, {_aQN: _SIu, _sN: _sI}),
         (SUBNET_STATE, {_aQN: _St, _sN: _st}),
         (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
@@ -1388,6 +1380,48 @@ VPC_IPV6_CIDR_BLOCK_ASSOCIATION_SET: StaticSchema = (
     ((lambda: schemas.VPC_IPV6_CIDR_BLOCK_ASSOCIATION, {_sN: _i}),),
 )
 
+FIREWALL_ARN: StaticSchema = (3, n0, _FAi, 0)
+
+FIREWALL_MODE: StaticSchema = (
+    14,
+    n0,
+    _FMi,
+    0,
+    (_moni, _enf),
+    ((-1, {_sV: _moni}), (-1, {_sV: _enf})),
+)
+
+FIREWALL_ONBOARDING_STATUS: StaticSchema = (
+    14,
+    n0,
+    _FOS,
+    0,
+    (_p, _act, _disab),
+    ((-1, {_sV: _p}), (-1, {_sV: _act}), (-1, {_sV: _disab})),
+)
+
+NETWORK_FIREWALL_ASSOCIATION: StaticSchema = (
+    18,
+    n0,
+    _NFA,
+    0,
+    (_FAi, _FOS, _FMi),
+    (
+        (FIREWALL_ARN, {_aQN: _FAi, _sN: _fA}),
+        (FIREWALL_ONBOARDING_STATUS, {_aQN: _FOS, _sN: _fOS}),
+        (FIREWALL_MODE, {_aQN: _FMi, _sN: _fMi}),
+    ),
+)
+
+NETWORK_FIREWALL_ASSOCIATION_SET: StaticSchema = (
+    16,
+    n0,
+    _NFAS,
+    0,
+    (_me,),
+    ((NETWORK_FIREWALL_ASSOCIATION, {_sN: _i}),),
+)
+
 VPC_STATE: StaticSchema = (
     14,
     n0,
@@ -1402,7 +1436,7 @@ VPC: StaticSchema = (
     n0,
     _Vp,
     0,
-    (_OIw, _ITnst, _ICBAS, _CBAS, _ID, _ECn, _Tag, _BPAS, _VI, _St, _CB, _DOI),
+    (_OIw, _ITnst, _ICBAS, _CBAS, _ID, _ECn, _Tag, _BPAS, _NFAe, _VI, _St, _CB, _DOI),
     (
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
         (lambda: schemas.TENANCY, {_aQN: _ITnst, _sN: _iTns}),
@@ -1412,14 +1446,13 @@ VPC: StaticSchema = (
         (VPC_ENCRYPTION_CONTROL, {_aQN: _ECn, _sN: _eCn}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
         (BLOCK_PUBLIC_ACCESS_STATES, {_aQN: _BPAS, _sN: _bPAS}),
+        (NETWORK_FIREWALL_ASSOCIATION_SET, {_aQN: _NFAS, _sN: _nFAS}),
         (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
         (VPC_STATE, {_aQN: _St, _sN: _st}),
         (lambda: schemas.STRING, {_aQN: _CB, _sN: _cB}),
         (lambda: schemas.STRING, {_aQN: _DOI, _sN: _dOI}),
     ),
 )
-
-SENSITIVE_MAC_CREDENTIALS: StaticSchema = (3, n0, _SMC, 4)
 
 CREATE_DELEGATE_MAC_VOLUME_OWNERSHIP_TASK_INPUT: StaticSchema = (
     18,
@@ -1431,7 +1464,7 @@ CREATE_DELEGATE_MAC_VOLUME_OWNERSHIP_TASK_INPUT: StaticSchema = (
         (lambda: schemas.STRING, 2),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.INSTANCE_ID, {_sO: None, _smi: None}),
-        (SENSITIVE_MAC_CREDENTIALS, {_sO: None, _smi: None}),
+        (lambda: schemas.SENSITIVE_MAC_CREDENTIALS, {_sO: None, _smi: None}),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
     ),
 )
@@ -1453,35 +1486,6 @@ CREATE_DELEGATE_MAC_VOLUME_OWNERSHIP_TASK: StaticOperationSchema = (
     CREATE_DELEGATE_MAC_VOLUME_OWNERSHIP_TASK_INPUT,
     CREATE_DELEGATE_MAC_VOLUME_OWNERSHIP_TASK_OUTPUT,
     (),
-)
-
-MAC_MODIFICATION_TASK_ID: StaticSchema = (3, n0, _MMTI, 0)
-
-MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS: StaticSchema = (
-    14,
-    n0,
-    _MSIPSS,
-    0,
-    (_en, _d),
-    ((-1, {_sV: _en}), (-1, {_sV: _d})),
-)
-
-MAC_SYSTEM_INTEGRITY_PROTECTION_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _MSIPC,
-    0,
-    (_AIp, _BSa, _DReb, _DTR, _FPi, _KS, _NP, _Sta),
-    (
-        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _AIp, _sN: _aIp}),
-        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _BSa, _sN: _bS}),
-        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _DReb, _sN: _dReb}),
-        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _DTR, _sN: _dTR}),
-        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _FPi, _sN: _fPi}),
-        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _KS, _sN: _kS}),
-        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _NP, _sN: _nP}),
-        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _Sta, _sN: _sta}),
-    ),
 )
 
 VPC_ENCRYPTION_CONTROL_EXCLUSION_STATE_INPUT: StaticSchema = (

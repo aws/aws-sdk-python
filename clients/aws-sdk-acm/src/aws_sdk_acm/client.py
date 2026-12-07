@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
+from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import ACMConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -28,6 +29,8 @@ if TYPE_CHECKING:
         DeleteAcmeEndpointOutput,
         DeleteAcmeExternalAccountBindingOutput,
         DeleteCertificateOutput,
+        DeleteMemberCertificateAuthorityOutput,
+        DeleteMemberCertificateOutput,
         DescribeAcmeAccountOutput,
         DescribeAcmeDomainValidationOutput,
         DescribeAcmeEndpointOutput,
@@ -37,6 +40,8 @@ if TYPE_CHECKING:
         GetAccountConfigurationOutput,
         GetAcmeExternalAccountBindingCredentialsOutput,
         GetCertificateOutput,
+        GetInventoryConfigurationOutput,
+        GetInventoryInsightsOutput,
         ImportCertificateOutput,
         ListAcmeAccountsOutput,
         ListAcmeDomainValidationsOutput,
@@ -44,37 +49,46 @@ if TYPE_CHECKING:
         ListAcmeExternalAccountBindingsOutput,
         ListCertificateDomainValidationsOutput,
         ListCertificatesOutput,
+        ListInventoryFindingsOutput,
+        ListInventoryRelatedResourcesOutput,
+        ListInventoryUsagesOutput,
         ListTagsForCertificateOutput,
         ListTagsForResourceOutput,
         PutAccountConfigurationOutput,
+        PutInventoryConfigurationOutput,
         RemoveTagsFromCertificateOutput,
         RenewCertificateOutput,
+        RenewMemberCertificateOutput,
         RequestCertificateOutput,
         ResendValidationEmailOutput,
+        RestoreMemberCertificateAuthorityOutput,
         RevokeAcmeAccountOutput,
         RevokeAcmeExternalAccountBindingOutput,
         RevokeCertificateOutput,
+        RevokeMemberCertificateOutput,
+        RevokeMemberIssuedCertificateOutput,
         SearchCertificatesOutput,
+        SearchInventoryOutput,
         TagResourceOutput,
         UntagResourceOutput,
         UpdateAcmeDomainValidationOutput,
         UpdateAcmeEndpointOutput,
         UpdateCertificateOptionsOutput,
+        UpdateMemberCertificateAuthorityOutput,
+        UpdateMemberCertificateOptionsOutput,
     )
 
 
 logger = logging.getLogger(__name__)
 
 
-class ACMClient(Client[ACMConfig]):
+class ACMClient(AwsClient[ACMConfig]):
     """
     You can use Certificate Manager (ACM) to manage SSL/TLS certificates for
     your Amazon Web Services-based websites and applications. For more
     information about using ACM, see the [Certificate Manager User
     Guide](https://docs.aws.amazon.com/acm/latest/userguide/).
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def add_tags_to_certificate(
@@ -478,6 +492,109 @@ class ACMClient(Client[ACMConfig]):
         )
 
     @_overload
+    def delete_member_certificate(
+        self,
+        request: _models.DeleteMemberCertificateInput
+        | _models.DeleteMemberCertificateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteMemberCertificateOutput: ...
+
+    @_overload
+    def delete_member_certificate(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteMemberCertificateInputDict],
+    ) -> DeleteMemberCertificateOutput:
+        """
+        Deletes an AWS Certificate Manager (ACM) certificate in a member account
+        of the caller's organization. ACM applies the rules of its
+        DeleteCertificate operation, including when it cannot delete a
+        certificate. For details, see DeleteCertificate in the AWS Certificate
+        Manager API Reference. The caller must be the organization's management
+        account or its delegated administrator, Certificate actions for
+        organizations must be on, and the call must be made in the
+        organization's home Region. For every check and error, see
+        RenewMemberCertificate.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteMemberCertificateOutput`.
+        """
+
+    def delete_member_certificate(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteMemberCertificateOutput:
+        return self._invoke(
+            self._select_input(_models.DELETE_MEMBER_CERTIFICATE, args, kwargs),
+            _models.DELETE_MEMBER_CERTIFICATE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def delete_member_certificate_authority(
+        self,
+        request: _models.DeleteMemberCertificateAuthorityInput
+        | _models.DeleteMemberCertificateAuthorityInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteMemberCertificateAuthorityOutput: ...
+
+    @_overload
+    def delete_member_certificate_authority(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteMemberCertificateAuthorityInputDict],
+    ) -> DeleteMemberCertificateAuthorityOutput:
+        """
+        Deletes a private certificate authority (CA) in a member account of the
+        caller's organization. AWS Private Certificate Authority (AWS Private
+        CA) applies the rules of its DeleteCertificateAuthority operation,
+        including which CA states can be deleted and how long a deleted CA can
+        be restored. For details, see DeleteCertificateAuthority in the AWS
+        Private CA API Reference. The caller must be the organization's
+        management account or its delegated administrator, Certificate actions
+        for organizations must be on, and the call must be made in the
+        organization's home Region. For every check and error, see
+        UpdateMemberCertificateAuthority.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteMemberCertificateAuthorityOutput`.
+        """
+
+    def delete_member_certificate_authority(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteMemberCertificateAuthorityOutput:
+        return self._invoke(
+            self._select_input(
+                _models.DELETE_MEMBER_CERTIFICATE_AUTHORITY, args, kwargs
+            ),
+            _models.DELETE_MEMBER_CERTIFICATE_AUTHORITY,
+            [],
+            plugins,
+        )
+
+    @_overload
     def describe_acme_account(
         self,
         request: _models.DescribeAcmeAccountInput
@@ -566,6 +683,161 @@ class ACMClient(Client[ACMConfig]):
         )
 
     @_overload
+    def wait_until_acme_domain_validation_deleted(
+        self,
+        request: _models.DescribeAcmeDomainValidationInput
+        | _models.DescribeAcmeDomainValidationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeAcmeDomainValidationOutput | None: ...
+
+    @_overload
+    def wait_until_acme_domain_validation_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeAcmeDomainValidationInputDict],
+    ) -> _models.DescribeAcmeDomainValidationOutput | None:
+        """
+        Wait until an ACME domain validation has been deleted.
+
+        Polls `describe_acme_domain_validation` until the AcmeDomainValidationDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `DescribeAcmeDomainValidationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_acme_domain_validation_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeAcmeDomainValidationOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_ACME_DOMAIN_VALIDATION, args, kwargs
+                ),
+                _models.DESCRIBE_ACME_DOMAIN_VALIDATION,
+            ),
+            _models.DESCRIBE_ACME_DOMAIN_VALIDATION,
+            self.describe_acme_domain_validation,
+            "AcmeDomainValidationDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_acme_domain_validation_validated(
+        self,
+        request: _models.DescribeAcmeDomainValidationInput
+        | _models.DescribeAcmeDomainValidationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeAcmeDomainValidationOutput | None: ...
+
+    @_overload
+    def wait_until_acme_domain_validation_validated(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeAcmeDomainValidationInputDict],
+    ) -> _models.DescribeAcmeDomainValidationOutput | None:
+        """
+        Wait until an ACME domain validation reaches a terminal validation
+        state.
+
+        Polls `describe_acme_domain_validation` until the AcmeDomainValidationValidated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `DescribeAcmeDomainValidationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_acme_domain_validation_validated(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeAcmeDomainValidationOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_ACME_DOMAIN_VALIDATION, args, kwargs
+                ),
+                _models.DESCRIBE_ACME_DOMAIN_VALIDATION,
+            ),
+            _models.DESCRIBE_ACME_DOMAIN_VALIDATION,
+            self.describe_acme_domain_validation,
+            "AcmeDomainValidationValidated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_acme_endpoint(
         self,
         request: _models.DescribeAcmeEndpointInput
@@ -607,6 +879,156 @@ class ACMClient(Client[ACMConfig]):
             _models.DESCRIBE_ACME_ENDPOINT,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_acme_endpoint_active(
+        self,
+        request: _models.DescribeAcmeEndpointInput
+        | _models.DescribeAcmeEndpointInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeAcmeEndpointOutput | None: ...
+
+    @_overload
+    def wait_until_acme_endpoint_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeAcmeEndpointInputDict],
+    ) -> _models.DescribeAcmeEndpointOutput | None:
+        """
+        Wait until an ACME endpoint has finished provisioning and is ACTIVE.
+
+        Polls `describe_acme_endpoint` until the AcmeEndpointActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `DescribeAcmeEndpointOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_acme_endpoint_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeAcmeEndpointOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ACME_ENDPOINT, args, kwargs),
+                _models.DESCRIBE_ACME_ENDPOINT,
+            ),
+            _models.DESCRIBE_ACME_ENDPOINT,
+            self.describe_acme_endpoint,
+            "AcmeEndpointActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_acme_endpoint_deleted(
+        self,
+        request: _models.DescribeAcmeEndpointInput
+        | _models.DescribeAcmeEndpointInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeAcmeEndpointOutput | None: ...
+
+    @_overload
+    def wait_until_acme_endpoint_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeAcmeEndpointInputDict],
+    ) -> _models.DescribeAcmeEndpointOutput | None:
+        """
+        Wait until an ACME endpoint has been deleted.
+
+        Polls `describe_acme_endpoint` until the AcmeEndpointDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `DescribeAcmeEndpointOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_acme_endpoint_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeAcmeEndpointOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ACME_ENDPOINT, args, kwargs),
+                _models.DESCRIBE_ACME_ENDPOINT,
+            ),
+            _models.DESCRIBE_ACME_ENDPOINT,
+            self.describe_acme_endpoint,
+            "AcmeEndpointDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -698,6 +1120,79 @@ class ACMClient(Client[ACMConfig]):
             _models.DESCRIBE_CERTIFICATE,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_certificate_validated(
+        self,
+        request: _models.DescribeCertificateInput
+        | _models.DescribeCertificateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeCertificateOutput | None: ...
+
+    @_overload
+    def wait_until_certificate_validated(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeCertificateInputDict],
+    ) -> _models.DescribeCertificateOutput | None:
+        """
+        Polls `describe_certificate` until the CertificateValidated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 60.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeCertificateOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_certificate_validated(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeCertificateOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CERTIFICATE, args, kwargs),
+                _models.DESCRIBE_CERTIFICATE,
+            ),
+            _models.DESCRIBE_CERTIFICATE,
+            self.describe_certificate,
+            "CertificateValidated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -894,6 +1389,129 @@ class ACMClient(Client[ACMConfig]):
         )
 
     @_overload
+    def get_inventory_configuration(
+        self,
+        request: _models.GetInventoryConfigurationInput
+        | _models.GetInventoryConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetInventoryConfigurationOutput: ...
+
+    @_overload
+    def get_inventory_configuration(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetInventoryConfigurationInputDict],
+    ) -> GetInventoryConfigurationOutput:
+        """
+        Returns the organization's configuration for Certificate inventory for
+        organizations. The certificate inventory is the set of certificates
+        observed in the organization's accounts. The configuration says which
+        Regions and accounts are collected, how long data is kept, and whether
+        collection is on. It also shows how far setup has progressed, the
+        organization's AWS Certificate Manager (ACM) plan (Essentials or Pro),
+        and whether Certificate actions for organizations are on. Certificate
+        actions are the operations that act on certificates and certificate
+        authorities in the organization's member accounts. The caller must be
+        the organization's management account or its delegated administrator.
+        If the caller's account is not in an organization, or the caller is
+        neither of these accounts, the operation returns AccessDeniedException.
+        The message names the unmet condition. Before the first
+        PutInventoryConfiguration call, the operation returns
+        ResourceNotFoundException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetInventoryConfigurationOutput`.
+        """
+
+    def get_inventory_configuration(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetInventoryConfigurationOutput:
+        return self._invoke(
+            self._select_input(_models.GET_INVENTORY_CONFIGURATION, args, kwargs),
+            _models.GET_INVENTORY_CONFIGURATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def get_inventory_insights(
+        self,
+        request: _models.GetInventoryInsightsInput
+        | _models.GetInventoryInsightsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetInventoryInsightsOutput: ...
+
+    @_overload
+    def get_inventory_insights(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetInventoryInsightsInputDict],
+    ) -> GetInventoryInsightsOutput:
+        """
+        Returns certificate counts from Certificate inventory for organizations,
+        broken down by the requested aggregates. The certificate inventory is
+        the set of certificates observed in the organization's accounts. An
+        aggregate groups the count by one property, such as Region or key
+        algorithm. Every aggregate except EXPIRY_WINDOW is ranked: it lists
+        groups largest first and omits empty groups. The counts are precomputed,
+        so the response and each aggregate result carry their own UpdatedAt,
+        which can be earlier than the request. For a count under any other
+        filter, use SearchInventory, whose TotalCount is computed at query time.
+        Each aggregate is computed on its own, so one aggregate can be FAILED
+        while the others are COMPLETE. Before the first
+        PutInventoryConfiguration call, and while ProvisioningStatus is
+        ENABLING, the counts might not be computed yet. Until they are,
+        CertificateCount is 0 and UpdatedAt is absent. Ranked aggregates are
+        COMPLETE with an empty Groups list. EXPIRY_WINDOW is FAILED until the
+        first daily EXPIRY_WINDOW computation has run. While Status is DISABLED,
+        retained data is served until retention removes it. The caller must be
+        the organization's management account or its delegated administrator.
+        If the caller's account is not in an organization, or the caller is
+        neither of these accounts, the operation returns AccessDeniedException.
+        The message names the unmet condition. GetInventoryInsights does not
+        return ResourceNotFoundException. Before the first
+        PutInventoryConfiguration call, only the management account can call it;
+        a delegated administrator receives AccessDeniedException. A repeated
+        aggregate returns ValidationException. An entry that selects no
+        aggregate, or more than one, also returns ValidationException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetInventoryInsightsOutput`.
+        """
+
+    def get_inventory_insights(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetInventoryInsightsOutput:
+        return self._invoke(
+            self._select_input(_models.GET_INVENTORY_INSIGHTS, args, kwargs),
+            _models.GET_INVENTORY_INSIGHTS,
+            [],
+            plugins,
+        )
+
+    @_overload
     def import_certificate(
         self,
         request: _models.ImportCertificateInput | _models.ImportCertificateInputDict,
@@ -1035,6 +1653,67 @@ class ACMClient(Client[ACMConfig]):
         )
 
     @_overload
+    def paginate_list_acme_accounts(
+        self,
+        request: _models.ListAcmeAccountsInput | _models.ListAcmeAccountsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListAcmeAccountsOutput, _models.AcmeAccountSummary]: ...
+
+    @_overload
+    def paginate_list_acme_accounts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAcmeAccountsInputDict],
+    ) -> ItemPaginator[_models.ListAcmeAccountsOutput, _models.AcmeAccountSummary]:
+        """
+        Iterates the pages of the ListAcmeAccounts operation.
+
+        Takes the same request as `list_acme_accounts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAcmeAccountsOutput` pages.
+        """
+
+    def paginate_list_acme_accounts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListAcmeAccountsOutput, _models.AcmeAccountSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACME_ACCOUNTS, args, kwargs),
+                _models.LIST_ACME_ACCOUNTS,
+            ),
+            self.list_acme_accounts,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("acme_accounts",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_acme_domain_validations(
         self,
         request: _models.ListAcmeDomainValidationsInput
@@ -1074,6 +1753,74 @@ class ACMClient(Client[ACMConfig]):
             _models.LIST_ACME_DOMAIN_VALIDATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_acme_domain_validations(
+        self,
+        request: _models.ListAcmeDomainValidationsInput
+        | _models.ListAcmeDomainValidationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListAcmeDomainValidationsOutput, _models.AcmeDomainValidationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_acme_domain_validations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAcmeDomainValidationsInputDict],
+    ) -> ItemPaginator[
+        _models.ListAcmeDomainValidationsOutput, _models.AcmeDomainValidationSummary
+    ]:
+        """
+        Iterates the pages of the ListAcmeDomainValidations operation.
+
+        Takes the same request as `list_acme_domain_validations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAcmeDomainValidationsOutput` pages.
+        """
+
+    def paginate_list_acme_domain_validations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListAcmeDomainValidationsOutput, _models.AcmeDomainValidationSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACME_DOMAIN_VALIDATIONS, args, kwargs),
+                _models.LIST_ACME_DOMAIN_VALIDATIONS,
+            ),
+            self.list_acme_domain_validations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("acme_domain_validations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1119,6 +1866,69 @@ class ACMClient(Client[ACMConfig]):
         )
 
     @_overload
+    def paginate_list_acme_endpoints(
+        self,
+        request: _models.ListAcmeEndpointsInput | _models.ListAcmeEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListAcmeEndpointsOutput, _models.AcmeEndpointSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_acme_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAcmeEndpointsInputDict],
+    ) -> ItemPaginator[_models.ListAcmeEndpointsOutput, _models.AcmeEndpointSummary]:
+        """
+        Iterates the pages of the ListAcmeEndpoints operation.
+
+        Takes the same request as `list_acme_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAcmeEndpointsOutput` pages.
+        """
+
+    def paginate_list_acme_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListAcmeEndpointsOutput, _models.AcmeEndpointSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACME_ENDPOINTS, args, kwargs),
+                _models.LIST_ACME_ENDPOINTS,
+            ),
+            self.list_acme_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("acme_endpoints",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_acme_external_account_bindings(
         self,
         request: _models.ListAcmeExternalAccountBindingsInput
@@ -1161,6 +1971,79 @@ class ACMClient(Client[ACMConfig]):
             _models.LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_acme_external_account_bindings(
+        self,
+        request: _models.ListAcmeExternalAccountBindingsInput
+        | _models.ListAcmeExternalAccountBindingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListAcmeExternalAccountBindingsOutput,
+        _models.AcmeExternalAccountBindingSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_acme_external_account_bindings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAcmeExternalAccountBindingsInputDict],
+    ) -> ItemPaginator[
+        _models.ListAcmeExternalAccountBindingsOutput,
+        _models.AcmeExternalAccountBindingSummary,
+    ]:
+        """
+        Iterates the pages of the ListAcmeExternalAccountBindings operation.
+
+        Takes the same request as `list_acme_external_account_bindings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAcmeExternalAccountBindingsOutput` pages.
+        """
+
+    def paginate_list_acme_external_account_bindings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListAcmeExternalAccountBindingsOutput,
+        _models.AcmeExternalAccountBindingSummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS, args, kwargs
+                ),
+                _models.LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS,
+            ),
+            self.list_acme_external_account_bindings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("external_account_bindings",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1213,6 +2096,76 @@ class ACMClient(Client[ACMConfig]):
         )
 
     @_overload
+    def paginate_list_certificate_domain_validations(
+        self,
+        request: _models.ListCertificateDomainValidationsInput
+        | _models.ListCertificateDomainValidationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListCertificateDomainValidationsOutput, _models.DomainValidationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_certificate_domain_validations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCertificateDomainValidationsInputDict],
+    ) -> ItemPaginator[
+        _models.ListCertificateDomainValidationsOutput, _models.DomainValidationSummary
+    ]:
+        """
+        Iterates the pages of the ListCertificateDomainValidations operation.
+
+        Takes the same request as `list_certificate_domain_validations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCertificateDomainValidationsOutput` pages.
+        """
+
+    def paginate_list_certificate_domain_validations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListCertificateDomainValidationsOutput, _models.DomainValidationSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_CERTIFICATE_DOMAIN_VALIDATIONS, args, kwargs
+                ),
+                _models.LIST_CERTIFICATE_DOMAIN_VALIDATIONS,
+            ),
+            self.list_certificate_domain_validations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("domain_validation_summary_list",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_certificates(
         self,
         request: _models.ListCertificatesInput | _models.ListCertificatesInputDict,
@@ -1239,6 +2192,11 @@ class ACMClient(Client[ACMConfig]):
             By default, this action does not return certificates with a
             `CertificateKeyPairOrigin` of `ACME`. To include ACME certificates,
             specify `ACME` in the `CertificateKeyPairOrigins` filter.
+        Note:
+            By default, this action does not return certificates with a
+            `RootHierarchyType` of `N2_AMAZON_MANAGED` or `N2_SFG2_AMAZON_MANAGED`.
+            To list only Amazon N2 certificates, specify one or both of these values
+            in the `RootHierarchyTypes` filter.
 
         Args:
             plugins:
@@ -1259,6 +2217,449 @@ class ACMClient(Client[ACMConfig]):
             _models.LIST_CERTIFICATES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_certificates(
+        self,
+        request: _models.ListCertificatesInput | _models.ListCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListCertificatesOutput, _models.CertificateSummary]: ...
+
+    @_overload
+    def paginate_list_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCertificatesInputDict],
+    ) -> ItemPaginator[_models.ListCertificatesOutput, _models.CertificateSummary]:
+        """
+        Iterates the pages of the ListCertificates operation.
+
+        Takes the same request as `list_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCertificatesOutput` pages.
+        """
+
+    def paginate_list_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListCertificatesOutput, _models.CertificateSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CERTIFICATES, args, kwargs),
+                _models.LIST_CERTIFICATES,
+            ),
+            self.list_certificates,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("certificate_summary_list",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def list_inventory_findings(
+        self,
+        request: _models.ListInventoryFindingsInput
+        | _models.ListInventoryFindingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListInventoryFindingsOutput: ...
+
+    @_overload
+    def list_inventory_findings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListInventoryFindingsInputDict],
+    ) -> ListInventoryFindingsOutput:
+        """
+        Lists the open findings for one certificate. Returns one page of
+        findings and the total number of findings. A finding says that a
+        certificate series has a problem you can fix, and how severe it is. A
+        series is the set of certificates that one AWS Certificate Manager (ACM)
+        certificate holds across renewals and reimports. A certificate's
+        findings are the open findings of every series in which it is a current
+        certificate. A rule that passes or does not apply produces no finding,
+        so a certificate with no problems returns an empty list. Findings are
+        sorted by severity, highest first, and then by RuleId in alphabetical
+        order. Ties are broken in a fixed order that is unique to each finding,
+        so paging returns every finding at least once. A finding can change
+        while you page, for example when its severity rises. Then it is returned
+        again, with its new values, at the top of a later page. Its FindingId
+        does not change, so you can replace the copy you already have. To read
+        the next page, repeat the request with the NextToken from the previous
+        response. Keep the same CertificateIdentifier and Severity. A NextToken
+        from a request with a different CertificateIdentifier or Severity
+        returns ValidationException. Every response also reports the
+        certificate's HighestFindingSeverity. It is NOT_EVALUATED until the
+        certificate's findings have been evaluated. The caller must be the
+        organization's management account or its delegated administrator. If
+        the caller's account is not in an organization, or the caller is
+        neither of these accounts, the operation returns AccessDeniedException.
+        The message names the unmet condition. The operation returns
+        ResourceNotFoundException in two cases, each with its own message: - The
+        inventory is not configured: no PutInventoryConfiguration call has
+        run. - The inventory has no certificate with the identifier. Do not
+        match on the message to tell the cases apart. GetInventoryConfiguration
+        says whether the inventory is configured. Before the first
+        PutInventoryConfiguration call, only the management account can call it;
+        a delegated administrator receives AccessDeniedException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListInventoryFindingsOutput`.
+        """
+
+    def list_inventory_findings(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListInventoryFindingsOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_INVENTORY_FINDINGS, args, kwargs),
+            _models.LIST_INVENTORY_FINDINGS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_inventory_findings(
+        self,
+        request: _models.ListInventoryFindingsInput
+        | _models.ListInventoryFindingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListInventoryFindingsOutput, _models.InventoryFinding
+    ]: ...
+
+    @_overload
+    def paginate_list_inventory_findings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInventoryFindingsInputDict],
+    ) -> ItemPaginator[_models.ListInventoryFindingsOutput, _models.InventoryFinding]:
+        """
+        Iterates the pages of the ListInventoryFindings operation.
+
+        Takes the same request as `list_inventory_findings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInventoryFindingsOutput` pages.
+        """
+
+    def paginate_list_inventory_findings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListInventoryFindingsOutput, _models.InventoryFinding]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INVENTORY_FINDINGS, args, kwargs),
+                _models.LIST_INVENTORY_FINDINGS,
+            ),
+            self.list_inventory_findings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("findings",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def list_inventory_related_resources(
+        self,
+        request: _models.ListInventoryRelatedResourcesInput
+        | _models.ListInventoryRelatedResourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListInventoryRelatedResourcesOutput: ...
+
+    @_overload
+    def list_inventory_related_resources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListInventoryRelatedResourcesInputDict],
+    ) -> ListInventoryRelatedResourcesOutput:
+        """
+        Lists the resources that one certificate maps to: AWS Certificate
+        Manager certificates, AWS Private Certificate Authority (AWS Private CA)
+        certificates, and AWS Private CA certificate authorities. Returns one
+        page of related resources and the total number of related resources.
+        Related resources are sorted by ResourceArn, in ascending order. To read
+        the next page, repeat the request with the NextToken from the previous
+        response and the same CertificateIdentifier. A NextToken from a request
+        for a different certificate returns ValidationException. The caller must
+        be the organization's management account or its delegated
+        administrator. If the caller's account is not in an organization, or
+        the caller is neither of these accounts, the operation returns
+        AccessDeniedException. The message names the unmet condition. The
+        operation returns ResourceNotFoundException before the first
+        PutInventoryConfiguration call. Until then, only the management account
+        can call it; a delegated administrator receives AccessDeniedException.
+        It also returns ResourceNotFoundException when the inventory has no
+        certificate with the identifier.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListInventoryRelatedResourcesOutput`.
+        """
+
+    def list_inventory_related_resources(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListInventoryRelatedResourcesOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_INVENTORY_RELATED_RESOURCES, args, kwargs),
+            _models.LIST_INVENTORY_RELATED_RESOURCES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_inventory_related_resources(
+        self,
+        request: _models.ListInventoryRelatedResourcesInput
+        | _models.ListInventoryRelatedResourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListInventoryRelatedResourcesOutput, _models.InventoryRelatedResource
+    ]: ...
+
+    @_overload
+    def paginate_list_inventory_related_resources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInventoryRelatedResourcesInputDict],
+    ) -> ItemPaginator[
+        _models.ListInventoryRelatedResourcesOutput, _models.InventoryRelatedResource
+    ]:
+        """
+        Iterates the pages of the ListInventoryRelatedResources operation.
+
+        Takes the same request as `list_inventory_related_resources`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInventoryRelatedResourcesOutput` pages.
+        """
+
+    def paginate_list_inventory_related_resources(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListInventoryRelatedResourcesOutput, _models.InventoryRelatedResource
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_INVENTORY_RELATED_RESOURCES, args, kwargs
+                ),
+                _models.LIST_INVENTORY_RELATED_RESOURCES,
+            ),
+            self.list_inventory_related_resources,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("related_resources",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def list_inventory_usages(
+        self,
+        request: _models.ListInventoryUsagesInput
+        | _models.ListInventoryUsagesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListInventoryUsagesOutput: ...
+
+    @_overload
+    def list_inventory_usages(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListInventoryUsagesInputDict],
+    ) -> ListInventoryUsagesOutput:
+        """
+        Lists the places where one certificate was observed in use, such as load
+        balancers and Amazon CloudFront distributions. Returns one page of
+        usages and the total number of usages. Usages are sorted by target, in
+        ascending order. To read the next page, repeat the request with the
+        NextToken from the previous response and the same CertificateIdentifier.
+        A NextToken from a request for a different certificate returns
+        ValidationException. The caller must be the organization's management
+        account or its delegated administrator. If the caller's account is not
+        in an organization, or the caller is neither of these accounts, the
+        operation returns AccessDeniedException. The message names the unmet
+        condition. The operation returns ResourceNotFoundException before the
+        first PutInventoryConfiguration call. Until then, only the management
+        account can call it; a delegated administrator receives
+        AccessDeniedException. It also returns ResourceNotFoundException when
+        the inventory has no certificate with the identifier.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListInventoryUsagesOutput`.
+        """
+
+    def list_inventory_usages(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListInventoryUsagesOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_INVENTORY_USAGES, args, kwargs),
+            _models.LIST_INVENTORY_USAGES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_inventory_usages(
+        self,
+        request: _models.ListInventoryUsagesInput
+        | _models.ListInventoryUsagesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListInventoryUsagesOutput, _models.InventoryUsage]: ...
+
+    @_overload
+    def paginate_list_inventory_usages(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInventoryUsagesInputDict],
+    ) -> ItemPaginator[_models.ListInventoryUsagesOutput, _models.InventoryUsage]:
+        """
+        Iterates the pages of the ListInventoryUsages operation.
+
+        Takes the same request as `list_inventory_usages`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInventoryUsagesOutput` pages.
+        """
+
+    def paginate_list_inventory_usages(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListInventoryUsagesOutput, _models.InventoryUsage]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INVENTORY_USAGES, args, kwargs),
+                _models.LIST_INVENTORY_USAGES,
+            ),
+            self.list_inventory_usages,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("usages",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1409,6 +2810,117 @@ class ACMClient(Client[ACMConfig]):
         )
 
     @_overload
+    def put_inventory_configuration(
+        self,
+        request: _models.PutInventoryConfigurationInput
+        | _models.PutInventoryConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutInventoryConfigurationOutput: ...
+
+    @_overload
+    def put_inventory_configuration(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutInventoryConfigurationInputDict],
+    ) -> PutInventoryConfigurationOutput:
+        """
+        Sets the organization's configuration for Certificate inventory for
+        organizations, and returns it. The certificate inventory is the set of
+        certificates observed in the organization's accounts. The first call
+        with Status ENABLED creates the configuration. The Region of that call
+        becomes the home Region, and later calls must be made there. Setup in
+        the organization's accounts continues after the call returns. To follow
+        it, read ProvisioningStatus with GetInventoryConfiguration. The caller
+        must be the organization's management account or its delegated
+        administrator in AWS Organizations. Otherwise, the operation returns
+        AccessDeniedException. The first call starts the organization's AWS
+        Certificate Manager (ACM) plan (Essentials or Pro), so only the
+        management account can make it. A delegated administrator can make later
+        calls as soon as it is registered. The call does not require that AWS
+        Organizations trusted access is on, that all features are enabled in the
+        organization, or that a delegated administrator is registered. Setup
+        requires them. If a requirement is not met, GetInventoryConfiguration
+        shows ProvisioningStatus FAILED, with a reason code and a message. The
+        operation returns ConflictException for these calls: - A first call with
+        Status DISABLED. - A call from a Region other than the home Region. - A
+        call while a previous change is still being set up, unless it repeats
+        the stored configuration. DataRetentionDays is not kept when you omit
+        it. A call without it sets retention to 90 days, even if a different
+        value is stored. LifecycleManagement turns Certificate actions for
+        organizations on or off. Certificate actions are the operations that act
+        on certificates and certificate authorities in the organization's
+        member accounts. Omit LifecycleManagement to keep the stored value. The
+        first call can turn certificate actions on, and no registered delegated
+        administrator is needed. Status DISABLED also turns certificate actions
+        off. Turning them on while Status is DISABLED returns
+        ValidationException. To follow setup in the member accounts, read
+        LifecycleManagement.ProvisioningStatus with GetInventoryConfiguration.
+        ExpiryNotification sets certificate expiry notifications. Omit it to
+        keep the stored setting, or set Enabled to false to turn notifications
+        off. With Enabled true, Channel and TopicArn are required. The topic
+        must be a standard (non-FIFO) Amazon SNS topic in the management account
+        and the home Region. It must also be in the partition of the endpoint
+        you call. Otherwise, the operation returns ValidationException. Each
+        save with Enabled true verifies the topic again after the call returns.
+        To follow it, read LastDeliveryStatus with GetInventoryConfiguration. A
+        call that repeats the stored configuration returns it, even while a
+        previous change is still being set up. To retry a failed setup, repeat
+        the call with Status ENABLED after ProvisioningStatus is FAILED. With
+        ExpiryNotification Enabled true, a repeated call also verifies the topic
+        again. InventoryTier names the organization's ACM plan: Essentials or
+        Pro. It is optional. Omit it to keep the current plan. While the
+        organization has no plan, such as on the first call, a call with Status
+        ENABLED must name one. Otherwise, it returns ValidationException. With
+        Status ENABLED, the named plan is the plan to subscribe to. The first
+        plan and a higher plan take effect immediately. A lower plan takes
+        effect at the end of the billing period. With Status DISABLED,
+        InventoryTier is ignored. Certificate actions turn off immediately. The
+        plan ends at the end of the billing period, and collection stays on
+        until then. Repeating the DISABLED call before then does not change the
+        plan again. If the organization has no plan, a DISABLED call turns
+        collection off immediately. Until the plan ends, a Status ENABLED call
+        that omits InventoryTier leaves the end in place. To read the scheduled
+        end, use InventoryTierConfiguration.ScheduledChange in
+        GetInventoryConfiguration. A call that names the ending plan returns
+        ConflictException. A call that names the other plan replaces the
+        scheduled end with that plan. A scheduled downgrade cannot be taken back
+        either. While one is scheduled, a call that names the plan in effect
+        returns ConflictException. Only the management account can start,
+        change, or end the plan. A delegated administrator call that would do so
+        returns AccessDeniedException. A delegated administrator call succeeds
+        when it omits InventoryTier or names the plan last requested. While the
+        plan is scheduled to end, there is no requested plan, so a delegated
+        administrator call that names any plan returns AccessDeniedException.
+        The response does not include the plan. Read InventoryTierConfiguration
+        with GetInventoryConfiguration, which can take a few seconds to show a
+        change.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutInventoryConfigurationOutput`.
+        """
+
+    def put_inventory_configuration(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutInventoryConfigurationOutput:
+        return self._invoke(
+            self._select_input(_models.PUT_INVENTORY_CONFIGURATION, args, kwargs),
+            _models.PUT_INVENTORY_CONFIGURATION,
+            [],
+            plugins,
+        )
+
+    @_overload
     def remove_tags_from_certificate(
         self,
         request: _models.RemoveTagsFromCertificateInput
@@ -1506,6 +3018,88 @@ class ACMClient(Client[ACMConfig]):
         return self._invoke(
             self._select_input(_models.RENEW_CERTIFICATE, args, kwargs),
             _models.RENEW_CERTIFICATE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def renew_member_certificate(
+        self,
+        request: _models.RenewMemberCertificateInput
+        | _models.RenewMemberCertificateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> RenewMemberCertificateOutput: ...
+
+    @_overload
+    def renew_member_certificate(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.RenewMemberCertificateInputDict],
+    ) -> RenewMemberCertificateOutput:
+        """
+        Renews an AWS Certificate Manager (ACM) certificate in a member account
+        of the caller's organization. ACM applies the rules of its
+        RenewCertificate operation, including which certificates it can renew.
+        For details, see RenewCertificate in the AWS Certificate Manager API
+        Reference. The caller must be the organization's management account or
+        its delegated administrator. The operation acts in the member account
+        and Region that the certificate ARN names. It returns
+        AccessDeniedException in these cases, and, except where noted, the
+        message names the unmet condition: - The caller's account is not in an
+        organization, or the organization is not active in AWS Certificate
+        Manager. - The caller is neither the management account nor the
+        delegated administrator. - The certificate is in the caller's own
+        account. Call the ACM operation in that account instead. - The
+        organization has no certificate inventory configuration. - Certificate
+        actions for organizations are turned off. Certificate actions are the
+        operations that act on certificates and certificate authorities in
+        member accounts. Turn them on with LifecycleManagement in
+        PutInventoryConfiguration. - The certificate's Region is outside the
+        RegionalScope of the configuration. - The certificate's account is not
+        an active member of the organization, or is outside the AccountScope of
+        the configuration. - The Regions enabled for the certificate's account
+        are not recorded yet. - AWS Certificate Manager is not authorized to act
+        in the certificate's account, because the account is not in the
+        organization or access setup there has not finished. If member
+        operations are not available in the Region you call, the operation
+        returns AccessDeniedException with the message Unauthorized, before any
+        of the checks above. An ARN that is malformed, does not name an ACM
+        certificate, is in another partition, or names an unknown Region also
+        returns AccessDeniedException with the message Unauthorized. A call
+        outside the organization's home Region returns
+        ResourceNotFoundException, and the message names the home Region. A
+        certificate ARN whose Region is not enabled for its account, or where
+        ACM is not available, returns ValidationException. A certificate ARN
+        that is too long for the operation to act on, even within the length
+        limit of CertificateArn, also returns ValidationException. Errors that
+        ACM returns in the member account are returned as these errors: -
+        ResourceNotFoundException: ACM did not find the certificate. -
+        ConflictException: ACM reports a conflict, such as a certificate state
+        that does not allow the change. - ValidationException: ACM rejects the
+        request, or reports that a quota is reached. - ThrottlingException: ACM
+        throttles the call. Any other error returns InternalServerException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `RenewMemberCertificateOutput`.
+        """
+
+    def renew_member_certificate(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> RenewMemberCertificateOutput:
+        return self._invoke(
+            self._select_input(_models.RENEW_MEMBER_CERTIFICATE, args, kwargs),
+            _models.RENEW_MEMBER_CERTIFICATE,
             [],
             plugins,
         )
@@ -1623,6 +3217,58 @@ class ACMClient(Client[ACMConfig]):
         return self._invoke(
             self._select_input(_models.RESEND_VALIDATION_EMAIL, args, kwargs),
             _models.RESEND_VALIDATION_EMAIL,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def restore_member_certificate_authority(
+        self,
+        request: _models.RestoreMemberCertificateAuthorityInput
+        | _models.RestoreMemberCertificateAuthorityInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> RestoreMemberCertificateAuthorityOutput: ...
+
+    @_overload
+    def restore_member_certificate_authority(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.RestoreMemberCertificateAuthorityInputDict],
+    ) -> RestoreMemberCertificateAuthorityOutput:
+        """
+        Restores a deleted private certificate authority (CA) in a member
+        account of the caller's organization. AWS Private Certificate Authority
+        (AWS Private CA) applies the rules of its RestoreCertificateAuthority
+        operation, including which CAs can be restored and until when. For
+        details, see RestoreCertificateAuthority in the AWS Private CA API
+        Reference. The caller must be the organization's management account or
+        its delegated administrator, Certificate actions for organizations must
+        be on, and the call must be made in the organization's home Region. For
+        every check and error, see UpdateMemberCertificateAuthority.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `RestoreMemberCertificateAuthorityOutput`.
+        """
+
+    def restore_member_certificate_authority(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> RestoreMemberCertificateAuthorityOutput:
+        return self._invoke(
+            self._select_input(
+                _models.RESTORE_MEMBER_CERTIFICATE_AUTHORITY, args, kwargs
+            ),
+            _models.RESTORE_MEMBER_CERTIFICATE_AUTHORITY,
             [],
             plugins,
         )
@@ -1763,6 +3409,106 @@ class ACMClient(Client[ACMConfig]):
         )
 
     @_overload
+    def revoke_member_certificate(
+        self,
+        request: _models.RevokeMemberCertificateInput
+        | _models.RevokeMemberCertificateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> RevokeMemberCertificateOutput: ...
+
+    @_overload
+    def revoke_member_certificate(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.RevokeMemberCertificateInputDict],
+    ) -> RevokeMemberCertificateOutput:
+        """
+        Revokes an AWS Certificate Manager (ACM) certificate in a member account
+        of the caller's organization, and returns the ARN of the revoked
+        certificate. ACM applies the rules of its RevokeCertificate operation,
+        including which certificates it can revoke. For details, see
+        RevokeCertificate in the AWS Certificate Manager API Reference. The
+        caller must be the organization's management account or its delegated
+        administrator, Certificate actions for organizations must be on, and the
+        call must be made in the organization's home Region. For every check
+        and error, see RenewMemberCertificate.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `RevokeMemberCertificateOutput`.
+        """
+
+    def revoke_member_certificate(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> RevokeMemberCertificateOutput:
+        return self._invoke(
+            self._select_input(_models.REVOKE_MEMBER_CERTIFICATE, args, kwargs),
+            _models.REVOKE_MEMBER_CERTIFICATE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def revoke_member_issued_certificate(
+        self,
+        request: _models.RevokeMemberIssuedCertificateInput
+        | _models.RevokeMemberIssuedCertificateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> RevokeMemberIssuedCertificateOutput: ...
+
+    @_overload
+    def revoke_member_issued_certificate(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.RevokeMemberIssuedCertificateInputDict],
+    ) -> RevokeMemberIssuedCertificateOutput:
+        """
+        Revokes a certificate that a private certificate authority (CA) in a
+        member account of the caller's organization issued. AWS Private
+        Certificate Authority (AWS Private CA) applies the rules of its
+        RevokeCertificate operation, including which certificates it can revoke.
+        For details, see RevokeCertificate in the AWS Private CA API Reference.
+        The caller must be the organization's management account or its
+        delegated administrator, Certificate actions for organizations must be
+        on, and the call must be made in the organization's home Region. For
+        every check and error, see UpdateMemberCertificateAuthority.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `RevokeMemberIssuedCertificateOutput`.
+        """
+
+    def revoke_member_issued_certificate(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> RevokeMemberIssuedCertificateOutput:
+        return self._invoke(
+            self._select_input(_models.REVOKE_MEMBER_ISSUED_CERTIFICATE, args, kwargs),
+            _models.REVOKE_MEMBER_ISSUED_CERTIFICATE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def search_certificates(
         self,
         request: _models.SearchCertificatesInput | _models.SearchCertificatesInputDict,
@@ -1805,6 +3551,195 @@ class ACMClient(Client[ACMConfig]):
             _models.SEARCH_CERTIFICATES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_search_certificates(
+        self,
+        request: _models.SearchCertificatesInput | _models.SearchCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.SearchCertificatesOutput, _models.CertificateSearchResult
+    ]: ...
+
+    @_overload
+    def paginate_search_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SearchCertificatesInputDict],
+    ) -> ItemPaginator[
+        _models.SearchCertificatesOutput, _models.CertificateSearchResult
+    ]:
+        """
+        Iterates the pages of the SearchCertificates operation.
+
+        Takes the same request as `search_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SearchCertificatesOutput` pages.
+        """
+
+    def paginate_search_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.SearchCertificatesOutput, _models.CertificateSearchResult
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.SEARCH_CERTIFICATES, args, kwargs),
+                _models.SEARCH_CERTIFICATES,
+            ),
+            self.search_certificates,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("results",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def search_inventory(
+        self,
+        request: _models.SearchInventoryInput | _models.SearchInventoryInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> SearchInventoryOutput: ...
+
+    @_overload
+    def search_inventory(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.SearchInventoryInputDict],
+    ) -> SearchInventoryOutput:
+        """
+        Searches Certificate inventory for organizations and returns one page of
+        certificates, with the number that match. The certificate inventory is
+        the set of certificates observed in the organization's accounts. Filter
+        combines typed predicates with And, Or, and Not. Omit it to search every
+        certificate. These limits apply: - An And or Or list holds 1 to 15
+        statements. - Statements nest at most 3 levels deep. Filter itself is
+        level 1, and each statement inside an And, Or, or Not is one level
+        deeper. For example, an And of Not statements that each hold a predicate
+        is 3 levels deep. - A filter holds at most 20 predicates in total.
+        Results are sorted by NotAfter, latest first, unless SortBy and
+        SortOrder say otherwise. To read the next page, repeat the request with
+        the NextToken from the previous response. Keep the same Filter, SortBy,
+        and SortOrder. A NextToken from a search with a different Filter,
+        SortBy, or SortOrder returns ValidationException. The caller must be the
+        organization's management account or its delegated administrator. If
+        the caller's account is not in an organization, or the caller is
+        neither of these accounts, the operation returns AccessDeniedException.
+        The message names the unmet condition. Before the first
+        PutInventoryConfiguration call, the operation returns
+        ResourceNotFoundException. Until then, only the management account can
+        call it; a delegated administrator receives AccessDeniedException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `SearchInventoryOutput`.
+        """
+
+    def search_inventory(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> SearchInventoryOutput:
+        return self._invoke(
+            self._select_input(_models.SEARCH_INVENTORY, args, kwargs),
+            _models.SEARCH_INVENTORY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_search_inventory(
+        self,
+        request: _models.SearchInventoryInput | _models.SearchInventoryInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.SearchInventoryOutput, _models.InventoryCertificate]: ...
+
+    @_overload
+    def paginate_search_inventory(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SearchInventoryInputDict],
+    ) -> ItemPaginator[_models.SearchInventoryOutput, _models.InventoryCertificate]:
+        """
+        Iterates the pages of the SearchInventory operation.
+
+        Takes the same request as `search_inventory`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SearchInventoryOutput` pages.
+        """
+
+    def paginate_search_inventory(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.SearchInventoryOutput, _models.InventoryCertificate]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.SEARCH_INVENTORY, args, kwargs),
+                _models.SEARCH_INVENTORY,
+            ),
+            self.search_inventory,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("certificates",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2042,18 +3977,157 @@ class ACMClient(Client[ACMConfig]):
             plugins,
         )
 
+    @_overload
+    def update_member_certificate_authority(
+        self,
+        request: _models.UpdateMemberCertificateAuthorityInput
+        | _models.UpdateMemberCertificateAuthorityInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UpdateMemberCertificateAuthorityOutput: ...
+
+    @_overload
+    def update_member_certificate_authority(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UpdateMemberCertificateAuthorityInputDict],
+    ) -> UpdateMemberCertificateAuthorityOutput:
+        """
+        Updates the status or the revocation configuration of a private
+        certificate authority (CA) in a member account of the caller's
+        organization. AWS Private Certificate Authority (AWS Private CA) applies
+        the rules of its UpdateCertificateAuthority operation, including which
+        status changes and revocation settings it accepts. For details, see
+        UpdateCertificateAuthority in the AWS Private CA API Reference. A
+        parameter you omit is not sent to AWS Private CA, so that setting is
+        unchanged. AWS Private CA writes CRLs to the Amazon S3 bucket named by
+        S3BucketName in its own CrlConfiguration, which you set with AWS Private
+        CA in the member account. The caller must be the organization's
+        management account or its delegated administrator. The operation acts in
+        the member account and Region that the certificate authority ARN names.
+        It returns AccessDeniedException in these cases, and, except where
+        noted, the message names the unmet condition: - The caller's account is
+        not in an organization, or the organization is not active in AWS
+        Certificate Manager. - The caller is neither the management account nor
+        the delegated administrator. - The certificate authority is in the
+        caller's own account. Call the AWS Private CA operation in that account
+        instead. - The organization has no certificate inventory
+        configuration. - Certificate actions for organizations are turned off.
+        Certificate actions are the operations that act on certificates and
+        certificate authorities in member accounts. Turn them on with
+        LifecycleManagement in PutInventoryConfiguration. - The certificate
+        authority's Region is outside the RegionalScope of the configuration. -
+        The certificate authority's account is not an active member of the
+        organization, or is outside the AccountScope of the configuration. - The
+        Regions enabled for the certificate authority's account are not
+        recorded yet. - AWS Certificate Manager is not authorized to act in the
+        certificate authority's account, because the account is not in the
+        organization or access setup there has not finished. If member
+        operations are not available in the Region you call, the operation
+        returns AccessDeniedException with the message Unauthorized, before any
+        of the checks above. An ARN that is malformed, does not name an AWS
+        Private CA certificate authority, is in another partition, or names an
+        unknown Region also returns AccessDeniedException with the message
+        Unauthorized. A call outside the organization's home Region returns
+        ResourceNotFoundException, and the message names the home Region. A
+        certificate authority ARN whose Region is not enabled for its account,
+        or where AWS Private CA is not available, returns ValidationException. A
+        certificate authority ARN that is too long for the operation to act on,
+        even within the length limit of CertificateAuthorityArn, also returns
+        ValidationException. Errors that AWS Private CA returns in the member
+        account are returned as these errors: - ResourceNotFoundException: AWS
+        Private CA did not find the certificate authority. - ConflictException:
+        AWS Private CA reports a conflict, such as a certificate authority state
+        that does not allow the change. - ValidationException: AWS Private CA
+        rejects the request, or reports that a quota is reached. -
+        ThrottlingException: AWS Private CA throttles the call. Any other error
+        returns InternalServerException.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UpdateMemberCertificateAuthorityOutput`.
+        """
+
+    def update_member_certificate_authority(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UpdateMemberCertificateAuthorityOutput:
+        return self._invoke(
+            self._select_input(
+                _models.UPDATE_MEMBER_CERTIFICATE_AUTHORITY, args, kwargs
+            ),
+            _models.UPDATE_MEMBER_CERTIFICATE_AUTHORITY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def update_member_certificate_options(
+        self,
+        request: _models.UpdateMemberCertificateOptionsInput
+        | _models.UpdateMemberCertificateOptionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UpdateMemberCertificateOptionsOutput: ...
+
+    @_overload
+    def update_member_certificate_options(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UpdateMemberCertificateOptionsInputDict],
+    ) -> UpdateMemberCertificateOptionsOutput:
+        """
+        Updates the options of an AWS Certificate Manager (ACM) certificate in a
+        member account of the caller's organization. ACM applies the rules of
+        its UpdateCertificateOptions operation, including which options can
+        change after a certificate is created. For details, see
+        UpdateCertificateOptions in the AWS Certificate Manager API Reference.
+        An option you omit is not sent to ACM, so it is unchanged. A request
+        that sets neither Export nor ValidationMethod returns
+        ValidationException. The caller must be the organization's management
+        account or its delegated administrator, Certificate actions for
+        organizations must be on, and the call must be made in the
+        organization's home Region. For every check and error, see
+        RenewMemberCertificate.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UpdateMemberCertificateOptionsOutput`.
+        """
+
+    def update_member_certificate_options(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UpdateMemberCertificateOptionsOutput:
+        return self._invoke(
+            self._select_input(_models.UPDATE_MEMBER_CERTIFICATE_OPTIONS, args, kwargs),
+            _models.UPDATE_MEMBER_CERTIFICATE_OPTIONS,
+            [],
+            plugins,
+        )
+
     def _new_config(self) -> ACMConfig:
         return ACMConfig.resolve()
 
     def _post_setup(self, config: ACMConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -2061,3 +4135,18 @@ class ACMClient(Client[ACMConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: ACMConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "ACM"
+    _sdk_version = __version__

@@ -48,9 +48,9 @@ _BMS = "BillingModeSummary"
 _BOA = "BulkOperationArn"
 _STANDARD = "STANDARD"
 _BOD = "BulkOperationDescription"
-_smit = "smithy.api#input"
+_smith = "smithy.api#input"
 _sP = "smithy.rules#contextParam"
-_smith = "smithy.api#output"
+_smithy = "smithy.api#output"
 _CBD = "ContinuousBackupsDescription"
 _WT = "WarmThroughput"
 _RUPS = "ReadUnitsPerSecond"
@@ -176,6 +176,7 @@ _DBe = "DescribeBackup"
 _DBOI = "DescribeBulkOperationInput"
 _DBOO = "DescribeBulkOperationOutput"
 _DBOes = "DescribeBulkOperation"
+_smithyw = "smithy.waiters#waitable"
 _DCBI = "DescribeContinuousBackupsInput"
 _DCBO = "DescribeContinuousBackupsOutput"
 _DCB = "DescribeContinuousBackups"
@@ -426,7 +427,7 @@ CREATE_TABLE_INPUT: StaticSchema = (
     18,
     n0,
     _CTI,
-    {_smit: None},
+    {_smith: None},
     (
         _ADt,
         _TN,
@@ -476,7 +477,7 @@ CREATE_TABLE_OUTPUT: StaticSchema = (
     18,
     n0,
     _CTO,
-    {_smith: None},
+    {_smithy: None},
     (_TDa,),
     ((lambda: TABLE_DESCRIPTION, 0),),
 )
@@ -765,7 +766,7 @@ DELETE_BACKUP_INPUT: StaticSchema = (
     18,
     n0,
     _DBI,
-    {_smit: None},
+    {_smith: None},
     (_BA,),
     (
         (
@@ -779,7 +780,7 @@ DELETE_BACKUP_OUTPUT: StaticSchema = (
     18,
     n0,
     _DBO,
-    {_smith: None},
+    {_smithy: None},
     (_BDa,),
     ((lambda: schemas.BACKUP_DESCRIPTION, 0),),
 )
@@ -844,7 +845,7 @@ DELETE_RESOURCE_POLICY_INPUT: StaticSchema = (
     18,
     n0,
     _DRPI,
-    {_smit: None},
+    {_smith: None},
     (_RAe, _ERI),
     (
         (
@@ -859,7 +860,7 @@ DELETE_RESOURCE_POLICY_OUTPUT: StaticSchema = (
     18,
     n0,
     _DRPO,
-    {_smith: None},
+    {_smithy: None},
     (_RI,),
     ((POLICY_REVISION_ID, 0),),
 )
@@ -894,7 +895,7 @@ DELETE_TABLE_INPUT: StaticSchema = (
     18,
     n0,
     _DTI,
-    {_smit: None},
+    {_smith: None},
     (_TN,),
     (
         (
@@ -908,7 +909,7 @@ DELETE_TABLE_OUTPUT: StaticSchema = (
     18,
     n0,
     _DTO,
-    {_smith: None},
+    {_smithy: None},
     (_TDa,),
     ((TABLE_DESCRIPTION, 0),),
 )
@@ -942,7 +943,7 @@ DESCRIBE_BACKUP_INPUT: StaticSchema = (
     18,
     n0,
     _DBIe,
-    {_smit: None},
+    {_smith: None},
     (_BA,),
     (
         (
@@ -956,7 +957,7 @@ DESCRIBE_BACKUP_OUTPUT: StaticSchema = (
     18,
     n0,
     _DBOe,
-    {_smith: None},
+    {_smithy: None},
     (_BDa,),
     ((lambda: schemas.BACKUP_DESCRIPTION, 0),),
 )
@@ -979,7 +980,7 @@ DESCRIBE_BULK_OPERATION_INPUT: StaticSchema = (
     18,
     n0,
     _DBOI,
-    {_smit: None},
+    {_smith: None},
     (_BOA,),
     (
         (
@@ -993,7 +994,7 @@ DESCRIBE_BULK_OPERATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _DBOO,
-    {_smith: None},
+    {_smithy: None},
     (_BOD,),
     ((lambda: schemas.BULK_OPERATION_DESCRIPTION, 1),),
 )
@@ -1002,7 +1003,84 @@ DESCRIBE_BULK_OPERATION: StaticOperationSchema = (
     23,
     n0,
     _DBOes,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "BulkOperationCompleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until a bulk operation is completed.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "BulkOperationDescription.BulkOperationStatus",
+                                                    "expected": "COMPLETED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "BulkOperationDescription.BulkOperationStatus",
+                                                    "expected": "COMPLETED_WITH_ERRORS",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "BulkOperationDescription.BulkOperationStatus",
+                                                    "expected": "CANCELLED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "BulkOperationDescription.BulkOperationStatus",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 20,
+                    }
+                )
+            }
+        )
+    },
     DESCRIBE_BULK_OPERATION_INPUT,
     DESCRIBE_BULK_OPERATION_OUTPUT,
     (
@@ -1015,7 +1093,7 @@ DESCRIBE_CONTINUOUS_BACKUPS_INPUT: StaticSchema = (
     18,
     n0,
     _DCBI,
-    {_smit: None},
+    {_smith: None},
     (_TN,),
     (
         (
@@ -1029,7 +1107,7 @@ DESCRIBE_CONTINUOUS_BACKUPS_OUTPUT: StaticSchema = (
     18,
     n0,
     _DCBO,
-    {_smith: None},
+    {_smithy: None},
     (_CBD,),
     ((lambda: schemas.CONTINUOUS_BACKUPS_DESCRIPTION, 0),),
 )

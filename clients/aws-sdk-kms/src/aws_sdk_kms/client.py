@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import KMSConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -82,7 +82,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class KMSClient(Client[KMSConfig]):
+class KMSClient(AwsClient[KMSConfig]):
     """
     Key Management Service (KMS) is an encryption and key management web
     service. This guide describes the KMS operations that you can call
@@ -200,8 +200,6 @@ class KMSClient(Client[KMSConfig]):
 
     - GenerateDataKeyWithoutPlaintext
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def cancel_key_deletion(
@@ -1752,6 +1750,74 @@ class KMSClient(Client[KMSConfig]):
             _models.DESCRIBE_CUSTOM_KEY_STORES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_custom_key_stores(
+        self,
+        request: _models.DescribeCustomKeyStoresInput
+        | _models.DescribeCustomKeyStoresInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCustomKeyStoresOutput, _models.CustomKeyStoresListEntry
+    ]: ...
+
+    @_overload
+    def paginate_describe_custom_key_stores(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCustomKeyStoresInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCustomKeyStoresOutput, _models.CustomKeyStoresListEntry
+    ]:
+        """
+        Iterates the pages of the DescribeCustomKeyStores operation.
+
+        Takes the same request as `describe_custom_key_stores`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCustomKeyStoresOutput` pages.
+        """
+
+    def paginate_describe_custom_key_stores(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCustomKeyStoresOutput, _models.CustomKeyStoresListEntry
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CUSTOM_KEY_STORES, args, kwargs),
+                _models.DESCRIBE_CUSTOM_KEY_STORES,
+            ),
+            self.describe_custom_key_stores,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("custom_key_stores",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4001,6 +4067,67 @@ class KMSClient(Client[KMSConfig]):
         )
 
     @_overload
+    def paginate_list_aliases(
+        self,
+        request: _models.ListAliasesInput | _models.ListAliasesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListAliasesOutput, _models.AliasListEntry]: ...
+
+    @_overload
+    def paginate_list_aliases(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAliasesInputDict],
+    ) -> ItemPaginator[_models.ListAliasesOutput, _models.AliasListEntry]:
+        """
+        Iterates the pages of the ListAliases operation.
+
+        Takes the same request as `list_aliases`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAliasesOutput` pages.
+        """
+
+    def paginate_list_aliases(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListAliasesOutput, _models.AliasListEntry]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ALIASES, args, kwargs),
+                _models.LIST_ALIASES,
+            ),
+            self.list_aliases,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("aliases",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_grants(
         self,
         request: _models.ListGrantsInput | _models.ListGrantsInputDict,
@@ -4090,6 +4217,67 @@ class KMSClient(Client[KMSConfig]):
         )
 
     @_overload
+    def paginate_list_grants(
+        self,
+        request: _models.ListGrantsInput | _models.ListGrantsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListGrantsOutput, _models.GrantListEntry]: ...
+
+    @_overload
+    def paginate_list_grants(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGrantsInputDict],
+    ) -> ItemPaginator[_models.ListGrantsOutput, _models.GrantListEntry]:
+        """
+        Iterates the pages of the ListGrants operation.
+
+        Takes the same request as `list_grants`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGrantsOutput` pages.
+        """
+
+    def paginate_list_grants(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListGrantsOutput, _models.GrantListEntry]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GRANTS, args, kwargs),
+                _models.LIST_GRANTS,
+            ),
+            self.list_grants,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("grants",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_key_policies(
         self,
         request: _models.ListKeyPoliciesInput | _models.ListKeyPoliciesInputDict,
@@ -4153,6 +4341,67 @@ class KMSClient(Client[KMSConfig]):
             _models.LIST_KEY_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_key_policies(
+        self,
+        request: _models.ListKeyPoliciesInput | _models.ListKeyPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListKeyPoliciesOutput, str]: ...
+
+    @_overload
+    def paginate_list_key_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListKeyPoliciesInputDict],
+    ) -> ItemPaginator[_models.ListKeyPoliciesOutput, str]:
+        """
+        Iterates the pages of the ListKeyPolicies operation.
+
+        Takes the same request as `list_key_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListKeyPoliciesOutput` pages.
+        """
+
+    def paginate_list_key_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListKeyPoliciesOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_KEY_POLICIES, args, kwargs),
+                _models.LIST_KEY_POLICIES,
+            ),
+            self.list_key_policies,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("policy_names",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4229,6 +4478,67 @@ class KMSClient(Client[KMSConfig]):
             _models.LIST_KEY_ROTATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_key_rotations(
+        self,
+        request: _models.ListKeyRotationsInput | _models.ListKeyRotationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListKeyRotationsOutput, _models.RotationsListEntry]: ...
+
+    @_overload
+    def paginate_list_key_rotations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListKeyRotationsInputDict],
+    ) -> ItemPaginator[_models.ListKeyRotationsOutput, _models.RotationsListEntry]:
+        """
+        Iterates the pages of the ListKeyRotations operation.
+
+        Takes the same request as `list_key_rotations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListKeyRotationsOutput` pages.
+        """
+
+    def paginate_list_key_rotations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListKeyRotationsOutput, _models.RotationsListEntry]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_KEY_ROTATIONS, args, kwargs),
+                _models.LIST_KEY_ROTATIONS,
+            ),
+            self.list_key_rotations,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("rotations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4326,6 +4636,66 @@ class KMSClient(Client[KMSConfig]):
         )
 
     @_overload
+    def paginate_list_keys(
+        self,
+        request: _models.ListKeysInput | _models.ListKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListKeysOutput, _models.KeyListEntry]: ...
+
+    @_overload
+    def paginate_list_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListKeysInputDict],
+    ) -> ItemPaginator[_models.ListKeysOutput, _models.KeyListEntry]:
+        """
+        Iterates the pages of the ListKeys operation.
+
+        Takes the same request as `list_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListKeysOutput` pages.
+        """
+
+    def paginate_list_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListKeysOutput, _models.KeyListEntry]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_KEYS, args, kwargs), _models.LIST_KEYS
+            ),
+            self.list_keys,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("keys",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_resource_tags(
         self,
         request: _models.ListResourceTagsInput | _models.ListResourceTagsInputDict,
@@ -4392,6 +4762,67 @@ class KMSClient(Client[KMSConfig]):
             _models.LIST_RESOURCE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_resource_tags(
+        self,
+        request: _models.ListResourceTagsInput | _models.ListResourceTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListResourceTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_resource_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListResourceTagsInputDict],
+    ) -> ItemPaginator[_models.ListResourceTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListResourceTags operation.
+
+        Takes the same request as `list_resource_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListResourceTagsOutput` pages.
+        """
+
+    def paginate_list_resource_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListResourceTagsOutput, _models.Tag]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_RESOURCE_TAGS, args, kwargs),
+                _models.LIST_RESOURCE_TAGS,
+            ),
+            self.list_resource_tags,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4488,6 +4919,68 @@ class KMSClient(Client[KMSConfig]):
             _models.LIST_RETIRABLE_GRANTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_retirable_grants(
+        self,
+        request: _models.ListRetirableGrantsInput
+        | _models.ListRetirableGrantsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListRetirableGrantsOutput, _models.GrantListEntry]: ...
+
+    @_overload
+    def paginate_list_retirable_grants(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRetirableGrantsInputDict],
+    ) -> ItemPaginator[_models.ListRetirableGrantsOutput, _models.GrantListEntry]:
+        """
+        Iterates the pages of the ListRetirableGrants operation.
+
+        Takes the same request as `list_retirable_grants`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRetirableGrantsOutput` pages.
+        """
+
+    def paginate_list_retirable_grants(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListRetirableGrantsOutput, _models.GrantListEntry]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_RETIRABLE_GRANTS, args, kwargs),
+                _models.LIST_RETIRABLE_GRANTS,
+            ),
+            self.list_retirable_grants,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("grants",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6157,13 +6650,7 @@ class KMSClient(Client[KMSConfig]):
 
     def _post_setup(self, config: KMSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -6171,3 +6658,18 @@ class KMSClient(Client[KMSConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: KMSConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "KMS"
+    _sdk_version = __version__

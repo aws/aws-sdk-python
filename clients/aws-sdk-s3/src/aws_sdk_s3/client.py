@@ -5,18 +5,19 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator, Paginator
+from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .checksums import flexible_checksums_plugin
 from .config import Plugin, S3Config
 from .head_errors import head_not_found_plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -55,6 +56,7 @@ if TYPE_CHECKING:
         GetBucketAclOutput,
         GetBucketAnalyticsConfigurationOutput,
         GetBucketCorsOutput,
+        GetBucketDefaultStorageClassOutput,
         GetBucketEncryptionOutput,
         GetBucketIntelligentTieringConfigurationOutput,
         GetBucketInventoryConfigurationOutput,
@@ -82,6 +84,7 @@ if TYPE_CHECKING:
         GetObjectRetentionOutput,
         GetObjectTaggingOutput,
         GetObjectTorrentOutput,
+        GetPartOutput,
         GetPublicAccessBlockOutput,
         HeadBucketOutput,
         HeadObjectOutput,
@@ -102,6 +105,7 @@ if TYPE_CHECKING:
         PutBucketAclOutput,
         PutBucketAnalyticsConfigurationOutput,
         PutBucketCorsOutput,
+        PutBucketDefaultStorageClassOutput,
         PutBucketEncryptionOutput,
         PutBucketIntelligentTieringConfigurationOutput,
         PutBucketInventoryConfigurationOutput,
@@ -139,7 +143,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class S3Client(Client[S3Config]):
+class S3Client(AwsClient[S3Config]):
     """
     Note:
         For information about using the Amazon S3 API---including
@@ -175,11 +179,7 @@ class S3Client(Client[S3Config]):
         REST API or the Amazon Web Services SDKs instead.
     """
 
-    _client_plugins = (
-        aws_user_agent_plugin,
-        flexible_checksums_plugin,
-        user_agent_plugin,
-    )
+    _client_plugins = (flexible_checksums_plugin,)
 
     @_overload
     def abort_multipart_upload(
@@ -3883,6 +3883,71 @@ class S3Client(Client[S3Config]):
         )
 
     @_overload
+    def get_bucket_default_storage_class(
+        self,
+        request: _models.GetBucketDefaultStorageClassInput
+        | _models.GetBucketDefaultStorageClassInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetBucketDefaultStorageClassOutput: ...
+
+    @_overload
+    def get_bucket_default_storage_class(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetBucketDefaultStorageClassInputDict],
+    ) -> GetBucketDefaultStorageClassOutput:
+        """
+        Note:
+            This operation is not supported for directory buckets.
+
+        Returns the default storage class of the general purpose bucket. Amazon
+        S3 uses the default storage class for new objects that you write to the
+        bucket without the `x-amz-storage-class` request header. If you haven't
+        set a default storage class for the bucket, Amazon S3 returns
+        `STANDARD`. For more information, see [Setting the default storage class
+        for a
+        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html)
+        in the *Amazon S3 User Guide*.
+
+        To use this operation, you must have the
+        `s3:GetBucketDefaultStorageClass` permission.
+
+        The following operations are related to `GetBucketDefaultStorageClass`:
+
+        - [PutBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html)
+
+        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+
+        - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+
+        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetBucketDefaultStorageClassOutput`.
+        """
+
+    def get_bucket_default_storage_class(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetBucketDefaultStorageClassOutput:
+        return self._invoke(
+            self._select_input(_models.GET_BUCKET_DEFAULT_STORAGE_CLASS, args, kwargs),
+            _models.GET_BUCKET_DEFAULT_STORAGE_CLASS,
+            [],
+            plugins,
+        )
+
+    @_overload
     def get_bucket_encryption(
         self,
         request: _models.GetBucketEncryptionInput
@@ -6295,6 +6360,143 @@ class S3Client(Client[S3Config]):
         )
 
     @_overload
+    def get_part(
+        self,
+        request: _models.GetPartInput | _models.GetPartInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetPartOutput: ...
+
+    @_overload
+    def get_part(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetPartInputDict],
+    ) -> GetPartOutput:
+        """
+        Retrieves a single part of an in-progress or completed multipart upload.
+
+        Before retrieving any part corresponding to an upload ID, a multipart
+        upload must be initiated (see
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)).
+        In response to the initiate request, S3 returns an upload ID, a unique
+        identifier that must be included in the `GetPart` request.
+
+        Part numbers can be any number from 1 to 10,000, inclusive. A part
+        number uniquely identifies a part and also defines its position within
+        the object being created.
+
+        The `GetPart` request must specify the full key name for the object. To
+        retrieve a specific range of bytes from a part, use the `Range` header
+        to specify the byte range (for example, `bytes=0-9`).
+
+        Both the virtual-hosted-style requests and the path-style requests are
+        supported. For a virtual hosted-style request example, the object
+        `photos/2006/February/sample.jpg` is specified as
+        `/photos/2006/February/sample.jpg`. For a path-style request example,
+        the object `photos/2006/February/sample.jpg` in the bucket named
+        `examplebucket` is specified as
+        `/examplebucket/photos/2006/February/sample.jpg`. For more information
+        about request types, see [HTTP Host Header Bucket
+        Specification](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingSpecifyBucket)
+        in the *Amazon S3 User Guide*.
+
+        Permissions
+
+        :   **General purpose bucket permissions** - The `s3:GetObject`
+            permission is required to use `GetPart` for unversioned objects or
+            uploads. For versioned objects or uploads, the `s3:GetObjectVersion`
+            permission is required instead. For all requests to in-progress
+            multipart uploads, the `s3:GetIncompleteUpload` permission is also
+            required. For more information, see [Specifying permissions in a
+            policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
+            in the *Amazon S3 User Guide*.
+
+        Storage classes
+
+        :   For completed multipart uploads, `GetPart` does not support
+            retrieving a part from an object that is stored in the S3 Glacier
+            Flexible Retrieval storage class, the S3 Glacier Deep Archive
+            storage class, or the S3 Intelligent-Tiering storage class. Such
+            requests will return an `InvalidObjectState` error. Restoring is not
+            supported for `GetPart`. For more information about storage classes,
+            see [Using Amazon S3 storage
+            classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
+            in the *Amazon S3 User Guide*.
+
+        Encryption
+
+        :   Encryption request headers, like `x-amz-server-side-encryption`,
+            should not be sent for the `GetPart` requests, if your object uses
+            server-side encryption with Amazon S3 managed encryption keys
+            (SSE-S3), server-side encryption with Key Management Service (KMS)
+            keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web
+            Services KMS keys (DSSE-KMS). If you include the header in your
+            `GetPart` requests for the object that uses these types of keys,
+            you'll get an HTTP `400 Bad Request` error.
+
+            Server-side encryption with customer-provided keys (SSE-C) is not
+            supported for `GetPart`.
+
+        Note:
+            `GetPart` is only supported for Amazon S3 general purpose buckets. It is
+            not supported for [Amazon S3 on
+            Outposts](https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html),
+            [S3 directory
+            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html),
+            and [S3 Access
+            Points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html).
+
+            `GetPart` is only supported for multipart uploads that were initiated
+            after November 29, 2026, 00:00 UTC. `GetPart` is also not supported for
+            multipart uploads completed with non-consecutive part numbers. Use
+            [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+            instead.
+
+        The following operations are related to `GetPart`:
+
+        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+
+        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+
+        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+
+        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+
+        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+
+        - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+
+        Warning:
+            You must URL encode any signed header values that contain spaces. For
+            example, if your header value is `my file.txt`, containing two spaces
+            after `my`, you must URL encode this value to `my%20%20file.txt`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetPartOutput`.
+        """
+
+    def get_part(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetPartOutput:
+        return self._invoke(
+            self._select_input(_models.GET_PART, args, kwargs),
+            _models.GET_PART,
+            [],
+            plugins,
+        )
+
+    @_overload
     def get_public_access_block(
         self,
         request: _models.GetPublicAccessBlockInput
@@ -6499,6 +6701,150 @@ class S3Client(Client[S3Config]):
         )
 
     @_overload
+    def wait_until_bucket_exists(
+        self,
+        request: _models.HeadBucketInput | _models.HeadBucketInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.HeadBucketOutput | None: ...
+
+    @_overload
+    def wait_until_bucket_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.HeadBucketInputDict],
+    ) -> _models.HeadBucketOutput | None:
+        """
+        Polls `head_bucket` until the BucketExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `HeadBucketOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_bucket_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.HeadBucketOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.HEAD_BUCKET, args, kwargs),
+                _models.HEAD_BUCKET,
+            ),
+            _models.HEAD_BUCKET,
+            self.head_bucket,
+            "BucketExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_bucket_not_exists(
+        self,
+        request: _models.HeadBucketInput | _models.HeadBucketInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.HeadBucketOutput | None: ...
+
+    @_overload
+    def wait_until_bucket_not_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.HeadBucketInputDict],
+    ) -> _models.HeadBucketOutput | None:
+        """
+        Polls `head_bucket` until the BucketNotExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `HeadBucketOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_bucket_not_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.HeadBucketOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.HEAD_BUCKET, args, kwargs),
+                _models.HEAD_BUCKET,
+            ),
+            _models.HEAD_BUCKET,
+            self.head_bucket,
+            "BucketNotExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def head_object(
         self,
         request: _models.HeadObjectInput | _models.HeadObjectInputDict,
@@ -6691,6 +7037,150 @@ class S3Client(Client[S3Config]):
             _models.HEAD_OBJECT,
             [head_not_found_plugin],
             plugins,
+        )
+
+    @_overload
+    def wait_until_object_exists(
+        self,
+        request: _models.HeadObjectInput | _models.HeadObjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.HeadObjectOutput | None: ...
+
+    @_overload
+    def wait_until_object_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.HeadObjectInputDict],
+    ) -> _models.HeadObjectOutput | None:
+        """
+        Polls `head_object` until the ObjectExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `HeadObjectOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_object_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.HeadObjectOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.HEAD_OBJECT, args, kwargs),
+                _models.HEAD_OBJECT,
+            ),
+            _models.HEAD_OBJECT,
+            self.head_object,
+            "ObjectExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_object_not_exists(
+        self,
+        request: _models.HeadObjectInput | _models.HeadObjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.HeadObjectOutput | None: ...
+
+    @_overload
+    def wait_until_object_not_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.HeadObjectInputDict],
+    ) -> _models.HeadObjectOutput | None:
+        """
+        Polls `head_object` until the ObjectNotExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `HeadObjectOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_object_not_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.HeadObjectOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.HEAD_OBJECT, args, kwargs),
+                _models.HEAD_OBJECT,
+            ),
+            _models.HEAD_OBJECT,
+            self.head_object,
+            "ObjectNotExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -7163,6 +7653,67 @@ class S3Client(Client[S3Config]):
         )
 
     @_overload
+    def paginate_list_buckets(
+        self,
+        request: _models.ListBucketsInput | _models.ListBucketsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListBucketsOutput, _models.Bucket]: ...
+
+    @_overload
+    def paginate_list_buckets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListBucketsInputDict],
+    ) -> ItemPaginator[_models.ListBucketsOutput, _models.Bucket]:
+        """
+        Iterates the pages of the ListBuckets operation.
+
+        Takes the same request as `list_buckets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListBucketsOutput` pages.
+        """
+
+    def paginate_list_buckets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListBucketsOutput, _models.Bucket]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_BUCKETS, args, kwargs),
+                _models.LIST_BUCKETS,
+            ),
+            self.list_buckets,
+            plugins,
+            input_token="continuation_token",
+            output_token=("continuation_token",),
+            items=("buckets",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_directory_buckets(
         self,
         request: _models.ListDirectoryBucketsInput
@@ -7245,6 +7796,68 @@ class S3Client(Client[S3Config]):
             _models.LIST_DIRECTORY_BUCKETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_directory_buckets(
+        self,
+        request: _models.ListDirectoryBucketsInput
+        | _models.ListDirectoryBucketsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListDirectoryBucketsOutput, _models.Bucket]: ...
+
+    @_overload
+    def paginate_list_directory_buckets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDirectoryBucketsInputDict],
+    ) -> ItemPaginator[_models.ListDirectoryBucketsOutput, _models.Bucket]:
+        """
+        Iterates the pages of the ListDirectoryBuckets operation.
+
+        Takes the same request as `list_directory_buckets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDirectoryBucketsOutput` pages.
+        """
+
+    def paginate_list_directory_buckets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListDirectoryBucketsOutput, _models.Bucket]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DIRECTORY_BUCKETS, args, kwargs),
+                _models.LIST_DIRECTORY_BUCKETS,
+            ),
+            self.list_directory_buckets,
+            plugins,
+            input_token="continuation_token",
+            output_token=("continuation_token",),
+            items=("buckets",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7467,6 +8080,70 @@ class S3Client(Client[S3Config]):
         )
 
     @_overload
+    def paginate_list_object_annotations(
+        self,
+        request: _models.ListObjectAnnotationsInput
+        | _models.ListObjectAnnotationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListObjectAnnotationsOutput, _models.AnnotationEntry
+    ]: ...
+
+    @_overload
+    def paginate_list_object_annotations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListObjectAnnotationsInputDict],
+    ) -> ItemPaginator[_models.ListObjectAnnotationsOutput, _models.AnnotationEntry]:
+        """
+        Iterates the pages of the ListObjectAnnotations operation.
+
+        Takes the same request as `list_object_annotations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListObjectAnnotationsOutput` pages.
+        """
+
+    def paginate_list_object_annotations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListObjectAnnotationsOutput, _models.AnnotationEntry]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_OBJECT_ANNOTATIONS, args, kwargs),
+                _models.LIST_OBJECT_ANNOTATIONS,
+            ),
+            self.list_object_annotations,
+            plugins,
+            input_token="continuation_token",
+            output_token=("next_continuation_token",),
+            items=("annotations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_objects(
         self,
         request: _models.ListObjectsInput | _models.ListObjectsInputDict,
@@ -7674,6 +8351,66 @@ class S3Client(Client[S3Config]):
         )
 
     @_overload
+    def paginate_list_objects_v2(
+        self,
+        request: _models.ListObjectsV2Input | _models.ListObjectsV2InputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListObjectsV2Output]: ...
+
+    @_overload
+    def paginate_list_objects_v2(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListObjectsV2InputDict],
+    ) -> Paginator[_models.ListObjectsV2Output]:
+        """
+        Iterates the pages of the ListObjectsV2 operation.
+
+        Takes the same request as `list_objects_v2`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListObjectsV2Output` pages.
+        """
+
+    def paginate_list_objects_v2(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListObjectsV2Output]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_OBJECTS_V2, args, kwargs),
+                _models.LIST_OBJECTS_V2,
+            ),
+            self.list_objects_v2,
+            plugins,
+            input_token="continuation_token",
+            output_token=("next_continuation_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_object_versions(
         self,
         request: _models.ListObjectVersionsInput | _models.ListObjectVersionsInputDict,
@@ -7872,6 +8609,66 @@ class S3Client(Client[S3Config]):
             _models.LIST_PARTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_parts(
+        self,
+        request: _models.ListPartsInput | _models.ListPartsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListPartsOutput, _models.Part]: ...
+
+    @_overload
+    def paginate_list_parts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPartsInputDict],
+    ) -> ItemPaginator[_models.ListPartsOutput, _models.Part]:
+        """
+        Iterates the pages of the ListParts operation.
+
+        Takes the same request as `list_parts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPartsOutput` pages.
+        """
+
+    def paginate_list_parts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListPartsOutput, _models.Part]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PARTS, args, kwargs), _models.LIST_PARTS
+            ),
+            self.list_parts,
+            plugins,
+            input_token="part_number_marker",
+            output_token=("next_part_number_marker",),
+            items=("parts",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8439,6 +9236,77 @@ class S3Client(Client[S3Config]):
         return self._invoke(
             self._select_input(_models.PUT_BUCKET_CORS, args, kwargs),
             _models.PUT_BUCKET_CORS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_bucket_default_storage_class(
+        self,
+        request: _models.PutBucketDefaultStorageClassInput
+        | _models.PutBucketDefaultStorageClassInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutBucketDefaultStorageClassOutput: ...
+
+    @_overload
+    def put_bucket_default_storage_class(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutBucketDefaultStorageClassInputDict],
+    ) -> PutBucketDefaultStorageClassOutput:
+        """
+        Note:
+            This operation is not supported for directory buckets.
+
+        Sets the default storage class of the general purpose bucket. Amazon S3
+        uses the default storage class for new objects that you write to the
+        bucket without the `x-amz-storage-class` request header. A storage class
+        that you specify on the write request takes precedence over the bucket
+        default. For more information, see [Setting the default storage class
+        for a
+        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html)
+        in the *Amazon S3 User Guide*.
+
+        Changing the default storage class applies only to objects that you
+        write after you change it. Amazon S3 doesn't change the storage class
+        of objects that are already in the bucket. There is no operation to
+        delete the default storage class. To revert the bucket to its original
+        default, set the storage class to `STANDARD`.
+
+        To use this operation, you must have the
+        `s3:PutBucketDefaultStorageClass` permission.
+
+        The following operations are related to `PutBucketDefaultStorageClass`:
+
+        - [GetBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html)
+
+        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+
+        - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+
+        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutBucketDefaultStorageClassOutput`.
+        """
+
+    def put_bucket_default_storage_class(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutBucketDefaultStorageClassOutput:
+        return self._invoke(
+            self._select_input(_models.PUT_BUCKET_DEFAULT_STORAGE_CLASS, args, kwargs),
+            _models.PUT_BUCKET_DEFAULT_STORAGE_CLASS,
             [],
             plugins,
         )
@@ -12279,13 +13147,7 @@ class S3Client(Client[S3Config]):
 
     def _post_setup(self, config: S3Config) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -12293,3 +13155,18 @@ class S3Client(Client[S3Config]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: S3Config
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "S3"
+    _sdk_version = __version__

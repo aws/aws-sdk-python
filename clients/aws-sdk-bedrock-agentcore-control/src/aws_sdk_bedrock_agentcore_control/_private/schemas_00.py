@@ -193,12 +193,17 @@ _DARE = "DeleteAgentRuntimeEndpoint"
 _GAREI = "GetAgentRuntimeEndpointInput"
 _cGARER = "com.amazonaws.bedrockagentcorecontrol#GetAgentRuntimeEndpointRequest"
 _AREI = "AgentRuntimeEndpointId"
+_ARQS = "AgentRuntimeQuarantineStatus"
+_QUARANTINING = "QUARANTINING"
+_QUARANTINED = "QUARANTINED"
+_UNQUARANTINING = "UNQUARANTINING"
 _GAREO = "GetAgentRuntimeEndpointOutput"
 _cGARERo = "com.amazonaws.bedrockagentcorecontrol#GetAgentRuntimeEndpointResponse"
 _lV = "liveVersion"
 _lUA = "lastUpdatedAt"
 _fR = "failureReason"
 _i = "id"
+_qS = "quarantineStatus"
 _GARE = "GetAgentRuntimeEndpoint"
 _MR = "MaxResults"
 _NT = "NextToken"
@@ -247,19 +252,16 @@ _LAISO = "ListAgentInsightStoresOutput"
 _cLAISRo = "com.amazonaws.bedrockagentcorecontrol#ListAgentInsightStoresResponse"
 _aIS = "agentInsightStores"
 _LAIS = "ListAgentInsightStores"
-_UAISI = "UpdateAgentInsightStoreInput"
-_cUAISR = "com.amazonaws.bedrockagentcorecontrol#UpdateAgentInsightStoreRequest"
-_UAISO = "UpdateAgentInsightStoreOutput"
-_cUAISRo = "com.amazonaws.bedrockagentcorecontrol#UpdateAgentInsightStoreResponse"
-_UAIS = "UpdateAgentInsightStore"
 _CPA = "CapacityProviderArn"
+_WITA = "WorkloadIdentityTemplateArn"
 _ARS = "AgentRuntimeStatus"
+_BI = "BrowserId"
+_DV = "DatasetVersion"
 _EIv = "EvaluatorId"
 _NES = "NonEmptyString"
 _MI = "ModelId"
 _TRA = "TaggableResourcesArn"
 _RIe = "RegistryIdentifier"
-_RAe = "RegistryArn"
 
 INLINE_CONTENT: StaticSchema = (3, n0, _IC, 0)
 
@@ -871,7 +873,7 @@ GET_AGENT_RUNTIME_ENDPOINT_OUTPUT: StaticSchema = (
     n0,
     _GAREO,
     {_sSI: _cGARERo, _smithy: None},
-    (_lV, _tV, _aREA, _aRA, _d, _st, _cA, _lUA, _fR, _n, _i),
+    (_lV, _tV, _aREA, _aRA, _d, _st, _cA, _lUA, _fR, _n, _i, _qS),
     (
         (AGENT_RUNTIME_VERSION, 0),
         (AGENT_RUNTIME_VERSION, 0),
@@ -884,6 +886,7 @@ GET_AGENT_RUNTIME_ENDPOINT_OUTPUT: StaticSchema = (
         (3, 0),
         (ENDPOINT_NAME, 1),
         (lambda: AGENT_RUNTIME_ENDPOINT_ID, 1),
+        (lambda: AGENT_RUNTIME_QUARANTINE_STATUS, 0),
     ),
 )
 
@@ -912,6 +915,19 @@ GET_AGENT_RUNTIME_ENDPOINT: StaticOperationSchema = (
 )
 
 AGENT_RUNTIME_ENDPOINT_ID: StaticSchema = (3, n0, _AREI, 0)
+
+AGENT_RUNTIME_QUARANTINE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _ARQS,
+    0,
+    (_QUARANTINING, _QUARANTINED, _UNQUARANTINING),
+    (
+        (-1, {_sVm: _QUARANTINING}),
+        (-1, {_sVm: _QUARANTINED}),
+        (-1, {_sVm: _UNQUARANTINING}),
+    ),
+)
 
 MAX_RESULTS: StaticSchema = (7, n0, _MR, 0)
 
@@ -1200,63 +1216,9 @@ AGENT_INSIGHT_STORE_SUMMARY_LIST: StaticSchema = (
     ((AGENT_INSIGHT_STORE_SUMMARY, 0),),
 )
 
-UPDATE_AGENT_INSIGHT_STORE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UAISI,
-    {_sSI: _cUAISR, _smith: None},
-    (_cT, _aISI, _eS, _eC),
-    (
-        (CLIENT_TOKEN, 2),
-        (AGENT_INSIGHT_STORE_ID, 9),
-        (AGENT_INSIGHT_STORE_ENABLEMENT_STATUS, 0),
-        (AGENT_INSIGHT_STORE_ENCRYPTION_CONFIGURATION, 0),
-    ),
-)
-
-UPDATE_AGENT_INSIGHT_STORE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UAISO,
-    {_sSI: _cUAISRo, _smithy: None},
-    (_aISA, _aISI, _st, _eS, _uA, _fR),
-    (
-        (AGENT_INSIGHT_STORE_ARN, 1),
-        (AGENT_INSIGHT_STORE_ID, 1),
-        (AGENT_INSIGHT_STORE_STATUS, 1),
-        (AGENT_INSIGHT_STORE_ENABLEMENT_STATUS, 1),
-        (4, 1),
-        (AGENT_INSIGHT_STORE_FAILURE_REASON, 0),
-    ),
-)
-
-UPDATE_AGENT_INSIGHT_STORE: StaticOperationSchema = (
-    23,
-    n0,
-    _UAIS,
-    {
-        _smithya: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/agent-insight-stores/{agentInsightStoreId}",
-                "code": 202,
-            }
-        )
-    },
-    UPDATE_AGENT_INSIGHT_STORE_INPUT,
-    UPDATE_AGENT_INSIGHT_STORE_OUTPUT,
-    (
-        ACCESS_DENIED_EXCEPTION,
-        CONFLICT_EXCEPTION,
-        INTERNAL_SERVER_EXCEPTION,
-        RESOURCE_NOT_FOUND_EXCEPTION,
-        SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        THROTTLING_EXCEPTION,
-        VALIDATION_EXCEPTION,
-    ),
-)
-
 CAPACITY_PROVIDER_ARN: StaticSchema = (3, n0, _CPA, 0)
+
+WORKLOAD_IDENTITY_TEMPLATE_ARN: StaticSchema = (3, n0, _WITA, 0)
 
 AGENT_RUNTIME_STATUS: StaticSchema = (
     14,
@@ -1275,6 +1237,10 @@ AGENT_RUNTIME_STATUS: StaticSchema = (
     ),
 )
 
+BROWSER_ID: StaticSchema = (3, n0, _BI, 0)
+
+DATASET_VERSION: StaticSchema = (3, n0, _DV, 0)
+
 EVALUATOR_ID: StaticSchema = (3, n0, _EIv, 0)
 
 NON_EMPTY_STRING: StaticSchema = (3, n0, _NES, 0)
@@ -1284,5 +1250,3 @@ MODEL_ID: StaticSchema = (3, n0, _MI, 0)
 TAGGABLE_RESOURCES_ARN: StaticSchema = (3, n0, _TRA, 0)
 
 REGISTRY_IDENTIFIER: StaticSchema = (3, n0, _RIe, 0)
-
-REGISTRY_ARN: StaticSchema = (3, n0, _RAe, 0)

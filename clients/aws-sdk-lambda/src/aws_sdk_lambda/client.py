@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
+from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import LambdaConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -116,7 +117,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class LambdaClient(Client[LambdaConfig]):
+class LambdaClient(AwsClient[LambdaConfig]):
     """
     **Overview**
 
@@ -201,8 +202,6 @@ class LambdaClient(Client[LambdaConfig]):
     Certificate Manager
     FAQs.](http://aws.amazon.com/certificate-manager/faqs/#certificates)
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def add_layer_version_permission(
@@ -1631,6 +1630,68 @@ class LambdaClient(Client[LambdaConfig]):
         )
 
     @_overload
+    def paginate_get_durable_execution_history(
+        self,
+        request: _models.GetDurableExecutionHistoryInput
+        | _models.GetDurableExecutionHistoryInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.GetDurableExecutionHistoryOutput, _models.Event]: ...
+
+    @_overload
+    def paginate_get_durable_execution_history(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetDurableExecutionHistoryInputDict],
+    ) -> ItemPaginator[_models.GetDurableExecutionHistoryOutput, _models.Event]:
+        """
+        Iterates the pages of the GetDurableExecutionHistory operation.
+
+        Takes the same request as `get_durable_execution_history`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetDurableExecutionHistoryOutput` pages.
+        """
+
+    def paginate_get_durable_execution_history(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.GetDurableExecutionHistoryOutput, _models.Event]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_DURABLE_EXECUTION_HISTORY, args, kwargs),
+                _models.GET_DURABLE_EXECUTION_HISTORY,
+            ),
+            self.get_durable_execution_history,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("events",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_durable_execution_state(
         self,
         request: _models.GetDurableExecutionStateInput
@@ -1679,6 +1740,68 @@ class LambdaClient(Client[LambdaConfig]):
             _models.GET_DURABLE_EXECUTION_STATE,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_durable_execution_state(
+        self,
+        request: _models.GetDurableExecutionStateInput
+        | _models.GetDurableExecutionStateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.GetDurableExecutionStateOutput, _models.Operation]: ...
+
+    @_overload
+    def paginate_get_durable_execution_state(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetDurableExecutionStateInputDict],
+    ) -> ItemPaginator[_models.GetDurableExecutionStateOutput, _models.Operation]:
+        """
+        Iterates the pages of the GetDurableExecutionState operation.
+
+        Takes the same request as `get_durable_execution_state`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetDurableExecutionStateOutput` pages.
+        """
+
+    def paginate_get_durable_execution_state(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.GetDurableExecutionStateOutput, _models.Operation]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_DURABLE_EXECUTION_STATE, args, kwargs),
+                _models.GET_DURABLE_EXECUTION_STATE,
+            ),
+            self.get_durable_execution_state,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("operations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1766,6 +1889,228 @@ class LambdaClient(Client[LambdaConfig]):
             _models.GET_FUNCTION,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_function_active_v2(
+        self,
+        request: _models.GetFunctionInput | _models.GetFunctionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetFunctionOutput | None: ...
+
+    @_overload
+    def wait_until_function_active_v2(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetFunctionInputDict],
+    ) -> _models.GetFunctionOutput | None:
+        """
+        Waits for the function's State to be Active. This waiter uses
+        GetFunction API. This should be used after new function creation.
+
+        Polls `get_function` until the FunctionActiveV2 waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `GetFunctionOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_function_active_v2(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetFunctionOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_FUNCTION, args, kwargs),
+                _models.GET_FUNCTION,
+            ),
+            _models.GET_FUNCTION,
+            self.get_function,
+            "FunctionActiveV2",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_function_exists(
+        self,
+        request: _models.GetFunctionInput | _models.GetFunctionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetFunctionOutput | None: ...
+
+    @_overload
+    def wait_until_function_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetFunctionInputDict],
+    ) -> _models.GetFunctionOutput | None:
+        """
+        Polls `get_function` until the FunctionExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 20.
+
+        Returns:
+            The matching `GetFunctionOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_function_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetFunctionOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_FUNCTION, args, kwargs),
+                _models.GET_FUNCTION,
+            ),
+            _models.GET_FUNCTION,
+            self.get_function,
+            "FunctionExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_function_updated_v2(
+        self,
+        request: _models.GetFunctionInput | _models.GetFunctionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetFunctionOutput | None: ...
+
+    @_overload
+    def wait_until_function_updated_v2(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetFunctionInputDict],
+    ) -> _models.GetFunctionOutput | None:
+        """
+        Waits for the function's LastUpdateStatus to be Successful. This waiter
+        uses GetFunction API. This should be used after function updates.
+
+        Polls `get_function` until the FunctionUpdatedV2 waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `GetFunctionOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_function_updated_v2(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetFunctionOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_FUNCTION, args, kwargs),
+                _models.GET_FUNCTION,
+            ),
+            _models.GET_FUNCTION,
+            self.get_function,
+            "FunctionUpdatedV2",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -1900,6 +2245,237 @@ class LambdaClient(Client[LambdaConfig]):
             _models.GET_FUNCTION_CONFIGURATION,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_function_active(
+        self,
+        request: _models.GetFunctionConfigurationInput
+        | _models.GetFunctionConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetFunctionConfigurationOutput | None: ...
+
+    @_overload
+    def wait_until_function_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetFunctionConfigurationInputDict],
+    ) -> _models.GetFunctionConfigurationOutput | None:
+        """
+        Waits for the function's State to be Active. This waiter uses
+        GetFunctionConfiguration API. This should be used after new function
+        creation.
+
+        Polls `get_function_configuration` until the FunctionActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `GetFunctionConfigurationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_function_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetFunctionConfigurationOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_FUNCTION_CONFIGURATION, args, kwargs),
+                _models.GET_FUNCTION_CONFIGURATION,
+            ),
+            _models.GET_FUNCTION_CONFIGURATION,
+            self.get_function_configuration,
+            "FunctionActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_function_updated(
+        self,
+        request: _models.GetFunctionConfigurationInput
+        | _models.GetFunctionConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetFunctionConfigurationOutput | None: ...
+
+    @_overload
+    def wait_until_function_updated(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetFunctionConfigurationInputDict],
+    ) -> _models.GetFunctionConfigurationOutput | None:
+        """
+        Waits for the function's LastUpdateStatus to be Successful. This waiter
+        uses GetFunctionConfiguration API. This should be used after function
+        updates.
+
+        Polls `get_function_configuration` until the FunctionUpdated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `GetFunctionConfigurationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_function_updated(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetFunctionConfigurationOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_FUNCTION_CONFIGURATION, args, kwargs),
+                _models.GET_FUNCTION_CONFIGURATION,
+            ),
+            _models.GET_FUNCTION_CONFIGURATION,
+            self.get_function_configuration,
+            "FunctionUpdated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_published_version_active(
+        self,
+        request: _models.GetFunctionConfigurationInput
+        | _models.GetFunctionConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetFunctionConfigurationOutput | None: ...
+
+    @_overload
+    def wait_until_published_version_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetFunctionConfigurationInputDict],
+    ) -> _models.GetFunctionConfigurationOutput | None:
+        """
+        Waits for the published version's State to be Active. This waiter uses
+        GetFunctionConfiguration API. This should be used after new version is
+        published.
+
+        Polls `get_function_configuration` until the PublishedVersionActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1560.
+
+        Returns:
+            The matching `GetFunctionConfigurationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_published_version_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetFunctionConfigurationOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_FUNCTION_CONFIGURATION, args, kwargs),
+                _models.GET_FUNCTION_CONFIGURATION,
+            ),
+            _models.GET_FUNCTION_CONFIGURATION,
+            self.get_function_configuration,
+            "PublishedVersionActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -2453,7 +3029,9 @@ class LambdaClient(Client[LambdaConfig]):
         For functions with a long timeout, your client might disconnect during
         synchronous invocation while it waits for a response. Configure your
         HTTP client, SDK, firewall, proxy, or operating system to allow for long
-        connections with timeout or keep-alive settings.
+        connections with timeout or keep-alive settings. Synchronous invocations
+        can run for up to 30 minutes. Set the read timeout of your client higher
+        than the function timeout, and turn on TCP keep-alive.
 
         This operation requires permission for the
         [lambda:InvokeFunction](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awslambda.html)
@@ -2578,6 +3156,67 @@ class LambdaClient(Client[LambdaConfig]):
         )
 
     @_overload
+    def paginate_list_aliases(
+        self,
+        request: _models.ListAliasesInput | _models.ListAliasesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListAliasesOutput, _models.AliasConfiguration]: ...
+
+    @_overload
+    def paginate_list_aliases(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAliasesInputDict],
+    ) -> ItemPaginator[_models.ListAliasesOutput, _models.AliasConfiguration]:
+        """
+        Iterates the pages of the ListAliases operation.
+
+        Takes the same request as `list_aliases`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAliasesOutput` pages.
+        """
+
+    def paginate_list_aliases(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListAliasesOutput, _models.AliasConfiguration]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ALIASES, args, kwargs),
+                _models.LIST_ALIASES,
+            ),
+            self.list_aliases,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("aliases",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_capacity_providers(
         self,
         request: _models.ListCapacityProvidersInput
@@ -2617,6 +3256,70 @@ class LambdaClient(Client[LambdaConfig]):
             _models.LIST_CAPACITY_PROVIDERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_capacity_providers(
+        self,
+        request: _models.ListCapacityProvidersInput
+        | _models.ListCapacityProvidersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListCapacityProvidersOutput, _models.CapacityProvider
+    ]: ...
+
+    @_overload
+    def paginate_list_capacity_providers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCapacityProvidersInputDict],
+    ) -> ItemPaginator[_models.ListCapacityProvidersOutput, _models.CapacityProvider]:
+        """
+        Iterates the pages of the ListCapacityProviders operation.
+
+        Takes the same request as `list_capacity_providers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCapacityProvidersOutput` pages.
+        """
+
+    def paginate_list_capacity_providers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListCapacityProvidersOutput, _models.CapacityProvider]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CAPACITY_PROVIDERS, args, kwargs),
+                _models.LIST_CAPACITY_PROVIDERS,
+            ),
+            self.list_capacity_providers,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("capacity_providers",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2662,6 +3365,70 @@ class LambdaClient(Client[LambdaConfig]):
             _models.LIST_CODE_SIGNING_CONFIGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_code_signing_configs(
+        self,
+        request: _models.ListCodeSigningConfigsInput
+        | _models.ListCodeSigningConfigsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListCodeSigningConfigsOutput, _models.CodeSigningConfig
+    ]: ...
+
+    @_overload
+    def paginate_list_code_signing_configs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCodeSigningConfigsInputDict],
+    ) -> ItemPaginator[_models.ListCodeSigningConfigsOutput, _models.CodeSigningConfig]:
+        """
+        Iterates the pages of the ListCodeSigningConfigs operation.
+
+        Takes the same request as `list_code_signing_configs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCodeSigningConfigsOutput` pages.
+        """
+
+    def paginate_list_code_signing_configs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListCodeSigningConfigsOutput, _models.CodeSigningConfig]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CODE_SIGNING_CONFIGS, args, kwargs),
+                _models.LIST_CODE_SIGNING_CONFIGS,
+            ),
+            self.list_code_signing_configs,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("code_signing_configs",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2713,6 +3480,76 @@ class LambdaClient(Client[LambdaConfig]):
         )
 
     @_overload
+    def paginate_list_durable_executions_by_function(
+        self,
+        request: _models.ListDurableExecutionsByFunctionInput
+        | _models.ListDurableExecutionsByFunctionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListDurableExecutionsByFunctionOutput, _models.Execution
+    ]: ...
+
+    @_overload
+    def paginate_list_durable_executions_by_function(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDurableExecutionsByFunctionInputDict],
+    ) -> ItemPaginator[
+        _models.ListDurableExecutionsByFunctionOutput, _models.Execution
+    ]:
+        """
+        Iterates the pages of the ListDurableExecutionsByFunction operation.
+
+        Takes the same request as `list_durable_executions_by_function`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDurableExecutionsByFunctionOutput` pages.
+        """
+
+    def paginate_list_durable_executions_by_function(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListDurableExecutionsByFunctionOutput, _models.Execution
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_DURABLE_EXECUTIONS_BY_FUNCTION, args, kwargs
+                ),
+                _models.LIST_DURABLE_EXECUTIONS_BY_FUNCTION,
+            ),
+            self.list_durable_executions_by_function,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("durable_executions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_event_source_mappings(
         self,
         request: _models.ListEventSourceMappingsInput
@@ -2753,6 +3590,74 @@ class LambdaClient(Client[LambdaConfig]):
             _models.LIST_EVENT_SOURCE_MAPPINGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_event_source_mappings(
+        self,
+        request: _models.ListEventSourceMappingsInput
+        | _models.ListEventSourceMappingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListEventSourceMappingsOutput, _models.EventSourceMappingConfiguration
+    ]: ...
+
+    @_overload
+    def paginate_list_event_source_mappings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListEventSourceMappingsInputDict],
+    ) -> ItemPaginator[
+        _models.ListEventSourceMappingsOutput, _models.EventSourceMappingConfiguration
+    ]:
+        """
+        Iterates the pages of the ListEventSourceMappings operation.
+
+        Takes the same request as `list_event_source_mappings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListEventSourceMappingsOutput` pages.
+        """
+
+    def paginate_list_event_source_mappings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListEventSourceMappingsOutput, _models.EventSourceMappingConfiguration
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_EVENT_SOURCE_MAPPINGS, args, kwargs),
+                _models.LIST_EVENT_SOURCE_MAPPINGS,
+            ),
+            self.list_event_source_mappings,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("event_source_mappings",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2802,6 +3707,76 @@ class LambdaClient(Client[LambdaConfig]):
             _models.LIST_FUNCTION_EVENT_INVOKE_CONFIGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_function_event_invoke_configs(
+        self,
+        request: _models.ListFunctionEventInvokeConfigsInput
+        | _models.ListFunctionEventInvokeConfigsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListFunctionEventInvokeConfigsOutput, _models.FunctionEventInvokeConfig
+    ]: ...
+
+    @_overload
+    def paginate_list_function_event_invoke_configs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListFunctionEventInvokeConfigsInputDict],
+    ) -> ItemPaginator[
+        _models.ListFunctionEventInvokeConfigsOutput, _models.FunctionEventInvokeConfig
+    ]:
+        """
+        Iterates the pages of the ListFunctionEventInvokeConfigs operation.
+
+        Takes the same request as `list_function_event_invoke_configs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListFunctionEventInvokeConfigsOutput` pages.
+        """
+
+    def paginate_list_function_event_invoke_configs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListFunctionEventInvokeConfigsOutput, _models.FunctionEventInvokeConfig
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_FUNCTION_EVENT_INVOKE_CONFIGS, args, kwargs
+                ),
+                _models.LIST_FUNCTION_EVENT_INVOKE_CONFIGS,
+            ),
+            self.list_function_event_invoke_configs,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("function_event_invoke_configs",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2857,6 +3832,67 @@ class LambdaClient(Client[LambdaConfig]):
         )
 
     @_overload
+    def paginate_list_functions(
+        self,
+        request: _models.ListFunctionsInput | _models.ListFunctionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListFunctionsOutput, _models.FunctionConfiguration]: ...
+
+    @_overload
+    def paginate_list_functions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListFunctionsInputDict],
+    ) -> ItemPaginator[_models.ListFunctionsOutput, _models.FunctionConfiguration]:
+        """
+        Iterates the pages of the ListFunctions operation.
+
+        Takes the same request as `list_functions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListFunctionsOutput` pages.
+        """
+
+    def paginate_list_functions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListFunctionsOutput, _models.FunctionConfiguration]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_FUNCTIONS, args, kwargs),
+                _models.LIST_FUNCTIONS,
+            ),
+            self.list_functions,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("functions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_functions_by_code_signing_config(
         self,
         request: _models.ListFunctionsByCodeSigningConfigInput
@@ -2903,6 +3939,70 @@ class LambdaClient(Client[LambdaConfig]):
         )
 
     @_overload
+    def paginate_list_functions_by_code_signing_config(
+        self,
+        request: _models.ListFunctionsByCodeSigningConfigInput
+        | _models.ListFunctionsByCodeSigningConfigInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListFunctionsByCodeSigningConfigOutput, str]: ...
+
+    @_overload
+    def paginate_list_functions_by_code_signing_config(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListFunctionsByCodeSigningConfigInputDict],
+    ) -> ItemPaginator[_models.ListFunctionsByCodeSigningConfigOutput, str]:
+        """
+        Iterates the pages of the ListFunctionsByCodeSigningConfig operation.
+
+        Takes the same request as `list_functions_by_code_signing_config`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListFunctionsByCodeSigningConfigOutput` pages.
+        """
+
+    def paginate_list_functions_by_code_signing_config(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListFunctionsByCodeSigningConfigOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG, args, kwargs
+                ),
+                _models.LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG,
+            ),
+            self.list_functions_by_code_signing_config,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("function_arns",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_function_url_configs(
         self,
         request: _models.ListFunctionUrlConfigsInput
@@ -2942,6 +4042,70 @@ class LambdaClient(Client[LambdaConfig]):
             _models.LIST_FUNCTION_URL_CONFIGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_function_url_configs(
+        self,
+        request: _models.ListFunctionUrlConfigsInput
+        | _models.ListFunctionUrlConfigsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListFunctionUrlConfigsOutput, _models.FunctionUrlConfig
+    ]: ...
+
+    @_overload
+    def paginate_list_function_url_configs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListFunctionUrlConfigsInputDict],
+    ) -> ItemPaginator[_models.ListFunctionUrlConfigsOutput, _models.FunctionUrlConfig]:
+        """
+        Iterates the pages of the ListFunctionUrlConfigs operation.
+
+        Takes the same request as `list_function_url_configs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListFunctionUrlConfigsOutput` pages.
+        """
+
+    def paginate_list_function_url_configs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListFunctionUrlConfigsOutput, _models.FunctionUrlConfig]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_FUNCTION_URL_CONFIGS, args, kwargs),
+                _models.LIST_FUNCTION_URL_CONFIGS,
+            ),
+            self.list_function_url_configs,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("function_url_configs",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2987,6 +4151,79 @@ class LambdaClient(Client[LambdaConfig]):
             _models.LIST_FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_function_versions_by_capacity_provider(
+        self,
+        request: _models.ListFunctionVersionsByCapacityProviderInput
+        | _models.ListFunctionVersionsByCapacityProviderInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListFunctionVersionsByCapacityProviderOutput,
+        _models.FunctionVersionsByCapacityProviderListItem,
+    ]: ...
+
+    @_overload
+    def paginate_list_function_versions_by_capacity_provider(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListFunctionVersionsByCapacityProviderInputDict],
+    ) -> ItemPaginator[
+        _models.ListFunctionVersionsByCapacityProviderOutput,
+        _models.FunctionVersionsByCapacityProviderListItem,
+    ]:
+        """
+        Iterates the pages of the ListFunctionVersionsByCapacityProvider operation.
+
+        Takes the same request as `list_function_versions_by_capacity_provider`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListFunctionVersionsByCapacityProviderOutput` pages.
+        """
+
+    def paginate_list_function_versions_by_capacity_provider(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListFunctionVersionsByCapacityProviderOutput,
+        _models.FunctionVersionsByCapacityProviderListItem,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER, args, kwargs
+                ),
+                _models.LIST_FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER,
+            ),
+            self.list_function_versions_by_capacity_provider,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("function_versions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3039,6 +4276,67 @@ class LambdaClient(Client[LambdaConfig]):
         )
 
     @_overload
+    def paginate_list_layers(
+        self,
+        request: _models.ListLayersInput | _models.ListLayersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListLayersOutput, _models.LayersListItem]: ...
+
+    @_overload
+    def paginate_list_layers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListLayersInputDict],
+    ) -> ItemPaginator[_models.ListLayersOutput, _models.LayersListItem]:
+        """
+        Iterates the pages of the ListLayers operation.
+
+        Takes the same request as `list_layers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListLayersOutput` pages.
+        """
+
+    def paginate_list_layers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListLayersOutput, _models.LayersListItem]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_LAYERS, args, kwargs),
+                _models.LIST_LAYERS,
+            ),
+            self.list_layers,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("layers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_layer_versions(
         self,
         request: _models.ListLayerVersionsInput | _models.ListLayerVersionsInputDict,
@@ -3086,6 +4384,69 @@ class LambdaClient(Client[LambdaConfig]):
         )
 
     @_overload
+    def paginate_list_layer_versions(
+        self,
+        request: _models.ListLayerVersionsInput | _models.ListLayerVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListLayerVersionsOutput, _models.LayerVersionsListItem
+    ]: ...
+
+    @_overload
+    def paginate_list_layer_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListLayerVersionsInputDict],
+    ) -> ItemPaginator[_models.ListLayerVersionsOutput, _models.LayerVersionsListItem]:
+        """
+        Iterates the pages of the ListLayerVersions operation.
+
+        Takes the same request as `list_layer_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListLayerVersionsOutput` pages.
+        """
+
+    def paginate_list_layer_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListLayerVersionsOutput, _models.LayerVersionsListItem]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_LAYER_VERSIONS, args, kwargs),
+                _models.LIST_LAYER_VERSIONS,
+            ),
+            self.list_layer_versions,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("layer_versions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_provisioned_concurrency_configs(
         self,
         request: _models.ListProvisionedConcurrencyConfigsInput
@@ -3128,6 +4489,79 @@ class LambdaClient(Client[LambdaConfig]):
             _models.LIST_PROVISIONED_CONCURRENCY_CONFIGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_provisioned_concurrency_configs(
+        self,
+        request: _models.ListProvisionedConcurrencyConfigsInput
+        | _models.ListProvisionedConcurrencyConfigsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListProvisionedConcurrencyConfigsOutput,
+        _models.ProvisionedConcurrencyConfigListItem,
+    ]: ...
+
+    @_overload
+    def paginate_list_provisioned_concurrency_configs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListProvisionedConcurrencyConfigsInputDict],
+    ) -> ItemPaginator[
+        _models.ListProvisionedConcurrencyConfigsOutput,
+        _models.ProvisionedConcurrencyConfigListItem,
+    ]:
+        """
+        Iterates the pages of the ListProvisionedConcurrencyConfigs operation.
+
+        Takes the same request as `list_provisioned_concurrency_configs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListProvisionedConcurrencyConfigsOutput` pages.
+        """
+
+    def paginate_list_provisioned_concurrency_configs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListProvisionedConcurrencyConfigsOutput,
+        _models.ProvisionedConcurrencyConfigListItem,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_PROVISIONED_CONCURRENCY_CONFIGS, args, kwargs
+                ),
+                _models.LIST_PROVISIONED_CONCURRENCY_CONFIGS,
+            ),
+            self.list_provisioned_concurrency_configs,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("provisioned_concurrency_configs",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3217,6 +4651,74 @@ class LambdaClient(Client[LambdaConfig]):
             _models.LIST_VERSIONS_BY_FUNCTION,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_versions_by_function(
+        self,
+        request: _models.ListVersionsByFunctionInput
+        | _models.ListVersionsByFunctionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListVersionsByFunctionOutput, _models.FunctionConfiguration
+    ]: ...
+
+    @_overload
+    def paginate_list_versions_by_function(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListVersionsByFunctionInputDict],
+    ) -> ItemPaginator[
+        _models.ListVersionsByFunctionOutput, _models.FunctionConfiguration
+    ]:
+        """
+        Iterates the pages of the ListVersionsByFunction operation.
+
+        Takes the same request as `list_versions_by_function`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListVersionsByFunctionOutput` pages.
+        """
+
+    def paginate_list_versions_by_function(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListVersionsByFunctionOutput, _models.FunctionConfiguration
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_VERSIONS_BY_FUNCTION, args, kwargs),
+                _models.LIST_VERSIONS_BY_FUNCTION,
+            ),
+            self.list_versions_by_function,
+            plugins,
+            input_token="marker",
+            output_token=("next_marker",),
+            items=("versions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4660,13 +6162,7 @@ class LambdaClient(Client[LambdaConfig]):
 
     def _post_setup(self, config: LambdaConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -4674,3 +6170,18 @@ class LambdaClient(Client[LambdaConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: LambdaConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "Lambda"
+    _sdk_version = __version__

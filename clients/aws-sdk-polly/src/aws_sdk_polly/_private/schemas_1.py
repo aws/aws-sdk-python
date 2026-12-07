@@ -8,49 +8,122 @@ from . import schemas
 
 
 n0 = "com.amazonaws.polly"
-_AE = "AudioEvent"
-_AS = "AudioStream"
-_s = "smithy.api#streaming"
-_CSE = "CloseStreamEvent"
-_CT = "ContentType"
-_sm = "smithy.api#input"
-_N = "Name"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
-_smit = "smithy.api#output"
-_smith = "smithy.api#error"
+_s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_m = "message"
-_SFE = "ServiceFailureException"
-_smithy = "smithy.api#http"
-_E = "Engine"
+_A = "Alphabet"
+_AE = "AudioEvent"
 _sV = "smithy.api#enumValue"
-_smithya = "smithy.api#default"
+_OV = "OGG_VORBIS"
+_ov = "ogg_vorbis"
+_MP = "MP3"
+_m = "mp3"
+_AS = "AudioStream"
+_sm = "smithy.api#streaming"
+_CSE = "CloseStreamEvent"
+_me = "message"
+_smi = "smithy.api#required"
+_CTo = "ContentType"
+_smit = "smithy.api#default"
+_smith = "smithy.api#sensitive"
+_mem = "member"
+_smithy = "smithy.api#input"
+_N = "Name"
 _LC = "LanguageCode"
-_NT = "NextToken"
-_sQ = "smithy.api#httpQuery"
-_me = "member"
+_T = "Tags"
 _VI = "VoiceId"
+_FAILED = "FAILED"
+_fa = "failed"
+_Eng = "Engine"
+_Vo = "Voice"
+_Sta = "Status"
+_CTr = "CreationTime"
+_smithya = "smithy.api#output"
+_SFE = "ServiceFailureException"
+_SQEE = "ServiceQuotaExceededException"
+_TE = "ThrottlingException"
+_VE = "ValidationException"
+_smithyap = "smithy.api#http"
+_sL = "smithy.api#httpLabel"
+_IALC = "IncludeAdditionalLanguageCodes"
+_NT = "NextToken"
+_DVIe = "DescribeVoicesInput"
+_sQ = "smithy.api#httpQuery"
+_VL = "VoiceList"
+_DVOe = "DescribeVoicesOutput"
+_Voi = "Voices"
+_INTE = "InvalidNextTokenException"
+_DVe = "DescribeVoices"
+_ENSE = "EngineNotSupportedException"
+_Fo = "Force"
 _FSC = "FlushStreamConfiguration"
+_GLI = "GetLexiconInput"
+_LCe = "LexiconContent"
+_Lex = "Lexicon"
 _Con = "Content"
+_LM = "LastModified"
+_LCex = "LexemesCount"
+_LA = "LexiconArn"
+_Si = "Size"
+_LAe = "LexiconAttributes"
+_GLO = "GetLexiconOutput"
+_GL = "GetLexicon"
+_TI = "TaskId"
+_GSSTI = "GetSpeechSynthesisTaskInput"
+_LNL = "LexiconNameList"
 _OF = "OutputFormat"
+_JSON = "JSON"
+_j = "json"
+_OO = "OGG_OPUS"
+_oo = "ogg_opus"
+_PCM = "PCM"
+_pc = "pcm"
+_MULAW = "MULAW"
+_mu = "mulaw"
+_ALAW = "ALAW"
+_al = "alaw"
+_OU = "OutputUri"
 _RC = "RequestCharacters"
-_SR = "SampleRate"
+_SRa = "SampleRate"
 _STA = "SnsTopicArn"
+_SMT = "SpeechMarkType"
+_SENTENCE = "SENTENCE"
+_sen = "sentence"
+_SSML = "SSML"
+_ss = "ssml"
+_VISEME = "VISEME"
+_vi = "viseme"
+_WORD = "WORD"
+_wo = "word"
+_SMTL = "SpeechMarkTypeList"
+_TS = "TaskStatus"
+_SCHEDULED = "SCHEDULED"
+_sc = "scheduled"
+_IP = "IN_PROGRESS"
+_iP = "inProgress"
+_COMPLETED = "COMPLETED"
+_co = "completed"
+_TSR = "TaskStatusReason"
 _TT = "TextType"
+_TEXT = "TEXT"
+_t = "text"
 _ST = "SynthesisTask"
-_LNe = "LexiconNames"
+_LNex = "LexiconNames"
 _SMTp = "SpeechMarkTypes"
+_GSSTO = "GetSpeechSynthesisTaskOutput"
 _ITIE = "InvalidTaskIdException"
 _STNFE = "SynthesisTaskNotFoundException"
+_GSST = "GetSpeechSynthesisTask"
+_GVI = "GetVoiceInput"
+_GVO = "GetVoiceOutput"
+_GV = "GetVoice"
+_smithyw = "smithy.waiters#waitable"
 _ILE = "InvalidLexiconException"
 _ISBE = "InvalidS3BucketException"
 _ISKE = "InvalidS3KeyException"
 _ISRE = "InvalidSampleRateException"
 _ISTAE = "InvalidSnsTopicArnException"
 _ISE = "InvalidSsmlException"
-_ITPE = "InvalidTagParameterException"
 _LNSE = "LanguageNotSupportedException"
 _LD = "LexiconDescription"
 _At = "Attributes"
@@ -62,50 +135,13 @@ _Lexi = "Lexicons"
 _LL = "ListLexicons"
 _MR = "MaxResults"
 _LSSTI = "ListSpeechSynthesisTasksInput"
-_Sta = "Status"
 _STy = "SynthesisTasks"
 _LSSTO = "ListSpeechSynthesisTasksOutput"
 _LSST = "ListSpeechSynthesisTasks"
 _LTFRI = "ListTagsForResourceInput"
 _RA = "ResourceArn"
 _ar = "arn"
-_TK = "TagKey"
-_TV = "TagValue"
-_TM = "TagMap"
-_k = "key"
-_va = "value"
 _LTFRO = "ListTagsForResourceOutput"
-_Tag = "Tags"
-_RI = "ResourceId"
-_RT = "ResourceType"
-_LEXICON = "LEXICON"
-_l = "lexicon"
-_RNFE = "ResourceNotFoundException"
-_rI = "resourceId"
-_rT = "resourceType"
-_TR = "ThrottlingReason"
-_r = "reason"
-_re = "resource"
-_TRL = "ThrottlingReasonList"
-_TE = "ThrottlingException"
-_aQE = "aws.protocols#awsQueryError"
-_tR = "throttlingReasons"
-_VEFM = "ValidationExceptionFieldMessage"
-_VEFN = "ValidationExceptionFieldName"
-_VEF = "ValidationExceptionField"
-_na = "name"
-_VEFL = "ValidationExceptionFieldList"
-_VER = "ValidationExceptionReason"
-_UO = "UNSUPPORTED_OPERATION"
-_uO = "unsupportedOperation"
-_FVF = "FIELD_VALIDATION_FAILED"
-_fVF = "fieldValidationFailed"
-_OTHER = "OTHER"
-_o = "other"
-_IIE = "INVALID_INBOUND_EVENT"
-_iIE = "invalidInboundEvent"
-_VE = "ValidationException"
-_fi = "fields"
 _LTFR = "ListTagsForResource"
 _MNSFFE = "MarksNotSupportedForFormatException"
 _MLLEE = "MaxLexemeLengthExceededException"
@@ -114,21 +150,9 @@ _OSBN = "OutputS3BucketName"
 _OSKP = "OutputS3KeyPrefix"
 _PLI = "PutLexiconInput"
 _PLO = "PutLexiconOutput"
-_TMTE = "TooManyTagsException"
 _UPAE = "UnsupportedPlsAlphabetException"
 _UPLE = "UnsupportedPlsLanguageException"
 _PL = "PutLexicon"
-_QC = "QuotaCode"
-_ISIET = "INPUT_STREAM_INBOUND_EVENT_TIMEOUT"
-_isiet = "input-stream-inbound-event-timeout"
-_IST = "INPUT_STREAM_TIMEOUT"
-_ist = "input-stream-timeout"
-_SC = "ServiceCode"
-_POLLY = "POLLY"
-_po = "polly"
-_SQEE = "ServiceQuotaExceededException"
-_qC = "quotaCode"
-_sC = "serviceCode"
 _Te = "Text"
 _TEe = "TextEvent"
 _SSSSAS = "StartSpeechSynthesisStreamActionStream"
@@ -167,17 +191,306 @@ _TKa = "TagKeys"
 _URO = "UntagResourceOutput"
 _UR = "UntagResource"
 _Pv = "Parrot_v1"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aws = "aws.auth#sigv4"
+_awsa = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 _aJ = "aws.protocols#restJson1"
+
+INCLUDE_ADDITIONAL_LANGUAGE_CODES: StaticSchema = (2, n0, _IALC, {_smit: False})
+
+NEXT_TOKEN: StaticSchema = (3, n0, _NT, 0)
+
+DESCRIBE_VOICES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVIe,
+    {_smithy: None},
+    (_Eng, _LC, _IALC, _NT),
+    (
+        (lambda: schemas.ENGINE, {_sQ: _Eng}),
+        (lambda: schemas.LANGUAGE_CODE, {_sQ: _LC}),
+        (INCLUDE_ADDITIONAL_LANGUAGE_CODES, {_smit: False, _sQ: _IALC}),
+        (NEXT_TOKEN, {_sQ: _NT}),
+    ),
+)
+
+DESCRIBE_VOICES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVOe,
+    {_smithya: None},
+    (_Voi, _NT),
+    ((lambda: VOICE_LIST, 0), (NEXT_TOKEN, 0)),
+)
+
+DESCRIBE_VOICES: StaticOperationSchema = (
+    23,
+    n0,
+    _DVe,
+    {_smithyap: MappingProxyType({"method": "GET", "uri": "/v1/voices", "code": 200})},
+    DESCRIBE_VOICES_INPUT,
+    DESCRIBE_VOICES_OUTPUT,
+    (lambda: INVALID_NEXT_TOKEN_EXCEPTION, lambda: schemas.SERVICE_FAILURE_EXCEPTION),
+)
+
+VOICE_LIST: StaticSchema = (16, n0, _VL, 0, (_mem,), ((lambda: schemas.VOICE, 0),))
+
+INVALID_NEXT_TOKEN_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _INTE,
+    {_s: _c, _sE: 400},
+    (_me,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
+
+ENGINE_NOT_SUPPORTED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _ENSE,
+    {_s: _c, _sE: 400},
+    (_me,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
+
+FORCE: StaticSchema = (2, n0, _Fo, {_smit: False})
+
+FLUSH_STREAM_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _FSC,
+    0,
+    (_Fo,),
+    ((FORCE, {_smit: False}),),
+)
+
+GET_LEXICON_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GLI,
+    {_smithy: None},
+    (_N,),
+    ((lambda: schemas.LEXICON_NAME, 9),),
+)
+
+GET_LEXICON_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GLO,
+    {_smithya: None},
+    (_Lex, _LAe),
+    ((lambda: LEXICON, 0), (lambda: LEXICON_ATTRIBUTES, 0)),
+)
+
+GET_LEXICON: StaticOperationSchema = (
+    23,
+    n0,
+    _GL,
+    {
+        _smithyap: MappingProxyType(
+            {"method": "GET", "uri": "/v1/lexicons/{Name}", "code": 200}
+        )
+    },
+    GET_LEXICON_INPUT,
+    GET_LEXICON_OUTPUT,
+    (
+        lambda: schemas.LEXICON_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_FAILURE_EXCEPTION,
+    ),
+)
+
+LEXICON_CONTENT: StaticSchema = (3, n0, _LCe, 4)
+
+LEXICON: StaticSchema = (
+    18,
+    n0,
+    _Lex,
+    0,
+    (_Con, _N),
+    ((LEXICON_CONTENT, 0), (lambda: schemas.LEXICON_NAME, 0)),
+)
+
+LAST_MODIFIED: StaticSchema = (4, n0, _LM, 0)
+
+LEXEMES_COUNT: StaticSchema = (7, n0, _LCex, {_smit: 0})
+
+LEXICON_ARN: StaticSchema = (3, n0, _LA, 0)
+
+SIZE: StaticSchema = (7, n0, _Si, {_smit: 0})
+
+LEXICON_ATTRIBUTES: StaticSchema = (
+    18,
+    n0,
+    _LAe,
+    0,
+    (_A, _LC, _LM, _LA, _LCex, _Si),
+    (
+        (lambda: schemas.ALPHABET, 0),
+        (lambda: schemas.LANGUAGE_CODE, 0),
+        (LAST_MODIFIED, 0),
+        (LEXICON_ARN, 0),
+        (LEXEMES_COUNT, {_smit: 0}),
+        (SIZE, {_smit: 0}),
+    ),
+)
+
+TASK_ID: StaticSchema = (3, n0, _TI, 0)
+
+GET_SPEECH_SYNTHESIS_TASK_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GSSTI,
+    {_smithy: None},
+    (_TI,),
+    ((TASK_ID, 9),),
+)
+
+GET_SPEECH_SYNTHESIS_TASK_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GSSTO,
+    {_smithya: None},
+    (_ST,),
+    ((lambda: SYNTHESIS_TASK, 0),),
+)
+
+GET_SPEECH_SYNTHESIS_TASK: StaticOperationSchema = (
+    23,
+    n0,
+    _GSST,
+    {
+        _smithyap: MappingProxyType(
+            {"method": "GET", "uri": "/v1/synthesisTasks/{TaskId}", "code": 200}
+        )
+    },
+    GET_SPEECH_SYNTHESIS_TASK_INPUT,
+    GET_SPEECH_SYNTHESIS_TASK_OUTPUT,
+    (
+        lambda: INVALID_TASK_ID_EXCEPTION,
+        lambda: schemas.SERVICE_FAILURE_EXCEPTION,
+        lambda: SYNTHESIS_TASK_NOT_FOUND_EXCEPTION,
+    ),
+)
+
+LEXICON_NAME_LIST: StaticSchema = (
+    16,
+    n0,
+    _LNL,
+    0,
+    (_mem,),
+    ((lambda: schemas.LEXICON_NAME, 0),),
+)
+
+OUTPUT_FORMAT: StaticSchema = (
+    14,
+    n0,
+    _OF,
+    0,
+    (_JSON, _MP, _OO, _OV, _PCM, _MULAW, _ALAW),
+    (
+        (-1, {_sV: _j}),
+        (-1, {_sV: _m}),
+        (-1, {_sV: _oo}),
+        (-1, {_sV: _ov}),
+        (-1, {_sV: _pc}),
+        (-1, {_sV: _mu}),
+        (-1, {_sV: _al}),
+    ),
+)
+
+OUTPUT_URI: StaticSchema = (3, n0, _OU, 0)
+
+REQUEST_CHARACTERS: StaticSchema = (7, n0, _RC, {_smit: 0})
+
+SAMPLE_RATE: StaticSchema = (3, n0, _SRa, 0)
+
+SNS_TOPIC_ARN: StaticSchema = (3, n0, _STA, 0)
+
+SPEECH_MARK_TYPE: StaticSchema = (
+    14,
+    n0,
+    _SMT,
+    0,
+    (_SENTENCE, _SSML, _VISEME, _WORD),
+    ((-1, {_sV: _sen}), (-1, {_sV: _ss}), (-1, {_sV: _vi}), (-1, {_sV: _wo})),
+)
+
+SPEECH_MARK_TYPE_LIST: StaticSchema = (
+    16,
+    n0,
+    _SMTL,
+    0,
+    (_mem,),
+    ((SPEECH_MARK_TYPE, 0),),
+)
+
+TASK_STATUS: StaticSchema = (
+    14,
+    n0,
+    _TS,
+    0,
+    (_SCHEDULED, _IP, _COMPLETED, _FAILED),
+    ((-1, {_sV: _sc}), (-1, {_sV: _iP}), (-1, {_sV: _co}), (-1, {_sV: _fa})),
+)
+
+TASK_STATUS_REASON: StaticSchema = (3, n0, _TSR, 0)
+
+TEXT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _TT,
+    0,
+    (_SSML, _TEXT),
+    ((-1, {_sV: _ss}), (-1, {_sV: _t})),
+)
+
+SYNTHESIS_TASK: StaticSchema = (
+    18,
+    n0,
+    _ST,
+    0,
+    (
+        _Eng,
+        _TI,
+        _TS,
+        _TSR,
+        _OU,
+        _CTr,
+        _RC,
+        _STA,
+        _LNex,
+        _OF,
+        _SRa,
+        _SMTp,
+        _TT,
+        _VI,
+        _LC,
+    ),
+    (
+        (lambda: schemas.ENGINE, 0),
+        (TASK_ID, 0),
+        (TASK_STATUS, 0),
+        (TASK_STATUS_REASON, 0),
+        (OUTPUT_URI, 0),
+        (lambda: schemas.DATE_TIME, 0),
+        (REQUEST_CHARACTERS, {_smit: 0}),
+        (SNS_TOPIC_ARN, 0),
+        (LEXICON_NAME_LIST, 0),
+        (OUTPUT_FORMAT, 0),
+        (SAMPLE_RATE, 0),
+        (SPEECH_MARK_TYPE_LIST, 0),
+        (TEXT_TYPE, 0),
+        (lambda: schemas.VOICE_ID, 0),
+        (lambda: schemas.LANGUAGE_CODE, 0),
+    ),
+)
 
 INVALID_TASK_ID_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ITIE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -185,17 +498,98 @@ SYNTHESIS_TASK_NOT_FOUND_EXCEPTION: StaticSchema = (
     18,
     n0,
     _STNFE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
+
+GET_VOICE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GVI,
+    {_smithy: None},
+    (_VI,),
+    ((lambda: schemas.CUSTOM_VOICE_ID, 9),),
+)
+
+GET_VOICE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GVO,
+    {_smithya: None},
+    (_Vo,),
+    ((lambda: schemas.VOICE, 0),),
+)
+
+GET_VOICE: StaticOperationSchema = (
+    23,
+    n0,
+    _GV,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "VoiceActive": MappingProxyType(
+                    {
+                        "documentation": "Wait until a custom voice is active and can be used for speech synthesis.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Voice.Status",
+                                                    "expected": "active",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Voice.Status",
+                                                    "expected": "failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 15,
+                    }
+                )
+            }
+        ),
+        _smithyap: MappingProxyType(
+            {"method": "GET", "uri": "/v1/voices/{VoiceId}", "code": 200}
+        ),
+    },
+    GET_VOICE_INPUT,
+    GET_VOICE_OUTPUT,
+    (
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_FAILURE_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
 )
 
 INVALID_LEXICON_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ILE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -203,8 +597,8 @@ INVALID_S3_BUCKET_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ISBE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -212,8 +606,8 @@ INVALID_S3_KEY_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ISKE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -221,8 +615,8 @@ INVALID_SAMPLE_RATE_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ISRE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -230,8 +624,8 @@ INVALID_SNS_TOPIC_ARN_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ISTAE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -239,26 +633,17 @@ INVALID_SSML_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ISE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
-
-INVALID_TAG_PARAMETER_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _ITPE,
-    {_smith: _c, _sE: 400},
-    (_m,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
 LANGUAGE_NOT_SUPPORTED_EXCEPTION: StaticSchema = (
     18,
     n0,
     _LNSE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -268,7 +653,7 @@ LEXICON_DESCRIPTION: StaticSchema = (
     _LD,
     0,
     (_N, _At),
-    ((lambda: schemas.LEXICON_NAME, 0), (lambda: schemas.LEXICON_ATTRIBUTES, 0)),
+    ((lambda: schemas.LEXICON_NAME, 0), (LEXICON_ATTRIBUTES, 0)),
 )
 
 LEXICON_DESCRIPTION_LIST: StaticSchema = (
@@ -276,7 +661,7 @@ LEXICON_DESCRIPTION_LIST: StaticSchema = (
     n0,
     _LDL,
     0,
-    (_me,),
+    (_mem,),
     ((LEXICON_DESCRIPTION, 0),),
 )
 
@@ -284,8 +669,8 @@ LEXICON_SIZE_EXCEEDED_EXCEPTION: StaticSchema = (
     18,
     n0,
     _LSEE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -293,31 +678,32 @@ LIST_LEXICONS_INPUT: StaticSchema = (
     18,
     n0,
     _LLI,
-    {_sm: None},
+    {_smithy: None},
     (_NT,),
-    ((lambda: schemas.NEXT_TOKEN, {_sQ: _NT}),),
+    ((NEXT_TOKEN, {_sQ: _NT}),),
 )
 
 LIST_LEXICONS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LLO,
-    {_smit: None},
+    {_smithya: None},
     (_Lexi, _NT),
-    ((LEXICON_DESCRIPTION_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+    ((LEXICON_DESCRIPTION_LIST, 0), (NEXT_TOKEN, 0)),
 )
 
 LIST_LEXICONS: StaticOperationSchema = (
     23,
     n0,
     _LL,
-    {_smithy: MappingProxyType({"method": "GET", "uri": "/v1/lexicons", "code": 200})},
+    {
+        _smithyap: MappingProxyType(
+            {"method": "GET", "uri": "/v1/lexicons", "code": 200}
+        )
+    },
     LIST_LEXICONS_INPUT,
     LIST_LEXICONS_OUTPUT,
-    (
-        lambda: schemas.INVALID_NEXT_TOKEN_EXCEPTION,
-        lambda: schemas.SERVICE_FAILURE_EXCEPTION,
-    ),
+    (INVALID_NEXT_TOKEN_EXCEPTION, lambda: schemas.SERVICE_FAILURE_EXCEPTION),
 )
 
 MAX_RESULTS: StaticSchema = (7, n0, _MR, 0)
@@ -326,22 +712,18 @@ LIST_SPEECH_SYNTHESIS_TASKS_INPUT: StaticSchema = (
     18,
     n0,
     _LSSTI,
-    {_sm: None},
+    {_smithy: None},
     (_MR, _NT, _Sta),
-    (
-        (MAX_RESULTS, {_sQ: _MR}),
-        (lambda: schemas.NEXT_TOKEN, {_sQ: _NT}),
-        (lambda: schemas.TASK_STATUS, {_sQ: _Sta}),
-    ),
+    ((MAX_RESULTS, {_sQ: _MR}), (NEXT_TOKEN, {_sQ: _NT}), (TASK_STATUS, {_sQ: _Sta})),
 )
 
 LIST_SPEECH_SYNTHESIS_TASKS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LSSTO,
-    {_smit: None},
+    {_smithya: None},
     (_NT, _STy),
-    ((lambda: schemas.NEXT_TOKEN, 0), (lambda: SYNTHESIS_TASKS, 0)),
+    ((NEXT_TOKEN, 0), (lambda: SYNTHESIS_TASKS, 0)),
 )
 
 LIST_SPEECH_SYNTHESIS_TASKS: StaticOperationSchema = (
@@ -349,32 +731,22 @@ LIST_SPEECH_SYNTHESIS_TASKS: StaticOperationSchema = (
     n0,
     _LSST,
     {
-        _smithy: MappingProxyType(
+        _smithyap: MappingProxyType(
             {"method": "GET", "uri": "/v1/synthesisTasks", "code": 200}
         )
     },
     LIST_SPEECH_SYNTHESIS_TASKS_INPUT,
     LIST_SPEECH_SYNTHESIS_TASKS_OUTPUT,
-    (
-        lambda: schemas.INVALID_NEXT_TOKEN_EXCEPTION,
-        lambda: schemas.SERVICE_FAILURE_EXCEPTION,
-    ),
+    (INVALID_NEXT_TOKEN_EXCEPTION, lambda: schemas.SERVICE_FAILURE_EXCEPTION),
 )
 
-SYNTHESIS_TASKS: StaticSchema = (
-    16,
-    n0,
-    _STy,
-    0,
-    (_me,),
-    ((lambda: schemas.SYNTHESIS_TASK, 0),),
-)
+SYNTHESIS_TASKS: StaticSchema = (16, n0, _STy, 0, (_mem,), ((SYNTHESIS_TASK, 0),))
 
 LIST_TAGS_FOR_RESOURCE_INPUT: StaticSchema = (
     18,
     n0,
     _LTFRI,
-    {_sm: None},
+    {_smithy: None},
     (_RA,),
     ((lambda: schemas.AMAZON_RESOURCE_NAME, {_sQ: _ar, _smi: None}),),
 )
@@ -383,9 +755,9 @@ LIST_TAGS_FOR_RESOURCE_OUTPUT: StaticSchema = (
     18,
     n0,
     _LTFRO,
-    {_smit: None},
-    (_Tag,),
-    ((lambda: TAG_MAP, 0),),
+    {_smithya: None},
+    (_T,),
+    ((lambda: schemas.TAG_MAP, 0),),
 )
 
 LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
@@ -393,115 +765,18 @@ LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
     n0,
     _LTFR,
     {
-        _smithy: MappingProxyType(
+        _smithyap: MappingProxyType(
             {"method": "GET", "uri": "/v1/listTagsForResource", "code": 200}
         )
     },
     LIST_TAGS_FOR_RESOURCE_INPUT,
     LIST_TAGS_FOR_RESOURCE_OUTPUT,
     (
-        INVALID_TAG_PARAMETER_EXCEPTION,
-        lambda: RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.INVALID_TAG_PARAMETER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_FAILURE_EXCEPTION,
-        lambda: THROTTLING_EXCEPTION,
-        lambda: VALIDATION_EXCEPTION,
-    ),
-)
-
-TAG_KEY: StaticSchema = (3, n0, _TK, 0)
-
-TAG_VALUE: StaticSchema = (3, n0, _TV, 0)
-
-TAG_MAP: StaticSchema = (17, n0, _TM, 0, (_k, _va), ((TAG_KEY, 0), (TAG_VALUE, 0)))
-
-RESOURCE_ID: StaticSchema = (3, n0, _RI, 0)
-
-RESOURCE_TYPE: StaticSchema = (14, n0, _RT, 0, (_LEXICON,), ((-1, {_sV: _l}),))
-
-RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _RNFE,
-    {_smith: _c, _sE: 404},
-    (_m, _rI, _rT),
-    ((lambda: schemas.ERROR_MESSAGE, 1), (RESOURCE_ID, 1), (RESOURCE_TYPE, 1)),
-)
-
-THROTTLING_REASON: StaticSchema = (
-    18,
-    n0,
-    _TR,
-    0,
-    (_r, _re),
-    (
-        (lambda: schemas.CORAL_AVAILABILITY_THROTTLING_REASON, 0),
-        (lambda: schemas.CORAL_AVAILABILITY_THROTTLED_RESOURCE, 0),
-    ),
-)
-
-THROTTLING_REASON_LIST: StaticSchema = (
-    16,
-    n0,
-    _TRL,
-    0,
-    (_me,),
-    ((THROTTLING_REASON, 0),),
-)
-
-THROTTLING_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _TE,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType({"code": "Throttling", "httpResponseCode": 400}),
-    },
-    (_m, _tR),
-    ((lambda: schemas.AVAILABILITY_ERROR_MESSAGE, 0), (THROTTLING_REASON_LIST, 0)),
-)
-
-VALIDATION_EXCEPTION_FIELD_MESSAGE: StaticSchema = (3, n0, _VEFM, 0)
-
-VALIDATION_EXCEPTION_FIELD_NAME: StaticSchema = (3, n0, _VEFN, 0)
-
-VALIDATION_EXCEPTION_FIELD: StaticSchema = (
-    18,
-    n0,
-    _VEF,
-    0,
-    (_na, _m),
-    ((VALIDATION_EXCEPTION_FIELD_NAME, 1), (VALIDATION_EXCEPTION_FIELD_MESSAGE, 1)),
-)
-
-VALIDATION_EXCEPTION_FIELD_LIST: StaticSchema = (
-    16,
-    n0,
-    _VEFL,
-    0,
-    (_me,),
-    ((VALIDATION_EXCEPTION_FIELD, 0),),
-)
-
-VALIDATION_EXCEPTION_REASON: StaticSchema = (
-    14,
-    n0,
-    _VER,
-    0,
-    (_UO, _FVF, _OTHER, _IIE),
-    ((-1, {_sV: _uO}), (-1, {_sV: _fVF}), (-1, {_sV: _o}), (-1, {_sV: _iIE})),
-)
-
-VALIDATION_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _VE,
-    {_smith: _c, _sE: 400},
-    (_m, _r, _fi),
-    (
-        (lambda: schemas.ERROR_MESSAGE, 1),
-        (VALIDATION_EXCEPTION_REASON, 1),
-        (VALIDATION_EXCEPTION_FIELD_LIST, 0),
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )
 
@@ -509,8 +784,8 @@ MARKS_NOT_SUPPORTED_FOR_FORMAT_EXCEPTION: StaticSchema = (
     18,
     n0,
     _MNSFFE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -518,8 +793,8 @@ MAX_LEXEME_LENGTH_EXCEEDED_EXCEPTION: StaticSchema = (
     18,
     n0,
     _MLLEE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -527,8 +802,8 @@ MAX_LEXICONS_NUMBER_EXCEEDED_EXCEPTION: StaticSchema = (
     18,
     n0,
     _MLNEE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -540,23 +815,23 @@ PUT_LEXICON_INPUT: StaticSchema = (
     18,
     n0,
     _PLI,
-    {_sm: None},
-    (_N, _Con, _Tag),
+    {_smithy: None},
+    (_N, _Con, _T),
     (
         (lambda: schemas.LEXICON_NAME, 9),
-        (lambda: schemas.LEXICON_CONTENT, 1),
-        (TAG_MAP, 0),
+        (LEXICON_CONTENT, 1),
+        (lambda: schemas.TAG_MAP, 0),
     ),
 )
 
-PUT_LEXICON_OUTPUT: StaticSchema = (18, n0, _PLO, {_smit: None})
+PUT_LEXICON_OUTPUT: StaticSchema = (18, n0, _PLO, {_smithya: None})
 
 PUT_LEXICON: StaticOperationSchema = (
     23,
     n0,
     _PL,
     {
-        _smithy: MappingProxyType(
+        _smithyap: MappingProxyType(
             {"method": "PUT", "uri": "/v1/lexicons/{Name}", "code": 200}
         )
     },
@@ -564,33 +839,24 @@ PUT_LEXICON: StaticOperationSchema = (
     PUT_LEXICON_OUTPUT,
     (
         INVALID_LEXICON_EXCEPTION,
-        INVALID_TAG_PARAMETER_EXCEPTION,
+        lambda: schemas.INVALID_TAG_PARAMETER_EXCEPTION,
         LEXICON_SIZE_EXCEEDED_EXCEPTION,
         MAX_LEXEME_LENGTH_EXCEEDED_EXCEPTION,
         MAX_LEXICONS_NUMBER_EXCEEDED_EXCEPTION,
         lambda: schemas.SERVICE_FAILURE_EXCEPTION,
-        lambda: TOO_MANY_TAGS_EXCEPTION,
+        lambda: schemas.TOO_MANY_TAGS_EXCEPTION,
         lambda: UNSUPPORTED_PLS_ALPHABET_EXCEPTION,
         lambda: UNSUPPORTED_PLS_LANGUAGE_EXCEPTION,
-        VALIDATION_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
     ),
-)
-
-TOO_MANY_TAGS_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _TMTE,
-    {_smith: _c, _sE: 400},
-    (_m,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
 UNSUPPORTED_PLS_ALPHABET_EXCEPTION: StaticSchema = (
     18,
     n0,
     _UPAE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -598,29 +864,9 @@ UNSUPPORTED_PLS_LANGUAGE_EXCEPTION: StaticSchema = (
     18,
     n0,
     _UPLE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
-
-QUOTA_CODE: StaticSchema = (
-    14,
-    n0,
-    _QC,
-    0,
-    (_ISIET, _IST),
-    ((-1, {_sV: _isiet}), (-1, {_sV: _ist})),
-)
-
-SERVICE_CODE: StaticSchema = (14, n0, _SC, 0, (_POLLY,), ((-1, {_sV: _po}),))
-
-SERVICE_QUOTA_EXCEEDED_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _SQEE,
-    {_smith: _c, _sE: 402},
-    (_m, _qC, _sC),
-    ((lambda: schemas.ERROR_MESSAGE, 1), (QUOTA_CODE, 1), (SERVICE_CODE, 1)),
 )
 
 TEXT: StaticSchema = (3, n0, _Te, 0)
@@ -631,18 +877,14 @@ TEXT_EVENT: StaticSchema = (
     _TEe,
     0,
     (_Te, _TT, _FSC),
-    (
-        (TEXT, 1),
-        (lambda: schemas.TEXT_TYPE, 0),
-        (lambda: schemas.FLUSH_STREAM_CONFIGURATION, 0),
-    ),
+    ((TEXT, 1), (TEXT_TYPE, 0), (FLUSH_STREAM_CONFIGURATION, 0)),
 )
 
 START_SPEECH_SYNTHESIS_STREAM_ACTION_STREAM: StaticSchema = (
     19,
     n0,
     _SSSSAS,
-    {_s: None},
+    {_sm: None},
     (_TEe, _CSE),
     ((TEXT_EVENT, 0), (lambda: schemas.CLOSE_STREAM_EVENT, 0)),
 )
@@ -651,14 +893,14 @@ START_SPEECH_SYNTHESIS_STREAM_INPUT: StaticSchema = (
     18,
     n0,
     _SSSSI,
-    {_sm: None},
-    (_E, _LC, _LNe, _OF, _SR, _VI, _ASc),
+    {_smithy: None},
+    (_Eng, _LC, _LNex, _OF, _SRa, _VI, _ASc),
     (
         (lambda: schemas.ENGINE, {_sH: _xaE, _smi: None}),
         (lambda: schemas.LANGUAGE_CODE, {_sH: _xaL}),
-        (lambda: schemas.LEXICON_NAME_LIST, {_sH: _xaL_}),
-        (lambda: schemas.OUTPUT_FORMAT, {_sH: _xaO, _smi: None}),
-        (lambda: schemas.SAMPLE_RATE, {_sH: _xaS}),
+        (LEXICON_NAME_LIST, {_sH: _xaL_}),
+        (OUTPUT_FORMAT, {_sH: _xaO, _smi: None}),
+        (SAMPLE_RATE, {_sH: _xaS}),
         (lambda: schemas.VOICE_ID, {_sH: _xaV, _smi: None}),
         (START_SPEECH_SYNTHESIS_STREAM_ACTION_STREAM, 16),
     ),
@@ -668,7 +910,7 @@ START_SPEECH_SYNTHESIS_STREAM_OUTPUT: StaticSchema = (
     18,
     n0,
     _SSSSO,
-    {_smit: None},
+    {_smithya: None},
     (_ES,),
     ((lambda: START_SPEECH_SYNTHESIS_STREAM_EVENT_STREAM, 16),),
 )
@@ -678,17 +920,19 @@ START_SPEECH_SYNTHESIS_STREAM: StaticOperationSchema = (
     n0,
     _SSSS,
     {
-        _smithy: MappingProxyType(
+        _smithyap: MappingProxyType(
             {"method": "POST", "uri": "/v1/synthesisStream", "code": 200}
         )
     },
     START_SPEECH_SYNTHESIS_STREAM_INPUT,
     START_SPEECH_SYNTHESIS_STREAM_OUTPUT,
     (
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_FAILURE_EXCEPTION,
-        SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        THROTTLING_EXCEPTION,
-        VALIDATION_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )
 
@@ -698,22 +942,22 @@ STREAM_CLOSED_EVENT: StaticSchema = (
     _SCE,
     0,
     (_RC,),
-    ((lambda: schemas.REQUEST_CHARACTERS, {_smithya: 0}),),
+    ((REQUEST_CHARACTERS, {_smit: 0}),),
 )
 
 START_SPEECH_SYNTHESIS_STREAM_EVENT_STREAM: StaticSchema = (
     19,
     n0,
     _SSSSES,
-    {_s: None},
+    {_sm: None},
     (_AE, _SCE, _VE, _SQEE, _SFE, _TE),
     (
         (lambda: schemas.AUDIO_EVENT, 0),
         (STREAM_CLOSED_EVENT, 0),
-        (VALIDATION_EXCEPTION, 0),
-        (SERVICE_QUOTA_EXCEEDED_EXCEPTION, 0),
+        (lambda: schemas.VALIDATION_EXCEPTION, 0),
+        (lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION, 0),
         (lambda: schemas.SERVICE_FAILURE_EXCEPTION, 0),
-        (THROTTLING_EXCEPTION, 0),
+        (lambda: schemas.THROTTLING_EXCEPTION, 0),
     ),
 )
 
@@ -721,8 +965,8 @@ SSML_MARKS_NOT_SUPPORTED_FOR_TEXT_TYPE_EXCEPTION: StaticSchema = (
     18,
     n0,
     _SMNSFTTE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -730,20 +974,20 @@ START_SPEECH_SYNTHESIS_TASK_INPUT: StaticSchema = (
     18,
     n0,
     _SSSTI,
-    {_sm: None},
-    (_E, _LC, _LNe, _OF, _OSBN, _OSKP, _SR, _STA, _SMTp, _Te, _TT, _VI),
+    {_smithy: None},
+    (_Eng, _LC, _LNex, _OF, _OSBN, _OSKP, _SRa, _STA, _SMTp, _Te, _TT, _VI),
     (
         (lambda: schemas.ENGINE, 0),
         (lambda: schemas.LANGUAGE_CODE, 0),
-        (lambda: schemas.LEXICON_NAME_LIST, 0),
-        (lambda: schemas.OUTPUT_FORMAT, 1),
+        (LEXICON_NAME_LIST, 0),
+        (OUTPUT_FORMAT, 1),
         (OUTPUT_S3_BUCKET_NAME, 1),
         (OUTPUT_S3_KEY_PREFIX, 0),
-        (lambda: schemas.SAMPLE_RATE, 0),
-        (lambda: schemas.SNS_TOPIC_ARN, 0),
-        (lambda: schemas.SPEECH_MARK_TYPE_LIST, 0),
+        (SAMPLE_RATE, 0),
+        (SNS_TOPIC_ARN, 0),
+        (SPEECH_MARK_TYPE_LIST, 0),
         (TEXT, 1),
-        (lambda: schemas.TEXT_TYPE, 0),
+        (TEXT_TYPE, 0),
         (lambda: schemas.VOICE_ID, 1),
     ),
 )
@@ -752,9 +996,9 @@ START_SPEECH_SYNTHESIS_TASK_OUTPUT: StaticSchema = (
     18,
     n0,
     _SSSTO,
-    {_smit: None},
+    {_smithya: None},
     (_ST,),
-    ((lambda: schemas.SYNTHESIS_TASK, 0),),
+    ((SYNTHESIS_TASK, 0),),
 )
 
 START_SPEECH_SYNTHESIS_TASK: StaticOperationSchema = (
@@ -762,14 +1006,15 @@ START_SPEECH_SYNTHESIS_TASK: StaticOperationSchema = (
     n0,
     _SSST,
     {
-        _smithy: MappingProxyType(
+        _smithyap: MappingProxyType(
             {"method": "POST", "uri": "/v1/synthesisTasks", "code": 200}
         )
     },
     START_SPEECH_SYNTHESIS_TASK_INPUT,
     START_SPEECH_SYNTHESIS_TASK_OUTPUT,
     (
-        lambda: schemas.ENGINE_NOT_SUPPORTED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        ENGINE_NOT_SUPPORTED_EXCEPTION,
         INVALID_S3_BUCKET_EXCEPTION,
         INVALID_S3_KEY_EXCEPTION,
         INVALID_SAMPLE_RATE_EXCEPTION,
@@ -778,6 +1023,7 @@ START_SPEECH_SYNTHESIS_TASK: StaticOperationSchema = (
         LANGUAGE_NOT_SUPPORTED_EXCEPTION,
         lambda: schemas.LEXICON_NOT_FOUND_EXCEPTION,
         MARKS_NOT_SUPPORTED_FOR_FORMAT_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_FAILURE_EXCEPTION,
         SSML_MARKS_NOT_SUPPORTED_FOR_TEXT_TYPE_EXCEPTION,
         lambda: TEXT_LENGTH_EXCEEDED_EXCEPTION,
@@ -788,8 +1034,8 @@ TEXT_LENGTH_EXCEEDED_EXCEPTION: StaticSchema = (
     18,
     n0,
     _TLEE,
-    {_smith: _c, _sE: 400},
-    (_m,),
+    {_s: _c, _sE: 400},
+    (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
@@ -797,17 +1043,17 @@ SYNTHESIZE_SPEECH_INPUT: StaticSchema = (
     18,
     n0,
     _SSI,
-    {_sm: None},
-    (_E, _LC, _LNe, _OF, _SR, _SMTp, _Te, _TT, _VI),
+    {_smithy: None},
+    (_Eng, _LC, _LNex, _OF, _SRa, _SMTp, _Te, _TT, _VI),
     (
         (lambda: schemas.ENGINE, 0),
         (lambda: schemas.LANGUAGE_CODE, 0),
-        (lambda: schemas.LEXICON_NAME_LIST, 0),
-        (lambda: schemas.OUTPUT_FORMAT, 1),
-        (lambda: schemas.SAMPLE_RATE, 0),
-        (lambda: schemas.SPEECH_MARK_TYPE_LIST, 0),
+        (LEXICON_NAME_LIST, 0),
+        (OUTPUT_FORMAT, 1),
+        (SAMPLE_RATE, 0),
+        (SPEECH_MARK_TYPE_LIST, 0),
         (TEXT, 1),
-        (lambda: schemas.TEXT_TYPE, 0),
+        (TEXT_TYPE, 0),
         (lambda: schemas.VOICE_ID, 1),
     ),
 )
@@ -816,12 +1062,12 @@ SYNTHESIZE_SPEECH_OUTPUT: StaticSchema = (
     18,
     n0,
     _SSO,
-    {_smit: None},
-    (_AS, _CT, _RC),
+    {_smithya: None},
+    (_AS, _CTo, _RC),
     (
-        (lambda: schemas.AUDIO_STREAM, {_smithya: _v_, _sPm: None}),
+        (lambda: schemas.AUDIO_STREAM, {_smit: _v_, _sPm: None}),
         (lambda: schemas.CONTENT_TYPE, {_sH: _CT_}),
-        (lambda: schemas.REQUEST_CHARACTERS, {_smithya: 0, _sH: _xaR}),
+        (REQUEST_CHARACTERS, {_smit: 0, _sH: _xaR}),
     ),
 )
 
@@ -829,16 +1075,18 @@ SYNTHESIZE_SPEECH: StaticOperationSchema = (
     23,
     n0,
     _SS,
-    {_smithy: MappingProxyType({"method": "POST", "uri": "/v1/speech", "code": 200})},
+    {_smithyap: MappingProxyType({"method": "POST", "uri": "/v1/speech", "code": 200})},
     SYNTHESIZE_SPEECH_INPUT,
     SYNTHESIZE_SPEECH_OUTPUT,
     (
-        lambda: schemas.ENGINE_NOT_SUPPORTED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        ENGINE_NOT_SUPPORTED_EXCEPTION,
         INVALID_SAMPLE_RATE_EXCEPTION,
         INVALID_SSML_EXCEPTION,
         LANGUAGE_NOT_SUPPORTED_EXCEPTION,
         lambda: schemas.LEXICON_NOT_FOUND_EXCEPTION,
         MARKS_NOT_SUPPORTED_FOR_FORMAT_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_FAILURE_EXCEPTION,
         SSML_MARKS_NOT_SUPPORTED_FOR_TEXT_TYPE_EXCEPTION,
         TEXT_LENGTH_EXCEEDED_EXCEPTION,
@@ -849,64 +1097,64 @@ TAG_RESOURCE_INPUT: StaticSchema = (
     18,
     n0,
     _TRI,
-    {_sm: None},
-    (_RA, _Tag),
-    ((lambda: schemas.AMAZON_RESOURCE_NAME, 1), (TAG_MAP, 1)),
+    {_smithy: None},
+    (_RA, _T),
+    ((lambda: schemas.AMAZON_RESOURCE_NAME, 1), (lambda: schemas.TAG_MAP, 1)),
 )
 
-TAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _TRO, {_smit: None})
+TAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _TRO, {_smithya: None})
 
 TAG_RESOURCE: StaticOperationSchema = (
     23,
     n0,
     _TRa,
     {
-        _smithy: MappingProxyType(
+        _smithyap: MappingProxyType(
             {"method": "POST", "uri": "/v1/tagResource", "code": 200}
         )
     },
     TAG_RESOURCE_INPUT,
     TAG_RESOURCE_OUTPUT,
     (
-        INVALID_TAG_PARAMETER_EXCEPTION,
-        RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.INVALID_TAG_PARAMETER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_FAILURE_EXCEPTION,
-        THROTTLING_EXCEPTION,
-        TOO_MANY_TAGS_EXCEPTION,
-        VALIDATION_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.TOO_MANY_TAGS_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )
 
-TAG_KEY_LIST: StaticSchema = (16, n0, _TKL, 0, (_me,), ((TAG_KEY, 0),))
+TAG_KEY_LIST: StaticSchema = (16, n0, _TKL, 0, (_mem,), ((lambda: schemas.TAG_KEY, 0),))
 
 UNTAG_RESOURCE_INPUT: StaticSchema = (
     18,
     n0,
     _URI,
-    {_sm: None},
+    {_smithy: None},
     (_RA, _TKa),
     ((lambda: schemas.AMAZON_RESOURCE_NAME, 1), (TAG_KEY_LIST, 1)),
 )
 
-UNTAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _URO, {_smit: None})
+UNTAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _URO, {_smithya: None})
 
 UNTAG_RESOURCE: StaticOperationSchema = (
     23,
     n0,
     _UR,
     {
-        _smithy: MappingProxyType(
+        _smithyap: MappingProxyType(
             {"method": "POST", "uri": "/v1/untagResource", "code": 200}
         )
     },
     UNTAG_RESOURCE_INPUT,
     UNTAG_RESOURCE_OUTPUT,
     (
-        INVALID_TAG_PARAMETER_EXCEPTION,
-        RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.INVALID_TAG_PARAMETER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_FAILURE_EXCEPTION,
-        THROTTLING_EXCEPTION,
-        VALIDATION_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )
 
@@ -915,8 +1163,8 @@ PARROT_V1: StaticSchema = (
     n0,
     _Pv,
     {
-        _aw: MappingProxyType({"name": "polly"}),
-        _aws: MappingProxyType(
+        _aws: MappingProxyType({"name": "polly"}),
+        _awsa: MappingProxyType(
             {
                 "sdkId": "Polly",
                 "arnNamespace": "polly",

@@ -110,6 +110,7 @@ _ACn = "AnalyticsConfiguration"
 _CORSR = "CORSRule"
 _CORSRu = "CORSRules"
 _CORSC = "CORSConfiguration"
+_DSCC = "DefaultStorageClassConfiguration"
 _SSEC = "ServerSideEncryptionConfiguration"
 _Ru = "Rules"
 _Rul = "Rule"
@@ -130,7 +131,6 @@ _QCu = "QueueConfigurations"
 _LFCa = "LambdaFunctionConfigurations"
 _CFC = "CloudFunctionConfiguration"
 _OC = "OwnershipControls"
-_Po = "Policy"
 _MP = "MaxParts"
 _PNM = "PartNumberMarker"
 _ITs = "IsTruncated"
@@ -147,10 +147,14 @@ _km = "key-marker"
 _NKM = "NextKeyMarker"
 _Ini = "Initiator"
 _CPom = "CommonPrefixes"
+_AE = "AnnotationEntry"
+_AL = "AnnotationList"
 _Ma = "Marker"
 _MKa = "MaxKeys"
 _OOA = "OptionalObjectAttributes"
+_RS_ = "RESTORE_STATUS"
 _RSe = "RestoreStatus"
+_OOAL = "OptionalObjectAttributesList"
 _LOI = "ListObjectsInput"
 _cLOR = "com.amazonaws.s3#ListObjectsRequest"
 _ma = "marker"
@@ -217,6 +221,10 @@ _PBCI = "PutBucketCorsInput"
 _cPBCR = "com.amazonaws.s3#PutBucketCorsRequest"
 _PBCO = "PutBucketCorsOutput"
 _PBC = "PutBucketCors"
+_PBDSCI = "PutBucketDefaultStorageClassInput"
+_cPBDSCR = "com.amazonaws.s3#PutBucketDefaultStorageClassRequest"
+_PBDSCO = "PutBucketDefaultStorageClassOutput"
+_PBDSC = "PutBucketDefaultStorageClass"
 _PBEI = "PutBucketEncryptionInput"
 _cPBER = "com.amazonaws.s3#PutBucketEncryptionRequest"
 _PBEO = "PutBucketEncryptionOutput"
@@ -254,12 +262,37 @@ _PBOCI = "PutBucketOwnershipControlsInput"
 _cPBOCR = "com.amazonaws.s3#PutBucketOwnershipControlsRequest"
 _PBOCO = "PutBucketOwnershipControlsOutput"
 _PBOC = "PutBucketOwnershipControls"
-_CRSBA = "ConfirmRemoveSelfBucketAccess"
-_PBPI = "PutBucketPolicyInput"
-_cPBPR = "com.amazonaws.s3#PutBucketPolicyRequest"
-_xacrsba = "x-amz-confirm-remove-self-bucket-access"
-_PBPO = "PutBucketPolicyOutput"
-_PBP = "PutBucketPolicy"
+
+ANNOTATION_LIST: StaticSchema = (
+    16,
+    n0,
+    _AL,
+    0,
+    (_m,),
+    ((lambda: schemas.ANNOTATION_ENTRY, {_sN: _AE}),),
+)
+
+MARKER: StaticSchema = (3, n0, _Ma, 0)
+
+MAX_KEYS: StaticSchema = (7, n0, _MKa, 0)
+
+OPTIONAL_OBJECT_ATTRIBUTES: StaticSchema = (
+    14,
+    n0,
+    _OOA,
+    0,
+    (_RS_,),
+    ((-1, {_sV: _RSe}),),
+)
+
+OPTIONAL_OBJECT_ATTRIBUTES_LIST: StaticSchema = (
+    16,
+    n0,
+    _OOAL,
+    0,
+    (_m,),
+    ((OPTIONAL_OBJECT_ATTRIBUTES, 0),),
+)
 
 LIST_OBJECTS_INPUT: StaticSchema = (
     18,
@@ -274,15 +307,15 @@ LIST_OBJECTS_INPUT: StaticSchema = (
         ),
         (lambda: schemas.DELIMITER, {_sQ: _d}),
         (lambda: schemas.ENCODING_TYPE, {_sQ: _et}),
-        (lambda: schemas.MARKER, {_sQ: _ma}),
-        (lambda: schemas.MAX_KEYS, {_sQ: _mk}),
+        (MARKER, {_sQ: _ma}),
+        (MAX_KEYS, {_sQ: _mk}),
         (
             lambda: schemas.PREFIX,
             {_sP: MappingProxyType({"name": "Prefix"}), _sQ: _pre},
         ),
         (lambda: schemas.REQUEST_PAYER, {_sH: _xarp}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
-        (lambda: schemas.OPTIONAL_OBJECT_ATTRIBUTES_LIST, {_sH: _xaooa}),
+        (OPTIONAL_OBJECT_ATTRIBUTES_LIST, {_sH: _xaooa}),
     ),
 )
 
@@ -294,13 +327,13 @@ LIST_OBJECTS_OUTPUT: StaticSchema = (
     (_ITs, _Ma, _NM, _Cont, _N, _Pr, _Deli, _MKa, _CPom, _ETnc, _RC),
     (
         (lambda: schemas.IS_TRUNCATED, 0),
-        (lambda: schemas.MARKER, 0),
+        (MARKER, 0),
         (lambda: NEXT_MARKER, 0),
         (lambda: OBJECT_LIST, {_sFm: None}),
         (lambda: schemas.BUCKET_NAME, 0),
         (lambda: schemas.PREFIX, 0),
         (lambda: schemas.DELIMITER, 0),
-        (lambda: schemas.MAX_KEYS, 0),
+        (MAX_KEYS, 0),
         (lambda: schemas.COMMON_PREFIX_LIST, {_sFm: None}),
         (lambda: schemas.ENCODING_TYPE, 0),
         (lambda: schemas.REQUEST_CHARGED, {_sH: _xarc}),
@@ -411,7 +444,7 @@ LIST_OBJECTS_V2_INPUT: StaticSchema = (
         ),
         (lambda: schemas.DELIMITER, {_sQ: _d}),
         (lambda: schemas.ENCODING_TYPE, {_sQ: _et}),
-        (lambda: schemas.MAX_KEYS, {_sQ: _mk}),
+        (MAX_KEYS, {_sQ: _mk}),
         (
             lambda: schemas.PREFIX,
             {_sP: MappingProxyType({"name": "Prefix"}), _sQ: _pre},
@@ -421,7 +454,7 @@ LIST_OBJECTS_V2_INPUT: StaticSchema = (
         (START_AFTER, {_sQ: _sa}),
         (lambda: schemas.REQUEST_PAYER, {_sH: _xarp}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
-        (lambda: schemas.OPTIONAL_OBJECT_ATTRIBUTES_LIST, {_sH: _xaooa}),
+        (OPTIONAL_OBJECT_ATTRIBUTES_LIST, {_sH: _xaooa}),
     ),
 )
 
@@ -437,7 +470,7 @@ LIST_OBJECTS_V2_OUTPUT: StaticSchema = (
         (lambda: schemas.BUCKET_NAME, 0),
         (lambda: schemas.PREFIX, 0),
         (lambda: schemas.DELIMITER, 0),
-        (lambda: schemas.MAX_KEYS, 0),
+        (MAX_KEYS, 0),
         (lambda: schemas.COMMON_PREFIX_LIST, {_sFm: None}),
         (lambda: schemas.ENCODING_TYPE, 0),
         (lambda: KEY_COUNT, 0),
@@ -476,7 +509,7 @@ LIST_OBJECT_VERSIONS_INPUT: StaticSchema = (
         (lambda: schemas.DELIMITER, {_sQ: _d}),
         (lambda: schemas.ENCODING_TYPE, {_sQ: _et}),
         (lambda: schemas.KEY_MARKER, {_sQ: _km}),
-        (lambda: schemas.MAX_KEYS, {_sQ: _mk}),
+        (MAX_KEYS, {_sQ: _mk}),
         (
             lambda: schemas.PREFIX,
             {_sP: MappingProxyType({"name": "Prefix"}), _sQ: _pre},
@@ -484,7 +517,7 @@ LIST_OBJECT_VERSIONS_INPUT: StaticSchema = (
         (VERSION_ID_MARKER, {_sQ: _vim}),
         (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
         (lambda: schemas.REQUEST_PAYER, {_sH: _xarp}),
-        (lambda: schemas.OPTIONAL_OBJECT_ATTRIBUTES_LIST, {_sH: _xaooa}),
+        (OPTIONAL_OBJECT_ATTRIBUTES_LIST, {_sH: _xaooa}),
     ),
 )
 
@@ -505,7 +538,7 @@ LIST_OBJECT_VERSIONS_OUTPUT: StaticSchema = (
         (lambda: schemas.BUCKET_NAME, 0),
         (lambda: schemas.PREFIX, 0),
         (lambda: schemas.DELIMITER, 0),
-        (lambda: schemas.MAX_KEYS, 0),
+        (MAX_KEYS, 0),
         (lambda: schemas.COMMON_PREFIX_LIST, {_sFm: None}),
         (lambda: schemas.ENCODING_TYPE, 0),
         (lambda: schemas.REQUEST_CHARGED, {_sH: _xarc}),
@@ -910,6 +943,57 @@ PUT_BUCKET_CORS: StaticOperationSchema = (
     (),
 )
 
+PUT_BUCKET_DEFAULT_STORAGE_CLASS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PBDSCI,
+    {_sSI: _cPBDSCR, _s: None},
+    (_B, _CMDo, _CA, _EBO, _DSCC),
+    (
+        (
+            lambda: schemas.BUCKET_NAME,
+            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+        ),
+        (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
+        (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
+        (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
+        (
+            lambda: schemas.DEFAULT_STORAGE_CLASS_CONFIGURATION,
+            {_sN: _DSCC, _sm: None, _sPm: None},
+        ),
+    ),
+)
+
+PUT_BUCKET_DEFAULT_STORAGE_CLASS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PBDSCO,
+    {_sSI: _sU, _smi: None},
+)
+
+PUT_BUCKET_DEFAULT_STORAGE_CLASS: StaticOperationSchema = (
+    23,
+    n0,
+    _PBDSC,
+    {
+        _aC: MappingProxyType(
+            {
+                "requestAlgorithmMember": "ChecksumAlgorithm",
+                "requestChecksumRequired": True,
+            }
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
+        ),
+        _smith: MappingProxyType(
+            {"method": "PUT", "uri": "/?default-storage-class", "code": 200}
+        ),
+    },
+    PUT_BUCKET_DEFAULT_STORAGE_CLASS_INPUT,
+    PUT_BUCKET_DEFAULT_STORAGE_CLASS_OUTPUT,
+    (),
+)
+
 PUT_BUCKET_ENCRYPTION_INPUT: StaticSchema = (
     18,
     n0,
@@ -1285,49 +1369,5 @@ PUT_BUCKET_OWNERSHIP_CONTROLS: StaticOperationSchema = (
     },
     PUT_BUCKET_OWNERSHIP_CONTROLS_INPUT,
     PUT_BUCKET_OWNERSHIP_CONTROLS_OUTPUT,
-    (),
-)
-
-CONFIRM_REMOVE_SELF_BUCKET_ACCESS: StaticSchema = (2, n0, _CRSBA, 0)
-
-PUT_BUCKET_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PBPI,
-    {_sSI: _cPBPR, _s: None},
-    (_B, _CMDo, _CA, _CRSBA, _Po, _EBO),
-    (
-        (
-            lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
-        ),
-        (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
-        (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
-        (CONFIRM_REMOVE_SELF_BUCKET_ACCESS, {_sH: _xacrsba}),
-        (lambda: schemas.POLICY, 17),
-        (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
-    ),
-)
-
-PUT_BUCKET_POLICY_OUTPUT: StaticSchema = (18, n0, _PBPO, {_sSI: _sU, _smi: None})
-
-PUT_BUCKET_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _PBP,
-    {
-        _aC: MappingProxyType(
-            {
-                "requestAlgorithmMember": "ChecksumAlgorithm",
-                "requestChecksumRequired": True,
-            }
-        ),
-        _sCP: MappingProxyType(
-            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
-        ),
-        _smith: MappingProxyType({"method": "PUT", "uri": "/?policy", "code": 200}),
-    },
-    PUT_BUCKET_POLICY_INPUT,
-    PUT_BUCKET_POLICY_OUTPUT,
     (),
 )

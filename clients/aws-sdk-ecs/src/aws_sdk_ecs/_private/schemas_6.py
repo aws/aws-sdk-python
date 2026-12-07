@@ -305,10 +305,10 @@ _cDC = "computedDesiredCount"
 _sca = "scale"
 _sSt = "stabilityStatus"
 _sSA = "stabilityStatusAt"
-_TSa = "TaskSets"
 _CSO = "CreateServiceOutput"
 _cCSRo = "com.amazonaws.ecs#CreateServiceResponse"
 _CSr = "CreateService"
+_TSNFE = "TaskSetNotFoundException"
 
 CREATE_EXPRESS_GATEWAY_SERVICE_INPUT: StaticSchema = (
     18,
@@ -1341,4 +1341,11 @@ TASK_SET: StaticSchema = (
     ),
 )
 
-TASK_SETS: StaticSchema = (16, n0, _TSa, 0, (_me,), ((TASK_SET, 0),))
+TASK_SET_NOT_FOUND_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _TSNFE,
+    {_s: _c},
+    (_mes,),
+    ((lambda: schemas.STRING, 0),),
+)

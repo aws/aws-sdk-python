@@ -3,37 +3,29 @@
 import logging
 from typing import cast
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
+from . import __version__
 from .config import SageMakerRuntimeHTTP2Config
-from .user_agent import aws_user_agent_plugin
 
 
 logger = logging.getLogger(__name__)
 
 
-class SageMakerRuntimeHTTP2Client(Client[SageMakerRuntimeHTTP2Config]):
+class SageMakerRuntimeHTTP2Client(AwsClient[SageMakerRuntimeHTTP2Config]):
     """The Amazon SageMaker AI runtime HTTP/2 API."""
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     def _new_config(self) -> SageMakerRuntimeHTTP2Config:
         return SageMakerRuntimeHTTP2Config.resolve()
 
     def _post_setup(self, config: SageMakerRuntimeHTTP2Config) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -41,3 +33,18 @@ class SageMakerRuntimeHTTP2Client(Client[SageMakerRuntimeHTTP2Config]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: SageMakerRuntimeHTTP2Config
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "SageMaker_Runtime_HTTP2"
+    _sdk_version = __version__

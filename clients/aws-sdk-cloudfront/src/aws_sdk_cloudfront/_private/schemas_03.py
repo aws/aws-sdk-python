@@ -34,8 +34,8 @@ _smithy = "smithy.api#http"
 _sH = "smithy.api#httpHeader"
 _FARN = "FunctionARN"
 _Comm = "Comment"
+_Ce = "Certificate"
 _CTLP = "CertificateTransparencyLoggingPreference"
-_Di = "Disabled"
 _CR = "CallerReference"
 _L = "Location"
 _DC = "DistributionConfig"
@@ -46,18 +46,30 @@ _Tag = "Tags"
 _FCu = "FunctionConfig"
 _Stag = "Stage"
 _CTr = "CreatedTime"
+_DI = "DistributionId"
 _Cu = "Customizations"
-_DI = "DomainItem"
+_WA = "WebAcl"
+_GRe = "GeoRestrictions"
+_SO = "ServeOn"
+_An = "Any"
+_an = "any"
+_AILO = "AnycastIpListOnly"
+_ailo = "anycast-ip-list-only"
+_DIo = "DomainItem"
 _Do = "Domain"
 _DL = "DomainList"
 _VTH = "ValidationTokenHost"
 _MCR = "ManagedCertificateRequest"
 _PDN = "PrimaryDomainName"
+_ODT = "OnDomainTakeover"
+_All = "Allow"
+_all = "allow"
+_Rej = "Reject"
+_re = "reject"
 _Par = "Parameter"
 _Para = "Parameters"
 _CDTI = "CreateDistributionTenantInput"
 _cCDTR = "com.amazonaws.cloudfront#CreateDistributionTenantRequest"
-_DIi = "DistributionId"
 _Dom = "Domains"
 _CGI = "ConnectionGroupId"
 _DSo = "DomainStatus"
@@ -70,7 +82,6 @@ _DRL = "DomainResultList"
 _DT = "DistributionTenant"
 _CDTO = "CreateDistributionTenantOutput"
 _cCDTRo = "com.amazonaws.cloudfront#CreateDistributionTenantResult"
-_IAn = "InvalidAssociation"
 _CDT = "CreateDistributionTenant"
 _DCWT = "DistributionConfigWithTags"
 _CDWTI = "CreateDistributionWithTagsInput"
@@ -175,11 +186,37 @@ _KVS = "KeyValueStore"
 _CKVSO = "CreateKeyValueStoreOutput"
 _cCKVSRo = "com.amazonaws.cloudfront#CreateKeyValueStoreResult"
 _CKVS = "CreateKeyValueStore"
-_RMSS = "RealtimeMetricsSubscriptionStatus"
-_RMSC = "RealtimeMetricsSubscriptionConfig"
-_MS = "MonitoringSubscription"
 
-DOMAIN_ITEM: StaticSchema = (18, n0, _DI, 0, (_Do,), ((lambda: schemas.STRING, 1),))
+CUSTOMIZATIONS: StaticSchema = (
+    18,
+    n0,
+    _Cu,
+    0,
+    (_WA, _Ce, _GRe),
+    (
+        (lambda: schemas.WEB_ACL_CUSTOMIZATION, 0),
+        (lambda: schemas.CERTIFICATE, 0),
+        (lambda: schemas.GEO_RESTRICTION_CUSTOMIZATION, 0),
+    ),
+)
+
+SERVE_ON: StaticSchema = (
+    14,
+    n0,
+    _SO,
+    0,
+    (_An, _AILO),
+    ((-1, {_sV: _an}), (-1, {_sV: _ailo})),
+)
+
+DOMAIN_ITEM: StaticSchema = (
+    18,
+    n0,
+    _DIo,
+    0,
+    (_Do, _SO),
+    ((lambda: schemas.STRING, 1), (SERVE_ON, 0)),
+)
 
 DOMAIN_LIST: StaticSchema = (16, n0, _DL, 0, (_m,), ((DOMAIN_ITEM, 0),))
 
@@ -194,6 +231,15 @@ MANAGED_CERTIFICATE_REQUEST: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.CERTIFICATE_TRANSPARENCY_LOGGING_PREFERENCE, 0),
     ),
+)
+
+ON_DOMAIN_TAKEOVER: StaticSchema = (
+    14,
+    n0,
+    _ODT,
+    0,
+    (_All, _Rej),
+    ((-1, {_sV: _all}), (-1, {_sV: _re})),
 )
 
 PARAMETER: StaticSchema = (
@@ -212,17 +258,18 @@ CREATE_DISTRIBUTION_TENANT_INPUT: StaticSchema = (
     n0,
     _CDTI,
     {_sSI: _cCDTR, _smit: None},
-    (_DIi, _N, _Dom, _Tag, _Cu, _Para, _CGI, _MCR, _E),
+    (_DI, _N, _Dom, _Tag, _Cu, _Para, _CGI, _MCR, _E, _ODT),
     (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.STRING, 1),
         (DOMAIN_LIST, 1),
         (lambda: schemas.TAGS, 0),
-        (lambda: schemas.CUSTOMIZATIONS, 0),
+        (CUSTOMIZATIONS, 0),
         (PARAMETERS, 0),
         (lambda: schemas.STRING, 0),
         (MANAGED_CERTIFICATE_REQUEST, 0),
         (lambda: schemas.BOOLEAN, 0),
+        (ON_DOMAIN_TAKEOVER, 0),
     ),
 )
 
@@ -253,7 +300,7 @@ CREATE_DISTRIBUTION_TENANT: StaticOperationSchema = (
         lambda: schemas.ENTITY_LIMIT_EXCEEDED,
         lambda: schemas.ENTITY_NOT_FOUND,
         lambda: schemas.INVALID_ARGUMENT,
-        lambda: INVALID_ASSOCIATION,
+        lambda: schemas.INVALID_ASSOCIATION,
         lambda: schemas.INVALID_TAGGING,
     ),
 )
@@ -272,8 +319,8 @@ DOMAIN_RESULT: StaticSchema = (
     n0,
     _DR,
     0,
-    (_Do, _St),
-    ((lambda: schemas.STRING, 1), (DOMAIN_STATUS, 0)),
+    (_Do, _St, _SO),
+    ((lambda: schemas.STRING, 1), (DOMAIN_STATUS, 0), (SERVE_ON, 0)),
 )
 
 DOMAIN_RESULT_LIST: StaticSchema = (16, n0, _DRL, 0, (_m,), ((DOMAIN_RESULT, 0),))
@@ -283,7 +330,7 @@ DISTRIBUTION_TENANT: StaticSchema = (
     n0,
     _DT,
     0,
-    (_Id, _DIi, _N, _Ar, _Dom, _Tag, _Cu, _Para, _CGI, _CTr, _LMT, _E, _St),
+    (_Id, _DI, _N, _Ar, _Dom, _Tag, _Cu, _Para, _CGI, _CTr, _LMT, _E, _St),
     (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
@@ -291,7 +338,7 @@ DISTRIBUTION_TENANT: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (DOMAIN_RESULT_LIST, 0),
         (lambda: schemas.TAGS, 0),
-        (lambda: schemas.CUSTOMIZATIONS, 0),
+        (CUSTOMIZATIONS, 0),
         (PARAMETERS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.TIMESTAMP, 0),
@@ -299,15 +346,6 @@ DISTRIBUTION_TENANT: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, 0),
     ),
-)
-
-INVALID_ASSOCIATION: StaticSchema = (
-    18,
-    n0,
-    _IAn,
-    {_sm: _c, _sE: 409},
-    (_Me,),
-    ((lambda: schemas.STRING, 0),),
 )
 
 DISTRIBUTION_CONFIG_WITH_TAGS: StaticSchema = (
@@ -918,7 +956,7 @@ CREATE_INVALIDATION_INPUT: StaticSchema = (
     n0,
     _CII,
     {_sSI: _cCIR, _smit: None},
-    (_DIi, _IBn),
+    (_DI, _IBn),
     (
         (lambda: schemas.STRING, 9),
         (INVALIDATION_BATCH, {_sN: _IBn, _smi: None, _sP: None}),
@@ -1186,31 +1224,4 @@ CREATE_KEY_VALUE_STORE: StaticOperationSchema = (
         lambda: schemas.INVALID_ARGUMENT,
         lambda: schemas.UNSUPPORTED_OPERATION,
     ),
-)
-
-REALTIME_METRICS_SUBSCRIPTION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _RMSS,
-    0,
-    (_E, _Di),
-    ((-1, {_sV: _E}), (-1, {_sV: _Di})),
-)
-
-REALTIME_METRICS_SUBSCRIPTION_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _RMSC,
-    0,
-    (_RMSS,),
-    ((REALTIME_METRICS_SUBSCRIPTION_STATUS, 1),),
-)
-
-MONITORING_SUBSCRIPTION: StaticSchema = (
-    18,
-    n0,
-    _MS,
-    0,
-    (_RMSC,),
-    ((REALTIME_METRICS_SUBSCRIPTION_CONFIG, 0),),
 )

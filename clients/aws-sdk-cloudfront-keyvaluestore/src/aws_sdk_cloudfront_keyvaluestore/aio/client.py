@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncCloudFrontKeyValueStoreConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -33,14 +33,14 @@ logger = logging.getLogger(__name__)
 
 
 class AsyncCloudFrontKeyValueStoreClient(
-    AsyncClient[AsyncCloudFrontKeyValueStoreConfig]
+    AsyncAwsClient[AsyncCloudFrontKeyValueStoreConfig]
 ):
     """
-    Amazon CloudFront KeyValueStore Service to View and Update Data in a KVS
-    Resource
+    You can use Amazon CloudFront KeyValueStore to view and update data in a
+    key value store resource. For more information, see [Using CloudFront
+    KeyValueStore](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html)
+    in the *Amazon CloudFront Developer Guide*.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def delete_key(
@@ -60,7 +60,7 @@ class AsyncCloudFrontKeyValueStoreClient(
         **kwargs: _Unpack[_models.DeleteKeyInputDict],
     ) -> DeleteKeyOutput:
         """
-        Deletes the key value pair specified by the key.
+        Deletes the key-value pair specified by the key.
 
         Args:
             plugins:
@@ -102,7 +102,7 @@ class AsyncCloudFrontKeyValueStoreClient(
         **kwargs: _Unpack[_models.DescribeKeyValueStoreInputDict],
     ) -> DescribeKeyValueStoreOutput:
         """
-        Returns metadata information about Key Value Store.
+        Returns metadata information about the key value store.
 
         Args:
             plugins:
@@ -143,7 +143,7 @@ class AsyncCloudFrontKeyValueStoreClient(
         **kwargs: _Unpack[_models.GetKeyInputDict],
     ) -> GetKeyOutput:
         """
-        Returns a key value pair.
+        Returns a key-value pair.
 
         Args:
             plugins:
@@ -184,7 +184,7 @@ class AsyncCloudFrontKeyValueStoreClient(
         **kwargs: _Unpack[_models.ListKeysInputDict],
     ) -> ListKeysOutput:
         """
-        Returns a list of key value pairs.
+        Returns a list of key-value pairs.
 
         Args:
             plugins:
@@ -208,6 +208,68 @@ class AsyncCloudFrontKeyValueStoreClient(
         )
 
     @_overload
+    def paginate_list_keys(
+        self,
+        request: _models.ListKeysInput | _models.ListKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListKeysOutput, _models.ListKeysResponseListItem
+    ]: ...
+
+    @_overload
+    def paginate_list_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListKeysInputDict],
+    ) -> AsyncItemPaginator[_models.ListKeysOutput, _models.ListKeysResponseListItem]:
+        """
+        Iterates the pages of the ListKeys operation.
+
+        Takes the same request as `list_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListKeysOutput` pages.
+        """
+
+    def paginate_list_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListKeysOutput, _models.ListKeysResponseListItem]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_KEYS, args, kwargs), _models.LIST_KEYS
+            ),
+            self.list_keys,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def put_key(
         self,
         request: _models.PutKeyInput | _models.PutKeyInputDict,
@@ -225,7 +287,7 @@ class AsyncCloudFrontKeyValueStoreClient(
         **kwargs: _Unpack[_models.PutKeyInputDict],
     ) -> PutKeyOutput:
         """
-        Creates a new key value pair or replaces the value of an existing key.
+        Creates a new key-value pair or replaces the value of an existing key.
 
         Args:
             plugins:
@@ -266,7 +328,7 @@ class AsyncCloudFrontKeyValueStoreClient(
         **kwargs: _Unpack[_models.UpdateKeysInputDict],
     ) -> UpdateKeysOutput:
         """
-        Puts or Deletes multiple key value pairs in a single, all-or-nothing
+        Puts or deletes multiple key-value pairs in a single, all-or-nothing
         operation.
 
         Args:
@@ -295,13 +357,7 @@ class AsyncCloudFrontKeyValueStoreClient(
 
     async def _post_setup(self, config: AsyncCloudFrontKeyValueStoreConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -309,3 +365,18 @@ class AsyncCloudFrontKeyValueStoreClient(
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncCloudFrontKeyValueStoreConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "CloudFront_KeyValueStore"
+    _sdk_version = __version__

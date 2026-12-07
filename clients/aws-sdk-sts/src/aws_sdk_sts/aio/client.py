@@ -5,16 +5,15 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncSTSConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -27,17 +26,21 @@ if TYPE_CHECKING:
         DecodeAuthorizationMessageOutput,
         GetAccessKeyInfoOutput,
         GetCallerIdentityOutput,
+        GetCertificateOutput,
         GetDelegatedAccessTokenOutput,
         GetFederationTokenOutput,
+        GetScopedCredentialsOutput,
         GetSessionTokenOutput,
+        GetTrustBundlesOutput,
         GetWebIdentityTokenOutput,
+        IssueWorkloadIdentityContextOutput,
     )
 
 
 logger = logging.getLogger(__name__)
 
 
-class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
+class AsyncSTSClient(AsyncAwsClient[AsyncSTSConfig]):
     """
     Amazon Web Services provides Security Token Service (STS) as a web
     service that enables you to request temporary, limited-privilege
@@ -75,8 +78,6 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
     CloudTrail](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html)
     in the *IAM User Guide*.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def assume_role(
@@ -350,14 +351,6 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
         Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
         in the *IAM User Guide*.
 
-        Note:
-            An Amazon Web Services conversion compresses the passed inline session
-            policy, managed policy ARNs, and session tags into a packed binary
-            format that has a separate limit. Your request can fail for this limit
-            even if your plaintext meets the other requirements. The
-            `PackedPolicySize` response element indicates by percentage how close
-            the policies and tags for your request are to the upper size limit.
-
         You can pass a session tag with the same key as a tag that is attached
         to the role. When you do, session tags override the role's tags with
         the same key.
@@ -538,14 +531,6 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
         these and additional limits, see [IAM and STS Character
         Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
         in the *IAM User Guide*.
-
-        Note:
-            An Amazon Web Services conversion compresses the passed inline session
-            policy, managed policy ARNs, and session tags into a packed binary
-            format that has a separate limit. Your request can fail for this limit
-            even if your plaintext meets the other requirements. The
-            `PackedPolicySize` response element indicates by percentage how close
-            the policies and tags for your request are to the upper size limit.
 
         You can pass a session tag with the same key as a tag that is attached
         to the role. When you do, the session tag overrides the role tag with
@@ -893,6 +878,88 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
         )
 
     @_overload
+    async def get_certificate(
+        self,
+        request: _models.GetCertificateInput | _models.GetCertificateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetCertificateOutput: ...
+
+    @_overload
+    async def get_certificate(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetCertificateInputDict],
+    ) -> GetCertificateOutput:
+        """
+        Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the
+        workload identity of the calling session. Your workload can use the
+        certificate to prove its identity to peers, for example in mutual TLS
+        (mTLS). The X.509 signer of the workload identity provider that issued
+        the workload identity of the session signs the certificate in the Amazon
+        Web Services Region that you send the request to.
+
+        You can call `GetCertificate` only with temporary credentials for a role
+        session that has a workload identity, and the workload identity provider
+        must use the SPIFFE naming scheme. You can't call it with long-term IAM
+        user credentials or with federated user credentials from
+        GetFederationToken. Amazon Web Services STS denies the request if the
+        calling session doesn't have a workload identity. Amazon Web Services
+        STS also denies the request if the workload identity template or
+        provider of the session no longer exists.
+
+        Amazon Web Services STS takes the identity in the certificate from the
+        calling session, not from the request. Amazon Web Services STS uses only
+        the public key from the certificate signing request (CSR) that you
+        provide. The certificate chain in the response can include the root
+        certificate authority (CA) certificate, so don't use it as a source of
+        trust anchors. To verify certificates that Amazon Web Services STS
+        issues, get trust anchors only from GetTrustBundles.
+
+        To call `GetCertificate`, you must have permission for the
+        `sts:GetCertificate` action. Because Amazon Web Services STS issues the
+        certificate on your behalf, you must also have permission for the
+        `acm-pca:IssueCertificate` and `acm-pca:GetCertificate` actions on the
+        certificate authority (CA) that the signer of the workload identity
+        provider uses.
+
+        Amazon Web Services STS returns some errors from Amazon Web Services
+        Private CA to you. If Amazon Web Services Private CA denies the request,
+        the request fails with an access denied error. Check your permissions on
+        the CA. If the account that owns the CA has exceeded its Amazon Web
+        Services Private CA quota for issuing certificates, the request fails
+        with a throttling error. Check the quotas for Amazon Web Services
+        Private CA in that account.
+
+        Note:
+            The `GetCertificate` API is not available on the STS global endpoint.
+            Send requests to an STS endpoint in an Amazon Web Services Region.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetCertificateOutput`.
+        """
+
+    async def get_certificate(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetCertificateOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_CERTIFICATE, args, kwargs),
+            _models.GET_CERTIFICATE,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def get_delegated_access_token(
         self,
         request: _models.GetDelegatedAccessTokenInput
@@ -1006,7 +1073,8 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
         - You cannot call any IAM operations using the CLI or the Amazon Web
           Services API. This limitation does not apply to console sessions.
 
-        - You cannot call any STS operations except `GetCallerIdentity`.
+        - You cannot call any STS operations except `GetCallerIdentity`,
+          `GetScopedCredentials`, or `GetDelegatedAccessToken`.
 
         You can use temporary credentials for single sign-on (SSO) to the
         console.
@@ -1094,6 +1162,72 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
         )
 
     @_overload
+    async def get_scoped_credentials(
+        self,
+        request: _models.GetScopedCredentialsInput
+        | _models.GetScopedCredentialsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetScopedCredentialsOutput: ...
+
+    @_overload
+    async def get_scoped_credentials(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetScopedCredentialsInputDict],
+    ) -> GetScopedCredentialsOutput:
+        """
+        Returns a set of temporary security credentials that are scoped down
+        from the caller's existing temporary security credentials.
+        `GetScopedCredentials` preserves the caller's identity while narrowing
+        the permissions and optionally shortening the session lifetime.
+
+        For a comparison of `GetScopedCredentials` with the other API operations
+        that produce temporary security credentials, see [Requesting Temporary
+        Security
+        Credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html)
+        and [Compare STS
+        credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_sts-comparison.html)
+        in the IAM User Guide.
+
+        **Credential requirements**
+
+        You can only call `GetScopedCredentials` with temporary security
+        credentials, for example, credentials from an assumed role or a
+        federated session. You cannot call it with IAM user credentials or root
+        credentials. If you want to scope down IAM user credentials, first call
+        `GetSessionToken` to get temporary security credentials, and then call
+        `GetScopedCredentials` with those credentials.
+
+        Note:
+            The `GetScopedCredentials` API is not available on the STS Global
+            endpoint.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetScopedCredentialsOutput`.
+        """
+
+    async def get_scoped_credentials(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetScopedCredentialsOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_SCOPED_CREDENTIALS, args, kwargs),
+            _models.GET_SCOPED_CREDENTIALS,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def get_session_token(
         self,
         request: _models.GetSessionTokenInput | _models.GetSessionTokenInputDict,
@@ -1158,8 +1292,9 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
         - You cannot call any IAM API operations unless MFA authentication
           information is included in the request.
 
-        - You cannot call any STS API *except* `AssumeRole` or
-          `GetCallerIdentity`.
+        - You cannot call any STS API *except* `AssumeRole`,
+          `GetCallerIdentity`, `GetScopedCredentials`, `GetWebIdentityToken`, or
+          `GetDelegatedAccessToken`.
 
         The credentials that `GetSessionToken` returns are based on permissions
         associated with the IAM user whose credentials were used to call the
@@ -1203,6 +1338,73 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
         )
 
     @_overload
+    async def get_trust_bundles(
+        self,
+        request: _models.GetTrustBundlesInput | _models.GetTrustBundlesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTrustBundlesOutput: ...
+
+    @_overload
+    async def get_trust_bundles(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetTrustBundlesInputDict],
+    ) -> GetTrustBundlesOutput:
+        """
+        Returns the trust bundles for a workload identity provider. Relying
+        parties use a trust bundle to verify the X509-SVIDs and JWT-SVIDs of the
+        workloads of that provider. For more information, see GetCertificate and
+        GetWebIdentityToken.
+
+        A trust bundle contains the public keys that the provider currently
+        publishes. Amazon Web Services STS publishes the key of a new signer
+        before the signer starts signing. After a signer stops signing, Amazon
+        Web Services STS continues to publish its key for at least as long as
+        any certificate or token that it signed is valid. Get the trust bundle
+        again at the interval in its `spiffe_refresh_hint` value, and trust
+        every key that it contains. If the provider has no signers, the trust
+        bundle contains no keys.
+
+        You can get the trust bundles for a provider that your account owns. For
+        a provider that an organization owns, you can get its trust bundles from
+        any account in that organization. If you specify a provider that
+        doesn't exist or that is outside that scope, the request fails with
+        `ResourceNotFoundException`.
+
+        You can call `GetTrustBundles` with long-term or temporary credentials.
+        You must have permission for the `sts:GetTrustBundles` action. The
+        action doesn't support resource-level permissions.
+
+        Note:
+            The `GetTrustBundles` API is not available on the STS global endpoint.
+            Send requests to an STS endpoint in an Amazon Web Services Region.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTrustBundlesOutput`.
+        """
+
+    async def get_trust_bundles(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTrustBundlesOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_TRUST_BUNDLES, args, kwargs),
+            _models.GET_TRUST_BUNDLES,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def get_web_identity_token(
         self,
         request: _models.GetWebIdentityTokenInput
@@ -1222,10 +1424,43 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
     ) -> GetWebIdentityTokenOutput:
         """
         Returns a signed JSON Web Token (JWT) that represents the calling Amazon
-        Web Services identity. The returned JWT can be used to authenticate with
-        external services that support OIDC discovery. The token is signed by
-        Amazon Web Services STS and can be publicly verified using the
-        verification keys published at the issuer's JWKS endpoint.
+        Web Services identity or, if you set `SubjectMode` to `OriginIdentity`,
+        the human user or workload on whose behalf the calling session acts. The
+        returned JWT can be used to authenticate with external services that
+        support OIDC discovery. The token is signed by Amazon Web Services STS
+        and can be publicly verified using the verification keys published at
+        the issuer's JWKS endpoint.
+
+        For a token of type `AWSIdentity` (the default), the `sub` (subject)
+        claim contains the identity that `SubjectMode` selects. Whichever
+        subject mode you use, the `principal_id` claim under the
+        `https://sts.amazonaws.com/` namespace contains the ARN of the principal
+        that requested the token, when that principal has an ARN. For a role
+        session, this is the ARN of the role.
+
+        If you set `TokenType` to `JWT_SVID`, Amazon Web Services STS instead
+        returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the
+        workload identity of the calling session. You can request a JWT-SVID
+        only with temporary credentials for a role session that has a workload
+        identity, and the workload identity provider must use the SPIFFE naming
+        scheme. Amazon Web Services STS sets the `sub` claim to the SPIFFE ID of
+        the workload and the `iss` claim from the workload identity provider,
+        and signs the token with the JWT signer of the provider.
+
+        A JWT-SVID contains only the `sub`, `aud`, `iss`, `iat`, `exp`, and
+        `jti` claims. You must specify exactly one audience for a JWT-SVID, and
+        you can't specify `Tags`.
+
+        The `iss` claim of a JWT-SVID identifies a public issuer endpoint that
+        publishes OpenID Connect (OIDC) discovery metadata and a JSON Web Key
+        Set (JWKS) for the provider. Services that verify the token (relying
+        parties) can verify a JWT-SVID through standard OIDC discovery from the
+        `iss` value, in the same way as a token of type `AWSIdentity`. They can
+        also verify it with the trust bundle that GetTrustBundles returns.
+
+        `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If you
+        specify `TokenType`, with either value, you can't also specify
+        `SubjectMode` or `Scope`.
 
         Note:
             The `GetWebIdentityToken` API is not available on the STS Global
@@ -1252,18 +1487,94 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
             plugins,
         )
 
+    @_overload
+    async def issue_workload_identity_context(
+        self,
+        request: _models.IssueWorkloadIdentityContextInput
+        | _models.IssueWorkloadIdentityContextInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> IssueWorkloadIdentityContextOutput: ...
+
+    @_overload
+    async def issue_workload_identity_context(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.IssueWorkloadIdentityContextInputDict],
+    ) -> IssueWorkloadIdentityContextOutput:
+        """
+        Issues a workload identity context for a workload that an Amazon Web
+        Services service runs for you. The service passes the context to
+        AssumeRole in `ProvidedContexts` to get temporary security credentials
+        for the workload. The resulting role session has the workload identity.
+        If the workload identity provider uses the SPIFFE naming scheme, your
+        workload can then call GetCertificate, or GetWebIdentityToken with a
+        `TokenType` of `JWT_SVID`.
+
+        Amazon Web Services services that run workloads call this operation with
+        their own service credentials. You don't call it yourself. The service
+        describes the workload in an attestation document, and names a workload
+        identity template in `WorkloadIdentityTemplateArn`. Amazon Web Services
+        STS builds the identity of the workload from the template and the
+        attested values.
+
+        The service must also name the account and the resource that it acts
+        for, which Amazon Web Services STS makes available as the
+        `aws:SourceAccount` and `aws:SourceArn` condition keys. For a template
+        that an account owns, the source account must be that account. For one
+        that an organization owns, the source account must be a member of that
+        organization.
+
+        Amazon Web Services STS issues the context only if the template has an
+        attestation policy, and that policy allows the calling service to issue
+        it for the attested values. The attestation policy sees each attested
+        value as a condition key whose name begins with
+        `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the
+        request, or the template doesn't exist, the request fails with
+        `AccessDenied`.
+
+        A context can be redeemed only by the service that requested it, with
+        the same source account and source ARN, only for the role in
+        `TargetRoleArn`, and only until `Expiration`. The role session that
+        `AssumeRole` returns ends no later than `SessionExpiration`. The trust
+        policy of the role must allow the `sts:AssumeRole` action for the
+        calling service.
+
+        Note:
+            The `IssueWorkloadIdentityContext` API is not available on the STS
+            global endpoint or in every partition. Send requests to an STS endpoint
+            in an Amazon Web Services Region where the API is available.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `IssueWorkloadIdentityContextOutput`.
+        """
+
+    async def issue_workload_identity_context(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> IssueWorkloadIdentityContextOutput:
+        return await self._invoke(
+            self._select_input(_models.ISSUE_WORKLOAD_IDENTITY_CONTEXT, args, kwargs),
+            _models.ISSUE_WORKLOAD_IDENTITY_CONTEXT,
+            [],
+            plugins,
+        )
+
     async def _new_config(self) -> AsyncSTSConfig:
         return await AsyncSTSConfig.resolve()
 
     async def _post_setup(self, config: AsyncSTSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -1271,3 +1582,18 @@ class AsyncSTSClient(AsyncClient[AsyncSTSConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncSTSConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "STS"
+    _sdk_version = __version__

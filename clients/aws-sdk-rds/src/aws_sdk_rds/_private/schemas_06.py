@@ -11,10 +11,10 @@ n0 = "com.amazonaws.rds"
 _m = "member"
 _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
-_sO = "smithy.api#clientOptional"
-_sm = "smithy.api#required"
+_DBCGI = "DBClusterGroupIdentifier"
 _sSI = "smithy.synthetic#originalShapeId"
-_smi = "smithy.api#input"
+_sm = "smithy.api#input"
+_smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _smit = "smithy.api#output"
 _smith = "smithy.api#error"
@@ -22,74 +22,281 @@ _c = "client"
 _sE = "smithy.api#httpError"
 _aQE = "aws.protocols#awsQueryError"
 _me = "message"
+_sO = "smithy.api#clientOptional"
 _DBII = "DBInstanceIdentifier"
 _St = "Status"
-_STo = "SourceType"
-_K = "Key"
-_V = "Value"
 _TL = "TagList"
 _D = "Description"
-_DBSGN = "DBSecurityGroupName"
-_DBSG = "DBSecurityGroup"
+_BT = "BacktrackTo"
+_BI = "BacktrackIdentifier"
+_BF = "BacktrackedFrom"
+_BRCT = "BacktrackRequestCreationTime"
+_DBCRI = "DBCapacityReservationIdentifier"
 _En = "Engine"
-_Sta = "State"
+_KKI = "KmsKeyId"
+_DBCPG = "DBClusterParameterGroup"
+_DBCPGN = "DBClusterParameterGroupName"
 _DBPGF = "DBParameterGroupFamily"
-_smithy = "smithy.api#sensitive"
-_P = "Port"
-_MU = "MasterUsername"
+_SET = "StorageEncryptionType"
+_DBCS = "DBClusterSnapshot"
+_DBCSI = "DBClusterSnapshotIdentifier"
+_EV = "EngineVersion"
 _STna = "SnapshotType"
-_DBPG = "DBParameterGroup"
-_DBPGN = "DBParameterGroupName"
-_N = "Name"
-_DBS = "DBSnapshot"
-_DBSIn = "DBSnapshotIdentifier"
+_DCRI = "DbClusterResourceId"
 _DRI = "DbiResourceId"
-_EN = "EngineName"
+_AT = "ApplyType"
+_DT = "DataType"
+_AV = "AllowedValues"
+_IM = "IsModifiable"
 _MEV = "MajorEngineVersion"
 _So = "Source"
-_CSN = "CharacterSetName"
-_DBSGNu = "DBSubnetGroupName"
-_PA = "PubliclyAccessible"
-_UNKNOWN = "UNKNOWN"
-_DBSGu = "DBSubnetGroup"
+_BGDI = "BlueGreenDeploymentIdentifier"
+_CTr = "CreateTime"
+_BN = "BranchName"
+_Br = "Branch"
 _End = "Endpoint"
-_DBSGe = "DBSecurityGroups"
-_NCSN = "NcharCharacterSetName"
+_CDBEVM = "CustomDBEngineVersionManifest"
+_DIFSBN = "DatabaseInstallationFilesS3BucketName"
+_DIFSP = "DatabaseInstallationFilesS3Prefix"
+_DIF = "DatabaseInstallationFiles"
+_KMSKI = "KMSKeyId"
+_SVFS = "ServerlessV2FeaturesSupport"
+_SEM = "SupportedEngineModes"
+_SPQ = "SupportsParallelQuery"
+_SGD = "SupportsGlobalDatabases"
+_SBu = "SupportsBabelfish"
+_SLD = "SupportsLimitlessDatabase"
+_SLWF = "SupportsLocalWriteForwarding"
+_SIu = "SupportsIntegrations"
+_SDG = "SupportsDataGroups"
+_DBED = "DBEngineDescription"
+_DBEVA = "DBEngineVersionArn"
+_DBEVD = "DBEngineVersionDescription"
+_DCS = "DefaultCharacterSet"
+_FR = "FailureReason"
+_Im = "Image"
+_DBEMT = "DBEngineMediaType"
+_SCS = "SupportedCharacterSets"
+_SNCS = "SupportedNcharCharacterSets"
+_VUT = "ValidUpgradeTarget"
+_STu = "SupportedTimezones"
+_ELT = "ExportableLogTypes"
+_SLETCL = "SupportsLogExportsToCloudwatchLogs"
+_SRR = "SupportsReadReplica"
+_SFN = "SupportedFeatureNames"
+_SCRWR = "SupportsCertificateRotationWithoutRestart"
+_SCACI = "SupportedCACertificateIdentifiers"
+_SDBCG = "SupportsDBClusterGroup"
+_DGN = "DataGroupName"
+_AEC = "AdditionalEncryptionContext"
+_DGI = "DataGroupIdentifier"
+_DG = "DataGroup"
+_EIAMDA = "EnableIAMDatabaseAuthentication"
+_DBC = "DBCluster"
+_DBCEI = "DBClusterEndpointIdentifier"
+_ET = "EndpointType"
+_SMt = "StaticMembers"
+_EMx = "ExcludedMembers"
+_DBCERI = "DBClusterEndpointResourceIdentifier"
+_CETu = "CustomEndpointType"
+_DBCEA = "DBClusterEndpointArn"
+_Pa = "Parameters"
+_DBCG = "DBClusterGroup"
+_DBCGRI = "DBClusterGroupResourceId"
+_DBCGSI = "DBClusterGroupSnapshotIdentifier"
+_DBCRIl = "DBClusterResourceId"
+_DBCGSl = "DBClusterGroupSnapshot"
 _DBIABA = "DBInstanceAutomatedBackupsArn"
 _DBI = "DBInstance"
-_DBPGa = "DBParameterGroups"
-_DBPN = "DBProxyName"
-_AVAILABLE = "AVAILABLE"
-_av = "available"
-_CDr = "CreatedDate"
-_UD = "UpdatedDate"
-_DBPEN = "DBProxyEndpointName"
-_RW = "READ_WRITE"
-_RO = "READ_ONLY"
-_TR = "TargetRole"
-_ID = "IsDefault"
-_DBSGI = "DBShardGroupIdentifier"
-_CR = "ComputeRedundancy"
-_MACU = "MaxACU"
-_MACUi = "MinACU"
-_DBSGRI = "DBShardGroupResourceId"
-_DBSGAh = "DBShardGroupArn"
-_TAa = "TargetArn"
-_TDBN = "TenantDBName"
-_TDCT = "TenantDatabaseCreateTime"
-_TDRI = "TenantDatabaseResourceId"
+_RWe = "RestoreWindow"
+_DBCAB = "DBClusterAutomatedBackup"
+_DBCABA = "DBClusterAutomatedBackupsArn"
+_DBCGAB = "DBClusterGroupAutomatedBackup"
 _DBIAB = "DBInstanceAutomatedBackup"
-_TGN = "TargetGroupName"
 _MR = "MaxRecords"
+_DBGDIe = "DescribeBlueGreenDeploymentsInput"
+_cDBGDRom = "com.amazonaws.rds#DescribeBlueGreenDeploymentsRequest"
 _Fil = "Filters"
 _Mar = "Marker"
-_Par = "Parameters"
+_BGDL = "BlueGreenDeploymentList"
+_DBGDOe = "DescribeBlueGreenDeploymentsOutput"
+_cDBGDRoma = "com.amazonaws.rds#DescribeBlueGreenDeploymentsResponse"
+_BGDl = "BlueGreenDeployments"
+_DBGDe = "DescribeBlueGreenDeployments"
+_DBIes = "DescribeBranchesInput"
+_cDBMo = "com.amazonaws.rds#DescribeBranchesMessage"
+_BL = "BranchList"
+_DBOe = "DescribeBranchesOutput"
+_cDBRo = "com.amazonaws.rds#DescribeBranchesResponse"
+_Bra = "Branches"
+_DBe = "DescribeBranches"
+_DCI = "DescribeCertificatesInput"
+_cDCM = "com.amazonaws.rds#DescribeCertificatesMessage"
+_CIe = "CertificateIdentifier"
+_Ce = "Certificate"
+_CL = "CertificateList"
+_DCO = "DescribeCertificatesOutput"
+_cCM = "com.amazonaws.rds#CertificateMessage"
+_DCFNL = "DefaultCertificateForNewLaunches"
+_Cer = "Certificates"
+_DC = "DescribeCertificates"
+_DGRWNFF = "DataGroupRestoreWindowNotFoundFault"
+_DDGRWI = "DescribeDataGroupRestoreWindowsInput"
+_cDDGRWM = "com.amazonaws.rds#DescribeDataGroupRestoreWindowsMessage"
+_RTT = "RestoreToTime"
+_KKA = "KmsKeyArn"
+_DGRW = "DataGroupRestoreWindow"
+_DGRWL = "DataGroupRestoreWindowList"
+_DDGRWO = "DescribeDataGroupRestoreWindowsOutput"
+_cDDGRWR = "com.amazonaws.rds#DescribeDataGroupRestoreWindowsResponse"
+_DGRWa = "DataGroupRestoreWindows"
+_DDGRW = "DescribeDataGroupRestoreWindows"
+_DDGIe = "DescribeDataGroupsInput"
+_cDDGMo = "com.amazonaws.rds#DescribeDataGroupsMessage"
+_DGL = "DataGroupList"
+_DDGOe = "DescribeDataGroupsOutput"
+_cDDGRo = "com.amazonaws.rds#DescribeDataGroupsResponse"
+_DGa = "DataGroups"
+_DDGe = "DescribeDataGroups"
+_DDBCRI = "DescribeDBCapacityReservationsInput"
+_cDDBCRR = "com.amazonaws.rds#DescribeDBCapacityReservationsRequest"
+_DBCRL = "DBCapacityReservationList"
+_DDBCRO = "DescribeDBCapacityReservationsOutput"
+_cDDBCRRo = "com.amazonaws.rds#DescribeDBCapacityReservationsResponse"
+_DBCRa = "DBCapacityReservations"
+_DDBCR = "DescribeDBCapacityReservations"
+_DDBCABIe = "DescribeDBClusterAutomatedBackupsInput"
+_cDDBCABMo = "com.amazonaws.rds#DescribeDBClusterAutomatedBackupsMessage"
+_DBCABL = "DBClusterAutomatedBackupList"
+_DDBCABOe = "DescribeDBClusterAutomatedBackupsOutput"
+_cDBCABM = "com.amazonaws.rds#DBClusterAutomatedBackupMessage"
+_DBCABl = "DBClusterAutomatedBackups"
+_DDBCABe = "DescribeDBClusterAutomatedBackups"
+_DBCBNFF = "DBClusterBacktrackNotFoundFault"
+_DDBCBI = "DescribeDBClusterBacktracksInput"
+_cDDBCBM = "com.amazonaws.rds#DescribeDBClusterBacktracksMessage"
+_DBCB = "DBClusterBacktrack"
+_DBCBL = "DBClusterBacktrackList"
+_DDBCBO = "DescribeDBClusterBacktracksOutput"
+_cDBCBM = "com.amazonaws.rds#DBClusterBacktrackMessage"
+_DBCBl = "DBClusterBacktracks"
+_DDBCB = "DescribeDBClusterBacktracks"
+_DDBCEIe = "DescribeDBClusterEndpointsInput"
+_cDDBCEMo = "com.amazonaws.rds#DescribeDBClusterEndpointsMessage"
+_DBCE = "DBClusterEndpoint"
+_DBCEL = "DBClusterEndpointList"
+_DDBCEOe = "DescribeDBClusterEndpointsOutput"
+_cDBCEM = "com.amazonaws.rds#DBClusterEndpointMessage"
+_DBCEl = "DBClusterEndpoints"
+_DDBCEe = "DescribeDBClusterEndpoints"
+_DBCGMlu = "DBClusterGroupMarker"
+_DBCGMR = "DBClusterGroupMaxRecords"
+_DDBCGABMI = "DescribeDBClusterGroupAutomatedBackupMembersInput"
+_cDDBCGABMM = "com.amazonaws.rds#DescribeDBClusterGroupAutomatedBackupMembersMessage"
+_MIe = "MembershipInterval"
+_Star = "Start"
+_End_ = "End"
+_DBCGABM = "DBClusterGroupAutomatedBackupMember"
+_DBCGABML = "DBClusterGroupAutomatedBackupMemberList"
+_DDBCGABMO = "DescribeDBClusterGroupAutomatedBackupMembersOutput"
+_cDDBCGABMR = "com.amazonaws.rds#DescribeDBClusterGroupAutomatedBackupMembersResponse"
+_DBCGABMl = "DBClusterGroupAutomatedBackupMembers"
+_DDBCGABM = "DescribeDBClusterGroupAutomatedBackupMembers"
+_DDBCGABIe = "DescribeDBClusterGroupAutomatedBackupsInput"
+_cDDBCGABMo = "com.amazonaws.rds#DescribeDBClusterGroupAutomatedBackupsMessage"
+_DBCGABL = "DBClusterGroupAutomatedBackupList"
+_DDBCGABOe = "DescribeDBClusterGroupAutomatedBackupsOutput"
+_cDDBCGABRo = "com.amazonaws.rds#DescribeDBClusterGroupAutomatedBackupsResponse"
+_DBCGABl = "DBClusterGroupAutomatedBackups"
+_DDBCGABe = "DescribeDBClusterGroupAutomatedBackups"
+_DDBCGIe = "DescribeDBClusterGroupsInput"
+_cDDBCGMo = "com.amazonaws.rds#DescribeDBClusterGroupsMessage"
+_DBCGL = "DBClusterGroupList"
+_DDBCGOe = "DescribeDBClusterGroupsOutput"
+_cDDBCGRo = "com.amazonaws.rds#DescribeDBClusterGroupsResponse"
+_DBCGl = "DBClusterGroups"
+_DDBCGe = "DescribeDBClusterGroups"
+_DDBCGSIe = "DescribeDBClusterGroupSnapshotsInput"
+_cDDBCGSMo = "com.amazonaws.rds#DescribeDBClusterGroupSnapshotsMessage"
+_DBCGSL = "DBClusterGroupSnapshotList"
+_DDBCGSOe = "DescribeDBClusterGroupSnapshotsOutput"
+_cDDBCGSRo = "com.amazonaws.rds#DescribeDBClusterGroupSnapshotsResponse"
+_DBCGSlu = "DBClusterGroupSnapshots"
+_DDBCGSe = "DescribeDBClusterGroupSnapshots"
+_DDBCPGIe = "DescribeDBClusterParameterGroupsInput"
+_cDDBCPGMo = "com.amazonaws.rds#DescribeDBClusterParameterGroupsMessage"
+_DBCPGL = "DBClusterParameterGroupList"
+_DDBCPGOe = "DescribeDBClusterParameterGroupsOutput"
+_cDBCPGM = "com.amazonaws.rds#DBClusterParameterGroupsMessage"
+_DBCPGl = "DBClusterParameterGroups"
+_DDBCPGe = "DescribeDBClusterParameterGroups"
+_DDBCPI = "DescribeDBClusterParametersInput"
+_cDDBCPM = "com.amazonaws.rds#DescribeDBClusterParametersMessage"
+_AMp = "ApplyMethod"
+_im = "immediate"
+_pr_ = "pending_reboot"
+_pr__ = "pending-reboot"
+_PSPV = "PotentiallySensitiveParameterValue"
+_Par = "Parameter"
+_PN = "ParameterName"
+_PV = "ParameterValue"
+_MEVin = "MinimumEngineVersion"
+_PL = "ParametersList"
+_DDBCPO = "DescribeDBClusterParametersOutput"
+_cDBCPGD = "com.amazonaws.rds#DBClusterParameterGroupDetails"
+_DDBCP = "DescribeDBClusterParameters"
+_DDBCIe = "DescribeDBClustersInput"
+_cDDBCMo = "com.amazonaws.rds#DescribeDBClustersMessage"
 _ISnc = "IncludeShared"
+_DBCL = "DBClusterList"
+_DDBCOe = "DescribeDBClustersOutput"
+_cDBCM = "com.amazonaws.rds#DBClusterMessage"
+_DBCl = "DBClusters"
+_DDBCe = "DescribeDBClusters"
+_smithyw = "smithy.waiters#waitable"
+_DDBCSAI = "DescribeDBClusterSnapshotAttributesInput"
+_cDDBCSAM = "com.amazonaws.rds#DescribeDBClusterSnapshotAttributesMessage"
+_AVL = "AttributeValueList"
+_AVt = "AttributeValue"
+_DBCSAl = "DBClusterSnapshotAttribute"
 _AN = "AttributeName"
 _AVtt = "AttributeValues"
+_DBCSAL = "DBClusterSnapshotAttributeList"
+_DBCSAR = "DBClusterSnapshotAttributesResult"
+_DBCSAlu = "DBClusterSnapshotAttributes"
+_DDBCSAO = "DescribeDBClusterSnapshotAttributesOutput"
+_cDDBCSAR = "com.amazonaws.rds#DescribeDBClusterSnapshotAttributesResult"
+_DDBCSA = "DescribeDBClusterSnapshotAttributes"
+_DBCSDGNFF = "DBClusterSnapshotDataGroupNotFoundFault"
+_DDBCSDGI = "DescribeDBClusterSnapshotDataGroupsInput"
+_cDDBCSDGM = "com.amazonaws.rds#DescribeDBClusterSnapshotDataGroupsMessage"
+_DBCSDG = "DBClusterSnapshotDataGroup"
+_DBCSCT = "DBClusterSnapshotCreateTime"
+_DBCSDGL = "DBClusterSnapshotDataGroupsList"
+_DDBCSDGO = "DescribeDBClusterSnapshotDataGroupsOutput"
+_cDDBCSDGR = "com.amazonaws.rds#DescribeDBClusterSnapshotDataGroupsResponse"
+_DBCSDGl = "DBClusterSnapshotDataGroups"
+_DDBCSDG = "DescribeDBClusterSnapshotDataGroups"
+_DDBCSIe = "DescribeDBClusterSnapshotsInput"
+_cDDBCSMo = "com.amazonaws.rds#DescribeDBClusterSnapshotsMessage"
 _IP = "IncludePublic"
+_DBCSL = "DBClusterSnapshotList"
+_DDBCSOe = "DescribeDBClusterSnapshotsOutput"
+_cDBCSM = "com.amazonaws.rds#DBClusterSnapshotMessage"
+_DBCSl = "DBClusterSnapshots"
+_DDBCSe = "DescribeDBClusterSnapshots"
+_DDBEVI = "DescribeDBEngineVersionsInput"
+_cDDBEVM = "com.amazonaws.rds#DescribeDBEngineVersionsMessage"
+_DOe = "DefaultOnly"
+_LSCS = "ListSupportedCharacterSets"
+_LST = "ListSupportedTimezones"
+_IAnc = "IncludeAll"
 _DBEV = "DBEngineVersion"
 _DBEVL = "DBEngineVersionList"
+_DDBEVO = "DescribeDBEngineVersionsOutput"
+_cDBEVM = "com.amazonaws.rds#DBEngineVersionMessage"
+_DBEVn = "DBEngineVersions"
+_DDBEV = "DescribeDBEngineVersions"
 _DDBIABIe = "DescribeDBInstanceAutomatedBackupsInput"
 _cDDBIABMo = "com.amazonaws.rds#DescribeDBInstanceAutomatedBackupsMessage"
 _DBIABL = "DBInstanceAutomatedBackupList"
@@ -103,236 +310,1576 @@ _DBIL = "DBInstanceList"
 _DDBIOe = "DescribeDBInstancesOutput"
 _cDBIM = "com.amazonaws.rds#DBInstanceMessage"
 _DBIn = "DBInstances"
-_DDBIe = "DescribeDBInstances"
-_DBINRF = "DBInstanceNotReadyFault"
-_DDBLFI = "DescribeDBLogFilesInput"
-_cDDBLFM = "com.amazonaws.rds#DescribeDBLogFilesMessage"
-_FCi = "FilenameContains"
-_FLW = "FileLastWritten"
-_FSi = "FileSize"
-_DDBLFD = "DescribeDBLogFilesDetails"
-_LFN = "LogFileName"
-_LW = "LastWritten"
-_Si = "Size"
-_DDBLFL = "DescribeDBLogFilesList"
-_DDBLFO = "DescribeDBLogFilesOutput"
-_cDDBLFR = "com.amazonaws.rds#DescribeDBLogFilesResponse"
-_DDBLF = "DescribeDBLogFiles"
-_DDBMEVI = "DescribeDBMajorEngineVersionsInput"
-_cDDBMEVR = "com.amazonaws.rds#DescribeDBMajorEngineVersionsRequest"
-_LSN = "LifecycleSupportName"
-_OSRSS = "OPEN_SOURCE_RDS_STANDARD_SUPPORT"
-_osrss = "open-source-rds-standard-support"
-_OSRES = "OPEN_SOURCE_RDS_EXTENDED_SUPPORT"
-_osres = "open-source-rds-extended-support"
-_SEL = "SupportedEngineLifecycle"
-_LSSD = "LifecycleSupportStartDate"
-_LSED = "LifecycleSupportEndDate"
-_SELL = "SupportedEngineLifecycleList"
-_DBMEV = "DBMajorEngineVersion"
-_SELu = "SupportedEngineLifecycles"
-_DBMEVL = "DBMajorEngineVersionsList"
-_DDBMEVO = "DescribeDBMajorEngineVersionsOutput"
-_cDDBMEVRo = "com.amazonaws.rds#DescribeDBMajorEngineVersionsResponse"
-_DBMEVa = "DBMajorEngineVersions"
-_DDBMEV = "DescribeDBMajorEngineVersions"
-_DDBPGIe = "DescribeDBParameterGroupsInput"
-_cDDBPGMo = "com.amazonaws.rds#DescribeDBParameterGroupsMessage"
-_DBPGL = "DBParameterGroupList"
-_DDBPGOe = "DescribeDBParameterGroupsOutput"
-_cDBPGM = "com.amazonaws.rds#DBParameterGroupsMessage"
-_DDBPGe = "DescribeDBParameterGroups"
-_DDBPIe = "DescribeDBParametersInput"
-_cDDBPM = "com.amazonaws.rds#DescribeDBParametersMessage"
-_DDBPOe = "DescribeDBParametersOutput"
-_cDBPGD = "com.amazonaws.rds#DBParameterGroupDetails"
-_DDBPe = "DescribeDBParameters"
-_DDBPIes = "DescribeDBProxiesInput"
-_cDDBPRom = "com.amazonaws.rds#DescribeDBProxiesRequest"
-_DBPL = "DBProxyList"
-_DDBPOes = "DescribeDBProxiesOutput"
-_cDDBPRoma = "com.amazonaws.rds#DescribeDBProxiesResponse"
-_DBPr = "DBProxies"
-_DDBPes = "DescribeDBProxies"
-_DDBPEIe = "DescribeDBProxyEndpointsInput"
-_cDDBPERom = "com.amazonaws.rds#DescribeDBProxyEndpointsRequest"
-_DBPEL = "DBProxyEndpointList"
-_DDBPEOe = "DescribeDBProxyEndpointsOutput"
-_cDDBPERoma = "com.amazonaws.rds#DescribeDBProxyEndpointsResponse"
-_DBPEr = "DBProxyEndpoints"
-_DDBPEe = "DescribeDBProxyEndpoints"
-_DDBPTGI = "DescribeDBProxyTargetGroupsInput"
-_cDDBPTGR = "com.amazonaws.rds#DescribeDBProxyTargetGroupsRequest"
-_OSS = "OperatorSensitiveString"
-_CPCI = "ConnectionPoolConfigurationInfo"
-_MCP = "MaxConnectionsPercent"
-_MICP = "MaxIdleConnectionsPercent"
-_CBT = "ConnectionBorrowTimeout"
-_SPF = "SessionPinningFilters"
-_IQ = "InitQuery"
-_DBPTG = "DBProxyTargetGroup"
-_TGA = "TargetGroupArn"
-_CPC = "ConnectionPoolConfig"
-_TGL = "TargetGroupList"
-_DDBPTGO = "DescribeDBProxyTargetGroupsOutput"
-_cDDBPTGRo = "com.amazonaws.rds#DescribeDBProxyTargetGroupsResponse"
-_TG = "TargetGroups"
-_DDBPTG = "DescribeDBProxyTargetGroups"
-_DDBPTIe = "DescribeDBProxyTargetsInput"
-_cDDBPTRom = "com.amazonaws.rds#DescribeDBProxyTargetsRequest"
-_THR = "TargetHealthReason"
-_UNREACHABLE = "UNREACHABLE"
-_CF = "CONNECTION_FAILED"
-_AF = "AUTH_FAILURE"
-_PPC = "PENDING_PROXY_CAPACITY"
-_IRS = "INVALID_REPLICATION_STATE"
-_PROMOTED = "PROMOTED"
-_TSar = "TargetState"
-_reg = "registering"
-_REGISTERING = "REGISTERING"
-_una = "unavailable"
-_UNAVAILABLE = "UNAVAILABLE"
-_unu = "unused"
-_UNUSED = "UNUSED"
-_TH = "TargetHealth"
-_Rea = "Reason"
-_TT = "TargetType"
-_RI_ = "RDS_INSTANCE"
-_RSE = "RDS_SERVERLESS_ENDPOINT"
-_TC = "TRACKED_CLUSTER"
-_DBPT = "DBProxyTarget"
-_TCI = "TrackedClusterId"
-_RRId = "RdsResourceId"
-_Ty = "Type"
-_Ro = "Role"
-_TLa = "TargetList"
-_DDBPTOe = "DescribeDBProxyTargetsOutput"
-_cDDBPTRoma = "com.amazonaws.rds#DescribeDBProxyTargetsResponse"
-_Targ = "Targets"
-_DDBPTe = "DescribeDBProxyTargets"
-_DDBRI = "DescribeDBRecommendationsInput"
-_cDDBRM = "com.amazonaws.rds#DescribeDBRecommendationsMessage"
-_LUA = "LastUpdatedAfter"
-_LUB = "LastUpdatedBefore"
-_Lo = "Locale"
-_PIMDG = "PerformanceInsightsMetricDimensionGroup"
-_Di = "Dimensions"
-_G = "Group"
-_Li = "Limit"
-_PIMQ = "PerformanceInsightsMetricQuery"
-_GB = "GroupBy"
-_Met = "Metric"
-_MQ = "MetricQuery"
-_SRD = "ScalarReferenceDetails"
-_RD = "ReferenceDetails"
-_MRe = "MetricReference"
-_MRL = "MetricReferenceList"
-_Ref = "References"
-_SDta = "StatisticsDetails"
-_ML = "MetricList"
-_PID = "PerformanceIssueDetails"
-_STtar = "StartTime"
-_ETn = "EndTime"
-_Metr = "Metrics"
-_An = "Analysis"
-_IDs = "IssueDetails"
-_DLo = "DocLink"
-_Te = "Text"
-_Ur = "Url"
-_DLL = "DocLinkList"
-_CAo = "ContextAttribute"
-_CAL = "ContextAttributeList"
-_RAP = "RecommendedActionParameter"
-_RAPL = "RecommendedActionParameterList"
-_RAe = "RecommendedAction"
-_AI = "ActionId"
-_Tit = "Title"
-_Ope = "Operation"
-_AMpp = "ApplyModes"
-_CAon = "ContextAttributes"
-_RALe = "RecommendedActionList"
-_DBR = "DBRecommendation"
-_RIe = "RecommendationId"
-_TIy = "TypeId"
-_Se = "Severity"
-_RAes = "ResourceArn"
-_CTre = "CreatedTime"
-_UTp = "UpdatedTime"
-_De = "Detection"
-_Rec = "Recommendation"
-_RAec = "RecommendedActions"
-_Ca = "Category"
-_TDy = "TypeDetection"
-_TRy = "TypeRecommendation"
-_Imp = "Impact"
-_AId = "AdditionalInfo"
-_Lin = "Links"
-_DBRL = "DBRecommendationList"
-_DDBRO = "DescribeDBRecommendationsOutput"
-_cDBRM = "com.amazonaws.rds#DBRecommendationsMessage"
-_DBRe = "DBRecommendations"
-_DDBR = "DescribeDBRecommendations"
-_DDBSGIes = "DescribeDBSecurityGroupsInput"
-_cDDBSGMoma = "com.amazonaws.rds#DescribeDBSecurityGroupsMessage"
-_DDBSGOes = "DescribeDBSecurityGroupsOutput"
-_cDBSGM = "com.amazonaws.rds#DBSecurityGroupMessage"
-_DDBSGes = "DescribeDBSecurityGroups"
-_DDBSGIesc = "DescribeDBShardGroupsInput"
-_cDDBSGMomam = "com.amazonaws.rds#DescribeDBShardGroupsMessage"
-_DBSGh = "DBShardGroup"
-_DBSGL = "DBShardGroupsList"
-_DDBSGOesc = "DescribeDBShardGroupsOutput"
-_cDDBSGR = "com.amazonaws.rds#DescribeDBShardGroupsResponse"
-_DBSGha = "DBShardGroups"
-_DDBSGesc = "DescribeDBShardGroups"
-_DDBSAI = "DescribeDBSnapshotAttributesInput"
-_cDDBSAM = "com.amazonaws.rds#DescribeDBSnapshotAttributesMessage"
-_DBSAn = "DBSnapshotAttribute"
-_DBSAL = "DBSnapshotAttributeList"
-_DBSAR = "DBSnapshotAttributesResult"
-_DBSAna = "DBSnapshotAttributes"
-_DDBSAO = "DescribeDBSnapshotAttributesOutput"
-_cDDBSAR = "com.amazonaws.rds#DescribeDBSnapshotAttributesResult"
-_DDBSA = "DescribeDBSnapshotAttributes"
-_DDBSIe = "DescribeDBSnapshotsInput"
-_cDDBSMo = "com.amazonaws.rds#DescribeDBSnapshotsMessage"
-_DBSL = "DBSnapshotList"
-_DDBSOe = "DescribeDBSnapshotsOutput"
-_cDBSM = "com.amazonaws.rds#DBSnapshotMessage"
-_DBSn = "DBSnapshots"
-_DDBSe = "DescribeDBSnapshots"
-_DDBSTDI = "DescribeDBSnapshotTenantDatabasesInput"
-_cDDBSTDM = "com.amazonaws.rds#DescribeDBSnapshotTenantDatabasesMessage"
-_DBSTD = "DBSnapshotTenantDatabase"
-_DBSTDARN = "DBSnapshotTenantDatabaseARN"
-_DBSTDL = "DBSnapshotTenantDatabasesList"
-_DDBSTDO = "DescribeDBSnapshotTenantDatabasesOutput"
-_cDBSTDM = "com.amazonaws.rds#DBSnapshotTenantDatabasesMessage"
-_DBSTDn = "DBSnapshotTenantDatabases"
-_DDBSTD = "DescribeDBSnapshotTenantDatabases"
-_DDBSGIescr = "DescribeDBSubnetGroupsInput"
-_cDDBSGMomama = "com.amazonaws.rds#DescribeDBSubnetGroupsMessage"
-_DBSGub = "DBSubnetGroups"
-_DDBSGOescr = "DescribeDBSubnetGroupsOutput"
-_cDBSGMo = "com.amazonaws.rds#DBSubnetGroupMessage"
-_DDBSGescr = "DescribeDBSubnetGroups"
-_DEDCPI = "DescribeEngineDefaultClusterParametersInput"
-_cDEDCPM = "com.amazonaws.rds#DescribeEngineDefaultClusterParametersMessage"
-_EDn = "EngineDefaults"
-_DEDCPO = "DescribeEngineDefaultClusterParametersOutput"
-_cDEDCPR = "com.amazonaws.rds#DescribeEngineDefaultClusterParametersResult"
-_DEDCP = "DescribeEngineDefaultClusterParameters"
-_DEDPI = "DescribeEngineDefaultParametersInput"
-_cDEDPM = "com.amazonaws.rds#DescribeEngineDefaultParametersMessage"
-_DEDPO = "DescribeEngineDefaultParametersOutput"
-_cDEDPR = "com.amazonaws.rds#DescribeEngineDefaultParametersResult"
-_DEDP = "DescribeEngineDefaultParameters"
-_DECI = "DescribeEventCategoriesInput"
-_cDECM = "com.amazonaws.rds#DescribeEventCategoriesMessage"
-_ECML = "EventCategoriesMapList"
-_DECO = "DescribeEventCategoriesOutput"
-_cECM = "com.amazonaws.rds#EventCategoriesMessage"
-_DEC = "DescribeEventCategories"
+_DDBIes = "DescribeDBInstances"
+
+DESCRIBE_BLUE_GREEN_DEPLOYMENTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DBGDIe,
+    {_sSI: _cDBGDRom, _sm: None},
+    (_BGDI, _Fil, _Mar, _MR),
+    (
+        (lambda: schemas.BLUE_GREEN_DEPLOYMENT_IDENTIFIER, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.MAX_RECORDS, 0),
+    ),
+)
+
+DESCRIBE_BLUE_GREEN_DEPLOYMENTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DBGDOe,
+    {_sSI: _cDBGDRoma, _smit: None},
+    (_BGDl, _Mar),
+    ((lambda: BLUE_GREEN_DEPLOYMENT_LIST, 0), (lambda: schemas.STRING, 0)),
+)
+
+DESCRIBE_BLUE_GREEN_DEPLOYMENTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DBGDe,
+    0,
+    DESCRIBE_BLUE_GREEN_DEPLOYMENTS_INPUT,
+    DESCRIBE_BLUE_GREEN_DEPLOYMENTS_OUTPUT,
+    (lambda: schemas.BLUE_GREEN_DEPLOYMENT_NOT_FOUND_FAULT,),
+)
+
+BLUE_GREEN_DEPLOYMENT_LIST: StaticSchema = (
+    16,
+    n0,
+    _BGDL,
+    0,
+    (_m,),
+    ((lambda: schemas.BLUE_GREEN_DEPLOYMENT, 0),),
+)
+
+DESCRIBE_BRANCHES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DBIes,
+    {_sSI: _cDBMo, _sm: None},
+    (_BN, _DBCI, _Fil, _Mar, _MR),
+    (
+        (lambda: schemas.BRANCH_SOURCE_IDENTIFIER, 0),
+        (lambda: schemas.BRANCH_SOURCE_IDENTIFIER, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.MARKER, 0),
+        (lambda: schemas.MAX_RECORDS, 0),
+    ),
+)
+
+DESCRIBE_BRANCHES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DBOe,
+    {_sSI: _cDBRo, _smit: None},
+    (_Bra, _Mar),
+    ((lambda: BRANCH_LIST, 0), (lambda: schemas.MARKER, 0)),
+)
+
+DESCRIBE_BRANCHES: StaticOperationSchema = (
+    23,
+    n0,
+    _DBe,
+    0,
+    DESCRIBE_BRANCHES_INPUT,
+    DESCRIBE_BRANCHES_OUTPUT,
+    (
+        lambda: schemas.BRANCH_NOT_FOUND_FAULT,
+        lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,
+    ),
+)
+
+BRANCH_LIST: StaticSchema = (
+    16,
+    n0,
+    _BL,
+    0,
+    (_m,),
+    ((lambda: schemas.BRANCH, {_sN: _Br}),),
+)
+
+DESCRIBE_CERTIFICATES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DCI,
+    {_sSI: _cDCM, _sm: None},
+    (_CIe, _Fil, _MR, _Mar),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_CERTIFICATES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DCO,
+    {_sSI: _cCM, _smit: None},
+    (_DCFNL, _Cer, _Mar),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: CERTIFICATE_LIST, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_CERTIFICATES: StaticOperationSchema = (
+    23,
+    n0,
+    _DC,
+    0,
+    DESCRIBE_CERTIFICATES_INPUT,
+    DESCRIBE_CERTIFICATES_OUTPUT,
+    (lambda: schemas.CERTIFICATE_NOT_FOUND_FAULT,),
+)
+
+CERTIFICATE_LIST: StaticSchema = (
+    16,
+    n0,
+    _CL,
+    0,
+    (_m,),
+    ((lambda: schemas.CERTIFICATE, {_sN: _Ce}),),
+)
+
+DATA_GROUP_RESTORE_WINDOW_NOT_FOUND_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DGRWNFF,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "DataGroupRestoreWindowNotFoundFault", "httpResponseCode": 404}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+DB_CLUSTER_AUTOMATED_BACKUPS_ARN: StaticSchema = (3, n0, _DBCABA, 0)
+
+DESCRIBE_DATA_GROUP_RESTORE_WINDOWS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDGRWI,
+    {_sSI: _cDDGRWM, _sm: None},
+    (_DGI, _DBCABA, _RTT, _MR, _Mar),
+    (
+        (lambda: schemas.DATA_GROUP_IDENTIFIER, 0),
+        (DB_CLUSTER_AUTOMATED_BACKUPS_ARN, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.MARKER, 0),
+    ),
+)
+
+DESCRIBE_DATA_GROUP_RESTORE_WINDOWS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDGRWO,
+    {_sSI: _cDDGRWR, _smit: None},
+    (_DGRWa, _Mar),
+    ((lambda: DATA_GROUP_RESTORE_WINDOW_LIST, 0), (lambda: schemas.MARKER, 0)),
+)
+
+DESCRIBE_DATA_GROUP_RESTORE_WINDOWS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDGRW,
+    0,
+    DESCRIBE_DATA_GROUP_RESTORE_WINDOWS_INPUT,
+    DESCRIBE_DATA_GROUP_RESTORE_WINDOWS_OUTPUT,
+    (
+        DATA_GROUP_RESTORE_WINDOW_NOT_FOUND_FAULT,
+        lambda: schemas.DB_CLUSTER_AUTOMATED_BACKUP_NOT_FOUND_FAULT,
+    ),
+)
+
+KMS_KEY_ARN: StaticSchema = (3, n0, _KKA, 0)
+
+DATA_GROUP_RESTORE_WINDOW: StaticSchema = (
+    18,
+    n0,
+    _DGRW,
+    0,
+    (_DGI, _DBCABA, _KKI, _SET, _AEC, _RWe),
+    (
+        (lambda: schemas.DATA_GROUP_IDENTIFIER, 0),
+        (DB_CLUSTER_AUTOMATED_BACKUPS_ARN, 0),
+        (KMS_KEY_ARN, 0),
+        (lambda: schemas.STORAGE_ENCRYPTION_TYPE, 0),
+        (lambda: schemas.ENCRYPTION_CONTEXT_MAP, 0),
+        (lambda: schemas.RESTORE_WINDOW, 0),
+    ),
+)
+
+DATA_GROUP_RESTORE_WINDOW_LIST: StaticSchema = (
+    16,
+    n0,
+    _DGRWL,
+    0,
+    (_m,),
+    ((DATA_GROUP_RESTORE_WINDOW, {_sN: _DGRW}),),
+)
+
+DESCRIBE_DATA_GROUPS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDGIe,
+    {_sSI: _cDDGMo, _sm: None},
+    (_DGI, _DBCI, _Fil, _MR, _Mar),
+    (
+        (lambda: schemas.DATA_GROUP_IDENTIFIER, 0),
+        (lambda: schemas.DB_CLUSTER_IDENTIFIER, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.MARKER, 0),
+    ),
+)
+
+DESCRIBE_DATA_GROUPS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDGOe,
+    {_sSI: _cDDGRo, _smit: None},
+    (_DGa, _Mar),
+    ((lambda: DATA_GROUP_LIST, 0), (lambda: schemas.MARKER, 0)),
+)
+
+DESCRIBE_DATA_GROUPS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDGe,
+    0,
+    DESCRIBE_DATA_GROUPS_INPUT,
+    DESCRIBE_DATA_GROUPS_OUTPUT,
+    (
+        lambda: schemas.DATA_GROUP_NOT_FOUND_FAULT,
+        lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,
+    ),
+)
+
+DATA_GROUP_LIST: StaticSchema = (
+    16,
+    n0,
+    _DGL,
+    0,
+    (_m,),
+    ((lambda: schemas.DATA_GROUP, {_sN: _DG}),),
+)
+
+DESCRIBE_DB_CAPACITY_RESERVATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCRI,
+    {_sSI: _cDDBCRR, _sm: None},
+    (_DBCRI, _Mar, _MR, _Fil),
+    (
+        (lambda: schemas.DB_CAPACITY_RESERVATION_IDENTIFIER, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.MAX_RECORDS, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+    ),
+)
+
+DESCRIBE_DB_CAPACITY_RESERVATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCRO,
+    {_sSI: _cDDBCRRo, _smit: None},
+    (_DBCRa, _Mar),
+    ((lambda: DB_CAPACITY_RESERVATION_LIST, 0), (lambda: schemas.STRING, 0)),
+)
+
+DESCRIBE_DB_CAPACITY_RESERVATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCR,
+    0,
+    DESCRIBE_DB_CAPACITY_RESERVATIONS_INPUT,
+    DESCRIBE_DB_CAPACITY_RESERVATIONS_OUTPUT,
+    (lambda: schemas.DB_CAPACITY_RESERVATION_NOT_FOUND_FAULT,),
+)
+
+DB_CAPACITY_RESERVATION_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCRL,
+    0,
+    (_m,),
+    ((lambda: schemas.DB_CAPACITY_RESERVATION, 0),),
+)
+
+DESCRIBE_DB_CLUSTER_AUTOMATED_BACKUPS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCABIe,
+    {_sSI: _cDDBCABMo, _sm: None},
+    (_DCRI, _DBCI, _Fil, _MR, _Mar),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_AUTOMATED_BACKUPS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCABOe,
+    {_sSI: _cDBCABM, _smit: None},
+    (_Mar, _DBCABl),
+    ((lambda: schemas.STRING, 0), (lambda: DB_CLUSTER_AUTOMATED_BACKUP_LIST, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_AUTOMATED_BACKUPS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCABe,
+    0,
+    DESCRIBE_DB_CLUSTER_AUTOMATED_BACKUPS_INPUT,
+    DESCRIBE_DB_CLUSTER_AUTOMATED_BACKUPS_OUTPUT,
+    (lambda: schemas.DB_CLUSTER_AUTOMATED_BACKUP_NOT_FOUND_FAULT,),
+)
+
+DB_CLUSTER_AUTOMATED_BACKUP_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCABL,
+    0,
+    (_m,),
+    ((lambda: schemas.DB_CLUSTER_AUTOMATED_BACKUP, {_sN: _DBCAB}),),
+)
+
+DB_CLUSTER_BACKTRACK_NOT_FOUND_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBCBNFF,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "DBClusterBacktrackNotFoundFault", "httpResponseCode": 404}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+DESCRIBE_DB_CLUSTER_BACKTRACKS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCBI,
+    {_sSI: _cDDBCBM, _sm: None},
+    (_DBCI, _BI, _Fil, _MR, _Mar),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_BACKTRACKS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCBO,
+    {_sSI: _cDBCBM, _smit: None},
+    (_Mar, _DBCBl),
+    ((lambda: schemas.STRING, 0), (lambda: DB_CLUSTER_BACKTRACK_LIST, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_BACKTRACKS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCB,
+    0,
+    DESCRIBE_DB_CLUSTER_BACKTRACKS_INPUT,
+    DESCRIBE_DB_CLUSTER_BACKTRACKS_OUTPUT,
+    (DB_CLUSTER_BACKTRACK_NOT_FOUND_FAULT, lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT),
+)
+
+DB_CLUSTER_BACKTRACK: StaticSchema = (
+    18,
+    n0,
+    _DBCB,
+    0,
+    (_DBCI, _BI, _BT, _BF, _BRCT, _St),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DB_CLUSTER_BACKTRACK_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCBL,
+    0,
+    (_m,),
+    ((DB_CLUSTER_BACKTRACK, {_sN: _DBCB}),),
+)
+
+DESCRIBE_DB_CLUSTER_ENDPOINTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCEIe,
+    {_sSI: _cDDBCEMo, _sm: None},
+    (_DBCI, _DBCEI, _Fil, _MR, _Mar),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_ENDPOINTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCEOe,
+    {_sSI: _cDBCEM, _smit: None},
+    (_Mar, _DBCEl),
+    ((lambda: schemas.STRING, 0), (lambda: DB_CLUSTER_ENDPOINT_LIST, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_ENDPOINTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCEe,
+    0,
+    DESCRIBE_DB_CLUSTER_ENDPOINTS_INPUT,
+    DESCRIBE_DB_CLUSTER_ENDPOINTS_OUTPUT,
+    (lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,),
+)
+
+DB_CLUSTER_ENDPOINT: StaticSchema = (
+    18,
+    n0,
+    _DBCE,
+    0,
+    (_DBCEI, _DBCI, _DBCERI, _End, _St, _ET, _CETu, _SMt, _EMx, _DBCEA),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DB_CLUSTER_ENDPOINT_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCEL,
+    0,
+    (_m,),
+    ((DB_CLUSTER_ENDPOINT, {_sN: _DBCEL}),),
+)
+
+DB_CLUSTER_GROUP_MARKER: StaticSchema = (3, n0, _DBCGMlu, 0)
+
+DB_CLUSTER_GROUP_MAX_RECORDS: StaticSchema = (7, n0, _DBCGMR, 0)
+
+DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCGABMI,
+    {_sSI: _cDDBCGABMM, _sm: None},
+    (_DBCGI, _DBCGRI, _DBCRIl, _RTT, _MR, _Mar),
+    (
+        (lambda: schemas.DB_CLUSTER_GROUP_IDENTIFIER, 0),
+        (lambda: schemas.DB_CLUSTER_GROUP_RESOURCE_ID, 0),
+        (lambda: schemas.DB_CLUSTER_RESOURCE_ID, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (DB_CLUSTER_GROUP_MAX_RECORDS, 0),
+        (DB_CLUSTER_GROUP_MARKER, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCGABMO,
+    {_sSI: _cDDBCGABMR, _smit: None},
+    (_DBCGABMl, _Mar),
+    (
+        (lambda: DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBER_LIST, 0),
+        (DB_CLUSTER_GROUP_MARKER, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCGABM,
+    0,
+    DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS_INPUT,
+    DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS_OUTPUT,
+    (lambda: schemas.DB_CLUSTER_GROUP_AUTOMATED_BACKUP_NOT_FOUND_FAULT,),
+)
+
+MEMBERSHIP_INTERVAL: StaticSchema = (
+    18,
+    n0,
+    _MIe,
+    0,
+    (_Star, _End_),
+    ((lambda: schemas.T_STAMP, 0), (lambda: schemas.T_STAMP, 0)),
+)
+
+DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBER: StaticSchema = (
+    18,
+    n0,
+    _DBCGABM,
+    0,
+    (_DBCI, _DBCRIl, _KKI, _SET, _EIAMDA, _EV, _MIe),
+    (
+        (lambda: schemas.DB_CLUSTER_IDENTIFIER, 0),
+        (lambda: schemas.DB_CLUSTER_RESOURCE_ID, 0),
+        (lambda: schemas.KMS_KEY_ID_OR_ARN, 0),
+        (lambda: schemas.STORAGE_ENCRYPTION_TYPE, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.ENGINE_VERSION, 0),
+        (MEMBERSHIP_INTERVAL, 0),
+    ),
+)
+
+DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBER_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCGABML,
+    0,
+    (_m,),
+    ((DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBER, {_sN: _DBCGABM}),),
+)
+
+DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCGABIe,
+    {_sSI: _cDDBCGABMo, _sm: None},
+    (_DBCGI, _DBCGRI, _Fil, _MR, _Mar),
+    (
+        (lambda: schemas.DB_CLUSTER_GROUP_IDENTIFIER, 0),
+        (lambda: schemas.DB_CLUSTER_GROUP_RESOURCE_ID, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (DB_CLUSTER_GROUP_MAX_RECORDS, 0),
+        (DB_CLUSTER_GROUP_MARKER, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCGABOe,
+    {_sSI: _cDDBCGABRo, _smit: None},
+    (_DBCGABl, _Mar),
+    ((lambda: DB_CLUSTER_GROUP_AUTOMATED_BACKUP_LIST, 0), (DB_CLUSTER_GROUP_MARKER, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCGABe,
+    0,
+    DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS_INPUT,
+    DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS_OUTPUT,
+    (lambda: schemas.DB_CLUSTER_GROUP_AUTOMATED_BACKUP_NOT_FOUND_FAULT,),
+)
+
+DB_CLUSTER_GROUP_AUTOMATED_BACKUP_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCGABL,
+    0,
+    (_m,),
+    ((lambda: schemas.DB_CLUSTER_GROUP_AUTOMATED_BACKUP, {_sN: _DBCGAB}),),
+)
+
+DESCRIBE_DB_CLUSTER_GROUPS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCGIe,
+    {_sSI: _cDDBCGMo, _sm: None},
+    (_DBCGI, _Fil, _MR, _Mar),
+    (
+        (lambda: schemas.DB_CLUSTER_GROUP_IDENTIFIER, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_GROUPS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCGOe,
+    {_sSI: _cDDBCGRo, _smit: None},
+    (_DBCGl, _Mar),
+    ((lambda: DB_CLUSTER_GROUP_LIST, 0), (lambda: schemas.STRING, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_GROUPS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCGe,
+    0,
+    DESCRIBE_DB_CLUSTER_GROUPS_INPUT,
+    DESCRIBE_DB_CLUSTER_GROUPS_OUTPUT,
+    (lambda: schemas.DB_CLUSTER_GROUP_NOT_FOUND_FAULT,),
+)
+
+DB_CLUSTER_GROUP_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCGL,
+    0,
+    (_m,),
+    ((lambda: schemas.DB_CLUSTER_GROUP, {_sN: _DBCG}),),
+)
+
+DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCGSIe,
+    {_sSI: _cDDBCGSMo, _sm: None},
+    (_DBCGI, _DBCGSI, _STna, _MR, _Mar, _Fil),
+    (
+        (lambda: schemas.DB_CLUSTER_GROUP_IDENTIFIER, 0),
+        (lambda: schemas.DB_CLUSTER_GROUP_SNAPSHOT_IDENTIFIER, 0),
+        (lambda: schemas.DB_CLUSTER_GROUP_SNAPSHOT_TYPE, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCGSOe,
+    {_sSI: _cDDBCGSRo, _smit: None},
+    (_DBCGSlu, _Mar),
+    ((lambda: DB_CLUSTER_GROUP_SNAPSHOT_LIST, 0), (lambda: schemas.STRING, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCGSe,
+    0,
+    DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS_INPUT,
+    DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS_OUTPUT,
+    (lambda: schemas.DB_CLUSTER_GROUP_SNAPSHOT_NOT_FOUND_FAULT,),
+)
+
+DB_CLUSTER_GROUP_SNAPSHOT_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCGSL,
+    0,
+    (_m,),
+    ((lambda: schemas.DB_CLUSTER_GROUP_SNAPSHOT, {_sN: _DBCGSl}),),
+)
+
+DESCRIBE_DB_CLUSTER_PARAMETER_GROUPS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCPGIe,
+    {_sSI: _cDDBCPGMo, _sm: None},
+    (_DBCPGN, _Fil, _MR, _Mar),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_PARAMETER_GROUPS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCPGOe,
+    {_sSI: _cDBCPGM, _smit: None},
+    (_Mar, _DBCPGl),
+    ((lambda: schemas.STRING, 0), (lambda: DB_CLUSTER_PARAMETER_GROUP_LIST, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_PARAMETER_GROUPS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCPGe,
+    0,
+    DESCRIBE_DB_CLUSTER_PARAMETER_GROUPS_INPUT,
+    DESCRIBE_DB_CLUSTER_PARAMETER_GROUPS_OUTPUT,
+    (lambda: schemas.DB_PARAMETER_GROUP_NOT_FOUND_FAULT,),
+)
+
+DB_CLUSTER_PARAMETER_GROUP_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCPGL,
+    0,
+    (_m,),
+    ((lambda: schemas.DB_CLUSTER_PARAMETER_GROUP, {_sN: _DBCPG}),),
+)
+
+DESCRIBE_DB_CLUSTER_PARAMETERS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCPI,
+    {_sSI: _cDDBCPM, _sm: None},
+    (_DBCPGN, _So, _Fil, _MR, _Mar),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_PARAMETERS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCPO,
+    {_sSI: _cDBCPGD, _smit: None},
+    (_Pa, _Mar),
+    ((lambda: PARAMETERS_LIST, 0), (lambda: schemas.STRING, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_PARAMETERS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCP,
+    0,
+    DESCRIBE_DB_CLUSTER_PARAMETERS_INPUT,
+    DESCRIBE_DB_CLUSTER_PARAMETERS_OUTPUT,
+    (lambda: schemas.DB_PARAMETER_GROUP_NOT_FOUND_FAULT,),
+)
+
+APPLY_METHOD: StaticSchema = (
+    14,
+    n0,
+    _AMp,
+    0,
+    (_im, _pr_),
+    ((-1, {_sV: _im}), (-1, {_sV: _pr__})),
+)
+
+POTENTIALLY_SENSITIVE_PARAMETER_VALUE: StaticSchema = (3, n0, _PSPV, 0)
+
+PARAMETER: StaticSchema = (
+    18,
+    n0,
+    _Par,
+    0,
+    (_PN, _PV, _D, _So, _AT, _DT, _AV, _IM, _MEVin, _AMp, _SEM),
+    (
+        (lambda: schemas.STRING, 0),
+        (POTENTIALLY_SENSITIVE_PARAMETER_VALUE, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 0),
+        (APPLY_METHOD, 0),
+        (lambda: schemas.ENGINE_MODE_LIST, 0),
+    ),
+)
+
+PARAMETERS_LIST: StaticSchema = (16, n0, _PL, 0, (_m,), ((PARAMETER, {_sN: _Par}),))
+
+DESCRIBE_DB_CLUSTERS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCIe,
+    {_sSI: _cDDBCMo, _sm: None},
+    (_DBCI, _Fil, _MR, _Mar, _ISnc),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTERS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCOe,
+    {_sSI: _cDBCM, _smit: None},
+    (_Mar, _DBCl),
+    ((lambda: schemas.STRING, 0), (lambda: DB_CLUSTER_LIST, 0)),
+)
+
+DESCRIBE_DB_CLUSTERS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCe,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "DBClusterAvailable": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "available",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "deleted",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "deleting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "failed",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "incompatible-restore",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "incompatible-parameters",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+                "DBClusterDeleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(DBClusters) == `0`",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "DBClusterNotFoundFault"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "creating",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "modifying",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "rebooting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "resetting-master-credentials",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+            }
+        )
+    },
+    DESCRIBE_DB_CLUSTERS_INPUT,
+    DESCRIBE_DB_CLUSTERS_OUTPUT,
+    (lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,),
+)
+
+DB_CLUSTER_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCL,
+    0,
+    (_m,),
+    ((lambda: schemas.DB_CLUSTER, {_sN: _DBC}),),
+)
+
+DESCRIBE_DB_CLUSTER_SNAPSHOT_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCSAI,
+    {_sSI: _cDDBCSAM, _sm: None},
+    (_DBCSI,),
+    ((lambda: schemas.STRING, {_sO: None, _smi: None}),),
+)
+
+DESCRIBE_DB_CLUSTER_SNAPSHOT_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCSAO,
+    {_sSI: _cDDBCSAR, _smit: None},
+    (_DBCSAR,),
+    ((lambda: DB_CLUSTER_SNAPSHOT_ATTRIBUTES_RESULT, 0),),
+)
+
+DESCRIBE_DB_CLUSTER_SNAPSHOT_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCSA,
+    0,
+    DESCRIBE_DB_CLUSTER_SNAPSHOT_ATTRIBUTES_INPUT,
+    DESCRIBE_DB_CLUSTER_SNAPSHOT_ATTRIBUTES_OUTPUT,
+    (lambda: schemas.DB_CLUSTER_SNAPSHOT_NOT_FOUND_FAULT,),
+)
+
+ATTRIBUTE_VALUE_LIST: StaticSchema = (
+    16,
+    n0,
+    _AVL,
+    0,
+    (_m,),
+    ((lambda: schemas.STRING, {_sN: _AVt}),),
+)
+
+DB_CLUSTER_SNAPSHOT_ATTRIBUTE: StaticSchema = (
+    18,
+    n0,
+    _DBCSAl,
+    0,
+    (_AN, _AVtt),
+    ((lambda: schemas.STRING, 0), (ATTRIBUTE_VALUE_LIST, 0)),
+)
+
+DB_CLUSTER_SNAPSHOT_ATTRIBUTE_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCSAL,
+    0,
+    (_m,),
+    ((DB_CLUSTER_SNAPSHOT_ATTRIBUTE, {_sN: _DBCSAl}),),
+)
+
+DB_CLUSTER_SNAPSHOT_ATTRIBUTES_RESULT: StaticSchema = (
+    18,
+    n0,
+    _DBCSAR,
+    0,
+    (_DBCSI, _DBCSAlu),
+    ((lambda: schemas.STRING, 0), (DB_CLUSTER_SNAPSHOT_ATTRIBUTE_LIST, 0)),
+)
+
+DB_CLUSTER_SNAPSHOT_DATA_GROUP_NOT_FOUND_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBCSDGNFF,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "DBClusterSnapshotDataGroupNotFoundFault", "httpResponseCode": 404}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCSDGI,
+    {_sSI: _cDDBCSDGM, _sm: None},
+    (_DBCSI, _DGI, _MR, _Mar),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.DATA_GROUP_IDENTIFIER, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.MARKER, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCSDGO,
+    {_sSI: _cDDBCSDGR, _smit: None},
+    (_DBCSDGl, _Mar),
+    ((lambda: DB_CLUSTER_SNAPSHOT_DATA_GROUPS_LIST, 0), (lambda: schemas.MARKER, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCSDG,
+    0,
+    DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS_INPUT,
+    DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS_OUTPUT,
+    (
+        DB_CLUSTER_SNAPSHOT_DATA_GROUP_NOT_FOUND_FAULT,
+        lambda: schemas.DB_CLUSTER_SNAPSHOT_NOT_FOUND_FAULT,
+    ),
+)
+
+DB_CLUSTER_SNAPSHOT_DATA_GROUP: StaticSchema = (
+    18,
+    n0,
+    _DBCSDG,
+    0,
+    (_DBCSI, _DBCI, _DGN, _DGI, _DBCSCT, _KKI, _AEC, _SET),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.DB_CLUSTER_IDENTIFIER, 0),
+        (lambda: schemas.DATA_GROUP_NAME, 0),
+        (lambda: schemas.DATA_GROUP_IDENTIFIER, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (KMS_KEY_ARN, 0),
+        (lambda: schemas.ENCRYPTION_CONTEXT_MAP, 0),
+        (lambda: schemas.STORAGE_ENCRYPTION_TYPE, 0),
+    ),
+)
+
+DB_CLUSTER_SNAPSHOT_DATA_GROUPS_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCSDGL,
+    0,
+    (_m,),
+    ((DB_CLUSTER_SNAPSHOT_DATA_GROUP, {_sN: _DBCSDG}),),
+)
+
+DESCRIBE_DB_CLUSTER_SNAPSHOTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCSIe,
+    {_sSI: _cDDBCSMo, _sm: None},
+    (_DBCI, _DBCSI, _STna, _Fil, _MR, _Mar, _ISnc, _IP, _DCRI),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_DB_CLUSTER_SNAPSHOTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBCSOe,
+    {_sSI: _cDBCSM, _smit: None},
+    (_Mar, _DBCSl),
+    ((lambda: schemas.STRING, 0), (lambda: DB_CLUSTER_SNAPSHOT_LIST, 0)),
+)
+
+DESCRIBE_DB_CLUSTER_SNAPSHOTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBCSe,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "DBClusterSnapshotAvailable": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "available",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "deleted",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "deleting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "failed",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "incompatible-restore",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "incompatible-parameters",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+                "DBClusterSnapshotDeleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(DBClusterSnapshots) == `0`",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "DBClusterSnapshotNotFoundFault"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "creating",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "modifying",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "rebooting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "resetting-master-credentials",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+            }
+        )
+    },
+    DESCRIBE_DB_CLUSTER_SNAPSHOTS_INPUT,
+    DESCRIBE_DB_CLUSTER_SNAPSHOTS_OUTPUT,
+    (lambda: schemas.DB_CLUSTER_SNAPSHOT_NOT_FOUND_FAULT,),
+)
+
+DB_CLUSTER_SNAPSHOT_LIST: StaticSchema = (
+    16,
+    n0,
+    _DBCSL,
+    0,
+    (_m,),
+    ((lambda: schemas.DB_CLUSTER_SNAPSHOT, {_sN: _DBCS}),),
+)
+
+DESCRIBE_DB_ENGINE_VERSIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBEVI,
+    {_sSI: _cDDBEVM, _sm: None},
+    (_En, _EV, _DBPGF, _Fil, _MR, _Mar, _DOe, _LSCS, _LST, _IAnc),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+    ),
+)
+
+DESCRIBE_DB_ENGINE_VERSIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDBEVO,
+    {_sSI: _cDBEVM, _smit: None},
+    (_Mar, _DBEVn),
+    ((lambda: schemas.STRING, 0), (lambda: DB_ENGINE_VERSION_LIST, 0)),
+)
+
+DESCRIBE_DB_ENGINE_VERSIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDBEV,
+    0,
+    DESCRIBE_DB_ENGINE_VERSIONS_INPUT,
+    DESCRIBE_DB_ENGINE_VERSIONS_OUTPUT,
+    (),
+)
+
+DB_ENGINE_VERSION: StaticSchema = (
+    18,
+    n0,
+    _DBEV,
+    0,
+    (
+        _En,
+        _MEV,
+        _EV,
+        _DIFSBN,
+        _DIFSP,
+        _DIF,
+        _CDBEVM,
+        _DBPGF,
+        _DBED,
+        _DBEVA,
+        _DBEVD,
+        _DCS,
+        _FR,
+        _Im,
+        _DBEMT,
+        _KMSKI,
+        _CTr,
+        _SCS,
+        _SNCS,
+        _VUT,
+        _STu,
+        _ELT,
+        _SLETCL,
+        _SRR,
+        _SEM,
+        _SFN,
+        _St,
+        _SPQ,
+        _SGD,
+        _TL,
+        _SBu,
+        _SLD,
+        _SCRWR,
+        _SCACI,
+        _SLWF,
+        _SIu,
+        _SDG,
+        _SVFS,
+        _SDBCG,
+    ),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.CUSTOM_DB_ENGINE_VERSION_MANIFEST, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.CHARACTER_SET, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.CUSTOM_DB_ENGINE_VERSION_AMI, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (lambda: schemas.SUPPORTED_CHARACTER_SETS_LIST, 0),
+        (lambda: schemas.SUPPORTED_CHARACTER_SETS_LIST, 0),
+        (lambda: schemas.VALID_UPGRADE_TARGET_LIST, 0),
+        (lambda: schemas.SUPPORTED_TIMEZONES_LIST, 0),
+        (lambda: schemas.LOG_TYPE_LIST, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.ENGINE_MODE_LIST, 0),
+        (lambda: schemas.FEATURE_NAME_LIST, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.TAG_LIST, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.CA_CERTIFICATE_IDENTIFIERS_LIST, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.SERVERLESS_V2_FEATURES_SUPPORT, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+    ),
+)
 
 DB_ENGINE_VERSION_LIST: StaticSchema = (
     16,
@@ -340,14 +1887,14 @@ DB_ENGINE_VERSION_LIST: StaticSchema = (
     _DBEVL,
     0,
     (_m,),
-    ((lambda: schemas.DB_ENGINE_VERSION, {_sN: _DBEV}),),
+    ((DB_ENGINE_VERSION, {_sN: _DBEV}),),
 )
 
 DESCRIBE_DB_INSTANCE_AUTOMATED_BACKUPS_INPUT: StaticSchema = (
     18,
     n0,
     _DDBIABIe,
-    {_sSI: _cDDBIABMo, _smi: None},
+    {_sSI: _cDDBIABMo, _sm: None},
     (_DRI, _DBII, _Fil, _MR, _Mar, _DBIABA),
     (
         (lambda: schemas.STRING, 0),
@@ -391,7 +1938,7 @@ DESCRIBE_DB_INSTANCES_INPUT: StaticSchema = (
     18,
     n0,
     _DDBIIe,
-    {_sSI: _cDDBIMo, _smi: None},
+    {_sSI: _cDDBIMo, _sm: None},
     (_DBII, _Fil, _MR, _Mar),
     (
         (lambda: schemas.STRING, 0),
@@ -413,8 +1960,213 @@ DESCRIBE_DB_INSTANCES_OUTPUT: StaticSchema = (
 DESCRIBE_DB_INSTANCES: StaticOperationSchema = (
     23,
     n0,
-    _DDBIe,
-    0,
+    _DDBIes,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "DBInstanceAvailable": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "available",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "deleted",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "deleting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "failed",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "incompatible-restore",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "incompatible-parameters",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+                "DBInstanceDeleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(DBInstances) == `0`",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "DBInstanceNotFound"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "creating",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "modifying",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "rebooting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "resetting-master-credentials",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_DB_INSTANCES_INPUT,
     DESCRIBE_DB_INSTANCES_OUTPUT,
     (lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT,),
@@ -427,1233 +2179,4 @@ DB_INSTANCE_LIST: StaticSchema = (
     0,
     (_m,),
     ((lambda: schemas.DB_INSTANCE, {_sN: _DBI}),),
-)
-
-DB_INSTANCE_NOT_READY_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBINRF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType({"code": "DBInstanceNotReady", "httpResponseCode": 400}),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
-
-DESCRIBE_DB_LOG_FILES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBLFI,
-    {_sSI: _cDDBLFM, _smi: None},
-    (_DBII, _FCi, _FLW, _FSi, _Fil, _MR, _Mar),
-    (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.LONG, 0),
-        (lambda: schemas.LONG, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_DB_LOG_FILES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBLFO,
-    {_sSI: _cDDBLFR, _smit: None},
-    (_DDBLF, _Mar),
-    ((lambda: DESCRIBE_DB_LOG_FILES_LIST, 0), (lambda: schemas.STRING, 0)),
-)
-
-DESCRIBE_DB_LOG_FILES: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBLF,
-    0,
-    DESCRIBE_DB_LOG_FILES_INPUT,
-    DESCRIBE_DB_LOG_FILES_OUTPUT,
-    (lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT, DB_INSTANCE_NOT_READY_FAULT),
-)
-
-DESCRIBE_DB_LOG_FILES_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _DDBLFD,
-    0,
-    (_LFN, _LW, _Si),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.LONG, 0), (lambda: schemas.LONG, 0)),
-)
-
-DESCRIBE_DB_LOG_FILES_LIST: StaticSchema = (
-    16,
-    n0,
-    _DDBLFL,
-    0,
-    (_m,),
-    ((DESCRIBE_DB_LOG_FILES_DETAILS, {_sN: _DDBLFD}),),
-)
-
-ENGINE: StaticSchema = (3, n0, _En, 0)
-
-MAJOR_ENGINE_VERSION: StaticSchema = (3, n0, _MEV, 0)
-
-DESCRIBE_DB_MAJOR_ENGINE_VERSIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBMEVI,
-    {_sSI: _cDDBMEVR, _smi: None},
-    (_En, _MEV, _Mar, _MR),
-    (
-        (ENGINE, 0),
-        (MAJOR_ENGINE_VERSION, 0),
-        (lambda: schemas.MARKER, 0),
-        (lambda: schemas.MAX_RECORDS, 0),
-    ),
-)
-
-DESCRIBE_DB_MAJOR_ENGINE_VERSIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBMEVO,
-    {_sSI: _cDDBMEVRo, _smit: None},
-    (_DBMEVa, _Mar),
-    ((lambda: DB_MAJOR_ENGINE_VERSIONS_LIST, 0), (lambda: schemas.STRING, 0)),
-)
-
-DESCRIBE_DB_MAJOR_ENGINE_VERSIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBMEV,
-    0,
-    DESCRIBE_DB_MAJOR_ENGINE_VERSIONS_INPUT,
-    DESCRIBE_DB_MAJOR_ENGINE_VERSIONS_OUTPUT,
-    (),
-)
-
-LIFECYCLE_SUPPORT_NAME: StaticSchema = (
-    14,
-    n0,
-    _LSN,
-    0,
-    (_OSRSS, _OSRES),
-    ((-1, {_sV: _osrss}), (-1, {_sV: _osres})),
-)
-
-SUPPORTED_ENGINE_LIFECYCLE: StaticSchema = (
-    18,
-    n0,
-    _SEL,
-    0,
-    (_LSN, _LSSD, _LSED),
-    (
-        (LIFECYCLE_SUPPORT_NAME, {_sO: None, _sm: None}),
-        (lambda: schemas.T_STAMP, {_sO: None, _sm: None}),
-        (lambda: schemas.T_STAMP, {_sO: None, _sm: None}),
-    ),
-)
-
-SUPPORTED_ENGINE_LIFECYCLE_LIST: StaticSchema = (
-    16,
-    n0,
-    _SELL,
-    0,
-    (_m,),
-    ((SUPPORTED_ENGINE_LIFECYCLE, {_sN: _SEL}),),
-)
-
-DB_MAJOR_ENGINE_VERSION: StaticSchema = (
-    18,
-    n0,
-    _DBMEV,
-    0,
-    (_En, _MEV, _SELu),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (SUPPORTED_ENGINE_LIFECYCLE_LIST, 0),
-    ),
-)
-
-DB_MAJOR_ENGINE_VERSIONS_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBMEVL,
-    0,
-    (_m,),
-    ((DB_MAJOR_ENGINE_VERSION, {_sN: _DBMEV}),),
-)
-
-DESCRIBE_DB_PARAMETER_GROUPS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPGIe,
-    {_sSI: _cDDBPGMo, _smi: None},
-    (_DBPGN, _Fil, _MR, _Mar),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_DB_PARAMETER_GROUPS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPGOe,
-    {_sSI: _cDBPGM, _smit: None},
-    (_Mar, _DBPGa),
-    ((lambda: schemas.STRING, 0), (lambda: DB_PARAMETER_GROUP_LIST, 0)),
-)
-
-DESCRIBE_DB_PARAMETER_GROUPS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBPGe,
-    0,
-    DESCRIBE_DB_PARAMETER_GROUPS_INPUT,
-    DESCRIBE_DB_PARAMETER_GROUPS_OUTPUT,
-    (lambda: schemas.DB_PARAMETER_GROUP_NOT_FOUND_FAULT,),
-)
-
-DB_PARAMETER_GROUP_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBPGL,
-    0,
-    (_m,),
-    ((lambda: schemas.DB_PARAMETER_GROUP, {_sN: _DBPG}),),
-)
-
-DESCRIBE_DB_PARAMETERS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPIe,
-    {_sSI: _cDDBPM, _smi: None},
-    (_DBPGN, _So, _Fil, _MR, _Mar),
-    (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_DB_PARAMETERS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPOe,
-    {_sSI: _cDBPGD, _smit: None},
-    (_Par, _Mar),
-    ((lambda: schemas.PARAMETERS_LIST, 0), (lambda: schemas.STRING, 0)),
-)
-
-DESCRIBE_DB_PARAMETERS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBPe,
-    0,
-    DESCRIBE_DB_PARAMETERS_INPUT,
-    DESCRIBE_DB_PARAMETERS_OUTPUT,
-    (lambda: schemas.DB_PARAMETER_GROUP_NOT_FOUND_FAULT,),
-)
-
-DESCRIBE_DB_PROXIES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPIes,
-    {_sSI: _cDDBPRom, _smi: None},
-    (_DBPN, _Fil, _Mar, _MR),
-    (
-        (lambda: schemas.DB_PROXY_NAME, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.MAX_RECORDS, 0),
-    ),
-)
-
-DESCRIBE_DB_PROXIES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPOes,
-    {_sSI: _cDDBPRoma, _smit: None},
-    (_DBPr, _Mar),
-    ((lambda: DB_PROXY_LIST, 0), (lambda: schemas.STRING, 0)),
-)
-
-DESCRIBE_DB_PROXIES: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBPes,
-    0,
-    DESCRIBE_DB_PROXIES_INPUT,
-    DESCRIBE_DB_PROXIES_OUTPUT,
-    (lambda: schemas.DB_PROXY_NOT_FOUND_FAULT,),
-)
-
-DB_PROXY_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBPL,
-    0,
-    (_m,),
-    ((lambda: schemas.DB_PROXY, 0),),
-)
-
-DESCRIBE_DB_PROXY_ENDPOINTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPEIe,
-    {_sSI: _cDDBPERom, _smi: None},
-    (_DBPN, _DBPEN, _Fil, _Mar, _MR),
-    (
-        (lambda: schemas.DB_PROXY_NAME, 0),
-        (lambda: schemas.DB_PROXY_ENDPOINT_NAME, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.MAX_RECORDS, 0),
-    ),
-)
-
-DESCRIBE_DB_PROXY_ENDPOINTS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPEOe,
-    {_sSI: _cDDBPERoma, _smit: None},
-    (_DBPEr, _Mar),
-    ((lambda: DB_PROXY_ENDPOINT_LIST, 0), (lambda: schemas.STRING, 0)),
-)
-
-DESCRIBE_DB_PROXY_ENDPOINTS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBPEe,
-    0,
-    DESCRIBE_DB_PROXY_ENDPOINTS_INPUT,
-    DESCRIBE_DB_PROXY_ENDPOINTS_OUTPUT,
-    (
-        lambda: schemas.DB_PROXY_ENDPOINT_NOT_FOUND_FAULT,
-        lambda: schemas.DB_PROXY_NOT_FOUND_FAULT,
-    ),
-)
-
-DB_PROXY_ENDPOINT_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBPEL,
-    0,
-    (_m,),
-    ((lambda: schemas.DB_PROXY_ENDPOINT, 0),),
-)
-
-DESCRIBE_DB_PROXY_TARGET_GROUPS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPTGI,
-    {_sSI: _cDDBPTGR, _smi: None},
-    (_DBPN, _TGN, _Fil, _Mar, _MR),
-    (
-        (lambda: schemas.DB_PROXY_NAME, {_sO: None, _sm: None}),
-        (lambda: schemas.DB_PROXY_TARGET_GROUP_NAME, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.MAX_RECORDS, 0),
-    ),
-)
-
-DESCRIBE_DB_PROXY_TARGET_GROUPS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPTGO,
-    {_sSI: _cDDBPTGRo, _smit: None},
-    (_TG, _Mar),
-    ((lambda: TARGET_GROUP_LIST, 0), (lambda: schemas.STRING, 0)),
-)
-
-DESCRIBE_DB_PROXY_TARGET_GROUPS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBPTG,
-    0,
-    DESCRIBE_DB_PROXY_TARGET_GROUPS_INPUT,
-    DESCRIBE_DB_PROXY_TARGET_GROUPS_OUTPUT,
-    (
-        lambda: schemas.DB_PROXY_NOT_FOUND_FAULT,
-        lambda: schemas.DB_PROXY_TARGET_GROUP_NOT_FOUND_FAULT,
-        lambda: schemas.INVALID_DB_PROXY_STATE_FAULT,
-    ),
-)
-
-OPERATOR_SENSITIVE_STRING: StaticSchema = (3, n0, _OSS, 4)
-
-CONNECTION_POOL_CONFIGURATION_INFO: StaticSchema = (
-    18,
-    n0,
-    _CPCI,
-    0,
-    (_MCP, _MICP, _CBT, _SPF, _IQ),
-    (
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING_LIST, 0),
-        (OPERATOR_SENSITIVE_STRING, 0),
-    ),
-)
-
-DB_PROXY_TARGET_GROUP: StaticSchema = (
-    18,
-    n0,
-    _DBPTG,
-    0,
-    (_DBPN, _TGN, _TGA, _ID, _St, _CPC, _CDr, _UD),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 0),
-        (CONNECTION_POOL_CONFIGURATION_INFO, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-    ),
-)
-
-TARGET_GROUP_LIST: StaticSchema = (
-    16,
-    n0,
-    _TGL,
-    0,
-    (_m,),
-    ((DB_PROXY_TARGET_GROUP, 0),),
-)
-
-DESCRIBE_DB_PROXY_TARGETS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPTIe,
-    {_sSI: _cDDBPTRom, _smi: None},
-    (_DBPN, _TGN, _Fil, _Mar, _MR),
-    (
-        (lambda: schemas.DB_PROXY_NAME, {_sO: None, _sm: None}),
-        (lambda: schemas.DB_PROXY_TARGET_GROUP_NAME, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.MAX_RECORDS, 0),
-    ),
-)
-
-DESCRIBE_DB_PROXY_TARGETS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBPTOe,
-    {_sSI: _cDDBPTRoma, _smit: None},
-    (_Targ, _Mar),
-    ((lambda: TARGET_LIST, 0), (lambda: schemas.STRING, 0)),
-)
-
-DESCRIBE_DB_PROXY_TARGETS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBPTe,
-    0,
-    DESCRIBE_DB_PROXY_TARGETS_INPUT,
-    DESCRIBE_DB_PROXY_TARGETS_OUTPUT,
-    (
-        lambda: schemas.DB_PROXY_NOT_FOUND_FAULT,
-        lambda: schemas.DB_PROXY_TARGET_GROUP_NOT_FOUND_FAULT,
-        lambda: schemas.DB_PROXY_TARGET_NOT_FOUND_FAULT,
-        lambda: schemas.INVALID_DB_PROXY_STATE_FAULT,
-    ),
-)
-
-TARGET_ROLE: StaticSchema = (
-    14,
-    n0,
-    _TR,
-    0,
-    (_RW, _RO, _UNKNOWN),
-    ((-1, {_sV: _RW}), (-1, {_sV: _RO}), (-1, {_sV: _UNKNOWN})),
-)
-
-TARGET_HEALTH_REASON: StaticSchema = (
-    14,
-    n0,
-    _THR,
-    0,
-    (_UNREACHABLE, _CF, _AF, _PPC, _IRS, _PROMOTED),
-    (
-        (-1, {_sV: _UNREACHABLE}),
-        (-1, {_sV: _CF}),
-        (-1, {_sV: _AF}),
-        (-1, {_sV: _PPC}),
-        (-1, {_sV: _IRS}),
-        (-1, {_sV: _PROMOTED}),
-    ),
-)
-
-TARGET_STATE: StaticSchema = (
-    14,
-    n0,
-    _TSar,
-    0,
-    (_reg, _av, _una, _unu),
-    (
-        (-1, {_sV: _REGISTERING}),
-        (-1, {_sV: _AVAILABLE}),
-        (-1, {_sV: _UNAVAILABLE}),
-        (-1, {_sV: _UNUSED}),
-    ),
-)
-
-TARGET_HEALTH: StaticSchema = (
-    18,
-    n0,
-    _TH,
-    0,
-    (_Sta, _Rea, _D),
-    ((TARGET_STATE, 0), (TARGET_HEALTH_REASON, 0), (lambda: schemas.STRING, 0)),
-)
-
-TARGET_TYPE: StaticSchema = (
-    14,
-    n0,
-    _TT,
-    0,
-    (_RI_, _RSE, _TC),
-    ((-1, {_sV: _RI_}), (-1, {_sV: _RSE}), (-1, {_sV: _TC})),
-)
-
-DB_PROXY_TARGET: StaticSchema = (
-    18,
-    n0,
-    _DBPT,
-    0,
-    (_TAa, _End, _TCI, _RRId, _P, _Ty, _Ro, _TH),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER, 0),
-        (TARGET_TYPE, 0),
-        (TARGET_ROLE, 0),
-        (TARGET_HEALTH, 0),
-    ),
-)
-
-TARGET_LIST: StaticSchema = (16, n0, _TLa, 0, (_m,), ((DB_PROXY_TARGET, 0),))
-
-DESCRIBE_DB_RECOMMENDATIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBRI,
-    {_sSI: _cDDBRM, _smi: None},
-    (_LUA, _LUB, _Lo, _Fil, _MR, _Mar),
-    (
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_DB_RECOMMENDATIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBRO,
-    {_sSI: _cDBRM, _smit: None},
-    (_DBRe, _Mar),
-    ((lambda: DB_RECOMMENDATION_LIST, 0), (lambda: schemas.STRING, 0)),
-)
-
-DESCRIBE_DB_RECOMMENDATIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBR,
-    0,
-    DESCRIBE_DB_RECOMMENDATIONS_INPUT,
-    DESCRIBE_DB_RECOMMENDATIONS_OUTPUT,
-    (),
-)
-
-PERFORMANCE_INSIGHTS_METRIC_DIMENSION_GROUP: StaticSchema = (
-    18,
-    n0,
-    _PIMDG,
-    0,
-    (_Di, _G, _Li),
-    (
-        (lambda: schemas.STRING_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER, 0),
-    ),
-)
-
-PERFORMANCE_INSIGHTS_METRIC_QUERY: StaticSchema = (
-    18,
-    n0,
-    _PIMQ,
-    0,
-    (_GB, _Met),
-    ((PERFORMANCE_INSIGHTS_METRIC_DIMENSION_GROUP, 0), (lambda: schemas.STRING, 0)),
-)
-
-METRIC_QUERY: StaticSchema = (
-    18,
-    n0,
-    _MQ,
-    0,
-    (_PIMQ,),
-    ((PERFORMANCE_INSIGHTS_METRIC_QUERY, 0),),
-)
-
-SCALAR_REFERENCE_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _SRD,
-    0,
-    (_V,),
-    ((lambda: schemas.DOUBLE, 0),),
-)
-
-REFERENCE_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _RD,
-    0,
-    (_SRD,),
-    ((SCALAR_REFERENCE_DETAILS, 0),),
-)
-
-METRIC_REFERENCE: StaticSchema = (
-    18,
-    n0,
-    _MRe,
-    0,
-    (_N, _RD),
-    ((lambda: schemas.STRING, 0), (REFERENCE_DETAILS, 0)),
-)
-
-METRIC_REFERENCE_LIST: StaticSchema = (16, n0, _MRL, 0, (_m,), ((METRIC_REFERENCE, 0),))
-
-METRIC: StaticSchema = (
-    18,
-    n0,
-    _Met,
-    0,
-    (_N, _Ref, _SDta, _MQ),
-    (
-        (lambda: schemas.STRING, 0),
-        (METRIC_REFERENCE_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (METRIC_QUERY, 0),
-    ),
-)
-
-METRIC_LIST: StaticSchema = (16, n0, _ML, 0, (_m,), ((METRIC, 0),))
-
-PERFORMANCE_ISSUE_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _PID,
-    0,
-    (_STtar, _ETn, _Metr, _An),
-    (
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (METRIC_LIST, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-ISSUE_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _IDs,
-    0,
-    (_PID,),
-    ((PERFORMANCE_ISSUE_DETAILS, 0),),
-)
-
-DOC_LINK: StaticSchema = (
-    18,
-    n0,
-    _DLo,
-    0,
-    (_Te, _Ur),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-DOC_LINK_LIST: StaticSchema = (16, n0, _DLL, 0, (_m,), ((DOC_LINK, 0),))
-
-CONTEXT_ATTRIBUTE: StaticSchema = (
-    18,
-    n0,
-    _CAo,
-    0,
-    (_K, _V),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-CONTEXT_ATTRIBUTE_LIST: StaticSchema = (
-    16,
-    n0,
-    _CAL,
-    0,
-    (_m,),
-    ((CONTEXT_ATTRIBUTE, 0),),
-)
-
-RECOMMENDED_ACTION_PARAMETER: StaticSchema = (
-    18,
-    n0,
-    _RAP,
-    0,
-    (_K, _V),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-RECOMMENDED_ACTION_PARAMETER_LIST: StaticSchema = (
-    16,
-    n0,
-    _RAPL,
-    0,
-    (_m,),
-    ((RECOMMENDED_ACTION_PARAMETER, 0),),
-)
-
-RECOMMENDED_ACTION: StaticSchema = (
-    18,
-    n0,
-    _RAe,
-    0,
-    (_AI, _Tit, _D, _Ope, _Par, _AMpp, _St, _IDs, _CAon),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (RECOMMENDED_ACTION_PARAMETER_LIST, 0),
-        (lambda: schemas.STRING_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (ISSUE_DETAILS, 0),
-        (CONTEXT_ATTRIBUTE_LIST, 0),
-    ),
-)
-
-RECOMMENDED_ACTION_LIST: StaticSchema = (
-    16,
-    n0,
-    _RALe,
-    0,
-    (_m,),
-    ((RECOMMENDED_ACTION, 0),),
-)
-
-DB_RECOMMENDATION: StaticSchema = (
-    18,
-    n0,
-    _DBR,
-    0,
-    (
-        _RIe,
-        _TIy,
-        _Se,
-        _RAes,
-        _St,
-        _CTre,
-        _UTp,
-        _De,
-        _Rec,
-        _D,
-        _Rea,
-        _RAec,
-        _Ca,
-        _So,
-        _TDy,
-        _TRy,
-        _Imp,
-        _AId,
-        _Lin,
-        _IDs,
-    ),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (RECOMMENDED_ACTION_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (DOC_LINK_LIST, 0),
-        (ISSUE_DETAILS, 0),
-    ),
-)
-
-DB_RECOMMENDATION_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBRL,
-    0,
-    (_m,),
-    ((DB_RECOMMENDATION, 0),),
-)
-
-DESCRIBE_DB_SECURITY_GROUPS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSGIes,
-    {_sSI: _cDDBSGMoma, _smi: None},
-    (_DBSGN, _Fil, _MR, _Mar),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_DB_SECURITY_GROUPS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSGOes,
-    {_sSI: _cDBSGM, _smit: None},
-    (_Mar, _DBSGe),
-    ((lambda: schemas.STRING, 0), (lambda: DB_SECURITY_GROUPS, 0)),
-)
-
-DESCRIBE_DB_SECURITY_GROUPS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBSGes,
-    0,
-    DESCRIBE_DB_SECURITY_GROUPS_INPUT,
-    DESCRIBE_DB_SECURITY_GROUPS_OUTPUT,
-    (lambda: schemas.DB_SECURITY_GROUP_NOT_FOUND_FAULT,),
-)
-
-DB_SECURITY_GROUPS: StaticSchema = (
-    16,
-    n0,
-    _DBSGe,
-    0,
-    (_m,),
-    ((lambda: schemas.DB_SECURITY_GROUP, {_sN: _DBSG}),),
-)
-
-DESCRIBE_DB_SHARD_GROUPS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSGIesc,
-    {_sSI: _cDDBSGMomam, _smi: None},
-    (_DBSGI, _Fil, _Mar, _MR),
-    (
-        (lambda: schemas.DB_SHARD_GROUP_IDENTIFIER, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.MAX_RECORDS, 0),
-    ),
-)
-
-DESCRIBE_DB_SHARD_GROUPS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSGOesc,
-    {_sSI: _cDDBSGR, _smit: None},
-    (_DBSGha, _Mar),
-    ((lambda: DB_SHARD_GROUPS_LIST, 0), (lambda: schemas.STRING, 0)),
-)
-
-DESCRIBE_DB_SHARD_GROUPS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBSGesc,
-    0,
-    DESCRIBE_DB_SHARD_GROUPS_INPUT,
-    DESCRIBE_DB_SHARD_GROUPS_OUTPUT,
-    (
-        lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,
-        lambda: schemas.DB_SHARD_GROUP_NOT_FOUND_FAULT,
-    ),
-)
-
-DB_SHARD_GROUP: StaticSchema = (
-    18,
-    n0,
-    _DBSGh,
-    0,
-    (_DBSGRI, _DBSGI, _DBCI, _MACU, _MACUi, _CR, _St, _PA, _End, _DBSGAh, _TL),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.DB_SHARD_GROUP_IDENTIFIER, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.DOUBLE_OPTIONAL, 0),
-        (lambda: schemas.DOUBLE_OPTIONAL, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-DB_SHARD_GROUPS_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBSGL,
-    0,
-    (_m,),
-    ((DB_SHARD_GROUP, {_sN: _DBSGh}),),
-)
-
-DESCRIBE_DB_SNAPSHOT_ATTRIBUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSAI,
-    {_sSI: _cDDBSAM, _smi: None},
-    (_DBSIn,),
-    ((lambda: schemas.STRING, {_sO: None, _sm: None}),),
-)
-
-DESCRIBE_DB_SNAPSHOT_ATTRIBUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSAO,
-    {_sSI: _cDDBSAR, _smit: None},
-    (_DBSAR,),
-    ((lambda: DB_SNAPSHOT_ATTRIBUTES_RESULT, 0),),
-)
-
-DESCRIBE_DB_SNAPSHOT_ATTRIBUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBSA,
-    0,
-    DESCRIBE_DB_SNAPSHOT_ATTRIBUTES_INPUT,
-    DESCRIBE_DB_SNAPSHOT_ATTRIBUTES_OUTPUT,
-    (lambda: schemas.DB_SNAPSHOT_NOT_FOUND_FAULT,),
-)
-
-DB_SNAPSHOT_ATTRIBUTE: StaticSchema = (
-    18,
-    n0,
-    _DBSAn,
-    0,
-    (_AN, _AVtt),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.ATTRIBUTE_VALUE_LIST, 0)),
-)
-
-DB_SNAPSHOT_ATTRIBUTE_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBSAL,
-    0,
-    (_m,),
-    ((DB_SNAPSHOT_ATTRIBUTE, {_sN: _DBSAn}),),
-)
-
-DB_SNAPSHOT_ATTRIBUTES_RESULT: StaticSchema = (
-    18,
-    n0,
-    _DBSAR,
-    0,
-    (_DBSIn, _DBSAna),
-    ((lambda: schemas.STRING, 0), (DB_SNAPSHOT_ATTRIBUTE_LIST, 0)),
-)
-
-DESCRIBE_DB_SNAPSHOTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSIe,
-    {_sSI: _cDDBSMo, _smi: None},
-    (_DBII, _DBSIn, _STna, _Fil, _MR, _Mar, _ISnc, _IP, _DRI),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_DB_SNAPSHOTS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSOe,
-    {_sSI: _cDBSM, _smit: None},
-    (_Mar, _DBSn),
-    ((lambda: schemas.STRING, 0), (lambda: DB_SNAPSHOT_LIST, 0)),
-)
-
-DESCRIBE_DB_SNAPSHOTS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBSe,
-    0,
-    DESCRIBE_DB_SNAPSHOTS_INPUT,
-    DESCRIBE_DB_SNAPSHOTS_OUTPUT,
-    (lambda: schemas.DB_SNAPSHOT_NOT_FOUND_FAULT,),
-)
-
-DB_SNAPSHOT_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBSL,
-    0,
-    (_m,),
-    ((lambda: schemas.DB_SNAPSHOT, {_sN: _DBS}),),
-)
-
-DESCRIBE_DB_SNAPSHOT_TENANT_DATABASES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSTDI,
-    {_sSI: _cDDBSTDM, _smi: None},
-    (_DBII, _DBSIn, _STna, _Fil, _MR, _Mar, _DRI),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_DB_SNAPSHOT_TENANT_DATABASES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSTDO,
-    {_sSI: _cDBSTDM, _smit: None},
-    (_Mar, _DBSTDn),
-    ((lambda: schemas.STRING, 0), (lambda: DB_SNAPSHOT_TENANT_DATABASES_LIST, 0)),
-)
-
-DESCRIBE_DB_SNAPSHOT_TENANT_DATABASES: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBSTD,
-    0,
-    DESCRIBE_DB_SNAPSHOT_TENANT_DATABASES_INPUT,
-    DESCRIBE_DB_SNAPSHOT_TENANT_DATABASES_OUTPUT,
-    (lambda: schemas.DB_SNAPSHOT_NOT_FOUND_FAULT,),
-)
-
-DB_SNAPSHOT_TENANT_DATABASE: StaticSchema = (
-    18,
-    n0,
-    _DBSTD,
-    0,
-    (
-        _DBSIn,
-        _DBII,
-        _DRI,
-        _EN,
-        _STna,
-        _TDCT,
-        _TDBN,
-        _MU,
-        _TDRI,
-        _CSN,
-        _DBSTDARN,
-        _NCSN,
-        _TL,
-    ),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-DB_SNAPSHOT_TENANT_DATABASES_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBSTDL,
-    0,
-    (_m,),
-    ((DB_SNAPSHOT_TENANT_DATABASE, {_sN: _DBSTD}),),
-)
-
-DESCRIBE_DB_SUBNET_GROUPS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSGIescr,
-    {_sSI: _cDDBSGMomama, _smi: None},
-    (_DBSGNu, _Fil, _MR, _Mar),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_DB_SUBNET_GROUPS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DDBSGOescr,
-    {_sSI: _cDBSGMo, _smit: None},
-    (_Mar, _DBSGub),
-    ((lambda: schemas.STRING, 0), (lambda: DB_SUBNET_GROUPS, 0)),
-)
-
-DESCRIBE_DB_SUBNET_GROUPS: StaticOperationSchema = (
-    23,
-    n0,
-    _DDBSGescr,
-    0,
-    DESCRIBE_DB_SUBNET_GROUPS_INPUT,
-    DESCRIBE_DB_SUBNET_GROUPS_OUTPUT,
-    (lambda: schemas.DB_SUBNET_GROUP_NOT_FOUND_FAULT,),
-)
-
-DB_SUBNET_GROUPS: StaticSchema = (
-    16,
-    n0,
-    _DBSGub,
-    0,
-    (_m,),
-    ((lambda: schemas.DB_SUBNET_GROUP, {_sN: _DBSGu}),),
-)
-
-DESCRIBE_ENGINE_DEFAULT_CLUSTER_PARAMETERS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DEDCPI,
-    {_sSI: _cDEDCPM, _smi: None},
-    (_DBPGF, _Fil, _MR, _Mar),
-    (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_ENGINE_DEFAULT_CLUSTER_PARAMETERS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DEDCPO,
-    {_sSI: _cDEDCPR, _smit: None},
-    (_EDn,),
-    ((lambda: ENGINE_DEFAULTS, 0),),
-)
-
-DESCRIBE_ENGINE_DEFAULT_CLUSTER_PARAMETERS: StaticOperationSchema = (
-    23,
-    n0,
-    _DEDCP,
-    0,
-    DESCRIBE_ENGINE_DEFAULT_CLUSTER_PARAMETERS_INPUT,
-    DESCRIBE_ENGINE_DEFAULT_CLUSTER_PARAMETERS_OUTPUT,
-    (),
-)
-
-ENGINE_DEFAULTS: StaticSchema = (
-    18,
-    n0,
-    _EDn,
-    0,
-    (_DBPGF, _Mar, _Par),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.PARAMETERS_LIST, 0),
-    ),
-)
-
-DESCRIBE_ENGINE_DEFAULT_PARAMETERS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DEDPI,
-    {_sSI: _cDEDPM, _smi: None},
-    (_DBPGF, _Fil, _MR, _Mar),
-    (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.FILTER_LIST, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_ENGINE_DEFAULT_PARAMETERS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DEDPO,
-    {_sSI: _cDEDPR, _smit: None},
-    (_EDn,),
-    ((ENGINE_DEFAULTS, 0),),
-)
-
-DESCRIBE_ENGINE_DEFAULT_PARAMETERS: StaticOperationSchema = (
-    23,
-    n0,
-    _DEDP,
-    0,
-    DESCRIBE_ENGINE_DEFAULT_PARAMETERS_INPUT,
-    DESCRIBE_ENGINE_DEFAULT_PARAMETERS_OUTPUT,
-    (),
-)
-
-DESCRIBE_EVENT_CATEGORIES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DECI,
-    {_sSI: _cDECM, _smi: None},
-    (_STo, _Fil),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.FILTER_LIST, 0)),
-)
-
-DESCRIBE_EVENT_CATEGORIES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DECO,
-    {_sSI: _cECM, _smit: None},
-    (_ECML,),
-    ((lambda: schemas.EVENT_CATEGORIES_MAP_LIST, 0),),
-)
-
-DESCRIBE_EVENT_CATEGORIES: StaticOperationSchema = (
-    23,
-    n0,
-    _DEC,
-    0,
-    DESCRIBE_EVENT_CATEGORIES_INPUT,
-    DESCRIBE_EVENT_CATEGORIES_OUTPUT,
-    (),
 )

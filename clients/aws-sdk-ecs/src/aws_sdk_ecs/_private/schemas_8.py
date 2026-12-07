@@ -62,6 +62,7 @@ _lT = "launchType"
 _sA = "startedAt"
 _cAr = "createdAt"
 _sAt = "stoppedAt"
+_smithyw = "smithy.waiters#waitable"
 _eECSMT = "enableECSManagedTags"
 _eEC = "enableExecuteCommand"
 _cT = "clientToken"
@@ -571,7 +572,92 @@ DESCRIBE_TASKS: StaticOperationSchema = (
     23,
     n0,
     _DT,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "TasksRunning": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "tasks[].lastStatus",
+                                                    "expected": "STOPPED",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "failures[].reason",
+                                                    "expected": "MISSING",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "tasks[].lastStatus",
+                                                    "expected": "RUNNING",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 6,
+                        "maxDelay": 600,
+                    }
+                ),
+                "TasksStopped": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "tasks[].lastStatus",
+                                                    "expected": "STOPPED",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 6,
+                        "maxDelay": 600,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_TASKS_INPUT,
     DESCRIBE_TASKS_OUTPUT,
     (

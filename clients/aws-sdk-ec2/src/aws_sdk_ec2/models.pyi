@@ -37,6 +37,9 @@ from ._private.models_00 import (
     AcceptTransitGatewayPeeringAttachmentInput as AcceptTransitGatewayPeeringAttachmentInput,
     AcceptTransitGatewayPeeringAttachmentInputDict as AcceptTransitGatewayPeeringAttachmentInputDict,
     AcceptTransitGatewayPeeringAttachmentOutput as AcceptTransitGatewayPeeringAttachmentOutput,
+    AcceptTransitGatewaySseConnectAttachmentInput as AcceptTransitGatewaySseConnectAttachmentInput,
+    AcceptTransitGatewaySseConnectAttachmentInputDict as AcceptTransitGatewaySseConnectAttachmentInputDict,
+    AcceptTransitGatewaySseConnectAttachmentOutput as AcceptTransitGatewaySseConnectAttachmentOutput,
     AcceptTransitGatewayVpcAttachmentInput as AcceptTransitGatewayVpcAttachmentInput,
     AcceptTransitGatewayVpcAttachmentInputDict as AcceptTransitGatewayVpcAttachmentInputDict,
     AcceptTransitGatewayVpcAttachmentOutput as AcceptTransitGatewayVpcAttachmentOutput,
@@ -334,12 +337,12 @@ from ._private.models_00 import (
     CancelImportTaskInputDict as CancelImportTaskInputDict,
     CancelImportTaskOutput as CancelImportTaskOutput,
     CancellationTerms as CancellationTerms,
-    CancelledSpotInstanceRequest as CancelledSpotInstanceRequest,
-    CancelReservedInstancesListingInput as CancelReservedInstancesListingInput,
-    CancelReservedInstancesListingInputDict as CancelReservedInstancesListingInputDict,
 )
 
 from ._private.models_01 import (
+    CancelledSpotInstanceRequest as CancelledSpotInstanceRequest,
+    CancelReservedInstancesListingInput as CancelReservedInstancesListingInput,
+    CancelReservedInstancesListingInputDict as CancelReservedInstancesListingInputDict,
     CancelReservedInstancesListingOutput as CancelReservedInstancesListingOutput,
     CancelSpotFleetRequestsError as CancelSpotFleetRequestsError,
     CancelSpotFleetRequestsErrorItem as CancelSpotFleetRequestsErrorItem,
@@ -670,12 +673,12 @@ from ._private.models_01 import (
     CreateNetworkAclOutput as CreateNetworkAclOutput,
     CreateNetworkingFlexCostAllocationPolicyInput as CreateNetworkingFlexCostAllocationPolicyInput,
     CreateNetworkingFlexCostAllocationPolicyInputDict as CreateNetworkingFlexCostAllocationPolicyInputDict,
-    CreateNetworkingFlexCostAllocationPolicyOutput as CreateNetworkingFlexCostAllocationPolicyOutput,
-    CreateNetworkInsightsAccessScopeInput as CreateNetworkInsightsAccessScopeInput,
-    CreateNetworkInsightsAccessScopeInputDict as CreateNetworkInsightsAccessScopeInputDict,
 )
 
 from ._private.models_02 import (
+    CreateNetworkingFlexCostAllocationPolicyOutput as CreateNetworkingFlexCostAllocationPolicyOutput,
+    CreateNetworkInsightsAccessScopeInput as CreateNetworkInsightsAccessScopeInput,
+    CreateNetworkInsightsAccessScopeInputDict as CreateNetworkInsightsAccessScopeInputDict,
     CreateNetworkInsightsAccessScopeOutput as CreateNetworkInsightsAccessScopeOutput,
     CreateNetworkInsightsPathInput as CreateNetworkInsightsPathInput,
     CreateNetworkInsightsPathInputDict as CreateNetworkInsightsPathInputDict,
@@ -718,6 +721,15 @@ from ._private.models_02 import (
     CreateRouteTableInput as CreateRouteTableInput,
     CreateRouteTableInputDict as CreateRouteTableInputDict,
     CreateRouteTableOutput as CreateRouteTableOutput,
+    CreateSecondaryNetworkAclAssociationInput as CreateSecondaryNetworkAclAssociationInput,
+    CreateSecondaryNetworkAclAssociationInputDict as CreateSecondaryNetworkAclAssociationInputDict,
+    CreateSecondaryNetworkAclAssociationOutput as CreateSecondaryNetworkAclAssociationOutput,
+    CreateSecondaryNetworkAclEntriesInput as CreateSecondaryNetworkAclEntriesInput,
+    CreateSecondaryNetworkAclEntriesInputDict as CreateSecondaryNetworkAclEntriesInputDict,
+    CreateSecondaryNetworkAclEntriesOutput as CreateSecondaryNetworkAclEntriesOutput,
+    CreateSecondaryNetworkAclInput as CreateSecondaryNetworkAclInput,
+    CreateSecondaryNetworkAclInputDict as CreateSecondaryNetworkAclInputDict,
+    CreateSecondaryNetworkAclOutput as CreateSecondaryNetworkAclOutput,
     CreateSecondaryNetworkInput as CreateSecondaryNetworkInput,
     CreateSecondaryNetworkInputDict as CreateSecondaryNetworkInputDict,
     CreateSecondaryNetworkOutput as CreateSecondaryNetworkOutput,
@@ -841,6 +853,24 @@ from ._private.models_02 import (
     CreateVerifiedAccessTrustProviderOidcOptions as CreateVerifiedAccessTrustProviderOidcOptions,
     CreateVerifiedAccessTrustProviderOidcOptionsDict as CreateVerifiedAccessTrustProviderOidcOptionsDict,
     CreateVerifiedAccessTrustProviderOutput as CreateVerifiedAccessTrustProviderOutput,
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput as CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput,
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict as CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict,
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput as CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput,
+    CreateVirtualEdgeNetworkGatewayInput as CreateVirtualEdgeNetworkGatewayInput,
+    CreateVirtualEdgeNetworkGatewayInputDict as CreateVirtualEdgeNetworkGatewayInputDict,
+    CreateVirtualEdgeNetworkGatewayOutput as CreateVirtualEdgeNetworkGatewayOutput,
+    CreateVirtualEdgeNetworkGatewayRoutesInput as CreateVirtualEdgeNetworkGatewayRoutesInput,
+    CreateVirtualEdgeNetworkGatewayRoutesInputDict as CreateVirtualEdgeNetworkGatewayRoutesInputDict,
+    CreateVirtualEdgeNetworkGatewayRoutesOutput as CreateVirtualEdgeNetworkGatewayRoutesOutput,
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput as CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput,
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict as CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict,
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput as CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput,
+    CreateVirtualEdgeNetworkGatewayRouteTableInput as CreateVirtualEdgeNetworkGatewayRouteTableInput,
+    CreateVirtualEdgeNetworkGatewayRouteTableInputDict as CreateVirtualEdgeNetworkGatewayRouteTableInputDict,
+    CreateVirtualEdgeNetworkGatewayRouteTableOutput as CreateVirtualEdgeNetworkGatewayRouteTableOutput,
+    CreateVirtualEdgeNetworkRouteServerPeerInput as CreateVirtualEdgeNetworkRouteServerPeerInput,
+    CreateVirtualEdgeNetworkRouteServerPeerInputDict as CreateVirtualEdgeNetworkRouteServerPeerInputDict,
+    CreateVirtualEdgeNetworkRouteServerPeerOutput as CreateVirtualEdgeNetworkRouteServerPeerOutput,
     CreateVolumeInput as CreateVolumeInput,
     CreateVolumeInputDict as CreateVolumeInputDict,
     CreateVolumeOutput as CreateVolumeOutput,
@@ -1020,6 +1050,9 @@ from ._private.models_02 import (
     DeleteLocalGatewayVirtualInterfaceGroupOutput as DeleteLocalGatewayVirtualInterfaceGroupOutput,
     DeleteLocalGatewayVirtualInterfaceInput as DeleteLocalGatewayVirtualInterfaceInput,
     DeleteLocalGatewayVirtualInterfaceInputDict as DeleteLocalGatewayVirtualInterfaceInputDict,
+)
+
+from ._private.models_03 import (
     DeleteLocalGatewayVirtualInterfaceOutput as DeleteLocalGatewayVirtualInterfaceOutput,
     DeleteManagedPrefixListInput as DeleteManagedPrefixListInput,
     DeleteManagedPrefixListInputDict as DeleteManagedPrefixListInputDict,
@@ -1050,9 +1083,6 @@ from ._private.models_02 import (
     DeleteNetworkInsightsAnalysisOutput as DeleteNetworkInsightsAnalysisOutput,
     DeleteNetworkInsightsPathInput as DeleteNetworkInsightsPathInput,
     DeleteNetworkInsightsPathInputDict as DeleteNetworkInsightsPathInputDict,
-)
-
-from ._private.models_03 import (
     DeleteNetworkInsightsPathOutput as DeleteNetworkInsightsPathOutput,
     DeleteNetworkInterfaceInput as DeleteNetworkInterfaceInput,
     DeleteNetworkInterfaceInputDict as DeleteNetworkInterfaceInputDict,
@@ -1086,6 +1116,15 @@ from ._private.models_03 import (
     DeleteRouteTableInput as DeleteRouteTableInput,
     DeleteRouteTableInputDict as DeleteRouteTableInputDict,
     DeleteRouteTableOutput as DeleteRouteTableOutput,
+    DeleteSecondaryNetworkAclAssociationInput as DeleteSecondaryNetworkAclAssociationInput,
+    DeleteSecondaryNetworkAclAssociationInputDict as DeleteSecondaryNetworkAclAssociationInputDict,
+    DeleteSecondaryNetworkAclAssociationOutput as DeleteSecondaryNetworkAclAssociationOutput,
+    DeleteSecondaryNetworkAclEntriesInput as DeleteSecondaryNetworkAclEntriesInput,
+    DeleteSecondaryNetworkAclEntriesInputDict as DeleteSecondaryNetworkAclEntriesInputDict,
+    DeleteSecondaryNetworkAclEntriesOutput as DeleteSecondaryNetworkAclEntriesOutput,
+    DeleteSecondaryNetworkAclInput as DeleteSecondaryNetworkAclInput,
+    DeleteSecondaryNetworkAclInputDict as DeleteSecondaryNetworkAclInputDict,
+    DeleteSecondaryNetworkAclOutput as DeleteSecondaryNetworkAclOutput,
     DeleteSecondaryNetworkInput as DeleteSecondaryNetworkInput,
     DeleteSecondaryNetworkInputDict as DeleteSecondaryNetworkInputDict,
     DeleteSecondaryNetworkOutput as DeleteSecondaryNetworkOutput,
@@ -1183,6 +1222,24 @@ from ._private.models_03 import (
     DeleteVerifiedAccessTrustProviderInput as DeleteVerifiedAccessTrustProviderInput,
     DeleteVerifiedAccessTrustProviderInputDict as DeleteVerifiedAccessTrustProviderInputDict,
     DeleteVerifiedAccessTrustProviderOutput as DeleteVerifiedAccessTrustProviderOutput,
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput as DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput,
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict as DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict,
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput as DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput,
+    DeleteVirtualEdgeNetworkGatewayInput as DeleteVirtualEdgeNetworkGatewayInput,
+    DeleteVirtualEdgeNetworkGatewayInputDict as DeleteVirtualEdgeNetworkGatewayInputDict,
+    DeleteVirtualEdgeNetworkGatewayOutput as DeleteVirtualEdgeNetworkGatewayOutput,
+    DeleteVirtualEdgeNetworkGatewayRoutesInput as DeleteVirtualEdgeNetworkGatewayRoutesInput,
+    DeleteVirtualEdgeNetworkGatewayRoutesInputDict as DeleteVirtualEdgeNetworkGatewayRoutesInputDict,
+    DeleteVirtualEdgeNetworkGatewayRoutesOutput as DeleteVirtualEdgeNetworkGatewayRoutesOutput,
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput as DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput,
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict as DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict,
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput as DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput,
+    DeleteVirtualEdgeNetworkGatewayRouteTableInput as DeleteVirtualEdgeNetworkGatewayRouteTableInput,
+    DeleteVirtualEdgeNetworkGatewayRouteTableInputDict as DeleteVirtualEdgeNetworkGatewayRouteTableInputDict,
+    DeleteVirtualEdgeNetworkGatewayRouteTableOutput as DeleteVirtualEdgeNetworkGatewayRouteTableOutput,
+    DeleteVirtualEdgeNetworkRouteServerPeerInput as DeleteVirtualEdgeNetworkRouteServerPeerInput,
+    DeleteVirtualEdgeNetworkRouteServerPeerInputDict as DeleteVirtualEdgeNetworkRouteServerPeerInputDict,
+    DeleteVirtualEdgeNetworkRouteServerPeerOutput as DeleteVirtualEdgeNetworkRouteServerPeerOutput,
     DeleteVolumeInput as DeleteVolumeInput,
     DeleteVolumeInputDict as DeleteVolumeInputDict,
     DeleteVolumeOutput as DeleteVolumeOutput,
@@ -1370,6 +1427,9 @@ from ._private.models_03 import (
     DescribeExportImageTasksOutput as DescribeExportImageTasksOutput,
     DescribeExportTasksInput as DescribeExportTasksInput,
     DescribeExportTasksInputDict as DescribeExportTasksInputDict,
+)
+
+from ._private.models_04 import (
     DescribeExportTasksOutput as DescribeExportTasksOutput,
     DescribeFastLaunchImagesInput as DescribeFastLaunchImagesInput,
     DescribeFastLaunchImagesInputDict as DescribeFastLaunchImagesInputDict,
@@ -1425,9 +1485,6 @@ from ._private.models_03 import (
     DescribeImageReferencesOutput as DescribeImageReferencesOutput,
     DescribeImagesInput as DescribeImagesInput,
     DescribeImagesInputDict as DescribeImagesInputDict,
-)
-
-from ._private.models_04 import (
     DescribeImagesOutput as DescribeImagesOutput,
     DescribeImageUsageReportEntriesInput as DescribeImageUsageReportEntriesInput,
     DescribeImageUsageReportEntriesInputDict as DescribeImageUsageReportEntriesInputDict,
@@ -1654,6 +1711,15 @@ from ._private.models_04 import (
     DescribeSecondaryInterfacesInput as DescribeSecondaryInterfacesInput,
     DescribeSecondaryInterfacesInputDict as DescribeSecondaryInterfacesInputDict,
     DescribeSecondaryInterfacesOutput as DescribeSecondaryInterfacesOutput,
+    DescribeSecondaryNetworkAclAssociationsInput as DescribeSecondaryNetworkAclAssociationsInput,
+    DescribeSecondaryNetworkAclAssociationsInputDict as DescribeSecondaryNetworkAclAssociationsInputDict,
+    DescribeSecondaryNetworkAclAssociationsOutput as DescribeSecondaryNetworkAclAssociationsOutput,
+    DescribeSecondaryNetworkAclEntriesInput as DescribeSecondaryNetworkAclEntriesInput,
+    DescribeSecondaryNetworkAclEntriesInputDict as DescribeSecondaryNetworkAclEntriesInputDict,
+    DescribeSecondaryNetworkAclEntriesOutput as DescribeSecondaryNetworkAclEntriesOutput,
+    DescribeSecondaryNetworkAclsInput as DescribeSecondaryNetworkAclsInput,
+    DescribeSecondaryNetworkAclsInputDict as DescribeSecondaryNetworkAclsInputDict,
+    DescribeSecondaryNetworkAclsOutput as DescribeSecondaryNetworkAclsOutput,
     DescribeSecondaryNetworksInput as DescribeSecondaryNetworksInput,
     DescribeSecondaryNetworksInputDict as DescribeSecondaryNetworksInputDict,
     DescribeSecondaryNetworksOutput as DescribeSecondaryNetworksOutput,
@@ -1737,6 +1803,9 @@ from ._private.models_04 import (
     DescribeTransitGatewayConnectsOutput as DescribeTransitGatewayConnectsOutput,
     DescribeTransitGatewayMeteringPoliciesInput as DescribeTransitGatewayMeteringPoliciesInput,
     DescribeTransitGatewayMeteringPoliciesInputDict as DescribeTransitGatewayMeteringPoliciesInputDict,
+)
+
+from ._private.models_05 import (
     DescribeTransitGatewayMeteringPoliciesOutput as DescribeTransitGatewayMeteringPoliciesOutput,
     DescribeTransitGatewayMulticastDomainsInput as DescribeTransitGatewayMulticastDomainsInput,
     DescribeTransitGatewayMulticastDomainsInputDict as DescribeTransitGatewayMulticastDomainsInputDict,
@@ -1780,6 +1849,30 @@ from ._private.models_04 import (
     DescribeVerifiedAccessTrustProvidersInput as DescribeVerifiedAccessTrustProvidersInput,
     DescribeVerifiedAccessTrustProvidersInputDict as DescribeVerifiedAccessTrustProvidersInputDict,
     DescribeVerifiedAccessTrustProvidersOutput as DescribeVerifiedAccessTrustProvidersOutput,
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput as DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput,
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInputDict as DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInputDict,
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput as DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput,
+    DescribeVirtualEdgeNetworkGatewayRoutesInput as DescribeVirtualEdgeNetworkGatewayRoutesInput,
+    DescribeVirtualEdgeNetworkGatewayRoutesInputDict as DescribeVirtualEdgeNetworkGatewayRoutesInputDict,
+    DescribeVirtualEdgeNetworkGatewayRoutesOutput as DescribeVirtualEdgeNetworkGatewayRoutesOutput,
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput as DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput,
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict as DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict,
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput as DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibInput as DescribeVirtualEdgeNetworkGatewayRouteTableFibInput,
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict as DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict,
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput as DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput,
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibInput as DescribeVirtualEdgeNetworkGatewayRouteTableRibInput,
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict as DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict,
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput as DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput,
+    DescribeVirtualEdgeNetworkGatewayRouteTablesInput as DescribeVirtualEdgeNetworkGatewayRouteTablesInput,
+    DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict as DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict,
+    DescribeVirtualEdgeNetworkGatewayRouteTablesOutput as DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+    DescribeVirtualEdgeNetworkGatewaysInput as DescribeVirtualEdgeNetworkGatewaysInput,
+    DescribeVirtualEdgeNetworkGatewaysInputDict as DescribeVirtualEdgeNetworkGatewaysInputDict,
+    DescribeVirtualEdgeNetworkGatewaysOutput as DescribeVirtualEdgeNetworkGatewaysOutput,
+    DescribeVirtualEdgeNetworkRouteServerPeersInput as DescribeVirtualEdgeNetworkRouteServerPeersInput,
+    DescribeVirtualEdgeNetworkRouteServerPeersInputDict as DescribeVirtualEdgeNetworkRouteServerPeersInputDict,
+    DescribeVirtualEdgeNetworkRouteServerPeersOutput as DescribeVirtualEdgeNetworkRouteServerPeersOutput,
     DescribeVolumeAttributeInput as DescribeVolumeAttributeInput,
     DescribeVolumeAttributeInputDict as DescribeVolumeAttributeInputDict,
     DescribeVolumeAttributeOutput as DescribeVolumeAttributeOutput,
@@ -1803,9 +1896,6 @@ from ._private.models_04 import (
     DescribeVpcBlockPublicAccessOptionsOutput as DescribeVpcBlockPublicAccessOptionsOutput,
     DescribeVpcClassicLinkDnsSupportInput as DescribeVpcClassicLinkDnsSupportInput,
     DescribeVpcClassicLinkDnsSupportInputDict as DescribeVpcClassicLinkDnsSupportInputDict,
-)
-
-from ._private.models_05 import (
     DescribeVpcClassicLinkDnsSupportOutput as DescribeVpcClassicLinkDnsSupportOutput,
     DescribeVpcClassicLinkInput as DescribeVpcClassicLinkInput,
     DescribeVpcClassicLinkInputDict as DescribeVpcClassicLinkInputDict,
@@ -2073,6 +2163,9 @@ from ._private.models_05 import (
     ElasticInferenceAcceleratorAssociation as ElasticInferenceAcceleratorAssociation,
     EnableAddressTransferInput as EnableAddressTransferInput,
     EnableAddressTransferInputDict as EnableAddressTransferInputDict,
+)
+
+from ._private.models_06 import (
     EnableAddressTransferOutput as EnableAddressTransferOutput,
     EnableAllowedImagesSettingsInput as EnableAllowedImagesSettingsInput,
     EnableAllowedImagesSettingsInputDict as EnableAllowedImagesSettingsInputDict,
@@ -2162,9 +2255,6 @@ from ._private.models_05 import (
     EnclaveOptions as EnclaveOptions,
     EnclaveOptionsRequest as EnclaveOptionsRequest,
     EnclaveOptionsRequestDict as EnclaveOptionsRequestDict,
-)
-
-from ._private.models_06 import (
     EncryptionStateValue as EncryptionStateValue,
     EncryptionSupport as EncryptionSupport,
     EncryptionSupportOptionValue as EncryptionSupportOptionValue,
@@ -2205,6 +2295,11 @@ from ._private.models_06 import (
     ExternalAuthorityConfigurationDict as ExternalAuthorityConfigurationDict,
     FailedCapacityReservationFleetCancellationResult as FailedCapacityReservationFleetCancellationResult,
     FailedQueuedPurchaseDeletion as FailedQueuedPurchaseDeletion,
+    FailoverAvailabilityZone as FailoverAvailabilityZone,
+    FailoverReadiness as FailoverReadiness,
+    FailoverVolumesInput as FailoverVolumesInput,
+    FailoverVolumesInputDict as FailoverVolumesInputDict,
+    FailoverVolumesOutput as FailoverVolumesOutput,
     FastLaunchLaunchTemplateSpecificationRequest as FastLaunchLaunchTemplateSpecificationRequest,
     FastLaunchLaunchTemplateSpecificationRequestDict as FastLaunchLaunchTemplateSpecificationRequestDict,
     FastLaunchLaunchTemplateSpecificationResponse as FastLaunchLaunchTemplateSpecificationResponse,
@@ -2222,6 +2317,8 @@ from ._private.models_06 import (
     FilterByDimension as FilterByDimension,
     FilterPortRange as FilterPortRange,
     FindingsFound as FindingsFound,
+    FirewallMode as FirewallMode,
+    FirewallOnboardingStatus as FirewallOnboardingStatus,
     FirewallStatefulRule as FirewallStatefulRule,
     FirewallStatelessRule as FirewallStatelessRule,
     FleetActivityStatus as FleetActivityStatus,
@@ -2416,6 +2513,9 @@ from ._private.models_06 import (
     GetIpamPoolCidrsInput as GetIpamPoolCidrsInput,
     GetIpamPoolCidrsInputDict as GetIpamPoolCidrsInputDict,
     GetIpamPoolCidrsOutput as GetIpamPoolCidrsOutput,
+)
+
+from ._private.models_07 import (
     GetIpamPrefixListResolverRulesInput as GetIpamPrefixListResolverRulesInput,
     GetIpamPrefixListResolverRulesInputDict as GetIpamPrefixListResolverRulesInputDict,
     GetIpamPrefixListResolverRulesOutput as GetIpamPrefixListResolverRulesOutput,
@@ -2515,9 +2615,6 @@ from ._private.models_06 import (
     GetTransitGatewayRouteTableAssociationsInput as GetTransitGatewayRouteTableAssociationsInput,
     GetTransitGatewayRouteTableAssociationsInputDict as GetTransitGatewayRouteTableAssociationsInputDict,
     GetTransitGatewayRouteTableAssociationsOutput as GetTransitGatewayRouteTableAssociationsOutput,
-)
-
-from ._private.models_07 import (
     GetTransitGatewayRouteTablePropagationsInput as GetTransitGatewayRouteTablePropagationsInput,
     GetTransitGatewayRouteTablePropagationsInputDict as GetTransitGatewayRouteTablePropagationsInputDict,
     GetTransitGatewayRouteTablePropagationsOutput as GetTransitGatewayRouteTablePropagationsOutput,
@@ -2587,6 +2684,7 @@ from ._private.models_07 import (
     IcmpTypeCodeDict as IcmpTypeCodeDict,
     IdFormat as IdFormat,
     Igmpv2SupportValue as Igmpv2SupportValue,
+    IgwFirewall as IgwFirewall,
     IKEVersionsListValue as IKEVersionsListValue,
     IKEVersionsRequestListValue as IKEVersionsRequestListValue,
     IKEVersionsRequestListValueDict as IKEVersionsRequestListValueDict,
@@ -2733,6 +2831,9 @@ from ._private.models_07 import (
     InstanceRequirementsWithMetadataRequestDict as InstanceRequirementsWithMetadataRequestDict,
     InstanceSecondaryInterface as InstanceSecondaryInterface,
     InstanceSecondaryInterfaceAttachment as InstanceSecondaryInterfaceAttachment,
+    InstanceSecondaryInterfaceIpv6Address as InstanceSecondaryInterfaceIpv6Address,
+    InstanceSecondaryInterfaceIpv6AddressRequest as InstanceSecondaryInterfaceIpv6AddressRequest,
+    InstanceSecondaryInterfaceIpv6AddressRequestDict as InstanceSecondaryInterfaceIpv6AddressRequestDict,
     InstanceSecondaryInterfacePrivateIpAddress as InstanceSecondaryInterfacePrivateIpAddress,
     InstanceSecondaryInterfacePrivateIpAddressRequest as InstanceSecondaryInterfacePrivateIpAddressRequest,
     InstanceSecondaryInterfacePrivateIpAddressRequestDict as InstanceSecondaryInterfacePrivateIpAddressRequestDict,
@@ -2748,6 +2849,9 @@ from ._private.models_07 import (
     InstanceStatusEvent as InstanceStatusEvent,
     InstanceStatusSummary as InstanceStatusSummary,
     InstanceStorageEncryptionSupport as InstanceStorageEncryptionSupport,
+)
+
+from ._private.models_08 import (
     InstanceStorageInfo as InstanceStorageInfo,
     InstanceTagNotificationAttribute as InstanceTagNotificationAttribute,
     InstanceTopology as InstanceTopology,
@@ -2822,9 +2926,6 @@ from ._private.models_07 import (
     IpamPoolSourceResource as IpamPoolSourceResource,
     IpamPoolSourceResourceRequest as IpamPoolSourceResourceRequest,
     IpamPoolSourceResourceRequestDict as IpamPoolSourceResourceRequestDict,
-)
-
-from ._private.models_08 import (
     IpamPoolSourceResourceType as IpamPoolSourceResourceType,
     IpamPoolState as IpamPoolState,
     IpamPrefixListResolver as IpamPrefixListResolver,
@@ -2970,6 +3071,9 @@ from ._private.models_08 import (
     LaunchTemplatePrivateDnsNameOptions as LaunchTemplatePrivateDnsNameOptions,
     LaunchTemplatePrivateDnsNameOptionsRequest as LaunchTemplatePrivateDnsNameOptionsRequest,
     LaunchTemplatePrivateDnsNameOptionsRequestDict as LaunchTemplatePrivateDnsNameOptionsRequestDict,
+    LaunchTemplateSecondaryInterfaceIpv6Address as LaunchTemplateSecondaryInterfaceIpv6Address,
+    LaunchTemplateSecondaryInterfaceIpv6AddressRequest as LaunchTemplateSecondaryInterfaceIpv6AddressRequest,
+    LaunchTemplateSecondaryInterfaceIpv6AddressRequestDict as LaunchTemplateSecondaryInterfaceIpv6AddressRequestDict,
     LaunchTemplatesMonitoring as LaunchTemplatesMonitoring,
     LaunchTemplatesMonitoringRequest as LaunchTemplatesMonitoringRequest,
     LaunchTemplatesMonitoringRequestDict as LaunchTemplatesMonitoringRequestDict,
@@ -3047,6 +3151,9 @@ from ._private.models_08 import (
     MemoryGiBPerVCpuDict as MemoryGiBPerVCpuDict,
     MemoryGiBPerVCpuRequest as MemoryGiBPerVCpuRequest,
     MemoryGiBPerVCpuRequestDict as MemoryGiBPerVCpuRequestDict,
+)
+
+from ._private.models_09 import (
     MemoryInfo as MemoryInfo,
     MemoryMiB as MemoryMiB,
     MemoryMiBDict as MemoryMiBDict,
@@ -3149,9 +3256,6 @@ from ._private.models_08 import (
     ModifyInstancePlacementOutput as ModifyInstancePlacementOutput,
     ModifyIpamInput as ModifyIpamInput,
     ModifyIpamInputDict as ModifyIpamInputDict,
-)
-
-from ._private.models_09 import (
     ModifyIpamOutput as ModifyIpamOutput,
     ModifyIpamPolicyAllocationRulesInput as ModifyIpamPolicyAllocationRulesInput,
     ModifyIpamPolicyAllocationRulesInputDict as ModifyIpamPolicyAllocationRulesInputDict,
@@ -3376,6 +3480,14 @@ from ._private.models_09 import (
     MoveCapacityReservationInstancesOutput as MoveCapacityReservationInstancesOutput,
     MoveStatus as MoveStatus,
     MovingAddressStatus as MovingAddressStatus,
+    MultiAvailabilityZoneStatusDetails as MultiAvailabilityZoneStatusDetails,
+    MultiAvailabilityZoneVolumeConfiguration as MultiAvailabilityZoneVolumeConfiguration,
+    MultiAvailabilityZoneVolumeConfigurationDict as MultiAvailabilityZoneVolumeConfigurationDict,
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest as MultiAvailabilityZoneVolumeConfigurationModifyRequest,
+    MultiAvailabilityZoneVolumeConfigurationModifyRequestDict as MultiAvailabilityZoneVolumeConfigurationModifyRequestDict,
+    MultiAvailabilityZoneVolumeConfigurationRequest as MultiAvailabilityZoneVolumeConfigurationRequest,
+    MultiAvailabilityZoneVolumeConfigurationRequestDict as MultiAvailabilityZoneVolumeConfigurationRequestDict,
+    MultiAzConfigurationType as MultiAzConfigurationType,
     MulticastSupportValue as MulticastSupportValue,
     MultipathResilienceMode as MultipathResilienceMode,
     MultipathResilienceStatus as MultipathResilienceStatus,
@@ -3400,10 +3512,15 @@ from ._private.models_09 import (
     NetworkBandwidthGbpsRequestDict as NetworkBandwidthGbpsRequestDict,
     NetworkCardInfo as NetworkCardInfo,
     NetworkCardInterfaceType as NetworkCardInterfaceType,
+    NetworkFirewallAssociation as NetworkFirewallAssociation,
+    NetworkFirewallConnectivityType as NetworkFirewallConnectivityType,
     NetworkInfo as NetworkInfo,
     NetworkInsightsAccessScope as NetworkInsightsAccessScope,
     NetworkInsightsAccessScopeAnalysis as NetworkInsightsAccessScopeAnalysis,
     NetworkInsightsAccessScopeContent as NetworkInsightsAccessScopeContent,
+)
+
+from ._private.models_10 import (
     NetworkInsightsAnalysis as NetworkInsightsAnalysis,
     NetworkInsightsPath as NetworkInsightsPath,
     NetworkInterface as NetworkInterface,
@@ -3502,9 +3619,6 @@ from ._private.models_09 import (
     PlacementDict as PlacementDict,
     PlacementGroup as PlacementGroup,
     PlacementGroupInfo as PlacementGroupInfo,
-)
-
-from ._private.models_10 import (
     PlacementGroupState as PlacementGroupState,
     PlacementGroupStrategy as PlacementGroupStrategy,
     PlacementResponse as PlacementResponse,
@@ -3612,6 +3726,9 @@ from ._private.models_10 import (
     RejectTransitGatewayPeeringAttachmentInput as RejectTransitGatewayPeeringAttachmentInput,
     RejectTransitGatewayPeeringAttachmentInputDict as RejectTransitGatewayPeeringAttachmentInputDict,
     RejectTransitGatewayPeeringAttachmentOutput as RejectTransitGatewayPeeringAttachmentOutput,
+    RejectTransitGatewaySseConnectAttachmentInput as RejectTransitGatewaySseConnectAttachmentInput,
+    RejectTransitGatewaySseConnectAttachmentInputDict as RejectTransitGatewaySseConnectAttachmentInputDict,
+    RejectTransitGatewaySseConnectAttachmentOutput as RejectTransitGatewaySseConnectAttachmentOutput,
     RejectTransitGatewayVpcAttachmentInput as RejectTransitGatewayVpcAttachmentInput,
     RejectTransitGatewayVpcAttachmentInputDict as RejectTransitGatewayVpcAttachmentInputDict,
     RejectTransitGatewayVpcAttachmentOutput as RejectTransitGatewayVpcAttachmentOutput,
@@ -3666,6 +3783,7 @@ from ._private.models_10 import (
     ReplaceVpnTunnelInput as ReplaceVpnTunnelInput,
     ReplaceVpnTunnelInputDict as ReplaceVpnTunnelInputDict,
     ReplaceVpnTunnelOutput as ReplaceVpnTunnelOutput,
+    ReplicationDataState as ReplicationDataState,
     ReportInstanceReasonCodes as ReportInstanceReasonCodes,
     ReportInstanceStatusInput as ReportInstanceStatusInput,
     ReportInstanceStatusInputDict as ReportInstanceStatusInputDict,
@@ -3736,6 +3854,9 @@ from ._private.models_10 import (
     ResetSnapshotAttributeInput as ResetSnapshotAttributeInput,
     ResetSnapshotAttributeInputDict as ResetSnapshotAttributeInputDict,
     ResetSnapshotAttributeOutput as ResetSnapshotAttributeOutput,
+)
+
+from ._private.models_11 import (
     ResourceStatement as ResourceStatement,
     ResourceStatementRequest as ResourceStatementRequest,
     ResourceStatementRequestDict as ResourceStatementRequestDict,
@@ -3840,9 +3961,6 @@ from ._private.models_10 import (
     ScheduledInstancesEbsDict as ScheduledInstancesEbsDict,
     ScheduledInstancesIamInstanceProfile as ScheduledInstancesIamInstanceProfile,
     ScheduledInstancesIamInstanceProfileDict as ScheduledInstancesIamInstanceProfileDict,
-)
-
-from ._private.models_11 import (
     ScheduledInstancesIpv6Address as ScheduledInstancesIpv6Address,
     ScheduledInstancesIpv6AddressDict as ScheduledInstancesIpv6AddressDict,
     ScheduledInstancesLaunchSpecification as ScheduledInstancesLaunchSpecification,
@@ -3868,19 +3986,41 @@ from ._private.models_11 import (
     SecondaryInterface as SecondaryInterface,
     SecondaryInterfaceAttachment as SecondaryInterfaceAttachment,
     SecondaryInterfaceIpv4Address as SecondaryInterfaceIpv4Address,
+    SecondaryInterfaceIpv6Address as SecondaryInterfaceIpv6Address,
     SecondaryInterfacePrivateIpAddressSpecification as SecondaryInterfacePrivateIpAddressSpecification,
     SecondaryInterfacePrivateIpAddressSpecificationRequest as SecondaryInterfacePrivateIpAddressSpecificationRequest,
     SecondaryInterfacePrivateIpAddressSpecificationRequestDict as SecondaryInterfacePrivateIpAddressSpecificationRequestDict,
     SecondaryInterfaceStatus as SecondaryInterfaceStatus,
     SecondaryInterfaceType as SecondaryInterfaceType,
+    SecondaryInterfaceVlanMode as SecondaryInterfaceVlanMode,
     SecondaryNetwork as SecondaryNetwork,
+    SecondaryNetworkAcl as SecondaryNetworkAcl,
+    SecondaryNetworkAclAddressType as SecondaryNetworkAclAddressType,
+    SecondaryNetworkAclAssociation as SecondaryNetworkAclAssociation,
+    SecondaryNetworkAclAssociationState as SecondaryNetworkAclAssociationState,
+    SecondaryNetworkAclEntry as SecondaryNetworkAclEntry,
+    SecondaryNetworkAclEntryAction as SecondaryNetworkAclEntryAction,
+    SecondaryNetworkAclEntryDirection as SecondaryNetworkAclEntryDirection,
+    SecondaryNetworkAclEntryIcmpTypeCode as SecondaryNetworkAclEntryIcmpTypeCode,
+    SecondaryNetworkAclEntryIcmpTypeCodeRequest as SecondaryNetworkAclEntryIcmpTypeCodeRequest,
+    SecondaryNetworkAclEntryIcmpTypeCodeRequestDict as SecondaryNetworkAclEntryIcmpTypeCodeRequestDict,
+    SecondaryNetworkAclEntryKeyRequest as SecondaryNetworkAclEntryKeyRequest,
+    SecondaryNetworkAclEntryKeyRequestDict as SecondaryNetworkAclEntryKeyRequestDict,
+    SecondaryNetworkAclEntryPortRange as SecondaryNetworkAclEntryPortRange,
+    SecondaryNetworkAclEntryPortRangeRequest as SecondaryNetworkAclEntryPortRangeRequest,
+    SecondaryNetworkAclEntryPortRangeRequestDict as SecondaryNetworkAclEntryPortRangeRequestDict,
+    SecondaryNetworkAclEntryRequest as SecondaryNetworkAclEntryRequest,
+    SecondaryNetworkAclEntryRequestDict as SecondaryNetworkAclEntryRequestDict,
+    SecondaryNetworkAclState as SecondaryNetworkAclState,
     SecondaryNetworkCidrBlockAssociationState as SecondaryNetworkCidrBlockAssociationState,
     SecondaryNetworkIpv4CidrBlockAssociation as SecondaryNetworkIpv4CidrBlockAssociation,
     SecondaryNetworkState as SecondaryNetworkState,
     SecondaryNetworkType as SecondaryNetworkType,
+    SecondaryNetworkVlanMode as SecondaryNetworkVlanMode,
     SecondarySubnet as SecondarySubnet,
     SecondarySubnetCidrBlockAssociationState as SecondarySubnetCidrBlockAssociationState,
     SecondarySubnetIpv4CidrBlockAssociation as SecondarySubnetIpv4CidrBlockAssociation,
+    SecondarySubnetIpv6CidrBlockAssociation as SecondarySubnetIpv6CidrBlockAssociation,
     SecondarySubnetState as SecondarySubnetState,
     SecureBlobAttributeValue as SecureBlobAttributeValue,
     SecureBlobAttributeValueDict as SecureBlobAttributeValueDict,
@@ -3965,6 +4105,10 @@ from ._private.models_11 import (
     SSEType as SSEType,
     StaleIpPermission as StaleIpPermission,
     StaleSecurityGroup as StaleSecurityGroup,
+    StandbyVolumeAvailabilityZone as StandbyVolumeAvailabilityZone,
+    StandbyVolumeAvailabilityZoneDict as StandbyVolumeAvailabilityZoneDict,
+    StandbyVolumeAvailabilityZoneRequest as StandbyVolumeAvailabilityZoneRequest,
+    StandbyVolumeAvailabilityZoneRequestDict as StandbyVolumeAvailabilityZoneRequestDict,
     StartDeclarativePoliciesReportInput as StartDeclarativePoliciesReportInput,
     StartDeclarativePoliciesReportInputDict as StartDeclarativePoliciesReportInputDict,
     StartDeclarativePoliciesReportOutput as StartDeclarativePoliciesReportOutput,
@@ -4033,6 +4177,9 @@ from ._private.models_11 import (
     TargetConfiguration as TargetConfiguration,
     TargetConfigurationRequest as TargetConfigurationRequest,
     TargetConfigurationRequestDict as TargetConfigurationRequestDict,
+)
+
+from ._private.models_12 import (
     TargetGroup as TargetGroup,
     TargetGroupDict as TargetGroupDict,
     TargetGroupsConfig as TargetGroupsConfig,
@@ -4148,9 +4295,6 @@ from ._private.models_11 import (
     TransitGatewayRouteAttachment as TransitGatewayRouteAttachment,
     TransitGatewayRouteState as TransitGatewayRouteState,
     TransitGatewayRouteTable as TransitGatewayRouteTable,
-)
-
-from ._private.models_12 import (
     TransitGatewayRouteTableAnnouncement as TransitGatewayRouteTableAnnouncement,
     TransitGatewayRouteTableAnnouncementDirection as TransitGatewayRouteTableAnnouncementDirection,
     TransitGatewayRouteTableAnnouncementState as TransitGatewayRouteTableAnnouncementState,
@@ -4163,6 +4307,8 @@ from ._private.models_12 import (
     TransitGatewayVpcAttachment as TransitGatewayVpcAttachment,
     TransitGatewayVpcAttachmentOptions as TransitGatewayVpcAttachmentOptions,
     TransportProtocol as TransportProtocol,
+    TrimOnAttach as TrimOnAttach,
+    TrimState as TrimState,
     TrunkInterfaceAssociation as TrunkInterfaceAssociation,
     TrustProviderType as TrustProviderType,
     TunnelInsideIpVersion as TunnelInsideIpVersion,
@@ -4264,6 +4410,48 @@ from ._private.models_12 import (
     VerifiedAccessTrustProvider as VerifiedAccessTrustProvider,
     VerifiedAccessTrustProviderCondensed as VerifiedAccessTrustProviderCondensed,
     VgwTelemetry as VgwTelemetry,
+    VirtualEdgeNetworkGateway as VirtualEdgeNetworkGateway,
+    VirtualEdgeNetworkGatewayAllowedAdvertisement as VirtualEdgeNetworkGatewayAllowedAdvertisement,
+    VirtualEdgeNetworkGatewayAllowedAdvertisementState as VirtualEdgeNetworkGatewayAllowedAdvertisementState,
+    VirtualEdgeNetworkGatewayAllowedAdvertisementType as VirtualEdgeNetworkGatewayAllowedAdvertisementType,
+    VirtualEdgeNetworkGatewayRoute as VirtualEdgeNetworkGatewayRoute,
+    VirtualEdgeNetworkGatewayRouteAnnouncementTarget as VirtualEdgeNetworkGatewayRouteAnnouncementTarget,
+    VirtualEdgeNetworkGatewayRouteBorderScope as VirtualEdgeNetworkGatewayRouteBorderScope,
+    VirtualEdgeNetworkGatewayRouteFibEntry as VirtualEdgeNetworkGatewayRouteFibEntry,
+    VirtualEdgeNetworkGatewayRouteFilteredReason as VirtualEdgeNetworkGatewayRouteFilteredReason,
+    VirtualEdgeNetworkGatewayRouteInternetScope as VirtualEdgeNetworkGatewayRouteInternetScope,
+    VirtualEdgeNetworkGatewayRouteOrigin as VirtualEdgeNetworkGatewayRouteOrigin,
+    VirtualEdgeNetworkGatewayRouteReachabilityScope as VirtualEdgeNetworkGatewayRouteReachabilityScope,
+    VirtualEdgeNetworkGatewayRouteRequest as VirtualEdgeNetworkGatewayRouteRequest,
+    VirtualEdgeNetworkGatewayRouteRequestDict as VirtualEdgeNetworkGatewayRouteRequestDict,
+    VirtualEdgeNetworkGatewayRouteRibEntry as VirtualEdgeNetworkGatewayRouteRibEntry,
+    VirtualEdgeNetworkGatewayRouteStatus as VirtualEdgeNetworkGatewayRouteStatus,
+    VirtualEdgeNetworkGatewayRouteTable as VirtualEdgeNetworkGatewayRouteTable,
+    VirtualEdgeNetworkGatewayRouteTableAddressType as VirtualEdgeNetworkGatewayRouteTableAddressType,
+    VirtualEdgeNetworkGatewayRouteTableAssociation as VirtualEdgeNetworkGatewayRouteTableAssociation,
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions as VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions,
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest as VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest,
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequestDict as VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequestDict,
+    VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter as VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter,
+    VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest as VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest,
+    VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequestDict as VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequestDict,
+    VirtualEdgeNetworkGatewayRouteTableAssociationState as VirtualEdgeNetworkGatewayRouteTableAssociationState,
+    VirtualEdgeNetworkGatewayRouteTableState as VirtualEdgeNetworkGatewayRouteTableState,
+    VirtualEdgeNetworkGatewayRouteTarget as VirtualEdgeNetworkGatewayRouteTarget,
+    VirtualEdgeNetworkGatewayRouteTargetRequest as VirtualEdgeNetworkGatewayRouteTargetRequest,
+    VirtualEdgeNetworkGatewayRouteTargetRequestDict as VirtualEdgeNetworkGatewayRouteTargetRequestDict,
+    VirtualEdgeNetworkGatewayRouteTargetType as VirtualEdgeNetworkGatewayRouteTargetType,
+    VirtualEdgeNetworkGatewayState as VirtualEdgeNetworkGatewayState,
+    VirtualEdgeNetworkRouteServerPeer as VirtualEdgeNetworkRouteServerPeer,
+    VirtualEdgeNetworkRouteServerPeerBfdConfiguration as VirtualEdgeNetworkRouteServerPeerBfdConfiguration,
+    VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest as VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest,
+    VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequestDict as VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequestDict,
+    VirtualEdgeNetworkRouteServerPeerBgpOptions as VirtualEdgeNetworkRouteServerPeerBgpOptions,
+    VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest as VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest,
+    VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict as VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict,
+    VirtualEdgeNetworkRouteServerPeerEndpoint as VirtualEdgeNetworkRouteServerPeerEndpoint,
+    VirtualEdgeNetworkRouteServerPeerLivenessDetection as VirtualEdgeNetworkRouteServerPeerLivenessDetection,
+    VirtualEdgeNetworkRouteServerPeerState as VirtualEdgeNetworkRouteServerPeerState,
     VirtualizationType as VirtualizationType,
     Volume as Volume,
     VolumeAttachment as VolumeAttachment,
@@ -4271,6 +4459,7 @@ from ._private.models_12 import (
     VolumeAttributeName as VolumeAttributeName,
     VolumeDetail as VolumeDetail,
     VolumeDetailDict as VolumeDetailDict,
+    VolumeFailoverInfo as VolumeFailoverInfo,
     VolumeModification as VolumeModification,
     VolumeModificationState as VolumeModificationState,
     VolumeRecycleBinInfo as VolumeRecycleBinInfo,
@@ -4283,6 +4472,9 @@ from ._private.models_12 import (
     VolumeStatusInfoStatus as VolumeStatusInfoStatus,
     VolumeStatusItem as VolumeStatusItem,
     VolumeStatusName as VolumeStatusName,
+)
+
+from ._private.models_13 import (
     VolumeType as VolumeType,
     Vpc as Vpc,
     VpcAttachment as VpcAttachment,
@@ -4384,6 +4576,10 @@ ACCEPT_TRANSIT_GATEWAY_MULTICAST_DOMAIN_ASSOCIATIONS: APIOperation[
 ACCEPT_TRANSIT_GATEWAY_PEERING_ATTACHMENT: APIOperation[
     AcceptTransitGatewayPeeringAttachmentInput,
     AcceptTransitGatewayPeeringAttachmentOutput,
+]
+ACCEPT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT: APIOperation[
+    AcceptTransitGatewaySseConnectAttachmentInput,
+    AcceptTransitGatewaySseConnectAttachmentOutput,
 ]
 ACCEPT_TRANSIT_GATEWAY_VPC_ATTACHMENT: APIOperation[
     AcceptTransitGatewayVpcAttachmentInput, AcceptTransitGatewayVpcAttachmentOutput
@@ -4718,6 +4914,16 @@ CREATE_ROUTE_TABLE: APIOperation[CreateRouteTableInput, CreateRouteTableOutput]
 CREATE_SECONDARY_NETWORK: APIOperation[
     CreateSecondaryNetworkInput, CreateSecondaryNetworkOutput
 ]
+CREATE_SECONDARY_NETWORK_ACL: APIOperation[
+    CreateSecondaryNetworkAclInput, CreateSecondaryNetworkAclOutput
+]
+CREATE_SECONDARY_NETWORK_ACL_ASSOCIATION: APIOperation[
+    CreateSecondaryNetworkAclAssociationInput,
+    CreateSecondaryNetworkAclAssociationOutput,
+]
+CREATE_SECONDARY_NETWORK_ACL_ENTRIES: APIOperation[
+    CreateSecondaryNetworkAclEntriesInput, CreateSecondaryNetworkAclEntriesOutput
+]
 CREATE_SECONDARY_SUBNET: APIOperation[
     CreateSecondarySubnetInput, CreateSecondarySubnetOutput
 ]
@@ -4809,6 +5015,29 @@ CREATE_VERIFIED_ACCESS_INSTANCE: APIOperation[
 ]
 CREATE_VERIFIED_ACCESS_TRUST_PROVIDER: APIOperation[
     CreateVerifiedAccessTrustProviderInput, CreateVerifiedAccessTrustProviderOutput
+]
+CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY: APIOperation[
+    CreateVirtualEdgeNetworkGatewayInput, CreateVirtualEdgeNetworkGatewayOutput
+]
+CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT: APIOperation[
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput,
+    CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput,
+]
+CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES: APIOperation[
+    CreateVirtualEdgeNetworkGatewayRoutesInput,
+    CreateVirtualEdgeNetworkGatewayRoutesOutput,
+]
+CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE: APIOperation[
+    CreateVirtualEdgeNetworkGatewayRouteTableInput,
+    CreateVirtualEdgeNetworkGatewayRouteTableOutput,
+]
+CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION: APIOperation[
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput,
+    CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput,
+]
+CREATE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER: APIOperation[
+    CreateVirtualEdgeNetworkRouteServerPeerInput,
+    CreateVirtualEdgeNetworkRouteServerPeerOutput,
 ]
 CREATE_VOLUME: APIOperation[CreateVolumeInput, CreateVolumeOutput]
 CREATE_VPC: APIOperation[CreateVpcInput, CreateVpcOutput]
@@ -4988,6 +5217,16 @@ DELETE_ROUTE_TABLE: APIOperation[DeleteRouteTableInput, DeleteRouteTableOutput]
 DELETE_SECONDARY_NETWORK: APIOperation[
     DeleteSecondaryNetworkInput, DeleteSecondaryNetworkOutput
 ]
+DELETE_SECONDARY_NETWORK_ACL: APIOperation[
+    DeleteSecondaryNetworkAclInput, DeleteSecondaryNetworkAclOutput
+]
+DELETE_SECONDARY_NETWORK_ACL_ASSOCIATION: APIOperation[
+    DeleteSecondaryNetworkAclAssociationInput,
+    DeleteSecondaryNetworkAclAssociationOutput,
+]
+DELETE_SECONDARY_NETWORK_ACL_ENTRIES: APIOperation[
+    DeleteSecondaryNetworkAclEntriesInput, DeleteSecondaryNetworkAclEntriesOutput
+]
 DELETE_SECONDARY_SUBNET: APIOperation[
     DeleteSecondarySubnetInput, DeleteSecondarySubnetOutput
 ]
@@ -5079,6 +5318,29 @@ DELETE_VERIFIED_ACCESS_INSTANCE: APIOperation[
 ]
 DELETE_VERIFIED_ACCESS_TRUST_PROVIDER: APIOperation[
     DeleteVerifiedAccessTrustProviderInput, DeleteVerifiedAccessTrustProviderOutput
+]
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY: APIOperation[
+    DeleteVirtualEdgeNetworkGatewayInput, DeleteVirtualEdgeNetworkGatewayOutput
+]
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT: APIOperation[
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput,
+    DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput,
+]
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES: APIOperation[
+    DeleteVirtualEdgeNetworkGatewayRoutesInput,
+    DeleteVirtualEdgeNetworkGatewayRoutesOutput,
+]
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE: APIOperation[
+    DeleteVirtualEdgeNetworkGatewayRouteTableInput,
+    DeleteVirtualEdgeNetworkGatewayRouteTableOutput,
+]
+DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION: APIOperation[
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput,
+    DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput,
+]
+DELETE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER: APIOperation[
+    DeleteVirtualEdgeNetworkRouteServerPeerInput,
+    DeleteVirtualEdgeNetworkRouteServerPeerOutput,
 ]
 DELETE_VOLUME: APIOperation[DeleteVolumeInput, DeleteVolumeOutput]
 DELETE_VPC: APIOperation[DeleteVpcInput, DeleteVpcOutput]
@@ -5501,6 +5763,16 @@ DESCRIBE_SCHEDULED_INSTANCES: APIOperation[
 DESCRIBE_SECONDARY_INTERFACES: APIOperation[
     DescribeSecondaryInterfacesInput, DescribeSecondaryInterfacesOutput
 ]
+DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS: APIOperation[
+    DescribeSecondaryNetworkAclAssociationsInput,
+    DescribeSecondaryNetworkAclAssociationsOutput,
+]
+DESCRIBE_SECONDARY_NETWORK_ACL_ENTRIES: APIOperation[
+    DescribeSecondaryNetworkAclEntriesInput, DescribeSecondaryNetworkAclEntriesOutput
+]
+DESCRIBE_SECONDARY_NETWORK_ACLS: APIOperation[
+    DescribeSecondaryNetworkAclsInput, DescribeSecondaryNetworkAclsOutput
+]
 DESCRIBE_SECONDARY_NETWORKS: APIOperation[
     DescribeSecondaryNetworksInput, DescribeSecondaryNetworksOutput
 ]
@@ -5630,6 +5902,37 @@ DESCRIBE_VERIFIED_ACCESS_INSTANCES: APIOperation[
 DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS: APIOperation[
     DescribeVerifiedAccessTrustProvidersInput,
     DescribeVerifiedAccessTrustProvidersOutput,
+]
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS: APIOperation[
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput,
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput,
+]
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES: APIOperation[
+    DescribeVirtualEdgeNetworkGatewayRoutesInput,
+    DescribeVirtualEdgeNetworkGatewayRoutesOutput,
+]
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS: APIOperation[
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput,
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+]
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_FIB: APIOperation[
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibInput,
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput,
+]
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_RIB: APIOperation[
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibInput,
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput,
+]
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES: APIOperation[
+    DescribeVirtualEdgeNetworkGatewayRouteTablesInput,
+    DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+]
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS: APIOperation[
+    DescribeVirtualEdgeNetworkGatewaysInput, DescribeVirtualEdgeNetworkGatewaysOutput
+]
+DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS: APIOperation[
+    DescribeVirtualEdgeNetworkRouteServerPeersInput,
+    DescribeVirtualEdgeNetworkRouteServerPeersOutput,
 ]
 DESCRIBE_VOLUME_ATTRIBUTE: APIOperation[
     DescribeVolumeAttributeInput, DescribeVolumeAttributeOutput
@@ -5932,6 +6235,7 @@ EXPORT_VERIFIED_ACCESS_INSTANCE_CLIENT_CONFIGURATION: APIOperation[
     ExportVerifiedAccessInstanceClientConfigurationInput,
     ExportVerifiedAccessInstanceClientConfigurationOutput,
 ]
+FAILOVER_VOLUMES: APIOperation[FailoverVolumesInput, FailoverVolumesOutput]
 GET_ACTIVE_VPN_TUNNEL_STATUS: APIOperation[
     GetActiveVpnTunnelStatusInput, GetActiveVpnTunnelStatusOutput
 ]
@@ -6525,6 +6829,10 @@ REJECT_TRANSIT_GATEWAY_MULTICAST_DOMAIN_ASSOCIATIONS: APIOperation[
 REJECT_TRANSIT_GATEWAY_PEERING_ATTACHMENT: APIOperation[
     RejectTransitGatewayPeeringAttachmentInput,
     RejectTransitGatewayPeeringAttachmentOutput,
+]
+REJECT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT: APIOperation[
+    RejectTransitGatewaySseConnectAttachmentInput,
+    RejectTransitGatewaySseConnectAttachmentOutput,
 ]
 REJECT_TRANSIT_GATEWAY_VPC_ATTACHMENT: APIOperation[
     RejectTransitGatewayVpcAttachmentInput, RejectTransitGatewayVpcAttachmentOutput

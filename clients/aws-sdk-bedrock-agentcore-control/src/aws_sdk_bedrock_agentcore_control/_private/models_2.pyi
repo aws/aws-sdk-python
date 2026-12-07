@@ -8,7 +8,7 @@ from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.documents import Document
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -16,6 +16,9 @@ from ..models import (
     AgentRuntime,
     AgentRuntimeEndpoint,
     AgentRuntimeVersionSummary,
+    AmazonPayConfigurationInput,
+    AmazonPayConfigurationInputDict,
+    AmazonPayConfigurationOutput,
     ApiGatewayTargetConfiguration,
     ApiGatewayTargetConfigurationDict,
     ApiKeyCredentialProviderItem,
@@ -26,9 +29,9 @@ from ..models import (
     AtlassianOauth2ProviderConfigOutput,
     BrowserProfileSummary,
     BrowserSummary,
-    BuildLifecycleHooks,
-    BuildLifecycleHooksDict,
     CapacityProviderSummary,
+    CapacityReservationSpecification,
+    CapacityReservationSpecificationDict,
     CategoricalScaleDefinition,
     CategoricalScaleDefinitionDict,
     CedarPolicy,
@@ -45,8 +48,8 @@ from ..models import (
     ConnectorTargetConfiguration,
     ConnectorTargetConfigurationDict,
     ConsentPortalSummary,
-    CredentialRotationConfig,
-    CredentialRotationConfigDict,
+    CpuOptions,
+    CpuOptionsDict,
     CustomConsolidationConfigurationInput,
     CustomConsolidationConfigurationInputDict,
     CustomExtractionConfigurationInput,
@@ -63,6 +66,8 @@ from ..models import (
     DatasetVersionSummary,
     DeleteMemoryStrategyInput,
     DeleteMemoryStrategyInputDict,
+    EphemeralBlockDeviceMapping,
+    EphemeralBlockDeviceMappingDict,
     EpisodicMemoryStrategyInput,
     EpisodicMemoryStrategyInputDict,
     EpisodicReflectionConfiguration,
@@ -79,8 +84,6 @@ from ..models import (
     ExampleFieldConditionDict,
     ExtractionConfig,
     ExtractionConfigDict,
-    Filter,
-    FilterDict,
     Finding,
     GatewayRateLimitDetail,
     GatewayRuleDetail,
@@ -96,6 +99,8 @@ from ..models import (
     HarnessVersionSummary,
     HttpApiSchemaConfiguration,
     HttpApiSchemaConfigurationDict,
+    HttpPostLifecycleHookAction,
+    HttpPostLifecycleHookActionDict,
     IamPrincipal,
     IamPrincipalDict,
     IncludedOauth2ProviderConfigInput,
@@ -103,12 +108,19 @@ from ..models import (
     IncludedOauth2ProviderConfigOutput,
     IndexedKey,
     Insight,
+    InstanceRequirements,
+    InstanceRequirementsDict,
     KmsConfiguration,
     KmsKeySourceType,
     KmsKeySourceTypeDict,
-    LinkedinOauth2ProviderConfigInput,
-    LinkedinOauth2ProviderConfigInputDict,
-    LinkedinOauth2ProviderConfigOutput,
+    S3Configuration,
+    S3ConfigurationDict,
+    S3Location,
+    S3LocationDict,
+    SalesforceOauth2ProviderConfigInput,
+    SalesforceOauth2ProviderConfigInputDict,
+    SalesforceOauth2ProviderConfigOutput,
+    Secret,
     SecretReference,
     SecretReferenceDict,
     SelfManagedLatticeResource,
@@ -118,21 +130,20 @@ from ..models import (
     ServerDefinition,
     ServerDefinitionDict,
     ServiceError,
-    SessionConfig,
-    SessionConfigDict,
     SessionConfiguration,
     SessionConfigurationDict,
     SlackOauth2ProviderConfigInput,
     SlackOauth2ProviderConfigInputDict,
     SlackOauth2ProviderConfigOutput,
-    StaticRoute,
-    StaticRouteDict,
     StickinessConfiguration,
     StickinessConfigurationDict,
     StrategyConfiguration,
     StreamDeliveryResources,
     StreamingConfiguration,
     StreamingConfigurationDict,
+    StripeConfigurationInput,
+    StripeConfigurationInputDict,
+    StripeConfigurationOutput,
     StripePrivyConfigurationInput,
     StripePrivyConfigurationInputDict,
     StripePrivyConfigurationOutput,
@@ -155,11 +166,410 @@ from ..models import (
     VersionFilterDict,
     VpcConfig,
     VpcConfigDict,
-    WeightedRoute,
-    WeightedRouteDict,
     WorkloadIdentityType,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class LambdaTransformConfiguration(_SerdeShape):
+    """
+    The Lambda configuration for custom transformations. This structure
+    defines the Lambda function that the gateway invokes to transform data.
+    """
+
+    arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the Lambda function. This function is
+    invoked by the gateway to transform data.
+    """
+
+class LambdaTransformConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `LambdaTransformConfiguration`."""
+
+    arn: str | None
+    """
+    The Amazon Resource Name (ARN) of the Lambda function. This function is
+    invoked by the gateway to transform data.
+    """
+
+@dataclass(kw_only=True)
+class LaunchParameters(_SerdeShape):
+    """
+    The parameters for launching Amazon EC2 instances in a capacity
+    provider.
+    """
+
+    operating_system: str
+    """The operating system and CPU architecture for the instances."""
+    instance_requirements: InstanceRequirements
+    """The requirements that determine which instance types can be launched."""
+    ephemeral_volumes: list[EphemeralBlockDeviceMapping] | None = ...
+    """
+    The block device mappings for instance store (ephemeral) volumes. You
+    can specify up to five mappings.
+    """
+    monitoring: str | None = ...
+    """The monitoring level for the instances."""
+    license_specifications: list[LicenseSpecification] | None = ...
+    """
+    The license configurations to associate with the instances. You can
+    specify up to five configurations.
+    """
+    capacity_reservation_specification: CapacityReservationSpecification | None = ...
+    """The Capacity Reservation targeting option for the instances."""
+    ssh_key_name: str | None = ...
+    """
+    The name of the SSH key pair to configure on the instances for SSH
+    connectivity.
+    """
+    instance_profile_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the IAM instance profile to associate
+    with launched instances. If provided, this overrides the default
+    instance profile.
+    """
+    propagated_tags: dict[str, str] | None = ...
+    """
+    The tags to propagate to all Amazon EC2 resources (instances, volumes,
+    and network interfaces) that the capacity provider creates.
+    """
+    cpu_options: CpuOptions | None = ...
+    """
+    The central processing unit (CPU) options for the instances that the
+    capacity provider launches.
+    """
+
+class LaunchParametersDict(TypedDict, total=False):
+    """Dictionary form of `LaunchParameters`."""
+
+    operating_system: Required[str]
+    """The operating system and CPU architecture for the instances."""
+    instance_requirements: Required[InstanceRequirements | InstanceRequirementsDict]
+    """The requirements that determine which instance types can be launched."""
+    ephemeral_volumes: (
+        Sequence[EphemeralBlockDeviceMapping | EphemeralBlockDeviceMappingDict] | None
+    )
+    """
+    The block device mappings for instance store (ephemeral) volumes. You
+    can specify up to five mappings.
+    """
+    monitoring: str | None
+    """The monitoring level for the instances."""
+    license_specifications: (
+        Sequence[LicenseSpecification | LicenseSpecificationDict] | None
+    )
+    """
+    The license configurations to associate with the instances. You can
+    specify up to five configurations.
+    """
+    capacity_reservation_specification: (
+        CapacityReservationSpecification | CapacityReservationSpecificationDict | None
+    )
+    """The Capacity Reservation targeting option for the instances."""
+    ssh_key_name: str | None
+    """
+    The name of the SSH key pair to configure on the instances for SSH
+    connectivity.
+    """
+    instance_profile_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of the IAM instance profile to associate
+    with launched instances. If provided, this overrides the default
+    instance profile.
+    """
+    propagated_tags: Mapping[str, str] | None
+    """
+    The tags to propagate to all Amazon EC2 resources (instances, volumes,
+    and network interfaces) that the capacity provider creates.
+    """
+    cpu_options: CpuOptions | CpuOptionsDict | None
+    """
+    The central processing unit (CPU) options for the instances that the
+    capacity provider launches.
+    """
+
+@dataclass
+class LaunchTemplateSourceLaunchParameters(_SerdeShape):
+    """The parameters that AgentCore uses to create the launch template."""
+
+    value: LaunchParameters
+
+@dataclass
+class LaunchTemplateSourceUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+LaunchTemplateSource = Union[
+    LaunchTemplateSourceLaunchParameters | LaunchTemplateSourceUnknown
+]
+"""
+The source of the launch template configuration for a capacity provider.
+The `launchParameters` member specifies the operating system, instance
+requirements, and other settings used to launch instances.
+"""
+
+class _LaunchTemplateSourceDeserializer:
+    def deserialize(self, deserializer: ShapeDeserializer) -> LaunchTemplateSource: ...
+
+class LaunchTemplateSourceLaunchParametersDict(TypedDict):
+    launch_parameters: LaunchParameters | LaunchParametersDict
+    """The parameters that AgentCore uses to create the launch template."""
+
+LaunchTemplateSourceDict = Union[LaunchTemplateSourceLaunchParametersDict]
+"""
+Dictionary form of `LaunchTemplateSource`, setting exactly one
+variant.
+"""
+
+@dataclass(kw_only=True)
+class LicenseSpecification(_SerdeShape):
+    """A license configuration to associate with the instances."""
+
+    license_configuration_arn: str
+    """The Amazon Resource Name (ARN) of the license configuration."""
+
+class LicenseSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `LicenseSpecification`."""
+
+    license_configuration_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the license configuration."""
+
+@dataclass(kw_only=True)
+class LifecycleConfiguration(_SerdeShape):
+    """
+    LifecycleConfiguration lets you manage the lifecycle of runtime sessions
+    and resources in AgentCore Runtime. This configuration helps optimize
+    resource utilization by automatically cleaning up idle sessions and
+    preventing long-running instances from consuming resources indefinitely.
+    """
+
+    idle_runtime_session_timeout: int | None = ...
+    """
+    Timeout in seconds for idle runtime sessions. When a session remains
+    idle for this duration, it will be automatically terminated. Default:
+    900 seconds (15 minutes).
+    """
+    max_lifetime: int | None = ...
+    """
+    Maximum lifetime for the instance in seconds. Once reached, instances
+    will be automatically terminated and replaced. Default: 28800 seconds (8
+    hours).
+    """
+
+class LifecycleConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `LifecycleConfiguration`."""
+
+    idle_runtime_session_timeout: int | None
+    """
+    Timeout in seconds for idle runtime sessions. When a session remains
+    idle for this duration, it will be automatically terminated. Default:
+    900 seconds (15 minutes).
+    """
+    max_lifetime: int | None
+    """
+    Maximum lifetime for the instance in seconds. Once reached, instances
+    will be automatically terminated and replaced. Default: 28800 seconds (8
+    hours).
+    """
+
+@dataclass(kw_only=True)
+class LifecycleHook(_SerdeShape):
+    """
+    A lifecycle hook, which defines the action that AgentCore Runtime runs
+    at a point in the runtime's lifecycle.
+    """
+
+    action: LifecycleHookAction
+    """
+    The action that AgentCore Runtime runs for the hook. Specify exactly one
+    action.
+    """
+
+class LifecycleHookDict(TypedDict, total=False):
+    """Dictionary form of `LifecycleHook`."""
+
+    action: Required[LifecycleHookAction | LifecycleHookActionDict]
+    """
+    The action that AgentCore Runtime runs for the hook. Specify exactly one
+    action.
+    """
+
+@dataclass
+class LifecycleHookActionHttpPost(_SerdeShape):
+    """
+    Sends an HTTP `POST` request to your agent's container on the specified
+    port and path to run the hook. The hook succeeds if your container
+    returns a `2xx` response. The hook fails if your container returns any
+    other response or doesn't respond before the hook times out.
+    """
+
+    value: HttpPostLifecycleHookAction
+
+@dataclass
+class LifecycleHookActionUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+LifecycleHookAction = Union[LifecycleHookActionHttpPost | LifecycleHookActionUnknown]
+"""
+The action that a lifecycle hook runs. Specify exactly one member.
+Currently, `httpPost` is the only supported action.
+"""
+
+class _LifecycleHookActionDeserializer:
+    def deserialize(self, deserializer: ShapeDeserializer) -> LifecycleHookAction: ...
+
+class LifecycleHookActionHttpPostDict(TypedDict):
+    http_post: HttpPostLifecycleHookAction | HttpPostLifecycleHookActionDict
+    """
+    Sends an HTTP `POST` request to your agent's container on the specified
+    port and path to run the hook. The hook succeeds if your container
+    returns a `2xx` response. The hook fails if your container returns any
+    other response or doesn't respond before the hook times out.
+    """
+
+LifecycleHookActionDict = Union[LifecycleHookActionHttpPostDict]
+"""Dictionary form of `LifecycleHookAction`, setting exactly one variant."""
+
+@dataclass(kw_only=True)
+class LimitEntry(_SerdeShape):
+    """
+    A single rule entry within a rate limit that maps dimension values to
+    rate configurations. Each entry defines the rate limits for a specific
+    combination of dimension values.
+    """
+
+    dimensions: dict[str, str]
+    """
+    A map of dimension names to dimension values for this rule entry. Keys
+    must match the parent rate limit's dimension keys. Values may use `*`
+    as a wildcard, but only in trailing positions based on the dimension
+    keys ordering.
+    """
+    requests: list[RateConfig] | None = ...
+    """
+    The request rate limit configuration. Specifies the maximum number of
+    requests allowed per time period.
+    """
+    tokens: list[RateConfig] | None = ...
+    """
+    The token rate limit configuration. Specifies the maximum number of
+    tokens allowed per time period.
+    """
+    connections: list[RateConfig] | None = ...
+    """
+    The connection rate limit configuration. Specifies the maximum number of
+    concurrent connections allowed.
+    """
+
+class LimitEntryDict(TypedDict, total=False):
+    """Dictionary form of `LimitEntry`."""
+
+    dimensions: Required[Mapping[str, str]]
+    """
+    A map of dimension names to dimension values for this rule entry. Keys
+    must match the parent rate limit's dimension keys. Values may use `*`
+    as a wildcard, but only in trailing positions based on the dimension
+    keys ordering.
+    """
+    requests: Sequence[RateConfig | RateConfigDict] | None
+    """
+    The request rate limit configuration. Specifies the maximum number of
+    requests allowed per time period.
+    """
+    tokens: Sequence[RateConfig | RateConfigDict] | None
+    """
+    The token rate limit configuration. Specifies the maximum number of
+    tokens allowed per time period.
+    """
+    connections: Sequence[RateConfig | RateConfigDict] | None
+    """
+    The connection rate limit configuration. Specifies the maximum number of
+    concurrent connections allowed.
+    """
+
+@dataclass(kw_only=True)
+class LinkedinOauth2ProviderConfigInput(_SerdeShape):
+    """
+    Configuration settings for connecting to LinkedIn services using OAuth2
+    authentication. This includes the client credentials required to
+    authenticate with LinkedIn's OAuth2 authorization server.
+    """
+
+    client_id: str
+    """
+    The client ID for the LinkedIn OAuth2 provider. This identifier is
+    assigned by LinkedIn when you register your application.
+    """
+    client_secret: str = ...
+    """
+    The client secret for the LinkedIn OAuth2 provider. This secret is
+    assigned by LinkedIn and used along with the client ID to authenticate
+    your application.
+    """
+    client_secret_config: SecretReference | None = ...
+    """
+    A reference to the Amazon Web Services Secrets Manager secret that
+    stores the client secret. This includes the secret ID and the JSON key
+    used to extract the client secret value from the secret. Required when
+    `clientSecretSource` is set to `EXTERNAL`.
+    """
+    client_secret_source: str | None = ...
+    """
+    The source type of the client secret. Use `MANAGED` if the secret is
+    managed by the service, or `EXTERNAL` if you manage the secret yourself
+    in Amazon Web Services Secrets Manager.
+    """
+
+class LinkedinOauth2ProviderConfigInputDict(TypedDict, total=False):
+    """Dictionary form of `LinkedinOauth2ProviderConfigInput`."""
+
+    client_id: Required[str]
+    """
+    The client ID for the LinkedIn OAuth2 provider. This identifier is
+    assigned by LinkedIn when you register your application.
+    """
+    client_secret: str | None
+    """
+    The client secret for the LinkedIn OAuth2 provider. This secret is
+    assigned by LinkedIn and used along with the client ID to authenticate
+    your application.
+    """
+    client_secret_config: SecretReference | SecretReferenceDict | None
+    """
+    A reference to the Amazon Web Services Secrets Manager secret that
+    stores the client secret. This includes the secret ID and the JSON key
+    used to extract the client secret value from the secret. Required when
+    `clientSecretSource` is set to `EXTERNAL`.
+    """
+    client_secret_source: str | None
+    """
+    The source type of the client secret. Use `MANAGED` if the secret is
+    managed by the service, or `EXTERNAL` if you manage the secret yourself
+    in Amazon Web Services Secrets Manager.
+    """
+
+@dataclass(kw_only=True)
+class LinkedinOauth2ProviderConfigOutput(_SerdeShape):
+    """
+    The configuration details returned for a LinkedIn OAuth2 provider,
+    including the client ID and OAuth2 discovery information.
+    """
+
+    oauth_discovery: Oauth2Discovery
+    """Contains the discovery information for an OAuth2 provider."""
+    client_id: str | None = ...
+    """The client ID for the LinkedIn OAuth2 provider."""
 
 @dataclass(kw_only=True)
 class LinuxOperatingSystemConfiguration(_SerdeShape):
@@ -3888,6 +4298,10 @@ class NamespaceKeyValidationDict(TypedDict, total=False):
     regex_pattern: str | None
     """A regex pattern that the namespace variable key-value must match."""
 
+class NestedVirtualization(UnknownEnumMixin, StrEnum):
+    ENABLED = "ENABLED"
+    DISABLED = "DISABLED"
+
 @dataclass(kw_only=True)
 class NetworkConfiguration(_SerdeShape):
     """SecurityConfig for the Agent."""
@@ -4843,6 +5257,10 @@ class PaymentConnectorSummary(_SerdeShape):
 class PaymentConnectorType(UnknownEnumMixin, StrEnum):
     COINBASE_CDP = "CoinbaseCDP"
     STRIPE_PRIVY = "StripePrivy"
+    STRIPE = "Stripe"
+    PAYPAL = "PayPal"
+    AMAZON_PAY = "AmazonPay"
+    AWS_BILLING = "AwsBilling"
 
 @dataclass(kw_only=True)
 class PaymentCredentialProviderConfiguration(_SerdeShape):
@@ -4891,6 +5309,30 @@ class PaymentCredentialProviderVendorType(UnknownEnumMixin, StrEnum):
     """Coinbase Developer Platform."""
     STRIPE_PRIVY = "StripePrivy"
     """Stripe and Privy."""
+    STRIPE = "Stripe"
+    """
+    Stripe - the merchant's own Stripe account, called with a restricted
+    key the merchant creates in the Stripe Dashboard.
+    https://docs.stripe.com/keys/restricted-api-keys
+    """
+    PAY_PAL = "PayPal"
+    """
+    PayPal - the merchant's own PayPal REST app, called with a
+    clientId/clientSecret the merchant creates in the PayPal Developer
+    Dashboard. AgentCore mints a short-lived OAuth2 access token from these
+    credentials when you request a token.
+    https://developer.paypal.com/api/rest/
+    """
+    AMAZON_PAY = "AmazonPay"
+    """
+    Amazon Pay - AgentCore is a hosted Solution Provider (SP). The merchant
+    grants SP access in Seller Central and shares merchantId, storeId, and
+    its MWSAuthToken (or the delegated token from the V2 authorization-token
+    exchange). AgentCore exchanges an MWSAuthToken, signs each API call with
+    its own SP key (AMZN-PAY-RSASSA-PSS-V2), and sends the delegated token
+    in the X-Amz-Pay-AuthToken header.
+    https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+    """
 
 class PaymentManagerStatus(UnknownEnumMixin, StrEnum):
     CREATING = "CREATING"
@@ -4955,6 +5397,24 @@ class PaymentProviderConfigurationInputStripePrivyConfiguration(_SerdeShape):
     value: StripePrivyConfigurationInput
 
 @dataclass
+class PaymentProviderConfigurationInputStripeConfiguration(_SerdeShape):
+    """Configuration for a Stripe payment credential provider."""
+
+    value: StripeConfigurationInput
+
+@dataclass
+class PaymentProviderConfigurationInputPayPalConfiguration(_SerdeShape):
+    """Configuration for a PayPal payment credential provider."""
+
+    value: PayPalConfigurationInput
+
+@dataclass
+class PaymentProviderConfigurationInputAmazonPayConfiguration(_SerdeShape):
+    """Configuration for an Amazon Pay payment credential provider."""
+
+    value: AmazonPayConfigurationInput
+
+@dataclass
 class PaymentProviderConfigurationInputUnknown(_SerdeShape):
     """
     Represents an unknown variant. If you receive this value, you will need
@@ -4967,6 +5427,9 @@ class PaymentProviderConfigurationInputUnknown(_SerdeShape):
 PaymentProviderConfigurationInput = Union[
     PaymentProviderConfigurationInputCoinbaseCdpConfiguration
     | PaymentProviderConfigurationInputStripePrivyConfiguration
+    | PaymentProviderConfigurationInputStripeConfiguration
+    | PaymentProviderConfigurationInputPayPalConfiguration
+    | PaymentProviderConfigurationInputAmazonPayConfiguration
     | PaymentProviderConfigurationInputUnknown
 ]
 """
@@ -4991,9 +5454,26 @@ class PaymentProviderConfigurationInputStripePrivyConfigurationDict(TypedDict):
     )
     """The Stripe Privy configuration."""
 
+class PaymentProviderConfigurationInputStripeConfigurationDict(TypedDict):
+    stripe_configuration: StripeConfigurationInput | StripeConfigurationInputDict
+    """Configuration for a Stripe payment credential provider."""
+
+class PaymentProviderConfigurationInputPayPalConfigurationDict(TypedDict):
+    pay_pal_configuration: PayPalConfigurationInput | PayPalConfigurationInputDict
+    """Configuration for a PayPal payment credential provider."""
+
+class PaymentProviderConfigurationInputAmazonPayConfigurationDict(TypedDict):
+    amazon_pay_configuration: (
+        AmazonPayConfigurationInput | AmazonPayConfigurationInputDict
+    )
+    """Configuration for an Amazon Pay payment credential provider."""
+
 PaymentProviderConfigurationInputDict = Union[
     PaymentProviderConfigurationInputCoinbaseCdpConfigurationDict
     | PaymentProviderConfigurationInputStripePrivyConfigurationDict
+    | PaymentProviderConfigurationInputStripeConfigurationDict
+    | PaymentProviderConfigurationInputPayPalConfigurationDict
+    | PaymentProviderConfigurationInputAmazonPayConfigurationDict
 ]
 """
 Dictionary form of `PaymentProviderConfigurationInput`, setting
@@ -5013,6 +5493,24 @@ class PaymentProviderConfigurationOutputStripePrivyConfiguration(_SerdeShape):
     value: StripePrivyConfigurationOutput
 
 @dataclass
+class PaymentProviderConfigurationOutputStripeConfiguration(_SerdeShape):
+    """Configuration of a Stripe payment credential provider."""
+
+    value: StripeConfigurationOutput
+
+@dataclass
+class PaymentProviderConfigurationOutputPayPalConfiguration(_SerdeShape):
+    """Configuration of a PayPal payment credential provider."""
+
+    value: PayPalConfigurationOutput
+
+@dataclass
+class PaymentProviderConfigurationOutputAmazonPayConfiguration(_SerdeShape):
+    """Configuration of an Amazon Pay payment credential provider."""
+
+    value: AmazonPayConfigurationOutput
+
+@dataclass
 class PaymentProviderConfigurationOutputUnknown(_SerdeShape):
     """
     Represents an unknown variant. If you receive this value, you will need
@@ -5025,6 +5523,9 @@ class PaymentProviderConfigurationOutputUnknown(_SerdeShape):
 PaymentProviderConfigurationOutput = Union[
     PaymentProviderConfigurationOutputCoinbaseCdpConfiguration
     | PaymentProviderConfigurationOutputStripePrivyConfiguration
+    | PaymentProviderConfigurationOutputStripeConfiguration
+    | PaymentProviderConfigurationOutputPayPalConfiguration
+    | PaymentProviderConfigurationOutputAmazonPayConfiguration
     | PaymentProviderConfigurationOutputUnknown
 ]
 """
@@ -5040,6 +5541,89 @@ class _PaymentProviderConfigurationOutputDeserializer:
 class PaymentsAuthorizerType(UnknownEnumMixin, StrEnum):
     CUSTOM_JWT = "CUSTOM_JWT"
     AWS_IAM = "AWS_IAM"
+
+@dataclass(kw_only=True)
+class PayPalConfigurationInput(_SerdeShape):
+    """
+    PayPal configuration - the merchant's own PayPal REST app
+    (clientId/clientSecret created in the PayPal Developer Dashboard).
+    AgentCore mints a short-lived OAuth2 access token from these credentials
+    when you request a token. https://developer.paypal.com/api/rest/
+    """
+
+    client_id: str
+    """PayPal REST app client ID."""
+    client_secret: str = ...
+    """
+    Inline client secret. AgentCore stores it for you (clientSecretSource
+    MANAGED). Mutually exclusive with clientSecretConfig.
+    """
+    client_secret_source: str | None = ...
+    """
+    Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
+    Manager reference).
+    """
+    client_secret_config: SecretReference | None = ...
+    """
+    Reference to your Secrets Manager secret that holds the client secret
+    (EXTERNAL). Mutually exclusive with clientSecret.
+    """
+    environment: str
+    """PayPal environment: LIVE or SANDBOX."""
+
+class PayPalConfigurationInputDict(TypedDict, total=False):
+    """Dictionary form of `PayPalConfigurationInput`."""
+
+    client_id: Required[str]
+    """PayPal REST app client ID."""
+    client_secret: str | None
+    """
+    Inline client secret. AgentCore stores it for you (clientSecretSource
+    MANAGED). Mutually exclusive with clientSecretConfig.
+    """
+    client_secret_source: str | None
+    """
+    Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
+    Manager reference).
+    """
+    client_secret_config: SecretReference | SecretReferenceDict | None
+    """
+    Reference to your Secrets Manager secret that holds the client secret
+    (EXTERNAL). Mutually exclusive with clientSecret.
+    """
+    environment: Required[str]
+    """PayPal environment: LIVE or SANDBOX."""
+
+@dataclass(kw_only=True)
+class PayPalConfigurationOutput(_SerdeShape):
+    """PayPal configuration output with secret ARNs"""
+
+    client_id: str
+    """PayPal REST app client ID."""
+    client_secret_arn: Secret
+    """ARN of the secret that holds the client secret."""
+    client_secret_json_key: str | None = ...
+    """
+    The key within the Secrets Manager secret's JSON payload that holds the
+    client secret. Present only when the secret stores the value under a
+    named key rather than as the whole payload.
+    """
+    client_secret_source: str | None = ...
+    """
+    Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
+    Manager reference).
+    """
+    environment: str
+    """PayPal environment: LIVE or SANDBOX."""
+
+class PayPalEnvironmentType(UnknownEnumMixin, StrEnum):
+    """
+    PayPal API environment. LIVE for production (api-m.paypal.com), SANDBOX
+    for test (api-m.sandbox.paypal.com).
+    """
+
+    LIVE = "LIVE"
+    SANDBOX = "SANDBOX"
 
 class Period(UnknownEnumMixin, StrEnum):
     """The time period for rate limiting."""
@@ -5321,6 +5905,13 @@ class PolicyEngine(_SerdeShape):
     details about any failures or the current state of the policy engine
     lifecycle.
     """
+    policy_information_provider_configuration: (
+        dict[str, PolicyInformationProviderConfiguration] | None
+    ) = ...
+    """
+    The guardrail providers registered on this policy engine, keyed by
+    provider ID, including the built-in `BedrockGuardrails` provider.
+    """
 
 class PolicyEngineStatus(UnknownEnumMixin, StrEnum):
     CREATING = "CREATING"
@@ -5509,6 +6100,261 @@ class PolicyGenerationSummary(_SerdeShape):
     """The current status of this policy generation request."""
     findings: str | None = ...
     """Findings and insights from this policy generation process."""
+
+@dataclass(kw_only=True)
+class PolicyInformationProviderApiKeyCredentialProvider(_SerdeShape):
+    """
+    Identifies the API key credential provider in AgentCore Identity that
+    stores the API key for a third-party guardrail provider.
+    """
+
+    arn: str
+    """
+    The Amazon Resource Name (ARN) of the API key credential provider in
+    AgentCore Identity that stores your provider API key.
+    """
+
+class PolicyInformationProviderApiKeyCredentialProviderDict(TypedDict, total=False):
+    """Dictionary form of `PolicyInformationProviderApiKeyCredentialProvider`."""
+
+    arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the API key credential provider in
+    AgentCore Identity that stores your provider API key.
+    """
+
+@dataclass(kw_only=True)
+class PolicyInformationProviderCapability(_SerdeShape):
+    """
+    Describes a check that a guardrail provider offers: the arguments that
+    it takes, the type of its result, and the methods that you can call on
+    the result.
+    """
+
+    argument_types: list[PolicyInformationProviderParameterType]
+    """
+    The types of the arguments that the check takes, in order. For example,
+    `CheckPoint::Custom` takes a profile name as a string, followed by the
+    content to assess as a set.
+    """
+    output_type: PolicyInformationProviderParameterType
+    """The type of the result that the check returns."""
+    available_methods: dict[str, PolicyInformationProviderMethod] | None = ...
+    """
+    The methods that you can call on the result of the check, keyed by
+    method name. For example, `CheckPoint::Custom` offers `allowed`, and
+    checks with categories offer aggregations such as `maxConfidenceScore`
+    and `count`.
+    """
+
+@dataclass(kw_only=True)
+class PolicyInformationProviderConfiguration(_SerdeShape):
+    """
+    Describes a guardrail provider registered on a policy engine. It
+    includes the credential provider, the URL through which the policy
+    engine calls the provider, the provider settings, and the checks that
+    the provider offers.
+    """
+
+    credential_provider: PolicyInformationProviderCredentialProvider
+    """
+    The credential provider that the policy engine uses to call the
+    provider. It is one of the following:
+
+    - For a third-party provider, the API key credential provider that
+      stores your provider API key.
+
+    - For the built-in `BedrockGuardrails` provider, IAM. The policy engine
+      calls Amazon Bedrock Guardrails with Amazon Web Services credentials
+      instead of a credential provider.
+    """
+    url: str
+    """
+    The URL through which the policy engine calls the provider. If you
+    didn't specify a URL, the policy engine uses the provider's default
+    URL.
+    """
+    settings: dict[str, Document]
+    """
+    The provider settings, keyed by setting name, including `windowSize`.
+    You can't change these settings.
+    """
+    provider_capabilities: dict[str, PolicyInformationProviderCapability]
+    """
+    The checks that the provider offers, keyed by check name, such as
+    `CheckPoint::PromptAttack`. Policies call these checks in a guardrails
+    condition block.
+    """
+
+@dataclass
+class PolicyInformationProviderCredentialProviderApiKey(_SerdeShape):
+    """
+    An API key credential provider in AgentCore Identity that stores your
+    provider API key. Use it for every third-party provider.
+    """
+
+    value: PolicyInformationProviderApiKeyCredentialProvider
+
+@dataclass
+class PolicyInformationProviderCredentialProviderIam(_SerdeShape):
+    """
+    The policy engine calls the provider with Amazon Web Services
+    credentials instead of a credential provider. Only the built-in
+    `BedrockGuardrails` provider reports this value, and you can't specify
+    it in a request.
+    """
+
+    value: PolicyInformationProviderIamCredentials
+
+@dataclass
+class PolicyInformationProviderCredentialProviderUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+PolicyInformationProviderCredentialProvider = Union[
+    PolicyInformationProviderCredentialProviderApiKey
+    | PolicyInformationProviderCredentialProviderIam
+    | PolicyInformationProviderCredentialProviderUnknown
+]
+"""
+Specifies the credential provider that a policy engine uses to call a
+guardrail provider.
+"""
+
+class _PolicyInformationProviderCredentialProviderDeserializer:
+    def deserialize(
+        self, deserializer: ShapeDeserializer
+    ) -> PolicyInformationProviderCredentialProvider: ...
+
+class PolicyInformationProviderCredentialProviderApiKeyDict(TypedDict):
+    api_key: (
+        PolicyInformationProviderApiKeyCredentialProvider
+        | PolicyInformationProviderApiKeyCredentialProviderDict
+    )
+    """
+    An API key credential provider in AgentCore Identity that stores your
+    provider API key. Use it for every third-party provider.
+    """
+
+class PolicyInformationProviderCredentialProviderIamDict(TypedDict):
+    iam: (
+        PolicyInformationProviderIamCredentials
+        | PolicyInformationProviderIamCredentialsDict
+    )
+    """
+    The policy engine calls the provider with Amazon Web Services
+    credentials instead of a credential provider. Only the built-in
+    `BedrockGuardrails` provider reports this value, and you can't specify
+    it in a request.
+    """
+
+PolicyInformationProviderCredentialProviderDict = Union[
+    PolicyInformationProviderCredentialProviderApiKeyDict
+    | PolicyInformationProviderCredentialProviderIamDict
+]
+"""
+Dictionary form of `PolicyInformationProviderCredentialProvider`,
+setting exactly one variant.
+"""
+
+@dataclass(kw_only=True)
+class PolicyInformationProviderIamCredentials(_SerdeShape):
+    """
+    Represents the IAM credential type, which only the built-in
+    `BedrockGuardrails` provider uses. The structure has no fields because
+    the policy engine calls the provider with Amazon Web Services
+    credentials instead of a credential provider.
+    """
+
+class PolicyInformationProviderIamCredentialsDict(TypedDict, total=False):
+    """Dictionary form of `PolicyInformationProviderIamCredentials`."""
+
+@dataclass(kw_only=True)
+class PolicyInformationProviderMethod(_SerdeShape):
+    """
+    Describes a method that you can call on the result of a guardrail check.
+    Methods include `allowed`, which reports whether a profile check allows
+    the content, and the aggregations `maxConfidenceScore`,
+    `minConfidenceScore`, `count`, and `categories`. For more information,
+    see
+    [Aggregations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-policies.html#policy-3p-aggregations).
+    """
+
+    input_type: PolicyInformationProviderParameterType
+    """The type of the value that the method is called on."""
+    argument_types: list[PolicyInformationProviderParameterType]
+    """
+    The types of the arguments that the method takes, in order. The list is
+    empty when the method takes no arguments.
+    """
+    output_type: PolicyInformationProviderParameterType
+    """The type of the value that the method returns."""
+
+@dataclass(kw_only=True)
+class PolicyInformationProviderParameterType(_SerdeShape):
+    """
+    Describes the type of an argument or result of a guardrail check or
+    method.
+    """
+
+    parameter_type: str
+    """
+    The kind of value. Valid values:
+
+    string
+
+    :   A string.
+
+    integer
+
+    :   An integer.
+
+    long
+
+    :   A long integer.
+
+    bool
+
+    :   A Boolean value.
+
+    decimal
+
+    :   A decimal number.
+
+    set
+
+    :   A set of values of the type in `items`.
+
+    record
+
+    :   A record with the fields in `fields`.
+    """
+    items: PolicyInformationProviderParameterType | None = ...
+    """The type of the elements, when `parameterType` is `set`."""
+    fields: dict[str, PolicyInformationProviderParameterType] | None = ...
+    """
+    The fields and their types, keyed by field name, when `parameterType` is
+    `record`.
+    """
+    required: list[str] | None = ...
+    """
+    The names of the fields that are always present, when `parameterType` is
+    `record`.
+    """
+
+class PolicyInformationProviderParameterTypeName(UnknownEnumMixin, StrEnum):
+    STRING = "string"
+    INTEGER = "integer"
+    LONG = "long"
+    BOOL_ = "bool"
+    DECIMAL = "decimal"
+    SET = "set"
+    RECORD = "record"
 
 @dataclass(kw_only=True)
 class PolicyStatement(_SerdeShape):
@@ -6631,12 +7477,12 @@ class ResourceConfigurationDict(TypedDict, total=False):
 class ResourceLimitExceededException(ServiceError, _SerdeShape):
     """Exception thrown when a resource limit is exceeded."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass
@@ -6681,17 +7527,49 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
     does not exist
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class ResourceType(UnknownEnumMixin, StrEnum):
     SYSTEM = "SYSTEM"
     CUSTOM = "CUSTOM"
+
+class ResponseInterceptionMode(UnknownEnumMixin, StrEnum):
+    BUFFERED = "BUFFERED"
+    STREAM = "STREAM"
+
+@dataclass(kw_only=True)
+class ResponseStreamingConfiguration(_SerdeShape):
+    """
+    Specifies the settings that the gateway uses to send a streamed target
+    response to the interceptor in batches.
+    """
+
+    max_events_per_invocation: int | None = ...
+    """
+    Specifies the maximum number of response events that the gateway sends
+    to the interceptor in one invocation. The interceptor's output for the
+    first batch determines the status code and headers of the response. The
+    gateway ignores the status code and headers that the interceptor returns
+    for later batches.
+    """
+
+class ResponseStreamingConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `ResponseStreamingConfiguration`."""
+
+    max_events_per_invocation: int | None
+    """
+    Specifies the maximum number of response events that the gateway sends
+    to the interceptor in one invocation. The interceptor's output for the
+    first batch determines the status code and headers of the response. The
+    gateway ignores the status code and headers that the interceptor returns
+    for later batches.
+    """
 
 class RestApiMethod(UnknownEnumMixin, StrEnum):
     GET = "GET"
@@ -6701,795 +7579,3 @@ class RestApiMethod(UnknownEnumMixin, StrEnum):
     PATCH = "PATCH"
     PUT = "PUT"
     POST = "POST"
-
-class ResultDestination(UnknownEnumMixin, StrEnum):
-    """
-    Where evaluation results are written: dedicated results log group
-    (default) or the source log group.
-    """
-
-    DEDICATED_LOG_GROUP = "DEDICATED_LOG_GROUP"
-    SOURCE_LOG_GROUP = "SOURCE_LOG_GROUP"
-
-@dataclass(kw_only=True)
-class RetryableConflictException(ServiceError, _SerdeShape):
-    """
-    The operation failed because of a conflicting request. Retry the
-    request.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RootVolumeConfiguration(_SerdeShape):
-    """
-    The configuration for the root volume of a capacity provider instance.
-    Specify the amount of free space to guarantee on the root volume. The
-    device name and delete-on-termination settings are fixed and cannot be
-    changed.
-    """
-
-    volume_type: str = ...
-    """
-    The Amazon EBS volume type. If you do not specify a type, the default is
-    `gp3`.
-    """
-    iops: int | None = ...
-    """
-    The number of IOPS to provision. For `gp3`, `io1`, and `io2` volumes,
-    this is the number of IOPS provisioned for the volume. For `gp2`
-    volumes, this sets the baseline IOPS performance. It also controls the
-    rate at which the volume accumulates I/O credits for bursting. Supported
-    values: `gp3`, 3,000--80,000; `io1`, 100--64,000; `io2`, 100--256,000.
-    """
-    throughput: int | None = ...
-    """
-    The throughput to provision, in MiB/s. Valid only for `gp3` volumes.
-    Valid range: 125--2,000 MiB/s.
-    """
-    encrypted: bool | None = ...
-    """
-    Specifies whether to encrypt the volume. Encrypted volumes can be
-    attached only to instances that support Amazon EBS encryption. If you
-    create a volume from a snapshot, you cannot specify an encryption value.
-    """
-    kms_key_id: str | None = ...
-    """
-    The identifier (key ID, key alias, key ARN, or alias ARN) of the
-    customer managed KMS key to use for Amazon EBS encryption.
-    """
-    free_space_gi_b: int | None = ...
-    """
-    The free space guaranteed on the root volume, in GiB. AgentCore adds the
-    operating system overhead on top of this value. The default is 8 GiB.
-    """
-
-class RootVolumeConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `RootVolumeConfiguration`."""
-
-    volume_type: str | None
-    """
-    The Amazon EBS volume type. If you do not specify a type, the default is
-    `gp3`.
-    """
-    iops: int | None
-    """
-    The number of IOPS to provision. For `gp3`, `io1`, and `io2` volumes,
-    this is the number of IOPS provisioned for the volume. For `gp2`
-    volumes, this sets the baseline IOPS performance. It also controls the
-    rate at which the volume accumulates I/O credits for bursting. Supported
-    values: `gp3`, 3,000--80,000; `io1`, 100--64,000; `io2`, 100--256,000.
-    """
-    throughput: int | None
-    """
-    The throughput to provision, in MiB/s. Valid only for `gp3` volumes.
-    Valid range: 125--2,000 MiB/s.
-    """
-    encrypted: bool | None
-    """
-    Specifies whether to encrypt the volume. Encrypted volumes can be
-    attached only to instances that support Amazon EBS encryption. If you
-    create a volume from a snapshot, you cannot specify an encryption value.
-    """
-    kms_key_id: str | None
-    """
-    The identifier (key ID, key alias, key ARN, or alias ARN) of the
-    customer managed KMS key to use for Amazon EBS encryption.
-    """
-    free_space_gi_b: int | None
-    """
-    The free space guaranteed on the root volume, in GiB. AgentCore adds the
-    operating system overhead on top of this value. The default is 8 GiB.
-    """
-
-@dataclass(kw_only=True)
-class RotatePaymentConnectorCredentialsInput(_SerdeShape):
-    """Dataclass for RotatePaymentConnectorCredentialsInput structure."""
-
-    payment_manager_id: str | None = ...
-    """The unique identifier of the parent payment manager."""
-    payment_connector_id: str | None = ...
-    """
-    The unique identifier of the payment connector whose credentials you
-    want to rotate.
-    """
-    credentials_to_rotate: CredentialRotationConfig | None = ...
-    """
-    The credentials to rotate. Specify the member that matches the payment
-    connector's `type`. Each credential that you select is rotated
-    independently.
-    """
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If you don't specify this field, a
-    value is randomly generated for you. If this token matches a previous
-    request, the service ignores the request, but doesn't return an error.
-    For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-
-class RotatePaymentConnectorCredentialsInputDict(TypedDict, total=False):
-    """Dictionary form of `RotatePaymentConnectorCredentialsInput`."""
-
-    payment_manager_id: Required[str]
-    """The unique identifier of the parent payment manager."""
-    payment_connector_id: Required[str]
-    """
-    The unique identifier of the payment connector whose credentials you
-    want to rotate.
-    """
-    credentials_to_rotate: Required[
-        CredentialRotationConfig | CredentialRotationConfigDict
-    ]
-    """
-    The credentials to rotate. Specify the member that matches the payment
-    connector's `type`. Each credential that you select is rotated
-    independently.
-    """
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If you don't specify this field, a
-    value is randomly generated for you. If this token matches a previous
-    request, the service ignores the request, but doesn't return an error.
-    For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-
-@dataclass(kw_only=True)
-class RotatePaymentConnectorCredentialsOutput(_SerdeShape):
-    """Dataclass for RotatePaymentConnectorCredentialsOutput structure."""
-
-    payment_connector_id: str
-    """The unique identifier of the payment connector."""
-    payment_manager_id: str
-    """The unique identifier of the parent payment manager."""
-    last_updated_at: datetime
-    """
-    The timestamp when the payment connector was last updated, which is when
-    the rotation completed.
-    """
-    status: str
-    """
-    The current status of the payment connector, which is `READY` after a
-    successful rotation.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass
-class RouteToTargetActionStaticRoute(_SerdeShape):
-    """A static route that sends all matching requests to a single target."""
-
-    value: StaticRoute
-
-@dataclass
-class RouteToTargetActionWeightedRoute(_SerdeShape):
-    """A weighted route that splits traffic between multiple targets."""
-
-    value: WeightedRoute
-
-@dataclass
-class RouteToTargetActionUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-RouteToTargetAction = Union[
-    RouteToTargetActionStaticRoute
-    | RouteToTargetActionWeightedRoute
-    | RouteToTargetActionUnknown
-]
-"""
-An action that routes requests to a gateway target, either statically or
-with weighted traffic splitting.
-"""
-
-class _RouteToTargetActionDeserializer:
-    def deserialize(self, deserializer: ShapeDeserializer) -> RouteToTargetAction: ...
-
-class RouteToTargetActionStaticRouteDict(TypedDict):
-    static_route: StaticRoute | StaticRouteDict
-    """A static route that sends all matching requests to a single target."""
-
-class RouteToTargetActionWeightedRouteDict(TypedDict):
-    weighted_route: WeightedRoute | WeightedRouteDict
-    """A weighted route that splits traffic between multiple targets."""
-
-RouteToTargetActionDict = Union[
-    RouteToTargetActionStaticRouteDict | RouteToTargetActionWeightedRouteDict
-]
-"""Dictionary form of `RouteToTargetAction`, setting exactly one variant."""
-
-@dataclass(kw_only=True)
-class Rule(_SerdeShape):
-    """
-    The evaluation rule that defines sampling configuration, filtering
-    criteria, and session detection settings for online evaluation.
-    """
-
-    sampling_config: SamplingConfig
-    """
-    The sampling configuration that determines what percentage of agent
-    traces to evaluate.
-    """
-    filters: list[Filter] | None = ...
-    """
-    The list of filters that determine which agent traces should be included
-    in the evaluation based on trace properties.
-    """
-    session_config: SessionConfig | None = ...
-    """
-    The session configuration that defines timeout settings for detecting
-    when agent sessions are complete and ready for evaluation.
-    """
-
-class RuleDict(TypedDict, total=False):
-    """Dictionary form of `Rule`."""
-
-    sampling_config: Required[SamplingConfig | SamplingConfigDict]
-    """
-    The sampling configuration that determines what percentage of agent
-    traces to evaluate.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    The list of filters that determine which agent traces should be included
-    in the evaluation based on trace properties.
-    """
-    session_config: SessionConfig | SessionConfigDict | None
-    """
-    The session configuration that defines timeout settings for detecting
-    when agent sessions are complete and ready for evaluation.
-    """
-
-@dataclass(kw_only=True)
-class RuntimeHooksConfiguration(_SerdeShape):
-    """
-    The lifecycle hooks that AgentCore Runtime runs at fixed points in the
-    runtime's lifecycle.
-    """
-
-    build: BuildLifecycleHooks | None = ...
-    """
-    The hooks that run when you create or update the AgentCore Runtime,
-    before any sessions are created.
-    """
-
-class RuntimeHooksConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `RuntimeHooksConfiguration`."""
-
-    build: BuildLifecycleHooks | BuildLifecycleHooksDict | None
-    """
-    The hooks that run when you create or update the AgentCore Runtime,
-    before any sessions are created.
-    """
-
-@dataclass(kw_only=True)
-class RuntimeMetadataConfiguration(_SerdeShape):
-    """Configuration for microVM metadata service settings."""
-
-    require_mmdsv2: bool
-    """
-    Enables MMDSv2 (microVM Metadata Service Version 2) requirement for the
-    agent runtime. When set to `true`, the runtime microVM will only accept
-    MMDSv2 requests.
-    """
-
-class RuntimeMetadataConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `RuntimeMetadataConfiguration`."""
-
-    require_mmdsv2: Required[bool]
-    """
-    Enables MMDSv2 (microVM Metadata Service Version 2) requirement for the
-    agent runtime. When set to `true`, the runtime microVM will only accept
-    MMDSv2 requests.
-    """
-
-@dataclass(kw_only=True)
-class RuntimeTargetConfiguration(_SerdeShape):
-    """
-    Configuration for an AgentCore Runtime target. Specifies the agent
-    runtime to route requests to via HTTP.
-    """
-
-    arn: str
-    """
-    The Amazon Resource Name (ARN) of the AgentCore Runtime to route
-    requests to.
-    """
-    qualifier: str | None = ...
-    """
-    The qualifier for the agent runtime, used to target a specific endpoint
-    version. If not specified, the default endpoint is used.
-    """
-    schema: HttpApiSchemaConfiguration | None = ...
-    """
-    The API schema configuration that defines the structure of the runtime
-    target's API.
-    """
-
-class RuntimeTargetConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `RuntimeTargetConfiguration`."""
-
-    arn: Required[str]
-    """
-    The Amazon Resource Name (ARN) of the AgentCore Runtime to route
-    requests to.
-    """
-    qualifier: str | None
-    """
-    The qualifier for the agent runtime, used to target a specific endpoint
-    version. If not specified, the default endpoint is used.
-    """
-    schema: HttpApiSchemaConfiguration | HttpApiSchemaConfigurationDict | None
-    """
-    The API schema configuration that defines the structure of the runtime
-    target's API.
-    """
-
-@dataclass(kw_only=True)
-class S3BucketMountConfiguration(_SerdeShape):
-    """
-    Mounts an Amazon S3 bucket in the AgentCore Runtime with Mountpoint for
-    Amazon S3. Files under the mount path map to objects in the bucket.
-    """
-
-    bucket: str
-    """
-    The name of the S3 bucket to mount. You can specify a general purpose
-    bucket or a directory bucket.
-    """
-    mount_path: str
-    """
-    The mount path for the S3 bucket inside the AgentCore Runtime. The path
-    must be under `/mnt` with exactly one subdirectory level (for example,
-    `/mnt/data`).
-    """
-    prefix: str | None = ...
-    """
-    The key prefix to mount. Only objects under this prefix are visible at
-    the mount path. To give each session its own prefix, include
-    `{runtimeSessionId}` (for example, `data/{runtimeSessionId}/`). If you
-    omit the prefix, the whole bucket is mounted.
-    """
-    s3_bucket_owner: str | None = ...
-    """
-    The AWS account ID that must own the bucket. If you omit it, the bucket
-    must be owned by the account that owns the AgentCore Runtime.
-    """
-    s3_bucket_region: str | None = ...
-    """
-    The AWS Region of the S3 bucket. If you omit it, the bucket must be in
-    the same Region as the AgentCore Runtime.
-    """
-
-class S3BucketMountConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `S3BucketMountConfiguration`."""
-
-    bucket: Required[str]
-    """
-    The name of the S3 bucket to mount. You can specify a general purpose
-    bucket or a directory bucket.
-    """
-    mount_path: Required[str]
-    """
-    The mount path for the S3 bucket inside the AgentCore Runtime. The path
-    must be under `/mnt` with exactly one subdirectory level (for example,
-    `/mnt/data`).
-    """
-    prefix: str | None
-    """
-    The key prefix to mount. Only objects under this prefix are visible at
-    the mount path. To give each session its own prefix, include
-    `{runtimeSessionId}` (for example, `data/{runtimeSessionId}/`). If you
-    omit the prefix, the whole bucket is mounted.
-    """
-    s3_bucket_owner: str | None
-    """
-    The AWS account ID that must own the bucket. If you omit it, the bucket
-    must be owned by the account that owns the AgentCore Runtime.
-    """
-    s3_bucket_region: str | None
-    """
-    The AWS Region of the S3 bucket. If you omit it, the bucket must be in
-    the same Region as the AgentCore Runtime.
-    """
-
-@dataclass(kw_only=True)
-class S3CertificateConfiguration(_SerdeShape):
-    """
-    A reference to a PEM-encoded private CA certificate stored as an Amazon
-    S3 object.
-    """
-
-    uri: str
-    """
-    The URI of the Amazon S3 object that contains the PEM-encoded
-    certificate.
-    """
-    bucket_owner_account_id: str | None = ...
-    """
-    The account ID of the Amazon S3 bucket owner. This ID is used for
-    cross-account access to the bucket.
-    """
-
-class S3CertificateConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `S3CertificateConfiguration`."""
-
-    uri: Required[str]
-    """
-    The URI of the Amazon S3 object that contains the PEM-encoded
-    certificate.
-    """
-    bucket_owner_account_id: str | None
-    """
-    The account ID of the Amazon S3 bucket owner. This ID is used for
-    cross-account access to the bucket.
-    """
-
-@dataclass(kw_only=True)
-class S3Configuration(_SerdeShape):
-    """
-    The Amazon S3 configuration for a gateway. This structure defines how
-    the gateway accesses files in Amazon S3.
-    """
-
-    uri: str | None = ...
-    """
-    The URI of the Amazon S3 object. This URI specifies the location of the
-    object in Amazon S3.
-    """
-    bucket_owner_account_id: str | None = ...
-    """
-    The account ID of the Amazon S3 bucket owner. This ID is used for
-    cross-account access to the bucket.
-    """
-
-class S3ConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `S3Configuration`."""
-
-    uri: str | None
-    """
-    The URI of the Amazon S3 object. This URI specifies the location of the
-    object in Amazon S3.
-    """
-    bucket_owner_account_id: str | None
-    """
-    The account ID of the Amazon S3 bucket owner. This ID is used for
-    cross-account access to the bucket.
-    """
-
-@dataclass(kw_only=True)
-class S3FilesAccessPointConfiguration(_SerdeShape):
-    """
-    Configuration for an Amazon S3 Files access point filesystem mounted
-    into the AgentCore Runtime. S3 Files access points provide shared file
-    storage accessible from your AgentCore Runtime sessions.
-    """
-
-    access_point_arn: str
-    """
-    The ARN of the S3 Files access point to mount into the AgentCore
-    Runtime.
-    """
-    mount_path: str
-    """
-    The mount path for the S3 Files access point inside the AgentCore
-    Runtime. The path must be under `/mnt` with exactly one subdirectory
-    level (for example, `/mnt/data`).
-    """
-
-class S3FilesAccessPointConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `S3FilesAccessPointConfiguration`."""
-
-    access_point_arn: Required[str]
-    """
-    The ARN of the S3 Files access point to mount into the AgentCore
-    Runtime.
-    """
-    mount_path: Required[str]
-    """
-    The mount path for the S3 Files access point inside the AgentCore
-    Runtime. The path must be under `/mnt` with exactly one subdirectory
-    level (for example, `/mnt/data`).
-    """
-
-@dataclass(kw_only=True)
-class S3FilesConfiguration(_SerdeShape):
-    """
-    The configuration for mounting an Amazon Simple Storage Service (Amazon
-    S3) Files access point that you own into a session.
-    """
-
-    access_point_arn: str
-    """
-    The Amazon Resource Name (ARN) of the Amazon Simple Storage Service
-    (Amazon S3) Files access point to mount.
-    """
-    mount_path: str
-    """
-    The absolute path within the session at which the access point is
-    mounted, for example `/mnt/s3data`. Each mount path must be unique
-    across all file system configurations in the session.
-    """
-    file_system_arn: str
-    """
-    The Amazon Resource Name (ARN) of the Amazon Simple Storage Service
-    (Amazon S3) Files file system that owns the access point.
-    """
-
-class S3FilesConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `S3FilesConfiguration`."""
-
-    access_point_arn: Required[str]
-    """
-    The Amazon Resource Name (ARN) of the Amazon Simple Storage Service
-    (Amazon S3) Files access point to mount.
-    """
-    mount_path: Required[str]
-    """
-    The absolute path within the session at which the access point is
-    mounted, for example `/mnt/s3data`. Each mount path must be unique
-    across all file system configurations in the session.
-    """
-    file_system_arn: Required[str]
-    """
-    The Amazon Resource Name (ARN) of the Amazon Simple Storage Service
-    (Amazon S3) Files file system that owns the access point.
-    """
-
-@dataclass(kw_only=True)
-class S3Location(_SerdeShape):
-    """
-    The Amazon S3 location for storing data. This structure defines where in
-    Amazon S3 data is stored.
-    """
-
-    bucket: str
-    """The name of the Amazon S3 bucket. This bucket contains the stored data."""
-    prefix: str
-    """
-    The prefix for objects in the Amazon S3 bucket. This prefix is added to
-    the object keys to organize the data.
-    """
-    version_id: str | None = ...
-    """
-    The version ID of the Amazon Amazon S3 object. If not specified, the
-    latest version of the object is used.
-    """
-
-class S3LocationDict(TypedDict, total=False):
-    """Dictionary form of `S3Location`."""
-
-    bucket: Required[str]
-    """The name of the Amazon S3 bucket. This bucket contains the stored data."""
-    prefix: Required[str]
-    """
-    The prefix for objects in the Amazon S3 bucket. This prefix is added to
-    the object keys to organize the data.
-    """
-    version_id: str | None
-    """
-    The version ID of the Amazon Amazon S3 object. If not specified, the
-    latest version of the object is used.
-    """
-
-@dataclass(kw_only=True)
-class S3Source(_SerdeShape):
-    """Amazon S3 location of a JSONL file containing dataset examples."""
-
-    s3_uri: str
-    """
-    Amazon S3 URI of the JSONL file (for example,
-    `s3://my-bucket/path/to/examples.jsonl`).
-    """
-
-class S3SourceDict(TypedDict, total=False):
-    """Dictionary form of `S3Source`."""
-
-    s3_uri: Required[str]
-    """
-    Amazon S3 URI of the JSONL file (for example,
-    `s3://my-bucket/path/to/examples.jsonl`).
-    """
-
-@dataclass(kw_only=True)
-class SalesforceOauth2ProviderConfigInput(_SerdeShape):
-    """Input configuration for a Salesforce OAuth2 provider."""
-
-    client_id: str
-    """The client ID for the Salesforce OAuth2 provider."""
-    client_secret: str = ...
-    """The client secret for the Salesforce OAuth2 provider."""
-    client_secret_config: SecretReference | None = ...
-    """
-    A reference to the Amazon Web Services Secrets Manager secret that
-    stores the client secret. This includes the secret ID and the JSON key
-    used to extract the client secret value from the secret. Required when
-    `clientSecretSource` is set to `EXTERNAL`.
-    """
-    client_secret_source: str | None = ...
-    """
-    The source type of the client secret. Use `MANAGED` if the secret is
-    managed by the service, or `EXTERNAL` if you manage the secret yourself
-    in Amazon Web Services Secrets Manager.
-    """
-
-class SalesforceOauth2ProviderConfigInputDict(TypedDict, total=False):
-    """Dictionary form of `SalesforceOauth2ProviderConfigInput`."""
-
-    client_id: Required[str]
-    """The client ID for the Salesforce OAuth2 provider."""
-    client_secret: str | None
-    """The client secret for the Salesforce OAuth2 provider."""
-    client_secret_config: SecretReference | SecretReferenceDict | None
-    """
-    A reference to the Amazon Web Services Secrets Manager secret that
-    stores the client secret. This includes the secret ID and the JSON key
-    used to extract the client secret value from the secret. Required when
-    `clientSecretSource` is set to `EXTERNAL`.
-    """
-    client_secret_source: str | None
-    """
-    The source type of the client secret. Use `MANAGED` if the secret is
-    managed by the service, or `EXTERNAL` if you manage the secret yourself
-    in Amazon Web Services Secrets Manager.
-    """
-
-@dataclass(kw_only=True)
-class SalesforceOauth2ProviderConfigOutput(_SerdeShape):
-    """Output configuration for a Salesforce OAuth2 provider."""
-
-    oauth_discovery: Oauth2Discovery
-    """The OAuth2 discovery information for the Salesforce provider."""
-    client_id: str | None = ...
-    """The client ID for the Salesforce OAuth2 provider."""
-
-@dataclass(kw_only=True)
-class SamplingConfig(_SerdeShape):
-    """
-    The configuration that controls what percentage of agent traces are
-    sampled for evaluation to manage evaluation volume and costs.
-    """
-
-    sampling_percentage: float
-    """
-    The percentage of agent traces to sample for evaluation, ranging from
-    0.01% to 100%.
-    """
-
-class SamplingConfigDict(TypedDict, total=False):
-    """Dictionary form of `SamplingConfig`."""
-
-    sampling_percentage: Required[float]
-    """
-    The percentage of agent traces to sample for evaluation, ranging from
-    0.01% to 100%.
-    """
-
-@dataclass(kw_only=True)
-class SchemaDefinition(_SerdeShape):
-    """
-    A schema definition for a gateway target. This structure defines the
-    structure of the API that the target exposes.
-    """
-
-    type: str
-    """
-    The type of the schema definition. This field specifies the data type of
-    the schema.
-    """
-    properties: dict[str, SchemaDefinition] | None = ...
-    """
-    The properties of the schema definition. These properties define the
-    fields in the schema.
-    """
-    required: list[str] | None = ...
-    """
-    The required fields in the schema definition. These fields must be
-    provided when using the schema.
-    """
-    items: SchemaDefinition | None = ...
-    """
-    The items in the schema definition. This field is used for array types
-    to define the structure of the array elements.
-    """
-    description: str | None = ...
-    """
-    The description of the schema definition. This description provides
-    information about the purpose and usage of the schema.
-    """
-
-class SchemaDefinitionDict(TypedDict, total=False):
-    """Dictionary form of `SchemaDefinition`."""
-
-    type: Required[str]
-    """
-    The type of the schema definition. This field specifies the data type of
-    the schema.
-    """
-    properties: Mapping[str, SchemaDefinition | SchemaDefinitionDict] | None
-    """
-    The properties of the schema definition. These properties define the
-    fields in the schema.
-    """
-    required: Sequence[str] | None
-    """
-    The required fields in the schema definition. These fields must be
-    provided when using the schema.
-    """
-    items: SchemaDefinition | SchemaDefinitionDict | None
-    """
-    The items in the schema definition. This field is used for array types
-    to define the structure of the array elements.
-    """
-    description: str | None
-    """
-    The description of the schema definition. This description provides
-    information about the purpose and usage of the schema.
-    """
-
-class SchemaType(UnknownEnumMixin, StrEnum):
-    STRING = "string"
-    NUMBER = "number"
-    OBJECT = "object"
-    ARRAY = "array"
-    BOOLEAN = "boolean"
-    INTEGER = "integer"
-
-class SearchType(UnknownEnumMixin, StrEnum):
-    SEMANTIC = "SEMANTIC"
-
-@dataclass(kw_only=True)
-class Secret(_SerdeShape):
-    """
-    Contains information about a secret in Amazon Web Services Secrets
-    Manager.
-    """
-
-    secret_arn: str
-    """
-    The Amazon Resource Name (ARN) of the secret in Amazon Web Services
-    Secrets Manager.
-    """

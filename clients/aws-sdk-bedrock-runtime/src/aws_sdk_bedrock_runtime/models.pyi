@@ -9,7 +9,7 @@ from typing import Required, Self, TypedDict, Union
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.documents import Document
 from smithy_core.exceptions import ModeledError
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
@@ -37,12 +37,12 @@ class AccessDeniedException(ServiceError, _SerdeShape):
     in the Amazon Bedrock User Guide
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -782,12 +782,12 @@ class CitationSourceContentDelta(_SerdeShape):
 class ConflictException(ServiceError, _SerdeShape):
     """Error occurred because of a conflict while performing an operation."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass
@@ -1256,6 +1256,17 @@ class ConverseInput(_SerdeShape):
     you include no `guardContent` blocks, the guardrail operates on all
     messages in the request body and in any included prompt resource.
     """
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
     additional_model_request_fields: Document | None = ...
     """
     Additional inference parameters that the model supports, beyond the base
@@ -1371,6 +1382,17 @@ class ConverseInputDict(TypedDict, total=False):
     the `messages` field, the guardrail operates only on those messages. If
     you include no `guardContent` blocks, the guardrail operates on all
     messages in the request body and in any included prompt resource.
+    """
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
     """
     additional_model_request_fields: Document | None
     """
@@ -1561,6 +1583,17 @@ class ConverseStreamInput(_SerdeShape):
     you include no `guardContent` blocks, the guardrail operates on all
     messages in the request body and in any included prompt resource.
     """
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
     additional_model_request_fields: Document | None = ...
     """
     Additional inference parameters that the model supports, beyond the base
@@ -1678,6 +1711,17 @@ class ConverseStreamInputDict(TypedDict, total=False):
     the `messages` field, the guardrail operates only on those messages. If
     you include no `guardContent` blocks, the guardrail operates on all
     messages in the request body and in any included prompt resource.
+    """
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
     """
     additional_model_request_fields: Document | None
     """
@@ -4203,12 +4247,12 @@ class InternalServerException(ServiceError, _SerdeShape):
     in the Amazon Bedrock User Guide
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4349,6 +4393,17 @@ class InvokeModelInput(_SerdeShape):
     """Specifies the processing tier type used for serving the request."""
     request_metadata: str | None = ...
     """Key-value pairs that you can use to filter invocation logs."""
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
 
 class InvokeModelInputDict(TypedDict, total=False):
     """Dictionary form of `InvokeModelInput`."""
@@ -4442,6 +4497,17 @@ class InvokeModelInputDict(TypedDict, total=False):
     """Specifies the processing tier type used for serving the request."""
     request_metadata: str | None
     """Key-value pairs that you can use to filter invocation logs."""
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
 
 @dataclass(kw_only=True)
 class InvokeModelOutput(_SerdeShape):
@@ -4730,6 +4796,17 @@ class InvokeModelWithResponseStreamInput(_SerdeShape):
     """Specifies the processing tier type used for serving the request."""
     request_metadata: str | None = ...
     """Key-value pairs that you can use to filter invocation logs."""
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
 
 class InvokeModelWithResponseStreamInputDict(TypedDict, total=False):
     """Dictionary form of `InvokeModelWithResponseStreamInput`."""
@@ -4823,6 +4900,17 @@ class InvokeModelWithResponseStreamInputDict(TypedDict, total=False):
     """Specifies the processing tier type used for serving the request."""
     request_metadata: str | None
     """Key-value pairs that you can use to filter invocation logs."""
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
 
 @dataclass(kw_only=True)
 class InvokeModelWithResponseStreamOutput(_SerdeShape):
@@ -5005,12 +5093,12 @@ class ModelErrorException(ServiceError, _SerdeShape):
     """The original status code."""
     resource_name: str | None = ...
     """The resource name."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5023,12 +5111,12 @@ class ModelNotReadyException(ServiceError, _SerdeShape):
     in the *AWS SDKs and Tools* reference guide.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5039,12 +5127,12 @@ class ModelStreamErrorException(ServiceError, _SerdeShape):
     """The original status code."""
     original_message: str | None = ...
     """The original message."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5054,12 +5142,12 @@ class ModelTimeoutException(ServiceError, _SerdeShape):
     timeout length.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5380,12 +5468,12 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
     in the Amazon Bedrock User Guide
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass
@@ -5581,12 +5669,12 @@ class ServiceQuotaExceededException(ServiceError, _SerdeShape):
     You can resubmit your request later.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5620,12 +5708,12 @@ class ServiceUnavailableException(ServiceError, _SerdeShape):
     in the Amazon Bedrock User Guide
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class SortAsyncInvocationBy(UnknownEnumMixin, StrEnum):
@@ -5843,12 +5931,12 @@ class ThrottlingException(ServiceError, _SerdeShape):
     in the Amazon Bedrock User Guide
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -6445,12 +6533,12 @@ class ValidationException(ServiceError, _SerdeShape):
     in the Amazon Bedrock User Guide
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)

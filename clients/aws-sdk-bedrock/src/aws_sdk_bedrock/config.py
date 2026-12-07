@@ -37,6 +37,8 @@ from smithy_core.interfaces import (
 from smithy_core.interfaces.auth import AuthScheme, AuthSchemeResolver
 from smithy_core.interfaces.identity import IdentityResolver
 from smithy_core.shapes import ShapeID
+from smithy_http.auth.bearer import BearerAuthScheme
+from smithy_http.identity import TokenIdentity, TokenIdentityProperties
 from smithy_http.urllib3 import Urllib3HTTPClient
 
 from ._private.endpoints import BDD
@@ -47,6 +49,8 @@ from .auth import HTTPAuthSchemeResolver
 if TYPE_CHECKING:
     from smithy_core.interceptors import Interceptor
     from .models import (
+        ArchiveProjectInput,
+        ArchiveProjectOutput,
         BatchDeleteAdvancedPromptOptimizationJobInput,
         BatchDeleteAdvancedPromptOptimizationJobOutput,
         BatchDeleteEvaluationJobInput,
@@ -85,10 +89,14 @@ if TYPE_CHECKING:
         CreateModelImportJobOutput,
         CreateModelInvocationJobInput,
         CreateModelInvocationJobOutput,
+        CreateProjectInput,
+        CreateProjectOutput,
         CreatePromptRouterInput,
         CreatePromptRouterOutput,
         CreateProvisionedModelThroughputInput,
         CreateProvisionedModelThroughputOutput,
+        DeleteAccountDataRetentionStorageInput,
+        DeleteAccountDataRetentionStorageOutput,
         DeleteAutomatedReasoningPolicyBuildWorkflowInput,
         DeleteAutomatedReasoningPolicyBuildWorkflowOutput,
         DeleteAutomatedReasoningPolicyInput,
@@ -113,6 +121,10 @@ if TYPE_CHECKING:
         DeleteMarketplaceModelEndpointOutput,
         DeleteModelInvocationLoggingConfigurationInput,
         DeleteModelInvocationLoggingConfigurationOutput,
+        DeleteOrganizationDataRetentionStorageInput,
+        DeleteOrganizationDataRetentionStorageOutput,
+        DeleteProjectDataRetentionStorageInput,
+        DeleteProjectDataRetentionStorageOutput,
         DeletePromptRouterInput,
         DeletePromptRouterOutput,
         DeleteProvisionedModelThroughputInput,
@@ -125,6 +137,8 @@ if TYPE_CHECKING:
         ExportAutomatedReasoningPolicyVersionOutput,
         GetAccountDataRetentionInput,
         GetAccountDataRetentionOutput,
+        GetAccountDataRetentionStorageInput,
+        GetAccountDataRetentionStorageOutput,
         GetAdvancedPromptOptimizationJobInput,
         GetAdvancedPromptOptimizationJobOutput,
         GetAutomatedReasoningPolicyAnnotationsInput,
@@ -169,12 +183,26 @@ if TYPE_CHECKING:
         GetModelInvocationJobOutput,
         GetModelInvocationLoggingConfigurationInput,
         GetModelInvocationLoggingConfigurationOutput,
+        GetOrganizationDataRetentionStorageInput,
+        GetOrganizationDataRetentionStorageOutput,
+        GetProjectDataRetentionStorageInput,
+        GetProjectDataRetentionStorageOutput,
+        GetProjectInput,
+        GetProjectOutput,
         GetPromptRouterInput,
         GetPromptRouterOutput,
         GetProvisionedModelThroughputInput,
         GetProvisionedModelThroughputOutput,
         GetResourcePolicyInput,
         GetResourcePolicyOutput,
+        GetTrustedAccessProgramAccountEnrollmentInput,
+        GetTrustedAccessProgramAccountEnrollmentOutput,
+        GetTrustedAccessProgramInput,
+        GetTrustedAccessProgramOrganizationEnrollmentInput,
+        GetTrustedAccessProgramOrganizationEnrollmentOutput,
+        GetTrustedAccessProgramOutput,
+        GetTrustedAccessProgramProjectEnrollmentInput,
+        GetTrustedAccessProgramProjectEnrollmentOutput,
         GetUseCaseForModelAccessInput,
         GetUseCaseForModelAccessOutput,
         ListAdvancedPromptOptimizationJobsInput,
@@ -215,20 +243,36 @@ if TYPE_CHECKING:
         ListModelImportJobsOutput,
         ListModelInvocationJobsInput,
         ListModelInvocationJobsOutput,
+        ListProjectsInput,
+        ListProjectsOutput,
         ListPromptRoutersInput,
         ListPromptRoutersOutput,
         ListProvisionedModelThroughputsInput,
         ListProvisionedModelThroughputsOutput,
         ListTagsForResourceInput,
         ListTagsForResourceOutput,
+        ListTrustedAccessProgramsInput,
+        ListTrustedAccessProgramsOutput,
         PutAccountDataRetentionInput,
         PutAccountDataRetentionOutput,
+        PutAccountDataRetentionStorageInput,
+        PutAccountDataRetentionStorageOutput,
         PutEnforcedGuardrailConfigurationInput,
         PutEnforcedGuardrailConfigurationOutput,
         PutModelInvocationLoggingConfigurationInput,
         PutModelInvocationLoggingConfigurationOutput,
+        PutOrganizationDataRetentionStorageInput,
+        PutOrganizationDataRetentionStorageOutput,
+        PutProjectDataRetentionStorageInput,
+        PutProjectDataRetentionStorageOutput,
         PutResourcePolicyInput,
         PutResourcePolicyOutput,
+        PutTrustedAccessProgramAccountEnrollmentInput,
+        PutTrustedAccessProgramAccountEnrollmentOutput,
+        PutTrustedAccessProgramOrganizationEnrollmentInput,
+        PutTrustedAccessProgramOrganizationEnrollmentOutput,
+        PutTrustedAccessProgramProjectEnrollmentInput,
+        PutTrustedAccessProgramProjectEnrollmentOutput,
         PutUseCaseForModelAccessInput,
         PutUseCaseForModelAccessOutput,
         RegisterMarketplaceModelEndpointInput,
@@ -237,6 +281,12 @@ if TYPE_CHECKING:
         StartAutomatedReasoningPolicyBuildWorkflowOutput,
         StartAutomatedReasoningPolicyTestWorkflowInput,
         StartAutomatedReasoningPolicyTestWorkflowOutput,
+        StartTrustedAccessProgramAccountApplicationInput,
+        StartTrustedAccessProgramAccountApplicationOutput,
+        StartTrustedAccessProgramOrganizationApplicationInput,
+        StartTrustedAccessProgramOrganizationApplicationOutput,
+        StartTrustedAccessProgramProjectApplicationInput,
+        StartTrustedAccessProgramProjectApplicationOutput,
         StopAdvancedPromptOptimizationJobInput,
         StopAdvancedPromptOptimizationJobOutput,
         StopEvaluationJobInput,
@@ -261,11 +311,14 @@ if TYPE_CHECKING:
         UpdateGuardrailOutput,
         UpdateMarketplaceModelEndpointInput,
         UpdateMarketplaceModelEndpointOutput,
+        UpdateProjectInput,
+        UpdateProjectOutput,
         UpdateProvisionedModelThroughputInput,
         UpdateProvisionedModelThroughputOutput,
     )
 
     _ServiceInterceptor = Union[
+        Interceptor[ArchiveProjectInput, ArchiveProjectOutput, Any, Any],
         Interceptor[
             BatchDeleteAdvancedPromptOptimizationJobInput,
             BatchDeleteAdvancedPromptOptimizationJobOutput,
@@ -343,10 +396,17 @@ if TYPE_CHECKING:
         Interceptor[
             CreateModelInvocationJobInput, CreateModelInvocationJobOutput, Any, Any
         ],
+        Interceptor[CreateProjectInput, CreateProjectOutput, Any, Any],
         Interceptor[CreatePromptRouterInput, CreatePromptRouterOutput, Any, Any],
         Interceptor[
             CreateProvisionedModelThroughputInput,
             CreateProvisionedModelThroughputOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DeleteAccountDataRetentionStorageInput,
+            DeleteAccountDataRetentionStorageOutput,
             Any,
             Any,
         ],
@@ -404,6 +464,18 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[
+            DeleteOrganizationDataRetentionStorageInput,
+            DeleteOrganizationDataRetentionStorageOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DeleteProjectDataRetentionStorageInput,
+            DeleteProjectDataRetentionStorageOutput,
+            Any,
+            Any,
+        ],
         Interceptor[DeletePromptRouterInput, DeletePromptRouterOutput, Any, Any],
         Interceptor[
             DeleteProvisionedModelThroughputInput,
@@ -426,6 +498,12 @@ if TYPE_CHECKING:
         ],
         Interceptor[
             GetAccountDataRetentionInput, GetAccountDataRetentionOutput, Any, Any
+        ],
+        Interceptor[
+            GetAccountDataRetentionStorageInput,
+            GetAccountDataRetentionStorageOutput,
+            Any,
+            Any,
         ],
         Interceptor[
             GetAdvancedPromptOptimizationJobInput,
@@ -508,6 +586,19 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[
+            GetOrganizationDataRetentionStorageInput,
+            GetOrganizationDataRetentionStorageOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[GetProjectInput, GetProjectOutput, Any, Any],
+        Interceptor[
+            GetProjectDataRetentionStorageInput,
+            GetProjectDataRetentionStorageOutput,
+            Any,
+            Any,
+        ],
         Interceptor[GetPromptRouterInput, GetPromptRouterOutput, Any, Any],
         Interceptor[
             GetProvisionedModelThroughputInput,
@@ -516,6 +607,27 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[GetResourcePolicyInput, GetResourcePolicyOutput, Any, Any],
+        Interceptor[
+            GetTrustedAccessProgramInput, GetTrustedAccessProgramOutput, Any, Any
+        ],
+        Interceptor[
+            GetTrustedAccessProgramAccountEnrollmentInput,
+            GetTrustedAccessProgramAccountEnrollmentOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            GetTrustedAccessProgramOrganizationEnrollmentInput,
+            GetTrustedAccessProgramOrganizationEnrollmentOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            GetTrustedAccessProgramProjectEnrollmentInput,
+            GetTrustedAccessProgramProjectEnrollmentOutput,
+            Any,
+            Any,
+        ],
         Interceptor[
             GetUseCaseForModelAccessInput, GetUseCaseForModelAccessOutput, Any, Any
         ],
@@ -584,6 +696,7 @@ if TYPE_CHECKING:
         Interceptor[
             ListModelInvocationJobsInput, ListModelInvocationJobsOutput, Any, Any
         ],
+        Interceptor[ListProjectsInput, ListProjectsOutput, Any, Any],
         Interceptor[ListPromptRoutersInput, ListPromptRoutersOutput, Any, Any],
         Interceptor[
             ListProvisionedModelThroughputsInput,
@@ -593,7 +706,16 @@ if TYPE_CHECKING:
         ],
         Interceptor[ListTagsForResourceInput, ListTagsForResourceOutput, Any, Any],
         Interceptor[
+            ListTrustedAccessProgramsInput, ListTrustedAccessProgramsOutput, Any, Any
+        ],
+        Interceptor[
             PutAccountDataRetentionInput, PutAccountDataRetentionOutput, Any, Any
+        ],
+        Interceptor[
+            PutAccountDataRetentionStorageInput,
+            PutAccountDataRetentionStorageOutput,
+            Any,
+            Any,
         ],
         Interceptor[
             PutEnforcedGuardrailConfigurationInput,
@@ -607,7 +729,37 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[
+            PutOrganizationDataRetentionStorageInput,
+            PutOrganizationDataRetentionStorageOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            PutProjectDataRetentionStorageInput,
+            PutProjectDataRetentionStorageOutput,
+            Any,
+            Any,
+        ],
         Interceptor[PutResourcePolicyInput, PutResourcePolicyOutput, Any, Any],
+        Interceptor[
+            PutTrustedAccessProgramAccountEnrollmentInput,
+            PutTrustedAccessProgramAccountEnrollmentOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            PutTrustedAccessProgramOrganizationEnrollmentInput,
+            PutTrustedAccessProgramOrganizationEnrollmentOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            PutTrustedAccessProgramProjectEnrollmentInput,
+            PutTrustedAccessProgramProjectEnrollmentOutput,
+            Any,
+            Any,
+        ],
         Interceptor[
             PutUseCaseForModelAccessInput, PutUseCaseForModelAccessOutput, Any, Any
         ],
@@ -626,6 +778,24 @@ if TYPE_CHECKING:
         Interceptor[
             StartAutomatedReasoningPolicyTestWorkflowInput,
             StartAutomatedReasoningPolicyTestWorkflowOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            StartTrustedAccessProgramAccountApplicationInput,
+            StartTrustedAccessProgramAccountApplicationOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            StartTrustedAccessProgramOrganizationApplicationInput,
+            StartTrustedAccessProgramOrganizationApplicationOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            StartTrustedAccessProgramProjectApplicationInput,
+            StartTrustedAccessProgramProjectApplicationOutput,
             Any,
             Any,
         ],
@@ -675,6 +845,7 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[UpdateProjectInput, UpdateProjectOutput, Any, Any],
         Interceptor[
             UpdateProvisionedModelThroughputInput,
             UpdateProvisionedModelThroughputOutput,
@@ -701,6 +872,10 @@ class _BedrockConfigOverrides(AwsConfigOverrides, total=False):
     auth_scheme_resolver: AuthSchemeResolver | None
     use_dualstack_endpoint: bool | None
     use_fips_endpoint: bool | None
+    token: str | None
+    token_identity_resolver: (
+        IdentityResolver[TokenIdentity, TokenIdentityProperties] | None
+    )
 
 
 @dataclass(kw_only=True, repr=False, init=False)
@@ -768,14 +943,13 @@ class BedrockConfig(AwsConfig):
     aws_session_token: str | None = None
     """The session token used with temporary AWS credentials."""
 
-    user_agent_extra: str | None = None
-    """Additional suffix to be added to the User-Agent header."""
+    token: str | None = None
+    """The bearer token to send along with requests."""
 
-    sdk_ua_app_id: str | None = None
-    """
-    A unique and opaque application ID that is appended to the User-Agent
-    header.
-    """
+    token_identity_resolver: (
+        IdentityResolver[TokenIdentity, TokenIdentityProperties] | None
+    ) = None
+    """Resolves the bearer token."""
 
     _FIELDS: ClassVar[dict[str, FieldSpec]] = {
         "use_dualstack_endpoint": FieldSpec(
@@ -789,8 +963,8 @@ class BedrockConfig(AwsConfig):
         "aws_access_key_id": FieldSpec(default=None),
         "aws_secret_access_key": FieldSpec(default=None),
         "aws_session_token": FieldSpec(default=None),
-        "user_agent_extra": FieldSpec(default=None),
-        "sdk_ua_app_id": FieldSpec(default=None),
+        "token": FieldSpec(default=None),
+        "token_identity_resolver": FieldSpec(default=None),
         **AwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
             default=None, resolver=EndpointUriResolver("bedrock").program
@@ -806,12 +980,18 @@ class BedrockConfig(AwsConfig):
         ),
         "auth_schemes": FieldSpec(
             default_factory=lambda: {
-                ShapeID("aws.auth#sigv4"): SigV4AuthScheme(service="bedrock")
+                ShapeID("aws.auth#sigv4"): SigV4AuthScheme(service="bedrock"),
+                ShapeID("smithy.api#httpBearerAuth"): BearerAuthScheme(),
             }
         ),
         "auth_scheme_resolver": FieldSpec(default_factory=HTTPAuthSchemeResolver),
         "transport": FieldSpec(default_factory=lambda: Urllib3HTTPClient()),
     }
+
+    _SHARED_FIELDS: ClassVar[tuple[str, ...]] = (
+        *AwsConfig._SHARED_FIELDS,
+        "token_identity_resolver",
+    )
 
     def set_auth_scheme(self, scheme: AuthScheme[Any, Any, Any, Any]) -> None:
         """

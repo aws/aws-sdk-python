@@ -29,24 +29,41 @@ from aws_sdk_sts.models import (
     GetCallerIdentityInput,
     GetCallerIdentityInputDict,
     GetCallerIdentityOutput,
+    GetCertificateInput,
+    GetCertificateInputDict,
+    GetCertificateOutput,
     GetDelegatedAccessTokenInput,
     GetDelegatedAccessTokenInputDict,
     GetDelegatedAccessTokenOutput,
     GetFederationTokenInput,
     GetFederationTokenInputDict,
     GetFederationTokenOutput,
+    GetScopedCredentialsInput,
+    GetScopedCredentialsInputDict,
+    GetScopedCredentialsOutput,
     GetSessionTokenInput,
     GetSessionTokenInputDict,
     GetSessionTokenOutput,
+    GetTrustBundlesInput,
+    GetTrustBundlesInputDict,
+    GetTrustBundlesOutput,
     GetWebIdentityTokenInput,
     GetWebIdentityTokenInputDict,
     GetWebIdentityTokenOutput,
+    IssueWorkloadIdentityContextInput,
+    IssueWorkloadIdentityContextInputDict,
+    IssueWorkloadIdentityContextOutput,
+    OriginIdentity,
     PolicyDescriptorType,
     PolicyDescriptorTypeDict,
     ProvidedContext,
     ProvidedContextDict,
+    ScopedSession,
     Tag,
     TagDict,
+    TransactionContext,
+    TrustBundleEntry,
+    TrustedIdentityPropagationContext,
 )
 
 
@@ -73,39 +90,52 @@ GetAccessKeyInfoInput()
 GetAccessKeyInfoOutput()
 GetCallerIdentityInput()
 GetCallerIdentityOutput()
+GetCertificateInput()
+GetCertificateOutput()
 GetDelegatedAccessTokenInput()
 GetDelegatedAccessTokenOutput()
 GetFederationTokenInput()
 GetFederationTokenOutput()
+GetScopedCredentialsInput()
+GetScopedCredentialsOutput()
 GetSessionTokenInput()
 GetSessionTokenOutput()
+GetTrustBundlesInput()
+GetTrustBundlesOutput()
 GetWebIdentityTokenInput()
 GetWebIdentityTokenOutput()
+IssueWorkloadIdentityContextInput()
+IssueWorkloadIdentityContextOutput(provided_context=_, subject=_)
+OriginIdentity()
 PolicyDescriptorType()
 ProvidedContext()
+ScopedSession(scoped_session_id=_, arn=_)
 Tag(key=_, value=_)
+TransactionContext()
+TrustBundleEntry(trust_domain=_, bundle=_)
+TrustedIdentityPropagationContext()
 _params_0: AssumeRoleInputDict = {"role_arn": _, "role_session_name": _}
 _params_1: AssumeRoleWithSAMLInputDict = {
     "role_arn": _,
     "principal_arn": _,
     "saml_assertion": _,
 }
-_params_2: AssumeRoleWithWebIdentityInputDict = {
-    "role_arn": _,
-    "role_session_name": _,
-    "web_identity_token": _,
-}
+_params_2: AssumeRoleWithWebIdentityInputDict = {"role_arn": _, "web_identity_token": _}
 _params_3: AssumeRootInputDict = {"target_principal": _, "task_policy_arn": _}
 _params_4: DecodeAuthorizationMessageInputDict = {"encoded_message": _}
 _params_5: GetAccessKeyInfoInputDict = {"access_key_id": _}
 _params_6: GetCallerIdentityInputDict = {}
-_params_7: GetDelegatedAccessTokenInputDict = {"trade_in_token": _}
-_params_8: GetFederationTokenInputDict = {"name": _}
-_params_9: GetSessionTokenInputDict = {}
-_params_10: GetWebIdentityTokenInputDict = {"audience": _, "signing_algorithm": _}
-_params_11: PolicyDescriptorTypeDict = {}
-_params_12: ProvidedContextDict = {}
-_params_13: TagDict = {"key": _, "value": _}
+_params_7: GetCertificateInputDict = {"certificate_signing_request": _}
+_params_8: GetDelegatedAccessTokenInputDict = {"trade_in_token": _}
+_params_9: GetFederationTokenInputDict = {"name": _}
+_params_10: GetScopedCredentialsInputDict = {}
+_params_11: GetSessionTokenInputDict = {}
+_params_12: GetTrustBundlesInputDict = {"provider_arn": _}
+_params_13: GetWebIdentityTokenInputDict = {"audience": _, "signing_algorithm": _}
+_params_14: IssueWorkloadIdentityContextInputDict = {"attestation_document": _}
+_params_15: PolicyDescriptorTypeDict = {}
+_params_16: ProvidedContextDict = {}
+_params_17: TagDict = {"key": _, "value": _}
 
 
 def _request[T](form: type[T]) -> T:
@@ -122,9 +152,7 @@ async def check_async_calls(client: AsyncSTSClient) -> None:
     await client.assume_role_with_saml(**_request(AssumeRoleWithSAMLInputDict))
     await client.assume_role_with_saml(_request(AssumeRoleWithSAMLInput))
     await client.assume_role_with_saml(_request(AssumeRoleWithSAMLInputDict))
-    await client.assume_role_with_web_identity(
-        role_arn=_, role_session_name=_, web_identity_token=_
-    )
+    await client.assume_role_with_web_identity(role_arn=_, web_identity_token=_)
     await client.assume_role_with_web_identity(
         **_request(AssumeRoleWithWebIdentityInputDict)
     )
@@ -152,6 +180,10 @@ async def check_async_calls(client: AsyncSTSClient) -> None:
     await client.get_caller_identity(**_request(GetCallerIdentityInputDict))
     await client.get_caller_identity(_request(GetCallerIdentityInput))
     await client.get_caller_identity(_request(GetCallerIdentityInputDict))
+    await client.get_certificate(certificate_signing_request=_)
+    await client.get_certificate(**_request(GetCertificateInputDict))
+    await client.get_certificate(_request(GetCertificateInput))
+    await client.get_certificate(_request(GetCertificateInputDict))
     await client.get_delegated_access_token(trade_in_token=_)
     await client.get_delegated_access_token(
         **_request(GetDelegatedAccessTokenInputDict)
@@ -162,14 +194,32 @@ async def check_async_calls(client: AsyncSTSClient) -> None:
     await client.get_federation_token(**_request(GetFederationTokenInputDict))
     await client.get_federation_token(_request(GetFederationTokenInput))
     await client.get_federation_token(_request(GetFederationTokenInputDict))
+    await client.get_scoped_credentials()
+    await client.get_scoped_credentials(**_request(GetScopedCredentialsInputDict))
+    await client.get_scoped_credentials(_request(GetScopedCredentialsInput))
+    await client.get_scoped_credentials(_request(GetScopedCredentialsInputDict))
     await client.get_session_token()
     await client.get_session_token(**_request(GetSessionTokenInputDict))
     await client.get_session_token(_request(GetSessionTokenInput))
     await client.get_session_token(_request(GetSessionTokenInputDict))
+    await client.get_trust_bundles(provider_arn=_)
+    await client.get_trust_bundles(**_request(GetTrustBundlesInputDict))
+    await client.get_trust_bundles(_request(GetTrustBundlesInput))
+    await client.get_trust_bundles(_request(GetTrustBundlesInputDict))
     await client.get_web_identity_token(audience=_, signing_algorithm=_)
     await client.get_web_identity_token(**_request(GetWebIdentityTokenInputDict))
     await client.get_web_identity_token(_request(GetWebIdentityTokenInput))
     await client.get_web_identity_token(_request(GetWebIdentityTokenInputDict))
+    await client.issue_workload_identity_context(attestation_document=_)
+    await client.issue_workload_identity_context(
+        **_request(IssueWorkloadIdentityContextInputDict)
+    )
+    await client.issue_workload_identity_context(
+        _request(IssueWorkloadIdentityContextInput)
+    )
+    await client.issue_workload_identity_context(
+        _request(IssueWorkloadIdentityContextInputDict)
+    )
 
 
 def check_sync_calls(client: STSClient) -> None:
@@ -182,9 +232,7 @@ def check_sync_calls(client: STSClient) -> None:
     client.assume_role_with_saml(**_request(AssumeRoleWithSAMLInputDict))
     client.assume_role_with_saml(_request(AssumeRoleWithSAMLInput))
     client.assume_role_with_saml(_request(AssumeRoleWithSAMLInputDict))
-    client.assume_role_with_web_identity(
-        role_arn=_, role_session_name=_, web_identity_token=_
-    )
+    client.assume_role_with_web_identity(role_arn=_, web_identity_token=_)
     client.assume_role_with_web_identity(**_request(AssumeRoleWithWebIdentityInputDict))
     client.assume_role_with_web_identity(_request(AssumeRoleWithWebIdentityInput))
     client.assume_role_with_web_identity(_request(AssumeRoleWithWebIdentityInputDict))
@@ -204,6 +252,10 @@ def check_sync_calls(client: STSClient) -> None:
     client.get_caller_identity(**_request(GetCallerIdentityInputDict))
     client.get_caller_identity(_request(GetCallerIdentityInput))
     client.get_caller_identity(_request(GetCallerIdentityInputDict))
+    client.get_certificate(certificate_signing_request=_)
+    client.get_certificate(**_request(GetCertificateInputDict))
+    client.get_certificate(_request(GetCertificateInput))
+    client.get_certificate(_request(GetCertificateInputDict))
     client.get_delegated_access_token(trade_in_token=_)
     client.get_delegated_access_token(**_request(GetDelegatedAccessTokenInputDict))
     client.get_delegated_access_token(_request(GetDelegatedAccessTokenInput))
@@ -212,11 +264,27 @@ def check_sync_calls(client: STSClient) -> None:
     client.get_federation_token(**_request(GetFederationTokenInputDict))
     client.get_federation_token(_request(GetFederationTokenInput))
     client.get_federation_token(_request(GetFederationTokenInputDict))
+    client.get_scoped_credentials()
+    client.get_scoped_credentials(**_request(GetScopedCredentialsInputDict))
+    client.get_scoped_credentials(_request(GetScopedCredentialsInput))
+    client.get_scoped_credentials(_request(GetScopedCredentialsInputDict))
     client.get_session_token()
     client.get_session_token(**_request(GetSessionTokenInputDict))
     client.get_session_token(_request(GetSessionTokenInput))
     client.get_session_token(_request(GetSessionTokenInputDict))
+    client.get_trust_bundles(provider_arn=_)
+    client.get_trust_bundles(**_request(GetTrustBundlesInputDict))
+    client.get_trust_bundles(_request(GetTrustBundlesInput))
+    client.get_trust_bundles(_request(GetTrustBundlesInputDict))
     client.get_web_identity_token(audience=_, signing_algorithm=_)
     client.get_web_identity_token(**_request(GetWebIdentityTokenInputDict))
     client.get_web_identity_token(_request(GetWebIdentityTokenInput))
     client.get_web_identity_token(_request(GetWebIdentityTokenInputDict))
+    client.issue_workload_identity_context(attestation_document=_)
+    client.issue_workload_identity_context(
+        **_request(IssueWorkloadIdentityContextInputDict)
+    )
+    client.issue_workload_identity_context(_request(IssueWorkloadIdentityContextInput))
+    client.issue_workload_identity_context(
+        _request(IssueWorkloadIdentityContextInputDict)
+    )

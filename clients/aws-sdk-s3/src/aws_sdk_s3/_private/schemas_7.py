@@ -12,7 +12,6 @@ _E = "Enabled"
 _sV = "smithy.api#enumValue"
 _D = "Disabled"
 _S = "Status"
-_BN = "BucketName"
 _sF = "smithy.api#timestampFormat"
 _hd = "http-date"
 _RP = "RequestPayer"
@@ -39,9 +38,7 @@ _c = "client"
 _sE = "smithy.api#httpError"
 _smith = "smithy.api#http"
 _sN = "smithy.api#xmlName"
-_m = "member"
 _ACP = "AccessControlPolicy"
-_ACL = "AccessControlList"
 _CCRC = "ChecksumCRC32"
 _CCRCC = "ChecksumCRC32C"
 _CCRCNVME = "ChecksumCRC64NVME"
@@ -130,8 +127,6 @@ _xaoleh = "x-amz-object-lock-event-hold"
 _xaolehdd = "x-amz-object-lock-event-hold-duration-days"
 _xaolehdy = "x-amz-object-lock-event-hold-duration-years"
 _sCP = "smithy.rules#staticContextParams"
-_N = "Name"
-_V = "Value"
 _TS = "TagSet"
 _GW = "GrantWrite"
 _xagw = "x-amz-grant-write"
@@ -151,9 +146,9 @@ _aN = "annotationName"
 _xaoim = "x-amz-object-if-match"
 _xaovi = "x-amz-object-version-id"
 _Si = "Size"
-_Pr = "Prefix"
 _ETn = "EncryptionType"
 _En = "Encryption"
+_Po = "Policy"
 _RCe = "ReplicationConfiguration"
 _Pay = "Payer"
 _RPC = "RequestPaymentConfiguration"
@@ -178,6 +173,12 @@ _OLC = "ObjectLockConfiguration"
 _Ret = "Retention"
 _PABC = "PublicAccessBlockConfiguration"
 _Tok = "Token"
+_CRSBA = "ConfirmRemoveSelfBucketAccess"
+_PBPI = "PutBucketPolicyInput"
+_cPBPR = "com.amazonaws.s3#PutBucketPolicyRequest"
+_xacrsba = "x-amz-confirm-remove-self-bucket-access"
+_PBPO = "PutBucketPolicyOutput"
+_PBP = "PutBucketPolicy"
 _OLT = "ObjectLockToken"
 _PBRI = "PutBucketReplicationInput"
 _cPBRR = "com.amazonaws.s3#PutBucketReplicationRequest"
@@ -278,10 +279,50 @@ _GJP = "GlacierJobParameters"
 _KMSC = "KMSContext"
 _KMSKI = "KMSKeyId"
 _LPo = "LocationPrefix"
-_ME = "MetadataEntry"
-_UM = "UserMetadata"
-_SL = "S3Location"
-_CACL = "CannedACL"
+
+CONFIRM_REMOVE_SELF_BUCKET_ACCESS: StaticSchema = (2, n0, _CRSBA, 0)
+
+PUT_BUCKET_POLICY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PBPI,
+    {_sSI: _cPBPR, _s: None},
+    (_B, _CMDo, _CA, _CRSBA, _Po, _EBO),
+    (
+        (
+            lambda: schemas.BUCKET_NAME,
+            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+        ),
+        (lambda: schemas.CONTENT_MD5, {_sH: _CM}),
+        (lambda: schemas.CHECKSUM_ALGORITHM, {_sH: _xasca}),
+        (CONFIRM_REMOVE_SELF_BUCKET_ACCESS, {_sH: _xacrsba}),
+        (lambda: schemas.POLICY, 17),
+        (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
+    ),
+)
+
+PUT_BUCKET_POLICY_OUTPUT: StaticSchema = (18, n0, _PBPO, {_sSI: _sU, _smi: None})
+
+PUT_BUCKET_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _PBP,
+    {
+        _aC: MappingProxyType(
+            {
+                "requestAlgorithmMember": "ChecksumAlgorithm",
+                "requestChecksumRequired": True,
+            }
+        ),
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
+        ),
+        _smith: MappingProxyType({"method": "PUT", "uri": "/?policy", "code": 200}),
+    },
+    PUT_BUCKET_POLICY_INPUT,
+    PUT_BUCKET_POLICY_OUTPUT,
+    (),
+)
 
 OBJECT_LOCK_TOKEN: StaticSchema = (3, n0, _OLT, 0)
 
@@ -1272,32 +1313,3 @@ ENCRYPTION: StaticSchema = (
 )
 
 LOCATION_PREFIX: StaticSchema = (3, n0, _LPo, 0)
-
-METADATA_ENTRY: StaticSchema = (
-    18,
-    n0,
-    _ME,
-    0,
-    (_N, _V),
-    ((lambda: schemas.METADATA_KEY, 0), (lambda: schemas.METADATA_VALUE, 0)),
-)
-
-USER_METADATA: StaticSchema = (16, n0, _UM, 0, (_m,), ((METADATA_ENTRY, {_sN: _ME}),))
-
-S3_LOCATION: StaticSchema = (
-    18,
-    n0,
-    _SL,
-    0,
-    (_BN, _Pr, _En, _CACL, _ACL, _Ta, _UM, _SC),
-    (
-        (lambda: schemas.BUCKET_NAME, 1),
-        (LOCATION_PREFIX, 1),
-        (ENCRYPTION, 0),
-        (lambda: schemas.OBJECT_CANNED_ACL, 0),
-        (lambda: schemas.GRANTS, 0),
-        (TAGGING, 0),
-        (USER_METADATA, 0),
-        (lambda: schemas.STORAGE_CLASS, 0),
-    ),
-)

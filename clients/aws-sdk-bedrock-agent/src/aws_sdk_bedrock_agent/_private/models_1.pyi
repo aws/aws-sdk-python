@@ -8,7 +8,7 @@ from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.documents import Document
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import JsonString, UnknownEnumMixin
 
 from ..models import (
@@ -4173,12 +4173,12 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
     the Amazon Resource Name (ARN) and try your request again.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4757,12 +4757,12 @@ class ServiceQuotaExceededException(ServiceError, _SerdeShape):
     later.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5518,12 +5518,12 @@ class TextPromptTemplateConfigurationDict(TypedDict, total=False):
 class ThrottlingException(ServiceError, _SerdeShape):
     """The number of requests exceeds the limit. Resubmit your request later."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass
@@ -5779,6 +5779,77 @@ class TransformationLambdaConfigurationDict(TypedDict, total=False):
 
     lambda_arn: Required[str]
     """The function's ARN identifier."""
+
+@dataclass
+class TrustedIdentitySourceIdentityStoreArn(_SerdeShape):
+    """
+    The Amazon Resource Name (ARN) of an AWS IAM Identity Center identity
+    store. The knowledge base trusts sessions whose user comes from this
+    identity store.
+    """
+
+    value: str
+
+@dataclass
+class TrustedIdentitySourceIdentityProviderArn(_SerdeShape):
+    """
+    The Amazon Resource Name (ARN) of an AWS Identity and Access Management
+    (IAM) Security Assertion Markup Language (SAML) or OpenID Connect (OIDC)
+    identity provider. The knowledge base trusts sessions that are federated
+    through this identity provider.
+    """
+
+    value: str
+
+@dataclass
+class TrustedIdentitySourceUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+TrustedIdentitySource = Union[
+    TrustedIdentitySourceIdentityStoreArn
+    | TrustedIdentitySourceIdentityProviderArn
+    | TrustedIdentitySourceUnknown
+]
+"""
+An identity source that you want a knowledge base to trust for
+identity-enhanced sessions. Specify exactly one of `identityStoreArn` or
+`identityProviderArn`.
+"""
+
+class _TrustedIdentitySourceDeserializer:
+    def deserialize(self, deserializer: ShapeDeserializer) -> TrustedIdentitySource: ...
+
+class TrustedIdentitySourceIdentityStoreArnDict(TypedDict):
+    identity_store_arn: str
+    """
+    The Amazon Resource Name (ARN) of an AWS IAM Identity Center identity
+    store. The knowledge base trusts sessions whose user comes from this
+    identity store.
+    """
+
+class TrustedIdentitySourceIdentityProviderArnDict(TypedDict):
+    identity_provider_arn: str
+    """
+    The Amazon Resource Name (ARN) of an AWS Identity and Access Management
+    (IAM) Security Assertion Markup Language (SAML) or OpenID Connect (OIDC)
+    identity provider. The knowledge base trusts sessions that are federated
+    through this identity provider.
+    """
+
+TrustedIdentitySourceDict = Union[
+    TrustedIdentitySourceIdentityStoreArnDict
+    | TrustedIdentitySourceIdentityProviderArnDict
+]
+"""
+Dictionary form of `TrustedIdentitySource`, setting exactly one
+variant.
+"""
 
 class Type(UnknownEnumMixin, StrEnum):
     STRING = "string"
@@ -6340,7 +6411,7 @@ class UpdateAgentInputDict(TypedDict, total=False):
     Specifies new instructions that tell the agent what it should do and how
     it should interact with users.
     """
-    foundation_model: Required[str]
+    foundation_model: str | None
     """
     The identifier for the model that you want to be used for orchestration
     by the agent you create.
@@ -6802,6 +6873,23 @@ class UpdateKnowledgeBaseInput(_SerdeShape):
     longer searchable. An empty list removes all configurations. If you
     don't specify a list, the existing configurations don't change.
     """
+    user_context_mode_for_retrieval: str | None = ...
+    """
+    Specifies the end-user identity that you want the knowledge base to use
+    to filter retrieval results by document access controls. If you don't
+    specify a value, the knowledge base keeps its current value.
+    """
+    trusted_identity_sources: list[TrustedIdentitySource] | None = ...
+    """
+    Specifies up to 5 identity sources that you want the knowledge base to
+    trust for identity-enhanced sessions. An identity source is an AWS IAM
+    Identity Center identity store or an AWS Identity and Access Management
+    (IAM) identity provider.
+
+    The list that you specify replaces the existing list. To remove all
+    identity sources, specify an empty list. If you don't specify a list,
+    the knowledge base keeps its current identity sources.
+    """
 
 class UpdateKnowledgeBaseInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateKnowledgeBaseInput`."""
@@ -6842,6 +6930,25 @@ class UpdateKnowledgeBaseInputDict(TypedDict, total=False):
     update removes any configuration that you leave out, and its field is no
     longer searchable. An empty list removes all configurations. If you
     don't specify a list, the existing configurations don't change.
+    """
+    user_context_mode_for_retrieval: str | None
+    """
+    Specifies the end-user identity that you want the knowledge base to use
+    to filter retrieval results by document access controls. If you don't
+    specify a value, the knowledge base keeps its current value.
+    """
+    trusted_identity_sources: (
+        Sequence[TrustedIdentitySource | TrustedIdentitySourceDict] | None
+    )
+    """
+    Specifies up to 5 identity sources that you want the knowledge base to
+    trust for identity-enhanced sessions. An identity source is an AWS IAM
+    Identity Center identity store or an AWS Identity and Access Management
+    (IAM) identity provider.
+
+    The list that you specify replaces the existing list. To remove all
+    identity sources, specify an empty list. If you don't specify a list,
+    the knowledge base keeps its current identity sources.
     """
 
 @dataclass(kw_only=True)
@@ -6983,37 +7090,4 @@ class UpdateRetrievalInstructionInputDict(TypedDict, total=False):
     """
     A replacement description; applied together with the content when the
     review passes. Omit to clear.
-    """
-
-@dataclass(kw_only=True)
-class UpdateRetrievalInstructionOutput(_SerdeShape):
-    """Dataclass for UpdateRetrievalInstructionOutput structure."""
-
-    retrieval_instruction_id: str
-    """The identifier of the retrieval instruction."""
-    retrieval_instruction_arn: str
-    """The ARN of the retrieval instruction."""
-    name: str
-    """The name of the retrieval instruction."""
-    status: str
-    """
-    Whether the instruction can be used. An update never lowers status.
-    Unchanged from the previous value on this response.
-    """
-    last_transition_status: str
-    """
-    Always UPDATING on this response. Poll GetRetrievalInstruction until
-    this member is neither CREATING nor UPDATING, then read the outcome from
-    it.
-    """
-    created_at: datetime
-    """When you created the retrieval instruction."""
-    updated_at: datetime
-    """When the retrieval instruction was last updated."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
     """

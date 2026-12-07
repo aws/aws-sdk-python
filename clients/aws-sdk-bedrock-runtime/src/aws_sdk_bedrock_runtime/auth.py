@@ -18,6 +18,9 @@ class HTTPAuthSchemeResolver:
         if (option := _generate_sigv4_option(auth_parameters)) is not None:
             auth_options.append(option)
 
+        if (option := _generate_bearer_option(auth_parameters)) is not None:
+            auth_options.append(option)
+
         return auth_options
 
 
@@ -26,6 +29,16 @@ def _generate_sigv4_option(
 ) -> _smithy_core_interfaces_auth_AuthOption | None:
     return _smithy_core_auth_AuthOption(
         scheme_id=ShapeID("aws.auth#sigv4"),
+        identity_properties={},  # type: ignore
+        signer_properties={},  # type: ignore
+    )
+
+
+def _generate_bearer_option(
+    auth_params: AuthParams[Any, Any],
+) -> _smithy_core_interfaces_auth_AuthOption | None:
+    return _smithy_core_auth_AuthOption(
+        scheme_id=ShapeID("smithy.api#httpBearerAuth"),
         identity_properties={},  # type: ignore
         signer_properties={},  # type: ignore
     )

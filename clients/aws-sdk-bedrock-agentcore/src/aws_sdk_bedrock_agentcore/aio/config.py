@@ -52,20 +52,30 @@ from ..auth import HTTPAuthSchemeResolver
 if TYPE_CHECKING:
     from smithy_core.interceptors import Interceptor
     from ..models import (
+        AuthorizePaymentIntentInput,
+        AuthorizePaymentIntentOutput,
         BatchCreateMemoryRecordsInput,
         BatchCreateMemoryRecordsOutput,
         BatchDeleteMemoryRecordsInput,
         BatchDeleteMemoryRecordsOutput,
         BatchUpdateMemoryRecordsInput,
         BatchUpdateMemoryRecordsOutput,
+        CancelPaymentIntentInput,
+        CancelPaymentIntentOutput,
+        CapturePaymentIntentInput,
+        CapturePaymentIntentOutput,
         CompleteResourceTokenAuthInput,
         CompleteResourceTokenAuthOutput,
         CreateABTestInput,
         CreateABTestOutput,
+        CreateBuyerApprovalUrlInput,
+        CreateBuyerApprovalUrlOutput,
         CreateEventInput,
         CreateEventOutput,
         CreatePaymentInstrumentInput,
         CreatePaymentInstrumentOutput,
+        CreatePaymentIntentInput,
+        CreatePaymentIntentOutput,
         CreatePaymentSessionInput,
         CreatePaymentSessionOutput,
         DeleteABTestInput,
@@ -110,6 +120,8 @@ if TYPE_CHECKING:
         GetPaymentInstrumentBalanceOutput,
         GetPaymentInstrumentInput,
         GetPaymentInstrumentOutput,
+        GetPaymentIntentInput,
+        GetPaymentIntentOutput,
         GetPaymentSessionInput,
         GetPaymentSessionOutput,
         GetRecommendationInput,
@@ -128,6 +140,8 @@ if TYPE_CHECKING:
         GetWorkloadAccessTokenOutput,
         IngestDataInput,
         IngestDataOutput,
+        InitiatePaymentIntentInput,
+        InitiatePaymentIntentOutput,
         InvokeAgentRuntimeCommandInput,
         InvokeAgentRuntimeCommandOutput,
         InvokeAgentRuntimeInput,
@@ -206,6 +220,9 @@ if TYPE_CHECKING:
 
     _ServiceInterceptor = Union[
         Interceptor[
+            AuthorizePaymentIntentInput, AuthorizePaymentIntentOutput, Any, Any
+        ],
+        Interceptor[
             BatchCreateMemoryRecordsInput, BatchCreateMemoryRecordsOutput, Any, Any
         ],
         Interceptor[
@@ -214,14 +231,20 @@ if TYPE_CHECKING:
         Interceptor[
             BatchUpdateMemoryRecordsInput, BatchUpdateMemoryRecordsOutput, Any, Any
         ],
+        Interceptor[CancelPaymentIntentInput, CancelPaymentIntentOutput, Any, Any],
+        Interceptor[CapturePaymentIntentInput, CapturePaymentIntentOutput, Any, Any],
         Interceptor[
             CompleteResourceTokenAuthInput, CompleteResourceTokenAuthOutput, Any, Any
         ],
         Interceptor[CreateABTestInput, CreateABTestOutput, Any, Any],
+        Interceptor[
+            CreateBuyerApprovalUrlInput, CreateBuyerApprovalUrlOutput, Any, Any
+        ],
         Interceptor[CreateEventInput, CreateEventOutput, Any, Any],
         Interceptor[
             CreatePaymentInstrumentInput, CreatePaymentInstrumentOutput, Any, Any
         ],
+        Interceptor[CreatePaymentIntentInput, CreatePaymentIntentOutput, Any, Any],
         Interceptor[CreatePaymentSessionInput, CreatePaymentSessionOutput, Any, Any],
         Interceptor[DeleteABTestInput, DeleteABTestOutput, Any, Any],
         Interceptor[DeleteBatchEvaluationInput, DeleteBatchEvaluationOutput, Any, Any],
@@ -260,6 +283,7 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[GetPaymentIntentInput, GetPaymentIntentOutput, Any, Any],
         Interceptor[GetPaymentSessionInput, GetPaymentSessionOutput, Any, Any],
         Interceptor[GetRecommendationInput, GetRecommendationOutput, Any, Any],
         Interceptor[GetResourceApiKeyInput, GetResourceApiKeyOutput, Any, Any],
@@ -285,6 +309,7 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[IngestDataInput, IngestDataOutput, Any, Any],
+        Interceptor[InitiatePaymentIntentInput, InitiatePaymentIntentOutput, Any, Any],
         Interceptor[InvokeAgentRuntimeInput, InvokeAgentRuntimeOutput, Any, Any],
         Interceptor[
             InvokeAgentRuntimeCommandInput, InvokeAgentRuntimeCommandOutput, Any, Any
@@ -435,15 +460,6 @@ class AsyncBedrockAgentCoreConfig(AsyncAwsConfig):
     aws_session_token: str | None = None
     """The session token used with temporary AWS credentials."""
 
-    user_agent_extra: str | None = None
-    """Additional suffix to be added to the User-Agent header."""
-
-    sdk_ua_app_id: str | None = None
-    """
-    A unique and opaque application ID that is appended to the User-Agent
-    header.
-    """
-
     _FIELDS: ClassVar[dict[str, FieldSpec]] = {
         "use_dualstack_endpoint": FieldSpec(
             default=None, resolver=resolve_use_dualstack_endpoint_program
@@ -456,8 +472,6 @@ class AsyncBedrockAgentCoreConfig(AsyncAwsConfig):
         "aws_access_key_id": FieldSpec(default=None),
         "aws_secret_access_key": FieldSpec(default=None),
         "aws_session_token": FieldSpec(default=None),
-        "user_agent_extra": FieldSpec(default=None),
-        "sdk_ua_app_id": FieldSpec(default=None),
         **AsyncAwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
             default=None, resolver=EndpointUriResolver("bedrock_agentcore").program

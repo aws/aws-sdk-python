@@ -6,22 +6,21 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Required, TypedDict
 
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    Group,
+    GroupDetail,
+    InstanceProfile,
     LoginProfile,
     ManagedPolicyDetail,
     OrganizationsDecisionDetail,
     PasswordPolicy,
     PermissionsBoundaryDecisionDetail,
     Policy,
-    PolicyDetail,
-    PolicyGroup,
     PolicyParameter,
     PolicyParameterDict,
-    PolicyRole,
-    PolicyUser,
     PolicyVersion,
     ReplacementValueEntry,
     ReplacementValueEntryDict,
@@ -30,6 +29,7 @@ from ..models import (
     RoleDetail,
     RoleTemplateVersion,
     RoleUsageType,
+    SAMLKeyHashEntry,
     SAMLPrivateKey,
     SSHPublicKey,
     ServerCertificate,
@@ -42,6 +42,11 @@ from ..models import (
     User,
     UserDetail,
     VirtualMFADevice,
+    WorkloadIdentityOutboundSignerConfiguration,
+    WorkloadIdentityOutboundSignerConfigurationDict,
+    WorkloadIdentityOutboundSigners,
+    WorkloadIdentityTemplateDefinitionType,
+    WorkloadIdentityTemplateDefinitionTypeDict,
     _SerdeShape,
 )
 
@@ -261,12 +266,12 @@ class AccountNotManagementOrDelegatedAdministratorException(ServiceError, _Serde
     access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html#id_root-user-access-management).
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -768,12 +773,12 @@ class CallerIsNotManagementAccountException(ServiceError, _SerdeShape):
     the management account for the organization.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -839,12 +844,12 @@ class ConcurrentModificationException(ServiceError, _SerdeShape):
     request again.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -911,6 +916,159 @@ class ContextKeyTypeEnum(UnknownEnumMixin, StrEnum):
     BINARY_LIST = "binaryList"
     DATE = "date"
     DATE_LIST = "dateList"
+
+@dataclass(kw_only=True)
+class ContextProvider(_SerdeShape):
+    """
+    Contains the trusted identity propagation context provider configuration
+    for a SAML or OpenID Connect (OIDC) identity provider. The context
+    provider defines how the subject is derived and how keys from the
+    external identity provider's assertion or token are mapped into trusted
+    context keys.
+
+    This data type is used as a request parameter in the
+    [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html),
+    [UpdateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProvider.html),
+    [CreateSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateSAMLProvider.html),
+    and
+    [UpdateSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateSAMLProvider.html)
+    operations, and as a response element in the
+    [GetOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetOpenIDConnectProvider.html)
+    and
+    [GetSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetSAMLProvider.html)
+    operations.
+    """
+
+    key_definition_list: list[ContextProviderKeyDefinition] | None = ...
+    """
+    A list of source-to-target key mappings that define how keys from the
+    external identity provider's assertion or token are mapped into trusted
+    context keys. You can specify from 0 to 10 mappings.
+    """
+    subject_source_key: str
+    """
+    The source key that is used to derive the subject for the injected
+    trusted context. This value identifies the claim or attribute in the
+    external identity provider's assertion or token that supplies the
+    subject.
+
+    The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+    spaces, and the following characters: `_ . : / = + - @ #`. It can't
+    start or end with a space or contain two spaces in a row.
+    """
+    subject_type_value: str | None = ...
+    """
+    A static value for the subject type, such as `user` or `workload`.
+
+    This parameter is optional and is mutually exclusive with
+    `SubjectTypeSourceKey`. Specify either `SubjectTypeValue` or
+    `SubjectTypeSourceKey`, but not both.
+    """
+    subject_type_source_key: str | None = ...
+    """
+    The source key that supplies the subject type from the external identity
+    provider's assertion or token.
+
+    The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+    spaces, and the following characters: `_ . : / = + - @ #`. It can't
+    start or end with a space or contain two spaces in a row.
+
+    This parameter is mutually exclusive with `SubjectTypeValue`. Specify
+    either `SubjectTypeSourceKey` or `SubjectTypeValue`, but not both.
+    """
+
+class ContextProviderDict(TypedDict, total=False):
+    """Dictionary form of `ContextProvider`."""
+
+    key_definition_list: (
+        Sequence[ContextProviderKeyDefinition | ContextProviderKeyDefinitionDict] | None
+    )
+    """
+    A list of source-to-target key mappings that define how keys from the
+    external identity provider's assertion or token are mapped into trusted
+    context keys. You can specify from 0 to 10 mappings.
+    """
+    subject_source_key: Required[str]
+    """
+    The source key that is used to derive the subject for the injected
+    trusted context. This value identifies the claim or attribute in the
+    external identity provider's assertion or token that supplies the
+    subject.
+
+    The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+    spaces, and the following characters: `_ . : / = + - @ #`. It can't
+    start or end with a space or contain two spaces in a row.
+    """
+    subject_type_value: str | None
+    """
+    A static value for the subject type, such as `user` or `workload`.
+
+    This parameter is optional and is mutually exclusive with
+    `SubjectTypeSourceKey`. Specify either `SubjectTypeValue` or
+    `SubjectTypeSourceKey`, but not both.
+    """
+    subject_type_source_key: str | None
+    """
+    The source key that supplies the subject type from the external identity
+    provider's assertion or token.
+
+    The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+    spaces, and the following characters: `_ . : / = + - @ #`. It can't
+    start or end with a space or contain two spaces in a row.
+
+    This parameter is mutually exclusive with `SubjectTypeValue`. Specify
+    either `SubjectTypeSourceKey` or `SubjectTypeValue`, but not both.
+    """
+
+@dataclass(kw_only=True)
+class ContextProviderKeyDefinition(_SerdeShape):
+    """
+    Defines a single mapping from a source key in the external identity
+    provider's assertion or token to a target trusted context key.
+
+    This data type is used as a member of the
+    [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html)
+    data type.
+    """
+
+    source_key: str
+    """
+    The key in the external identity provider's assertion or token to read
+    the value from.
+
+    The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+    spaces, and the following characters: `_ . : / = + - @ #`. It can't
+    start or end with a space or contain two spaces in a row.
+    """
+    target_key: str | None = ...
+    """
+    The trusted context key to map the source value into.
+
+    The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+    spaces, and the following characters: `_ . : / = + - @ #`. It can't
+    start or end with a space or contain two spaces in a row.
+    """
+
+class ContextProviderKeyDefinitionDict(TypedDict, total=False):
+    """Dictionary form of `ContextProviderKeyDefinition`."""
+
+    source_key: Required[str]
+    """
+    The key in the external identity provider's assertion or token to read
+    the value from.
+
+    The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+    spaces, and the following characters: `_ . : / = + - @ #`. It can't
+    start or end with a space or contain two spaces in a row.
+    """
+    target_key: str | None
+    """
+    The trusted context key to map the source value into.
+
+    The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single
+    spaces, and the following characters: `_ . : / = + - @ #`. It can't
+    start or end with a space or contain two spaces in a row.
+    """
 
 @dataclass(kw_only=True)
 class CreateAccessKeyInput(_SerdeShape):
@@ -1412,10 +1570,15 @@ class CreateLoginProfileInput(_SerdeShape):
     max_signin_session_duration: int | None = ...
     """
     The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    session for this IAM user. This setting can have a value from 1 hour
-    (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not
-    specify a value, the setting remains unset and the existing sign-in
-    session behavior applies.
+    session that uses this login profile, which is the IAM user's user name
+    and password. This setting can have a value from 1 hour (3600 seconds)
+    to 90 days (7776000 seconds), inclusive. If you do not specify a value,
+    the setting remains unset and the existing sign-in session behavior
+    applies.
+
+    This setting applies only to sessions created through OAuth-based flows
+    (`signin:CreateOAuth2Token`). It does not affect Amazon Web Services
+    Management Console browser sessions or traditional STS sessions.
 
     Note:
         This setting is not supported for the root user.
@@ -1466,10 +1629,15 @@ class CreateLoginProfileInputDict(TypedDict, total=False):
     max_signin_session_duration: int | None
     """
     The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    session for this IAM user. This setting can have a value from 1 hour
-    (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not
-    specify a value, the setting remains unset and the existing sign-in
-    session behavior applies.
+    session that uses this login profile, which is the IAM user's user name
+    and password. This setting can have a value from 1 hour (3600 seconds)
+    to 90 days (7776000 seconds), inclusive. If you do not specify a value,
+    the setting remains unset and the existing sign-in session behavior
+    applies.
+
+    This setting applies only to sessions created through OAuth-based flows
+    (`signin:CreateOAuth2Token`). It does not affect Amazon Web Services
+    Management Console browser sessions or traditional STS sessions.
 
     Note:
         This setting is not supported for the root user.
@@ -1572,6 +1740,26 @@ class CreateOpenIDConnectProviderInput(_SerdeShape):
         number of tags, then the entire request fails and the resource is not
         created.
     """
+    context_provider: ContextProvider | None = ...
+    """
+    The trusted identity propagation context provider configuration to
+    associate with the OpenID Connect (OIDC) provider. The context provider
+    defines how the subject is derived and how keys from the provider's
+    token are mapped into trusted context keys. Specifying a context
+    provider enables trusted identity propagation for the provider. For more
+    information, see
+    [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
+    """
+    identity_center_instance_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the IAM Identity Center instance to
+    associate with the OpenID Connect (OIDC) provider. If you specify this
+    parameter, you must also specify `ContextProvider`.
+
+    For the format, see
+    [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html)
+    in the *IAM Identity Center API Reference*.
+    """
 
 class CreateOpenIDConnectProviderInputDict(TypedDict, total=False):
     """Dictionary form of `CreateOpenIDConnectProviderInput`."""
@@ -1650,6 +1838,26 @@ class CreateOpenIDConnectProviderInputDict(TypedDict, total=False):
         If any one of the tags is invalid or if you exceed the allowed maximum
         number of tags, then the entire request fails and the resource is not
         created.
+    """
+    context_provider: ContextProvider | ContextProviderDict | None
+    """
+    The trusted identity propagation context provider configuration to
+    associate with the OpenID Connect (OIDC) provider. The context provider
+    defines how the subject is derived and how keys from the provider's
+    token are mapped into trusted context keys. Specifying a context
+    provider enables trusted identity propagation for the provider. For more
+    information, see
+    [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
+    """
+    identity_center_instance_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of the IAM Identity Center instance to
+    associate with the OpenID Connect (OIDC) provider. If you specify this
+    parameter, you must also specify `ContextProvider`.
+
+    For the format, see
+    [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html)
+    in the *IAM Identity Center API Reference*.
     """
 
 @dataclass(kw_only=True)
@@ -2090,13 +2298,15 @@ class CreateRoleInput(_SerdeShape):
     """
     max_signin_session_duration: int | None = ...
     """
-    The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    session for users who sign in with this role. This setting can have a
-    value from 1 hour (3600 seconds) to 90 days (7776000 seconds),
-    inclusive. If you do not specify a value, the setting remains unset and
-    the existing sign-in session behavior applies.
-
-    This setting is independent of `MaxSessionDuration`.
+    The maximum Amazon Web Services Sign-In duration (in seconds) for users
+    who authenticate with the specified role through OAuth-based flows
+    (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws login`), Amazon
+    Web Services SDKs, and MCP clients. This setting does not affect Amazon
+    Web Services Management Console browser sessions or traditional STS
+    sessions. This setting can have a value from 1 hour (3600 seconds) to 90
+    days (7776000 seconds), inclusive. This setting is independent of
+    `MaxSessionDuration`. If this parameter is not set, the default session
+    duration equals the role's `MaxSessionDuration`.
     """
     permissions_boundary: str | None = ...
     """
@@ -2210,13 +2420,15 @@ class CreateRoleInputDict(TypedDict, total=False):
     """
     max_signin_session_duration: int | None
     """
-    The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    session for users who sign in with this role. This setting can have a
-    value from 1 hour (3600 seconds) to 90 days (7776000 seconds),
-    inclusive. If you do not specify a value, the setting remains unset and
-    the existing sign-in session behavior applies.
-
-    This setting is independent of `MaxSessionDuration`.
+    The maximum Amazon Web Services Sign-In duration (in seconds) for users
+    who authenticate with the specified role through OAuth-based flows
+    (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws login`), Amazon
+    Web Services SDKs, and MCP clients. This setting does not affect Amazon
+    Web Services Management Console browser sessions or traditional STS
+    sessions. This setting can have a value from 1 hour (3600 seconds) to 90
+    days (7776000 seconds), inclusive. This setting is independent of
+    `MaxSessionDuration`. If this parameter is not set, the default session
+    duration equals the role's `MaxSessionDuration`.
     """
     permissions_boundary: str | None
     """
@@ -2314,6 +2526,25 @@ class CreateSAMLProviderInput(_SerdeShape):
     private key must be a .pem file that uses AES-GCM or AES-CBC encryption
     algorithm to decrypt SAML assertions.
     """
+    context_provider: ContextProvider | None = ...
+    """
+    The trusted identity propagation context provider configuration to
+    associate with the SAML provider. The context provider defines how the
+    subject is derived and how keys from the provider's SAML assertion are
+    mapped into trusted context keys. Specifying a context provider enables
+    trusted identity propagation for the provider. For more information, see
+    [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
+    """
+    identity_center_instance_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the IAM Identity Center instance to
+    associate with the SAML provider. If you specify this parameter, you
+    must also specify `ContextProvider`.
+
+    For the format, see
+    [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html)
+    in the *IAM Identity Center API Reference*.
+    """
 
 class CreateSAMLProviderInputDict(TypedDict, total=False):
     """Dictionary form of `CreateSAMLProviderInput`."""
@@ -2360,6 +2591,25 @@ class CreateSAMLProviderInputDict(TypedDict, total=False):
     The private key generated from your external identity provider. The
     private key must be a .pem file that uses AES-GCM or AES-CBC encryption
     algorithm to decrypt SAML assertions.
+    """
+    context_provider: ContextProvider | ContextProviderDict | None
+    """
+    The trusted identity propagation context provider configuration to
+    associate with the SAML provider. The context provider defines how the
+    subject is derived and how keys from the provider's SAML assertion are
+    mapped into trusted context keys. Specifying a context provider enables
+    trusted identity propagation for the provider. For more information, see
+    [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
+    """
+    identity_center_instance_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of the IAM Identity Center instance to
+    associate with the SAML provider. If you specify this parameter, you
+    must also specify `ContextProvider`.
+
+    For the format, see
+    [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html)
+    in the *IAM Identity Center API Reference*.
     """
 
 @dataclass(kw_only=True)
@@ -2810,6 +3060,517 @@ class CreateVirtualMFADeviceOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class CreateWorkloadIdentityProviderInput(_SerdeShape):
+    """Dataclass for CreateWorkloadIdentityProviderInput structure."""
+
+    provider_name: str | None = ...
+    """
+    The friendly name of the provider to create. The name must be unique
+    within the collection the provider is created in, and it becomes the
+    resource name segment of the provider's ARN.
+    """
+    description: str | None = ...
+    """
+    A description of the provider. If you omit it, the provider carries no
+    description and responses omit the `Description` element.
+    """
+    scheme: str | None = ...
+    """
+    The naming scheme of the identifiers minted under the provider.
+
+    - `SPIFFE` -- Renders the identifier in the form defined by SPIFFE
+      (Secure Production Identity Framework For Everyone), an open standard
+      for workload identity, rooted at the provider's
+      `WorkloadIdentityDomain`.
+
+    - `NONE` -- Renders the path alone, with neither the `spiffe://` prefix
+      nor the domain.
+    """
+    workload_identity_domain: str | None = ...
+    """
+    The domain that roots the identifiers minted under the provider. Use
+    lowercase characters only.
+
+    This parameter is required when `Scheme` is `SPIFFE`, because the domain
+    is the naming root rendered into every identifier. Do not include it
+    when `Scheme` is `NONE`.
+    """
+    resource_scope: str | None = ...
+    """
+    The scope the provider is created at, which is fixed at creation.
+    `ACCOUNT` creates the provider in your account and `ORGANIZATION`
+    creates it in your organization. If you do not include this parameter,
+    it defaults to `ACCOUNT`.
+    """
+    tags: list[Tag] | None = ...
+    """
+    A list of tags that you want to attach to the new provider. Each tag
+    consists of a key name and an associated value. Both members of a tag
+    are required. Tag keys are case sensitive, and two tag keys that differ
+    only in case are rejected with `InvalidInputException`. For more
+    information about tagging, see [Tagging IAM
+    resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+    in the *IAM User Guide*.
+
+    Note:
+        If any one of the tags is invalid or if you exceed the allowed maximum
+        number of tags, then the entire request fails and the resource is not
+        created.
+    """
+
+class CreateWorkloadIdentityProviderInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateWorkloadIdentityProviderInput`."""
+
+    provider_name: Required[str]
+    """
+    The friendly name of the provider to create. The name must be unique
+    within the collection the provider is created in, and it becomes the
+    resource name segment of the provider's ARN.
+    """
+    description: str | None
+    """
+    A description of the provider. If you omit it, the provider carries no
+    description and responses omit the `Description` element.
+    """
+    scheme: Required[str]
+    """
+    The naming scheme of the identifiers minted under the provider.
+
+    - `SPIFFE` -- Renders the identifier in the form defined by SPIFFE
+      (Secure Production Identity Framework For Everyone), an open standard
+      for workload identity, rooted at the provider's
+      `WorkloadIdentityDomain`.
+
+    - `NONE` -- Renders the path alone, with neither the `spiffe://` prefix
+      nor the domain.
+    """
+    workload_identity_domain: str | None
+    """
+    The domain that roots the identifiers minted under the provider. Use
+    lowercase characters only.
+
+    This parameter is required when `Scheme` is `SPIFFE`, because the domain
+    is the naming root rendered into every identifier. Do not include it
+    when `Scheme` is `NONE`.
+    """
+    resource_scope: str | None
+    """
+    The scope the provider is created at, which is fixed at creation.
+    `ACCOUNT` creates the provider in your account and `ORGANIZATION`
+    creates it in your organization. If you do not include this parameter,
+    it defaults to `ACCOUNT`.
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """
+    A list of tags that you want to attach to the new provider. Each tag
+    consists of a key name and an associated value. Both members of a tag
+    are required. Tag keys are case sensitive, and two tag keys that differ
+    only in case are rejected with `InvalidInputException`. For more
+    information about tagging, see [Tagging IAM
+    resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+    in the *IAM User Guide*.
+
+    Note:
+        If any one of the tags is invalid or if you exceed the allowed maximum
+        number of tags, then the entire request fails and the resource is not
+        created.
+    """
+
+@dataclass(kw_only=True)
+class CreateWorkloadIdentityProviderOutboundSignerInput(_SerdeShape):
+    """
+    Dataclass for CreateWorkloadIdentityProviderOutboundSignerInput
+    structure.
+    """
+
+    workload_identity_provider_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the workload identity provider."""
+    outbound_signer: WorkloadIdentityOutboundSignerConfiguration | None = ...
+    """The certificate authority to attach. Specify the `X509` member."""
+    signing_delay_in_hours: int | None = ...
+    """
+    The number of hours before the new signer starts signing. During that
+    time IAM publishes the signer's trust material, so verifiers can obtain
+    it before the signer starts signing.
+
+    Default: 1.
+    """
+
+class CreateWorkloadIdentityProviderOutboundSignerInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateWorkloadIdentityProviderOutboundSignerInput`."""
+
+    workload_identity_provider_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the workload identity provider."""
+    outbound_signer: Required[
+        WorkloadIdentityOutboundSignerConfiguration
+        | WorkloadIdentityOutboundSignerConfigurationDict
+    ]
+    """The certificate authority to attach. Specify the `X509` member."""
+    signing_delay_in_hours: int | None
+    """
+    The number of hours before the new signer starts signing. During that
+    time IAM publishes the signer's trust material, so verifiers can obtain
+    it before the signer starts signing.
+
+    Default: 1.
+    """
+
+@dataclass(kw_only=True)
+class CreateWorkloadIdentityProviderOutboundSignerOutput(_SerdeShape):
+    """
+    Dataclass for CreateWorkloadIdentityProviderOutboundSignerOutput
+    structure.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateWorkloadIdentityProviderOutput(_SerdeShape):
+    """
+    Contains the response to a successful
+    [CreateWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html)
+    request.
+    """
+
+    arn: str
+    """
+    The Amazon Resource Name (ARN) specifying the provider, for example
+    `arn:aws:iam::111122223333:workload-identity-provider/PaymentsProd`. For
+    more information about ARNs, see [Amazon Resource Names
+    (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
+    in the *Amazon Web Services General Reference*.
+    """
+    resource_scope: str
+    """
+    The resolved scope of the provider, so `ACCOUNT` is reported when the
+    request omitted it.
+    """
+    provider_name: str
+    """The friendly name of the provider, as supplied on the request."""
+    provider_id: str
+    """
+    The unique identifier of the provider, which does not change for the
+    life of the provider. IAM prefixes it with `AWPA` for an account-scoped
+    provider and `AWPO` for an organization-scoped provider.
+    """
+    description: str | None = ...
+    """
+    The description of the provider. Present only when the provider carries
+    one.
+    """
+    scheme: str
+    """
+    The naming scheme of the provider. `SPIFFE` roots every identifier at
+    the provider's domain, and `NONE` renders the path alone.
+    """
+    workload_identity_domain: str | None = ...
+    """
+    The domain that roots the identifiers minted under the provider. Present
+    only when a domain is claimed.
+    """
+    outbound_signers: WorkloadIdentityOutboundSigners | None = ...
+    """
+    The provider's outbound signing material. On a create this carries the
+    JWT signers only, one for each supported signing algorithm, plus the
+    publishing endpoints. The `X509` list is empty, because you attach a
+    certificate authority after the provider exists. Present only when the
+    provider holds signing material.
+    """
+    tags: list[Tag] | None = ...
+    """
+    The tags attached to the provider. Present only when the provider
+    carries tags. For more information about tagging, see [Tagging IAM
+    resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+    in the *IAM User Guide*.
+    """
+    create_date: datetime
+    """
+    The date and time, in ISO 8601 date-time format, when the provider was
+    created.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateWorkloadIdentityTemplateInput(_SerdeShape):
+    """Dataclass for CreateWorkloadIdentityTemplateInput structure."""
+
+    name: str | None = ...
+    """
+    The name of the template. It is the leaf of the template's own resource
+    ARN and it does not appear in any rendered identifier.
+
+    Required in direct authoring mode, and forbidden in template definition
+    mode.
+    """
+    description: str | None = ...
+    """
+    A description of the template. If you omit it, the template carries no
+    description and responses omit the `Description` element.
+
+    Forbidden in template definition mode.
+    """
+    resource_scope: str | None = ...
+    """
+    The scope the template is created at. An `ORGANIZATION`-scoped template
+    belongs to your organization. If you do not include this parameter, it
+    defaults to `ACCOUNT`.
+
+    An `ORGANIZATION`-scoped template must reference an organization-scoped
+    provider. An `ACCOUNT`-scoped template can reference an account-scoped
+    provider in your account or an organization-scoped provider in your
+    organization.
+
+    Forbidden in template definition mode.
+    """
+    workload_identity_provider_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the workload identity provider to
+    create the template under.
+
+    Required in direct authoring mode, and forbidden in template definition
+    mode, where the service renders it from the definition.
+    """
+    path_prefix: str | None = ...
+    """
+    The namespace between the provider's naming root and the rendered
+    pattern. Segments only, with no leading slash, no trailing slash and no
+    empty segment.
+
+    Forbidden in template definition mode.
+    """
+    path_pattern: str | None = ...
+    """
+    The pattern that workload identifiers are rendered from. For the pattern
+    grammar, and for the checks the regular expression cannot express, see
+    [WorkloadIdentityTemplatePathPatternType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplatePathPatternType.html).
+
+    Required in direct authoring mode, and forbidden in template definition
+    mode, where the service renders it from the definition.
+    """
+    attestation_policy: str | None = ...
+    """
+    The attestation policy that decides which workloads can be attested
+    through the template. A policy supplied here is equivalent to one
+    supplied later by
+    [PutWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html).
+
+    Forbidden in template definition mode, where the service renders the
+    policy from the definition.
+    """
+    tags: list[Tag] | None = ...
+    """
+    A list of tags that you want to attach to the new template. Each tag
+    consists of a key name and an associated value. Tag keys are case
+    sensitive, and two tag keys that differ only in case are rejected with
+    `InvalidInputException`. For more information about tagging, see
+    [Tagging IAM
+    resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+    in the *IAM User Guide*.
+
+    `Tags` is accepted in both modes. A template definition never carries
+    tags of its own.
+
+    Note:
+        If any one of the tags is invalid or if you exceed the allowed maximum
+        number of tags, then the entire request fails and the resource is not
+        created.
+    """
+    template_definition: WorkloadIdentityTemplateDefinitionType | None = ...
+    """
+    The service-owned definition to render the template from, carrying only
+    the values that definition leaves open. For the values a definition
+    leaves open and the name of each, see
+    [WorkloadIdentityTemplateDefinitionType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html).
+
+    Supplying this parameter selects template definition mode. It is
+    forbidden in direct authoring mode.
+    """
+
+class CreateWorkloadIdentityTemplateInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateWorkloadIdentityTemplateInput`."""
+
+    name: str | None
+    """
+    The name of the template. It is the leaf of the template's own resource
+    ARN and it does not appear in any rendered identifier.
+
+    Required in direct authoring mode, and forbidden in template definition
+    mode.
+    """
+    description: str | None
+    """
+    A description of the template. If you omit it, the template carries no
+    description and responses omit the `Description` element.
+
+    Forbidden in template definition mode.
+    """
+    resource_scope: str | None
+    """
+    The scope the template is created at. An `ORGANIZATION`-scoped template
+    belongs to your organization. If you do not include this parameter, it
+    defaults to `ACCOUNT`.
+
+    An `ORGANIZATION`-scoped template must reference an organization-scoped
+    provider. An `ACCOUNT`-scoped template can reference an account-scoped
+    provider in your account or an organization-scoped provider in your
+    organization.
+
+    Forbidden in template definition mode.
+    """
+    workload_identity_provider_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of the workload identity provider to
+    create the template under.
+
+    Required in direct authoring mode, and forbidden in template definition
+    mode, where the service renders it from the definition.
+    """
+    path_prefix: str | None
+    """
+    The namespace between the provider's naming root and the rendered
+    pattern. Segments only, with no leading slash, no trailing slash and no
+    empty segment.
+
+    Forbidden in template definition mode.
+    """
+    path_pattern: str | None
+    """
+    The pattern that workload identifiers are rendered from. For the pattern
+    grammar, and for the checks the regular expression cannot express, see
+    [WorkloadIdentityTemplatePathPatternType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplatePathPatternType.html).
+
+    Required in direct authoring mode, and forbidden in template definition
+    mode, where the service renders it from the definition.
+    """
+    attestation_policy: str | None
+    """
+    The attestation policy that decides which workloads can be attested
+    through the template. A policy supplied here is equivalent to one
+    supplied later by
+    [PutWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html).
+
+    Forbidden in template definition mode, where the service renders the
+    policy from the definition.
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """
+    A list of tags that you want to attach to the new template. Each tag
+    consists of a key name and an associated value. Tag keys are case
+    sensitive, and two tag keys that differ only in case are rejected with
+    `InvalidInputException`. For more information about tagging, see
+    [Tagging IAM
+    resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+    in the *IAM User Guide*.
+
+    `Tags` is accepted in both modes. A template definition never carries
+    tags of its own.
+
+    Note:
+        If any one of the tags is invalid or if you exceed the allowed maximum
+        number of tags, then the entire request fails and the resource is not
+        created.
+    """
+    template_definition: (
+        WorkloadIdentityTemplateDefinitionType
+        | WorkloadIdentityTemplateDefinitionTypeDict
+        | None
+    )
+    """
+    The service-owned definition to render the template from, carrying only
+    the values that definition leaves open. For the values a definition
+    leaves open and the name of each, see
+    [WorkloadIdentityTemplateDefinitionType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html).
+
+    Supplying this parameter selects template definition mode. It is
+    forbidden in direct authoring mode.
+    """
+
+@dataclass(kw_only=True)
+class CreateWorkloadIdentityTemplateOutput(_SerdeShape):
+    """
+    Contains the response to a successful
+    [CreateWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html)
+    request.
+    """
+
+    name: str
+    """
+    The name of the template. In template definition mode, the service
+    renders it from the definition.
+    """
+    template_id: str
+    """
+    The template's immutable identifier, which is distinct from its ARN.
+    IAM prefixes it with `AWTA` for an account-scoped template and `AWTO`
+    for an organization-scoped template. A template that is deleted and
+    recreated under the same name keeps the ARN but gets a new identifier.
+    """
+    description: str | None = ...
+    """The description of the template. Omitted when none was supplied."""
+    resource_scope: str
+    """
+    The resolved scope, so you learn which scope applied even when you
+    omitted the parameter.
+    """
+    arn: str
+    """
+    The template's own Amazon Resource Name (ARN). `Name` is its leaf. For
+    more information about ARNs, see [Amazon Resource Names
+    (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
+    in the *Amazon Web Services General Reference*.
+
+    For an `ORGANIZATION`-scoped template, the account segment of the ARN is
+    the organization ID, for example
+    `arn:aws:iam::o-abc123def4:workload-identity-template/PaymentsFleet`.
+    """
+    workload_identity_provider_arn: str
+    """
+    The Amazon Resource Name (ARN) of the provider the template was created
+    under. In template definition mode, the service renders it from the
+    definition.
+    """
+    path_prefix: str | None = ...
+    """The namespace the pattern sits under. Omitted when none was supplied."""
+    path_pattern: str
+    """The pattern that workload identifiers are rendered from."""
+    attestation_policy: str | None = ...
+    """
+    The attestation policy set by this call. Echoed when a policy was set by
+    this call, and omitted otherwise.
+    """
+    tags: list[Tag] | None = ...
+    """
+    The tags attached to the template. Omitted when no tags were supplied.
+    For more information about tagging, see [Tagging IAM
+    resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+    in the *IAM User Guide*.
+    """
+    create_date: datetime
+    """
+    The date and time, in ISO 8601 date-time format, when the template was
+    created.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class CredentialReportExpiredException(ServiceError, _SerdeShape):
     """
     The request was rejected because the most recent credential report has
@@ -2821,12 +3582,12 @@ class CredentialReportExpiredException(ServiceError, _SerdeShape):
     in the *IAM User Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2837,12 +3598,12 @@ class CredentialReportNotPresentException(ServiceError, _SerdeShape):
     [GenerateCredentialReport](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GenerateCredentialReport.html).
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2852,12 +3613,12 @@ class CredentialReportNotReadyException(ServiceError, _SerdeShape):
     generated.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3199,12 +3960,12 @@ class DeleteConflictException(ServiceError, _SerdeShape):
     entities.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4106,6 +4867,199 @@ class DeleteVirtualMFADeviceOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class DeleteWorkloadIdentityProviderInput(_SerdeShape):
+    """Dataclass for DeleteWorkloadIdentityProviderInput structure."""
+
+    workload_identity_provider_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the provider to delete."""
+
+class DeleteWorkloadIdentityProviderInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteWorkloadIdentityProviderInput`."""
+
+    workload_identity_provider_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the provider to delete."""
+
+@dataclass(kw_only=True)
+class DeleteWorkloadIdentityProviderOutboundSignerInput(_SerdeShape):
+    """
+    Dataclass for DeleteWorkloadIdentityProviderOutboundSignerInput
+    structure.
+    """
+
+    workload_identity_provider_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the workload identity provider."""
+    outbound_signer: WorkloadIdentityOutboundSignerConfiguration | None = ...
+    """
+    The certificate authority of the signer to delete. Specify the `X509`
+    member. `AccountId` must match the account recorded for the signer.
+    """
+
+class DeleteWorkloadIdentityProviderOutboundSignerInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteWorkloadIdentityProviderOutboundSignerInput`."""
+
+    workload_identity_provider_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the workload identity provider."""
+    outbound_signer: Required[
+        WorkloadIdentityOutboundSignerConfiguration
+        | WorkloadIdentityOutboundSignerConfigurationDict
+    ]
+    """
+    The certificate authority of the signer to delete. Specify the `X509`
+    member. `AccountId` must match the account recorded for the signer.
+    """
+
+@dataclass(kw_only=True)
+class DeleteWorkloadIdentityProviderOutboundSignerOutput(_SerdeShape):
+    """
+    Contains the response to a successful
+    [DeleteWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html)
+    request.
+    """
+
+    workload_identity_provider_arn: str
+    """
+    The provider's Amazon Resource Name (ARN), exactly as specified in the
+    request.
+    """
+    outbound_signer: WorkloadIdentityOutboundSignerConfiguration
+    """
+    The certificate authority whose signer was removed, exactly as specified
+    in the request.
+    """
+    status: str
+    """The status of the deletion. The value is `SUCCEEDED`."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteWorkloadIdentityProviderOutput(_SerdeShape):
+    """
+    Contains the response to a successful
+    [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html)
+    request.
+    """
+
+    deletion_task_id: str | None = ...
+    """
+    The identifier of the deletion. Pass it to
+    [GetWorkloadIdentityProviderDeletionStatus](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html)
+    to read the deletion's status.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteWorkloadIdentityProviderResourcePolicyInput(_SerdeShape):
+    """
+    Dataclass for DeleteWorkloadIdentityProviderResourcePolicyInput
+    structure.
+    """
+
+    workload_identity_provider_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the provider whose resource policy you
+    want to remove.
+    """
+
+class DeleteWorkloadIdentityProviderResourcePolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteWorkloadIdentityProviderResourcePolicyInput`."""
+
+    workload_identity_provider_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the provider whose resource policy you
+    want to remove.
+    """
+
+@dataclass(kw_only=True)
+class DeleteWorkloadIdentityProviderResourcePolicyOutput(_SerdeShape):
+    """
+    Dataclass for DeleteWorkloadIdentityProviderResourcePolicyOutput
+    structure.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteWorkloadIdentityTemplateAttestationPolicyInput(_SerdeShape):
+    """
+    Dataclass for DeleteWorkloadIdentityTemplateAttestationPolicyInput
+    structure.
+    """
+
+    workload_identity_template_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the template whose policy is removed."""
+
+class DeleteWorkloadIdentityTemplateAttestationPolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteWorkloadIdentityTemplateAttestationPolicyInput`."""
+
+    workload_identity_template_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the template whose policy is removed."""
+
+@dataclass(kw_only=True)
+class DeleteWorkloadIdentityTemplateAttestationPolicyOutput(_SerdeShape):
+    """
+    Dataclass for DeleteWorkloadIdentityTemplateAttestationPolicyOutput
+    structure.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteWorkloadIdentityTemplateInput(_SerdeShape):
+    """Dataclass for DeleteWorkloadIdentityTemplateInput structure."""
+
+    workload_identity_template_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the template to delete."""
+
+class DeleteWorkloadIdentityTemplateInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteWorkloadIdentityTemplateInput`."""
+
+    workload_identity_template_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the template to delete."""
+
+@dataclass(kw_only=True)
+class DeleteWorkloadIdentityTemplateOutput(_SerdeShape):
+    """
+    Contains the response to a successful
+    [DeleteWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html)
+    request.
+    """
+
+    workload_identity_template_arn: str
+    """The Amazon Resource Name (ARN) of the deleted template."""
+    status: str
+    """The status of the deletion."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DeletionTaskFailureReasonType(_SerdeShape):
     """
     The reason that the service-linked role deletion failed.
@@ -4309,6 +5263,36 @@ class DetachUserPolicyOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class DisableOrganizationLevelResourcesInput(_SerdeShape):
+    """Dataclass for DisableOrganizationLevelResourcesInput structure."""
+
+class DisableOrganizationLevelResourcesInputDict(TypedDict, total=False):
+    """Dictionary form of `DisableOrganizationLevelResourcesInput`."""
+
+@dataclass(kw_only=True)
+class DisableOrganizationLevelResourcesOutput(_SerdeShape):
+    """Dataclass for DisableOrganizationLevelResourcesOutput structure."""
+
+    organization_id: str | None = ...
+    """
+    The unique identifier (ID) of the organization that the calling account
+    belongs to.
+    """
+    enabled_features: list[str] | None = ...
+    """
+    The features that are enabled for your organization after this call.
+    This is the organization's complete set of enabled features, so the
+    feature that you disabled is no longer in the list.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DisableOrganizationsRootCredentialsManagementInput(_SerdeShape):
     """
     Dataclass for DisableOrganizationsRootCredentialsManagementInput
@@ -4386,10 +5370,38 @@ class DisableOutboundWebIdentityFederationOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
-class DuplicateCertificateException(ServiceError, _SerdeShape):
+class DisableWorkloadIdentityProviderOutboundSignerInput(_SerdeShape):
     """
-    The request was rejected because the same certificate is associated with
-    an IAM user in the account.
+    Dataclass for DisableWorkloadIdentityProviderOutboundSignerInput
+    structure.
+    """
+
+    workload_identity_provider_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the workload identity provider."""
+    signer_type: str | None = ...
+    """
+    The credential format to disable. The value must be `X509`. IAM rejects
+    `JWT`, because IAM manages the outbound signers for JWT credentials, and
+    you cannot disable, enable or delete them.
+    """
+
+class DisableWorkloadIdentityProviderOutboundSignerInputDict(TypedDict, total=False):
+    """Dictionary form of `DisableWorkloadIdentityProviderOutboundSignerInput`."""
+
+    workload_identity_provider_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the workload identity provider."""
+    signer_type: Required[str]
+    """
+    The credential format to disable. The value must be `X509`. IAM rejects
+    `JWT`, because IAM manages the outbound signers for JWT credentials, and
+    you cannot disable, enable or delete them.
+    """
+
+@dataclass(kw_only=True)
+class DisableWorkloadIdentityProviderOutboundSignerOutput(_SerdeShape):
+    """
+    Dataclass for DisableWorkloadIdentityProviderOutboundSignerOutput
+    structure.
     """
 
     response_metadata: ResponseMetadata = ...
@@ -4401,18 +5413,33 @@ class DuplicateCertificateException(ServiceError, _SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class DuplicateCertificateException(ServiceError, _SerdeShape):
+    """
+    The request was rejected because the same certificate is associated with
+    an IAM user in the account.
+    """
+
+    response_metadata: ErrorResponseMetadata = ...
+    """
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
+    """
+
+@dataclass(kw_only=True)
 class DuplicateSSHPublicKeyException(ServiceError, _SerdeShape):
     """
     The request was rejected because the SSH public key is already
     associated with the specified IAM user.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4535,6 +5562,36 @@ class EnableMFADeviceOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class EnableOrganizationLevelResourcesInput(_SerdeShape):
+    """Dataclass for EnableOrganizationLevelResourcesInput structure."""
+
+class EnableOrganizationLevelResourcesInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableOrganizationLevelResourcesInput`."""
+
+@dataclass(kw_only=True)
+class EnableOrganizationLevelResourcesOutput(_SerdeShape):
+    """Dataclass for EnableOrganizationLevelResourcesOutput structure."""
+
+    organization_id: str | None = ...
+    """
+    The unique identifier (ID) of the organization that the calling account
+    belongs to.
+    """
+    enabled_features: list[str] | None = ...
+    """
+    The features that are enabled for your organization after this call.
+    This is the organization's complete set of enabled features, not only
+    the feature that you enabled.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class EnableOrganizationsRootCredentialsManagementInput(_SerdeShape):
     """
     Dataclass for EnableOrganizationsRootCredentialsManagementInput
@@ -4613,6 +5670,61 @@ class EnableOutboundWebIdentityFederationOutput(_SerdeShape):
     optional.
     """
 
+@dataclass(kw_only=True)
+class EnableWorkloadIdentityProviderOutboundSignerInput(_SerdeShape):
+    """
+    Dataclass for EnableWorkloadIdentityProviderOutboundSignerInput
+    structure.
+    """
+
+    workload_identity_provider_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the workload identity provider."""
+    signer_type: str | None = ...
+    """
+    The credential format to resume. The value must be `X509`. IAM rejects
+    `JWT`, because IAM manages the outbound signers for JWT credentials, and
+    you cannot disable, enable or delete them.
+    """
+    signing_delay_in_hours: int | None = ...
+    """
+    The number of hours before each resumed signer starts signing.
+
+    Default: 1.
+    """
+
+class EnableWorkloadIdentityProviderOutboundSignerInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableWorkloadIdentityProviderOutboundSignerInput`."""
+
+    workload_identity_provider_arn: Required[str]
+    """The Amazon Resource Name (ARN) of the workload identity provider."""
+    signer_type: Required[str]
+    """
+    The credential format to resume. The value must be `X509`. IAM rejects
+    `JWT`, because IAM manages the outbound signers for JWT credentials, and
+    you cannot disable, enable or delete them.
+    """
+    signing_delay_in_hours: int | None
+    """
+    The number of hours before each resumed signer starts signing.
+
+    Default: 1.
+    """
+
+@dataclass(kw_only=True)
+class EnableWorkloadIdentityProviderOutboundSignerOutput(_SerdeShape):
+    """
+    Dataclass for EnableWorkloadIdentityProviderOutboundSignerOutput
+    structure.
+    """
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
 class EncodingType(UnknownEnumMixin, StrEnum):
     SSH = "SSH"
     PEM = "PEM"
@@ -4624,12 +5736,12 @@ class EntityAlreadyExistsException(ServiceError, _SerdeShape):
     already exists.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4704,12 +5816,12 @@ class EntityTemporarilyUnmodifiableException(ServiceError, _SerdeShape):
     the entity.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class EntityType(UnknownEnumMixin, StrEnum):
@@ -4871,12 +5983,12 @@ class FeatureDisabledException(ServiceError, _SerdeShape):
     feature multiple times
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4889,17 +6001,18 @@ class FeatureEnabledException(ServiceError, _SerdeShape):
     operation.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class FeatureType(UnknownEnumMixin, StrEnum):
     ROOT_CREDENTIALS_MANAGEMENT = "RootCredentialsManagement"
     ROOT_SESSIONS = "RootSessions"
+    ORGANIZATION_IAM_RESOURCES = "OrganizationIamResources"
 
 @dataclass(kw_only=True)
 class GenerateCredentialReportInput(_SerdeShape):
@@ -6031,6 +7144,40 @@ class GetOpenIDConnectProviderOutput(_SerdeShape):
     resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
     in the *IAM User Guide*.
     """
+    context_provider: ContextProvider | None = ...
+    """
+    The trusted identity propagation context provider configuration
+    associated with the IAM OIDC provider resource object. For more
+    information, see
+    [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
+
+    This element is returned only when a trusted identity propagation
+    context provider is configured for the OIDC provider.
+    """
+    identity_center_instance_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the IAM Identity Center instance
+    associated with the IAM OIDC provider resource object.
+
+    For the format, see
+    [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html)
+    in the *IAM Identity Center API Reference*.
+
+    This element is returned only when an IAM Identity Center instance is
+    associated with the OIDC provider.
+    """
+    identity_store_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the identity store that is resolved
+    from the associated IAM Identity Center instance.
+
+    For the format, see
+    [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html)
+    in the *IAM Identity Center API Reference*.
+
+    This element is returned only when an IAM Identity Center instance is
+    associated with the OIDC provider.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -6542,6 +7689,21 @@ class GetSAMLProviderOutput(_SerdeShape):
     The XML metadata document that includes information about an identity
     provider.
     """
+    context_provider: ContextProvider | None = ...
+    """
+    The trusted identity propagation context provider configuration
+    associated with the SAML provider. For more information, see
+    [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
+
+    This element is returned only when a trusted identity propagation
+    context provider is configured for the SAML provider.
+    """
+    saml_key_hashes: list[SAMLKeyHashEntry] | None = ...
+    """
+    The key hashes associated with the SAML provider, grouped by identity
+    provider issuer. For more information, see
+    [SAMLKeyHashEntry](https://docs.aws.amazon.com/IAM/latest/APIReference/API_SAMLKeyHashEntry.html).
+    """
     create_date: datetime | None = ...
     """The date and time when the SAML provider was created."""
     valid_until: datetime | None = ...
@@ -6558,6 +7720,30 @@ class GetSAMLProviderOutput(_SerdeShape):
     """Specifies the encryption setting for the SAML provider."""
     private_key_list: list[SAMLPrivateKey] | None = ...
     """The private key metadata for the SAML provider."""
+    identity_center_instance_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the IAM Identity Center instance
+    associated with the SAML provider.
+
+    For the format, see
+    [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html)
+    in the *IAM Identity Center API Reference*.
+
+    This element is returned only when an IAM Identity Center instance is
+    associated with the SAML provider.
+    """
+    identity_store_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the identity store that is resolved
+    from the associated IAM Identity Center instance.
+
+    For the format, see
+    [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html)
+    in the *IAM Identity Center API Reference*.
+
+    This element is returned only when an IAM Identity Center instance is
+    associated with the SAML provider.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -7132,1113 +8318,37 @@ class GetUserPolicyOutput(_SerdeShape):
     optional.
     """
 
-class GlobalEndpointTokenVersion(UnknownEnumMixin, StrEnum):
-    V1_TOKEN = "v1Token"
-    V2_TOKEN = "v2Token"
-
 @dataclass(kw_only=True)
-class Group(_SerdeShape):
+class GetWorkloadIdentityProviderDeletionStatusInput(_SerdeShape):
+    """Dataclass for GetWorkloadIdentityProviderDeletionStatusInput structure."""
+
+    deletion_task_id: str | None = ...
     """
-    Contains information about an IAM group entity.
-
-    This data type is used as a response element in the following
-    operations:
-
-    - [CreateGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateGroup.html)
-
-    - [GetGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroup.html)
-
-    - [ListGroups](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListGroups.html)
+    The identifier of the deletion to read, which is the value returned by
+    [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html).
     """
 
-    path: str
+class GetWorkloadIdentityProviderDeletionStatusInputDict(TypedDict, total=False):
+    """Dictionary form of `GetWorkloadIdentityProviderDeletionStatusInput`."""
+
+    deletion_task_id: Required[str]
     """
-    The path to the group. For more information about paths, see [IAM
-    identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html)
-    in the *IAM User Guide*.
-    """
-    group_name: str
-    """The friendly name that identifies the group."""
-    group_id: str
-    """
-    The stable and unique string identifying the group. For more information
-    about IDs, see [IAM
-    identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html)
-    in the *IAM User Guide*.
-    """
-    arn: str
-    """
-    The Amazon Resource Name (ARN) specifying the group. For more
-    information about ARNs and how to use them in policies, see [IAM
-    identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html)
-    in the *IAM User Guide*.
-    """
-    create_date: datetime
-    """
-    The date and time, in [ISO 8601 date-time
-    format](http://www.iso.org/iso/iso8601), when the group was created.
+    The identifier of the deletion to read, which is the value returned by
+    [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html).
     """
 
 @dataclass(kw_only=True)
-class GroupDetail(_SerdeShape):
-    """
-    Contains information about an IAM group, including all of the group's
-    policies.
-
-    This data type is used as a response element in the
-    [GetAccountAuthorizationDetails](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetAccountAuthorizationDetails.html)
-    operation.
-    """
-
-    path: str | None = ...
-    """
-    The path to the group. For more information about paths, see [IAM
-    identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html)
-    in the *IAM User Guide*.
-    """
-    group_name: str | None = ...
-    """The friendly name that identifies the group."""
-    group_id: str | None = ...
-    """
-    The stable and unique string identifying the group. For more information
-    about IDs, see [IAM
-    identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html)
-    in the *IAM User Guide*.
-    """
-    arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN). ARNs are unique identifiers for Amazon
-    Web Services resources.
-
-    For more information about ARNs, go to [Amazon Resource Names
-    (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
-    in the *Amazon Web Services General Reference*.
-    """
-    create_date: datetime | None = ...
-    """
-    The date and time, in [ISO 8601 date-time
-    format](http://www.iso.org/iso/iso8601), when the group was created.
-    """
-    group_policy_list: list[PolicyDetail] | None = ...
-    """A list of the inline policies embedded in the group."""
-    attached_managed_policies: list[AttachedPolicy] | None = ...
-    """A list of the managed policies attached to the group."""
-
-@dataclass(kw_only=True)
-class InlinePolicy(_SerdeShape):
-    """
-    Contains an inline policy template that the service embeds in roles that
-    you create from a role template.
-    """
-
-    policy_name: str
-    """The name of the inline policy."""
-    policy_document: str
-    """The inline policy document."""
-
-@dataclass(kw_only=True)
-class InlinePolicyIdentifierType(_SerdeShape):
-    """
-    Identifies one or more inline policies that are embedded in IAM users,
-    groups, or roles, by the name of the policy together with the type and
-    name of the entity that it is attached to. Wildcard characters in the
-    entity name can match multiple entities, so a single identifier can
-    select more than one attached inline policy.
-    """
-
-    policy_name: str
-    """The name of the inline policy."""
-    attachment_type: str
-    """The type of IAM entity that the inline policy is attached to."""
-    attachment_name: str
-    """
-    The name of the IAM user, group, or role that the inline policy is
-    attached to. Wildcard characters are supported to match multiple
-    entities: use at most one `*` (matches any sequence of characters,
-    including none), and any number of `?` (each matches exactly one
-    character).
-    """
-
-class InlinePolicyIdentifierTypeDict(TypedDict, total=False):
-    """Dictionary form of `InlinePolicyIdentifierType`."""
-
-    policy_name: Required[str]
-    """The name of the inline policy."""
-    attachment_type: Required[str]
-    """The type of IAM entity that the inline policy is attached to."""
-    attachment_name: Required[str]
-    """
-    The name of the IAM user, group, or role that the inline policy is
-    attached to. Wildcard characters are supported to match multiple
-    entities: use at most one `*` (matches any sequence of characters,
-    including none), and any number of `?` (each matches exactly one
-    character).
-    """
-
-@dataclass(kw_only=True)
-class InstanceProfile(_SerdeShape):
-    """
-    Contains information about an instance profile.
-
-    This data type is used as a response element in the following
-    operations:
-
-    - [CreateInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateInstanceProfile.html)
-
-    - [GetInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetInstanceProfile.html)
-
-    - [ListInstanceProfiles](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfiles.html)
-
-    - [ListInstanceProfilesForRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfilesForRole.html)
-    """
-
-    path: str
-    """
-    The path to the instance profile. For more information about paths, see
-    [IAM
-    identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html)
-    in the *IAM User Guide*.
-    """
-    instance_profile_name: str
-    """The name identifying the instance profile."""
-    instance_profile_id: str
-    """
-    The stable and unique string identifying the instance profile. For more
-    information about IDs, see [IAM
-    identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html)
-    in the *IAM User Guide*.
-    """
-    arn: str
-    """
-    The Amazon Resource Name (ARN) specifying the instance profile. For more
-    information about ARNs and how to use them in policies, see [IAM
-    identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html)
-    in the *IAM User Guide*.
-    """
-    create_date: datetime
-    """The date when the instance profile was created."""
-    roles: list[Role]
-    """The role associated with the instance profile."""
-    tags: list[Tag] | None = ...
-    """
-    A list of tags that are attached to the instance profile. For more
-    information about tagging, see [Tagging IAM
-    resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
-    in the *IAM User Guide*.
-    """
-
-@dataclass(kw_only=True)
-class InvalidAuthenticationCodeException(ServiceError, _SerdeShape):
-    """
-    The request was rejected because the authentication code was not
-    recognized. The error message describes the specific error.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidCertificateException(ServiceError, _SerdeShape):
-    """The request was rejected because the certificate is invalid."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidInputException(ServiceError, _SerdeShape):
-    """
-    The request was rejected because an invalid or out-of-range value was
-    supplied for an input parameter.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidPublicKeyException(ServiceError, _SerdeShape):
-    """
-    The request was rejected because the public key is malformed or
-    otherwise invalid.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class InvalidUserTypeException(ServiceError, _SerdeShape):
-    """
-    The request was rejected because the type of user for the transaction
-    was incorrect.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-class JobStatusType(UnknownEnumMixin, StrEnum):
-    IN_PROGRESS = "IN_PROGRESS"
-    COMPLETED = "COMPLETED"
-    FAILED = "FAILED"
-
-@dataclass(kw_only=True)
-class KeyPairMismatchException(ServiceError, _SerdeShape):
-    """
-    The request was rejected because the public key certificate and the
-    private key do not match.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class LimitExceededException(ServiceError, _SerdeShape):
-    """
-    The request was rejected because it attempted to create resources beyond
-    the current Amazon Web Services account limits. The error message
-    describes the limit exceeded.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAccessKeysInput(_SerdeShape):
-    """Dataclass for ListAccessKeysInput structure."""
-
-    user_name: str | None = ...
-    """
-    The name of the user.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of upper and lowercase alphanumeric characters with no
-    spaces. You can also include any of the following characters: _+=,.@-
-    """
-    marker: str | None = ...
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None = ...
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-class ListAccessKeysInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAccessKeysInput`."""
-
-    user_name: str | None
-    """
-    The name of the user.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of upper and lowercase alphanumeric characters with no
-    spaces. You can also include any of the following characters: _+=,.@-
-    """
-    marker: str | None
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-@dataclass(kw_only=True)
-class ListAccessKeysOutput(_SerdeShape):
+class GetWorkloadIdentityProviderDeletionStatusOutput(_SerdeShape):
     """
     Contains the response to a successful
-    [ListAccessKeys](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAccessKeys.html)
+    [GetWorkloadIdentityProviderDeletionStatus](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html)
     request.
     """
 
-    access_key_metadata: list[AccessKeyMetadata]
-    """A list of objects containing metadata about the access keys."""
-    is_truncated: bool = ...
-    """
-    A flag that indicates whether there are more items to return. If your
-    results were truncated, you can make a subsequent pagination request
-    using the `Marker` request parameter to retrieve more items. Note that
-    IAM might return fewer than the `MaxItems` number of results even when
-    there are more results available. We recommend that you check
-    `IsTruncated` after every call to ensure that you receive all your
-    results.
-    """
-    marker: str | None = ...
-    """
-    When `IsTruncated` is `true`, this element is present and contains the
-    value to use for the `Marker` parameter in a subsequent pagination
-    request.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAccountAliasesInput(_SerdeShape):
-    """Dataclass for ListAccountAliasesInput structure."""
-
-    marker: str | None = ...
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None = ...
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-class ListAccountAliasesInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAccountAliasesInput`."""
-
-    marker: str | None
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-@dataclass(kw_only=True)
-class ListAccountAliasesOutput(_SerdeShape):
-    """
-    Contains the response to a successful
-    [ListAccountAliases](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAccountAliases.html)
-    request.
-    """
-
-    account_aliases: list[str]
-    """
-    A list of aliases associated with the account. Amazon Web Services
-    supports only one alias per account.
-    """
-    is_truncated: bool = ...
-    """
-    A flag that indicates whether there are more items to return. If your
-    results were truncated, you can make a subsequent pagination request
-    using the `Marker` request parameter to retrieve more items. Note that
-    IAM might return fewer than the `MaxItems` number of results even when
-    there are more results available. We recommend that you check
-    `IsTruncated` after every call to ensure that you receive all your
-    results.
-    """
-    marker: str | None = ...
-    """
-    When `IsTruncated` is `true`, this element is present and contains the
-    value to use for the `Marker` parameter in a subsequent pagination
-    request.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAttachedGroupPoliciesInput(_SerdeShape):
-    """Dataclass for ListAttachedGroupPoliciesInput structure."""
-
-    group_name: str | None = ...
-    """
-    The name (friendly name, not ARN) of the group to list attached policies
-    for.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of upper and lowercase alphanumeric characters with no
-    spaces. You can also include any of the following characters: _+=,.@-
-    """
-    path_prefix: str | None = ...
-    """
-    The path prefix for filtering the results. This parameter is optional.
-    If it is not included, it defaults to a slash (/), listing all policies.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of either a forward slash (/) by itself or a string that must
-    begin and end with forward slashes. In addition, it can contain any
-    ASCII character from the ! (`\\u0021`) through the DEL character
-    (`\\u007F`), including most punctuation characters, digits, and upper and
-    lowercased letters.
-    """
-    marker: str | None = ...
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None = ...
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-class ListAttachedGroupPoliciesInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAttachedGroupPoliciesInput`."""
-
-    group_name: Required[str]
-    """
-    The name (friendly name, not ARN) of the group to list attached policies
-    for.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of upper and lowercase alphanumeric characters with no
-    spaces. You can also include any of the following characters: _+=,.@-
-    """
-    path_prefix: str | None
-    """
-    The path prefix for filtering the results. This parameter is optional.
-    If it is not included, it defaults to a slash (/), listing all policies.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of either a forward slash (/) by itself or a string that must
-    begin and end with forward slashes. In addition, it can contain any
-    ASCII character from the ! (`\\u0021`) through the DEL character
-    (`\\u007F`), including most punctuation characters, digits, and upper and
-    lowercased letters.
-    """
-    marker: str | None
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-@dataclass(kw_only=True)
-class ListAttachedGroupPoliciesOutput(_SerdeShape):
-    """
-    Contains the response to a successful
-    [ListAttachedGroupPolicies](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAttachedGroupPolicies.html)
-    request.
-    """
-
-    attached_policies: list[AttachedPolicy] | None = ...
-    """A list of the attached policies."""
-    is_truncated: bool = ...
-    """
-    A flag that indicates whether there are more items to return. If your
-    results were truncated, you can make a subsequent pagination request
-    using the `Marker` request parameter to retrieve more items. Note that
-    IAM might return fewer than the `MaxItems` number of results even when
-    there are more results available. We recommend that you check
-    `IsTruncated` after every call to ensure that you receive all your
-    results.
-    """
-    marker: str | None = ...
-    """
-    When `IsTruncated` is `true`, this element is present and contains the
-    value to use for the `Marker` parameter in a subsequent pagination
-    request.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAttachedRolePoliciesInput(_SerdeShape):
-    """Dataclass for ListAttachedRolePoliciesInput structure."""
-
-    role_name: str | None = ...
-    """
-    The name (friendly name, not ARN) of the role to list attached policies
-    for.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of upper and lowercase alphanumeric characters with no
-    spaces. You can also include any of the following characters: _+=,.@-
-    """
-    path_prefix: str | None = ...
-    """
-    The path prefix for filtering the results. This parameter is optional.
-    If it is not included, it defaults to a slash (/), listing all policies.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of either a forward slash (/) by itself or a string that must
-    begin and end with forward slashes. In addition, it can contain any
-    ASCII character from the ! (`\\u0021`) through the DEL character
-    (`\\u007F`), including most punctuation characters, digits, and upper and
-    lowercased letters.
-    """
-    marker: str | None = ...
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None = ...
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-class ListAttachedRolePoliciesInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAttachedRolePoliciesInput`."""
-
-    role_name: Required[str]
-    """
-    The name (friendly name, not ARN) of the role to list attached policies
-    for.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of upper and lowercase alphanumeric characters with no
-    spaces. You can also include any of the following characters: _+=,.@-
-    """
-    path_prefix: str | None
-    """
-    The path prefix for filtering the results. This parameter is optional.
-    If it is not included, it defaults to a slash (/), listing all policies.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of either a forward slash (/) by itself or a string that must
-    begin and end with forward slashes. In addition, it can contain any
-    ASCII character from the ! (`\\u0021`) through the DEL character
-    (`\\u007F`), including most punctuation characters, digits, and upper and
-    lowercased letters.
-    """
-    marker: str | None
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-@dataclass(kw_only=True)
-class ListAttachedRolePoliciesOutput(_SerdeShape):
-    """
-    Contains the response to a successful
-    [ListAttachedRolePolicies](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAttachedRolePolicies.html)
-    request.
-    """
-
-    attached_policies: list[AttachedPolicy] | None = ...
-    """A list of the attached policies."""
-    is_truncated: bool = ...
-    """
-    A flag that indicates whether there are more items to return. If your
-    results were truncated, you can make a subsequent pagination request
-    using the `Marker` request parameter to retrieve more items. Note that
-    IAM might return fewer than the `MaxItems` number of results even when
-    there are more results available. We recommend that you check
-    `IsTruncated` after every call to ensure that you receive all your
-    results.
-    """
-    marker: str | None = ...
-    """
-    When `IsTruncated` is `true`, this element is present and contains the
-    value to use for the `Marker` parameter in a subsequent pagination
-    request.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAttachedUserPoliciesInput(_SerdeShape):
-    """Dataclass for ListAttachedUserPoliciesInput structure."""
-
-    user_name: str | None = ...
-    """
-    The name (friendly name, not ARN) of the user to list attached policies
-    for.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of upper and lowercase alphanumeric characters with no
-    spaces. You can also include any of the following characters: _+=,.@-
-    """
-    path_prefix: str | None = ...
-    """
-    The path prefix for filtering the results. This parameter is optional.
-    If it is not included, it defaults to a slash (/), listing all policies.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of either a forward slash (/) by itself or a string that must
-    begin and end with forward slashes. In addition, it can contain any
-    ASCII character from the ! (`\\u0021`) through the DEL character
-    (`\\u007F`), including most punctuation characters, digits, and upper and
-    lowercased letters.
-    """
-    marker: str | None = ...
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None = ...
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-class ListAttachedUserPoliciesInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAttachedUserPoliciesInput`."""
-
-    user_name: Required[str]
-    """
-    The name (friendly name, not ARN) of the user to list attached policies
-    for.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of upper and lowercase alphanumeric characters with no
-    spaces. You can also include any of the following characters: _+=,.@-
-    """
-    path_prefix: str | None
-    """
-    The path prefix for filtering the results. This parameter is optional.
-    If it is not included, it defaults to a slash (/), listing all policies.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of either a forward slash (/) by itself or a string that must
-    begin and end with forward slashes. In addition, it can contain any
-    ASCII character from the ! (`\\u0021`) through the DEL character
-    (`\\u007F`), including most punctuation characters, digits, and upper and
-    lowercased letters.
-    """
-    marker: str | None
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-@dataclass(kw_only=True)
-class ListAttachedUserPoliciesOutput(_SerdeShape):
-    """
-    Contains the response to a successful
-    [ListAttachedUserPolicies](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAttachedUserPolicies.html)
-    request.
-    """
-
-    attached_policies: list[AttachedPolicy] | None = ...
-    """A list of the attached policies."""
-    is_truncated: bool = ...
-    """
-    A flag that indicates whether there are more items to return. If your
-    results were truncated, you can make a subsequent pagination request
-    using the `Marker` request parameter to retrieve more items. Note that
-    IAM might return fewer than the `MaxItems` number of results even when
-    there are more results available. We recommend that you check
-    `IsTruncated` after every call to ensure that you receive all your
-    results.
-    """
-    marker: str | None = ...
-    """
-    When `IsTruncated` is `true`, this element is present and contains the
-    value to use for the `Marker` parameter in a subsequent pagination
-    request.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListDelegationRequestsInput(_SerdeShape):
-    """Dataclass for ListDelegationRequestsInput structure."""
-
-    owner_id: str | None = ...
-    """The owner ID to filter delegation requests by."""
-    marker: str | None = ...
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None = ...
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM may return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-class ListDelegationRequestsInputDict(TypedDict, total=False):
-    """Dictionary form of `ListDelegationRequestsInput`."""
-
-    owner_id: str | None
-    """The owner ID to filter delegation requests by."""
-    marker: str | None
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM may return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-@dataclass(kw_only=True)
-class ListDelegationRequestsOutput(_SerdeShape):
-    """Dataclass for ListDelegationRequestsOutput structure."""
-
-    delegation_requests: list[DelegationRequest] | None = ...
-    """A list of delegation requests that match the specified criteria."""
-    marker: str | None = ...
-    """
-    When `isTruncated` is `true`, this element is present and contains the
-    value to use for the `Marker` parameter in a subsequent pagination
-    request.
-    """
-    is_truncated: bool = ...
-    """
-    A flag that indicates whether there are more items to return. If your
-    results were truncated, you can make a subsequent pagination request
-    using the `Marker` request parameter to retrieve more items.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListEntitiesForPolicyInput(_SerdeShape):
-    """Dataclass for ListEntitiesForPolicyInput structure."""
-
-    policy_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the IAM policy for which you want the
-    versions.
-
-    For more information about ARNs, see [Amazon Resource Names
-    (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
-    in the *Amazon Web Services General Reference*.
-    """
-    entity_filter: str | None = ...
-    """
-    The entity type to use for filtering the results.
-
-    For example, when `EntityFilter` is `Role`, only the roles that are
-    attached to the specified policy are returned. This parameter is
-    optional. If it is not included, all attached entities (users, groups,
-    and roles) are returned. The argument for this parameter must be one of
-    the valid values listed below.
-    """
-    path_prefix: str | None = ...
-    """
-    The path prefix for filtering the results. This parameter is optional.
-    If it is not included, it defaults to a slash (/), listing all entities.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of either a forward slash (/) by itself or a string that must
-    begin and end with forward slashes. In addition, it can contain any
-    ASCII character from the ! (`\\u0021`) through the DEL character
-    (`\\u007F`), including most punctuation characters, digits, and upper and
-    lowercased letters.
-    """
-    policy_usage_filter: str | None = ...
-    """
-    The policy usage method to use for filtering the results.
-
-    To list only permissions policies, set `PolicyUsageFilter` to
-    `PermissionsPolicy`. To list only the policies used to set permissions
-    boundaries, set the value to `PermissionsBoundary`.
-
-    This parameter is optional. If it is not included, all policies are
-    returned.
-    """
-    marker: str | None = ...
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None = ...
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-class ListEntitiesForPolicyInputDict(TypedDict, total=False):
-    """Dictionary form of `ListEntitiesForPolicyInput`."""
-
-    policy_arn: Required[str]
-    """
-    The Amazon Resource Name (ARN) of the IAM policy for which you want the
-    versions.
-
-    For more information about ARNs, see [Amazon Resource Names
-    (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
-    in the *Amazon Web Services General Reference*.
-    """
-    entity_filter: str | None
-    """
-    The entity type to use for filtering the results.
-
-    For example, when `EntityFilter` is `Role`, only the roles that are
-    attached to the specified policy are returned. This parameter is
-    optional. If it is not included, all attached entities (users, groups,
-    and roles) are returned. The argument for this parameter must be one of
-    the valid values listed below.
-    """
-    path_prefix: str | None
-    """
-    The path prefix for filtering the results. This parameter is optional.
-    If it is not included, it defaults to a slash (/), listing all entities.
-
-    This parameter allows (through its [regex
-    pattern](http://wikipedia.org/wiki/regex)) a string of characters
-    consisting of either a forward slash (/) by itself or a string that must
-    begin and end with forward slashes. In addition, it can contain any
-    ASCII character from the ! (`\\u0021`) through the DEL character
-    (`\\u007F`), including most punctuation characters, digits, and upper and
-    lowercased letters.
-    """
-    policy_usage_filter: str | None
-    """
-    The policy usage method to use for filtering the results.
-
-    To list only permissions policies, set `PolicyUsageFilter` to
-    `PermissionsPolicy`. To list only the policies used to set permissions
-    boundaries, set the value to `PermissionsBoundary`.
-
-    This parameter is optional. If it is not included, all policies are
-    returned.
-    """
-    marker: str | None
-    """
-    Use this parameter only when paginating results and only after you
-    receive a response indicating that the results are truncated. Set it to
-    the value of the `Marker` element in the response that you received to
-    indicate where the next call should start.
-    """
-    max_items: int | None
-    """
-    Use this only when paginating results to indicate the maximum number of
-    items you want in the response. If additional items exist beyond the
-    maximum you specify, the `IsTruncated` response element is `true`.
-
-    If you do not include this parameter, the number of items defaults to
-    100. Note that IAM might return fewer results, even when there are more
-    results available. In that case, the `IsTruncated` response element
-    returns `true`, and `Marker` contains a value to include in the
-    subsequent call that tells the service where to continue from.
-    """
-
-@dataclass(kw_only=True)
-class ListEntitiesForPolicyOutput(_SerdeShape):
-    """
-    Contains the response to a successful
-    [ListEntitiesForPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListEntitiesForPolicy.html)
-    request.
-    """
-
-    policy_groups: list[PolicyGroup] | None = ...
-    """A list of IAM groups that the policy is attached to."""
-    policy_users: list[PolicyUser] | None = ...
-    """A list of IAM users that the policy is attached to."""
-    policy_roles: list[PolicyRole] | None = ...
-    """A list of IAM roles that the policy is attached to."""
-    is_truncated: bool = ...
-    """
-    A flag that indicates whether there are more items to return. If your
-    results were truncated, you can make a subsequent pagination request
-    using the `Marker` request parameter to retrieve more items. Note that
-    IAM might return fewer than the `MaxItems` number of results even when
-    there are more results available. We recommend that you check
-    `IsTruncated` after every call to ensure that you receive all your
-    results.
-    """
-    marker: str | None = ...
-    """
-    When `IsTruncated` is `true`, this element is present and contains the
-    value to use for the `Marker` parameter in a subsequent pagination
-    request.
-    """
+    workload_identity_provider_arn: str
+    """The Amazon Resource Name (ARN) of the provider the deletion applied to."""
+    status: str
+    """The state of the deletion. `SUCCEEDED` means the deletion completed."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to

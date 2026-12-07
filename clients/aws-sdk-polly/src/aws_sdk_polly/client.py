@@ -5,25 +5,29 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import Paginator
+from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import Plugin, PollyConfig
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .models import (
+        CreateVoiceOutput,
         DeleteLexiconOutput,
+        DeleteVoiceOutput,
         DescribeVoicesOutput,
         GetLexiconOutput,
         GetSpeechSynthesisTaskOutput,
+        GetVoiceOutput,
         ListLexiconsOutput,
         ListSpeechSynthesisTasksOutput,
         ListTagsForResourceOutput,
@@ -38,7 +42,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class PollyClient(Client[PollyConfig]):
+class PollyClient(AwsClient[PollyConfig]):
     """
     Amazon Polly is a web service that makes it easy to synthesize speech
     from text.
@@ -55,7 +59,60 @@ class PollyClient(Client[PollyConfig]):
     in the *IAM User Guide*.
     """
 
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
+    @_overload
+    def create_voice(
+        self,
+        request: _models.CreateVoiceInput | _models.CreateVoiceInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateVoiceOutput: ...
+
+    @_overload
+    def create_voice(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateVoiceInputDict],
+    ) -> CreateVoiceOutput:
+        """
+        Creates a custom voice from recordings of a speaker and returns it in
+        `pending` status. Use `GetVoice` to check the status. When the status is
+        `active`, you can use the voice ID in `SynthesizeSpeech`,
+        `StartSpeechSynthesisTask`, and `StartSpeechSynthesisStream`.
+
+        The `custom-voice-max-count` service quota limits the number of custom
+        voices in your account in each Region. If you reach the quota, the
+        request fails with `ServiceQuotaExceededException`.
+
+        This operation requires permissions to perform the `polly:CreateVoice`
+        action. You also need `s3:GetObject` permission on each recording that
+        you specify by `S3Url`. If you specify a customer managed key, you also
+        need `kms:DescribeKey`, `kms:GenerateDataKey`, and `kms:Decrypt`
+        permissions on the key. If you specify `Tags`, you also need the
+        `polly:TagResource` permission.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateVoiceOutput`.
+        """
+
+    def create_voice(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateVoiceOutput:
+        return self._invoke(
+            self._select_input(_models.CREATE_VOICE, args, kwargs),
+            _models.CREATE_VOICE,
+            [],
+            plugins,
+        )
 
     @_overload
     def delete_lexicon(
@@ -105,6 +162,58 @@ class PollyClient(Client[PollyConfig]):
         )
 
     @_overload
+    def delete_voice(
+        self,
+        request: _models.DeleteVoiceInput | _models.DeleteVoiceInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteVoiceOutput: ...
+
+    @_overload
+    def delete_voice(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteVoiceInputDict],
+    ) -> DeleteVoiceOutput:
+        """
+        Deletes a custom voice. `DescribeVoices` and `GetVoice` stop returning
+        the voice immediately. You can't restore a deleted voice.
+
+        You can delete a voice in `active` or `failed` status. If the voice is
+        in `pending` status, the request fails with `ConflictException`. If no
+        custom voice with the specified ID exists in your account and Region,
+        the request fails with `ResourceNotFoundException`. You can delete the
+        voice even if you disabled its Amazon Web Services KMS key or scheduled
+        it for deletion.
+
+        This operation requires permissions to perform the `polly:DeleteVoice`
+        action.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteVoiceOutput`.
+        """
+
+    def delete_voice(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteVoiceOutput:
+        return self._invoke(
+            self._select_input(_models.DELETE_VOICE, args, kwargs),
+            _models.DELETE_VOICE,
+            [],
+            plugins,
+        )
+
+    @_overload
     def describe_voices(
         self,
         request: _models.DescribeVoicesInput | _models.DescribeVoicesInputDict,
@@ -122,23 +231,38 @@ class PollyClient(Client[PollyConfig]):
         **kwargs: _Unpack[_models.DescribeVoicesInputDict],
     ) -> DescribeVoicesOutput:
         """
-        Returns the list of voices that are available for use when requesting
-        speech synthesis. Each voice speaks a specified language, is either male
-        or female, and is identified by an ID, which is the ASCII version of the
-        voice name.
+        Returns the list of voices: the voices that Amazon Polly provides and
+        the custom voices in your account. Each voice speaks a specified
+        language and is identified by an ID. A voice that Amazon Polly provides
+        is either male or female, and its ID is the ASCII version of the voice
+        name.
 
-        When synthesizing speech ( `SynthesizeSpeech` ), you provide the voice
-        ID for the voice you want from the list of voices returned by
+        When synthesizing speech (`SynthesizeSpeech`), you provide the voice ID
+        for the voice you want from the list of voices returned by
         `DescribeVoices`.
 
-        For example, you want your news reader application to read news in a
-        specific language, but giving a user the option to choose the voice.
-        Using the `DescribeVoices` operation you can provide the user with a
-        list of available voices to select from.
+        For example, your news reader application reads news in a specific
+        language, and you want to give users the option to choose the voice.
+        With the `DescribeVoices` operation, you can provide a list of available
+        voices for users to choose from.
 
         You can optionally specify a language code to filter the available
         voices. For example, if you specify `en-US`, the operation returns a
         list of all available US English voices.
+
+        The list includes custom voices in every status. For each voice,
+        `Origin` indicates whether Amazon Polly provides the voice or you
+        created it. You can use a custom voice for synthesis only when its
+        status is `active`. A voice in `failed` status stays in the list until
+        you delete it.
+
+        For a custom voice, `DescribeVoices` returns `Origin`, `Id`, `Name`,
+        `Status`, `LanguageCode`, `LanguageName`, `SupportedEngines`, and
+        `CreationTime`. To get `Arn`, `StatusReason`, `VoiceCreationData`, and
+        `CustomerManagedEncryption`, use `GetVoice`.
+
+        The `LanguageCode` and `Engine` filters apply to custom voices in the
+        same way as to voices that Amazon Polly provides.
 
         This operation requires permissions to perform the
         `polly:DescribeVoices` action.
@@ -253,6 +377,129 @@ class PollyClient(Client[PollyConfig]):
         )
 
     @_overload
+    def get_voice(
+        self,
+        request: _models.GetVoiceInput | _models.GetVoiceInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetVoiceOutput: ...
+
+    @_overload
+    def get_voice(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetVoiceInputDict],
+    ) -> GetVoiceOutput:
+        """
+        Returns the status and properties of a custom voice. Use this operation
+        after `CreateVoice` to check whether the status of the voice is `active`
+        or `failed`. Unlike `DescribeVoices`, `GetVoice` also returns `Arn`,
+        `VoiceCreationData`, `CustomerManagedEncryption`, and `StatusReason`. If
+        no custom voice with the specified ID exists in your account and Region,
+        the request fails with `ResourceNotFoundException`.
+
+        This operation requires permissions to perform the `polly:GetVoice`
+        action.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetVoiceOutput`.
+        """
+
+    def get_voice(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetVoiceOutput:
+        return self._invoke(
+            self._select_input(_models.GET_VOICE, args, kwargs),
+            _models.GET_VOICE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def wait_until_voice_active(
+        self,
+        request: _models.GetVoiceInput | _models.GetVoiceInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetVoiceOutput | None: ...
+
+    @_overload
+    def wait_until_voice_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetVoiceInputDict],
+    ) -> _models.GetVoiceOutput | None:
+        """
+        Wait until a custom voice is active and can be used for speech
+        synthesis.
+
+        Polls `get_voice` until the VoiceActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetVoiceOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_voice_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetVoiceOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_VOICE, args, kwargs), _models.GET_VOICE
+            ),
+            _models.GET_VOICE,
+            self.get_voice,
+            "VoiceActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def list_lexicons(
         self,
         request: _models.ListLexiconsInput | _models.ListLexiconsInputDict,
@@ -337,6 +584,67 @@ class PollyClient(Client[PollyConfig]):
             _models.LIST_SPEECH_SYNTHESIS_TASKS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_speech_synthesis_tasks(
+        self,
+        request: _models.ListSpeechSynthesisTasksInput
+        | _models.ListSpeechSynthesisTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListSpeechSynthesisTasksOutput]: ...
+
+    @_overload
+    def paginate_list_speech_synthesis_tasks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSpeechSynthesisTasksInputDict],
+    ) -> Paginator[_models.ListSpeechSynthesisTasksOutput]:
+        """
+        Iterates the pages of the ListSpeechSynthesisTasks operation.
+
+        Takes the same request as `list_speech_synthesis_tasks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSpeechSynthesisTasksOutput` pages.
+        """
+
+    def paginate_list_speech_synthesis_tasks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListSpeechSynthesisTasksOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_SPEECH_SYNTHESIS_TASKS, args, kwargs),
+                _models.LIST_SPEECH_SYNTHESIS_TASKS,
+            ),
+            self.list_speech_synthesis_tasks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -454,15 +762,24 @@ class PollyClient(Client[PollyConfig]):
         **kwargs: _Unpack[_models.StartSpeechSynthesisTaskInputDict],
     ) -> StartSpeechSynthesisTaskOutput:
         """
-        Allows the creation of an asynchronous synthesis task, by starting a new
+        Starts an asynchronous synthesis task by creating a new
         `SpeechSynthesisTask`. This operation requires all the standard
         information needed for speech synthesis, plus the name of an Amazon S3
         bucket for the service to store the output of the synthesis task and two
-        optional parameters (`OutputS3KeyPrefix` and `SnsTopicArn`). Once the
-        synthesis task is created, this operation will return a
-        `SpeechSynthesisTask` object, which will include an identifier of this
-        task as well as the current status. The `SpeechSynthesisTask` object is
-        available for 72 hours after starting the asynchronous synthesis task.
+        optional parameters (`OutputS3KeyPrefix` and `SnsTopicArn`). After
+        Amazon Polly creates the synthesis task, the operation returns a
+        `SpeechSynthesisTask` object that includes an identifier for the task
+        and its current status. The `SpeechSynthesisTask` object is available
+        for 72 hours after you start the asynchronous synthesis task.
+
+        To use a custom voice, specify its ID in `VoiceId`. The voice must be in
+        `active` status. If the voice is in `pending` or `failed` status, the
+        request fails with `ConflictException`. If no custom voice with the
+        specified ID exists in your account and Region, the request fails with
+        `ResourceNotFoundException`. If the custom voice uses a customer managed
+        key, you need `kms:Decrypt` permission on the key. If you disable the
+        key or schedule it for deletion before the task runs, the task fails and
+        `TaskStatusReason` describes the cause.
 
         Args:
             plugins:
@@ -509,6 +826,20 @@ class PollyClient(Client[PollyConfig]):
         at all by English voices) unless phoneme mapping is used. For more
         information, see [How it
         Works](https://docs.aws.amazon.com/polly/latest/dg/how-text-to-speech-works.html).
+
+        To use a custom voice, specify its ID in `VoiceId`. The voice must be in
+        `active` status. If the voice is in `pending` or `failed` status, the
+        request fails with `ConflictException`. If no custom voice with the
+        specified ID exists in your account and Region, the request fails with
+        `ResourceNotFoundException`.
+
+        If the custom voice uses a customer managed key, you need `kms:Decrypt`
+        permission on the key. If you disabled the key or scheduled it for
+        deletion, the request fails with `ValidationException`. If you don't
+        have permission to use the key, the request fails with
+        `AccessDeniedException`. If Amazon Web Services KMS throttles Amazon
+        Polly's request to use the key, the request fails with
+        `ThrottlingException`.
 
         Args:
             plugins:
@@ -621,13 +952,7 @@ class PollyClient(Client[PollyConfig]):
 
     def _post_setup(self, config: PollyConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -635,3 +960,18 @@ class PollyClient(Client[PollyConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: PollyConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "Polly"
+    _sdk_version = __version__

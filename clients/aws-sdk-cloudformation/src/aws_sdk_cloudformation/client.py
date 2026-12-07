@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator, Paginator
+from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import CloudFormationConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -118,7 +119,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class CloudFormationClient(Client[CloudFormationConfig]):
+class CloudFormationClient(AwsClient[CloudFormationConfig]):
     """
     CloudFormation allows you to create and manage Amazon Web Services
     infrastructure deployments predictably and repeatedly. You can use
@@ -143,8 +144,6 @@ class CloudFormationClient(Client[CloudFormationConfig]):
     Services product, you can find the product's technical documentation at
     [docs.aws.amazon.com](https://docs.aws.amazon.com/).
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def activate_organizations_access(
@@ -1162,6 +1161,68 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_describe_account_limits(
+        self,
+        request: _models.DescribeAccountLimitsInput
+        | _models.DescribeAccountLimitsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeAccountLimitsOutput, _models.AccountLimit]: ...
+
+    @_overload
+    def paginate_describe_account_limits(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeAccountLimitsInputDict],
+    ) -> ItemPaginator[_models.DescribeAccountLimitsOutput, _models.AccountLimit]:
+        """
+        Iterates the pages of the DescribeAccountLimits operation.
+
+        Takes the same request as `describe_account_limits`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeAccountLimitsOutput` pages.
+        """
+
+    def paginate_describe_account_limits(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeAccountLimitsOutput, _models.AccountLimit]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ACCOUNT_LIMITS, args, kwargs),
+                _models.DESCRIBE_ACCOUNT_LIMITS,
+            ),
+            self.describe_account_limits,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("account_limits",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_change_set(
         self,
         request: _models.DescribeChangeSetInput | _models.DescribeChangeSetInputDict,
@@ -1204,6 +1265,141 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.DESCRIBE_CHANGE_SET,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_change_set(
+        self,
+        request: _models.DescribeChangeSetInput | _models.DescribeChangeSetInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeChangeSetOutput, _models.Change]: ...
+
+    @_overload
+    def paginate_describe_change_set(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeChangeSetInputDict],
+    ) -> ItemPaginator[_models.DescribeChangeSetOutput, _models.Change]:
+        """
+        Iterates the pages of the DescribeChangeSet operation.
+
+        Takes the same request as `describe_change_set`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeChangeSetOutput` pages.
+        """
+
+    def paginate_describe_change_set(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeChangeSetOutput, _models.Change]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CHANGE_SET, args, kwargs),
+                _models.DESCRIBE_CHANGE_SET,
+            ),
+            self.describe_change_set,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("changes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_change_set_create_complete(
+        self,
+        request: _models.DescribeChangeSetInput | _models.DescribeChangeSetInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeChangeSetOutput | None: ...
+
+    @_overload
+    def wait_until_change_set_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeChangeSetInputDict],
+    ) -> _models.DescribeChangeSetOutput | None:
+        """
+        Wait until change set status is CREATE_COMPLETE.
+
+        Polls `describe_change_set` until the ChangeSetCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeChangeSetOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_change_set_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeChangeSetOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CHANGE_SET, args, kwargs),
+                _models.DESCRIBE_CHANGE_SET,
+            ),
+            _models.DESCRIBE_CHANGE_SET,
+            self.describe_change_set,
+            "ChangeSetCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -1312,6 +1508,67 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.DESCRIBE_EVENTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_events(
+        self,
+        request: _models.DescribeEventsInput | _models.DescribeEventsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeEventsOutput, _models.OperationEvent]: ...
+
+    @_overload
+    def paginate_describe_events(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeEventsInputDict],
+    ) -> ItemPaginator[_models.DescribeEventsOutput, _models.OperationEvent]:
+        """
+        Iterates the pages of the DescribeEvents operation.
+
+        Takes the same request as `describe_events`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeEventsOutput` pages.
+        """
+
+    def paginate_describe_events(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeEventsOutput, _models.OperationEvent]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_EVENTS, args, kwargs),
+                _models.DESCRIBE_EVENTS,
+            ),
+            self.describe_events,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("operation_events",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1609,6 +1866,68 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_describe_stack_events(
+        self,
+        request: _models.DescribeStackEventsInput
+        | _models.DescribeStackEventsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeStackEventsOutput, _models.StackEvent]: ...
+
+    @_overload
+    def paginate_describe_stack_events(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeStackEventsInputDict],
+    ) -> ItemPaginator[_models.DescribeStackEventsOutput, _models.StackEvent]:
+        """
+        Iterates the pages of the DescribeStackEvents operation.
+
+        Takes the same request as `describe_stack_events`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeStackEventsOutput` pages.
+        """
+
+    def paginate_describe_stack_events(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeStackEventsOutput, _models.StackEvent]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACK_EVENTS, args, kwargs),
+                _models.DESCRIBE_STACK_EVENTS,
+            ),
+            self.describe_stack_events,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("stack_events",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_stack_instance(
         self,
         request: _models.DescribeStackInstanceInput
@@ -1694,6 +2013,156 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.DESCRIBE_STACK_REFACTOR,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_stack_refactor_create_complete(
+        self,
+        request: _models.DescribeStackRefactorInput
+        | _models.DescribeStackRefactorInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStackRefactorOutput | None: ...
+
+    @_overload
+    def wait_until_stack_refactor_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStackRefactorInputDict],
+    ) -> _models.DescribeStackRefactorOutput | None:
+        """
+        Wait until the stack refactor status is CREATE_COMPLETE.
+
+        Polls `describe_stack_refactor` until the StackRefactorCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStackRefactorOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stack_refactor_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStackRefactorOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACK_REFACTOR, args, kwargs),
+                _models.DESCRIBE_STACK_REFACTOR,
+            ),
+            _models.DESCRIBE_STACK_REFACTOR,
+            self.describe_stack_refactor,
+            "StackRefactorCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_stack_refactor_execute_complete(
+        self,
+        request: _models.DescribeStackRefactorInput
+        | _models.DescribeStackRefactorInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStackRefactorOutput | None: ...
+
+    @_overload
+    def wait_until_stack_refactor_execute_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStackRefactorInputDict],
+    ) -> _models.DescribeStackRefactorOutput | None:
+        """
+        Wait until the stack refactor status is EXECUTE_COMPLETE.
+
+        Polls `describe_stack_refactor` until the StackRefactorExecuteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStackRefactorOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stack_refactor_execute_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStackRefactorOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACK_REFACTOR, args, kwargs),
+                _models.DESCRIBE_STACK_REFACTOR,
+            ),
+            _models.DESCRIBE_STACK_REFACTOR,
+            self.describe_stack_refactor,
+            "StackRefactorExecuteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -1796,6 +2265,69 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.DESCRIBE_STACK_RESOURCE_DRIFTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_stack_resource_drifts(
+        self,
+        request: _models.DescribeStackResourceDriftsInput
+        | _models.DescribeStackResourceDriftsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.DescribeStackResourceDriftsOutput]: ...
+
+    @_overload
+    def paginate_describe_stack_resource_drifts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeStackResourceDriftsInputDict],
+    ) -> Paginator[_models.DescribeStackResourceDriftsOutput]:
+        """
+        Iterates the pages of the DescribeStackResourceDrifts operation.
+
+        Takes the same request as `describe_stack_resource_drifts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeStackResourceDriftsOutput` pages.
+        """
+
+    def paginate_describe_stack_resource_drifts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.DescribeStackResourceDriftsOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_STACK_RESOURCE_DRIFTS, args, kwargs
+                ),
+                _models.DESCRIBE_STACK_RESOURCE_DRIFTS,
+            ),
+            self.describe_stack_resource_drifts,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1909,6 +2441,509 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.DESCRIBE_STACKS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_stacks(
+        self,
+        request: _models.DescribeStacksInput | _models.DescribeStacksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeStacksOutput, _models.Stack]: ...
+
+    @_overload
+    def paginate_describe_stacks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeStacksInputDict],
+    ) -> ItemPaginator[_models.DescribeStacksOutput, _models.Stack]:
+        """
+        Iterates the pages of the DescribeStacks operation.
+
+        Takes the same request as `describe_stacks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeStacksOutput` pages.
+        """
+
+    def paginate_describe_stacks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeStacksOutput, _models.Stack]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACKS, args, kwargs),
+                _models.DESCRIBE_STACKS,
+            ),
+            self.describe_stacks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("stacks",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_stack_create_complete(
+        self,
+        request: _models.DescribeStacksInput | _models.DescribeStacksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStacksOutput | None: ...
+
+    @_overload
+    def wait_until_stack_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStacksInputDict],
+    ) -> _models.DescribeStacksOutput | None:
+        """
+        Wait until stack status is CREATE_COMPLETE.
+
+        Polls `describe_stacks` until the StackCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStacksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stack_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStacksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACKS, args, kwargs),
+                _models.DESCRIBE_STACKS,
+            ),
+            _models.DESCRIBE_STACKS,
+            self.describe_stacks,
+            "StackCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_stack_delete_complete(
+        self,
+        request: _models.DescribeStacksInput | _models.DescribeStacksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStacksOutput | None: ...
+
+    @_overload
+    def wait_until_stack_delete_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStacksInputDict],
+    ) -> _models.DescribeStacksOutput | None:
+        """
+        Wait until stack status is DELETE_COMPLETE.
+
+        Polls `describe_stacks` until the StackDeleteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStacksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stack_delete_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStacksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACKS, args, kwargs),
+                _models.DESCRIBE_STACKS,
+            ),
+            _models.DESCRIBE_STACKS,
+            self.describe_stacks,
+            "StackDeleteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_stack_exists(
+        self,
+        request: _models.DescribeStacksInput | _models.DescribeStacksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStacksOutput | None: ...
+
+    @_overload
+    def wait_until_stack_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStacksInputDict],
+    ) -> _models.DescribeStacksOutput | None:
+        """
+        Polls `describe_stacks` until the StackExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStacksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stack_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStacksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACKS, args, kwargs),
+                _models.DESCRIBE_STACKS,
+            ),
+            _models.DESCRIBE_STACKS,
+            self.describe_stacks,
+            "StackExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_stack_import_complete(
+        self,
+        request: _models.DescribeStacksInput | _models.DescribeStacksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStacksOutput | None: ...
+
+    @_overload
+    def wait_until_stack_import_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStacksInputDict],
+    ) -> _models.DescribeStacksOutput | None:
+        """
+        Wait until stack status is IMPORT_COMPLETE.
+
+        Polls `describe_stacks` until the StackImportComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStacksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stack_import_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStacksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACKS, args, kwargs),
+                _models.DESCRIBE_STACKS,
+            ),
+            _models.DESCRIBE_STACKS,
+            self.describe_stacks,
+            "StackImportComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_stack_rollback_complete(
+        self,
+        request: _models.DescribeStacksInput | _models.DescribeStacksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStacksOutput | None: ...
+
+    @_overload
+    def wait_until_stack_rollback_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStacksInputDict],
+    ) -> _models.DescribeStacksOutput | None:
+        """
+        Wait until stack status is UPDATE_ROLLBACK_COMPLETE.
+
+        Polls `describe_stacks` until the StackRollbackComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStacksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stack_rollback_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStacksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACKS, args, kwargs),
+                _models.DESCRIBE_STACKS,
+            ),
+            _models.DESCRIBE_STACKS,
+            self.describe_stacks,
+            "StackRollbackComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_stack_update_complete(
+        self,
+        request: _models.DescribeStacksInput | _models.DescribeStacksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStacksOutput | None: ...
+
+    @_overload
+    def wait_until_stack_update_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStacksInputDict],
+    ) -> _models.DescribeStacksOutput | None:
+        """
+        Wait until stack status is UPDATE_COMPLETE.
+
+        Polls `describe_stacks` until the StackUpdateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStacksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stack_update_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStacksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STACKS, args, kwargs),
+                _models.DESCRIBE_STACKS,
+            ),
+            _models.DESCRIBE_STACKS,
+            self.describe_stacks,
+            "StackUpdateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -2105,6 +3140,81 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.DESCRIBE_TYPE_REGISTRATION,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_type_registration_complete(
+        self,
+        request: _models.DescribeTypeRegistrationInput
+        | _models.DescribeTypeRegistrationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeTypeRegistrationOutput | None: ...
+
+    @_overload
+    def wait_until_type_registration_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeTypeRegistrationInputDict],
+    ) -> _models.DescribeTypeRegistrationOutput | None:
+        """
+        Wait until type registration is COMPLETE.
+
+        Polls `describe_type_registration` until the TypeRegistrationComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeTypeRegistrationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_type_registration_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeTypeRegistrationOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TYPE_REGISTRATION, args, kwargs),
+                _models.DESCRIBE_TYPE_REGISTRATION,
+            ),
+            _models.DESCRIBE_TYPE_REGISTRATION,
+            self.describe_type_registration,
+            "TypeRegistrationComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -2776,6 +3886,67 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_change_sets(
+        self,
+        request: _models.ListChangeSetsInput | _models.ListChangeSetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListChangeSetsOutput, _models.ChangeSetSummary]: ...
+
+    @_overload
+    def paginate_list_change_sets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListChangeSetsInputDict],
+    ) -> ItemPaginator[_models.ListChangeSetsOutput, _models.ChangeSetSummary]:
+        """
+        Iterates the pages of the ListChangeSets operation.
+
+        Takes the same request as `list_change_sets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListChangeSetsOutput` pages.
+        """
+
+    def paginate_list_change_sets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListChangeSetsOutput, _models.ChangeSetSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CHANGE_SETS, args, kwargs),
+                _models.LIST_CHANGE_SETS,
+            ),
+            self.list_change_sets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_exports(
         self,
         request: _models.ListExportsInput | _models.ListExportsInputDict,
@@ -2825,6 +3996,67 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_exports(
+        self,
+        request: _models.ListExportsInput | _models.ListExportsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListExportsOutput, _models.Export]: ...
+
+    @_overload
+    def paginate_list_exports(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListExportsInputDict],
+    ) -> ItemPaginator[_models.ListExportsOutput, _models.Export]:
+        """
+        Iterates the pages of the ListExports operation.
+
+        Takes the same request as `list_exports`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListExportsOutput` pages.
+        """
+
+    def paginate_list_exports(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListExportsOutput, _models.Export]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_EXPORTS, args, kwargs),
+                _models.LIST_EXPORTS,
+            ),
+            self.list_exports,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("exports",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_generated_templates(
         self,
         request: _models.ListGeneratedTemplatesInput
@@ -2867,6 +4099,70 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_generated_templates(
+        self,
+        request: _models.ListGeneratedTemplatesInput
+        | _models.ListGeneratedTemplatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListGeneratedTemplatesOutput, _models.TemplateSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_generated_templates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGeneratedTemplatesInputDict],
+    ) -> ItemPaginator[_models.ListGeneratedTemplatesOutput, _models.TemplateSummary]:
+        """
+        Iterates the pages of the ListGeneratedTemplates operation.
+
+        Takes the same request as `list_generated_templates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGeneratedTemplatesOutput` pages.
+        """
+
+    def paginate_list_generated_templates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListGeneratedTemplatesOutput, _models.TemplateSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GENERATED_TEMPLATES, args, kwargs),
+                _models.LIST_GENERATED_TEMPLATES,
+            ),
+            self.list_generated_templates,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_hook_results(
         self,
         request: _models.ListHookResultsInput | _models.ListHookResultsInputDict,
@@ -2900,6 +4196,14 @@ class CloudFormationClient(Client[CloudFormationConfig]):
 
         - `TargetId` and `TargetType`: Returns summaries for a specific Hook
           invocation target.
+
+        - `HookCategory` only: Returns summaries for the specified category.
+
+        - `HookCategory`, `TargetId`, and `TargetType` set to `CHANGE_SET`:
+          Returns summaries for the specified category and change set.
+
+        A response can contain no results and a `NextToken`. Continue calling
+        with `NextToken` until no token is returned.
 
         Args:
             plugins:
@@ -2971,6 +4275,67 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_imports(
+        self,
+        request: _models.ListImportsInput | _models.ListImportsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListImportsOutput, str]: ...
+
+    @_overload
+    def paginate_list_imports(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListImportsInputDict],
+    ) -> ItemPaginator[_models.ListImportsOutput, str]:
+        """
+        Iterates the pages of the ListImports operation.
+
+        Takes the same request as `list_imports`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListImportsOutput` pages.
+        """
+
+    def paginate_list_imports(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListImportsOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_IMPORTS, args, kwargs),
+                _models.LIST_IMPORTS,
+            ),
+            self.list_imports,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("imports",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_resource_scan_related_resources(
         self,
         request: _models.ListResourceScanRelatedResourcesInput
@@ -3014,6 +4379,76 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.LIST_RESOURCE_SCAN_RELATED_RESOURCES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_resource_scan_related_resources(
+        self,
+        request: _models.ListResourceScanRelatedResourcesInput
+        | _models.ListResourceScanRelatedResourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListResourceScanRelatedResourcesOutput, _models.ScannedResource
+    ]: ...
+
+    @_overload
+    def paginate_list_resource_scan_related_resources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListResourceScanRelatedResourcesInputDict],
+    ) -> ItemPaginator[
+        _models.ListResourceScanRelatedResourcesOutput, _models.ScannedResource
+    ]:
+        """
+        Iterates the pages of the ListResourceScanRelatedResources operation.
+
+        Takes the same request as `list_resource_scan_related_resources`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListResourceScanRelatedResourcesOutput` pages.
+        """
+
+    def paginate_list_resource_scan_related_resources(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListResourceScanRelatedResourcesOutput, _models.ScannedResource
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_RESOURCE_SCAN_RELATED_RESOURCES, args, kwargs
+                ),
+                _models.LIST_RESOURCE_SCAN_RELATED_RESOURCES,
+            ),
+            self.list_resource_scan_related_resources,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("related_resources",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3063,6 +4498,74 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_resource_scan_resources(
+        self,
+        request: _models.ListResourceScanResourcesInput
+        | _models.ListResourceScanResourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListResourceScanResourcesOutput, _models.ScannedResource
+    ]: ...
+
+    @_overload
+    def paginate_list_resource_scan_resources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListResourceScanResourcesInputDict],
+    ) -> ItemPaginator[
+        _models.ListResourceScanResourcesOutput, _models.ScannedResource
+    ]:
+        """
+        Iterates the pages of the ListResourceScanResources operation.
+
+        Takes the same request as `list_resource_scan_resources`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListResourceScanResourcesOutput` pages.
+        """
+
+    def paginate_list_resource_scan_resources(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListResourceScanResourcesOutput, _models.ScannedResource
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_RESOURCE_SCAN_RESOURCES, args, kwargs),
+                _models.LIST_RESOURCE_SCAN_RESOURCES,
+            ),
+            self.list_resource_scan_resources,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("resources",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_resource_scans(
         self,
         request: _models.ListResourceScansInput | _models.ListResourceScansInputDict,
@@ -3102,6 +4605,69 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.LIST_RESOURCE_SCANS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_resource_scans(
+        self,
+        request: _models.ListResourceScansInput | _models.ListResourceScansInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListResourceScansOutput, _models.ResourceScanSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_resource_scans(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListResourceScansInputDict],
+    ) -> ItemPaginator[_models.ListResourceScansOutput, _models.ResourceScanSummary]:
+        """
+        Iterates the pages of the ListResourceScans operation.
+
+        Takes the same request as `list_resource_scans`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListResourceScansOutput` pages.
+        """
+
+    def paginate_list_resource_scans(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListResourceScansOutput, _models.ResourceScanSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_RESOURCE_SCANS, args, kwargs),
+                _models.LIST_RESOURCE_SCANS,
+            ),
+            self.list_resource_scans,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("resource_scan_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3198,6 +4764,69 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_stack_instances(
+        self,
+        request: _models.ListStackInstancesInput | _models.ListStackInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListStackInstancesOutput, _models.StackInstanceSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_stack_instances(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStackInstancesInputDict],
+    ) -> ItemPaginator[_models.ListStackInstancesOutput, _models.StackInstanceSummary]:
+        """
+        Iterates the pages of the ListStackInstances operation.
+
+        Takes the same request as `list_stack_instances`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStackInstancesOutput` pages.
+        """
+
+    def paginate_list_stack_instances(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListStackInstancesOutput, _models.StackInstanceSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_STACK_INSTANCES, args, kwargs),
+                _models.LIST_STACK_INSTANCES,
+            ),
+            self.list_stack_instances,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_stack_refactor_actions(
         self,
         request: _models.ListStackRefactorActionsInput
@@ -3241,6 +4870,74 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_stack_refactor_actions(
+        self,
+        request: _models.ListStackRefactorActionsInput
+        | _models.ListStackRefactorActionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListStackRefactorActionsOutput, _models.StackRefactorAction
+    ]: ...
+
+    @_overload
+    def paginate_list_stack_refactor_actions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStackRefactorActionsInputDict],
+    ) -> ItemPaginator[
+        _models.ListStackRefactorActionsOutput, _models.StackRefactorAction
+    ]:
+        """
+        Iterates the pages of the ListStackRefactorActions operation.
+
+        Takes the same request as `list_stack_refactor_actions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStackRefactorActionsOutput` pages.
+        """
+
+    def paginate_list_stack_refactor_actions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListStackRefactorActionsOutput, _models.StackRefactorAction
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_STACK_REFACTOR_ACTIONS, args, kwargs),
+                _models.LIST_STACK_REFACTOR_ACTIONS,
+            ),
+            self.list_stack_refactor_actions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("stack_refactor_actions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_stack_refactors(
         self,
         request: _models.ListStackRefactorsInput | _models.ListStackRefactorsInputDict,
@@ -3279,6 +4976,69 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.LIST_STACK_REFACTORS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_stack_refactors(
+        self,
+        request: _models.ListStackRefactorsInput | _models.ListStackRefactorsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListStackRefactorsOutput, _models.StackRefactorSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_stack_refactors(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStackRefactorsInputDict],
+    ) -> ItemPaginator[_models.ListStackRefactorsOutput, _models.StackRefactorSummary]:
+        """
+        Iterates the pages of the ListStackRefactors operation.
+
+        Takes the same request as `list_stack_refactors`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStackRefactorsOutput` pages.
+        """
+
+    def paginate_list_stack_refactors(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListStackRefactorsOutput, _models.StackRefactorSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_STACK_REFACTORS, args, kwargs),
+                _models.LIST_STACK_REFACTORS,
+            ),
+            self.list_stack_refactors,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("stack_refactor_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3326,6 +5086,69 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_stack_resources(
+        self,
+        request: _models.ListStackResourcesInput | _models.ListStackResourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListStackResourcesOutput, _models.StackResourceSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_stack_resources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStackResourcesInputDict],
+    ) -> ItemPaginator[_models.ListStackResourcesOutput, _models.StackResourceSummary]:
+        """
+        Iterates the pages of the ListStackResources operation.
+
+        Takes the same request as `list_stack_resources`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStackResourcesOutput` pages.
+        """
+
+    def paginate_list_stack_resources(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListStackResourcesOutput, _models.StackResourceSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_STACK_RESOURCES, args, kwargs),
+                _models.LIST_STACK_RESOURCES,
+            ),
+            self.list_stack_resources,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("stack_resource_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_stacks(
         self,
         request: _models.ListStacksInput | _models.ListStacksInputDict,
@@ -3368,6 +5191,67 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.LIST_STACKS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_stacks(
+        self,
+        request: _models.ListStacksInput | _models.ListStacksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListStacksOutput, _models.StackSummary]: ...
+
+    @_overload
+    def paginate_list_stacks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStacksInputDict],
+    ) -> ItemPaginator[_models.ListStacksOutput, _models.StackSummary]:
+        """
+        Iterates the pages of the ListStacks operation.
+
+        Takes the same request as `list_stacks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStacksOutput` pages.
+        """
+
+    def paginate_list_stacks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListStacksOutput, _models.StackSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_STACKS, args, kwargs),
+                _models.LIST_STACKS,
+            ),
+            self.list_stacks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("stack_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3461,6 +5345,79 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_stack_set_operation_results(
+        self,
+        request: _models.ListStackSetOperationResultsInput
+        | _models.ListStackSetOperationResultsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListStackSetOperationResultsOutput,
+        _models.StackSetOperationResultSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_stack_set_operation_results(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStackSetOperationResultsInputDict],
+    ) -> ItemPaginator[
+        _models.ListStackSetOperationResultsOutput,
+        _models.StackSetOperationResultSummary,
+    ]:
+        """
+        Iterates the pages of the ListStackSetOperationResults operation.
+
+        Takes the same request as `list_stack_set_operation_results`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStackSetOperationResultsOutput` pages.
+        """
+
+    def paginate_list_stack_set_operation_results(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListStackSetOperationResultsOutput,
+        _models.StackSetOperationResultSummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_STACK_SET_OPERATION_RESULTS, args, kwargs
+                ),
+                _models.LIST_STACK_SET_OPERATION_RESULTS,
+            ),
+            self.list_stack_set_operation_results,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_stack_set_operations(
         self,
         request: _models.ListStackSetOperationsInput
@@ -3508,6 +5465,74 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.LIST_STACK_SET_OPERATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_stack_set_operations(
+        self,
+        request: _models.ListStackSetOperationsInput
+        | _models.ListStackSetOperationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListStackSetOperationsOutput, _models.StackSetOperationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_stack_set_operations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStackSetOperationsInputDict],
+    ) -> ItemPaginator[
+        _models.ListStackSetOperationsOutput, _models.StackSetOperationSummary
+    ]:
+        """
+        Iterates the pages of the ListStackSetOperations operation.
+
+        Takes the same request as `list_stack_set_operations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStackSetOperationsOutput` pages.
+        """
+
+    def paginate_list_stack_set_operations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListStackSetOperationsOutput, _models.StackSetOperationSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_STACK_SET_OPERATIONS, args, kwargs),
+                _models.LIST_STACK_SET_OPERATIONS,
+            ),
+            self.list_stack_set_operations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3571,6 +5596,67 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_stack_sets(
+        self,
+        request: _models.ListStackSetsInput | _models.ListStackSetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListStackSetsOutput, _models.StackSetSummary]: ...
+
+    @_overload
+    def paginate_list_stack_sets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStackSetsInputDict],
+    ) -> ItemPaginator[_models.ListStackSetsOutput, _models.StackSetSummary]:
+        """
+        Iterates the pages of the ListStackSets operation.
+
+        Takes the same request as `list_stack_sets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStackSetsOutput` pages.
+        """
+
+    def paginate_list_stack_sets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListStackSetsOutput, _models.StackSetSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_STACK_SETS, args, kwargs),
+                _models.LIST_STACK_SETS,
+            ),
+            self.list_stack_sets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_type_registrations(
         self,
         request: _models.ListTypeRegistrationsInput
@@ -3610,6 +5696,67 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.LIST_TYPE_REGISTRATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_type_registrations(
+        self,
+        request: _models.ListTypeRegistrationsInput
+        | _models.ListTypeRegistrationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListTypeRegistrationsOutput]: ...
+
+    @_overload
+    def paginate_list_type_registrations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTypeRegistrationsInputDict],
+    ) -> Paginator[_models.ListTypeRegistrationsOutput]:
+        """
+        Iterates the pages of the ListTypeRegistrations operation.
+
+        Takes the same request as `list_type_registrations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTypeRegistrationsOutput` pages.
+        """
+
+    def paginate_list_type_registrations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListTypeRegistrationsOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_TYPE_REGISTRATIONS, args, kwargs),
+                _models.LIST_TYPE_REGISTRATIONS,
+            ),
+            self.list_type_registrations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3656,6 +5803,66 @@ class CloudFormationClient(Client[CloudFormationConfig]):
         )
 
     @_overload
+    def paginate_list_types(
+        self,
+        request: _models.ListTypesInput | _models.ListTypesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListTypesOutput, _models.TypeSummary]: ...
+
+    @_overload
+    def paginate_list_types(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTypesInputDict],
+    ) -> ItemPaginator[_models.ListTypesOutput, _models.TypeSummary]:
+        """
+        Iterates the pages of the ListTypes operation.
+
+        Takes the same request as `list_types`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTypesOutput` pages.
+        """
+
+    def paginate_list_types(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListTypesOutput, _models.TypeSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TYPES, args, kwargs), _models.LIST_TYPES
+            ),
+            self.list_types,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("type_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_type_versions(
         self,
         request: _models.ListTypeVersionsInput | _models.ListTypeVersionsInputDict,
@@ -3694,6 +5901,66 @@ class CloudFormationClient(Client[CloudFormationConfig]):
             _models.LIST_TYPE_VERSIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_type_versions(
+        self,
+        request: _models.ListTypeVersionsInput | _models.ListTypeVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListTypeVersionsOutput]: ...
+
+    @_overload
+    def paginate_list_type_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTypeVersionsInputDict],
+    ) -> Paginator[_models.ListTypeVersionsOutput]:
+        """
+        Iterates the pages of the ListTypeVersions operation.
+
+        Takes the same request as `list_type_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTypeVersionsOutput` pages.
+        """
+
+    def paginate_list_type_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListTypeVersionsOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_TYPE_VERSIONS, args, kwargs),
+                _models.LIST_TYPE_VERSIONS,
+            ),
+            self.list_type_versions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4761,13 +7028,7 @@ class CloudFormationClient(Client[CloudFormationConfig]):
 
     def _post_setup(self, config: CloudFormationConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -4775,3 +7036,18 @@ class CloudFormationClient(Client[CloudFormationConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: CloudFormationConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "CloudFormation"
+    _sdk_version = __version__

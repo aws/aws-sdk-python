@@ -23,7 +23,7 @@ _me = "message"
 _BSac = "BackupSummaries"
 _M = "Message"
 _CT = "ClientToken"
-_smi = "smithy.api#default"
+_smit = "smithy.api#default"
 _ICT = "InputCompressionType"
 _ISC = "InputS3Configuration"
 _IFn = "InputFormat"
@@ -33,9 +33,9 @@ _ST = "StartTime"
 _ET = "EndTime"
 _PTe = "PerformanceTier"
 _BOSL = "BulkOperationsSummaryList"
-_smit = "smithy.api#input"
+_smith = "smithy.api#input"
 _sP = "smithy.rules#contextParam"
-_smith = "smithy.api#output"
+_smithy = "smithy.api#output"
 _CWLGA = "CloudWatchLogGroupArn"
 _CRSRA = "ConfirmRemoveSelfResourceAccess"
 _RPID = "RecoveryPeriodInDays"
@@ -68,6 +68,8 @@ _IFO = "InputFormatOptions"
 _SBS = "S3BucketSource"
 _TCP = "TableCreationParameters"
 _ITD = "ImportTableDescription"
+_PIO = "PositiveIntegerObject"
+_PQLNT = "PartiQLNextToken"
 _IPME = "IdempotentParameterMismatchException"
 _TIPE = "TransactionInProgressException"
 _ECE = "ExportConflictException"
@@ -200,7 +202,10 @@ _UGT = "UpdateGlobalTable"
 _INFEn = "IndexNotFoundException"
 _GTGSISU = "GlobalTableGlobalSecondaryIndexSettingsUpdate"
 _PWCASSU = "ProvisionedWriteCapacityAutoScalingSettingsUpdate"
-_GTGSISUL = "GlobalTableGlobalSecondaryIndexSettingsUpdateList"
+
+POSITIVE_INTEGER_OBJECT: StaticSchema = (7, n0, _PIO, 0)
+
+PARTI_QL_NEXT_TOKEN: StaticSchema = (3, n0, _PQLNT, 0)
 
 IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION: StaticSchema = (
     18,
@@ -251,7 +256,7 @@ GET_RESOURCE_POLICY_INPUT: StaticSchema = (
     18,
     n0,
     _GRPI,
-    {_smit: None},
+    {_smith: None},
     (_RAe,),
     (
         (
@@ -265,7 +270,7 @@ GET_RESOURCE_POLICY_OUTPUT: StaticSchema = (
     18,
     n0,
     _GRPO,
-    {_smith: None},
+    {_smithy: None},
     (_Po, _RI),
     ((lambda: schemas.RESOURCE_POLICY, 0), (lambda: schemas.POLICY_REVISION_ID, 0)),
 )
@@ -298,7 +303,7 @@ IMPORT_TABLE_INPUT: StaticSchema = (
     18,
     n0,
     _ITI,
-    {_smit: None},
+    {_smith: None},
     (_CT, _SBS, _IFn, _IFO, _ICT, _TCP),
     (
         (lambda: schemas.CLIENT_TOKEN, 2),
@@ -314,7 +319,7 @@ IMPORT_TABLE_OUTPUT: StaticSchema = (
     18,
     n0,
     _ITO,
-    {_smith: None},
+    {_smithy: None},
     (_ITD,),
     ((lambda: schemas.IMPORT_TABLE_DESCRIPTION, 1),),
 )
@@ -349,7 +354,7 @@ LIST_BACKUPS_INPUT: StaticSchema = (
     18,
     n0,
     _LBI,
-    {_smit: None},
+    {_smith: None},
     (_TN, _Li, _TRLB, _TRUB, _ESBA, _BT),
     (
         (lambda: schemas.TABLE_ARN, {_sP: MappingProxyType({"name": "ResourceArn"})}),
@@ -365,7 +370,7 @@ LIST_BACKUPS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LBO,
-    {_smith: None},
+    {_smithy: None},
     (_BSac, _LEBA),
     ((lambda: schemas.BACKUP_SUMMARIES, 0), (lambda: schemas.BACKUP_ARN, 0)),
 )
@@ -386,7 +391,7 @@ LIST_BULK_OPERATIONS_INPUT: StaticSchema = (
     18,
     n0,
     _LBOI,
-    {_smit: None},
+    {_smith: None},
     (_MR, _NT),
     (
         (LIST_BULK_OPERATIONS_MAX_LIMIT, 0),
@@ -398,7 +403,7 @@ LIST_BULK_OPERATIONS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LBOO,
-    {_smith: None},
+    {_smithy: None},
     (_BOSL, _NT),
     (
         (lambda: schemas.BULK_OPERATIONS_SUMMARY_LIST, 0),
@@ -416,7 +421,7 @@ LIST_BULK_OPERATIONS: StaticOperationSchema = (
     (lambda: schemas.INVALID_ENDPOINT_EXCEPTION,),
 )
 
-LIST_CONTRIBUTOR_INSIGHTS_LIMIT: StaticSchema = (7, n0, _LCIL, {_smi: 0})
+LIST_CONTRIBUTOR_INSIGHTS_LIMIT: StaticSchema = (7, n0, _LCIL, {_smit: 0})
 
 NEXT_TOKEN_STRING: StaticSchema = (3, n0, _NTS, 0)
 
@@ -424,12 +429,12 @@ LIST_CONTRIBUTOR_INSIGHTS_INPUT: StaticSchema = (
     18,
     n0,
     _LCII,
-    {_smit: None},
+    {_smith: None},
     (_TN, _NT, _MR),
     (
         (lambda: schemas.TABLE_ARN, {_sP: MappingProxyType({"name": "ResourceArn"})}),
         (NEXT_TOKEN_STRING, 0),
-        (LIST_CONTRIBUTOR_INSIGHTS_LIMIT, {_smi: 0}),
+        (LIST_CONTRIBUTOR_INSIGHTS_LIMIT, {_smit: 0}),
     ),
 )
 
@@ -437,7 +442,7 @@ LIST_CONTRIBUTOR_INSIGHTS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LCIO,
-    {_smith: None},
+    {_smithy: None},
     (_CISon, _NT),
     ((lambda: schemas.CONTRIBUTOR_INSIGHTS_SUMMARIES, 0), (NEXT_TOKEN_STRING, 0)),
 )
@@ -463,7 +468,7 @@ LIST_EXPORTS_INPUT: StaticSchema = (
     18,
     n0,
     _LEI,
-    {_smit: None},
+    {_smith: None},
     (_TA, _MR, _NT),
     (
         (lambda: schemas.TABLE_ARN, {_sP: MappingProxyType({"name": "ResourceArn"})}),
@@ -476,7 +481,7 @@ LIST_EXPORTS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LEO,
-    {_smith: None},
+    {_smithy: None},
     (_ESxp, _NT),
     ((lambda: EXPORT_SUMMARIES, 0), (EXPORT_NEXT_TOKEN, 0)),
 )
@@ -510,11 +515,11 @@ LIST_GLOBAL_TABLES_INPUT: StaticSchema = (
     18,
     n0,
     _LGTI,
-    {_smit: None},
+    {_smith: None},
     (_ESGTN, _Li, _RN),
     (
         (lambda: schemas.TABLE_NAME, 0),
-        (lambda: schemas.POSITIVE_INTEGER_OBJECT, 0),
+        (POSITIVE_INTEGER_OBJECT, 0),
         (lambda: schemas.REGION_NAME, 0),
     ),
 )
@@ -523,7 +528,7 @@ LIST_GLOBAL_TABLES_OUTPUT: StaticSchema = (
     18,
     n0,
     _LGTO,
-    {_smith: None},
+    {_smithy: None},
     (_GTlo, _LEGTN),
     ((lambda: GLOBAL_TABLE_LIST, 0), (lambda: schemas.TABLE_NAME, 0)),
 )
@@ -557,7 +562,7 @@ LIST_IMPORTS_INPUT: StaticSchema = (
     18,
     n0,
     _LII,
-    {_smit: None},
+    {_smith: None},
     (_TA, _PS, _NT),
     (
         (lambda: schemas.TABLE_ARN, {_sP: MappingProxyType({"name": "ResourceArn"})}),
@@ -570,7 +575,7 @@ LIST_IMPORTS_OUTPUT: StaticSchema = (
     18,
     n0,
     _LIO,
-    {_smith: None},
+    {_smithy: None},
     (_ISL, _NT),
     ((lambda: IMPORT_SUMMARY_LIST, 0), (IMPORT_NEXT_TOKEN, 0)),
 )
@@ -611,7 +616,7 @@ LIST_TABLES_INPUT: StaticSchema = (
     18,
     n0,
     _LTI,
-    {_smit: None},
+    {_smith: None},
     (_ESTN, _Li),
     ((lambda: schemas.TABLE_NAME, 0), (LIST_TABLES_INPUT_LIMIT, 0)),
 )
@@ -620,7 +625,7 @@ LIST_TABLES_OUTPUT: StaticSchema = (
     18,
     n0,
     _LTO,
-    {_smith: None},
+    {_smithy: None},
     (_TNa, _LETN),
     ((lambda: TABLE_NAME_LIST, 0), (lambda: schemas.TABLE_NAME, 0)),
 )
@@ -648,7 +653,7 @@ LIST_TAGS_OF_RESOURCE_INPUT: StaticSchema = (
     18,
     n0,
     _LTORI,
-    {_smit: None},
+    {_smith: None},
     (_RAe, _NT),
     (
         (
@@ -663,7 +668,7 @@ LIST_TAGS_OF_RESOURCE_OUTPUT: StaticSchema = (
     18,
     n0,
     _LTORO,
-    {_smith: None},
+    {_smithy: None},
     (_Tag, _NT),
     ((lambda: schemas.TAG_LIST, 0), (NEXT_TOKEN_STRING, 0)),
 )
@@ -686,7 +691,7 @@ PUT_RESOURCE_POLICY_INPUT: StaticSchema = (
     18,
     n0,
     _PRPI,
-    {_smit: None},
+    {_smith: None},
     (_RAe, _Po, _ERI, _CRSRA),
     (
         (
@@ -697,7 +702,7 @@ PUT_RESOURCE_POLICY_INPUT: StaticSchema = (
         (lambda: schemas.POLICY_REVISION_ID, 0),
         (
             lambda: schemas.CONFIRM_REMOVE_SELF_RESOURCE_ACCESS,
-            {_smi: False, _sH: _xacrsra},
+            {_smit: False, _sH: _xacrsra},
         ),
     ),
 )
@@ -706,7 +711,7 @@ PUT_RESOURCE_POLICY_OUTPUT: StaticSchema = (
     18,
     n0,
     _PRPO,
-    {_smith: None},
+    {_smithy: None},
     (_RI,),
     ((lambda: schemas.POLICY_REVISION_ID, 0),),
 )
@@ -737,13 +742,13 @@ SELECT: StaticSchema = (
     ((-1, {_sV: _AA_}), (-1, {_sV: _APA}), (-1, {_sV: _SA_}), (-1, {_sV: _COUNT})),
 )
 
-INTEGER: StaticSchema = (7, n0, _I, {_smi: 0})
+INTEGER: StaticSchema = (7, n0, _I, {_smit: 0})
 
 RESTORE_TABLE_FROM_BACKUP_INPUT: StaticSchema = (
     18,
     n0,
     _RTFBI,
-    {_smit: None},
+    {_smith: None},
     (_TTN, _BA, _BMO, _GSIO, _LSIO, _PTO, _ODTO, _SSESO, _VIO),
     (
         (
@@ -765,7 +770,7 @@ RESTORE_TABLE_FROM_BACKUP_OUTPUT: StaticSchema = (
     18,
     n0,
     _RTFBO,
-    {_smith: None},
+    {_smithy: None},
     (_TDa,),
     ((lambda: schemas.TABLE_DESCRIPTION, 0),),
 )
@@ -810,7 +815,7 @@ RESTORE_TABLE_TO_POINT_IN_TIME_INPUT: StaticSchema = (
     18,
     n0,
     _RTTPITI,
-    {_smit: None},
+    {_smith: None},
     (_STA, _STN, _TTN, _ULRT, _RDT, _BMO, _GSIO, _LSIO, _PTO, _ODTO, _SSESO, _VIO),
     (
         (lambda: schemas.TABLE_ARN, 0),
@@ -835,7 +840,7 @@ RESTORE_TABLE_TO_POINT_IN_TIME_OUTPUT: StaticSchema = (
     18,
     n0,
     _RTTPITO,
-    {_smith: None},
+    {_smithy: None},
     (_TDa,),
     ((lambda: schemas.TABLE_DESCRIPTION, 0),),
 )
@@ -865,13 +870,13 @@ SCAN_TOTAL_SEGMENTS: StaticSchema = (7, n0, _STS, 0)
 
 TOP_K_INTEGER: StaticSchema = (7, n0, _TKI, 0)
 
-SCORE_NUMBER: StaticSchema = (10, n0, _SN, {_smi: 0})
+SCORE_NUMBER: StaticSchema = (10, n0, _SN, {_smit: 0})
 
 START_BULK_PUT_ITEMS_INPUT: StaticSchema = (
     18,
     n0,
     _SBPII,
-    {_smit: None},
+    {_smith: None},
     (_CT, _ISC, _OSC, _TN, _MWRU, _PTe),
     (
         (lambda: schemas.CLIENT_TOKEN, 2),
@@ -890,7 +895,7 @@ START_BULK_PUT_ITEMS_OUTPUT: StaticSchema = (
     18,
     n0,
     _SBPIO,
-    {_smith: None},
+    {_smithy: None},
     (_BOD,),
     ((lambda: schemas.BULK_OPERATION_DESCRIPTION, 1),),
 )
@@ -915,7 +920,7 @@ TAG_RESOURCE_INPUT: StaticSchema = (
     18,
     n0,
     _TRI,
-    {_smit: None},
+    {_smith: None},
     (_RAe, _Tag),
     (
         (
@@ -926,7 +931,7 @@ TAG_RESOURCE_INPUT: StaticSchema = (
     ),
 )
 
-TAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _TRO, {_sSI: _sU, _smith: None})
+TAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _TRO, {_sSI: _sU, _smithy: None})
 
 TAG_RESOURCE: StaticOperationSchema = (
     23,
@@ -957,7 +962,7 @@ UNTAG_RESOURCE_INPUT: StaticSchema = (
     18,
     n0,
     _URI,
-    {_smit: None},
+    {_smith: None},
     (_RAe, _TKa),
     (
         (
@@ -968,7 +973,7 @@ UNTAG_RESOURCE_INPUT: StaticSchema = (
     ),
 )
 
-UNTAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _URO, {_sSI: _sU, _smith: None})
+UNTAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _URO, {_sSI: _sU, _smithy: None})
 
 UNTAG_RESOURCE: StaticOperationSchema = (
     23,
@@ -999,7 +1004,7 @@ UPDATE_CONTINUOUS_BACKUPS_INPUT: StaticSchema = (
     18,
     n0,
     _UCBI,
-    {_smit: None},
+    {_smith: None},
     (_TN, _PITRSo),
     (
         (
@@ -1014,7 +1019,7 @@ UPDATE_CONTINUOUS_BACKUPS_OUTPUT: StaticSchema = (
     18,
     n0,
     _UCBO,
-    {_smith: None},
+    {_smithy: None},
     (_CBD,),
     ((lambda: schemas.CONTINUOUS_BACKUPS_DESCRIPTION, 0),),
 )
@@ -1038,7 +1043,7 @@ UPDATE_CONTRIBUTOR_INSIGHTS_INPUT: StaticSchema = (
     18,
     n0,
     _UCII,
-    {_smit: None},
+    {_smith: None},
     (_TN, _IN, _CIA, _CIM),
     (
         (
@@ -1055,7 +1060,7 @@ UPDATE_CONTRIBUTOR_INSIGHTS_OUTPUT: StaticSchema = (
     18,
     n0,
     _UCIO,
-    {_smith: None},
+    {_smithy: None},
     (_TN, _IN, _CIS, _CIM),
     (
         (lambda: schemas.TABLE_NAME, 0),
@@ -1114,7 +1119,7 @@ UPDATE_GLOBAL_TABLE_INPUT: StaticSchema = (
     18,
     n0,
     _UGTI,
-    {_smit: None},
+    {_smith: None},
     (_GTN, _RUe),
     (
         (
@@ -1129,7 +1134,7 @@ UPDATE_GLOBAL_TABLE_OUTPUT: StaticSchema = (
     18,
     n0,
     _UGTO,
-    {_smith: None},
+    {_smithy: None},
     (_GTD,),
     ((lambda: schemas.GLOBAL_TABLE_DESCRIPTION, 0),),
 )
@@ -1171,13 +1176,4 @@ GLOBAL_TABLE_GLOBAL_SECONDARY_INDEX_SETTINGS_UPDATE: StaticSchema = (
         (lambda: schemas.POSITIVE_LONG_OBJECT, 0),
         (lambda: schemas.AUTO_SCALING_SETTINGS_UPDATE, 0),
     ),
-)
-
-GLOBAL_TABLE_GLOBAL_SECONDARY_INDEX_SETTINGS_UPDATE_LIST: StaticSchema = (
-    16,
-    n0,
-    _GTGSISUL,
-    0,
-    (_m,),
-    ((GLOBAL_TABLE_GLOBAL_SECONDARY_INDEX_SETTINGS_UPDATE, 0),),
 )

@@ -62,6 +62,7 @@ _ICSEB = "ItemCollectionSizeEstimateBound"
 _ICSER = "ItemCollectionSizeEstimateRange"
 _ICSLEE = "ItemCollectionSizeLimitExceededException"
 _RWCE = "ReplicatedWriteConflictException"
+_smi = "smithy.api#retryable"
 _BSBi = "BilledSizeBytes"
 _BMS = "BillingModeSummary"
 _LUTPPRDT = "LastUpdateToPayPerRequestDateTime"
@@ -85,7 +86,7 @@ _BOUM = "BulkOperationUsageMultiple"
 _CT = "ClientToken"
 _BOET = "BulkOperationEndTime"
 _BOIC = "BulkOperationItemCount"
-_smi = "smithy.api#default"
+_smit = "smithy.api#default"
 _FC = "FailureCode"
 _FM = "FailureMessage"
 _ICT = "InputCompressionType"
@@ -128,10 +129,10 @@ _BONT = "BulkOperationNextToken"
 _BOSu = "BulkOperationSummary"
 _BOSL = "BulkOperationsSummaryList"
 _CBOI = "CancelBulkOperationInput"
-_smit = "smithy.api#input"
+_smith = "smithy.api#input"
 _sP = "smithy.rules#contextParam"
 _CBOO = "CancelBulkOperationOutput"
-_smith = "smithy.api#output"
+_smithy = "smithy.api#output"
 _CBO = "CancelBulkOperation"
 _Co = "Code"
 _CRT = "ClientRequestToken"
@@ -213,11 +214,13 @@ _ARCHIVED = "ARCHIVED"
 _RNA = "REPLICATION_NOT_AUTHORIZED"
 _RSD = "ReplicaStatusDescription"
 _RSPP = "ReplicaStatusPercentProgress"
-_TS = "TableStatus"
 _GTD = "GlobalTableDescription"
 _CGTO = "CreateGlobalTableOutput"
 _CGT = "CreateGlobalTable"
-_PIO = "PositiveIntegerObject"
+_SA = "StreamArn"
+_GTNFE = "GlobalTableNotFoundException"
+_DS = "DestinationStatus"
+_EF_ = "ENABLE_FAILED"
 
 REQUEST_LIMIT_EXCEEDED: StaticSchema = (
     18,
@@ -317,7 +320,7 @@ REPLICATED_WRITE_CONFLICT_EXCEPTION: StaticSchema = (
     18,
     n0,
     _RWCE,
-    {_sm: _c},
+    {_sm: _c, _smi: None},
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
@@ -418,7 +421,7 @@ CLIENT_TOKEN: StaticSchema = (3, n0, _CT, 0)
 
 BULK_OPERATION_END_TIME: StaticSchema = (4, n0, _BOET, 0)
 
-BULK_OPERATION_ITEM_COUNT: StaticSchema = (8, n0, _BOIC, {_smi: 0})
+BULK_OPERATION_ITEM_COUNT: StaticSchema = (8, n0, _BOIC, {_smit: 0})
 
 FAILURE_CODE: StaticSchema = (3, n0, _FC, 0)
 
@@ -569,11 +572,11 @@ BULK_OPERATION_DESCRIPTION: StaticSchema = (
         (OUTPUT_S3_CONFIGURATION, 0),
         (BULK_OPERATION_START_TIME, 0),
         (BULK_OPERATION_END_TIME, 0),
-        (BULK_OPERATION_ITEM_COUNT, {_smi: 0}),
+        (BULK_OPERATION_ITEM_COUNT, {_smit: 0}),
         (PROCESSED_INPUT_BYTES, 0),
         (TOTAL_INPUT_BYTES, 0),
         (BULK_OPERATION_USAGE_MULTIPLE, 0),
-        (BULK_OPERATION_ITEM_COUNT, {_smi: 0}),
+        (BULK_OPERATION_ITEM_COUNT, {_smit: 0}),
         (FAILURE_CODE, 0),
         (FAILURE_MESSAGE, 0),
         (BULK_OPERATION_MAX_WRITE_REQUEST_UNITS, 0),
@@ -610,7 +613,7 @@ CANCEL_BULK_OPERATION_INPUT: StaticSchema = (
     18,
     n0,
     _CBOI,
-    {_smit: None},
+    {_smith: None},
     (_BOA,),
     ((BULK_OPERATION_ARN, {_sP: MappingProxyType({"name": "ResourceArn"}), _s: None}),),
 )
@@ -619,7 +622,7 @@ CANCEL_BULK_OPERATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _CBOO,
-    {_smith: None},
+    {_smithy: None},
     (_BOA, _BOS),
     ((BULK_OPERATION_ARN, 1), (BULK_OPERATION_STATUS, 1)),
 )
@@ -676,7 +679,7 @@ CONDITION_EXPRESSION: StaticSchema = (3, n0, _CE, 0)
 
 EXPRESSION_ATTRIBUTE_VALUE_VARIABLE: StaticSchema = (3, n0, _EAVV, 0)
 
-CONFIRM_REMOVE_SELF_RESOURCE_ACCESS: StaticSchema = (2, n0, _CRSRA, {_smi: False})
+CONFIRM_REMOVE_SELF_RESOURCE_ACCESS: StaticSchema = (2, n0, _CRSRA, {_smit: False})
 
 CONTINUOUS_BACKUPS_STATUS: StaticSchema = (
     14,
@@ -801,7 +804,7 @@ CREATE_BACKUP_INPUT: StaticSchema = (
     18,
     n0,
     _CBI,
-    {_smit: None},
+    {_smith: None},
     (_TN, _BN),
     (
         (
@@ -816,7 +819,7 @@ CREATE_BACKUP_OUTPUT: StaticSchema = (
     18,
     n0,
     _CBOr,
-    {_smith: None},
+    {_smithy: None},
     (_BD,),
     ((lambda: schemas.BACKUP_DETAILS, 0),),
 )
@@ -901,7 +904,7 @@ CREATE_GLOBAL_TABLE_INPUT: StaticSchema = (
     18,
     n0,
     _CGTI,
-    {_smit: None},
+    {_smith: None},
     (_GTN, _RG),
     (
         (
@@ -916,7 +919,7 @@ CREATE_GLOBAL_TABLE_OUTPUT: StaticSchema = (
     18,
     n0,
     _CGTO,
-    {_smith: None},
+    {_smithy: None},
     (_GTD,),
     ((lambda: schemas.GLOBAL_TABLE_DESCRIPTION, 0),),
 )
@@ -1067,22 +1070,29 @@ REPLICA_STATUS_DESCRIPTION: StaticSchema = (3, n0, _RSD, 0)
 
 REPLICA_STATUS_PERCENT_PROGRESS: StaticSchema = (3, n0, _RSPP, 0)
 
-TABLE_STATUS: StaticSchema = (
-    14,
+STREAM_ARN: StaticSchema = (3, n0, _SA, 0)
+
+GLOBAL_TABLE_NOT_FOUND_EXCEPTION: StaticSchema = (
+    18,
     n0,
-    _TS,
-    0,
-    (_CREATING, _UPDATING, _DELETING, _ACTIVE, _IEC, _ARCHIVING, _ARCHIVED, _RNA),
-    (
-        (-1, {_sV: _CREATING}),
-        (-1, {_sV: _UPDATING}),
-        (-1, {_sV: _DELETING}),
-        (-1, {_sV: _ACTIVE}),
-        (-1, {_sV: _IEC}),
-        (-1, {_sV: _ARCHIVING}),
-        (-1, {_sV: _ARCHIVED}),
-        (-1, {_sV: _RNA}),
-    ),
+    _GTNFE,
+    {_sm: _c},
+    (_me,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
-POSITIVE_INTEGER_OBJECT: StaticSchema = (7, n0, _PIO, 0)
+DESTINATION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _DS,
+    0,
+    (_ENABLING, _ACTIVE, _DISABLING, _DISABLED, _EF_, _UPDATING),
+    (
+        (-1, {_sV: _ENABLING}),
+        (-1, {_sV: _ACTIVE}),
+        (-1, {_sV: _DISABLING}),
+        (-1, {_sV: _DISABLED}),
+        (-1, {_sV: _EF_}),
+        (-1, {_sV: _UPDATING}),
+    ),
+)
