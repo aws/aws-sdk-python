@@ -1256,6 +1256,17 @@ class ConverseInput(_SerdeShape):
     you include no `guardContent` blocks, the guardrail operates on all
     messages in the request body and in any included prompt resource.
     """
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
     additional_model_request_fields: Document | None = ...
     """
     Additional inference parameters that the model supports, beyond the base
@@ -1371,6 +1382,17 @@ class ConverseInputDict(TypedDict, total=False):
     the `messages` field, the guardrail operates only on those messages. If
     you include no `guardContent` blocks, the guardrail operates on all
     messages in the request body and in any included prompt resource.
+    """
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
     """
     additional_model_request_fields: Document | None
     """
@@ -1561,6 +1583,17 @@ class ConverseStreamInput(_SerdeShape):
     you include no `guardContent` blocks, the guardrail operates on all
     messages in the request body and in any included prompt resource.
     """
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
     additional_model_request_fields: Document | None = ...
     """
     Additional inference parameters that the model supports, beyond the base
@@ -1678,6 +1711,17 @@ class ConverseStreamInputDict(TypedDict, total=False):
     the `messages` field, the guardrail operates only on those messages. If
     you include no `guardContent` blocks, the guardrail operates on all
     messages in the request body and in any included prompt resource.
+    """
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
     """
     additional_model_request_fields: Document | None
     """
@@ -4349,6 +4393,17 @@ class InvokeModelInput(_SerdeShape):
     """Specifies the processing tier type used for serving the request."""
     request_metadata: str | None = ...
     """Key-value pairs that you can use to filter invocation logs."""
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
 
 class InvokeModelInputDict(TypedDict, total=False):
     """Dictionary form of `InvokeModelInput`."""
@@ -4442,6 +4497,17 @@ class InvokeModelInputDict(TypedDict, total=False):
     """Specifies the processing tier type used for serving the request."""
     request_metadata: str | None
     """Key-value pairs that you can use to filter invocation logs."""
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
 
 @dataclass(kw_only=True)
 class InvokeModelOutput(_SerdeShape):
@@ -4730,6 +4796,17 @@ class InvokeModelWithResponseStreamInput(_SerdeShape):
     """Specifies the processing tier type used for serving the request."""
     request_metadata: str | None = ...
     """Key-value pairs that you can use to filter invocation logs."""
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
 
 class InvokeModelWithResponseStreamInputDict(TypedDict, total=False):
     """Dictionary form of `InvokeModelWithResponseStreamInput`."""
@@ -4823,6 +4900,17 @@ class InvokeModelWithResponseStreamInputDict(TypedDict, total=False):
     """Specifies the processing tier type used for serving the request."""
     request_metadata: str | None
     """Key-value pairs that you can use to filter invocation logs."""
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of the project to use for this
+    invocation. The project must be active and belong to your AWS account
+    and the AWS Region to which you send the request. Specify `default` or
+    omit this field to use the default project for your account.
+
+    For a non-default project, the inference target must resolve to a
+    foundation model or system-defined inference profile. Application
+    inference profiles don't support non-default projects.
+    """
 
 @dataclass(kw_only=True)
 class InvokeModelWithResponseStreamOutput(_SerdeShape):

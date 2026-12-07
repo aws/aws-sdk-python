@@ -323,6 +323,10 @@ _DBRI = "DeleteBucketReplicationInput"
 _cDBRR = "com.amazonaws.s3#DeleteBucketReplicationRequest"
 _DBRO = "DeleteBucketReplicationOutput"
 _DBR = "DeleteBucketReplication"
+_DBTI = "DeleteBucketTaggingInput"
+_cDBTR = "com.amazonaws.s3#DeleteBucketTaggingRequest"
+_DBTO = "DeleteBucketTaggingOutput"
+_DBT = "DeleteBucketTagging"
 _Dat = "Date"
 _IR = "InvalidRequest"
 
@@ -1431,6 +1435,38 @@ DELETE_BUCKET_REPLICATION: StaticOperationSchema = (
     },
     DELETE_BUCKET_REPLICATION_INPUT,
     DELETE_BUCKET_REPLICATION_OUTPUT,
+    (),
+)
+
+DELETE_BUCKET_TAGGING_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DBTI,
+    {_sSI: _cDBTR, _s: None},
+    (_B, _EBO),
+    (
+        (
+            lambda: schemas.BUCKET_NAME,
+            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+        ),
+        (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
+    ),
+)
+
+DELETE_BUCKET_TAGGING_OUTPUT: StaticSchema = (18, n0, _DBTO, {_sSI: _sU, _smi: None})
+
+DELETE_BUCKET_TAGGING: StaticOperationSchema = (
+    23,
+    n0,
+    _DBT,
+    {
+        _sCP: MappingProxyType(
+            {"UseS3ExpressControlEndpoint": MappingProxyType({"value": True})}
+        ),
+        _smith: MappingProxyType({"method": "DELETE", "uri": "/?tagging", "code": 204}),
+    },
+    DELETE_BUCKET_TAGGING_INPUT,
+    DELETE_BUCKET_TAGGING_OUTPUT,
     (),
 )
 

@@ -32,13 +32,18 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ..models import (
+        AuthorizePaymentIntentOutput,
         BatchCreateMemoryRecordsOutput,
         BatchDeleteMemoryRecordsOutput,
         BatchUpdateMemoryRecordsOutput,
+        CancelPaymentIntentOutput,
+        CapturePaymentIntentOutput,
         CompleteResourceTokenAuthOutput,
         CreateABTestOutput,
+        CreateBuyerApprovalUrlOutput,
         CreateEventOutput,
         CreatePaymentInstrumentOutput,
+        CreatePaymentIntentOutput,
         CreatePaymentSessionOutput,
         DeleteABTestOutput,
         DeleteBatchEvaluationOutput,
@@ -61,6 +66,7 @@ if TYPE_CHECKING:
         GetMemoryRecordOutput,
         GetPaymentInstrumentBalanceOutput,
         GetPaymentInstrumentOutput,
+        GetPaymentIntentOutput,
         GetPaymentSessionOutput,
         GetRecommendationOutput,
         GetResourceApiKeyOutput,
@@ -70,6 +76,7 @@ if TYPE_CHECKING:
         GetWorkloadAccessTokenForUserIdOutput,
         GetWorkloadAccessTokenOutput,
         IngestDataOutput,
+        InitiatePaymentIntentOutput,
         InvokeAgentRuntimeOutput,
         InvokeBrowserOutput,
         InvokeWebSearchOutput,
@@ -118,6 +125,57 @@ class AsyncBedrockAgentCoreClient(AsyncClient[AsyncBedrockAgentCoreConfig]):
     """
 
     _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
+
+    @_overload
+    async def authorize_payment_intent(
+        self,
+        request: _models.AuthorizePaymentIntentInput
+        | _models.AuthorizePaymentIntentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> AuthorizePaymentIntentOutput: ...
+
+    @_overload
+    async def authorize_payment_intent(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.AuthorizePaymentIntentInputDict],
+    ) -> AuthorizePaymentIntentOutput:
+        """
+        Authorize a payment intent with its stored payment connector. Completes
+        provider authorization and transitions the intent to AUTHORIZED
+        (captureStrategy=FUTURE --- funds held) or CAPTURED
+        (captureStrategy=INSTANT --- funds captured). For Stripe this is a
+        server-side verify of the browser-confirmed authorization; for
+        PayPal/Amazon Pay it is a mandatory server call that produces the
+        authorization/charge-permission. The partnerCallbackResult varies by
+        partner: - Stripe: not required (confirmed client-side) - PayPal: not
+        required - Amazon Pay: amazonCheckoutSessionId (required)
+        Authentication: IAM or OAuth
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `AuthorizePaymentIntentOutput`.
+        """
+
+    async def authorize_payment_intent(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> AuthorizePaymentIntentOutput:
+        return await self._invoke(
+            self._select_input(_models.AUTHORIZE_PAYMENT_INTENT, args, kwargs),
+            _models.AUTHORIZE_PAYMENT_INTENT,
+            [],
+            plugins,
+        )
 
     @_overload
     async def batch_create_memory_records(
@@ -249,6 +307,105 @@ class AsyncBedrockAgentCoreClient(AsyncClient[AsyncBedrockAgentCoreConfig]):
         )
 
     @_overload
+    async def cancel_payment_intent(
+        self,
+        request: _models.CancelPaymentIntentInput
+        | _models.CancelPaymentIntentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CancelPaymentIntentOutput: ...
+
+    @_overload
+    async def cancel_payment_intent(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CancelPaymentIntentInputDict],
+    ) -> CancelPaymentIntentOutput:
+        """
+        Cancel a payment intent. Cancels an intent that has not been captured: a
+        pre-authorization intent is abandoned (CANCELLED), and an authorized
+        (held) intent has its authorization released / voided. Terminal intents
+        (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
+        Authentication: IAM or OAuth
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CancelPaymentIntentOutput`.
+        """
+
+    async def cancel_payment_intent(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CancelPaymentIntentOutput:
+        return await self._invoke(
+            self._select_input(_models.CANCEL_PAYMENT_INTENT, args, kwargs),
+            _models.CANCEL_PAYMENT_INTENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def capture_payment_intent(
+        self,
+        request: _models.CapturePaymentIntentInput
+        | _models.CapturePaymentIntentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CapturePaymentIntentOutput: ...
+
+    @_overload
+    async def capture_payment_intent(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CapturePaymentIntentInputDict],
+    ) -> CapturePaymentIntentOutput:
+        """
+        Capture previously-authorized funds for a payment intent (FUTURE capture
+        strategy). Settles funds held at Authorize using the intent's
+        partnerAuthorizationReference. Transitions the intent to CAPTURED
+        (full/final) or PARTIALLY_CAPTURED. Not used for INSTANT intents
+        (already captured at Authorize). Supported for Stripe and PayPal. If the
+        provider accepts the capture but has not settled it yet (e.g. PayPal
+        capture status PENDING), the capture is returned with status
+        CAPTURE_PENDING, it is not counted in the intent's capturedAmount, and
+        the intent status is unchanged. Do not retry with a new clientToken: the
+        capture already exists at the provider. Any later CapturePaymentIntent
+        call first refreshes pending captures, and GetPaymentIntent lists them.
+        Authentication: IAM or OAuth
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CapturePaymentIntentOutput`.
+        """
+
+    async def capture_payment_intent(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CapturePaymentIntentOutput:
+        return await self._invoke(
+            self._select_input(_models.CAPTURE_PAYMENT_INTENT, args, kwargs),
+            _models.CAPTURE_PAYMENT_INTENT,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def complete_resource_token_auth(
         self,
         request: _models.CompleteResourceTokenAuthInput
@@ -331,6 +488,49 @@ class AsyncBedrockAgentCoreClient(AsyncClient[AsyncBedrockAgentCoreConfig]):
         return await self._invoke(
             self._select_input(_models.CREATE_AB_TEST, args, kwargs),
             _models.CREATE_AB_TEST,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_buyer_approval_url(
+        self,
+        request: _models.CreateBuyerApprovalUrlInput
+        | _models.CreateBuyerApprovalUrlInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateBuyerApprovalUrlOutput: ...
+
+    @_overload
+    async def create_buyer_approval_url(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateBuyerApprovalUrlInputDict],
+    ) -> CreateBuyerApprovalUrlOutput:
+        """
+        Create an opaque URL for collecting buyer approval of the current
+        PaymentIntent version. Authentication: IAM or OAuth
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateBuyerApprovalUrlOutput`.
+        """
+
+    async def create_buyer_approval_url(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateBuyerApprovalUrlOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_BUYER_APPROVAL_URL, args, kwargs),
+            _models.CREATE_BUYER_APPROVAL_URL,
             [],
             plugins,
         )
@@ -421,6 +621,52 @@ class AsyncBedrockAgentCoreClient(AsyncClient[AsyncBedrockAgentCoreConfig]):
         return await self._invoke(
             self._select_input(_models.CREATE_PAYMENT_INSTRUMENT, args, kwargs),
             _models.CREATE_PAYMENT_INSTRUMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_payment_intent(
+        self,
+        request: _models.CreatePaymentIntentInput
+        | _models.CreatePaymentIntentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreatePaymentIntentOutput: ...
+
+    @_overload
+    async def create_payment_intent(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreatePaymentIntentInputDict],
+    ) -> CreatePaymentIntentOutput:
+        """
+        Create a new payment intent. A payment intent represents a customer's
+        intention to make a payment. It captures the checkout details (line
+        items, total amount, return URL) and serves as the entry point for the
+        traditional payment flow before a specific connector is selected.
+        Authentication: IAM or OAuth
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreatePaymentIntentOutput`.
+        """
+
+    async def create_payment_intent(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreatePaymentIntentOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_PAYMENT_INTENT, args, kwargs),
+            _models.CREATE_PAYMENT_INTENT,
             [],
             plugins,
         )
@@ -1404,6 +1650,48 @@ class AsyncBedrockAgentCoreClient(AsyncClient[AsyncBedrockAgentCoreConfig]):
         )
 
     @_overload
+    async def get_payment_intent(
+        self,
+        request: _models.GetPaymentIntentInput | _models.GetPaymentIntentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetPaymentIntentOutput: ...
+
+    @_overload
+    async def get_payment_intent(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetPaymentIntentInputDict],
+    ) -> GetPaymentIntentOutput:
+        """
+        Get a payment intent by ID. Returns the full payment intent record from
+        the database. Authentication: IAM or OAuth
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetPaymentIntentOutput`.
+        """
+
+    async def get_payment_intent(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetPaymentIntentOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_PAYMENT_INTENT, args, kwargs),
+            _models.GET_PAYMENT_INTENT,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def get_payment_session(
         self,
         request: _models.GetPaymentSessionInput | _models.GetPaymentSessionInputDict,
@@ -1784,6 +2072,52 @@ class AsyncBedrockAgentCoreClient(AsyncClient[AsyncBedrockAgentCoreConfig]):
         return await self._invoke(
             self._select_input(_models.INGEST_DATA, args, kwargs),
             _models.INGEST_DATA,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def initiate_payment_intent(
+        self,
+        request: _models.InitiatePaymentIntentInput
+        | _models.InitiatePaymentIntentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> InitiatePaymentIntentOutput: ...
+
+    @_overload
+    async def initiate_payment_intent(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InitiatePaymentIntentInputDict],
+    ) -> InitiatePaymentIntentOutput:
+        """
+        Initiate the approved payment intent with its stored payment connector.
+        Creates a partner-side payment session only after Buyer Approval is
+        confirmed for the current PaymentIntent version. The connector is
+        selected at CreatePaymentIntent and loaded by the service.
+        Authentication: IAM or OAuth
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `InitiatePaymentIntentOutput`.
+        """
+
+    async def initiate_payment_intent(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> InitiatePaymentIntentOutput:
+        return await self._invoke(
+            self._select_input(_models.INITIATE_PAYMENT_INTENT, args, kwargs),
+            _models.INITIATE_PAYMENT_INTENT,
             [],
             plugins,
         )

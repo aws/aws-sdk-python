@@ -99,6 +99,8 @@ from ..models import (
     TrustedSignersDict,
     ViewerCertificate,
     ViewerCertificateDict,
+    ViewerFallback,
+    ViewerFallbackDict,
     ViewerMtlsConfig,
     ViewerMtlsConfigDict,
     VpcOrigin,
@@ -2211,6 +2213,12 @@ class ConnectionGroup(_SerdeShape):
     Whether the connection group is the default connection group for the
     distribution tenants.
     """
+    viewer_fallback: ViewerFallback | None = ...
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 @dataclass(kw_only=True)
 class ConnectionGroupAssociationFilter(_SerdeShape):
@@ -2259,6 +2267,12 @@ class ConnectionGroupSummary(_SerdeShape):
     """
     Whether the connection group is the default connection group for the
     distribution tenants.
+    """
+    viewer_fallback: ViewerFallback | None = ...
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
     """
 
 class ConnectionMode(UnknownEnumMixin, StrEnum):
@@ -3006,6 +3020,12 @@ class CreateConnectionGroupInput(_SerdeShape):
     """The ID of the Anycast static IP list."""
     enabled: bool | None = ...
     """Enable the connection group."""
+    viewer_fallback: ViewerFallback | None = ...
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 class CreateConnectionGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateConnectionGroupInput`."""
@@ -3029,6 +3049,12 @@ class CreateConnectionGroupInputDict(TypedDict, total=False):
     """The ID of the Anycast static IP list."""
     enabled: bool | None
     """Enable the connection group."""
+    viewer_fallback: ViewerFallback | ViewerFallbackDict | None
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 @dataclass(kw_only=True)
 class CreateConnectionGroupOutput(_SerdeShape):
@@ -3163,6 +3189,19 @@ class CreateDistributionTenantInput(_SerdeShape):
     created. If the distribution tenant is disabled, the distribution tenant
     won't serve traffic.
     """
+    on_domain_takeover: str | None = ...
+    """
+    Specifies whether CloudFront moves a domain in this request to this
+    distribution tenant when the domain is already associated with another
+    standard distribution or distribution tenant. Valid values are:
+
+    - `allow` -- CloudFront moves the domain to this distribution tenant
+      when the domain's DNS points to this distribution tenant.
+
+    - `reject` -- CloudFront doesn't move the domain, and the request fails
+      if the domain is associated with another resource. This is the default
+      if you don't specify a value.
+    """
 
 class CreateDistributionTenantInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDistributionTenantInput`."""
@@ -3214,6 +3253,19 @@ class CreateDistributionTenantInputDict(TypedDict, total=False):
     Indicates whether the distribution tenant should be enabled when
     created. If the distribution tenant is disabled, the distribution tenant
     won't serve traffic.
+    """
+    on_domain_takeover: str | None
+    """
+    Specifies whether CloudFront moves a domain in this request to this
+    distribution tenant when the domain is already associated with another
+    standard distribution or distribution tenant. Valid values are:
+
+    - `allow` -- CloudFront moves the domain to this distribution tenant
+      when the domain's DNS points to this distribution tenant.
+
+    - `reject` -- CloudFront doesn't move the domain, and the request fails
+      if the domain is associated with another resource. This is the default
+      if you don't specify a value.
     """
 
 @dataclass(kw_only=True)
@@ -4304,6 +4356,25 @@ class CustomOriginConfig(_SerdeShape):
     Configures mutual TLS authentication between CloudFront and your origin
     server.
     """
+    origin_http_version: str | None = ...
+    """
+    The HTTP version that CloudFront uses for requests to your custom
+    origin. Valid values are `http1.1` and `http2`. If you don't specify a
+    value, CloudFront uses HTTP/1.1.
+
+    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
+    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
+    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
+    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
+
+    If you use a version of an AWS SDK or the AWS CLI that doesn't support
+    this field, an update that sends back a configuration you got from
+    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
+
+    For more information, see [Origin HTTP
+    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
+    in the *Amazon CloudFront Developer Guide*.
+    """
 
 class CustomOriginConfigDict(TypedDict, total=False):
     """Dictionary form of `CustomOriginConfig`."""
@@ -4371,6 +4442,25 @@ class CustomOriginConfigDict(TypedDict, total=False):
     """
     Configures mutual TLS authentication between CloudFront and your origin
     server.
+    """
+    origin_http_version: str | None
+    """
+    The HTTP version that CloudFront uses for requests to your custom
+    origin. Valid values are `http1.1` and `http2`. If you don't specify a
+    value, CloudFront uses HTTP/1.1.
+
+    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
+    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
+    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
+    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
+
+    If you use a version of an AWS SDK or the AWS CLI that doesn't support
+    this field, an update that sends back a configuration you got from
+    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
+
+    For more information, see [Origin HTTP
+    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
+    in the *Amazon CloudFront Developer Guide*.
     """
 
 @dataclass(kw_only=True)
@@ -7175,12 +7265,42 @@ class DomainItem(_SerdeShape):
 
     domain: str
     """The domain name."""
+    serve_on: str | None = ...
+    """
+    Specifies which requests for this domain CloudFront routes to the
+    distribution tenant. Valid values are:
+
+    - `any` -- CloudFront routes requests for this domain to the
+      distribution tenant regardless of the IP address that they arrive on.
+      This is the default if you don't specify a value.
+
+    - `anycast-ip-list-only` -- CloudFront routes requests for this domain
+      to the distribution tenant only when they arrive on the Anycast static
+      IPs of the distribution tenant's connection group. CloudFront treats
+      requests that arrive on other IP addresses as requests for an unknown
+      domain.
+    """
 
 class DomainItemDict(TypedDict, total=False):
     """Dictionary form of `DomainItem`."""
 
     domain: Required[str]
     """The domain name."""
+    serve_on: str | None
+    """
+    Specifies which requests for this domain CloudFront routes to the
+    distribution tenant. Valid values are:
+
+    - `any` -- CloudFront routes requests for this domain to the
+      distribution tenant regardless of the IP address that they arrive on.
+      This is the default if you don't specify a value.
+
+    - `anycast-ip-list-only` -- CloudFront routes requests for this domain
+      to the distribution tenant only when they arrive on the Anycast static
+      IPs of the distribution tenant's connection group. CloudFront treats
+      requests that arrive on other IP addresses as requests for an unknown
+      domain.
+    """
 
 @dataclass(kw_only=True)
 class DomainResult(_SerdeShape):
@@ -7190,6 +7310,21 @@ class DomainResult(_SerdeShape):
     """The specified domain."""
     status: str | None = ...
     """Whether the domain is active or inactive."""
+    serve_on: str | None = ...
+    """
+    Specifies which requests for this domain CloudFront routes to the
+    distribution tenant. Valid values are:
+
+    - `any` -- CloudFront routes requests for this domain to the
+      distribution tenant regardless of the IP address that they arrive on.
+      This is the default if you don't specify a value.
+
+    - `anycast-ip-list-only` -- CloudFront routes requests for this domain
+      to the distribution tenant only when they arrive on the Anycast static
+      IPs of the distribution tenant's connection group. CloudFront treats
+      requests that arrive on other IP addresses as requests for an unknown
+      domain.
+    """
 
 class DomainStatus(UnknownEnumMixin, StrEnum):
     ACTIVE = "active"

@@ -54,6 +54,7 @@ _registry = ModelRegistry(
         "BucketAlreadyExists": "BUCKET_ALREADY_EXISTS",
         "BucketAlreadyOwnedByYou": "BUCKET_ALREADY_OWNED_BY_YOU",
         "BucketCannedACL": "BUCKET_CANNED_ACL",
+        "BucketDefaultStorageClass": "BUCKET_DEFAULT_STORAGE_CLASS",
         "BucketInfo": "BUCKET_INFO",
         "BucketLifecycleConfiguration": "BUCKET_LIFECYCLE_CONFIGURATION",
         "BucketLocationConstraint": "BUCKET_LOCATION_CONSTRAINT",
@@ -95,6 +96,7 @@ _registry = ModelRegistry(
         "CSVOutput": "CSV_OUTPUT",
         "DataRedundancy": "DATA_REDUNDANCY",
         "DefaultRetention": "DEFAULT_RETENTION",
+        "DefaultStorageClassConfiguration": "DEFAULT_STORAGE_CLASS_CONFIGURATION",
         "Delete": "DELETE",
         "DeleteBucketAnalyticsConfigurationInput": "DELETE_BUCKET_ANALYTICS_CONFIGURATION_INPUT",
         "DeleteBucketAnalyticsConfigurationOutput": "DELETE_BUCKET_ANALYTICS_CONFIGURATION_OUTPUT",
@@ -172,6 +174,8 @@ _registry = ModelRegistry(
         "GetBucketAnalyticsConfigurationOutput": "GET_BUCKET_ANALYTICS_CONFIGURATION_OUTPUT",
         "GetBucketCorsInput": "GET_BUCKET_CORS_INPUT",
         "GetBucketCorsOutput": "GET_BUCKET_CORS_OUTPUT",
+        "GetBucketDefaultStorageClassInput": "GET_BUCKET_DEFAULT_STORAGE_CLASS_INPUT",
+        "GetBucketDefaultStorageClassOutput": "GET_BUCKET_DEFAULT_STORAGE_CLASS_OUTPUT",
         "GetBucketEncryptionInput": "GET_BUCKET_ENCRYPTION_INPUT",
         "GetBucketEncryptionOutput": "GET_BUCKET_ENCRYPTION_OUTPUT",
         "GetBucketIntelligentTieringConfigurationInput": "GET_BUCKET_INTELLIGENT_TIERING_CONFIGURATION_INPUT",
@@ -229,6 +233,8 @@ _registry = ModelRegistry(
         "GetObjectTaggingOutput": "GET_OBJECT_TAGGING_OUTPUT",
         "GetObjectTorrentInput": "GET_OBJECT_TORRENT_INPUT",
         "GetObjectTorrentOutput": "GET_OBJECT_TORRENT_OUTPUT",
+        "GetPartInput": "GET_PART_INPUT",
+        "GetPartOutput": "GET_PART_OUTPUT",
         "GetPublicAccessBlockInput": "GET_PUBLIC_ACCESS_BLOCK_INPUT",
         "GetPublicAccessBlockOutput": "GET_PUBLIC_ACCESS_BLOCK_OUTPUT",
         "GlacierJobParameters": "GLACIER_JOB_PARAMETERS",
@@ -324,11 +330,13 @@ _registry = ModelRegistry(
         "MFADelete": "MFA_DELETE",
         "MFADeleteStatus": "MFA_DELETE_STATUS",
         "MultipartUpload": "MULTIPART_UPLOAD",
+        "MultipartUploadStatus": "MULTIPART_UPLOAD_STATUS",
         "NoncurrentVersionExpiration": "NONCURRENT_VERSION_EXPIRATION",
         "NoncurrentVersionTransition": "NONCURRENT_VERSION_TRANSITION",
         "NoSuchAnnotation": "NO_SUCH_ANNOTATION",
         "NoSuchBucket": "NO_SUCH_BUCKET",
         "NoSuchKey": "NO_SUCH_KEY",
+        "NoSuchPart": "NO_SUCH_PART",
         "NoSuchUpload": "NO_SUCH_UPLOAD",
         "NotFound": "NOT_FOUND",
         "NotificationConfiguration": "NOTIFICATION_CONFIGURATION",
@@ -384,6 +392,8 @@ _registry = ModelRegistry(
         "PutBucketAnalyticsConfigurationOutput": "PUT_BUCKET_ANALYTICS_CONFIGURATION_OUTPUT",
         "PutBucketCorsInput": "PUT_BUCKET_CORS_INPUT",
         "PutBucketCorsOutput": "PUT_BUCKET_CORS_OUTPUT",
+        "PutBucketDefaultStorageClassInput": "PUT_BUCKET_DEFAULT_STORAGE_CLASS_INPUT",
+        "PutBucketDefaultStorageClassOutput": "PUT_BUCKET_DEFAULT_STORAGE_CLASS_OUTPUT",
         "PutBucketEncryptionInput": "PUT_BUCKET_ENCRYPTION_INPUT",
         "PutBucketEncryptionOutput": "PUT_BUCKET_ENCRYPTION_OUTPUT",
         "PutBucketIntelligentTieringConfigurationInput": "PUT_BUCKET_INTELLIGENT_TIERING_CONFIGURATION_INPUT",
@@ -560,6 +570,7 @@ _registry = ModelRegistry(
             "BucketAlreadyExists",
             "BucketAlreadyOwnedByYou",
             "BucketCannedACL",
+            "BucketDefaultStorageClass",
             "BucketInfo",
             "BucketLifecycleConfiguration",
             "BucketLocationConstraint",
@@ -601,6 +612,7 @@ _registry = ModelRegistry(
             "CreateSessionOutput",
             "DataRedundancy",
             "DefaultRetention",
+            "DefaultStorageClassConfiguration",
             "Delete",
             "DeleteBucketAnalyticsConfigurationInput",
             "DeleteBucketAnalyticsConfigurationOutput",
@@ -678,6 +690,8 @@ _registry = ModelRegistry(
             "GetBucketAnalyticsConfigurationOutput",
             "GetBucketCorsInput",
             "GetBucketCorsOutput",
+            "GetBucketDefaultStorageClassInput",
+            "GetBucketDefaultStorageClassOutput",
             "GetBucketEncryptionInput",
             "GetBucketEncryptionOutput",
             "GetBucketIntelligentTieringConfigurationInput",
@@ -735,6 +749,8 @@ _registry = ModelRegistry(
             "GetObjectTaggingOutput",
             "GetObjectTorrentInput",
             "GetObjectTorrentOutput",
+            "GetPartInput",
+            "GetPartOutput",
             "GetPublicAccessBlockInput",
             "GetPublicAccessBlockOutput",
             "GlacierJobParameters",
@@ -825,9 +841,11 @@ _registry = ModelRegistry(
             "MetricsFilter",
             "MetricsStatus",
             "MultipartUpload",
+            "MultipartUploadStatus",
             "NoSuchAnnotation",
             "NoSuchBucket",
             "NoSuchKey",
+            "NoSuchPart",
             "NoSuchUpload",
             "NoncurrentVersionExpiration",
             "NoncurrentVersionTransition",
@@ -883,6 +901,8 @@ _registry = ModelRegistry(
             "PutBucketAnalyticsConfigurationOutput",
             "PutBucketCorsInput",
             "PutBucketCorsOutput",
+            "PutBucketDefaultStorageClassInput",
+            "PutBucketDefaultStorageClassOutput",
             "PutBucketEncryptionInput",
             "PutBucketEncryptionOutput",
             "PutBucketIntelligentTieringConfigurationInput",
@@ -1060,6 +1080,7 @@ _operation_names = (
     "GET_BUCKET_ACL",
     "GET_BUCKET_ANALYTICS_CONFIGURATION",
     "GET_BUCKET_CORS",
+    "GET_BUCKET_DEFAULT_STORAGE_CLASS",
     "GET_BUCKET_ENCRYPTION",
     "GET_BUCKET_INTELLIGENT_TIERING_CONFIGURATION",
     "GET_BUCKET_INVENTORY_CONFIGURATION",
@@ -1087,6 +1108,7 @@ _operation_names = (
     "GET_OBJECT_RETENTION",
     "GET_OBJECT_TAGGING",
     "GET_OBJECT_TORRENT",
+    "GET_PART",
     "GET_PUBLIC_ACCESS_BLOCK",
     "HEAD_BUCKET",
     "HEAD_OBJECT",
@@ -1107,6 +1129,7 @@ _operation_names = (
     "PUT_BUCKET_ACL",
     "PUT_BUCKET_ANALYTICS_CONFIGURATION",
     "PUT_BUCKET_CORS",
+    "PUT_BUCKET_DEFAULT_STORAGE_CLASS",
     "PUT_BUCKET_ENCRYPTION",
     "PUT_BUCKET_INTELLIGENT_TIERING_CONFIGURATION",
     "PUT_BUCKET_INVENTORY_CONFIGURATION",
@@ -1337,6 +1360,12 @@ _operation_data["GET_BUCKET_ANALYTICS_CONFIGURATION"] = (
 
 _operation_data["GET_BUCKET_CORS"] = ("GET_BUCKET_CORS", (), ("aws.auth#sigv4",))
 
+_operation_data["GET_BUCKET_DEFAULT_STORAGE_CLASS"] = (
+    "GET_BUCKET_DEFAULT_STORAGE_CLASS",
+    (),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_BUCKET_ENCRYPTION"] = (
     "GET_BUCKET_ENCRYPTION",
     (),
@@ -1479,6 +1508,17 @@ _operation_data["GET_OBJECT_TAGGING"] = ("GET_OBJECT_TAGGING", (), ("aws.auth#si
 
 _operation_data["GET_OBJECT_TORRENT"] = ("GET_OBJECT_TORRENT", (), ("aws.auth#sigv4",))
 
+_operation_data["GET_PART"] = (
+    "GET_PART",
+    (
+        "com.amazonaws.s3#InvalidObjectState",
+        "com.amazonaws.s3#NoSuchBucket",
+        "com.amazonaws.s3#NoSuchPart",
+        "com.amazonaws.s3#NoSuchUpload",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_PUBLIC_ACCESS_BLOCK"] = (
     "GET_PUBLIC_ACCESS_BLOCK",
     (),
@@ -1582,6 +1622,12 @@ _operation_data["PUT_BUCKET_ANALYTICS_CONFIGURATION"] = (
 )
 
 _operation_data["PUT_BUCKET_CORS"] = ("PUT_BUCKET_CORS", (), ("aws.auth#sigv4",))
+
+_operation_data["PUT_BUCKET_DEFAULT_STORAGE_CLASS"] = (
+    "PUT_BUCKET_DEFAULT_STORAGE_CLASS",
+    (),
+    ("aws.auth#sigv4",),
+)
 
 _operation_data["PUT_BUCKET_ENCRYPTION"] = (
     "PUT_BUCKET_ENCRYPTION",

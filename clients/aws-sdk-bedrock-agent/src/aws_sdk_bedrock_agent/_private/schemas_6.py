@@ -13,8 +13,6 @@ _sm = "smithy.api#sensitive"
 _d = "description"
 _t = "type"
 _smi = "smithy.api#required"
-_k = "key"
-_v = "value"
 _na = "name"
 _me = "member"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -41,8 +39,6 @@ _mCo = "modelConfiguration"
 _cont = "content"
 _dD = "documentDetails"
 _SL_ = "S3_LOCATION"
-_MA = "MetadataAttribute"
-_MAe = "MetadataAttributes"
 _MST = "MetadataSourceType"
 _ILA = "IN_LINE_ATTRIBUTE"
 _DM = "DocumentMetadata"
@@ -236,24 +232,19 @@ _RECC = "RedisEnterpriseCloudConfiguration"
 _IA = "IndexArn"
 _IN = "IndexName"
 _VBA = "VectorBucketArn"
-
-METADATA_ATTRIBUTE: StaticSchema = (
-    18,
-    n0,
-    _MA,
-    0,
-    (_k, _v),
-    ((lambda: schemas.KEY, 1), (lambda: schemas.METADATA_ATTRIBUTE_VALUE, 1)),
-)
-
-METADATA_ATTRIBUTES: StaticSchema = (
-    16,
-    n0,
-    _MAe,
-    0,
-    (_me,),
-    ((METADATA_ATTRIBUTE, 0),),
-)
+_SVC = "S3VectorsConfiguration"
+_vBA = "vectorBucketArn"
+_iAn = "indexArn"
+_iN = "indexName"
+_KBST = "KnowledgeBaseStorageType"
+_OS = "OPENSEARCH_SERVERLESS"
+_PINECONE = "PINECONE"
+_REC = "REDIS_ENTERPRISE_CLOUD"
+_RDS = "RDS"
+_MDA = "MONGO_DB_ATLAS"
+_NA = "NEPTUNE_ANALYTICS"
+_OMC = "OPENSEARCH_MANAGED_CLUSTER"
+_SV_ = "S3_VECTORS"
 
 METADATA_SOURCE_TYPE: StaticSchema = (
     14,
@@ -272,7 +263,7 @@ DOCUMENT_METADATA: StaticSchema = (
     (_t, _iA, _sLo, _aCL),
     (
         (METADATA_SOURCE_TYPE, 1),
-        (METADATA_ATTRIBUTES, 0),
+        (lambda: schemas.METADATA_ATTRIBUTES, 0),
         (lambda: schemas.CUSTOM_S3_LOCATION, 0),
         (lambda: schemas.DOCUMENT_ACCESS_CONTROL_LIST, 0),
     ),
@@ -1109,3 +1100,30 @@ INDEX_ARN: StaticSchema = (3, n0, _IA, 4)
 INDEX_NAME: StaticSchema = (3, n0, _IN, 4)
 
 VECTOR_BUCKET_ARN: StaticSchema = (3, n0, _VBA, 4)
+
+S3_VECTORS_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _SVC,
+    0,
+    (_vBA, _iAn, _iN),
+    ((VECTOR_BUCKET_ARN, 0), (INDEX_ARN, 0), (INDEX_NAME, 0)),
+)
+
+KNOWLEDGE_BASE_STORAGE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _KBST,
+    0,
+    (_OS, _PINECONE, _REC, _RDS, _MDA, _NA, _OMC, _SV_),
+    (
+        (-1, {_sV: _OS}),
+        (-1, {_sV: _PINECONE}),
+        (-1, {_sV: _REC}),
+        (-1, {_sV: _RDS}),
+        (-1, {_sV: _MDA}),
+        (-1, {_sV: _NA}),
+        (-1, {_sV: _OMC}),
+        (-1, {_sV: _SV_}),
+    ),
+)

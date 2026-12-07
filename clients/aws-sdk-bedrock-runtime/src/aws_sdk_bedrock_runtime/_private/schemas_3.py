@@ -67,6 +67,7 @@ _cCR = "com.amazonaws.bedrockruntime#ConverseRequest"
 _iC = "inferenceConfig"
 _tCoo = "toolConfig"
 _gCua = "guardrailConfig"
+_pI = "projectIdentifier"
 _aMRF = "additionalModelRequestFields"
 _pV = "promptVariables"
 _aMRFP = "additionalModelResponseFieldPaths"
@@ -204,6 +205,7 @@ _pCL = "performanceConfigLatency"
 _XABPL = "X-Amzn-Bedrock-PerformanceConfig-Latency"
 _XABST = "X-Amzn-Bedrock-Service-Tier"
 _XABRM = "X-Amzn-Bedrock-Request-Metadata"
+_XABP = "X-Amzn-Bedrock-ProjectIdentifier"
 _IMO = "InvokeModelOutput"
 _cIMRo = "com.amazonaws.bedrockruntime#InvokeModelResponse"
 _IM = "InvokeModel"
@@ -250,7 +252,7 @@ CONVERSE_INPUT: StaticSchema = (
     n0,
     _CI,
     {_sSI: _cCR, _sm: None},
-    (_mI, _mes, _sy, _iC, _tCoo, _gCua, _aMRF, _pV, _aMRFP, _rM, _pC, _sTe, _oC),
+    (_mI, _mes, _sy, _iC, _tCoo, _gCua, _pI, _aMRF, _pV, _aMRFP, _rM, _pC, _sTe, _oC),
     (
         (lambda: schemas.CONVERSATIONAL_MODEL_ID, 9),
         (lambda: schemas.MESSAGES, 0),
@@ -258,6 +260,7 @@ CONVERSE_INPUT: StaticSchema = (
         (lambda: schemas.INFERENCE_CONFIGURATION, 0),
         (lambda: schemas.TOOL_CONFIGURATION, 0),
         (lambda: schemas.GUARDRAIL_CONFIGURATION, 0),
+        (lambda: schemas.PROJECT_IDENTIFIER, 0),
         (13, 0),
         (lambda: schemas.PROMPT_VARIABLE_MAP, 0),
         (lambda: schemas.ADDITIONAL_MODEL_RESPONSE_FIELD_PATHS, 0),
@@ -468,7 +471,7 @@ CONVERSE_STREAM_INPUT: StaticSchema = (
     n0,
     _CSI,
     {_sSI: _cCSR, _sm: None},
-    (_mI, _mes, _sy, _iC, _tCoo, _gCua, _aMRF, _pV, _aMRFP, _rM, _pC, _sTe, _oC),
+    (_mI, _mes, _sy, _iC, _tCoo, _gCua, _pI, _aMRF, _pV, _aMRFP, _rM, _pC, _sTe, _oC),
     (
         (lambda: schemas.CONVERSATIONAL_MODEL_ID, 9),
         (lambda: schemas.MESSAGES, 0),
@@ -476,6 +479,7 @@ CONVERSE_STREAM_INPUT: StaticSchema = (
         (lambda: schemas.INFERENCE_CONFIGURATION, 0),
         (lambda: schemas.TOOL_CONFIGURATION, 0),
         (GUARDRAIL_STREAM_CONFIGURATION, 0),
+        (lambda: schemas.PROJECT_IDENTIFIER, 0),
         (13, 0),
         (lambda: schemas.PROMPT_VARIABLE_MAP, 0),
         (lambda: schemas.ADDITIONAL_MODEL_RESPONSE_FIELD_PATHS, 0),
@@ -767,7 +771,7 @@ INVOKE_MODEL_INPUT: StaticSchema = (
     n0,
     _IMInv,
     {_sSI: _cIMR, _sm: None},
-    (_bo, _cT, _ac, _mI, _trac, _gI, _gV, _pCL, _sTe, _rM),
+    (_bo, _cT, _ac, _mI, _trac, _gI, _gV, _pCL, _sTe, _rM, _pI),
     (
         (BODY, 16),
         (MIME_TYPE, {_sH: _CT_}),
@@ -779,6 +783,7 @@ INVOKE_MODEL_INPUT: StaticSchema = (
         (lambda: schemas.PERFORMANCE_CONFIG_LATENCY, {_smithya: _stan, _sH: _XABPL}),
         (lambda: schemas.SERVICE_TIER_TYPE, {_sH: _XABST}),
         (REQUEST_METADATA_JSON, {_sH: _XABRM}),
+        (lambda: schemas.PROJECT_IDENTIFIER, {_sH: _XABP}),
     ),
 )
 
@@ -920,7 +925,7 @@ INVOKE_MODEL_WITH_RESPONSE_STREAM_INPUT: StaticSchema = (
     n0,
     _IMWRSI,
     {_sSI: _cIMWRSR, _sm: None},
-    (_bo, _cT, _ac, _mI, _trac, _gI, _gV, _pCL, _sTe, _rM),
+    (_bo, _cT, _ac, _mI, _trac, _gI, _gV, _pCL, _sTe, _rM, _pI),
     (
         (BODY, 16),
         (MIME_TYPE, {_sH: _CT_}),
@@ -932,6 +937,7 @@ INVOKE_MODEL_WITH_RESPONSE_STREAM_INPUT: StaticSchema = (
         (lambda: schemas.PERFORMANCE_CONFIG_LATENCY, {_smithya: _stan, _sH: _XABPL}),
         (lambda: schemas.SERVICE_TIER_TYPE, {_sH: _XABST}),
         (REQUEST_METADATA_JSON, {_sH: _XABRM}),
+        (lambda: schemas.PROJECT_IDENTIFIER, {_sH: _XABP}),
     ),
 )
 

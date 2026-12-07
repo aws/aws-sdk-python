@@ -11,22 +11,20 @@ n0 = "com.amazonaws.rds"
 _m = "member"
 _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
-_sO = "smithy.api#clientOptional"
-_sm = "smithy.api#required"
-_AS = "AllocatedStorage"
-_ST = "StorageThroughput"
-_STt = "StorageType"
 _sSI = "smithy.synthetic#originalShapeId"
-_smi = "smithy.api#input"
+_sm = "smithy.api#input"
+_smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
-_RA = "RoleArn"
-_FN = "FeatureName"
 _smit = "smithy.api#output"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
 _aQE = "aws.protocols#awsQueryError"
 _me = "message"
+_sO = "smithy.api#clientOptional"
+_AS = "AllocatedStorage"
+_ST = "StorageThroughput"
+_STt = "StorageType"
 _DBII = "DBInstanceIdentifier"
 _St = "Status"
 _V = "Value"
@@ -37,21 +35,17 @@ _DBSGN = "DBSecurityGroupName"
 _DBSG = "DBSecurityGroup"
 _VI = "VpcId"
 _AZ = "AvailabilityZone"
-_DBCRN = "DBCapacityReservationName"
-_DBIC = "DBInstanceClass"
-_DBCR = "DBCapacityReservation"
+_f = "failed"
 _En = "Engine"
 _LM = "LicenseModel"
-_ED = "EndDate"
-_SD = "StartDate"
 _SA = "SourceArn"
 _KKI = "KmsKeyId"
 _PP = "PercentProgress"
+_DBCPG = "DBClusterParameterGroup"
 _DBPGF = "DBParameterGroupFamily"
 _smithy = "smithy.api#sensitive"
 _PSU = "PreSignedUrl"
 _CT = "CopyTags"
-_AZv = "AvailabilityZones"
 _SET = "StorageEncryptionType"
 _SCTn = "SnapshotCreateTime"
 _P = "Port"
@@ -62,12 +56,17 @@ _BRP = "BackupRetentionPeriod"
 _PBW = "PreferredBackupWindow"
 _IAMDAE = "IAMDatabaseAuthenticationEnabled"
 _DBSI = "DBSystemId"
+_IDBCSSF = "InvalidDBClusterSnapshotStateFault"
+_KMSKNAF = "KMSKeyNotAccessibleFault"
+_SQEF = "SnapshotQuotaExceededFault"
 _CDBPGI = "CopyDBParameterGroupInput"
 _cCDBPGM = "com.amazonaws.rds#CopyDBParameterGroupMessage"
 _SDBPGI = "SourceDBParameterGroupIdentifier"
 _TDBPGI = "TargetDBParameterGroupIdentifier"
 _TDBPGD = "TargetDBParameterGroupDescription"
 _DBPG = "DBParameterGroup"
+_DBPGN = "DBParameterGroupName"
+_DBPGA = "DBParameterGroupArn"
 _CDBPGO = "CopyDBParameterGroupOutput"
 _cCDBPGR = "com.amazonaws.rds#CopyDBParameterGroupResult"
 _CDBPG = "CopyDBParameterGroup"
@@ -109,6 +108,8 @@ _FSSIB = "FullSnapshotSizeInBytes"
 _CDBSO = "CopyDBSnapshotOutput"
 _cCDBSR = "com.amazonaws.rds#CopyDBSnapshotResult"
 _CAZNFF = "CustomAvailabilityZoneNotFoundFault"
+_DBSAEF = "DBSnapshotAlreadyExistsFault"
+_IDBSSF = "InvalidDBSnapshotStateFault"
 _CDBS = "CopyDBSnapshot"
 _COGI = "CopyOptionGroupInput"
 _cCOGM = "com.amazonaws.rds#CopyOptionGroupMessage"
@@ -203,8 +204,52 @@ _SCNSF = "SourceClusterNotSupportedFault"
 _SDNSF = "SourceDatabaseNotSupportedFault"
 _SQEFt = "StorageQuotaExceededFault"
 _CBGD = "CreateBlueGreenDeployment"
+_BAEF = "BranchAlreadyExistsFault"
+_BQEF = "BranchQuotaExceededFault"
+_BN = "BranchName"
+_DO = "DoubleOptional"
+_BSC = "BranchScalingConfiguration"
+_MC = "MaxCapacity"
+_SUAP = "SecondsUntilAutoPause"
+_BSI = "BranchSourceIdentifier"
+_CBI = "CreateBranchInput"
+_cCBM = "com.amazonaws.rds#CreateBranchMessage"
+_SC = "ScalingConfiguration"
+_SBN = "SourceBranchName"
+_SDBCI = "SourceDBClusterIdentifier"
+_TSt = "TtlSeconds"
+_BS = "BranchStatus"
+_CREATING = "CREATING"
+_cr = "creating"
+_AVAILABLE = "AVAILABLE"
+_av = "available"
+_DELETING = "DELETING"
+_de = "deleting"
+_FAILED = "FAILED"
+_IC_ = "INSUFFICIENT_CAPACITY"
+_ic = "insufficient-capacity"
+_IN = "INCOMPATIBLE_NETWORK"
+_in = "incompatible-network"
+_Br = "Branch"
+_BA = "BranchArn"
+_BCT = "BranchCreateTime"
+_BET = "BranchExpiryTime"
+_BRI = "BranchResourceId"
+_DBSGu = "DBSubnetGroup"
+_End = "Endpoint"
+_HEE = "HttpEndpointEnabled"
+_IAGE = "InternetAccessGatewayEnabled"
+_RAo = "RootArn"
+_VSG = "VpcSecurityGroups"
+_CBO = "CreateBranchOutput"
+_cCBR = "com.amazonaws.rds#CreateBranchResult"
+_ICF = "InsufficientCapacityFault"
+_IBSF = "InvalidBranchSourceFault"
+_IBSFn = "InvalidBranchStateFault"
+_IVPCNSF = "InvalidVPCNetworkStateFault"
+_CB = "CreateBranch"
 _CCDBEVF = "CreateCustomDBEngineVersionFault"
-_BN = "BucketName"
+_BNu = "BucketName"
 _Str = "String255"
 _CEN = "CustomEngineName"
 _CEV = "CustomEngineVersion"
@@ -224,10 +269,8 @@ _CSN = "CharacterSetName"
 _CSD = "CharacterSetDescription"
 _LTL = "LogTypeList"
 _CDBEVAMI = "CustomDBEngineVersionAMI"
-_DO = "DoubleOptional"
 _SVFS = "ServerlessV2FeaturesSupport"
-_MC = "MinCapacity"
-_MCa = "MaxCapacity"
+_MCi = "MinCapacity"
 _CACIL = "CACertificateIdentifiersList"
 _SCSL = "SupportedCharacterSetsList"
 _FNL = "FeatureNameList"
@@ -243,6 +286,7 @@ _SBu = "SupportsBabelfish"
 _SLD = "SupportsLimitlessDatabase"
 _SLWF = "SupportsLocalWriteForwarding"
 _SIu = "SupportsIntegrations"
+_SDG = "SupportsDataGroups"
 _VUTL = "ValidUpgradeTargetList"
 _CCDBEVO = "CreateCustomDBEngineVersionOutput"
 _cDBEV = "com.amazonaws.rds#DBEngineVersion"
@@ -263,70 +307,92 @@ _SRR = "SupportsReadReplica"
 _SFN = "SupportedFeatureNames"
 _SCRWR = "SupportsCertificateRotationWithoutRestart"
 _SCACI = "SupportedCACertificateIdentifiers"
+_SDBCG = "SupportsDBClusterGroup"
 _CDBEVAEF = "CustomDBEngineVersionAlreadyExistsFault"
 _CDBEVNFF = "CustomDBEngineVersionNotFoundFault"
 _CDBEVQEF = "CustomDBEngineVersionQuotaExceededFault"
 _EIPNSF = "Ec2ImagePropertiesNotSupportedFault"
 _ICDBEVSF = "InvalidCustomDBEngineVersionStateFault"
 _CCDBEV = "CreateCustomDBEngineVersion"
-_CDBCRIr = "CreateDBCapacityReservationInput"
-_cCDBCRRom = "com.amazonaws.rds#CreateDBCapacityReservationRequest"
-_CPAZ = "CapacityPerAvailabilityZone"
-_CDo = "CommitmentDuration"
-_CDBCROr = "CreateDBCapacityReservationOutput"
-_cCDBCRRoma = "com.amazonaws.rds#CreateDBCapacityReservationResponse"
-_DBCRAEFa = "DBCapacityReservationAlreadyExistsFault"
-_DBCRUF = "DBCapacityReservationUnsupportedFault"
+_ECM = "EncryptionContextMap"
+_k = "key"
+_v = "value"
+_DGEN = "DataGroupEndpointName"
+_DGN = "DataGroupName"
+_CDGI = "CreateDataGroupInput"
+_cCDGM = "com.amazonaws.rds#CreateDataGroupMessage"
+_AEC = "AdditionalEncryptionContext"
+_EE = "EnableEndpoint"
+_DGI = "DataGroupIdentifier"
+_DG = "DataGroup"
+_CDGO = "CreateDataGroupOutput"
+_cCDGR = "com.amazonaws.rds#CreateDataGroupResult"
+_CDG = "CreateDataGroup"
 _IDBICF = "InsufficientDBInstanceCapacityFault"
-_CDBCRr = "CreateDBCapacityReservation"
-_DBCAR = "DBClusterAssociatedRole"
-_DBCARl = "DBClusterAssociatedRoles"
-_CST = "ClusterScalabilityType"
-_STANDARD = "STANDARD"
-_stan = "standard"
-_LIMITLESS = "LIMITLESS"
-_li = "limitless"
-_DIM = "DatabaseInsightsMode"
-_ADVANCED = "ADVANCED"
-_ad = "advanced"
-_GCI = "GlobalClusterIdentifier"
-_MUAT = "MasterUserAuthenticationType"
-_PASSWORD = "PASSWORD"
-_pa = "password"
-_IDA = "IAM_DB_AUTH"
-_ida = "iam-db-auth"
-_RM = "ReplicaMode"
-_ORO = "OPEN_READ_ONLY"
-_oro = "open-read-only"
-_MOUNTED = "MOUNTED"
-_mo = "mounted"
-_RCCC = "RdsCustomClusterConfiguration"
-_ISI = "InterconnectSubnetId"
-_TGMDI = "TransitGatewayMulticastDomainId"
-_SC = "ScalingConfiguration"
-_AP = "AutoPause"
-_SUAP = "SecondsUntilAutoPause"
-_TA = "TimeoutAction"
-_SBT = "SecondsBeforeTimeout"
-_SVSC = "ServerlessV2ScalingConfiguration"
+_NTNS = "NetworkTypeNotSupported"
+_STNSF = "StorageTypeNotSupportedFault"
 _DBSGI = "DBShardGroupIdentifier"
 _DBSGAEFh = "DBShardGroupAlreadyExistsFault"
 _IDBSGSFnv = "InvalidDBShardGroupStateFault"
 _IBGDSF = "InvalidBlueGreenDeploymentStateFault"
 _IOGSF = "InvalidOptionGroupStateFault"
 _ISBF = "InvalidS3BucketFault"
-_IDBCCFn = "InsufficientDBClusterCapacityFault"
+
+INVALID_DB_CLUSTER_SNAPSHOT_STATE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _IDBCSSF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidDBClusterSnapshotStateFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+KMS_KEY_NOT_ACCESSIBLE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _KMSKNAF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "KMSKeyNotAccessibleFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+SNAPSHOT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
+    18,
+    n0,
+    _SQEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "SnapshotQuotaExceeded", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
 
 COPY_DB_PARAMETER_GROUP_INPUT: StaticSchema = (
     18,
     n0,
     _CDBPGI,
-    {_sSI: _cCDBPGM, _smi: None},
+    {_sSI: _cCDBPGM, _sm: None},
     (_SDBPGI, _TDBPGI, _TDBPGD, _Ta),
     (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.TAG_LIST, 0),
     ),
 )
@@ -337,7 +403,7 @@ COPY_DB_PARAMETER_GROUP_OUTPUT: StaticSchema = (
     _CDBPGO,
     {_sSI: _cCDBPGR, _smit: None},
     (_DBPG,),
-    ((lambda: schemas.DB_PARAMETER_GROUP, 0),),
+    ((lambda: DB_PARAMETER_GROUP, 0),),
 )
 
 COPY_DB_PARAMETER_GROUP: StaticOperationSchema = (
@@ -351,6 +417,20 @@ COPY_DB_PARAMETER_GROUP: StaticOperationSchema = (
         lambda: schemas.DB_PARAMETER_GROUP_ALREADY_EXISTS_FAULT,
         lambda: schemas.DB_PARAMETER_GROUP_NOT_FOUND_FAULT,
         lambda: schemas.DB_PARAMETER_GROUP_QUOTA_EXCEEDED_FAULT,
+    ),
+)
+
+DB_PARAMETER_GROUP: StaticSchema = (
+    18,
+    n0,
+    _DBPG,
+    0,
+    (_DBPGN, _DBPGF, _D, _DBPGA),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
     ),
 )
 
@@ -376,11 +456,11 @@ COPY_DB_SNAPSHOT_INPUT: StaticSchema = (
     18,
     n0,
     _CDBSI,
-    {_sSI: _cCDBSM, _smi: None},
+    {_sSI: _cCDBSM, _sm: None},
     (_SDBSI, _TDBSI, _KKI, _Ta, _CT, _PSU, _OGN, _TCAZ, _STnap, _COG, _SAZ, _TSag),
     (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.TAG_LIST, 0),
         (lambda: schemas.BOOLEAN_OPTIONAL, 0),
@@ -412,11 +492,11 @@ COPY_DB_SNAPSHOT: StaticOperationSchema = (
     COPY_DB_SNAPSHOT_OUTPUT,
     (
         lambda: CUSTOM_AVAILABILITY_ZONE_NOT_FOUND_FAULT,
-        lambda: schemas.DB_SNAPSHOT_ALREADY_EXISTS_FAULT,
+        lambda: DB_SNAPSHOT_ALREADY_EXISTS_FAULT,
         lambda: schemas.DB_SNAPSHOT_NOT_FOUND_FAULT,
-        lambda: schemas.INVALID_DB_SNAPSHOT_STATE_FAULT,
-        lambda: schemas.KMS_KEY_NOT_ACCESSIBLE_FAULT,
-        lambda: schemas.SNAPSHOT_QUOTA_EXCEEDED_FAULT,
+        lambda: INVALID_DB_SNAPSHOT_STATE_FAULT,
+        KMS_KEY_NOT_ACCESSIBLE_FAULT,
+        SNAPSHOT_QUOTA_EXCEEDED_FAULT,
     ),
 )
 
@@ -550,16 +630,46 @@ CUSTOM_AVAILABILITY_ZONE_NOT_FOUND_FAULT: StaticSchema = (
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
+DB_SNAPSHOT_ALREADY_EXISTS_FAULT: StaticSchema = (
+    18,
+    n0,
+    _DBSAEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "DBSnapshotAlreadyExists", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+INVALID_DB_SNAPSHOT_STATE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _IDBSSF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidDBSnapshotState", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
 COPY_OPTION_GROUP_INPUT: StaticSchema = (
     18,
     n0,
     _COGI,
-    {_sSI: _cCOGM, _smi: None},
+    {_sSI: _cCOGM, _sm: None},
     (_SOGI, _TOGI, _TOGD, _Ta),
     (
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.TAG_LIST, 0),
     ),
 )
@@ -796,7 +906,7 @@ CREATE_BLUE_GREEN_DEPLOYMENT_INPUT: StaticSchema = (
     18,
     n0,
     _CBGDI,
-    {_sSI: _cCBGDR, _smi: None},
+    {_sSI: _cCBGDR, _sm: None},
     (
         _BGDN,
         _So,
@@ -813,8 +923,8 @@ CREATE_BLUE_GREEN_DEPLOYMENT_INPUT: StaticSchema = (
         _TRCa,
     ),
     (
-        (BLUE_GREEN_DEPLOYMENT_NAME, {_sO: None, _sm: None}),
-        (DATABASE_ARN, {_sO: None, _sm: None}),
+        (BLUE_GREEN_DEPLOYMENT_NAME, {_sO: None, _smi: None}),
+        (DATABASE_ARN, {_sO: None, _smi: None}),
         (TARGET_ENGINE_VERSION, 0),
         (TARGET_DB_PARAMETER_GROUP_NAME, 0),
         (TARGET_DB_CLUSTER_PARAMETER_GROUP_NAME, 0),
@@ -1020,6 +1130,223 @@ STORAGE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
+BRANCH_ALREADY_EXISTS_FAULT: StaticSchema = (
+    18,
+    n0,
+    _BAEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "BranchAlreadyExists", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+BRANCH_QUOTA_EXCEEDED_FAULT: StaticSchema = (
+    18,
+    n0,
+    _BQEF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "BranchQuotaExceeded", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+BRANCH_NAME: StaticSchema = (3, n0, _BN, 0)
+
+DOUBLE_OPTIONAL: StaticSchema = (10, n0, _DO, 0)
+
+BRANCH_SCALING_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _BSC,
+    0,
+    (_MC, _SUAP),
+    ((DOUBLE_OPTIONAL, 0), (lambda: schemas.INTEGER_OPTIONAL, 0)),
+)
+
+BRANCH_SOURCE_IDENTIFIER: StaticSchema = (3, n0, _BSI, 0)
+
+CREATE_BRANCH_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CBI,
+    {_sSI: _cCBM, _sm: None},
+    (_BN, _SC, _SBN, _SDBCI, _Ta, _TSt),
+    (
+        (BRANCH_NAME, 1),
+        (BRANCH_SCALING_CONFIGURATION, 0),
+        (BRANCH_SOURCE_IDENTIFIER, 0),
+        (BRANCH_SOURCE_IDENTIFIER, 1),
+        (lambda: schemas.TAG_LIST, 0),
+        (LONG_OPTIONAL, 0),
+    ),
+)
+
+CREATE_BRANCH_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CBO,
+    {_sSI: _cCBR, _smit: None},
+    (_Br,),
+    ((lambda: BRANCH, 0),),
+)
+
+CREATE_BRANCH: StaticOperationSchema = (
+    23,
+    n0,
+    _CB,
+    0,
+    CREATE_BRANCH_INPUT,
+    CREATE_BRANCH_OUTPUT,
+    (
+        BRANCH_ALREADY_EXISTS_FAULT,
+        lambda: schemas.BRANCH_NOT_FOUND_FAULT,
+        BRANCH_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,
+        lambda: INSUFFICIENT_CAPACITY_FAULT,
+        lambda: INVALID_BRANCH_SOURCE_FAULT,
+        lambda: INVALID_BRANCH_STATE_FAULT,
+        lambda: schemas.INVALID_DB_CLUSTER_STATE_FAULT,
+        lambda: INVALID_VPC_NETWORK_STATE_FAULT,
+    ),
+)
+
+BRANCH_STATUS: StaticSchema = (
+    14,
+    n0,
+    _BS,
+    0,
+    (_CREATING, _AVAILABLE, _DELETING, _FAILED, _IC_, _IN),
+    (
+        (-1, {_sV: _cr}),
+        (-1, {_sV: _av}),
+        (-1, {_sV: _de}),
+        (-1, {_sV: _f}),
+        (-1, {_sV: _ic}),
+        (-1, {_sV: _in}),
+    ),
+)
+
+BRANCH: StaticSchema = (
+    18,
+    n0,
+    _Br,
+    0,
+    (
+        _BA,
+        _BCT,
+        _BET,
+        _BN,
+        _BRI,
+        _DBCPG,
+        _DBSGu,
+        _End,
+        _En,
+        _EV,
+        _HEE,
+        _IAMDAE,
+        _IAGE,
+        _P,
+        _RAo,
+        _SC,
+        _SA,
+        _St,
+        _TL,
+        _TSt,
+        _VSG,
+    ),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (lambda: schemas.T_STAMP, 0),
+        (BRANCH_NAME, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (lambda: schemas.INTEGER_OPTIONAL, 0),
+        (lambda: schemas.STRING, 0),
+        (BRANCH_SCALING_CONFIGURATION, 0),
+        (lambda: schemas.STRING, 0),
+        (BRANCH_STATUS, 0),
+        (lambda: schemas.TAG_LIST, 0),
+        (LONG_OPTIONAL, 0),
+        (VPC_SECURITY_GROUP_MEMBERSHIP_LIST, 0),
+    ),
+)
+
+INSUFFICIENT_CAPACITY_FAULT: StaticSchema = (
+    18,
+    n0,
+    _ICF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InsufficientCapacity", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+INVALID_BRANCH_SOURCE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _IBSF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidBranchSource", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+INVALID_BRANCH_STATE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _IBSFn,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType({"code": "InvalidBranchState", "httpResponseCode": 400}),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+INVALID_VPC_NETWORK_STATE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _IVPCNSF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidVPCNetworkStateFault", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
 CREATE_CUSTOM_DB_ENGINE_VERSION_FAULT: StaticSchema = (
     18,
     n0,
@@ -1035,9 +1362,11 @@ CREATE_CUSTOM_DB_ENGINE_VERSION_FAULT: StaticSchema = (
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
-BUCKET_NAME: StaticSchema = (3, n0, _BN, 0)
+BUCKET_NAME: StaticSchema = (3, n0, _BNu, 0)
 
 STRING255: StaticSchema = (3, n0, _Str, 0)
+
+DESCRIPTION: StaticSchema = (3, n0, _D, 0)
 
 CUSTOM_ENGINE_NAME: StaticSchema = (3, n0, _CEN, 0)
 
@@ -1049,11 +1378,11 @@ CREATE_CUSTOM_DB_ENGINE_VERSION_INPUT: StaticSchema = (
     18,
     n0,
     _CCDBEVI,
-    {_sSI: _cCCDBEVM, _smi: None},
+    {_sSI: _cCCDBEVM, _sm: None},
     (_En, _EV, _DIFSBN, _DIFSP, _DIF, _II, _KMSKI, _SCDEVI, _UAPLI, _D, _Ma, _Ta),
     (
-        (CUSTOM_ENGINE_NAME, {_sO: None, _sm: None}),
-        (CUSTOM_ENGINE_VERSION, {_sO: None, _sm: None}),
+        (CUSTOM_ENGINE_NAME, {_sO: None, _smi: None}),
+        (CUSTOM_ENGINE_VERSION, {_sO: None, _smi: None}),
         (BUCKET_NAME, 0),
         (STRING255, 0),
         (lambda: schemas.STRING_LIST, 0),
@@ -1061,7 +1390,7 @@ CREATE_CUSTOM_DB_ENGINE_VERSION_INPUT: StaticSchema = (
         (KMS_KEY_ID_OR_ARN, 0),
         (STRING255, 0),
         (lambda: schemas.BOOLEAN_OPTIONAL, 0),
-        (lambda: schemas.DESCRIPTION, 0),
+        (DESCRIPTION, 0),
         (CUSTOM_DB_ENGINE_VERSION_MANIFEST, 0),
         (lambda: schemas.TAG_LIST, 0),
     ),
@@ -1109,7 +1438,9 @@ CREATE_CUSTOM_DB_ENGINE_VERSION_OUTPUT: StaticSchema = (
         _SCACI,
         _SLWF,
         _SIu,
+        _SDG,
         _SVFS,
+        _SDBCG,
     ),
     (
         (lambda: schemas.STRING, 0),
@@ -1148,7 +1479,9 @@ CREATE_CUSTOM_DB_ENGINE_VERSION_OUTPUT: StaticSchema = (
         (lambda: CA_CERTIFICATE_IDENTIFIERS_LIST, 0),
         (lambda: schemas.BOOLEAN_OPTIONAL, 0),
         (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
         (lambda: SERVERLESS_V2_FEATURES_SUPPORT, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
     ),
 )
 
@@ -1166,7 +1499,7 @@ CREATE_CUSTOM_DB_ENGINE_VERSION: StaticOperationSchema = (
         lambda: CUSTOM_DB_ENGINE_VERSION_QUOTA_EXCEEDED_FAULT,
         lambda: EC2_IMAGE_PROPERTIES_NOT_SUPPORTED_FAULT,
         lambda: INVALID_CUSTOM_DB_ENGINE_VERSION_STATE_FAULT,
-        lambda: schemas.KMS_KEY_NOT_ACCESSIBLE_FAULT,
+        KMS_KEY_NOT_ACCESSIBLE_FAULT,
     ),
 )
 
@@ -1190,14 +1523,12 @@ CUSTOM_DB_ENGINE_VERSION_AMI: StaticSchema = (
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
-DOUBLE_OPTIONAL: StaticSchema = (10, n0, _DO, 0)
-
 SERVERLESS_V2_FEATURES_SUPPORT: StaticSchema = (
     18,
     n0,
     _SVFS,
     0,
-    (_MC, _MCa),
+    (_MCi, _MC),
     ((DOUBLE_OPTIONAL, 0), (DOUBLE_OPTIONAL, 0)),
 )
 
@@ -1244,7 +1575,7 @@ UPGRADE_TARGET: StaticSchema = (
     n0,
     _UT,
     0,
-    (_En, _EV, _D, _AU, _IMVU, _SEM, _SPQ, _SGD, _SBu, _SLD, _SLWF, _SIu),
+    (_En, _EV, _D, _AU, _IMVU, _SEM, _SPQ, _SGD, _SBu, _SLD, _SLWF, _SIu, _SDG),
     (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
@@ -1252,6 +1583,7 @@ UPGRADE_TARGET: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.ENGINE_MODE_LIST, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
         (lambda: schemas.BOOLEAN_OPTIONAL, 0),
         (lambda: schemas.BOOLEAN_OPTIONAL, 0),
         (lambda: schemas.BOOLEAN_OPTIONAL, 0),
@@ -1345,79 +1677,67 @@ INVALID_CUSTOM_DB_ENGINE_VERSION_STATE_FAULT: StaticSchema = (
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
-CREATE_DB_CAPACITY_RESERVATION_INPUT: StaticSchema = (
+ENCRYPTION_CONTEXT_MAP: StaticSchema = (
+    17,
+    n0,
+    _ECM,
+    0,
+    (_k, _v),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
+)
+
+DATA_GROUP_ENDPOINT_NAME: StaticSchema = (3, n0, _DGEN, 0)
+
+DATA_GROUP_NAME: StaticSchema = (3, n0, _DGN, 0)
+
+DB_CLUSTER_IDENTIFIER: StaticSchema = (3, n0, _DBCI, 0)
+
+CREATE_DATA_GROUP_INPUT: StaticSchema = (
     18,
     n0,
-    _CDBCRIr,
-    {_sSI: _cCDBCRRom, _smi: None},
-    (_DBCRN, _DBIC, _En, _CPAZ, _AZv, _ED, _SD, _CDo, _LM, _Ta),
+    _CDGI,
+    {_sSI: _cCDGM, _sm: None},
+    (_DBCI, _DGN, _KKI, _AEC, _EE, _DGEN, _Ta),
     (
-        (lambda: schemas.DB_CAPACITY_RESERVATION_NAME, {_sO: None, _sm: None}),
-        (lambda: schemas.DB_INSTANCE_CLASS, {_sO: None, _sm: None}),
-        (lambda: schemas.STRING, {_sO: None, _sm: None}),
-        (lambda: schemas.INTEGER_OPTIONAL, {_sO: None, _sm: None}),
-        (lambda: schemas.AVAILABILITY_ZONES, {_sO: None, _sm: None}),
-        (lambda: schemas.T_STAMP, 0),
-        (lambda: schemas.T_STAMP, 0),
-        (LONG_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
+        (DB_CLUSTER_IDENTIFIER, {_sO: None, _smi: None}),
+        (DATA_GROUP_NAME, {_sO: None, _smi: None}),
+        (KMS_KEY_ID_OR_ARN, 0),
+        (ENCRYPTION_CONTEXT_MAP, 0),
+        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
+        (DATA_GROUP_ENDPOINT_NAME, 0),
         (lambda: schemas.TAG_LIST, 0),
     ),
 )
 
-CREATE_DB_CAPACITY_RESERVATION_OUTPUT: StaticSchema = (
+CREATE_DATA_GROUP_OUTPUT: StaticSchema = (
     18,
     n0,
-    _CDBCROr,
-    {_sSI: _cCDBCRRoma, _smit: None},
-    (_DBCR,),
-    ((lambda: schemas.DB_CAPACITY_RESERVATION, 0),),
+    _CDGO,
+    {_sSI: _cCDGR, _smit: None},
+    (_DG,),
+    ((lambda: schemas.DATA_GROUP, 0),),
 )
 
-CREATE_DB_CAPACITY_RESERVATION: StaticOperationSchema = (
+CREATE_DATA_GROUP: StaticOperationSchema = (
     23,
     n0,
-    _CDBCRr,
+    _CDG,
     0,
-    CREATE_DB_CAPACITY_RESERVATION_INPUT,
-    CREATE_DB_CAPACITY_RESERVATION_OUTPUT,
+    CREATE_DATA_GROUP_INPUT,
+    CREATE_DATA_GROUP_OUTPUT,
     (
-        lambda: DB_CAPACITY_RESERVATION_ALREADY_EXISTS_FAULT,
-        lambda: DB_CAPACITY_RESERVATION_UNSUPPORTED_FAULT,
-        INSTANCE_QUOTA_EXCEEDED_FAULT,
-        lambda: INSUFFICIENT_DB_INSTANCE_CAPACITY_FAULT,
+        lambda: schemas.DATA_GROUP_ENDPOINT_ALREADY_EXISTS_FAULT,
+        lambda: schemas.DATA_GROUP_ENDPOINT_NAME_REQUIRED_FAULT,
+        lambda: schemas.DATA_GROUP_ENDPOINT_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.DATA_GROUP_NAME_IN_USE_FAULT,
+        lambda: schemas.DATA_GROUP_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,
+        lambda: schemas.INVALID_DB_CLUSTER_STATE_FAULT,
+        KMS_KEY_NOT_ACCESSIBLE_FAULT,
     ),
 )
 
-DB_CAPACITY_RESERVATION_ALREADY_EXISTS_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBCRAEFa,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "DBCapacityReservationAlreadyExists", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
-
-DB_CAPACITY_RESERVATION_UNSUPPORTED_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBCRUF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType(
-            {"code": "DBCapacityReservationUnsupported", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
+DATA_GROUP_IDENTIFIER: StaticSchema = (3, n0, _DGI, 0)
 
 INSUFFICIENT_DB_INSTANCE_CAPACITY_FAULT: StaticSchema = (
     18,
@@ -1434,94 +1754,34 @@ INSUFFICIENT_DB_INSTANCE_CAPACITY_FAULT: StaticSchema = (
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
-DB_CLUSTER_ASSOCIATED_ROLE: StaticSchema = (
+NETWORK_TYPE_NOT_SUPPORTED: StaticSchema = (
     18,
     n0,
-    _DBCAR,
-    0,
-    (_RA, _FN),
-    ((lambda: schemas.IAM_ROLE_ARN, 1), (lambda: schemas.STRING, 0)),
+    _NTNS,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "NetworkTypeNotSupported", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
-DB_CLUSTER_ASSOCIATED_ROLES: StaticSchema = (
-    16,
-    n0,
-    _DBCARl,
-    0,
-    (_m,),
-    ((DB_CLUSTER_ASSOCIATED_ROLE, {_sN: _DBCAR}),),
-)
-
-CLUSTER_SCALABILITY_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CST,
-    0,
-    (_STANDARD, _LIMITLESS),
-    ((-1, {_sV: _stan}), (-1, {_sV: _li})),
-)
-
-DATABASE_INSIGHTS_MODE: StaticSchema = (
-    14,
-    n0,
-    _DIM,
-    0,
-    (_STANDARD, _ADVANCED),
-    ((-1, {_sV: _stan}), (-1, {_sV: _ad})),
-)
-
-GLOBAL_CLUSTER_IDENTIFIER: StaticSchema = (3, n0, _GCI, 0)
-
-MASTER_USER_AUTHENTICATION_TYPE: StaticSchema = (
-    14,
-    n0,
-    _MUAT,
-    0,
-    (_PASSWORD, _IDA),
-    ((-1, {_sV: _pa}), (-1, {_sV: _ida})),
-)
-
-REPLICA_MODE: StaticSchema = (
-    14,
-    n0,
-    _RM,
-    0,
-    (_ORO, _MOUNTED),
-    ((-1, {_sV: _oro}), (-1, {_sV: _mo})),
-)
-
-RDS_CUSTOM_CLUSTER_CONFIGURATION: StaticSchema = (
+STORAGE_TYPE_NOT_SUPPORTED_FAULT: StaticSchema = (
     18,
     n0,
-    _RCCC,
-    0,
-    (_ISI, _TGMDI, _RM),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0), (REPLICA_MODE, 0)),
-)
-
-SCALING_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _SC,
-    0,
-    (_MC, _MCa, _AP, _SUAP, _TA, _SBT),
-    (
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.BOOLEAN_OPTIONAL, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER_OPTIONAL, 0),
-    ),
-)
-
-SERVERLESS_V2_SCALING_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _SVSC,
-    0,
-    (_MC, _MCa, _SUAP),
-    ((DOUBLE_OPTIONAL, 0), (DOUBLE_OPTIONAL, 0), (lambda: schemas.INTEGER_OPTIONAL, 0)),
+    _STNSF,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "StorageTypeNotSupported", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
 DB_SHARD_GROUP_IDENTIFIER: StaticSchema = (3, n0, _DBSGI, 0)
@@ -1586,8 +1846,6 @@ INVALID_OPTION_GROUP_STATE_FAULT: StaticSchema = (
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
 )
 
-DB_CLUSTER_IDENTIFIER: StaticSchema = (3, n0, _DBCI, 0)
-
 INVALID_S3_BUCKET_FAULT: StaticSchema = (
     18,
     n0,
@@ -1597,21 +1855,6 @@ INVALID_S3_BUCKET_FAULT: StaticSchema = (
         _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidS3BucketFault", "httpResponseCode": 400}
-        ),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
-
-INSUFFICIENT_DB_CLUSTER_CAPACITY_FAULT: StaticSchema = (
-    18,
-    n0,
-    _IDBCCFn,
-    {
-        _smith: _c,
-        _sE: 403,
-        _aQE: MappingProxyType(
-            {"code": "InsufficientDBClusterCapacityFault", "httpResponseCode": 403}
         ),
     },
     (_me,),

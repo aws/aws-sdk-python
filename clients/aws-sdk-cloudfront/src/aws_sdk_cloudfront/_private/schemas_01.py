@@ -136,6 +136,9 @@ _OCH = "OriginCustomHeader"
 _HVe = "HeaderValue"
 _OCHL = "OriginCustomHeadersList"
 _CH = "CustomHeaders"
+_OHV = "OriginHttpVersion"
+_H_ = "Http1_1"
+_Ht = "Http2"
 _OMC = "OriginMtlsConfig"
 _CCA = "ClientCertificateArn"
 _OPP = "OriginProtocolPolicy"
@@ -272,7 +275,7 @@ _IVC = "InvalidViewerCertificate"
 _IWACLI = "InvalidWebACLId"
 _MB = "MissingBody"
 _CD = "CopyDistribution"
-_SO = "S3Origin"
+_SOr = "S3Origin"
 
 CANNOT_CHANGE_IMMUTABLE_PUBLIC_KEY_FIELDS: StaticSchema = (
     18,
@@ -684,6 +687,15 @@ CUSTOM_HEADERS: StaticSchema = (
     ((lambda: schemas.INTEGER, 1), (ORIGIN_CUSTOM_HEADERS_LIST, 0)),
 )
 
+ORIGIN_HTTP_VERSION: StaticSchema = (
+    14,
+    n0,
+    _OHV,
+    0,
+    (_H_, _Ht),
+    ((-1, {_sV: _ht}), (-1, {_sV: _htt})),
+)
+
 ORIGIN_MTLS_CONFIG: StaticSchema = (
     18,
     n0,
@@ -734,7 +746,7 @@ CUSTOM_ORIGIN_CONFIG: StaticSchema = (
     n0,
     _COC,
     0,
-    (_HTTPP, _HTTPSP, _OPP, _OSP, _ORT, _OKT, _IAT, _OMC),
+    (_HTTPP, _HTTPSP, _OPP, _OSP, _ORT, _OKT, _IAT, _OMC, _OHV),
     (
         (lambda: schemas.INTEGER, 1),
         (lambda: schemas.INTEGER, 1),
@@ -744,6 +756,7 @@ CUSTOM_ORIGIN_CONFIG: StaticSchema = (
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.IP_ADDRESS_TYPE, 0),
         (ORIGIN_MTLS_CONFIG, 0),
+        (ORIGIN_HTTP_VERSION, 0),
     ),
 )
 
@@ -775,12 +788,13 @@ VPC_ORIGIN_CONFIG: StaticSchema = (
     n0,
     _VOC,
     0,
-    (_VOI, _OAIw, _ORT, _OKT),
+    (_VOI, _OAIw, _ORT, _OKT, _OHV),
     (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.INTEGER, 0),
+        (ORIGIN_HTTP_VERSION, 0),
     ),
 )
 
@@ -1303,7 +1317,7 @@ MISSING_BODY: StaticSchema = (
 S3_ORIGIN: StaticSchema = (
     18,
     n0,
-    _SO,
+    _SOr,
     0,
     (_DN, _OAI),
     ((lambda: schemas.STRING, 1), (lambda: schemas.STRING, 1)),

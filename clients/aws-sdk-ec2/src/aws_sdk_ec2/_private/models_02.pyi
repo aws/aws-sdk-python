@@ -10,6 +10,8 @@ from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    AccessScopePathRequest,
+    AccessScopePathRequestDict,
     ApplicationStatusCheckResponseObject,
     AssociatedKmsKey,
     CarrierGateway,
@@ -23,7 +25,6 @@ from ..models import (
     DnsOptionsSpecification,
     DnsOptionsSpecificationDict,
     Ec2InstanceConnectEndpoint,
-    FlexCostAllocationOperationFailure,
     InstanceEventWindowStateChange,
     InstanceIpv6Address,
     InstanceIpv6AddressDict,
@@ -48,10 +49,11 @@ from ..models import (
     LocalGatewayRouteTable,
     LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
     LocalGatewayRouteTableVpcAssociation,
-    LocalGatewayVirtualInterface,
     LocalGatewayVirtualInterfaceGroup,
-    ManagedPrefixList,
     MetricPoint,
+    MultiAvailabilityZoneVolumeConfiguration,
+    MultiAvailabilityZoneVolumeConfigurationRequest,
+    MultiAvailabilityZoneVolumeConfigurationRequestDict,
     NetworkInsightsAccessScope,
     NetworkInsightsAccessScopeContent,
     NetworkInsightsPath,
@@ -79,6 +81,11 @@ from ..models import (
     S3ObjectTag,
     S3ObjectTagDict,
     SecondaryNetwork,
+    SecondaryNetworkAcl,
+    SecondaryNetworkAclAssociation,
+    SecondaryNetworkAclEntry,
+    SecondaryNetworkAclEntryRequest,
+    SecondaryNetworkAclEntryRequestDict,
     SecondarySubnet,
     ServiceConfiguration,
     SnapshotInfo,
@@ -125,6 +132,18 @@ from ..models import (
     VerifiedAccessSseSpecificationRequest,
     VerifiedAccessSseSpecificationRequestDict,
     VerifiedAccessTrustProvider,
+    VirtualEdgeNetworkGateway,
+    VirtualEdgeNetworkGatewayAllowedAdvertisement,
+    VirtualEdgeNetworkGatewayRoute,
+    VirtualEdgeNetworkGatewayRouteRequest,
+    VirtualEdgeNetworkGatewayRouteRequestDict,
+    VirtualEdgeNetworkGatewayRouteTable,
+    VirtualEdgeNetworkGatewayRouteTableAssociation,
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest,
+    VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequestDict,
+    VirtualEdgeNetworkRouteServerPeer,
+    VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest,
+    VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict,
     VolumeAttachment,
     Vpc,
     VpcBlockPublicAccessExclusion,
@@ -140,6 +159,80 @@ from ..models import (
     VpnGateway,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class CreateNetworkingFlexCostAllocationPolicyOutput(_SerdeShape):
+    """Dataclass for CreateNetworkingFlexCostAllocationPolicyOutput structure."""
+
+    fca_policy_id: str | None = ...
+    """The ID of the flex cost allocation policy."""
+    fca_policy_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the flex cost allocation policy."""
+    created_at: datetime | None = ...
+    """The date and time when the policy was created."""
+    expected_effective_at: datetime | None = ...
+    """
+    The date and time when the policy is expected to apply to network
+    traffic.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateNetworkInsightsAccessScopeInput(_SerdeShape):
+    """Dataclass for CreateNetworkInsightsAccessScopeInput structure."""
+
+    match_paths: list[AccessScopePathRequest] | None = ...
+    """The paths to match."""
+    exclude_paths: list[AccessScopePathRequest] | None = ...
+    """The paths to exclude."""
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [How to ensure
+    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    tag_specifications: list[TagSpecification] | None = ...
+    """The tags to apply."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class CreateNetworkInsightsAccessScopeInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateNetworkInsightsAccessScopeInput`."""
+
+    match_paths: Sequence[AccessScopePathRequest | AccessScopePathRequestDict] | None
+    """The paths to match."""
+    exclude_paths: Sequence[AccessScopePathRequest | AccessScopePathRequestDict] | None
+    """The paths to exclude."""
+    client_token: str | None
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [How to ensure
+    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
+    """The tags to apply."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
 
 @dataclass(kw_only=True)
 class CreateNetworkInsightsAccessScopeOutput(_SerdeShape):
@@ -1672,6 +1765,199 @@ class CreateRouteTableOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class CreateSecondaryNetworkAclAssociationInput(_SerdeShape):
+    """Dataclass for CreateSecondaryNetworkAclAssociationInput structure."""
+
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    secondary_network_acl_id: str | None = ...
+    """The ID of the secondary network ACL."""
+    secondary_subnet_id: str | None = ...
+    """The ID of the secondary subnet."""
+    tag_specifications: list[TagSpecification] | None = ...
+    """The tags to assign to the secondary network ACL association."""
+
+class CreateSecondaryNetworkAclAssociationInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateSecondaryNetworkAclAssociationInput`."""
+
+    client_token: str | None
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    secondary_network_acl_id: Required[str]
+    """The ID of the secondary network ACL."""
+    secondary_subnet_id: Required[str]
+    """The ID of the secondary subnet."""
+    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
+    """The tags to assign to the secondary network ACL association."""
+
+@dataclass(kw_only=True)
+class CreateSecondaryNetworkAclAssociationOutput(_SerdeShape):
+    """Dataclass for CreateSecondaryNetworkAclAssociationOutput structure."""
+
+    secondary_network_acl_association: SecondaryNetworkAclAssociation | None = ...
+    """Information about the secondary network ACL association."""
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier to ensure the idempotency of the
+    request. Only returned if a client token was provided in the request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateSecondaryNetworkAclEntriesInput(_SerdeShape):
+    """Dataclass for CreateSecondaryNetworkAclEntriesInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    entries: list[SecondaryNetworkAclEntryRequest] | None = ...
+    """The entries to create."""
+    secondary_network_acl_id: str | None = ...
+    """The ID of the secondary network ACL."""
+
+class CreateSecondaryNetworkAclEntriesInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateSecondaryNetworkAclEntriesInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    entries: Required[
+        Sequence[SecondaryNetworkAclEntryRequest | SecondaryNetworkAclEntryRequestDict]
+    ]
+    """The entries to create."""
+    secondary_network_acl_id: Required[str]
+    """The ID of the secondary network ACL."""
+
+@dataclass(kw_only=True)
+class CreateSecondaryNetworkAclEntriesOutput(_SerdeShape):
+    """Dataclass for CreateSecondaryNetworkAclEntriesOutput structure."""
+
+    secondary_network_acl_entries: list[SecondaryNetworkAclEntry] | None = ...
+    """Information about the entries that were created."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateSecondaryNetworkAclInput(_SerdeShape):
+    """Dataclass for CreateSecondaryNetworkAclInput structure."""
+
+    address_type: str | None = ...
+    """The address family of the secondary network ACL."""
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    secondary_network_id: str | None = ...
+    """
+    The ID of the secondary network in which to create the secondary network
+    ACL.
+    """
+    tag_specifications: list[TagSpecification] | None = ...
+    """The tags to assign to the secondary network ACL."""
+
+class CreateSecondaryNetworkAclInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateSecondaryNetworkAclInput`."""
+
+    address_type: str | None
+    """The address family of the secondary network ACL."""
+    client_token: str | None
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    secondary_network_id: Required[str]
+    """
+    The ID of the secondary network in which to create the secondary network
+    ACL.
+    """
+    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
+    """The tags to assign to the secondary network ACL."""
+
+@dataclass(kw_only=True)
+class CreateSecondaryNetworkAclOutput(_SerdeShape):
+    """Dataclass for CreateSecondaryNetworkAclOutput structure."""
+
+    secondary_network_acl: SecondaryNetworkAcl | None = ...
+    """Information about the secondary network ACL."""
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier to ensure the idempotency of the
+    request. Only returned if a client token was provided in the request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class CreateSecondaryNetworkInput(_SerdeShape):
     """Dataclass for CreateSecondaryNetworkInput structure."""
 
@@ -1692,13 +1978,45 @@ class CreateSecondaryNetworkInput(_SerdeShape):
     """
     ipv4_cidr_block: str | None = ...
     """
-    The IPv4 CIDR block for the secondary network. The CIDR block size must
-    be between /12 and /28.
+    The IPv4 CIDR block for the secondary network. The allowed size for the
+    CIDR block is between /28 netmask (16 IP addresses) and /12 netmask
+    (1,048,576 IP addresses). Required for `rdma` secondary networks, and
+    not supported for `virtual-edge` secondary networks.
     """
     network_type: str | None = ...
-    """The type of secondary network."""
+    """
+    The type of secondary network. To create a virtual edge network, specify
+    `virtual-edge`.
+    """
+    vlan_mode: str | None = ...
+    """
+    The VLAN mode of the secondary network. Required for `virtual-edge`
+    secondary networks, and not supported for `rdma` secondary networks.
+    """
     tag_specifications: list[TagSpecification] | None = ...
     """The tags to assign to the secondary network."""
+    availability_zone: str | None = ...
+    """
+    The Availability Zone or Local Zone where you run the secondary network.
+    You must specify either `AvailabilityZone` or `AvailabilityZoneId`, but
+    not both. Supported only for `virtual-edge` secondary networks.
+    """
+    availability_zone_id: str | None = ...
+    """
+    The ID of the Availability Zone or Local Zone where you run the
+    secondary network. You must specify either `AvailabilityZone` or
+    `AvailabilityZoneId`, but not both. This option is preferred over
+    `AvailabilityZone` because it provides a consistent identifier across
+    Amazon Web Services accounts. Supported only for `virtual-edge`
+    secondary networks.
+    """
+    default_native_vlan: int | None = ...
+    """
+    The default native VLAN ID for the secondary network. Secondary subnets
+    that you create in the secondary network use this VLAN. Valid values are
+    from 1 to 4094. The default is 1. Supported only for `virtual-edge`
+    secondary networks.
+    """
 
 class CreateSecondaryNetworkInputDict(TypedDict, total=False):
     """Dictionary form of `CreateSecondaryNetworkInput`."""
@@ -1718,15 +2036,47 @@ class CreateSecondaryNetworkInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    ipv4_cidr_block: Required[str]
+    ipv4_cidr_block: str | None
     """
-    The IPv4 CIDR block for the secondary network. The CIDR block size must
-    be between /12 and /28.
+    The IPv4 CIDR block for the secondary network. The allowed size for the
+    CIDR block is between /28 netmask (16 IP addresses) and /12 netmask
+    (1,048,576 IP addresses). Required for `rdma` secondary networks, and
+    not supported for `virtual-edge` secondary networks.
     """
     network_type: Required[str]
-    """The type of secondary network."""
+    """
+    The type of secondary network. To create a virtual edge network, specify
+    `virtual-edge`.
+    """
+    vlan_mode: str | None
+    """
+    The VLAN mode of the secondary network. Required for `virtual-edge`
+    secondary networks, and not supported for `rdma` secondary networks.
+    """
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the secondary network."""
+    availability_zone: str | None
+    """
+    The Availability Zone or Local Zone where you run the secondary network.
+    You must specify either `AvailabilityZone` or `AvailabilityZoneId`, but
+    not both. Supported only for `virtual-edge` secondary networks.
+    """
+    availability_zone_id: str | None
+    """
+    The ID of the Availability Zone or Local Zone where you run the
+    secondary network. You must specify either `AvailabilityZone` or
+    `AvailabilityZoneId`, but not both. This option is preferred over
+    `AvailabilityZone` because it provides a consistent identifier across
+    Amazon Web Services accounts. Supported only for `virtual-edge`
+    secondary networks.
+    """
+    default_native_vlan: int | None
+    """
+    The default native VLAN ID for the secondary network. Secondary subnets
+    that you create in the secondary network use this VLAN. Valid values are
+    from 1 to 4094. The default is 1. Supported only for `virtual-edge`
+    secondary networks.
+    """
 
 @dataclass(kw_only=True)
 class CreateSecondaryNetworkOutput(_SerdeShape):
@@ -1761,15 +2111,20 @@ class CreateSecondarySubnetInput(_SerdeShape):
     """
     availability_zone: str | None = ...
     """
-    The Availability Zone for the secondary subnet. You cannot specify both
-    `AvailabilityZone` and `AvailabilityZoneId` in the same request.
+    The Availability Zone for the secondary subnet. You must specify either
+    `AvailabilityZone` or `AvailabilityZoneId`, but not both. For a
+    secondary subnet in a `virtual-edge` secondary network, specify the
+    Availability Zone that you specified when you created the secondary
+    network.
     """
     availability_zone_id: str | None = ...
     """
-    The ID of the Availability Zone for the secondary subnet. This option is
-    preferred over `AvailabilityZone` as it provides a consistent identifier
-    across Amazon Web Services accounts. You cannot specify both
-    `AvailabilityZone` and `AvailabilityZoneId` in the same request.
+    The ID of the Availability Zone for the secondary subnet. You must
+    specify either `AvailabilityZone` or `AvailabilityZoneId`, but not both.
+    For a secondary subnet in a `virtual-edge` secondary network, specify
+    the Availability Zone that you specified when you created the secondary
+    network. This option is preferred over `AvailabilityZone` because it
+    provides a consistent identifier across Amazon Web Services accounts.
     """
     dry_run: bool | None = ...
     """
@@ -1780,13 +2135,19 @@ class CreateSecondarySubnetInput(_SerdeShape):
     """
     ipv4_cidr_block: str | None = ...
     """
-    The IPv4 CIDR block for the secondary subnet. The CIDR block size must
-    be between /12 and /28.
+    The IPv4 CIDR block for the secondary subnet. The allowed size for the
+    CIDR block is between /28 netmask and /12 netmask.
     """
     secondary_network_id: str | None = ...
     """The ID of the secondary network in which to create the secondary subnet."""
     tag_specifications: list[TagSpecification] | None = ...
     """The tags to assign to the secondary subnet."""
+    ipv6_cidr_block: str | None = ...
+    """
+    The IPv6 CIDR block for the secondary subnet. The CIDR block size must
+    be between /44 and /64. Supported only for `virtual-edge` secondary
+    networks.
+    """
 
 class CreateSecondarySubnetInputDict(TypedDict, total=False):
     """Dictionary form of `CreateSecondarySubnetInput`."""
@@ -1801,15 +2162,20 @@ class CreateSecondarySubnetInputDict(TypedDict, total=False):
     """
     availability_zone: str | None
     """
-    The Availability Zone for the secondary subnet. You cannot specify both
-    `AvailabilityZone` and `AvailabilityZoneId` in the same request.
+    The Availability Zone for the secondary subnet. You must specify either
+    `AvailabilityZone` or `AvailabilityZoneId`, but not both. For a
+    secondary subnet in a `virtual-edge` secondary network, specify the
+    Availability Zone that you specified when you created the secondary
+    network.
     """
     availability_zone_id: str | None
     """
-    The ID of the Availability Zone for the secondary subnet. This option is
-    preferred over `AvailabilityZone` as it provides a consistent identifier
-    across Amazon Web Services accounts. You cannot specify both
-    `AvailabilityZone` and `AvailabilityZoneId` in the same request.
+    The ID of the Availability Zone for the secondary subnet. You must
+    specify either `AvailabilityZone` or `AvailabilityZoneId`, but not both.
+    For a secondary subnet in a `virtual-edge` secondary network, specify
+    the Availability Zone that you specified when you created the secondary
+    network. This option is preferred over `AvailabilityZone` because it
+    provides a consistent identifier across Amazon Web Services accounts.
     """
     dry_run: bool | None
     """
@@ -1818,15 +2184,21 @@ class CreateSecondarySubnetInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    ipv4_cidr_block: Required[str]
+    ipv4_cidr_block: str | None
     """
-    The IPv4 CIDR block for the secondary subnet. The CIDR block size must
-    be between /12 and /28.
+    The IPv4 CIDR block for the secondary subnet. The allowed size for the
+    CIDR block is between /28 netmask and /12 netmask.
     """
     secondary_network_id: Required[str]
     """The ID of the secondary network in which to create the secondary subnet."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the secondary subnet."""
+    ipv6_cidr_block: str | None
+    """
+    The IPv6 CIDR block for the secondary subnet. The CIDR block size must
+    be between /44 and /64. Supported only for `virtual-edge` secondary
+    networks.
+    """
 
 @dataclass(kw_only=True)
 class CreateSecondarySubnetOutput(_SerdeShape):
@@ -5037,12 +5409,619 @@ class CreateVerifiedAccessTrustProviderOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput(_SerdeShape):
+    """
+    Dataclass for CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput
+    structure.
+    """
+
+    virtual_edge_network_gateway_id: str | None = ...
+    """The ID of the virtual edge network gateway."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_pool_id: str | None = ...
+    """
+    The ID of the IPAM pool that manages the CIDR block to advertise. If you
+    specify `IpamPoolId`, you must also specify `Ipv4CidrBlock` or
+    `Ipv6CidrBlock`.
+    """
+    ipv4_cidr_block: str | None = ...
+    """
+    The IPv4 CIDR block that the virtual edge network gateway is allowed to
+    advertise. The CIDR block must be within a CIDR provisioned to the IPAM
+    pool that you specify in `IpamPoolId`, and its prefix length must be /24
+    or shorter. The CIDR block must not overlap with an existing allowed
+    advertisement from the same IPAM pool in the same Availability Zone.
+    """
+    ipv4_netmask_length: int | None = ...
+    """
+    The netmask length of the IPv4 CIDR block for Amazon to allocate. Valid
+    values are from 28 to 30. You can't specify `Ipv4NetmaskLength` with
+    `IpamPoolId` or a CIDR block. When you specify a netmask length, the
+    only supported type is `internet`.
+    """
+    ipv6_cidr_block: str | None = ...
+    """
+    The IPv6 CIDR block that the virtual edge network gateway is allowed to
+    advertise. The CIDR block must be within a CIDR provisioned to the IPAM
+    pool that you specify in `IpamPoolId`, and its prefix length must be /48
+    or shorter. The CIDR block must not overlap with an existing allowed
+    advertisement from the same IPAM pool in the same Availability Zone.
+    """
+    ipv6_netmask_length: int | None = ...
+    """
+    The netmask length of the IPv6 CIDR block for Amazon to allocate. Valid
+    values are from 52 to 64. You can't specify `Ipv6NetmaskLength` with
+    `IpamPoolId` or a CIDR block. When you specify a netmask length, the
+    only supported type is `internet`.
+    """
+    types: list[str] | None = ...
+    """
+    The locations where the CIDR block can be advertised. `internet` also
+    includes `aws-global-network`, so you can't specify both.
+
+    If you specify a netmask length instead of an IPAM pool and CIDR block,
+    the only supported type is `internet`. The type defaults to `internet`
+    if you omit this parameter. Otherwise, you must specify at least one
+    type.
+    """
+
+class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict(
+    TypedDict, total=False
+):
+    """Dictionary form of `CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput`."""
+
+    virtual_edge_network_gateway_id: Required[str]
+    """The ID of the virtual edge network gateway."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_pool_id: str | None
+    """
+    The ID of the IPAM pool that manages the CIDR block to advertise. If you
+    specify `IpamPoolId`, you must also specify `Ipv4CidrBlock` or
+    `Ipv6CidrBlock`.
+    """
+    ipv4_cidr_block: str | None
+    """
+    The IPv4 CIDR block that the virtual edge network gateway is allowed to
+    advertise. The CIDR block must be within a CIDR provisioned to the IPAM
+    pool that you specify in `IpamPoolId`, and its prefix length must be /24
+    or shorter. The CIDR block must not overlap with an existing allowed
+    advertisement from the same IPAM pool in the same Availability Zone.
+    """
+    ipv4_netmask_length: int | None
+    """
+    The netmask length of the IPv4 CIDR block for Amazon to allocate. Valid
+    values are from 28 to 30. You can't specify `Ipv4NetmaskLength` with
+    `IpamPoolId` or a CIDR block. When you specify a netmask length, the
+    only supported type is `internet`.
+    """
+    ipv6_cidr_block: str | None
+    """
+    The IPv6 CIDR block that the virtual edge network gateway is allowed to
+    advertise. The CIDR block must be within a CIDR provisioned to the IPAM
+    pool that you specify in `IpamPoolId`, and its prefix length must be /48
+    or shorter. The CIDR block must not overlap with an existing allowed
+    advertisement from the same IPAM pool in the same Availability Zone.
+    """
+    ipv6_netmask_length: int | None
+    """
+    The netmask length of the IPv6 CIDR block for Amazon to allocate. Valid
+    values are from 52 to 64. You can't specify `Ipv6NetmaskLength` with
+    `IpamPoolId` or a CIDR block. When you specify a netmask length, the
+    only supported type is `internet`.
+    """
+    types: Sequence[str] | None
+    """
+    The locations where the CIDR block can be advertised. `internet` also
+    includes `aws-global-network`, so you can't specify both.
+
+    If you specify a netmask length instead of an IPAM pool and CIDR block,
+    the only supported type is `internet`. The type defaults to `internet`
+    if you omit this parameter. Otherwise, you must specify at least one
+    type.
+    """
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput(_SerdeShape):
+    """
+    Dataclass for CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput
+    structure.
+    """
+
+    virtual_edge_network_gateway_allowed_advertisement: (
+        VirtualEdgeNetworkGatewayAllowedAdvertisement | None
+    ) = ...
+    """Information about the allowed advertisement."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayInput(_SerdeShape):
+    """Dataclass for CreateVirtualEdgeNetworkGatewayInput structure."""
+
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    secondary_network_id: str | None = ...
+    """
+    The ID of the secondary network in which to create the virtual edge
+    network gateway.
+    """
+    tag_specifications: list[TagSpecification] | None = ...
+    """The tags to assign to the virtual edge network gateway."""
+
+class CreateVirtualEdgeNetworkGatewayInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateVirtualEdgeNetworkGatewayInput`."""
+
+    client_token: str | None
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    secondary_network_id: Required[str]
+    """
+    The ID of the secondary network in which to create the virtual edge
+    network gateway.
+    """
+    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
+    """The tags to assign to the virtual edge network gateway."""
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayOutput(_SerdeShape):
+    """Dataclass for CreateVirtualEdgeNetworkGatewayOutput structure."""
+
+    virtual_edge_network_gateway: VirtualEdgeNetworkGateway | None = ...
+    """Information about the virtual edge network gateway."""
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier to ensure the idempotency of the
+    request. Only returned if a client token was provided in the request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayRoutesInput(_SerdeShape):
+    """Dataclass for CreateVirtualEdgeNetworkGatewayRoutesInput structure."""
+
+    virtual_edge_network_gateway_route_table_id: str | None = ...
+    """The ID of the virtual edge network gateway route table."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    routes: list[VirtualEdgeNetworkGatewayRouteRequest] | None = ...
+    """The routes to create."""
+
+class CreateVirtualEdgeNetworkGatewayRoutesInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateVirtualEdgeNetworkGatewayRoutesInput`."""
+
+    virtual_edge_network_gateway_route_table_id: Required[str]
+    """The ID of the virtual edge network gateway route table."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    routes: Required[
+        Sequence[
+            VirtualEdgeNetworkGatewayRouteRequest
+            | VirtualEdgeNetworkGatewayRouteRequestDict
+        ]
+    ]
+    """The routes to create."""
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayRoutesOutput(_SerdeShape):
+    """Dataclass for CreateVirtualEdgeNetworkGatewayRoutesOutput structure."""
+
+    virtual_edge_network_gateway_routes: (
+        list[VirtualEdgeNetworkGatewayRoute] | None
+    ) = ...
+    """Information about the routes that were created."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput(_SerdeShape):
+    """
+    Dataclass for CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput
+    structure.
+    """
+
+    bgp_options: (
+        VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest | None
+    ) = ...
+    """
+    The BGP options for routes advertised by route server peers in the
+    secondary subnet.
+    """
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    virtual_edge_network_gateway_route_table_id: str | None = ...
+    """The ID of the virtual edge network gateway route table."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    secondary_subnet_id: str | None = ...
+    """The ID of the secondary subnet."""
+    tag_specifications: list[TagSpecification] | None = ...
+    """
+    The tags to assign to the virtual edge network gateway route table
+    association.
+    """
+
+class CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict(
+    TypedDict, total=False
+):
+    """Dictionary form of `CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput`."""
+
+    bgp_options: (
+        VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest
+        | VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequestDict
+        | None
+    )
+    """
+    The BGP options for routes advertised by route server peers in the
+    secondary subnet.
+    """
+    client_token: str | None
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    virtual_edge_network_gateway_route_table_id: Required[str]
+    """The ID of the virtual edge network gateway route table."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    secondary_subnet_id: Required[str]
+    """The ID of the secondary subnet."""
+    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
+    """
+    The tags to assign to the virtual edge network gateway route table
+    association.
+    """
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput(_SerdeShape):
+    """
+    Dataclass for CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput
+    structure.
+    """
+
+    virtual_edge_network_gateway_route_table_association: (
+        VirtualEdgeNetworkGatewayRouteTableAssociation | None
+    ) = ...
+    """
+    Information about the virtual edge network gateway route table
+    association.
+    """
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier to ensure the idempotency of the
+    request. Only returned if a client token was provided in the request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayRouteTableInput(_SerdeShape):
+    """Dataclass for CreateVirtualEdgeNetworkGatewayRouteTableInput structure."""
+
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    virtual_edge_network_gateway_id: str | None = ...
+    """
+    The ID of the virtual edge network gateway in which to create the route
+    table.
+    """
+    address_type: str | None = ...
+    """The address family of the route table."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    tag_specifications: list[TagSpecification] | None = ...
+    """The tags to assign to the virtual edge network gateway route table."""
+
+class CreateVirtualEdgeNetworkGatewayRouteTableInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateVirtualEdgeNetworkGatewayRouteTableInput`."""
+
+    client_token: str | None
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    virtual_edge_network_gateway_id: Required[str]
+    """
+    The ID of the virtual edge network gateway in which to create the route
+    table.
+    """
+    address_type: str | None
+    """The address family of the route table."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
+    """The tags to assign to the virtual edge network gateway route table."""
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkGatewayRouteTableOutput(_SerdeShape):
+    """Dataclass for CreateVirtualEdgeNetworkGatewayRouteTableOutput structure."""
+
+    virtual_edge_network_gateway_route_table: (
+        VirtualEdgeNetworkGatewayRouteTable | None
+    ) = ...
+    """Information about the virtual edge network gateway route table."""
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier to ensure the idempotency of the
+    request. Only returned if a client token was provided in the request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkRouteServerPeerInput(_SerdeShape):
+    """Dataclass for CreateVirtualEdgeNetworkRouteServerPeerInput structure."""
+
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    amazon_side_asn: int | None = ...
+    """
+    The autonomous system number (ASN) for the Amazon side of the BGP
+    session. The ASN must be a private ASN in the range 64512-65534 or
+    4200000000-4294967294.
+    """
+    bgp_options: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest | None = ...
+    """The BGP options for the route server peer."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipv4_peer_address_range: str | None = ...
+    """
+    The IPv4 CIDR block of the instance IP addresses that are authorized to
+    establish BGP sessions with the route server endpoint. Specify
+    `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
+    `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both. The
+    range must be within the CIDR block of the secondary subnet and must not
+    include the subnet's reserved IP addresses. It must not overlap the
+    peer address range of another route server peer on the same route server
+    endpoint. Route server peers on different endpoints can use the same
+    range, which is the expected configuration for a redundant pair.
+    """
+    ipv6_peer_address_range: str | None = ...
+    """
+    The IPv6 CIDR block of the instance IP addresses that are authorized to
+    establish BGP sessions with the route server endpoint. Specify
+    `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
+    `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both. The
+    range must be within the CIDR block of the secondary subnet and must not
+    include the subnet's reserved IP addresses. It must not overlap the
+    peer address range of another route server peer on the same route server
+    endpoint. Route server peers on different endpoints can use the same
+    range, which is the expected configuration for a redundant pair.
+    """
+    secondary_subnet_id: str | None = ...
+    """The ID of the secondary subnet in which to create the route server peer."""
+    tag_specifications: list[TagSpecification] | None = ...
+    """The tags to assign to the route server peer."""
+    route_server_endpoint: str | None = ...
+    """
+    The route server endpoint in the secondary subnet to peer with. Each
+    route server peer connects to one endpoint, and each endpoint is an
+    independent BGP speaker.
+
+    For redundancy, create a route server peer for each endpoint, with the
+    same peer address range, ASNs, and BGP options. If you create a peer for
+    only one endpoint, BGP sessions to the other endpoint don't come up and
+    you have no route server redundancy.
+    """
+
+class CreateVirtualEdgeNetworkRouteServerPeerInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateVirtualEdgeNetworkRouteServerPeerInput`."""
+
+    client_token: str | None
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensure
+    Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    amazon_side_asn: Required[int]
+    """
+    The autonomous system number (ASN) for the Amazon side of the BGP
+    session. The ASN must be a private ASN in the range 64512-65534 or
+    4200000000-4294967294.
+    """
+    bgp_options: Required[
+        VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest
+        | VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict
+    ]
+    """The BGP options for the route server peer."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipv4_peer_address_range: str | None
+    """
+    The IPv4 CIDR block of the instance IP addresses that are authorized to
+    establish BGP sessions with the route server endpoint. Specify
+    `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
+    `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both. The
+    range must be within the CIDR block of the secondary subnet and must not
+    include the subnet's reserved IP addresses. It must not overlap the
+    peer address range of another route server peer on the same route server
+    endpoint. Route server peers on different endpoints can use the same
+    range, which is the expected configuration for a redundant pair.
+    """
+    ipv6_peer_address_range: str | None
+    """
+    The IPv6 CIDR block of the instance IP addresses that are authorized to
+    establish BGP sessions with the route server endpoint. Specify
+    `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
+    `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both. The
+    range must be within the CIDR block of the secondary subnet and must not
+    include the subnet's reserved IP addresses. It must not overlap the
+    peer address range of another route server peer on the same route server
+    endpoint. Route server peers on different endpoints can use the same
+    range, which is the expected configuration for a redundant pair.
+    """
+    secondary_subnet_id: Required[str]
+    """The ID of the secondary subnet in which to create the route server peer."""
+    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
+    """The tags to assign to the route server peer."""
+    route_server_endpoint: str | None
+    """
+    The route server endpoint in the secondary subnet to peer with. Each
+    route server peer connects to one endpoint, and each endpoint is an
+    independent BGP speaker.
+
+    For redundancy, create a route server peer for each endpoint, with the
+    same peer address range, ASNs, and BGP options. If you create a peer for
+    only one endpoint, BGP sessions to the other endpoint don't come up and
+    you have no route server redundancy.
+    """
+
+@dataclass(kw_only=True)
+class CreateVirtualEdgeNetworkRouteServerPeerOutput(_SerdeShape):
+    """Dataclass for CreateVirtualEdgeNetworkRouteServerPeerOutput structure."""
+
+    virtual_edge_network_route_server_peer: (
+        VirtualEdgeNetworkRouteServerPeer | None
+    ) = ...
+    """Information about the route server peer."""
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier to ensure the idempotency of the
+    request. Only returned if a client token was provided in the request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class CreateVolumeInput(_SerdeShape):
     """Dataclass for CreateVolumeInput structure."""
 
     availability_zone: str | None = ...
     """
-    The ID of the Availability Zone in which to create the volume. For
+    The name of the Availability Zone in which to create the volume. For
     example, `us-east-1a`.
 
     Either `AvailabilityZone` or `AvailabilityZoneId` must be specified, but
@@ -5073,16 +6052,20 @@ class CreateVolumeInput(_SerdeShape):
     iops: int | None = ...
     """
     The number of I/O operations per second (IOPS) to provision for the
-    volume. Required for `io1` and `io2` volumes. Optional for `gp3`
-    volumes. Omit for all other volume types.
+    volume. Required for `io1`, `io2`, and `io2a` volumes. Optional for
+    `gp3` and `gp3a` volumes. Omit for all other volume types.
 
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
 
+    - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+
     - io1: `100 - 64,000` IOPS
 
     - io2: `100 - 256,000` IOPS
+
+    - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
@@ -5135,9 +6118,13 @@ class CreateVolumeInput(_SerdeShape):
 
     - gp3: `1 - 65,536` GiB
 
+    - gp3a: `1 - 65,536` GiB
+
     - io1: `4 - 16,384` GiB
 
     - io2: `4 - 65,536` GiB
+
+    - io2a: `4 - 65,536` GiB
 
     - st1 and sc1: `125 - 16,384` GiB
 
@@ -5154,7 +6141,11 @@ class CreateVolumeInput(_SerdeShape):
 
     - General Purpose SSD: `gp2` | `gp3`
 
+    - General Purpose Adaptive SSD: `gp3a`
+
     - Provisioned IOPS SSD: `io1` | `io2`
+
+    - Provisioned IOPS Adaptive SSD: `io2a`
 
     - Throughput Optimized HDD: `st1`
 
@@ -5180,15 +6171,15 @@ class CreateVolumeInput(_SerdeShape):
     Multi-Attach, you can attach the volume to up to 16 [Instances built on
     the Nitro
     System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-    in the same Availability Zone. This parameter is supported with `io1`
-    and `io2` volumes only. For more information, see [Amazon EBS
+    in the same Availability Zone. This parameter is supported with `io1`,
+    `io2`, and `io2a` volumes only. For more information, see [Amazon EBS
     Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html)
     in the *Amazon EBS User Guide*.
     """
     throughput: int | None = ...
     """
     The throughput to provision for the volume, in MiB/s. Supported for
-    `gp3` volumes only. Omit for all other volume types.
+    `gp3` and `gp3a` volumes only. Omit for all other volume types.
 
     Valid Range: `125 - 2000` MiB/s
     """
@@ -5231,6 +6222,38 @@ class CreateVolumeInput(_SerdeShape):
     """
     operator: OperatorRequest | None = ...
     """Reserved for internal use."""
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfigurationRequest | None
+    ) = ...
+    """
+    The Multi-Availability Zone configuration for the volume. To create a
+    Multi-Availability Zone volume, specify the configuration type and the
+    standby Availability Zone.
+    """
+    trim_on_attach: str | None = ...
+    """
+    Specifies whether the volume reports TRIM support to the operating
+    system when the volume is attached to an EC2 instance. Amazon EBS
+    applies this intent only when the volume attaches to an EC2 instance,
+    and TRIM support on the volume stays the same for the life of the
+    attachment. To check whether an attached volume is reporting TRIM
+    support, use `TrimState` in the attachments of the volume using
+    `DescribeVolumes`. Volumes created from a snapshot don't inherit the
+    source volume's setting. For more information, see [Amazon EBS
+    TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in
+    the *Amazon EBS User Guide*.
+
+    If you omit this parameter, the default is `enabled` for `gp3a` and
+    `io2a` volumes, and `disabled` for `gp2`, `gp3`, `io1`, `io2`, `sc1`,
+    and `st1` volumes.
+
+    Valid values:
+
+    - `enabled`: The volume reports TRIM support to the operating system.
+
+    - `disabled`: The volume does not report TRIM support to the operating
+      system.
+    """
     dry_run: bool | None = ...
     """
     Checks whether you have the required permissions for the action, without
@@ -5244,7 +6267,7 @@ class CreateVolumeInputDict(TypedDict, total=False):
 
     availability_zone: str | None
     """
-    The ID of the Availability Zone in which to create the volume. For
+    The name of the Availability Zone in which to create the volume. For
     example, `us-east-1a`.
 
     Either `AvailabilityZone` or `AvailabilityZoneId` must be specified, but
@@ -5275,16 +6298,20 @@ class CreateVolumeInputDict(TypedDict, total=False):
     iops: int | None
     """
     The number of I/O operations per second (IOPS) to provision for the
-    volume. Required for `io1` and `io2` volumes. Optional for `gp3`
-    volumes. Omit for all other volume types.
+    volume. Required for `io1`, `io2`, and `io2a` volumes. Optional for
+    `gp3` and `gp3a` volumes. Omit for all other volume types.
 
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
 
+    - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+
     - io1: `100 - 64,000` IOPS
 
     - io2: `100 - 256,000` IOPS
+
+    - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
@@ -5337,9 +6364,13 @@ class CreateVolumeInputDict(TypedDict, total=False):
 
     - gp3: `1 - 65,536` GiB
 
+    - gp3a: `1 - 65,536` GiB
+
     - io1: `4 - 16,384` GiB
 
     - io2: `4 - 65,536` GiB
+
+    - io2a: `4 - 65,536` GiB
 
     - st1 and sc1: `125 - 16,384` GiB
 
@@ -5356,7 +6387,11 @@ class CreateVolumeInputDict(TypedDict, total=False):
 
     - General Purpose SSD: `gp2` | `gp3`
 
+    - General Purpose Adaptive SSD: `gp3a`
+
     - Provisioned IOPS SSD: `io1` | `io2`
+
+    - Provisioned IOPS Adaptive SSD: `io2a`
 
     - Throughput Optimized HDD: `st1`
 
@@ -5382,15 +6417,15 @@ class CreateVolumeInputDict(TypedDict, total=False):
     Multi-Attach, you can attach the volume to up to 16 [Instances built on
     the Nitro
     System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-    in the same Availability Zone. This parameter is supported with `io1`
-    and `io2` volumes only. For more information, see [Amazon EBS
+    in the same Availability Zone. This parameter is supported with `io1`,
+    `io2`, and `io2a` volumes only. For more information, see [Amazon EBS
     Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html)
     in the *Amazon EBS User Guide*.
     """
     throughput: int | None
     """
     The throughput to provision for the volume, in MiB/s. Supported for
-    `gp3` volumes only. Omit for all other volume types.
+    `gp3` and `gp3a` volumes only. Omit for all other volume types.
 
     Valid Range: `125 - 2000` MiB/s
     """
@@ -5433,6 +6468,40 @@ class CreateVolumeInputDict(TypedDict, total=False):
     """
     operator: OperatorRequest | OperatorRequestDict | None
     """Reserved for internal use."""
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfigurationRequest
+        | MultiAvailabilityZoneVolumeConfigurationRequestDict
+        | None
+    )
+    """
+    The Multi-Availability Zone configuration for the volume. To create a
+    Multi-Availability Zone volume, specify the configuration type and the
+    standby Availability Zone.
+    """
+    trim_on_attach: str | None
+    """
+    Specifies whether the volume reports TRIM support to the operating
+    system when the volume is attached to an EC2 instance. Amazon EBS
+    applies this intent only when the volume attaches to an EC2 instance,
+    and TRIM support on the volume stays the same for the life of the
+    attachment. To check whether an attached volume is reporting TRIM
+    support, use `TrimState` in the attachments of the volume using
+    `DescribeVolumes`. Volumes created from a snapshot don't inherit the
+    source volume's setting. For more information, see [Amazon EBS
+    TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in
+    the *Amazon EBS User Guide*.
+
+    If you omit this parameter, the default is `enabled` for `gp3a` and
+    `io2a` volumes, and `disabled` for `gp2`, `gp3`, `io1`, `io2`, `sc1`,
+    and `st1` volumes.
+
+    Valid values:
+
+    - `enabled`: The volume reports TRIM support to the operating system.
+
+    - `disabled`: The volume does not report TRIM support to the operating
+      system.
+    """
     dry_run: bool | None
     """
     Checks whether you have the required permissions for the action, without
@@ -5456,11 +6525,11 @@ class CreateVolumeOutput(_SerdeShape):
     """
     iops: int | None = ...
     """
-    The number of I/O operations per second (IOPS). For `gp3`, `io1`, and
-    `io2` volumes, this represents the number of IOPS that are provisioned
-    for the volume. For `gp2` volumes, this represents the baseline
-    performance of the volume and the rate at which the volume accumulates
-    I/O credits for bursting.
+    The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    that are provisioned for the volume. For `gp2` volumes, this represents
+    the baseline performance of the volume and the rate at which the volume
+    accumulates I/O credits for bursting.
     """
     tags: list[Tag] | None = ...
     """Any tags assigned to the volume."""
@@ -5496,6 +6565,33 @@ class CreateVolumeOutput(_SerdeShape):
     """The Amazon Resource Name (ARN) of the volume."""
     owner_id: str | None = ...
     """The ID of the Amazon Web Services account that owns the volume."""
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfiguration | None
+    ) = ...
+    """
+    The Multi-Availability Zone configuration of the volume. Returned only
+    for Multi-Availability Zone volumes.
+    """
+    trim_on_attach: str | None = ...
+    """
+    Specifies whether the volume reports TRIM support to the operating
+    system when the volume is attached to an EC2 instance. Amazon EBS
+    applies this intent only when the volume attaches to an EC2 instance,
+    and TRIM support on the volume stays the same for the life of the
+    attachment. To check whether an attached volume is reporting TRIM
+    support, use `TrimState` in the attachments of the volume. Volumes
+    created from a snapshot don't inherit the source volume's setting. For
+    more information, see [Amazon EBS
+    TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in
+    the *Amazon EBS User Guide*.
+
+    Valid values:
+
+    - `enabled`: The volume reports TRIM support to the operating system.
+
+    - `disabled`: The volume does not report TRIM support to the operating
+      system.
+    """
     volume_id: str | None = ...
     """The ID of the volume."""
     size: int | None = ...
@@ -8912,428 +10008,3 @@ class DeleteLocalGatewayVirtualInterfaceInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-
-@dataclass(kw_only=True)
-class DeleteLocalGatewayVirtualInterfaceOutput(_SerdeShape):
-    """Dataclass for DeleteLocalGatewayVirtualInterfaceOutput structure."""
-
-    local_gateway_virtual_interface: LocalGatewayVirtualInterface | None = ...
-    """Information about the deleted local gateway virtual interface."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteManagedPrefixListInput(_SerdeShape):
-    """Dataclass for DeleteManagedPrefixListInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    prefix_list_id: str | None = ...
-    """The ID of the prefix list."""
-
-class DeleteManagedPrefixListInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteManagedPrefixListInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    prefix_list_id: Required[str]
-    """The ID of the prefix list."""
-
-@dataclass(kw_only=True)
-class DeleteManagedPrefixListOutput(_SerdeShape):
-    """Dataclass for DeleteManagedPrefixListOutput structure."""
-
-    prefix_list: ManagedPrefixList | None = ...
-    """Information about the prefix list."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteMetricCategoryInput(_SerdeShape):
-    """Dataclass for DeleteMetricCategoryInput structure."""
-
-    metric_category_id: str | None = ...
-    """The ID of the metric category."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DeleteMetricCategoryInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteMetricCategoryInput`."""
-
-    metric_category_id: Required[str]
-    """The ID of the metric category."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DeleteMetricCategoryOutput(_SerdeShape):
-    """Dataclass for DeleteMetricCategoryOutput structure."""
-
-    metric_category_id: str | None = ...
-    """The ID of the metric category that was deleted."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNatGatewayInput(_SerdeShape):
-    """Dataclass for DeleteNatGatewayInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    nat_gateway_id: str | None = ...
-    """The ID of the NAT gateway."""
-
-class DeleteNatGatewayInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteNatGatewayInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    nat_gateway_id: Required[str]
-    """The ID of the NAT gateway."""
-
-@dataclass(kw_only=True)
-class DeleteNatGatewayOutput(_SerdeShape):
-    """Dataclass for DeleteNatGatewayOutput structure."""
-
-    nat_gateway_id: str | None = ...
-    """The ID of the NAT gateway."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNetworkAclEntryInput(_SerdeShape):
-    """Dataclass for DeleteNetworkAclEntryInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_acl_id: str | None = ...
-    """The ID of the network ACL."""
-    rule_number: int | None = ...
-    """The rule number of the entry to delete."""
-    egress: bool | None = ...
-    """Indicates whether the rule is an egress rule."""
-
-class DeleteNetworkAclEntryInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteNetworkAclEntryInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_acl_id: Required[str]
-    """The ID of the network ACL."""
-    rule_number: Required[int]
-    """The rule number of the entry to delete."""
-    egress: Required[bool]
-    """Indicates whether the rule is an egress rule."""
-
-@dataclass(kw_only=True)
-class DeleteNetworkAclEntryOutput(_SerdeShape):
-    """Dataclass for DeleteNetworkAclEntryOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNetworkAclInput(_SerdeShape):
-    """Dataclass for DeleteNetworkAclInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_acl_id: str | None = ...
-    """The ID of the network ACL."""
-
-class DeleteNetworkAclInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteNetworkAclInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_acl_id: Required[str]
-    """The ID of the network ACL."""
-
-@dataclass(kw_only=True)
-class DeleteNetworkAclOutput(_SerdeShape):
-    """Dataclass for DeleteNetworkAclOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNetworkingFlexCostAllocationPoliciesInput(_SerdeShape):
-    """Dataclass for DeleteNetworkingFlexCostAllocationPoliciesInput structure."""
-
-    fca_policy_ids: list[str] | None = ...
-    """
-    The IDs of the flex cost allocation policies to delete. You can specify
-    up to 50 policy IDs. This parameter is required.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DeleteNetworkingFlexCostAllocationPoliciesInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteNetworkingFlexCostAllocationPoliciesInput`."""
-
-    fca_policy_ids: Required[Sequence[str]]
-    """
-    The IDs of the flex cost allocation policies to delete. You can specify
-    up to 50 policy IDs. This parameter is required.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNetworkingFlexCostAllocationPoliciesOutput(_SerdeShape):
-    """
-    Dataclass for DeleteNetworkingFlexCostAllocationPoliciesOutput
-    structure.
-    """
-
-    successful: list[str] | None = ...
-    """The IDs of the policies that were successfully deleted."""
-    failed: list[FlexCostAllocationOperationFailure] | None = ...
-    """Information about the policies that could not be deleted."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNetworkInsightsAccessScopeAnalysisInput(_SerdeShape):
-    """Dataclass for DeleteNetworkInsightsAccessScopeAnalysisInput structure."""
-
-    network_insights_access_scope_analysis_id: str | None = ...
-    """The ID of the Network Access Scope analysis."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DeleteNetworkInsightsAccessScopeAnalysisInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteNetworkInsightsAccessScopeAnalysisInput`."""
-
-    network_insights_access_scope_analysis_id: Required[str]
-    """The ID of the Network Access Scope analysis."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNetworkInsightsAccessScopeAnalysisOutput(_SerdeShape):
-    """Dataclass for DeleteNetworkInsightsAccessScopeAnalysisOutput structure."""
-
-    network_insights_access_scope_analysis_id: str | None = ...
-    """The ID of the Network Access Scope analysis."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNetworkInsightsAccessScopeInput(_SerdeShape):
-    """Dataclass for DeleteNetworkInsightsAccessScopeInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_insights_access_scope_id: str | None = ...
-    """The ID of the Network Access Scope."""
-
-class DeleteNetworkInsightsAccessScopeInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteNetworkInsightsAccessScopeInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_insights_access_scope_id: Required[str]
-    """The ID of the Network Access Scope."""
-
-@dataclass(kw_only=True)
-class DeleteNetworkInsightsAccessScopeOutput(_SerdeShape):
-    """Dataclass for DeleteNetworkInsightsAccessScopeOutput structure."""
-
-    network_insights_access_scope_id: str | None = ...
-    """The ID of the Network Access Scope."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNetworkInsightsAnalysisInput(_SerdeShape):
-    """Dataclass for DeleteNetworkInsightsAnalysisInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_insights_analysis_id: str | None = ...
-    """The ID of the network insights analysis."""
-
-class DeleteNetworkInsightsAnalysisInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteNetworkInsightsAnalysisInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_insights_analysis_id: Required[str]
-    """The ID of the network insights analysis."""
-
-@dataclass(kw_only=True)
-class DeleteNetworkInsightsAnalysisOutput(_SerdeShape):
-    """Dataclass for DeleteNetworkInsightsAnalysisOutput structure."""
-
-    network_insights_analysis_id: str | None = ...
-    """The ID of the network insights analysis."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteNetworkInsightsPathInput(_SerdeShape):
-    """Dataclass for DeleteNetworkInsightsPathInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_insights_path_id: str | None = ...
-    """The ID of the path."""
-
-class DeleteNetworkInsightsPathInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteNetworkInsightsPathInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_insights_path_id: Required[str]
-    """The ID of the path."""

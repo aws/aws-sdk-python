@@ -167,6 +167,7 @@ _REGISTERED = "REGISTERED"
 _ACTIVATED = "ACTIVATED"
 _TP = "THIRD_PARTY"
 _AT_ = "AWS_TYPES"
+_AM = "AWS_MANAGED"
 _CE = "CausingEntity"
 _HIC = "HookInvocationCount"
 _CAh = "ChangeAction"
@@ -813,12 +814,13 @@ CATEGORY: StaticSchema = (
     n0,
     _Cat,
     0,
-    (_REGISTERED, _ACTIVATED, _TP, _AT_),
+    (_REGISTERED, _ACTIVATED, _TP, _AT_, _AM),
     (
         (-1, {_sV: _REGISTERED}),
         (-1, {_sV: _ACTIVATED}),
         (-1, {_sV: _TP}),
         (-1, {_sV: _AT_}),
+        (-1, {_sV: _AM}),
     ),
 )
 

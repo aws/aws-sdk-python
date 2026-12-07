@@ -268,12 +268,15 @@ _CFOAIC = "CloudFrontOriginAccessIdentityConfig"
 _CFOAI = "CloudFrontOriginAccessIdentity"
 _SCUI = "S3CanonicalUserId"
 _CTr = "CreatedTime"
+_VF = "ViewerFallback"
+_DI = "DistributionId"
 _VTH = "ValidationTokenHost"
 _CF = "CloudFront"
 _SHe = "SelfHosted"
 _sh = "self-hosted"
 _Act = "Active"
 _act = "active"
+_IAn = "InvalidAssociation"
 _NSFLEP = "NoSuchFieldLevelEncryptionProfile"
 _NSPK = "NoSuchPublicKey"
 _PK = "PublicKey"
@@ -291,8 +294,6 @@ _Rea = "Reason"
 _NSCFOAI = "NoSuchCloudFrontOriginAccessIdentity"
 _RIU = "ResourceInUse"
 _NSR = "NoSuchResource"
-_NSOAC = "NoSuchOriginAccessControl"
-_NSSD = "NoSuchStreamingDistribution"
 
 STRING: StaticSchema = (3, n0, _s, 0)
 
@@ -1309,6 +1310,8 @@ CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY: StaticSchema = (
     ((STRING, 1), (STRING, 1), (CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY_CONFIG, 0)),
 )
 
+VIEWER_FALLBACK: StaticSchema = (18, n0, _VF, 0, (_DI,), ((STRING, 0),))
+
 VALIDATION_TOKEN_HOST: StaticSchema = (
     14,
     n0,
@@ -1316,6 +1319,15 @@ VALIDATION_TOKEN_HOST: StaticSchema = (
     0,
     (_CF, _SHe),
     ((-1, {_sV: _cl}), (-1, {_sV: _sh})),
+)
+
+INVALID_ASSOCIATION: StaticSchema = (
+    18,
+    n0,
+    _IAn,
+    {_sm: _c, _sE: 409},
+    (_Me,),
+    ((STRING, 0),),
 )
 
 NO_SUCH_FIELD_LEVEL_ENCRYPTION_PROFILE: StaticSchema = (
@@ -1403,24 +1415,6 @@ NO_SUCH_RESOURCE: StaticSchema = (
     18,
     n0,
     _NSR,
-    {_sm: _c, _sE: 404},
-    (_Me,),
-    ((STRING, 0),),
-)
-
-NO_SUCH_ORIGIN_ACCESS_CONTROL: StaticSchema = (
-    18,
-    n0,
-    _NSOAC,
-    {_sm: _c, _sE: 404},
-    (_Me,),
-    ((STRING, 0),),
-)
-
-NO_SUCH_STREAMING_DISTRIBUTION: StaticSchema = (
-    18,
-    n0,
-    _NSSD,
     {_sm: _c, _sE: 404},
     (_Me,),
     ((STRING, 0),),

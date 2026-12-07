@@ -19,6 +19,7 @@ _sL = "smithy.api#httpLabel"
 _K = "Key"
 _UI = "UploadId"
 _sQ = "smithy.api#httpQuery"
+_uI = "uploadId"
 _sH = "smithy.api#httpHeader"
 _xarp = "x-amz-request-payer"
 _EBO = "ExpectedBucketOwner"
@@ -96,8 +97,6 @@ _OLEHDD = "ObjectLockEventHoldDurationDays"
 _OLEHDY = "ObjectLockEventHoldDurationYears"
 _OLLHS = "ObjectLockLegalHoldStatus"
 _OLM = "ObjectLockMode"
-_GOVERNANCE = "GOVERNANCE"
-_COMPLIANCE = "COMPLIANCE"
 _OLRUD = "ObjectLockRetainUntilDate"
 _SC = "StorageClass"
 _WRL = "WebsiteRedirectLocation"
@@ -124,7 +123,7 @@ _TS = "TagSet"
 _SROSEBAS = "S3RegionalOrS3ExpressBucketArnString"
 _BA = "BucketArn"
 _xaba = "x-amz-bucket-arn"
-_Da = "Days"
+_aC = "aws.protocols#httpChecksum"
 _vI = "versionId"
 _DM = "DeleteMarker"
 _xadm = "x-amz-delete-marker"
@@ -133,7 +132,6 @@ _xaovi = "x-amz-object-version-id"
 _Si = "Size"
 _Pr = "Prefix"
 _ACn = "AnalyticsConfiguration"
-_Rul = "Rule"
 _AA = "ARCHIVE_ACCESS"
 _DAA = "DEEP_ARCHIVE_ACCESS"
 _ITCn = "IntelligentTieringConfiguration"
@@ -165,6 +163,7 @@ _CLo = "ContentLength"
 _CR = "ContentRange"
 _MM = "MissingMeta"
 _PC = "PartsCount"
+_COMPLETED = "COMPLETED"
 _Res = "Restore"
 _TCa = "TagCount"
 _Bo = "Body"
@@ -180,20 +179,8 @@ _xars = "x-amz-replication-status"
 _xampc = "x-amz-mp-parts-count"
 _xatc = "x-amz-tagging-count"
 _ITs = "IsTruncated"
-_OLE = "ObjectLockEnabled"
-_Y = "Years"
-_EHD = "EventHoldDuration"
-_OLRM = "ObjectLockRetentionMode"
-_DRef = "DefaultRetention"
-_Mo = "Mode"
-_DEH = "DefaultEventHold"
-_OLR = "ObjectLockRule"
-_OLC = "ObjectLockConfiguration"
 _GORI = "GetObjectRetentionInput"
 _cGORR = "com.amazonaws.s3#GetObjectRetentionRequest"
-_OLRb = "ObjectLockRetention"
-_RUD = "RetainUntilDate"
-_EHv = "EventHold"
 _GORO = "GetObjectRetentionOutput"
 _Ret = "Retention"
 _GOR = "GetObjectRetention"
@@ -205,6 +192,14 @@ _GOTIe = "GetObjectTorrentInput"
 _cGOTRo = "com.amazonaws.s3#GetObjectTorrentRequest"
 _GOTOe = "GetObjectTorrentOutput"
 _GOTe = "GetObjectTorrent"
+_GPI = "GetPartInput"
+_cGPR = "com.amazonaws.s3#GetPartRequest"
+_MUS = "MultipartUploadStatus"
+_IP_ = "IN_PROGRESS"
+_GPO = "GetPartOutput"
+_xamus = "x-amz-multipart-upload-status"
+_NSP = "NoSuchPart"
+_GP = "GetPart"
 _GPABI = "GetPublicAccessBlockInput"
 _cGPABR = "com.amazonaws.s3#GetPublicAccessBlockRequest"
 _Se = "Setting"
@@ -316,52 +311,11 @@ _ap = "annotation-prefix"
 _ACnn = "AnnotationCount"
 _CAL = "ChecksumAlgorithmList"
 _AE = "AnnotationEntry"
-_AL = "AnnotationList"
 _LOAO = "ListObjectAnnotationsOutput"
 _An = "Annotations"
 _LOA = "ListObjectAnnotations"
-_Ma = "Marker"
-_MKa = "MaxKeys"
-_OOA = "OptionalObjectAttributes"
-_RS_ = "RESTORE_STATUS"
-_RSe = "RestoreStatus"
-_OOAL = "OptionalObjectAttributesList"
 
 S3_REGIONAL_OR_S3_EXPRESS_BUCKET_ARN_STRING: StaticSchema = (3, n0, _SROSEBAS, 0)
-
-OBJECT_LOCK_RETENTION_MODE: StaticSchema = (
-    14,
-    n0,
-    _OLRM,
-    0,
-    (_GOVERNANCE, _COMPLIANCE),
-    ((-1, {_sV: _GOVERNANCE}), (-1, {_sV: _COMPLIANCE})),
-)
-
-DEFAULT_RETENTION: StaticSchema = (
-    18,
-    n0,
-    _DRef,
-    0,
-    (_Mo, _Da, _Y, _DEH),
-    (
-        (OBJECT_LOCK_RETENTION_MODE, 0),
-        (lambda: schemas.DAYS, 0),
-        (lambda: schemas.YEARS, 0),
-        (lambda: schemas.EVENT_HOLD_DURATION, 0),
-    ),
-)
-
-OBJECT_LOCK_RULE: StaticSchema = (18, n0, _OLR, 0, (_DRef,), ((DEFAULT_RETENTION, 0),))
-
-OBJECT_LOCK_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _OLC,
-    0,
-    (_OLE, _Rul),
-    ((lambda: schemas.OBJECT_LOCK_ENABLED, 0), (OBJECT_LOCK_RULE, 0)),
-)
 
 GET_OBJECT_RETENTION_INPUT: StaticSchema = (
     18,
@@ -387,7 +341,7 @@ GET_OBJECT_RETENTION_OUTPUT: StaticSchema = (
     _GORO,
     {_smi: None},
     (_Ret,),
-    ((lambda: OBJECT_LOCK_RETENTION, {_sN: _Ret, _sPm: None}),),
+    ((lambda: schemas.OBJECT_LOCK_RETENTION, {_sN: _Ret, _sPm: None}),),
 )
 
 GET_OBJECT_RETENTION: StaticOperationSchema = (
@@ -402,20 +356,6 @@ GET_OBJECT_RETENTION: StaticOperationSchema = (
     GET_OBJECT_RETENTION_INPUT,
     GET_OBJECT_RETENTION_OUTPUT,
     (),
-)
-
-OBJECT_LOCK_RETENTION: StaticSchema = (
-    18,
-    n0,
-    _OLRb,
-    0,
-    (_Mo, _RUD, _EHv, _EHD),
-    (
-        (OBJECT_LOCK_RETENTION_MODE, 0),
-        (lambda: schemas.DATE, 0),
-        (lambda: schemas.OBJECT_LOCK_EVENT_HOLD, 0),
-        (lambda: schemas.EVENT_HOLD_DURATION, 0),
-    ),
 )
 
 GET_OBJECT_TAGGING_INPUT: StaticSchema = (
@@ -501,6 +441,130 @@ GET_OBJECT_TORRENT: StaticOperationSchema = (
     GET_OBJECT_TORRENT_OUTPUT,
     (),
 )
+
+GET_PART_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GPI,
+    {_sSI: _cGPR, _s: None},
+    (_B, _K, _Ra, _RP, _UI, _PN, _EBO, _CMh),
+    (
+        (
+            lambda: schemas.BUCKET_NAME,
+            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sL: None},
+        ),
+        (
+            lambda: schemas.OBJECT_KEY,
+            {_sP: MappingProxyType({"name": "Key"}), _sm: None, _sL: None},
+        ),
+        (lambda: schemas.RANGE, {_sH: _Ra}),
+        (lambda: schemas.REQUEST_PAYER, {_sH: _xarp}),
+        (lambda: schemas.MULTIPART_UPLOAD_ID, {_sQ: _uI, _sm: None}),
+        (lambda: schemas.PART_NUMBER, {_sQ: _pN, _sm: None}),
+        (lambda: schemas.ACCOUNT_ID, {_sH: _xaebo}),
+        (lambda: schemas.CHECKSUM_MODE, {_sH: _xacm_}),
+    ),
+)
+
+GET_PART_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GPO,
+    {_smi: None},
+    (
+        _Bo,
+        _AR,
+        _CLo,
+        _ET,
+        _MUS,
+        _CCRC,
+        _CCRCC,
+        _CCRCNVME,
+        _CSHA,
+        _CSHAh,
+        _CSHAhe,
+        _CMD,
+        _CXXHASHhe,
+        _CXXHASHh,
+        _CXXHASH,
+        _VI,
+        _CR,
+        _SSE,
+        _SSEKMSKI,
+        _BKE,
+        _SC,
+        _RC,
+    ),
+    (
+        (lambda: schemas.STREAMING_BLOB, {_smithyap: _v_, _sPm: None}),
+        (lambda: schemas.ACCEPT_RANGES, {_sH: _ar___}),
+        (lambda: schemas.CONTENT_LENGTH, {_sH: _CL__}),
+        (lambda: schemas.E_TAG, {_sH: _ET}),
+        (lambda: MULTIPART_UPLOAD_STATUS, {_sH: _xamus}),
+        (lambda: schemas.CHECKSUM_CRC32, {_sH: _xacc}),
+        (lambda: schemas.CHECKSUM_CRC32_C, {_sH: _xacc_}),
+        (lambda: schemas.CHECKSUM_CRC64_NVME, {_sH: _xacc__}),
+        (lambda: schemas.CHECKSUM_SHA1, {_sH: _xacs}),
+        (lambda: schemas.CHECKSUM_SHA256, {_sH: _xacs_}),
+        (lambda: schemas.CHECKSUM_SHA512, {_sH: _xacs__}),
+        (lambda: schemas.CHECKSUM_MD5, {_sH: _xacm}),
+        (lambda: schemas.CHECKSUM_XXHASH64, {_sH: _xacx}),
+        (lambda: schemas.CHECKSUM_XXHASH3, {_sH: _xacx_}),
+        (lambda: schemas.CHECKSUM_XXHASH128, {_sH: _xacx__}),
+        (lambda: schemas.OBJECT_VERSION_ID, {_sH: _xavi}),
+        (lambda: schemas.CONTENT_RANGE, {_sH: _CR_}),
+        (lambda: schemas.SERVER_SIDE_ENCRYPTION, {_sH: _xasse}),
+        (lambda: schemas.SSEKMS_KEY_ID, {_sH: _xasseakki}),
+        (lambda: schemas.BUCKET_KEY_ENABLED, {_sH: _xassebke}),
+        (lambda: schemas.STORAGE_CLASS, {_sH: _xasc}),
+        (lambda: schemas.REQUEST_CHARGED, {_sH: _xarc}),
+    ),
+)
+
+GET_PART: StaticOperationSchema = (
+    23,
+    n0,
+    _GP,
+    {
+        _aC: MappingProxyType(
+            {
+                "requestValidationModeMember": "ChecksumMode",
+                "responseAlgorithms": (
+                    "CRC64NVME",
+                    "CRC32",
+                    "CRC32C",
+                    "SHA256",
+                    "SHA1",
+                    "SHA512",
+                    "MD5",
+                    "XXHASH64",
+                    "XXHASH3",
+                    "XXHASH128",
+                ),
+            }
+        ),
+        _smith: MappingProxyType({"method": "GET", "uri": "/{Key+}?part", "code": 200}),
+    },
+    GET_PART_INPUT,
+    GET_PART_OUTPUT,
+    (
+        lambda: schemas.INVALID_OBJECT_STATE,
+        lambda: schemas.NO_SUCH_BUCKET,
+        lambda: NO_SUCH_PART,
+        lambda: schemas.NO_SUCH_UPLOAD,
+    ),
+)
+
+MULTIPART_UPLOAD_STATUS: StaticSchema = (
+    14,
+    n0,
+    _MUS,
+    0,
+    (_IP_, _COMPLETED),
+    ((-1, {_sV: _IP_}), (-1, {_sV: _COMPLETED})),
+)
+
+NO_SUCH_PART: StaticSchema = (18, n0, _NSP, {_smit: _c, _sE: 404})
 
 GET_PUBLIC_ACCESS_BLOCK_INPUT: StaticSchema = (
     18,
@@ -1266,7 +1330,7 @@ LIST_OBJECT_ANNOTATIONS_OUTPUT: StaticSchema = (
     {_smi: None},
     (_An, _B, _K, _OVI, _APn, _MAR, _ACnn, _CTon, _NCT, _RC),
     (
-        (lambda: ANNOTATION_LIST, 0),
+        (lambda: schemas.ANNOTATION_LIST, 0),
         (lambda: schemas.BUCKET_NAME, 0),
         (lambda: schemas.OBJECT_KEY, 0),
         (lambda: schemas.OBJECT_VERSION_ID, {_sH: _xaovi}),
@@ -1322,35 +1386,4 @@ ANNOTATION_ENTRY: StaticSchema = (
         (lambda: schemas.SIZE, 1),
         (lambda: schemas.REPLICATION_STATUS, 0),
     ),
-)
-
-ANNOTATION_LIST: StaticSchema = (
-    16,
-    n0,
-    _AL,
-    0,
-    (_m,),
-    ((ANNOTATION_ENTRY, {_sN: _AE}),),
-)
-
-MARKER: StaticSchema = (3, n0, _Ma, 0)
-
-MAX_KEYS: StaticSchema = (7, n0, _MKa, 0)
-
-OPTIONAL_OBJECT_ATTRIBUTES: StaticSchema = (
-    14,
-    n0,
-    _OOA,
-    0,
-    (_RS_,),
-    ((-1, {_sV: _RSe}),),
-)
-
-OPTIONAL_OBJECT_ATTRIBUTES_LIST: StaticSchema = (
-    16,
-    n0,
-    _OOAL,
-    0,
-    (_m,),
-    ((OPTIONAL_OBJECT_ATTRIBUTES, 0),),
 )

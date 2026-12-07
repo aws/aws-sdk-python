@@ -23,8 +23,9 @@ BDD = EndpointBdd(
         ((2, "booleanEquals", (0, "UseDualStack"), True), None),  # 4: booleanEquals(UseDualStack, true)
         ((2, "stringEquals", (1, (0, "PartitionResult"), "name"), "aws"), None),  # 5: stringEquals(PartitionResult#name, "aws")
         ((2, "stringEquals", (1, (0, "PartitionResult"), "name"), "aws-cn"), None),  # 6: stringEquals(PartitionResult#name, "aws-cn")
-        ((2, "booleanEquals", (1, (0, "PartitionResult"), "supportsDualStack"), True), None),  # 7: booleanEquals(PartitionResult#supportsDualStack, true)
+        ((2, "stringEquals", (1, (0, "PartitionResult"), "name"), "aws-eusc"), None),  # 7: stringEquals(PartitionResult#name, "aws-eusc")
         ((2, "booleanEquals", (1, (0, "PartitionResult"), "supportsFIPS"), True), None),  # 8: booleanEquals(PartitionResult#supportsFIPS, true)
+        ((2, "booleanEquals", (1, (0, "PartitionResult"), "supportsDualStack"), True), None),  # 9: booleanEquals(PartitionResult#supportsDualStack, true)
     ),
     results=(
         None,  # 0: no match
@@ -35,35 +36,39 @@ BDD = EndpointBdd(
         (6, "https://cloudfront-fips.global.api.aws", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "us-east-1"))), ()),  # 5
         (6, "https://cloudfront.cn-northwest-1.amazonaws.com.cn", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "cn-northwest-1"))), ()),  # 6
         (6, "https://cloudfront-fips.cn-northwest-1.amazonaws.com.cn", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "cn-northwest-1"))), ()),  # 7
-        (6, "https://cloudfront-fips.{PartitionResult#dualStackDnsSuffix}", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "{PartitionResult#implicitGlobalRegion}"))), ()),  # 8
-        (5, "FIPS and DualStack are enabled, but this partition does not support one or both"),  # 9
-        (6, "https://cloudfront-fips.{PartitionResult#dnsSuffix}", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "{PartitionResult#implicitGlobalRegion}"))), ()),  # 10
-        (5, "FIPS is enabled but this partition does not support FIPS"),  # 11
-        (6, "https://cloudfront.{PartitionResult#dualStackDnsSuffix}", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "{PartitionResult#implicitGlobalRegion}"))), ()),  # 12
-        (5, "DualStack is enabled but this partition does not support DualStack"),  # 13
-        (6, "https://cloudfront.{PartitionResult#dnsSuffix}", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "{PartitionResult#implicitGlobalRegion}"))), ()),  # 14
-        (5, "Invalid Configuration: Missing Region"),  # 15
+        (6, "https://cloudfront.amazonaws.eu", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "eusc-de-east-1"))), ()),  # 8
+        (6, "https://cloudfront.global.api.amazonwebservices.eu", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "eusc-de-east-1"))), ()),  # 9
+        (6, "https://cloudfront-fips.{PartitionResult#dualStackDnsSuffix}", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "{PartitionResult#implicitGlobalRegion}"))), ()),  # 10
+        (5, "FIPS and DualStack are enabled, but this partition does not support one or both"),  # 11
+        (6, "https://cloudfront-fips.{PartitionResult#dnsSuffix}", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "{PartitionResult#implicitGlobalRegion}"))), ()),  # 12
+        (5, "FIPS is enabled but this partition does not support FIPS"),  # 13
+        (6, "https://cloudfront.{PartitionResult#dualStackDnsSuffix}", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "{PartitionResult#implicitGlobalRegion}"))), ()),  # 14
+        (5, "DualStack is enabled but this partition does not support DualStack"),  # 15
+        (6, "https://cloudfront.{PartitionResult#dnsSuffix}", (4, ("authSchemes",), (3, (4, ("name", "signingRegion"), "sigv4", "{PartitionResult#implicitGlobalRegion}"))), ()),  # 16
+        (5, "Invalid Configuration: Missing Region"),  # 17
     ),
     root=2,
     # (condition, high, low); 1 and -1 are terminals, a negative reference is a
     # complement edge, and 100_000_000 + k is result k.
     nodes=(
         -1, 1, -1,
-        0, 16, 3,
-        1, 4, 100_000_015,
-        2, 5, 100_000_015,
-        3, 10, 6,
-        4, 8, 7,
-        6, 100_000_006, 100_000_014,
-        5, 100_000_004, 9,
-        7, 100_000_012, 100_000_013,
-        4, 13, 11,
-        6, 100_000_007, 12,
-        8, 100_000_010, 100_000_011,
-        5, 100_000_005, 14,
-        7, 15, 100_000_009,
-        8, 100_000_008, 100_000_009,
-        3, 100_000_001, 17,
+        0, 18, 3,
+        1, 4, 100_000_017,
+        2, 5, 100_000_017,
+        3, 12, 6,
+        4, 9, 7,
+        6, 100_000_006, 8,
+        7, 100_000_008, 100_000_016,
+        5, 100_000_004, 10,
+        7, 100_000_009, 11,
+        9, 100_000_014, 100_000_015,
+        4, 15, 13,
+        6, 100_000_007, 14,
+        8, 100_000_012, 100_000_013,
+        5, 100_000_005, 16,
+        8, 17, 100_000_011,
+        9, 100_000_010, 100_000_011,
+        3, 100_000_001, 19,
         4, 100_000_002, 100_000_003,
     ),
 )

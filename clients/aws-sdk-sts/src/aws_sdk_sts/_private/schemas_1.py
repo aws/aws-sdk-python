@@ -12,6 +12,8 @@ _s = "smithy.api#sensitive"
 _sm = "smithy.api#required"
 _A = "Arn"
 _m = "member"
+_PC = "ProvidedContext"
+_PA = "ProviderArn"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _PAo = "PolicyArns"
@@ -23,7 +25,6 @@ _TC = "TokenCode"
 _SI = "SourceIdentity"
 _MSTS = "MinimumSessionTokenSize"
 _C = "Credentials"
-_AKI = "AccessKeyId"
 _E = "Expiration"
 _smit = "smithy.api#output"
 _PPS = "PackedPolicySize"
@@ -35,43 +36,28 @@ _sE = "smithy.api#httpError"
 _aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _Au = "Audience"
+_S = "Subject"
+_OI = "OriginIdentity"
 _WIT = "WebIdentityToken"
-_wIST = "webIdentitySubjectType"
-_iCEM = "idpCommunicationErrorMessage"
-_IDPCEE = "IDPCommunicationErrorException"
-_RDST = "RootDurationSecondsType"
-_TPT = "TargetPrincipalType"
-_ARIss = "AssumeRootInput"
-_cARRom = "com.amazonaws.sts#AssumeRootRequest"
-_TP = "TargetPrincipal"
-_TPA = "TaskPolicyArn"
-_AROs = "AssumeRootOutput"
-_cARRoma = "com.amazonaws.sts#AssumeRootResponse"
-_ARs = "AssumeRoot"
-_eMT = "encodedMessageType"
-_DAMI = "DecodeAuthorizationMessageInput"
-_cDAMR = "com.amazonaws.sts#DecodeAuthorizationMessageRequest"
-_EM = "EncodedMessage"
-_dMT = "decodedMessageType"
-_DAMO = "DecodeAuthorizationMessageOutput"
-_cDAMRo = "com.amazonaws.sts#DecodeAuthorizationMessageResponse"
-_DM = "DecodedMessage"
-_iAM = "invalidAuthorizationMessage"
-_IAME = "InvalidAuthorizationMessageException"
-_DAM = "DecodeAuthorizationMessage"
-_GAKII = "GetAccessKeyInfoInput"
-_cGAKIR = "com.amazonaws.sts#GetAccessKeyInfoRequest"
-_GAKIO = "GetAccessKeyInfoOutput"
-_cGAKIRo = "com.amazonaws.sts#GetAccessKeyInfoResponse"
-_Ac = "Account"
-_GAKI = "GetAccessKeyInfo"
-_GCII = "GetCallerIdentityInput"
-_cGCIR = "com.amazonaws.sts#GetCallerIdentityRequest"
-_uIT = "userIdType"
-_GCIO = "GetCallerIdentityOutput"
-_cGCIRo = "com.amazonaws.sts#GetCallerIdentityResponse"
-_UI = "UserId"
-_GCI = "GetCallerIdentity"
+_GCIe = "GetCertificateInput"
+_cGCR = "com.amazonaws.sts#GetCertificateRequest"
+_CSR = "CertificateSigningRequest"
+_MDS = "MaxDurationSeconds"
+_cBT = "certificateBodyType"
+_wISTo = "workloadIdentitySubjectType"
+_GCO = "GetCertificateOutput"
+_cGCRo = "com.amazonaws.sts#GetCertificateResponse"
+_Ce = "Certificate"
+_CC = "CertificateChain"
+_NB = "NotBefore"
+_NA = "NotAfter"
+_mCSRM = "malformedCertificateSigningRequestMessage"
+_MCSRE = "MalformedCertificateSigningRequestException"
+_rSUM = "regionalSignerUnavailableMessage"
+_RSUE = "RegionalSignerUnavailableException"
+_sNCM = "signerNotConfiguredMessage"
+_SNCE = "SignerNotConfiguredException"
+_GC = "GetCertificate"
 _eTITEM = "expiredTradeInTokenExceptionMessage"
 _ETITE = "ExpiredTradeInTokenException"
 _tITT = "tradeInTokenType"
@@ -93,18 +79,65 @@ _FUI = "FederatedUserId"
 _GFTO = "GetFederationTokenOutput"
 _cGFTRo = "com.amazonaws.sts#GetFederationTokenResponse"
 _GFT = "GetFederationToken"
+_sCDST = "scopedCredentialDurationSecondsType"
+_sSDT = "scopedSessionDescriptionType"
+_GSCI = "GetScopedCredentialsInput"
+_cGSCR = "com.amazonaws.sts#GetScopedCredentialsRequest"
+_SSD = "ScopedSessionDescription"
+_sPCT = "scopedPoliciesCountType"
+_sSIT = "scopedSessionIdType"
+_SS = "ScopedSession"
+_SSI = "ScopedSessionId"
+_GSCO = "GetScopedCredentialsOutput"
+_cGSCRo = "com.amazonaws.sts#GetScopedCredentialsResponse"
+_SIe = "SessionInfo"
+_SPC = "ScopedPoliciesCount"
+_iSLM = "insufficientSessionLifetimeMessage"
+_ISLE = "InsufficientSessionLifetimeException"
+_ISCM = "InvalidSubjectCredentialsMessage"
+_ISCE = "InvalidSubjectCredentialsException"
+_GSC = "GetScopedCredentials"
 _GSTI = "GetSessionTokenInput"
 _cGSTR = "com.amazonaws.sts#GetSessionTokenRequest"
 _GSTO = "GetSessionTokenOutput"
 _cGSTRo = "com.amazonaws.sts#GetSessionTokenResponse"
 _GST = "GetSessionToken"
+_GTBI = "GetTrustBundlesInput"
+_cGTBR = "com.amazonaws.sts#GetTrustBundlesRequest"
+_tBDT = "trustBundleDocumentType"
+_tDT = "trustDomainType"
+_TBE = "TrustBundleEntry"
+_TD = "TrustDomain"
+_B = "Bundle"
+_tBLT = "trustBundleListType"
+_GTBO = "GetTrustBundlesOutput"
+_cGTBRo = "com.amazonaws.sts#GetTrustBundlesResponse"
+_TB = "TrustBundles"
+_rNFM = "resourceNotFoundMessage"
+_rIT = "resourceIdType"
+_rTT = "resourceTypeType"
+_RNFE = "ResourceNotFoundException"
+_RI = "ResourceId"
+_RT = "ResourceType"
+_GTB = "GetTrustBundles"
 _wITAST = "webIdentityTokenAudienceStringType"
 _wITALT = "webIdentityTokenAudienceListType"
 _wITDST = "webIdentityTokenDurationSecondsType"
+_wITST = "webIdentityTokenScopeType"
 _jAT = "jwtAlgorithmType"
+_wITSMT = "webIdentityTokenSubjectModeType"
+_AI = "AWS_IDENTITY"
+_sV = "smithy.api#enumValue"
+_AWSI = "AWSIdentity"
+_OI_ = "ORIGIN_IDENTITY"
+_wITTT = "webIdentityTokenTypeType"
+_JS = "JWT_SVID"
 _GWITI = "GetWebIdentityTokenInput"
 _cGWITR = "com.amazonaws.sts#GetWebIdentityTokenRequest"
 _SA = "SigningAlgorithm"
+_Sc = "Scope"
+_SM = "SubjectMode"
+_TT = "TokenType"
 _wITT = "webIdentityTokenType"
 _GWITO = "GetWebIdentityTokenOutput"
 _cGWITRo = "com.amazonaws.sts#GetWebIdentityTokenResponse"
@@ -115,180 +148,157 @@ _OWIFDEu = "OutboundWebIdentityFederationDisabledException"
 _SDEE = "SessionDurationEscalationException2"
 _SDEEe = "SessionDurationEscalationException"
 _GWIT = "GetWebIdentityToken"
+_iADM = "invalidAttestationDocumentMessage"
+_iADR = "invalidAttestationDocumentReason"
+_PNF = "PROVIDER_NOT_FOUND"
+_pNF = "providerNotFound"
+_CP = "CANNOT_PARSE"
+_cP = "cannotParse"
+_DK = "DUPLICATE_KEY"
+_dK = "duplicateKey"
+_IK = "INVALID_KEY"
+_iK = "invalidKey"
+_IV = "INVALID_VALUE"
+_iV = "invalidValue"
+_TL = "TOO_LARGE"
+_tL = "tooLarge"
+_UA = "UNEXPECTED_ATTESTATION"
+_uA = "unexpectedAttestation"
+_UTV = "UNRESOLVED_TEMPLATE_VARIABLE"
+_uTV = "unresolvedTemplateVariable"
+_IADE = "InvalidAttestationDocumentException"
+_sN = "smithy.api#xmlName"
+_M = "Message"
+_r = "reason"
+_iWICM = "invalidWorkloadIdentityConfigurationMessage"
+_iWICR = "invalidWorkloadIdentityConfigurationReason"
+_UT = "UNRENDERABLE_TEMPLATE"
+_uTn = "unrenderableTemplate"
+_ITL = "IDENTIFIER_TOO_LARGE"
+_iTL = "identifierTooLarge"
+_CODTK = "CASE_ONLY_DUPLICATE_TAG_KEYS"
+_cODTK = "caseOnlyDuplicateTagKeys"
+_UTKC = "UNSUPPORTED_TAG_KEY_CHARACTERS"
+_uTKC = "unsupportedTagKeyCharacters"
+_IWICE = "InvalidWorkloadIdentityConfigurationException"
+_wICDST = "workloadIdentityContextDurationSecondsType"
+_wISDST = "workloadIdentitySessionDurationSecondsType"
+_wITAT = "workloadIdentityTemplateArnType"
+_IWICI = "IssueWorkloadIdentityContextInput"
+_cIWICR = "com.amazonaws.sts#IssueWorkloadIdentityContextRequest"
+_WITA = "WorkloadIdentityTemplateArn"
+_AD = "AttestationDocument"
+_TRA = "TargetRoleArn"
+_SDS = "SessionDurationSeconds"
+_IWICO = "IssueWorkloadIdentityContextOutput"
+_cIWICRo = "com.amazonaws.sts#IssueWorkloadIdentityContextResponse"
+_SE = "SessionExpiration"
+_IWIC = "IssueWorkloadIdentityContext"
 _AWSSTSV = "AWSSecurityTokenServiceV20110615"
 _aw = "aws.auth#sigv4"
 _aws = "aws.auth#sigv4a"
 _aQ = "aws.protocols#awsQuery"
 _awsa = "aws.api#service"
-_sN = "smithy.api#xmlNamespace"
+_sNm = "smithy.api#xmlNamespace"
 
-WEB_IDENTITY_SUBJECT_TYPE: StaticSchema = (3, n0, _wIST, 0)
-
-IDP_COMMUNICATION_ERROR_MESSAGE: StaticSchema = (3, n0, _iCEM, 0)
-
-IDP_COMMUNICATION_ERROR_EXCEPTION: StaticSchema = (
+GET_CERTIFICATE_INPUT: StaticSchema = (
     18,
     n0,
-    _IDPCEE,
+    _GCIe,
+    {_sSI: _cGCR, _smi: None},
+    (_CSR, _MDS),
+    (
+        (lambda: schemas.CERTIFICATE_SIGNING_REQUEST_TYPE, 1),
+        (lambda: schemas.WORKLOAD_IDENTITY_CERTIFICATE_MAX_DURATION_SECONDS_TYPE, 0),
+    ),
+)
+
+GET_CERTIFICATE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GCO,
+    {_sSI: _cGCRo, _smit: None},
+    (_Ce, _CC, _NB, _NA, _S),
+    (
+        (lambda: CERTIFICATE_BODY_TYPE, 0),
+        (lambda: CERTIFICATE_BODY_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+        (lambda: WORKLOAD_IDENTITY_SUBJECT_TYPE, 0),
+    ),
+)
+
+GET_CERTIFICATE: StaticOperationSchema = (
+    23,
+    n0,
+    _GC,
+    0,
+    GET_CERTIFICATE_INPUT,
+    GET_CERTIFICATE_OUTPUT,
+    (
+        lambda: MALFORMED_CERTIFICATE_SIGNING_REQUEST_EXCEPTION,
+        lambda: REGIONAL_SIGNER_UNAVAILABLE_EXCEPTION,
+        lambda: SIGNER_NOT_CONFIGURED_EXCEPTION,
+    ),
+)
+
+CERTIFICATE_BODY_TYPE: StaticSchema = (3, n0, _cBT, 0)
+
+WORKLOAD_IDENTITY_SUBJECT_TYPE: StaticSchema = (3, n0, _wISTo, 0)
+
+MALFORMED_CERTIFICATE_SIGNING_REQUEST_MESSAGE: StaticSchema = (3, n0, _mCSRM, 0)
+
+MALFORMED_CERTIFICATE_SIGNING_REQUEST_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _MCSRE,
     {
         _smith: _c,
         _sE: 400,
         _aQE: MappingProxyType(
-            {"code": "IDPCommunicationError", "httpResponseCode": 400}
+            {
+                "code": "MalformedCertificateSigningRequestException",
+                "httpResponseCode": 400,
+            }
         ),
     },
     (_me,),
-    ((IDP_COMMUNICATION_ERROR_MESSAGE, 0),),
+    ((MALFORMED_CERTIFICATE_SIGNING_REQUEST_MESSAGE, 0),),
 )
 
-ROOT_DURATION_SECONDS_TYPE: StaticSchema = (7, n0, _RDST, 0)
+REGIONAL_SIGNER_UNAVAILABLE_MESSAGE: StaticSchema = (3, n0, _rSUM, 0)
 
-TARGET_PRINCIPAL_TYPE: StaticSchema = (3, n0, _TPT, 0)
-
-ASSUME_ROOT_INPUT: StaticSchema = (
+REGIONAL_SIGNER_UNAVAILABLE_EXCEPTION: StaticSchema = (
     18,
     n0,
-    _ARIss,
-    {_sSI: _cARRom, _smi: None},
-    (_TP, _TPA, _DS, _MSTS),
-    (
-        (TARGET_PRINCIPAL_TYPE, 1),
-        (lambda: schemas.POLICY_DESCRIPTOR_TYPE, 1),
-        (ROOT_DURATION_SECONDS_TYPE, 0),
-        (lambda: schemas.MINIMUM_SESSION_TOKEN_SIZE_TYPE, 0),
-    ),
-)
-
-ASSUME_ROOT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _AROs,
-    {_sSI: _cARRoma, _smit: None},
-    (_C, _SI, _STU, _STS),
-    (
-        (lambda: schemas.CREDENTIALS, 0),
-        (lambda: schemas.SOURCE_IDENTITY_TYPE, 0),
-        (lambda: schemas.SESSION_TOKEN_UTILIZATION_TYPE, 0),
-        (lambda: schemas.SESSION_TOKEN_SIZE_TYPE, 0),
-    ),
-)
-
-ASSUME_ROOT: StaticOperationSchema = (
-    23,
-    n0,
-    _ARs,
-    0,
-    ASSUME_ROOT_INPUT,
-    ASSUME_ROOT_OUTPUT,
-    (
-        lambda: schemas.EXPIRED_TOKEN_EXCEPTION,
-        lambda: schemas.REGION_DISABLED_EXCEPTION,
-    ),
-)
-
-ENCODED_MESSAGE_TYPE: StaticSchema = (3, n0, _eMT, 0)
-
-DECODE_AUTHORIZATION_MESSAGE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAMI,
-    {_sSI: _cDAMR, _smi: None},
-    (_EM,),
-    ((ENCODED_MESSAGE_TYPE, 1),),
-)
-
-DECODE_AUTHORIZATION_MESSAGE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAMO,
-    {_sSI: _cDAMRo, _smit: None},
-    (_DM,),
-    ((lambda: DECODED_MESSAGE_TYPE, 0),),
-)
-
-DECODE_AUTHORIZATION_MESSAGE: StaticOperationSchema = (
-    23,
-    n0,
-    _DAM,
-    0,
-    DECODE_AUTHORIZATION_MESSAGE_INPUT,
-    DECODE_AUTHORIZATION_MESSAGE_OUTPUT,
-    (lambda: INVALID_AUTHORIZATION_MESSAGE_EXCEPTION,),
-)
-
-DECODED_MESSAGE_TYPE: StaticSchema = (3, n0, _dMT, 0)
-
-INVALID_AUTHORIZATION_MESSAGE: StaticSchema = (3, n0, _iAM, 0)
-
-INVALID_AUTHORIZATION_MESSAGE_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _IAME,
+    _RSUE,
     {
         _smith: _c,
-        _sE: 400,
+        _sE: 404,
         _aQE: MappingProxyType(
-            {"code": "InvalidAuthorizationMessageException", "httpResponseCode": 400}
+            {"code": "RegionalSignerUnavailableException", "httpResponseCode": 404}
         ),
     },
     (_me,),
-    ((INVALID_AUTHORIZATION_MESSAGE, 0),),
+    ((REGIONAL_SIGNER_UNAVAILABLE_MESSAGE, 0),),
 )
 
-GET_ACCESS_KEY_INFO_INPUT: StaticSchema = (
+SIGNER_NOT_CONFIGURED_MESSAGE: StaticSchema = (3, n0, _sNCM, 0)
+
+SIGNER_NOT_CONFIGURED_EXCEPTION: StaticSchema = (
     18,
     n0,
-    _GAKII,
-    {_sSI: _cGAKIR, _smi: None},
-    (_AKI,),
-    ((lambda: schemas.ACCESS_KEY_ID_TYPE, 1),),
+    _SNCE,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "SignerNotConfiguredException", "httpResponseCode": 404}
+        ),
+    },
+    (_me,),
+    ((SIGNER_NOT_CONFIGURED_MESSAGE, 0),),
 )
-
-GET_ACCESS_KEY_INFO_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GAKIO,
-    {_sSI: _cGAKIRo, _smit: None},
-    (_Ac,),
-    ((lambda: schemas.ACCOUNT_TYPE, 0),),
-)
-
-GET_ACCESS_KEY_INFO: StaticOperationSchema = (
-    23,
-    n0,
-    _GAKI,
-    0,
-    GET_ACCESS_KEY_INFO_INPUT,
-    GET_ACCESS_KEY_INFO_OUTPUT,
-    (),
-)
-
-GET_CALLER_IDENTITY_INPUT: StaticSchema = (18, n0, _GCII, {_sSI: _cGCIR, _smi: None})
-
-GET_CALLER_IDENTITY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GCIO,
-    {_sSI: _cGCIRo, _smit: None},
-    (_UI, _Ac, _A),
-    (
-        (lambda: USER_ID_TYPE, 0),
-        (lambda: schemas.ACCOUNT_TYPE, 0),
-        (lambda: schemas.ARN_TYPE, 0),
-    ),
-)
-
-GET_CALLER_IDENTITY: StaticOperationSchema = (
-    23,
-    n0,
-    _GCI,
-    0,
-    GET_CALLER_IDENTITY_INPUT,
-    GET_CALLER_IDENTITY_OUTPUT,
-    (),
-)
-
-USER_ID_TYPE: StaticSchema = (3, n0, _uIT, 0)
 
 EXPIRED_TRADE_IN_TOKEN_EXCEPTION_MESSAGE: StaticSchema = (3, n0, _eTITEM, 0)
 
@@ -405,6 +415,102 @@ FEDERATED_USER: StaticSchema = (
     ((FEDERATED_ID_TYPE, 1), (lambda: schemas.ARN_TYPE, 1)),
 )
 
+SCOPED_CREDENTIAL_DURATION_SECONDS_TYPE: StaticSchema = (7, n0, _sCDST, 0)
+
+SCOPED_SESSION_DESCRIPTION_TYPE: StaticSchema = (3, n0, _sSDT, 0)
+
+GET_SCOPED_CREDENTIALS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GSCI,
+    {_sSI: _cGSCR, _smi: None},
+    (_P, _DS, _MSTS, _SSD),
+    (
+        (lambda: schemas.SESSION_POLICY_DOCUMENT_TYPE, 0),
+        (SCOPED_CREDENTIAL_DURATION_SECONDS_TYPE, 0),
+        (lambda: schemas.MINIMUM_SESSION_TOKEN_SIZE_TYPE, 0),
+        (SCOPED_SESSION_DESCRIPTION_TYPE, 0),
+    ),
+)
+
+GET_SCOPED_CREDENTIALS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GSCO,
+    {_sSI: _cGSCRo, _smit: None},
+    (_C, _SIe, _STU, _STS, _SPC, _SI),
+    (
+        (lambda: schemas.CREDENTIALS, 0),
+        (lambda: SCOPED_SESSION, 0),
+        (lambda: schemas.SESSION_TOKEN_UTILIZATION_TYPE, 0),
+        (lambda: schemas.SESSION_TOKEN_SIZE_TYPE, 0),
+        (lambda: SCOPED_POLICIES_COUNT_TYPE, 0),
+        (lambda: schemas.SOURCE_IDENTITY_TYPE, 0),
+    ),
+)
+
+GET_SCOPED_CREDENTIALS: StaticOperationSchema = (
+    23,
+    n0,
+    _GSC,
+    0,
+    GET_SCOPED_CREDENTIALS_INPUT,
+    GET_SCOPED_CREDENTIALS_OUTPUT,
+    (
+        lambda: INSUFFICIENT_SESSION_LIFETIME_EXCEPTION,
+        lambda: INVALID_SUBJECT_CREDENTIALS_EXCEPTION,
+        lambda: schemas.MALFORMED_POLICY_DOCUMENT_EXCEPTION,
+        lambda: schemas.PACKED_POLICY_TOO_LARGE_EXCEPTION,
+    ),
+)
+
+SCOPED_POLICIES_COUNT_TYPE: StaticSchema = (7, n0, _sPCT, 0)
+
+SCOPED_SESSION_ID_TYPE: StaticSchema = (3, n0, _sSIT, 0)
+
+SCOPED_SESSION: StaticSchema = (
+    18,
+    n0,
+    _SS,
+    0,
+    (_SSI, _A),
+    ((SCOPED_SESSION_ID_TYPE, 1), (lambda: schemas.ARN_TYPE, 1)),
+)
+
+INSUFFICIENT_SESSION_LIFETIME_MESSAGE: StaticSchema = (3, n0, _iSLM, 0)
+
+INSUFFICIENT_SESSION_LIFETIME_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _ISLE,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InsufficientSessionLifetime", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((INSUFFICIENT_SESSION_LIFETIME_MESSAGE, 0),),
+)
+
+INVALID_SUBJECT_CREDENTIALS_MESSAGE: StaticSchema = (3, n0, _ISCM, 0)
+
+INVALID_SUBJECT_CREDENTIALS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _ISCE,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidSubjectCredentials", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((INVALID_SUBJECT_CREDENTIALS_MESSAGE, 0),),
+)
+
 GET_SESSION_TOKEN_INPUT: StaticSchema = (
     18,
     n0,
@@ -442,6 +548,77 @@ GET_SESSION_TOKEN: StaticOperationSchema = (
     (lambda: schemas.REGION_DISABLED_EXCEPTION,),
 )
 
+GET_TRUST_BUNDLES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GTBI,
+    {_sSI: _cGTBR, _smi: None},
+    (_PA,),
+    ((lambda: schemas.ARN_TYPE, 1),),
+)
+
+GET_TRUST_BUNDLES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GTBO,
+    {_sSI: _cGTBRo, _smit: None},
+    (_TB,),
+    ((lambda: TRUST_BUNDLE_LIST_TYPE, 0),),
+)
+
+GET_TRUST_BUNDLES: StaticOperationSchema = (
+    23,
+    n0,
+    _GTB,
+    0,
+    GET_TRUST_BUNDLES_INPUT,
+    GET_TRUST_BUNDLES_OUTPUT,
+    (lambda: RESOURCE_NOT_FOUND_EXCEPTION,),
+)
+
+TRUST_BUNDLE_DOCUMENT_TYPE: StaticSchema = (3, n0, _tBDT, 0)
+
+TRUST_DOMAIN_TYPE: StaticSchema = (3, n0, _tDT, 0)
+
+TRUST_BUNDLE_ENTRY: StaticSchema = (
+    18,
+    n0,
+    _TBE,
+    0,
+    (_TD, _B),
+    ((TRUST_DOMAIN_TYPE, 1), (TRUST_BUNDLE_DOCUMENT_TYPE, 1)),
+)
+
+TRUST_BUNDLE_LIST_TYPE: StaticSchema = (
+    16,
+    n0,
+    _tBLT,
+    0,
+    (_m,),
+    ((TRUST_BUNDLE_ENTRY, 0),),
+)
+
+RESOURCE_NOT_FOUND_MESSAGE: StaticSchema = (3, n0, _rNFM, 0)
+
+RESOURCE_ID_TYPE: StaticSchema = (3, n0, _rIT, 0)
+
+RESOURCE_TYPE_TYPE: StaticSchema = (3, n0, _rTT, 0)
+
+RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _RNFE,
+    {
+        _smith: _c,
+        _sE: 404,
+        _aQE: MappingProxyType(
+            {"code": "ResourceNotFoundException", "httpResponseCode": 404}
+        ),
+    },
+    (_me, _RI, _RT),
+    ((RESOURCE_NOT_FOUND_MESSAGE, 0), (RESOURCE_ID_TYPE, 0), (RESOURCE_TYPE_TYPE, 0)),
+)
+
 WEB_IDENTITY_TOKEN_AUDIENCE_STRING_TYPE: StaticSchema = (3, n0, _wITAST, 0)
 
 WEB_IDENTITY_TOKEN_AUDIENCE_LIST_TYPE: StaticSchema = (
@@ -455,19 +632,42 @@ WEB_IDENTITY_TOKEN_AUDIENCE_LIST_TYPE: StaticSchema = (
 
 WEB_IDENTITY_TOKEN_DURATION_SECONDS_TYPE: StaticSchema = (7, n0, _wITDST, 0)
 
+WEB_IDENTITY_TOKEN_SCOPE_TYPE: StaticSchema = (3, n0, _wITST, 0)
+
 JWT_ALGORITHM_TYPE: StaticSchema = (3, n0, _jAT, 0)
+
+WEB_IDENTITY_TOKEN_SUBJECT_MODE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _wITSMT,
+    0,
+    (_AI, _OI_),
+    ((-1, {_sV: _AWSI}), (-1, {_sV: _OI})),
+)
+
+WEB_IDENTITY_TOKEN_TYPE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _wITTT,
+    0,
+    (_AI, _JS),
+    ((-1, {_sV: _AWSI}), (-1, {_sV: _JS})),
+)
 
 GET_WEB_IDENTITY_TOKEN_INPUT: StaticSchema = (
     18,
     n0,
     _GWITI,
     {_sSI: _cGWITR, _smi: None},
-    (_Au, _DS, _SA, _Ta),
+    (_Au, _DS, _SA, _Sc, _SM, _Ta, _TT),
     (
         (WEB_IDENTITY_TOKEN_AUDIENCE_LIST_TYPE, 1),
         (WEB_IDENTITY_TOKEN_DURATION_SECONDS_TYPE, 0),
         (JWT_ALGORITHM_TYPE, 1),
+        (WEB_IDENTITY_TOKEN_SCOPE_TYPE, 0),
+        (WEB_IDENTITY_TOKEN_SUBJECT_MODE_TYPE, 0),
         (lambda: schemas.TAG_LIST_TYPE, 0),
+        (WEB_IDENTITY_TOKEN_TYPE_TYPE, 0),
     ),
 )
 
@@ -490,7 +690,9 @@ GET_WEB_IDENTITY_TOKEN: StaticOperationSchema = (
     (
         lambda: JWT_PAYLOAD_SIZE_EXCEEDED_EXCEPTION,
         lambda: OUTBOUND_WEB_IDENTITY_FEDERATION_DISABLED_EXCEPTION,
+        REGIONAL_SIGNER_UNAVAILABLE_EXCEPTION,
         lambda: SESSION_DURATION_ESCALATION_EXCEPTION,
+        SIGNER_NOT_CONFIGURED_EXCEPTION,
     ),
 )
 
@@ -550,6 +752,122 @@ SESSION_DURATION_ESCALATION_EXCEPTION: StaticSchema = (
     ((SESSION_DURATION_ESCALATION_EXCEPTION2, 0),),
 )
 
+INVALID_ATTESTATION_DOCUMENT_MESSAGE: StaticSchema = (3, n0, _iADM, 0)
+
+INVALID_ATTESTATION_DOCUMENT_REASON: StaticSchema = (
+    14,
+    n0,
+    _iADR,
+    0,
+    (_PNF, _CP, _DK, _IK, _IV, _TL, _UA, _UTV),
+    (
+        (-1, {_sV: _pNF}),
+        (-1, {_sV: _cP}),
+        (-1, {_sV: _dK}),
+        (-1, {_sV: _iK}),
+        (-1, {_sV: _iV}),
+        (-1, {_sV: _tL}),
+        (-1, {_sV: _uA}),
+        (-1, {_sV: _uTV}),
+    ),
+)
+
+INVALID_ATTESTATION_DOCUMENT_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _IADE,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidAttestationDocument", "httpResponseCode": 400}
+        ),
+    },
+    (_me, _r),
+    (
+        (INVALID_ATTESTATION_DOCUMENT_MESSAGE, {_sN: _M, _sm: None}),
+        (INVALID_ATTESTATION_DOCUMENT_REASON, 1),
+    ),
+)
+
+INVALID_WORKLOAD_IDENTITY_CONFIGURATION_MESSAGE: StaticSchema = (3, n0, _iWICM, 0)
+
+INVALID_WORKLOAD_IDENTITY_CONFIGURATION_REASON: StaticSchema = (
+    14,
+    n0,
+    _iWICR,
+    0,
+    (_UT, _ITL, _CODTK, _UTKC),
+    ((-1, {_sV: _uTn}), (-1, {_sV: _iTL}), (-1, {_sV: _cODTK}), (-1, {_sV: _uTKC})),
+)
+
+INVALID_WORKLOAD_IDENTITY_CONFIGURATION_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _IWICE,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidWorkloadIdentityConfiguration", "httpResponseCode": 400}
+        ),
+    },
+    (_me, _r),
+    (
+        (INVALID_WORKLOAD_IDENTITY_CONFIGURATION_MESSAGE, {_sN: _M, _sm: None}),
+        (INVALID_WORKLOAD_IDENTITY_CONFIGURATION_REASON, 1),
+    ),
+)
+
+WORKLOAD_IDENTITY_CONTEXT_DURATION_SECONDS_TYPE: StaticSchema = (7, n0, _wICDST, 0)
+
+WORKLOAD_IDENTITY_SESSION_DURATION_SECONDS_TYPE: StaticSchema = (7, n0, _wISDST, 0)
+
+WORKLOAD_IDENTITY_TEMPLATE_ARN_TYPE: StaticSchema = (3, n0, _wITAT, 0)
+
+ISSUE_WORKLOAD_IDENTITY_CONTEXT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _IWICI,
+    {_sSI: _cIWICR, _smi: None},
+    (_WITA, _AD, _TRA, _DS, _SDS),
+    (
+        (WORKLOAD_IDENTITY_TEMPLATE_ARN_TYPE, 0),
+        (lambda: schemas.ATTESTATION_DOCUMENT_TYPE, 1),
+        (lambda: schemas.ARN_TYPE, 0),
+        (WORKLOAD_IDENTITY_CONTEXT_DURATION_SECONDS_TYPE, 0),
+        (WORKLOAD_IDENTITY_SESSION_DURATION_SECONDS_TYPE, 0),
+    ),
+)
+
+ISSUE_WORKLOAD_IDENTITY_CONTEXT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _IWICO,
+    {_sSI: _cIWICRo, _smit: None},
+    (_PC, _S, _Au, _E, _SE),
+    (
+        (lambda: schemas.PROVIDED_CONTEXT, 1),
+        (lambda: schemas.SUBJECT, 1),
+        (lambda: schemas.ASSERTION_AUDIENCE_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+    ),
+)
+
+ISSUE_WORKLOAD_IDENTITY_CONTEXT: StaticOperationSchema = (
+    23,
+    n0,
+    _IWIC,
+    0,
+    ISSUE_WORKLOAD_IDENTITY_CONTEXT_INPUT,
+    ISSUE_WORKLOAD_IDENTITY_CONTEXT_OUTPUT,
+    (
+        INVALID_ATTESTATION_DOCUMENT_EXCEPTION,
+        INVALID_WORKLOAD_IDENTITY_CONFIGURATION_EXCEPTION,
+    ),
+)
+
 AWS_SECURITY_TOKEN_SERVICE_V20110615: StaticSchema = (
     21,
     n0,
@@ -567,6 +885,6 @@ AWS_SECURITY_TOKEN_SERVICE_V20110615: StaticSchema = (
                 "endpointPrefix": "sts",
             }
         ),
-        _sN: MappingProxyType({"uri": "https://sts.amazonaws.com/doc/2011-06-15/"}),
+        _sNm: MappingProxyType({"uri": "https://sts.amazonaws.com/doc/2011-06-15/"}),
     },
 )

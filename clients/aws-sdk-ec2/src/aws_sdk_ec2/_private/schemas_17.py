@@ -11,6 +11,9 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
+_ni = "network_interface"
+_ni_ = "network-interface"
+_Ta = "Tag"
 _TS = "TagSpecification"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -33,71 +36,69 @@ _St = "State"
 _st = "state"
 _CT = "CreationTime"
 _cT = "creationTime"
-_TGMDI = "TransitGatewayMulticastDomainId"
-_tGMDI = "transitGatewayMulticastDomainId"
+_SIu = "SubnetId"
+_sI = "subnetId"
 _RIe = "ResourceId"
-_rI = "resourceId"
-_ROI = "ResourceOwnerId"
-_rOI = "resourceOwnerId"
 _OIw = "OwnerId"
 _oI = "ownerId"
 _e = "enable"
 _disa = "disable"
 _en = "enabled"
-_DRy = "DynamicRouting"
 _mo = "modifying"
-_TGPA = "TransitGatewayPeeringAttachment"
 _O = "Options"
 _o = "options"
 _TSag = "TagSet"
 _tS = "tagSet"
-_tGPA = "transitGatewayPeeringAttachment"
+_ena = "enabling"
+_disab = "disabling"
 _DS = "DnsSupport"
 _dS = "dnsSupport"
 _SGRS = "SecurityGroupReferencingSupport"
 _sGRS = "securityGroupReferencingSupport"
-_MRM = "MultipathResilienceMode"
-_AMR = "AllowMultipathResilience"
-_act = "active"
+_dRr = "dryRun"
+_Ci = "Cidr"
+_ci = "cidr"
+_egr = "egress"
 _P = "Protocol"
 _pro = "protocol"
-_SN = "ServiceName"
-_AZ = "AvailabilityZone"
-_AZI = "AvailabilityZoneId"
-_PLI = "PrefixListId"
+_RA = "RuleAction"
+_rA = "ruleAction"
+_RN = "RuleNumber"
+_rN = "ruleNumber"
+_NII = "NetworkInterfaceId"
+_nII = "networkInterfaceId"
 _SPR = "SourcePortRange"
 _sPR = "sourcePortRange"
 _DPR = "DestinationPortRange"
 _dPR = "destinationPortRange"
-_TRTI = "TargetRouteTableId"
-_tRTI = "targetRouteTableId"
-_AZv = "AvailabilityZones"
-_AZS = "AvailabilityZoneSet"
-_aZS = "availabilityZoneSet"
-_AZIv = "AvailabilityZoneIds"
-_AZIS = "AvailabilityZoneIdSet"
-_aZIS = "availabilityZoneIdSet"
 _TGr = "TransitGateway"
 _tG = "transitGateway"
-_TGPT = "TransitGatewayPolicyTable"
-_tGPT = "transitGatewayPolicyTable"
-_TGPTE = "TransitGatewayPolicyTableEntry"
-_tGPTE = "transitGatewayPolicyTableEntry"
-_ena = "enabling"
-_disab = "disabling"
+_Res = "Resources"
 _Des = "Description"
 _desc = "description"
-_TGPTI = "TransitGatewayPolicyTableId"
-_tGPTI = "transitGatewayPolicyTableId"
-_TGRTI = "TransitGatewayRouteTableId"
+_CTl = "ClientToken"
+_cTl = "clientToken"
+_sT = "smithy.api#idempotencyToken"
+_sU = "smithy.api#Unit"
+_FP = "FromPort"
+_fP = "fromPort"
+_TP = "ToPort"
+_tP = "toPort"
 _SMta = "StateMessage"
 _sMta = "stateMessage"
+_pre = "prefix"
+_RTes = "ReservationType"
+_rTe = "reservationType"
+_Ty = "Type"
 _DCB = "DestinationCidrBlock"
+_ty = "type"
 _MAe = "MeteredAccount"
 _mA = "meteredAccount"
 _dCB = "destinationCidrBlock"
 _PAe = "PeerAddress"
 _pAe = "peerAddress"
+_nlb = "network_load_balancer"
+_glbe = "gateway_load_balancer_endpoint"
 _ASA = "AmazonSideAsn"
 _aSA = "amazonSideAsn"
 _PAee = "PeerAsn"
@@ -107,8 +108,98 @@ _dow = "down"
 _pAee = "peerAsn"
 _BSg = "BgpStatus"
 _bSg = "bgpStatus"
+_ing = "ingress"
+_SCRT = "SubnetCidrReservationType"
+_expl = "explicit"
+_CSCRI = "CreateSubnetCidrReservationInput"
+_cCSCRR = "com.amazonaws.ec2#CreateSubnetCidrReservationRequest"
+_SCRIu = "SubnetCidrReservationId"
+_SCRu = "SubnetCidrReservation"
+_sCRIu = "subnetCidrReservationId"
+_CSCRO = "CreateSubnetCidrReservationOutput"
+_cCSCRRo = "com.amazonaws.ec2#CreateSubnetCidrReservationResult"
+_sCRu = "subnetCidrReservation"
+_CSCR = "CreateSubnetCidrReservation"
+_TRI = "TaggableResourceId"
+_RILes = "ResourceIdList"
+_CTIr = "CreateTagsInput"
+_cCTR = "com.amazonaws.ec2#CreateTagsRequest"
+_CTO = "CreateTagsOutput"
+_CTre = "CreateTags"
+_CTMFI = "CreateTrafficMirrorFilterInput"
+_cCTMFR = "com.amazonaws.ec2#CreateTrafficMirrorFilterRequest"
+_TMPR = "TrafficMirrorPortRange"
+_TMRA = "TrafficMirrorRuleAction"
+_accep = "accept"
+_reje = "reject"
+_TDr = "TrafficDirection"
+_TMFR = "TrafficMirrorFilterRule"
+_TMFRI = "TrafficMirrorFilterRuleId"
+_tMFRI = "trafficMirrorFilterRuleId"
+_TMFI = "TrafficMirrorFilterId"
+_tMFI = "trafficMirrorFilterId"
+_tD = "trafficDirection"
 _SCB = "SourceCidrBlock"
 _sCB = "sourceCidrBlock"
+_TMFRL = "TrafficMirrorFilterRuleList"
+_TMNS = "TrafficMirrorNetworkService"
+_ad_ = "amazon_dns"
+_ad__ = "amazon-dns"
+_TMNSL = "TrafficMirrorNetworkServiceList"
+_TMF = "TrafficMirrorFilter"
+_IFR = "IngressFilterRules"
+_IFRS = "IngressFilterRuleSet"
+_iFRS = "ingressFilterRuleSet"
+_EFR = "EgressFilterRules"
+_EFRS = "EgressFilterRuleSet"
+_eFRS = "egressFilterRuleSet"
+_NSe = "NetworkServices"
+_NSS = "NetworkServiceSet"
+_nSS = "networkServiceSet"
+_CTMFO = "CreateTrafficMirrorFilterOutput"
+_cCTMFRo = "com.amazonaws.ec2#CreateTrafficMirrorFilterResult"
+_tMF = "trafficMirrorFilter"
+_CTMF = "CreateTrafficMirrorFilter"
+_TMPRR = "TrafficMirrorPortRangeRequest"
+_CTMFRI = "CreateTrafficMirrorFilterRuleInput"
+_cCTMFRR = "com.amazonaws.ec2#CreateTrafficMirrorFilterRuleRequest"
+_CTMFRO = "CreateTrafficMirrorFilterRuleOutput"
+_cCTMFRRo = "com.amazonaws.ec2#CreateTrafficMirrorFilterRuleResult"
+_tMFR = "trafficMirrorFilterRule"
+_CTMFR = "CreateTrafficMirrorFilterRule"
+_TMTI = "TrafficMirrorTargetId"
+_CTMSI = "CreateTrafficMirrorSessionInput"
+_cCTMSR = "com.amazonaws.ec2#CreateTrafficMirrorSessionRequest"
+_PLa = "PacketLength"
+_SNes = "SessionNumber"
+_VNI = "VirtualNetworkId"
+_TMS = "TrafficMirrorSession"
+_TMSI = "TrafficMirrorSessionId"
+_tMSI = "trafficMirrorSessionId"
+_tMTI = "trafficMirrorTargetId"
+_pLa = "packetLength"
+_sNes = "sessionNumber"
+_vNI = "virtualNetworkId"
+_CTMSO = "CreateTrafficMirrorSessionOutput"
+_cCTMSRo = "com.amazonaws.ec2#CreateTrafficMirrorSessionResult"
+_tMS = "trafficMirrorSession"
+_CTMS = "CreateTrafficMirrorSession"
+_CTMTI = "CreateTrafficMirrorTargetInput"
+_cCTMTR = "com.amazonaws.ec2#CreateTrafficMirrorTargetRequest"
+_NLBA = "NetworkLoadBalancerArn"
+_GLBEI = "GatewayLoadBalancerEndpointId"
+_TMTT = "TrafficMirrorTargetType"
+_nlb_ = "network-load-balancer"
+_glbe_ = "gateway-load-balancer-endpoint"
+_TMT = "TrafficMirrorTarget"
+_nLBA = "networkLoadBalancerArn"
+_gLBEI = "gatewayLoadBalancerEndpointId"
+_CTMTO = "CreateTrafficMirrorTargetOutput"
+_cCTMTRo = "com.amazonaws.ec2#CreateTrafficMirrorTargetResult"
+_tMT = "trafficMirrorTarget"
+_CTMT = "CreateTrafficMirrorTarget"
+_AASAV = "AutoAcceptSharedAttachmentsValue"
+_DRTAV = "DefaultRouteTableAssociationValue"
 _DRTPV = "DefaultRouteTablePropagationValue"
 _MSV = "MulticastSupportValue"
 _TGCBSL = "TransitGatewayCidrBlockStringList"
@@ -182,7 +273,6 @@ _CTGCPO = "CreateTransitGatewayConnectPeerOutput"
 _cCTGCPRo = "com.amazonaws.ec2#CreateTransitGatewayConnectPeerResult"
 _tGCP = "transitGatewayConnectPeer"
 _CTGCP = "CreateTransitGatewayConnectPeer"
-_TGAISL = "TransitGatewayAttachmentIdStringList"
 _CTGMPI = "CreateTransitGatewayMeteringPolicyInput"
 _cCTGMPR = "com.amazonaws.ec2#CreateTransitGatewayMeteringPolicyRequest"
 _MAIi = "MiddleboxAttachmentIds"
@@ -232,78 +322,441 @@ _CTGMPE = "CreateTransitGatewayMeteringPolicyEntry"
 _AASAVu = "AutoAcceptSharedAssociationsValue"
 _ISVg = "Igmpv2SupportValue"
 _SSSV = "StaticSourcesSupportValue"
-_CTGMDRO = "CreateTransitGatewayMulticastDomainRequestOptions"
-_ISg = "Igmpv2Support"
-_SSSt = "StaticSourcesSupport"
-_AASAu = "AutoAcceptSharedAssociations"
-_CTGMDI = "CreateTransitGatewayMulticastDomainInput"
-_cCTGMDR = "com.amazonaws.ec2#CreateTransitGatewayMulticastDomainRequest"
-_TGMDO = "TransitGatewayMulticastDomainOptions"
-_iSg = "igmpv2Support"
-_sSS = "staticSourcesSupport"
-_aASAu = "autoAcceptSharedAssociations"
-_TGMDS = "TransitGatewayMulticastDomainState"
-_TGMD = "TransitGatewayMulticastDomain"
-_TGMDAr = "TransitGatewayMulticastDomainArn"
-_tGMDA = "transitGatewayMulticastDomainArn"
-_CTGMDO = "CreateTransitGatewayMulticastDomainOutput"
-_cCTGMDRo = "com.amazonaws.ec2#CreateTransitGatewayMulticastDomainResult"
-_tGMD = "transitGatewayMulticastDomain"
-_CTGMD = "CreateTransitGatewayMulticastDomain"
-_NFAAZIL = "NetworkFunctionAttachmentAZIdList"
-_NFAAZNL = "NetworkFunctionAttachmentAZNameList"
-_CTGNFAI = "CreateTransitGatewayNetworkFunctionAttachmentInput"
-_cCTGNFAR = "com.amazonaws.ec2#CreateTransitGatewayNetworkFunctionAttachmentRequest"
-_TGNFA = "TransitGatewayNetworkFunctionAttachment"
-_TGOI = "TransitGatewayOwnerId"
-_tGOI = "transitGatewayOwnerId"
-_CTGNFAO = "CreateTransitGatewayNetworkFunctionAttachmentOutput"
-_cCTGNFARo = "com.amazonaws.ec2#CreateTransitGatewayNetworkFunctionAttachmentResult"
-_tGNFA = "transitGatewayNetworkFunctionAttachment"
-_CTGNFA = "CreateTransitGatewayNetworkFunctionAttachment"
-_CTGPARO = "CreateTransitGatewayPeeringAttachmentRequestOptions"
-_TAGI = "TransitAssociationGatewayId"
-_CTGPAI = "CreateTransitGatewayPeeringAttachmentInput"
-_cCTGPAR = "com.amazonaws.ec2#CreateTransitGatewayPeeringAttachmentRequest"
-_PTGI = "PeerTransitGatewayId"
-_PAI = "PeerAccountId"
-_PRee = "PeerRegion"
-_CTGPAO = "CreateTransitGatewayPeeringAttachmentOutput"
-_cCTGPARo = "com.amazonaws.ec2#CreateTransitGatewayPeeringAttachmentResult"
-_CTGPA = "CreateTransitGatewayPeeringAttachment"
-_CTGPTI = "CreateTransitGatewayPolicyTableInput"
-_cCTGPTR = "com.amazonaws.ec2#CreateTransitGatewayPolicyTableRequest"
-_TGPTS = "TransitGatewayPolicyTableState"
-_CTGPTO = "CreateTransitGatewayPolicyTableOutput"
-_cCTGPTRo = "com.amazonaws.ec2#CreateTransitGatewayPolicyTableResult"
-_CTGPT = "CreateTransitGatewayPolicyTable"
-_TGRPRMD = "TransitGatewayRequestPolicyRuleMetaData"
-_MDK = "MetaDataKey"
-_MDV = "MetaDataValue"
-_TGRPR = "TransitGatewayRequestPolicyRule"
-_MD = "MetaData"
-_CTGPTEI = "CreateTransitGatewayPolicyTableEntryInput"
-_cCTGPTER = "com.amazonaws.ec2#CreateTransitGatewayPolicyTableEntryRequest"
-_PRol = "PolicyRule"
-_TGPRMD = "TransitGatewayPolicyRuleMetaData"
-_mDK = "metaDataKey"
-_mDV = "metaDataValue"
-_TGPR = "TransitGatewayPolicyRule"
-_mD = "metaData"
-_TGPTES = "TransitGatewayPolicyTableEntryState"
-_pRo = "policyRule"
-_CTGPTEO = "CreateTransitGatewayPolicyTableEntryOutput"
-_cCTGPTERo = "com.amazonaws.ec2#CreateTransitGatewayPolicyTableEntryResult"
-_CTGPTE = "CreateTransitGatewayPolicyTableEntry"
-_CTGPLRI = "CreateTransitGatewayPrefixListReferenceInput"
-_cCTGPLRR = "com.amazonaws.ec2#CreateTransitGatewayPrefixListReferenceRequest"
-_Bl = "Blackhole"
-_TGPLR = "TransitGatewayPrefixListReference"
-_CTGPLRO = "CreateTransitGatewayPrefixListReferenceOutput"
-_cCTGPLRRo = "com.amazonaws.ec2#CreateTransitGatewayPrefixListReferenceResult"
-_tGPLR = "transitGatewayPrefixListReference"
-_CTGPLR = "CreateTransitGatewayPrefixListReference"
-_TGMR = "TransitGatewayMaxResults"
+_TMFRIWR = "TrafficMirrorFilterRuleIdWithResolver"
+
+SUBNET_CIDR_RESERVATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _SCRT,
+    0,
+    (_pre, _expl),
+    ((-1, {_sV: _pre}), (-1, {_sV: _expl})),
+)
+
+CREATE_SUBNET_CIDR_RESERVATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CSCRI,
+    {_sSI: _cCSCRR, _sm: None},
+    (_SIu, _Ci, _RTes, _Des, _DR, _TSa),
+    (
+        (lambda: schemas.SUBNET_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (SUBNET_CIDR_RESERVATION_TYPE, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+    ),
+)
+
+CREATE_SUBNET_CIDR_RESERVATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CSCRO,
+    {_sSI: _cCSCRRo, _smit: None},
+    (_SCRu,),
+    ((lambda: SUBNET_CIDR_RESERVATION, {_aQN: _SCRu, _sN: _sCRu}),),
+)
+
+CREATE_SUBNET_CIDR_RESERVATION: StaticOperationSchema = (
+    23,
+    n0,
+    _CSCR,
+    0,
+    CREATE_SUBNET_CIDR_RESERVATION_INPUT,
+    CREATE_SUBNET_CIDR_RESERVATION_OUTPUT,
+    (),
+)
+
+SUBNET_CIDR_RESERVATION_ID: StaticSchema = (3, n0, _SCRIu, 0)
+
+SUBNET_CIDR_RESERVATION: StaticSchema = (
+    18,
+    n0,
+    _SCRu,
+    0,
+    (_SCRIu, _SIu, _Ci, _RTes, _OIw, _Des, _Tag),
+    (
+        (SUBNET_CIDR_RESERVATION_ID, {_aQN: _SCRIu, _sN: _sCRIu}),
+        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
+        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
+        (SUBNET_CIDR_RESERVATION_TYPE, {_aQN: _RTes, _sN: _rTe}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
+)
+
+TAGGABLE_RESOURCE_ID: StaticSchema = (3, n0, _TRI, 0)
+
+RESOURCE_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _RILes,
+    0,
+    (_me,),
+    ((TAGGABLE_RESOURCE_ID, 0),),
+)
+
+CREATE_TAGS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CTIr,
+    {_sSI: _cCTR, _sm: None},
+    (_DR, _Res, _Tag),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+        (RESOURCE_ID_LIST, {_sN: _RIe, _sO: None, _smi: None}),
+        (lambda: schemas.TAG_LIST, {_sN: _Ta, _sO: None, _smi: None}),
+    ),
+)
+
+CREATE_TAGS_OUTPUT: StaticSchema = (18, n0, _CTO, {_sSI: _sU, _smit: None})
+
+CREATE_TAGS: StaticOperationSchema = (
+    23,
+    n0,
+    _CTre,
+    0,
+    CREATE_TAGS_INPUT,
+    CREATE_TAGS_OUTPUT,
+    (),
+)
+
+CREATE_TRAFFIC_MIRROR_FILTER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CTMFI,
+    {_sSI: _cCTMFR, _sm: None},
+    (_Des, _TSa, _DR, _CTl),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 2),
+    ),
+)
+
+CREATE_TRAFFIC_MIRROR_FILTER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CTMFO,
+    {_sSI: _cCTMFRo, _smit: None},
+    (_TMF, _CTl),
+    (
+        (lambda: TRAFFIC_MIRROR_FILTER, {_aQN: _TMF, _sN: _tMF}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_TRAFFIC_MIRROR_FILTER: StaticOperationSchema = (
+    23,
+    n0,
+    _CTMF,
+    0,
+    CREATE_TRAFFIC_MIRROR_FILTER_INPUT,
+    CREATE_TRAFFIC_MIRROR_FILTER_OUTPUT,
+    (),
+)
+
+TRAFFIC_MIRROR_PORT_RANGE: StaticSchema = (
+    18,
+    n0,
+    _TMPR,
+    0,
+    (_FP, _TP),
+    (
+        (lambda: schemas.INTEGER, {_aQN: _FP, _sN: _fP}),
+        (lambda: schemas.INTEGER, {_aQN: _TP, _sN: _tP}),
+    ),
+)
+
+TRAFFIC_MIRROR_RULE_ACTION: StaticSchema = (
+    14,
+    n0,
+    _TMRA,
+    0,
+    (_accep, _reje),
+    ((-1, {_sV: _accep}), (-1, {_sV: _reje})),
+)
+
+TRAFFIC_DIRECTION: StaticSchema = (
+    14,
+    n0,
+    _TDr,
+    0,
+    (_ing, _egr),
+    ((-1, {_sV: _ing}), (-1, {_sV: _egr})),
+)
+
+TRAFFIC_MIRROR_FILTER_RULE: StaticSchema = (
+    18,
+    n0,
+    _TMFR,
+    0,
+    (_TMFRI, _TMFI, _TDr, _RN, _RA, _P, _DPR, _SPR, _DCB, _SCB, _Des, _Tag),
+    (
+        (lambda: schemas.STRING, {_aQN: _TMFRI, _sN: _tMFRI}),
+        (lambda: schemas.STRING, {_aQN: _TMFI, _sN: _tMFI}),
+        (TRAFFIC_DIRECTION, {_aQN: _TDr, _sN: _tD}),
+        (lambda: schemas.INTEGER, {_aQN: _RN, _sN: _rN}),
+        (TRAFFIC_MIRROR_RULE_ACTION, {_aQN: _RA, _sN: _rA}),
+        (lambda: schemas.INTEGER, {_aQN: _P, _sN: _pro}),
+        (TRAFFIC_MIRROR_PORT_RANGE, {_aQN: _DPR, _sN: _dPR}),
+        (TRAFFIC_MIRROR_PORT_RANGE, {_aQN: _SPR, _sN: _sPR}),
+        (lambda: schemas.STRING, {_aQN: _DCB, _sN: _dCB}),
+        (lambda: schemas.STRING, {_aQN: _SCB, _sN: _sCB}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
+)
+
+TRAFFIC_MIRROR_FILTER_RULE_LIST: StaticSchema = (
+    16,
+    n0,
+    _TMFRL,
+    0,
+    (_me,),
+    ((TRAFFIC_MIRROR_FILTER_RULE, {_sN: _i}),),
+)
+
+TRAFFIC_MIRROR_NETWORK_SERVICE: StaticSchema = (
+    14,
+    n0,
+    _TMNS,
+    0,
+    (_ad_,),
+    ((-1, {_sV: _ad__}),),
+)
+
+TRAFFIC_MIRROR_NETWORK_SERVICE_LIST: StaticSchema = (
+    16,
+    n0,
+    _TMNSL,
+    0,
+    (_me,),
+    ((TRAFFIC_MIRROR_NETWORK_SERVICE, {_sN: _i}),),
+)
+
+TRAFFIC_MIRROR_FILTER: StaticSchema = (
+    18,
+    n0,
+    _TMF,
+    0,
+    (_TMFI, _IFR, _EFR, _NSe, _Des, _Tag),
+    (
+        (lambda: schemas.STRING, {_aQN: _TMFI, _sN: _tMFI}),
+        (TRAFFIC_MIRROR_FILTER_RULE_LIST, {_aQN: _IFRS, _sN: _iFRS}),
+        (TRAFFIC_MIRROR_FILTER_RULE_LIST, {_aQN: _EFRS, _sN: _eFRS}),
+        (TRAFFIC_MIRROR_NETWORK_SERVICE_LIST, {_aQN: _NSS, _sN: _nSS}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
+)
+
+TRAFFIC_MIRROR_PORT_RANGE_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _TMPRR,
+    0,
+    (_FP, _TP),
+    ((lambda: schemas.INTEGER, 0), (lambda: schemas.INTEGER, 0)),
+)
+
+TRAFFIC_MIRROR_FILTER_ID: StaticSchema = (3, n0, _TMFI, 0)
+
+CREATE_TRAFFIC_MIRROR_FILTER_RULE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CTMFRI,
+    {_sSI: _cCTMFRR, _sm: None},
+    (_TMFI, _TDr, _RN, _RA, _DPR, _SPR, _P, _DCB, _SCB, _Des, _DR, _CTl, _TSa),
+    (
+        (TRAFFIC_MIRROR_FILTER_ID, {_sO: None, _smi: None}),
+        (TRAFFIC_DIRECTION, {_sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, {_sO: None, _smi: None}),
+        (TRAFFIC_MIRROR_RULE_ACTION, {_sO: None, _smi: None}),
+        (TRAFFIC_MIRROR_PORT_RANGE_REQUEST, 0),
+        (TRAFFIC_MIRROR_PORT_RANGE_REQUEST, 0),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+    ),
+)
+
+CREATE_TRAFFIC_MIRROR_FILTER_RULE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CTMFRO,
+    {_sSI: _cCTMFRRo, _smit: None},
+    (_TMFR, _CTl),
+    (
+        (TRAFFIC_MIRROR_FILTER_RULE, {_aQN: _TMFR, _sN: _tMFR}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_TRAFFIC_MIRROR_FILTER_RULE: StaticOperationSchema = (
+    23,
+    n0,
+    _CTMFR,
+    0,
+    CREATE_TRAFFIC_MIRROR_FILTER_RULE_INPUT,
+    CREATE_TRAFFIC_MIRROR_FILTER_RULE_OUTPUT,
+    (),
+)
+
+TRAFFIC_MIRROR_TARGET_ID: StaticSchema = (3, n0, _TMTI, 0)
+
+CREATE_TRAFFIC_MIRROR_SESSION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CTMSI,
+    {_sSI: _cCTMSR, _sm: None},
+    (_NII, _TMTI, _TMFI, _PLa, _SNes, _VNI, _Des, _TSa, _DR, _CTl),
+    (
+        (lambda: schemas.NETWORK_INTERFACE_ID, {_sO: None, _smi: None}),
+        (TRAFFIC_MIRROR_TARGET_ID, {_sO: None, _smi: None}),
+        (TRAFFIC_MIRROR_FILTER_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.INTEGER, {_sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 2),
+    ),
+)
+
+CREATE_TRAFFIC_MIRROR_SESSION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CTMSO,
+    {_sSI: _cCTMSRo, _smit: None},
+    (_TMS, _CTl),
+    (
+        (lambda: TRAFFIC_MIRROR_SESSION, {_aQN: _TMS, _sN: _tMS}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_TRAFFIC_MIRROR_SESSION: StaticOperationSchema = (
+    23,
+    n0,
+    _CTMS,
+    0,
+    CREATE_TRAFFIC_MIRROR_SESSION_INPUT,
+    CREATE_TRAFFIC_MIRROR_SESSION_OUTPUT,
+    (),
+)
+
+TRAFFIC_MIRROR_SESSION: StaticSchema = (
+    18,
+    n0,
+    _TMS,
+    0,
+    (_TMSI, _TMTI, _TMFI, _NII, _OIw, _PLa, _SNes, _VNI, _Des, _Tag),
+    (
+        (lambda: schemas.STRING, {_aQN: _TMSI, _sN: _tMSI}),
+        (lambda: schemas.STRING, {_aQN: _TMTI, _sN: _tMTI}),
+        (lambda: schemas.STRING, {_aQN: _TMFI, _sN: _tMFI}),
+        (lambda: schemas.STRING, {_aQN: _NII, _sN: _nII}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.INTEGER, {_aQN: _PLa, _sN: _pLa}),
+        (lambda: schemas.INTEGER, {_aQN: _SNes, _sN: _sNes}),
+        (lambda: schemas.INTEGER, {_aQN: _VNI, _sN: _vNI}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
+)
+
+CREATE_TRAFFIC_MIRROR_TARGET_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CTMTI,
+    {_sSI: _cCTMTR, _sm: None},
+    (_NII, _NLBA, _Des, _TSa, _DR, _CTl, _GLBEI),
+    (
+        (lambda: schemas.NETWORK_INTERFACE_ID, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.VPC_ENDPOINT_ID, 0),
+    ),
+)
+
+CREATE_TRAFFIC_MIRROR_TARGET_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CTMTO,
+    {_sSI: _cCTMTRo, _smit: None},
+    (_TMT, _CTl),
+    (
+        (lambda: TRAFFIC_MIRROR_TARGET, {_aQN: _TMT, _sN: _tMT}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_TRAFFIC_MIRROR_TARGET: StaticOperationSchema = (
+    23,
+    n0,
+    _CTMT,
+    0,
+    CREATE_TRAFFIC_MIRROR_TARGET_INPUT,
+    CREATE_TRAFFIC_MIRROR_TARGET_OUTPUT,
+    (),
+)
+
+TRAFFIC_MIRROR_TARGET_TYPE: StaticSchema = (
+    14,
+    n0,
+    _TMTT,
+    0,
+    (_ni, _nlb, _glbe),
+    ((-1, {_sV: _ni_}), (-1, {_sV: _nlb_}), (-1, {_sV: _glbe_})),
+)
+
+TRAFFIC_MIRROR_TARGET: StaticSchema = (
+    18,
+    n0,
+    _TMT,
+    0,
+    (_TMTI, _NII, _NLBA, _Ty, _Des, _OIw, _Tag, _GLBEI),
+    (
+        (lambda: schemas.STRING, {_aQN: _TMTI, _sN: _tMTI}),
+        (lambda: schemas.STRING, {_aQN: _NII, _sN: _nII}),
+        (lambda: schemas.STRING, {_aQN: _NLBA, _sN: _nLBA}),
+        (TRAFFIC_MIRROR_TARGET_TYPE, {_aQN: _Ty, _sN: _ty}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.STRING, {_aQN: _GLBEI, _sN: _gLBEI}),
+    ),
+)
+
+AUTO_ACCEPT_SHARED_ATTACHMENTS_VALUE: StaticSchema = (
+    14,
+    n0,
+    _AASAV,
+    0,
+    (_e, _disa),
+    ((-1, {_sV: _e}), (-1, {_sV: _disa})),
+)
+
+DEFAULT_ROUTE_TABLE_ASSOCIATION_VALUE: StaticSchema = (
+    14,
+    n0,
+    _DRTAV,
+    0,
+    (_e, _disa),
+    ((-1, {_sV: _e}), (-1, {_sV: _disa})),
+)
 
 DEFAULT_ROUTE_TABLE_PROPAGATION_VALUE: StaticSchema = (
     14,
@@ -349,8 +802,8 @@ TRANSIT_GATEWAY_REQUEST_OPTIONS: StaticSchema = (
     (_ASA, _AASA, _DRTA, _DRTP, _VESp, _DS, _SGRS, _MSu, _TGCB),
     (
         (lambda: schemas.LONG, 0),
-        (lambda: schemas.AUTO_ACCEPT_SHARED_ATTACHMENTS_VALUE, 0),
-        (lambda: schemas.DEFAULT_ROUTE_TABLE_ASSOCIATION_VALUE, 0),
+        (AUTO_ACCEPT_SHARED_ATTACHMENTS_VALUE, 0),
+        (DEFAULT_ROUTE_TABLE_ASSOCIATION_VALUE, 0),
         (DEFAULT_ROUTE_TABLE_PROPAGATION_VALUE, 0),
         (VPN_ECMP_SUPPORT_VALUE, 0),
         (lambda: schemas.DNS_SUPPORT_VALUE, 0),
@@ -423,14 +876,8 @@ TRANSIT_GATEWAY_OPTIONS: StaticSchema = (
     (
         (lambda: schemas.LONG, {_aQN: _ASA, _sN: _aSA}),
         (lambda: schemas.VALUE_STRING_LIST, {_aQN: _TGCB, _sN: _tGCB}),
-        (
-            lambda: schemas.AUTO_ACCEPT_SHARED_ATTACHMENTS_VALUE,
-            {_aQN: _AASA, _sN: _aASA},
-        ),
-        (
-            lambda: schemas.DEFAULT_ROUTE_TABLE_ASSOCIATION_VALUE,
-            {_aQN: _DRTA, _sN: _dRTA},
-        ),
+        (AUTO_ACCEPT_SHARED_ATTACHMENTS_VALUE, {_aQN: _AASA, _sN: _aASA}),
+        (DEFAULT_ROUTE_TABLE_ASSOCIATION_VALUE, {_aQN: _DRTA, _sN: _dRTA}),
         (lambda: schemas.STRING, {_aQN: _ADRTI, _sN: _aDRTI}),
         (DEFAULT_ROUTE_TABLE_PROPAGATION_VALUE, {_aQN: _DRTP, _sN: _dRTP}),
         (lambda: schemas.STRING, {_aQN: _PDRTI, _sN: _pDRTI}),
@@ -677,15 +1124,6 @@ TRANSIT_GATEWAY_CONNECT_PEER: StaticSchema = (
     ),
 )
 
-TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST: StaticSchema = (
-    16,
-    n0,
-    _TGAISL,
-    0,
-    (_me,),
-    ((lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID, 0),),
-)
-
 CREATE_TRANSIT_GATEWAY_METERING_POLICY_INPUT: StaticSchema = (
     18,
     n0,
@@ -694,7 +1132,7 @@ CREATE_TRANSIT_GATEWAY_METERING_POLICY_INPUT: StaticSchema = (
     (_TGI, _MAIi, _TSa, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST, {_sN: _MAIid}),
+        (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST, {_sN: _MAIid}),
         (lambda: schemas.TAG_SPECIFICATION_LIST, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -894,429 +1332,6 @@ STATIC_SOURCES_SUPPORT_VALUE: StaticSchema = (
     ((-1, {_sV: _e}), (-1, {_sV: _disa})),
 )
 
-CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_REQUEST_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _CTGMDRO,
-    0,
-    (_ISg, _SSSt, _AASAu),
-    (
-        (IGMPV2_SUPPORT_VALUE, 0),
-        (STATIC_SOURCES_SUPPORT_VALUE, 0),
-        (AUTO_ACCEPT_SHARED_ASSOCIATIONS_VALUE, 0),
-    ),
-)
+TRAFFIC_MIRROR_FILTER_RULE_ID_WITH_RESOLVER: StaticSchema = (3, n0, _TMFRIWR, 0)
 
-CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGMDI,
-    {_sSI: _cCTGMDR, _sm: None},
-    (_TGI, _O, _TSa, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_REQUEST_OPTIONS, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGMDO,
-    {_sSI: _cCTGMDRo, _smit: None},
-    (_TGMD,),
-    ((lambda: TRANSIT_GATEWAY_MULTICAST_DOMAIN, {_aQN: _TGMD, _sN: _tGMD}),),
-)
-
-CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN: StaticOperationSchema = (
-    23,
-    n0,
-    _CTGMD,
-    0,
-    CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_INPUT,
-    CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_OUTPUT,
-    (),
-)
-
-TRANSIT_GATEWAY_MULTICAST_DOMAIN_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _TGMDO,
-    0,
-    (_ISg, _SSSt, _AASAu),
-    (
-        (IGMPV2_SUPPORT_VALUE, {_aQN: _ISg, _sN: _iSg}),
-        (STATIC_SOURCES_SUPPORT_VALUE, {_aQN: _SSSt, _sN: _sSS}),
-        (AUTO_ACCEPT_SHARED_ASSOCIATIONS_VALUE, {_aQN: _AASAu, _sN: _aASAu}),
-    ),
-)
-
-TRANSIT_GATEWAY_MULTICAST_DOMAIN_STATE: StaticSchema = (
-    14,
-    n0,
-    _TGMDS,
-    0,
-    (_p, _av, _de, _del),
-    ((-1, {_sV: _p}), (-1, {_sV: _av}), (-1, {_sV: _de}), (-1, {_sV: _del})),
-)
-
-TRANSIT_GATEWAY_MULTICAST_DOMAIN: StaticSchema = (
-    18,
-    n0,
-    _TGMD,
-    0,
-    (_TGMDI, _TGI, _TGMDAr, _OIw, _O, _St, _CT, _Tag),
-    (
-        (lambda: schemas.STRING, {_aQN: _TGMDI, _sN: _tGMDI}),
-        (lambda: schemas.STRING, {_aQN: _TGI, _sN: _tGI}),
-        (lambda: schemas.STRING, {_aQN: _TGMDAr, _sN: _tGMDA}),
-        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-        (TRANSIT_GATEWAY_MULTICAST_DOMAIN_OPTIONS, {_aQN: _O, _sN: _o}),
-        (TRANSIT_GATEWAY_MULTICAST_DOMAIN_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.DATE_TIME, {_aQN: _CT, _sN: _cT}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-NETWORK_FUNCTION_ATTACHMENT_AZ_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _NFAAZIL,
-    0,
-    (_me,),
-    ((lambda: schemas.STRING, {_sN: _i}),),
-)
-
-NETWORK_FUNCTION_ATTACHMENT_AZ_NAME_LIST: StaticSchema = (
-    16,
-    n0,
-    _NFAAZNL,
-    0,
-    (_me,),
-    ((lambda: schemas.STRING, {_sN: _i}),),
-)
-
-CREATE_TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGNFAI,
-    {_sSI: _cCTGNFAR, _sm: None},
-    (_TGI, _SN, _AZv, _AZIv, _TSa, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (NETWORK_FUNCTION_ATTACHMENT_AZ_NAME_LIST, {_sN: _AZ}),
-        (NETWORK_FUNCTION_ATTACHMENT_AZ_ID_LIST, {_sN: _AZI}),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGNFAO,
-    {_sSI: _cCTGNFARo, _smit: None},
-    (_TGNFA,),
-    (
-        (
-            lambda: TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT,
-            {_aQN: _TGNFA, _sN: _tGNFA},
-        ),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT: StaticOperationSchema = (
-    23,
-    n0,
-    _CTGNFA,
-    0,
-    CREATE_TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT_INPUT,
-    CREATE_TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT_OUTPUT,
-    (),
-)
-
-TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT: StaticSchema = (
-    18,
-    n0,
-    _TGNFA,
-    0,
-    (_TGAI, _TGI, _TGOI, _ROI, _RIe, _AZv, _AZIv, _St, _CT, _Tag),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID, {_aQN: _TGAI, _sN: _tGAI}),
-        (lambda: schemas.STRING, {_aQN: _TGI, _sN: _tGI}),
-        (lambda: schemas.STRING, {_aQN: _TGOI, _sN: _tGOI}),
-        (lambda: schemas.STRING, {_aQN: _ROI, _sN: _rOI}),
-        (lambda: schemas.STRING, {_aQN: _RIe, _sN: _rI}),
-        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _AZS, _sN: _aZS}),
-        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _AZIS, _sN: _aZIS}),
-        (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CT, _sN: _cT}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_PEERING_ATTACHMENT_REQUEST_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _CTGPARO,
-    0,
-    (_DRy, _AMR, _MRM),
-    (
-        (lambda: schemas.DYNAMIC_ROUTING_VALUE, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (
-            lambda: (
-                schemas.TRANSIT_GATEWAY_PEERING_ATTACHMENT_MULTIPATH_RESILIENCE_MODE
-            ),
-            0,
-        ),
-    ),
-)
-
-TRANSIT_ASSOCIATION_GATEWAY_ID: StaticSchema = (3, n0, _TAGI, 0)
-
-CREATE_TRANSIT_GATEWAY_PEERING_ATTACHMENT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGPAI,
-    {_sSI: _cCTGPAR, _sm: None},
-    (_TGI, _PTGI, _PAI, _PRee, _O, _TSa, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (TRANSIT_ASSOCIATION_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (CREATE_TRANSIT_GATEWAY_PEERING_ATTACHMENT_REQUEST_OPTIONS, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_PEERING_ATTACHMENT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGPAO,
-    {_sSI: _cCTGPARo, _smit: None},
-    (_TGPA,),
-    ((lambda: schemas.TRANSIT_GATEWAY_PEERING_ATTACHMENT, {_aQN: _TGPA, _sN: _tGPA}),),
-)
-
-CREATE_TRANSIT_GATEWAY_PEERING_ATTACHMENT: StaticOperationSchema = (
-    23,
-    n0,
-    _CTGPA,
-    0,
-    CREATE_TRANSIT_GATEWAY_PEERING_ATTACHMENT_INPUT,
-    CREATE_TRANSIT_GATEWAY_PEERING_ATTACHMENT_OUTPUT,
-    (),
-)
-
-CREATE_TRANSIT_GATEWAY_POLICY_TABLE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGPTI,
-    {_sSI: _cCTGPTR, _sm: None},
-    (_TGI, _TSa, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_POLICY_TABLE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGPTO,
-    {_sSI: _cCTGPTRo, _smit: None},
-    (_TGPT,),
-    ((lambda: TRANSIT_GATEWAY_POLICY_TABLE, {_aQN: _TGPT, _sN: _tGPT}),),
-)
-
-CREATE_TRANSIT_GATEWAY_POLICY_TABLE: StaticOperationSchema = (
-    23,
-    n0,
-    _CTGPT,
-    0,
-    CREATE_TRANSIT_GATEWAY_POLICY_TABLE_INPUT,
-    CREATE_TRANSIT_GATEWAY_POLICY_TABLE_OUTPUT,
-    (),
-)
-
-TRANSIT_GATEWAY_POLICY_TABLE_STATE: StaticSchema = (
-    14,
-    n0,
-    _TGPTS,
-    0,
-    (_p, _av, _de, _del),
-    ((-1, {_sV: _p}), (-1, {_sV: _av}), (-1, {_sV: _de}), (-1, {_sV: _del})),
-)
-
-TRANSIT_GATEWAY_POLICY_TABLE: StaticSchema = (
-    18,
-    n0,
-    _TGPT,
-    0,
-    (_TGPTI, _TGI, _St, _CT, _Tag),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ID, {_aQN: _TGPTI, _sN: _tGPTI}),
-        (lambda: schemas.TRANSIT_GATEWAY_ID, {_aQN: _TGI, _sN: _tGI}),
-        (TRANSIT_GATEWAY_POLICY_TABLE_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.DATE_TIME, {_aQN: _CT, _sN: _cT}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-TRANSIT_GATEWAY_REQUEST_POLICY_RULE_META_DATA: StaticSchema = (
-    18,
-    n0,
-    _TGRPRMD,
-    0,
-    (_MDK, _MDV),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-TRANSIT_GATEWAY_REQUEST_POLICY_RULE: StaticSchema = (
-    18,
-    n0,
-    _TGRPR,
-    0,
-    (_SCB, _SPR, _DCB, _DPR, _P, _MD),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (TRANSIT_GATEWAY_REQUEST_POLICY_RULE_META_DATA, 0),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGPTEI,
-    {_sSI: _cCTGPTER, _sm: None},
-    (_TGPTI, _PRNo, _PRol, _TRTI, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (TRANSIT_GATEWAY_REQUEST_POLICY_RULE, 0),
-        (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGPTEO,
-    {_sSI: _cCTGPTERo, _smit: None},
-    (_TGPTE,),
-    ((lambda: TRANSIT_GATEWAY_POLICY_TABLE_ENTRY, {_aQN: _TGPTE, _sN: _tGPTE}),),
-)
-
-CREATE_TRANSIT_GATEWAY_POLICY_TABLE_ENTRY: StaticOperationSchema = (
-    23,
-    n0,
-    _CTGPTE,
-    0,
-    CREATE_TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_INPUT,
-    CREATE_TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_OUTPUT,
-    (),
-)
-
-TRANSIT_GATEWAY_POLICY_RULE_META_DATA: StaticSchema = (
-    18,
-    n0,
-    _TGPRMD,
-    0,
-    (_MDK, _MDV),
-    (
-        (lambda: schemas.STRING, {_aQN: _MDK, _sN: _mDK}),
-        (lambda: schemas.STRING, {_aQN: _MDV, _sN: _mDV}),
-    ),
-)
-
-TRANSIT_GATEWAY_POLICY_RULE: StaticSchema = (
-    18,
-    n0,
-    _TGPR,
-    0,
-    (_SCB, _SPR, _DCB, _DPR, _P, _MD),
-    (
-        (lambda: schemas.STRING, {_aQN: _SCB, _sN: _sCB}),
-        (lambda: schemas.STRING, {_aQN: _SPR, _sN: _sPR}),
-        (lambda: schemas.STRING, {_aQN: _DCB, _sN: _dCB}),
-        (lambda: schemas.STRING, {_aQN: _DPR, _sN: _dPR}),
-        (lambda: schemas.STRING, {_aQN: _P, _sN: _pro}),
-        (TRANSIT_GATEWAY_POLICY_RULE_META_DATA, {_aQN: _MD, _sN: _mD}),
-    ),
-)
-
-TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_STATE: StaticSchema = (
-    14,
-    n0,
-    _TGPTES,
-    0,
-    (_act, _del),
-    ((-1, {_sV: _act}), (-1, {_sV: _del})),
-)
-
-TRANSIT_GATEWAY_POLICY_TABLE_ENTRY: StaticSchema = (
-    18,
-    n0,
-    _TGPTE,
-    0,
-    (_PRNo, _PRol, _TRTI, _St),
-    (
-        (lambda: schemas.STRING, {_aQN: _PRNo, _sN: _pRNo}),
-        (TRANSIT_GATEWAY_POLICY_RULE, {_aQN: _PRol, _sN: _pRo}),
-        (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_aQN: _TRTI, _sN: _tRTI}),
-        (TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_STATE, {_aQN: _St, _sN: _st}),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGPLRI,
-    {_sSI: _cCTGPLRR, _sm: None},
-    (_TGRTI, _PLI, _TGAI, _Bl, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.PREFIX_LIST_RESOURCE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGPLRO,
-    {_sSI: _cCTGPLRRo, _smit: None},
-    (_TGPLR,),
-    (
-        (
-            lambda: schemas.TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE,
-            {_aQN: _TGPLR, _sN: _tGPLR},
-        ),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE: StaticOperationSchema = (
-    23,
-    n0,
-    _CTGPLR,
-    0,
-    CREATE_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE_INPUT,
-    CREATE_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE_OUTPUT,
-    (),
-)
-
-TRANSIT_GATEWAY_MAX_RESULTS: StaticSchema = (7, n0, _TGMR, 0)
+TRAFFIC_MIRROR_SESSION_ID: StaticSchema = (3, n0, _TMSI, 0)

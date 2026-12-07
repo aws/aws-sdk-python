@@ -112,6 +112,8 @@ from ..models import (
     ToolConfigurationDict,
     Transformation,
     TransformationDict,
+    TrustedIdentitySource,
+    TrustedIdentitySourceDict,
     UnfulfilledNodeInputFlowValidationDetails,
     UnknownConnectionConditionFlowValidationDetails,
     UnknownConnectionSourceFlowValidationDetails,
@@ -2808,6 +2810,24 @@ class CreateKnowledgeBaseInput(_SerdeShape):
     Contains details about the configuration of the vector database used for
     the knowledge base.
     """
+    user_context_mode_for_retrieval: str | None = ...
+    """
+    Specifies the end-user identity that you want the knowledge base to use
+    to filter retrieval results by document access controls. If you don't
+    specify a value, the knowledge base uses `API_INPUT_ONLY`.
+    """
+    trusted_identity_sources: list[TrustedIdentitySource] | None = ...
+    """
+    Specifies up to 5 identity sources that you want the knowledge base to
+    trust for identity-enhanced sessions. An identity source is an AWS IAM
+    Identity Center identity store or an AWS Identity and Access Management
+    (IAM) identity provider.
+
+    By default, the knowledge base trusts sessions from an identity store or
+    identity provider in your account. Use this list to also trust identity
+    sources in other accounts. The list applies only when
+    `userContextModeForRetrieval` isn't `API_INPUT_ONLY`.
+    """
     tags: dict[str, str] | None = ...
     """
     Specify the key-value pairs for the tags that you want to attach to your
@@ -2844,6 +2864,26 @@ class CreateKnowledgeBaseInputDict(TypedDict, total=False):
     """
     Contains details about the configuration of the vector database used for
     the knowledge base.
+    """
+    user_context_mode_for_retrieval: str | None
+    """
+    Specifies the end-user identity that you want the knowledge base to use
+    to filter retrieval results by document access controls. If you don't
+    specify a value, the knowledge base uses `API_INPUT_ONLY`.
+    """
+    trusted_identity_sources: (
+        Sequence[TrustedIdentitySource | TrustedIdentitySourceDict] | None
+    )
+    """
+    Specifies up to 5 identity sources that you want the knowledge base to
+    trust for identity-enhanced sessions. An identity source is an AWS IAM
+    Identity Center identity store or an AWS Identity and Access Management
+    (IAM) identity provider.
+
+    By default, the knowledge base trusts sessions from an identity store or
+    identity provider in your account. Use this list to also trust identity
+    sources in other accounts. The list applies only when
+    `userContextModeForRetrieval` isn't `API_INPUT_ONLY`.
     """
     tags: Mapping[str, str] | None
     """
@@ -7705,6 +7745,17 @@ class KnowledgeBase(_SerdeShape):
     `UPDATE_UNSUCCESSFUL`, the field configurations revert to their previous
     values, and `failureReasons` describes the cause. You can retry the
     update from `UPDATE_UNSUCCESSFUL`.
+    """
+    user_context_mode_for_retrieval: str | None = ...
+    """
+    The end-user identity that your knowledge base uses to filter retrieval
+    results by document access controls.
+    """
+    trusted_identity_sources: list[TrustedIdentitySource] | None = ...
+    """
+    The identity sources that your knowledge base trusts for
+    identity-enhanced sessions, in addition to identity sources in your
+    account.
     """
 
 @dataclass(kw_only=True)

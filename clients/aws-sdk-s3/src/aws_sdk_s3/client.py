@@ -55,6 +55,7 @@ if TYPE_CHECKING:
         GetBucketAclOutput,
         GetBucketAnalyticsConfigurationOutput,
         GetBucketCorsOutput,
+        GetBucketDefaultStorageClassOutput,
         GetBucketEncryptionOutput,
         GetBucketIntelligentTieringConfigurationOutput,
         GetBucketInventoryConfigurationOutput,
@@ -82,6 +83,7 @@ if TYPE_CHECKING:
         GetObjectRetentionOutput,
         GetObjectTaggingOutput,
         GetObjectTorrentOutput,
+        GetPartOutput,
         GetPublicAccessBlockOutput,
         HeadBucketOutput,
         HeadObjectOutput,
@@ -102,6 +104,7 @@ if TYPE_CHECKING:
         PutBucketAclOutput,
         PutBucketAnalyticsConfigurationOutput,
         PutBucketCorsOutput,
+        PutBucketDefaultStorageClassOutput,
         PutBucketEncryptionOutput,
         PutBucketIntelligentTieringConfigurationOutput,
         PutBucketInventoryConfigurationOutput,
@@ -3883,6 +3886,71 @@ class S3Client(Client[S3Config]):
         )
 
     @_overload
+    def get_bucket_default_storage_class(
+        self,
+        request: _models.GetBucketDefaultStorageClassInput
+        | _models.GetBucketDefaultStorageClassInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetBucketDefaultStorageClassOutput: ...
+
+    @_overload
+    def get_bucket_default_storage_class(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetBucketDefaultStorageClassInputDict],
+    ) -> GetBucketDefaultStorageClassOutput:
+        """
+        Note:
+            This operation is not supported for directory buckets.
+
+        Returns the default storage class of the general purpose bucket. Amazon
+        S3 uses the default storage class for new objects that you write to the
+        bucket without the `x-amz-storage-class` request header. If you haven't
+        set a default storage class for the bucket, Amazon S3 returns
+        `STANDARD`. For more information, see [Setting the default storage class
+        for a
+        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html)
+        in the *Amazon S3 User Guide*.
+
+        To use this operation, you must have the
+        `s3:GetBucketDefaultStorageClass` permission.
+
+        The following operations are related to `GetBucketDefaultStorageClass`:
+
+        - [PutBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html)
+
+        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+
+        - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+
+        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetBucketDefaultStorageClassOutput`.
+        """
+
+    def get_bucket_default_storage_class(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetBucketDefaultStorageClassOutput:
+        return self._invoke(
+            self._select_input(_models.GET_BUCKET_DEFAULT_STORAGE_CLASS, args, kwargs),
+            _models.GET_BUCKET_DEFAULT_STORAGE_CLASS,
+            [],
+            plugins,
+        )
+
+    @_overload
     def get_bucket_encryption(
         self,
         request: _models.GetBucketEncryptionInput
@@ -6295,6 +6363,143 @@ class S3Client(Client[S3Config]):
         )
 
     @_overload
+    def get_part(
+        self,
+        request: _models.GetPartInput | _models.GetPartInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetPartOutput: ...
+
+    @_overload
+    def get_part(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetPartInputDict],
+    ) -> GetPartOutput:
+        """
+        Retrieves a single part of an in-progress or completed multipart upload.
+
+        Before retrieving any part corresponding to an upload ID, a multipart
+        upload must be initiated (see
+        [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)).
+        In response to the initiate request, S3 returns an upload ID, a unique
+        identifier that must be included in the `GetPart` request.
+
+        Part numbers can be any number from 1 to 10,000, inclusive. A part
+        number uniquely identifies a part and also defines its position within
+        the object being created.
+
+        The `GetPart` request must specify the full key name for the object. To
+        retrieve a specific range of bytes from a part, use the `Range` header
+        to specify the byte range (for example, `bytes=0-9`).
+
+        Both the virtual-hosted-style requests and the path-style requests are
+        supported. For a virtual hosted-style request example, the object
+        `photos/2006/February/sample.jpg` is specified as
+        `/photos/2006/February/sample.jpg`. For a path-style request example,
+        the object `photos/2006/February/sample.jpg` in the bucket named
+        `examplebucket` is specified as
+        `/examplebucket/photos/2006/February/sample.jpg`. For more information
+        about request types, see [HTTP Host Header Bucket
+        Specification](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingSpecifyBucket)
+        in the *Amazon S3 User Guide*.
+
+        Permissions
+
+        :   **General purpose bucket permissions** - The `s3:GetObject`
+            permission is required to use `GetPart` for unversioned objects or
+            uploads. For versioned objects or uploads, the `s3:GetObjectVersion`
+            permission is required instead. For all requests to in-progress
+            multipart uploads, the `s3:GetIncompleteUpload` permission is also
+            required. For more information, see [Specifying permissions in a
+            policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
+            in the *Amazon S3 User Guide*.
+
+        Storage classes
+
+        :   For completed multipart uploads, `GetPart` does not support
+            retrieving a part from an object that is stored in the S3 Glacier
+            Flexible Retrieval storage class, the S3 Glacier Deep Archive
+            storage class, or the S3 Intelligent-Tiering storage class. Such
+            requests will return an `InvalidObjectState` error. Restoring is not
+            supported for `GetPart`. For more information about storage classes,
+            see [Using Amazon S3 storage
+            classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
+            in the *Amazon S3 User Guide*.
+
+        Encryption
+
+        :   Encryption request headers, like `x-amz-server-side-encryption`,
+            should not be sent for the `GetPart` requests, if your object uses
+            server-side encryption with Amazon S3 managed encryption keys
+            (SSE-S3), server-side encryption with Key Management Service (KMS)
+            keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web
+            Services KMS keys (DSSE-KMS). If you include the header in your
+            `GetPart` requests for the object that uses these types of keys,
+            you'll get an HTTP `400 Bad Request` error.
+
+            Server-side encryption with customer-provided keys (SSE-C) is not
+            supported for `GetPart`.
+
+        Note:
+            `GetPart` is only supported for Amazon S3 general purpose buckets. It is
+            not supported for [Amazon S3 on
+            Outposts](https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html),
+            [S3 directory
+            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html),
+            and [S3 Access
+            Points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html).
+
+            `GetPart` is only supported for multipart uploads that were initiated
+            after November 29, 2026, 00:00 UTC. `GetPart` is also not supported for
+            multipart uploads completed with non-consecutive part numbers. Use
+            [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+            instead.
+
+        The following operations are related to `GetPart`:
+
+        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+
+        - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
+
+        - [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+
+        - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
+
+        - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
+
+        - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html)
+
+        Warning:
+            You must URL encode any signed header values that contain spaces. For
+            example, if your header value is `my file.txt`, containing two spaces
+            after `my`, you must URL encode this value to `my%20%20file.txt`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetPartOutput`.
+        """
+
+    def get_part(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetPartOutput:
+        return self._invoke(
+            self._select_input(_models.GET_PART, args, kwargs),
+            _models.GET_PART,
+            [],
+            plugins,
+        )
+
+    @_overload
     def get_public_access_block(
         self,
         request: _models.GetPublicAccessBlockInput
@@ -8439,6 +8644,77 @@ class S3Client(Client[S3Config]):
         return self._invoke(
             self._select_input(_models.PUT_BUCKET_CORS, args, kwargs),
             _models.PUT_BUCKET_CORS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_bucket_default_storage_class(
+        self,
+        request: _models.PutBucketDefaultStorageClassInput
+        | _models.PutBucketDefaultStorageClassInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutBucketDefaultStorageClassOutput: ...
+
+    @_overload
+    def put_bucket_default_storage_class(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutBucketDefaultStorageClassInputDict],
+    ) -> PutBucketDefaultStorageClassOutput:
+        """
+        Note:
+            This operation is not supported for directory buckets.
+
+        Sets the default storage class of the general purpose bucket. Amazon S3
+        uses the default storage class for new objects that you write to the
+        bucket without the `x-amz-storage-class` request header. A storage class
+        that you specify on the write request takes precedence over the bucket
+        default. For more information, see [Setting the default storage class
+        for a
+        bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html)
+        in the *Amazon S3 User Guide*.
+
+        Changing the default storage class applies only to objects that you
+        write after you change it. Amazon S3 doesn't change the storage class
+        of objects that are already in the bucket. There is no operation to
+        delete the default storage class. To revert the bucket to its original
+        default, set the storage class to `STANDARD`.
+
+        To use this operation, you must have the
+        `s3:PutBucketDefaultStorageClass` permission.
+
+        The following operations are related to `PutBucketDefaultStorageClass`:
+
+        - [GetBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html)
+
+        - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+
+        - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+
+        - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutBucketDefaultStorageClassOutput`.
+        """
+
+    def put_bucket_default_storage_class(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutBucketDefaultStorageClassOutput:
+        return self._invoke(
+            self._select_input(_models.PUT_BUCKET_DEFAULT_STORAGE_CLASS, args, kwargs),
+            _models.PUT_BUCKET_DEFAULT_STORAGE_CLASS,
             [],
             plugins,
         )

@@ -21,6 +21,9 @@ from ._private.models_0 import (
     AgreementAvailability as AgreementAvailability,
     AgreementStatus as AgreementStatus,
     ApplicationType as ApplicationType,
+    ArchiveProjectInput as ArchiveProjectInput,
+    ArchiveProjectInputDict as ArchiveProjectInputDict,
+    ArchiveProjectOutput as ArchiveProjectOutput,
     AttributeType as AttributeType,
     AuthorizationStatus as AuthorizationStatus,
     AutomatedEvaluationConfig as AutomatedEvaluationConfig,
@@ -319,6 +322,9 @@ from ._private.models_0 import (
     CreateModelInvocationJobInput as CreateModelInvocationJobInput,
     CreateModelInvocationJobInputDict as CreateModelInvocationJobInputDict,
     CreateModelInvocationJobOutput as CreateModelInvocationJobOutput,
+    CreateProjectInput as CreateProjectInput,
+    CreateProjectInputDict as CreateProjectInputDict,
+    CreateProjectOutput as CreateProjectOutput,
     CreatePromptRouterInput as CreatePromptRouterInput,
     CreatePromptRouterInputDict as CreatePromptRouterInputDict,
     CreatePromptRouterOutput as CreatePromptRouterOutput,
@@ -354,6 +360,15 @@ from ._private.models_0 import (
     CustomModelUnits as CustomModelUnits,
     DataProcessingDetails as DataProcessingDetails,
     DataRetentionMode as DataRetentionMode,
+    DataRetentionStorageConfiguration as DataRetentionStorageConfiguration,
+    DataRetentionStorageConfigurationDict as DataRetentionStorageConfigurationDict,
+    DataRetentionStorageDestination as DataRetentionStorageDestination,
+    DataRetentionStorageModelProvider as DataRetentionStorageModelProvider,
+    DataRetentionStorageResourceStatus as DataRetentionStorageResourceStatus,
+    DataRetentionStorageScope as DataRetentionStorageScope,
+    DeleteAccountDataRetentionStorageInput as DeleteAccountDataRetentionStorageInput,
+    DeleteAccountDataRetentionStorageInputDict as DeleteAccountDataRetentionStorageInputDict,
+    DeleteAccountDataRetentionStorageOutput as DeleteAccountDataRetentionStorageOutput,
     DeleteAutomatedReasoningPolicyBuildWorkflowInput as DeleteAutomatedReasoningPolicyBuildWorkflowInput,
     DeleteAutomatedReasoningPolicyBuildWorkflowInputDict as DeleteAutomatedReasoningPolicyBuildWorkflowInputDict,
     DeleteAutomatedReasoningPolicyBuildWorkflowOutput as DeleteAutomatedReasoningPolicyBuildWorkflowOutput,
@@ -390,6 +405,12 @@ from ._private.models_0 import (
     DeleteModelInvocationLoggingConfigurationInput as DeleteModelInvocationLoggingConfigurationInput,
     DeleteModelInvocationLoggingConfigurationInputDict as DeleteModelInvocationLoggingConfigurationInputDict,
     DeleteModelInvocationLoggingConfigurationOutput as DeleteModelInvocationLoggingConfigurationOutput,
+    DeleteOrganizationDataRetentionStorageInput as DeleteOrganizationDataRetentionStorageInput,
+    DeleteOrganizationDataRetentionStorageInputDict as DeleteOrganizationDataRetentionStorageInputDict,
+    DeleteOrganizationDataRetentionStorageOutput as DeleteOrganizationDataRetentionStorageOutput,
+    DeleteProjectDataRetentionStorageInput as DeleteProjectDataRetentionStorageInput,
+    DeleteProjectDataRetentionStorageInputDict as DeleteProjectDataRetentionStorageInputDict,
+    DeleteProjectDataRetentionStorageOutput as DeleteProjectDataRetentionStorageOutput,
     DeletePromptRouterInput as DeletePromptRouterInput,
     DeletePromptRouterInputDict as DeletePromptRouterInputDict,
     DeletePromptRouterOutput as DeletePromptRouterOutput,
@@ -482,6 +503,9 @@ from ._private.models_0 import (
     ExportAutomatedReasoningPolicyVersionOutput as ExportAutomatedReasoningPolicyVersionOutput,
     ExternalSource as ExternalSource,
     ExternalSourceDict as ExternalSourceDict,
+)
+
+from ._private.models_1 import (
     ExternalSourcesGenerationConfiguration as ExternalSourcesGenerationConfiguration,
     ExternalSourcesGenerationConfigurationDict as ExternalSourcesGenerationConfigurationDict,
     ExternalSourcesRetrieveAndGenerateConfiguration as ExternalSourcesRetrieveAndGenerateConfiguration,
@@ -501,12 +525,12 @@ from ._private.models_0 import (
     GetAccountDataRetentionInput as GetAccountDataRetentionInput,
     GetAccountDataRetentionInputDict as GetAccountDataRetentionInputDict,
     GetAccountDataRetentionOutput as GetAccountDataRetentionOutput,
+    GetAccountDataRetentionStorageInput as GetAccountDataRetentionStorageInput,
+    GetAccountDataRetentionStorageInputDict as GetAccountDataRetentionStorageInputDict,
+    GetAccountDataRetentionStorageOutput as GetAccountDataRetentionStorageOutput,
     GetAdvancedPromptOptimizationJobInput as GetAdvancedPromptOptimizationJobInput,
     GetAdvancedPromptOptimizationJobInputDict as GetAdvancedPromptOptimizationJobInputDict,
     GetAdvancedPromptOptimizationJobOutput as GetAdvancedPromptOptimizationJobOutput,
-)
-
-from ._private.models_1 import (
     GetAutomatedReasoningPolicyAnnotationsInput as GetAutomatedReasoningPolicyAnnotationsInput,
     GetAutomatedReasoningPolicyAnnotationsInputDict as GetAutomatedReasoningPolicyAnnotationsInputDict,
     GetAutomatedReasoningPolicyAnnotationsOutput as GetAutomatedReasoningPolicyAnnotationsOutput,
@@ -570,6 +594,15 @@ from ._private.models_1 import (
     GetModelInvocationLoggingConfigurationInput as GetModelInvocationLoggingConfigurationInput,
     GetModelInvocationLoggingConfigurationInputDict as GetModelInvocationLoggingConfigurationInputDict,
     GetModelInvocationLoggingConfigurationOutput as GetModelInvocationLoggingConfigurationOutput,
+    GetOrganizationDataRetentionStorageInput as GetOrganizationDataRetentionStorageInput,
+    GetOrganizationDataRetentionStorageInputDict as GetOrganizationDataRetentionStorageInputDict,
+    GetOrganizationDataRetentionStorageOutput as GetOrganizationDataRetentionStorageOutput,
+    GetProjectDataRetentionStorageInput as GetProjectDataRetentionStorageInput,
+    GetProjectDataRetentionStorageInputDict as GetProjectDataRetentionStorageInputDict,
+    GetProjectDataRetentionStorageOutput as GetProjectDataRetentionStorageOutput,
+    GetProjectInput as GetProjectInput,
+    GetProjectInputDict as GetProjectInputDict,
+    GetProjectOutput as GetProjectOutput,
     GetPromptRouterInput as GetPromptRouterInput,
     GetPromptRouterInputDict as GetPromptRouterInputDict,
     GetPromptRouterOutput as GetPromptRouterOutput,
@@ -579,6 +612,18 @@ from ._private.models_1 import (
     GetResourcePolicyInput as GetResourcePolicyInput,
     GetResourcePolicyInputDict as GetResourcePolicyInputDict,
     GetResourcePolicyOutput as GetResourcePolicyOutput,
+    GetTrustedAccessProgramAccountEnrollmentInput as GetTrustedAccessProgramAccountEnrollmentInput,
+    GetTrustedAccessProgramAccountEnrollmentInputDict as GetTrustedAccessProgramAccountEnrollmentInputDict,
+    GetTrustedAccessProgramAccountEnrollmentOutput as GetTrustedAccessProgramAccountEnrollmentOutput,
+    GetTrustedAccessProgramInput as GetTrustedAccessProgramInput,
+    GetTrustedAccessProgramInputDict as GetTrustedAccessProgramInputDict,
+    GetTrustedAccessProgramOrganizationEnrollmentInput as GetTrustedAccessProgramOrganizationEnrollmentInput,
+    GetTrustedAccessProgramOrganizationEnrollmentInputDict as GetTrustedAccessProgramOrganizationEnrollmentInputDict,
+    GetTrustedAccessProgramOrganizationEnrollmentOutput as GetTrustedAccessProgramOrganizationEnrollmentOutput,
+    GetTrustedAccessProgramOutput as GetTrustedAccessProgramOutput,
+    GetTrustedAccessProgramProjectEnrollmentInput as GetTrustedAccessProgramProjectEnrollmentInput,
+    GetTrustedAccessProgramProjectEnrollmentInputDict as GetTrustedAccessProgramProjectEnrollmentInputDict,
+    GetTrustedAccessProgramProjectEnrollmentOutput as GetTrustedAccessProgramProjectEnrollmentOutput,
     GetUseCaseForModelAccessInput as GetUseCaseForModelAccessInput,
     GetUseCaseForModelAccessInputDict as GetUseCaseForModelAccessInputDict,
     GetUseCaseForModelAccessOutput as GetUseCaseForModelAccessOutput,
@@ -767,6 +812,9 @@ from ._private.models_1 import (
     ListModelInvocationJobsInput as ListModelInvocationJobsInput,
     ListModelInvocationJobsInputDict as ListModelInvocationJobsInputDict,
     ListModelInvocationJobsOutput as ListModelInvocationJobsOutput,
+    ListProjectsInput as ListProjectsInput,
+    ListProjectsInputDict as ListProjectsInputDict,
+    ListProjectsOutput as ListProjectsOutput,
     ListPromptRoutersInput as ListPromptRoutersInput,
     ListPromptRoutersInputDict as ListPromptRoutersInputDict,
     ListPromptRoutersOutput as ListPromptRoutersOutput,
@@ -776,6 +824,9 @@ from ._private.models_1 import (
     ListTagsForResourceInput as ListTagsForResourceInput,
     ListTagsForResourceInputDict as ListTagsForResourceInputDict,
     ListTagsForResourceOutput as ListTagsForResourceOutput,
+    ListTrustedAccessProgramsInput as ListTrustedAccessProgramsInput,
+    ListTrustedAccessProgramsInputDict as ListTrustedAccessProgramsInputDict,
+    ListTrustedAccessProgramsOutput as ListTrustedAccessProgramsOutput,
     LoggingConfig as LoggingConfig,
     LoggingConfigDict as LoggingConfigDict,
     MarketplaceModelEndpoint as MarketplaceModelEndpoint,
@@ -834,6 +885,10 @@ from ._private.models_1 import (
     PerformanceConfiguration as PerformanceConfiguration,
     PerformanceConfigurationDict as PerformanceConfigurationDict,
     PricingTerm as PricingTerm,
+    ProjectDataRetention as ProjectDataRetention,
+    ProjectDataRetentionDict as ProjectDataRetentionDict,
+    ProjectStatus as ProjectStatus,
+    ProjectSummary as ProjectSummary,
     PromptRouterStatus as PromptRouterStatus,
     PromptRouterSummary as PromptRouterSummary,
     PromptRouterTargetModel as PromptRouterTargetModel,
@@ -846,15 +901,36 @@ from ._private.models_1 import (
     PutAccountDataRetentionInput as PutAccountDataRetentionInput,
     PutAccountDataRetentionInputDict as PutAccountDataRetentionInputDict,
     PutAccountDataRetentionOutput as PutAccountDataRetentionOutput,
+)
+
+from ._private.models_2 import (
+    PutAccountDataRetentionStorageInput as PutAccountDataRetentionStorageInput,
+    PutAccountDataRetentionStorageInputDict as PutAccountDataRetentionStorageInputDict,
+    PutAccountDataRetentionStorageOutput as PutAccountDataRetentionStorageOutput,
     PutEnforcedGuardrailConfigurationInput as PutEnforcedGuardrailConfigurationInput,
     PutEnforcedGuardrailConfigurationInputDict as PutEnforcedGuardrailConfigurationInputDict,
     PutEnforcedGuardrailConfigurationOutput as PutEnforcedGuardrailConfigurationOutput,
     PutModelInvocationLoggingConfigurationInput as PutModelInvocationLoggingConfigurationInput,
     PutModelInvocationLoggingConfigurationInputDict as PutModelInvocationLoggingConfigurationInputDict,
     PutModelInvocationLoggingConfigurationOutput as PutModelInvocationLoggingConfigurationOutput,
+    PutOrganizationDataRetentionStorageInput as PutOrganizationDataRetentionStorageInput,
+    PutOrganizationDataRetentionStorageInputDict as PutOrganizationDataRetentionStorageInputDict,
+    PutOrganizationDataRetentionStorageOutput as PutOrganizationDataRetentionStorageOutput,
+    PutProjectDataRetentionStorageInput as PutProjectDataRetentionStorageInput,
+    PutProjectDataRetentionStorageInputDict as PutProjectDataRetentionStorageInputDict,
+    PutProjectDataRetentionStorageOutput as PutProjectDataRetentionStorageOutput,
     PutResourcePolicyInput as PutResourcePolicyInput,
     PutResourcePolicyInputDict as PutResourcePolicyInputDict,
     PutResourcePolicyOutput as PutResourcePolicyOutput,
+    PutTrustedAccessProgramAccountEnrollmentInput as PutTrustedAccessProgramAccountEnrollmentInput,
+    PutTrustedAccessProgramAccountEnrollmentInputDict as PutTrustedAccessProgramAccountEnrollmentInputDict,
+    PutTrustedAccessProgramAccountEnrollmentOutput as PutTrustedAccessProgramAccountEnrollmentOutput,
+    PutTrustedAccessProgramOrganizationEnrollmentInput as PutTrustedAccessProgramOrganizationEnrollmentInput,
+    PutTrustedAccessProgramOrganizationEnrollmentInputDict as PutTrustedAccessProgramOrganizationEnrollmentInputDict,
+    PutTrustedAccessProgramOrganizationEnrollmentOutput as PutTrustedAccessProgramOrganizationEnrollmentOutput,
+    PutTrustedAccessProgramProjectEnrollmentInput as PutTrustedAccessProgramProjectEnrollmentInput,
+    PutTrustedAccessProgramProjectEnrollmentInputDict as PutTrustedAccessProgramProjectEnrollmentInputDict,
+    PutTrustedAccessProgramProjectEnrollmentOutput as PutTrustedAccessProgramProjectEnrollmentOutput,
     PutUseCaseForModelAccessInput as PutUseCaseForModelAccessInput,
     PutUseCaseForModelAccessInputDict as PutUseCaseForModelAccessInputDict,
     PutUseCaseForModelAccessOutput as PutUseCaseForModelAccessOutput,
@@ -963,9 +1039,6 @@ from ._private.models_1 import (
     SelectiveContentGuarding as SelectiveContentGuarding,
     SelectiveContentGuardingDict as SelectiveContentGuardingDict,
     SelectiveGuardingMode as SelectiveGuardingMode,
-)
-
-from ._private.models_2 import (
     ServiceQuotaExceededException as ServiceQuotaExceededException,
     ServiceUnavailableException as ServiceUnavailableException,
     SortByProvisionedModels as SortByProvisionedModels,
@@ -978,6 +1051,15 @@ from ._private.models_2 import (
     StartAutomatedReasoningPolicyTestWorkflowInput as StartAutomatedReasoningPolicyTestWorkflowInput,
     StartAutomatedReasoningPolicyTestWorkflowInputDict as StartAutomatedReasoningPolicyTestWorkflowInputDict,
     StartAutomatedReasoningPolicyTestWorkflowOutput as StartAutomatedReasoningPolicyTestWorkflowOutput,
+    StartTrustedAccessProgramAccountApplicationInput as StartTrustedAccessProgramAccountApplicationInput,
+    StartTrustedAccessProgramAccountApplicationInputDict as StartTrustedAccessProgramAccountApplicationInputDict,
+    StartTrustedAccessProgramAccountApplicationOutput as StartTrustedAccessProgramAccountApplicationOutput,
+    StartTrustedAccessProgramOrganizationApplicationInput as StartTrustedAccessProgramOrganizationApplicationInput,
+    StartTrustedAccessProgramOrganizationApplicationInputDict as StartTrustedAccessProgramOrganizationApplicationInputDict,
+    StartTrustedAccessProgramOrganizationApplicationOutput as StartTrustedAccessProgramOrganizationApplicationOutput,
+    StartTrustedAccessProgramProjectApplicationInput as StartTrustedAccessProgramProjectApplicationInput,
+    StartTrustedAccessProgramProjectApplicationInputDict as StartTrustedAccessProgramProjectApplicationInputDict,
+    StartTrustedAccessProgramProjectApplicationOutput as StartTrustedAccessProgramProjectApplicationOutput,
     Status as Status,
     StatusDetails as StatusDetails,
     StopAdvancedPromptOptimizationJobInput as StopAdvancedPromptOptimizationJobInput,
@@ -1009,6 +1091,16 @@ from ._private.models_2 import (
     TrainingDataConfigDict as TrainingDataConfigDict,
     TrainingDetails as TrainingDetails,
     TrainingMetrics as TrainingMetrics,
+    TrustedAccessProgramApplicationResultProviderHandoff as TrustedAccessProgramApplicationResultProviderHandoff,
+    TrustedAccessProgramApplicationResultUnknown as TrustedAccessProgramApplicationResultUnknown,
+    TrustedAccessProgramApplicationResult as TrustedAccessProgramApplicationResult,
+    _TrustedAccessProgramApplicationResultDeserializer as _TrustedAccessProgramApplicationResultDeserializer,
+    TrustedAccessProgramOptIn as TrustedAccessProgramOptIn,
+    TrustedAccessProgramProviderHandoff as TrustedAccessProgramProviderHandoff,
+    TrustedAccessProgramScope as TrustedAccessProgramScope,
+    TrustedAccessProgramStatus as TrustedAccessProgramStatus,
+    TrustedAccessProgramSummary as TrustedAccessProgramSummary,
+    TrustedAccessResolutionContext as TrustedAccessResolutionContext,
     UntagResourceInput as UntagResourceInput,
     UntagResourceInputDict as UntagResourceInputDict,
     UntagResourceOutput as UntagResourceOutput,
@@ -1030,6 +1122,9 @@ from ._private.models_2 import (
     UpdateMarketplaceModelEndpointInput as UpdateMarketplaceModelEndpointInput,
     UpdateMarketplaceModelEndpointInputDict as UpdateMarketplaceModelEndpointInputDict,
     UpdateMarketplaceModelEndpointOutput as UpdateMarketplaceModelEndpointOutput,
+    UpdateProjectInput as UpdateProjectInput,
+    UpdateProjectInputDict as UpdateProjectInputDict,
+    UpdateProjectOutput as UpdateProjectOutput,
     UpdateProvisionedModelThroughputInput as UpdateProvisionedModelThroughputInput,
     UpdateProvisionedModelThroughputInputDict as UpdateProvisionedModelThroughputInputDict,
     UpdateProvisionedModelThroughputOutput as UpdateProvisionedModelThroughputOutput,
@@ -1066,6 +1161,7 @@ class ServiceError(ModeledError):
     synthetic, implicit, and shared exception types.
     """
 
+ARCHIVE_PROJECT: APIOperation[ArchiveProjectInput, ArchiveProjectOutput]
 BATCH_DELETE_ADVANCED_PROMPT_OPTIMIZATION_JOB: APIOperation[
     BatchDeleteAdvancedPromptOptimizationJobInput,
     BatchDeleteAdvancedPromptOptimizationJobOutput,
@@ -1119,9 +1215,13 @@ CREATE_MODEL_IMPORT_JOB: APIOperation[
 CREATE_MODEL_INVOCATION_JOB: APIOperation[
     CreateModelInvocationJobInput, CreateModelInvocationJobOutput
 ]
+CREATE_PROJECT: APIOperation[CreateProjectInput, CreateProjectOutput]
 CREATE_PROMPT_ROUTER: APIOperation[CreatePromptRouterInput, CreatePromptRouterOutput]
 CREATE_PROVISIONED_MODEL_THROUGHPUT: APIOperation[
     CreateProvisionedModelThroughputInput, CreateProvisionedModelThroughputOutput
+]
+DELETE_ACCOUNT_DATA_RETENTION_STORAGE: APIOperation[
+    DeleteAccountDataRetentionStorageInput, DeleteAccountDataRetentionStorageOutput
 ]
 DELETE_AUTOMATED_REASONING_POLICY: APIOperation[
     DeleteAutomatedReasoningPolicyInput, DeleteAutomatedReasoningPolicyOutput
@@ -1157,6 +1257,13 @@ DELETE_MODEL_INVOCATION_LOGGING_CONFIGURATION: APIOperation[
     DeleteModelInvocationLoggingConfigurationInput,
     DeleteModelInvocationLoggingConfigurationOutput,
 ]
+DELETE_ORGANIZATION_DATA_RETENTION_STORAGE: APIOperation[
+    DeleteOrganizationDataRetentionStorageInput,
+    DeleteOrganizationDataRetentionStorageOutput,
+]
+DELETE_PROJECT_DATA_RETENTION_STORAGE: APIOperation[
+    DeleteProjectDataRetentionStorageInput, DeleteProjectDataRetentionStorageOutput
+]
 DELETE_PROMPT_ROUTER: APIOperation[DeletePromptRouterInput, DeletePromptRouterOutput]
 DELETE_PROVISIONED_MODEL_THROUGHPUT: APIOperation[
     DeleteProvisionedModelThroughputInput, DeleteProvisionedModelThroughputOutput
@@ -1173,6 +1280,9 @@ EXPORT_AUTOMATED_REASONING_POLICY_VERSION: APIOperation[
 ]
 GET_ACCOUNT_DATA_RETENTION: APIOperation[
     GetAccountDataRetentionInput, GetAccountDataRetentionOutput
+]
+GET_ACCOUNT_DATA_RETENTION_STORAGE: APIOperation[
+    GetAccountDataRetentionStorageInput, GetAccountDataRetentionStorageOutput
 ]
 GET_ADVANCED_PROMPT_OPTIMIZATION_JOB: APIOperation[
     GetAdvancedPromptOptimizationJobInput, GetAdvancedPromptOptimizationJobOutput
@@ -1230,11 +1340,33 @@ GET_MODEL_INVOCATION_LOGGING_CONFIGURATION: APIOperation[
     GetModelInvocationLoggingConfigurationInput,
     GetModelInvocationLoggingConfigurationOutput,
 ]
+GET_ORGANIZATION_DATA_RETENTION_STORAGE: APIOperation[
+    GetOrganizationDataRetentionStorageInput, GetOrganizationDataRetentionStorageOutput
+]
+GET_PROJECT: APIOperation[GetProjectInput, GetProjectOutput]
+GET_PROJECT_DATA_RETENTION_STORAGE: APIOperation[
+    GetProjectDataRetentionStorageInput, GetProjectDataRetentionStorageOutput
+]
 GET_PROMPT_ROUTER: APIOperation[GetPromptRouterInput, GetPromptRouterOutput]
 GET_PROVISIONED_MODEL_THROUGHPUT: APIOperation[
     GetProvisionedModelThroughputInput, GetProvisionedModelThroughputOutput
 ]
 GET_RESOURCE_POLICY: APIOperation[GetResourcePolicyInput, GetResourcePolicyOutput]
+GET_TRUSTED_ACCESS_PROGRAM: APIOperation[
+    GetTrustedAccessProgramInput, GetTrustedAccessProgramOutput
+]
+GET_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT: APIOperation[
+    GetTrustedAccessProgramAccountEnrollmentInput,
+    GetTrustedAccessProgramAccountEnrollmentOutput,
+]
+GET_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT: APIOperation[
+    GetTrustedAccessProgramOrganizationEnrollmentInput,
+    GetTrustedAccessProgramOrganizationEnrollmentOutput,
+]
+GET_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT: APIOperation[
+    GetTrustedAccessProgramProjectEnrollmentInput,
+    GetTrustedAccessProgramProjectEnrollmentOutput,
+]
 GET_USE_CASE_FOR_MODEL_ACCESS: APIOperation[
     GetUseCaseForModelAccessInput, GetUseCaseForModelAccessOutput
 ]
@@ -1288,6 +1420,7 @@ LIST_MODEL_IMPORT_JOBS: APIOperation[
 LIST_MODEL_INVOCATION_JOBS: APIOperation[
     ListModelInvocationJobsInput, ListModelInvocationJobsOutput
 ]
+LIST_PROJECTS: APIOperation[ListProjectsInput, ListProjectsOutput]
 LIST_PROMPT_ROUTERS: APIOperation[ListPromptRoutersInput, ListPromptRoutersOutput]
 LIST_PROVISIONED_MODEL_THROUGHPUTS: APIOperation[
     ListProvisionedModelThroughputsInput, ListProvisionedModelThroughputsOutput
@@ -1295,8 +1428,14 @@ LIST_PROVISIONED_MODEL_THROUGHPUTS: APIOperation[
 LIST_TAGS_FOR_RESOURCE: APIOperation[
     ListTagsForResourceInput, ListTagsForResourceOutput
 ]
+LIST_TRUSTED_ACCESS_PROGRAMS: APIOperation[
+    ListTrustedAccessProgramsInput, ListTrustedAccessProgramsOutput
+]
 PUT_ACCOUNT_DATA_RETENTION: APIOperation[
     PutAccountDataRetentionInput, PutAccountDataRetentionOutput
+]
+PUT_ACCOUNT_DATA_RETENTION_STORAGE: APIOperation[
+    PutAccountDataRetentionStorageInput, PutAccountDataRetentionStorageOutput
 ]
 PUT_ENFORCED_GUARDRAIL_CONFIGURATION: APIOperation[
     PutEnforcedGuardrailConfigurationInput, PutEnforcedGuardrailConfigurationOutput
@@ -1305,7 +1444,25 @@ PUT_MODEL_INVOCATION_LOGGING_CONFIGURATION: APIOperation[
     PutModelInvocationLoggingConfigurationInput,
     PutModelInvocationLoggingConfigurationOutput,
 ]
+PUT_ORGANIZATION_DATA_RETENTION_STORAGE: APIOperation[
+    PutOrganizationDataRetentionStorageInput, PutOrganizationDataRetentionStorageOutput
+]
+PUT_PROJECT_DATA_RETENTION_STORAGE: APIOperation[
+    PutProjectDataRetentionStorageInput, PutProjectDataRetentionStorageOutput
+]
 PUT_RESOURCE_POLICY: APIOperation[PutResourcePolicyInput, PutResourcePolicyOutput]
+PUT_TRUSTED_ACCESS_PROGRAM_ACCOUNT_ENROLLMENT: APIOperation[
+    PutTrustedAccessProgramAccountEnrollmentInput,
+    PutTrustedAccessProgramAccountEnrollmentOutput,
+]
+PUT_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_ENROLLMENT: APIOperation[
+    PutTrustedAccessProgramOrganizationEnrollmentInput,
+    PutTrustedAccessProgramOrganizationEnrollmentOutput,
+]
+PUT_TRUSTED_ACCESS_PROGRAM_PROJECT_ENROLLMENT: APIOperation[
+    PutTrustedAccessProgramProjectEnrollmentInput,
+    PutTrustedAccessProgramProjectEnrollmentOutput,
+]
 PUT_USE_CASE_FOR_MODEL_ACCESS: APIOperation[
     PutUseCaseForModelAccessInput, PutUseCaseForModelAccessOutput
 ]
@@ -1319,6 +1476,18 @@ START_AUTOMATED_REASONING_POLICY_BUILD_WORKFLOW: APIOperation[
 START_AUTOMATED_REASONING_POLICY_TEST_WORKFLOW: APIOperation[
     StartAutomatedReasoningPolicyTestWorkflowInput,
     StartAutomatedReasoningPolicyTestWorkflowOutput,
+]
+START_TRUSTED_ACCESS_PROGRAM_ACCOUNT_APPLICATION: APIOperation[
+    StartTrustedAccessProgramAccountApplicationInput,
+    StartTrustedAccessProgramAccountApplicationOutput,
+]
+START_TRUSTED_ACCESS_PROGRAM_ORGANIZATION_APPLICATION: APIOperation[
+    StartTrustedAccessProgramOrganizationApplicationInput,
+    StartTrustedAccessProgramOrganizationApplicationOutput,
+]
+START_TRUSTED_ACCESS_PROGRAM_PROJECT_APPLICATION: APIOperation[
+    StartTrustedAccessProgramProjectApplicationInput,
+    StartTrustedAccessProgramProjectApplicationOutput,
 ]
 STOP_ADVANCED_PROMPT_OPTIMIZATION_JOB: APIOperation[
     StopAdvancedPromptOptimizationJobInput, StopAdvancedPromptOptimizationJobOutput
@@ -1350,6 +1519,7 @@ UPDATE_GUARDRAIL: APIOperation[UpdateGuardrailInput, UpdateGuardrailOutput]
 UPDATE_MARKETPLACE_MODEL_ENDPOINT: APIOperation[
     UpdateMarketplaceModelEndpointInput, UpdateMarketplaceModelEndpointOutput
 ]
+UPDATE_PROJECT: APIOperation[UpdateProjectInput, UpdateProjectOutput]
 UPDATE_PROVISIONED_MODEL_THROUGHPUT: APIOperation[
     UpdateProvisionedModelThroughputInput, UpdateProvisionedModelThroughputOutput
 ]

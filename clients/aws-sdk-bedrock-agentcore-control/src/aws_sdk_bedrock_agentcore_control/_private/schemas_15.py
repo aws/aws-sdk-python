@@ -8,10 +8,8 @@ from . import schemas
 
 
 n0 = "com.amazonaws.bedrockagentcorecontrol"
-_s = "smithy.api#error"
-_c = "client"
-_sE = "smithy.api#httpError"
-_m = "message"
+_sV = "schemaVersion"
+_iC = "inlineContent"
 _sm = "smithy.api#required"
 _k = "key"
 _v = "value"
@@ -20,7 +18,6 @@ _d = "description"
 _mem = "member"
 _sVm = "smithy.api#enumValue"
 _smi = "smithy.api#default"
-_smit = "smithy.api#sensitive"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
@@ -28,63 +25,185 @@ _cT = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
 _UPDATING = "UPDATING"
-_DELETING = "DELETING"
+_ACTIVE = "ACTIVE"
 _CF = "CREATE_FAILED"
 _UF = "UPDATE_FAILED"
-_DF = "DELETE_FAILED"
 _smithy = "smithy.api#output"
 _st = "status"
 _uA = "updatedAt"
+_se = "server"
 _smithya = "smithy.api#http"
-_t = "tags"
-_READY = "READY"
 _cA = "createdAt"
 _sQ = "smithy.api#httpQuery"
 _mR = "maxResults"
 _nT = "nextToken"
-_s_ = "s3"
-_wI = "workloadIdentities"
-_pE = "privateEndpoint"
-_cCe = "certificateConfigurations"
+_MCP = "MCP"
+_AA_ = "A2A"
+_rA = "roleArn"
 _aCu = "authorizerConfiguration"
-_wIA = "workloadIdentityArn"
-_mC = "metadataConfiguration"
-_cTr = "createdTime"
-_lUT = "lastUpdatedTime"
-_ty = "type"
+_sMk = "skillMd"
+_sD = "skillDefinition"
+_CUSTOM = "CUSTOM"
 _sRt = "statusReason"
 _oV = "optionalValue"
+_sco = "scopes"
 _rAe = "resourceArn"
-_lA = "lambdaArn"
-_gIa = "gatewayIdentifier"
+_de = "definition"
 _CJ = "CUSTOM_JWT"
 _AI = "AWS_IAM"
-_lam = "lambda"
 _mc = "mcp"
-_pTr = "protocolType"
 _aT = "authorizerType"
-_gA = "gatewayArn"
 _sRta = "statusReasons"
-_it = "items"
-_iPn = "inlinePayload"
-_conne = "connector"
-_tI = "targetId"
-_lSAa = "lastSynchronizedAt"
-_aDu = "authorizationData"
-_tVI = "tokenVaultId"
-_kC = "kmsConfiguration"
-_lMD = "lastModifiedDate"
-_iS = "inputSchema"
+_pAr = "providerArn"
+_ser = "service"
+_reg = "region"
+_CC_ = "CLIENT_CREDENTIALS"
+_cPu = "customParameters"
+_gT = "grantType"
+_oCP = "oauthCredentialProvider"
+_iCP = "iamCredentialProvider"
+_OAUTH = "OAUTH"
+_cPT = "credentialProviderType"
+_cPre = "credentialProvider"
+_pol = "policy"
+_ur = "url"
+_too = "tools"
 _cPCr = "credentialProviderConfigurations"
+_pEI = "policyEngineId"
+_FOAF = "FAIL_ON_ANY_FINDINGS"
+_vM = "validationMode"
+_eM = "enforcementMode"
+_pIo = "policyId"
+_pAo = "policyArn"
+_GPSI = "GetPolicySummaryInput"
+_cGPSR = "com.amazonaws.bedrockagentcorecontrol#GetPolicySummaryRequest"
+_GPSO = "GetPolicySummaryOutput"
+_cGPSRo = "com.amazonaws.bedrockagentcorecontrol#GetPolicySummaryResponse"
+_GPS = "GetPolicySummary"
+_LPI = "ListPoliciesInput"
+_cLPR = "com.amazonaws.bedrockagentcorecontrol#ListPoliciesRequest"
+_tRS = "targetResourceScope"
+_Pol = "Policy"
+_Poli = "Policies"
+_LPO = "ListPoliciesOutput"
+_cLPRo = "com.amazonaws.bedrockagentcorecontrol#ListPoliciesResponse"
+_poli = "policies"
+_LPi = "ListPolicies"
+_LPSI = "ListPolicySummariesInput"
+_cLPSR = "com.amazonaws.bedrockagentcorecontrol#ListPolicySummariesRequest"
+_PSoli = "PolicySummary"
+_PSL = "PolicySummaryList"
+_LPSO = "ListPolicySummariesOutput"
+_cLPSRo = "com.amazonaws.bedrockagentcorecontrol#ListPolicySummariesResponse"
+_LPS = "ListPolicySummaries"
+_UPI = "UpdatePolicyInput"
+_cUPR = "com.amazonaws.bedrockagentcorecontrol#UpdatePolicyRequest"
+_UPOp = "UpdatePolicyOutput"
+_cUPRo = "com.amazonaws.bedrockagentcorecontrol#UpdatePolicyResponse"
+_UPp = "UpdatePolicy"
+_PRPI = "PutResourcePolicyInput"
+_cPRPR = "com.amazonaws.bedrockagentcorecontrol#PutResourcePolicyRequest"
+_PRPO = "PutResourcePolicyOutput"
+_cPRPRo = "com.amazonaws.bedrockagentcorecontrol#PutResourcePolicyResponse"
+_PRP = "PutResourcePolicy"
+_CDus = "CustomDescriptor"
+_SDe = "ServerDefinition"
+_TDo = "ToolsDefinition"
+_pVr = "protocolVersion"
+_MD = "McpDescriptor"
+_Des = "Descriptors"
+_aa = "a2a"
+_cu = "custom"
+_aSg = "agentSkills"
+_DTe = "DescriptorType"
+_AS = "AGENT_SKILLS"
+_RRN = "RegistryRecordName"
+_RRV = "RegistryRecordVersion"
+_ISR = "IamSigningRegion"
+_IRA = "IamRoleArn"
+_ISSN = "IamSigningServiceName"
+_RRICP = "RegistryRecordIamCredentialProvider"
+_CPMu = "CustomParameterMap"
+_RROAGT = "RegistryRecordOAuthGrantType"
+_CPAr = "CredentialProviderArn"
+_SLc = "ScopeList"
+_RROACP = "RegistryRecordOAuthCredentialProvider"
+_RRCPU = "RegistryRecordCredentialProviderUnion"
+_RRCPT = "RegistryRecordCredentialProviderType"
+_IAM = "IAM"
+_RRCPC = "RegistryRecordCredentialProviderConfiguration"
+_RRCPCL = "RegistryRecordCredentialProviderConfigurationList"
+_MSU = "McpServerUrl"
+_FUSC = "FromUrlSynchronizationConfiguration"
+_SCy = "SynchronizationConfiguration"
+_fU = "fromUrl"
+_STy = "SynchronizationType"
+_URL = "URL"
+_CRRI = "CreateRegistryRecordInput"
+_cCRRR = "com.amazonaws.bedrockagentcorecontrol#CreateRegistryRecordRequest"
 _rIe = "registryId"
 _dT = "descriptorType"
 _des = "descriptors"
 _rVe = "recordVersion"
 _sTy = "synchronizationType"
 _sCy = "synchronizationConfiguration"
+_RRA = "RegistryRecordArn"
+_RRS = "RegistryRecordStatus"
+_DRAFT = "DRAFT"
+_PA_ = "PENDING_APPROVAL"
+_APPROVED = "APPROVED"
+_REJECTED = "REJECTED"
+_DEPRECATED = "DEPRECATED"
+_CRRO = "CreateRegistryRecordOutput"
+_cCRRRo = "com.amazonaws.bedrockagentcorecontrol#CreateRegistryRecordResponse"
 _rAec = "recordArn"
+_CRR = "CreateRegistryRecord"
+_RIec = "RecordIdentifier"
+_DRRI = "DeleteRegistryRecordInput"
+_cDRRR = "com.amazonaws.bedrockagentcorecontrol#DeleteRegistryRecordRequest"
 _rIec = "recordId"
+_DRRO = "DeleteRegistryRecordOutput"
+_cDRRRo = "com.amazonaws.bedrockagentcorecontrol#DeleteRegistryRecordResponse"
+_DRR = "DeleteRegistryRecord"
+_GRRI = "GetRegistryRecordInput"
+_cGRRR = "com.amazonaws.bedrockagentcorecontrol#GetRegistryRecordRequest"
+_RRI = "RegistryRecordId"
+_RAe = "RegistryArn"
+_GRRO = "GetRegistryRecordOutput"
+_cGRRRo = "com.amazonaws.bedrockagentcorecontrol#GetRegistryRecordResponse"
 _rAeg = "registryArn"
+_GRR = "GetRegistryRecord"
+_LRRI = "ListRegistryRecordsInput"
+_cLRRR = "com.amazonaws.bedrockagentcorecontrol#ListRegistryRecordsRequest"
+_RRSe = "RegistryRecordSummary"
+_RRSL = "RegistryRecordSummaryList"
+_LRRO = "ListRegistryRecordsOutput"
+_cLRRRo = "com.amazonaws.bedrockagentcorecontrol#ListRegistryRecordsResponse"
+_rR = "registryRecords"
+_LRR = "ListRegistryRecords"
+_SRRFAI = "SubmitRegistryRecordForApprovalInput"
+_cSRRFAR = (
+    "com.amazonaws.bedrockagentcorecontrol#SubmitRegistryRecordForApprovalRequest"
+)
+_SRRFAO = "SubmitRegistryRecordForApprovalOutput"
+_cSRRFARo = (
+    "com.amazonaws.bedrockagentcorecontrol#SubmitRegistryRecordForApprovalResponse"
+)
+_SRRFA = "SubmitRegistryRecordForApproval"
+_UAD = "UpdatedA2aDescriptor"
+_USD = "UpdatedSkillDefinition"
+_USMD = "UpdatedSkillMdDefinition"
+_UASDF = "UpdatedAgentSkillsDescriptorFields"
+_UASD = "UpdatedAgentSkillsDescriptor"
+_UCD = "UpdatedCustomDescriptor"
+_USDp = "UpdatedServerDefinition"
+_UTD = "UpdatedToolsDefinition"
+_UMDF = "UpdatedMcpDescriptorFields"
+_UMD = "UpdatedMcpDescriptor"
+_UDU = "UpdatedDescriptorsUnion"
+_UDpd = "UpdatedDescriptors"
+_USC = "UpdatedSynchronizationConfiguration"
+_UST = "UpdatedSynchronizationType"
 _URRI = "UpdateRegistryRecordInput"
 _cURRR = "com.amazonaws.bedrockagentcorecontrol#UpdateRegistryRecordRequest"
 _tSr = "triggerSynchronization"
@@ -106,123 +225,900 @@ _aCp = "approvalConfiguration"
 _CROr = "CreateRegistryOutput"
 _cCRRo = "com.amazonaws.bedrockagentcorecontrol#CreateRegistryResponse"
 _CR = "CreateRegistry"
-_DRI = "DeleteRegistryInput"
-_cDRR = "com.amazonaws.bedrockagentcorecontrol#DeleteRegistryRequest"
-_RSe = "RegistryStatus"
-_DRO = "DeleteRegistryOutput"
-_cDRRo = "com.amazonaws.bedrockagentcorecontrol#DeleteRegistryResponse"
-_DR = "DeleteRegistry"
-_GRIe = "GetRegistryInput"
-_cGRR = "com.amazonaws.bedrockagentcorecontrol#GetRegistryRequest"
-_RIeg = "RegistryId"
-_GRO = "GetRegistryOutput"
-_cGRRo = "com.amazonaws.bedrockagentcorecontrol#GetRegistryResponse"
-_GRe = "GetRegistry"
-_LRI = "ListRegistriesInput"
-_cLRR = "com.amazonaws.bedrockagentcorecontrol#ListRegistriesRequest"
-_RSeg = "RegistrySummary"
-_RSL = "RegistrySummaryList"
-_LRO = "ListRegistriesOutput"
-_cLRRo = "com.amazonaws.bedrockagentcorecontrol#ListRegistriesResponse"
-_regi = "registries"
-_LR = "ListRegistries"
-_UACp = "UpdatedApprovalConfiguration"
-_URI = "UpdateRegistryInput"
-_cURR = "com.amazonaws.bedrockagentcorecontrol#UpdateRegistryRequest"
-_URO = "UpdateRegistryOutput"
-_cURRo = "com.amazonaws.bedrockagentcorecontrol#UpdateRegistryResponse"
-_UR = "UpdateRegistry"
-_RTVKMI = "ResetTokenVaultKeyMaterialInput"
-_cRTVKMR = "com.amazonaws.bedrockagentcorecontrol#ResetTokenVaultKeyMaterialRequest"
-_RTVKMO = "ResetTokenVaultKeyMaterialOutput"
-_cRTVKMRo = "com.amazonaws.bedrockagentcorecontrol#ResetTokenVaultKeyMaterialResponse"
-_RTVKM = "ResetTokenVaultKeyMaterial"
-_CME = "ConcurrentModificationException"
-_STVCMKI = "SetTokenVaultCMKInput"
-_cSTVCMKR = "com.amazonaws.bedrockagentcorecontrol#SetTokenVaultCMKRequest"
-_STVCMKO = "SetTokenVaultCMKOutput"
-_cSTVCMKRo = "com.amazonaws.bedrockagentcorecontrol#SetTokenVaultCMKResponse"
-_STVCMK = "SetTokenVaultCMK"
-_TRI = "TagResourceInput"
-_cTRR = "com.amazonaws.bedrockagentcorecontrol#TagResourceRequest"
-_TRO = "TagResourceOutput"
-_cTRRo = "com.amazonaws.bedrockagentcorecontrol#TagResourceResponse"
-_TR = "TagResource"
-_TKL = "TagKeyList"
-_URIn = "UntagResourceInput"
-_cURRom = "com.amazonaws.bedrockagentcorecontrol#UntagResourceRequest"
-_tKa = "tagKeys"
-_UROn = "UntagResourceOutput"
-_cURRoma = "com.amazonaws.bedrockagentcorecontrol#UntagResourceResponse"
-_URn = "UntagResource"
-_RORUT = "ResourceOauth2ReturnUrlType"
-_RORULT = "ResourceOauth2ReturnUrlListType"
-_CWII = "CreateWorkloadIdentityInput"
-_cCWIR = "com.amazonaws.bedrockagentcorecontrol#CreateWorkloadIdentityRequest"
-_aRORU = "allowedResourceOauth2ReturnUrls"
-_WIAT = "WorkloadIdentityArnType"
-_CWIO = "CreateWorkloadIdentityOutput"
-_cCWIRo = "com.amazonaws.bedrockagentcorecontrol#CreateWorkloadIdentityResponse"
-_CWI = "CreateWorkloadIdentity"
-_DWII = "DeleteWorkloadIdentityInput"
-_cDWIR = "com.amazonaws.bedrockagentcorecontrol#DeleteWorkloadIdentityRequest"
-_DWIO = "DeleteWorkloadIdentityOutput"
-_cDWIRo = "com.amazonaws.bedrockagentcorecontrol#DeleteWorkloadIdentityResponse"
-_DWI = "DeleteWorkloadIdentity"
-_GWII = "GetWorkloadIdentityInput"
-_cGWIR = "com.amazonaws.bedrockagentcorecontrol#GetWorkloadIdentityRequest"
-_GWIO = "GetWorkloadIdentityOutput"
-_cGWIRo = "com.amazonaws.bedrockagentcorecontrol#GetWorkloadIdentityResponse"
-_GWI = "GetWorkloadIdentity"
-_LWII = "ListWorkloadIdentitiesInput"
-_cLWIR = "com.amazonaws.bedrockagentcorecontrol#ListWorkloadIdentitiesRequest"
-_WIT = "WorkloadIdentityType"
-_WIL = "WorkloadIdentityList"
-_LWIO = "ListWorkloadIdentitiesOutput"
-_cLWIRo = "com.amazonaws.bedrockagentcorecontrol#ListWorkloadIdentitiesResponse"
-_LWI = "ListWorkloadIdentities"
-_UWII = "UpdateWorkloadIdentityInput"
-_cUWIR = "com.amazonaws.bedrockagentcorecontrol#UpdateWorkloadIdentityRequest"
-_UWIO = "UpdateWorkloadIdentityOutput"
-_cUWIRo = "com.amazonaws.bedrockagentcorecontrol#UpdateWorkloadIdentityResponse"
-_UWI = "UpdateWorkloadIdentity"
-_SDc = "SchemaDefinition"
-_pro = "properties"
-_requ = "required"
-_SPc = "SchemaProperties"
-_TDoo = "ToolDefinition"
-_oSu = "outputSchema"
-_TDool = "ToolDefinitions"
-_TSo = "ToolSchema"
-_MLTC = "McpLambdaTargetConfiguration"
-_tSo = "toolSchema"
-_MTC = "McpTargetConfiguration"
-_oAS = "openApiSchema"
-_sMm = "smithyModel"
-_mSc = "mcpServer"
-_aG = "apiGateway"
-_TCa = "TargetConfiguration"
-_ht = "http"
-_inf = "inference"
-_CGTI = "CreateGatewayTargetInput"
-_cCGTR = "com.amazonaws.bedrockagentcorecontrol#CreateGatewayTargetRequest"
-_tCa = "targetConfiguration"
-_CGTO = "CreateGatewayTargetOutput"
-_cCGTRo = "com.amazonaws.bedrockagentcorecontrol#CreateGatewayTargetResponse"
-_pEMR = "privateEndpointManagedResources"
-_GTa = "GatewayTarget"
-_UGTI = "UpdateGatewayTargetInput"
-_cUGTR = "com.amazonaws.bedrockagentcorecontrol#UpdateGatewayTargetRequest"
-_UGTO = "UpdateGatewayTargetOutput"
-_cUGTRo = "com.amazonaws.bedrockagentcorecontrol#UpdateGatewayTargetResponse"
-_GTL = "GatewayTargetList"
-_CGT = "CreateGatewayTarget"
-_UGT = "UpdateGatewayTarget"
-_ABACC = "AmazonBedrockAgentCoreControl"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
-_aJ = "aws.protocols#restJson1"
-_smithyap = "smithy.api#cors"
+
+GET_POLICY_SUMMARY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GPSI,
+    {_sSI: _cGPSR, _smith: None},
+    (_pEI, _pIo),
+    ((lambda: schemas.RESOURCE_ID, 9), (lambda: schemas.RESOURCE_ID, 9)),
+)
+
+GET_POLICY_SUMMARY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GPSO,
+    {_sSI: _cGPSRo, _smithy: None},
+    (_pIo, _n, _pEI, _cA, _uA, _pAo, _st, _eM),
+    (
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.POLICY_NAME, 1),
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.POLICY_ARN, 1),
+        (lambda: schemas.POLICY_STATUS, 1),
+        (lambda: schemas.ENFORCEMENT_MODE, {_smi: _ACTIVE}),
+    ),
+)
+
+GET_POLICY_SUMMARY: StaticOperationSchema = (
+    23,
+    n0,
+    _GPS,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/policy-engines/{policyEngineId}/policy-summaries/{policyId}",
+                "code": 200,
+            }
+        )
+    },
+    GET_POLICY_SUMMARY_INPUT,
+    GET_POLICY_SUMMARY_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+LIST_POLICIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LPI,
+    {_sSI: _cLPR, _smith: None},
+    (_nT, _mR, _pEI, _tRS),
+    (
+        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
+        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
+        (lambda: schemas.RESOURCE_ID, 9),
+        (lambda: schemas.BEDROCK_AGENTCORE_RESOURCE_ARN, {_sQ: _tRS}),
+    ),
+)
+
+LIST_POLICIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LPO,
+    {_sSI: _cLPRo, _smithy: None},
+    (_poli, _nT),
+    ((lambda: POLICIES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_POLICIES: StaticOperationSchema = (
+    23,
+    n0,
+    _LPi,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/policy-engines/{policyEngineId}/policies",
+                "code": 200,
+            }
+        )
+    },
+    LIST_POLICIES_INPUT,
+    LIST_POLICIES_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+POLICY: StaticSchema = (
+    18,
+    n0,
+    _Pol,
+    0,
+    (_pIo, _n, _pEI, _cA, _uA, _pAo, _st, _eM, _de, _d, _sRta),
+    (
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.POLICY_NAME, 1),
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.POLICY_ARN, 1),
+        (lambda: schemas.POLICY_STATUS, 1),
+        (lambda: schemas.ENFORCEMENT_MODE, {_smi: _ACTIVE}),
+        (lambda: schemas.POLICY_DEFINITION, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.POLICY_STATUS_REASONS, 1),
+    ),
+)
+
+POLICIES: StaticSchema = (16, n0, _Poli, 0, (_mem,), ((POLICY, 0),))
+
+LIST_POLICY_SUMMARIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LPSI,
+    {_sSI: _cLPSR, _smith: None},
+    (_nT, _mR, _pEI, _tRS),
+    (
+        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
+        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
+        (lambda: schemas.RESOURCE_ID, 9),
+        (lambda: schemas.BEDROCK_AGENTCORE_RESOURCE_ARN, {_sQ: _tRS}),
+    ),
+)
+
+LIST_POLICY_SUMMARIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LPSO,
+    {_sSI: _cLPSRo, _smithy: None},
+    (_poli, _nT),
+    ((lambda: POLICY_SUMMARY_LIST, 1), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_POLICY_SUMMARIES: StaticOperationSchema = (
+    23,
+    n0,
+    _LPS,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/policy-engines/{policyEngineId}/policy-summaries",
+                "code": 200,
+            }
+        )
+    },
+    LIST_POLICY_SUMMARIES_INPUT,
+    LIST_POLICY_SUMMARIES_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+POLICY_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _PSoli,
+    0,
+    (_pIo, _n, _pEI, _cA, _uA, _pAo, _st, _eM),
+    (
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.POLICY_NAME, 1),
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.POLICY_ARN, 1),
+        (lambda: schemas.POLICY_STATUS, 1),
+        (lambda: schemas.ENFORCEMENT_MODE, {_smi: _ACTIVE}),
+    ),
+)
+
+POLICY_SUMMARY_LIST: StaticSchema = (16, n0, _PSL, 0, (_mem,), ((POLICY_SUMMARY, 0),))
+
+UPDATE_POLICY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _UPI,
+    {_sSI: _cUPR, _smith: None},
+    (_pEI, _pIo, _d, _de, _vM, _eM),
+    (
+        (lambda: schemas.RESOURCE_ID, 9),
+        (lambda: schemas.RESOURCE_ID, 9),
+        (lambda: schemas.UPDATED_DESCRIPTION, 0),
+        (lambda: schemas.POLICY_DEFINITION, 0),
+        (lambda: schemas.POLICY_VALIDATION_MODE, {_smi: _FOAF}),
+        (lambda: schemas.ENFORCEMENT_MODE, {_smi: None}),
+    ),
+)
+
+UPDATE_POLICY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _UPOp,
+    {_sSI: _cUPRo, _smithy: None},
+    (_pIo, _n, _pEI, _cA, _uA, _pAo, _st, _eM, _de, _d, _sRta),
+    (
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.POLICY_NAME, 1),
+        (lambda: schemas.RESOURCE_ID, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.POLICY_ARN, 1),
+        (lambda: schemas.POLICY_STATUS, 1),
+        (lambda: schemas.ENFORCEMENT_MODE, {_smi: _ACTIVE}),
+        (lambda: schemas.POLICY_DEFINITION, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.POLICY_STATUS_REASONS, 1),
+    ),
+)
+
+UPDATE_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _UPp,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "PATCH",
+                "uri": "/policy-engines/{policyEngineId}/policies/{policyId}",
+                "code": 202,
+            }
+        )
+    },
+    UPDATE_POLICY_INPUT,
+    UPDATE_POLICY_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+PUT_RESOURCE_POLICY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PRPI,
+    {_sSI: _cPRPR, _smith: None},
+    (_rAe, _pol),
+    (
+        (lambda: schemas.BEDROCK_AGENTCORE_RESOURCE_ARN, 9),
+        (lambda: schemas.RESOURCE_POLICY_BODY, 1),
+    ),
+)
+
+PUT_RESOURCE_POLICY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PRPO,
+    {_sSI: _cPRPRo, _smithy: None},
+    (_pol,),
+    ((lambda: schemas.RESOURCE_POLICY_BODY, 1),),
+)
+
+PUT_RESOURCE_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _PRP,
+    {
+        _smithya: MappingProxyType(
+            {"code": 201, "method": "PUT", "uri": "/resourcepolicy/{resourceArn}"}
+        )
+    },
+    PUT_RESOURCE_POLICY_INPUT,
+    PUT_RESOURCE_POLICY_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+CUSTOM_DESCRIPTOR: StaticSchema = (
+    18,
+    n0,
+    _CDus,
+    0,
+    (_iC,),
+    ((lambda: schemas.INLINE_CONTENT, 0),),
+)
+
+SERVER_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _SDe,
+    0,
+    (_sV, _iC),
+    ((lambda: schemas.SCHEMA_VERSION, 0), (lambda: schemas.INLINE_CONTENT, 0)),
+)
+
+TOOLS_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _TDo,
+    0,
+    (_pVr, _iC),
+    ((lambda: schemas.SCHEMA_VERSION, 0), (lambda: schemas.INLINE_CONTENT, 0)),
+)
+
+MCP_DESCRIPTOR: StaticSchema = (
+    18,
+    n0,
+    _MD,
+    0,
+    (_se, _too),
+    ((SERVER_DEFINITION, 0), (TOOLS_DEFINITION, 0)),
+)
+
+DESCRIPTORS: StaticSchema = (
+    18,
+    n0,
+    _Des,
+    0,
+    (_mc, _aa, _cu, _aSg),
+    (
+        (MCP_DESCRIPTOR, 0),
+        (lambda: schemas.A2A_DESCRIPTOR, 0),
+        (CUSTOM_DESCRIPTOR, 0),
+        (lambda: schemas.AGENT_SKILLS_DESCRIPTOR, 0),
+    ),
+)
+
+DESCRIPTOR_TYPE: StaticSchema = (
+    14,
+    n0,
+    _DTe,
+    0,
+    (_MCP, _AA_, _CUSTOM, _AS),
+    ((-1, {_sVm: _MCP}), (-1, {_sVm: _AA_}), (-1, {_sVm: _CUSTOM}), (-1, {_sVm: _AS})),
+)
+
+REGISTRY_RECORD_NAME: StaticSchema = (3, n0, _RRN, 0)
+
+REGISTRY_RECORD_VERSION: StaticSchema = (3, n0, _RRV, 0)
+
+IAM_SIGNING_REGION: StaticSchema = (3, n0, _ISR, 0)
+
+IAM_ROLE_ARN: StaticSchema = (3, n0, _IRA, 0)
+
+IAM_SIGNING_SERVICE_NAME: StaticSchema = (3, n0, _ISSN, 0)
+
+REGISTRY_RECORD_IAM_CREDENTIAL_PROVIDER: StaticSchema = (
+    18,
+    n0,
+    _RRICP,
+    0,
+    (_rA, _ser, _reg),
+    ((IAM_ROLE_ARN, 0), (IAM_SIGNING_SERVICE_NAME, 0), (IAM_SIGNING_REGION, 0)),
+)
+
+CUSTOM_PARAMETER_MAP: StaticSchema = (17, n0, _CPMu, 0, (_k, _v), ((3, 0), (3, 0)))
+
+REGISTRY_RECORD_O_AUTH_GRANT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RROAGT,
+    0,
+    (_CC_,),
+    ((-1, {_sVm: _CC_}),),
+)
+
+CREDENTIAL_PROVIDER_ARN: StaticSchema = (3, n0, _CPAr, 0)
+
+SCOPE_LIST: StaticSchema = (16, n0, _SLc, 0, (_mem,), ((3, 0),))
+
+REGISTRY_RECORD_O_AUTH_CREDENTIAL_PROVIDER: StaticSchema = (
+    18,
+    n0,
+    _RROACP,
+    0,
+    (_pAr, _gT, _sco, _cPu),
+    (
+        (CREDENTIAL_PROVIDER_ARN, 1),
+        (REGISTRY_RECORD_O_AUTH_GRANT_TYPE, 0),
+        (SCOPE_LIST, 0),
+        (CUSTOM_PARAMETER_MAP, 0),
+    ),
+)
+
+REGISTRY_RECORD_CREDENTIAL_PROVIDER_UNION: StaticSchema = (
+    19,
+    n0,
+    _RRCPU,
+    0,
+    (_oCP, _iCP),
+    (
+        (REGISTRY_RECORD_O_AUTH_CREDENTIAL_PROVIDER, 0),
+        (REGISTRY_RECORD_IAM_CREDENTIAL_PROVIDER, 0),
+    ),
+)
+
+REGISTRY_RECORD_CREDENTIAL_PROVIDER_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RRCPT,
+    0,
+    (_OAUTH, _IAM),
+    ((-1, {_sVm: _OAUTH}), (-1, {_sVm: _IAM})),
+)
+
+REGISTRY_RECORD_CREDENTIAL_PROVIDER_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _RRCPC,
+    0,
+    (_cPT, _cPre),
+    (
+        (REGISTRY_RECORD_CREDENTIAL_PROVIDER_TYPE, 1),
+        (REGISTRY_RECORD_CREDENTIAL_PROVIDER_UNION, 1),
+    ),
+)
+
+REGISTRY_RECORD_CREDENTIAL_PROVIDER_CONFIGURATION_LIST: StaticSchema = (
+    16,
+    n0,
+    _RRCPCL,
+    0,
+    (_mem,),
+    ((REGISTRY_RECORD_CREDENTIAL_PROVIDER_CONFIGURATION, 0),),
+)
+
+MCP_SERVER_URL: StaticSchema = (3, n0, _MSU, 0)
+
+FROM_URL_SYNCHRONIZATION_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _FUSC,
+    0,
+    (_ur, _cPCr),
+    ((MCP_SERVER_URL, 1), (REGISTRY_RECORD_CREDENTIAL_PROVIDER_CONFIGURATION_LIST, 0)),
+)
+
+SYNCHRONIZATION_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _SCy,
+    0,
+    (_fU,),
+    ((FROM_URL_SYNCHRONIZATION_CONFIGURATION, 0),),
+)
+
+SYNCHRONIZATION_TYPE: StaticSchema = (14, n0, _STy, 0, (_URL,), ((-1, {_sVm: _URL}),))
+
+CREATE_REGISTRY_RECORD_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CRRI,
+    {_sSI: _cCRRR, _smith: None},
+    (_rIe, _n, _d, _dT, _des, _rVe, _sTy, _sCy, _cT),
+    (
+        (lambda: schemas.REGISTRY_IDENTIFIER, 9),
+        (REGISTRY_RECORD_NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (DESCRIPTOR_TYPE, 1),
+        (DESCRIPTORS, 0),
+        (REGISTRY_RECORD_VERSION, 0),
+        (SYNCHRONIZATION_TYPE, 0),
+        (SYNCHRONIZATION_CONFIGURATION, 0),
+        (lambda: schemas.CLIENT_TOKEN, 2),
+    ),
+)
+
+CREATE_REGISTRY_RECORD_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CRRO,
+    {_sSI: _cCRRRo, _smithy: None},
+    (_rAec, _st),
+    ((lambda: REGISTRY_RECORD_ARN, 1), (lambda: REGISTRY_RECORD_STATUS, 1)),
+)
+
+CREATE_REGISTRY_RECORD: StaticOperationSchema = (
+    23,
+    n0,
+    _CRR,
+    {
+        _smithya: MappingProxyType(
+            {"method": "POST", "uri": "/registries/{registryId}/records", "code": 202}
+        )
+    },
+    CREATE_REGISTRY_RECORD_INPUT,
+    CREATE_REGISTRY_RECORD_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+REGISTRY_RECORD_ARN: StaticSchema = (3, n0, _RRA, 0)
+
+REGISTRY_RECORD_STATUS: StaticSchema = (
+    14,
+    n0,
+    _RRS,
+    0,
+    (_DRAFT, _PA_, _APPROVED, _REJECTED, _DEPRECATED, _CREATING, _UPDATING, _CF, _UF),
+    (
+        (-1, {_sVm: _DRAFT}),
+        (-1, {_sVm: _PA_}),
+        (-1, {_sVm: _APPROVED}),
+        (-1, {_sVm: _REJECTED}),
+        (-1, {_sVm: _DEPRECATED}),
+        (-1, {_sVm: _CREATING}),
+        (-1, {_sVm: _UPDATING}),
+        (-1, {_sVm: _CF}),
+        (-1, {_sVm: _UF}),
+    ),
+)
+
+RECORD_IDENTIFIER: StaticSchema = (3, n0, _RIec, 0)
+
+DELETE_REGISTRY_RECORD_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DRRI,
+    {_sSI: _cDRRR, _smith: None},
+    (_rIe, _rIec),
+    ((lambda: schemas.REGISTRY_IDENTIFIER, 9), (RECORD_IDENTIFIER, 9)),
+)
+
+DELETE_REGISTRY_RECORD_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DRRO,
+    {_sSI: _cDRRRo, _smithy: None},
+)
+
+DELETE_REGISTRY_RECORD: StaticOperationSchema = (
+    23,
+    n0,
+    _DRR,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "DELETE",
+                "uri": "/registries/{registryId}/records/{recordId}",
+                "code": 200,
+            }
+        )
+    },
+    DELETE_REGISTRY_RECORD_INPUT,
+    DELETE_REGISTRY_RECORD_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+GET_REGISTRY_RECORD_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GRRI,
+    {_sSI: _cGRRR, _smith: None},
+    (_rIe, _rIec),
+    ((lambda: schemas.REGISTRY_IDENTIFIER, 9), (RECORD_IDENTIFIER, 9)),
+)
+
+GET_REGISTRY_RECORD_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GRRO,
+    {_sSI: _cGRRRo, _smithy: None},
+    (_rAeg, _rAec, _rIec, _n, _d, _dT, _des, _rVe, _st, _cA, _uA, _sRt, _sTy, _sCy),
+    (
+        (lambda: REGISTRY_ARN, 1),
+        (REGISTRY_RECORD_ARN, 1),
+        (lambda: REGISTRY_RECORD_ID, 1),
+        (REGISTRY_RECORD_NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (DESCRIPTOR_TYPE, 1),
+        (DESCRIPTORS, 1),
+        (REGISTRY_RECORD_VERSION, 0),
+        (REGISTRY_RECORD_STATUS, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (3, 0),
+        (SYNCHRONIZATION_TYPE, 0),
+        (SYNCHRONIZATION_CONFIGURATION, 0),
+    ),
+)
+
+GET_REGISTRY_RECORD: StaticOperationSchema = (
+    23,
+    n0,
+    _GRR,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/registries/{registryId}/records/{recordId}",
+                "code": 200,
+            }
+        )
+    },
+    GET_REGISTRY_RECORD_INPUT,
+    GET_REGISTRY_RECORD_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+REGISTRY_RECORD_ID: StaticSchema = (3, n0, _RRI, 0)
+
+REGISTRY_ARN: StaticSchema = (3, n0, _RAe, 0)
+
+LIST_REGISTRY_RECORDS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LRRI,
+    {_sSI: _cLRRR, _smith: None},
+    (_rIe, _mR, _nT, _n, _st, _dT),
+    (
+        (lambda: schemas.REGISTRY_IDENTIFIER, 9),
+        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
+        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
+        (REGISTRY_RECORD_NAME, {_sQ: _n}),
+        (REGISTRY_RECORD_STATUS, {_sQ: _st}),
+        (DESCRIPTOR_TYPE, {_sQ: _dT}),
+    ),
+)
+
+LIST_REGISTRY_RECORDS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LRRO,
+    {_sSI: _cLRRRo, _smithy: None},
+    (_rR, _nT),
+    ((lambda: REGISTRY_RECORD_SUMMARY_LIST, 1), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_REGISTRY_RECORDS: StaticOperationSchema = (
+    23,
+    n0,
+    _LRR,
+    {
+        _smithya: MappingProxyType(
+            {"method": "GET", "uri": "/registries/{registryId}/records", "code": 200}
+        )
+    },
+    LIST_REGISTRY_RECORDS_INPUT,
+    LIST_REGISTRY_RECORDS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+REGISTRY_RECORD_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _RRSe,
+    0,
+    (_rAeg, _rAec, _rIec, _n, _d, _dT, _rVe, _st, _cA, _uA),
+    (
+        (REGISTRY_ARN, 1),
+        (REGISTRY_RECORD_ARN, 1),
+        (REGISTRY_RECORD_ID, 1),
+        (REGISTRY_RECORD_NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (DESCRIPTOR_TYPE, 1),
+        (REGISTRY_RECORD_VERSION, 1),
+        (REGISTRY_RECORD_STATUS, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+    ),
+)
+
+REGISTRY_RECORD_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _RRSL,
+    0,
+    (_mem,),
+    ((REGISTRY_RECORD_SUMMARY, 0),),
+)
+
+SUBMIT_REGISTRY_RECORD_FOR_APPROVAL_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SRRFAI,
+    {_sSI: _cSRRFAR, _smith: None},
+    (_rIe, _rIec),
+    ((lambda: schemas.REGISTRY_IDENTIFIER, 9), (RECORD_IDENTIFIER, 9)),
+)
+
+SUBMIT_REGISTRY_RECORD_FOR_APPROVAL_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _SRRFAO,
+    {_sSI: _cSRRFARo, _smithy: None},
+    (_rAeg, _rAec, _rIec, _st, _uA),
+    (
+        (REGISTRY_ARN, 1),
+        (REGISTRY_RECORD_ARN, 1),
+        (REGISTRY_RECORD_ID, 1),
+        (REGISTRY_RECORD_STATUS, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+    ),
+)
+
+SUBMIT_REGISTRY_RECORD_FOR_APPROVAL: StaticOperationSchema = (
+    23,
+    n0,
+    _SRRFA,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/registries/{registryId}/records/{recordId}/submit-for-approval",
+                "code": 202,
+            }
+        )
+    },
+    SUBMIT_REGISTRY_RECORD_FOR_APPROVAL_INPUT,
+    SUBMIT_REGISTRY_RECORD_FOR_APPROVAL_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+UPDATED_A2A_DESCRIPTOR: StaticSchema = (
+    18,
+    n0,
+    _UAD,
+    0,
+    (_oV,),
+    ((lambda: schemas.A2A_DESCRIPTOR, 0),),
+)
+
+UPDATED_SKILL_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _USD,
+    0,
+    (_oV,),
+    ((lambda: schemas.SKILL_DEFINITION, 0),),
+)
+
+UPDATED_SKILL_MD_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _USMD,
+    0,
+    (_oV,),
+    ((lambda: schemas.SKILL_MD_DEFINITION, 0),),
+)
+
+UPDATED_AGENT_SKILLS_DESCRIPTOR_FIELDS: StaticSchema = (
+    18,
+    n0,
+    _UASDF,
+    0,
+    (_sMk, _sD),
+    ((UPDATED_SKILL_MD_DEFINITION, 0), (UPDATED_SKILL_DEFINITION, 0)),
+)
+
+UPDATED_AGENT_SKILLS_DESCRIPTOR: StaticSchema = (
+    18,
+    n0,
+    _UASD,
+    0,
+    (_oV,),
+    ((UPDATED_AGENT_SKILLS_DESCRIPTOR_FIELDS, 0),),
+)
+
+UPDATED_CUSTOM_DESCRIPTOR: StaticSchema = (
+    18,
+    n0,
+    _UCD,
+    0,
+    (_oV,),
+    ((CUSTOM_DESCRIPTOR, 0),),
+)
+
+UPDATED_SERVER_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _USDp,
+    0,
+    (_oV,),
+    ((SERVER_DEFINITION, 0),),
+)
+
+UPDATED_TOOLS_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _UTD,
+    0,
+    (_oV,),
+    ((TOOLS_DEFINITION, 0),),
+)
+
+UPDATED_MCP_DESCRIPTOR_FIELDS: StaticSchema = (
+    18,
+    n0,
+    _UMDF,
+    0,
+    (_se, _too),
+    ((UPDATED_SERVER_DEFINITION, 0), (UPDATED_TOOLS_DEFINITION, 0)),
+)
+
+UPDATED_MCP_DESCRIPTOR: StaticSchema = (
+    18,
+    n0,
+    _UMD,
+    0,
+    (_oV,),
+    ((UPDATED_MCP_DESCRIPTOR_FIELDS, 0),),
+)
+
+UPDATED_DESCRIPTORS_UNION: StaticSchema = (
+    18,
+    n0,
+    _UDU,
+    0,
+    (_mc, _aa, _cu, _aSg),
+    (
+        (UPDATED_MCP_DESCRIPTOR, 0),
+        (UPDATED_A2A_DESCRIPTOR, 0),
+        (UPDATED_CUSTOM_DESCRIPTOR, 0),
+        (UPDATED_AGENT_SKILLS_DESCRIPTOR, 0),
+    ),
+)
+
+UPDATED_DESCRIPTORS: StaticSchema = (
+    18,
+    n0,
+    _UDpd,
+    0,
+    (_oV,),
+    ((UPDATED_DESCRIPTORS_UNION, 0),),
+)
+
+UPDATED_SYNCHRONIZATION_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _USC,
+    0,
+    (_oV,),
+    ((SYNCHRONIZATION_CONFIGURATION, 0),),
+)
+
+UPDATED_SYNCHRONIZATION_TYPE: StaticSchema = (
+    18,
+    n0,
+    _UST,
+    0,
+    (_oV,),
+    ((SYNCHRONIZATION_TYPE, 0),),
+)
 
 UPDATE_REGISTRY_RECORD_INPUT: StaticSchema = (
     18,
@@ -232,14 +1128,14 @@ UPDATE_REGISTRY_RECORD_INPUT: StaticSchema = (
     (_rIe, _rIec, _n, _d, _dT, _des, _rVe, _sTy, _sCy, _tSr),
     (
         (lambda: schemas.REGISTRY_IDENTIFIER, 9),
-        (lambda: schemas.RECORD_IDENTIFIER, 9),
-        (lambda: schemas.REGISTRY_RECORD_NAME, 0),
+        (RECORD_IDENTIFIER, 9),
+        (REGISTRY_RECORD_NAME, 0),
         (lambda: schemas.UPDATED_DESCRIPTION, 0),
-        (lambda: schemas.DESCRIPTOR_TYPE, 0),
-        (lambda: schemas.UPDATED_DESCRIPTORS, 0),
-        (lambda: schemas.REGISTRY_RECORD_VERSION, 0),
-        (lambda: schemas.UPDATED_SYNCHRONIZATION_TYPE, 0),
-        (lambda: schemas.UPDATED_SYNCHRONIZATION_CONFIGURATION, 0),
+        (DESCRIPTOR_TYPE, 0),
+        (UPDATED_DESCRIPTORS, 0),
+        (REGISTRY_RECORD_VERSION, 0),
+        (UPDATED_SYNCHRONIZATION_TYPE, 0),
+        (UPDATED_SYNCHRONIZATION_CONFIGURATION, 0),
         (2, 0),
     ),
 )
@@ -251,20 +1147,20 @@ UPDATE_REGISTRY_RECORD_OUTPUT: StaticSchema = (
     {_sSI: _cURRRo, _smithy: None},
     (_rAeg, _rAec, _rIec, _n, _d, _dT, _des, _rVe, _st, _cA, _uA, _sRt, _sTy, _sCy),
     (
-        (lambda: schemas.REGISTRY_ARN, 1),
-        (lambda: schemas.REGISTRY_RECORD_ARN, 1),
-        (lambda: schemas.REGISTRY_RECORD_ID, 1),
-        (lambda: schemas.REGISTRY_RECORD_NAME, 1),
+        (REGISTRY_ARN, 1),
+        (REGISTRY_RECORD_ARN, 1),
+        (REGISTRY_RECORD_ID, 1),
+        (REGISTRY_RECORD_NAME, 1),
         (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.DESCRIPTOR_TYPE, 1),
-        (lambda: schemas.DESCRIPTORS, 1),
-        (lambda: schemas.REGISTRY_RECORD_VERSION, 0),
-        (lambda: schemas.REGISTRY_RECORD_STATUS, 1),
+        (DESCRIPTOR_TYPE, 1),
+        (DESCRIPTORS, 1),
+        (REGISTRY_RECORD_VERSION, 0),
+        (REGISTRY_RECORD_STATUS, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (3, 0),
-        (lambda: schemas.SYNCHRONIZATION_TYPE, 0),
-        (lambda: schemas.SYNCHRONIZATION_CONFIGURATION, 0),
+        (SYNCHRONIZATION_TYPE, 0),
+        (SYNCHRONIZATION_CONFIGURATION, 0),
     ),
 )
 
@@ -301,8 +1197,8 @@ UPDATE_REGISTRY_RECORD_STATUS_INPUT: StaticSchema = (
     (_rIe, _rIec, _st, _sRt),
     (
         (lambda: schemas.REGISTRY_IDENTIFIER, 9),
-        (lambda: schemas.RECORD_IDENTIFIER, 9),
-        (lambda: schemas.REGISTRY_RECORD_STATUS, 1),
+        (RECORD_IDENTIFIER, 9),
+        (REGISTRY_RECORD_STATUS, 1),
         (3, 1),
     ),
 )
@@ -314,10 +1210,10 @@ UPDATE_REGISTRY_RECORD_STATUS_OUTPUT: StaticSchema = (
     {_sSI: _cURRSRo, _smithy: None},
     (_rAeg, _rAec, _rIec, _st, _sRt, _uA),
     (
-        (lambda: schemas.REGISTRY_ARN, 1),
-        (lambda: schemas.REGISTRY_RECORD_ARN, 1),
-        (lambda: schemas.REGISTRY_RECORD_ID, 1),
-        (lambda: schemas.REGISTRY_RECORD_STATUS, 1),
+        (REGISTRY_ARN, 1),
+        (REGISTRY_RECORD_ARN, 1),
+        (REGISTRY_RECORD_ID, 1),
+        (REGISTRY_RECORD_STATUS, 1),
         (3, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
     ),
@@ -383,7 +1279,7 @@ CREATE_REGISTRY_OUTPUT: StaticSchema = (
     _CROr,
     {_sSI: _cCRRo, _smithy: None},
     (_rAeg,),
-    ((lambda: schemas.REGISTRY_ARN, 1),),
+    ((REGISTRY_ARN, 1),),
 )
 
 CREATE_REGISTRY: StaticOperationSchema = (
@@ -401,1005 +1297,4 @@ CREATE_REGISTRY: StaticOperationSchema = (
         lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.VALIDATION_EXCEPTION,
     ),
-)
-
-DELETE_REGISTRY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DRI,
-    {_sSI: _cDRR, _smith: None},
-    (_rIe,),
-    ((lambda: schemas.REGISTRY_IDENTIFIER, 9),),
-)
-
-DELETE_REGISTRY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DRO,
-    {_sSI: _cDRRo, _smithy: None},
-    (_st,),
-    ((lambda: REGISTRY_STATUS, 1),),
-)
-
-DELETE_REGISTRY: StaticOperationSchema = (
-    23,
-    n0,
-    _DR,
-    {
-        _smithya: MappingProxyType(
-            {"code": 202, "method": "DELETE", "uri": "/registries/{registryId}"}
-        )
-    },
-    DELETE_REGISTRY_INPUT,
-    DELETE_REGISTRY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-REGISTRY_STATUS: StaticSchema = (
-    14,
-    n0,
-    _RSe,
-    0,
-    (_CREATING, _READY, _UPDATING, _CF, _UF, _DELETING, _DF),
-    (
-        (-1, {_sVm: _CREATING}),
-        (-1, {_sVm: _READY}),
-        (-1, {_sVm: _UPDATING}),
-        (-1, {_sVm: _CF}),
-        (-1, {_sVm: _UF}),
-        (-1, {_sVm: _DELETING}),
-        (-1, {_sVm: _DF}),
-    ),
-)
-
-GET_REGISTRY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GRIe,
-    {_sSI: _cGRR, _smith: None},
-    (_rIe,),
-    ((lambda: schemas.REGISTRY_IDENTIFIER, 9),),
-)
-
-GET_REGISTRY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GRO,
-    {_sSI: _cGRRo, _smithy: None},
-    (_n, _d, _rIe, _rAeg, _aT, _aCu, _aCp, _st, _sRt, _cA, _uA),
-    (
-        (REGISTRY_NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (lambda: REGISTRY_ID, 1),
-        (lambda: schemas.REGISTRY_ARN, 1),
-        (REGISTRY_AUTHORIZER_TYPE, 0),
-        (lambda: schemas.AUTHORIZER_CONFIGURATION, 0),
-        (APPROVAL_CONFIGURATION, 0),
-        (REGISTRY_STATUS, 1),
-        (3, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-    ),
-)
-
-GET_REGISTRY: StaticOperationSchema = (
-    23,
-    n0,
-    _GRe,
-    {
-        _smithya: MappingProxyType(
-            {"code": 200, "method": "GET", "uri": "/registries/{registryId}"}
-        )
-    },
-    GET_REGISTRY_INPUT,
-    GET_REGISTRY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-REGISTRY_ID: StaticSchema = (3, n0, _RIeg, 0)
-
-LIST_REGISTRIES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LRI,
-    {_sSI: _cLRR, _smith: None},
-    (_mR, _nT, _st, _aT),
-    (
-        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
-        (REGISTRY_STATUS, {_sQ: _st}),
-        (REGISTRY_AUTHORIZER_TYPE, {_sQ: _aT}),
-    ),
-)
-
-LIST_REGISTRIES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LRO,
-    {_sSI: _cLRRo, _smithy: None},
-    (_regi, _nT),
-    ((lambda: REGISTRY_SUMMARY_LIST, 1), (lambda: schemas.NEXT_TOKEN, 0)),
-)
-
-LIST_REGISTRIES: StaticOperationSchema = (
-    23,
-    n0,
-    _LR,
-    {_smithya: MappingProxyType({"code": 200, "method": "GET", "uri": "/registries"})},
-    LIST_REGISTRIES_INPUT,
-    LIST_REGISTRIES_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-REGISTRY_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _RSeg,
-    0,
-    (_n, _d, _rIe, _rAeg, _aT, _st, _sRt, _cA, _uA),
-    (
-        (REGISTRY_NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (REGISTRY_ID, 1),
-        (lambda: schemas.REGISTRY_ARN, 1),
-        (REGISTRY_AUTHORIZER_TYPE, 0),
-        (REGISTRY_STATUS, 1),
-        (3, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-    ),
-)
-
-REGISTRY_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _RSL,
-    0,
-    (_mem,),
-    ((REGISTRY_SUMMARY, 0),),
-)
-
-UPDATED_APPROVAL_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _UACp,
-    0,
-    (_oV,),
-    ((APPROVAL_CONFIGURATION, 0),),
-)
-
-UPDATE_REGISTRY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _URI,
-    {_sSI: _cURR, _smith: None},
-    (_rIe, _n, _d, _aCu, _aCp),
-    (
-        (lambda: schemas.REGISTRY_IDENTIFIER, 9),
-        (REGISTRY_NAME, 0),
-        (lambda: schemas.UPDATED_DESCRIPTION, 0),
-        (lambda: schemas.UPDATED_AUTHORIZER_CONFIGURATION, 0),
-        (UPDATED_APPROVAL_CONFIGURATION, 0),
-    ),
-)
-
-UPDATE_REGISTRY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _URO,
-    {_sSI: _cURRo, _smithy: None},
-    (_n, _d, _rIe, _rAeg, _aT, _aCu, _aCp, _st, _sRt, _cA, _uA),
-    (
-        (REGISTRY_NAME, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (REGISTRY_ID, 1),
-        (lambda: schemas.REGISTRY_ARN, 1),
-        (REGISTRY_AUTHORIZER_TYPE, 0),
-        (lambda: schemas.AUTHORIZER_CONFIGURATION, 0),
-        (APPROVAL_CONFIGURATION, 0),
-        (REGISTRY_STATUS, 1),
-        (3, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-    ),
-)
-
-UPDATE_REGISTRY: StaticOperationSchema = (
-    23,
-    n0,
-    _UR,
-    {
-        _smithya: MappingProxyType(
-            {"code": 202, "method": "PATCH", "uri": "/registries/{registryId}"}
-        )
-    },
-    UPDATE_REGISTRY_INPUT,
-    UPDATE_REGISTRY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-RESET_TOKEN_VAULT_KEY_MATERIAL_INPUT: StaticSchema = (
-    18,
-    n0,
-    _RTVKMI,
-    {_sSI: _cRTVKMR, _smith: None},
-    (_tVI,),
-    ((lambda: schemas.TOKEN_VAULT_ID_TYPE, 1),),
-)
-
-RESET_TOKEN_VAULT_KEY_MATERIAL_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _RTVKMO,
-    {_sSI: _cRTVKMRo, _smithy: None},
-    (_tVI, _kC, _lMD),
-    (
-        (lambda: schemas.TOKEN_VAULT_ID_TYPE, 1),
-        (lambda: schemas.KMS_CONFIGURATION, 1),
-        (4, 1),
-    ),
-)
-
-RESET_TOKEN_VAULT_KEY_MATERIAL: StaticOperationSchema = (
-    23,
-    n0,
-    _RTVKM,
-    {
-        _smithya: MappingProxyType(
-            {"uri": "/identities/reset-token-vault-key-material", "method": "POST"}
-        )
-    },
-    RESET_TOKEN_VAULT_KEY_MATERIAL_INPUT,
-    RESET_TOKEN_VAULT_KEY_MATERIAL_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-CONCURRENT_MODIFICATION_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _CME,
-    {_s: _c, _sE: 409},
-    (_m,),
-    ((3, 1),),
-)
-
-SET_TOKEN_VAULT_CMK_INPUT: StaticSchema = (
-    18,
-    n0,
-    _STVCMKI,
-    {_sSI: _cSTVCMKR, _smith: None},
-    (_tVI, _kC),
-    ((lambda: schemas.TOKEN_VAULT_ID_TYPE, 0), (lambda: schemas.KMS_CONFIGURATION, 1)),
-)
-
-SET_TOKEN_VAULT_CMK_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _STVCMKO,
-    {_sSI: _cSTVCMKRo, _smithy: None},
-    (_tVI, _kC, _lMD),
-    (
-        (lambda: schemas.TOKEN_VAULT_ID_TYPE, 1),
-        (lambda: schemas.KMS_CONFIGURATION, 1),
-        (4, 1),
-    ),
-)
-
-SET_TOKEN_VAULT_CMK: StaticOperationSchema = (
-    23,
-    n0,
-    _STVCMK,
-    {
-        _smithya: MappingProxyType(
-            {"uri": "/identities/set-token-vault-cmk", "method": "POST"}
-        )
-    },
-    SET_TOKEN_VAULT_CMK_INPUT,
-    SET_TOKEN_VAULT_CMK_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        CONCURRENT_MODIFICATION_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-TAG_RESOURCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _TRI,
-    {_sSI: _cTRR, _smith: None},
-    (_rAe, _t),
-    ((lambda: schemas.TAGGABLE_RESOURCES_ARN, 9), (lambda: schemas.TAGS_MAP, 1)),
-)
-
-TAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _TRO, {_sSI: _cTRRo, _smithy: None})
-
-TAG_RESOURCE: StaticOperationSchema = (
-    23,
-    n0,
-    _TR,
-    {
-        _smithya: MappingProxyType(
-            {"code": 204, "method": "POST", "uri": "/tags/{resourceArn}"}
-        )
-    },
-    TAG_RESOURCE_INPUT,
-    TAG_RESOURCE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-TAG_KEY_LIST: StaticSchema = (16, n0, _TKL, 0, (_mem,), ((lambda: schemas.TAG_KEY, 0),))
-
-UNTAG_RESOURCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _URIn,
-    {_sSI: _cURRom, _smith: None},
-    (_rAe, _tKa),
-    (
-        (lambda: schemas.TAGGABLE_RESOURCES_ARN, 9),
-        (TAG_KEY_LIST, {_sQ: _tKa, _sm: None}),
-    ),
-)
-
-UNTAG_RESOURCE_OUTPUT: StaticSchema = (18, n0, _UROn, {_sSI: _cURRoma, _smithy: None})
-
-UNTAG_RESOURCE: StaticOperationSchema = (
-    23,
-    n0,
-    _URn,
-    {
-        _smithya: MappingProxyType(
-            {"code": 204, "method": "DELETE", "uri": "/tags/{resourceArn}"}
-        )
-    },
-    UNTAG_RESOURCE_INPUT,
-    UNTAG_RESOURCE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-RESOURCE_OAUTH2_RETURN_URL_TYPE: StaticSchema = (3, n0, _RORUT, 0)
-
-RESOURCE_OAUTH2_RETURN_URL_LIST_TYPE: StaticSchema = (
-    16,
-    n0,
-    _RORULT,
-    0,
-    (_mem,),
-    ((RESOURCE_OAUTH2_RETURN_URL_TYPE, 0),),
-)
-
-CREATE_WORKLOAD_IDENTITY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CWII,
-    {_sSI: _cCWIR, _smith: None},
-    (_n, _aRORU, _t),
-    (
-        (lambda: schemas.WORKLOAD_IDENTITY_NAME_TYPE, 1),
-        (RESOURCE_OAUTH2_RETURN_URL_LIST_TYPE, 0),
-        (lambda: schemas.TAGS_MAP, 0),
-    ),
-)
-
-CREATE_WORKLOAD_IDENTITY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CWIO,
-    {_sSI: _cCWIRo, _smithy: None},
-    (_n, _wIA, _aRORU),
-    (
-        (lambda: schemas.WORKLOAD_IDENTITY_NAME_TYPE, 1),
-        (lambda: WORKLOAD_IDENTITY_ARN_TYPE, 1),
-        (RESOURCE_OAUTH2_RETURN_URL_LIST_TYPE, 0),
-    ),
-)
-
-CREATE_WORKLOAD_IDENTITY: StaticOperationSchema = (
-    23,
-    n0,
-    _CWI,
-    {
-        _smithya: MappingProxyType(
-            {"code": 201, "uri": "/identities/CreateWorkloadIdentity", "method": "POST"}
-        )
-    },
-    CREATE_WORKLOAD_IDENTITY_INPUT,
-    CREATE_WORKLOAD_IDENTITY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-WORKLOAD_IDENTITY_ARN_TYPE: StaticSchema = (3, n0, _WIAT, 0)
-
-DELETE_WORKLOAD_IDENTITY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DWII,
-    {_sSI: _cDWIR, _smith: None},
-    (_n,),
-    ((lambda: schemas.WORKLOAD_IDENTITY_NAME_TYPE, 1),),
-)
-
-DELETE_WORKLOAD_IDENTITY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DWIO,
-    {_sSI: _cDWIRo, _smithy: None},
-)
-
-DELETE_WORKLOAD_IDENTITY: StaticOperationSchema = (
-    23,
-    n0,
-    _DWI,
-    {
-        _smithya: MappingProxyType(
-            {"code": 204, "uri": "/identities/DeleteWorkloadIdentity", "method": "POST"}
-        )
-    },
-    DELETE_WORKLOAD_IDENTITY_INPUT,
-    DELETE_WORKLOAD_IDENTITY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GET_WORKLOAD_IDENTITY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GWII,
-    {_sSI: _cGWIR, _smith: None},
-    (_n,),
-    ((lambda: schemas.WORKLOAD_IDENTITY_NAME_TYPE, 1),),
-)
-
-GET_WORKLOAD_IDENTITY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GWIO,
-    {_sSI: _cGWIRo, _smithy: None},
-    (_n, _wIA, _aRORU, _cTr, _lUT),
-    (
-        (lambda: schemas.WORKLOAD_IDENTITY_NAME_TYPE, 1),
-        (WORKLOAD_IDENTITY_ARN_TYPE, 1),
-        (RESOURCE_OAUTH2_RETURN_URL_LIST_TYPE, 0),
-        (4, 1),
-        (4, 1),
-    ),
-)
-
-GET_WORKLOAD_IDENTITY: StaticOperationSchema = (
-    23,
-    n0,
-    _GWI,
-    {
-        _smithya: MappingProxyType(
-            {"uri": "/identities/GetWorkloadIdentity", "method": "POST"}
-        )
-    },
-    GET_WORKLOAD_IDENTITY_INPUT,
-    GET_WORKLOAD_IDENTITY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-LIST_WORKLOAD_IDENTITIES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LWII,
-    {_sSI: _cLWIR, _smith: None},
-    (_nT, _mR),
-    ((3, 0), (7, {_smi: 10})),
-)
-
-LIST_WORKLOAD_IDENTITIES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LWIO,
-    {_sSI: _cLWIRo, _smithy: None},
-    (_wI, _nT),
-    ((lambda: WORKLOAD_IDENTITY_LIST, 1), (3, 0)),
-)
-
-LIST_WORKLOAD_IDENTITIES: StaticOperationSchema = (
-    23,
-    n0,
-    _LWI,
-    {
-        _smithya: MappingProxyType(
-            {"uri": "/identities/ListWorkloadIdentities", "method": "POST"}
-        )
-    },
-    LIST_WORKLOAD_IDENTITIES_INPUT,
-    LIST_WORKLOAD_IDENTITIES_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-WORKLOAD_IDENTITY_TYPE: StaticSchema = (
-    18,
-    n0,
-    _WIT,
-    0,
-    (_n, _wIA),
-    ((lambda: schemas.WORKLOAD_IDENTITY_NAME_TYPE, 1), (WORKLOAD_IDENTITY_ARN_TYPE, 1)),
-)
-
-WORKLOAD_IDENTITY_LIST: StaticSchema = (
-    16,
-    n0,
-    _WIL,
-    0,
-    (_mem,),
-    ((WORKLOAD_IDENTITY_TYPE, 0),),
-)
-
-UPDATE_WORKLOAD_IDENTITY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UWII,
-    {_sSI: _cUWIR, _smith: None},
-    (_n, _aRORU),
-    (
-        (lambda: schemas.WORKLOAD_IDENTITY_NAME_TYPE, 1),
-        (RESOURCE_OAUTH2_RETURN_URL_LIST_TYPE, 0),
-    ),
-)
-
-UPDATE_WORKLOAD_IDENTITY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UWIO,
-    {_sSI: _cUWIRo, _smithy: None},
-    (_n, _wIA, _aRORU, _cTr, _lUT),
-    (
-        (lambda: schemas.WORKLOAD_IDENTITY_NAME_TYPE, 1),
-        (WORKLOAD_IDENTITY_ARN_TYPE, 1),
-        (RESOURCE_OAUTH2_RETURN_URL_LIST_TYPE, 0),
-        (4, 1),
-        (4, 1),
-    ),
-)
-
-UPDATE_WORKLOAD_IDENTITY: StaticOperationSchema = (
-    23,
-    n0,
-    _UWI,
-    {
-        _smithya: MappingProxyType(
-            {"uri": "/identities/UpdateWorkloadIdentity", "method": "POST"}
-        )
-    },
-    UPDATE_WORKLOAD_IDENTITY_INPUT,
-    UPDATE_WORKLOAD_IDENTITY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-SCHEMA_DEFINITION: StaticSchema = (
-    18,
-    n0,
-    _SDc,
-    0,
-    (_ty, _pro, _requ, _it, _d),
-    (
-        (lambda: schemas.SCHEMA_TYPE, 1),
-        (lambda: SCHEMA_PROPERTIES, 0),
-        (lambda: schemas.REQUIRED_PROPERTIES, 0),
-        (lambda: SCHEMA_DEFINITION, 0),
-        (3, 0),
-    ),
-)
-
-SCHEMA_PROPERTIES: StaticSchema = (
-    17,
-    n0,
-    _SPc,
-    0,
-    (_k, _v),
-    ((3, 0), (SCHEMA_DEFINITION, 0)),
-)
-
-TOOL_DEFINITION: StaticSchema = (
-    18,
-    n0,
-    _TDoo,
-    4,
-    (_n, _d, _iS, _oSu),
-    ((3, 1), (3, 1), (SCHEMA_DEFINITION, 1), (SCHEMA_DEFINITION, 0)),
-)
-
-TOOL_DEFINITIONS: StaticSchema = (16, n0, _TDool, 0, (_mem,), ((TOOL_DEFINITION, 0),))
-
-TOOL_SCHEMA: StaticSchema = (
-    19,
-    n0,
-    _TSo,
-    0,
-    (_s_, _iPn),
-    ((lambda: schemas.S3_CONFIGURATION, 0), (TOOL_DEFINITIONS, 0)),
-)
-
-MCP_LAMBDA_TARGET_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _MLTC,
-    0,
-    (_lA, _tSo),
-    ((lambda: schemas.LAMBDA_FUNCTION_ARN, 1), (TOOL_SCHEMA, 1)),
-)
-
-MCP_TARGET_CONFIGURATION: StaticSchema = (
-    19,
-    n0,
-    _MTC,
-    0,
-    (_oAS, _sMm, _lam, _mSc, _aG, _conne),
-    (
-        (lambda: schemas.API_SCHEMA_CONFIGURATION, 0),
-        (lambda: schemas.API_SCHEMA_CONFIGURATION, 0),
-        (MCP_LAMBDA_TARGET_CONFIGURATION, 0),
-        (lambda: schemas.MCP_SERVER_TARGET_CONFIGURATION, 0),
-        (lambda: schemas.API_GATEWAY_TARGET_CONFIGURATION, 0),
-        (lambda: schemas.CONNECTOR_TARGET_CONFIGURATION, 0),
-    ),
-)
-
-TARGET_CONFIGURATION: StaticSchema = (
-    19,
-    n0,
-    _TCa,
-    0,
-    (_mc, _ht, _inf),
-    (
-        (MCP_TARGET_CONFIGURATION, 0),
-        (lambda: schemas.HTTP_TARGET_CONFIGURATION, 0),
-        (lambda: schemas.INFERENCE_TARGET_CONFIGURATION, 0),
-    ),
-)
-
-CREATE_GATEWAY_TARGET_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CGTI,
-    {_sSI: _cCGTR, _smith: None},
-    (_gIa, _n, _d, _cT, _tCa, _cPCr, _mC, _pE, _cCe),
-    (
-        (lambda: schemas.GATEWAY_IDENTIFIER, 9),
-        (lambda: schemas.TARGET_NAME, 0),
-        (lambda: schemas.TARGET_DESCRIPTION, 0),
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (TARGET_CONFIGURATION, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_CONFIGURATIONS, 0),
-        (lambda: schemas.METADATA_CONFIGURATION, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT, 0),
-        (lambda: schemas.CERTIFICATE_CONFIGURATION_LIST, 0),
-    ),
-)
-
-CREATE_GATEWAY_TARGET_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CGTO,
-    {_sSI: _cCGTRo, _smithy: None},
-    (
-        _gA,
-        _tI,
-        _cA,
-        _uA,
-        _st,
-        _sRta,
-        _n,
-        _d,
-        _tCa,
-        _cPCr,
-        _lSAa,
-        _mC,
-        _pE,
-        _pEMR,
-        _aDu,
-        _pTr,
-        _cCe,
-    ),
-    (
-        (lambda: schemas.GATEWAY_ARN, 1),
-        (lambda: schemas.TARGET_ID, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.TARGET_STATUS, 1),
-        (lambda: schemas.STATUS_REASONS, 0),
-        (lambda: schemas.TARGET_NAME, 1),
-        (lambda: schemas.TARGET_DESCRIPTION, 0),
-        (TARGET_CONFIGURATION, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_CONFIGURATIONS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 0),
-        (lambda: schemas.METADATA_CONFIGURATION, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT_MANAGED_RESOURCES, 0),
-        (lambda: schemas.AUTHORIZATION_DATA, 0),
-        (lambda: schemas.TARGET_PROTOCOL_TYPE, 0),
-        (lambda: schemas.CERTIFICATE_CONFIGURATION_LIST, 0),
-    ),
-)
-
-CREATE_GATEWAY_TARGET: StaticOperationSchema = (
-    23,
-    n0,
-    _CGT,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 202,
-                "method": "POST",
-                "uri": "/gateways/{gatewayIdentifier}/targets/",
-            }
-        )
-    },
-    CREATE_GATEWAY_TARGET_INPUT,
-    CREATE_GATEWAY_TARGET_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GATEWAY_TARGET: StaticSchema = (
-    18,
-    n0,
-    _GTa,
-    0,
-    (
-        _gA,
-        _tI,
-        _cA,
-        _uA,
-        _st,
-        _sRta,
-        _n,
-        _d,
-        _tCa,
-        _cPCr,
-        _lSAa,
-        _mC,
-        _pE,
-        _pEMR,
-        _aDu,
-        _pTr,
-        _cCe,
-    ),
-    (
-        (lambda: schemas.GATEWAY_ARN, 1),
-        (lambda: schemas.TARGET_ID, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.TARGET_STATUS, 1),
-        (lambda: schemas.STATUS_REASONS, 0),
-        (lambda: schemas.TARGET_NAME, 1),
-        (lambda: schemas.TARGET_DESCRIPTION, 0),
-        (TARGET_CONFIGURATION, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_CONFIGURATIONS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 0),
-        (lambda: schemas.METADATA_CONFIGURATION, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT_MANAGED_RESOURCES, 0),
-        (lambda: schemas.AUTHORIZATION_DATA, 0),
-        (lambda: schemas.TARGET_PROTOCOL_TYPE, 0),
-        (lambda: schemas.CERTIFICATE_CONFIGURATION_LIST, 0),
-    ),
-)
-
-UPDATE_GATEWAY_TARGET_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UGTI,
-    {_sSI: _cUGTR, _smith: None},
-    (_gIa, _tI, _n, _d, _tCa, _cPCr, _mC, _pE, _cCe),
-    (
-        (lambda: schemas.GATEWAY_IDENTIFIER, 9),
-        (lambda: schemas.TARGET_ID, 9),
-        (lambda: schemas.TARGET_NAME, 0),
-        (lambda: schemas.TARGET_DESCRIPTION, 0),
-        (TARGET_CONFIGURATION, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_CONFIGURATIONS, 0),
-        (lambda: schemas.METADATA_CONFIGURATION, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT, 0),
-        (lambda: schemas.CERTIFICATE_CONFIGURATION_LIST, 0),
-    ),
-)
-
-UPDATE_GATEWAY_TARGET_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UGTO,
-    {_sSI: _cUGTRo, _smithy: None},
-    (
-        _gA,
-        _tI,
-        _cA,
-        _uA,
-        _st,
-        _sRta,
-        _n,
-        _d,
-        _tCa,
-        _cPCr,
-        _lSAa,
-        _mC,
-        _pE,
-        _pEMR,
-        _aDu,
-        _pTr,
-        _cCe,
-    ),
-    (
-        (lambda: schemas.GATEWAY_ARN, 1),
-        (lambda: schemas.TARGET_ID, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.TARGET_STATUS, 1),
-        (lambda: schemas.STATUS_REASONS, 0),
-        (lambda: schemas.TARGET_NAME, 1),
-        (lambda: schemas.TARGET_DESCRIPTION, 0),
-        (TARGET_CONFIGURATION, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_CONFIGURATIONS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 0),
-        (lambda: schemas.METADATA_CONFIGURATION, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT_MANAGED_RESOURCES, 0),
-        (lambda: schemas.AUTHORIZATION_DATA, 0),
-        (lambda: schemas.TARGET_PROTOCOL_TYPE, 0),
-        (lambda: schemas.CERTIFICATE_CONFIGURATION_LIST, 0),
-    ),
-)
-
-UPDATE_GATEWAY_TARGET: StaticOperationSchema = (
-    23,
-    n0,
-    _UGT,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 202,
-                "method": "PUT",
-                "uri": "/gateways/{gatewayIdentifier}/targets/{targetId}/",
-            }
-        )
-    },
-    UPDATE_GATEWAY_TARGET_INPUT,
-    UPDATE_GATEWAY_TARGET_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GATEWAY_TARGET_LIST: StaticSchema = (16, n0, _GTL, 0, (_mem,), ((GATEWAY_TARGET, 0),))
-
-AMAZON_BEDROCK_AGENT_CORE_CONTROL: StaticSchema = (
-    21,
-    n0,
-    _ABACC,
-    {
-        _aw: MappingProxyType({"name": "bedrock-agentcore"}),
-        _aws: MappingProxyType(
-            {
-                "sdkId": "Bedrock AgentCore Control",
-                "arnNamespace": "bedrock-agentcore",
-                "endpointPrefix": "bedrock-agentcore-control",
-                "cloudTrailEventSource": "bedrock-agentcore.amazonaws.com",
-            }
-        ),
-        _aJ: None,
-        _smithyap: MappingProxyType(
-            {
-                "additionalAllowedHeaders": (
-                    "*",
-                    "content-type",
-                    "x-amz-content-sha256",
-                    "x-amz-user-agent",
-                    "x-amzn-platform-id",
-                    "x-amzn-trace-id",
-                ),
-                "additionalExposedHeaders": (
-                    "x-amzn-errortype",
-                    "x-amzn-requestid",
-                    "x-amzn-trace-id",
-                ),
-                "maxAge": 86400,
-            }
-        ),
-    },
 )
