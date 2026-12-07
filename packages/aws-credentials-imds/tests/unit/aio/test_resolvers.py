@@ -40,6 +40,23 @@ async def test_resolver_success() -> None:
     imds_client.get.assert_awaited()
 
 
+async def test_resolver_discovers_profile_with_trailing_slash() -> None:
+    http_client = AsyncMock()
+    config = IMDSConfig()
+    imds_client = AsyncMock()
+    resolver = AsyncIMDSCredentialsResolver(http_client, config)
+    resolver._imds_client = imds_client
+
+    imds_client.get.side_effect = ["test-profile", json.dumps(_CREDS)]
+
+    await resolver.get_identity(properties={})
+
+    assert [call.kwargs["path"] for call in imds_client.get.call_args_list] == [
+        "/latest/meta-data/iam/security-credentials/",
+        "/latest/meta-data/iam/security-credentials/test-profile",
+    ]
+
+
 async def test_resolver_uses_configured_profile_name() -> None:
     http_client = AsyncMock()
     config = IMDSConfig(ec2_instance_profile_name="configured-profile")

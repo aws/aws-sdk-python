@@ -200,7 +200,7 @@ def resolve_credentials(
     """Resolve credentials for the configured or discovered instance profile."""
     profile = instance_profile_name
     if profile is None:
-        profile = yield lambda: get(_METADATA_PATH_BASE)
+        profile = yield lambda: get(f"{_METADATA_PATH_BASE}/")
     document: str = yield lambda: get(f"{_METADATA_PATH_BASE}/{profile}")
     return _parse_identity(json.loads(document))
 
