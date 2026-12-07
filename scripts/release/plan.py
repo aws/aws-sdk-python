@@ -32,6 +32,7 @@ _RELEASE_FILE = re.compile(r"^\d+\.\d+\.\d+\.json$")
 _CONSTRAINED_DEPENDENCY = re.compile(
     r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(~=|==)"
 )
+_VERSION = re.compile(r"\d+\.\d+\.\d+")
 _VERSION_ASSIGNMENT = re.compile(
     r"""^__version__\s*=\s*["']([^"']+)["']""", re.MULTILINE
 )
@@ -272,11 +273,18 @@ def _load_package(path: Path, directory: str) -> _Package:
         _RELEASE_FILE.match(f.name) for f in changes.iterdir()
     )
 
+    try:
+        version = _read_version(path, pyproject)
+    except ValueError as error:
+        problems.append(str(error))
+        # A recorded problem fails the plan before this version is used.
+        version = "0.0.0"
+
     return _Package(
         name=name,
         path=path,
         kind=kind,
-        version=_read_version(path, pyproject),
+        version=version,
         released=released,
         fragments=fragments,
         constrained=_constrained_dependencies(project),
@@ -309,7 +317,7 @@ def _load_fragments(path: Path, name: str, problems: list[str]) -> list[str]:
 def _read_version(path: Path, pyproject: dict) -> str:
     project = pyproject["project"]
     if "version" in project:
-        return project["version"]
+        return _check_version(path, project["version"])
     relative = pyproject.get("tool", {}).get("hatch", {}).get("version", {}).get("path")
     if relative is None:
         raise ValueError(
@@ -318,7 +326,13 @@ def _read_version(path: Path, pyproject: dict) -> str:
     match = _VERSION_ASSIGNMENT.search((path / relative).read_text())
     if match is None:
         raise ValueError(f"{path.name}: no __version__ in {relative}")
-    return match.group(1)
+    return _check_version(path, match.group(1))
+
+
+def _check_version(path: Path, version: str) -> str:
+    if not _VERSION.fullmatch(version):
+        raise ValueError(f"{path.name}: version {version!r} is not major.minor.patch")
+    return version
 
 
 def _constrained_dependencies(project: dict) -> dict[str, str]:
