@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.2
+
+### API Changes
+* API Gateway now adds support for JWT authorizers on REST APIs.
+
 ## v0.13.1
 
 ### Enhancements

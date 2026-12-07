@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.2
+
+### API Changes
+* These APIs enable customers and administrators to list, view, and revoke AWS Sign-In Sessions programmatically using the AWS CLI and SDKs, providing greater visibility and control over authenticated access.
+
 ## v0.13.1
 
 ### Enhancements

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.13.2
+
+### API Changes
+* Adds s3BucketMount to mount an Amazon S3 bucket as a file system in AgentCore Runtime, with an optional per-session key prefix and adds operatingSystemConfiguration with a Linux privilegeMode (STANDARD or PRIVILEGED) to the capacity provider configuration
+* Adds support for agent insight stores that help frame insight evaluators, and dataset source support for batch evaluation
+
 ## v0.13.1
 
 ### Enhancements

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.2
+
+### API Changes
+* AWS CloudFormation StackSets now provides stage-by-stage progress for deployments that span thousands of accounts and AWS Regions, which enables you to see where each deployment stands while it runs
+
 ## v0.13.1
 
 ### Enhancements

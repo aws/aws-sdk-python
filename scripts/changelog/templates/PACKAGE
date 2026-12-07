@@ -5,7 +5,7 @@
 
 {{ changes.summary }}
 {%- endif %}
-{%- for type_name in ['api-change', 'breaking', 'feature', 'enhancement', 'bugfix', 'dependency'] %}
+{%- for type_name in ['api-change', 'breaking', 'feature', 'enhancement', 'bugfix', 'dependency', 'alignment'] %}
 {%- for change in changes.changes if change.type == type_name %}
 {%- if loop.first %}
 {%- if type_name == 'api-change' %}
@@ -26,6 +26,9 @@
 {%- elif type_name == 'dependency' %}
 
 ### Dependencies
+{%- elif type_name == 'alignment' %}
+
+### Alignment
 {%- endif %}
 {%- endif %}
 * {{ change.description }}

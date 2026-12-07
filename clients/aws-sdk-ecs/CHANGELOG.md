@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.2
+
+### API Changes
+* Amazon ECS gateway connectors now support a configurable deregistration delay (0-3600 seconds, default 300 seconds).
+
 ## v0.13.1
 
 ### Enhancements

@@ -1,0 +1,8 @@
+{
+  "changes": [
+    {
+      "type": "api-change",
+      "description": "API Gateway now adds support for JWT authorizers on REST APIs."
+    }
+  ]
+}

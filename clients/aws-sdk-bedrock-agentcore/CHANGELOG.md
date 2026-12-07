@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.2
+
+### API Changes
+* Adds support for continuous insights and automatic dataset generation
+
 ## v0.13.1
 
 ### Enhancements

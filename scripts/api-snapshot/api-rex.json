@@ -41,9 +41,11 @@
   },
   "aws_credentials_imds": {
     "Ec2InstanceMetadataProvider": "rex-class",
+    "IMDSClient": "rex-class",
     "IMDSConfig": "rex-class",
     "IMDSConfigurationError": "rex-exception",
     "IMDSCredentialsResolver": "rex-class",
+    "IMDSTokenCache": "rex-class",
     "client": "rex-module",
     "providers": "rex-module",
     "resolvers": "rex-module"
