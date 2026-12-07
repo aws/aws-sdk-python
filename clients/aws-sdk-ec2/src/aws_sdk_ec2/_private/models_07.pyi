@@ -18,10 +18,9 @@ from ..models import (
     AcceleratorTotalMemoryMiBDict,
     AcceleratorTotalMemoryMiBRequest,
     AcceleratorTotalMemoryMiBRequestDict,
+    AccessScopeAnalysisFinding,
     ApplicationStatus,
     ApplicationStatusSummary,
-    AthenaIntegration,
-    AthenaIntegrationDict,
     AvailableCapacity,
     BaselineEbsBandwidthMbps,
     BaselineEbsBandwidthMbpsDict,
@@ -52,8 +51,6 @@ from ..models import (
     DiskImageDetailDict,
     DiskImageDict,
     DiskImageVolumeDescription,
-    DiskInfo,
-    EbsInfo,
     EbsInstanceBlockDevice,
     EbsInstanceBlockDeviceSpecification,
     EbsInstanceBlockDeviceSpecificationDict,
@@ -68,22 +65,27 @@ from ..models import (
     FilterDict,
     FlexCostAllocationCidrRangeSpecifications,
     FlexCostAllocationCidrRangeSpecificationsDict,
-    FpgaInfo,
-    IpamPublicAddressSecurityGroup,
-    IpamPublicAddressTags,
-    IpamResourceTag,
+    FlexCostAllocationPolicyVersion,
+    InstanceTypeSpecification,
+    IpamPrefixListResolverRule,
+    IpamPrefixListResolverVersion,
+    IpamPrefixListResolverVersionEntry,
+    IpamResourceCidr,
+    IpamRouteOriginAuthorizationInfo,
+    IpamRouteProtectionFinding,
+    IpamRoutingPolicyRegistration,
+    IpamRoutingPolicyRegistrationDelta,
     Ipv4PrefixSpecificationRequest,
     Ipv4PrefixSpecificationRequestDict,
     Ipv6PrefixSpecificationRequest,
     Ipv6PrefixSpecificationRequestDict,
     LicenseConfiguration,
     MaintenanceDetails,
-    MediaAcceleratorInfo,
+    ManagedResourceVisibilitySettings,
     MemoryGiBPerVCpu,
     MemoryGiBPerVCpuDict,
     MemoryGiBPerVCpuRequest,
     MemoryGiBPerVCpuRequestDict,
-    MemoryInfo,
     MemoryMiB,
     MemoryMiBDict,
     MemoryMiBRequest,
@@ -93,42 +95,62 @@ from ..models import (
     NetworkBandwidthGbpsDict,
     NetworkBandwidthGbpsRequest,
     NetworkBandwidthGbpsRequestDict,
-    NetworkInfo,
+    NetworkInsightsAccessScopeContent,
     NetworkInterfaceCount,
     NetworkInterfaceCountDict,
     NetworkInterfaceCountRequest,
     NetworkInterfaceCountRequestDict,
-    NeuronInfo,
-    NitroTpmInfo,
     OperatorResponse,
     PerformanceStatusSummary,
     Placement,
     PlacementDict,
-    PlacementGroupInfo,
+    PrefixListAssociation,
+    PrefixListEntry,
     PrivateDnsNameOptionsResponse,
     PrivateIpAddressSpecification,
     PrivateIpAddressSpecificationDict,
-    ProcessorInfo,
     ProductCode,
+    RequestIpamResourceTag,
+    RequestIpamResourceTagDict,
+    ReservationValue,
+    ReservedInstanceReservationValue,
+    ResponseLaunchTemplateData,
+    RouteServerAssociation,
+    RouteServerPropagation,
+    RouteServerRoute,
     ScanResultCondition,
     ScanResultConditionRequest,
     ScanResultConditionRequestDict,
     ScanResults,
+    SecurityGroupForVpc,
     SnapshotDetail,
     SnapshotDiskContainer,
     SnapshotDiskContainerDict,
     SnapshotTaskDetail,
     SpotMarketOptions,
     SpotMarketOptionsDict,
+    SpotPlacementScore,
     StateReason,
+    SubnetCidrReservation,
     Tag,
     TagDict,
     TagSpecification,
     TagSpecificationDict,
+    TargetConfigurationRequest,
+    TargetConfigurationRequestDict,
+    TargetReservationValue,
     TotalLocalStorageGB,
     TotalLocalStorageGBDict,
     TotalLocalStorageGBRequest,
     TotalLocalStorageGBRequestDict,
+    TransitGatewayAttachmentPropagation,
+    TransitGatewayMeteringPolicyEntry,
+    TransitGatewayMulticastDomainAssociation,
+    TransitGatewayNatRule,
+    TransitGatewayPolicyTableAssociation,
+    TransitGatewayPolicyTableEntry,
+    TransitGatewayPrefixListReference,
+    TransitGatewayRouteTableAssociation,
     TransitGatewayRouteTablePropagation,
     UserBucket,
     UserBucketDict,
@@ -138,7 +160,6 @@ from ..models import (
     VCpuCountRangeDict,
     VCpuCountRangeRequest,
     VCpuCountRangeRequestDict,
-    VCpuInfo,
     VerifiedAccessEndpointTarget,
     VolumeDetail,
     VolumeDetailDict,
@@ -146,6 +167,2441 @@ from ..models import (
     VpnConnectionDeviceType,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class GetIpamPrefixListResolverRulesInput(_SerdeShape):
+    """Dataclass for GetIpamPrefixListResolverRulesInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_prefix_list_resolver_id: str | None = ...
+    """
+    The ID of the IPAM prefix list resolver whose rules you want to
+    retrieve.
+    """
+    filters: list[Filter] | None = ...
+    """One or more filters to limit the results."""
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetIpamPrefixListResolverRulesInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamPrefixListResolverRulesInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_prefix_list_resolver_id: Required[str]
+    """
+    The ID of the IPAM prefix list resolver whose rules you want to
+    retrieve.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """One or more filters to limit the results."""
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetIpamPrefixListResolverRulesOutput(_SerdeShape):
+    """Dataclass for GetIpamPrefixListResolverRulesOutput structure."""
+
+    rules: list[IpamPrefixListResolverRule] | None = ...
+    """The CIDR selection rules for the IPAM prefix list resolver."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamPrefixListResolverVersionEntriesInput(_SerdeShape):
+    """Dataclass for GetIpamPrefixListResolverVersionEntriesInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_prefix_list_resolver_id: str | None = ...
+    """
+    The ID of the IPAM prefix list resolver whose version entries you want
+    to retrieve.
+    """
+    ipam_prefix_list_resolver_version: int | None = ...
+    """
+    The version number of the resolver for which to retrieve CIDR entries.
+    If not specified, the latest version is used.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetIpamPrefixListResolverVersionEntriesInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamPrefixListResolverVersionEntriesInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_prefix_list_resolver_id: Required[str]
+    """
+    The ID of the IPAM prefix list resolver whose version entries you want
+    to retrieve.
+    """
+    ipam_prefix_list_resolver_version: Required[int]
+    """
+    The version number of the resolver for which to retrieve CIDR entries.
+    If not specified, the latest version is used.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetIpamPrefixListResolverVersionEntriesOutput(_SerdeShape):
+    """Dataclass for GetIpamPrefixListResolverVersionEntriesOutput structure."""
+
+    entries: list[IpamPrefixListResolverVersionEntry] | None = ...
+    """The CIDR entries for the specified resolver version."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamPrefixListResolverVersionsInput(_SerdeShape):
+    """Dataclass for GetIpamPrefixListResolverVersionsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_prefix_list_resolver_id: str | None = ...
+    """
+    The ID of the IPAM prefix list resolver whose versions you want to
+    retrieve.
+    """
+    ipam_prefix_list_resolver_versions: list[int] | None = ...
+    """
+    Specific version numbers to retrieve. If not specified, all versions are
+    returned.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    filters: list[Filter] | None = ...
+    """One or more filters to limit the results."""
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetIpamPrefixListResolverVersionsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamPrefixListResolverVersionsInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_prefix_list_resolver_id: Required[str]
+    """
+    The ID of the IPAM prefix list resolver whose versions you want to
+    retrieve.
+    """
+    ipam_prefix_list_resolver_versions: Sequence[int] | None
+    """
+    Specific version numbers to retrieve. If not specified, all versions are
+    returned.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """One or more filters to limit the results."""
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetIpamPrefixListResolverVersionsOutput(_SerdeShape):
+    """Dataclass for GetIpamPrefixListResolverVersionsOutput structure."""
+
+    ipam_prefix_list_resolver_versions: list[IpamPrefixListResolverVersion] | None = ...
+    """Information about the IPAM prefix list resolver versions."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamResourceCidrsInput(_SerdeShape):
+    """Dataclass for GetIpamResourceCidrsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: list[Filter] | None = ...
+    """
+    One or more filters for the request. For more information about
+    filtering, see [Filtering CLI
+    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    ipam_scope_id: str | None = ...
+    """The ID of the scope that the resource is in."""
+    ipam_pool_id: str | None = ...
+    """The ID of the IPAM pool that the resource is in."""
+    resource_id: str | None = ...
+    """The ID of the resource."""
+    resource_type: str | None = ...
+    """The resource type."""
+    resource_tag: RequestIpamResourceTag | None = ...
+    """The resource tag."""
+    resource_owner: str | None = ...
+    """The ID of the Amazon Web Services account that owns the resource."""
+
+class GetIpamResourceCidrsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamResourceCidrsInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters for the request. For more information about
+    filtering, see [Filtering CLI
+    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    ipam_scope_id: Required[str]
+    """The ID of the scope that the resource is in."""
+    ipam_pool_id: str | None
+    """The ID of the IPAM pool that the resource is in."""
+    resource_id: str | None
+    """The ID of the resource."""
+    resource_type: str | None
+    """The resource type."""
+    resource_tag: RequestIpamResourceTag | RequestIpamResourceTagDict | None
+    """The resource tag."""
+    resource_owner: str | None
+    """The ID of the Amazon Web Services account that owns the resource."""
+
+@dataclass(kw_only=True)
+class GetIpamResourceCidrsOutput(_SerdeShape):
+    """Dataclass for GetIpamResourceCidrsOutput structure."""
+
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    ipam_resource_cidrs: list[IpamResourceCidr] | None = ...
+    """The resource CIDRs."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamRouteOriginAuthorizationsInput(_SerdeShape):
+    """Dataclass for GetIpamRouteOriginAuthorizationsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: str | None = ...
+    """The ID of the IPAM internet registry association."""
+    cidr: str | None = ...
+    """Filter results to a specific CIDR prefix."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetIpamRouteOriginAuthorizationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamRouteOriginAuthorizationsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: Required[str]
+    """The ID of the IPAM internet registry association."""
+    cidr: str | None
+    """Filter results to a specific CIDR prefix."""
+    max_results: int | None
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetIpamRouteOriginAuthorizationsOutput(_SerdeShape):
+    """Dataclass for GetIpamRouteOriginAuthorizationsOutput structure."""
+
+    ipam_route_origin_authorizations: (
+        list[IpamRouteOriginAuthorizationInfo] | None
+    ) = ...
+    """The Route Origin Authorizations published to the RPKI."""
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamRouteProtectionFindingsInput(_SerdeShape):
+    """Dataclass for GetIpamRouteProtectionFindingsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_id: str | None = ...
+    """The ID of the IPAM to retrieve route protection findings for."""
+    filters: list[Filter] | None = ...
+    """One or more filters to apply to the results."""
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+
+class GetIpamRouteProtectionFindingsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamRouteProtectionFindingsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_id: Required[str]
+    """The ID of the IPAM to retrieve route protection findings for."""
+    filters: Sequence[Filter | FilterDict] | None
+    """One or more filters to apply to the results."""
+    next_token: str | None
+    """The token for the next page of results."""
+    max_results: int | None
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamRouteProtectionFindingsOutput(_SerdeShape):
+    """Dataclass for GetIpamRouteProtectionFindingsOutput structure."""
+
+    ipam_id: str | None = ...
+    """The ID of the IPAM."""
+    route_protection_findings: list[IpamRouteProtectionFinding] | None = ...
+    """The route protection findings."""
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamRoutingPolicyRegistrationDeltasInput(_SerdeShape):
+    """Dataclass for GetIpamRoutingPolicyRegistrationDeltasInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: str | None = ...
+    """The ID of the IPAM internet registry association."""
+    delta_id: str | None = ...
+    """Filter results to a specific delta ID."""
+    start_time: datetime | None = ...
+    """The start of the time range to filter deltas by."""
+    end_time: datetime | None = ...
+    """The end of the time range to filter deltas by."""
+    chronological_order: str | None = ...
+    """
+    The chronological order to return results in. Valid values: `forward` |
+    `reverse`.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetIpamRoutingPolicyRegistrationDeltasInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamRoutingPolicyRegistrationDeltasInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: Required[str]
+    """The ID of the IPAM internet registry association."""
+    delta_id: str | None
+    """Filter results to a specific delta ID."""
+    start_time: datetime | None
+    """The start of the time range to filter deltas by."""
+    end_time: datetime | None
+    """The end of the time range to filter deltas by."""
+    chronological_order: str | None
+    """
+    The chronological order to return results in. Valid values: `forward` |
+    `reverse`.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetIpamRoutingPolicyRegistrationDeltasOutput(_SerdeShape):
+    """Dataclass for GetIpamRoutingPolicyRegistrationDeltasOutput structure."""
+
+    ipam_routing_policy_registration_deltas: (
+        list[IpamRoutingPolicyRegistrationDelta] | None
+    ) = ...
+    """The routing policy registration deltas."""
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamRoutingPolicyRegistrationsInput(_SerdeShape):
+    """Dataclass for GetIpamRoutingPolicyRegistrationsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: str | None = ...
+    """The ID of the IPAM internet registry association."""
+    cidr: str | None = ...
+    """Filter results to a specific CIDR prefix."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetIpamRoutingPolicyRegistrationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamRoutingPolicyRegistrationsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: Required[str]
+    """The ID of the IPAM internet registry association."""
+    cidr: str | None
+    """Filter results to a specific CIDR prefix."""
+    max_results: int | None
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetIpamRoutingPolicyRegistrationsOutput(_SerdeShape):
+    """Dataclass for GetIpamRoutingPolicyRegistrationsOutput structure."""
+
+    ipam_routing_policy_registrations: list[IpamRoutingPolicyRegistration] | None = ...
+    """The routing policy registrations."""
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetLaunchTemplateDataInput(_SerdeShape):
+    """Dataclass for GetLaunchTemplateDataInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    instance_id: str | None = ...
+    """The ID of the instance."""
+
+class GetLaunchTemplateDataInputDict(TypedDict, total=False):
+    """Dictionary form of `GetLaunchTemplateDataInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    instance_id: Required[str]
+    """The ID of the instance."""
+
+@dataclass(kw_only=True)
+class GetLaunchTemplateDataOutput(_SerdeShape):
+    """Dataclass for GetLaunchTemplateDataOutput structure."""
+
+    launch_template_data: ResponseLaunchTemplateData | None = ...
+    """The instance data."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetManagedPrefixListAssociationsInput(_SerdeShape):
+    """Dataclass for GetManagedPrefixListAssociationsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    prefix_list_id: str | None = ...
+    """The ID of the prefix list."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetManagedPrefixListAssociationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetManagedPrefixListAssociationsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    prefix_list_id: Required[str]
+    """The ID of the prefix list."""
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetManagedPrefixListAssociationsOutput(_SerdeShape):
+    """Dataclass for GetManagedPrefixListAssociationsOutput structure."""
+
+    prefix_list_associations: list[PrefixListAssociation] | None = ...
+    """Information about the associations."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetManagedPrefixListEntriesInput(_SerdeShape):
+    """Dataclass for GetManagedPrefixListEntriesInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    prefix_list_id: str | None = ...
+    """The ID of the prefix list."""
+    target_version: int | None = ...
+    """
+    The version of the prefix list for which to return the entries. The
+    default is the current version.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetManagedPrefixListEntriesInputDict(TypedDict, total=False):
+    """Dictionary form of `GetManagedPrefixListEntriesInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    prefix_list_id: Required[str]
+    """The ID of the prefix list."""
+    target_version: int | None
+    """
+    The version of the prefix list for which to return the entries. The
+    default is the current version.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetManagedPrefixListEntriesOutput(_SerdeShape):
+    """Dataclass for GetManagedPrefixListEntriesOutput structure."""
+
+    entries: list[PrefixListEntry] | None = ...
+    """Information about the prefix list entries."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetManagedResourceVisibilityInput(_SerdeShape):
+    """Dataclass for GetManagedResourceVisibilityInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetManagedResourceVisibilityInputDict(TypedDict, total=False):
+    """Dictionary form of `GetManagedResourceVisibilityInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetManagedResourceVisibilityOutput(_SerdeShape):
+    """Dataclass for GetManagedResourceVisibilityOutput structure."""
+
+    visibility: ManagedResourceVisibilitySettings | None = ...
+    """The managed resource visibility settings for the account."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetNetworkingFlexCostAllocationPolicyVersionsInput(_SerdeShape):
+    """
+    Dataclass for GetNetworkingFlexCostAllocationPolicyVersionsInput
+    structure.
+    """
+
+    fca_policy_id: str | None = ...
+    """The ID of the flex cost allocation policy. This parameter is required."""
+    versions_to_include: list[int] | None = ...
+    """The policy versions to include in the results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetNetworkingFlexCostAllocationPolicyVersionsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetNetworkingFlexCostAllocationPolicyVersionsInput`."""
+
+    fca_policy_id: Required[str]
+    """The ID of the flex cost allocation policy. This parameter is required."""
+    versions_to_include: Sequence[int] | None
+    """The policy versions to include in the results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetNetworkingFlexCostAllocationPolicyVersionsOutput(_SerdeShape):
+    """
+    Dataclass for GetNetworkingFlexCostAllocationPolicyVersionsOutput
+    structure.
+    """
+
+    fca_policy_versions: list[FlexCostAllocationPolicyVersion] | None = ...
+    """Information about the policy versions."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetNetworkInsightsAccessScopeAnalysisFindingsInput(_SerdeShape):
+    """
+    Dataclass for GetNetworkInsightsAccessScopeAnalysisFindingsInput
+    structure.
+    """
+
+    network_insights_access_scope_analysis_id: str | None = ...
+    """The ID of the Network Access Scope analysis."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetNetworkInsightsAccessScopeAnalysisFindingsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetNetworkInsightsAccessScopeAnalysisFindingsInput`."""
+
+    network_insights_access_scope_analysis_id: Required[str]
+    """The ID of the Network Access Scope analysis."""
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetNetworkInsightsAccessScopeAnalysisFindingsOutput(_SerdeShape):
+    """
+    Dataclass for GetNetworkInsightsAccessScopeAnalysisFindingsOutput
+    structure.
+    """
+
+    network_insights_access_scope_analysis_id: str | None = ...
+    """The ID of the Network Access Scope analysis."""
+    analysis_status: str | None = ...
+    """The status of Network Access Scope Analysis."""
+    analysis_findings: list[AccessScopeAnalysisFinding] | None = ...
+    """The findings associated with Network Access Scope Analysis."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetNetworkInsightsAccessScopeContentInput(_SerdeShape):
+    """Dataclass for GetNetworkInsightsAccessScopeContentInput structure."""
+
+    network_insights_access_scope_id: str | None = ...
+    """The ID of the Network Access Scope."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetNetworkInsightsAccessScopeContentInputDict(TypedDict, total=False):
+    """Dictionary form of `GetNetworkInsightsAccessScopeContentInput`."""
+
+    network_insights_access_scope_id: Required[str]
+    """The ID of the Network Access Scope."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetNetworkInsightsAccessScopeContentOutput(_SerdeShape):
+    """Dataclass for GetNetworkInsightsAccessScopeContentOutput structure."""
+
+    network_insights_access_scope_content: (
+        NetworkInsightsAccessScopeContent | None
+    ) = ...
+    """The Network Access Scope content."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetPasswordDataInput(_SerdeShape):
+    """Dataclass for GetPasswordDataInput structure."""
+
+    instance_id: str | None = ...
+    """The ID of the Windows instance."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetPasswordDataInputDict(TypedDict, total=False):
+    """Dictionary form of `GetPasswordDataInput`."""
+
+    instance_id: Required[str]
+    """The ID of the Windows instance."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetPasswordDataOutput(_SerdeShape):
+    """Dataclass for GetPasswordDataOutput structure."""
+
+    instance_id: str | None = ...
+    """The ID of the Windows instance."""
+    timestamp: datetime | None = ...
+    """The time the data was last updated."""
+    password_data: str | None = ...
+    """
+    The password of the instance. Returns an empty string if the password is
+    not available.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetReservedInstancesExchangeQuoteInput(_SerdeShape):
+    """Contains the parameters for GetReservedInstanceExchangeQuote."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    reserved_instance_ids: list[str] | None = ...
+    """The IDs of the Convertible Reserved Instances to exchange."""
+    target_configurations: list[TargetConfigurationRequest] | None = ...
+    """
+    The configuration of the target Convertible Reserved Instance to
+    exchange for your current Convertible Reserved Instances.
+    """
+
+class GetReservedInstancesExchangeQuoteInputDict(TypedDict, total=False):
+    """Dictionary form of `GetReservedInstancesExchangeQuoteInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    reserved_instance_ids: Required[Sequence[str]]
+    """The IDs of the Convertible Reserved Instances to exchange."""
+    target_configurations: (
+        Sequence[TargetConfigurationRequest | TargetConfigurationRequestDict] | None
+    )
+    """
+    The configuration of the target Convertible Reserved Instance to
+    exchange for your current Convertible Reserved Instances.
+    """
+
+@dataclass(kw_only=True)
+class GetReservedInstancesExchangeQuoteOutput(_SerdeShape):
+    """Contains the output of GetReservedInstancesExchangeQuote."""
+
+    currency_code: str | None = ...
+    """The currency of the transaction."""
+    is_valid_exchange: bool | None = ...
+    """
+    If `true`, the exchange is valid. If `false`, the exchange cannot be
+    completed.
+    """
+    output_reserved_instances_will_expire_at: datetime | None = ...
+    """The new end date of the reservation term."""
+    payment_due: str | None = ...
+    """The total true upfront charge for the exchange."""
+    reserved_instance_value_rollup: ReservationValue | None = ...
+    """The cost associated with the Reserved Instance."""
+    reserved_instance_value_set: list[ReservedInstanceReservationValue] | None = ...
+    """The configuration of your Convertible Reserved Instances."""
+    target_configuration_value_rollup: ReservationValue | None = ...
+    """The cost associated with the Reserved Instance."""
+    target_configuration_value_set: list[TargetReservationValue] | None = ...
+    """The values of the target Convertible Reserved Instances."""
+    validation_failure_reason: str | None = ...
+    """Describes the reason why the exchange cannot be completed."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetRouteServerAssociationsInput(_SerdeShape):
+    """Dataclass for GetRouteServerAssociationsInput structure."""
+
+    route_server_id: str | None = ...
+    """The ID of the route server for which to get association information."""
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetRouteServerAssociationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetRouteServerAssociationsInput`."""
+
+    route_server_id: Required[str]
+    """The ID of the route server for which to get association information."""
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetRouteServerAssociationsOutput(_SerdeShape):
+    """Dataclass for GetRouteServerAssociationsOutput structure."""
+
+    route_server_associations: list[RouteServerAssociation] | None = ...
+    """Information about the associations for the specified route server."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetRouteServerPropagationsInput(_SerdeShape):
+    """Dataclass for GetRouteServerPropagationsInput structure."""
+
+    route_server_id: str | None = ...
+    """The ID of the route server for which to get propagation information."""
+    route_table_id: str | None = ...
+    """The ID of the route table for which to get propagation information."""
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetRouteServerPropagationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetRouteServerPropagationsInput`."""
+
+    route_server_id: Required[str]
+    """The ID of the route server for which to get propagation information."""
+    route_table_id: str | None
+    """The ID of the route table for which to get propagation information."""
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetRouteServerPropagationsOutput(_SerdeShape):
+    """Dataclass for GetRouteServerPropagationsOutput structure."""
+
+    route_server_propagations: list[RouteServerPropagation] | None = ...
+    """Information about the route propagations for the specified route server."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetRouteServerRoutingDatabaseInput(_SerdeShape):
+    """Dataclass for GetRouteServerRoutingDatabaseInput structure."""
+
+    route_server_id: str | None = ...
+    """The ID of the route server for which to get the routing database."""
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    max_results: int | None = ...
+    """
+    The maximum number of routing database entries to return in a single
+    response.
+    """
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: list[Filter] | None = ...
+    """Filters to apply to the routing database query."""
+
+class GetRouteServerRoutingDatabaseInputDict(TypedDict, total=False):
+    """Dictionary form of `GetRouteServerRoutingDatabaseInput`."""
+
+    route_server_id: Required[str]
+    """The ID of the route server for which to get the routing database."""
+    next_token: str | None
+    """The token for the next page of results."""
+    max_results: int | None
+    """
+    The maximum number of routing database entries to return in a single
+    response.
+    """
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """Filters to apply to the routing database query."""
+
+@dataclass(kw_only=True)
+class GetRouteServerRoutingDatabaseOutput(_SerdeShape):
+    """Dataclass for GetRouteServerRoutingDatabaseOutput structure."""
+
+    are_routes_persisted: bool | None = ...
+    """Indicates whether routes are being persisted in the routing database."""
+    routes: list[RouteServerRoute] | None = ...
+    """The collection of routes in the route server's routing database."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetSecurityGroupsForVpcInput(_SerdeShape):
+    """Dataclass for GetSecurityGroupsForVpcInput structure."""
+
+    vpc_id: str | None = ...
+    """The VPC ID where the security group can be used."""
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    filters: list[Filter] | None = ...
+    """
+    The filters. If using multiple filters, the results include security
+    groups which match all filters.
+
+    - `group-id`: The security group ID.
+
+    - `description`: The security group's description.
+
+    - `group-name`: The security group name.
+
+    - `owner-id`: The security group owner ID.
+
+    - `primary-vpc-id`: The VPC ID in which the security group was created.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetSecurityGroupsForVpcInputDict(TypedDict, total=False):
+    """Dictionary form of `GetSecurityGroupsForVpcInput`."""
+
+    vpc_id: Required[str]
+    """The VPC ID where the security group can be used."""
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters. If using multiple filters, the results include security
+    groups which match all filters.
+
+    - `group-id`: The security group ID.
+
+    - `description`: The security group's description.
+
+    - `group-name`: The security group name.
+
+    - `owner-id`: The security group owner ID.
+
+    - `primary-vpc-id`: The VPC ID in which the security group was created.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetSecurityGroupsForVpcOutput(_SerdeShape):
+    """Dataclass for GetSecurityGroupsForVpcOutput structure."""
+
+    next_token: str | None = ...
+    """
+    The token to include in another request to get the next page of items.
+    This value is `null` when there are no more items to return.
+    """
+    security_group_for_vpcs: list[SecurityGroupForVpc] | None = ...
+    """The security group that can be used by interfaces in the VPC."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetSerialConsoleAccessStatusInput(_SerdeShape):
+    """Dataclass for GetSerialConsoleAccessStatusInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetSerialConsoleAccessStatusInputDict(TypedDict, total=False):
+    """Dictionary form of `GetSerialConsoleAccessStatusInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetSerialConsoleAccessStatusOutput(_SerdeShape):
+    """Dataclass for GetSerialConsoleAccessStatusOutput structure."""
+
+    serial_console_access_enabled: bool | None = ...
+    """
+    If `true`, access to the EC2 serial console of all instances is enabled
+    for your account. If `false`, access to the EC2 serial console of all
+    instances is disabled for your account.
+    """
+    managed_by: str | None = ...
+    """
+    The entity that manages access to the serial console. Possible values
+    include:
+
+    - `account` - Access is managed by the account.
+
+    - `declarative-policy` - Access is managed by a declarative policy and
+      can't be modified by the account.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetSnapshotBlockPublicAccessStateInput(_SerdeShape):
+    """Dataclass for GetSnapshotBlockPublicAccessStateInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetSnapshotBlockPublicAccessStateInputDict(TypedDict, total=False):
+    """Dictionary form of `GetSnapshotBlockPublicAccessStateInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetSnapshotBlockPublicAccessStateOutput(_SerdeShape):
+    """Dataclass for GetSnapshotBlockPublicAccessStateOutput structure."""
+
+    state: str | None = ...
+    """
+    The current state of block public access for snapshots. Possible values
+    include:
+
+    - `block-all-sharing` - All public sharing of snapshots is blocked.
+      Users in the account can't request new public sharing. Additionally,
+      snapshots that were already publicly shared are treated as private and
+      are not publicly available.
+
+    - `block-new-sharing` - Only new public sharing of snapshots is blocked.
+      Users in the account can't request new public sharing. However,
+      snapshots that were already publicly shared, remain publicly
+      available.
+
+    - `unblocked` - Public sharing is not blocked. Users can publicly share
+      snapshots.
+    """
+    managed_by: str | None = ...
+    """
+    The entity that manages the state for block public access for snapshots.
+    Possible values include:
+
+    - `account` - The state is managed by the account.
+
+    - `declarative-policy` - The state is managed by a declarative policy
+      and can't be modified by the account.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetSpotPlacementScoresInput(_SerdeShape):
+    """Dataclass for GetSpotPlacementScoresInput structure."""
+
+    instance_types: list[str] | None = ...
+    """
+    The instance types. We recommend that you specify at least three
+    instance types. If you specify one or two instance types, or specify
+    variations of a single instance type (for example, an `m3.xlarge` with
+    and without instance storage), the returned placement score will always
+    be low.
+
+    If you specify `InstanceTypes`, you can't specify
+    `InstanceRequirementsWithMetadata`.
+    """
+    target_capacity: int | None = ...
+    """The target capacity."""
+    target_capacity_unit_type: str | None = ...
+    """The unit for the target capacity."""
+    single_availability_zone: bool | None = ...
+    """
+    Specify `true` so that the response returns a list of scored
+    Availability Zones. Otherwise, the response returns a list of scored
+    Regions.
+
+    A list of scored Availability Zones is useful if you want to launch all
+    of your Spot capacity into a single Availability Zone.
+    """
+    region_names: list[str] | None = ...
+    """
+    The Regions used to narrow down the list of Regions to be scored. Enter
+    the Region code, for example, `us-east-1`.
+    """
+    instance_requirements_with_metadata: (
+        InstanceRequirementsWithMetadataRequest | None
+    ) = ...
+    """
+    The attributes for the instance types. When you specify instance
+    attributes, Amazon EC2 will identify instance types with those
+    attributes.
+
+    If you specify `InstanceRequirementsWithMetadata`, you can't specify
+    `InstanceTypes`.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    include_local_zones: bool | None = ...
+    """
+    Specify `true` so that the response returns scores that include Local
+    Zones. Otherwise, the response ignores Local Zones.
+
+    When you request regional scores, Local Zone capacity counts toward its
+    parent Region.
+    """
+
+class GetSpotPlacementScoresInputDict(TypedDict, total=False):
+    """Dictionary form of `GetSpotPlacementScoresInput`."""
+
+    instance_types: Sequence[str] | None
+    """
+    The instance types. We recommend that you specify at least three
+    instance types. If you specify one or two instance types, or specify
+    variations of a single instance type (for example, an `m3.xlarge` with
+    and without instance storage), the returned placement score will always
+    be low.
+
+    If you specify `InstanceTypes`, you can't specify
+    `InstanceRequirementsWithMetadata`.
+    """
+    target_capacity: Required[int]
+    """The target capacity."""
+    target_capacity_unit_type: str | None
+    """The unit for the target capacity."""
+    single_availability_zone: bool | None
+    """
+    Specify `true` so that the response returns a list of scored
+    Availability Zones. Otherwise, the response returns a list of scored
+    Regions.
+
+    A list of scored Availability Zones is useful if you want to launch all
+    of your Spot capacity into a single Availability Zone.
+    """
+    region_names: Sequence[str] | None
+    """
+    The Regions used to narrow down the list of Regions to be scored. Enter
+    the Region code, for example, `us-east-1`.
+    """
+    instance_requirements_with_metadata: (
+        InstanceRequirementsWithMetadataRequest
+        | InstanceRequirementsWithMetadataRequestDict
+        | None
+    )
+    """
+    The attributes for the instance types. When you specify instance
+    attributes, Amazon EC2 will identify instance types with those
+    attributes.
+
+    If you specify `InstanceRequirementsWithMetadata`, you can't specify
+    `InstanceTypes`.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    include_local_zones: bool | None
+    """
+    Specify `true` so that the response returns scores that include Local
+    Zones. Otherwise, the response ignores Local Zones.
+
+    When you request regional scores, Local Zone capacity counts toward its
+    parent Region.
+    """
+
+@dataclass(kw_only=True)
+class GetSpotPlacementScoresOutput(_SerdeShape):
+    """Dataclass for GetSpotPlacementScoresOutput structure."""
+
+    spot_placement_scores: list[SpotPlacementScore] | None = ...
+    """
+    The Spot placement score for the top 10 Regions or Availability Zones,
+    scored on a scale from 1 to 10. Each score  reflects how likely it is
+    that each Region or Availability Zone will succeed at fulfilling the
+    specified target capacity  *at the time of the Spot placement score
+    request*. A score of `10` means that your Spot capacity request is
+    highly likely to succeed in that Region or Availability Zone.
+
+    If you request a Spot placement score for Regions, a high score assumes
+    that your fleet request will be configured to use all Availability Zones
+    and the `capacity-optimized` allocation strategy. If you request a Spot
+    placement score for Availability Zones, a high score assumes that your
+    fleet request will be configured to use a single Availability Zone and
+    the `capacity-optimized` allocation strategy.
+
+    Different  Regions or Availability Zones might return the same score.
+
+    Note:
+        The Spot placement score serves as a recommendation only. No score
+        guarantees that your Spot request will be fully or partially fulfilled.
+    """
+    next_token: str | None = ...
+    """
+    The token to include in another request to get the next page of items.
+    This value is `null` when there are no more items to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetSubnetCidrReservationsInput(_SerdeShape):
+    """Dataclass for GetSubnetCidrReservationsInput structure."""
+
+    filters: list[Filter] | None = ...
+    """
+    One or more filters.
+
+    - `reservationType` - The type of reservation (`prefix` | `explicit`).
+
+    - `subnet-id` - The ID of the subnet.
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    """
+    subnet_id: str | None = ...
+    """The ID of the subnet."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+
+class GetSubnetCidrReservationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetSubnetCidrReservationsInput`."""
+
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters.
+
+    - `reservationType` - The type of reservation (`prefix` | `explicit`).
+
+    - `subnet-id` - The ID of the subnet.
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    """
+    subnet_id: Required[str]
+    """The ID of the subnet."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+
+@dataclass(kw_only=True)
+class GetSubnetCidrReservationsOutput(_SerdeShape):
+    """Dataclass for GetSubnetCidrReservationsOutput structure."""
+
+    subnet_ipv4_cidr_reservations: list[SubnetCidrReservation] | None = ...
+    """Information about the IPv4 subnet CIDR reservations."""
+    subnet_ipv6_cidr_reservations: list[SubnetCidrReservation] | None = ...
+    """Information about the IPv6 subnet CIDR reservations."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayAttachmentNatConfigurationInput(_SerdeShape):
+    """
+    Dataclass for GetTransitGatewayAttachmentNatConfigurationInput
+    structure.
+    """
+
+    transit_gateway_attachment_id: str | None = ...
+    """The ID of the transit gateway attachment."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetTransitGatewayAttachmentNatConfigurationInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTransitGatewayAttachmentNatConfigurationInput`."""
+
+    transit_gateway_attachment_id: Required[str]
+    """The ID of the transit gateway attachment."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayAttachmentNatConfigurationOutput(_SerdeShape):
+    """
+    Dataclass for GetTransitGatewayAttachmentNatConfigurationOutput
+    structure.
+    """
+
+    transit_gateway_attachment_id: str | None = ...
+    """The ID of the transit gateway attachment."""
+    nat_gateway_support: str | None = ...
+    """The state of NAT gateway support for the attachment."""
+    nat_system_route_support: str | None = ...
+    """
+    Specifies whether the transit gateway installs routes for the NAT CIDRs
+    in the route tables to which the attachment propagates.
+    """
+    nat_gateway_rules: list[TransitGatewayNatRule] | None = ...
+    """The NAT gateway rules for the attachment."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayAttachmentPropagationsInput(_SerdeShape):
+    """Dataclass for GetTransitGatewayAttachmentPropagationsInput structure."""
+
+    transit_gateway_attachment_id: str | None = ...
+    """The ID of the attachment."""
+    filters: list[Filter] | None = ...
+    """
+    One or more filters. The possible values are:
+
+    - `transit-gateway-route-table-id` - The ID of the transit gateway route
+      table.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetTransitGatewayAttachmentPropagationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTransitGatewayAttachmentPropagationsInput`."""
+
+    transit_gateway_attachment_id: Required[str]
+    """The ID of the attachment."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters. The possible values are:
+
+    - `transit-gateway-route-table-id` - The ID of the transit gateway route
+      table.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayAttachmentPropagationsOutput(_SerdeShape):
+    """Dataclass for GetTransitGatewayAttachmentPropagationsOutput structure."""
+
+    transit_gateway_attachment_propagations: (
+        list[TransitGatewayAttachmentPropagation] | None
+    ) = ...
+    """Information about the propagation route tables."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayMeteringPolicyEntriesInput(_SerdeShape):
+    """Dataclass for GetTransitGatewayMeteringPolicyEntriesInput structure."""
+
+    transit_gateway_metering_policy_id: str | None = ...
+    """The ID of the transit gateway metering policy to retrieve entries for."""
+    filters: list[Filter] | None = ...
+    """One or more filters to apply when retrieving metering policy entries."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetTransitGatewayMeteringPolicyEntriesInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTransitGatewayMeteringPolicyEntriesInput`."""
+
+    transit_gateway_metering_policy_id: Required[str]
+    """The ID of the transit gateway metering policy to retrieve entries for."""
+    filters: Sequence[Filter | FilterDict] | None
+    """One or more filters to apply when retrieving metering policy entries."""
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayMeteringPolicyEntriesOutput(_SerdeShape):
+    """Dataclass for GetTransitGatewayMeteringPolicyEntriesOutput structure."""
+
+    transit_gateway_metering_policy_entries: (
+        list[TransitGatewayMeteringPolicyEntry] | None
+    ) = ...
+    """Information about the transit gateway metering policy entries."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayMulticastDomainAssociationsInput(_SerdeShape):
+    """
+    Dataclass for GetTransitGatewayMulticastDomainAssociationsInput
+    structure.
+    """
+
+    transit_gateway_multicast_domain_id: str | None = ...
+    """The ID of the transit gateway multicast domain."""
+    filters: list[Filter] | None = ...
+    """
+    One or more filters. The possible values are:
+
+    - `resource-id` - The ID of the resource.
+
+    - `resource-type` - The type of resource. The valid value is: `vpc`.
+
+    - `state` - The state of the subnet association. Valid values are
+      `associated` | `associating` | `disassociated` | `disassociating`.
+
+    - `subnet-id` - The ID of the subnet.
+
+    - `transit-gateway-attachment-id` - The id of the transit gateway
+      attachment.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetTransitGatewayMulticastDomainAssociationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTransitGatewayMulticastDomainAssociationsInput`."""
+
+    transit_gateway_multicast_domain_id: Required[str]
+    """The ID of the transit gateway multicast domain."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters. The possible values are:
+
+    - `resource-id` - The ID of the resource.
+
+    - `resource-type` - The type of resource. The valid value is: `vpc`.
+
+    - `state` - The state of the subnet association. Valid values are
+      `associated` | `associating` | `disassociated` | `disassociating`.
+
+    - `subnet-id` - The ID of the subnet.
+
+    - `transit-gateway-attachment-id` - The id of the transit gateway
+      attachment.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayMulticastDomainAssociationsOutput(_SerdeShape):
+    """
+    Dataclass for GetTransitGatewayMulticastDomainAssociationsOutput
+    structure.
+    """
+
+    multicast_domain_associations: (
+        list[TransitGatewayMulticastDomainAssociation] | None
+    ) = ...
+    """Information about the multicast domain associations."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayPolicyTableAssociationsInput(_SerdeShape):
+    """Dataclass for GetTransitGatewayPolicyTableAssociationsInput structure."""
+
+    transit_gateway_policy_table_id: str | None = ...
+    """The ID of the transit gateway policy table."""
+    filters: list[Filter] | None = ...
+    """The filters associated with the transit gateway policy table."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetTransitGatewayPolicyTableAssociationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTransitGatewayPolicyTableAssociationsInput`."""
+
+    transit_gateway_policy_table_id: Required[str]
+    """The ID of the transit gateway policy table."""
+    filters: Sequence[Filter | FilterDict] | None
+    """The filters associated with the transit gateway policy table."""
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayPolicyTableAssociationsOutput(_SerdeShape):
+    """Dataclass for GetTransitGatewayPolicyTableAssociationsOutput structure."""
+
+    associations: list[TransitGatewayPolicyTableAssociation] | None = ...
+    """Returns details about the transit gateway policy table association."""
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayPolicyTableEntriesInput(_SerdeShape):
+    """Dataclass for GetTransitGatewayPolicyTableEntriesInput structure."""
+
+    transit_gateway_policy_table_id: str | None = ...
+    """The ID of the transit gateway policy table."""
+    filters: list[Filter] | None = ...
+    """
+    One or more filters. The possible values are:
+
+    - `policy-rule-number` - The rule number for the transit gateway policy
+      table entry.
+
+    - `target-route-table-id` - The ID of the target route table.
+
+    - `policy-rule.source-ip` - The source CIDR block for the policy rule.
+
+    - `policy-rule.destination-ip` - The destination CIDR block for the
+      policy rule.
+
+    - `policy-rule.source-port` - The source port or port range for the
+      policy rule.
+
+    - `policy-rule.destination-port` - The destination port or port range
+      for the policy rule.
+
+    - `policy-rule.protocol` - The protocol for the policy rule.
+
+    - `policy-rule.meta-data.key` - The metadata key for the policy rule.
+
+    - `policy-rule.meta-data.value` - The metadata value for the policy
+      rule.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetTransitGatewayPolicyTableEntriesInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTransitGatewayPolicyTableEntriesInput`."""
+
+    transit_gateway_policy_table_id: Required[str]
+    """The ID of the transit gateway policy table."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters. The possible values are:
+
+    - `policy-rule-number` - The rule number for the transit gateway policy
+      table entry.
+
+    - `target-route-table-id` - The ID of the target route table.
+
+    - `policy-rule.source-ip` - The source CIDR block for the policy rule.
+
+    - `policy-rule.destination-ip` - The destination CIDR block for the
+      policy rule.
+
+    - `policy-rule.source-port` - The source port or port range for the
+      policy rule.
+
+    - `policy-rule.destination-port` - The destination port or port range
+      for the policy rule.
+
+    - `policy-rule.protocol` - The protocol for the policy rule.
+
+    - `policy-rule.meta-data.key` - The metadata key for the policy rule.
+
+    - `policy-rule.meta-data.value` - The metadata value for the policy
+      rule.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayPolicyTableEntriesOutput(_SerdeShape):
+    """Dataclass for GetTransitGatewayPolicyTableEntriesOutput structure."""
+
+    transit_gateway_policy_table_entries: (
+        list[TransitGatewayPolicyTableEntry] | None
+    ) = ...
+    """The entries for the transit gateway policy table."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayPrefixListReferencesInput(_SerdeShape):
+    """Dataclass for GetTransitGatewayPrefixListReferencesInput structure."""
+
+    transit_gateway_route_table_id: str | None = ...
+    """The ID of the transit gateway route table."""
+    filters: list[Filter] | None = ...
+    """
+    One or more filters. The possible values are:
+
+    - `attachment.resource-id` - The ID of the resource for the attachment.
+
+    - `attachment.resource-type` - The type of resource for the attachment.
+      Valid values are `vpc` | `vpn` | `direct-connect-gateway` |
+      `peering`.
+
+    - `attachment.transit-gateway-attachment-id` - The ID of the attachment.
+
+    - `is-blackhole` - Whether traffic matching the route is blocked (`true`
+      | `false`).
+
+    - `prefix-list-id` - The ID of the prefix list.
+
+    - `prefix-list-owner-id` - The ID of the owner of the prefix list.
+
+    - `state` - The state of the prefix list reference (`pending` |
+      `available` | `modifying` | `deleting`).
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetTransitGatewayPrefixListReferencesInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTransitGatewayPrefixListReferencesInput`."""
+
+    transit_gateway_route_table_id: Required[str]
+    """The ID of the transit gateway route table."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters. The possible values are:
+
+    - `attachment.resource-id` - The ID of the resource for the attachment.
+
+    - `attachment.resource-type` - The type of resource for the attachment.
+      Valid values are `vpc` | `vpn` | `direct-connect-gateway` |
+      `peering`.
+
+    - `attachment.transit-gateway-attachment-id` - The ID of the attachment.
+
+    - `is-blackhole` - Whether traffic matching the route is blocked (`true`
+      | `false`).
+
+    - `prefix-list-id` - The ID of the prefix list.
+
+    - `prefix-list-owner-id` - The ID of the owner of the prefix list.
+
+    - `state` - The state of the prefix list reference (`pending` |
+      `available` | `modifying` | `deleting`).
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayPrefixListReferencesOutput(_SerdeShape):
+    """Dataclass for GetTransitGatewayPrefixListReferencesOutput structure."""
+
+    transit_gateway_prefix_list_references: (
+        list[TransitGatewayPrefixListReference] | None
+    ) = ...
+    """Information about the prefix list references."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayRouteTableAssociationsInput(_SerdeShape):
+    """Dataclass for GetTransitGatewayRouteTableAssociationsInput structure."""
+
+    transit_gateway_route_table_id: str | None = ...
+    """The ID of the transit gateway route table."""
+    filters: list[Filter] | None = ...
+    """
+    One or more filters. The possible values are:
+
+    - `resource-id` - The ID of the resource.
+
+    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
+      | `direct-connect-gateway` | `peering` | `connect`.
+
+    - `transit-gateway-attachment-id` - The ID of the attachment.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetTransitGatewayRouteTableAssociationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTransitGatewayRouteTableAssociationsInput`."""
+
+    transit_gateway_route_table_id: Required[str]
+    """The ID of the transit gateway route table."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters. The possible values are:
+
+    - `resource-id` - The ID of the resource.
+
+    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
+      | `direct-connect-gateway` | `peering` | `connect`.
+
+    - `transit-gateway-attachment-id` - The ID of the attachment.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetTransitGatewayRouteTableAssociationsOutput(_SerdeShape):
+    """Dataclass for GetTransitGatewayRouteTableAssociationsOutput structure."""
+
+    associations: list[TransitGatewayRouteTableAssociation] | None = ...
+    """Information about the associations."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class GetTransitGatewayRouteTablePropagationsInput(_SerdeShape):
@@ -1313,6 +3769,23 @@ class IdFormat(_SerdeShape):
 class Igmpv2SupportValue(UnknownEnumMixin, StrEnum):
     ENABLE = "enable"
     DISABLE = "disable"
+
+@dataclass(kw_only=True)
+class IgwFirewall(_SerdeShape):
+    """
+    Describes the Automated Internet Firewall that inspects traffic for an
+    internet gateway or egress-only internet gateway route.
+    """
+
+    firewall_arn: str | None = ...
+    """The ARN of the firewall that inspects traffic for this route."""
+    status: str | None = ...
+    """
+    The status of the firewall that inspects traffic for this route. Uses
+    the same values as
+    `NetworkFirewallAssociation$firewallOnboardingStatus`: `active`,
+    `disabling`, or `pending`.
+    """
 
 @dataclass(kw_only=True)
 class IKEVersionsListValue(_SerdeShape):
@@ -6864,6 +9337,18 @@ class InstanceSecondaryInterface(_SerdeShape):
     """The ID of the secondary network."""
     interface_type: str | None = ...
     """The type of secondary interface."""
+    ipv6_addresses: list[InstanceSecondaryInterfaceIpv6Address] | None = ...
+    """
+    The IPv6 addresses associated with the secondary interface. This value
+    is returned only for secondary interfaces in `virtual-edge` secondary
+    networks. A secondary interface in an IPv6 secondary subnet has only
+    IPv6 addresses.
+    """
+    vlan_mode: str | None = ...
+    """
+    The VLAN mode of the secondary interface. This value is returned only
+    for secondary interfaces in `virtual-edge` secondary networks.
+    """
 
 @dataclass(kw_only=True)
 class InstanceSecondaryInterfaceAttachment(_SerdeShape):
@@ -6886,6 +9371,32 @@ class InstanceSecondaryInterfaceAttachment(_SerdeShape):
     """The attachment state."""
     network_card_index: int | None = ...
     """The index of the network card."""
+    ena_queue_count: int | None = ...
+    """
+    The number of ENA queues for the secondary interface. This value is
+    returned only for secondary interfaces in `virtual-edge` secondary
+    networks.
+    """
+
+@dataclass(kw_only=True)
+class InstanceSecondaryInterfaceIpv6Address(_SerdeShape):
+    """Describes an IPv6 address assigned to a secondary interface."""
+
+    ipv6_address: str | None = ...
+    """The IPv6 address."""
+
+@dataclass(kw_only=True)
+class InstanceSecondaryInterfaceIpv6AddressRequest(_SerdeShape):
+    """Describes an IPv6 address to assign to a secondary interface."""
+
+    ipv6_address: str | None = ...
+    """The IPv6 address."""
+
+class InstanceSecondaryInterfaceIpv6AddressRequestDict(TypedDict, total=False):
+    """Dictionary form of `InstanceSecondaryInterfaceIpv6AddressRequest`."""
+
+    ipv6_address: str | None
+    """The IPv6 address."""
 
 @dataclass(kw_only=True)
 class InstanceSecondaryInterfacePrivateIpAddress(_SerdeShape):
@@ -6929,6 +9440,21 @@ class InstanceSecondaryInterfaceSpecificationRequest(_SerdeShape):
     The number of private IPv4 addresses to assign to the secondary
     interface.
     """
+    ipv6_addresses: list[InstanceSecondaryInterfaceIpv6AddressRequest] | None = ...
+    """
+    The IPv6 addresses to assign to the secondary interface. You can specify
+    this parameter only for a secondary interface in an IPv6 secondary
+    subnet. You can't specify both `Ipv6Addresses` and `Ipv6AddressCount`.
+    Supported only for `virtual-edge` secondary networks.
+    """
+    ipv6_address_count: int | None = ...
+    """
+    The number of IPv6 addresses to assign to the secondary interface. The
+    value must be greater than 0. You can specify this parameter only for a
+    secondary interface in an IPv6 secondary subnet. You can't specify both
+    `Ipv6Addresses` and `Ipv6AddressCount`. Supported only for
+    `virtual-edge` secondary networks.
+    """
     secondary_subnet_id: str | None = ...
     """The ID of the secondary subnet."""
     interface_type: str | None = ...
@@ -6937,6 +9463,21 @@ class InstanceSecondaryInterfaceSpecificationRequest(_SerdeShape):
     """
     The index of the network card. The network card must support secondary
     interfaces.
+    """
+    ena_queue_count: int | None = ...
+    """
+    The number of ENA queues to create for the secondary interface. The
+    value must be a power of 2 and can't exceed the maximum for each
+    interface. The total for the interfaces on a network card can't exceed
+    the network card's maximum. If you don't specify a value, Amazon EC2
+    uses the network card's default. Supported only for `virtual-edge`
+    secondary networks.
+    """
+    vlan_mode: str | None = ...
+    """
+    The VLAN mode of the secondary interface. Required for secondary
+    interfaces in `virtual-edge` secondary networks, and not supported for
+    secondary interfaces in `rdma` secondary networks.
     """
 
 class InstanceSecondaryInterfaceSpecificationRequestDict(TypedDict, total=False):
@@ -6964,6 +9505,27 @@ class InstanceSecondaryInterfaceSpecificationRequestDict(TypedDict, total=False)
     The number of private IPv4 addresses to assign to the secondary
     interface.
     """
+    ipv6_addresses: (
+        Sequence[
+            InstanceSecondaryInterfaceIpv6AddressRequest
+            | InstanceSecondaryInterfaceIpv6AddressRequestDict
+        ]
+        | None
+    )
+    """
+    The IPv6 addresses to assign to the secondary interface. You can specify
+    this parameter only for a secondary interface in an IPv6 secondary
+    subnet. You can't specify both `Ipv6Addresses` and `Ipv6AddressCount`.
+    Supported only for `virtual-edge` secondary networks.
+    """
+    ipv6_address_count: int | None
+    """
+    The number of IPv6 addresses to assign to the secondary interface. The
+    value must be greater than 0. You can specify this parameter only for a
+    secondary interface in an IPv6 secondary subnet. You can't specify both
+    `Ipv6Addresses` and `Ipv6AddressCount`. Supported only for
+    `virtual-edge` secondary networks.
+    """
     secondary_subnet_id: str | None
     """The ID of the secondary subnet."""
     interface_type: str | None
@@ -6972,6 +9534,21 @@ class InstanceSecondaryInterfaceSpecificationRequestDict(TypedDict, total=False)
     """
     The index of the network card. The network card must support secondary
     interfaces.
+    """
+    ena_queue_count: int | None
+    """
+    The number of ENA queues to create for the secondary interface. The
+    value must be a power of 2 and can't exceed the maximum for each
+    interface. The total for the interfaces on a network card can't exceed
+    the network card's maximum. If you don't specify a value, Amazon EC2
+    uses the network card's default. Supported only for `virtual-edge`
+    secondary networks.
+    """
+    vlan_mode: str | None
+    """
+    The VLAN mode of the secondary interface. Required for secondary
+    interfaces in `virtual-edge` secondary networks, and not supported for
+    secondary interfaces in `rdma` secondary networks.
     """
 
 @dataclass(kw_only=True)
@@ -7160,2916 +9737,3 @@ class InstanceStatusSummary(_SerdeShape):
 class InstanceStorageEncryptionSupport(UnknownEnumMixin, StrEnum):
     UNSUPPORTED = "unsupported"
     REQUIRED = "required"
-
-@dataclass(kw_only=True)
-class InstanceStorageInfo(_SerdeShape):
-    """
-    Describes the instance store features that are supported by the instance
-    type.
-    """
-
-    total_size_in_gb: int | None = ...
-    """The total size of the disks, in GB."""
-    disks: list[DiskInfo] | None = ...
-    """Describes the disks that are available for the instance type."""
-    nvme_support: str | None = ...
-    """Indicates whether non-volatile memory express (NVMe) is supported."""
-    encryption_support: str | None = ...
-    """Indicates whether data is encrypted at rest."""
-
-@dataclass(kw_only=True)
-class InstanceTagNotificationAttribute(_SerdeShape):
-    """Describes the registered tag keys for the current Region."""
-
-    instance_tag_keys: list[str] | None = ...
-    """The registered tag keys."""
-    include_all_tags_of_instance: bool | None = ...
-    """
-    Indicates wheter all tag keys in the current Region are registered to
-    appear in scheduled event notifications. `true` indicates that all tag
-    keys in the current Region are registered.
-    """
-
-@dataclass(kw_only=True)
-class InstanceTopology(_SerdeShape):
-    """Information about the instance topology."""
-
-    instance_id: str | None = ...
-    """The instance ID."""
-    instance_type: str | None = ...
-    """The instance type."""
-    group_name: str | None = ...
-    """The name of the placement group that the instance is in."""
-    network_nodes: list[str] | None = ...
-    """
-    The network nodes. The nodes are hashed based on your account. Instances
-    from different accounts running under the same server will return a
-    different hashed list of strings.
-
-    The value is `null` or empty if:
-
-    - The instance type is not supported.
-
-    - The instance is in a state other than `running`.
-    """
-    availability_zone: str | None = ...
-    """The name of the Availability Zone or Local Zone that the instance is in."""
-    zone_id: str | None = ...
-    """The ID of the Availability Zone or Local Zone that the instance is in."""
-    capacity_block_id: str | None = ...
-    """
-    The ID of the Capacity Block. This parameter is only supported for
-    UltraServer instances and identifies instances within the UltraServer
-    domain.
-    """
-
-class InstanceType(UnknownEnumMixin, StrEnum):
-    A1_MEDIUM = "a1.medium"
-    A1_LARGE = "a1.large"
-    A1_XLARGE = "a1.xlarge"
-    A1_2XLARGE = "a1.2xlarge"
-    A1_4XLARGE = "a1.4xlarge"
-    A1_METAL = "a1.metal"
-    C1_MEDIUM = "c1.medium"
-    C1_XLARGE = "c1.xlarge"
-    C3_LARGE = "c3.large"
-    C3_XLARGE = "c3.xlarge"
-    C3_2XLARGE = "c3.2xlarge"
-    C3_4XLARGE = "c3.4xlarge"
-    C3_8XLARGE = "c3.8xlarge"
-    C4_LARGE = "c4.large"
-    C4_XLARGE = "c4.xlarge"
-    C4_2XLARGE = "c4.2xlarge"
-    C4_4XLARGE = "c4.4xlarge"
-    C4_8XLARGE = "c4.8xlarge"
-    C5_LARGE = "c5.large"
-    C5_XLARGE = "c5.xlarge"
-    C5_2XLARGE = "c5.2xlarge"
-    C5_4XLARGE = "c5.4xlarge"
-    C5_9XLARGE = "c5.9xlarge"
-    C5_12XLARGE = "c5.12xlarge"
-    C5_18XLARGE = "c5.18xlarge"
-    C5_24XLARGE = "c5.24xlarge"
-    C5_METAL = "c5.metal"
-    C5A_LARGE = "c5a.large"
-    C5A_XLARGE = "c5a.xlarge"
-    C5A_2XLARGE = "c5a.2xlarge"
-    C5A_4XLARGE = "c5a.4xlarge"
-    C5A_8XLARGE = "c5a.8xlarge"
-    C5A_12XLARGE = "c5a.12xlarge"
-    C5A_16XLARGE = "c5a.16xlarge"
-    C5A_24XLARGE = "c5a.24xlarge"
-    C5AD_LARGE = "c5ad.large"
-    C5AD_XLARGE = "c5ad.xlarge"
-    C5AD_2XLARGE = "c5ad.2xlarge"
-    C5AD_4XLARGE = "c5ad.4xlarge"
-    C5AD_8XLARGE = "c5ad.8xlarge"
-    C5AD_12XLARGE = "c5ad.12xlarge"
-    C5AD_16XLARGE = "c5ad.16xlarge"
-    C5AD_24XLARGE = "c5ad.24xlarge"
-    C5D_LARGE = "c5d.large"
-    C5D_XLARGE = "c5d.xlarge"
-    C5D_2XLARGE = "c5d.2xlarge"
-    C5D_4XLARGE = "c5d.4xlarge"
-    C5D_9XLARGE = "c5d.9xlarge"
-    C5D_12XLARGE = "c5d.12xlarge"
-    C5D_18XLARGE = "c5d.18xlarge"
-    C5D_24XLARGE = "c5d.24xlarge"
-    C5D_METAL = "c5d.metal"
-    C5N_LARGE = "c5n.large"
-    C5N_XLARGE = "c5n.xlarge"
-    C5N_2XLARGE = "c5n.2xlarge"
-    C5N_4XLARGE = "c5n.4xlarge"
-    C5N_9XLARGE = "c5n.9xlarge"
-    C5N_18XLARGE = "c5n.18xlarge"
-    C5N_METAL = "c5n.metal"
-    C6G_MEDIUM = "c6g.medium"
-    C6G_LARGE = "c6g.large"
-    C6G_XLARGE = "c6g.xlarge"
-    C6G_2XLARGE = "c6g.2xlarge"
-    C6G_4XLARGE = "c6g.4xlarge"
-    C6G_8XLARGE = "c6g.8xlarge"
-    C6G_12XLARGE = "c6g.12xlarge"
-    C6G_16XLARGE = "c6g.16xlarge"
-    C6G_METAL = "c6g.metal"
-    C6GD_MEDIUM = "c6gd.medium"
-    C6GD_LARGE = "c6gd.large"
-    C6GD_XLARGE = "c6gd.xlarge"
-    C6GD_2XLARGE = "c6gd.2xlarge"
-    C6GD_4XLARGE = "c6gd.4xlarge"
-    C6GD_8XLARGE = "c6gd.8xlarge"
-    C6GD_12XLARGE = "c6gd.12xlarge"
-    C6GD_16XLARGE = "c6gd.16xlarge"
-    C6GD_METAL = "c6gd.metal"
-    C6GN_MEDIUM = "c6gn.medium"
-    C6GN_LARGE = "c6gn.large"
-    C6GN_XLARGE = "c6gn.xlarge"
-    C6GN_2XLARGE = "c6gn.2xlarge"
-    C6GN_4XLARGE = "c6gn.4xlarge"
-    C6GN_8XLARGE = "c6gn.8xlarge"
-    C6GN_12XLARGE = "c6gn.12xlarge"
-    C6GN_16XLARGE = "c6gn.16xlarge"
-    C6I_LARGE = "c6i.large"
-    C6I_XLARGE = "c6i.xlarge"
-    C6I_2XLARGE = "c6i.2xlarge"
-    C6I_4XLARGE = "c6i.4xlarge"
-    C6I_8XLARGE = "c6i.8xlarge"
-    C6I_12XLARGE = "c6i.12xlarge"
-    C6I_16XLARGE = "c6i.16xlarge"
-    C6I_24XLARGE = "c6i.24xlarge"
-    C6I_32XLARGE = "c6i.32xlarge"
-    C6I_METAL = "c6i.metal"
-    CC1_4XLARGE = "cc1.4xlarge"
-    CC2_8XLARGE = "cc2.8xlarge"
-    CG1_4XLARGE = "cg1.4xlarge"
-    CR1_8XLARGE = "cr1.8xlarge"
-    D2_XLARGE = "d2.xlarge"
-    D2_2XLARGE = "d2.2xlarge"
-    D2_4XLARGE = "d2.4xlarge"
-    D2_8XLARGE = "d2.8xlarge"
-    D3_XLARGE = "d3.xlarge"
-    D3_2XLARGE = "d3.2xlarge"
-    D3_4XLARGE = "d3.4xlarge"
-    D3_8XLARGE = "d3.8xlarge"
-    D3EN_XLARGE = "d3en.xlarge"
-    D3EN_2XLARGE = "d3en.2xlarge"
-    D3EN_4XLARGE = "d3en.4xlarge"
-    D3EN_6XLARGE = "d3en.6xlarge"
-    D3EN_8XLARGE = "d3en.8xlarge"
-    D3EN_12XLARGE = "d3en.12xlarge"
-    DL1_24XLARGE = "dl1.24xlarge"
-    F1_2XLARGE = "f1.2xlarge"
-    F1_4XLARGE = "f1.4xlarge"
-    F1_16XLARGE = "f1.16xlarge"
-    G2_2XLARGE = "g2.2xlarge"
-    G2_8XLARGE = "g2.8xlarge"
-    G3_4XLARGE = "g3.4xlarge"
-    G3_8XLARGE = "g3.8xlarge"
-    G3_16XLARGE = "g3.16xlarge"
-    G3S_XLARGE = "g3s.xlarge"
-    G4AD_XLARGE = "g4ad.xlarge"
-    G4AD_2XLARGE = "g4ad.2xlarge"
-    G4AD_4XLARGE = "g4ad.4xlarge"
-    G4AD_8XLARGE = "g4ad.8xlarge"
-    G4AD_16XLARGE = "g4ad.16xlarge"
-    G4DN_XLARGE = "g4dn.xlarge"
-    G4DN_2XLARGE = "g4dn.2xlarge"
-    G4DN_4XLARGE = "g4dn.4xlarge"
-    G4DN_8XLARGE = "g4dn.8xlarge"
-    G4DN_12XLARGE = "g4dn.12xlarge"
-    G4DN_16XLARGE = "g4dn.16xlarge"
-    G4DN_METAL = "g4dn.metal"
-    G5_XLARGE = "g5.xlarge"
-    G5_2XLARGE = "g5.2xlarge"
-    G5_4XLARGE = "g5.4xlarge"
-    G5_8XLARGE = "g5.8xlarge"
-    G5_12XLARGE = "g5.12xlarge"
-    G5_16XLARGE = "g5.16xlarge"
-    G5_24XLARGE = "g5.24xlarge"
-    G5_48XLARGE = "g5.48xlarge"
-    G5G_XLARGE = "g5g.xlarge"
-    G5G_2XLARGE = "g5g.2xlarge"
-    G5G_4XLARGE = "g5g.4xlarge"
-    G5G_8XLARGE = "g5g.8xlarge"
-    G5G_16XLARGE = "g5g.16xlarge"
-    G5G_METAL = "g5g.metal"
-    HI1_4XLARGE = "hi1.4xlarge"
-    HPC6A_48XLARGE = "hpc6a.48xlarge"
-    HS1_8XLARGE = "hs1.8xlarge"
-    H1_2XLARGE = "h1.2xlarge"
-    H1_4XLARGE = "h1.4xlarge"
-    H1_8XLARGE = "h1.8xlarge"
-    H1_16XLARGE = "h1.16xlarge"
-    I2_XLARGE = "i2.xlarge"
-    I2_2XLARGE = "i2.2xlarge"
-    I2_4XLARGE = "i2.4xlarge"
-    I2_8XLARGE = "i2.8xlarge"
-    I3_LARGE = "i3.large"
-    I3_XLARGE = "i3.xlarge"
-    I3_2XLARGE = "i3.2xlarge"
-    I3_4XLARGE = "i3.4xlarge"
-    I3_8XLARGE = "i3.8xlarge"
-    I3_16XLARGE = "i3.16xlarge"
-    I3_METAL = "i3.metal"
-    I3EN_LARGE = "i3en.large"
-    I3EN_XLARGE = "i3en.xlarge"
-    I3EN_2XLARGE = "i3en.2xlarge"
-    I3EN_3XLARGE = "i3en.3xlarge"
-    I3EN_6XLARGE = "i3en.6xlarge"
-    I3EN_12XLARGE = "i3en.12xlarge"
-    I3EN_24XLARGE = "i3en.24xlarge"
-    I3EN_METAL = "i3en.metal"
-    IM4GN_LARGE = "im4gn.large"
-    IM4GN_XLARGE = "im4gn.xlarge"
-    IM4GN_2XLARGE = "im4gn.2xlarge"
-    IM4GN_4XLARGE = "im4gn.4xlarge"
-    IM4GN_8XLARGE = "im4gn.8xlarge"
-    IM4GN_16XLARGE = "im4gn.16xlarge"
-    INF1_XLARGE = "inf1.xlarge"
-    INF1_2XLARGE = "inf1.2xlarge"
-    INF1_6XLARGE = "inf1.6xlarge"
-    INF1_24XLARGE = "inf1.24xlarge"
-    IS4GEN_MEDIUM = "is4gen.medium"
-    IS4GEN_LARGE = "is4gen.large"
-    IS4GEN_XLARGE = "is4gen.xlarge"
-    IS4GEN_2XLARGE = "is4gen.2xlarge"
-    IS4GEN_4XLARGE = "is4gen.4xlarge"
-    IS4GEN_8XLARGE = "is4gen.8xlarge"
-    M1_SMALL = "m1.small"
-    M1_MEDIUM = "m1.medium"
-    M1_LARGE = "m1.large"
-    M1_XLARGE = "m1.xlarge"
-    M2_XLARGE = "m2.xlarge"
-    M2_2XLARGE = "m2.2xlarge"
-    M2_4XLARGE = "m2.4xlarge"
-    M3_MEDIUM = "m3.medium"
-    M3_LARGE = "m3.large"
-    M3_XLARGE = "m3.xlarge"
-    M3_2XLARGE = "m3.2xlarge"
-    M4_LARGE = "m4.large"
-    M4_XLARGE = "m4.xlarge"
-    M4_2XLARGE = "m4.2xlarge"
-    M4_4XLARGE = "m4.4xlarge"
-    M4_10XLARGE = "m4.10xlarge"
-    M4_16XLARGE = "m4.16xlarge"
-    M5_LARGE = "m5.large"
-    M5_XLARGE = "m5.xlarge"
-    M5_2XLARGE = "m5.2xlarge"
-    M5_4XLARGE = "m5.4xlarge"
-    M5_8XLARGE = "m5.8xlarge"
-    M5_12XLARGE = "m5.12xlarge"
-    M5_16XLARGE = "m5.16xlarge"
-    M5_24XLARGE = "m5.24xlarge"
-    M5_METAL = "m5.metal"
-    M5A_LARGE = "m5a.large"
-    M5A_XLARGE = "m5a.xlarge"
-    M5A_2XLARGE = "m5a.2xlarge"
-    M5A_4XLARGE = "m5a.4xlarge"
-    M5A_8XLARGE = "m5a.8xlarge"
-    M5A_12XLARGE = "m5a.12xlarge"
-    M5A_16XLARGE = "m5a.16xlarge"
-    M5A_24XLARGE = "m5a.24xlarge"
-    M5AD_LARGE = "m5ad.large"
-    M5AD_XLARGE = "m5ad.xlarge"
-    M5AD_2XLARGE = "m5ad.2xlarge"
-    M5AD_4XLARGE = "m5ad.4xlarge"
-    M5AD_8XLARGE = "m5ad.8xlarge"
-    M5AD_12XLARGE = "m5ad.12xlarge"
-    M5AD_16XLARGE = "m5ad.16xlarge"
-    M5AD_24XLARGE = "m5ad.24xlarge"
-    M5D_LARGE = "m5d.large"
-    M5D_XLARGE = "m5d.xlarge"
-    M5D_2XLARGE = "m5d.2xlarge"
-    M5D_4XLARGE = "m5d.4xlarge"
-    M5D_8XLARGE = "m5d.8xlarge"
-    M5D_12XLARGE = "m5d.12xlarge"
-    M5D_16XLARGE = "m5d.16xlarge"
-    M5D_24XLARGE = "m5d.24xlarge"
-    M5D_METAL = "m5d.metal"
-    M5DN_LARGE = "m5dn.large"
-    M5DN_XLARGE = "m5dn.xlarge"
-    M5DN_2XLARGE = "m5dn.2xlarge"
-    M5DN_4XLARGE = "m5dn.4xlarge"
-    M5DN_8XLARGE = "m5dn.8xlarge"
-    M5DN_12XLARGE = "m5dn.12xlarge"
-    M5DN_16XLARGE = "m5dn.16xlarge"
-    M5DN_24XLARGE = "m5dn.24xlarge"
-    M5DN_METAL = "m5dn.metal"
-    M5N_LARGE = "m5n.large"
-    M5N_XLARGE = "m5n.xlarge"
-    M5N_2XLARGE = "m5n.2xlarge"
-    M5N_4XLARGE = "m5n.4xlarge"
-    M5N_8XLARGE = "m5n.8xlarge"
-    M5N_12XLARGE = "m5n.12xlarge"
-    M5N_16XLARGE = "m5n.16xlarge"
-    M5N_24XLARGE = "m5n.24xlarge"
-    M5N_METAL = "m5n.metal"
-    M5ZN_LARGE = "m5zn.large"
-    M5ZN_XLARGE = "m5zn.xlarge"
-    M5ZN_2XLARGE = "m5zn.2xlarge"
-    M5ZN_3XLARGE = "m5zn.3xlarge"
-    M5ZN_6XLARGE = "m5zn.6xlarge"
-    M5ZN_12XLARGE = "m5zn.12xlarge"
-    M5ZN_METAL = "m5zn.metal"
-    M6A_LARGE = "m6a.large"
-    M6A_XLARGE = "m6a.xlarge"
-    M6A_2XLARGE = "m6a.2xlarge"
-    M6A_4XLARGE = "m6a.4xlarge"
-    M6A_8XLARGE = "m6a.8xlarge"
-    M6A_12XLARGE = "m6a.12xlarge"
-    M6A_16XLARGE = "m6a.16xlarge"
-    M6A_24XLARGE = "m6a.24xlarge"
-    M6A_32XLARGE = "m6a.32xlarge"
-    M6A_48XLARGE = "m6a.48xlarge"
-    M6G_METAL = "m6g.metal"
-    M6G_MEDIUM = "m6g.medium"
-    M6G_LARGE = "m6g.large"
-    M6G_XLARGE = "m6g.xlarge"
-    M6G_2XLARGE = "m6g.2xlarge"
-    M6G_4XLARGE = "m6g.4xlarge"
-    M6G_8XLARGE = "m6g.8xlarge"
-    M6G_12XLARGE = "m6g.12xlarge"
-    M6G_16XLARGE = "m6g.16xlarge"
-    M6GD_METAL = "m6gd.metal"
-    M6GD_MEDIUM = "m6gd.medium"
-    M6GD_LARGE = "m6gd.large"
-    M6GD_XLARGE = "m6gd.xlarge"
-    M6GD_2XLARGE = "m6gd.2xlarge"
-    M6GD_4XLARGE = "m6gd.4xlarge"
-    M6GD_8XLARGE = "m6gd.8xlarge"
-    M6GD_12XLARGE = "m6gd.12xlarge"
-    M6GD_16XLARGE = "m6gd.16xlarge"
-    M6I_LARGE = "m6i.large"
-    M6I_XLARGE = "m6i.xlarge"
-    M6I_2XLARGE = "m6i.2xlarge"
-    M6I_4XLARGE = "m6i.4xlarge"
-    M6I_8XLARGE = "m6i.8xlarge"
-    M6I_12XLARGE = "m6i.12xlarge"
-    M6I_16XLARGE = "m6i.16xlarge"
-    M6I_24XLARGE = "m6i.24xlarge"
-    M6I_32XLARGE = "m6i.32xlarge"
-    M6I_METAL = "m6i.metal"
-    MAC1_METAL = "mac1.metal"
-    P2_XLARGE = "p2.xlarge"
-    P2_8XLARGE = "p2.8xlarge"
-    P2_16XLARGE = "p2.16xlarge"
-    P3_2XLARGE = "p3.2xlarge"
-    P3_8XLARGE = "p3.8xlarge"
-    P3_16XLARGE = "p3.16xlarge"
-    P3DN_24XLARGE = "p3dn.24xlarge"
-    P4D_24XLARGE = "p4d.24xlarge"
-    R3_LARGE = "r3.large"
-    R3_XLARGE = "r3.xlarge"
-    R3_2XLARGE = "r3.2xlarge"
-    R3_4XLARGE = "r3.4xlarge"
-    R3_8XLARGE = "r3.8xlarge"
-    R4_LARGE = "r4.large"
-    R4_XLARGE = "r4.xlarge"
-    R4_2XLARGE = "r4.2xlarge"
-    R4_4XLARGE = "r4.4xlarge"
-    R4_8XLARGE = "r4.8xlarge"
-    R4_16XLARGE = "r4.16xlarge"
-    R5_LARGE = "r5.large"
-    R5_XLARGE = "r5.xlarge"
-    R5_2XLARGE = "r5.2xlarge"
-    R5_4XLARGE = "r5.4xlarge"
-    R5_8XLARGE = "r5.8xlarge"
-    R5_12XLARGE = "r5.12xlarge"
-    R5_16XLARGE = "r5.16xlarge"
-    R5_24XLARGE = "r5.24xlarge"
-    R5_METAL = "r5.metal"
-    R5A_LARGE = "r5a.large"
-    R5A_XLARGE = "r5a.xlarge"
-    R5A_2XLARGE = "r5a.2xlarge"
-    R5A_4XLARGE = "r5a.4xlarge"
-    R5A_8XLARGE = "r5a.8xlarge"
-    R5A_12XLARGE = "r5a.12xlarge"
-    R5A_16XLARGE = "r5a.16xlarge"
-    R5A_24XLARGE = "r5a.24xlarge"
-    R5AD_LARGE = "r5ad.large"
-    R5AD_XLARGE = "r5ad.xlarge"
-    R5AD_2XLARGE = "r5ad.2xlarge"
-    R5AD_4XLARGE = "r5ad.4xlarge"
-    R5AD_8XLARGE = "r5ad.8xlarge"
-    R5AD_12XLARGE = "r5ad.12xlarge"
-    R5AD_16XLARGE = "r5ad.16xlarge"
-    R5AD_24XLARGE = "r5ad.24xlarge"
-    R5B_LARGE = "r5b.large"
-    R5B_XLARGE = "r5b.xlarge"
-    R5B_2XLARGE = "r5b.2xlarge"
-    R5B_4XLARGE = "r5b.4xlarge"
-    R5B_8XLARGE = "r5b.8xlarge"
-    R5B_12XLARGE = "r5b.12xlarge"
-    R5B_16XLARGE = "r5b.16xlarge"
-    R5B_24XLARGE = "r5b.24xlarge"
-    R5B_METAL = "r5b.metal"
-    R5D_LARGE = "r5d.large"
-    R5D_XLARGE = "r5d.xlarge"
-    R5D_2XLARGE = "r5d.2xlarge"
-    R5D_4XLARGE = "r5d.4xlarge"
-    R5D_8XLARGE = "r5d.8xlarge"
-    R5D_12XLARGE = "r5d.12xlarge"
-    R5D_16XLARGE = "r5d.16xlarge"
-    R5D_24XLARGE = "r5d.24xlarge"
-    R5D_METAL = "r5d.metal"
-    R5DN_LARGE = "r5dn.large"
-    R5DN_XLARGE = "r5dn.xlarge"
-    R5DN_2XLARGE = "r5dn.2xlarge"
-    R5DN_4XLARGE = "r5dn.4xlarge"
-    R5DN_8XLARGE = "r5dn.8xlarge"
-    R5DN_12XLARGE = "r5dn.12xlarge"
-    R5DN_16XLARGE = "r5dn.16xlarge"
-    R5DN_24XLARGE = "r5dn.24xlarge"
-    R5DN_METAL = "r5dn.metal"
-    R5N_LARGE = "r5n.large"
-    R5N_XLARGE = "r5n.xlarge"
-    R5N_2XLARGE = "r5n.2xlarge"
-    R5N_4XLARGE = "r5n.4xlarge"
-    R5N_8XLARGE = "r5n.8xlarge"
-    R5N_12XLARGE = "r5n.12xlarge"
-    R5N_16XLARGE = "r5n.16xlarge"
-    R5N_24XLARGE = "r5n.24xlarge"
-    R5N_METAL = "r5n.metal"
-    R6G_MEDIUM = "r6g.medium"
-    R6G_LARGE = "r6g.large"
-    R6G_XLARGE = "r6g.xlarge"
-    R6G_2XLARGE = "r6g.2xlarge"
-    R6G_4XLARGE = "r6g.4xlarge"
-    R6G_8XLARGE = "r6g.8xlarge"
-    R6G_12XLARGE = "r6g.12xlarge"
-    R6G_16XLARGE = "r6g.16xlarge"
-    R6G_METAL = "r6g.metal"
-    R6GD_MEDIUM = "r6gd.medium"
-    R6GD_LARGE = "r6gd.large"
-    R6GD_XLARGE = "r6gd.xlarge"
-    R6GD_2XLARGE = "r6gd.2xlarge"
-    R6GD_4XLARGE = "r6gd.4xlarge"
-    R6GD_8XLARGE = "r6gd.8xlarge"
-    R6GD_12XLARGE = "r6gd.12xlarge"
-    R6GD_16XLARGE = "r6gd.16xlarge"
-    R6GD_METAL = "r6gd.metal"
-    R6I_LARGE = "r6i.large"
-    R6I_XLARGE = "r6i.xlarge"
-    R6I_2XLARGE = "r6i.2xlarge"
-    R6I_4XLARGE = "r6i.4xlarge"
-    R6I_8XLARGE = "r6i.8xlarge"
-    R6I_12XLARGE = "r6i.12xlarge"
-    R6I_16XLARGE = "r6i.16xlarge"
-    R6I_24XLARGE = "r6i.24xlarge"
-    R6I_32XLARGE = "r6i.32xlarge"
-    R6I_METAL = "r6i.metal"
-    T1_MICRO = "t1.micro"
-    T2_NANO = "t2.nano"
-    T2_MICRO = "t2.micro"
-    T2_SMALL = "t2.small"
-    T2_MEDIUM = "t2.medium"
-    T2_LARGE = "t2.large"
-    T2_XLARGE = "t2.xlarge"
-    T2_2XLARGE = "t2.2xlarge"
-    T3_NANO = "t3.nano"
-    T3_MICRO = "t3.micro"
-    T3_SMALL = "t3.small"
-    T3_MEDIUM = "t3.medium"
-    T3_LARGE = "t3.large"
-    T3_XLARGE = "t3.xlarge"
-    T3_2XLARGE = "t3.2xlarge"
-    T3A_NANO = "t3a.nano"
-    T3A_MICRO = "t3a.micro"
-    T3A_SMALL = "t3a.small"
-    T3A_MEDIUM = "t3a.medium"
-    T3A_LARGE = "t3a.large"
-    T3A_XLARGE = "t3a.xlarge"
-    T3A_2XLARGE = "t3a.2xlarge"
-    T4G_NANO = "t4g.nano"
-    T4G_MICRO = "t4g.micro"
-    T4G_SMALL = "t4g.small"
-    T4G_MEDIUM = "t4g.medium"
-    T4G_LARGE = "t4g.large"
-    T4G_XLARGE = "t4g.xlarge"
-    T4G_2XLARGE = "t4g.2xlarge"
-    U_6TB1_56XLARGE = "u-6tb1.56xlarge"
-    U_6TB1_112XLARGE = "u-6tb1.112xlarge"
-    U_9TB1_112XLARGE = "u-9tb1.112xlarge"
-    U_12TB1_112XLARGE = "u-12tb1.112xlarge"
-    U_6TB1_METAL = "u-6tb1.metal"
-    U_9TB1_METAL = "u-9tb1.metal"
-    U_12TB1_METAL = "u-12tb1.metal"
-    U_18TB1_METAL = "u-18tb1.metal"
-    U_24TB1_METAL = "u-24tb1.metal"
-    VT1_3XLARGE = "vt1.3xlarge"
-    VT1_6XLARGE = "vt1.6xlarge"
-    VT1_24XLARGE = "vt1.24xlarge"
-    X1_16XLARGE = "x1.16xlarge"
-    X1_32XLARGE = "x1.32xlarge"
-    X1E_XLARGE = "x1e.xlarge"
-    X1E_2XLARGE = "x1e.2xlarge"
-    X1E_4XLARGE = "x1e.4xlarge"
-    X1E_8XLARGE = "x1e.8xlarge"
-    X1E_16XLARGE = "x1e.16xlarge"
-    X1E_32XLARGE = "x1e.32xlarge"
-    X2IEZN_2XLARGE = "x2iezn.2xlarge"
-    X2IEZN_4XLARGE = "x2iezn.4xlarge"
-    X2IEZN_6XLARGE = "x2iezn.6xlarge"
-    X2IEZN_8XLARGE = "x2iezn.8xlarge"
-    X2IEZN_12XLARGE = "x2iezn.12xlarge"
-    X2IEZN_METAL = "x2iezn.metal"
-    X2GD_MEDIUM = "x2gd.medium"
-    X2GD_LARGE = "x2gd.large"
-    X2GD_XLARGE = "x2gd.xlarge"
-    X2GD_2XLARGE = "x2gd.2xlarge"
-    X2GD_4XLARGE = "x2gd.4xlarge"
-    X2GD_8XLARGE = "x2gd.8xlarge"
-    X2GD_12XLARGE = "x2gd.12xlarge"
-    X2GD_16XLARGE = "x2gd.16xlarge"
-    X2GD_METAL = "x2gd.metal"
-    Z1D_LARGE = "z1d.large"
-    Z1D_XLARGE = "z1d.xlarge"
-    Z1D_2XLARGE = "z1d.2xlarge"
-    Z1D_3XLARGE = "z1d.3xlarge"
-    Z1D_6XLARGE = "z1d.6xlarge"
-    Z1D_12XLARGE = "z1d.12xlarge"
-    Z1D_METAL = "z1d.metal"
-    X2IDN_16XLARGE = "x2idn.16xlarge"
-    X2IDN_24XLARGE = "x2idn.24xlarge"
-    X2IDN_32XLARGE = "x2idn.32xlarge"
-    X2IEDN_XLARGE = "x2iedn.xlarge"
-    X2IEDN_2XLARGE = "x2iedn.2xlarge"
-    X2IEDN_4XLARGE = "x2iedn.4xlarge"
-    X2IEDN_8XLARGE = "x2iedn.8xlarge"
-    X2IEDN_16XLARGE = "x2iedn.16xlarge"
-    X2IEDN_24XLARGE = "x2iedn.24xlarge"
-    X2IEDN_32XLARGE = "x2iedn.32xlarge"
-    C6A_LARGE = "c6a.large"
-    C6A_XLARGE = "c6a.xlarge"
-    C6A_2XLARGE = "c6a.2xlarge"
-    C6A_4XLARGE = "c6a.4xlarge"
-    C6A_8XLARGE = "c6a.8xlarge"
-    C6A_12XLARGE = "c6a.12xlarge"
-    C6A_16XLARGE = "c6a.16xlarge"
-    C6A_24XLARGE = "c6a.24xlarge"
-    C6A_32XLARGE = "c6a.32xlarge"
-    C6A_48XLARGE = "c6a.48xlarge"
-    C6A_METAL = "c6a.metal"
-    M6A_METAL = "m6a.metal"
-    I4I_LARGE = "i4i.large"
-    I4I_XLARGE = "i4i.xlarge"
-    I4I_2XLARGE = "i4i.2xlarge"
-    I4I_4XLARGE = "i4i.4xlarge"
-    I4I_8XLARGE = "i4i.8xlarge"
-    I4I_16XLARGE = "i4i.16xlarge"
-    I4I_32XLARGE = "i4i.32xlarge"
-    I4I_METAL = "i4i.metal"
-    X2IDN_METAL = "x2idn.metal"
-    X2IEDN_METAL = "x2iedn.metal"
-    C7G_MEDIUM = "c7g.medium"
-    C7G_LARGE = "c7g.large"
-    C7G_XLARGE = "c7g.xlarge"
-    C7G_2XLARGE = "c7g.2xlarge"
-    C7G_4XLARGE = "c7g.4xlarge"
-    C7G_8XLARGE = "c7g.8xlarge"
-    C7G_12XLARGE = "c7g.12xlarge"
-    C7G_16XLARGE = "c7g.16xlarge"
-    MAC2_METAL = "mac2.metal"
-    C6ID_LARGE = "c6id.large"
-    C6ID_XLARGE = "c6id.xlarge"
-    C6ID_2XLARGE = "c6id.2xlarge"
-    C6ID_4XLARGE = "c6id.4xlarge"
-    C6ID_8XLARGE = "c6id.8xlarge"
-    C6ID_12XLARGE = "c6id.12xlarge"
-    C6ID_16XLARGE = "c6id.16xlarge"
-    C6ID_24XLARGE = "c6id.24xlarge"
-    C6ID_32XLARGE = "c6id.32xlarge"
-    C6ID_METAL = "c6id.metal"
-    M6ID_LARGE = "m6id.large"
-    M6ID_XLARGE = "m6id.xlarge"
-    M6ID_2XLARGE = "m6id.2xlarge"
-    M6ID_4XLARGE = "m6id.4xlarge"
-    M6ID_8XLARGE = "m6id.8xlarge"
-    M6ID_12XLARGE = "m6id.12xlarge"
-    M6ID_16XLARGE = "m6id.16xlarge"
-    M6ID_24XLARGE = "m6id.24xlarge"
-    M6ID_32XLARGE = "m6id.32xlarge"
-    M6ID_METAL = "m6id.metal"
-    R6ID_LARGE = "r6id.large"
-    R6ID_XLARGE = "r6id.xlarge"
-    R6ID_2XLARGE = "r6id.2xlarge"
-    R6ID_4XLARGE = "r6id.4xlarge"
-    R6ID_8XLARGE = "r6id.8xlarge"
-    R6ID_12XLARGE = "r6id.12xlarge"
-    R6ID_16XLARGE = "r6id.16xlarge"
-    R6ID_24XLARGE = "r6id.24xlarge"
-    R6ID_32XLARGE = "r6id.32xlarge"
-    R6ID_METAL = "r6id.metal"
-    R6A_LARGE = "r6a.large"
-    R6A_XLARGE = "r6a.xlarge"
-    R6A_2XLARGE = "r6a.2xlarge"
-    R6A_4XLARGE = "r6a.4xlarge"
-    R6A_8XLARGE = "r6a.8xlarge"
-    R6A_12XLARGE = "r6a.12xlarge"
-    R6A_16XLARGE = "r6a.16xlarge"
-    R6A_24XLARGE = "r6a.24xlarge"
-    R6A_32XLARGE = "r6a.32xlarge"
-    R6A_48XLARGE = "r6a.48xlarge"
-    R6A_METAL = "r6a.metal"
-    P4DE_24XLARGE = "p4de.24xlarge"
-    U_3TB1_56XLARGE = "u-3tb1.56xlarge"
-    U_18TB1_112XLARGE = "u-18tb1.112xlarge"
-    U_24TB1_112XLARGE = "u-24tb1.112xlarge"
-    TRN1_2XLARGE = "trn1.2xlarge"
-    TRN1_32XLARGE = "trn1.32xlarge"
-    HPC6ID_32XLARGE = "hpc6id.32xlarge"
-    C6IN_LARGE = "c6in.large"
-    C6IN_XLARGE = "c6in.xlarge"
-    C6IN_2XLARGE = "c6in.2xlarge"
-    C6IN_4XLARGE = "c6in.4xlarge"
-    C6IN_8XLARGE = "c6in.8xlarge"
-    C6IN_12XLARGE = "c6in.12xlarge"
-    C6IN_16XLARGE = "c6in.16xlarge"
-    C6IN_24XLARGE = "c6in.24xlarge"
-    C6IN_32XLARGE = "c6in.32xlarge"
-    M6IN_LARGE = "m6in.large"
-    M6IN_XLARGE = "m6in.xlarge"
-    M6IN_2XLARGE = "m6in.2xlarge"
-    M6IN_4XLARGE = "m6in.4xlarge"
-    M6IN_8XLARGE = "m6in.8xlarge"
-    M6IN_12XLARGE = "m6in.12xlarge"
-    M6IN_16XLARGE = "m6in.16xlarge"
-    M6IN_24XLARGE = "m6in.24xlarge"
-    M6IN_32XLARGE = "m6in.32xlarge"
-    M6IDN_LARGE = "m6idn.large"
-    M6IDN_XLARGE = "m6idn.xlarge"
-    M6IDN_2XLARGE = "m6idn.2xlarge"
-    M6IDN_4XLARGE = "m6idn.4xlarge"
-    M6IDN_8XLARGE = "m6idn.8xlarge"
-    M6IDN_12XLARGE = "m6idn.12xlarge"
-    M6IDN_16XLARGE = "m6idn.16xlarge"
-    M6IDN_24XLARGE = "m6idn.24xlarge"
-    M6IDN_32XLARGE = "m6idn.32xlarge"
-    R6IN_LARGE = "r6in.large"
-    R6IN_XLARGE = "r6in.xlarge"
-    R6IN_2XLARGE = "r6in.2xlarge"
-    R6IN_4XLARGE = "r6in.4xlarge"
-    R6IN_8XLARGE = "r6in.8xlarge"
-    R6IN_12XLARGE = "r6in.12xlarge"
-    R6IN_16XLARGE = "r6in.16xlarge"
-    R6IN_24XLARGE = "r6in.24xlarge"
-    R6IN_32XLARGE = "r6in.32xlarge"
-    R6IDN_LARGE = "r6idn.large"
-    R6IDN_XLARGE = "r6idn.xlarge"
-    R6IDN_2XLARGE = "r6idn.2xlarge"
-    R6IDN_4XLARGE = "r6idn.4xlarge"
-    R6IDN_8XLARGE = "r6idn.8xlarge"
-    R6IDN_12XLARGE = "r6idn.12xlarge"
-    R6IDN_16XLARGE = "r6idn.16xlarge"
-    R6IDN_24XLARGE = "r6idn.24xlarge"
-    R6IDN_32XLARGE = "r6idn.32xlarge"
-    C7G_METAL = "c7g.metal"
-    M7G_MEDIUM = "m7g.medium"
-    M7G_LARGE = "m7g.large"
-    M7G_XLARGE = "m7g.xlarge"
-    M7G_2XLARGE = "m7g.2xlarge"
-    M7G_4XLARGE = "m7g.4xlarge"
-    M7G_8XLARGE = "m7g.8xlarge"
-    M7G_12XLARGE = "m7g.12xlarge"
-    M7G_16XLARGE = "m7g.16xlarge"
-    M7G_METAL = "m7g.metal"
-    R7G_MEDIUM = "r7g.medium"
-    R7G_LARGE = "r7g.large"
-    R7G_XLARGE = "r7g.xlarge"
-    R7G_2XLARGE = "r7g.2xlarge"
-    R7G_4XLARGE = "r7g.4xlarge"
-    R7G_8XLARGE = "r7g.8xlarge"
-    R7G_12XLARGE = "r7g.12xlarge"
-    R7G_16XLARGE = "r7g.16xlarge"
-    R7G_METAL = "r7g.metal"
-    C6IN_METAL = "c6in.metal"
-    M6IN_METAL = "m6in.metal"
-    M6IDN_METAL = "m6idn.metal"
-    R6IN_METAL = "r6in.metal"
-    R6IDN_METAL = "r6idn.metal"
-    INF2_XLARGE = "inf2.xlarge"
-    INF2_8XLARGE = "inf2.8xlarge"
-    INF2_24XLARGE = "inf2.24xlarge"
-    INF2_48XLARGE = "inf2.48xlarge"
-    TRN1N_32XLARGE = "trn1n.32xlarge"
-    I4G_LARGE = "i4g.large"
-    I4G_XLARGE = "i4g.xlarge"
-    I4G_2XLARGE = "i4g.2xlarge"
-    I4G_4XLARGE = "i4g.4xlarge"
-    I4G_8XLARGE = "i4g.8xlarge"
-    I4G_16XLARGE = "i4g.16xlarge"
-    HPC7G_4XLARGE = "hpc7g.4xlarge"
-    HPC7G_8XLARGE = "hpc7g.8xlarge"
-    HPC7G_16XLARGE = "hpc7g.16xlarge"
-    C7GN_MEDIUM = "c7gn.medium"
-    C7GN_LARGE = "c7gn.large"
-    C7GN_XLARGE = "c7gn.xlarge"
-    C7GN_2XLARGE = "c7gn.2xlarge"
-    C7GN_4XLARGE = "c7gn.4xlarge"
-    C7GN_8XLARGE = "c7gn.8xlarge"
-    C7GN_12XLARGE = "c7gn.12xlarge"
-    C7GN_16XLARGE = "c7gn.16xlarge"
-    P5_48XLARGE = "p5.48xlarge"
-    M7I_LARGE = "m7i.large"
-    M7I_XLARGE = "m7i.xlarge"
-    M7I_2XLARGE = "m7i.2xlarge"
-    M7I_4XLARGE = "m7i.4xlarge"
-    M7I_8XLARGE = "m7i.8xlarge"
-    M7I_12XLARGE = "m7i.12xlarge"
-    M7I_16XLARGE = "m7i.16xlarge"
-    M7I_24XLARGE = "m7i.24xlarge"
-    M7I_48XLARGE = "m7i.48xlarge"
-    M7I_FLEX_LARGE = "m7i-flex.large"
-    M7I_FLEX_XLARGE = "m7i-flex.xlarge"
-    M7I_FLEX_2XLARGE = "m7i-flex.2xlarge"
-    M7I_FLEX_4XLARGE = "m7i-flex.4xlarge"
-    M7I_FLEX_8XLARGE = "m7i-flex.8xlarge"
-    M7A_MEDIUM = "m7a.medium"
-    M7A_LARGE = "m7a.large"
-    M7A_XLARGE = "m7a.xlarge"
-    M7A_2XLARGE = "m7a.2xlarge"
-    M7A_4XLARGE = "m7a.4xlarge"
-    M7A_8XLARGE = "m7a.8xlarge"
-    M7A_12XLARGE = "m7a.12xlarge"
-    M7A_16XLARGE = "m7a.16xlarge"
-    M7A_24XLARGE = "m7a.24xlarge"
-    M7A_32XLARGE = "m7a.32xlarge"
-    M7A_48XLARGE = "m7a.48xlarge"
-    M7A_METAL_48XL = "m7a.metal-48xl"
-    HPC7A_12XLARGE = "hpc7a.12xlarge"
-    HPC7A_24XLARGE = "hpc7a.24xlarge"
-    HPC7A_48XLARGE = "hpc7a.48xlarge"
-    HPC7A_96XLARGE = "hpc7a.96xlarge"
-    C7GD_MEDIUM = "c7gd.medium"
-    C7GD_LARGE = "c7gd.large"
-    C7GD_XLARGE = "c7gd.xlarge"
-    C7GD_2XLARGE = "c7gd.2xlarge"
-    C7GD_4XLARGE = "c7gd.4xlarge"
-    C7GD_8XLARGE = "c7gd.8xlarge"
-    C7GD_12XLARGE = "c7gd.12xlarge"
-    C7GD_16XLARGE = "c7gd.16xlarge"
-    M7GD_MEDIUM = "m7gd.medium"
-    M7GD_LARGE = "m7gd.large"
-    M7GD_XLARGE = "m7gd.xlarge"
-    M7GD_2XLARGE = "m7gd.2xlarge"
-    M7GD_4XLARGE = "m7gd.4xlarge"
-    M7GD_8XLARGE = "m7gd.8xlarge"
-    M7GD_12XLARGE = "m7gd.12xlarge"
-    M7GD_16XLARGE = "m7gd.16xlarge"
-    R7GD_MEDIUM = "r7gd.medium"
-    R7GD_LARGE = "r7gd.large"
-    R7GD_XLARGE = "r7gd.xlarge"
-    R7GD_2XLARGE = "r7gd.2xlarge"
-    R7GD_4XLARGE = "r7gd.4xlarge"
-    R7GD_8XLARGE = "r7gd.8xlarge"
-    R7GD_12XLARGE = "r7gd.12xlarge"
-    R7GD_16XLARGE = "r7gd.16xlarge"
-    R7A_MEDIUM = "r7a.medium"
-    R7A_LARGE = "r7a.large"
-    R7A_XLARGE = "r7a.xlarge"
-    R7A_2XLARGE = "r7a.2xlarge"
-    R7A_4XLARGE = "r7a.4xlarge"
-    R7A_8XLARGE = "r7a.8xlarge"
-    R7A_12XLARGE = "r7a.12xlarge"
-    R7A_16XLARGE = "r7a.16xlarge"
-    R7A_24XLARGE = "r7a.24xlarge"
-    R7A_32XLARGE = "r7a.32xlarge"
-    R7A_48XLARGE = "r7a.48xlarge"
-    C7I_LARGE = "c7i.large"
-    C7I_XLARGE = "c7i.xlarge"
-    C7I_2XLARGE = "c7i.2xlarge"
-    C7I_4XLARGE = "c7i.4xlarge"
-    C7I_8XLARGE = "c7i.8xlarge"
-    C7I_12XLARGE = "c7i.12xlarge"
-    C7I_16XLARGE = "c7i.16xlarge"
-    C7I_24XLARGE = "c7i.24xlarge"
-    C7I_48XLARGE = "c7i.48xlarge"
-    MAC2_M2PRO_METAL = "mac2-m2pro.metal"
-    R7IZ_LARGE = "r7iz.large"
-    R7IZ_XLARGE = "r7iz.xlarge"
-    R7IZ_2XLARGE = "r7iz.2xlarge"
-    R7IZ_4XLARGE = "r7iz.4xlarge"
-    R7IZ_8XLARGE = "r7iz.8xlarge"
-    R7IZ_12XLARGE = "r7iz.12xlarge"
-    R7IZ_16XLARGE = "r7iz.16xlarge"
-    R7IZ_32XLARGE = "r7iz.32xlarge"
-    C7A_MEDIUM = "c7a.medium"
-    C7A_LARGE = "c7a.large"
-    C7A_XLARGE = "c7a.xlarge"
-    C7A_2XLARGE = "c7a.2xlarge"
-    C7A_4XLARGE = "c7a.4xlarge"
-    C7A_8XLARGE = "c7a.8xlarge"
-    C7A_12XLARGE = "c7a.12xlarge"
-    C7A_16XLARGE = "c7a.16xlarge"
-    C7A_24XLARGE = "c7a.24xlarge"
-    C7A_32XLARGE = "c7a.32xlarge"
-    C7A_48XLARGE = "c7a.48xlarge"
-    C7A_METAL_48XL = "c7a.metal-48xl"
-    R7A_METAL_48XL = "r7a.metal-48xl"
-    R7I_LARGE = "r7i.large"
-    R7I_XLARGE = "r7i.xlarge"
-    R7I_2XLARGE = "r7i.2xlarge"
-    R7I_4XLARGE = "r7i.4xlarge"
-    R7I_8XLARGE = "r7i.8xlarge"
-    R7I_12XLARGE = "r7i.12xlarge"
-    R7I_16XLARGE = "r7i.16xlarge"
-    R7I_24XLARGE = "r7i.24xlarge"
-    R7I_48XLARGE = "r7i.48xlarge"
-    DL2Q_24XLARGE = "dl2q.24xlarge"
-    MAC2_M2_METAL = "mac2-m2.metal"
-    I4I_12XLARGE = "i4i.12xlarge"
-    I4I_24XLARGE = "i4i.24xlarge"
-    C7I_METAL_24XL = "c7i.metal-24xl"
-    C7I_METAL_48XL = "c7i.metal-48xl"
-    M7I_METAL_24XL = "m7i.metal-24xl"
-    M7I_METAL_48XL = "m7i.metal-48xl"
-    R7I_METAL_24XL = "r7i.metal-24xl"
-    R7I_METAL_48XL = "r7i.metal-48xl"
-    R7IZ_METAL_16XL = "r7iz.metal-16xl"
-    R7IZ_METAL_32XL = "r7iz.metal-32xl"
-    C7GD_METAL = "c7gd.metal"
-    M7GD_METAL = "m7gd.metal"
-    R7GD_METAL = "r7gd.metal"
-    G6_XLARGE = "g6.xlarge"
-    G6_2XLARGE = "g6.2xlarge"
-    G6_4XLARGE = "g6.4xlarge"
-    G6_8XLARGE = "g6.8xlarge"
-    G6_12XLARGE = "g6.12xlarge"
-    G6_16XLARGE = "g6.16xlarge"
-    G6_24XLARGE = "g6.24xlarge"
-    G6_48XLARGE = "g6.48xlarge"
-    GR6_4XLARGE = "gr6.4xlarge"
-    GR6_8XLARGE = "gr6.8xlarge"
-    C7I_FLEX_LARGE = "c7i-flex.large"
-    C7I_FLEX_XLARGE = "c7i-flex.xlarge"
-    C7I_FLEX_2XLARGE = "c7i-flex.2xlarge"
-    C7I_FLEX_4XLARGE = "c7i-flex.4xlarge"
-    C7I_FLEX_8XLARGE = "c7i-flex.8xlarge"
-    U7I_12TB_224XLARGE = "u7i-12tb.224xlarge"
-    U7IN_16TB_224XLARGE = "u7in-16tb.224xlarge"
-    U7IN_24TB_224XLARGE = "u7in-24tb.224xlarge"
-    U7IN_32TB_224XLARGE = "u7in-32tb.224xlarge"
-    U7IB_12TB_224XLARGE = "u7ib-12tb.224xlarge"
-    C7GN_METAL = "c7gn.metal"
-    R8G_MEDIUM = "r8g.medium"
-    R8G_LARGE = "r8g.large"
-    R8G_XLARGE = "r8g.xlarge"
-    R8G_2XLARGE = "r8g.2xlarge"
-    R8G_4XLARGE = "r8g.4xlarge"
-    R8G_8XLARGE = "r8g.8xlarge"
-    R8G_12XLARGE = "r8g.12xlarge"
-    R8G_16XLARGE = "r8g.16xlarge"
-    R8G_24XLARGE = "r8g.24xlarge"
-    R8G_48XLARGE = "r8g.48xlarge"
-    R8G_METAL_24XL = "r8g.metal-24xl"
-    R8G_METAL_48XL = "r8g.metal-48xl"
-    MAC2_M1ULTRA_METAL = "mac2-m1ultra.metal"
-    G6E_XLARGE = "g6e.xlarge"
-    G6E_2XLARGE = "g6e.2xlarge"
-    G6E_4XLARGE = "g6e.4xlarge"
-    G6E_8XLARGE = "g6e.8xlarge"
-    G6E_12XLARGE = "g6e.12xlarge"
-    G6E_16XLARGE = "g6e.16xlarge"
-    G6E_24XLARGE = "g6e.24xlarge"
-    G6E_48XLARGE = "g6e.48xlarge"
-    C8G_MEDIUM = "c8g.medium"
-    C8G_LARGE = "c8g.large"
-    C8G_XLARGE = "c8g.xlarge"
-    C8G_2XLARGE = "c8g.2xlarge"
-    C8G_4XLARGE = "c8g.4xlarge"
-    C8G_8XLARGE = "c8g.8xlarge"
-    C8G_12XLARGE = "c8g.12xlarge"
-    C8G_16XLARGE = "c8g.16xlarge"
-    C8G_24XLARGE = "c8g.24xlarge"
-    C8G_48XLARGE = "c8g.48xlarge"
-    C8G_METAL_24XL = "c8g.metal-24xl"
-    C8G_METAL_48XL = "c8g.metal-48xl"
-    M8G_MEDIUM = "m8g.medium"
-    M8G_LARGE = "m8g.large"
-    M8G_XLARGE = "m8g.xlarge"
-    M8G_2XLARGE = "m8g.2xlarge"
-    M8G_4XLARGE = "m8g.4xlarge"
-    M8G_8XLARGE = "m8g.8xlarge"
-    M8G_12XLARGE = "m8g.12xlarge"
-    M8G_16XLARGE = "m8g.16xlarge"
-    M8G_24XLARGE = "m8g.24xlarge"
-    M8G_48XLARGE = "m8g.48xlarge"
-    M8G_METAL_24XL = "m8g.metal-24xl"
-    M8G_METAL_48XL = "m8g.metal-48xl"
-    X8G_MEDIUM = "x8g.medium"
-    X8G_LARGE = "x8g.large"
-    X8G_XLARGE = "x8g.xlarge"
-    X8G_2XLARGE = "x8g.2xlarge"
-    X8G_4XLARGE = "x8g.4xlarge"
-    X8G_8XLARGE = "x8g.8xlarge"
-    X8G_12XLARGE = "x8g.12xlarge"
-    X8G_16XLARGE = "x8g.16xlarge"
-    X8G_24XLARGE = "x8g.24xlarge"
-    X8G_48XLARGE = "x8g.48xlarge"
-    X8G_METAL_24XL = "x8g.metal-24xl"
-    X8G_METAL_48XL = "x8g.metal-48xl"
-    I7IE_LARGE = "i7ie.large"
-    I7IE_XLARGE = "i7ie.xlarge"
-    I7IE_2XLARGE = "i7ie.2xlarge"
-    I7IE_3XLARGE = "i7ie.3xlarge"
-    I7IE_6XLARGE = "i7ie.6xlarge"
-    I7IE_12XLARGE = "i7ie.12xlarge"
-    I7IE_18XLARGE = "i7ie.18xlarge"
-    I7IE_24XLARGE = "i7ie.24xlarge"
-    I7IE_48XLARGE = "i7ie.48xlarge"
-    I8G_LARGE = "i8g.large"
-    I8G_XLARGE = "i8g.xlarge"
-    I8G_2XLARGE = "i8g.2xlarge"
-    I8G_4XLARGE = "i8g.4xlarge"
-    I8G_8XLARGE = "i8g.8xlarge"
-    I8G_12XLARGE = "i8g.12xlarge"
-    I8G_16XLARGE = "i8g.16xlarge"
-    I8G_24XLARGE = "i8g.24xlarge"
-    I8G_METAL_24XL = "i8g.metal-24xl"
-    U7I_6TB_112XLARGE = "u7i-6tb.112xlarge"
-    U7I_8TB_112XLARGE = "u7i-8tb.112xlarge"
-    U7INH_32TB_480XLARGE = "u7inh-32tb.480xlarge"
-    P5E_48XLARGE = "p5e.48xlarge"
-    P5EN_48XLARGE = "p5en.48xlarge"
-    F2_12XLARGE = "f2.12xlarge"
-    F2_48XLARGE = "f2.48xlarge"
-    TRN2_48XLARGE = "trn2.48xlarge"
-    C7I_FLEX_12XLARGE = "c7i-flex.12xlarge"
-    C7I_FLEX_16XLARGE = "c7i-flex.16xlarge"
-    M7I_FLEX_12XLARGE = "m7i-flex.12xlarge"
-    M7I_FLEX_16XLARGE = "m7i-flex.16xlarge"
-    I7IE_METAL_24XL = "i7ie.metal-24xl"
-    I7IE_METAL_48XL = "i7ie.metal-48xl"
-    I8G_48XLARGE = "i8g.48xlarge"
-    C8GD_MEDIUM = "c8gd.medium"
-    C8GD_LARGE = "c8gd.large"
-    C8GD_XLARGE = "c8gd.xlarge"
-    C8GD_2XLARGE = "c8gd.2xlarge"
-    C8GD_4XLARGE = "c8gd.4xlarge"
-    C8GD_8XLARGE = "c8gd.8xlarge"
-    C8GD_12XLARGE = "c8gd.12xlarge"
-    C8GD_16XLARGE = "c8gd.16xlarge"
-    C8GD_24XLARGE = "c8gd.24xlarge"
-    C8GD_48XLARGE = "c8gd.48xlarge"
-    C8GD_METAL_24XL = "c8gd.metal-24xl"
-    C8GD_METAL_48XL = "c8gd.metal-48xl"
-    I7I_LARGE = "i7i.large"
-    I7I_XLARGE = "i7i.xlarge"
-    I7I_2XLARGE = "i7i.2xlarge"
-    I7I_4XLARGE = "i7i.4xlarge"
-    I7I_8XLARGE = "i7i.8xlarge"
-    I7I_12XLARGE = "i7i.12xlarge"
-    I7I_16XLARGE = "i7i.16xlarge"
-    I7I_24XLARGE = "i7i.24xlarge"
-    I7I_48XLARGE = "i7i.48xlarge"
-    I7I_METAL_24XL = "i7i.metal-24xl"
-    I7I_METAL_48XL = "i7i.metal-48xl"
-    P6_B200_48XLARGE = "p6-b200.48xlarge"
-    M8GD_MEDIUM = "m8gd.medium"
-    M8GD_LARGE = "m8gd.large"
-    M8GD_XLARGE = "m8gd.xlarge"
-    M8GD_2XLARGE = "m8gd.2xlarge"
-    M8GD_4XLARGE = "m8gd.4xlarge"
-    M8GD_8XLARGE = "m8gd.8xlarge"
-    M8GD_12XLARGE = "m8gd.12xlarge"
-    M8GD_16XLARGE = "m8gd.16xlarge"
-    M8GD_24XLARGE = "m8gd.24xlarge"
-    M8GD_48XLARGE = "m8gd.48xlarge"
-    M8GD_METAL_24XL = "m8gd.metal-24xl"
-    M8GD_METAL_48XL = "m8gd.metal-48xl"
-    R8GD_MEDIUM = "r8gd.medium"
-    R8GD_LARGE = "r8gd.large"
-    R8GD_XLARGE = "r8gd.xlarge"
-    R8GD_2XLARGE = "r8gd.2xlarge"
-    R8GD_4XLARGE = "r8gd.4xlarge"
-    R8GD_8XLARGE = "r8gd.8xlarge"
-    R8GD_12XLARGE = "r8gd.12xlarge"
-    R8GD_16XLARGE = "r8gd.16xlarge"
-    R8GD_24XLARGE = "r8gd.24xlarge"
-    R8GD_48XLARGE = "r8gd.48xlarge"
-    R8GD_METAL_24XL = "r8gd.metal-24xl"
-    R8GD_METAL_48XL = "r8gd.metal-48xl"
-    C8GN_MEDIUM = "c8gn.medium"
-    C8GN_LARGE = "c8gn.large"
-    C8GN_XLARGE = "c8gn.xlarge"
-    C8GN_2XLARGE = "c8gn.2xlarge"
-    C8GN_4XLARGE = "c8gn.4xlarge"
-    C8GN_8XLARGE = "c8gn.8xlarge"
-    C8GN_12XLARGE = "c8gn.12xlarge"
-    C8GN_16XLARGE = "c8gn.16xlarge"
-    C8GN_24XLARGE = "c8gn.24xlarge"
-    C8GN_48XLARGE = "c8gn.48xlarge"
-    C8GN_METAL_24XL = "c8gn.metal-24xl"
-    C8GN_METAL_48XL = "c8gn.metal-48xl"
-    F2_6XLARGE = "f2.6xlarge"
-    P6E_GB200_36XLARGE = "p6e-gb200.36xlarge"
-    G6F_LARGE = "g6f.large"
-    G6F_XLARGE = "g6f.xlarge"
-    G6F_2XLARGE = "g6f.2xlarge"
-    G6F_4XLARGE = "g6f.4xlarge"
-    GR6F_4XLARGE = "gr6f.4xlarge"
-    P5_4XLARGE = "p5.4xlarge"
-    R8I_LARGE = "r8i.large"
-    R8I_XLARGE = "r8i.xlarge"
-    R8I_2XLARGE = "r8i.2xlarge"
-    R8I_4XLARGE = "r8i.4xlarge"
-    R8I_8XLARGE = "r8i.8xlarge"
-    R8I_12XLARGE = "r8i.12xlarge"
-    R8I_16XLARGE = "r8i.16xlarge"
-    R8I_24XLARGE = "r8i.24xlarge"
-    R8I_32XLARGE = "r8i.32xlarge"
-    R8I_48XLARGE = "r8i.48xlarge"
-    R8I_96XLARGE = "r8i.96xlarge"
-    R8I_METAL_48XL = "r8i.metal-48xl"
-    R8I_METAL_96XL = "r8i.metal-96xl"
-    R8I_FLEX_LARGE = "r8i-flex.large"
-    R8I_FLEX_XLARGE = "r8i-flex.xlarge"
-    R8I_FLEX_2XLARGE = "r8i-flex.2xlarge"
-    R8I_FLEX_4XLARGE = "r8i-flex.4xlarge"
-    R8I_FLEX_8XLARGE = "r8i-flex.8xlarge"
-    R8I_FLEX_12XLARGE = "r8i-flex.12xlarge"
-    R8I_FLEX_16XLARGE = "r8i-flex.16xlarge"
-    M8I_LARGE = "m8i.large"
-    M8I_XLARGE = "m8i.xlarge"
-    M8I_2XLARGE = "m8i.2xlarge"
-    M8I_4XLARGE = "m8i.4xlarge"
-    M8I_8XLARGE = "m8i.8xlarge"
-    M8I_12XLARGE = "m8i.12xlarge"
-    M8I_16XLARGE = "m8i.16xlarge"
-    M8I_24XLARGE = "m8i.24xlarge"
-    M8I_32XLARGE = "m8i.32xlarge"
-    M8I_48XLARGE = "m8i.48xlarge"
-    M8I_96XLARGE = "m8i.96xlarge"
-    M8I_METAL_48XL = "m8i.metal-48xl"
-    M8I_METAL_96XL = "m8i.metal-96xl"
-    M8I_FLEX_LARGE = "m8i-flex.large"
-    M8I_FLEX_XLARGE = "m8i-flex.xlarge"
-    M8I_FLEX_2XLARGE = "m8i-flex.2xlarge"
-    M8I_FLEX_4XLARGE = "m8i-flex.4xlarge"
-    M8I_FLEX_8XLARGE = "m8i-flex.8xlarge"
-    M8I_FLEX_12XLARGE = "m8i-flex.12xlarge"
-    M8I_FLEX_16XLARGE = "m8i-flex.16xlarge"
-    I8GE_LARGE = "i8ge.large"
-    I8GE_XLARGE = "i8ge.xlarge"
-    I8GE_2XLARGE = "i8ge.2xlarge"
-    I8GE_3XLARGE = "i8ge.3xlarge"
-    I8GE_6XLARGE = "i8ge.6xlarge"
-    I8GE_12XLARGE = "i8ge.12xlarge"
-    I8GE_18XLARGE = "i8ge.18xlarge"
-    I8GE_24XLARGE = "i8ge.24xlarge"
-    I8GE_48XLARGE = "i8ge.48xlarge"
-    I8GE_METAL_24XL = "i8ge.metal-24xl"
-    I8GE_METAL_48XL = "i8ge.metal-48xl"
-    MAC_M4_METAL = "mac-m4.metal"
-    MAC_M4PRO_METAL = "mac-m4pro.metal"
-    R8GN_MEDIUM = "r8gn.medium"
-    R8GN_LARGE = "r8gn.large"
-    R8GN_XLARGE = "r8gn.xlarge"
-    R8GN_2XLARGE = "r8gn.2xlarge"
-    R8GN_4XLARGE = "r8gn.4xlarge"
-    R8GN_8XLARGE = "r8gn.8xlarge"
-    R8GN_12XLARGE = "r8gn.12xlarge"
-    R8GN_16XLARGE = "r8gn.16xlarge"
-    R8GN_24XLARGE = "r8gn.24xlarge"
-    R8GN_48XLARGE = "r8gn.48xlarge"
-    R8GN_METAL_24XL = "r8gn.metal-24xl"
-    R8GN_METAL_48XL = "r8gn.metal-48xl"
-    C8I_LARGE = "c8i.large"
-    C8I_XLARGE = "c8i.xlarge"
-    C8I_2XLARGE = "c8i.2xlarge"
-    C8I_4XLARGE = "c8i.4xlarge"
-    C8I_8XLARGE = "c8i.8xlarge"
-    C8I_12XLARGE = "c8i.12xlarge"
-    C8I_16XLARGE = "c8i.16xlarge"
-    C8I_24XLARGE = "c8i.24xlarge"
-    C8I_32XLARGE = "c8i.32xlarge"
-    C8I_48XLARGE = "c8i.48xlarge"
-    C8I_96XLARGE = "c8i.96xlarge"
-    C8I_METAL_48XL = "c8i.metal-48xl"
-    C8I_METAL_96XL = "c8i.metal-96xl"
-    C8I_FLEX_LARGE = "c8i-flex.large"
-    C8I_FLEX_XLARGE = "c8i-flex.xlarge"
-    C8I_FLEX_2XLARGE = "c8i-flex.2xlarge"
-    C8I_FLEX_4XLARGE = "c8i-flex.4xlarge"
-    C8I_FLEX_8XLARGE = "c8i-flex.8xlarge"
-    C8I_FLEX_12XLARGE = "c8i-flex.12xlarge"
-    C8I_FLEX_16XLARGE = "c8i-flex.16xlarge"
-    R8GB_MEDIUM = "r8gb.medium"
-    R8GB_LARGE = "r8gb.large"
-    R8GB_XLARGE = "r8gb.xlarge"
-    R8GB_2XLARGE = "r8gb.2xlarge"
-    R8GB_4XLARGE = "r8gb.4xlarge"
-    R8GB_8XLARGE = "r8gb.8xlarge"
-    R8GB_12XLARGE = "r8gb.12xlarge"
-    R8GB_16XLARGE = "r8gb.16xlarge"
-    R8GB_24XLARGE = "r8gb.24xlarge"
-    R8GB_METAL_24XL = "r8gb.metal-24xl"
-    M8A_MEDIUM = "m8a.medium"
-    M8A_LARGE = "m8a.large"
-    M8A_XLARGE = "m8a.xlarge"
-    M8A_2XLARGE = "m8a.2xlarge"
-    M8A_4XLARGE = "m8a.4xlarge"
-    M8A_8XLARGE = "m8a.8xlarge"
-    M8A_12XLARGE = "m8a.12xlarge"
-    M8A_16XLARGE = "m8a.16xlarge"
-    M8A_24XLARGE = "m8a.24xlarge"
-    M8A_48XLARGE = "m8a.48xlarge"
-    M8A_METAL_24XL = "m8a.metal-24xl"
-    M8A_METAL_48XL = "m8a.metal-48xl"
-    TRN2_3XLARGE = "trn2.3xlarge"
-    R8A_MEDIUM = "r8a.medium"
-    R8A_LARGE = "r8a.large"
-    R8A_XLARGE = "r8a.xlarge"
-    R8A_2XLARGE = "r8a.2xlarge"
-    R8A_4XLARGE = "r8a.4xlarge"
-    R8A_8XLARGE = "r8a.8xlarge"
-    R8A_12XLARGE = "r8a.12xlarge"
-    R8A_16XLARGE = "r8a.16xlarge"
-    R8A_24XLARGE = "r8a.24xlarge"
-    R8A_48XLARGE = "r8a.48xlarge"
-    R8A_METAL_24XL = "r8a.metal-24xl"
-    R8A_METAL_48XL = "r8a.metal-48xl"
-    P6_B300_48XLARGE = "p6-b300.48xlarge"
-    C8A_MEDIUM = "c8a.medium"
-    C8A_LARGE = "c8a.large"
-    C8A_XLARGE = "c8a.xlarge"
-    C8A_2XLARGE = "c8a.2xlarge"
-    C8A_4XLARGE = "c8a.4xlarge"
-    C8A_8XLARGE = "c8a.8xlarge"
-    C8A_12XLARGE = "c8a.12xlarge"
-    C8A_16XLARGE = "c8a.16xlarge"
-    C8A_24XLARGE = "c8a.24xlarge"
-    C8A_48XLARGE = "c8a.48xlarge"
-    C8A_METAL_24XL = "c8a.metal-24xl"
-    C8A_METAL_48XL = "c8a.metal-48xl"
-    C8GB_12XLARGE = "c8gb.12xlarge"
-    C8GB_16XLARGE = "c8gb.16xlarge"
-    C8GB_24XLARGE = "c8gb.24xlarge"
-    C8GB_2XLARGE = "c8gb.2xlarge"
-    C8GB_4XLARGE = "c8gb.4xlarge"
-    C8GB_8XLARGE = "c8gb.8xlarge"
-    C8GB_LARGE = "c8gb.large"
-    C8GB_MEDIUM = "c8gb.medium"
-    C8GB_METAL_24XL = "c8gb.metal-24xl"
-    C8GB_XLARGE = "c8gb.xlarge"
-    C8GB_48XLARGE = "c8gb.48xlarge"
-    C8GB_METAL_48XL = "c8gb.metal-48xl"
-    M8GB_12XLARGE = "m8gb.12xlarge"
-    M8GB_16XLARGE = "m8gb.16xlarge"
-    M8GB_24XLARGE = "m8gb.24xlarge"
-    M8GB_2XLARGE = "m8gb.2xlarge"
-    M8GB_4XLARGE = "m8gb.4xlarge"
-    M8GB_8XLARGE = "m8gb.8xlarge"
-    M8GB_LARGE = "m8gb.large"
-    M8GB_MEDIUM = "m8gb.medium"
-    M8GB_XLARGE = "m8gb.xlarge"
-    M8GB_48XLARGE = "m8gb.48xlarge"
-    M8GB_METAL_24XL = "m8gb.metal-24xl"
-    M8GB_METAL_48XL = "m8gb.metal-48xl"
-    M8GN_12XLARGE = "m8gn.12xlarge"
-    M8GN_16XLARGE = "m8gn.16xlarge"
-    M8GN_24XLARGE = "m8gn.24xlarge"
-    M8GN_2XLARGE = "m8gn.2xlarge"
-    M8GN_48XLARGE = "m8gn.48xlarge"
-    M8GN_4XLARGE = "m8gn.4xlarge"
-    M8GN_8XLARGE = "m8gn.8xlarge"
-    M8GN_LARGE = "m8gn.large"
-    M8GN_MEDIUM = "m8gn.medium"
-    M8GN_XLARGE = "m8gn.xlarge"
-    M8GN_METAL_24XL = "m8gn.metal-24xl"
-    M8GN_METAL_48XL = "m8gn.metal-48xl"
-    X8AEDZ_12XLARGE = "x8aedz.12xlarge"
-    X8AEDZ_24XLARGE = "x8aedz.24xlarge"
-    X8AEDZ_3XLARGE = "x8aedz.3xlarge"
-    X8AEDZ_6XLARGE = "x8aedz.6xlarge"
-    X8AEDZ_LARGE = "x8aedz.large"
-    X8AEDZ_METAL_12XL = "x8aedz.metal-12xl"
-    X8AEDZ_METAL_24XL = "x8aedz.metal-24xl"
-    X8AEDZ_XLARGE = "x8aedz.xlarge"
-    M8AZN_MEDIUM = "m8azn.medium"
-    M8AZN_LARGE = "m8azn.large"
-    M8AZN_XLARGE = "m8azn.xlarge"
-    M8AZN_3XLARGE = "m8azn.3xlarge"
-    M8AZN_6XLARGE = "m8azn.6xlarge"
-    M8AZN_12XLARGE = "m8azn.12xlarge"
-    M8AZN_24XLARGE = "m8azn.24xlarge"
-    M8AZN_METAL_12XL = "m8azn.metal-12xl"
-    M8AZN_METAL_24XL = "m8azn.metal-24xl"
-    X8I_LARGE = "x8i.large"
-    X8I_XLARGE = "x8i.xlarge"
-    X8I_2XLARGE = "x8i.2xlarge"
-    X8I_4XLARGE = "x8i.4xlarge"
-    X8I_8XLARGE = "x8i.8xlarge"
-    X8I_12XLARGE = "x8i.12xlarge"
-    X8I_16XLARGE = "x8i.16xlarge"
-    X8I_24XLARGE = "x8i.24xlarge"
-    X8I_32XLARGE = "x8i.32xlarge"
-    X8I_48XLARGE = "x8i.48xlarge"
-    X8I_64XLARGE = "x8i.64xlarge"
-    X8I_96XLARGE = "x8i.96xlarge"
-    X8I_METAL_48XL = "x8i.metal-48xl"
-    X8I_METAL_96XL = "x8i.metal-96xl"
-    MAC_M4MAX_METAL = "mac-m4max.metal"
-    G7E_2XLARGE = "g7e.2xlarge"
-    G7E_4XLARGE = "g7e.4xlarge"
-    G7E_8XLARGE = "g7e.8xlarge"
-    G7E_12XLARGE = "g7e.12xlarge"
-    G7E_24XLARGE = "g7e.24xlarge"
-    G7E_48XLARGE = "g7e.48xlarge"
-    R8ID_LARGE = "r8id.large"
-    R8ID_XLARGE = "r8id.xlarge"
-    R8ID_2XLARGE = "r8id.2xlarge"
-    R8ID_4XLARGE = "r8id.4xlarge"
-    R8ID_8XLARGE = "r8id.8xlarge"
-    R8ID_12XLARGE = "r8id.12xlarge"
-    R8ID_16XLARGE = "r8id.16xlarge"
-    R8ID_24XLARGE = "r8id.24xlarge"
-    R8ID_32XLARGE = "r8id.32xlarge"
-    R8ID_48XLARGE = "r8id.48xlarge"
-    R8ID_96XLARGE = "r8id.96xlarge"
-    R8ID_METAL_48XL = "r8id.metal-48xl"
-    R8ID_METAL_96XL = "r8id.metal-96xl"
-    C8ID_LARGE = "c8id.large"
-    C8ID_XLARGE = "c8id.xlarge"
-    C8ID_2XLARGE = "c8id.2xlarge"
-    C8ID_4XLARGE = "c8id.4xlarge"
-    C8ID_8XLARGE = "c8id.8xlarge"
-    C8ID_12XLARGE = "c8id.12xlarge"
-    C8ID_16XLARGE = "c8id.16xlarge"
-    C8ID_24XLARGE = "c8id.24xlarge"
-    C8ID_32XLARGE = "c8id.32xlarge"
-    C8ID_48XLARGE = "c8id.48xlarge"
-    C8ID_96XLARGE = "c8id.96xlarge"
-    C8ID_METAL_48XL = "c8id.metal-48xl"
-    C8ID_METAL_96XL = "c8id.metal-96xl"
-    M8ID_LARGE = "m8id.large"
-    M8ID_XLARGE = "m8id.xlarge"
-    M8ID_2XLARGE = "m8id.2xlarge"
-    M8ID_4XLARGE = "m8id.4xlarge"
-    M8ID_8XLARGE = "m8id.8xlarge"
-    M8ID_12XLARGE = "m8id.12xlarge"
-    M8ID_16XLARGE = "m8id.16xlarge"
-    M8ID_24XLARGE = "m8id.24xlarge"
-    M8ID_32XLARGE = "m8id.32xlarge"
-    M8ID_48XLARGE = "m8id.48xlarge"
-    M8ID_96XLARGE = "m8id.96xlarge"
-    M8ID_METAL_48XL = "m8id.metal-48xl"
-    M8ID_METAL_96XL = "m8id.metal-96xl"
-    HPC8A_96XLARGE = "hpc8a.96xlarge"
-    C8IN_LARGE = "c8in.large"
-    C8IN_XLARGE = "c8in.xlarge"
-    C8IN_2XLARGE = "c8in.2xlarge"
-    C8IN_4XLARGE = "c8in.4xlarge"
-    C8IN_8XLARGE = "c8in.8xlarge"
-    C8IN_12XLARGE = "c8in.12xlarge"
-    C8IN_16XLARGE = "c8in.16xlarge"
-    C8IN_24XLARGE = "c8in.24xlarge"
-    C8IN_32XLARGE = "c8in.32xlarge"
-    C8IN_48XLARGE = "c8in.48xlarge"
-    C8IN_96XLARGE = "c8in.96xlarge"
-    C8IN_METAL_48XL = "c8in.metal-48xl"
-    C8IN_METAL_96XL = "c8in.metal-96xl"
-    C8IB_LARGE = "c8ib.large"
-    C8IB_XLARGE = "c8ib.xlarge"
-    C8IB_2XLARGE = "c8ib.2xlarge"
-    C8IB_4XLARGE = "c8ib.4xlarge"
-    C8IB_8XLARGE = "c8ib.8xlarge"
-    C8IB_12XLARGE = "c8ib.12xlarge"
-    C8IB_16XLARGE = "c8ib.16xlarge"
-    C8IB_24XLARGE = "c8ib.24xlarge"
-    C8IB_32XLARGE = "c8ib.32xlarge"
-    C8IB_48XLARGE = "c8ib.48xlarge"
-    C8IB_96XLARGE = "c8ib.96xlarge"
-    C8IB_METAL_48XL = "c8ib.metal-48xl"
-    C8IB_METAL_96XL = "c8ib.metal-96xl"
-    R8IN_LARGE = "r8in.large"
-    R8IN_XLARGE = "r8in.xlarge"
-    R8IN_2XLARGE = "r8in.2xlarge"
-    R8IN_4XLARGE = "r8in.4xlarge"
-    R8IN_8XLARGE = "r8in.8xlarge"
-    R8IN_12XLARGE = "r8in.12xlarge"
-    R8IN_16XLARGE = "r8in.16xlarge"
-    R8IN_24XLARGE = "r8in.24xlarge"
-    R8IN_32XLARGE = "r8in.32xlarge"
-    R8IN_48XLARGE = "r8in.48xlarge"
-    R8IN_96XLARGE = "r8in.96xlarge"
-    R8IB_LARGE = "r8ib.large"
-    R8IB_XLARGE = "r8ib.xlarge"
-    R8IB_2XLARGE = "r8ib.2xlarge"
-    R8IB_4XLARGE = "r8ib.4xlarge"
-    R8IB_8XLARGE = "r8ib.8xlarge"
-    R8IB_12XLARGE = "r8ib.12xlarge"
-    R8IB_16XLARGE = "r8ib.16xlarge"
-    R8IB_24XLARGE = "r8ib.24xlarge"
-    R8IB_32XLARGE = "r8ib.32xlarge"
-    R8IB_48XLARGE = "r8ib.48xlarge"
-    R8IB_96XLARGE = "r8ib.96xlarge"
-    M8IN_LARGE = "m8in.large"
-    M8IN_XLARGE = "m8in.xlarge"
-    M8IN_2XLARGE = "m8in.2xlarge"
-    M8IN_4XLARGE = "m8in.4xlarge"
-    M8IN_8XLARGE = "m8in.8xlarge"
-    M8IN_12XLARGE = "m8in.12xlarge"
-    M8IN_16XLARGE = "m8in.16xlarge"
-    M8IN_24XLARGE = "m8in.24xlarge"
-    M8IN_32XLARGE = "m8in.32xlarge"
-    M8IN_48XLARGE = "m8in.48xlarge"
-    M8IN_96XLARGE = "m8in.96xlarge"
-    M8IB_LARGE = "m8ib.large"
-    M8IB_XLARGE = "m8ib.xlarge"
-    M8IB_2XLARGE = "m8ib.2xlarge"
-    M8IB_4XLARGE = "m8ib.4xlarge"
-    M8IB_8XLARGE = "m8ib.8xlarge"
-    M8IB_12XLARGE = "m8ib.12xlarge"
-    M8IB_16XLARGE = "m8ib.16xlarge"
-    M8IB_24XLARGE = "m8ib.24xlarge"
-    M8IB_32XLARGE = "m8ib.32xlarge"
-    M8IB_48XLARGE = "m8ib.48xlarge"
-    M8IB_96XLARGE = "m8ib.96xlarge"
-    M8INE_LARGE = "m8ine.large"
-    M8INE_XLARGE = "m8ine.xlarge"
-    M8INE_2XLARGE = "m8ine.2xlarge"
-    M8INE_4XLARGE = "m8ine.4xlarge"
-    M8INE_8XLARGE = "m8ine.8xlarge"
-    M8INE_12XLARGE = "m8ine.12xlarge"
-    C8INE_LARGE = "c8ine.large"
-    C8INE_XLARGE = "c8ine.xlarge"
-    C8INE_2XLARGE = "c8ine.2xlarge"
-    C8INE_4XLARGE = "c8ine.4xlarge"
-    C8INE_8XLARGE = "c8ine.8xlarge"
-    C8INE_12XLARGE = "c8ine.12xlarge"
-    M8IDN_LARGE = "m8idn.large"
-    M8IDN_XLARGE = "m8idn.xlarge"
-    M8IDN_2XLARGE = "m8idn.2xlarge"
-    M8IDN_4XLARGE = "m8idn.4xlarge"
-    M8IDN_8XLARGE = "m8idn.8xlarge"
-    M8IDN_12XLARGE = "m8idn.12xlarge"
-    M8IDN_16XLARGE = "m8idn.16xlarge"
-    M8IDN_24XLARGE = "m8idn.24xlarge"
-    M8IDN_32XLARGE = "m8idn.32xlarge"
-    M8IDN_48XLARGE = "m8idn.48xlarge"
-    M8IDN_96XLARGE = "m8idn.96xlarge"
-    R8IDN_LARGE = "r8idn.large"
-    R8IDN_XLARGE = "r8idn.xlarge"
-    R8IDN_2XLARGE = "r8idn.2xlarge"
-    R8IDN_4XLARGE = "r8idn.4xlarge"
-    R8IDN_8XLARGE = "r8idn.8xlarge"
-    R8IDN_12XLARGE = "r8idn.12xlarge"
-    R8IDN_16XLARGE = "r8idn.16xlarge"
-    R8IDN_24XLARGE = "r8idn.24xlarge"
-    R8IDN_32XLARGE = "r8idn.32xlarge"
-    R8IDN_48XLARGE = "r8idn.48xlarge"
-    R8IDN_96XLARGE = "r8idn.96xlarge"
-    M8IDB_LARGE = "m8idb.large"
-    M8IDB_XLARGE = "m8idb.xlarge"
-    M8IDB_2XLARGE = "m8idb.2xlarge"
-    M8IDB_4XLARGE = "m8idb.4xlarge"
-    M8IDB_8XLARGE = "m8idb.8xlarge"
-    M8IDB_12XLARGE = "m8idb.12xlarge"
-    M8IDB_16XLARGE = "m8idb.16xlarge"
-    M8IDB_24XLARGE = "m8idb.24xlarge"
-    M8IDB_32XLARGE = "m8idb.32xlarge"
-    M8IDB_48XLARGE = "m8idb.48xlarge"
-    M8IDB_96XLARGE = "m8idb.96xlarge"
-    R8IDB_LARGE = "r8idb.large"
-    R8IDB_XLARGE = "r8idb.xlarge"
-    R8IDB_2XLARGE = "r8idb.2xlarge"
-    R8IDB_4XLARGE = "r8idb.4xlarge"
-    R8IDB_8XLARGE = "r8idb.8xlarge"
-    R8IDB_12XLARGE = "r8idb.12xlarge"
-    R8IDB_16XLARGE = "r8idb.16xlarge"
-    R8IDB_24XLARGE = "r8idb.24xlarge"
-    R8IDB_32XLARGE = "r8idb.32xlarge"
-    R8IDB_48XLARGE = "r8idb.48xlarge"
-    R8IDB_96XLARGE = "r8idb.96xlarge"
-    MAC_M3ULTRA_METAL = "mac-m3ultra.metal"
-    M9G_LARGE = "m9g.large"
-    M9G_XLARGE = "m9g.xlarge"
-    M9G_2XLARGE = "m9g.2xlarge"
-    M9G_4XLARGE = "m9g.4xlarge"
-    M9G_8XLARGE = "m9g.8xlarge"
-    M9G_12XLARGE = "m9g.12xlarge"
-    M9G_16XLARGE = "m9g.16xlarge"
-    M9G_24XLARGE = "m9g.24xlarge"
-    M9G_48XLARGE = "m9g.48xlarge"
-    M9G_METAL_24XL = "m9g.metal-24xl"
-    M9G_METAL_48XL = "m9g.metal-48xl"
-    M9GD_LARGE = "m9gd.large"
-    M9GD_XLARGE = "m9gd.xlarge"
-    M9GD_2XLARGE = "m9gd.2xlarge"
-    M9GD_4XLARGE = "m9gd.4xlarge"
-    M9GD_8XLARGE = "m9gd.8xlarge"
-    M9GD_12XLARGE = "m9gd.12xlarge"
-    M9GD_16XLARGE = "m9gd.16xlarge"
-    M9GD_24XLARGE = "m9gd.24xlarge"
-    M9GD_48XLARGE = "m9gd.48xlarge"
-    M9GD_METAL_24XL = "m9gd.metal-24xl"
-    M9GD_METAL_48XL = "m9gd.metal-48xl"
-    R8IN_METAL_48XL = "r8in.metal-48xl"
-    R8IN_METAL_96XL = "r8in.metal-96xl"
-    R8IB_METAL_48XL = "r8ib.metal-48xl"
-    R8IB_METAL_96XL = "r8ib.metal-96xl"
-    R8IDN_METAL_48XL = "r8idn.metal-48xl"
-    R8IDN_METAL_96XL = "r8idn.metal-96xl"
-    R8IDB_METAL_48XL = "r8idb.metal-48xl"
-    R8IDB_METAL_96XL = "r8idb.metal-96xl"
-    M8IN_METAL_48XL = "m8in.metal-48xl"
-    M8IN_METAL_96XL = "m8in.metal-96xl"
-    M8IB_METAL_48XL = "m8ib.metal-48xl"
-    M8IB_METAL_96XL = "m8ib.metal-96xl"
-    M8IDN_METAL_48XL = "m8idn.metal-48xl"
-    M8IDN_METAL_96XL = "m8idn.metal-96xl"
-    M8IDB_METAL_48XL = "m8idb.metal-48xl"
-    M8IDB_METAL_96XL = "m8idb.metal-96xl"
-    G7_2XLARGE = "g7.2xlarge"
-    G7_4XLARGE = "g7.4xlarge"
-    G7_8XLARGE = "g7.8xlarge"
-    G7_12XLARGE = "g7.12xlarge"
-    G7_24XLARGE = "g7.24xlarge"
-    G7_48XLARGE = "g7.48xlarge"
-    C9G_MEDIUM = "c9g.medium"
-    C9G_LARGE = "c9g.large"
-    C9G_XLARGE = "c9g.xlarge"
-    C9G_2XLARGE = "c9g.2xlarge"
-    C9G_4XLARGE = "c9g.4xlarge"
-    C9G_8XLARGE = "c9g.8xlarge"
-    C9G_12XLARGE = "c9g.12xlarge"
-    C9G_16XLARGE = "c9g.16xlarge"
-    C9G_24XLARGE = "c9g.24xlarge"
-    C9G_48XLARGE = "c9g.48xlarge"
-    C9G_METAL_48XL = "c9g.metal-48xl"
-    C9GD_MEDIUM = "c9gd.medium"
-    C9GD_LARGE = "c9gd.large"
-    C9GD_XLARGE = "c9gd.xlarge"
-    C9GD_2XLARGE = "c9gd.2xlarge"
-    C9GD_4XLARGE = "c9gd.4xlarge"
-    C9GD_8XLARGE = "c9gd.8xlarge"
-    C9GD_12XLARGE = "c9gd.12xlarge"
-    C9GD_16XLARGE = "c9gd.16xlarge"
-    C9GD_24XLARGE = "c9gd.24xlarge"
-    C9GD_48XLARGE = "c9gd.48xlarge"
-    C9GD_METAL_48XL = "c9gd.metal-48xl"
-    R9G_MEDIUM = "r9g.medium"
-    R9G_LARGE = "r9g.large"
-    R9G_XLARGE = "r9g.xlarge"
-    R9G_2XLARGE = "r9g.2xlarge"
-    R9G_4XLARGE = "r9g.4xlarge"
-    R9G_8XLARGE = "r9g.8xlarge"
-    R9G_12XLARGE = "r9g.12xlarge"
-    R9G_16XLARGE = "r9g.16xlarge"
-    R9G_24XLARGE = "r9g.24xlarge"
-    R9G_48XLARGE = "r9g.48xlarge"
-    R9G_METAL_48XL = "r9g.metal-48xl"
-    R9GD_MEDIUM = "r9gd.medium"
-    R9GD_LARGE = "r9gd.large"
-    R9GD_XLARGE = "r9gd.xlarge"
-    R9GD_2XLARGE = "r9gd.2xlarge"
-    R9GD_4XLARGE = "r9gd.4xlarge"
-    R9GD_8XLARGE = "r9gd.8xlarge"
-    R9GD_12XLARGE = "r9gd.12xlarge"
-    R9GD_16XLARGE = "r9gd.16xlarge"
-    R9GD_24XLARGE = "r9gd.24xlarge"
-    R9GD_48XLARGE = "r9gd.48xlarge"
-    R9GD_METAL_48XL = "r9gd.metal-48xl"
-    M9G_MEDIUM = "m9g.medium"
-    T8I_NANO = "t8i.nano"
-    T8I_MICRO = "t8i.micro"
-    T8I_SMALL = "t8i.small"
-    T8I_MEDIUM = "t8i.medium"
-    I8G_METAL_48XL = "i8g.metal-48xl"
-    R8GB_48XLARGE = "r8gb.48xlarge"
-    R8GB_METAL_48XL = "r8gb.metal-48xl"
-    M9GD_MEDIUM = "m9gd.medium"
-    TRN2U_48XLARGE = "trn2u.48xlarge"
-
-class InstanceTypeHypervisor(UnknownEnumMixin, StrEnum):
-    NITRO = "nitro"
-    XEN = "xen"
-
-@dataclass(kw_only=True)
-class InstanceTypeInfo(_SerdeShape):
-    """Describes the instance type."""
-
-    instance_type: str | None = ...
-    """
-    The instance type. For more information, see [Instance
-    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    current_generation: bool | None = ...
-    """Indicates whether the instance type is current generation."""
-    free_tier_eligible: bool | None = ...
-    """Indicates whether the instance type is eligible for the free tier."""
-    supported_usage_classes: list[str] | None = ...
-    """
-    Indicates whether the instance type is offered for spot, On-Demand, or
-    Capacity Blocks.
-    """
-    supported_root_device_types: list[str] | None = ...
-    """The supported root device types."""
-    supported_virtualization_types: list[str] | None = ...
-    """The supported virtualization types."""
-    bare_metal: bool | None = ...
-    """Indicates whether the instance is a bare metal instance type."""
-    hypervisor: str | None = ...
-    """The hypervisor for the instance type."""
-    processor_info: ProcessorInfo | None = ...
-    """Describes the processor."""
-    v_cpu_info: VCpuInfo | None = ...
-    """Describes the vCPU configurations for the instance type."""
-    memory_info: MemoryInfo | None = ...
-    """Describes the memory for the instance type."""
-    instance_storage_supported: bool | None = ...
-    """Indicates whether instance storage is supported."""
-    instance_storage_info: InstanceStorageInfo | None = ...
-    """Describes the instance storage for the instance type."""
-    ebs_info: EbsInfo | None = ...
-    """Describes the Amazon EBS settings for the instance type."""
-    network_info: NetworkInfo | None = ...
-    """Describes the network settings for the instance type."""
-    gpu_info: GpuInfo | None = ...
-    """Describes the GPU accelerator settings for the instance type."""
-    fpga_info: FpgaInfo | None = ...
-    """Describes the FPGA accelerator settings for the instance type."""
-    placement_group_info: PlacementGroupInfo | None = ...
-    """Describes the placement group settings for the instance type."""
-    inference_accelerator_info: InferenceAcceleratorInfo | None = ...
-    """Describes the Inference accelerator settings for the instance type."""
-    hibernation_supported: bool | None = ...
-    """Indicates whether On-Demand hibernation is supported."""
-    burstable_performance_supported: bool | None = ...
-    """
-    Indicates whether the instance type is a burstable performance T
-    instance type. For more information, see [Burstable performance
-    instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html).
-    """
-    dedicated_hosts_supported: bool | None = ...
-    """Indicates whether Dedicated Hosts are supported on the instance type."""
-    auto_recovery_supported: bool | None = ...
-    """Indicates whether Amazon CloudWatch action based recovery is supported."""
-    supported_boot_modes: list[str] | None = ...
-    """
-    The supported boot modes. For more information, see [Boot
-    modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    nitro_enclaves_support: str | None = ...
-    """Indicates whether Nitro Enclaves is supported."""
-    nitro_tpm_support: str | None = ...
-    """Indicates whether NitroTPM is supported."""
-    nitro_tpm_info: NitroTpmInfo | None = ...
-    """Describes the supported NitroTPM versions for the instance type."""
-    media_accelerator_info: MediaAcceleratorInfo | None = ...
-    """Describes the media accelerator settings for the instance type."""
-    neuron_info: NeuronInfo | None = ...
-    """Describes the Neuron accelerator settings for the instance type."""
-    phc_support: str | None = ...
-    """
-    Indicates whether a local Precision Time Protocol (PTP) hardware clock
-    (PHC) is supported.
-    """
-    reboot_migration_support: str | None = ...
-    """
-    Indicates whether reboot migration during a user-initiated reboot is
-    supported for instances that have a scheduled `system-reboot` event. For
-    more information, see [Enable or disable reboot
-    migration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/schedevents_actions_reboot.html#reboot-migration)
-    in the *Amazon EC2 User Guide*.
-    """
-    supported_in_region: bool | None = ...
-    """Indicates whether the instance type is supported in the current Region."""
-
-@dataclass(kw_only=True)
-class InstanceTypeInfoFromInstanceRequirements(_SerdeShape):
-    """The list of instance types with the specified instance attributes."""
-
-    instance_type: str | None = ...
-    """The matching instance type."""
-
-@dataclass(kw_only=True)
-class InstanceTypeItem(_SerdeShape):
-    """
-    An instance type name or wildcard pattern in an instance type
-    specification.
-    """
-
-    instance_type: str | None = ...
-    """
-    The instance type or wildcard pattern (for example, `t3.*` or
-    `m5.large`).
-    """
-
-@dataclass(kw_only=True)
-class InstanceTypeOffering(_SerdeShape):
-    """The instance types offered."""
-
-    instance_type: str | None = ...
-    """
-    The instance type. For more information, see [Instance
-    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    location_type: str | None = ...
-    """The location type."""
-    location: str | None = ...
-    """
-    The identifier for the location. This depends on the location type. For
-    example, if the location type is `region`, the location is the Region
-    code (for example, `us-east-2`.)
-    """
-
-@dataclass(kw_only=True)
-class InstanceTypeSpecification(_SerdeShape):
-    """
-    Describes the instance type compatibility rules for an AMI, including
-    lists of supported and unsupported instance type patterns.
-    """
-
-    supported_instance_types: list[InstanceTypeItem] | None = ...
-    """The instance types that the AMI supports."""
-    unsupported_instance_types: list[InstanceTypeItem] | None = ...
-    """The instance types that the AMI does not support."""
-
-@dataclass(kw_only=True)
-class InstanceTypeSpecificationRequest(_SerdeShape):
-    """
-    The instance type specification for an AMI, which contains lists of
-    supported and unsupported instance types that define which instance
-    types are compatible with the AMI.
-    """
-
-    supported_instance_types: list[str] | None = ...
-    """
-    The instance types that the AMI supports. You can specify instance type
-    names or use wildcard patterns (for example, `t3.*`).
-
-    Constraints: Maximum 100 entries. Each entry must be 1-24 characters and
-    match the pattern `^[A-Za-z0-9_.*-]+$`. Consecutive wildcard characters
-    (`**`) are not allowed. Entries must be unique within each list and
-    across both lists; duplicate entries cause the request to fail.
-    """
-    unsupported_instance_types: list[str] | None = ...
-    """
-    The instance types that the AMI does not support. You can specify
-    instance type names or use wildcard patterns (for example, `t3.*`).
-
-    Constraints: Maximum 100 entries. Each entry must be 1-24 characters and
-    match the pattern `^[A-Za-z0-9_.*-]+$`. Consecutive wildcard characters
-    (`**`) are not allowed. Entries must be unique within each list and
-    across both lists; duplicate entries cause the request to fail.
-    """
-
-class InstanceTypeSpecificationRequestDict(TypedDict, total=False):
-    """Dictionary form of `InstanceTypeSpecificationRequest`."""
-
-    supported_instance_types: Sequence[str] | None
-    """
-    The instance types that the AMI supports. You can specify instance type
-    names or use wildcard patterns (for example, `t3.*`).
-
-    Constraints: Maximum 100 entries. Each entry must be 1-24 characters and
-    match the pattern `^[A-Za-z0-9_.*-]+$`. Consecutive wildcard characters
-    (`**`) are not allowed. Entries must be unique within each list and
-    across both lists; duplicate entries cause the request to fail.
-    """
-    unsupported_instance_types: Sequence[str] | None
-    """
-    The instance types that the AMI does not support. You can specify
-    instance type names or use wildcard patterns (for example, `t3.*`).
-
-    Constraints: Maximum 100 entries. Each entry must be 1-24 characters and
-    match the pattern `^[A-Za-z0-9_.*-]+$`. Consecutive wildcard characters
-    (`**`) are not allowed. Entries must be unique within each list and
-    across both lists; duplicate entries cause the request to fail.
-    """
-
-@dataclass(kw_only=True)
-class InstanceUsage(_SerdeShape):
-    """Information about the Capacity Reservation usage."""
-
-    account_id: str | None = ...
-    """
-    The ID of the Amazon Web Services account that is making use of the
-    Capacity Reservation.
-    """
-    used_instance_count: int | None = ...
-    """
-    The number of instances the Amazon Web Services account currently has in
-    the Capacity Reservation.
-    """
-
-@dataclass(kw_only=True)
-class IntegrateServices(_SerdeShape):
-    """Describes service integrations with VPC Flow logs."""
-
-    athena_integrations: list[AthenaIntegration] | None = ...
-    """Information about the integration with Amazon Athena."""
-
-class IntegrateServicesDict(TypedDict, total=False):
-    """Dictionary form of `IntegrateServices`."""
-
-    athena_integrations: Sequence[AthenaIntegration | AthenaIntegrationDict] | None
-    """Information about the integration with Amazon Athena."""
-
-class InterfacePermissionType(UnknownEnumMixin, StrEnum):
-    INSTANCE_ATTACH = "INSTANCE-ATTACH"
-    EIP_ASSOCIATE = "EIP-ASSOCIATE"
-
-class InterfaceProtocolType(UnknownEnumMixin, StrEnum):
-    VLAN = "VLAN"
-    GRE = "GRE"
-
-@dataclass(kw_only=True)
-class InternetGateway(_SerdeShape):
-    """Describes an internet gateway."""
-
-    attachments: list[InternetGatewayAttachment] | None = ...
-    """Any VPCs attached to the internet gateway."""
-    internet_gateway_id: str | None = ...
-    """The ID of the internet gateway."""
-    owner_id: str | None = ...
-    """
-    The ID of the Amazon Web Services account that owns the internet
-    gateway.
-    """
-    tags: list[Tag] | None = ...
-    """Any tags assigned to the internet gateway."""
-
-@dataclass(kw_only=True)
-class InternetGatewayAttachment(_SerdeShape):
-    """
-    Describes the attachment of a VPC to an internet gateway or an
-    egress-only internet gateway.
-    """
-
-    state: str | None = ...
-    """
-    The current state of the attachment. For an internet gateway, the state
-    is `available` when attached to a VPC; otherwise, this value is not
-    returned.
-    """
-    vpc_id: str | None = ...
-    """The ID of the VPC."""
-
-class InternetGatewayBlockMode(UnknownEnumMixin, StrEnum):
-    OFF = "off"
-    BLOCK_BIDIRECTIONAL = "block-bidirectional"
-    BLOCK_INGRESS = "block-ingress"
-
-class InternetGatewayExclusionMode(UnknownEnumMixin, StrEnum):
-    ALLOW_BIDIRECTIONAL = "allow-bidirectional"
-    ALLOW_EGRESS = "allow-egress"
-
-@dataclass(kw_only=True)
-class InterruptibleCapacityAllocation(_SerdeShape):
-    """
-    Represents the allocation of capacity from a source reservation to an
-    interruptible reservation, tracking current and target instance counts
-    for allocation management.
-    """
-
-    instance_count: int | None = ...
-    """
-    The current number of instances allocated to the interruptible
-    reservation.
-    """
-    target_instance_count: int | None = ...
-    """
-    After your modify request, the requested number of instances allocated
-    to interruptible reservation.
-    """
-    status: str | None = ...
-    """
-    The current status of the allocation (updating during reclamation,
-    active when complete).
-    """
-    interruptible_capacity_reservation_id: str | None = ...
-    """
-    The ID of the interruptible Capacity Reservation created from the
-    allocation.
-    """
-    interruption_type: str | None = ...
-    """
-    The type of interruption policy applied to the interruptible
-    reservation.
-    """
-    zero_size_preference: str | None = ...
-    """
-    Specifies how Amazon EC2 handles the interruptible Capacity Reservation
-    when you reduce its allocation to zero instances. A value of `retain`
-    keeps the interruptible Capacity Reservation active at zero capacity so
-    that you can allocate instances to it again later. A value of `default`
-    cancels the interruptible Capacity Reservation and returns the capacity
-    to your source Capacity Reservation.
-    """
-
-class InterruptibleCapacityReservationAllocationStatus(UnknownEnumMixin, StrEnum):
-    PENDING = "pending"
-    ACTIVE = "active"
-    UPDATING = "updating"
-    CANCELING = "canceling"
-    CANCELED = "canceled"
-    FAILED = "failed"
-
-@dataclass(kw_only=True)
-class InterruptionInfo(_SerdeShape):
-    """
-    Contains information about how and when instances in an interruptible
-    reservation can be terminated when capacity is reclaimed.
-    """
-
-    source_capacity_reservation_id: str | None = ...
-    """
-    The ID of the source Capacity Reservation from which the interruptible
-    reservation was created.
-    """
-    interruption_type: str | None = ...
-    """
-    The interruption type that determines how instances are terminated when
-    capacity is reclaimed.
-    """
-
-class InterruptionType(UnknownEnumMixin, StrEnum):
-    ADHOC = "adhoc"
-
-class IpAddressType(UnknownEnumMixin, StrEnum):
-    IPV4 = "ipv4"
-    DUALSTACK = "dualstack"
-    IPV6 = "ipv6"
-
-@dataclass(kw_only=True)
-class Ipam(_SerdeShape):
-    """
-    IPAM is a VPC feature that you can use to automate your IP address
-    management workflows including assigning, tracking, troubleshooting, and
-    auditing IP addresses across Amazon Web Services Regions and accounts
-    throughout your Amazon Web Services Organization. For more information,
-    see [What is
-    IPAM?](https://docs.aws.amazon.com/vpc/latest/ipam/what-is-it-ipam.html)
-    in the *Amazon VPC IPAM User Guide*.
-    """
-
-    owner_id: str | None = ...
-    """The Amazon Web Services account ID of the owner of the IPAM."""
-    ipam_id: str | None = ...
-    """The ID of the IPAM."""
-    ipam_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the IPAM."""
-    ipam_region: str | None = ...
-    """The Amazon Web Services Region of the IPAM."""
-    public_default_scope_id: str | None = ...
-    """The ID of the IPAM's default public scope."""
-    private_default_scope_id: str | None = ...
-    """The ID of the IPAM's default private scope."""
-    scope_count: int | None = ...
-    """
-    The number of scopes in the IPAM. The scope quota is 5. For more
-    information on quotas, see [Quotas in
-    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/quotas-ipam.html) in
-    the *Amazon VPC IPAM User Guide*.
-    """
-    description: str | None = ...
-    """The description for the IPAM."""
-    operating_regions: list[IpamOperatingRegion] | None = ...
-    """
-    The operating Regions for an IPAM. Operating Regions are Amazon Web
-    Services Regions where the IPAM is allowed to manage IP address CIDRs.
-    IPAM only discovers and monitors resources in the Amazon Web Services
-    Regions you select as operating Regions.
-
-    For more information about operating Regions, see [Create an
-    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/create-ipam.html) in
-    the *Amazon VPC IPAM User Guide*.
-    """
-    state: str | None = ...
-    """The state of the IPAM."""
-    tags: list[Tag] | None = ...
-    """
-    The key/value combination of a tag assigned to the resource. Use the tag
-    key in the filter name and the tag value as the filter value. For
-    example, to find all resources that have a tag with the key `Owner` and
-    the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA`
-    for the filter value.
-    """
-    default_resource_discovery_id: str | None = ...
-    """The IPAM's default resource discovery ID."""
-    default_resource_discovery_association_id: str | None = ...
-    """The IPAM's default resource discovery association ID."""
-    resource_discovery_association_count: int | None = ...
-    """The IPAM's resource discovery association count."""
-    state_message: str | None = ...
-    """The state message."""
-    tier: str | None = ...
-    """
-    IPAM is offered in a Free Tier and an Advanced Tier. For more
-    information about the features available in each tier and the costs
-    associated with the tiers, see [Amazon VPC pricing > IPAM
-    tab](http://aws.amazon.com/vpc/pricing/).
-    """
-    enable_private_gua: bool | None = ...
-    """
-    Enable this option to use your own GUA ranges as private IPv6 addresses.
-    This option is disabled by default.
-    """
-    metered_account: str | None = ...
-    """
-    A metered account is an Amazon Web Services account that is charged for
-    active IP addresses managed in IPAM. For more information, see [Enable
-    cost
-    distribution](https://docs.aws.amazon.com/vpc/latest/ipam/ipam-enable-cost-distro.html)
-    in the *Amazon VPC IPAM User Guide*.
-
-    Possible values:
-
-    - `ipam-owner` (default): The Amazon Web Services account which owns the
-      IPAM is charged for all active IP addresses managed in IPAM.
-
-    - `resource-owner`: The Amazon Web Services account that owns the IP
-      address is charged for the active IP address.
-    """
-
-@dataclass(kw_only=True)
-class IpamAddressHistoryRecord(_SerdeShape):
-    """
-    The historical record of a CIDR within an IPAM scope. For more
-    information, see [View the history of IP
-    addresses](https://docs.aws.amazon.com/vpc/latest/ipam/view-history-cidr-ipam.html)
-    in the *Amazon VPC IPAM User Guide*.
-    """
-
-    resource_owner_id: str | None = ...
-    """The ID of the resource owner."""
-    resource_region: str | None = ...
-    """The Amazon Web Services Region of the resource."""
-    resource_type: str | None = ...
-    """The type of the resource."""
-    resource_id: str | None = ...
-    """The ID of the resource."""
-    resource_cidr: str | None = ...
-    """The CIDR of the resource."""
-    resource_name: str | None = ...
-    """The name of the resource."""
-    resource_compliance_status: str | None = ...
-    """
-    The compliance status of a resource. For more information on compliance
-    statuses, see [Monitor CIDR usage by
-    resource](https://docs.aws.amazon.com/vpc/latest/ipam/monitor-cidr-compliance-ipam.html)
-    in the *Amazon VPC IPAM User Guide*.
-    """
-    resource_overlap_status: str | None = ...
-    """
-    The overlap status of an IPAM resource. The overlap status tells you if
-    the CIDR for a resource overlaps with another CIDR in the scope. For
-    more information on overlap statuses, see [Monitor CIDR usage by
-    resource](https://docs.aws.amazon.com/vpc/latest/ipam/monitor-cidr-compliance-ipam.html)
-    in the *Amazon VPC IPAM User Guide*.
-    """
-    vpc_id: str | None = ...
-    """The VPC ID of the resource."""
-    sampled_start_time: datetime | None = ...
-    """
-    Sampled start time of the resource-to-CIDR association within the IPAM
-    scope. Changes are picked up in periodic snapshots, so the start time
-    may have occurred before this specific time.
-    """
-    sampled_end_time: datetime | None = ...
-    """
-    Sampled end time of the resource-to-CIDR association within the IPAM
-    scope. Changes are picked up in periodic snapshots, so the end time may
-    have occurred before this specific time.
-    """
-
-class IpamAddressHistoryResourceType(UnknownEnumMixin, StrEnum):
-    EIP = "eip"
-    VPC = "vpc"
-    SUBNET = "subnet"
-    NETWORK_INTERFACE = "network-interface"
-    INSTANCE = "instance"
-
-class IpamAssociatedResourceDiscoveryStatus(UnknownEnumMixin, StrEnum):
-    ACTIVE = "active"
-    NOT_FOUND = "not-found"
-
-class IpamByoipAdvertisementType(UnknownEnumMixin, StrEnum):
-    """The advertisement type of a BYOIP route."""
-
-    REGIONAL = "regional"
-    GLOBAL_ = "global"
-
-class IpamByoipCidrState(UnknownEnumMixin, StrEnum):
-    """The state of a BYOIP CIDR."""
-
-    ADVERTISED = "advertised"
-    DEPROVISIONED = "deprovisioned"
-    FAILED_DEPROVISION = "failed-deprovision"
-    FAILED_PROVISION = "failed-provision"
-    PENDING_ADVERTISING = "pending-advertising"
-    PENDING_DEPROVISION = "pending-deprovision"
-    PENDING_PROVISION = "pending-provision"
-    PENDING_WITHDRAWAL = "pending-withdrawal"
-    PROVISIONED = "provisioned"
-    PROVISIONED_NOT_PUBLICLY_ADVERTISABLE = "provisioned-not-publicly-advertisable"
-
-@dataclass(kw_only=True)
-class IpamCidrAuthorizationContext(_SerdeShape):
-    """
-    A signed document that proves that you are authorized to bring the
-    specified IP address range to Amazon using BYOIP.
-    """
-
-    message: str | None = ...
-    """The plain-text authorization message for the prefix and account."""
-    signature: str | None = ...
-    """The signed authorization message for the prefix and account."""
-
-class IpamCidrAuthorizationContextDict(TypedDict, total=False):
-    """Dictionary form of `IpamCidrAuthorizationContext`."""
-
-    message: str | None
-    """The plain-text authorization message for the prefix and account."""
-    signature: str | None
-    """The signed authorization message for the prefix and account."""
-
-class IpamComplianceStatus(UnknownEnumMixin, StrEnum):
-    COMPLIANT = "compliant"
-    NONCOMPLIANT = "noncompliant"
-    UNMANAGED = "unmanaged"
-    IGNORED = "ignored"
-
-@dataclass(kw_only=True)
-class IpamDiscoveredAccount(_SerdeShape):
-    """
-    An IPAM discovered account. A discovered account is an Amazon Web
-    Services account that is monitored under a resource discovery. If you
-    have integrated IPAM with Amazon Web Services Organizations, all
-    accounts in the organization are discovered accounts.
-    """
-
-    account_id: str | None = ...
-    """The account ID."""
-    discovery_region: str | None = ...
-    """
-    The Amazon Web Services Region that the account information is returned
-    from. An account can be discovered in multiple regions and will have a
-    separate discovered account for each Region.
-    """
-    failure_reason: IpamDiscoveryFailureReason | None = ...
-    """The resource discovery failure reason."""
-    last_attempted_discovery_time: datetime | None = ...
-    """The last attempted resource discovery time."""
-    last_successful_discovery_time: datetime | None = ...
-    """The last successful resource discovery time."""
-    organizational_unit_id: str | None = ...
-    """The ID of an Organizational Unit in Amazon Web Services Organizations."""
-
-@dataclass(kw_only=True)
-class IpamDiscoveredPublicAddress(_SerdeShape):
-    """A public IP Address discovered by IPAM."""
-
-    ipam_resource_discovery_id: str | None = ...
-    """The resource discovery ID."""
-    address_region: str | None = ...
-    """The Region of the resource the IP address is assigned to."""
-    address: str | None = ...
-    """The IP address."""
-    address_owner_id: str | None = ...
-    """The ID of the owner of the resource the IP address is assigned to."""
-    address_allocation_id: str | None = ...
-    """The allocation ID of the resource the IP address is assigned to."""
-    association_status: str | None = ...
-    """The association status."""
-    address_type: str | None = ...
-    """The IP address type."""
-    service: str | None = ...
-    """The Amazon Web Services service associated with the IP address."""
-    service_resource: str | None = ...
-    """The resource ARN or ID."""
-    vpc_id: str | None = ...
-    """The ID of the VPC that the resource with the assigned IP address is in."""
-    subnet_id: str | None = ...
-    """
-    The ID of the subnet that the resource with the assigned IP address is
-    in.
-    """
-    public_ipv4_pool_id: str | None = ...
-    """
-    The ID of the public IPv4 pool that the resource with the assigned IP
-    address is from.
-    """
-    network_interface_id: str | None = ...
-    """The network interface ID of the resource with the assigned IP address."""
-    network_interface_description: str | None = ...
-    """The description of the network interface that IP address is assigned to."""
-    instance_id: str | None = ...
-    """The instance ID of the instance the assigned IP address is assigned to."""
-    tags: IpamPublicAddressTags | None = ...
-    """Tags associated with the IP address."""
-    network_border_group: str | None = ...
-    """
-    The Availability Zone (AZ) or Local Zone (LZ) network border group that
-    the resource that the IP address is assigned to is in. Defaults to an AZ
-    network border group. For more information on available Local Zones, see
-    [Local Zone
-    availability](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)
-    in the *Amazon EC2 User Guide*.
-    """
-    security_groups: list[IpamPublicAddressSecurityGroup] | None = ...
-    """
-    Security groups associated with the resource that the IP address is
-    assigned to.
-    """
-    sample_time: datetime | None = ...
-    """The last successful resource discovery time."""
-
-@dataclass(kw_only=True)
-class IpamDiscoveredResourceCidr(_SerdeShape):
-    """
-    An IPAM discovered resource CIDR. A discovered resource is a resource
-    CIDR monitored under a resource discovery. The following resources can
-    be discovered: VPCs, Public IPv4 pools, VPC subnets, and Elastic IP
-    addresses. The discovered resource CIDR is the IP address range in CIDR
-    notation that is associated with the resource.
-    """
-
-    ipam_resource_discovery_id: str | None = ...
-    """The resource discovery ID."""
-    resource_region: str | None = ...
-    """The resource Region."""
-    resource_id: str | None = ...
-    """The resource ID."""
-    resource_owner_id: str | None = ...
-    """The resource owner ID."""
-    resource_cidr: str | None = ...
-    """The resource CIDR."""
-    ip_source: str | None = ...
-    """
-    The source that allocated the IP address space. `byoip` or `amazon`
-    indicates public IP address space allocated by Amazon or space that you
-    have allocated with Bring your own IP (BYOIP). `none` indicates private
-    space.
-    """
-    resource_type: str | None = ...
-    """The resource type."""
-    resource_tags: list[IpamResourceTag] | None = ...
-    """The resource tags."""
-    ip_usage: float | None = ...
-    """
-    The percentage of IP address space in use. To convert the decimal to a
-    percentage, multiply the decimal by 100. Note the following:
-
-    - For resources that are VPCs, this is the percentage of IP address
-      space in the VPC that's taken up by subnet CIDRs.
-
-    - For resources that are subnets, if the subnet has an IPv4 CIDR
-      provisioned to it, this is the percentage of IPv4 address space in the
-      subnet that's in use. If the subnet has an IPv6 CIDR provisioned to
-      it, the percentage of IPv6 address space in use is not represented.
-      The percentage of IPv6 address space in use cannot currently be
-      calculated.
-
-    - For resources that are public IPv4 pools, this is the percentage of IP
-      address space in the pool that's been allocated to Elastic IP
-      addresses (EIPs).
-    """
-    vpc_id: str | None = ...
-    """The VPC ID."""
-    subnet_id: str | None = ...
-    """The subnet ID."""
-    network_interface_attachment_status: str | None = ...
-    """
-    For elastic network interfaces, this is the status of whether or not the
-    elastic network interface is attached.
-    """
-    sample_time: datetime | None = ...
-    """The last successful resource discovery time."""
-    availability_zone_id: str | None = ...
-    """The Availability Zone ID."""
-
-@dataclass(kw_only=True)
-class IpamDiscoveredRoute(_SerdeShape):
-    """
-    Contains information about a BGP route discovered by IPAM resource
-    discovery.
-    """
-
-    ipam_resource_discovery_id: str | None = ...
-    """The ID of the IPAM resource discovery that discovered the route."""
-    resource_region: str | None = ...
-    """The Amazon Web Services Region where the route was discovered."""
-    resource_owner_id: str | None = ...
-    """The ID of the resource owner."""
-    cidr: str | None = ...
-    """The IP address prefix of the discovered route in CIDR notation."""
-    asn: str | None = ...
-    """The Autonomous System Number (ASN) that originates the route."""
-    state: str | None = ...
-    """
-    The state of the BYOIP CIDR. Possible values:
-
-    - `advertised` - The CIDR is being advertised.
-
-    - `deprovisioned` - The CIDR has been deprovisioned.
-
-    - `failed-deprovision` - Deprovisioning failed.
-
-    - `failed-provision` - Provisioning failed.
-
-    - `pending-deprovision` - Deprovisioning is in progress.
-
-    - `pending-provision` - Provisioning is in progress.
-
-    - `provisioned` - The CIDR is provisioned.
-
-    - `provisioned-not-publicly-advertisable` - The CIDR is provisioned but
-      not publicly advertisable.
-    """
-    advertisement_type: str | None = ...
-    """
-    The advertisement type of the route. Possible values:
-
-    - `regional` - The IP address is advertised from a single location
-      (regional services such as Amazon EC2).
-
-    - `global` - The IP address is advertised from multiple global locations
-      simultaneously (global services such as Amazon CloudFront).
-    """
-    network_border_group: str | None = ...
-    """The network border group for the route."""
-    pool_id: str | None = ...
-    """The ID of the BYOIP pool associated with the route."""
-    ipam_pool_id: str | None = ...
-    """The ID of the IPAM pool associated with the route."""
-    sample_time: datetime | None = ...
-    """The time when the route was last sampled."""
-
-class IpamDiscoveryFailureCode(UnknownEnumMixin, StrEnum):
-    ASSUME_ROLE_FAILURE = "assume-role-failure"
-    THROTTLING_FAILURE = "throttling-failure"
-    UNAUTHORIZED_FAILURE = "unauthorized-failure"
-
-@dataclass(kw_only=True)
-class IpamDiscoveryFailureReason(_SerdeShape):
-    """The discovery failure reason."""
-
-    code: str | None = ...
-    """
-    The discovery failure code.
-
-    - `assume-role-failure` - IPAM could not assume the Amazon Web Services
-      IAM service-linked role. This could be because of any of the
-      following:
-
-      - SLR has not been created yet and IPAM is still creating it.
-
-      - You have opted-out of the IPAM home Region.
-
-      - Account you are using as your IPAM account has been suspended.
-
-    - `throttling-failure` - IPAM account is already using the allotted
-      transactions per second and IPAM is receiving a throttling error when
-      assuming the Amazon Web Services IAM SLR.
-
-    - `unauthorized-failure` - Amazon Web Services account making the
-      request is not authorized. For more information, see
-      [AuthFailure](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html)
-      in the *Amazon Elastic Compute Cloud API Reference*.
-    """
-    message: str | None = ...
-    """The discovery failure message."""
-
-@dataclass(kw_only=True)
-class IpamExternalResourceVerificationToken(_SerdeShape):
-    """
-    A verification token is an Amazon Web Services-generated random value
-    that you can use to prove ownership of an external resource. For
-    example, you can use a verification token to validate that you control a
-    public IP address range when you bring an IP address range to Amazon Web
-    Services (BYOIP).
-    """
-
-    ipam_external_resource_verification_token_id: str | None = ...
-    """The ID of the token."""
-    ipam_external_resource_verification_token_arn: str | None = ...
-    """Token ARN."""
-    ipam_id: str | None = ...
-    """The ID of the IPAM that created the token."""
-    ipam_arn: str | None = ...
-    """ARN of the IPAM that created the token."""
-    ipam_region: str | None = ...
-    """Region of the IPAM that created the token."""
-    token_value: str | None = ...
-    """Token value."""
-    token_name: str | None = ...
-    """Token name."""
-    not_after: datetime | None = ...
-    """Token expiration."""
-    status: str | None = ...
-    """Token status."""
-    tags: list[Tag] | None = ...
-    """Token tags."""
-    state: str | None = ...
-    """Token state."""
-
-class IpamExternalResourceVerificationTokenState(UnknownEnumMixin, StrEnum):
-    CREATE_IN_PROGRESS = "create-in-progress"
-    CREATE_COMPLETE = "create-complete"
-    CREATE_FAILED = "create-failed"
-    DELETE_IN_PROGRESS = "delete-in-progress"
-    DELETE_COMPLETE = "delete-complete"
-    DELETE_FAILED = "delete-failed"
-
-@dataclass(kw_only=True)
-class IpamInternetRegistryAssociation(_SerdeShape):
-    """
-    Contains information about an association between an IPAM and a Regional
-    Internet Registry (RIR) for delegated RPKI management.
-    """
-
-    owner_id: str | None = ...
-    """
-    The ID of the Amazon Web Services account that owns the internet
-    registry association.
-    """
-    ipam_internet_registry_association_id: str | None = ...
-    """The ID of the internet registry association."""
-    ipam_internet_registry_association_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the internet registry association."""
-    ipam_id: str | None = ...
-    """The ID of the associated IPAM."""
-    ipam_region: str | None = ...
-    """The Amazon Web Services Region of the IPAM."""
-    rir: str | None = ...
-    """
-    The internet registry. Possible values:
-
-    - `ripe` - RIPE NCC (Europe, the Middle East, and Central Asia).
-
-    - `apnic` - APNIC (Asia Pacific).
-
-    - `arin` - ARIN (North America).
-
-    - `lacnic` - LACNIC (Latin America and the Caribbean).
-
-    - `nicbr` - NIC.br (Brazil).
-    """
-    organization_handle: str | None = ...
-    """The organization handle at the internet registry."""
-    description: str | None = ...
-    """The description of the internet registry association."""
-    state: str | None = ...
-    """
-    The state of the internet registry association. Valid values:
-    `pending-enable` | `create-in-progress` | `create-failed` |
-    `enable-in-progress` | `enable-complete` | `enable-failed` |
-    `disable-in-progress` | `disable-complete` | `disable-failed` |
-    `delete-in-progress` | `delete-complete` | `delete-failed`.
-    """
-    state_message: str | None = ...
-    """
-    A message describing the current state of the internet registry
-    association, including additional details such as the reason for a
-    failure.
-    """
-    child_request_xml: str | None = ...
-    """
-    The XML content for the child request to be submitted to the internet
-    registry to complete the BPKI setup.
-    """
-    tags: list[Tag] | None = ...
-    """The tags assigned to the internet registry association."""
-
-@dataclass(kw_only=True)
-class IpamInternetRegistryAssociationAsn(_SerdeShape):
-    """
-    Contains information about an Autonomous System Number (ASN) registered
-    at an internet registry and associated with an IPAM.
-    """
-
-    asn: str | None = ...
-    """The Autonomous System Number."""
-    last_observed_at: datetime | None = ...
-    """The time when the ASN was last observed at the internet registry."""
-
-@dataclass(kw_only=True)
-class IpamInternetRegistryAssociationCidr(_SerdeShape):
-    """
-    Contains information about an IP address CIDR registered at an internet
-    registry and associated with an IPAM.
-    """
-
-    cidr: str | None = ...
-    """The IP address prefix in CIDR notation."""
-    last_observed_at: datetime | None = ...
-    """The time when the CIDR was last observed at the internet registry."""
-
-class IpamInternetRegistryAssociationState(UnknownEnumMixin, StrEnum):
-    """The state of an IPAM internet registry association."""
-
-    PENDING_ENABLE = "pending-enable"
-    CREATE_IN_PROGRESS = "create-in-progress"
-    CREATE_FAILED = "create-failed"
-    ENABLE_IN_PROGRESS = "enable-in-progress"
-    ENABLE_COMPLETE = "enable-complete"
-    ENABLE_FAILED = "enable-failed"
-    DISABLE_IN_PROGRESS = "disable-in-progress"
-    DISABLE_COMPLETE = "disable-complete"
-    DISABLE_FAILED = "disable-failed"
-    DELETE_IN_PROGRESS = "delete-in-progress"
-    DELETE_COMPLETE = "delete-complete"
-    DELETE_FAILED = "delete-failed"
-
-class IpamManagementState(UnknownEnumMixin, StrEnum):
-    MANAGED = "managed"
-    UNMANAGED = "unmanaged"
-    IGNORED = "ignored"
-
-class IpamMeteredAccount(UnknownEnumMixin, StrEnum):
-    IPAM_OWNER = "ipam-owner"
-    RESOURCE_OWNER = "resource-owner"
-
-class IpamNetworkInterfaceAttachmentStatus(UnknownEnumMixin, StrEnum):
-    AVAILABLE = "available"
-    IN_USE = "in-use"
-
-@dataclass(kw_only=True)
-class IpamOperatingRegion(_SerdeShape):
-    """
-    The operating Regions for an IPAM. Operating Regions are Amazon Web
-    Services Regions where the IPAM is allowed to manage IP address CIDRs.
-    IPAM only discovers and monitors resources in the Amazon Web Services
-    Regions you select as operating Regions.
-
-    For more information about operating Regions, see [Create an
-    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/create-ipam.html) in
-    the *Amazon VPC IPAM User Guide*.
-    """
-
-    region_name: str | None = ...
-    """The name of the operating Region."""
-
-@dataclass(kw_only=True)
-class IpamOrganizationalUnitExclusion(_SerdeShape):
-    """
-    If your IPAM is integrated with Amazon Web Services Organizations and
-    you add an organizational unit (OU) exclusion, IPAM will not manage the
-    IP addresses in accounts in that OU exclusion.
-    """
-
-    organizations_entity_path: str | None = ...
-    """
-    An Amazon Web Services Organizations entity path. For more information
-    on the entity path, see [Understand the Amazon Web Services
-    Organizations entity
-    path](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed-view-data-orgs.html#access_policies_access-advisor-viewing-orgs-entity-path)
-    in the *Amazon Web Services Identity and Access Management User Guide*.
-    """
-
-class IpamOverlapStatus(UnknownEnumMixin, StrEnum):
-    OVERLAPPING = "overlapping"
-    NONOVERLAPPING = "nonoverlapping"
-    IGNORED = "ignored"
-
-@dataclass(kw_only=True)
-class IpamPolicy(_SerdeShape):
-    """
-    Information about an IPAM policy.
-
-    An IPAM policy is a set of rules that define how public IPv4 addresses
-    from IPAM pools are allocated to Amazon Web Services resources. Each
-    rule maps an Amazon Web Services service to IPAM pools that the service
-    will use to get IP addresses. A single policy can have multiple rules
-    and be applied to multiple Amazon Web Services Regions. If the IPAM pool
-    run out of addresses then the services fallback to Amazon-provided IP
-    addresses. A policy can be applied to an individual Amazon Web Services
-    account or an entity within Amazon Web Services Organizations.
-    """
-
-    owner_id: str | None = ...
-    """The account ID that owns the IPAM policy."""
-    ipam_policy_id: str | None = ...
-    """The ID of the IPAM policy."""
-    ipam_policy_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the IPAM policy."""
-    ipam_policy_region: str | None = ...
-    """The Region of the IPAM policy."""
-    state: str | None = ...
-    """The state of the IPAM policy."""
-    state_message: str | None = ...
-    """A message about the state of the IPAM policy."""
-    tags: list[Tag] | None = ...
-    """The tags assigned to the IPAM policy."""
-    ipam_id: str | None = ...
-    """The ID of the IPAM this policy belongs to."""
-
-@dataclass(kw_only=True)
-class IpamPolicyAllocationRule(_SerdeShape):
-    """
-    Information about an IPAM policy allocation rule.
-
-    Allocation rules are optional configurations within an IPAM policy that
-    map Amazon Web Services resource types to specific IPAM pools. If no
-    rules are defined, the resource types default to using Amazon-provided
-    IP addresses.
-    """
-
-    source_ipam_pool_id: str | None = ...
-    """
-    The ID of the source IPAM pool for the allocation rule.
-
-    An IPAM pool is a collection of IP addresses in IPAM that can be
-    allocated to Amazon Web Services resources.
-    """
-
-@dataclass(kw_only=True)
-class IpamPolicyAllocationRuleRequest(_SerdeShape):
-    """
-    Information about a requested IPAM policy allocation rule.
-
-    Allocation rules are optional configurations within an IPAM policy that
-    map Amazon Web Services resource types to specific IPAM pools. If no
-    rules are defined, the resource types default to using Amazon-provided
-    IP addresses.
-    """
-
-    source_ipam_pool_id: str | None = ...
-    """
-    The ID of the source IPAM pool for the requested allocation rule.
-
-    An IPAM pool is a collection of IP addresses in IPAM that can be
-    allocated to Amazon Web Services resources.
-    """
-
-class IpamPolicyAllocationRuleRequestDict(TypedDict, total=False):
-    """Dictionary form of `IpamPolicyAllocationRuleRequest`."""
-
-    source_ipam_pool_id: str | None
-    """
-    The ID of the source IPAM pool for the requested allocation rule.
-
-    An IPAM pool is a collection of IP addresses in IPAM that can be
-    allocated to Amazon Web Services resources.
-    """
-
-@dataclass(kw_only=True)
-class IpamPolicyDocument(_SerdeShape):
-    """Information about an IPAM policy."""
-
-    ipam_policy_id: str | None = ...
-    """The ID of the IPAM policy."""
-    locale: str | None = ...
-    """The locale of the IPAM policy document."""
-    resource_type: str | None = ...
-    """
-    The resource type of the IPAM policy document.
-
-    The Amazon Web Services service or resource type that can use IP
-    addresses through IPAM policies. Supported services and resource types
-    include:
-
-    - Elastic IP addresses
-    """
-    allocation_rules: list[IpamPolicyAllocationRule] | None = ...
-    """
-    The allocation rules in the IPAM policy document.
-
-    Allocation rules are optional configurations within an IPAM policy that
-    map Amazon Web Services resource types to specific IPAM pools. If no
-    rules are defined, the resource types default to using Amazon-provided
-    IP addresses.
-    """
-
-class IpamPolicyManagedBy(UnknownEnumMixin, StrEnum):
-    ACCOUNT = "account"
-    DELEGATED_ADMINISTRATOR_FOR_IPAM = "delegated-administrator-for-ipam"
-
-@dataclass(kw_only=True)
-class IpamPolicyOrganizationTarget(_SerdeShape):
-    """The Amazon Web Services Organizations target for an IPAM policy."""
-
-    organization_target_id: str | None = ...
-    """
-    The ID of the Amazon Web Services Organizations target.
-
-    A target can be an individual Amazon Web Services account or an entity
-    within an Amazon Web Services Organization to which an IPAM policy can
-    be applied.
-    """
-
-class IpamPolicyResourceType(UnknownEnumMixin, StrEnum):
-    ALB = "alb"
-    EIP = "eip"
-    RDS = "rds"
-    RNAT = "rnat"
-
-class IpamPolicyState(UnknownEnumMixin, StrEnum):
-    CREATE_IN_PROGRESS = "create-in-progress"
-    CREATE_COMPLETE = "create-complete"
-    CREATE_FAILED = "create-failed"
-    MODIFY_IN_PROGRESS = "modify-in-progress"
-    MODIFY_COMPLETE = "modify-complete"
-    MODIFY_FAILED = "modify-failed"
-    DELETE_IN_PROGRESS = "delete-in-progress"
-    DELETE_COMPLETE = "delete-complete"
-    DELETE_FAILED = "delete-failed"
-    ISOLATE_IN_PROGRESS = "isolate-in-progress"
-    ISOLATE_COMPLETE = "isolate-complete"
-    RESTORE_IN_PROGRESS = "restore-in-progress"
-
-@dataclass(kw_only=True)
-class IpamPool(_SerdeShape):
-    """
-    In IPAM, a pool is a collection of contiguous IP addresses CIDRs. Pools
-    enable you to organize your IP addresses according to your routing and
-    security needs. For example, if you have separate routing and security
-    needs for development and production applications, you can create a pool
-    for each.
-    """
-
-    owner_id: str | None = ...
-    """The Amazon Web Services account ID of the owner of the IPAM pool."""
-    ipam_pool_id: str | None = ...
-    """The ID of the IPAM pool."""
-    source_ipam_pool_id: str | None = ...
-    """
-    The ID of the source IPAM pool. You can use this option to create an
-    IPAM pool within an existing source pool.
-    """
-    ipam_pool_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the IPAM pool."""
-    ipam_scope_arn: str | None = ...
-    """The ARN of the scope of the IPAM pool."""
-    ipam_scope_type: str | None = ...
-    """
-    In IPAM, a scope is the highest-level container within IPAM. An IPAM
-    contains two default scopes. Each scope represents the IP space for a
-    single network. The private scope is intended for all private IP address
-    space. The public scope is intended for all public IP address space.
-    Scopes enable you to reuse IP addresses across multiple unconnected
-    networks without causing IP address overlap or conflict.
-    """
-    ipam_arn: str | None = ...
-    """The ARN of the IPAM."""
-    ipam_region: str | None = ...
-    """The Amazon Web Services Region of the IPAM pool."""
-    locale: str | None = ...
-    """
-    The locale of the IPAM pool.
-
-    The locale for the pool should be one of the following:
-
-    - An Amazon Web Services Region where you want this IPAM pool to be
-      available for allocations.
-
-    - The network border group for an Amazon Web Services Local Zone where
-      you want this IPAM pool to be available for allocations ([supported
-      Local
-      Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)).
-      This option is only available for IPAM IPv4 pools in the public scope.
-
-    If you choose an Amazon Web Services Region for locale that has not been
-    configured as an operating Region for the IPAM, you'll get an error.
-    """
-    pool_depth: int | None = ...
-    """
-    The depth of pools in your IPAM pool. The pool depth quota is 10. For
-    more information, see [Quotas in
-    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/quotas-ipam.html) in
-    the *Amazon VPC IPAM User Guide*.
-    """
-    state: str | None = ...
-    """The state of the IPAM pool."""
-    state_message: str | None = ...
-    """The state message."""
-    description: str | None = ...
-    """The description of the IPAM pool."""
-    auto_import: bool | None = ...
-    """
-    If selected, IPAM will continuously look for resources within the CIDR
-    range of this pool and automatically import them as allocations into
-    your IPAM. The CIDRs that will be allocated for these resources must not
-    already be allocated to other resources in order for the import to
-    succeed. IPAM will import a CIDR regardless of its compliance with the
-    pool's allocation rules, so a resource might be imported and
-    subsequently marked as noncompliant. If IPAM discovers multiple CIDRs
-    that overlap, IPAM will import the largest CIDR only. If IPAM discovers
-    multiple CIDRs with matching CIDRs, IPAM will randomly import one of
-    them only.
-
-    A locale must be set on the pool for this feature to work.
-    """
-    publicly_advertisable: bool | None = ...
-    """
-    Determines if a pool is publicly advertisable. This option is not
-    available for pools with AddressFamily set to `ipv4`.
-    """
-    address_family: str | None = ...
-    """The address family of the pool."""
-    allocation_min_netmask_length: int | None = ...
-    """
-    The minimum netmask length required for CIDR allocations in this IPAM
-    pool to be compliant. The minimum netmask length must be less than the
-    maximum netmask length. Possible netmask lengths for IPv4 addresses are
-    0 - 32. Possible netmask lengths for IPv6 addresses are 0 - 128.
-    """
-    allocation_max_netmask_length: int | None = ...
-    """
-    The maximum netmask length possible for CIDR allocations in this IPAM
-    pool to be compliant. The maximum netmask length must be greater than
-    the minimum netmask length. Possible netmask lengths for IPv4 addresses
-    are 0 - 32. Possible netmask lengths for IPv6 addresses are 0 - 128.
-    """
-    allocation_default_netmask_length: int | None = ...
-    """
-    The default netmask length for allocations added to this pool. If, for
-    example, the CIDR assigned to this pool is 10.0.0.0/8 and you enter 16
-    here, new allocations will default to 10.0.0.0/16.
-    """
-    allocation_resource_tags: list[IpamResourceTag] | None = ...
-    """
-    Tags that are required for resources that use CIDRs from this IPAM pool.
-    Resources that do not have these tags will not be allowed to allocate
-    space from the pool. If the resources have their tags changed after they
-    have allocated space or if the allocation tagging requirements are
-    changed on the pool, the resource may be marked as noncompliant.
-    """
-    tags: list[Tag] | None = ...
-    """
-    The key/value combination of a tag assigned to the resource. Use the tag
-    key in the filter name and the tag value as the filter value. For
-    example, to find all resources that have a tag with the key `Owner` and
-    the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA`
-    for the filter value.
-    """
-    aws_service: str | None = ...
-    """
-    Limits which service in Amazon Web Services that the pool can be used
-    in. \"ec2\", for example, allows users to use space for Elastic IP
-    addresses and VPCs.
-    """
-    public_ip_source: str | None = ...
-    """
-    The IP address source for pools in the public scope. Only used for
-    provisioning IP address CIDRs to pools in the public scope. Default is
-    `BYOIP`. For more information, see [Create IPv6
-    pools](https://docs.aws.amazon.com/vpc/latest/ipam/intro-create-ipv6-pools.html)
-    in the *Amazon VPC IPAM User Guide*. By default, you can add only one
-    Amazon-provided IPv6 CIDR block to a top-level IPv6 pool. For
-    information on increasing the default limit, see [Quotas for your
-    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/quotas-ipam.html) in
-    the *Amazon VPC IPAM User Guide*.
-    """
-    source_resource: IpamPoolSourceResource | None = ...
-    """The resource used to provision CIDRs to a resource planning pool."""
-
-@dataclass(kw_only=True)
-class IpamPoolAllocation(_SerdeShape):
-    """
-    In IPAM, an allocation is a CIDR assignment from an IPAM pool to another
-    IPAM pool or to a resource.
-    """
-
-    cidr: str | None = ...
-    """
-    The CIDR for the allocation. A CIDR is a representation of an IP address
-    and its associated network mask (or netmask) and refers to a range of IP
-    addresses. An IPv4 CIDR example is `10.24.34.0/23`. An IPv6 CIDR example
-    is `2001:DB8::/32`.
-    """
-    ipam_pool_allocation_id: str | None = ...
-    """The ID of an allocation."""
-    description: str | None = ...
-    """A description of the pool allocation."""
-    resource_id: str | None = ...
-    """The ID of the resource."""
-    resource_type: str | None = ...
-    """The type of the resource."""
-    resource_region: str | None = ...
-    """The Amazon Web Services Region of the resource."""
-    resource_owner: str | None = ...
-    """The owner of the resource."""
-    tags: list[Tag] | None = ...
-    """The tags for the IPAM pool allocation."""
-
-class IpamPoolAllocationResourceType(UnknownEnumMixin, StrEnum):
-    IPAM_POOL = "ipam-pool"
-    VPC = "vpc"
-    EC2_PUBLIC_IPV4_POOL = "ec2-public-ipv4-pool"
-    CUSTOM = "custom"
-    SUBNET = "subnet"
-    EIP = "eip"
-    ANYCAST_IP_LIST = "anycast-ip-list"
-
-class IpamPoolAwsService(UnknownEnumMixin, StrEnum):
-    EC2 = "ec2"
-    GLOBAL_SERVICES = "global-services"
-
-@dataclass(kw_only=True)
-class IpamPoolCidr(_SerdeShape):
-    """A CIDR provisioned to an IPAM pool."""
-
-    cidr: str | None = ...
-    """
-    The CIDR provisioned to the IPAM pool. A CIDR is a representation of an
-    IP address and its associated network mask (or netmask) and refers to a
-    range of IP addresses. An IPv4 CIDR example is `10.24.34.0/23`. An IPv6
-    CIDR example is `2001:DB8::/32`.
-    """
-    state: str | None = ...
-    """The state of the CIDR."""
-    failure_reason: IpamPoolCidrFailureReason | None = ...
-    """Details related to why an IPAM pool CIDR failed to be provisioned."""
-    ipam_pool_cidr_id: str | None = ...
-    """The IPAM pool CIDR ID."""
-    netmask_length: int | None = ...
-    """
-    The netmask length of the CIDR you'd like to provision to a pool. Can
-    be used for provisioning Amazon-provided IPv6 CIDRs to top-level pools
-    and for provisioning CIDRs to pools with source pools. Cannot be used to
-    provision BYOIP CIDRs to top-level pools. \"NetmaskLength\" or \"Cidr\"
-    is required.
-    """
-
-class IpamPoolCidrFailureCode(UnknownEnumMixin, StrEnum):
-    CIDR_NOT_AVAILABLE = "cidr-not-available"
-    LIMIT_EXCEEDED = "limit-exceeded"
-
-@dataclass(kw_only=True)
-class IpamPoolCidrFailureReason(_SerdeShape):
-    """Details related to why an IPAM pool CIDR failed to be provisioned."""
-
-    code: str | None = ...
-    """An error code related to why an IPAM pool CIDR failed to be provisioned."""
-    message: str | None = ...
-    """A message related to why an IPAM pool CIDR failed to be provisioned."""
-
-class IpamPoolCidrState(UnknownEnumMixin, StrEnum):
-    PENDING_PROVISION = "pending-provision"
-    PROVISIONED = "provisioned"
-    FAILED_PROVISION = "failed-provision"
-    PENDING_DEPROVISION = "pending-deprovision"
-    DEPROVISIONED = "deprovisioned"
-    FAILED_DEPROVISION = "failed-deprovision"
-    PENDING_IMPORT = "pending-import"
-    FAILED_IMPORT = "failed-import"
-
-class IpamPoolPublicIpSource(UnknownEnumMixin, StrEnum):
-    AMAZON = "amazon"
-    BYOIP = "byoip"
-
-@dataclass(kw_only=True)
-class IpamPoolSourceResource(_SerdeShape):
-    """The resource used to provision CIDRs to a resource planning pool."""
-
-    resource_id: str | None = ...
-    """The source resource ID."""
-    resource_type: str | None = ...
-    """The source resource type."""
-    resource_region: str | None = ...
-    """The source resource Region."""
-    resource_owner: str | None = ...
-    """The source resource owner."""
-
-@dataclass(kw_only=True)
-class IpamPoolSourceResourceRequest(_SerdeShape):
-    """The resource used to provision CIDRs to a resource planning pool."""
-
-    resource_id: str | None = ...
-    """The source resource ID."""
-    resource_type: str | None = ...
-    """The source resource type."""
-    resource_region: str | None = ...
-    """The source resource Region."""
-    resource_owner: str | None = ...
-    """The source resource owner."""
-
-class IpamPoolSourceResourceRequestDict(TypedDict, total=False):
-    """Dictionary form of `IpamPoolSourceResourceRequest`."""
-
-    resource_id: str | None
-    """The source resource ID."""
-    resource_type: str | None
-    """The source resource type."""
-    resource_region: str | None
-    """The source resource Region."""
-    resource_owner: str | None
-    """The source resource owner."""

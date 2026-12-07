@@ -4,63 +4,104 @@ from types import MappingProxyType
 
 from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
-from . import schemas
-
 
 n0 = "com.amazonaws.polly"
+_SEM = "ServiceErrorMessage"
+_ADE = "AccessDeniedException"
+_s = "smithy.api#error"
+_c = "client"
+_sE = "smithy.api#httpError"
+_aQE = "aws.protocols#awsQueryError"
+_M = "Message"
 _A = "Alphabet"
 _ARN = "AmazonResourceName"
 _AC = "AudioChunk"
 _AE = "AudioEvent"
 _sP = "smithy.api#eventPayload"
+_AF = "AudioFormat"
+_WAV = "WAV"
+_sV = "smithy.api#enumValue"
+_w = "wav"
+_FLAC = "FLAC"
+_f = "flac"
+_OV = "OGG_VORBIS"
+_ov = "ogg_vorbis"
+_MP = "MP3"
+_m = "mp3"
 _AS = "AudioStream"
-_s = "smithy.api#streaming"
+_sm = "smithy.api#streaming"
 _AEM = "AvailabilityErrorMessage"
+_CT = "ClientToken"
 _CSE = "CloseStreamEvent"
-_CT = "ContentType"
+_EM = "ErrorMessage"
+_RI = "ResourceId"
+_RT = "ResourceType"
+_LEXICON = "LEXICON"
+_l = "lexicon"
+_VOICE = "VOICE"
+_v = "voice"
+_CE = "ConflictException"
+_me = "message"
+_smi = "smithy.api#required"
+_rI = "resourceId"
+_rT = "resourceType"
+_CTo = "ContentType"
 _CATR = "CoralAvailabilityThrottledResource"
 _CATRo = "CoralAvailabilityThrottlingReason"
-_DT = "DateTime"
-_LN = "LexiconName"
-_DLI = "DeleteLexiconInput"
-_sm = "smithy.api#input"
+_ECK = "EncryptionContextKey"
+_ECV = "EncryptionContextValue"
+_EC = "EncryptionContext"
+_k = "key"
+_va = "value"
+_KKA = "KmsKeyArn"
+_CME = "CustomerManagedEncryption"
+_CVLC = "CustomVoiceLanguageCode"
+_DD = "DE_DE"
+_dD = "de-DE"
+_EU = "EN_US"
+_eU = "en-US"
+_EU_ = "ES_US"
+_eU_ = "es-US"
+_FF = "FR_FR"
+_fF = "fr-FR"
+_HI = "HI_IN"
+_hI = "hi-IN"
+_II = "IT_IT"
+_iI = "it-IT"
+_PB = "PT_BR"
+_pB = "pt-BR"
+_CVN = "CustomVoiceName"
+_TK = "TagKey"
+_TV = "TagValue"
+_TM = "TagMap"
+_TA = "TermsAccepted"
+_smit = "smithy.api#default"
+_RB = "RecordingBytes"
+_smith = "smithy.api#sensitive"
+_SU = "S3Url"
+_RD = "RecordingData"
+_B = "Bytes"
+_R = "Recording"
+_F = "Format"
+_D = "Data"
+_RL = "RecordingList"
+_mem = "member"
+_VCD = "VoiceCreationData"
+_Re = "Recordings"
+_CVI = "CreateVoiceInput"
+_smithy = "smithy.api#input"
 _N = "Name"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
-_DLO = "DeleteLexiconOutput"
-_smit = "smithy.api#output"
-_EM = "ErrorMessage"
-_LNFE = "LexiconNotFoundException"
-_smith = "smithy.api#error"
-_c = "client"
-_sE = "smithy.api#httpError"
-_m = "message"
-_SFE = "ServiceFailureException"
-_se = "server"
-_DL = "DeleteLexicon"
-_smithy = "smithy.api#http"
-_E = "Engine"
-_STANDARD = "STANDARD"
-_sV = "smithy.api#enumValue"
-_st = "standard"
-_NEURAL = "NEURAL"
-_n = "neural"
-_LF = "LONG_FORM"
-_lf = "long-form"
-_GENERATIVE = "GENERATIVE"
-_g = "generative"
-_IALC = "IncludeAdditionalLanguageCodes"
-_smithya = "smithy.api#default"
 _LC = "LanguageCode"
+_T = "Tags"
+_sT = "smithy.api#idempotencyToken"
 _a = "arb"
 _cC = "cmn_CN"
 _cC_ = "cmn-CN"
 _cG = "cy_GB"
 _cG_ = "cy-GB"
-_dD = "da_DK"
-_dD_ = "da-DK"
-_dD__ = "de_DE"
-_dD___ = "de-DE"
+_dD_ = "da_DK"
+_dD__ = "da-DK"
+_dD___ = "de_DE"
 _eA = "en_AU"
 _eA_ = "en-AU"
 _eG = "en_GB"
@@ -69,26 +110,21 @@ _eGW = "en_GB_WLS"
 _eGW_ = "en-GB-WLS"
 _eI = "en_IN"
 _eI_ = "en-IN"
-_eU = "en_US"
-_eU_ = "en-US"
+_eU__ = "en_US"
 _eE = "es_ES"
 _eE_ = "es-ES"
 _eM = "es_MX"
 _eM_ = "es-MX"
-_eU__ = "es_US"
-_eU___ = "es-US"
+_eU___ = "es_US"
 _fC = "fr_CA"
 _fC_ = "fr-CA"
-_fF = "fr_FR"
-_fF_ = "fr-FR"
-_iI = "is_IS"
-_iI_ = "is-IS"
-_iI__ = "it_IT"
-_iI___ = "it-IT"
+_fF_ = "fr_FR"
+_iI_ = "is_IS"
+_iI__ = "is-IS"
+_iI___ = "it_IT"
 _jJ = "ja_JP"
 _jJ_ = "ja-JP"
-_hI = "hi_IN"
-_hI_ = "hi-IN"
+_hI_ = "hi_IN"
 _kK = "ko_KR"
 _kK_ = "ko-KR"
 _nN = "nb_NO"
@@ -97,8 +133,7 @@ _nN__ = "nl_NL"
 _nN___ = "nl-NL"
 _pP = "pl_PL"
 _pP_ = "pl-PL"
-_pB = "pt_BR"
-_pB_ = "pt-BR"
+_pB_ = "pt_BR"
 _pP__ = "pt_PT"
 _pP___ = "pt-PT"
 _rR = "ro_RO"
@@ -135,19 +170,17 @@ _dC = "de_CH"
 _dC_ = "de-CH"
 _eS = "en_SG"
 _eS_ = "en-SG"
-_NT = "NextToken"
-_DVI = "DescribeVoicesInput"
-_sQ = "smithy.api#httpQuery"
 _LCL = "LanguageCodeList"
-_me = "member"
+_VA = "VoiceArn"
+_DT = "DateTime"
 _G = "Gender"
-_F = "Female"
-_M = "Male"
+_Fe = "Female"
+_Ma = "Male"
 _VI = "VoiceId"
 _Ad = "Aditi"
 _Am = "Amy"
 _As = "Astrid"
-_B = "Bianca"
+_Bi = "Bianca"
 _Br = "Brian"
 _C = "Camila"
 _Ca = "Carla"
@@ -156,8 +189,8 @@ _Ce = "Celine"
 _Ch = "Chantal"
 _Co = "Conchita"
 _Cr = "Cristiano"
-_D = "Dora"
-_Em = "Emma"
+_Do = "Dora"
+_E = "Emma"
 _En = "Enrique"
 _Ew = "Ewa"
 _Fi = "Filiz"
@@ -182,7 +215,7 @@ _Li = "Liv"
 _Lo = "Lotte"
 _Lu = "Lucia"
 _Lup = "Lupe"
-_Ma = "Mads"
+_Mad = "Mads"
 _Maj = "Maja"
 _Mar = "Marlene"
 _Mat = "Mathieu"
@@ -195,14 +228,14 @@ _Na = "Naja"
 _Ni = "Nicole"
 _O = "Olivia"
 _P = "Penelope"
-_R = "Raveena"
+_Ra = "Raveena"
 _Ri = "Ricardo"
 _Ru = "Ruben"
 _Rus = "Russell"
 _S = "Salli"
 _Se = "Seoyeon"
-_T = "Takumi"
-_Ta = "Tatyana"
+_Ta = "Takumi"
+_Tat = "Tatyana"
 _V = "Vicki"
 _Vi = "Vitoria"
 _Z = "Zeina"
@@ -225,7 +258,7 @@ _Ol = "Ola"
 _Hal = "Hala"
 _An = "Andres"
 _Ser = "Sergio"
-_Re = "Remi"
+_Rem = "Remi"
 _Adr = "Adriano"
 _Th = "Thiago"
 _Rut = "Ruth"
@@ -260,85 +293,113 @@ _Kia = "Kiara"
 _Leo = "Leo"
 _Nat = "Nate"
 _Tin = "Tina"
-_LNa = "LanguageName"
+_LN = "LanguageName"
 _VN = "VoiceName"
+_VO = "VoiceOrigin"
+_AWS = "AWS"
+_aw = "aws"
+_CUSTOMER = "CUSTOMER"
+_cu = "customer"
+_VS = "VoiceStatus"
+_PENDING = "PENDING"
+_p = "pending"
+_ACTIVE = "ACTIVE"
+_ac = "active"
+_FAILED = "FAILED"
+_fa = "failed"
+_SR = "StatusReason"
+_Eng = "Engine"
+_STANDARD = "STANDARD"
+_st = "standard"
+_NEURAL = "NEURAL"
+_n = "neural"
+_LF = "LONG_FORM"
+_lf = "long-form"
+_GENERATIVE = "GENERATIVE"
+_g = "generative"
 _EL = "EngineList"
 _Vo = "Voice"
+_Arn = "Arn"
 _Id_ = "Id"
+_Or = "Origin"
+_Sta = "Status"
 _ALC = "AdditionalLanguageCodes"
 _SE = "SupportedEngines"
-_VL = "VoiceList"
-_DVO = "DescribeVoicesOutput"
-_Voi = "Voices"
-_INTE = "InvalidNextTokenException"
-_DV = "DescribeVoices"
-_ENSE = "EngineNotSupportedException"
-_EMx = "ExceptionMessage"
-_Fo = "Force"
-_FSC = "FlushStreamConfiguration"
-_GLI = "GetLexiconInput"
-_LCe = "LexiconContent"
-_smithyap = "smithy.api#sensitive"
-_Lex = "Lexicon"
-_Con = "Content"
-_LM = "LastModified"
-_LCex = "LexemesCount"
-_LA = "LexiconArn"
-_Si = "Size"
-_LAe = "LexiconAttributes"
-_GLO = "GetLexiconOutput"
-_GL = "GetLexicon"
-_TI = "TaskId"
-_GSSTI = "GetSpeechSynthesisTaskInput"
-_LNL = "LexiconNameList"
-_OF = "OutputFormat"
-_JSON = "JSON"
-_j = "json"
-_MP = "MP3"
-_mp = "mp3"
-_OO = "OGG_OPUS"
-_oo = "ogg_opus"
-_OV = "OGG_VORBIS"
-_ov = "ogg_vorbis"
-_PCM = "PCM"
-_p = "pcm"
-_MULAW = "MULAW"
-_mu = "mulaw"
-_ALAW = "ALAW"
-_al = "alaw"
-_OU = "OutputUri"
-_RC = "RequestCharacters"
-_SR = "SampleRate"
-_STA = "SnsTopicArn"
-_SMT = "SpeechMarkType"
-_SENTENCE = "SENTENCE"
-_sen = "sentence"
-_SSML = "SSML"
-_ss = "ssml"
-_VISEME = "VISEME"
-_v = "viseme"
-_WORD = "WORD"
-_w = "word"
-_SMTL = "SpeechMarkTypeList"
-_TS = "TaskStatus"
-_SCHEDULED = "SCHEDULED"
-_sc = "scheduled"
-_IP = "IN_PROGRESS"
-_iP = "inProgress"
-_COMPLETED = "COMPLETED"
-_co = "completed"
-_FAILED = "FAILED"
-_f = "failed"
-_TSR = "TaskStatusReason"
-_TT = "TextType"
-_TEXT = "TEXT"
-_t = "text"
-_ST = "SynthesisTask"
 _CTr = "CreationTime"
-_LNe = "LexiconNames"
-_SMTp = "SpeechMarkTypes"
-_GSSTO = "GetSpeechSynthesisTaskOutput"
-_GSST = "GetSpeechSynthesisTask"
+_CVO = "CreateVoiceOutput"
+_smithya = "smithy.api#output"
+_EMx = "ExceptionMessage"
+_ITPE = "InvalidTagParameterException"
+_SFE = "ServiceFailureException"
+_se = "server"
+_QC = "QuotaCode"
+_ISIET = "INPUT_STREAM_INBOUND_EVENT_TIMEOUT"
+_isiet = "input-stream-inbound-event-timeout"
+_IST = "INPUT_STREAM_TIMEOUT"
+_ist = "input-stream-timeout"
+_CVMC = "CUSTOM_VOICE_MAX_COUNT"
+_cvmc = "custom-voice-max-count"
+_SC = "ServiceCode"
+_POLLY = "POLLY"
+_po = "polly"
+_SQEE = "ServiceQuotaExceededException"
+_qC = "quotaCode"
+_sC = "serviceCode"
+_TR = "ThrottlingReason"
+_r = "reason"
+_re = "resource"
+_TRL = "ThrottlingReasonList"
+_TE = "ThrottlingException"
+_tR = "throttlingReasons"
+_TMTE = "TooManyTagsException"
+_VEFM = "ValidationExceptionFieldMessage"
+_VEFN = "ValidationExceptionFieldName"
+_VEF = "ValidationExceptionField"
+_na = "name"
+_VEFL = "ValidationExceptionFieldList"
+_VER = "ValidationExceptionReason"
+_UO = "UNSUPPORTED_OPERATION"
+_uO = "unsupportedOperation"
+_FVF = "FIELD_VALIDATION_FAILED"
+_fVF = "fieldValidationFailed"
+_OTHER = "OTHER"
+_o = "other"
+_IIE = "INVALID_INBOUND_EVENT"
+_iIE = "invalidInboundEvent"
+_KKNF = "KMS_KEY_NOT_FOUND"
+_kKNF = "kmsKeyNotFound"
+_KKU = "KMS_KEY_UNUSABLE"
+_kKU = "kmsKeyUnusable"
+_VE = "ValidationException"
+_fi = "fields"
+_CV = "CreateVoice"
+_smithyap = "smithy.api#http"
+_CVIu = "CustomVoiceId"
+_LNe = "LexiconName"
+_DLI = "DeleteLexiconInput"
+_sL = "smithy.api#httpLabel"
+_DLO = "DeleteLexiconOutput"
+_LNFE = "LexiconNotFoundException"
+_DL = "DeleteLexicon"
+_DVI = "DeleteVoiceInput"
+_DVO = "DeleteVoiceOutput"
+_RNFE = "ResourceNotFoundException"
+_DV = "DeleteVoice"
+
+SERVICE_ERROR_MESSAGE: StaticSchema = (3, n0, _SEM, 0)
+
+ACCESS_DENIED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _ADE,
+    {
+        _s: _c,
+        _sE: 403,
+        _aQE: MappingProxyType({"code": "AccessDenied", "httpResponseCode": 403}),
+    },
+    (_M,),
+    ((SERVICE_ERROR_MESSAGE, 0),),
+)
 
 ALPHABET: StaticSchema = (3, n0, _A, 0)
 
@@ -348,77 +409,171 @@ AUDIO_CHUNK: StaticSchema = (1, n0, _AC, 0)
 
 AUDIO_EVENT: StaticSchema = (18, n0, _AE, 0, (_AC,), ((AUDIO_CHUNK, {_sP: None}),))
 
-AUDIO_STREAM: StaticSchema = (1, n0, _AS, {_s: None})
+AUDIO_FORMAT: StaticSchema = (
+    14,
+    n0,
+    _AF,
+    0,
+    (_WAV, _FLAC, _OV, _MP),
+    ((-1, {_sV: _w}), (-1, {_sV: _f}), (-1, {_sV: _ov}), (-1, {_sV: _m})),
+)
+
+AUDIO_STREAM: StaticSchema = (1, n0, _AS, {_sm: None})
 
 AVAILABILITY_ERROR_MESSAGE: StaticSchema = (3, n0, _AEM, 0)
 
+CLIENT_TOKEN: StaticSchema = (3, n0, _CT, 0)
+
 CLOSE_STREAM_EVENT: StaticSchema = (18, n0, _CSE, 0)
 
-CONTENT_TYPE: StaticSchema = (3, n0, _CT, 0)
+ERROR_MESSAGE: StaticSchema = (3, n0, _EM, 0)
+
+RESOURCE_ID: StaticSchema = (3, n0, _RI, 0)
+
+RESOURCE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RT,
+    0,
+    (_LEXICON, _VOICE),
+    ((-1, {_sV: _l}), (-1, {_sV: _v})),
+)
+
+CONFLICT_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _CE,
+    {_s: _c, _sE: 409},
+    (_me, _rI, _rT),
+    ((ERROR_MESSAGE, 1), (RESOURCE_ID, 1), (RESOURCE_TYPE, 1)),
+)
+
+CONTENT_TYPE: StaticSchema = (3, n0, _CTo, 0)
 
 CORAL_AVAILABILITY_THROTTLED_RESOURCE: StaticSchema = (3, n0, _CATR, 0)
 
 CORAL_AVAILABILITY_THROTTLING_REASON: StaticSchema = (3, n0, _CATRo, 0)
 
-DATE_TIME: StaticSchema = (4, n0, _DT, 0)
+ENCRYPTION_CONTEXT_KEY: StaticSchema = (3, n0, _ECK, 0)
 
-LEXICON_NAME: StaticSchema = (3, n0, _LN, 0)
+ENCRYPTION_CONTEXT_VALUE: StaticSchema = (3, n0, _ECV, 0)
 
-DELETE_LEXICON_INPUT: StaticSchema = (
+ENCRYPTION_CONTEXT: StaticSchema = (
+    17,
+    n0,
+    _EC,
+    0,
+    (_k, _va),
+    ((ENCRYPTION_CONTEXT_KEY, 0), (ENCRYPTION_CONTEXT_VALUE, 0)),
+)
+
+KMS_KEY_ARN: StaticSchema = (3, n0, _KKA, 0)
+
+CUSTOMER_MANAGED_ENCRYPTION: StaticSchema = (
     18,
     n0,
-    _DLI,
-    {_sm: None},
-    (_N,),
-    ((LEXICON_NAME, 9),),
+    _CME,
+    0,
+    (_KKA, _EC),
+    ((KMS_KEY_ARN, 1), (ENCRYPTION_CONTEXT, 0)),
 )
 
-DELETE_LEXICON_OUTPUT: StaticSchema = (18, n0, _DLO, {_smit: None})
-
-DELETE_LEXICON: StaticOperationSchema = (
-    23,
-    n0,
-    _DL,
-    {
-        _smithy: MappingProxyType(
-            {"method": "DELETE", "uri": "/v1/lexicons/{Name}", "code": 200}
-        )
-    },
-    DELETE_LEXICON_INPUT,
-    DELETE_LEXICON_OUTPUT,
-    (lambda: LEXICON_NOT_FOUND_EXCEPTION, lambda: SERVICE_FAILURE_EXCEPTION),
-)
-
-ERROR_MESSAGE: StaticSchema = (3, n0, _EM, 0)
-
-LEXICON_NOT_FOUND_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _LNFE,
-    {_smith: _c, _sE: 404},
-    (_m,),
-    ((ERROR_MESSAGE, 0),),
-)
-
-SERVICE_FAILURE_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _SFE,
-    {_smith: _se, _sE: 500},
-    (_m,),
-    ((ERROR_MESSAGE, 0),),
-)
-
-ENGINE: StaticSchema = (
+CUSTOM_VOICE_LANGUAGE_CODE: StaticSchema = (
     14,
     n0,
-    _E,
+    _CVLC,
     0,
-    (_STANDARD, _NEURAL, _LF, _GENERATIVE),
-    ((-1, {_sV: _st}), (-1, {_sV: _n}), (-1, {_sV: _lf}), (-1, {_sV: _g})),
+    (_DD, _EU, _EU_, _FF, _HI, _II, _PB),
+    (
+        (-1, {_sV: _dD}),
+        (-1, {_sV: _eU}),
+        (-1, {_sV: _eU_}),
+        (-1, {_sV: _fF}),
+        (-1, {_sV: _hI}),
+        (-1, {_sV: _iI}),
+        (-1, {_sV: _pB}),
+    ),
 )
 
-INCLUDE_ADDITIONAL_LANGUAGE_CODES: StaticSchema = (2, n0, _IALC, {_smithya: False})
+CUSTOM_VOICE_NAME: StaticSchema = (3, n0, _CVN, 0)
+
+TAG_KEY: StaticSchema = (3, n0, _TK, 0)
+
+TAG_VALUE: StaticSchema = (3, n0, _TV, 0)
+
+TAG_MAP: StaticSchema = (17, n0, _TM, 0, (_k, _va), ((TAG_KEY, 0), (TAG_VALUE, 0)))
+
+TERMS_ACCEPTED: StaticSchema = (2, n0, _TA, {_smit: False})
+
+RECORDING_BYTES: StaticSchema = (1, n0, _RB, 4)
+
+S3_URL: StaticSchema = (3, n0, _SU, 0)
+
+RECORDING_DATA: StaticSchema = (
+    18,
+    n0,
+    _RD,
+    0,
+    (_SU, _B),
+    ((S3_URL, 0), (RECORDING_BYTES, 0)),
+)
+
+RECORDING: StaticSchema = (
+    18,
+    n0,
+    _R,
+    0,
+    (_F, _D),
+    ((AUDIO_FORMAT, 1), (RECORDING_DATA, 1)),
+)
+
+RECORDING_LIST: StaticSchema = (16, n0, _RL, 0, (_mem,), ((RECORDING, 0),))
+
+VOICE_CREATION_DATA: StaticSchema = (18, n0, _VCD, 0, (_Re,), ((RECORDING_LIST, 1),))
+
+CREATE_VOICE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CVI,
+    {_smithy: None},
+    (_N, _LC, _TA, _VCD, _CME, _T, _CT),
+    (
+        (CUSTOM_VOICE_NAME, 1),
+        (CUSTOM_VOICE_LANGUAGE_CODE, 1),
+        (TERMS_ACCEPTED, {_smit: False, _smi: None}),
+        (VOICE_CREATION_DATA, 1),
+        (CUSTOMER_MANAGED_ENCRYPTION, 0),
+        (TAG_MAP, 0),
+        (CLIENT_TOKEN, 2),
+    ),
+)
+
+CREATE_VOICE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CVO,
+    {_smithya: None},
+    (_Vo,),
+    ((lambda: VOICE, 0),),
+)
+
+CREATE_VOICE: StaticOperationSchema = (
+    23,
+    n0,
+    _CV,
+    {_smithyap: MappingProxyType({"method": "POST", "uri": "/v1/voices", "code": 200})},
+    CREATE_VOICE_INPUT,
+    CREATE_VOICE_OUTPUT,
+    (
+        ACCESS_DENIED_EXCEPTION,
+        lambda: INVALID_TAG_PARAMETER_EXCEPTION,
+        lambda: SERVICE_FAILURE_EXCEPTION,
+        lambda: SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: THROTTLING_EXCEPTION,
+        lambda: TOO_MANY_TAGS_EXCEPTION,
+        lambda: VALIDATION_EXCEPTION,
+    ),
+)
 
 LANGUAGE_CODE: StaticSchema = (
     14,
@@ -429,27 +584,27 @@ LANGUAGE_CODE: StaticSchema = (
         _a,
         _cC,
         _cG,
-        _dD,
-        _dD__,
+        _dD_,
+        _dD___,
         _eA,
         _eG,
         _eGW,
         _eI,
-        _eU,
+        _eU__,
         _eE,
         _eM,
-        _eU__,
+        _eU___,
         _fC,
-        _fF,
-        _iI,
-        _iI__,
+        _fF_,
+        _iI_,
+        _iI___,
         _jJ,
-        _hI,
+        _hI_,
         _kK,
         _nN,
         _nN__,
         _pP,
-        _pB,
+        _pB_,
         _pP__,
         _rR,
         _rR__,
@@ -473,27 +628,27 @@ LANGUAGE_CODE: StaticSchema = (
         (-1, {_sV: _a}),
         (-1, {_sV: _cC_}),
         (-1, {_sV: _cG_}),
-        (-1, {_sV: _dD_}),
-        (-1, {_sV: _dD___}),
+        (-1, {_sV: _dD__}),
+        (-1, {_sV: _dD}),
         (-1, {_sV: _eA_}),
         (-1, {_sV: _eG_}),
         (-1, {_sV: _eGW_}),
         (-1, {_sV: _eI_}),
-        (-1, {_sV: _eU_}),
+        (-1, {_sV: _eU}),
         (-1, {_sV: _eE_}),
         (-1, {_sV: _eM_}),
-        (-1, {_sV: _eU___}),
+        (-1, {_sV: _eU_}),
         (-1, {_sV: _fC_}),
-        (-1, {_sV: _fF_}),
-        (-1, {_sV: _iI_}),
-        (-1, {_sV: _iI___}),
+        (-1, {_sV: _fF}),
+        (-1, {_sV: _iI__}),
+        (-1, {_sV: _iI}),
         (-1, {_sV: _jJ_}),
-        (-1, {_sV: _hI_}),
+        (-1, {_sV: _hI}),
         (-1, {_sV: _kK_}),
         (-1, {_sV: _nN_}),
         (-1, {_sV: _nN___}),
         (-1, {_sV: _pP_}),
-        (-1, {_sV: _pB_}),
+        (-1, {_sV: _pB}),
         (-1, {_sV: _pP___}),
         (-1, {_sV: _rR_}),
         (-1, {_sV: _rR___}),
@@ -515,44 +670,13 @@ LANGUAGE_CODE: StaticSchema = (
     ),
 )
 
-NEXT_TOKEN: StaticSchema = (3, n0, _NT, 0)
+LANGUAGE_CODE_LIST: StaticSchema = (16, n0, _LCL, 0, (_mem,), ((LANGUAGE_CODE, 0),))
 
-DESCRIBE_VOICES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DVI,
-    {_sm: None},
-    (_E, _LC, _IALC, _NT),
-    (
-        (ENGINE, {_sQ: _E}),
-        (LANGUAGE_CODE, {_sQ: _LC}),
-        (INCLUDE_ADDITIONAL_LANGUAGE_CODES, {_smithya: False, _sQ: _IALC}),
-        (NEXT_TOKEN, {_sQ: _NT}),
-    ),
-)
+VOICE_ARN: StaticSchema = (3, n0, _VA, 0)
 
-DESCRIBE_VOICES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DVO,
-    {_smit: None},
-    (_Voi, _NT),
-    ((lambda: VOICE_LIST, 0), (NEXT_TOKEN, 0)),
-)
+DATE_TIME: StaticSchema = (4, n0, _DT, 0)
 
-DESCRIBE_VOICES: StaticOperationSchema = (
-    23,
-    n0,
-    _DV,
-    {_smithy: MappingProxyType({"method": "GET", "uri": "/v1/voices", "code": 200})},
-    DESCRIBE_VOICES_INPUT,
-    DESCRIBE_VOICES_OUTPUT,
-    (lambda: INVALID_NEXT_TOKEN_EXCEPTION, SERVICE_FAILURE_EXCEPTION),
-)
-
-LANGUAGE_CODE_LIST: StaticSchema = (16, n0, _LCL, 0, (_me,), ((LANGUAGE_CODE, 0),))
-
-GENDER: StaticSchema = (14, n0, _G, 0, (_F, _M), ((-1, {_sV: _F}), (-1, {_sV: _M})))
+GENDER: StaticSchema = (14, n0, _G, 0, (_Fe, _Ma), ((-1, {_sV: _Fe}), (-1, {_sV: _Ma})))
 
 VOICE_ID: StaticSchema = (
     14,
@@ -563,7 +687,7 @@ VOICE_ID: StaticSchema = (
         _Ad,
         _Am,
         _As,
-        _B,
+        _Bi,
         _Br,
         _C,
         _Ca,
@@ -572,8 +696,8 @@ VOICE_ID: StaticSchema = (
         _Ch,
         _Co,
         _Cr,
-        _D,
-        _Em,
+        _Do,
+        _E,
         _En,
         _Ew,
         _Fi,
@@ -598,7 +722,7 @@ VOICE_ID: StaticSchema = (
         _Lo,
         _Lu,
         _Lup,
-        _Ma,
+        _Mad,
         _Maj,
         _Mar,
         _Mat,
@@ -611,14 +735,14 @@ VOICE_ID: StaticSchema = (
         _Ni,
         _O,
         _P,
-        _R,
+        _Ra,
         _Ri,
         _Ru,
         _Rus,
         _S,
         _Se,
-        _T,
         _Ta,
+        _Tat,
         _V,
         _Vi,
         _Z,
@@ -641,7 +765,7 @@ VOICE_ID: StaticSchema = (
         _Hal,
         _An,
         _Ser,
-        _Re,
+        _Rem,
         _Adr,
         _Th,
         _Rut,
@@ -681,7 +805,7 @@ VOICE_ID: StaticSchema = (
         (-1, {_sV: _Ad}),
         (-1, {_sV: _Am}),
         (-1, {_sV: _As}),
-        (-1, {_sV: _B}),
+        (-1, {_sV: _Bi}),
         (-1, {_sV: _Br}),
         (-1, {_sV: _C}),
         (-1, {_sV: _Ca}),
@@ -690,8 +814,8 @@ VOICE_ID: StaticSchema = (
         (-1, {_sV: _Ch}),
         (-1, {_sV: _Co}),
         (-1, {_sV: _Cr}),
-        (-1, {_sV: _D}),
-        (-1, {_sV: _Em}),
+        (-1, {_sV: _Do}),
+        (-1, {_sV: _E}),
         (-1, {_sV: _En}),
         (-1, {_sV: _Ew}),
         (-1, {_sV: _Fi}),
@@ -716,7 +840,7 @@ VOICE_ID: StaticSchema = (
         (-1, {_sV: _Lo}),
         (-1, {_sV: _Lu}),
         (-1, {_sV: _Lup}),
-        (-1, {_sV: _Ma}),
+        (-1, {_sV: _Mad}),
         (-1, {_sV: _Maj}),
         (-1, {_sV: _Mar}),
         (-1, {_sV: _Mat}),
@@ -729,14 +853,14 @@ VOICE_ID: StaticSchema = (
         (-1, {_sV: _Ni}),
         (-1, {_sV: _O}),
         (-1, {_sV: _P}),
-        (-1, {_sV: _R}),
+        (-1, {_sV: _Ra}),
         (-1, {_sV: _Ri}),
         (-1, {_sV: _Ru}),
         (-1, {_sV: _Rus}),
         (-1, {_sV: _S}),
         (-1, {_sV: _Se}),
-        (-1, {_sV: _T}),
         (-1, {_sV: _Ta}),
+        (-1, {_sV: _Tat}),
         (-1, {_sV: _V}),
         (-1, {_sV: _Vi}),
         (-1, {_sV: _Z}),
@@ -759,7 +883,7 @@ VOICE_ID: StaticSchema = (
         (-1, {_sV: _Hal}),
         (-1, {_sV: _An}),
         (-1, {_sV: _Ser}),
-        (-1, {_sV: _Re}),
+        (-1, {_sV: _Rem}),
         (-1, {_sV: _Adr}),
         (-1, {_sV: _Th}),
         (-1, {_sV: _Rut}),
@@ -797,253 +921,273 @@ VOICE_ID: StaticSchema = (
     ),
 )
 
-LANGUAGE_NAME: StaticSchema = (3, n0, _LNa, 0)
+LANGUAGE_NAME: StaticSchema = (3, n0, _LN, 0)
 
 VOICE_NAME: StaticSchema = (3, n0, _VN, 0)
 
-ENGINE_LIST: StaticSchema = (16, n0, _EL, 0, (_me,), ((ENGINE, 0),))
+VOICE_ORIGIN: StaticSchema = (
+    14,
+    n0,
+    _VO,
+    0,
+    (_AWS, _CUSTOMER),
+    ((-1, {_sV: _aw}), (-1, {_sV: _cu})),
+)
+
+VOICE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _VS,
+    0,
+    (_PENDING, _ACTIVE, _FAILED),
+    ((-1, {_sV: _p}), (-1, {_sV: _ac}), (-1, {_sV: _fa})),
+)
+
+STATUS_REASON: StaticSchema = (3, n0, _SR, 0)
+
+ENGINE: StaticSchema = (
+    14,
+    n0,
+    _Eng,
+    0,
+    (_STANDARD, _NEURAL, _LF, _GENERATIVE),
+    ((-1, {_sV: _st}), (-1, {_sV: _n}), (-1, {_sV: _lf}), (-1, {_sV: _g})),
+)
+
+ENGINE_LIST: StaticSchema = (16, n0, _EL, 0, (_mem,), ((ENGINE, 0),))
 
 VOICE: StaticSchema = (
     18,
     n0,
     _Vo,
     0,
-    (_G, _Id_, _LC, _LNa, _N, _ALC, _SE),
+    (_Arn, _G, _Id_, _LC, _LN, _N, _Or, _Sta, _SR, _ALC, _SE, _VCD, _CME, _CTr),
     (
+        (VOICE_ARN, 0),
         (GENDER, 0),
         (VOICE_ID, 0),
         (LANGUAGE_CODE, 0),
         (LANGUAGE_NAME, 0),
         (VOICE_NAME, 0),
+        (VOICE_ORIGIN, 0),
+        (VOICE_STATUS, 0),
+        (STATUS_REASON, 0),
         (LANGUAGE_CODE_LIST, 0),
         (ENGINE_LIST, 0),
+        (VOICE_CREATION_DATA, 0),
+        (CUSTOMER_MANAGED_ENCRYPTION, 0),
+        (DATE_TIME, 0),
     ),
-)
-
-VOICE_LIST: StaticSchema = (16, n0, _VL, 0, (_me,), ((VOICE, 0),))
-
-INVALID_NEXT_TOKEN_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _INTE,
-    {_smith: _c, _sE: 400},
-    (_m,),
-    ((ERROR_MESSAGE, 0),),
-)
-
-ENGINE_NOT_SUPPORTED_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _ENSE,
-    {_smith: _c, _sE: 400},
-    (_m,),
-    ((ERROR_MESSAGE, 0),),
 )
 
 EXCEPTION_MESSAGE: StaticSchema = (3, n0, _EMx, 0)
 
-FORCE: StaticSchema = (2, n0, _Fo, {_smithya: False})
-
-FLUSH_STREAM_CONFIGURATION: StaticSchema = (
+INVALID_TAG_PARAMETER_EXCEPTION: StaticSchema = (
     18,
     n0,
-    _FSC,
-    0,
-    (_Fo,),
-    ((FORCE, {_smithya: False}),),
+    _ITPE,
+    {_s: _c, _sE: 400},
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
 )
 
-GET_LEXICON_INPUT: StaticSchema = (
+SERVICE_FAILURE_EXCEPTION: StaticSchema = (
     18,
     n0,
-    _GLI,
-    {_sm: None},
+    _SFE,
+    {_s: _se, _sE: 500},
+    (_me,),
+    ((ERROR_MESSAGE, 0),),
+)
+
+QUOTA_CODE: StaticSchema = (
+    14,
+    n0,
+    _QC,
+    0,
+    (_ISIET, _IST, _CVMC),
+    ((-1, {_sV: _isiet}), (-1, {_sV: _ist}), (-1, {_sV: _cvmc})),
+)
+
+SERVICE_CODE: StaticSchema = (14, n0, _SC, 0, (_POLLY,), ((-1, {_sV: _po}),))
+
+SERVICE_QUOTA_EXCEEDED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _SQEE,
+    {_s: _c, _sE: 402},
+    (_me, _qC, _sC),
+    ((ERROR_MESSAGE, 1), (QUOTA_CODE, 1), (SERVICE_CODE, 1)),
+)
+
+THROTTLING_REASON: StaticSchema = (
+    18,
+    n0,
+    _TR,
+    0,
+    (_r, _re),
+    (
+        (CORAL_AVAILABILITY_THROTTLING_REASON, 0),
+        (CORAL_AVAILABILITY_THROTTLED_RESOURCE, 0),
+    ),
+)
+
+THROTTLING_REASON_LIST: StaticSchema = (
+    16,
+    n0,
+    _TRL,
+    0,
+    (_mem,),
+    ((THROTTLING_REASON, 0),),
+)
+
+THROTTLING_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _TE,
+    {
+        _s: _c,
+        _sE: 400,
+        _aQE: MappingProxyType({"code": "Throttling", "httpResponseCode": 400}),
+    },
+    (_me, _tR),
+    ((AVAILABILITY_ERROR_MESSAGE, 0), (THROTTLING_REASON_LIST, 0)),
+)
+
+TOO_MANY_TAGS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _TMTE,
+    {_s: _c, _sE: 400},
+    (_me,),
+    ((EXCEPTION_MESSAGE, 0),),
+)
+
+VALIDATION_EXCEPTION_FIELD_MESSAGE: StaticSchema = (3, n0, _VEFM, 0)
+
+VALIDATION_EXCEPTION_FIELD_NAME: StaticSchema = (3, n0, _VEFN, 0)
+
+VALIDATION_EXCEPTION_FIELD: StaticSchema = (
+    18,
+    n0,
+    _VEF,
+    0,
+    (_na, _me),
+    ((VALIDATION_EXCEPTION_FIELD_NAME, 1), (VALIDATION_EXCEPTION_FIELD_MESSAGE, 1)),
+)
+
+VALIDATION_EXCEPTION_FIELD_LIST: StaticSchema = (
+    16,
+    n0,
+    _VEFL,
+    0,
+    (_mem,),
+    ((VALIDATION_EXCEPTION_FIELD, 0),),
+)
+
+VALIDATION_EXCEPTION_REASON: StaticSchema = (
+    14,
+    n0,
+    _VER,
+    0,
+    (_UO, _FVF, _OTHER, _IIE, _KKNF, _KKU),
+    (
+        (-1, {_sV: _uO}),
+        (-1, {_sV: _fVF}),
+        (-1, {_sV: _o}),
+        (-1, {_sV: _iIE}),
+        (-1, {_sV: _kKNF}),
+        (-1, {_sV: _kKU}),
+    ),
+)
+
+VALIDATION_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _VE,
+    {_s: _c, _sE: 400},
+    (_me, _r, _fi),
+    (
+        (ERROR_MESSAGE, 1),
+        (VALIDATION_EXCEPTION_REASON, 1),
+        (VALIDATION_EXCEPTION_FIELD_LIST, 0),
+    ),
+)
+
+CUSTOM_VOICE_ID: StaticSchema = (3, n0, _CVIu, 0)
+
+LEXICON_NAME: StaticSchema = (3, n0, _LNe, 0)
+
+DELETE_LEXICON_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DLI,
+    {_smithy: None},
     (_N,),
     ((LEXICON_NAME, 9),),
 )
 
-GET_LEXICON_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GLO,
-    {_smit: None},
-    (_Lex, _LAe),
-    ((lambda: LEXICON, 0), (lambda: LEXICON_ATTRIBUTES, 0)),
-)
+DELETE_LEXICON_OUTPUT: StaticSchema = (18, n0, _DLO, {_smithya: None})
 
-GET_LEXICON: StaticOperationSchema = (
+DELETE_LEXICON: StaticOperationSchema = (
     23,
     n0,
-    _GL,
+    _DL,
     {
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/v1/lexicons/{Name}", "code": 200}
+        _smithyap: MappingProxyType(
+            {"method": "DELETE", "uri": "/v1/lexicons/{Name}", "code": 200}
         )
     },
-    GET_LEXICON_INPUT,
-    GET_LEXICON_OUTPUT,
-    (LEXICON_NOT_FOUND_EXCEPTION, SERVICE_FAILURE_EXCEPTION),
+    DELETE_LEXICON_INPUT,
+    DELETE_LEXICON_OUTPUT,
+    (lambda: LEXICON_NOT_FOUND_EXCEPTION, SERVICE_FAILURE_EXCEPTION),
 )
 
-LEXICON_CONTENT: StaticSchema = (3, n0, _LCe, 4)
-
-LEXICON: StaticSchema = (
+LEXICON_NOT_FOUND_EXCEPTION: StaticSchema = (
     18,
     n0,
-    _Lex,
-    0,
-    (_Con, _N),
-    ((LEXICON_CONTENT, 0), (LEXICON_NAME, 0)),
-)
-
-LAST_MODIFIED: StaticSchema = (4, n0, _LM, 0)
-
-LEXEMES_COUNT: StaticSchema = (7, n0, _LCex, {_smithya: 0})
-
-LEXICON_ARN: StaticSchema = (3, n0, _LA, 0)
-
-SIZE: StaticSchema = (7, n0, _Si, {_smithya: 0})
-
-LEXICON_ATTRIBUTES: StaticSchema = (
-    18,
-    n0,
-    _LAe,
-    0,
-    (_A, _LC, _LM, _LA, _LCex, _Si),
-    (
-        (ALPHABET, 0),
-        (LANGUAGE_CODE, 0),
-        (LAST_MODIFIED, 0),
-        (LEXICON_ARN, 0),
-        (LEXEMES_COUNT, {_smithya: 0}),
-        (SIZE, {_smithya: 0}),
-    ),
-)
-
-TASK_ID: StaticSchema = (3, n0, _TI, 0)
-
-GET_SPEECH_SYNTHESIS_TASK_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GSSTI,
-    {_sm: None},
-    (_TI,),
-    ((TASK_ID, 9),),
-)
-
-GET_SPEECH_SYNTHESIS_TASK_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GSSTO,
-    {_smit: None},
-    (_ST,),
-    ((lambda: SYNTHESIS_TASK, 0),),
-)
-
-GET_SPEECH_SYNTHESIS_TASK: StaticOperationSchema = (
-    23,
-    n0,
-    _GSST,
-    {
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/v1/synthesisTasks/{TaskId}", "code": 200}
-        )
-    },
-    GET_SPEECH_SYNTHESIS_TASK_INPUT,
-    GET_SPEECH_SYNTHESIS_TASK_OUTPUT,
-    (
-        lambda: schemas.INVALID_TASK_ID_EXCEPTION,
-        SERVICE_FAILURE_EXCEPTION,
-        lambda: schemas.SYNTHESIS_TASK_NOT_FOUND_EXCEPTION,
-    ),
-)
-
-LEXICON_NAME_LIST: StaticSchema = (16, n0, _LNL, 0, (_me,), ((LEXICON_NAME, 0),))
-
-OUTPUT_FORMAT: StaticSchema = (
-    14,
-    n0,
-    _OF,
-    0,
-    (_JSON, _MP, _OO, _OV, _PCM, _MULAW, _ALAW),
-    (
-        (-1, {_sV: _j}),
-        (-1, {_sV: _mp}),
-        (-1, {_sV: _oo}),
-        (-1, {_sV: _ov}),
-        (-1, {_sV: _p}),
-        (-1, {_sV: _mu}),
-        (-1, {_sV: _al}),
-    ),
-)
-
-OUTPUT_URI: StaticSchema = (3, n0, _OU, 0)
-
-REQUEST_CHARACTERS: StaticSchema = (7, n0, _RC, {_smithya: 0})
-
-SAMPLE_RATE: StaticSchema = (3, n0, _SR, 0)
-
-SNS_TOPIC_ARN: StaticSchema = (3, n0, _STA, 0)
-
-SPEECH_MARK_TYPE: StaticSchema = (
-    14,
-    n0,
-    _SMT,
-    0,
-    (_SENTENCE, _SSML, _VISEME, _WORD),
-    ((-1, {_sV: _sen}), (-1, {_sV: _ss}), (-1, {_sV: _v}), (-1, {_sV: _w})),
-)
-
-SPEECH_MARK_TYPE_LIST: StaticSchema = (
-    16,
-    n0,
-    _SMTL,
-    0,
+    _LNFE,
+    {_s: _c, _sE: 404},
     (_me,),
-    ((SPEECH_MARK_TYPE, 0),),
+    ((ERROR_MESSAGE, 0),),
 )
 
-TASK_STATUS: StaticSchema = (
-    14,
-    n0,
-    _TS,
-    0,
-    (_SCHEDULED, _IP, _COMPLETED, _FAILED),
-    ((-1, {_sV: _sc}), (-1, {_sV: _iP}), (-1, {_sV: _co}), (-1, {_sV: _f})),
-)
-
-TASK_STATUS_REASON: StaticSchema = (3, n0, _TSR, 0)
-
-TEXT_TYPE: StaticSchema = (
-    14,
-    n0,
-    _TT,
-    0,
-    (_SSML, _TEXT),
-    ((-1, {_sV: _ss}), (-1, {_sV: _t})),
-)
-
-SYNTHESIS_TASK: StaticSchema = (
+DELETE_VOICE_INPUT: StaticSchema = (
     18,
     n0,
-    _ST,
-    0,
-    (_E, _TI, _TS, _TSR, _OU, _CTr, _RC, _STA, _LNe, _OF, _SR, _SMTp, _TT, _VI, _LC),
+    _DVI,
+    {_smithy: None},
+    (_VI,),
+    ((CUSTOM_VOICE_ID, 9),),
+)
+
+DELETE_VOICE_OUTPUT: StaticSchema = (18, n0, _DVO, {_smithya: None})
+
+DELETE_VOICE: StaticOperationSchema = (
+    23,
+    n0,
+    _DV,
+    {
+        _smithyap: MappingProxyType(
+            {"method": "DELETE", "uri": "/v1/voices/{VoiceId}", "code": 200}
+        )
+    },
+    DELETE_VOICE_INPUT,
+    DELETE_VOICE_OUTPUT,
     (
-        (ENGINE, 0),
-        (TASK_ID, 0),
-        (TASK_STATUS, 0),
-        (TASK_STATUS_REASON, 0),
-        (OUTPUT_URI, 0),
-        (DATE_TIME, 0),
-        (REQUEST_CHARACTERS, {_smithya: 0}),
-        (SNS_TOPIC_ARN, 0),
-        (LEXICON_NAME_LIST, 0),
-        (OUTPUT_FORMAT, 0),
-        (SAMPLE_RATE, 0),
-        (SPEECH_MARK_TYPE_LIST, 0),
-        (TEXT_TYPE, 0),
-        (VOICE_ID, 0),
-        (LANGUAGE_CODE, 0),
+        CONFLICT_EXCEPTION,
+        lambda: RESOURCE_NOT_FOUND_EXCEPTION,
+        SERVICE_FAILURE_EXCEPTION,
+        THROTTLING_EXCEPTION,
+        VALIDATION_EXCEPTION,
     ),
+)
+
+RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _RNFE,
+    {_s: _c, _sE: 404},
+    (_me, _rI, _rT),
+    ((ERROR_MESSAGE, 1), (RESOURCE_ID, 1), (RESOURCE_TYPE, 1)),
 )

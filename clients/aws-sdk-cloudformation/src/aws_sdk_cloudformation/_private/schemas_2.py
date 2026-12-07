@@ -86,7 +86,6 @@ _SSN = "StackSetName"
 _Regi = "Regions"
 _OP = "OperationPreferences"
 _sT = "smithy.api#idempotencyToken"
-_OIPE = "OperationInProgressException"
 _SSNFE = "StackSetNotFoundException"
 _SRE = "StaleRequestException"
 _ESC = "EnableStackCreation"
@@ -109,9 +108,12 @@ _Act = "Active"
 _PM = "PermissionModels"
 _SM_ = "SERVICE_MANAGED"
 _SM__ = "SELF_MANAGED"
+_SSOB = "StackSetOutputBucket"
 _CSSI = "CreateStackSetInput"
 _ARARN = "AdministrationRoleARN"
 _PMe = "PermissionModel"
+_ERTB = "ExecutionRoleTemplateBody"
+_ERTU = "ExecutionRoleTemplateUrl"
 _SSI = "StackSetId"
 _CSSO = "CreateStackSetOutput"
 _NAEE = "NameAlreadyExistsException"
@@ -243,21 +245,6 @@ _EN = "ExportName"
 _SSS = "StackSetStatus"
 _ACTIVE = "ACTIVE"
 _SSNOI = "StackSetNameOrId"
-
-OPERATION_IN_PROGRESS_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _OIPE,
-    {
-        _smi: _c,
-        _sE: 409,
-        _aQE: MappingProxyType(
-            {"code": "OperationInProgressException", "httpResponseCode": 409}
-        ),
-    },
-    (_M,),
-    ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
 
 STACK_SET_NOT_FOUND_EXCEPTION: StaticSchema = (
     18,
@@ -402,6 +389,8 @@ PERMISSION_MODELS: StaticSchema = (
     ((-1, {_sV: _SM_}), (-1, {_sV: _SM__})),
 )
 
+STACK_SET_OUTPUT_BUCKET: StaticSchema = (3, n0, _SSOB, 0)
+
 CREATE_STACK_SET_INPUT: StaticSchema = (
     18,
     n0,
@@ -423,6 +412,9 @@ CREATE_STACK_SET_INPUT: StaticSchema = (
         _CA,
         _CRT,
         _ME,
+        _ERTB,
+        _ERTU,
+        _SSOB,
     ),
     (
         (lambda: schemas.STACK_SET_NAME, {_sO: None, _smit: None}),
@@ -440,6 +432,9 @@ CREATE_STACK_SET_INPUT: StaticSchema = (
         (lambda: schemas.CALL_AS, 0),
         (lambda: schemas.CLIENT_REQUEST_TOKEN, 2),
         (MANAGED_EXECUTION, 0),
+        (lambda: schemas.TEMPLATE_BODY, 0),
+        (lambda: schemas.TEMPLATE_URL, 0),
+        (STACK_SET_OUTPUT_BUCKET, 0),
     ),
 )
 
@@ -658,7 +653,7 @@ DELETE_STACK_INSTANCES: StaticOperationSchema = (
     (
         lambda: schemas.INVALID_OPERATION_EXCEPTION,
         lambda: schemas.OPERATION_ID_ALREADY_EXISTS_EXCEPTION,
-        OPERATION_IN_PROGRESS_EXCEPTION,
+        lambda: schemas.OPERATION_IN_PROGRESS_EXCEPTION,
         STACK_SET_NOT_FOUND_EXCEPTION,
         STALE_REQUEST_EXCEPTION,
     ),
@@ -685,7 +680,10 @@ DELETE_STACK_SET: StaticOperationSchema = (
     0,
     DELETE_STACK_SET_INPUT,
     DELETE_STACK_SET_OUTPUT,
-    (OPERATION_IN_PROGRESS_EXCEPTION, lambda: STACK_SET_NOT_EMPTY_EXCEPTION),
+    (
+        lambda: schemas.OPERATION_IN_PROGRESS_EXCEPTION,
+        lambda: STACK_SET_NOT_EMPTY_EXCEPTION,
+    ),
 )
 
 STACK_SET_NOT_EMPTY_EXCEPTION: StaticSchema = (

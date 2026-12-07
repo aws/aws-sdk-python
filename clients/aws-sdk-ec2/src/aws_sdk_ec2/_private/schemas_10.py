@@ -39,6 +39,7 @@ _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
+_TGA = "TransitGatewayAttachment"
 _VI = "VpcId"
 _vI = "vpcId"
 _Un = "Unsuccessful"
@@ -60,8 +61,9 @@ _iG = "internetGateway"
 _NI = "NetworkInterface"
 _Sub = "Subnet"
 _TGr = "TransitGateway"
-_TGA = "TransitGatewayAttachment"
 _RTe = "ResourceTypes"
+_IT = "InstanceType"
+_iT = "instanceType"
 _RNe = "RegionName"
 _Des = "Description"
 _ipv = "ipv4"
@@ -74,6 +76,7 @@ _cTl = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _ca = "cancelling"
 _SGIe = "SecurityGroupIds"
+_IIn = "InstanceIds"
 _SWD = "StartWeekDay"
 _SH = "StartHour"
 _EWD = "EndWeekDay"
@@ -123,6 +126,9 @@ _iop = "iops"
 _vT = "volumeType"
 _thr = "throughput"
 _VIR = "VolumeInitializationRate"
+_MAZC = "MultiAvailabilityZoneConfiguration"
+_mAZC = "multiAvailabilityZoneConfiguration"
+_par = "parquet"
 _ITnt = "InterruptionType"
 _ZSP = "ZeroSizePreference"
 _TIC = "TargetInstanceCount"
@@ -146,7 +152,30 @@ _vSo = "volumeSize"
 _vN = "virtualName"
 _eb = "ebs"
 _nD = "noDevice"
+_LTAO = "LaunchTemplateAndOverrides"
+_lTAO = "launchTemplateAndOverrides"
+_Li = "Lifecycle"
+_lif = "lifecycle"
+_CFIre = "CreateFleetInstance"
+_iIns = "instanceIds"
+_Pla = "Platform"
+_plat = "platform"
+_CFIS = "CreateFleetInstancesSet"
+_DFF = "DestinationFileFormat"
+_pt_ = "plain_text"
+_pt__ = "plain-text"
+_DOR = "DestinationOptionsRequest"
+_FF = "FileFormat"
+_HCPi = "HiveCompatiblePartitions"
+_PHP = "PerHourPartition"
 _LDT = "LogDestinationType"
+_cwl = "cloud_watch_logs"
+_cwl_ = "cloud-watch-logs"
+_s_ = "s3"
+_kdf = "kinesis_data_firehose"
+_kdf_ = "kinesis-data-firehose"
+_FLRI = "FlowLogResourceId"
+_FLRIl = "FlowLogResourceIds"
 _FLRT = "FlowLogsResourceType"
 _RNG = "RegionalNatGateway"
 _CN = "CoreNetwork"
@@ -403,15 +432,78 @@ _CIERVTO = "CreateIpamExternalResourceVerificationTokenOutput"
 _cCIERVTRo = "com.amazonaws.ec2#CreateIpamExternalResourceVerificationTokenResult"
 _iERVT = "ipamExternalResourceVerificationToken"
 _CIERVT = "CreateIpamExternalResourceVerificationToken"
-_Ri = "Rir"
-_CIIRAI = "CreateIpamInternetRegistryAssociationInput"
-_cCIIRAR = "com.amazonaws.ec2#CreateIpamInternetRegistryAssociationRequest"
-_OHr = "OrganizationHandle"
-_IIRA = "IpamInternetRegistryAssociation"
-_CIIRAO = "CreateIpamInternetRegistryAssociationOutput"
-_cCIIRARo = "com.amazonaws.ec2#CreateIpamInternetRegistryAssociationResult"
-_iIRA = "ipamInternetRegistryAssociation"
-_CIIRA = "CreateIpamInternetRegistryAssociation"
+
+CREATE_FLEET_INSTANCE: StaticSchema = (
+    18,
+    n0,
+    _CFIre,
+    0,
+    (_LTAO, _Li, _IIn, _IT, _Pla, _AZI, _AZ, _SIu),
+    (
+        (
+            lambda: schemas.LAUNCH_TEMPLATE_AND_OVERRIDES_RESPONSE,
+            {_aQN: _LTAO, _sN: _lTAO},
+        ),
+        (lambda: schemas.INSTANCE_LIFECYCLE, {_aQN: _Li, _sN: _lif}),
+        (lambda: schemas.INSTANCE_IDS_SET, {_aQN: _IIn, _sN: _iIns}),
+        (lambda: schemas.INSTANCE_TYPE, {_aQN: _IT, _sN: _iT}),
+        (lambda: schemas.PLATFORM_VALUES, {_aQN: _Pla, _sN: _plat}),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
+    ),
+)
+
+CREATE_FLEET_INSTANCES_SET: StaticSchema = (
+    16,
+    n0,
+    _CFIS,
+    0,
+    (_me,),
+    ((CREATE_FLEET_INSTANCE, {_sN: _i}),),
+)
+
+DESTINATION_FILE_FORMAT: StaticSchema = (
+    14,
+    n0,
+    _DFF,
+    0,
+    (_pt_, _par),
+    ((-1, {_sV: _pt__}), (-1, {_sV: _par})),
+)
+
+DESTINATION_OPTIONS_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _DOR,
+    0,
+    (_FF, _HCPi, _PHP),
+    (
+        (DESTINATION_FILE_FORMAT, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+LOG_DESTINATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _LDT,
+    0,
+    (_cwl, _s_, _kdf),
+    ((-1, {_sV: _cwl_}), (-1, {_sV: _s_}), (-1, {_sV: _kdf_})),
+)
+
+FLOW_LOG_RESOURCE_ID: StaticSchema = (3, n0, _FLRI, 0)
+
+FLOW_LOG_RESOURCE_IDS: StaticSchema = (
+    16,
+    n0,
+    _FLRIl,
+    0,
+    (_me,),
+    ((FLOW_LOG_RESOURCE_ID, {_sN: _i}),),
+)
 
 FLOW_LOGS_RESOURCE_TYPE: StaticSchema = (
     14,
@@ -500,15 +592,15 @@ CREATE_FLOW_LOGS_INPUT: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
-        (lambda: schemas.FLOW_LOG_RESOURCE_IDS, {_sN: _RIe, _sO: None, _smi: None}),
+        (FLOW_LOG_RESOURCE_IDS, {_sN: _RIe, _sO: None, _smi: None}),
         (FLOW_LOGS_RESOURCE_TYPE, {_sO: None, _smi: None}),
         (TRAFFIC_TYPE, 0),
-        (lambda: schemas.LOG_DESTINATION_TYPE, 0),
+        (LOG_DESTINATION_TYPE, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
         (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.DESTINATION_OPTIONS_REQUEST, 0),
+        (DESTINATION_OPTIONS_REQUEST, 0),
         (TAG_FIELD_SPECIFICATION_LIST_REQUEST, {_sN: _TFSa}),
     ),
 )
@@ -589,7 +681,7 @@ EBS_BLOCK_DEVICE: StaticSchema = (
     n0,
     _EBD,
     0,
-    (_DOT, _Io, _SIn, _VSol, _VT, _KKI, _Th, _OA, _AZ, _En, _VIR, _AZI, _ECI),
+    (_DOT, _Io, _SIn, _VSol, _VT, _KKI, _Th, _OA, _AZ, _MAZC, _En, _VIR, _AZI, _ECI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
         (lambda: schemas.INTEGER, {_aQN: _Io, _sN: _iop}),
@@ -600,6 +692,10 @@ EBS_BLOCK_DEVICE: StaticSchema = (
         (lambda: schemas.INTEGER, {_aQN: _Th, _sN: _thr}),
         (lambda: schemas.STRING, {_aQN: _OA, _sN: _oAu}),
         (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+        (
+            lambda: schemas.MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION,
+            {_aQN: _MAZC, _sN: _mAZC},
+        ),
         (lambda: schemas.BOOLEAN, {_aQN: _En, _sN: _enc}),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 0),
@@ -1423,40 +1519,4 @@ IPAM_EXTERNAL_RESOURCE_VERIFICATION_TOKEN: StaticSchema = (
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
         (IPAM_EXTERNAL_RESOURCE_VERIFICATION_TOKEN_STATE, {_aQN: _St, _sN: _st}),
     ),
-)
-
-CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CIIRAI,
-    {_sSI: _cCIIRAR, _sm: None},
-    (_DR, _IIp, _Ri, _OHr, _Des, _TSa, _CTl),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.IPAM_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.RIR, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.STRING, 2),
-    ),
-)
-
-CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CIIRAO,
-    {_sSI: _cCIIRARo, _smit: None},
-    (_IIRA,),
-    ((lambda: schemas.IPAM_INTERNET_REGISTRY_ASSOCIATION, {_aQN: _IIRA, _sN: _iIRA}),),
-)
-
-CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION: StaticOperationSchema = (
-    23,
-    n0,
-    _CIIRA,
-    0,
-    CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_INPUT,
-    CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_OUTPUT,
-    (),
 )

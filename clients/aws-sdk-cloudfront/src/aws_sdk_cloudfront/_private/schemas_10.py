@@ -41,6 +41,8 @@ _FCu = "FunctionConfig"
 _CFC = "ConnectionFunctionConfig"
 _CFCo = "ConnectionFunctionCode"
 _CFS = "ConnectionFunctionSummary"
+_VF = "ViewerFallback"
+_DI = "DistributionId"
 _IE = "Ipv6Enabled"
 _CG = "ConnectionGroup"
 _CDPC = "ContinuousDeploymentPolicyConfig"
@@ -48,8 +50,8 @@ _CDP = "ContinuousDeploymentPolicy"
 _Cu = "Customizations"
 _Do = "Domain"
 _MCR = "ManagedCertificateRequest"
+_ODT = "OnDomainTakeover"
 _Para = "Parameters"
-_DIi = "DistributionId"
 _Dom = "Domains"
 _CGI = "ConnectionGroupId"
 _DT = "DistributionTenant"
@@ -321,13 +323,14 @@ UPDATE_CONNECTION_GROUP_INPUT: StaticSchema = (
     n0,
     _UCGI,
     {_sSI: _cUCGR, _smit: None},
-    (_Id, _IE, _IM, _AILI, _E),
+    (_Id, _IE, _IM, _AILI, _E, _VF),
     (
         (lambda: schemas.STRING, 9),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, {_sH: _IM_, _smi: None}),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VIEWER_FALLBACK, 0),
     ),
 )
 
@@ -458,6 +461,7 @@ UPDATE_DISTRIBUTION: StaticOperationSchema = (
         lambda: schemas.ACCESS_DENIED,
         lambda: schemas.CNAME_ALREADY_EXISTS,
         lambda: schemas.CONTINUOUS_DEPLOYMENT_POLICY_IN_USE,
+        lambda: schemas.ENTITY_LIMIT_EXCEEDED,
         lambda: schemas.ENTITY_NOT_FOUND,
         lambda: (
             schemas.ILLEGAL_FIELD_LEVEL_ENCRYPTION_CONFIG_ASSOCIATION_WITH_CACHE_BEHAVIOR
@@ -534,7 +538,7 @@ UPDATE_DISTRIBUTION_TENANT_INPUT: StaticSchema = (
     n0,
     _UDTI,
     {_sSI: _cUDTR, _smit: None},
-    (_Id, _DIi, _Dom, _Cu, _Para, _CGI, _IM, _MCR, _E),
+    (_Id, _DI, _Dom, _Cu, _Para, _CGI, _IM, _MCR, _E, _ODT),
     (
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, 0),
@@ -545,6 +549,7 @@ UPDATE_DISTRIBUTION_TENANT_INPUT: StaticSchema = (
         (lambda: schemas.STRING, {_sH: _IM_, _smi: None}),
         (lambda: schemas.MANAGED_CERTIFICATE_REQUEST, 0),
         (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.ON_DOMAIN_TAKEOVER, 0),
     ),
 )
 
@@ -732,9 +737,11 @@ UPDATE_DOMAIN_ASSOCIATION: StaticOperationSchema = (
     UPDATE_DOMAIN_ASSOCIATION_OUTPUT,
     (
         lambda: schemas.ACCESS_DENIED,
+        lambda: schemas.ENTITY_LIMIT_EXCEEDED,
         lambda: schemas.ENTITY_NOT_FOUND,
         lambda: schemas.ILLEGAL_UPDATE,
         lambda: schemas.INVALID_ARGUMENT,
+        lambda: schemas.INVALID_ASSOCIATION,
         lambda: schemas.INVALID_IF_MATCH_VERSION,
         lambda: schemas.PRECONDITION_FAILED,
     ),

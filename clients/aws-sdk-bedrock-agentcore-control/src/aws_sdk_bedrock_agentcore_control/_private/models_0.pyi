@@ -128,6 +128,9 @@ from ..models import (
     PermissionsConfigurationDict,
     PolicyDefinition,
     PolicyDefinitionDict,
+    PolicyInformationProviderConfiguration,
+    PolicyInformationProviderCredentialProvider,
+    PolicyInformationProviderCredentialProviderDict,
     PortRange,
     PortRangeDict,
     PrivateEndpoint,
@@ -193,6 +196,8 @@ from ..models import (
     SummaryOverrideConfigurationInputDict,
     SummaryOverrideConsolidationConfigurationInput,
     SummaryOverrideConsolidationConfigurationInputDict,
+    SvidCredentialProvider,
+    SvidCredentialProviderDict,
     SynchronizationConfiguration,
     SynchronizationConfigurationDict,
     SystemManagedBlock,
@@ -415,10 +420,10 @@ class AgentInsightStoreEncryptionConfiguration(_SerdeShape):
     """Specifies the encryption mode used to protect new Agent Insights."""
     kms_key_arn: str | None = ...
     """
-    Specifies the Amazon Resource Name (ARN) of the customer managed AWS KMS
-    key that you use to encrypt new Agent Insights. This field is required
-    when `mode` is `CUSTOMER_MANAGED_KMS` and cannot be specified when
-    `mode` is `AWS_OWNED_KMS_KEY`.
+    Specifies the Amazon Resource Name (ARN) of the customer managed Amazon
+    Web Services KMS key that you use to encrypt new Agent Insights. This
+    field is required when `mode` is `CUSTOMER_MANAGED_KMS` and cannot be
+    specified when `mode` is `AWS_OWNED_KMS_KEY`.
     """
 
 class AgentInsightStoreEncryptionConfigurationDict(TypedDict, total=False):
@@ -428,10 +433,10 @@ class AgentInsightStoreEncryptionConfigurationDict(TypedDict, total=False):
     """Specifies the encryption mode used to protect new Agent Insights."""
     kms_key_arn: str | None
     """
-    Specifies the Amazon Resource Name (ARN) of the customer managed AWS KMS
-    key that you use to encrypt new Agent Insights. This field is required
-    when `mode` is `CUSTOMER_MANAGED_KMS` and cannot be specified when
-    `mode` is `AWS_OWNED_KMS_KEY`.
+    Specifies the Amazon Resource Name (ARN) of the customer managed Amazon
+    Web Services KMS key that you use to encrypt new Agent Insights. This
+    field is required when `mode` is `CUSTOMER_MANAGED_KMS` and cannot be
+    specified when `mode` is `AWS_OWNED_KMS_KEY`.
     """
 
 class AgentInsightStoreEncryptionMode(UnknownEnumMixin, StrEnum):
@@ -441,11 +446,12 @@ class AgentInsightStoreEncryptionMode(UnknownEnumMixin, StrEnum):
 
     AWS_OWNED_KMS_KEY
 
-    :   Uses an AWS owned key.
+    :   Uses an Amazon Web Services owned key.
 
     CUSTOMER_MANAGED_KMS
 
-    :   Uses a customer managed AWS Key Management Service (AWS KMS) key.
+    :   Uses a customer managed Amazon Web Services Key Management Service
+        (Amazon Web Services KMS) key.
     """
 
     AWS_OWNED_KMS_KEY = "AWS_OWNED_KMS_KEY"
@@ -544,6 +550,16 @@ class AgentRuntime(_SerdeShape):
     """The timestamp when the agent runtime was last updated."""
     status: str
     """The current status of the agent runtime."""
+
+class AgentRuntimeArchitecture(UnknownEnumMixin, StrEnum):
+    """
+    The CPU architecture the AgentCore Runtime runs on. Immutable after
+    creation. The X86_64 architecture is supported only with Runtime
+    platform version V2.
+    """
+
+    ARM64 = "ARM64"
+    X86_64 = "X86_64"
 
 @dataclass
 class AgentRuntimeArtifactContainerConfiguration(_SerdeShape):
@@ -645,6 +661,16 @@ class AgentRuntimeEndpointStatus(UnknownEnumMixin, StrEnum):
     READY = "READY"
     DELETING = "DELETING"
     DELETE_FAILED = "DELETE_FAILED"
+
+class AgentRuntimeQuarantineStatus(UnknownEnumMixin, StrEnum):
+    """The quarantine status of an AgentCore Runtime or endpoint."""
+
+    QUARANTINING = "QUARANTINING"
+    """Quarantine is being applied."""
+    QUARANTINED = "QUARANTINED"
+    """The resource is quarantined and can't be invoked."""
+    UNQUARANTINING = "UNQUARANTINING"
+    """The quarantine is being lifted."""
 
 class AgentRuntimeStatus(UnknownEnumMixin, StrEnum):
     CREATING = "CREATING"
@@ -775,6 +801,132 @@ class AllowedWorkloadConfigurationDict(TypedDict, total=False):
     """
     workload_identities: Sequence[str] | None
     """The list of workload identities that are allowed to invoke the target."""
+
+@dataclass(kw_only=True)
+class AmazonPayConfigurationInput(_SerdeShape):
+    """
+    Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP).
+    The merchant grants SP access in Seller Central out of band, then shares
+    merchantId, storeId, and authorizationToken: either the MWSAuthToken
+    (amzn.mws.) from the grant, or the delegated token from the V2
+    authorization-token exchange. The vend exchanges an MWSAuthToken with
+    the AgentCore Payments live SP key, signs each call
+    (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend request,
+    and sends the delegated token in the X-Amz-Pay-AuthToken header.
+    https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+    """
+
+    merchant_id: str
+    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    store_id: str
+    """Amazon Pay client store ID of the merchant's store."""
+    authorization_token: str = ...
+    """
+    Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually
+    exclusive with authorizationTokenConfig. AgentCore stores it as given
+    and exchanges an MWSAuthToken at vend.
+    """
+    authorization_token_source: str | None = ...
+    """
+    Where the authorization token is stored: MANAGED by AgentCore or
+    EXTERNAL in your Secrets Manager secret.
+    """
+    authorization_token_config: SecretReference | None = ...
+    """
+    Reference to your Secrets Manager secret that holds the authorization
+    token (EXTERNAL). Mutually exclusive with authorizationToken.
+    """
+    environment: str
+    """Amazon Pay environment: LIVE or SANDBOX."""
+    amazon_pay_region: str
+    """
+    The Amazon Pay region the merchant's authorization token belongs to (NA
+    or EU). AgentCore uses it to pick the Amazon Pay API host and the
+    x-amz-pay-region value.
+    """
+
+class AmazonPayConfigurationInputDict(TypedDict, total=False):
+    """Dictionary form of `AmazonPayConfigurationInput`."""
+
+    merchant_id: Required[str]
+    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    store_id: Required[str]
+    """Amazon Pay client store ID of the merchant's store."""
+    authorization_token: str | None
+    """
+    Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually
+    exclusive with authorizationTokenConfig. AgentCore stores it as given
+    and exchanges an MWSAuthToken at vend.
+    """
+    authorization_token_source: str | None
+    """
+    Where the authorization token is stored: MANAGED by AgentCore or
+    EXTERNAL in your Secrets Manager secret.
+    """
+    authorization_token_config: SecretReference | SecretReferenceDict | None
+    """
+    Reference to your Secrets Manager secret that holds the authorization
+    token (EXTERNAL). Mutually exclusive with authorizationToken.
+    """
+    environment: Required[str]
+    """Amazon Pay environment: LIVE or SANDBOX."""
+    amazon_pay_region: Required[str]
+    """
+    The Amazon Pay region the merchant's authorization token belongs to (NA
+    or EU). AgentCore uses it to pick the Amazon Pay API host and the
+    x-amz-pay-region value.
+    """
+
+@dataclass(kw_only=True)
+class AmazonPayConfigurationOutput(_SerdeShape):
+    """
+    Amazon Pay configuration output with secret ARNs. No SP key pair
+    (service-owned) and no raw token value.
+    """
+
+    merchant_id: str
+    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    store_id: str
+    """Amazon Pay client store ID of the merchant's store."""
+    authorization_token_arn: Secret
+    """ARN of the secret that holds the authorization token."""
+    authorization_token_json_key: str | None = ...
+    """
+    JSON key of the authorization token inside the secret value, for an
+    EXTERNAL secret.
+    """
+    authorization_token_source: str | None = ...
+    """
+    Where the authorization token is stored: MANAGED by AgentCore or
+    EXTERNAL in your Secrets Manager secret.
+    """
+    environment: str
+    """Amazon Pay environment: LIVE or SANDBOX."""
+    amazon_pay_region: str | None = ...
+    """
+    The Amazon Pay region the merchant's authorization token belongs to (NA
+    or EU).
+    """
+
+class AmazonPayEnvironmentType(UnknownEnumMixin, StrEnum):
+    """
+    Amazon Pay API environment. LIVE for production (pay-api.amazon.com) and
+    SANDBOX for test (pay-api.amazon.com/sandbox). The mode is not encoded
+    in the delegated token, so the merchant declares it.
+    """
+
+    LIVE = "LIVE"
+    """Production (pay-api.amazon.com)."""
+    SANDBOX = "SANDBOX"
+    """Test (pay-api.amazon.com/sandbox)."""
+
+class AmazonPayRegionType(UnknownEnumMixin, StrEnum):
+    """Amazon Pay region. Picks the API host and the x-amz-pay-region value."""
+
+    NA = "NA"
+    """North America (pay-api.amazon.com)."""
+    EU = "EU"
+    """Europe (pay-api.amazon.eu)."""
 
 @dataclass(kw_only=True)
 class ApiGatewayTargetConfiguration(_SerdeShape):
@@ -1179,6 +1331,33 @@ class AuthorizingClaimMatchValueTypeDict(TypedDict, total=False):
     """
     Defines the relationship between the claim field value and the value or
     values you're matching for.
+    """
+
+@dataclass(kw_only=True)
+class AwsBillingConnectorConfiguration(_SerdeShape):
+    """
+    The configuration for an Amazon Web Services Billing payment connector.
+    Payments made through an Amazon Web Services Billing payment connector
+    are charged to the Amazon Web Services account that owns the payment
+    manager, and appear on that account's Amazon Web Services bill as
+    Amazon Web Services Marketplace charges.
+    """
+
+    iam_role_arn: str
+    """
+    The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace
+    service-linked role in the account that owns the payment manager. The
+    service sets this value when it creates the connector.
+    """
+
+class AwsBillingConnectorConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `AwsBillingConnectorConfiguration`."""
+
+    iam_role_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace
+    service-linked role in the account that owns the payment manager. The
+    service sets this value when it creates the connector.
     """
 
 @dataclass(kw_only=True)
@@ -3103,6 +3282,55 @@ class ContentType(UnknownEnumMixin, StrEnum):
     MEMORY_RECORDS = "MEMORY_RECORDS"
 
 @dataclass(kw_only=True)
+class CpuConfiguration(_SerdeShape):
+    """The CPU configuration for an AgentCore Runtime."""
+
+    architecture: str
+    """The CPU architecture for the AgentCore Runtime."""
+
+class CpuConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `CpuConfiguration`."""
+
+    architecture: Required[str]
+    """The CPU architecture for the AgentCore Runtime."""
+
+@dataclass(kw_only=True)
+class CpuOptions(_SerdeShape):
+    """
+    The CPU configuration for capacity provider instances, including nested
+    virtualization.
+    """
+
+    nested_virtualization: str | None = ...
+    """
+    Specifies whether your agents can use hardware virtualization on their
+    instances. The following values are possible:
+
+    - `ENABLED` -- Your agents can use hardware virtualization on their
+      instances. To use this value, choose the `LINUX_X86_64` operating
+      system and instance types that support nested virtualization.
+
+    - `DISABLED` -- Your agents can't use hardware virtualization on their
+      instances. This is the default.
+    """
+
+class CpuOptionsDict(TypedDict, total=False):
+    """Dictionary form of `CpuOptions`."""
+
+    nested_virtualization: str | None
+    """
+    Specifies whether your agents can use hardware virtualization on their
+    instances. The following values are possible:
+
+    - `ENABLED` -- Your agents can use hardware virtualization on their
+      instances. To use this value, choose the `LINUX_X86_64` operating
+      system and instance types that support nested virtualization.
+
+    - `DISABLED` -- Your agents can't use hardware virtualization on their
+      instances. This is the default.
+    """
+
+@dataclass(kw_only=True)
 class CreateAgentRuntimeEndpointInput(_SerdeShape):
     """Dataclass for CreateAgentRuntimeEndpointInput structure."""
 
@@ -3242,6 +3470,13 @@ class CreateAgentRuntimeInput(_SerdeShape):
     type, which provisions Amazon Web Services managed compute in your
     account.
     """
+    cpu_configurations: list[CpuConfiguration] | None = ...
+    """
+    The CPU configurations for the AgentCore Runtime. Defaults to a single
+    ARM64 configuration when omitted. At most one entry is permitted.
+    Immutable after creation. Supported only with Runtime platform version
+    V2.
+    """
     tags: dict[str, str] | None = ...
     """
     A map of tag keys and values to assign to the agent runtime. Tags enable
@@ -3262,6 +3497,16 @@ class CreateAgentRuntimeInput(_SerdeShape):
     The resource configurations for the AgentCore Runtime, such as the
     minimum amount of memory to allocate to the runtime. You can specify at
     most one resource configuration.
+    """
+    workload_identity_template_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of a workload identity template that
+    gives the AgentCore Runtime an identity, so that the agent's AWS calls
+    carry that identity. The template must be in your own account or owned
+    by your organization, and you need the
+    `iam:PassWorkloadIdentityTemplate` permission to pass it. Supported only
+    on a runtime that uses platform version V2 or the Instances compute
+    type. Agent and workload identity is in preview.
     """
 
 class CreateAgentRuntimeInputDict(TypedDict, total=False):
@@ -3330,6 +3575,13 @@ class CreateAgentRuntimeInputDict(TypedDict, total=False):
     type, which provisions Amazon Web Services managed compute in your
     account.
     """
+    cpu_configurations: Sequence[CpuConfiguration | CpuConfigurationDict] | None
+    """
+    The CPU configurations for the AgentCore Runtime. Defaults to a single
+    ARM64 configuration when omitted. At most one entry is permitted.
+    Immutable after creation. Supported only with Runtime platform version
+    V2.
+    """
     tags: Mapping[str, str] | None
     """
     A map of tag keys and values to assign to the agent runtime. Tags enable
@@ -3353,6 +3605,16 @@ class CreateAgentRuntimeInputDict(TypedDict, total=False):
     minimum amount of memory to allocate to the runtime. You can specify at
     most one resource configuration.
     """
+    workload_identity_template_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of a workload identity template that
+    gives the AgentCore Runtime an identity, so that the agent's AWS calls
+    carry that identity. The template must be in your own account or owned
+    by your organization, and you need the
+    `iam:PassWorkloadIdentityTemplate` permission to pass it. Supported only
+    on a runtime that uses platform version V2 or the Instances compute
+    type. Agent and workload identity is in preview.
+    """
 
 @dataclass(kw_only=True)
 class CreateAgentRuntimeOutput(_SerdeShape):
@@ -3362,6 +3624,11 @@ class CreateAgentRuntimeOutput(_SerdeShape):
     """The Amazon Resource Name (ARN) of the AgentCore Runtime."""
     workload_identity_details: WorkloadIdentityDetails | None = ...
     """The workload identity details for the AgentCore Runtime."""
+    workload_identity_template_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the workload identity template that
+    the AgentCore Runtime uses.
+    """
     agent_runtime_id: str
     """The unique identifier of the AgentCore Runtime."""
     agent_runtime_version: str
@@ -4521,6 +4788,13 @@ class CreateGatewayInput(_SerdeShape):
     discovery URLs instead of the inbound Host header. Specify this when
     clients reach the gateway through your own proxy or custom domain.
     """
+    workload_identity_template_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the IAM workload identity template for
+    the gateway. The template defines the workload identity format of the
+    gateway and grants permission for the gateway to render the workload
+    identity.
+    """
 
 class CreateGatewayInputDict(TypedDict, total=False):
     """Dictionary form of `CreateGatewayInput`."""
@@ -4613,6 +4887,13 @@ class CreateGatewayInputDict(TypedDict, total=False):
     discovery URLs instead of the inbound Host header. Specify this when
     clients reach the gateway through your own proxy or custom domain.
     """
+    workload_identity_template_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of the IAM workload identity template for
+    the gateway. The template defines the workload identity format of the
+    gateway and grants permission for the gateway to render the workload
+    identity.
+    """
 
 @dataclass(kw_only=True)
 class CreateGatewayOutput(_SerdeShape):
@@ -4687,6 +4968,13 @@ class CreateGatewayOutput(_SerdeShape):
     """
     The public domain names that the gateway advertises in its OAuth
     discovery URLs instead of the inbound Host header.
+    """
+    workload_identity_template_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the IAM workload identity template for
+    the gateway. The template defines the workload identity format of the
+    gateway and grants permission for the gateway to render the workload
+    identity.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -5788,13 +6076,16 @@ class CreatePaymentConnectorInput(_SerdeShape):
     The type of payment connector, which determines the payment provider
     integration.
     """
-    credential_provider_configurations: (
-        list[CredentialsProviderConfiguration] | None
-    ) = ...
+    credential_provider_configurations: list[CredentialsProviderConfiguration] = ...
     """
     The credential provider configurations for the payment connector. These
     configurations specify how the connector authenticates with the payment
     provider.
+
+    For an `AwsBilling` payment connector, omit this parameter or specify an
+    empty list. The service uses the Amazon Web Services Marketplace
+    service-linked role in your account, which must exist before you create
+    the connector, and you must have permission to call `iam:GetRole` on it.
     """
     provision_mode: str | None = ...
     """
@@ -5836,15 +6127,21 @@ class CreatePaymentConnectorInputDict(TypedDict, total=False):
     The type of payment connector, which determines the payment provider
     integration.
     """
-    credential_provider_configurations: Required[
+    credential_provider_configurations: (
         Sequence[
             CredentialsProviderConfiguration | CredentialsProviderConfigurationDict
         ]
-    ]
+        | None
+    )
     """
     The credential provider configurations for the payment connector. These
     configurations specify how the connector authenticates with the payment
     provider.
+
+    For an `AwsBilling` payment connector, omit this parameter or specify an
+    empty list. The service uses the Amazon Web Services Marketplace
+    service-linked role in your account, which must exist before you create
+    the connector, and you must have permission to call `iam:GetRole` on it.
     """
     provision_mode: str | None
     """
@@ -6142,6 +6439,40 @@ class CreatePolicyEngineInput(_SerdeShape):
     enable you to categorize your resources in different ways, for example,
     by purpose, owner, or environment.
     """
+    policy_information_provider_configuration: (
+        dict[str, CreatePolicyInformationProviderConfiguration] | None
+    ) = ...
+    """
+    The third-party guardrail providers to register on the policy engine,
+    keyed by provider ID. After you register a provider, the policies in the
+    policy engine can call its checks in a guardrails condition block
+    (`when guardrails` or `unless guardrails`). Valid provider IDs:
+
+    CheckPoint
+
+    :   Check Point AI Guardrails
+
+    Netskope
+
+    :   Netskope AI Guardrails
+
+    PromptSecurity
+
+    :   Prompt Security
+
+    Rubrik
+
+    :   Rubrik Agent Cloud
+
+    Zscaler
+
+    :   Zscaler AI Guard
+
+    For more information about each provider, see [Supported
+    providers](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers).
+    Amazon Bedrock Guardrails (`BedrockGuardrails`) is a built-in provider
+    on every policy engine. You can't include it in this map.
+    """
 
 class CreatePolicyEngineInputDict(TypedDict, total=False):
     """Dictionary form of `CreatePolicyEngineInput`."""
@@ -6180,6 +6511,45 @@ class CreatePolicyEngineInputDict(TypedDict, total=False):
     A map of tag keys and values to assign to an AgentCore Policy. Tags
     enable you to categorize your resources in different ways, for example,
     by purpose, owner, or environment.
+    """
+    policy_information_provider_configuration: (
+        Mapping[
+            str,
+            CreatePolicyInformationProviderConfiguration
+            | CreatePolicyInformationProviderConfigurationDict,
+        ]
+        | None
+    )
+    """
+    The third-party guardrail providers to register on the policy engine,
+    keyed by provider ID. After you register a provider, the policies in the
+    policy engine can call its checks in a guardrails condition block
+    (`when guardrails` or `unless guardrails`). Valid provider IDs:
+
+    CheckPoint
+
+    :   Check Point AI Guardrails
+
+    Netskope
+
+    :   Netskope AI Guardrails
+
+    PromptSecurity
+
+    :   Prompt Security
+
+    Rubrik
+
+    :   Rubrik Agent Cloud
+
+    Zscaler
+
+    :   Zscaler AI Guard
+
+    For more information about each provider, see [Supported
+    providers](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers).
+    Amazon Bedrock Guardrails (`BedrockGuardrails`) is a built-in provider
+    on every policy engine. You can't include it in this map.
     """
 
 @dataclass(kw_only=True)
@@ -6233,12 +6603,115 @@ class CreatePolicyEngineOutput(_SerdeShape):
     details about any failures or the current state of the policy engine
     creation process.
     """
+    policy_information_provider_configuration: (
+        dict[str, PolicyInformationProviderConfiguration] | None
+    ) = ...
+    """
+    The guardrail providers registered on the new policy engine, keyed by
+    provider ID. They include the third-party providers from the request and
+    the built-in `BedrockGuardrails` provider.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
     recover the request identifiers a service's support team needs in order
     to investigate a call. Members of the metadata are individually
     optional.
+    """
+
+@dataclass(kw_only=True)
+class CreatePolicyInformationProviderConfiguration(_SerdeShape):
+    """
+    Specifies a third-party guardrail provider to register when you create a
+    policy engine. It includes the API key credential provider that stores
+    your provider API key and, optionally, the URL of your provider
+    endpoint.
+    """
+
+    credential_provider: PolicyInformationProviderCredentialProvider
+    """
+    The credential provider that the policy engine uses to call the
+    provider. Specify the API key credential provider in AgentCore Identity
+    that stores your provider API key.
+    """
+    url: str | None = ...
+    """
+    The URL of your provider endpoint. If you omit it, `CheckPoint`,
+    `PromptSecurity`, and `Zscaler` use their default URL. Netskope and
+    Rubrik have no default URL, so you must specify it. The URL must use
+    HTTPS and must not include a port. Its host name must match the
+    provider:
+
+    CheckPoint
+
+    :   `https://api.lakera.ai`, which is also the default.
+
+    Netskope
+
+    :   The API URL of your Netskope tenant,
+        `https://`*`tenant`*`.goskope.com/api/v2`. Required.
+
+    PromptSecurity
+
+    :   The regional host name of your Prompt Security tenant,
+        `https://`*`region`*`.prompt.security`. The default is
+        `https://useast.prompt.security`.
+
+    Rubrik
+
+    :   The moderation webhook URL of your Rubrik Agent Cloud tenant, on a
+        host name such as `webhooks.air-prod.predibase.com`. Required.
+
+    Zscaler
+
+    :   `https://api.zseclipse.net`, which is the default, or a regional
+        host name such as `https://api.us1.zseclipse.net`.
+    """
+
+class CreatePolicyInformationProviderConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `CreatePolicyInformationProviderConfiguration`."""
+
+    credential_provider: Required[
+        PolicyInformationProviderCredentialProvider
+        | PolicyInformationProviderCredentialProviderDict
+    ]
+    """
+    The credential provider that the policy engine uses to call the
+    provider. Specify the API key credential provider in AgentCore Identity
+    that stores your provider API key.
+    """
+    url: str | None
+    """
+    The URL of your provider endpoint. If you omit it, `CheckPoint`,
+    `PromptSecurity`, and `Zscaler` use their default URL. Netskope and
+    Rubrik have no default URL, so you must specify it. The URL must use
+    HTTPS and must not include a port. Its host name must match the
+    provider:
+
+    CheckPoint
+
+    :   `https://api.lakera.ai`, which is also the default.
+
+    Netskope
+
+    :   The API URL of your Netskope tenant,
+        `https://`*`tenant`*`.goskope.com/api/v2`. Required.
+
+    PromptSecurity
+
+    :   The regional host name of your Prompt Security tenant,
+        `https://`*`region`*`.prompt.security`. The default is
+        `https://useast.prompt.security`.
+
+    Rubrik
+
+    :   The moderation webhook URL of your Rubrik Agent Cloud tenant, on a
+        host name such as `webhooks.air-prod.predibase.com`. Required.
+
+    Zscaler
+
+    :   `https://api.zseclipse.net`, which is the default, or a regional
+        host name such as `https://api.us1.zseclipse.net`.
     """
 
 @dataclass(kw_only=True)
@@ -6779,6 +7252,15 @@ class CredentialProviderIamCredentialProvider(_SerdeShape):
     value: IamCredentialProvider
 
 @dataclass
+class CredentialProviderSvidCredentialProvider(_SerdeShape):
+    """
+    The JSON Web Token SVID (JWT-SVID) credential provider. This provider
+    uses a JWT-SVID to authenticate with the target endpoint.
+    """
+
+    value: SvidCredentialProvider
+
+@dataclass
 class CredentialProviderUnknown(_SerdeShape):
     """
     Represents an unknown variant. If you receive this value, you will need
@@ -6792,6 +7274,7 @@ CredentialProvider = Union[
     CredentialProviderOauthCredentialProvider
     | CredentialProviderApiKeyCredentialProvider
     | CredentialProviderIamCredentialProvider
+    | CredentialProviderSvidCredentialProvider
     | CredentialProviderUnknown
 ]
 """
@@ -6825,10 +7308,18 @@ class CredentialProviderIamCredentialProviderDict(TypedDict):
     SigV4 signing to access the target endpoint.
     """
 
+class CredentialProviderSvidCredentialProviderDict(TypedDict):
+    svid_credential_provider: SvidCredentialProvider | SvidCredentialProviderDict
+    """
+    The JSON Web Token SVID (JWT-SVID) credential provider. This provider
+    uses a JWT-SVID to authenticate with the target endpoint.
+    """
+
 CredentialProviderDict = Union[
     CredentialProviderOauthCredentialProviderDict
     | CredentialProviderApiKeyCredentialProviderDict
     | CredentialProviderIamCredentialProviderDict
+    | CredentialProviderSvidCredentialProviderDict
 ]
 """Dictionary form of `CredentialProvider`, setting exactly one variant."""
 
@@ -6870,6 +7361,7 @@ class CredentialProviderType(UnknownEnumMixin, StrEnum):
     API_KEY = "API_KEY"
     CALLER_IAM_CREDENTIALS = "CALLER_IAM_CREDENTIALS"
     JWT_PASSTHROUGH = "JWT_PASSTHROUGH"
+    JWT_SVID = "JWT_SVID"
 
 class CredentialProviderVendorType(UnknownEnumMixin, StrEnum):
     GOOGLE_OAUTH2 = "GoogleOauth2"
@@ -6956,6 +7448,44 @@ class CredentialsProviderConfigurationStripePrivy(_SerdeShape):
     value: PaymentCredentialProviderConfiguration
 
 @dataclass
+class CredentialsProviderConfigurationStripe(_SerdeShape):
+    """
+    Configuration for a payment credential provider that stores
+    authentication credentials for a payment provider.
+    """
+
+    value: PaymentCredentialProviderConfiguration
+
+@dataclass
+class CredentialsProviderConfigurationPayPal(_SerdeShape):
+    """
+    Configuration for a payment credential provider that stores
+    authentication credentials for a payment provider.
+    """
+
+    value: PaymentCredentialProviderConfiguration
+
+@dataclass
+class CredentialsProviderConfigurationAmazonPay(_SerdeShape):
+    """
+    Configuration for a payment credential provider that stores
+    authentication credentials for a payment provider.
+    """
+
+    value: PaymentCredentialProviderConfiguration
+
+@dataclass
+class CredentialsProviderConfigurationAwsBilling(_SerdeShape):
+    """
+    The configuration for an Amazon Web Services Billing payment connector.
+    The service sets this configuration when it creates the connector and
+    returns it in responses. Don't specify it when you create an Amazon Web
+    Services Billing payment connector.
+    """
+
+    value: AwsBillingConnectorConfiguration
+
+@dataclass
 class CredentialsProviderConfigurationUnknown(_SerdeShape):
     """
     Represents an unknown variant. If you receive this value, you will need
@@ -6968,11 +7498,17 @@ class CredentialsProviderConfigurationUnknown(_SerdeShape):
 CredentialsProviderConfiguration = Union[
     CredentialsProviderConfigurationCoinbaseCDP
     | CredentialsProviderConfigurationStripePrivy
+    | CredentialsProviderConfigurationStripe
+    | CredentialsProviderConfigurationPayPal
+    | CredentialsProviderConfigurationAmazonPay
+    | CredentialsProviderConfigurationAwsBilling
     | CredentialsProviderConfigurationUnknown
 ]
 """
-The credential provider configuration for a payment connector. Specifies
-the payment provider type and its associated credential provider.
+The configuration for a payment connector. Specifies the payment
+provider type and either its associated credential provider or, for an
+Amazon Web Services Billing payment connector, its billing
+configuration.
 """
 
 class _CredentialsProviderConfigurationDeserializer:
@@ -7000,9 +7536,52 @@ class CredentialsProviderConfigurationStripePrivyDict(TypedDict):
     connector.
     """
 
+class CredentialsProviderConfigurationStripeDict(TypedDict):
+    stripe: (
+        PaymentCredentialProviderConfiguration
+        | PaymentCredentialProviderConfigurationDict
+    )
+    """
+    Configuration for a payment credential provider that stores
+    authentication credentials for a payment provider.
+    """
+
+class CredentialsProviderConfigurationPayPalDict(TypedDict):
+    pay_pal: (
+        PaymentCredentialProviderConfiguration
+        | PaymentCredentialProviderConfigurationDict
+    )
+    """
+    Configuration for a payment credential provider that stores
+    authentication credentials for a payment provider.
+    """
+
+class CredentialsProviderConfigurationAmazonPayDict(TypedDict):
+    amazon_pay: (
+        PaymentCredentialProviderConfiguration
+        | PaymentCredentialProviderConfigurationDict
+    )
+    """
+    Configuration for a payment credential provider that stores
+    authentication credentials for a payment provider.
+    """
+
+class CredentialsProviderConfigurationAwsBillingDict(TypedDict):
+    aws_billing: AwsBillingConnectorConfiguration | AwsBillingConnectorConfigurationDict
+    """
+    The configuration for an Amazon Web Services Billing payment connector.
+    The service sets this configuration when it creates the connector and
+    returns it in responses. Don't specify it when you create an Amazon Web
+    Services Billing payment connector.
+    """
+
 CredentialsProviderConfigurationDict = Union[
     CredentialsProviderConfigurationCoinbaseCDPDict
     | CredentialsProviderConfigurationStripePrivyDict
+    | CredentialsProviderConfigurationStripeDict
+    | CredentialsProviderConfigurationPayPalDict
+    | CredentialsProviderConfigurationAmazonPayDict
+    | CredentialsProviderConfigurationAwsBillingDict
 ]
 """
 Dictionary form of `CredentialsProviderConfiguration`, setting exactly
@@ -9061,299 +9640,3 @@ class DeletePaymentCredentialProviderInputDict(TypedDict, total=False):
 
     name: Required[str]
     """The name of the payment credential provider to delete."""
-
-@dataclass(kw_only=True)
-class DeletePaymentCredentialProviderOutput(_SerdeShape):
-    """Dataclass for DeletePaymentCredentialProviderOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeletePaymentManagerInput(_SerdeShape):
-    """Dataclass for DeletePaymentManagerInput structure."""
-
-    payment_manager_id: str | None = ...
-    """The unique identifier of the payment manager to delete."""
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If you don't specify this field, a
-    value is randomly generated for you. If this token matches a previous
-    request, the service ignores the request, but doesn't return an error.
-    For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-
-class DeletePaymentManagerInputDict(TypedDict, total=False):
-    """Dictionary form of `DeletePaymentManagerInput`."""
-
-    payment_manager_id: Required[str]
-    """The unique identifier of the payment manager to delete."""
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier to ensure that the API request
-    completes no more than one time. If you don't specify this field, a
-    value is randomly generated for you. If this token matches a previous
-    request, the service ignores the request, but doesn't return an error.
-    For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-
-@dataclass(kw_only=True)
-class DeletePaymentManagerOutput(_SerdeShape):
-    """Dataclass for DeletePaymentManagerOutput structure."""
-
-    status: str
-    """
-    The current status of the payment manager, set to `DELETING` when
-    deletion is initiated. Possible values include `CREATING`, `READY`,
-    `UPDATING`, `DELETING`, `CREATE_FAILED`, `UPDATE_FAILED`, and
-    `DELETE_FAILED`.
-    """
-    payment_manager_id: str | None = ...
-    """The unique identifier of the deleted payment manager."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeletePolicyEngineInput(_SerdeShape):
-    """Dataclass for DeletePolicyEngineInput structure."""
-
-    policy_engine_id: str | None = ...
-    """
-    The unique identifier of the policy engine to be deleted. This must be a
-    valid policy engine ID that exists within the account.
-    """
-
-class DeletePolicyEngineInputDict(TypedDict, total=False):
-    """Dictionary form of `DeletePolicyEngineInput`."""
-
-    policy_engine_id: Required[str]
-    """
-    The unique identifier of the policy engine to be deleted. This must be a
-    valid policy engine ID that exists within the account.
-    """
-
-@dataclass(kw_only=True)
-class DeletePolicyEngineOutput(_SerdeShape):
-    """Dataclass for DeletePolicyEngineOutput structure."""
-
-    policy_engine_id: str
-    """
-    The unique identifier of the policy engine being deleted. This confirms
-    which policy engine the deletion operation targets.
-    """
-    name: str
-    """The customer-assigned name of the deleted policy engine."""
-    created_at: datetime
-    """The timestamp when the deleted policy engine was originally created."""
-    updated_at: datetime
-    """
-    The timestamp when the deleted policy engine was last modified before
-    deletion. This tracks the final state of the policy engine before it was
-    removed from the system.
-    """
-    policy_engine_arn: str
-    """
-    The Amazon Resource Name (ARN) of the deleted policy engine. This
-    globally unique identifier confirms which policy engine resource was
-    successfully removed.
-    """
-    status: str
-    """
-    The status of the policy engine deletion operation. This provides status
-    about any issues that occurred during the deletion process.
-    """
-    encryption_key_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy
-    engine data.
-    """
-    description: str | None = ...
-    """The human-readable description of the deleted policy engine."""
-    status_reasons: list[str]
-    """
-    Additional information about the deletion status. This provides details
-    about the deletion process or any issues that may have occurred.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeletePolicyInput(_SerdeShape):
-    """Dataclass for DeletePolicyInput structure."""
-
-    policy_engine_id: str | None = ...
-    """
-    The identifier of the policy engine that manages the policy to be
-    deleted. This ensures the policy is deleted from the correct policy
-    engine context.
-    """
-    policy_id: str | None = ...
-    """
-    The unique identifier of the policy to be deleted. This must be a valid
-    policy ID that exists within the specified policy engine.
-    """
-
-class DeletePolicyInputDict(TypedDict, total=False):
-    """Dictionary form of `DeletePolicyInput`."""
-
-    policy_engine_id: Required[str]
-    """
-    The identifier of the policy engine that manages the policy to be
-    deleted. This ensures the policy is deleted from the correct policy
-    engine context.
-    """
-    policy_id: Required[str]
-    """
-    The unique identifier of the policy to be deleted. This must be a valid
-    policy ID that exists within the specified policy engine.
-    """
-
-@dataclass(kw_only=True)
-class DeletePolicyOutput(_SerdeShape):
-    """Dataclass for DeletePolicyOutput structure."""
-
-    policy_id: str
-    """
-    The unique identifier of the policy being deleted. This confirms which
-    policy the deletion operation targets.
-    """
-    name: str
-    """
-    The customer-assigned name of the deleted policy. This confirms which
-    policy was successfully removed from the system and matches the name
-    that was originally assigned during policy creation.
-    """
-    policy_engine_id: str
-    """
-    The identifier of the policy engine from which the policy was deleted.
-    This confirms the policy engine context for the deletion operation.
-    """
-    created_at: datetime
-    """The timestamp when the deleted policy was originally created."""
-    updated_at: datetime
-    """
-    The timestamp when the deleted policy was last modified before deletion.
-    This tracks the final state of the policy before it was removed from the
-    system.
-    """
-    policy_arn: str
-    """
-    The Amazon Resource Name (ARN) of the deleted policy. This globally
-    unique identifier confirms which policy resource was successfully
-    removed.
-    """
-    status: str
-    """
-    The status of the policy deletion operation. This provides information
-    about any issues that occurred during the deletion process.
-    """
-    enforcement_mode: str = ...
-    """The enforcement mode of the deleted policy."""
-    definition: PolicyDefinition
-    """
-    Represents the definition structure for policies within the AgentCore
-    Policy system. This structure encapsulates different policy formats and
-    languages that can be used to define access control rules.
-    """
-    description: str | None = ...
-    """The human-readable description of the deleted policy."""
-    status_reasons: list[str]
-    """
-    Additional information about the deletion status. This provides details
-    about the deletion process or any issues that may have occurred.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteRegistryInput(_SerdeShape):
-    """Dataclass for DeleteRegistryInput structure."""
-
-    registry_id: str | None = ...
-    """
-    The identifier of the registry to delete. You can specify either the
-    Amazon Resource Name (ARN) or the ID of the registry.
-    """
-
-class DeleteRegistryInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteRegistryInput`."""
-
-    registry_id: Required[str]
-    """
-    The identifier of the registry to delete. You can specify either the
-    Amazon Resource Name (ARN) or the ID of the registry.
-    """
-
-@dataclass(kw_only=True)
-class DeleteRegistryOutput(_SerdeShape):
-    """Dataclass for DeleteRegistryOutput structure."""
-
-    status: str
-    """
-    The current status of the registry, set to `DELETING` when deletion is
-    initiated. For a list of all possible registry statuses, see the
-    `RegistryStatus` data type.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteRegistryRecordInput(_SerdeShape):
-    """Dataclass for DeleteRegistryRecordInput structure."""
-
-    registry_id: str | None = ...
-    """
-    The identifier of the registry containing the record. You can specify
-    either the Amazon Resource Name (ARN) or the ID of the registry.
-    """
-    record_id: str | None = ...
-    """
-    The identifier of the registry record to delete. You can specify either
-    the Amazon Resource Name (ARN) or the ID of the record.
-    """
-
-class DeleteRegistryRecordInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteRegistryRecordInput`."""
-
-    registry_id: Required[str]
-    """
-    The identifier of the registry containing the record. You can specify
-    either the Amazon Resource Name (ARN) or the ID of the registry.
-    """
-    record_id: Required[str]
-    """
-    The identifier of the registry record to delete. You can specify either
-    the Amazon Resource Name (ARN) or the ID of the record.
-    """

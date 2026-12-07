@@ -17,7 +17,6 @@ _mem = "member"
 _sVm = "smithy.api#enumValue"
 _smi = "smithy.api#default"
 _smit = "smithy.api#sensitive"
-_NONE = "NONE"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
@@ -47,16 +46,17 @@ _kKA = "kmsKeyArn"
 _s_ = "s3"
 _cC = "containerConfiguration"
 _a = "arn"
-_u = "uri"
-_pa = "path"
+_STRING = "STRING"
+_do = "domain"
+_pE = "privateEndpoint"
+_cCe = "certificateConfigurations"
+_MCP = "MCP"
+_HTTP = "HTTP"
 _nC = "networkConfiguration"
 _lC = "lifecycleConfiguration"
 _fC = "filesystemConfigurations"
-_ty = "type"
-_bAr = "browserArn"
-_no = "none"
-_cIA = "codeInterpreterArn"
-_AG = "AGENTCORE_GATEWAY"
+_mC = "metadataConfiguration"
+_FAILED = "FAILED"
 _rAe = "resourceArn"
 _mT = "maxTokens"
 _te = "temperature"
@@ -65,10 +65,87 @@ _mI = "modelId"
 _gIa = "gatewayIdentifier"
 _lam = "lambda"
 _SEMANTIC = "SEMANTIC"
+_pTr = "protocolType"
+_UU = "UPDATE_UNSUCCESSFUL"
 _fM = "failureMode"
 _gA = "gatewayArn"
+_sRta = "statusReasons"
+_it = "items"
+_TD = "TargetDescription"
+_iPn = "inlinePayload"
 _end = "endpoint"
+_STc = "SchemaType"
+_stri = "string"
+_NUMBER = "NUMBER"
+_num = "number"
+_OBJECT = "OBJECT"
+_ob = "object"
+_ARRAY = "ARRAY"
+_arr = "array"
+_BOOLEAN = "BOOLEAN"
+_bo = "boolean"
+_INTEGER = "INTEGER"
+_inte = "integer"
+_LM = "ListingMode"
+_DEFAULT = "DEFAULT"
+_DYNAMIC = "DYNAMIC"
+_MTSC = "McpToolSchemaConfiguration"
+_TRP = "TargetResourcePriority"
+_MSTC = "McpServerTargetConfiguration"
+_mTS = "mcpToolSchema"
+_lMi = "listingMode"
+_rP = "resourcePriority"
+_OAAD = "OAuth2AuthorizationData"
+_aU = "authorizationUrl"
+_uI = "userId"
+_ADu = "AuthorizationData"
+_oa = "oauth2"
+_DNo = "DomainName"
+_RAA = "ResourceAssociationArn"
+_RGA = "ResourceGatewayArn"
+_MRD = "ManagedResourceDetails"
+_rGA = "resourceGatewayArn"
+_rAA = "resourceAssociationArn"
+_PEMR = "PrivateEndpointManagedResources"
+_TPT = "TargetProtocolType"
+_TS = "TargetStatus"
+_SYNCHRONIZING = "SYNCHRONIZING"
+_SU_ = "SYNCHRONIZE_UNSUCCESSFUL"
+_CPA_ = "CREATE_PENDING_AUTH"
+_UPA = "UPDATE_PENDING_AUTH"
+_SPA = "SYNCHRONIZE_PENDING_AUTH"
+_TI = "TargetId"
+_DGTI = "DeleteGatewayTargetInput"
+_cDGTR = "com.amazonaws.bedrockagentcorecontrol#DeleteGatewayTargetRequest"
+_tI = "targetId"
+_DGTO = "DeleteGatewayTargetOutput"
+_cDGTRo = "com.amazonaws.bedrockagentcorecontrol#DeleteGatewayTargetResponse"
+_DGT = "DeleteGatewayTarget"
+_GGTI = "GetGatewayTargetInput"
+_cGGTR = "com.amazonaws.bedrockagentcorecontrol#GetGatewayTargetRequest"
+_TMR = "TargetMaxResults"
+_TNT = "TargetNextToken"
+_LGTI = "ListGatewayTargetsInput"
+_cLGTR = "com.amazonaws.bedrockagentcorecontrol#ListGatewayTargetsRequest"
+_TT = "TargetType"
+_OAS_ = "OPEN_API_SCHEMA"
+_SM = "SMITHY_MODEL"
+_MS = "MCP_SERVER"
+_LAMBDA = "LAMBDA"
+_AG_ = "API_GATEWAY"
+_CONNECTOR = "CONNECTOR"
+_AR_ = "AGENTCORE_RUNTIME"
+_PASSTHROUGH = "PASSTHROUGH"
+_PROVIDER = "PROVIDER"
+_HC = "HTTP_CONNECTOR"
+_TSa = "TargetSummary"
+_lSAa = "lastSynchronizedAt"
+_aDu = "authorizationData"
+_tT = "targetType"
 _TSar = "TargetSummaries"
+_LGTO = "ListGatewayTargetsOutput"
+_cLGTRo = "com.amazonaws.bedrockagentcorecontrol#ListGatewayTargetsResponse"
+_LGT = "ListGatewayTargets"
 _TIL = "TargetIdList"
 _SGTI = "SynchronizeGatewayTargetsInput"
 _cSGTR = "com.amazonaws.bedrockagentcorecontrol#SynchronizeGatewayTargetsRequest"
@@ -204,112 +281,375 @@ _TKo = "TopK"
 _HGMC = "HarnessGeminiModelConfig"
 _aKA = "apiKeyArn"
 _HLLAB = "HarnessLiteLlmApiBase"
-_HLLMC = "HarnessLiteLlmModelConfig"
-_aB = "apiBase"
-_HOAAB = "HarnessOpenAiApiBase"
-_HOAAF = "HarnessOpenAiApiFormat"
-_HOAMC = "HarnessOpenAiModelConfig"
-_HMCa = "HarnessModelConfiguration"
-_bMC = "bedrockModelConfig"
-_oAMC = "openAiModelConfig"
-_gMC = "geminiModelConfig"
-_lLMC = "liteLlmModelConfig"
-_HASP = "HarnessAwsSkillPath"
-_HASPa = "HarnessAwsSkillPaths"
-_HSASS = "HarnessSkillAwsSkillsSource"
-_pat = "paths"
-_HSGA = "HarnessSkillGitAuth"
-_cAr = "credentialArn"
-_us = "username"
-_HSGU = "HarnessSkillGitUrl"
-_HSGS = "HarnessSkillGitSource"
-_ur = "url"
-_aut = "auth"
-_HSP = "HarnessSkillPath"
-_HSSU = "HarnessSkillS3Uri"
-_HSSS = "HarnessSkillS3Source"
-_HS = "HarnessSkill"
-_gi = "git"
-_aSw = "awsSkills"
-_HSa = "HarnessSkills"
-_STen = "SensitiveText"
-_HSCB = "HarnessSystemContentBlock"
-_tex = "text"
-_HSPa = "HarnessSystemPrompt"
-_HBA = "HarnessBrowserArn"
-_HACBC = "HarnessAgentCoreBrowserConfig"
-_HCIA = "HarnessCodeInterpreterArn"
-_HACCIC = "HarnessAgentCoreCodeInterpreterConfig"
-_HGOA = "HarnessGatewayOutboundAuth"
-_aIw = "awsIam"
-_oau = "oauth"
-_HACGC = "HarnessAgentCoreGatewayConfig"
-_oA = "outboundAuth"
-_HIFD = "HarnessInlineFunctionDescription"
-_HIFC = "HarnessInlineFunctionConfig"
-_iS = "inputSchema"
-_HHK = "HttpHeaderKey"
-_HHV = "HttpHeaderValue"
-_HHM = "HttpHeadersMap"
-_HRMOA = "HarnessRemoteMcpOutboundAuth"
-_HRMU = "HarnessRemoteMcpUrl"
-_HRMC = "HarnessRemoteMcpConfig"
-_h = "headers"
-_HTCa = "HarnessToolConfiguration"
-_rM = "remoteMcp"
-_aCB = "agentCoreBrowser"
-_aCG = "agentCoreGateway"
-_iF = "inlineFunction"
-_aCCI = "agentCoreCodeInterpreter"
-_HTN = "HarnessToolName"
-_HTT = "HarnessToolType"
-_RM = "REMOTE_MCP"
-_rm = "remote_mcp"
-_AB = "AGENTCORE_BROWSER"
-_ab = "agentcore_browser"
-_ag_ = "agentcore_gateway"
-_IF = "INLINE_FUNCTION"
-_if = "inline_function"
-_ACI = "AGENTCORE_CODE_INTERPRETER"
-_aci = "agentcore_code_interpreter"
-_HT = "HarnessTool"
-_confi = "config"
-_HTa = "HarnessTools"
-_HSWC = "HarnessSlidingWindowConfiguration"
-_HSC = "HarnessSummarizationConfiguration"
-_sRu = "summaryRatio"
-_pRM = "preserveRecentMessages"
-_sSP = "summarizationSystemPrompt"
-_HTSC = "HarnessTruncationStrategyConfiguration"
-_sW = "slidingWindow"
-_sum = "summarization"
-_HTS = "HarnessTruncationStrategy"
-_SW = "SLIDING_WINDOW"
-_sw = "sliding_window"
-_HTCar = "HarnessTruncationConfiguration"
-_strat = "strategy"
+_cPCr = "credentialProviderConfigurations"
+_tCa = "targetConfiguration"
+_pEMR = "privateEndpointManagedResources"
+_GGTO = "GetGatewayTargetOutput"
+_cGGTRo = "com.amazonaws.bedrockagentcorecontrol#GetGatewayTargetResponse"
+_GGT = "GetGatewayTarget"
 _SGTO = "SynchronizeGatewayTargetsOutput"
 _cSGTRo = "com.amazonaws.bedrockagentcorecontrol#SynchronizeGatewayTargetsResponse"
 _tar = "targets"
 _SGT = "SynchronizeGatewayTargets"
 
-TARGET_SUMMARIES: StaticSchema = (
-    16,
+TARGET_DESCRIPTION: StaticSchema = (3, n0, _TD, 4)
+
+SCHEMA_TYPE: StaticSchema = (
+    14,
     n0,
-    _TSar,
+    _STc,
     0,
-    (_mem,),
-    ((lambda: schemas.TARGET_SUMMARY, 0),),
+    (_STRING, _NUMBER, _OBJECT, _ARRAY, _BOOLEAN, _INTEGER),
+    (
+        (-1, {_sVm: _stri}),
+        (-1, {_sVm: _num}),
+        (-1, {_sVm: _ob}),
+        (-1, {_sVm: _arr}),
+        (-1, {_sVm: _bo}),
+        (-1, {_sVm: _inte}),
+    ),
 )
 
-TARGET_ID_LIST: StaticSchema = (
+LISTING_MODE: StaticSchema = (
+    14,
+    n0,
+    _LM,
+    0,
+    (_DEFAULT, _DYNAMIC),
+    ((-1, {_sVm: _DEFAULT}), (-1, {_sVm: _DYNAMIC})),
+)
+
+MCP_TOOL_SCHEMA_CONFIGURATION: StaticSchema = (
+    19,
+    n0,
+    _MTSC,
+    0,
+    (_s_, _iPn),
+    ((lambda: schemas.S3_CONFIGURATION, 0), (lambda: schemas.INLINE_PAYLOAD, 0)),
+)
+
+TARGET_RESOURCE_PRIORITY: StaticSchema = (7, n0, _TRP, 0)
+
+MCP_SERVER_TARGET_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _MSTC,
+    0,
+    (_end, _mTS, _lMi, _rP),
+    (
+        (3, 1),
+        (MCP_TOOL_SCHEMA_CONFIGURATION, 0),
+        (LISTING_MODE, 0),
+        (TARGET_RESOURCE_PRIORITY, 0),
+    ),
+)
+
+O_AUTH2_AUTHORIZATION_DATA: StaticSchema = (
+    18,
+    n0,
+    _OAAD,
+    0,
+    (_aU, _uI),
+    ((3, 1), (3, 0)),
+)
+
+AUTHORIZATION_DATA: StaticSchema = (
+    19,
+    n0,
+    _ADu,
+    0,
+    (_oa,),
+    ((O_AUTH2_AUTHORIZATION_DATA, 0),),
+)
+
+DOMAIN_NAME: StaticSchema = (3, n0, _DNo, 0)
+
+RESOURCE_ASSOCIATION_ARN: StaticSchema = (3, n0, _RAA, 0)
+
+RESOURCE_GATEWAY_ARN: StaticSchema = (3, n0, _RGA, 0)
+
+MANAGED_RESOURCE_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _MRD,
+    0,
+    (_do, _rGA, _rAA),
+    ((DOMAIN_NAME, 0), (RESOURCE_GATEWAY_ARN, 0), (RESOURCE_ASSOCIATION_ARN, 0)),
+)
+
+PRIVATE_ENDPOINT_MANAGED_RESOURCES: StaticSchema = (
     16,
     n0,
-    _TIL,
+    _PEMR,
     0,
     (_mem,),
-    ((lambda: schemas.TARGET_ID, 0),),
+    ((MANAGED_RESOURCE_DETAILS, 0),),
 )
+
+TARGET_PROTOCOL_TYPE: StaticSchema = (
+    14,
+    n0,
+    _TPT,
+    0,
+    (_MCP, _HTTP),
+    ((-1, {_sVm: _MCP}), (-1, {_sVm: _HTTP})),
+)
+
+TARGET_STATUS: StaticSchema = (
+    14,
+    n0,
+    _TS,
+    0,
+    (
+        _CREATING,
+        _UPDATING,
+        _UU,
+        _DELETING,
+        _READY,
+        _FAILED,
+        _SYNCHRONIZING,
+        _SU_,
+        _CPA_,
+        _UPA,
+        _SPA,
+    ),
+    (
+        (-1, {_sVm: _CREATING}),
+        (-1, {_sVm: _UPDATING}),
+        (-1, {_sVm: _UU}),
+        (-1, {_sVm: _DELETING}),
+        (-1, {_sVm: _READY}),
+        (-1, {_sVm: _FAILED}),
+        (-1, {_sVm: _SYNCHRONIZING}),
+        (-1, {_sVm: _SU_}),
+        (-1, {_sVm: _CPA_}),
+        (-1, {_sVm: _UPA}),
+        (-1, {_sVm: _SPA}),
+    ),
+)
+
+TARGET_ID: StaticSchema = (3, n0, _TI, 0)
+
+DELETE_GATEWAY_TARGET_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DGTI,
+    {_sSI: _cDGTR, _smith: None},
+    (_gIa, _tI),
+    ((lambda: schemas.GATEWAY_IDENTIFIER, 9), (TARGET_ID, 9)),
+)
+
+DELETE_GATEWAY_TARGET_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DGTO,
+    {_sSI: _cDGTRo, _smithy: None},
+    (_gA, _tI, _st, _sRta),
+    (
+        (lambda: schemas.GATEWAY_ARN, 1),
+        (TARGET_ID, 1),
+        (TARGET_STATUS, 1),
+        (lambda: schemas.STATUS_REASONS, 0),
+    ),
+)
+
+DELETE_GATEWAY_TARGET: StaticOperationSchema = (
+    23,
+    n0,
+    _DGT,
+    {
+        _smithya: MappingProxyType(
+            {
+                "code": 202,
+                "method": "DELETE",
+                "uri": "/gateways/{gatewayIdentifier}/targets/{targetId}/",
+            }
+        )
+    },
+    DELETE_GATEWAY_TARGET_INPUT,
+    DELETE_GATEWAY_TARGET_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+GET_GATEWAY_TARGET_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GGTI,
+    {_sSI: _cGGTR, _smith: None},
+    (_gIa, _tI),
+    ((lambda: schemas.GATEWAY_IDENTIFIER, 9), (TARGET_ID, 9)),
+)
+
+GET_GATEWAY_TARGET_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GGTO,
+    {_sSI: _cGGTRo, _smithy: None},
+    (
+        _gA,
+        _tI,
+        _cA,
+        _uA,
+        _st,
+        _sRta,
+        _n,
+        _d,
+        _tCa,
+        _cPCr,
+        _lSAa,
+        _mC,
+        _pE,
+        _pEMR,
+        _aDu,
+        _pTr,
+        _cCe,
+    ),
+    (
+        (lambda: schemas.GATEWAY_ARN, 1),
+        (TARGET_ID, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (TARGET_STATUS, 1),
+        (lambda: schemas.STATUS_REASONS, 0),
+        (lambda: schemas.TARGET_NAME, 1),
+        (TARGET_DESCRIPTION, 0),
+        (lambda: schemas.TARGET_CONFIGURATION, 1),
+        (lambda: schemas.CREDENTIAL_PROVIDER_CONFIGURATIONS, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 0),
+        (lambda: schemas.METADATA_CONFIGURATION, 0),
+        (lambda: schemas.PRIVATE_ENDPOINT, 0),
+        (PRIVATE_ENDPOINT_MANAGED_RESOURCES, 0),
+        (AUTHORIZATION_DATA, 0),
+        (TARGET_PROTOCOL_TYPE, 0),
+        (lambda: schemas.CERTIFICATE_CONFIGURATION_LIST, 0),
+    ),
+)
+
+GET_GATEWAY_TARGET: StaticOperationSchema = (
+    23,
+    n0,
+    _GGT,
+    {
+        _smithya: MappingProxyType(
+            {
+                "code": 200,
+                "method": "GET",
+                "uri": "/gateways/{gatewayIdentifier}/targets/{targetId}/",
+            }
+        )
+    },
+    GET_GATEWAY_TARGET_INPUT,
+    GET_GATEWAY_TARGET_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+TARGET_MAX_RESULTS: StaticSchema = (7, n0, _TMR, 0)
+
+TARGET_NEXT_TOKEN: StaticSchema = (3, n0, _TNT, 0)
+
+LIST_GATEWAY_TARGETS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LGTI,
+    {_sSI: _cLGTR, _smith: None},
+    (_gIa, _mR, _nT),
+    (
+        (lambda: schemas.GATEWAY_IDENTIFIER, 9),
+        (TARGET_MAX_RESULTS, {_sQ: _mR}),
+        (TARGET_NEXT_TOKEN, {_sQ: _nT}),
+    ),
+)
+
+LIST_GATEWAY_TARGETS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LGTO,
+    {_sSI: _cLGTRo, _smithy: None},
+    (_it, _nT),
+    ((lambda: TARGET_SUMMARIES, 1), (TARGET_NEXT_TOKEN, 0)),
+)
+
+LIST_GATEWAY_TARGETS: StaticOperationSchema = (
+    23,
+    n0,
+    _LGT,
+    {
+        _smithya: MappingProxyType(
+            {
+                "code": 200,
+                "method": "GET",
+                "uri": "/gateways/{gatewayIdentifier}/targets/",
+            }
+        )
+    },
+    LIST_GATEWAY_TARGETS_INPUT,
+    LIST_GATEWAY_TARGETS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+TARGET_TYPE: StaticSchema = (
+    14,
+    n0,
+    _TT,
+    0,
+    (_OAS_, _SM, _MS, _LAMBDA, _AG_, _CONNECTOR, _AR_, _PASSTHROUGH, _PROVIDER, _HC),
+    (
+        (-1, {_sVm: _OAS_}),
+        (-1, {_sVm: _SM}),
+        (-1, {_sVm: _MS}),
+        (-1, {_sVm: _LAMBDA}),
+        (-1, {_sVm: _AG_}),
+        (-1, {_sVm: _CONNECTOR}),
+        (-1, {_sVm: _AR_}),
+        (-1, {_sVm: _PASSTHROUGH}),
+        (-1, {_sVm: _PROVIDER}),
+        (-1, {_sVm: _HC}),
+    ),
+)
+
+TARGET_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _TSa,
+    0,
+    (_tI, _n, _st, _d, _cA, _uA, _rP, _lSAa, _aDu, _tT, _lMi),
+    (
+        (TARGET_ID, 1),
+        (lambda: schemas.TARGET_NAME, 1),
+        (TARGET_STATUS, 1),
+        (TARGET_DESCRIPTION, 0),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (TARGET_RESOURCE_PRIORITY, 0),
+        (lambda: schemas.DATE_TIMESTAMP, 0),
+        (AUTHORIZATION_DATA, 0),
+        (TARGET_TYPE, 0),
+        (LISTING_MODE, 0),
+    ),
+)
+
+TARGET_SUMMARIES: StaticSchema = (16, n0, _TSar, 0, (_mem,), ((TARGET_SUMMARY, 0),))
+
+TARGET_ID_LIST: StaticSchema = (16, n0, _TIL, 0, (_mem,), ((TARGET_ID, 0),))
 
 SYNCHRONIZE_GATEWAY_TARGETS_INPUT: StaticSchema = (
     18,
@@ -1024,331 +1364,3 @@ HARNESS_GEMINI_MODEL_CONFIG: StaticSchema = (
 )
 
 HARNESS_LITE_LLM_API_BASE: StaticSchema = (3, n0, _HLLAB, 4)
-
-HARNESS_LITE_LLM_MODEL_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HLLMC,
-    0,
-    (_mI, _aKA, _aB, _mT, _te, _tP, _aPd),
-    (
-        (lambda: schemas.MODEL_ID, 1),
-        (API_KEY_ARN, 0),
-        (HARNESS_LITE_LLM_API_BASE, 0),
-        (MAX_TOKENS, 0),
-        (TEMPERATURE, 0),
-        (TOP_P, 0),
-        (13, 0),
-    ),
-)
-
-HARNESS_OPEN_AI_API_BASE: StaticSchema = (3, n0, _HOAAB, 4)
-
-HARNESS_OPEN_AI_API_FORMAT: StaticSchema = (
-    14,
-    n0,
-    _HOAAF,
-    0,
-    (_CC__, _RESPONSES),
-    ((-1, {_sVm: _cc}), (-1, {_sVm: _res})),
-)
-
-HARNESS_OPEN_AI_MODEL_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HOAMC,
-    0,
-    (_mI, _aKA, _aB, _mT, _te, _tP, _aF, _aPd),
-    (
-        (lambda: schemas.MODEL_ID, 1),
-        (API_KEY_ARN, 1),
-        (HARNESS_OPEN_AI_API_BASE, 0),
-        (MAX_TOKENS, 0),
-        (TEMPERATURE, 0),
-        (TOP_P, 0),
-        (HARNESS_OPEN_AI_API_FORMAT, 0),
-        (13, 0),
-    ),
-)
-
-HARNESS_MODEL_CONFIGURATION: StaticSchema = (
-    19,
-    n0,
-    _HMCa,
-    0,
-    (_bMC, _oAMC, _gMC, _lLMC),
-    (
-        (HARNESS_BEDROCK_MODEL_CONFIG, 0),
-        (HARNESS_OPEN_AI_MODEL_CONFIG, 0),
-        (HARNESS_GEMINI_MODEL_CONFIG, 0),
-        (HARNESS_LITE_LLM_MODEL_CONFIG, 0),
-    ),
-)
-
-HARNESS_AWS_SKILL_PATH: StaticSchema = (3, n0, _HASP, 0)
-
-HARNESS_AWS_SKILL_PATHS: StaticSchema = (
-    16,
-    n0,
-    _HASPa,
-    0,
-    (_mem,),
-    ((HARNESS_AWS_SKILL_PATH, 0),),
-)
-
-HARNESS_SKILL_AWS_SKILLS_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _HSASS,
-    0,
-    (_pat,),
-    ((HARNESS_AWS_SKILL_PATHS, 0),),
-)
-
-HARNESS_SKILL_GIT_AUTH: StaticSchema = (
-    18,
-    n0,
-    _HSGA,
-    0,
-    (_cAr, _us),
-    ((API_KEY_ARN, 1), (3, 0)),
-)
-
-HARNESS_SKILL_GIT_URL: StaticSchema = (3, n0, _HSGU, 0)
-
-HARNESS_SKILL_GIT_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _HSGS,
-    0,
-    (_ur, _pa, _aut),
-    ((HARNESS_SKILL_GIT_URL, 1), (3, 0), (HARNESS_SKILL_GIT_AUTH, 0)),
-)
-
-HARNESS_SKILL_PATH: StaticSchema = (3, n0, _HSP, 0)
-
-HARNESS_SKILL_S3_URI: StaticSchema = (3, n0, _HSSU, 0)
-
-HARNESS_SKILL_S3_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _HSSS,
-    0,
-    (_u,),
-    ((HARNESS_SKILL_S3_URI, 1),),
-)
-
-HARNESS_SKILL: StaticSchema = (
-    19,
-    n0,
-    _HS,
-    0,
-    (_pa, _s_, _gi, _aSw),
-    (
-        (HARNESS_SKILL_PATH, 0),
-        (HARNESS_SKILL_S3_SOURCE, 0),
-        (HARNESS_SKILL_GIT_SOURCE, 0),
-        (HARNESS_SKILL_AWS_SKILLS_SOURCE, 0),
-    ),
-)
-
-HARNESS_SKILLS: StaticSchema = (16, n0, _HSa, 0, (_mem,), ((HARNESS_SKILL, 0),))
-
-SENSITIVE_TEXT: StaticSchema = (3, n0, _STen, 4)
-
-HARNESS_SYSTEM_CONTENT_BLOCK: StaticSchema = (
-    19,
-    n0,
-    _HSCB,
-    0,
-    (_tex,),
-    ((SENSITIVE_TEXT, 0),),
-)
-
-HARNESS_SYSTEM_PROMPT: StaticSchema = (
-    16,
-    n0,
-    _HSPa,
-    0,
-    (_mem,),
-    ((HARNESS_SYSTEM_CONTENT_BLOCK, 0),),
-)
-
-HARNESS_BROWSER_ARN: StaticSchema = (3, n0, _HBA, 0)
-
-HARNESS_AGENT_CORE_BROWSER_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HACBC,
-    0,
-    (_bAr,),
-    ((HARNESS_BROWSER_ARN, 0),),
-)
-
-HARNESS_CODE_INTERPRETER_ARN: StaticSchema = (3, n0, _HCIA, 0)
-
-HARNESS_AGENT_CORE_CODE_INTERPRETER_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HACCIC,
-    0,
-    (_cIA,),
-    ((HARNESS_CODE_INTERPRETER_ARN, 0),),
-)
-
-HARNESS_GATEWAY_OUTBOUND_AUTH: StaticSchema = (
-    19,
-    n0,
-    _HGOA,
-    0,
-    (_aIw, _no, _oau),
-    ((-1, 0), (-1, 0), (lambda: schemas.O_AUTH_CREDENTIAL_PROVIDER, 0)),
-)
-
-HARNESS_AGENT_CORE_GATEWAY_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HACGC,
-    0,
-    (_gA, _oA),
-    ((lambda: schemas.GATEWAY_ARN, 1), (HARNESS_GATEWAY_OUTBOUND_AUTH, 0)),
-)
-
-HARNESS_INLINE_FUNCTION_DESCRIPTION: StaticSchema = (3, n0, _HIFD, 4)
-
-HARNESS_INLINE_FUNCTION_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HIFC,
-    0,
-    (_d, _iS),
-    ((HARNESS_INLINE_FUNCTION_DESCRIPTION, 1), (lambda: schemas.SENSITIVE_JSON, 1)),
-)
-
-HTTP_HEADER_KEY: StaticSchema = (3, n0, _HHK, 0)
-
-HTTP_HEADER_VALUE: StaticSchema = (3, n0, _HHV, 0)
-
-HTTP_HEADERS_MAP: StaticSchema = (
-    17,
-    n0,
-    _HHM,
-    4,
-    (_k, _v),
-    ((HTTP_HEADER_KEY, 0), (HTTP_HEADER_VALUE, 0)),
-)
-
-HARNESS_REMOTE_MCP_OUTBOUND_AUTH: StaticSchema = (
-    19,
-    n0,
-    _HRMOA,
-    0,
-    (_aIw, _no),
-    ((lambda: schemas.IAM_CREDENTIAL_PROVIDER, 0), (-1, 0)),
-)
-
-HARNESS_REMOTE_MCP_URL: StaticSchema = (3, n0, _HRMU, 4)
-
-HARNESS_REMOTE_MCP_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _HRMC,
-    0,
-    (_ur, _h, _oA),
-    (
-        (HARNESS_REMOTE_MCP_URL, 1),
-        (HTTP_HEADERS_MAP, 0),
-        (HARNESS_REMOTE_MCP_OUTBOUND_AUTH, 0),
-    ),
-)
-
-HARNESS_TOOL_CONFIGURATION: StaticSchema = (
-    19,
-    n0,
-    _HTCa,
-    0,
-    (_rM, _aCB, _aCG, _iF, _aCCI),
-    (
-        (HARNESS_REMOTE_MCP_CONFIG, 0),
-        (HARNESS_AGENT_CORE_BROWSER_CONFIG, 0),
-        (HARNESS_AGENT_CORE_GATEWAY_CONFIG, 0),
-        (HARNESS_INLINE_FUNCTION_CONFIG, 0),
-        (HARNESS_AGENT_CORE_CODE_INTERPRETER_CONFIG, 0),
-    ),
-)
-
-HARNESS_TOOL_NAME: StaticSchema = (3, n0, _HTN, 0)
-
-HARNESS_TOOL_TYPE: StaticSchema = (
-    14,
-    n0,
-    _HTT,
-    0,
-    (_RM, _AB, _AG, _IF, _ACI),
-    (
-        (-1, {_sVm: _rm}),
-        (-1, {_sVm: _ab}),
-        (-1, {_sVm: _ag_}),
-        (-1, {_sVm: _if}),
-        (-1, {_sVm: _aci}),
-    ),
-)
-
-HARNESS_TOOL: StaticSchema = (
-    18,
-    n0,
-    _HT,
-    0,
-    (_ty, _n, _confi),
-    ((HARNESS_TOOL_TYPE, 1), (HARNESS_TOOL_NAME, 0), (HARNESS_TOOL_CONFIGURATION, 0)),
-)
-
-HARNESS_TOOLS: StaticSchema = (16, n0, _HTa, 0, (_mem,), ((HARNESS_TOOL, 0),))
-
-HARNESS_SLIDING_WINDOW_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _HSWC,
-    0,
-    (_mCe,),
-    ((7, 0),),
-)
-
-HARNESS_SUMMARIZATION_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _HSC,
-    0,
-    (_sRu, _pRM, _sSP),
-    ((9, 0), (7, 0), (3, 0)),
-)
-
-HARNESS_TRUNCATION_STRATEGY_CONFIGURATION: StaticSchema = (
-    19,
-    n0,
-    _HTSC,
-    0,
-    (_sW, _sum),
-    (
-        (HARNESS_SLIDING_WINDOW_CONFIGURATION, 0),
-        (HARNESS_SUMMARIZATION_CONFIGURATION, 0),
-    ),
-)
-
-HARNESS_TRUNCATION_STRATEGY: StaticSchema = (
-    14,
-    n0,
-    _HTS,
-    0,
-    (_SW, _SUMMARIZATION, _NONE),
-    ((-1, {_sVm: _sw}), (-1, {_sVm: _sum}), (-1, {_sVm: _no})),
-)
-
-HARNESS_TRUNCATION_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _HTCar,
-    0,
-    (_strat, _confi),
-    ((HARNESS_TRUNCATION_STRATEGY, 1), (HARNESS_TRUNCATION_STRATEGY_CONFIGURATION, 0)),
-)

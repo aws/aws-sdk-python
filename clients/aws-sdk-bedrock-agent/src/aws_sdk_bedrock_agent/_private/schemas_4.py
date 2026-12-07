@@ -28,10 +28,6 @@ _smithya = "smithy.api#default"
 _sQ = "smithy.api#httpQuery"
 _mR = "maxResults"
 _nT = "nextToken"
-_PREPARING = "PREPARING"
-_PREPARED = "PREPARED"
-_NP = "NOT_PREPARED"
-_FAILED = "FAILED"
 _cEKA = "customerEncryptionKeyArn"
 _rCo = "routingConfiguration"
 _ta = "tags"
@@ -49,12 +45,6 @@ _ITERATOR = "ITERATOR"
 _It = "Iterator"
 _COLLECTOR = "COLLECTOR"
 _Col = "Collector"
-_FI = "FlowId"
-_FSl = "FlowStatus"
-_Fa = "Failed"
-_Pre = "Prepared"
-_Prep = "Preparing"
-_NPo = "NotPrepared"
 _FIl = "FlowIdentifier"
 _DFI = "DeleteFlowInput"
 _cDFR = "com.amazonaws.bedrockagent#DeleteFlowRequest"
@@ -219,17 +209,6 @@ _CFV = "CreateFlowVersion"
 _GF = "GetFlow"
 _GFV = "GetFlowVersion"
 
-FLOW_ID: StaticSchema = (3, n0, _FI, 0)
-
-FLOW_STATUS: StaticSchema = (
-    14,
-    n0,
-    _FSl,
-    0,
-    (_FAILED, _PREPARED, _PREPARING, _NP),
-    ((-1, {_sV: _Fa}), (-1, {_sV: _Pre}), (-1, {_sV: _Prep}), (-1, {_sV: _NPo})),
-)
-
 FLOW_IDENTIFIER: StaticSchema = (3, n0, _FIl, 0)
 
 DELETE_FLOW_INPUT: StaticSchema = (
@@ -247,7 +226,7 @@ DELETE_FLOW_OUTPUT: StaticSchema = (
     _DFO,
     {_sSI: _cDFRo, _smith: None},
     (_id,),
-    ((FLOW_ID, 1),),
+    ((lambda: schemas.FLOW_ID, 1),),
 )
 
 DELETE_FLOW: StaticOperationSchema = (
@@ -335,7 +314,7 @@ CREATE_FLOW_ALIAS_OUTPUT: StaticSchema = (
         (lambda: schemas.DESCRIPTION, 0),
         (FLOW_ALIAS_ROUTING_CONFIGURATION, 1),
         (FLOW_ALIAS_CONCURRENCY_CONFIGURATION, 0),
-        (FLOW_ID, 1),
+        (lambda: schemas.FLOW_ID, 1),
         (lambda: FLOW_ALIAS_ID, 1),
         (lambda: FLOW_ALIAS_ARN, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
@@ -386,7 +365,7 @@ DELETE_FLOW_ALIAS_OUTPUT: StaticSchema = (
     _DFAO,
     {_sSI: _cDFARo, _smith: None},
     (_fIl, _id),
-    ((FLOW_ID, 1), (FLOW_ALIAS_ID, 1)),
+    ((lambda: schemas.FLOW_ID, 1), (FLOW_ALIAS_ID, 1)),
 )
 
 DELETE_FLOW_ALIAS: StaticOperationSchema = (
@@ -434,7 +413,7 @@ GET_FLOW_ALIAS_OUTPUT: StaticSchema = (
         (lambda: schemas.DESCRIPTION, 0),
         (FLOW_ALIAS_ROUTING_CONFIGURATION, 1),
         (FLOW_ALIAS_CONCURRENCY_CONFIGURATION, 0),
-        (FLOW_ID, 1),
+        (lambda: schemas.FLOW_ID, 1),
         (FLOW_ALIAS_ID, 1),
         (FLOW_ALIAS_ARN, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
@@ -519,7 +498,7 @@ FLOW_ALIAS_SUMMARY: StaticSchema = (
         (lambda: schemas.DESCRIPTION, 0),
         (FLOW_ALIAS_ROUTING_CONFIGURATION, 1),
         (FLOW_ALIAS_CONCURRENCY_CONFIGURATION, 0),
-        (FLOW_ID, 1),
+        (lambda: schemas.FLOW_ID, 1),
         (FLOW_ALIAS_ID, 1),
         (FLOW_ALIAS_ARN, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
@@ -563,7 +542,7 @@ UPDATE_FLOW_ALIAS_OUTPUT: StaticSchema = (
         (lambda: schemas.DESCRIPTION, 0),
         (FLOW_ALIAS_ROUTING_CONFIGURATION, 1),
         (FLOW_ALIAS_CONCURRENCY_CONFIGURATION, 0),
-        (FLOW_ID, 1),
+        (lambda: schemas.FLOW_ID, 1),
         (FLOW_ALIAS_ID, 1),
         (FLOW_ALIAS_ARN, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
@@ -621,9 +600,9 @@ CREATE_FLOW_VERSION_OUTPUT: StaticSchema = (
         (lambda: schemas.FLOW_DESCRIPTION, 0),
         (lambda: schemas.FLOW_EXECUTION_ROLE_ARN, 1),
         (lambda: schemas.KMS_KEY_ARN, 0),
-        (FLOW_ID, 1),
+        (lambda: schemas.FLOW_ID, 1),
         (lambda: schemas.FLOW_ARN, 1),
-        (FLOW_STATUS, 1),
+        (lambda: schemas.FLOW_STATUS, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.NUMERICAL_VERSION, 1),
         (lambda: schemas.FLOW_DEFINITION, 0),
@@ -723,9 +702,9 @@ GET_FLOW_VERSION_OUTPUT: StaticSchema = (
         (lambda: schemas.FLOW_DESCRIPTION, 0),
         (lambda: schemas.FLOW_EXECUTION_ROLE_ARN, 1),
         (lambda: schemas.KMS_KEY_ARN, 0),
-        (FLOW_ID, 1),
+        (lambda: schemas.FLOW_ID, 1),
         (lambda: schemas.FLOW_ARN, 1),
-        (FLOW_STATUS, 1),
+        (lambda: schemas.FLOW_STATUS, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.NUMERICAL_VERSION, 1),
         (lambda: schemas.FLOW_DEFINITION, 0),
@@ -805,9 +784,9 @@ FLOW_VERSION_SUMMARY: StaticSchema = (
     0,
     (_id, _ar, _sta, _cA, _ve),
     (
-        (FLOW_ID, 1),
+        (lambda: schemas.FLOW_ID, 1),
         (lambda: schemas.FLOW_ARN, 1),
-        (FLOW_STATUS, 1),
+        (lambda: schemas.FLOW_STATUS, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.NUMERICAL_VERSION, 1),
     ),
@@ -842,9 +821,9 @@ GET_FLOW_OUTPUT: StaticSchema = (
         (lambda: schemas.FLOW_DESCRIPTION, 0),
         (lambda: schemas.FLOW_EXECUTION_ROLE_ARN, 1),
         (lambda: schemas.KMS_KEY_ARN, 0),
-        (FLOW_ID, 1),
+        (lambda: schemas.FLOW_ID, 1),
         (lambda: schemas.FLOW_ARN, 1),
-        (FLOW_STATUS, 1),
+        (lambda: schemas.FLOW_STATUS, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DRAFT_VERSION, 1),

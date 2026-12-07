@@ -44,6 +44,8 @@ _sI = "subnetId"
 _OIw = "OwnerId"
 _oI = "ownerId"
 _en = "enabled"
+_Sta = "Status"
+_sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
 _VI = "VpcId"
@@ -70,7 +72,6 @@ _IT = "InstanceType"
 _iT = "instanceType"
 _req = "required"
 _op = "optional"
-_Af = "Affinity"
 _IF = "InstanceFamily"
 _CTl = "ClientToken"
 _cTl = "clientToken"
@@ -83,17 +84,13 @@ _CO_ = "CAPACITY_OPTIMIZED"
 _COP = "CAPACITY_OPTIMIZED_PRIORITIZED"
 _PCO = "PRICE_CAPACITY_OPTIMIZED"
 _AITS = "AllowedInstanceTypeSet"
-_IIn = "InstanceIds"
 _DOI = "DhcpOptionsId"
 _IIP = "IamInstanceProfile"
 _KKI = "KmsKeyId"
 _SIn = "SnapshotId"
-_GIr = "GroupId"
-_gIr = "groupId"
 _IIm = "ImageId"
 _IGI = "InternetGatewayId"
 _iGI = "internetGatewayId"
-_smith = "smithy.api#sensitive"
 _DOT = "DeleteOnTermination"
 _dOT = "deleteOnTermination"
 _GN = "GroupName"
@@ -108,16 +105,22 @@ _sIn = "snapshotId"
 _VT = "VolumeType"
 _Io = "Iops"
 _Th = "Throughput"
+_CTo = "ConfigurationType"
+_SAZ = "StandbyAvailabilityZones"
+_SAZt = "StandbyAvailabilityZone"
 _iop = "iops"
 _vT = "volumeType"
 _thr = "throughput"
+_Op = "Operator"
+_oper = "operator"
+_MAZC = "MultiAvailabilityZoneConfiguration"
+_mAZC = "multiAvailabilityZoneConfiguration"
+_CTr = "CreateTime"
+_cTr = "createTime"
 _Att = "Attachments"
 _AStt = "AttachmentSet"
 _aSt = "attachmentSet"
-_par = "parquet"
-_Ten = "Tenancy"
 _CB_ = "CAPACITY_BLOCK"
-_ten = "tenancy"
 _RTes = "ReservationType"
 _BM = "BareMetal"
 _REQUIRED = "REQUIRED"
@@ -157,6 +160,22 @@ _DNe = "DeviceName"
 _dNe = "deviceName"
 _dOI = "dhcpOptionsId"
 _MMTI = "MacModificationTaskId"
+_MSIPSS = "MacSystemIntegrityProtectionSettingStatus"
+_MSIPC = "MacSystemIntegrityProtectionConfiguration"
+_AIp = "AppleInternal"
+_aIp = "appleInternal"
+_BSa = "BaseSystem"
+_bS = "baseSystem"
+_DReb = "DebuggingRestrictions"
+_dReb = "debuggingRestrictions"
+_DTR = "DTraceRestrictions"
+_dTR = "dTraceRestrictions"
+_FPi = "FilesystemProtections"
+_fPi = "filesystemProtections"
+_KS = "KextSigning"
+_kS = "kextSigning"
+_NP = "NvramProtections"
+_nP = "nvramProtections"
 _MMTS = "MacModificationTaskState"
 _succ = "successful"
 _inp = "inprogress"
@@ -207,10 +226,12 @@ _TERMINATION = "TERMINATION"
 _ter = "termination"
 _LTI = "LaunchTemplateId"
 _LTN = "LaunchTemplateName"
-_SUD = "SensitiveUserData"
 _FLTSR = "FleetLaunchTemplateSpecificationRequest"
 _Ve = "Version"
 _LTSUD = "LaunchTemplateSpecificationUserData"
+_SVAZR = "StandbyVolumeAvailabilityZoneRequest"
+_SVAZRL = "StandbyVolumeAvailabilityZonesRequestList"
+_MAZVCR = "MultiAvailabilityZoneVolumeConfigurationRequest"
 _FEBDR = "FleetEbsBlockDeviceRequest"
 _VSol = "VolumeSize"
 _FBDMR = "FleetBlockDeviceMappingRequest"
@@ -227,18 +248,7 @@ _FIMOR = "FleetInstanceMetadataOptionsRequest"
 _HTt = "HttpTokens"
 _HPRHL = "HttpPutResponseHopLimit"
 _HE = "HttpEndpoint"
-_PGI = "PlacementGroupId"
-_PGN = "PlacementGroupName"
 _Pl = "Placement"
-_aff = "affinity"
-_PNa = "PartitionNumber"
-_pN = "partitionNumber"
-_HIo = "HostId"
-_hI = "hostId"
-_SDp = "SpreadDomain"
-_sDp = "spreadDomain"
-_HRGA = "HostResourceGroupArn"
-_hRGA = "hostResourceGroupArn"
 _FLTOR = "FleetLaunchTemplateOverridesRequest"
 _MP = "MaxPrice"
 _WC = "WeightedCapacity"
@@ -262,7 +272,7 @@ _USs = "UsageStrategy"
 _ODOR = "OnDemandOptionsRequest"
 _CRO = "CapacityReservationOptions"
 _SIT = "SingleInstanceType"
-_SAZ = "SingleAvailabilityZone"
+_SAZi = "SingleAvailabilityZone"
 _MTC = "MinTargetCapacity"
 _MTP = "MaxTotalPrice"
 _RCAS = "ReservedCapacityAllocationStrategy"
@@ -409,11 +419,6 @@ _eM = "errorMessage"
 _CFES = "CreateFleetErrorsSet"
 _FIl = "FleetId"
 _IISn = "InstanceIdsSet"
-_CFIre = "CreateFleetInstance"
-_iIns = "instanceIds"
-_Pla = "Platform"
-_plat = "platform"
-_CFIS = "CreateFleetInstancesSet"
 _CFO = "CreateFleetOutput"
 _cCFRo = "com.amazonaws.ec2#CreateFleetResult"
 _fIl = "fleetId"
@@ -424,22 +429,43 @@ _Ins = "Instances"
 _FIS = "FleetInstanceSet"
 _fIS = "fleetInstanceSet"
 _CF = "CreateFleet"
-_DFF = "DestinationFileFormat"
-_pt_ = "plain_text"
-_pt__ = "plain-text"
-_DOR = "DestinationOptionsRequest"
-_FF = "FileFormat"
-_HCPi = "HiveCompatiblePartitions"
-_PHP = "PerHourPartition"
-_LDT = "LogDestinationType"
-_cwl = "cloud_watch_logs"
-_cwl_ = "cloud-watch-logs"
-_s_ = "s3"
-_kdf = "kinesis_data_firehose"
-_kdf_ = "kinesis-data-firehose"
-_FLRI = "FlowLogResourceId"
-_FLRIl = "FlowLogResourceIds"
+_LT = "LaunchTemplate"
+_CBr = "CreatedBy"
+_cBr = "createdBy"
+_DVN = "DefaultVersionNumber"
+_dVN = "defaultVersionNumber"
+_LVN = "LatestVersionNumber"
+_lVN = "latestVersionNumber"
 _VSLe = "VersionStringList"
+
+MAC_MODIFICATION_TASK_ID: StaticSchema = (3, n0, _MMTI, 0)
+
+MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS: StaticSchema = (
+    14,
+    n0,
+    _MSIPSS,
+    0,
+    (_en, _d),
+    ((-1, {_sV: _en}), (-1, {_sV: _d})),
+)
+
+MAC_SYSTEM_INTEGRITY_PROTECTION_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _MSIPC,
+    0,
+    (_AIp, _BSa, _DReb, _DTR, _FPi, _KS, _NP, _Sta),
+    (
+        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _AIp, _sN: _aIp}),
+        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _BSa, _sN: _bS}),
+        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _DReb, _sN: _dReb}),
+        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _DTR, _sN: _dTR}),
+        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _FPi, _sN: _fPi}),
+        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _KS, _sN: _kS}),
+        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _NP, _sN: _nP}),
+        (MAC_SYSTEM_INTEGRITY_PROTECTION_SETTING_STATUS, {_aQN: _Sta, _sN: _sta}),
+    ),
+)
 
 MAC_MODIFICATION_TASK_STATE: StaticSchema = (
     14,
@@ -467,11 +493,8 @@ MAC_MODIFICATION_TASK: StaticSchema = (
     (_II, _MMTI, _MSIPCa, _ST, _Tag, _TSas, _TT),
     (
         (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI}),
-        (lambda: schemas.MAC_MODIFICATION_TASK_ID, {_aQN: _MMTI, _sN: _mMTI}),
-        (
-            lambda: schemas.MAC_SYSTEM_INTEGRITY_PROTECTION_CONFIGURATION,
-            {_aQN: _MSIPCa, _sN: _mSIPC},
-        ),
+        (MAC_MODIFICATION_TASK_ID, {_aQN: _MMTI, _sN: _mMTI}),
+        (MAC_SYSTEM_INTEGRITY_PROTECTION_CONFIGURATION, {_aQN: _MSIPCa, _sN: _mSIPC}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ST, _sN: _sTt}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
         (MAC_MODIFICATION_TASK_STATE, {_aQN: _TSas, _sN: _tSa}),
@@ -633,8 +656,6 @@ INTERNET_GATEWAY_ATTACHMENT_LIST: StaticSchema = (
     ((INTERNET_GATEWAY_ATTACHMENT, {_sN: _i}),),
 )
 
-EGRESS_ONLY_INTERNET_GATEWAY_ID: StaticSchema = (3, n0, _EOIGI, 0)
-
 EGRESS_ONLY_INTERNET_GATEWAY: StaticSchema = (
     18,
     n0,
@@ -643,7 +664,7 @@ EGRESS_ONLY_INTERNET_GATEWAY: StaticSchema = (
     (_Att, _EOIGI, _Tag),
     (
         (INTERNET_GATEWAY_ATTACHMENT_LIST, {_aQN: _AStt, _sN: _aSt}),
-        (EGRESS_ONLY_INTERNET_GATEWAY_ID, {_aQN: _EOIGI, _sN: _eOIGI}),
+        (lambda: schemas.EGRESS_ONLY_INTERNET_GATEWAY_ID, {_aQN: _EOIGI, _sN: _eOIGI}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
     ),
 )
@@ -661,8 +682,6 @@ LAUNCH_TEMPLATE_ID: StaticSchema = (3, n0, _LTI, 0)
 
 LAUNCH_TEMPLATE_NAME: StaticSchema = (3, n0, _LTN, 0)
 
-SENSITIVE_USER_DATA: StaticSchema = (3, n0, _SUD, 4)
-
 FLEET_LAUNCH_TEMPLATE_SPECIFICATION_REQUEST: StaticSchema = (
     18,
     n0,
@@ -673,7 +692,40 @@ FLEET_LAUNCH_TEMPLATE_SPECIFICATION_REQUEST: StaticSchema = (
         (LAUNCH_TEMPLATE_ID, 0),
         (LAUNCH_TEMPLATE_NAME, 0),
         (lambda: schemas.STRING, 0),
-        (SENSITIVE_USER_DATA, 0),
+        (lambda: schemas.SENSITIVE_USER_DATA, 0),
+    ),
+)
+
+STANDBY_VOLUME_AVAILABILITY_ZONE_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _SVAZR,
+    0,
+    (_AZ, _AZI),
+    (
+        (lambda: schemas.SUPPLEMENTARY_AVAILABILITY_ZONE_NAME, 0),
+        (lambda: schemas.SUPPLEMENTARY_AVAILABILITY_ZONE_ID, 0),
+    ),
+)
+
+STANDBY_VOLUME_AVAILABILITY_ZONES_REQUEST_LIST: StaticSchema = (
+    16,
+    n0,
+    _SVAZRL,
+    0,
+    (_me,),
+    ((STANDBY_VOLUME_AVAILABILITY_ZONE_REQUEST, {_sN: _SAZt}),),
+)
+
+MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _MAZVCR,
+    0,
+    (_CTo, _SAZ),
+    (
+        (lambda: schemas.MULTI_AZ_CONFIGURATION_TYPE, 0),
+        (STANDBY_VOLUME_AVAILABILITY_ZONES_REQUEST_LIST, {_sN: _SAZt}),
     ),
 )
 
@@ -682,7 +734,7 @@ FLEET_EBS_BLOCK_DEVICE_REQUEST: StaticSchema = (
     n0,
     _FEBDR,
     0,
-    (_En, _DOT, _Io, _Th, _KKI, _SIn, _VSol, _VT),
+    (_En, _DOT, _Io, _Th, _KKI, _SIn, _VSol, _VT, _MAZC),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
@@ -692,6 +744,7 @@ FLEET_EBS_BLOCK_DEVICE_REQUEST: StaticSchema = (
         (lambda: schemas.SNAPSHOT_ID, 0),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.VOLUME_TYPE, 0),
+        (MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION_REQUEST, 0),
     ),
 )
 
@@ -758,30 +811,6 @@ FLEET_INSTANCE_METADATA_OPTIONS_REQUEST: StaticSchema = (
     ),
 )
 
-PLACEMENT_GROUP_ID: StaticSchema = (3, n0, _PGI, 0)
-
-PLACEMENT_GROUP_NAME: StaticSchema = (3, n0, _PGN, 0)
-
-PLACEMENT: StaticSchema = (
-    18,
-    n0,
-    _Pl,
-    0,
-    (_AZI, _Af, _GN, _PNa, _HIo, _Ten, _SDp, _HRGA, _GIr, _AZ),
-    (
-        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
-        (lambda: schemas.STRING, {_aQN: _Af, _sN: _aff}),
-        (PLACEMENT_GROUP_NAME, {_aQN: _GN, _sN: _gN}),
-        (lambda: schemas.INTEGER, {_aQN: _PNa, _sN: _pN}),
-        (lambda: schemas.STRING, {_aQN: _HIo, _sN: _hI}),
-        (lambda: schemas.TENANCY, {_aQN: _Ten, _sN: _ten}),
-        (lambda: schemas.STRING, {_aQN: _SDp, _sN: _sDp}),
-        (lambda: schemas.STRING, {_aQN: _HRGA, _sN: _hRGA}),
-        (PLACEMENT_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-    ),
-)
-
 FLEET_LAUNCH_TEMPLATE_OVERRIDES_REQUEST: StaticSchema = (
     18,
     n0,
@@ -795,7 +824,7 @@ FLEET_LAUNCH_TEMPLATE_OVERRIDES_REQUEST: StaticSchema = (
         (lambda: schemas.AVAILABILITY_ZONE_NAME, 0),
         (lambda: schemas.DOUBLE, 0),
         (lambda: schemas.DOUBLE, 0),
-        (PLACEMENT, 0),
+        (lambda: schemas.PLACEMENT, 0),
         (lambda: schemas.STRING, 0),
         (FLEET_BLOCK_DEVICE_MAPPING_REQUEST_LIST, {_sN: _BDM}),
         (FLEET_IAM_INSTANCE_PROFILE_SPECIFICATION_REQUEST, 0),
@@ -868,7 +897,7 @@ ON_DEMAND_OPTIONS_REQUEST: StaticSchema = (
     n0,
     _ODOR,
     0,
-    (_ASll, _CRO, _SIT, _SAZ, _MTC, _MTP),
+    (_ASll, _CRO, _SIT, _SAZi, _MTC, _MTP),
     (
         (FLEET_ON_DEMAND_ALLOCATION_STRATEGY, 0),
         (CAPACITY_RESERVATION_OPTIONS_REQUEST, 0),
@@ -1026,7 +1055,7 @@ SPOT_OPTIONS_REQUEST: StaticSchema = (
     n0,
     _SOR,
     0,
-    (_ASll, _MS, _IIB, _IPTUC, _SIT, _SAZ, _MTC, _MTP),
+    (_ASll, _MS, _IIB, _IPTUC, _SIT, _SAZi, _MTC, _MTP),
     (
         (SPOT_ALLOCATION_STRATEGY, 0),
         (FLEET_SPOT_MAINTENANCE_STRATEGIES_REQUEST, 0),
@@ -1120,9 +1149,9 @@ CREATE_FLEET_OUTPUT: StaticSchema = (
     {_sSI: _cCFRo, _smit: None},
     (_FIl, _Er, _Ins),
     (
-        (lambda: FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
+        (lambda: schemas.FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
         (lambda: CREATE_FLEET_ERRORS_SET, {_aQN: _ESr, _sN: _eSr}),
-        (lambda: CREATE_FLEET_INSTANCES_SET, {_aQN: _FIS, _sN: _fIS}),
+        (lambda: schemas.CREATE_FLEET_INSTANCES_SET, {_aQN: _FIS, _sN: _fIS}),
     ),
 )
 
@@ -1154,7 +1183,7 @@ EBS_BLOCK_DEVICE_RESPONSE: StaticSchema = (
     n0,
     _EBDR,
     0,
-    (_En, _DOT, _Io, _Th, _KKI, _SIn, _VSol, _VT),
+    (_En, _DOT, _Io, _Th, _KKI, _SIn, _VSol, _VT, _MAZC),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _En, _sN: _enc}),
         (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
@@ -1164,6 +1193,10 @@ EBS_BLOCK_DEVICE_RESPONSE: StaticSchema = (
         (lambda: schemas.SNAPSHOT_ID, {_aQN: _SIn, _sN: _sIn}),
         (lambda: schemas.INTEGER, {_aQN: _VSol, _sN: _vSo}),
         (lambda: schemas.VOLUME_TYPE, {_aQN: _VT, _sN: _vT}),
+        (
+            lambda: schemas.MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION,
+            {_aQN: _MAZC, _sN: _mAZC},
+        ),
     ),
 )
 
@@ -1379,7 +1412,7 @@ PLACEMENT_RESPONSE: StaticSchema = (
     _PRl,
     0,
     (_GN,),
-    ((PLACEMENT_GROUP_NAME, {_aQN: _GN, _sN: _gN}),),
+    ((lambda: schemas.PLACEMENT_GROUP_NAME, {_aQN: _GN, _sN: _gN}),),
 )
 
 FLEET_LAUNCH_TEMPLATE_OVERRIDES: StaticSchema = (
@@ -1447,8 +1480,6 @@ CREATE_FLEET_ERRORS_SET: StaticSchema = (
     ((CREATE_FLEET_ERROR, {_sN: _i}),),
 )
 
-FLEET_ID: StaticSchema = (3, n0, _FIl, 0)
-
 INSTANCE_IDS_SET: StaticSchema = (
     16,
     n0,
@@ -1456,75 +1487,6 @@ INSTANCE_IDS_SET: StaticSchema = (
     0,
     (_me,),
     ((lambda: schemas.INSTANCE_ID, {_sN: _i}),),
-)
-
-CREATE_FLEET_INSTANCE: StaticSchema = (
-    18,
-    n0,
-    _CFIre,
-    0,
-    (_LTAO, _Li, _IIn, _IT, _Pla, _AZI, _AZ, _SIu),
-    (
-        (LAUNCH_TEMPLATE_AND_OVERRIDES_RESPONSE, {_aQN: _LTAO, _sN: _lTAO}),
-        (INSTANCE_LIFECYCLE, {_aQN: _Li, _sN: _lif}),
-        (INSTANCE_IDS_SET, {_aQN: _IIn, _sN: _iIns}),
-        (lambda: schemas.INSTANCE_TYPE, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.PLATFORM_VALUES, {_aQN: _Pla, _sN: _plat}),
-        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
-        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
-    ),
-)
-
-CREATE_FLEET_INSTANCES_SET: StaticSchema = (
-    16,
-    n0,
-    _CFIS,
-    0,
-    (_me,),
-    ((CREATE_FLEET_INSTANCE, {_sN: _i}),),
-)
-
-DESTINATION_FILE_FORMAT: StaticSchema = (
-    14,
-    n0,
-    _DFF,
-    0,
-    (_pt_, _par),
-    ((-1, {_sV: _pt__}), (-1, {_sV: _par})),
-)
-
-DESTINATION_OPTIONS_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _DOR,
-    0,
-    (_FF, _HCPi, _PHP),
-    (
-        (DESTINATION_FILE_FORMAT, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-LOG_DESTINATION_TYPE: StaticSchema = (
-    14,
-    n0,
-    _LDT,
-    0,
-    (_cwl, _s_, _kdf),
-    ((-1, {_sV: _cwl_}), (-1, {_sV: _s_}), (-1, {_sV: _kdf_})),
-)
-
-FLOW_LOG_RESOURCE_ID: StaticSchema = (3, n0, _FLRI, 0)
-
-FLOW_LOG_RESOURCE_IDS: StaticSchema = (
-    16,
-    n0,
-    _FLRIl,
-    0,
-    (_me,),
-    ((FLOW_LOG_RESOURCE_ID, {_sN: _i}),),
 )
 
 INTERNET_GATEWAY: StaticSchema = (
@@ -1538,6 +1500,24 @@ INTERNET_GATEWAY: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _IGI, _sN: _iGI}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
+)
+
+LAUNCH_TEMPLATE: StaticSchema = (
+    18,
+    n0,
+    _LT,
+    0,
+    (_LTI, _LTN, _CTr, _CBr, _DVN, _LVN, _Tag, _Op),
+    (
+        (lambda: schemas.STRING, {_aQN: _LTI, _sN: _lTI}),
+        (LAUNCH_TEMPLATE_NAME, {_aQN: _LTN, _sN: _lTN}),
+        (lambda: schemas.DATE_TIME, {_aQN: _CTr, _sN: _cTr}),
+        (lambda: schemas.STRING, {_aQN: _CBr, _sN: _cBr}),
+        (lambda: schemas.LONG, {_aQN: _DVN, _sN: _dVN}),
+        (lambda: schemas.LONG, {_aQN: _LVN, _sN: _lVN}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.OPERATOR_RESPONSE, {_aQN: _Op, _sN: _oper}),
     ),
 )
 

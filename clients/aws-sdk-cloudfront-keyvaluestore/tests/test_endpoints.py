@@ -71,10 +71,8 @@ _RULES_EXTENSIONS = [AWS_RULES_EXTENSION]
 RULES_CASES = [
     param(
         {"UseFIPS": True},
-        {
-            "error": "Invalid Configuration: FIPS is not supported with CloudFront-KeyValueStore."
-        },
-        id="FIPS should error",
+        {"error": "KVS ARN must be provided to use this service"},
+        id="FIPS without a KVS ARN, should error on the missing ARN",
     ),
     param(
         {},
@@ -183,9 +181,68 @@ RULES_CASES = [
             "UseFIPS": True,
         },
         {
-            "error": "Invalid Configuration: FIPS is not supported with CloudFront-KeyValueStore."
+            "endpoint": {
+                "url": "https://123456789012.cloudfront-kvs.global.api.aws",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "signingName": "cloudfront-keyvaluestore",
+                            "name": "sigv4a",
+                            "signingRegionSet": ["*"],
+                        }
+                    ]
+                },
+            }
         },
-        id="Valid account based endpoint with FIPS, should error",
+        id="Valid account based endpoint with FIPS resolves to the same endpoint",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "UseFIPS": True,
+        },
+        {
+            "endpoint": {
+                "url": "https://123456789012.cloudfront-kvs.global.api.aws",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "signingName": "cloudfront-keyvaluestore",
+                            "name": "sigv4a",
+                            "signingRegionSet": ["*"],
+                        }
+                    ]
+                },
+            }
+        },
+        id="Valid account based endpoint with FIPS, without SDK region",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Region": "us-east-1",
+            "Endpoint": "https://my-override.example.com",
+            "UseFIPS": True,
+        },
+        {"error": "Invalid Configuration: FIPS and custom endpoint are not supported"},
+        id="FIPS with a custom sdk endpoint override, should error",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Endpoint": "https://my-override.example.com",
+            "UseFIPS": True,
+        },
+        {"error": "Invalid Configuration: FIPS and custom endpoint are not supported"},
+        id="FIPS with a custom sdk endpoint override, without SDK region, should error",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws-cn:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "UseFIPS": True,
+        },
+        {"error": "CloudFront-KeyValueStore is not supported in partition `aws-cn`"},
+        id="FIPS in an unsupported partition reports the partition, not FIPS",
     ),
     param(
         {
@@ -240,6 +297,153 @@ RULES_CASES = [
             "error": "Client was configured for partition `aws-us-gov` but Kvs ARN has `aws`"
         },
         id="Custom override with different partition should error",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Region": "eusc-de-east-1",
+        },
+        {
+            "error": "Client was configured for partition `aws-eusc` but Kvs ARN has `aws`"
+        },
+        id="Valid aws ARN, aws-eusc SDK region, should error",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws:cloudfront::123456789012:/my-first-kvs-e10b1dce4f394248811e77167e0451ba"
+        },
+        {
+            "error": "No resource type found in the KVS ARN. Resource type must be `key-value-store`."
+        },
+        id="Empty ARN resource type should error",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba"
+        },
+        {
+            "endpoint": {
+                "url": "https://123456789012.cloudfront-kvs.global.api.amazonwebservices.eu",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "signingName": "cloudfront-keyvaluestore",
+                            "name": "sigv4a",
+                            "signingRegionSet": ["*"],
+                        }
+                    ]
+                },
+            }
+        },
+        id="Valid account based endpoint in aws-eusc",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Region": "eusc-de-east-1",
+        },
+        {
+            "endpoint": {
+                "url": "https://123456789012.cloudfront-kvs.global.api.amazonwebservices.eu",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "signingName": "cloudfront-keyvaluestore",
+                            "name": "sigv4a",
+                            "signingRegionSet": ["*"],
+                        }
+                    ]
+                },
+            }
+        },
+        id="Valid account based endpoint in aws-eusc, with SDK region",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Region": "us-east-1",
+        },
+        {
+            "error": "Client was configured for partition `aws` but Kvs ARN has `aws-eusc`"
+        },
+        id="Valid aws-eusc ARN, aws SDK region, should error",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Region": "eusc-de-east-1",
+            "UseFIPS": True,
+        },
+        {
+            "error": "Invalid Configuration: FIPS is not supported with CloudFront-KeyValueStore."
+        },
+        id="Valid account based endpoint in aws-eusc with FIPS, should error",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Region": "eusc-de-east-1",
+            "Endpoint": "https://my-override.example.com",
+            "UseFIPS": True,
+        },
+        {
+            "error": "Invalid Configuration: FIPS is not supported with CloudFront-KeyValueStore."
+        },
+        id="aws-eusc with FIPS and a custom endpoint override reports the partition-level FIPS error",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Region": "eusc-de-east-1",
+            "Endpoint": "https://my-override.example.com",
+        },
+        {
+            "endpoint": {
+                "url": "https://123456789012.my-override.example.com",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "signingName": "cloudfront-keyvaluestore",
+                            "name": "sigv4a",
+                            "signingRegionSet": ["*"],
+                        }
+                    ]
+                },
+            }
+        },
+        id="Custom sdk endpoint override in aws-eusc",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Endpoint": "http://my-override.example.com/custom-path",
+        },
+        {
+            "endpoint": {
+                "url": "http://123456789012.my-override.example.com/custom-path",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "signingName": "cloudfront-keyvaluestore",
+                            "name": "sigv4a",
+                            "signingRegionSet": ["*"],
+                        }
+                    ]
+                },
+            }
+        },
+        id="Custom sdk endpoint override with path and http in aws-eusc",
+    ),
+    param(
+        {
+            "KvsARN": "arn:aws-eusc:cloudfront::123456789012:key-value-store/my-first-kvs-e10b1dce4f394248811e77167e0451ba",
+            "Region": "us-east-1",
+            "Endpoint": "https://my-override.example.com",
+        },
+        {
+            "error": "Client was configured for partition `aws` but Kvs ARN has `aws-eusc`"
+        },
+        id="Custom override in aws-eusc with different partition should error",
     ),
 ]
 

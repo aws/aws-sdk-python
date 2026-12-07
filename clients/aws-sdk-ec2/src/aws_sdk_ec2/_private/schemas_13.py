@@ -32,6 +32,7 @@ _SIu = "SubnetId"
 _sI = "subnetId"
 _OIw = "OwnerId"
 _oI = "ownerId"
+_en = "enabled"
 _C = "Code"
 _co = "code"
 _Me = "Message"
@@ -52,8 +53,6 @@ _NII = "NetworkInterfaceId"
 _nII = "networkInterfaceId"
 _LGI = "LocalGatewayId"
 _lGI = "localGatewayId"
-_PLI = "PrefixListId"
-_pLI = "prefixListId"
 _PL = "PrefixList"
 _pL = "prefixList"
 _SGe = "SecurityGroups"
@@ -81,19 +80,23 @@ _IAp = "Ipv6Addresses"
 _IAC = "Ipv6AddressCount"
 _iAC = "ipv6AddressCount"
 _IPpvr = "Ipv4Prefixes"
+_IPpvre = "Ipv4Prefix"
 _IPCp = "Ipv4PrefixCount"
 _PIAri = "PrivateIpAddresses"
 _SPIAC = "SecondaryPrivateIpAddressCount"
 _sPIAC = "secondaryPrivateIpAddressCount"
+_iPp = "ipv4Prefix"
 _PIAC = "PrivateIpAddressCount"
 _IIP = "IamInstanceProfile"
 _iIP = "iamInstanceProfile"
-_rip = "restore-in-progress"
 _GIr = "GroupId"
 _gIr = "groupId"
 _G = "Groups"
 _IIm = "ImageId"
+_ESUS = "EnaSrdUdpSpecification"
+_ESUE = "EnaSrdUdpEnabled"
 _ESS = "EnaSrdSpecification"
+_ESE = "EnaSrdEnabled"
 _NCI = "NetworkCardIndex"
 _EQC = "EnaQueueCount"
 _DI = "DeviceIndex"
@@ -103,8 +106,6 @@ _DOT = "DeleteOnTermination"
 _dOT = "deleteOnTermination"
 _GN = "GroupName"
 _gN = "groupName"
-_SMta = "StateMessage"
-_sMta = "stateMessage"
 _iIm = "imageId"
 _oAu = "outpostArn"
 _Op = "Operator"
@@ -117,6 +118,7 @@ _ten = "tenancy"
 _eO = "ebsOptimized"
 _IRn = "InstanceRequirements"
 _Ty = "Type"
+_Ena = "Enabled"
 _DCB = "DestinationCidrBlock"
 _CPIo = "CoipPoolId"
 _cPI = "coipPoolId"
@@ -129,8 +131,6 @@ _ERNDAR = "EnableResourceNameDnsARecord"
 _eRNDAR = "enableResourceNameDnsARecord"
 _ERNDAAAAR = "EnableResourceNameDnsAAAARecord"
 _eRNDAAAAR = "enableResourceNameDnsAAAARecord"
-_df___ = "delete_failed"
-_df____ = "delete-failed"
 _MCa = "MacCredentials"
 _MSIPC = "MacSystemIntegrityProtectionConfiguration"
 _AIp = "AppleInternal"
@@ -144,7 +144,6 @@ _MMT = "MacModificationTask"
 _mMT = "macModificationTask"
 _LTI = "LaunchTemplateId"
 _LTN = "LaunchTemplateName"
-_Ve = "Version"
 _Pl = "Placement"
 _aff = "affinity"
 _PNa = "PartitionNumber"
@@ -160,35 +159,18 @@ _BDMl = "BlockDeviceMappings"
 _MO = "MetadataOptions"
 _lTI = "launchTemplateId"
 _lTN = "launchTemplateName"
-_ver = "version"
 _pla = "placement"
 _iRn = "instanceRequirements"
 _BDMS = "BlockDeviceMappingSet"
 _bDMS = "blockDeviceMappingSet"
 _SGIS = "SecurityGroupIdSet"
-_cip = "create_in_progress"
-_cip_ = "create-in-progress"
-_cc_ = "create_complete"
-_cc__ = "create-complete"
-_cf________________________ = "create_failed"
-_cf_________________________ = "create-failed"
-_dip_ = "delete_in_progress"
-_dip__ = "delete-in-progress"
-_dc_ = "delete_complete"
-_dc__ = "delete-complete"
 _sGIS = "securityGroupIdSet"
-_mip__ = "modify_in_progress"
-_mip___ = "modify-in-progress"
-_mc__ = "modify_complete"
-_mc___ = "modify-complete"
-_mf__________________________ = "modify_failed"
-_mf___________________________ = "modify-failed"
-_rip_ = "restore_in_progress"
-_aF = "addressFamily"
-_IPLRTI = "IpamPrefixListResolverTargetId"
-_iPLRTI = "ipamPrefixListResolverTargetId"
 _kN = "keyName"
 _KI = "KernelId"
+_MCIe = "MetricCategoryIds"
+_TET = "TcpEstablishedTimeout"
+_UST = "UdpStreamTimeout"
+_UTd = "UdpTimeout"
 _IApv = "Ipv6Address"
 _IIA = "InstanceIpv6Address"
 _ACIA = "AssociateCarrierIpAddress"
@@ -199,6 +181,7 @@ _CTSo = "ConnectionTrackingSpecification"
 _BW = "BandwidthWeighting"
 _SIPIAS = "SecondaryInterfacePrivateIpAddressSpecification"
 _SSIe = "SecondarySubnetId"
+_VM = "VlanMode"
 _NIe = "NetworkInterfaces"
 _Mon = "Monitoring"
 _RDI = "RamDiskId"
@@ -222,6 +205,18 @@ _VD = "VersionDescription"
 _LTD = "LaunchTemplateData"
 _CBr = "CreatedBy"
 _cBr = "createdBy"
+_LTM = "LaunchTemplatesMonitoring"
+_MCIS = "MetricCategoryIdSet"
+_mCIS = "metricCategoryIdSet"
+_tET = "tcpEstablishedTimeout"
+_uTd = "udpTimeout"
+_uST = "udpStreamTimeout"
+_LTESUS = "LaunchTemplateEnaSrdUdpSpecification"
+_eSUE = "enaSrdUdpEnabled"
+_LTESS = "LaunchTemplateEnaSrdSpecification"
+_eSE = "enaSrdEnabled"
+_eSUS = "enaSrdUdpSpecification"
+_IPSRpvr = "Ipv4PrefixSpecificationResponse"
 _IPLRp = "Ipv4PrefixListResponse"
 _iApv = "ipv6Address"
 _IPIs = "IsPrimaryIpv6"
@@ -255,10 +250,15 @@ _LTNPO = "LaunchTemplateNetworkPerformanceOptions"
 _bW = "bandwidthWeighting"
 _LTP = "LaunchTemplatePlacement"
 _LTPDNO = "LaunchTemplatePrivateDnsNameOptions"
+_LTSIIA = "LaunchTemplateSecondaryInterfaceIpv6Address"
+_LTSIIAL = "LaunchTemplateSecondaryInterfaceIpv6AddressList"
 _SIPIASL = "SecondaryInterfacePrivateIpAddressSpecificationList"
 _LTISIS = "LaunchTemplateInstanceSecondaryInterfaceSpecification"
 _pIAC = "privateIpAddressCount"
 _sSIe = "secondarySubnetId"
+_IASp = "Ipv6AddressSet"
+_iASp = "ipv6AddressSet"
+_vM = "vlanMode"
 _LTISISL = "LaunchTemplateInstanceSecondaryInterfaceSpecificationList"
 _LTTS = "LaunchTemplateTagSpecification"
 _LTTSL = "LaunchTemplateTagSpecificationList"
@@ -409,21 +409,64 @@ _PLN = "PrefixListName"
 _Ent = "Entries"
 _Entr = "Entry"
 _ME = "MaxEntries"
-_PLS = "PrefixListState"
-_rc_ = "restore_complete"
-_rc__ = "restore-complete"
-_rf____________ = "restore_failed"
-_rf_____________ = "restore-failed"
-_MPL = "ManagedPrefixList"
-_PLA = "PrefixListArn"
-_pLA = "prefixListArn"
-_pLN = "prefixListName"
-_mE = "maxEntries"
-_IPLRSE = "IpamPrefixListResolverSyncEnabled"
-_iPLRSE = "ipamPrefixListResolverSyncEnabled"
 _CMPLO = "CreateManagedPrefixListOutput"
 _cCMPLRo = "com.amazonaws.ec2#CreateManagedPrefixListResult"
 _CMPL = "CreateManagedPrefixList"
+
+LAUNCH_TEMPLATES_MONITORING: StaticSchema = (
+    18,
+    n0,
+    _LTM,
+    0,
+    (_Ena, _MCIe),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _Ena, _sN: _en}),
+        (lambda: schemas.METRIC_CATEGORY_ID_LIST, {_aQN: _MCIS, _sN: _mCIS}),
+    ),
+)
+
+CONNECTION_TRACKING_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _CTSo,
+    0,
+    (_TET, _UTd, _UST),
+    (
+        (lambda: schemas.INTEGER, {_aQN: _TET, _sN: _tET}),
+        (lambda: schemas.INTEGER, {_aQN: _UTd, _sN: _uTd}),
+        (lambda: schemas.INTEGER, {_aQN: _UST, _sN: _uST}),
+    ),
+)
+
+LAUNCH_TEMPLATE_ENA_SRD_UDP_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _LTESUS,
+    0,
+    (_ESUE,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _ESUE, _sN: _eSUE}),),
+)
+
+LAUNCH_TEMPLATE_ENA_SRD_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _LTESS,
+    0,
+    (_ESE, _ESUS),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _ESE, _sN: _eSE}),
+        (LAUNCH_TEMPLATE_ENA_SRD_UDP_SPECIFICATION, {_aQN: _ESUS, _sN: _eSUS}),
+    ),
+)
+
+IPV4_PREFIX_SPECIFICATION_RESPONSE: StaticSchema = (
+    18,
+    n0,
+    _IPSRpvr,
+    0,
+    (_IPpvre,),
+    ((lambda: schemas.STRING, {_aQN: _IPpvre, _sN: _iPp}),),
+)
 
 IPV4_PREFIX_LIST_RESPONSE: StaticSchema = (
     16,
@@ -431,7 +474,7 @@ IPV4_PREFIX_LIST_RESPONSE: StaticSchema = (
     _IPLRp,
     0,
     (_me,),
-    ((lambda: schemas.IPV4_PREFIX_SPECIFICATION_RESPONSE, {_sN: _i}),),
+    ((IPV4_PREFIX_SPECIFICATION_RESPONSE, {_sN: _i}),),
 )
 
 INSTANCE_IPV6_ADDRESS: StaticSchema = (
@@ -527,11 +570,8 @@ LAUNCH_TEMPLATE_INSTANCE_NETWORK_INTERFACE_SPECIFICATION: StaticSchema = (
         (IPV6_PREFIX_LIST_RESPONSE, {_aQN: _IPSpvr, _sN: _iPSp}),
         (lambda: schemas.INTEGER, {_aQN: _IPC, _sN: _iPCp}),
         (lambda: schemas.BOOLEAN, {_aQN: _PIrim, _sN: _pIri}),
-        (
-            lambda: schemas.LAUNCH_TEMPLATE_ENA_SRD_SPECIFICATION,
-            {_aQN: _ESS, _sN: _eSS},
-        ),
-        (lambda: schemas.CONNECTION_TRACKING_SPECIFICATION, {_aQN: _CTSo, _sN: _cTSo}),
+        (LAUNCH_TEMPLATE_ENA_SRD_SPECIFICATION, {_aQN: _ESS, _sN: _eSS}),
+        (CONNECTION_TRACKING_SPECIFICATION, {_aQN: _CTSo, _sN: _cTSo}),
         (lambda: schemas.INTEGER, {_aQN: _EQC, _sN: _eQC}),
     ),
 )
@@ -587,6 +627,24 @@ LAUNCH_TEMPLATE_PRIVATE_DNS_NAME_OPTIONS: StaticSchema = (
     ),
 )
 
+LAUNCH_TEMPLATE_SECONDARY_INTERFACE_IPV6_ADDRESS: StaticSchema = (
+    18,
+    n0,
+    _LTSIIA,
+    0,
+    (_IApv,),
+    ((lambda: schemas.STRING, {_aQN: _IApv, _sN: _iApv}),),
+)
+
+LAUNCH_TEMPLATE_SECONDARY_INTERFACE_IPV6_ADDRESS_LIST: StaticSchema = (
+    16,
+    n0,
+    _LTSIIAL,
+    0,
+    (_me,),
+    ((LAUNCH_TEMPLATE_SECONDARY_INTERFACE_IPV6_ADDRESS, {_sN: _i}),),
+)
+
 SECONDARY_INTERFACE_PRIVATE_IP_ADDRESS_SPECIFICATION: StaticSchema = (
     18,
     n0,
@@ -610,7 +668,7 @@ LAUNCH_TEMPLATE_INSTANCE_SECONDARY_INTERFACE_SPECIFICATION: StaticSchema = (
     n0,
     _LTISIS,
     0,
-    (_DOT, _DI, _PIAri, _PIAC, _SSIe, _ITnte, _NCI),
+    (_DOT, _DI, _PIAri, _PIAC, _SSIe, _ITnte, _NCI, _IAp, _IAC, _EQC, _VM),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
         (lambda: schemas.INTEGER, {_aQN: _DI, _sN: _dI}),
@@ -622,6 +680,13 @@ LAUNCH_TEMPLATE_INSTANCE_SECONDARY_INTERFACE_SPECIFICATION: StaticSchema = (
         (lambda: schemas.SECONDARY_SUBNET_ID, {_aQN: _SSIe, _sN: _sSIe}),
         (lambda: schemas.SECONDARY_INTERFACE_TYPE, {_aQN: _ITnte, _sN: _iTnt}),
         (lambda: schemas.INTEGER, {_aQN: _NCI, _sN: _nCI}),
+        (
+            LAUNCH_TEMPLATE_SECONDARY_INTERFACE_IPV6_ADDRESS_LIST,
+            {_aQN: _IASp, _sN: _iASp},
+        ),
+        (lambda: schemas.INTEGER, {_aQN: _IAC, _sN: _iAC}),
+        (lambda: schemas.INTEGER, {_aQN: _EQC, _sN: _eQC}),
+        (lambda: schemas.SECONDARY_INTERFACE_VLAN_MODE, {_aQN: _VM, _sN: _vM}),
     ),
 )
 
@@ -714,7 +779,7 @@ RESPONSE_LAUNCH_TEMPLATE_DATA: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _IIm, _sN: _iIm}),
         (lambda: schemas.INSTANCE_TYPE, {_aQN: _IT, _sN: _iT}),
         (lambda: schemas.STRING, {_aQN: _KN, _sN: _kN}),
-        (lambda: schemas.LAUNCH_TEMPLATES_MONITORING, {_aQN: _Mon, _sN: _monit}),
+        (LAUNCH_TEMPLATES_MONITORING, {_aQN: _Mon, _sN: _monit}),
         (LAUNCH_TEMPLATE_PLACEMENT, {_aQN: _Pl, _sN: _pla}),
         (lambda: schemas.STRING, {_aQN: _RDI, _sN: _rDI}),
         (lambda: schemas.BOOLEAN, {_aQN: _DAT, _sN: _dAT}),
@@ -1313,7 +1378,7 @@ CREATE_MANAGED_PREFIX_LIST_OUTPUT: StaticSchema = (
     _CMPLO,
     {_sSI: _cCMPLRo, _smit: None},
     (_PL,),
-    ((lambda: MANAGED_PREFIX_LIST, {_aQN: _PL, _sN: _pL}),),
+    ((lambda: schemas.MANAGED_PREFIX_LIST, {_aQN: _PL, _sN: _pL}),),
 )
 
 CREATE_MANAGED_PREFIX_LIST: StaticOperationSchema = (
@@ -1324,61 +1389,4 @@ CREATE_MANAGED_PREFIX_LIST: StaticOperationSchema = (
     CREATE_MANAGED_PREFIX_LIST_INPUT,
     CREATE_MANAGED_PREFIX_LIST_OUTPUT,
     (),
-)
-
-PREFIX_LIST_STATE: StaticSchema = (
-    14,
-    n0,
-    _PLS,
-    0,
-    (
-        _cip,
-        _cc_,
-        _cf________________________,
-        _mip__,
-        _mc__,
-        _mf__________________________,
-        _rip_,
-        _rc_,
-        _rf____________,
-        _dip_,
-        _dc_,
-        _df___,
-    ),
-    (
-        (-1, {_sV: _cip_}),
-        (-1, {_sV: _cc__}),
-        (-1, {_sV: _cf_________________________}),
-        (-1, {_sV: _mip___}),
-        (-1, {_sV: _mc___}),
-        (-1, {_sV: _mf___________________________}),
-        (-1, {_sV: _rip}),
-        (-1, {_sV: _rc__}),
-        (-1, {_sV: _rf_____________}),
-        (-1, {_sV: _dip__}),
-        (-1, {_sV: _dc__}),
-        (-1, {_sV: _df____}),
-    ),
-)
-
-MANAGED_PREFIX_LIST: StaticSchema = (
-    18,
-    n0,
-    _MPL,
-    0,
-    (_PLI, _AF, _St, _SMta, _PLA, _PLN, _ME, _Ve, _Tag, _OIw, _IPLRTI, _IPLRSE),
-    (
-        (lambda: schemas.PREFIX_LIST_RESOURCE_ID, {_aQN: _PLI, _sN: _pLI}),
-        (lambda: schemas.STRING, {_aQN: _AF, _sN: _aF}),
-        (PREFIX_LIST_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.STRING, {_aQN: _SMta, _sN: _sMta}),
-        (lambda: schemas.RESOURCE_ARN, {_aQN: _PLA, _sN: _pLA}),
-        (lambda: schemas.STRING, {_aQN: _PLN, _sN: _pLN}),
-        (lambda: schemas.INTEGER, {_aQN: _ME, _sN: _mE}),
-        (lambda: schemas.LONG, {_aQN: _Ve, _sN: _ver}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-        (lambda: schemas.STRING, {_aQN: _IPLRTI, _sN: _iPLRTI}),
-        (lambda: schemas.BOOLEAN, {_aQN: _IPLRSE, _sN: _iPLRSE}),
-    ),
 )

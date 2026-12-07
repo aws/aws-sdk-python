@@ -54,6 +54,10 @@ from ._private.models_0 import (
     ContextEntry as ContextEntry,
     ContextEntryDict as ContextEntryDict,
     ContextKeyTypeEnum as ContextKeyTypeEnum,
+    ContextProvider as ContextProvider,
+    ContextProviderDict as ContextProviderDict,
+    ContextProviderKeyDefinition as ContextProviderKeyDefinition,
+    ContextProviderKeyDefinitionDict as ContextProviderKeyDefinitionDict,
     CreateAccessKeyInput as CreateAccessKeyInput,
     CreateAccessKeyInputDict as CreateAccessKeyInputDict,
     CreateAccessKeyOutput as CreateAccessKeyOutput,
@@ -99,6 +103,15 @@ from ._private.models_0 import (
     CreateVirtualMFADeviceInput as CreateVirtualMFADeviceInput,
     CreateVirtualMFADeviceInputDict as CreateVirtualMFADeviceInputDict,
     CreateVirtualMFADeviceOutput as CreateVirtualMFADeviceOutput,
+    CreateWorkloadIdentityProviderInput as CreateWorkloadIdentityProviderInput,
+    CreateWorkloadIdentityProviderInputDict as CreateWorkloadIdentityProviderInputDict,
+    CreateWorkloadIdentityProviderOutboundSignerInput as CreateWorkloadIdentityProviderOutboundSignerInput,
+    CreateWorkloadIdentityProviderOutboundSignerInputDict as CreateWorkloadIdentityProviderOutboundSignerInputDict,
+    CreateWorkloadIdentityProviderOutboundSignerOutput as CreateWorkloadIdentityProviderOutboundSignerOutput,
+    CreateWorkloadIdentityProviderOutput as CreateWorkloadIdentityProviderOutput,
+    CreateWorkloadIdentityTemplateInput as CreateWorkloadIdentityTemplateInput,
+    CreateWorkloadIdentityTemplateInputDict as CreateWorkloadIdentityTemplateInputDict,
+    CreateWorkloadIdentityTemplateOutput as CreateWorkloadIdentityTemplateOutput,
     CredentialReportExpiredException as CredentialReportExpiredException,
     CredentialReportNotPresentException as CredentialReportNotPresentException,
     CredentialReportNotReadyException as CredentialReportNotReadyException,
@@ -178,6 +191,21 @@ from ._private.models_0 import (
     DeleteVirtualMFADeviceInput as DeleteVirtualMFADeviceInput,
     DeleteVirtualMFADeviceInputDict as DeleteVirtualMFADeviceInputDict,
     DeleteVirtualMFADeviceOutput as DeleteVirtualMFADeviceOutput,
+    DeleteWorkloadIdentityProviderInput as DeleteWorkloadIdentityProviderInput,
+    DeleteWorkloadIdentityProviderInputDict as DeleteWorkloadIdentityProviderInputDict,
+    DeleteWorkloadIdentityProviderOutboundSignerInput as DeleteWorkloadIdentityProviderOutboundSignerInput,
+    DeleteWorkloadIdentityProviderOutboundSignerInputDict as DeleteWorkloadIdentityProviderOutboundSignerInputDict,
+    DeleteWorkloadIdentityProviderOutboundSignerOutput as DeleteWorkloadIdentityProviderOutboundSignerOutput,
+    DeleteWorkloadIdentityProviderOutput as DeleteWorkloadIdentityProviderOutput,
+    DeleteWorkloadIdentityProviderResourcePolicyInput as DeleteWorkloadIdentityProviderResourcePolicyInput,
+    DeleteWorkloadIdentityProviderResourcePolicyInputDict as DeleteWorkloadIdentityProviderResourcePolicyInputDict,
+    DeleteWorkloadIdentityProviderResourcePolicyOutput as DeleteWorkloadIdentityProviderResourcePolicyOutput,
+    DeleteWorkloadIdentityTemplateAttestationPolicyInput as DeleteWorkloadIdentityTemplateAttestationPolicyInput,
+    DeleteWorkloadIdentityTemplateAttestationPolicyInputDict as DeleteWorkloadIdentityTemplateAttestationPolicyInputDict,
+    DeleteWorkloadIdentityTemplateAttestationPolicyOutput as DeleteWorkloadIdentityTemplateAttestationPolicyOutput,
+    DeleteWorkloadIdentityTemplateInput as DeleteWorkloadIdentityTemplateInput,
+    DeleteWorkloadIdentityTemplateInputDict as DeleteWorkloadIdentityTemplateInputDict,
+    DeleteWorkloadIdentityTemplateOutput as DeleteWorkloadIdentityTemplateOutput,
     DeletionTaskFailureReasonType as DeletionTaskFailureReasonType,
     DeletionTaskStatusType as DeletionTaskStatusType,
     DetachGroupPolicyInput as DetachGroupPolicyInput,
@@ -189,6 +217,9 @@ from ._private.models_0 import (
     DetachUserPolicyInput as DetachUserPolicyInput,
     DetachUserPolicyInputDict as DetachUserPolicyInputDict,
     DetachUserPolicyOutput as DetachUserPolicyOutput,
+    DisableOrganizationLevelResourcesInput as DisableOrganizationLevelResourcesInput,
+    DisableOrganizationLevelResourcesInputDict as DisableOrganizationLevelResourcesInputDict,
+    DisableOrganizationLevelResourcesOutput as DisableOrganizationLevelResourcesOutput,
     DisableOrganizationsRootCredentialsManagementInput as DisableOrganizationsRootCredentialsManagementInput,
     DisableOrganizationsRootCredentialsManagementInputDict as DisableOrganizationsRootCredentialsManagementInputDict,
     DisableOrganizationsRootCredentialsManagementOutput as DisableOrganizationsRootCredentialsManagementOutput,
@@ -198,11 +229,17 @@ from ._private.models_0 import (
     DisableOutboundWebIdentityFederationInput as DisableOutboundWebIdentityFederationInput,
     DisableOutboundWebIdentityFederationInputDict as DisableOutboundWebIdentityFederationInputDict,
     DisableOutboundWebIdentityFederationOutput as DisableOutboundWebIdentityFederationOutput,
+    DisableWorkloadIdentityProviderOutboundSignerInput as DisableWorkloadIdentityProviderOutboundSignerInput,
+    DisableWorkloadIdentityProviderOutboundSignerInputDict as DisableWorkloadIdentityProviderOutboundSignerInputDict,
+    DisableWorkloadIdentityProviderOutboundSignerOutput as DisableWorkloadIdentityProviderOutboundSignerOutput,
     DuplicateCertificateException as DuplicateCertificateException,
     DuplicateSSHPublicKeyException as DuplicateSSHPublicKeyException,
     EnableMFADeviceInput as EnableMFADeviceInput,
     EnableMFADeviceInputDict as EnableMFADeviceInputDict,
     EnableMFADeviceOutput as EnableMFADeviceOutput,
+    EnableOrganizationLevelResourcesInput as EnableOrganizationLevelResourcesInput,
+    EnableOrganizationLevelResourcesInputDict as EnableOrganizationLevelResourcesInputDict,
+    EnableOrganizationLevelResourcesOutput as EnableOrganizationLevelResourcesOutput,
     EnableOrganizationsRootCredentialsManagementInput as EnableOrganizationsRootCredentialsManagementInput,
     EnableOrganizationsRootCredentialsManagementInputDict as EnableOrganizationsRootCredentialsManagementInputDict,
     EnableOrganizationsRootCredentialsManagementOutput as EnableOrganizationsRootCredentialsManagementOutput,
@@ -212,6 +249,9 @@ from ._private.models_0 import (
     EnableOutboundWebIdentityFederationInput as EnableOutboundWebIdentityFederationInput,
     EnableOutboundWebIdentityFederationInputDict as EnableOutboundWebIdentityFederationInputDict,
     EnableOutboundWebIdentityFederationOutput as EnableOutboundWebIdentityFederationOutput,
+    EnableWorkloadIdentityProviderOutboundSignerInput as EnableWorkloadIdentityProviderOutboundSignerInput,
+    EnableWorkloadIdentityProviderOutboundSignerInputDict as EnableWorkloadIdentityProviderOutboundSignerInputDict,
+    EnableWorkloadIdentityProviderOutboundSignerOutput as EnableWorkloadIdentityProviderOutboundSignerOutput,
     EncodingType as EncodingType,
     EntityAlreadyExistsException as EntityAlreadyExistsException,
     EntityDetails as EntityDetails,
@@ -325,6 +365,24 @@ from ._private.models_0 import (
     GetUserPolicyInput as GetUserPolicyInput,
     GetUserPolicyInputDict as GetUserPolicyInputDict,
     GetUserPolicyOutput as GetUserPolicyOutput,
+    GetWorkloadIdentityProviderDeletionStatusInput as GetWorkloadIdentityProviderDeletionStatusInput,
+    GetWorkloadIdentityProviderDeletionStatusInputDict as GetWorkloadIdentityProviderDeletionStatusInputDict,
+    GetWorkloadIdentityProviderDeletionStatusOutput as GetWorkloadIdentityProviderDeletionStatusOutput,
+)
+
+from ._private.models_1 import (
+    GetWorkloadIdentityProviderInput as GetWorkloadIdentityProviderInput,
+    GetWorkloadIdentityProviderInputDict as GetWorkloadIdentityProviderInputDict,
+    GetWorkloadIdentityProviderOutput as GetWorkloadIdentityProviderOutput,
+    GetWorkloadIdentityProviderResourcePolicyInput as GetWorkloadIdentityProviderResourcePolicyInput,
+    GetWorkloadIdentityProviderResourcePolicyInputDict as GetWorkloadIdentityProviderResourcePolicyInputDict,
+    GetWorkloadIdentityProviderResourcePolicyOutput as GetWorkloadIdentityProviderResourcePolicyOutput,
+    GetWorkloadIdentityTemplateAttestationPolicyInput as GetWorkloadIdentityTemplateAttestationPolicyInput,
+    GetWorkloadIdentityTemplateAttestationPolicyInputDict as GetWorkloadIdentityTemplateAttestationPolicyInputDict,
+    GetWorkloadIdentityTemplateAttestationPolicyOutput as GetWorkloadIdentityTemplateAttestationPolicyOutput,
+    GetWorkloadIdentityTemplateInput as GetWorkloadIdentityTemplateInput,
+    GetWorkloadIdentityTemplateInputDict as GetWorkloadIdentityTemplateInputDict,
+    GetWorkloadIdentityTemplateOutput as GetWorkloadIdentityTemplateOutput,
     GlobalEndpointTokenVersion as GlobalEndpointTokenVersion,
     Group as Group,
     GroupDetail as GroupDetail,
@@ -361,9 +419,6 @@ from ._private.models_0 import (
     ListEntitiesForPolicyInput as ListEntitiesForPolicyInput,
     ListEntitiesForPolicyInputDict as ListEntitiesForPolicyInputDict,
     ListEntitiesForPolicyOutput as ListEntitiesForPolicyOutput,
-)
-
-from ._private.models_1 import (
     ListGroupPoliciesInput as ListGroupPoliciesInput,
     ListGroupPoliciesInputDict as ListGroupPoliciesInputDict,
     ListGroupPoliciesOutput as ListGroupPoliciesOutput,
@@ -452,6 +507,21 @@ from ._private.models_1 import (
     ListVirtualMFADevicesInput as ListVirtualMFADevicesInput,
     ListVirtualMFADevicesInputDict as ListVirtualMFADevicesInputDict,
     ListVirtualMFADevicesOutput as ListVirtualMFADevicesOutput,
+    ListWorkloadIdentityProviderOutboundSignersInput as ListWorkloadIdentityProviderOutboundSignersInput,
+    ListWorkloadIdentityProviderOutboundSignersInputDict as ListWorkloadIdentityProviderOutboundSignersInputDict,
+    ListWorkloadIdentityProviderOutboundSignersOutput as ListWorkloadIdentityProviderOutboundSignersOutput,
+    ListWorkloadIdentityProvidersInput as ListWorkloadIdentityProvidersInput,
+    ListWorkloadIdentityProvidersInputDict as ListWorkloadIdentityProvidersInputDict,
+    ListWorkloadIdentityProvidersOutput as ListWorkloadIdentityProvidersOutput,
+    ListWorkloadIdentityProviderTagsInput as ListWorkloadIdentityProviderTagsInput,
+    ListWorkloadIdentityProviderTagsInputDict as ListWorkloadIdentityProviderTagsInputDict,
+    ListWorkloadIdentityProviderTagsOutput as ListWorkloadIdentityProviderTagsOutput,
+    ListWorkloadIdentityTemplatesInput as ListWorkloadIdentityTemplatesInput,
+    ListWorkloadIdentityTemplatesInputDict as ListWorkloadIdentityTemplatesInputDict,
+    ListWorkloadIdentityTemplatesOutput as ListWorkloadIdentityTemplatesOutput,
+    ListWorkloadIdentityTemplateTagsInput as ListWorkloadIdentityTemplateTagsInput,
+    ListWorkloadIdentityTemplateTagsInputDict as ListWorkloadIdentityTemplateTagsInputDict,
+    ListWorkloadIdentityTemplateTagsOutput as ListWorkloadIdentityTemplateTagsOutput,
     LoginProfile as LoginProfile,
     MalformedCertificateException as MalformedCertificateException,
     MalformedPolicyDocumentException as MalformedPolicyDocumentException,
@@ -464,6 +534,7 @@ from ._private.models_1 import (
     OpenIdIdpCommunicationErrorException as OpenIdIdpCommunicationErrorException,
     OrderedOrganizationPolicyType as OrderedOrganizationPolicyType,
     OrderedOrganizationPolicyTypeDict as OrderedOrganizationPolicyTypeDict,
+    OrganizationLevelResourcesExistException as OrganizationLevelResourcesExistException,
     OrganizationNotFoundException as OrganizationNotFoundException,
     OrganizationNotInAllFeaturesModeException as OrganizationNotInAllFeaturesModeException,
     OrganizationsDecisionDetail as OrganizationsDecisionDetail,
@@ -523,6 +594,12 @@ from ._private.models_1 import (
     PutUserPolicyInput as PutUserPolicyInput,
     PutUserPolicyInputDict as PutUserPolicyInputDict,
     PutUserPolicyOutput as PutUserPolicyOutput,
+    PutWorkloadIdentityProviderResourcePolicyInput as PutWorkloadIdentityProviderResourcePolicyInput,
+    PutWorkloadIdentityProviderResourcePolicyInputDict as PutWorkloadIdentityProviderResourcePolicyInputDict,
+    PutWorkloadIdentityProviderResourcePolicyOutput as PutWorkloadIdentityProviderResourcePolicyOutput,
+    PutWorkloadIdentityTemplateAttestationPolicyInput as PutWorkloadIdentityTemplateAttestationPolicyInput,
+    PutWorkloadIdentityTemplateAttestationPolicyInputDict as PutWorkloadIdentityTemplateAttestationPolicyInputDict,
+    PutWorkloadIdentityTemplateAttestationPolicyOutput as PutWorkloadIdentityTemplateAttestationPolicyOutput,
     RejectDelegationRequestInput as RejectDelegationRequestInput,
     RejectDelegationRequestInputDict as RejectDelegationRequestInputDict,
     RejectDelegationRequestOutput as RejectDelegationRequestOutput,
@@ -554,6 +631,7 @@ from ._private.models_1 import (
     RoleTemplateDisabledException as RoleTemplateDisabledException,
     RoleTemplateVersion as RoleTemplateVersion,
     RoleUsageType as RoleUsageType,
+    SAMLKeyHashEntry as SAMLKeyHashEntry,
     SAMLPrivateKey as SAMLPrivateKey,
     SAMLProviderListEntry as SAMLProviderListEntry,
     SendDelegationTokenInput as SendDelegationTokenInput,
@@ -616,6 +694,12 @@ from ._private.models_1 import (
     TagUserInput as TagUserInput,
     TagUserInputDict as TagUserInputDict,
     TagUserOutput as TagUserOutput,
+    TagWorkloadIdentityProviderInput as TagWorkloadIdentityProviderInput,
+    TagWorkloadIdentityProviderInputDict as TagWorkloadIdentityProviderInputDict,
+    TagWorkloadIdentityProviderOutput as TagWorkloadIdentityProviderOutput,
+    TagWorkloadIdentityTemplateInput as TagWorkloadIdentityTemplateInput,
+    TagWorkloadIdentityTemplateInputDict as TagWorkloadIdentityTemplateInputDict,
+    TagWorkloadIdentityTemplateOutput as TagWorkloadIdentityTemplateOutput,
     TrackedActionLastAccessed as TrackedActionLastAccessed,
     UnmodifiableEntityException as UnmodifiableEntityException,
     UnrecognizedPublicKeyEncodingException as UnrecognizedPublicKeyEncodingException,
@@ -628,6 +712,9 @@ from ._private.models_1 import (
     UntagOpenIDConnectProviderInput as UntagOpenIDConnectProviderInput,
     UntagOpenIDConnectProviderInputDict as UntagOpenIDConnectProviderInputDict,
     UntagOpenIDConnectProviderOutput as UntagOpenIDConnectProviderOutput,
+)
+
+from ._private.models_2 import (
     UntagPolicyInput as UntagPolicyInput,
     UntagPolicyInputDict as UntagPolicyInputDict,
     UntagPolicyOutput as UntagPolicyOutput,
@@ -643,6 +730,12 @@ from ._private.models_1 import (
     UntagUserInput as UntagUserInput,
     UntagUserInputDict as UntagUserInputDict,
     UntagUserOutput as UntagUserOutput,
+    UntagWorkloadIdentityProviderInput as UntagWorkloadIdentityProviderInput,
+    UntagWorkloadIdentityProviderInputDict as UntagWorkloadIdentityProviderInputDict,
+    UntagWorkloadIdentityProviderOutput as UntagWorkloadIdentityProviderOutput,
+    UntagWorkloadIdentityTemplateInput as UntagWorkloadIdentityTemplateInput,
+    UntagWorkloadIdentityTemplateInputDict as UntagWorkloadIdentityTemplateInputDict,
+    UntagWorkloadIdentityTemplateOutput as UntagWorkloadIdentityTemplateOutput,
     UpdateAccessKeyInput as UpdateAccessKeyInput,
     UpdateAccessKeyInputDict as UpdateAccessKeyInputDict,
     UpdateAccessKeyOutput as UpdateAccessKeyOutput,
@@ -661,6 +754,9 @@ from ._private.models_1 import (
     UpdateLoginProfileInput as UpdateLoginProfileInput,
     UpdateLoginProfileInputDict as UpdateLoginProfileInputDict,
     UpdateLoginProfileOutput as UpdateLoginProfileOutput,
+    UpdateOpenIDConnectProviderInput as UpdateOpenIDConnectProviderInput,
+    UpdateOpenIDConnectProviderInputDict as UpdateOpenIDConnectProviderInputDict,
+    UpdateOpenIDConnectProviderOutput as UpdateOpenIDConnectProviderOutput,
     UpdateOpenIDConnectProviderThumbprintInput as UpdateOpenIDConnectProviderThumbprintInput,
     UpdateOpenIDConnectProviderThumbprintInputDict as UpdateOpenIDConnectProviderThumbprintInputDict,
     UpdateOpenIDConnectProviderThumbprintOutput as UpdateOpenIDConnectProviderThumbprintOutput,
@@ -688,6 +784,9 @@ from ._private.models_1 import (
     UpdateUserInput as UpdateUserInput,
     UpdateUserInputDict as UpdateUserInputDict,
     UpdateUserOutput as UpdateUserOutput,
+    UpdateWorkloadIdentityProviderOutboundSignerInput as UpdateWorkloadIdentityProviderOutboundSignerInput,
+    UpdateWorkloadIdentityProviderOutboundSignerInputDict as UpdateWorkloadIdentityProviderOutboundSignerInputDict,
+    UpdateWorkloadIdentityProviderOutboundSignerOutput as UpdateWorkloadIdentityProviderOutboundSignerOutput,
     UploadServerCertificateInput as UploadServerCertificateInput,
     UploadServerCertificateInputDict as UploadServerCertificateInputDict,
     UploadServerCertificateOutput as UploadServerCertificateOutput,
@@ -700,6 +799,37 @@ from ._private.models_1 import (
     User as User,
     UserDetail as UserDetail,
     VirtualMFADevice as VirtualMFADevice,
+    WorkloadIdentityJwtOutboundSignerDetail as WorkloadIdentityJwtOutboundSignerDetail,
+    WorkloadIdentityJwtSignerConfiguration as WorkloadIdentityJwtSignerConfiguration,
+    WorkloadIdentityOutboundSignerConfigurationX509 as WorkloadIdentityOutboundSignerConfigurationX509,
+    WorkloadIdentityOutboundSignerConfigurationUnknown as WorkloadIdentityOutboundSignerConfigurationUnknown,
+    WorkloadIdentityOutboundSignerConfiguration as WorkloadIdentityOutboundSignerConfiguration,
+    _WorkloadIdentityOutboundSignerConfigurationDeserializer as _WorkloadIdentityOutboundSignerConfigurationDeserializer,
+    WorkloadIdentityOutboundSignerConfigurationX509Dict as WorkloadIdentityOutboundSignerConfigurationX509Dict,
+    WorkloadIdentityOutboundSignerConfigurationDict as WorkloadIdentityOutboundSignerConfigurationDict,
+    WorkloadIdentityOutboundSignerDeletionStatusType as WorkloadIdentityOutboundSignerDeletionStatusType,
+    WorkloadIdentityOutboundSignerDetailConfigurationX509 as WorkloadIdentityOutboundSignerDetailConfigurationX509,
+    WorkloadIdentityOutboundSignerDetailConfigurationJwt as WorkloadIdentityOutboundSignerDetailConfigurationJwt,
+    WorkloadIdentityOutboundSignerDetailConfigurationUnknown as WorkloadIdentityOutboundSignerDetailConfigurationUnknown,
+    WorkloadIdentityOutboundSignerDetailConfiguration as WorkloadIdentityOutboundSignerDetailConfiguration,
+    _WorkloadIdentityOutboundSignerDetailConfigurationDeserializer as _WorkloadIdentityOutboundSignerDetailConfigurationDeserializer,
+    WorkloadIdentityOutboundSigners as WorkloadIdentityOutboundSigners,
+    WorkloadIdentityOutboundSignerStatusType as WorkloadIdentityOutboundSignerStatusType,
+    WorkloadIdentityOutboundSignerSummary as WorkloadIdentityOutboundSignerSummary,
+    WorkloadIdentityOutboundSignerTypeType as WorkloadIdentityOutboundSignerTypeType,
+    WorkloadIdentityPrivateCa as WorkloadIdentityPrivateCa,
+    WorkloadIdentityPrivateCaDict as WorkloadIdentityPrivateCaDict,
+    WorkloadIdentityProviderListEntry as WorkloadIdentityProviderListEntry,
+    WorkloadIdentityProviderSchemeType as WorkloadIdentityProviderSchemeType,
+    WorkloadIdentityProviderScopeType as WorkloadIdentityProviderScopeType,
+    WorkloadIdentityReplacementValueEntry as WorkloadIdentityReplacementValueEntry,
+    WorkloadIdentityReplacementValueEntryDict as WorkloadIdentityReplacementValueEntryDict,
+    WorkloadIdentityResourceScopeType as WorkloadIdentityResourceScopeType,
+    WorkloadIdentityTemplateDefinitionType as WorkloadIdentityTemplateDefinitionType,
+    WorkloadIdentityTemplateDefinitionTypeDict as WorkloadIdentityTemplateDefinitionTypeDict,
+    WorkloadIdentityTemplateDeletionStatusType as WorkloadIdentityTemplateDeletionStatusType,
+    WorkloadIdentityTemplateSummary as WorkloadIdentityTemplateSummary,
+    WorkloadIdentityX509OutboundSignerDetail as WorkloadIdentityX509OutboundSignerDetail,
 )
 
 class _SerdeShape:
@@ -761,6 +891,16 @@ CREATE_USER: APIOperation[CreateUserInput, CreateUserOutput]
 CREATE_VIRTUAL_MFA_DEVICE: APIOperation[
     CreateVirtualMFADeviceInput, CreateVirtualMFADeviceOutput
 ]
+CREATE_WORKLOAD_IDENTITY_PROVIDER: APIOperation[
+    CreateWorkloadIdentityProviderInput, CreateWorkloadIdentityProviderOutput
+]
+CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: APIOperation[
+    CreateWorkloadIdentityProviderOutboundSignerInput,
+    CreateWorkloadIdentityProviderOutboundSignerOutput,
+]
+CREATE_WORKLOAD_IDENTITY_TEMPLATE: APIOperation[
+    CreateWorkloadIdentityTemplateInput, CreateWorkloadIdentityTemplateOutput
+]
 DEACTIVATE_MFA_DEVICE: APIOperation[DeactivateMFADeviceInput, DeactivateMFADeviceOutput]
 DELETE_ACCESS_KEY: APIOperation[DeleteAccessKeyInput, DeleteAccessKeyOutput]
 DELETE_ACCOUNT_ALIAS: APIOperation[DeleteAccountAliasInput, DeleteAccountAliasOutput]
@@ -805,9 +945,30 @@ DELETE_USER_POLICY: APIOperation[DeleteUserPolicyInput, DeleteUserPolicyOutput]
 DELETE_VIRTUAL_MFA_DEVICE: APIOperation[
     DeleteVirtualMFADeviceInput, DeleteVirtualMFADeviceOutput
 ]
+DELETE_WORKLOAD_IDENTITY_PROVIDER: APIOperation[
+    DeleteWorkloadIdentityProviderInput, DeleteWorkloadIdentityProviderOutput
+]
+DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: APIOperation[
+    DeleteWorkloadIdentityProviderOutboundSignerInput,
+    DeleteWorkloadIdentityProviderOutboundSignerOutput,
+]
+DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY: APIOperation[
+    DeleteWorkloadIdentityProviderResourcePolicyInput,
+    DeleteWorkloadIdentityProviderResourcePolicyOutput,
+]
+DELETE_WORKLOAD_IDENTITY_TEMPLATE: APIOperation[
+    DeleteWorkloadIdentityTemplateInput, DeleteWorkloadIdentityTemplateOutput
+]
+DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY: APIOperation[
+    DeleteWorkloadIdentityTemplateAttestationPolicyInput,
+    DeleteWorkloadIdentityTemplateAttestationPolicyOutput,
+]
 DETACH_GROUP_POLICY: APIOperation[DetachGroupPolicyInput, DetachGroupPolicyOutput]
 DETACH_ROLE_POLICY: APIOperation[DetachRolePolicyInput, DetachRolePolicyOutput]
 DETACH_USER_POLICY: APIOperation[DetachUserPolicyInput, DetachUserPolicyOutput]
+DISABLE_ORGANIZATION_LEVEL_RESOURCES: APIOperation[
+    DisableOrganizationLevelResourcesInput, DisableOrganizationLevelResourcesOutput
+]
 DISABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT: APIOperation[
     DisableOrganizationsRootCredentialsManagementInput,
     DisableOrganizationsRootCredentialsManagementOutput,
@@ -819,7 +980,14 @@ DISABLE_OUTBOUND_WEB_IDENTITY_FEDERATION: APIOperation[
     DisableOutboundWebIdentityFederationInput,
     DisableOutboundWebIdentityFederationOutput,
 ]
+DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: APIOperation[
+    DisableWorkloadIdentityProviderOutboundSignerInput,
+    DisableWorkloadIdentityProviderOutboundSignerOutput,
+]
 ENABLE_MFA_DEVICE: APIOperation[EnableMFADeviceInput, EnableMFADeviceOutput]
+ENABLE_ORGANIZATION_LEVEL_RESOURCES: APIOperation[
+    EnableOrganizationLevelResourcesInput, EnableOrganizationLevelResourcesOutput
+]
 ENABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT: APIOperation[
     EnableOrganizationsRootCredentialsManagementInput,
     EnableOrganizationsRootCredentialsManagementOutput,
@@ -829,6 +997,10 @@ ENABLE_ORGANIZATIONS_ROOT_SESSIONS: APIOperation[
 ]
 ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION: APIOperation[
     EnableOutboundWebIdentityFederationInput, EnableOutboundWebIdentityFederationOutput
+]
+ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: APIOperation[
+    EnableWorkloadIdentityProviderOutboundSignerInput,
+    EnableWorkloadIdentityProviderOutboundSignerOutput,
 ]
 GENERATE_CREDENTIAL_REPORT: APIOperation[
     GenerateCredentialReportInput, GenerateCredentialReportOutput
@@ -904,6 +1076,24 @@ GET_SERVICE_LINKED_ROLE_DELETION_STATUS: APIOperation[
 GET_SSH_PUBLIC_KEY: APIOperation[GetSSHPublicKeyInput, GetSSHPublicKeyOutput]
 GET_USER: APIOperation[GetUserInput, GetUserOutput]
 GET_USER_POLICY: APIOperation[GetUserPolicyInput, GetUserPolicyOutput]
+GET_WORKLOAD_IDENTITY_PROVIDER: APIOperation[
+    GetWorkloadIdentityProviderInput, GetWorkloadIdentityProviderOutput
+]
+GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS: APIOperation[
+    GetWorkloadIdentityProviderDeletionStatusInput,
+    GetWorkloadIdentityProviderDeletionStatusOutput,
+]
+GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY: APIOperation[
+    GetWorkloadIdentityProviderResourcePolicyInput,
+    GetWorkloadIdentityProviderResourcePolicyOutput,
+]
+GET_WORKLOAD_IDENTITY_TEMPLATE: APIOperation[
+    GetWorkloadIdentityTemplateInput, GetWorkloadIdentityTemplateOutput
+]
+GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY: APIOperation[
+    GetWorkloadIdentityTemplateAttestationPolicyInput,
+    GetWorkloadIdentityTemplateAttestationPolicyOutput,
+]
 LIST_ACCESS_KEYS: APIOperation[ListAccessKeysInput, ListAccessKeysOutput]
 LIST_ACCOUNT_ALIASES: APIOperation[ListAccountAliasesInput, ListAccountAliasesOutput]
 LIST_ATTACHED_GROUP_POLICIES: APIOperation[
@@ -976,6 +1166,22 @@ LIST_USER_TAGS: APIOperation[ListUserTagsInput, ListUserTagsOutput]
 LIST_VIRTUAL_MFA_DEVICES: APIOperation[
     ListVirtualMFADevicesInput, ListVirtualMFADevicesOutput
 ]
+LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS: APIOperation[
+    ListWorkloadIdentityProviderOutboundSignersInput,
+    ListWorkloadIdentityProviderOutboundSignersOutput,
+]
+LIST_WORKLOAD_IDENTITY_PROVIDERS: APIOperation[
+    ListWorkloadIdentityProvidersInput, ListWorkloadIdentityProvidersOutput
+]
+LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS: APIOperation[
+    ListWorkloadIdentityProviderTagsInput, ListWorkloadIdentityProviderTagsOutput
+]
+LIST_WORKLOAD_IDENTITY_TEMPLATES: APIOperation[
+    ListWorkloadIdentityTemplatesInput, ListWorkloadIdentityTemplatesOutput
+]
+LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS: APIOperation[
+    ListWorkloadIdentityTemplateTagsInput, ListWorkloadIdentityTemplateTagsOutput
+]
 PUT_ACCOUNT_PROPERTIES: APIOperation[
     PutAccountPropertiesInput, PutAccountPropertiesOutput
 ]
@@ -988,6 +1194,14 @@ PUT_USER_PERMISSIONS_BOUNDARY: APIOperation[
     PutUserPermissionsBoundaryInput, PutUserPermissionsBoundaryOutput
 ]
 PUT_USER_POLICY: APIOperation[PutUserPolicyInput, PutUserPolicyOutput]
+PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY: APIOperation[
+    PutWorkloadIdentityProviderResourcePolicyInput,
+    PutWorkloadIdentityProviderResourcePolicyOutput,
+]
+PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY: APIOperation[
+    PutWorkloadIdentityTemplateAttestationPolicyInput,
+    PutWorkloadIdentityTemplateAttestationPolicyOutput,
+]
 REJECT_DELEGATION_REQUEST: APIOperation[
     RejectDelegationRequestInput, RejectDelegationRequestOutput
 ]
@@ -1030,6 +1244,12 @@ TAG_SERVER_CERTIFICATE: APIOperation[
     TagServerCertificateInput, TagServerCertificateOutput
 ]
 TAG_USER: APIOperation[TagUserInput, TagUserOutput]
+TAG_WORKLOAD_IDENTITY_PROVIDER: APIOperation[
+    TagWorkloadIdentityProviderInput, TagWorkloadIdentityProviderOutput
+]
+TAG_WORKLOAD_IDENTITY_TEMPLATE: APIOperation[
+    TagWorkloadIdentityTemplateInput, TagWorkloadIdentityTemplateOutput
+]
 UNTAG_INSTANCE_PROFILE: APIOperation[
     UntagInstanceProfileInput, UntagInstanceProfileOutput
 ]
@@ -1044,6 +1264,12 @@ UNTAG_SERVER_CERTIFICATE: APIOperation[
     UntagServerCertificateInput, UntagServerCertificateOutput
 ]
 UNTAG_USER: APIOperation[UntagUserInput, UntagUserOutput]
+UNTAG_WORKLOAD_IDENTITY_PROVIDER: APIOperation[
+    UntagWorkloadIdentityProviderInput, UntagWorkloadIdentityProviderOutput
+]
+UNTAG_WORKLOAD_IDENTITY_TEMPLATE: APIOperation[
+    UntagWorkloadIdentityTemplateInput, UntagWorkloadIdentityTemplateOutput
+]
 UPDATE_ACCESS_KEY: APIOperation[UpdateAccessKeyInput, UpdateAccessKeyOutput]
 UPDATE_ACCOUNT_PASSWORD_POLICY: APIOperation[
     UpdateAccountPasswordPolicyInput, UpdateAccountPasswordPolicyOutput
@@ -1056,6 +1282,9 @@ UPDATE_DELEGATION_REQUEST: APIOperation[
 ]
 UPDATE_GROUP: APIOperation[UpdateGroupInput, UpdateGroupOutput]
 UPDATE_LOGIN_PROFILE: APIOperation[UpdateLoginProfileInput, UpdateLoginProfileOutput]
+UPDATE_OPEN_ID_CONNECT_PROVIDER: APIOperation[
+    UpdateOpenIDConnectProviderInput, UpdateOpenIDConnectProviderOutput
+]
 UPDATE_OPEN_ID_CONNECT_PROVIDER_THUMBPRINT: APIOperation[
     UpdateOpenIDConnectProviderThumbprintInput,
     UpdateOpenIDConnectProviderThumbprintOutput,
@@ -1076,6 +1305,10 @@ UPDATE_SIGNING_CERTIFICATE: APIOperation[
 ]
 UPDATE_SSH_PUBLIC_KEY: APIOperation[UpdateSSHPublicKeyInput, UpdateSSHPublicKeyOutput]
 UPDATE_USER: APIOperation[UpdateUserInput, UpdateUserOutput]
+UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: APIOperation[
+    UpdateWorkloadIdentityProviderOutboundSignerInput,
+    UpdateWorkloadIdentityProviderOutboundSignerOutput,
+]
 UPLOAD_SERVER_CERTIFICATE: APIOperation[
     UploadServerCertificateInput, UploadServerCertificateOutput
 ]

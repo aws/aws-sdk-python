@@ -73,6 +73,7 @@ from ..models import (
     ThroughResourcesStatementRequest,
     ThroughResourcesStatementRequestDict,
     TransitGatewayAssociation,
+    TransitGatewayAttachment,
     TransitGatewayClientVpnAttachment,
     TransitGatewayMulticastDomainAssociations,
     TransitGatewayPeeringAttachment,
@@ -543,6 +544,47 @@ class AcceptTransitGatewayPeeringAttachmentOutput(_SerdeShape):
 
     transit_gateway_peering_attachment: TransitGatewayPeeringAttachment | None = ...
     """The transit gateway peering attachment."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class AcceptTransitGatewaySseConnectAttachmentInput(_SerdeShape):
+    """Dataclass for AcceptTransitGatewaySseConnectAttachmentInput structure."""
+
+    transit_gateway_attachment_id: str | None = ...
+    """The ID of the SSE Connect attachment to accept."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class AcceptTransitGatewaySseConnectAttachmentInputDict(TypedDict, total=False):
+    """Dictionary form of `AcceptTransitGatewaySseConnectAttachmentInput`."""
+
+    transit_gateway_attachment_id: Required[str]
+    """The ID of the SSE Connect attachment to accept."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class AcceptTransitGatewaySseConnectAttachmentOutput(_SerdeShape):
+    """Dataclass for AcceptTransitGatewaySseConnectAttachmentOutput structure."""
+
+    transit_gateway_attachment: TransitGatewayAttachment | None = ...
+    """The SSE Connect attachment that you accepted, including its state."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -1172,12 +1214,7 @@ class Address(_SerdeShape):
     subnet_id: str | None = ...
     """The ID of the subnet where the IP address is allocated."""
     service_managed: str | None = ...
-    """
-    The service that manages the elastic IP address.
-
-    Note:
-        The only option supported today is `alb`.
-    """
+    """The service that manages the elastic IP address."""
     instance_id: str | None = ...
     """The ID of the instance that the address is associated with (if any)."""
     public_ip: str | None = ...
@@ -4788,6 +4825,42 @@ class AttachVolumeOutput(_SerdeShape):
     The index of the EBS card. Some instance types support multiple EBS
     cards. The default EBS card index is 0.
     """
+    availability_zone: str | None = ...
+    """
+    The name of the Availability Zone of the attachment. For a
+    Multi-Availability Zone volume, compare this value with the volume's
+    `AvailabilityZone` (the active Availability Zone) and the standby
+    Availability Zone in its `MultiAvailabilityZoneConfiguration` to
+    determine whether the instance is in the active or the standby
+    Availability Zone.
+    """
+    availability_zone_id: str | None = ...
+    """
+    The ID of the Availability Zone of the attachment. For a
+    Multi-Availability Zone volume, compare this value with the volume's
+    `AvailabilityZoneId` (the active Availability Zone) and the standby
+    Availability Zone ID in its `MultiAvailabilityZoneConfiguration` to
+    determine whether the instance is in the active or the standby
+    Availability Zone.
+    """
+    trim_state: str | None = ...
+    """
+    A read-only value that indicates whether the volume is reporting TRIM
+    support to the operating system for this attachment. Amazon EBS sets
+    this value from the volume's `TrimOnAttach` setting when the volume
+    attaches, and the value doesn't change for the life of the attachment.
+    You can't set `TrimState` directly. To change it, modify
+    `TrimOnAttach`, then detach and reattach the volume. For volumes with
+    Multi-Attach enabled, each attachment has its own `TrimState`. This
+    value isn't returned for unattached volumes.
+
+    Valid values:
+
+    - `enabled`: The volume reports TRIM support to the operating system.
+
+    - `disabled`: The volume does not report TRIM support to the operating
+      system.
+    """
     volume_id: str | None = ...
     """The ID of the volume."""
     instance_id: str | None = ...
@@ -6543,25 +6616,3 @@ class CancellationTerms(_SerdeShape):
     """The number of hours for which cancellation charges will apply."""
     charge_end_date: datetime | None = ...
     """The date and time at which cancellation charges will stop."""
-
-@dataclass(kw_only=True)
-class CancelledSpotInstanceRequest(_SerdeShape):
-    """Describes a request to cancel a Spot Instance."""
-
-    spot_instance_request_id: str | None = ...
-    """The ID of the Spot Instance request."""
-    state: str | None = ...
-    """The state of the Spot Instance request."""
-
-@dataclass(kw_only=True)
-class CancelReservedInstancesListingInput(_SerdeShape):
-    """Contains the parameters for CancelReservedInstancesListing."""
-
-    reserved_instances_listing_id: str | None = ...
-    """The ID of the Reserved Instance listing."""
-
-class CancelReservedInstancesListingInputDict(TypedDict, total=False):
-    """Dictionary form of `CancelReservedInstancesListingInput`."""
-
-    reserved_instances_listing_id: Required[str]
-    """The ID of the Reserved Instance listing."""

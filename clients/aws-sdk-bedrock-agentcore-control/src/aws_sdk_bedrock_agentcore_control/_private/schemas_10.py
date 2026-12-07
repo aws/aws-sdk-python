@@ -13,13 +13,12 @@ _c = "client"
 _sE = "smithy.api#httpError"
 _m = "message"
 _sm = "smithy.api#required"
+_k = "key"
 _n = "name"
 _d = "description"
 _mem = "member"
 _sVm = "smithy.api#enumValue"
 _smi = "smithy.api#default"
-_smit = "smithy.api#sensitive"
-_AIITJ = "AWS_IAM_ID_TOKEN_JWT"
 _smith = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
 _cT = "clientToken"
@@ -40,21 +39,16 @@ _fR = "failureReason"
 _i = "id"
 _mR = "maxResults"
 _nT = "nextToken"
-_kKA = "kmsKeyArn"
 _a = "arn"
-_pE = "privateEndpoint"
-_dU = "discoveryUrl"
-_pEO = "privateEndpointOverrides"
-_cCe = "certificateConfigurations"
-_v_ = ""
+_ac = "action"
 _ty = "type"
 _CUSTOM = "CUSTOM"
 _con = "configuration"
 _FAILED = "FAILED"
 _mI = "modelId"
+_le = "level"
+_MO = "METADATA_ONLY"
 _SEMANTIC = "SEMANTIC"
-_TE_ = "TOKEN_EXCHANGE"
-_gT = "grantType"
 _sIt = "strategyId"
 _SUMMARIZATION = "SUMMARIZATION"
 _UP = "USER_PREFERENCE"
@@ -64,6 +58,8 @@ _eED = "eventExpiryDuration"
 _eKA = "encryptionKeyArn"
 _memo = "memory"
 _aTP = "appendToPrompt"
+_aV = "allowedValues"
+_va = "validation"
 _na = "namespaces"
 _nTa = "namespaceTemplates"
 _mRS = "memoryRecordSchema"
@@ -74,16 +70,71 @@ _tA = "topicArn"
 _pDBN = "payloadDeliveryBucketName"
 _mCes = "messageCount"
 _iST = "idleSessionTimeout"
+_TBTIo = "TokenBasedTriggerInput"
 _tC = "tokenCount"
+_TCI = "TriggerConditionInput"
 _mBT = "messageBasedTrigger"
 _tBT = "tokenBasedTrigger"
 _tBTi = "timeBasedTrigger"
+_TCIL = "TriggerConditionInputList"
+_SMCI = "SelfManagedConfigurationInput"
 _tCr = "triggerConditions"
 _iCnv = "invocationConfiguration"
 _hCWS = "historicalContextWindowSize"
+_SOCCI = "SemanticOverrideConsolidationConfigurationInput"
+_SOECI = "SemanticOverrideExtractionConfigurationInput"
+_SOCI = "SemanticOverrideConfigurationInput"
+_SOCCIu = "SummaryOverrideConsolidationConfigurationInput"
+_SOCIu = "SummaryOverrideConfigurationInput"
+_UPOCCI = "UserPreferenceOverrideConsolidationConfigurationInput"
+_UPOECI = "UserPreferenceOverrideExtractionConfigurationInput"
+_UPOCI = "UserPreferenceOverrideConfigurationInput"
+_CCIu = "CustomConfigurationInput"
+_sOe = "semanticOverride"
+_sOu = "summaryOverride"
+_uPO = "userPreferenceOverride"
+_eO = "episodicOverride"
 _sMC = "selfManagedConfiguration"
+_Nam = "Name"
+_REA = "RecordExpiryAction"
+_REMOVE = "REMOVE"
+_REDD = "RecordExpiryDurationDays"
+_RES = "RecordExpirySpecification"
 _rEDD = "recordExpiryDurationDays"
+_CMSI = "CustomMemoryStrategyInput"
 _rES = "recordExpirySpecification"
+_ERCI = "EpisodicReflectionConfigurationInput"
+_EMSI = "EpisodicMemoryStrategyInput"
+_rCef = "reflectionConfiguration"
+_SMSI = "SemanticMemoryStrategyInput"
+_SMSIu = "SummaryMemoryStrategyInput"
+_UPMSI = "UserPreferenceMemoryStrategyInput"
+_MSI = "MemoryStrategyInput"
+_sMS = "semanticMemoryStrategy"
+_sMSu = "summaryMemoryStrategy"
+_uPMS = "userPreferenceMemoryStrategy"
+_cMS = "customMemoryStrategy"
+_eMS = "episodicMemoryStrategy"
+_MSIL = "MemoryStrategyInputList"
+_NVK = "NamespaceVariableKey"
+_NAV = "NamespaceAllowedValue"
+_NAVL = "NamespaceAllowedValuesList"
+_NRP = "NamespaceRegexPattern"
+_NKV = "NamespaceKeyValidation"
+_rPe = "regexPattern"
+_NKE = "NamespaceKeyEntry"
+_NKL = "NamespaceKeysList"
+_CLo = "ContentLevel"
+_FC__ = "FULL_CONTENT"
+_CTo = "ContentType"
+_MR_ = "MEMORY_RECORDS"
+_CCont = "ContentConfiguration"
+_CCLo = "ContentConfigurationList"
+_KR = "KinesisResource"
+_dSA = "dataStreamArn"
+_cCon = "contentConfigurations"
+_SDR = "StreamDeliveryResource"
+_ki = "kinesis"
 _SDRL = "StreamDeliveryResourcesList"
 _SDRt = "StreamDeliveryResources"
 _reso = "resources"
@@ -176,76 +227,373 @@ _MEC = "ModifyExtractionConfiguration"
 _CRCI = "CustomReflectionConfigurationInput"
 _MRC = "ModifyReflectionConfiguration"
 _MICI = "ModifyInvocationConfigurationInput"
-_MSMC = "ModifySelfManagedConfiguration"
-_MSC = "ModifyStrategyConfiguration"
-_MMSI = "ModifyMemoryStrategyInput"
-_MMSL = "ModifyMemoryStrategiesList"
-_MMS = "ModifyMemoryStrategies"
-_aMS = "addMemoryStrategies"
-_mMS = "modifyMemoryStrategies"
-_dMS = "deleteMemoryStrategies"
-_UMI = "UpdateMemoryInput"
-_aIK = "addIndexedKeys"
-_UMO = "UpdateMemoryOutput"
-_UM = "UpdateMemory"
-_CIT = "ClientIdType"
-_DCST = "DefaultClientSecretType"
-_AOPCI = "AtlassianOauth2ProviderConfigInput"
-_cIl = "clientId"
-_cS = "clientSecret"
-_cSC = "clientSecretConfig"
-_cSS = "clientSecretSource"
-_CAMT = "ClientAuthenticationMethodType"
-_CSB = "CLIENT_SECRET_BASIC"
-_CSP = "CLIENT_SECRET_POST"
-_PKJ = "PRIVATE_KEY_JWT"
-_DCIT = "DefaultClientIdType"
-_AET = "AuthorizationEndpointType"
-_IUT = "IssuerUrlType"
-_RTe = "ResponseType"
-_RLT = "ResponseListType"
-_TET = "TokenEndpointType"
-_TAM = "TokenAuthMethod"
-_TEAMT = "TokenEndpointAuthMethodsType"
-_OASM = "Oauth2AuthorizationServerMetadata"
-_is = "issuer"
-_aE = "authorizationEndpoint"
-_tE = "tokenEndpoint"
-_rT = "responseTypes"
-_tEAM = "tokenEndpointAuthMethods"
-_DUT = "DiscoveryUrlType"
-_OD = "Oauth2Discovery"
-_aSMu = "authorizationServerMetadata"
-_OBOTEGTT = "OnBehalfOfTokenExchangeGrantTypeType"
-_JAG = "JWT_AUTHORIZATION_GRANT"
-_OBOCAM = "OnBehalfOfClientAuthenticationMethod"
-_NC_ = "NO_CLIENT"
-_OBOAC = "OnBehalfOfAuthenticationConfig"
-_cAM = "clientAuthenticationMethod"
-_STco = "ScopeType"
-_SLT = "ScopesListType"
-_TEGTCT = "TokenExchangeGrantTypeConfigType"
-_aTCc = "actorTokenContent"
-_aTS = "actorTokenScopes"
-_OBOTECT = "OnBehalfOfTokenExchangeConfigType"
-_tEGTC = "tokenExchangeGrantTypeConfig"
-_oBOAC = "onBehalfOfAuthenticationConfig"
-_KKST = "KmsKeySourceType"
-_PKS = "PrivateKeySource"
-_kKS = "kmsKeySource"
-_SAi = "SigningAlgorithm"
-_RS_ = "RS256"
-_PS = "PS256"
-_ES_ = "ES256"
-_PKJC = "PrivateKeyJwtConfig"
-_pKS = "privateKeySource"
-_sAi = "signingAlgorithm"
-_aHC = "additionalHeaderClaims"
-_aPC = "additionalPayloadClaims"
-_COPCI = "CustomOauth2ProviderConfigInput"
-_oD = "oauthDiscovery"
-_oBOTEC = "onBehalfOfTokenExchangeConfig"
-_pKJC = "privateKeyJwtConfig"
+
+TOKEN_BASED_TRIGGER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _TBTIo,
+    0,
+    (_tC,),
+    ((7, {_smi: 5000}),),
+)
+
+TRIGGER_CONDITION_INPUT: StaticSchema = (
+    19,
+    n0,
+    _TCI,
+    0,
+    (_mBT, _tBT, _tBTi),
+    (
+        (lambda: schemas.MESSAGE_BASED_TRIGGER_INPUT, 0),
+        (TOKEN_BASED_TRIGGER_INPUT, 0),
+        (lambda: schemas.TIME_BASED_TRIGGER_INPUT, 0),
+    ),
+)
+
+TRIGGER_CONDITION_INPUT_LIST: StaticSchema = (
+    16,
+    n0,
+    _TCIL,
+    0,
+    (_mem,),
+    ((TRIGGER_CONDITION_INPUT, 0),),
+)
+
+SELF_MANAGED_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SMCI,
+    0,
+    (_tCr, _iCnv, _hCWS),
+    (
+        (TRIGGER_CONDITION_INPUT_LIST, 0),
+        (lambda: schemas.INVOCATION_CONFIGURATION_INPUT, 1),
+        (7, {_smi: 4}),
+    ),
+)
+
+SEMANTIC_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SOCCI,
+    0,
+    (_aTP, _mI),
+    ((lambda: schemas.PROMPT, 1), (3, 1)),
+)
+
+SEMANTIC_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SOECI,
+    0,
+    (_aTP, _mI),
+    ((lambda: schemas.PROMPT, 1), (3, 1)),
+)
+
+SEMANTIC_OVERRIDE_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SOCI,
+    0,
+    (_ext, _cons),
+    (
+        (SEMANTIC_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT, 0),
+        (SEMANTIC_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
+    ),
+)
+
+SUMMARY_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SOCCIu,
+    0,
+    (_aTP, _mI),
+    ((lambda: schemas.PROMPT, 1), (3, 1)),
+)
+
+SUMMARY_OVERRIDE_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SOCIu,
+    0,
+    (_cons,),
+    ((SUMMARY_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),),
+)
+
+USER_PREFERENCE_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _UPOCCI,
+    0,
+    (_aTP, _mI),
+    ((lambda: schemas.PROMPT, 1), (3, 1)),
+)
+
+USER_PREFERENCE_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _UPOECI,
+    0,
+    (_aTP, _mI),
+    ((lambda: schemas.PROMPT, 1), (3, 1)),
+)
+
+USER_PREFERENCE_OVERRIDE_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _UPOCI,
+    0,
+    (_ext, _cons),
+    (
+        (USER_PREFERENCE_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT, 0),
+        (USER_PREFERENCE_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
+    ),
+)
+
+CUSTOM_CONFIGURATION_INPUT: StaticSchema = (
+    19,
+    n0,
+    _CCIu,
+    0,
+    (_sOe, _sOu, _uPO, _eO, _sMC),
+    (
+        (SEMANTIC_OVERRIDE_CONFIGURATION_INPUT, 0),
+        (SUMMARY_OVERRIDE_CONFIGURATION_INPUT, 0),
+        (USER_PREFERENCE_OVERRIDE_CONFIGURATION_INPUT, 0),
+        (lambda: schemas.EPISODIC_OVERRIDE_CONFIGURATION_INPUT, 0),
+        (SELF_MANAGED_CONFIGURATION_INPUT, 0),
+    ),
+)
+
+NAME: StaticSchema = (3, n0, _Nam, 0)
+
+RECORD_EXPIRY_ACTION: StaticSchema = (
+    14,
+    n0,
+    _REA,
+    0,
+    (_REMOVE,),
+    ((-1, {_sVm: _REMOVE}),),
+)
+
+RECORD_EXPIRY_DURATION_DAYS: StaticSchema = (7, n0, _REDD, 0)
+
+RECORD_EXPIRY_SPECIFICATION: StaticSchema = (
+    19,
+    n0,
+    _RES,
+    0,
+    (_rEDD, _ac),
+    ((RECORD_EXPIRY_DURATION_DAYS, 0), (RECORD_EXPIRY_ACTION, 0)),
+)
+
+CUSTOM_MEMORY_STRATEGY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CMSI,
+    0,
+    (_n, _d, _na, _nTa, _con, _mRS, _rES),
+    (
+        (NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (CUSTOM_CONFIGURATION_INPUT, 0),
+        (lambda: schemas.MEMORY_RECORD_SCHEMA, 0),
+        (RECORD_EXPIRY_SPECIFICATION, 0),
+    ),
+)
+
+EPISODIC_REFLECTION_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ERCI,
+    0,
+    (_na, _nTa, _mRS),
+    (
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.MEMORY_RECORD_SCHEMA, 0),
+    ),
+)
+
+EPISODIC_MEMORY_STRATEGY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _EMSI,
+    0,
+    (_n, _d, _na, _nTa, _rCef, _mRS, _rES),
+    (
+        (NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (EPISODIC_REFLECTION_CONFIGURATION_INPUT, 0),
+        (lambda: schemas.MEMORY_RECORD_SCHEMA, 0),
+        (RECORD_EXPIRY_SPECIFICATION, 0),
+    ),
+)
+
+SEMANTIC_MEMORY_STRATEGY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SMSI,
+    0,
+    (_n, _d, _na, _nTa, _mRS, _rES),
+    (
+        (NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.MEMORY_RECORD_SCHEMA, 0),
+        (RECORD_EXPIRY_SPECIFICATION, 0),
+    ),
+)
+
+SUMMARY_MEMORY_STRATEGY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SMSIu,
+    0,
+    (_n, _d, _na, _nTa, _mRS, _rES),
+    (
+        (NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.MEMORY_RECORD_SCHEMA, 0),
+        (RECORD_EXPIRY_SPECIFICATION, 0),
+    ),
+)
+
+USER_PREFERENCE_MEMORY_STRATEGY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _UPMSI,
+    0,
+    (_n, _d, _na, _nTa, _mRS, _rES),
+    (
+        (NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.MEMORY_RECORD_SCHEMA, 0),
+        (RECORD_EXPIRY_SPECIFICATION, 0),
+    ),
+)
+
+MEMORY_STRATEGY_INPUT: StaticSchema = (
+    19,
+    n0,
+    _MSI,
+    0,
+    (_sMS, _sMSu, _uPMS, _cMS, _eMS),
+    (
+        (SEMANTIC_MEMORY_STRATEGY_INPUT, 0),
+        (SUMMARY_MEMORY_STRATEGY_INPUT, 0),
+        (USER_PREFERENCE_MEMORY_STRATEGY_INPUT, 0),
+        (CUSTOM_MEMORY_STRATEGY_INPUT, 0),
+        (EPISODIC_MEMORY_STRATEGY_INPUT, 0),
+    ),
+)
+
+MEMORY_STRATEGY_INPUT_LIST: StaticSchema = (
+    16,
+    n0,
+    _MSIL,
+    0,
+    (_mem,),
+    ((MEMORY_STRATEGY_INPUT, 0),),
+)
+
+NAMESPACE_VARIABLE_KEY: StaticSchema = (3, n0, _NVK, 0)
+
+NAMESPACE_ALLOWED_VALUE: StaticSchema = (3, n0, _NAV, 0)
+
+NAMESPACE_ALLOWED_VALUES_LIST: StaticSchema = (
+    16,
+    n0,
+    _NAVL,
+    0,
+    (_mem,),
+    ((NAMESPACE_ALLOWED_VALUE, 0),),
+)
+
+NAMESPACE_REGEX_PATTERN: StaticSchema = (3, n0, _NRP, 0)
+
+NAMESPACE_KEY_VALIDATION: StaticSchema = (
+    18,
+    n0,
+    _NKV,
+    0,
+    (_aV, _rPe),
+    ((NAMESPACE_ALLOWED_VALUES_LIST, 0), (NAMESPACE_REGEX_PATTERN, 0)),
+)
+
+NAMESPACE_KEY_ENTRY: StaticSchema = (
+    18,
+    n0,
+    _NKE,
+    0,
+    (_k, _va),
+    ((NAMESPACE_VARIABLE_KEY, 1), (NAMESPACE_KEY_VALIDATION, 0)),
+)
+
+NAMESPACE_KEYS_LIST: StaticSchema = (
+    16,
+    n0,
+    _NKL,
+    0,
+    (_mem,),
+    ((NAMESPACE_KEY_ENTRY, 0),),
+)
+
+CONTENT_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _CLo,
+    0,
+    (_MO, _FC__),
+    ((-1, {_sVm: _MO}), (-1, {_sVm: _FC__})),
+)
+
+CONTENT_TYPE: StaticSchema = (14, n0, _CTo, 0, (_MR_,), ((-1, {_sVm: _MR_}),))
+
+CONTENT_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _CCont,
+    0,
+    (_ty, _le),
+    ((CONTENT_TYPE, 1), (CONTENT_LEVEL, {_smi: _MO})),
+)
+
+CONTENT_CONFIGURATION_LIST: StaticSchema = (
+    16,
+    n0,
+    _CCLo,
+    0,
+    (_mem,),
+    ((CONTENT_CONFIGURATION, 0),),
+)
+
+KINESIS_RESOURCE: StaticSchema = (
+    18,
+    n0,
+    _KR,
+    0,
+    (_dSA, _cCon),
+    ((lambda: schemas.ARN, 1), (CONTENT_CONFIGURATION_LIST, 1)),
+)
+
+STREAM_DELIVERY_RESOURCE: StaticSchema = (
+    19,
+    n0,
+    _SDR,
+    0,
+    (_ki,),
+    ((KINESIS_RESOURCE, 0),),
+)
 
 STREAM_DELIVERY_RESOURCES_LIST: StaticSchema = (
     16,
@@ -253,7 +601,7 @@ STREAM_DELIVERY_RESOURCES_LIST: StaticSchema = (
     _SDRL,
     0,
     (_mem,),
-    ((lambda: schemas.STREAM_DELIVERY_RESOURCE, 0),),
+    ((STREAM_DELIVERY_RESOURCE, 0),),
 )
 
 STREAM_DELIVERY_RESOURCES: StaticSchema = (
@@ -273,14 +621,14 @@ CREATE_MEMORY_INPUT: StaticSchema = (
     (_cT, _n, _d, _eKA, _mERA, _eED, _mSe, _iK, _nK, _sDR, _t),
     (
         (lambda: schemas.NON_EMPTY_STRING, 2),
-        (lambda: schemas.NAME, 1),
+        (NAME, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ARN, 0),
         (lambda: schemas.ARN, 0),
         (7, 1),
-        (lambda: schemas.MEMORY_STRATEGY_INPUT_LIST, 0),
+        (MEMORY_STRATEGY_INPUT_LIST, 0),
         (lambda: schemas.INDEXED_KEYS_LIST, 0),
-        (lambda: schemas.NAMESPACE_KEYS_LIST, 0),
+        (NAMESPACE_KEYS_LIST, 0),
         (STREAM_DELIVERY_RESOURCES, 0),
         (lambda: schemas.TAGS_MAP, 0),
     ),
@@ -599,7 +947,7 @@ MEMORY_STRATEGY: StaticSchema = (
     (_sIt, _n, _d, _con, _ty, _na, _nTa, _cA, _uA, _st, _mRS, _rEDD),
     (
         (MEMORY_STRATEGY_ID, 1),
-        (lambda: schemas.NAME, 1),
+        (NAME, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (STRATEGY_CONFIGURATION, 0),
         (MEMORY_STRATEGY_TYPE, 1),
@@ -609,7 +957,7 @@ MEMORY_STRATEGY: StaticSchema = (
         (4, 0),
         (MEMORY_STRATEGY_STATUS, 0),
         (lambda: schemas.MEMORY_RECORD_SCHEMA, 0),
-        (lambda: schemas.RECORD_EXPIRY_DURATION_DAYS, 0),
+        (RECORD_EXPIRY_DURATION_DAYS, 0),
     ),
 )
 
@@ -648,7 +996,7 @@ MEMORY: StaticSchema = (
     (
         (lambda: schemas.MEMORY_ARN, 1),
         (MEMORY_ID, 1),
-        (lambda: schemas.NAME, 1),
+        (NAME, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ARN, 0),
         (lambda: schemas.ARN, 0),
@@ -659,7 +1007,7 @@ MEMORY: StaticSchema = (
         (4, 1),
         (MEMORY_STRATEGY_LIST, 0),
         (lambda: schemas.INDEXED_KEYS_LIST, 0),
-        (lambda: schemas.NAMESPACE_KEYS_LIST, 0),
+        (NAMESPACE_KEYS_LIST, 0),
         (STREAM_DELIVERY_RESOURCES, 0),
         (lambda: schemas.ARN, 0),
     ),
@@ -825,9 +1173,9 @@ CUSTOM_CONSOLIDATION_CONFIGURATION_INPUT: StaticSchema = (
     0,
     (_sCO, _sCOu, _uPCO, _eCO),
     (
-        (lambda: schemas.SEMANTIC_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
-        (lambda: schemas.SUMMARY_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
-        (lambda: schemas.USER_PREFERENCE_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
+        (SEMANTIC_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
+        (SUMMARY_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
+        (USER_PREFERENCE_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
         (lambda: schemas.EPISODIC_OVERRIDE_CONSOLIDATION_CONFIGURATION_INPUT, 0),
     ),
 )
@@ -848,8 +1196,8 @@ CUSTOM_EXTRACTION_CONFIGURATION_INPUT: StaticSchema = (
     0,
     (_sEO, _uPEO, _eEO),
     (
-        (lambda: schemas.SEMANTIC_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT, 0),
-        (lambda: schemas.USER_PREFERENCE_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT, 0),
+        (SEMANTIC_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT, 0),
+        (USER_PREFERENCE_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT, 0),
         (lambda: schemas.EPISODIC_OVERRIDE_EXTRACTION_CONFIGURATION_INPUT, 0),
     ),
 )
@@ -879,7 +1227,7 @@ MODIFY_REFLECTION_CONFIGURATION: StaticSchema = (
     0,
     (_eRC, _cRC),
     (
-        (lambda: schemas.EPISODIC_REFLECTION_CONFIGURATION_INPUT, 0),
+        (EPISODIC_REFLECTION_CONFIGURATION_INPUT, 0),
         (CUSTOM_REFLECTION_CONFIGURATION_INPUT, 0),
     ),
 )
@@ -891,311 +1239,4 @@ MODIFY_INVOCATION_CONFIGURATION_INPUT: StaticSchema = (
     0,
     (_tA, _pDBN),
     ((lambda: schemas.ARN, 0), (3, 0)),
-)
-
-MODIFY_SELF_MANAGED_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _MSMC,
-    0,
-    (_tCr, _iCnv, _hCWS),
-    (
-        (lambda: schemas.TRIGGER_CONDITION_INPUT_LIST, 0),
-        (MODIFY_INVOCATION_CONFIGURATION_INPUT, 0),
-        (7, 0),
-    ),
-)
-
-MODIFY_STRATEGY_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _MSC,
-    0,
-    (_ext, _cons, _ref, _sMC),
-    (
-        (MODIFY_EXTRACTION_CONFIGURATION, 0),
-        (MODIFY_CONSOLIDATION_CONFIGURATION, 0),
-        (MODIFY_REFLECTION_CONFIGURATION, 0),
-        (MODIFY_SELF_MANAGED_CONFIGURATION, 0),
-    ),
-)
-
-MODIFY_MEMORY_STRATEGY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _MMSI,
-    0,
-    (_mSI, _d, _na, _nTa, _con, _mRS, _rES),
-    (
-        (3, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.NAMESPACES_LIST, 0),
-        (lambda: schemas.NAMESPACES_LIST, 0),
-        (MODIFY_STRATEGY_CONFIGURATION, 0),
-        (lambda: schemas.MEMORY_RECORD_SCHEMA, 0),
-        (lambda: schemas.RECORD_EXPIRY_SPECIFICATION, 0),
-    ),
-)
-
-MODIFY_MEMORY_STRATEGIES_LIST: StaticSchema = (
-    16,
-    n0,
-    _MMSL,
-    0,
-    (_mem,),
-    ((MODIFY_MEMORY_STRATEGY_INPUT, 0),),
-)
-
-MODIFY_MEMORY_STRATEGIES: StaticSchema = (
-    18,
-    n0,
-    _MMS,
-    0,
-    (_aMS, _mMS, _dMS),
-    (
-        (lambda: schemas.MEMORY_STRATEGY_INPUT_LIST, 0),
-        (MODIFY_MEMORY_STRATEGIES_LIST, 0),
-        (DELETE_MEMORY_STRATEGIES_LIST, 0),
-    ),
-)
-
-UPDATE_MEMORY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UMI,
-    {_smith: None},
-    (_cT, _mIe, _d, _eED, _mERA, _mSe, _aIK, _nK, _sDR),
-    (
-        (lambda: schemas.NON_EMPTY_STRING, 2),
-        (MEMORY_ID, 9),
-        (lambda: schemas.DESCRIPTION, 0),
-        (7, 0),
-        (lambda: schemas.ARN, 0),
-        (MODIFY_MEMORY_STRATEGIES, 0),
-        (lambda: schemas.INDEXED_KEYS_LIST, 0),
-        (lambda: schemas.NAMESPACE_KEYS_LIST, 0),
-        (STREAM_DELIVERY_RESOURCES, 0),
-    ),
-)
-
-UPDATE_MEMORY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UMO,
-    {_smithy: None},
-    (_memo,),
-    ((MEMORY, 0),),
-)
-
-UPDATE_MEMORY: StaticOperationSchema = (
-    23,
-    n0,
-    _UM,
-    {
-        _smithya: MappingProxyType(
-            {"code": 202, "method": "PUT", "uri": "/memories/{memoryId}/update"}
-        )
-    },
-    UPDATE_MEMORY_INPUT,
-    UPDATE_MEMORY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        SERVICE_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        THROTTLED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-CLIENT_ID_TYPE: StaticSchema = (3, n0, _CIT, 0)
-
-DEFAULT_CLIENT_SECRET_TYPE: StaticSchema = (3, n0, _DCST, 4)
-
-ATLASSIAN_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _AOPCI,
-    0,
-    (_cIl, _cS, _cSC, _cSS),
-    (
-        (CLIENT_ID_TYPE, 1),
-        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
-        (lambda: schemas.SECRET_REFERENCE, 0),
-        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
-    ),
-)
-
-CLIENT_AUTHENTICATION_METHOD_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CAMT,
-    0,
-    (_CSB, _CSP, _AIITJ, _PKJ),
-    ((-1, {_sVm: _CSB}), (-1, {_sVm: _CSP}), (-1, {_sVm: _AIITJ}), (-1, {_sVm: _PKJ})),
-)
-
-DEFAULT_CLIENT_ID_TYPE: StaticSchema = (3, n0, _DCIT, 0)
-
-AUTHORIZATION_ENDPOINT_TYPE: StaticSchema = (3, n0, _AET, 0)
-
-ISSUER_URL_TYPE: StaticSchema = (3, n0, _IUT, 0)
-
-RESPONSE_TYPE: StaticSchema = (3, n0, _RTe, 0)
-
-RESPONSE_LIST_TYPE: StaticSchema = (16, n0, _RLT, 0, (_mem,), ((RESPONSE_TYPE, 0),))
-
-TOKEN_ENDPOINT_TYPE: StaticSchema = (3, n0, _TET, 0)
-
-TOKEN_AUTH_METHOD: StaticSchema = (3, n0, _TAM, 0)
-
-TOKEN_ENDPOINT_AUTH_METHODS_TYPE: StaticSchema = (
-    16,
-    n0,
-    _TEAMT,
-    0,
-    (_mem,),
-    ((TOKEN_AUTH_METHOD, 0),),
-)
-
-OAUTH2_AUTHORIZATION_SERVER_METADATA: StaticSchema = (
-    18,
-    n0,
-    _OASM,
-    0,
-    (_is, _aE, _tE, _rT, _tEAM),
-    (
-        (ISSUER_URL_TYPE, 1),
-        (AUTHORIZATION_ENDPOINT_TYPE, 1),
-        (TOKEN_ENDPOINT_TYPE, 1),
-        (RESPONSE_LIST_TYPE, 0),
-        (TOKEN_ENDPOINT_AUTH_METHODS_TYPE, 0),
-    ),
-)
-
-DISCOVERY_URL_TYPE: StaticSchema = (3, n0, _DUT, 0)
-
-OAUTH2_DISCOVERY: StaticSchema = (
-    19,
-    n0,
-    _OD,
-    0,
-    (_dU, _aSMu),
-    ((DISCOVERY_URL_TYPE, 0), (OAUTH2_AUTHORIZATION_SERVER_METADATA, 0)),
-)
-
-ON_BEHALF_OF_TOKEN_EXCHANGE_GRANT_TYPE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _OBOTEGTT,
-    0,
-    (_TE_, _JAG),
-    ((-1, {_sVm: _TE_}), (-1, {_sVm: _JAG})),
-)
-
-ON_BEHALF_OF_CLIENT_AUTHENTICATION_METHOD: StaticSchema = (
-    14,
-    n0,
-    _OBOCAM,
-    0,
-    (_NC_,),
-    ((-1, {_sVm: _NC_}),),
-)
-
-ON_BEHALF_OF_AUTHENTICATION_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _OBOAC,
-    0,
-    (_cAM,),
-    ((ON_BEHALF_OF_CLIENT_AUTHENTICATION_METHOD, 1),),
-)
-
-SCOPE_TYPE: StaticSchema = (3, n0, _STco, 0)
-
-SCOPES_LIST_TYPE: StaticSchema = (16, n0, _SLT, 0, (_mem,), ((SCOPE_TYPE, 0),))
-
-TOKEN_EXCHANGE_GRANT_TYPE_CONFIG_TYPE: StaticSchema = (
-    18,
-    n0,
-    _TEGTCT,
-    0,
-    (_aTCc, _aTS),
-    ((lambda: schemas.ACTOR_TOKEN_CONTENT_TYPE, 1), (SCOPES_LIST_TYPE, 0)),
-)
-
-ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG_TYPE: StaticSchema = (
-    18,
-    n0,
-    _OBOTECT,
-    0,
-    (_gT, _tEGTC, _oBOAC),
-    (
-        (ON_BEHALF_OF_TOKEN_EXCHANGE_GRANT_TYPE_TYPE, 1),
-        (TOKEN_EXCHANGE_GRANT_TYPE_CONFIG_TYPE, 0),
-        (ON_BEHALF_OF_AUTHENTICATION_CONFIG, 0),
-    ),
-)
-
-KMS_KEY_SOURCE_TYPE: StaticSchema = (
-    18,
-    n0,
-    _KKST,
-    0,
-    (_kKA,),
-    ((lambda: schemas.KMS_KEY_ARN, 1),),
-)
-
-PRIVATE_KEY_SOURCE: StaticSchema = (
-    19,
-    n0,
-    _PKS,
-    0,
-    (_kKS,),
-    ((KMS_KEY_SOURCE_TYPE, 0),),
-)
-
-SIGNING_ALGORITHM: StaticSchema = (
-    14,
-    n0,
-    _SAi,
-    0,
-    (_RS_, _PS, _ES_),
-    ((-1, {_sVm: _RS_}), (-1, {_sVm: _PS}), (-1, {_sVm: _ES_})),
-)
-
-PRIVATE_KEY_JWT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _PKJC,
-    0,
-    (_pKS, _sAi, _aHC, _aPC),
-    (
-        (PRIVATE_KEY_SOURCE, 0),
-        (SIGNING_ALGORITHM, 0),
-        (lambda: schemas.ADDITIONAL_CLAIMS, 0),
-        (lambda: schemas.ADDITIONAL_CLAIMS, 0),
-    ),
-)
-
-CUSTOM_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _COPCI,
-    0,
-    (_oD, _cIl, _cS, _cSC, _cSS, _oBOTEC, _cAM, _pKJC, _pE, _pEO, _cCe),
-    (
-        (OAUTH2_DISCOVERY, 1),
-        (DEFAULT_CLIENT_ID_TYPE, {_smi: _v_}),
-        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
-        (lambda: schemas.SECRET_REFERENCE, 0),
-        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
-        (ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG_TYPE, 0),
-        (CLIENT_AUTHENTICATION_METHOD_TYPE, 0),
-        (PRIVATE_KEY_JWT_CONFIG, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT, 0),
-        (lambda: schemas.PRIVATE_ENDPOINT_OVERRIDES, 0),
-        (lambda: schemas.CERTIFICATE_CONFIGURATION_LIST, 0),
-    ),
 )

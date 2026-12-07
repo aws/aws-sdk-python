@@ -68,19 +68,6 @@ _sMt = "statusMessage"
 _SL__ = "STRING_LIST"
 _meta = "metadata"
 _aKB = "agentKnowledgeBase"
-_SVC = "S3VectorsConfiguration"
-_vBA = "vectorBucketArn"
-_iAn = "indexArn"
-_iN = "indexName"
-_KBST = "KnowledgeBaseStorageType"
-_OS = "OPENSEARCH_SERVERLESS"
-_PINECONE = "PINECONE"
-_REC = "REDIS_ENTERPRISE_CLOUD"
-_RDS = "RDS"
-_MDA = "MONGO_DB_ATLAS"
-_NA = "NEPTUNE_ANALYTICS"
-_OMC = "OPENSEARCH_MANAGED_CLUSTER"
-_SV_ = "S3_VECTORS"
 _SCt = "StorageConfiguration"
 _oSC = "opensearchServerlessConfiguration"
 _oMCC = "opensearchManagedClusterConfiguration"
@@ -90,11 +77,23 @@ _rCd = "rdsConfiguration"
 _mDAC = "mongoDbAtlasConfiguration"
 _nAC = "neptuneAnalyticsConfiguration"
 _sVC = "s3VectorsConfiguration"
+_IPA = "IdentityProviderArn"
+_ISA = "IdentityStoreArn"
+_TISr = "TrustedIdentitySource"
+_iSA = "identityStoreArn"
+_iPA = "identityProviderArn"
+_TISru = "TrustedIdentitySources"
+_UCMFR = "UserContextModeForRetrieval"
+_AIO = "API_INPUT_ONLY"
+_IESEAI = "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+_IES = "IDENTITY_ENHANCED_SESSION"
 _CKBI = "CreateKnowledgeBaseInput"
 _cCKBR = "com.amazonaws.bedrockagent#CreateKnowledgeBaseRequest"
 _rAo = "roleArn"
 _kBC = "knowledgeBaseConfiguration"
 _sCto = "storageConfiguration"
+_uCMFR = "userContextModeForRetrieval"
+_tIS = "trustedIdentitySources"
 _KBA = "KnowledgeBaseArn"
 _MKN = "MetadataKeyName"
 _SSe = "SearchableStatus"
@@ -219,37 +218,6 @@ _UPO = "UpdatePromptOutput"
 _cUPRo = "com.amazonaws.bedrockagent#UpdatePromptResponse"
 _UPp = "UpdatePrompt"
 
-S3_VECTORS_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _SVC,
-    0,
-    (_vBA, _iAn, _iN),
-    (
-        (lambda: schemas.VECTOR_BUCKET_ARN, 0),
-        (lambda: schemas.INDEX_ARN, 0),
-        (lambda: schemas.INDEX_NAME, 0),
-    ),
-)
-
-KNOWLEDGE_BASE_STORAGE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _KBST,
-    0,
-    (_OS, _PINECONE, _REC, _RDS, _MDA, _NA, _OMC, _SV_),
-    (
-        (-1, {_sV: _OS}),
-        (-1, {_sV: _PINECONE}),
-        (-1, {_sV: _REC}),
-        (-1, {_sV: _RDS}),
-        (-1, {_sV: _MDA}),
-        (-1, {_sV: _NA}),
-        (-1, {_sV: _OMC}),
-        (-1, {_sV: _SV_}),
-    ),
-)
-
 STORAGE_CONFIGURATION: StaticSchema = (
     18,
     n0,
@@ -257,7 +225,7 @@ STORAGE_CONFIGURATION: StaticSchema = (
     0,
     (_t, _oSC, _oMCC, _pCi, _rECC, _rCd, _mDAC, _nAC, _sVC),
     (
-        (KNOWLEDGE_BASE_STORAGE_TYPE, 1),
+        (lambda: schemas.KNOWLEDGE_BASE_STORAGE_TYPE, 1),
         (lambda: schemas.OPEN_SEARCH_SERVERLESS_CONFIGURATION, 0),
         (lambda: schemas.OPEN_SEARCH_MANAGED_CLUSTER_CONFIGURATION, 0),
         (lambda: schemas.PINECONE_CONFIGURATION, 0),
@@ -265,8 +233,39 @@ STORAGE_CONFIGURATION: StaticSchema = (
         (lambda: schemas.RDS_CONFIGURATION, 0),
         (lambda: schemas.MONGO_DB_ATLAS_CONFIGURATION, 0),
         (lambda: schemas.NEPTUNE_ANALYTICS_CONFIGURATION, 0),
-        (S3_VECTORS_CONFIGURATION, 0),
+        (lambda: schemas.S3_VECTORS_CONFIGURATION, 0),
     ),
+)
+
+IDENTITY_PROVIDER_ARN: StaticSchema = (3, n0, _IPA, 0)
+
+IDENTITY_STORE_ARN: StaticSchema = (3, n0, _ISA, 0)
+
+TRUSTED_IDENTITY_SOURCE: StaticSchema = (
+    19,
+    n0,
+    _TISr,
+    0,
+    (_iSA, _iPA),
+    ((IDENTITY_STORE_ARN, 0), (IDENTITY_PROVIDER_ARN, 0)),
+)
+
+TRUSTED_IDENTITY_SOURCES: StaticSchema = (
+    16,
+    n0,
+    _TISru,
+    0,
+    (_me,),
+    ((TRUSTED_IDENTITY_SOURCE, 0),),
+)
+
+USER_CONTEXT_MODE_FOR_RETRIEVAL: StaticSchema = (
+    14,
+    n0,
+    _UCMFR,
+    0,
+    (_AIO, _IESEAI, _IES),
+    ((-1, {_sV: _AIO}), (-1, {_sV: _IESEAI}), (-1, {_sV: _IES})),
 )
 
 CREATE_KNOWLEDGE_BASE_INPUT: StaticSchema = (
@@ -274,7 +273,7 @@ CREATE_KNOWLEDGE_BASE_INPUT: StaticSchema = (
     n0,
     _CKBI,
     {_sSI: _cCKBR, _smit: None},
-    (_cT, _na, _d, _rAo, _kBC, _sCto, _ta),
+    (_cT, _na, _d, _rAo, _kBC, _sCto, _uCMFR, _tIS, _ta),
     (
         (lambda: schemas.CLIENT_TOKEN, 2),
         (lambda: schemas.NAME, 1),
@@ -282,6 +281,8 @@ CREATE_KNOWLEDGE_BASE_INPUT: StaticSchema = (
         (lambda: schemas.KNOWLEDGE_BASE_ROLE_ARN, 1),
         (lambda: schemas.KNOWLEDGE_BASE_CONFIGURATION, 1),
         (STORAGE_CONFIGURATION, 0),
+        (USER_CONTEXT_MODE_FOR_RETRIEVAL, 0),
+        (TRUSTED_IDENTITY_SOURCES, 0),
         (lambda: schemas.TAGS_MAP, 0),
     ),
 )
@@ -378,7 +379,7 @@ KNOWLEDGE_BASE: StaticSchema = (
     n0,
     _KBn,
     0,
-    (_kBI, _na, _kBA, _d, _rAo, _kBC, _sCto, _sta, _cA, _uA, _fR, _mCet),
+    (_kBI, _na, _kBA, _d, _rAo, _kBC, _sCto, _sta, _cA, _uA, _fR, _mCet, _uCMFR, _tIS),
     (
         (lambda: schemas.ID, 1),
         (lambda: schemas.NAME, 1),
@@ -392,6 +393,8 @@ KNOWLEDGE_BASE: StaticSchema = (
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.FAILURE_REASONS, 0),
         (METADATA_CONFIGURATIONS, 0),
+        (USER_CONTEXT_MODE_FOR_RETRIEVAL, 0),
+        (TRUSTED_IDENTITY_SOURCES, 0),
     ),
 )
 
@@ -728,7 +731,7 @@ UPDATE_KNOWLEDGE_BASE_INPUT: StaticSchema = (
     n0,
     _UKBI,
     {_sSI: _cUKBR, _smit: None},
-    (_kBI, _na, _d, _rAo, _kBC, _sCto, _mCet),
+    (_kBI, _na, _d, _rAo, _kBC, _sCto, _mCet, _uCMFR, _tIS),
     (
         (lambda: schemas.ID, 9),
         (lambda: schemas.NAME, 1),
@@ -737,6 +740,8 @@ UPDATE_KNOWLEDGE_BASE_INPUT: StaticSchema = (
         (lambda: schemas.KNOWLEDGE_BASE_CONFIGURATION, 1),
         (STORAGE_CONFIGURATION, 0),
         (METADATA_CONFIGURATIONS, 0),
+        (USER_CONTEXT_MODE_FOR_RETRIEVAL, 0),
+        (TRUSTED_IDENTITY_SOURCES, 0),
     ),
 )
 

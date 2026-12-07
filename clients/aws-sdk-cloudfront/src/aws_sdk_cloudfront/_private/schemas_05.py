@@ -14,6 +14,7 @@ _c = "client"
 _sE = "smithy.api#httpError"
 _Me = "Message"
 _smi = "smithy.api#required"
+_ATS = "ActiveTrustedSigners"
 _IAT = "IpAddressType"
 _St = "Status"
 _Id = "Id"
@@ -35,15 +36,17 @@ _OPP = "OriginProtocolPolicy"
 _OSP = "OriginSslProtocols"
 _HTTPP = "HTTPPort"
 _HTTPSP = "HTTPSPort"
+_DN = "DomainName"
 _L = "Location"
 _ARN = "ARN"
 _sP = "smithy.api#httpPayload"
 _Tag = "Tags"
 _CTr = "CreatedTime"
-_DIi = "DistributionId"
+_DI = "DistributionId"
 _SDC = "StreamingDistributionConfig"
 _SD = "StreamingDistribution"
 _SDAE = "StreamingDistributionAlreadyExists"
+_TMSDCNAME = "TooManyStreamingDistributionCNAMEs"
 _TMSD = "TooManyStreamingDistributions"
 _SDCWT = "StreamingDistributionConfigWithTags"
 _CSDWTI = "CreateStreamingDistributionWithTagsInput"
@@ -163,18 +166,41 @@ _DRHP = "DeleteResponseHeadersPolicy"
 _DSDI = "DeleteStreamingDistributionInput"
 _cDSDR = "com.amazonaws.cloudfront#DeleteStreamingDistributionRequest"
 _DSDO = "DeleteStreamingDistributionOutput"
+_NSSD = "NoSuchStreamingDistribution"
 _SDND = "StreamingDistributionNotDisabled"
 _DSD = "DeleteStreamingDistribution"
-_DTSI = "DeleteTrustStoreInput"
-_cDTSR = "com.amazonaws.cloudfront#DeleteTrustStoreRequest"
-_DTSO = "DeleteTrustStoreOutput"
-_DTS = "DeleteTrustStore"
+
+STREAMING_DISTRIBUTION: StaticSchema = (
+    18,
+    n0,
+    _SD,
+    0,
+    (_Id, _ARN, _St, _LMT, _DN, _ATS, _SDC),
+    (
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.ACTIVE_TRUSTED_SIGNERS, 1),
+        (lambda: schemas.STREAMING_DISTRIBUTION_CONFIG, 1),
+    ),
+)
 
 STREAMING_DISTRIBUTION_ALREADY_EXISTS: StaticSchema = (
     18,
     n0,
     _SDAE,
     {_sm: _c, _sE: 409},
+    (_Me,),
+    ((lambda: schemas.STRING, 0),),
+)
+
+TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES: StaticSchema = (
+    18,
+    n0,
+    _TMSDCNAME,
+    {_sm: _c, _sE: 400},
     (_Me,),
     ((lambda: schemas.STRING, 0),),
 )
@@ -213,7 +239,7 @@ CREATE_STREAMING_DISTRIBUTION_WITH_TAGS_OUTPUT: StaticSchema = (
     {_sSI: _cCSDWTRo, _smith: None},
     (_SD, _L, _ET),
     (
-        (lambda: schemas.STREAMING_DISTRIBUTION, 16),
+        (STREAMING_DISTRIBUTION, 16),
         (lambda: schemas.STRING, {_sH: _L}),
         (lambda: schemas.STRING, {_sH: _ET}),
     ),
@@ -245,7 +271,7 @@ CREATE_STREAMING_DISTRIBUTION_WITH_TAGS: StaticOperationSchema = (
         lambda: schemas.INVALID_TAGGING,
         lambda: schemas.MISSING_BODY,
         STREAMING_DISTRIBUTION_ALREADY_EXISTS,
-        lambda: schemas.TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES,
+        TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES,
         TOO_MANY_STREAMING_DISTRIBUTIONS,
         lambda: schemas.TOO_MANY_TRUSTED_SIGNERS,
         lambda: schemas.TRUSTED_SIGNER_DOES_NOT_EXIST,
@@ -940,7 +966,7 @@ DELETE_MONITORING_SUBSCRIPTION_INPUT: StaticSchema = (
     n0,
     _DMSI,
     {_sSI: _cDMSR, _smit: None},
-    (_DIi,),
+    (_DI,),
     ((lambda: schemas.STRING, 9),),
 )
 
@@ -1277,10 +1303,19 @@ DELETE_STREAMING_DISTRIBUTION: StaticOperationSchema = (
     (
         lambda: schemas.ACCESS_DENIED,
         lambda: schemas.INVALID_IF_MATCH_VERSION,
-        lambda: schemas.NO_SUCH_STREAMING_DISTRIBUTION,
+        lambda: NO_SUCH_STREAMING_DISTRIBUTION,
         lambda: schemas.PRECONDITION_FAILED,
         lambda: STREAMING_DISTRIBUTION_NOT_DISABLED,
     ),
+)
+
+NO_SUCH_STREAMING_DISTRIBUTION: StaticSchema = (
+    18,
+    n0,
+    _NSSD,
+    {_sm: _c, _sE: 404},
+    (_Me,),
+    ((lambda: schemas.STRING, 0),),
 )
 
 STREAMING_DISTRIBUTION_NOT_DISABLED: StaticSchema = (
@@ -1290,39 +1325,4 @@ STREAMING_DISTRIBUTION_NOT_DISABLED: StaticSchema = (
     {_sm: _c, _sE: 409},
     (_Me,),
     ((lambda: schemas.STRING, 0),),
-)
-
-DELETE_TRUST_STORE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DTSI,
-    {_sSI: _cDTSR, _smit: None},
-    (_Id, _IM),
-    (
-        (lambda: schemas.RESOURCE_ID, 9),
-        (lambda: schemas.STRING, {_sH: _IM_, _smi: None}),
-    ),
-)
-
-DELETE_TRUST_STORE_OUTPUT: StaticSchema = (18, n0, _DTSO, {_sSI: _sU, _smith: None})
-
-DELETE_TRUST_STORE: StaticOperationSchema = (
-    23,
-    n0,
-    _DTS,
-    {
-        _smithy: MappingProxyType(
-            {"method": "DELETE", "uri": "/2020-05-31/trust-store/{Id}", "code": 204}
-        )
-    },
-    DELETE_TRUST_STORE_INPUT,
-    DELETE_TRUST_STORE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED,
-        lambda: schemas.CANNOT_DELETE_ENTITY_WHILE_IN_USE,
-        lambda: schemas.ENTITY_NOT_FOUND,
-        lambda: schemas.INVALID_ARGUMENT,
-        lambda: schemas.INVALID_IF_MATCH_VERSION,
-        lambda: schemas.PRECONDITION_FAILED,
-    ),
 )

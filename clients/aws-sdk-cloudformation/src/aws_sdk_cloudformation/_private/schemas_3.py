@@ -117,7 +117,7 @@ _DOAOe = "DescribeOrganizationsAccessOutput"
 _DOAe = "DescribeOrganizationsAccess"
 _DPI = "DescribePublisherInput"
 _IPd = "IdentityProvider"
-_AM = "AWS_Marketplace"
+_AM_ = "AWS_Marketplace"
 _GH = "GitHub"
 _B = "Bitbucket"
 _PPu = "PublisherProfile"
@@ -394,8 +394,8 @@ IDENTITY_PROVIDER: StaticSchema = (
     n0,
     _IPd,
     0,
-    (_AM, _GH, _B),
-    ((-1, {_sV: _AM}), (-1, {_sV: _GH}), (-1, {_sV: _B})),
+    (_AM_, _GH, _B),
+    ((-1, {_sV: _AM_}), (-1, {_sV: _GH}), (-1, {_sV: _B})),
 )
 
 PUBLISHER_PROFILE: StaticSchema = (3, n0, _PPu, 0)
@@ -900,7 +900,7 @@ DESCRIBE_STACK_RESOURCE_DRIFTS_OUTPUT: StaticSchema = (
     {_sm: None},
     (_SRDta, _NT),
     (
-        (lambda: schemas.STACK_RESOURCE_DRIFTS, {_sO: None, _smit: None}),
+        (lambda: STACK_RESOURCE_DRIFTS, {_sO: None, _smit: None}),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -995,6 +995,15 @@ STACK_RESOURCE_DRIFT: StaticSchema = (
         (lambda: schemas.MODULE_INFO, 0),
         (STACK_RESOURCE_DRIFT_STATUS_REASON, 0),
     ),
+)
+
+STACK_RESOURCE_DRIFTS: StaticSchema = (
+    16,
+    n0,
+    _SRDta,
+    0,
+    (_m,),
+    ((STACK_RESOURCE_DRIFT, 0),),
 )
 
 RESOURCE_SCAN_IN_PROGRESS_EXCEPTION: StaticSchema = (

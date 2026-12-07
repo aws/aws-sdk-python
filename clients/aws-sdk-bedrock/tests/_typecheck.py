@@ -14,6 +14,9 @@ from aws_sdk_bedrock.models import (
     AdvancedPromptOptimizationOutputConfig,
     AdvancedPromptOptimizationOutputConfigDict,
     AgreementAvailability,
+    ArchiveProjectInput,
+    ArchiveProjectInputDict,
+    ArchiveProjectOutput,
     AutomatedEvaluationConfig,
     AutomatedEvaluationConfigDict,
     AutomatedEvaluationCustomMetricConfig,
@@ -191,6 +194,9 @@ from aws_sdk_bedrock.models import (
     CreateModelInvocationJobInput,
     CreateModelInvocationJobInputDict,
     CreateModelInvocationJobOutput,
+    CreateProjectInput,
+    CreateProjectInputDict,
+    CreateProjectOutput,
     CreatePromptRouterInput,
     CreatePromptRouterInputDict,
     CreatePromptRouterOutput,
@@ -210,6 +216,11 @@ from aws_sdk_bedrock.models import (
     CustomModelUnits,
     CustomizationConfigDict,
     DataProcessingDetails,
+    DataRetentionStorageConfiguration,
+    DataRetentionStorageConfigurationDict,
+    DeleteAccountDataRetentionStorageInput,
+    DeleteAccountDataRetentionStorageInputDict,
+    DeleteAccountDataRetentionStorageOutput,
     DeleteAutomatedReasoningPolicyBuildWorkflowInput,
     DeleteAutomatedReasoningPolicyBuildWorkflowInputDict,
     DeleteAutomatedReasoningPolicyBuildWorkflowOutput,
@@ -246,6 +257,12 @@ from aws_sdk_bedrock.models import (
     DeleteModelInvocationLoggingConfigurationInput,
     DeleteModelInvocationLoggingConfigurationInputDict,
     DeleteModelInvocationLoggingConfigurationOutput,
+    DeleteOrganizationDataRetentionStorageInput,
+    DeleteOrganizationDataRetentionStorageInputDict,
+    DeleteOrganizationDataRetentionStorageOutput,
+    DeleteProjectDataRetentionStorageInput,
+    DeleteProjectDataRetentionStorageInputDict,
+    DeleteProjectDataRetentionStorageOutput,
     DeletePromptRouterInput,
     DeletePromptRouterInputDict,
     DeletePromptRouterOutput,
@@ -307,6 +324,9 @@ from aws_sdk_bedrock.models import (
     GetAccountDataRetentionInput,
     GetAccountDataRetentionInputDict,
     GetAccountDataRetentionOutput,
+    GetAccountDataRetentionStorageInput,
+    GetAccountDataRetentionStorageInputDict,
+    GetAccountDataRetentionStorageOutput,
     GetAdvancedPromptOptimizationJobInput,
     GetAdvancedPromptOptimizationJobInputDict,
     GetAdvancedPromptOptimizationJobOutput,
@@ -373,6 +393,15 @@ from aws_sdk_bedrock.models import (
     GetModelInvocationLoggingConfigurationInput,
     GetModelInvocationLoggingConfigurationInputDict,
     GetModelInvocationLoggingConfigurationOutput,
+    GetOrganizationDataRetentionStorageInput,
+    GetOrganizationDataRetentionStorageInputDict,
+    GetOrganizationDataRetentionStorageOutput,
+    GetProjectDataRetentionStorageInput,
+    GetProjectDataRetentionStorageInputDict,
+    GetProjectDataRetentionStorageOutput,
+    GetProjectInput,
+    GetProjectInputDict,
+    GetProjectOutput,
     GetPromptRouterInput,
     GetPromptRouterInputDict,
     GetPromptRouterOutput,
@@ -382,6 +411,18 @@ from aws_sdk_bedrock.models import (
     GetResourcePolicyInput,
     GetResourcePolicyInputDict,
     GetResourcePolicyOutput,
+    GetTrustedAccessProgramAccountEnrollmentInput,
+    GetTrustedAccessProgramAccountEnrollmentInputDict,
+    GetTrustedAccessProgramAccountEnrollmentOutput,
+    GetTrustedAccessProgramInput,
+    GetTrustedAccessProgramInputDict,
+    GetTrustedAccessProgramOrganizationEnrollmentInput,
+    GetTrustedAccessProgramOrganizationEnrollmentInputDict,
+    GetTrustedAccessProgramOrganizationEnrollmentOutput,
+    GetTrustedAccessProgramOutput,
+    GetTrustedAccessProgramProjectEnrollmentInput,
+    GetTrustedAccessProgramProjectEnrollmentInputDict,
+    GetTrustedAccessProgramProjectEnrollmentOutput,
     GetUseCaseForModelAccessInput,
     GetUseCaseForModelAccessInputDict,
     GetUseCaseForModelAccessOutput,
@@ -526,6 +567,9 @@ from aws_sdk_bedrock.models import (
     ListModelInvocationJobsInput,
     ListModelInvocationJobsInputDict,
     ListModelInvocationJobsOutput,
+    ListProjectsInput,
+    ListProjectsInputDict,
+    ListProjectsOutput,
     ListPromptRoutersInput,
     ListPromptRoutersInputDict,
     ListPromptRoutersOutput,
@@ -535,6 +579,9 @@ from aws_sdk_bedrock.models import (
     ListTagsForResourceInput,
     ListTagsForResourceInputDict,
     ListTagsForResourceOutput,
+    ListTrustedAccessProgramsInput,
+    ListTrustedAccessProgramsInputDict,
+    ListTrustedAccessProgramsOutput,
     LoggingConfig,
     LoggingConfigDict,
     MarketplaceModelEndpoint,
@@ -568,6 +615,9 @@ from aws_sdk_bedrock.models import (
     PerformanceConfiguration,
     PerformanceConfigurationDict,
     PricingTerm,
+    ProjectDataRetention,
+    ProjectDataRetentionDict,
+    ProjectSummary,
     PromptRouterSummary,
     PromptRouterTargetModel,
     PromptRouterTargetModelDict,
@@ -577,15 +627,33 @@ from aws_sdk_bedrock.models import (
     PutAccountDataRetentionInput,
     PutAccountDataRetentionInputDict,
     PutAccountDataRetentionOutput,
+    PutAccountDataRetentionStorageInput,
+    PutAccountDataRetentionStorageInputDict,
+    PutAccountDataRetentionStorageOutput,
     PutEnforcedGuardrailConfigurationInput,
     PutEnforcedGuardrailConfigurationInputDict,
     PutEnforcedGuardrailConfigurationOutput,
     PutModelInvocationLoggingConfigurationInput,
     PutModelInvocationLoggingConfigurationInputDict,
     PutModelInvocationLoggingConfigurationOutput,
+    PutOrganizationDataRetentionStorageInput,
+    PutOrganizationDataRetentionStorageInputDict,
+    PutOrganizationDataRetentionStorageOutput,
+    PutProjectDataRetentionStorageInput,
+    PutProjectDataRetentionStorageInputDict,
+    PutProjectDataRetentionStorageOutput,
     PutResourcePolicyInput,
     PutResourcePolicyInputDict,
     PutResourcePolicyOutput,
+    PutTrustedAccessProgramAccountEnrollmentInput,
+    PutTrustedAccessProgramAccountEnrollmentInputDict,
+    PutTrustedAccessProgramAccountEnrollmentOutput,
+    PutTrustedAccessProgramOrganizationEnrollmentInput,
+    PutTrustedAccessProgramOrganizationEnrollmentInputDict,
+    PutTrustedAccessProgramOrganizationEnrollmentOutput,
+    PutTrustedAccessProgramProjectEnrollmentInput,
+    PutTrustedAccessProgramProjectEnrollmentInputDict,
+    PutTrustedAccessProgramProjectEnrollmentOutput,
     PutUseCaseForModelAccessInput,
     PutUseCaseForModelAccessInputDict,
     PutUseCaseForModelAccessOutput,
@@ -629,6 +697,15 @@ from aws_sdk_bedrock.models import (
     StartAutomatedReasoningPolicyTestWorkflowInput,
     StartAutomatedReasoningPolicyTestWorkflowInputDict,
     StartAutomatedReasoningPolicyTestWorkflowOutput,
+    StartTrustedAccessProgramAccountApplicationInput,
+    StartTrustedAccessProgramAccountApplicationInputDict,
+    StartTrustedAccessProgramAccountApplicationOutput,
+    StartTrustedAccessProgramOrganizationApplicationInput,
+    StartTrustedAccessProgramOrganizationApplicationInputDict,
+    StartTrustedAccessProgramOrganizationApplicationOutput,
+    StartTrustedAccessProgramProjectApplicationInput,
+    StartTrustedAccessProgramProjectApplicationInputDict,
+    StartTrustedAccessProgramProjectApplicationOutput,
     StatusDetails,
     StopAdvancedPromptOptimizationJobInput,
     StopAdvancedPromptOptimizationJobInputDict,
@@ -657,6 +734,9 @@ from aws_sdk_bedrock.models import (
     TrainingDataConfigDict,
     TrainingDetails,
     TrainingMetrics,
+    TrustedAccessProgramProviderHandoff,
+    TrustedAccessProgramSummary,
+    TrustedAccessResolutionContext,
     UntagResourceInput,
     UntagResourceInputDict,
     UntagResourceOutput,
@@ -678,6 +758,9 @@ from aws_sdk_bedrock.models import (
     UpdateMarketplaceModelEndpointInput,
     UpdateMarketplaceModelEndpointInputDict,
     UpdateMarketplaceModelEndpointOutput,
+    UpdateProjectInput,
+    UpdateProjectInputDict,
+    UpdateProjectOutput,
     UpdateProvisionedModelThroughputInput,
     UpdateProvisionedModelThroughputInputDict,
     UpdateProvisionedModelThroughputOutput,
@@ -715,6 +798,8 @@ AdvancedPromptOptimizationJobSummary(
 )
 AdvancedPromptOptimizationOutputConfig(s3_uri=_)
 AgreementAvailability(status=_)
+ArchiveProjectInput()
+ArchiveProjectOutput(id=_, arn=_, name=_, status=_, created_at=_, data_retention=_)
 AutomatedEvaluationConfig(dataset_metric_configs=_)
 AutomatedEvaluationCustomMetricConfig(custom_metrics=_, evaluator_model_config=_)
 AutomatedReasoningCheckImpossibleFinding()
@@ -886,6 +971,8 @@ CreateModelImportJobInput()
 CreateModelImportJobOutput(job_arn=_)
 CreateModelInvocationJobInput()
 CreateModelInvocationJobOutput(job_arn=_)
+CreateProjectInput()
+CreateProjectOutput(id=_, arn=_, name=_, status=_, created_at=_, data_retention=_)
 CreatePromptRouterInput()
 CreatePromptRouterOutput()
 CreateProvisionedModelThroughputInput()
@@ -906,6 +993,9 @@ CustomModelSummary(
 )
 CustomModelUnits()
 DataProcessingDetails()
+DataRetentionStorageConfiguration(kms_key_arn=_, s3_bucket_arn=_, s3_bucket_owner=_)
+DeleteAccountDataRetentionStorageInput()
+DeleteAccountDataRetentionStorageOutput()
 DeleteAutomatedReasoningPolicyBuildWorkflowInput()
 DeleteAutomatedReasoningPolicyBuildWorkflowOutput()
 DeleteAutomatedReasoningPolicyInput()
@@ -930,6 +1020,10 @@ DeleteMarketplaceModelEndpointInput()
 DeleteMarketplaceModelEndpointOutput()
 DeleteModelInvocationLoggingConfigurationInput()
 DeleteModelInvocationLoggingConfigurationOutput()
+DeleteOrganizationDataRetentionStorageInput()
+DeleteOrganizationDataRetentionStorageOutput()
+DeleteProjectDataRetentionStorageInput()
+DeleteProjectDataRetentionStorageOutput()
 DeletePromptRouterInput()
 DeletePromptRouterOutput()
 DeleteProvisionedModelThroughputInput()
@@ -971,6 +1065,10 @@ FoundationModelSummary(model_arn=_, model_id=_)
 GenerationConfiguration()
 GetAccountDataRetentionInput()
 GetAccountDataRetentionOutput(mode=_)
+GetAccountDataRetentionStorageInput()
+GetAccountDataRetentionStorageOutput(
+    scope=_, model_provider=_, storage_destination=_, updated_at=_
+)
 GetAdvancedPromptOptimizationJobInput()
 GetAdvancedPromptOptimizationJobOutput(
     job_arn=_,
@@ -1104,6 +1202,16 @@ GetModelInvocationJobOutput(
 )
 GetModelInvocationLoggingConfigurationInput()
 GetModelInvocationLoggingConfigurationOutput()
+GetOrganizationDataRetentionStorageInput()
+GetOrganizationDataRetentionStorageOutput(
+    scope=_, model_provider=_, storage_destination=_, updated_at=_
+)
+GetProjectDataRetentionStorageInput()
+GetProjectDataRetentionStorageOutput(
+    scope=_, model_provider=_, storage_destination=_, updated_at=_, project_arn=_
+)
+GetProjectInput()
+GetProjectOutput(id=_, arn=_, name=_, status=_, created_at=_, data_retention=_)
 GetPromptRouterInput()
 GetPromptRouterOutput(
     prompt_router_name=_,
@@ -1129,6 +1237,24 @@ GetProvisionedModelThroughputOutput(
 )
 GetResourcePolicyInput()
 GetResourcePolicyOutput()
+GetTrustedAccessProgramAccountEnrollmentInput()
+GetTrustedAccessProgramAccountEnrollmentOutput(opt_in=_)
+GetTrustedAccessProgramInput()
+GetTrustedAccessProgramOrganizationEnrollmentInput()
+GetTrustedAccessProgramOrganizationEnrollmentOutput(opt_in=_)
+GetTrustedAccessProgramOutput(
+    program_id=_,
+    name=_,
+    description=_,
+    provider_name=_,
+    details_url=_,
+    status=_,
+    source=_,
+    resolved_for=_,
+    opt_in=_,
+)
+GetTrustedAccessProgramProjectEnrollmentInput()
+GetTrustedAccessProgramProjectEnrollmentOutput(opt_in=_)
 GetUseCaseForModelAccessInput()
 GetUseCaseForModelAccessOutput(form_data=_)
 GuardrailAutomatedReasoningPolicy(policies=_)
@@ -1229,12 +1355,16 @@ ListModelImportJobsInput()
 ListModelImportJobsOutput()
 ListModelInvocationJobsInput()
 ListModelInvocationJobsOutput()
+ListProjectsInput()
+ListProjectsOutput(project_summaries=_)
 ListPromptRoutersInput()
 ListPromptRoutersOutput()
 ListProvisionedModelThroughputsInput()
 ListProvisionedModelThroughputsOutput()
 ListTagsForResourceInput()
 ListTagsForResourceOutput()
+ListTrustedAccessProgramsInput()
+ListTrustedAccessProgramsOutput(program_summaries=_)
 LoggingConfig()
 MarketplaceModelEndpoint(
     endpoint_arn=_,
@@ -1280,6 +1410,8 @@ OrchestrationConfiguration(query_transformation_configuration=_)
 OutputDataConfig(s3_uri=_)
 PerformanceConfiguration()
 PricingTerm(rate_card=_)
+ProjectDataRetention(mode=_)
+ProjectSummary(id=_, arn=_, name=_, status=_, created_at=_, data_retention=_)
 PromptRouterSummary(
     prompt_router_name=_,
     routing_criteria=_,
@@ -1305,12 +1437,30 @@ ProvisionedModelSummary(
 )
 PutAccountDataRetentionInput()
 PutAccountDataRetentionOutput(mode=_)
+PutAccountDataRetentionStorageInput()
+PutAccountDataRetentionStorageOutput(
+    scope=_, model_provider=_, storage_destination=_, updated_at=_
+)
 PutEnforcedGuardrailConfigurationInput()
 PutEnforcedGuardrailConfigurationOutput()
 PutModelInvocationLoggingConfigurationInput()
 PutModelInvocationLoggingConfigurationOutput()
+PutOrganizationDataRetentionStorageInput()
+PutOrganizationDataRetentionStorageOutput(
+    scope=_, model_provider=_, storage_destination=_, updated_at=_
+)
+PutProjectDataRetentionStorageInput()
+PutProjectDataRetentionStorageOutput(
+    scope=_, model_provider=_, storage_destination=_, updated_at=_, project_arn=_
+)
 PutResourcePolicyInput()
 PutResourcePolicyOutput()
+PutTrustedAccessProgramAccountEnrollmentInput()
+PutTrustedAccessProgramAccountEnrollmentOutput(opt_in=_, updated_at=_)
+PutTrustedAccessProgramOrganizationEnrollmentInput()
+PutTrustedAccessProgramOrganizationEnrollmentOutput(opt_in=_, updated_at=_)
+PutTrustedAccessProgramProjectEnrollmentInput()
+PutTrustedAccessProgramProjectEnrollmentOutput(opt_in=_, updated_at=_)
 PutUseCaseForModelAccessInput()
 PutUseCaseForModelAccessOutput()
 QueryTransformationConfiguration(type=_)
@@ -1332,6 +1482,12 @@ StartAutomatedReasoningPolicyBuildWorkflowInput()
 StartAutomatedReasoningPolicyBuildWorkflowOutput(policy_arn=_, build_workflow_id=_)
 StartAutomatedReasoningPolicyTestWorkflowInput()
 StartAutomatedReasoningPolicyTestWorkflowOutput(policy_arn=_)
+StartTrustedAccessProgramAccountApplicationInput()
+StartTrustedAccessProgramAccountApplicationOutput(result=_)
+StartTrustedAccessProgramOrganizationApplicationInput()
+StartTrustedAccessProgramOrganizationApplicationOutput(result=_)
+StartTrustedAccessProgramProjectApplicationInput()
+StartTrustedAccessProgramProjectApplicationOutput(result=_)
 StatusDetails()
 StopAdvancedPromptOptimizationJobInput()
 StopAdvancedPromptOptimizationJobOutput()
@@ -1351,6 +1507,19 @@ TextInferenceConfig()
 TrainingDataConfig()
 TrainingDetails()
 TrainingMetrics()
+TrustedAccessProgramProviderHandoff(application_token=_, application_token_expires_at=_)
+TrustedAccessProgramSummary(
+    program_id=_,
+    name=_,
+    description=_,
+    provider_name=_,
+    details_url=_,
+    status=_,
+    source=_,
+    resolved_for=_,
+    opt_in=_,
+)
+TrustedAccessResolutionContext(account_id=_)
 UntagResourceInput()
 UntagResourceOutput()
 UpdateAutomatedReasoningPolicyAnnotationsInput()
@@ -1369,6 +1538,8 @@ UpdateGuardrailInput()
 UpdateGuardrailOutput(guardrail_id=_, guardrail_arn=_, version=_, updated_at=_)
 UpdateMarketplaceModelEndpointInput()
 UpdateMarketplaceModelEndpointOutput(marketplace_model_endpoint=_)
+UpdateProjectInput()
+UpdateProjectOutput(id=_, arn=_, name=_, status=_, created_at=_, data_retention=_)
 UpdateProvisionedModelThroughputInput()
 UpdateProvisionedModelThroughputOutput()
 ValidationDataConfig(validators=_)
@@ -1386,124 +1557,125 @@ _params_0: AccountEnforcedGuardrailInferenceInputConfigurationDict = {
 }
 _params_1: AdvancedPromptOptimizationInputConfigDict = {"s3_uri": _}
 _params_2: AdvancedPromptOptimizationOutputConfigDict = {"s3_uri": _}
-_params_3: AutomatedEvaluationConfigDict = {"dataset_metric_configs": _}
-_params_4: AutomatedEvaluationCustomMetricConfigDict = {
+_params_3: ArchiveProjectInputDict = {"project_identifier": _}
+_params_4: AutomatedEvaluationConfigDict = {"dataset_metric_configs": _}
+_params_5: AutomatedEvaluationCustomMetricConfigDict = {
     "custom_metrics": _,
     "evaluator_model_config": _,
 }
-_params_5: AutomatedEvaluationCustomMetricSourceDict = {"custom_metric_definition": _}
-_params_6: AutomatedReasoningPolicyAddRuleAnnotationDict = {"expression": _}
-_params_7: AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotationDict = {
+_params_6: AutomatedEvaluationCustomMetricSourceDict = {"custom_metric_definition": _}
+_params_7: AutomatedReasoningPolicyAddRuleAnnotationDict = {"expression": _}
+_params_8: AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotationDict = {
     "natural_language": _
 }
-_params_8: AutomatedReasoningPolicyAddTypeAnnotationDict = {
+_params_9: AutomatedReasoningPolicyAddTypeAnnotationDict = {
     "name": _,
     "description": _,
     "values": _,
 }
-_params_9: AutomatedReasoningPolicyAddTypeValueDict = {"value": _}
-_params_10: AutomatedReasoningPolicyAddVariableAnnotationDict = {
+_params_10: AutomatedReasoningPolicyAddTypeValueDict = {"value": _}
+_params_11: AutomatedReasoningPolicyAddVariableAnnotationDict = {
     "name": _,
     "type": _,
     "description": _,
 }
-_params_11: AutomatedReasoningPolicyAnnotationDict = {"add_type": _}
-_params_12: AutomatedReasoningPolicyBuildWorkflowDocumentDict = {
+_params_12: AutomatedReasoningPolicyAnnotationDict = {"add_type": _}
+_params_13: AutomatedReasoningPolicyBuildWorkflowDocumentDict = {
     "document": _,
     "document_content_type": _,
     "document_name": _,
 }
-_params_13: AutomatedReasoningPolicyBuildWorkflowRepairContentDict = {"annotations": _}
-_params_14: AutomatedReasoningPolicyBuildWorkflowSourceDict = {}
-_params_15: AutomatedReasoningPolicyDefinitionDict = {}
-_params_16: AutomatedReasoningPolicyDefinitionRuleDict = {"id": _, "expression": _}
-_params_17: AutomatedReasoningPolicyDefinitionTypeDict = {"name": _, "values": _}
-_params_18: AutomatedReasoningPolicyDefinitionTypeValueDict = {"value": _}
-_params_19: AutomatedReasoningPolicyDefinitionVariableDict = {
+_params_14: AutomatedReasoningPolicyBuildWorkflowRepairContentDict = {"annotations": _}
+_params_15: AutomatedReasoningPolicyBuildWorkflowSourceDict = {}
+_params_16: AutomatedReasoningPolicyDefinitionDict = {}
+_params_17: AutomatedReasoningPolicyDefinitionRuleDict = {"id": _, "expression": _}
+_params_18: AutomatedReasoningPolicyDefinitionTypeDict = {"name": _, "values": _}
+_params_19: AutomatedReasoningPolicyDefinitionTypeValueDict = {"value": _}
+_params_20: AutomatedReasoningPolicyDefinitionVariableDict = {
     "name": _,
     "type": _,
     "description": _,
 }
-_params_20: AutomatedReasoningPolicyDeleteRuleAnnotationDict = {"rule_id": _}
-_params_21: AutomatedReasoningPolicyDeleteTypeAnnotationDict = {"name": _}
-_params_22: AutomatedReasoningPolicyDeleteTypeValueDict = {"value": _}
-_params_23: AutomatedReasoningPolicyDeleteVariableAnnotationDict = {"name": _}
-_params_24: AutomatedReasoningPolicyGenerateFidelityReportContentDict = {"documents": _}
-_params_25: AutomatedReasoningPolicyIngestContentAnnotationDict = {"content": _}
-_params_26: AutomatedReasoningPolicyIterativeRefinementContentDict = {"documents": _}
-_params_27: AutomatedReasoningPolicyTypeValueAnnotationDict = {"add_type_value": _}
-_params_28: AutomatedReasoningPolicyUpdateFromRuleFeedbackAnnotationDict = {
+_params_21: AutomatedReasoningPolicyDeleteRuleAnnotationDict = {"rule_id": _}
+_params_22: AutomatedReasoningPolicyDeleteTypeAnnotationDict = {"name": _}
+_params_23: AutomatedReasoningPolicyDeleteTypeValueDict = {"value": _}
+_params_24: AutomatedReasoningPolicyDeleteVariableAnnotationDict = {"name": _}
+_params_25: AutomatedReasoningPolicyGenerateFidelityReportContentDict = {"documents": _}
+_params_26: AutomatedReasoningPolicyIngestContentAnnotationDict = {"content": _}
+_params_27: AutomatedReasoningPolicyIterativeRefinementContentDict = {"documents": _}
+_params_28: AutomatedReasoningPolicyTypeValueAnnotationDict = {"add_type_value": _}
+_params_29: AutomatedReasoningPolicyUpdateFromRuleFeedbackAnnotationDict = {
     "feedback": _
 }
-_params_29: AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotationDict = {
+_params_30: AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotationDict = {
     "scenario_expression": _
 }
-_params_30: AutomatedReasoningPolicyUpdateRuleAnnotationDict = {
+_params_31: AutomatedReasoningPolicyUpdateRuleAnnotationDict = {
     "rule_id": _,
     "expression": _,
 }
-_params_31: AutomatedReasoningPolicyUpdateTypeAnnotationDict = {"name": _, "values": _}
-_params_32: AutomatedReasoningPolicyUpdateTypeValueDict = {"value": _}
-_params_33: AutomatedReasoningPolicyUpdateVariableAnnotationDict = {"name": _}
-_params_34: AutomatedReasoningPolicyWorkflowTypeContentDict = {"documents": _}
-_params_35: BatchDeleteAdvancedPromptOptimizationJobInputDict = {"job_identifiers": _}
-_params_36: BatchDeleteEvaluationJobInputDict = {"job_identifiers": _}
-_params_37: BedrockEvaluatorModelDict = {"model_identifier": _}
-_params_38: ByteContentDocDict = {"identifier": _, "content_type": _, "data": _}
-_params_39: CancelAutomatedReasoningPolicyBuildWorkflowInputDict = {
+_params_32: AutomatedReasoningPolicyUpdateTypeAnnotationDict = {"name": _, "values": _}
+_params_33: AutomatedReasoningPolicyUpdateTypeValueDict = {"value": _}
+_params_34: AutomatedReasoningPolicyUpdateVariableAnnotationDict = {"name": _}
+_params_35: AutomatedReasoningPolicyWorkflowTypeContentDict = {"documents": _}
+_params_36: BatchDeleteAdvancedPromptOptimizationJobInputDict = {"job_identifiers": _}
+_params_37: BatchDeleteEvaluationJobInputDict = {"job_identifiers": _}
+_params_38: BedrockEvaluatorModelDict = {"model_identifier": _}
+_params_39: ByteContentDocDict = {"identifier": _, "content_type": _, "data": _}
+_params_40: CancelAutomatedReasoningPolicyBuildWorkflowInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
 }
-_params_40: CloudWatchConfigDict = {"log_group_name": _, "role_arn": _}
-_params_41: CreateAdvancedPromptOptimizationJobInputDict = {
+_params_41: CloudWatchConfigDict = {"log_group_name": _, "role_arn": _}
+_params_42: CreateAdvancedPromptOptimizationJobInputDict = {
     "job_name": _,
     "input_config": _,
     "output_config": _,
     "model_configurations": _,
 }
-_params_42: CreateAutomatedReasoningPolicyInputDict = {"name": _}
-_params_43: CreateAutomatedReasoningPolicyTestCaseInputDict = {
+_params_43: CreateAutomatedReasoningPolicyInputDict = {"name": _}
+_params_44: CreateAutomatedReasoningPolicyTestCaseInputDict = {
     "policy_arn": _,
     "guard_content": _,
     "expected_aggregated_findings_result": _,
 }
-_params_44: CreateAutomatedReasoningPolicyVersionInputDict = {
+_params_45: CreateAutomatedReasoningPolicyVersionInputDict = {
     "policy_arn": _,
     "last_updated_definition_hash": _,
 }
-_params_45: CreateCustomModelDeploymentInputDict = {
+_params_46: CreateCustomModelDeploymentInputDict = {
     "model_deployment_name": _,
     "model_arn": _,
 }
-_params_46: CreateCustomModelInputDict = {"model_name": _}
-_params_47: CreateEvaluationJobInputDict = {
+_params_47: CreateCustomModelInputDict = {"model_name": _}
+_params_48: CreateEvaluationJobInputDict = {
     "job_name": _,
     "role_arn": _,
     "evaluation_config": _,
     "inference_config": _,
     "output_data_config": _,
 }
-_params_48: CreateFoundationModelAgreementInputDict = {"offer_token": _, "model_id": _}
-_params_49: CreateGuardrailInputDict = {
+_params_49: CreateFoundationModelAgreementInputDict = {"offer_token": _, "model_id": _}
+_params_50: CreateGuardrailInputDict = {
     "name": _,
     "blocked_input_messaging": _,
     "blocked_outputs_messaging": _,
 }
-_params_50: CreateGuardrailVersionInputDict = {"guardrail_identifier": _}
-_params_51: CreateInferenceProfileInputDict = {
+_params_51: CreateGuardrailVersionInputDict = {"guardrail_identifier": _}
+_params_52: CreateInferenceProfileInputDict = {
     "inference_profile_name": _,
     "model_source": _,
 }
-_params_52: CreateMarketplaceModelEndpointInputDict = {
+_params_53: CreateMarketplaceModelEndpointInputDict = {
     "model_source_identifier": _,
     "endpoint_config": _,
     "endpoint_name": _,
 }
-_params_53: CreateModelCopyJobInputDict = {
+_params_54: CreateModelCopyJobInputDict = {
     "source_model_arn": _,
     "target_model_name": _,
 }
-_params_54: CreateModelCustomizationJobInputDict = {
+_params_55: CreateModelCustomizationJobInputDict = {
     "job_name": _,
     "custom_model_name": _,
     "role_arn": _,
@@ -1511,322 +1683,392 @@ _params_54: CreateModelCustomizationJobInputDict = {
     "training_data_config": _,
     "output_data_config": _,
 }
-_params_55: CreateModelImportJobInputDict = {
+_params_56: CreateModelImportJobInputDict = {
     "job_name": _,
     "imported_model_name": _,
     "role_arn": _,
     "model_data_source": _,
 }
-_params_56: CreateModelInvocationJobInputDict = {
+_params_57: CreateModelInvocationJobInputDict = {
     "job_name": _,
     "role_arn": _,
     "model_id": _,
     "input_data_config": _,
     "output_data_config": _,
 }
-_params_57: CreatePromptRouterInputDict = {
+_params_58: CreateProjectInputDict = {"name": _}
+_params_59: CreatePromptRouterInputDict = {
     "prompt_router_name": _,
     "models": _,
     "routing_criteria": _,
     "fallback_model": _,
 }
-_params_58: CreateProvisionedModelThroughputInputDict = {
+_params_60: CreateProvisionedModelThroughputInputDict = {
     "model_units": _,
     "provisioned_model_name": _,
     "model_id": _,
 }
-_params_59: CustomizationConfigDict = {"distillation_config": _}
-_params_60: CustomMetricBedrockEvaluatorModelDict = {"model_identifier": _}
-_params_61: CustomMetricDefinitionDict = {"name": _, "instructions": _}
-_params_62: CustomMetricEvaluatorModelConfigDict = {"bedrock_evaluator_models": _}
-_params_63: CustomModelDataSourceDict = {"model_package_arn_data_source": _}
-_params_64: DeleteAutomatedReasoningPolicyBuildWorkflowInputDict = {
+_params_61: CustomizationConfigDict = {"distillation_config": _}
+_params_62: CustomMetricBedrockEvaluatorModelDict = {"model_identifier": _}
+_params_63: CustomMetricDefinitionDict = {"name": _, "instructions": _}
+_params_64: CustomMetricEvaluatorModelConfigDict = {"bedrock_evaluator_models": _}
+_params_65: CustomModelDataSourceDict = {"model_package_arn_data_source": _}
+_params_66: DataRetentionStorageConfigurationDict = {
+    "kms_key_arn": _,
+    "s3_bucket_arn": _,
+    "s3_bucket_owner": _,
+}
+_params_67: DeleteAccountDataRetentionStorageInputDict = {"model_provider": _}
+_params_68: DeleteAutomatedReasoningPolicyBuildWorkflowInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
     "last_updated_at": _,
 }
-_params_65: DeleteAutomatedReasoningPolicyInputDict = {"policy_arn": _}
-_params_66: DeleteAutomatedReasoningPolicyTestCaseInputDict = {
+_params_69: DeleteAutomatedReasoningPolicyInputDict = {"policy_arn": _}
+_params_70: DeleteAutomatedReasoningPolicyTestCaseInputDict = {
     "policy_arn": _,
     "test_case_id": _,
     "last_updated_at": _,
 }
-_params_67: DeleteCustomModelDeploymentInputDict = {
+_params_71: DeleteCustomModelDeploymentInputDict = {
     "custom_model_deployment_identifier": _
 }
-_params_68: DeleteCustomModelInputDict = {"model_identifier": _}
-_params_69: DeleteEnforcedGuardrailConfigurationInputDict = {"config_id": _}
-_params_70: DeleteFoundationModelAgreementInputDict = {"model_id": _}
-_params_71: DeleteGuardrailInputDict = {"guardrail_identifier": _}
-_params_72: DeleteImportedModelInputDict = {"model_identifier": _}
-_params_73: DeleteInferenceProfileInputDict = {"inference_profile_identifier": _}
-_params_74: DeleteMarketplaceModelEndpointInputDict = {"endpoint_arn": _}
-_params_75: DeleteModelInvocationLoggingConfigurationInputDict = {}
-_params_76: DeletePromptRouterInputDict = {"prompt_router_arn": _}
-_params_77: DeleteProvisionedModelThroughputInputDict = {"provisioned_model_id": _}
-_params_78: DeleteResourcePolicyInputDict = {"resource_arn": _}
-_params_79: DeregisterMarketplaceModelEndpointInputDict = {"endpoint_arn": _}
-_params_80: DistillationConfigDict = {"teacher_model_config": _}
-_params_81: EndpointConfigDict = {"sage_maker": _}
-_params_82: EvaluationBedrockModelDict = {"model_identifier": _}
-_params_83: EvaluationConfigDict = {"automated": _}
-_params_84: EvaluationDatasetDict = {"name": _}
-_params_85: EvaluationDatasetLocationDict = {"s3_uri": _}
-_params_86: EvaluationDatasetMetricConfigDict = {
+_params_72: DeleteCustomModelInputDict = {"model_identifier": _}
+_params_73: DeleteEnforcedGuardrailConfigurationInputDict = {"config_id": _}
+_params_74: DeleteFoundationModelAgreementInputDict = {"model_id": _}
+_params_75: DeleteGuardrailInputDict = {"guardrail_identifier": _}
+_params_76: DeleteImportedModelInputDict = {"model_identifier": _}
+_params_77: DeleteInferenceProfileInputDict = {"inference_profile_identifier": _}
+_params_78: DeleteMarketplaceModelEndpointInputDict = {"endpoint_arn": _}
+_params_79: DeleteModelInvocationLoggingConfigurationInputDict = {}
+_params_80: DeleteOrganizationDataRetentionStorageInputDict = {"model_provider": _}
+_params_81: DeleteProjectDataRetentionStorageInputDict = {
+    "project_identifier": _,
+    "model_provider": _,
+}
+_params_82: DeletePromptRouterInputDict = {"prompt_router_arn": _}
+_params_83: DeleteProvisionedModelThroughputInputDict = {"provisioned_model_id": _}
+_params_84: DeleteResourcePolicyInputDict = {"resource_arn": _}
+_params_85: DeregisterMarketplaceModelEndpointInputDict = {"endpoint_arn": _}
+_params_86: DistillationConfigDict = {"teacher_model_config": _}
+_params_87: EndpointConfigDict = {"sage_maker": _}
+_params_88: EvaluationBedrockModelDict = {"model_identifier": _}
+_params_89: EvaluationConfigDict = {"automated": _}
+_params_90: EvaluationDatasetDict = {"name": _}
+_params_91: EvaluationDatasetLocationDict = {"s3_uri": _}
+_params_92: EvaluationDatasetMetricConfigDict = {
     "task_type": _,
     "dataset": _,
     "metric_names": _,
 }
-_params_87: EvaluationInferenceConfigDict = {"models": _}
-_params_88: EvaluationModelConfigDict = {"bedrock_model": _}
-_params_89: EvaluationOutputDataConfigDict = {"s3_uri": _}
-_params_90: EvaluationPrecomputedInferenceSourceDict = {
+_params_93: EvaluationInferenceConfigDict = {"models": _}
+_params_94: EvaluationModelConfigDict = {"bedrock_model": _}
+_params_95: EvaluationOutputDataConfigDict = {"s3_uri": _}
+_params_96: EvaluationPrecomputedInferenceSourceDict = {
     "inference_source_identifier": _
 }
-_params_91: EvaluationPrecomputedRagSourceConfigDict = {"retrieve_source_config": _}
-_params_92: EvaluationPrecomputedRetrieveAndGenerateSourceConfigDict = {
+_params_97: EvaluationPrecomputedRagSourceConfigDict = {"retrieve_source_config": _}
+_params_98: EvaluationPrecomputedRetrieveAndGenerateSourceConfigDict = {
     "rag_source_identifier": _
 }
-_params_93: EvaluationPrecomputedRetrieveSourceConfigDict = {"rag_source_identifier": _}
-_params_94: EvaluatorModelConfigDict = {"bedrock_evaluator_models": _}
-_params_95: ExportAutomatedReasoningPolicyVersionInputDict = {"policy_arn": _}
-_params_96: ExternalSourceDict = {"source_type": _}
-_params_97: ExternalSourcesGenerationConfigurationDict = {}
-_params_98: ExternalSourcesRetrieveAndGenerateConfigurationDict = {
+_params_99: EvaluationPrecomputedRetrieveSourceConfigDict = {"rag_source_identifier": _}
+_params_100: EvaluatorModelConfigDict = {"bedrock_evaluator_models": _}
+_params_101: ExportAutomatedReasoningPolicyVersionInputDict = {"policy_arn": _}
+_params_102: ExternalSourceDict = {"source_type": _}
+_params_103: ExternalSourcesGenerationConfigurationDict = {}
+_params_104: ExternalSourcesRetrieveAndGenerateConfigurationDict = {
     "model_arn": _,
     "sources": _,
 }
-_params_99: FieldForRerankingDict = {"field_name": _}
-_params_100: FilterAttributeDict = {"key": _, "value": _}
-_params_101: GenerationConfigurationDict = {}
-_params_102: GetAccountDataRetentionInputDict = {}
-_params_103: GetAdvancedPromptOptimizationJobInputDict = {"job_identifier": _}
-_params_104: GetAutomatedReasoningPolicyAnnotationsInputDict = {
+_params_105: FieldForRerankingDict = {"field_name": _}
+_params_106: FilterAttributeDict = {"key": _, "value": _}
+_params_107: GenerationConfigurationDict = {}
+_params_108: GetAccountDataRetentionInputDict = {}
+_params_109: GetAccountDataRetentionStorageInputDict = {"model_provider": _}
+_params_110: GetAdvancedPromptOptimizationJobInputDict = {"job_identifier": _}
+_params_111: GetAutomatedReasoningPolicyAnnotationsInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
 }
-_params_105: GetAutomatedReasoningPolicyBuildWorkflowInputDict = {
+_params_112: GetAutomatedReasoningPolicyBuildWorkflowInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
 }
-_params_106: GetAutomatedReasoningPolicyBuildWorkflowResultAssetsInputDict = {
+_params_113: GetAutomatedReasoningPolicyBuildWorkflowResultAssetsInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
     "asset_type": _,
 }
-_params_107: GetAutomatedReasoningPolicyInputDict = {"policy_arn": _}
-_params_108: GetAutomatedReasoningPolicyNextScenarioInputDict = {
+_params_114: GetAutomatedReasoningPolicyInputDict = {"policy_arn": _}
+_params_115: GetAutomatedReasoningPolicyNextScenarioInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
 }
-_params_109: GetAutomatedReasoningPolicyTestCaseInputDict = {
+_params_116: GetAutomatedReasoningPolicyTestCaseInputDict = {
     "policy_arn": _,
     "test_case_id": _,
 }
-_params_110: GetAutomatedReasoningPolicyTestResultInputDict = {
+_params_117: GetAutomatedReasoningPolicyTestResultInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
     "test_case_id": _,
 }
-_params_111: GetCustomModelDeploymentInputDict = {
+_params_118: GetCustomModelDeploymentInputDict = {
     "custom_model_deployment_identifier": _
 }
-_params_112: GetCustomModelInputDict = {"model_identifier": _}
-_params_113: GetEvaluationJobInputDict = {"job_identifier": _}
-_params_114: GetFoundationModelAvailabilityInputDict = {"model_id": _}
-_params_115: GetFoundationModelInputDict = {"model_identifier": _}
-_params_116: GetGuardrailInputDict = {"guardrail_identifier": _}
-_params_117: GetImportedModelInputDict = {"model_identifier": _}
-_params_118: GetInferenceProfileInputDict = {"inference_profile_identifier": _}
-_params_119: GetMarketplaceModelEndpointInputDict = {"endpoint_arn": _}
-_params_120: GetModelCopyJobInputDict = {"job_arn": _}
-_params_121: GetModelCustomizationJobInputDict = {"job_identifier": _}
-_params_122: GetModelImportJobInputDict = {"job_identifier": _}
-_params_123: GetModelInvocationJobInputDict = {"job_identifier": _}
-_params_124: GetModelInvocationLoggingConfigurationInputDict = {}
-_params_125: GetPromptRouterInputDict = {"prompt_router_arn": _}
-_params_126: GetProvisionedModelThroughputInputDict = {"provisioned_model_id": _}
-_params_127: GetResourcePolicyInputDict = {"resource_arn": _}
-_params_128: GetUseCaseForModelAccessInputDict = {}
-_params_129: GraderConfigDict = {"lambda_grader": _}
-_params_130: GuardrailAutomatedReasoningPolicyConfigDict = {"policies": _}
-_params_131: GuardrailConfigurationDict = {"guardrail_id": _, "guardrail_version": _}
-_params_132: GuardrailContentFilterConfigDict = {
+_params_119: GetCustomModelInputDict = {"model_identifier": _}
+_params_120: GetEvaluationJobInputDict = {"job_identifier": _}
+_params_121: GetFoundationModelAvailabilityInputDict = {"model_id": _}
+_params_122: GetFoundationModelInputDict = {"model_identifier": _}
+_params_123: GetGuardrailInputDict = {"guardrail_identifier": _}
+_params_124: GetImportedModelInputDict = {"model_identifier": _}
+_params_125: GetInferenceProfileInputDict = {"inference_profile_identifier": _}
+_params_126: GetMarketplaceModelEndpointInputDict = {"endpoint_arn": _}
+_params_127: GetModelCopyJobInputDict = {"job_arn": _}
+_params_128: GetModelCustomizationJobInputDict = {"job_identifier": _}
+_params_129: GetModelImportJobInputDict = {"job_identifier": _}
+_params_130: GetModelInvocationJobInputDict = {"job_identifier": _}
+_params_131: GetModelInvocationLoggingConfigurationInputDict = {}
+_params_132: GetOrganizationDataRetentionStorageInputDict = {"model_provider": _}
+_params_133: GetProjectDataRetentionStorageInputDict = {
+    "project_identifier": _,
+    "model_provider": _,
+}
+_params_134: GetProjectInputDict = {"project_identifier": _}
+_params_135: GetPromptRouterInputDict = {"prompt_router_arn": _}
+_params_136: GetProvisionedModelThroughputInputDict = {"provisioned_model_id": _}
+_params_137: GetResourcePolicyInputDict = {"resource_arn": _}
+_params_138: GetTrustedAccessProgramAccountEnrollmentInputDict = {
+    "program_identifier": _
+}
+_params_139: GetTrustedAccessProgramInputDict = {"program_identifier": _}
+_params_140: GetTrustedAccessProgramOrganizationEnrollmentInputDict = {
+    "program_identifier": _
+}
+_params_141: GetTrustedAccessProgramProjectEnrollmentInputDict = {
+    "program_identifier": _,
+    "project_identifier": _,
+}
+_params_142: GetUseCaseForModelAccessInputDict = {}
+_params_143: GraderConfigDict = {"lambda_grader": _}
+_params_144: GuardrailAutomatedReasoningPolicyConfigDict = {"policies": _}
+_params_145: GuardrailConfigurationDict = {"guardrail_id": _, "guardrail_version": _}
+_params_146: GuardrailContentFilterConfigDict = {
     "type": _,
     "input_strength": _,
     "output_strength": _,
 }
-_params_133: GuardrailContentFiltersTierConfigDict = {"tier_name": _}
-_params_134: GuardrailContentPolicyConfigDict = {"filters_config": _}
-_params_135: GuardrailContextualGroundingFilterConfigDict = {"type": _, "threshold": _}
-_params_136: GuardrailContextualGroundingPolicyConfigDict = {"filters_config": _}
-_params_137: GuardrailContextualGroundingTierConfigDict = {"tier_name": _}
-_params_138: GuardrailCrossRegionConfigDict = {"guardrail_profile_identifier": _}
-_params_139: GuardrailManagedWordsConfigDict = {"type": _}
-_params_140: GuardrailPiiEntityConfigDict = {"type": _, "action": _}
-_params_141: GuardrailRegexConfigDict = {"name": _, "pattern": _, "action": _}
-_params_142: GuardrailSensitiveInformationPolicyConfigDict = {}
-_params_143: GuardrailTopicConfigDict = {"name": _, "definition": _, "type": _}
-_params_144: GuardrailTopicPolicyConfigDict = {"topics_config": _}
-_params_145: GuardrailTopicsTierConfigDict = {"tier_name": _}
-_params_146: GuardrailWordConfigDict = {"text": _}
-_params_147: GuardrailWordPolicyConfigDict = {}
-_params_148: HumanEvaluationConfigDict = {"dataset_metric_configs": _}
-_params_149: HumanEvaluationCustomMetricDict = {"name": _, "rating_method": _}
-_params_150: HumanWorkflowConfigDict = {"flow_definition_arn": _}
-_params_151: ImplicitFilterConfigurationDict = {
+_params_147: GuardrailContentFiltersTierConfigDict = {"tier_name": _}
+_params_148: GuardrailContentPolicyConfigDict = {"filters_config": _}
+_params_149: GuardrailContextualGroundingFilterConfigDict = {"type": _, "threshold": _}
+_params_150: GuardrailContextualGroundingPolicyConfigDict = {"filters_config": _}
+_params_151: GuardrailContextualGroundingTierConfigDict = {"tier_name": _}
+_params_152: GuardrailCrossRegionConfigDict = {"guardrail_profile_identifier": _}
+_params_153: GuardrailManagedWordsConfigDict = {"type": _}
+_params_154: GuardrailPiiEntityConfigDict = {"type": _, "action": _}
+_params_155: GuardrailRegexConfigDict = {"name": _, "pattern": _, "action": _}
+_params_156: GuardrailSensitiveInformationPolicyConfigDict = {}
+_params_157: GuardrailTopicConfigDict = {"name": _, "definition": _, "type": _}
+_params_158: GuardrailTopicPolicyConfigDict = {"topics_config": _}
+_params_159: GuardrailTopicsTierConfigDict = {"tier_name": _}
+_params_160: GuardrailWordConfigDict = {"text": _}
+_params_161: GuardrailWordPolicyConfigDict = {}
+_params_162: HumanEvaluationConfigDict = {"dataset_metric_configs": _}
+_params_163: HumanEvaluationCustomMetricDict = {"name": _, "rating_method": _}
+_params_164: HumanWorkflowConfigDict = {"flow_definition_arn": _}
+_params_165: ImplicitFilterConfigurationDict = {
     "metadata_attributes": _,
     "model_arn": _,
 }
-_params_152: InferenceConfigurationDict = {}
-_params_153: InferenceProfileModelSourceDict = {"copy_from": _}
-_params_154: InvocationLogsConfigDict = {"invocation_log_source": _}
-_params_155: InvocationLogSourceDict = {"s3_uri": _}
-_params_156: KbInferenceConfigDict = {}
-_params_157: KnowledgeBaseConfigDict = {"retrieve_config": _}
-_params_158: KnowledgeBaseRetrievalConfigurationDict = {
+_params_166: InferenceConfigurationDict = {}
+_params_167: InferenceProfileModelSourceDict = {"copy_from": _}
+_params_168: InvocationLogsConfigDict = {"invocation_log_source": _}
+_params_169: InvocationLogSourceDict = {"s3_uri": _}
+_params_170: KbInferenceConfigDict = {}
+_params_171: KnowledgeBaseConfigDict = {"retrieve_config": _}
+_params_172: KnowledgeBaseRetrievalConfigurationDict = {
     "vector_search_configuration": _
 }
-_params_159: KnowledgeBaseRetrieveAndGenerateConfigurationDict = {
+_params_173: KnowledgeBaseRetrieveAndGenerateConfigurationDict = {
     "knowledge_base_id": _,
     "model_arn": _,
 }
-_params_160: KnowledgeBaseVectorSearchConfigurationDict = {}
-_params_161: LambdaGraderConfigDict = {"lambda_arn": _}
-_params_162: ListAdvancedPromptOptimizationJobsInputDict = {}
-_params_163: ListAutomatedReasoningPoliciesInputDict = {}
-_params_164: ListAutomatedReasoningPolicyBuildWorkflowsInputDict = {"policy_arn": _}
-_params_165: ListAutomatedReasoningPolicyTestCasesInputDict = {"policy_arn": _}
-_params_166: ListAutomatedReasoningPolicyTestResultsInputDict = {
+_params_174: KnowledgeBaseVectorSearchConfigurationDict = {}
+_params_175: LambdaGraderConfigDict = {"lambda_arn": _}
+_params_176: ListAdvancedPromptOptimizationJobsInputDict = {}
+_params_177: ListAutomatedReasoningPoliciesInputDict = {}
+_params_178: ListAutomatedReasoningPolicyBuildWorkflowsInputDict = {"policy_arn": _}
+_params_179: ListAutomatedReasoningPolicyTestCasesInputDict = {"policy_arn": _}
+_params_180: ListAutomatedReasoningPolicyTestResultsInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
 }
-_params_167: ListCustomModelDeploymentsInputDict = {}
-_params_168: ListCustomModelsInputDict = {}
-_params_169: ListEnforcedGuardrailsConfigurationInputDict = {}
-_params_170: ListEvaluationJobsInputDict = {}
-_params_171: ListFoundationModelAgreementOffersInputDict = {"model_id": _}
-_params_172: ListFoundationModelsInputDict = {}
-_params_173: ListGuardrailsInputDict = {}
-_params_174: ListImportedModelsInputDict = {}
-_params_175: ListInferenceProfilesInputDict = {}
-_params_176: ListMarketplaceModelEndpointsInputDict = {}
-_params_177: ListModelCopyJobsInputDict = {}
-_params_178: ListModelCustomizationJobsInputDict = {}
-_params_179: ListModelImportJobsInputDict = {}
-_params_180: ListModelInvocationJobsInputDict = {}
-_params_181: ListPromptRoutersInputDict = {}
-_params_182: ListProvisionedModelThroughputsInputDict = {}
-_params_183: ListTagsForResourceInputDict = {"resource_arn": _}
-_params_184: LoggingConfigDict = {}
-_params_185: MetadataAttributeSchemaDict = {"key": _, "type": _, "description": _}
-_params_186: MetadataConfigurationForRerankingDict = {"selection_mode": _}
-_params_187: ModelConfigurationDict = {"model_id": _}
-_params_188: ModelDataSourceDict = {"s3_data_source": _}
-_params_189: ModelEnforcementDict = {"included_models": _, "excluded_models": _}
-_params_190: ModelInvocationJobInputDataConfigDict = {"s3_input_data_config": _}
-_params_191: ModelInvocationJobOutputDataConfigDict = {"s3_output_data_config": _}
-_params_192: ModelInvocationJobS3InputDataConfigDict = {"s3_uri": _}
-_params_193: ModelInvocationJobS3OutputDataConfigDict = {"s3_uri": _}
-_params_194: ModelPackageArnDataSourceDict = {"model_package_arn": _}
-_params_195: OrchestrationConfigurationDict = {"query_transformation_configuration": _}
-_params_196: OutputDataConfigDict = {"s3_uri": _}
-_params_197: PerformanceConfigurationDict = {}
-_params_198: PromptRouterTargetModelDict = {"model_arn": _}
-_params_199: PromptTemplateDict = {}
-_params_200: PutAccountDataRetentionInputDict = {"mode": _}
-_params_201: PutEnforcedGuardrailConfigurationInputDict = {
+_params_181: ListCustomModelDeploymentsInputDict = {}
+_params_182: ListCustomModelsInputDict = {}
+_params_183: ListEnforcedGuardrailsConfigurationInputDict = {}
+_params_184: ListEvaluationJobsInputDict = {}
+_params_185: ListFoundationModelAgreementOffersInputDict = {"model_id": _}
+_params_186: ListFoundationModelsInputDict = {}
+_params_187: ListGuardrailsInputDict = {}
+_params_188: ListImportedModelsInputDict = {}
+_params_189: ListInferenceProfilesInputDict = {}
+_params_190: ListMarketplaceModelEndpointsInputDict = {}
+_params_191: ListModelCopyJobsInputDict = {}
+_params_192: ListModelCustomizationJobsInputDict = {}
+_params_193: ListModelImportJobsInputDict = {}
+_params_194: ListModelInvocationJobsInputDict = {}
+_params_195: ListProjectsInputDict = {}
+_params_196: ListPromptRoutersInputDict = {}
+_params_197: ListProvisionedModelThroughputsInputDict = {}
+_params_198: ListTagsForResourceInputDict = {"resource_arn": _}
+_params_199: ListTrustedAccessProgramsInputDict = {}
+_params_200: LoggingConfigDict = {}
+_params_201: MetadataAttributeSchemaDict = {"key": _, "type": _, "description": _}
+_params_202: MetadataConfigurationForRerankingDict = {"selection_mode": _}
+_params_203: ModelConfigurationDict = {"model_id": _}
+_params_204: ModelDataSourceDict = {"s3_data_source": _}
+_params_205: ModelEnforcementDict = {"included_models": _, "excluded_models": _}
+_params_206: ModelInvocationJobInputDataConfigDict = {"s3_input_data_config": _}
+_params_207: ModelInvocationJobOutputDataConfigDict = {"s3_output_data_config": _}
+_params_208: ModelInvocationJobS3InputDataConfigDict = {"s3_uri": _}
+_params_209: ModelInvocationJobS3OutputDataConfigDict = {"s3_uri": _}
+_params_210: ModelPackageArnDataSourceDict = {"model_package_arn": _}
+_params_211: OrchestrationConfigurationDict = {"query_transformation_configuration": _}
+_params_212: OutputDataConfigDict = {"s3_uri": _}
+_params_213: PerformanceConfigurationDict = {}
+_params_214: ProjectDataRetentionDict = {"mode": _}
+_params_215: PromptRouterTargetModelDict = {"model_arn": _}
+_params_216: PromptTemplateDict = {}
+_params_217: PutAccountDataRetentionInputDict = {"mode": _}
+_params_218: PutAccountDataRetentionStorageInputDict = {
+    "model_provider": _,
+    "storage_destination": _,
+}
+_params_219: PutEnforcedGuardrailConfigurationInputDict = {
     "guardrail_inference_config": _
 }
-_params_202: PutModelInvocationLoggingConfigurationInputDict = {"logging_config": _}
-_params_203: PutResourcePolicyInputDict = {"resource_arn": _, "resource_policy": _}
-_params_204: PutUseCaseForModelAccessInputDict = {"form_data": _}
-_params_205: QueryTransformationConfigurationDict = {"type": _}
-_params_206: RAGConfigDict = {"knowledge_base_config": _}
-_params_207: RatingScaleItemDict = {"definition": _, "value": _}
-_params_208: RatingScaleItemValueDict = {"string_value": _}
-_params_209: RegisterMarketplaceModelEndpointInputDict = {
+_params_220: PutModelInvocationLoggingConfigurationInputDict = {"logging_config": _}
+_params_221: PutOrganizationDataRetentionStorageInputDict = {
+    "model_provider": _,
+    "storage_destination": _,
+}
+_params_222: PutProjectDataRetentionStorageInputDict = {
+    "project_identifier": _,
+    "model_provider": _,
+    "storage_destination": _,
+}
+_params_223: PutResourcePolicyInputDict = {"resource_arn": _, "resource_policy": _}
+_params_224: PutTrustedAccessProgramAccountEnrollmentInputDict = {
+    "program_identifier": _,
+    "opt_in": _,
+}
+_params_225: PutTrustedAccessProgramOrganizationEnrollmentInputDict = {
+    "program_identifier": _,
+    "opt_in": _,
+}
+_params_226: PutTrustedAccessProgramProjectEnrollmentInputDict = {
+    "program_identifier": _,
+    "project_identifier": _,
+    "opt_in": _,
+}
+_params_227: PutUseCaseForModelAccessInputDict = {"form_data": _}
+_params_228: QueryTransformationConfigurationDict = {"type": _}
+_params_229: RAGConfigDict = {"knowledge_base_config": _}
+_params_230: RatingScaleItemDict = {"definition": _, "value": _}
+_params_231: RatingScaleItemValueDict = {"string_value": _}
+_params_232: RegisterMarketplaceModelEndpointInputDict = {
     "endpoint_identifier": _,
     "model_source_identifier": _,
 }
-_params_210: RequestMetadataBaseFiltersDict = {}
-_params_211: RequestMetadataFiltersDict = {"equals": _}
-_params_212: RerankingMetadataSelectiveModeConfigurationDict = {"fields_to_include": _}
-_params_213: RetrievalFilterDict = {"equals": _}
-_params_214: RetrieveAndGenerateConfigurationDict = {"type": _}
-_params_215: RetrieveConfigDict = {
+_params_233: RequestMetadataBaseFiltersDict = {}
+_params_234: RequestMetadataFiltersDict = {"equals": _}
+_params_235: RerankingMetadataSelectiveModeConfigurationDict = {"fields_to_include": _}
+_params_236: RetrievalFilterDict = {"equals": _}
+_params_237: RetrieveAndGenerateConfigurationDict = {"type": _}
+_params_238: RetrieveConfigDict = {
     "knowledge_base_id": _,
     "knowledge_base_retrieval_configuration": _,
 }
-_params_216: RFTConfigDict = {}
-_params_217: RFTHyperParametersDict = {}
-_params_218: RoutingCriteriaDict = {"response_quality_difference": _}
-_params_219: S3ConfigDict = {"bucket_name": _}
-_params_220: S3DataSourceDict = {"s3_uri": _}
-_params_221: S3ObjectDocDict = {"uri": _}
-_params_222: SageMakerEndpointDict = {
+_params_239: RFTConfigDict = {}
+_params_240: RFTHyperParametersDict = {}
+_params_241: RoutingCriteriaDict = {"response_quality_difference": _}
+_params_242: S3ConfigDict = {"bucket_name": _}
+_params_243: S3DataSourceDict = {"s3_uri": _}
+_params_244: S3ObjectDocDict = {"uri": _}
+_params_245: SageMakerEndpointDict = {
     "initial_instance_count": _,
     "instance_type": _,
     "execution_role": _,
 }
-_params_223: SelectiveContentGuardingDict = {}
-_params_224: StartAutomatedReasoningPolicyBuildWorkflowInputDict = {
+_params_246: SelectiveContentGuardingDict = {}
+_params_247: StartAutomatedReasoningPolicyBuildWorkflowInputDict = {
     "policy_arn": _,
     "build_workflow_type": _,
     "source_content": _,
 }
-_params_225: StartAutomatedReasoningPolicyTestWorkflowInputDict = {
+_params_248: StartAutomatedReasoningPolicyTestWorkflowInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
 }
-_params_226: StopAdvancedPromptOptimizationJobInputDict = {"job_identifier": _}
-_params_227: StopEvaluationJobInputDict = {"job_identifier": _}
-_params_228: StopModelCustomizationJobInputDict = {"job_identifier": _}
-_params_229: StopModelInvocationJobInputDict = {"job_identifier": _}
-_params_230: TagDict = {"key": _, "value": _}
-_params_231: TagResourceInputDict = {"resource_arn": _, "tags": _}
-_params_232: TeacherModelConfigDict = {"teacher_model_identifier": _}
-_params_233: TextInferenceConfigDict = {}
-_params_234: TrainingDataConfigDict = {}
-_params_235: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
-_params_236: UpdateAutomatedReasoningPolicyAnnotationsInputDict = {
+_params_249: StartTrustedAccessProgramAccountApplicationInputDict = {
+    "program_identifier": _
+}
+_params_250: StartTrustedAccessProgramOrganizationApplicationInputDict = {
+    "program_identifier": _
+}
+_params_251: StartTrustedAccessProgramProjectApplicationInputDict = {
+    "program_identifier": _,
+    "project_identifier": _,
+}
+_params_252: StopAdvancedPromptOptimizationJobInputDict = {"job_identifier": _}
+_params_253: StopEvaluationJobInputDict = {"job_identifier": _}
+_params_254: StopModelCustomizationJobInputDict = {"job_identifier": _}
+_params_255: StopModelInvocationJobInputDict = {"job_identifier": _}
+_params_256: TagDict = {"key": _, "value": _}
+_params_257: TagResourceInputDict = {"resource_arn": _, "tags": _}
+_params_258: TeacherModelConfigDict = {"teacher_model_identifier": _}
+_params_259: TextInferenceConfigDict = {}
+_params_260: TrainingDataConfigDict = {}
+_params_261: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_262: UpdateAutomatedReasoningPolicyAnnotationsInputDict = {
     "policy_arn": _,
     "build_workflow_id": _,
     "annotations": _,
     "last_updated_annotation_set_hash": _,
 }
-_params_237: UpdateAutomatedReasoningPolicyInputDict = {
+_params_263: UpdateAutomatedReasoningPolicyInputDict = {
     "policy_arn": _,
     "policy_definition": _,
 }
-_params_238: UpdateAutomatedReasoningPolicyTestCaseInputDict = {
+_params_264: UpdateAutomatedReasoningPolicyTestCaseInputDict = {
     "policy_arn": _,
     "test_case_id": _,
     "guard_content": _,
     "last_updated_at": _,
     "expected_aggregated_findings_result": _,
 }
-_params_239: UpdateCustomModelDeploymentInputDict = {
+_params_265: UpdateCustomModelDeploymentInputDict = {
     "model_arn": _,
     "custom_model_deployment_identifier": _,
 }
-_params_240: UpdateGuardrailInputDict = {
+_params_266: UpdateGuardrailInputDict = {
     "guardrail_identifier": _,
     "name": _,
     "blocked_input_messaging": _,
     "blocked_outputs_messaging": _,
 }
-_params_241: UpdateMarketplaceModelEndpointInputDict = {
+_params_267: UpdateMarketplaceModelEndpointInputDict = {
     "endpoint_arn": _,
     "endpoint_config": _,
 }
-_params_242: UpdateProvisionedModelThroughputInputDict = {"provisioned_model_id": _}
-_params_243: ValidationDataConfigDict = {"validators": _}
-_params_244: ValidatorDict = {"s3_uri": _}
-_params_245: VectorSearchBedrockRerankingConfigurationDict = {"model_configuration": _}
-_params_246: VectorSearchBedrockRerankingModelConfigurationDict = {"model_arn": _}
-_params_247: VectorSearchRerankingConfigurationDict = {"type": _}
-_params_248: VpcConfigDict = {"subnet_ids": _, "security_group_ids": _}
+_params_268: UpdateProjectInputDict = {"project_identifier": _}
+_params_269: UpdateProvisionedModelThroughputInputDict = {"provisioned_model_id": _}
+_params_270: ValidationDataConfigDict = {"validators": _}
+_params_271: ValidatorDict = {"s3_uri": _}
+_params_272: VectorSearchBedrockRerankingConfigurationDict = {"model_configuration": _}
+_params_273: VectorSearchBedrockRerankingModelConfigurationDict = {"model_arn": _}
+_params_274: VectorSearchRerankingConfigurationDict = {"type": _}
+_params_275: VpcConfigDict = {"subnet_ids": _, "security_group_ids": _}
 
 
 def _request[T](form: type[T]) -> T:
@@ -1835,6 +2077,10 @@ def _request[T](form: type[T]) -> T:
 
 async def check_async_calls(client: AsyncBedrockClient) -> None:
     pass
+    await client.archive_project(project_identifier=_)
+    await client.archive_project(**_request(ArchiveProjectInputDict))
+    await client.archive_project(_request(ArchiveProjectInput))
+    await client.archive_project(_request(ArchiveProjectInputDict))
     await client.batch_delete_advanced_prompt_optimization_job(job_identifiers=_)
     await client.batch_delete_advanced_prompt_optimization_job(
         **_request(BatchDeleteAdvancedPromptOptimizationJobInputDict)
@@ -2008,6 +2254,10 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     await client.create_model_invocation_job(
         _request(CreateModelInvocationJobInputDict)
     )
+    await client.create_project(name=_)
+    await client.create_project(**_request(CreateProjectInputDict))
+    await client.create_project(_request(CreateProjectInput))
+    await client.create_project(_request(CreateProjectInputDict))
     await client.create_prompt_router(
         prompt_router_name=_, models=_, routing_criteria=_, fallback_model=_
     )
@@ -2025,6 +2275,16 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     )
     await client.create_provisioned_model_throughput(
         _request(CreateProvisionedModelThroughputInputDict)
+    )
+    await client.delete_account_data_retention_storage(model_provider=_)
+    await client.delete_account_data_retention_storage(
+        **_request(DeleteAccountDataRetentionStorageInputDict)
+    )
+    await client.delete_account_data_retention_storage(
+        _request(DeleteAccountDataRetentionStorageInput)
+    )
+    await client.delete_account_data_retention_storage(
+        _request(DeleteAccountDataRetentionStorageInputDict)
     )
     await client.delete_automated_reasoning_policy(policy_arn=_)
     await client.delete_automated_reasoning_policy(
@@ -2126,6 +2386,28 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     await client.delete_model_invocation_logging_configuration(
         _request(DeleteModelInvocationLoggingConfigurationInputDict)
     )
+    await client.delete_organization_data_retention_storage(model_provider=_)
+    await client.delete_organization_data_retention_storage(
+        **_request(DeleteOrganizationDataRetentionStorageInputDict)
+    )
+    await client.delete_organization_data_retention_storage(
+        _request(DeleteOrganizationDataRetentionStorageInput)
+    )
+    await client.delete_organization_data_retention_storage(
+        _request(DeleteOrganizationDataRetentionStorageInputDict)
+    )
+    await client.delete_project_data_retention_storage(
+        project_identifier=_, model_provider=_
+    )
+    await client.delete_project_data_retention_storage(
+        **_request(DeleteProjectDataRetentionStorageInputDict)
+    )
+    await client.delete_project_data_retention_storage(
+        _request(DeleteProjectDataRetentionStorageInput)
+    )
+    await client.delete_project_data_retention_storage(
+        _request(DeleteProjectDataRetentionStorageInputDict)
+    )
     await client.delete_prompt_router(prompt_router_arn=_)
     await client.delete_prompt_router(**_request(DeletePromptRouterInputDict))
     await client.delete_prompt_router(_request(DeletePromptRouterInput))
@@ -2170,6 +2452,16 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     )
     await client.get_account_data_retention(_request(GetAccountDataRetentionInput))
     await client.get_account_data_retention(_request(GetAccountDataRetentionInputDict))
+    await client.get_account_data_retention_storage(model_provider=_)
+    await client.get_account_data_retention_storage(
+        **_request(GetAccountDataRetentionStorageInputDict)
+    )
+    await client.get_account_data_retention_storage(
+        _request(GetAccountDataRetentionStorageInput)
+    )
+    await client.get_account_data_retention_storage(
+        _request(GetAccountDataRetentionStorageInputDict)
+    )
     await client.get_advanced_prompt_optimization_job(job_identifier=_)
     await client.get_advanced_prompt_optimization_job(
         **_request(GetAdvancedPromptOptimizationJobInputDict)
@@ -2342,6 +2634,32 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     await client.get_model_invocation_logging_configuration(
         _request(GetModelInvocationLoggingConfigurationInputDict)
     )
+    await client.get_organization_data_retention_storage(model_provider=_)
+    await client.get_organization_data_retention_storage(
+        **_request(GetOrganizationDataRetentionStorageInputDict)
+    )
+    await client.get_organization_data_retention_storage(
+        _request(GetOrganizationDataRetentionStorageInput)
+    )
+    await client.get_organization_data_retention_storage(
+        _request(GetOrganizationDataRetentionStorageInputDict)
+    )
+    await client.get_project(project_identifier=_)
+    await client.get_project(**_request(GetProjectInputDict))
+    await client.get_project(_request(GetProjectInput))
+    await client.get_project(_request(GetProjectInputDict))
+    await client.get_project_data_retention_storage(
+        project_identifier=_, model_provider=_
+    )
+    await client.get_project_data_retention_storage(
+        **_request(GetProjectDataRetentionStorageInputDict)
+    )
+    await client.get_project_data_retention_storage(
+        _request(GetProjectDataRetentionStorageInput)
+    )
+    await client.get_project_data_retention_storage(
+        _request(GetProjectDataRetentionStorageInputDict)
+    )
     await client.get_prompt_router(prompt_router_arn=_)
     await client.get_prompt_router(**_request(GetPromptRouterInputDict))
     await client.get_prompt_router(_request(GetPromptRouterInput))
@@ -2360,6 +2678,46 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     await client.get_resource_policy(**_request(GetResourcePolicyInputDict))
     await client.get_resource_policy(_request(GetResourcePolicyInput))
     await client.get_resource_policy(_request(GetResourcePolicyInputDict))
+    await client.get_trusted_access_program(program_identifier=_)
+    await client.get_trusted_access_program(
+        **_request(GetTrustedAccessProgramInputDict)
+    )
+    await client.get_trusted_access_program(_request(GetTrustedAccessProgramInput))
+    await client.get_trusted_access_program(_request(GetTrustedAccessProgramInputDict))
+    await client.get_trusted_access_program_account_enrollment(program_identifier=_)
+    await client.get_trusted_access_program_account_enrollment(
+        **_request(GetTrustedAccessProgramAccountEnrollmentInputDict)
+    )
+    await client.get_trusted_access_program_account_enrollment(
+        _request(GetTrustedAccessProgramAccountEnrollmentInput)
+    )
+    await client.get_trusted_access_program_account_enrollment(
+        _request(GetTrustedAccessProgramAccountEnrollmentInputDict)
+    )
+    await client.get_trusted_access_program_organization_enrollment(
+        program_identifier=_
+    )
+    await client.get_trusted_access_program_organization_enrollment(
+        **_request(GetTrustedAccessProgramOrganizationEnrollmentInputDict)
+    )
+    await client.get_trusted_access_program_organization_enrollment(
+        _request(GetTrustedAccessProgramOrganizationEnrollmentInput)
+    )
+    await client.get_trusted_access_program_organization_enrollment(
+        _request(GetTrustedAccessProgramOrganizationEnrollmentInputDict)
+    )
+    await client.get_trusted_access_program_project_enrollment(
+        program_identifier=_, project_identifier=_
+    )
+    await client.get_trusted_access_program_project_enrollment(
+        **_request(GetTrustedAccessProgramProjectEnrollmentInputDict)
+    )
+    await client.get_trusted_access_program_project_enrollment(
+        _request(GetTrustedAccessProgramProjectEnrollmentInput)
+    )
+    await client.get_trusted_access_program_project_enrollment(
+        _request(GetTrustedAccessProgramProjectEnrollmentInputDict)
+    )
     await client.get_use_case_for_model_access()
     await client.get_use_case_for_model_access(
         **_request(GetUseCaseForModelAccessInputDict)
@@ -2508,6 +2866,10 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     )
     await client.list_model_invocation_jobs(_request(ListModelInvocationJobsInput))
     await client.list_model_invocation_jobs(_request(ListModelInvocationJobsInputDict))
+    await client.list_projects()
+    await client.list_projects(**_request(ListProjectsInputDict))
+    await client.list_projects(_request(ListProjectsInput))
+    await client.list_projects(_request(ListProjectsInputDict))
     await client.list_prompt_routers()
     await client.list_prompt_routers(**_request(ListPromptRoutersInputDict))
     await client.list_prompt_routers(_request(ListPromptRoutersInput))
@@ -2526,12 +2888,32 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     await client.list_tags_for_resource(**_request(ListTagsForResourceInputDict))
     await client.list_tags_for_resource(_request(ListTagsForResourceInput))
     await client.list_tags_for_resource(_request(ListTagsForResourceInputDict))
+    await client.list_trusted_access_programs()
+    await client.list_trusted_access_programs(
+        **_request(ListTrustedAccessProgramsInputDict)
+    )
+    await client.list_trusted_access_programs(_request(ListTrustedAccessProgramsInput))
+    await client.list_trusted_access_programs(
+        _request(ListTrustedAccessProgramsInputDict)
+    )
     await client.put_account_data_retention(mode=_)
     await client.put_account_data_retention(
         **_request(PutAccountDataRetentionInputDict)
     )
     await client.put_account_data_retention(_request(PutAccountDataRetentionInput))
     await client.put_account_data_retention(_request(PutAccountDataRetentionInputDict))
+    await client.put_account_data_retention_storage(
+        model_provider=_, storage_destination=_
+    )
+    await client.put_account_data_retention_storage(
+        **_request(PutAccountDataRetentionStorageInputDict)
+    )
+    await client.put_account_data_retention_storage(
+        _request(PutAccountDataRetentionStorageInput)
+    )
+    await client.put_account_data_retention_storage(
+        _request(PutAccountDataRetentionStorageInputDict)
+    )
     await client.put_enforced_guardrail_configuration(guardrail_inference_config=_)
     await client.put_enforced_guardrail_configuration(
         **_request(PutEnforcedGuardrailConfigurationInputDict)
@@ -2552,10 +2934,70 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     await client.put_model_invocation_logging_configuration(
         _request(PutModelInvocationLoggingConfigurationInputDict)
     )
+    await client.put_organization_data_retention_storage(
+        model_provider=_, storage_destination=_
+    )
+    await client.put_organization_data_retention_storage(
+        **_request(PutOrganizationDataRetentionStorageInputDict)
+    )
+    await client.put_organization_data_retention_storage(
+        _request(PutOrganizationDataRetentionStorageInput)
+    )
+    await client.put_organization_data_retention_storage(
+        _request(PutOrganizationDataRetentionStorageInputDict)
+    )
+    await client.put_project_data_retention_storage(
+        project_identifier=_, model_provider=_, storage_destination=_
+    )
+    await client.put_project_data_retention_storage(
+        **_request(PutProjectDataRetentionStorageInputDict)
+    )
+    await client.put_project_data_retention_storage(
+        _request(PutProjectDataRetentionStorageInput)
+    )
+    await client.put_project_data_retention_storage(
+        _request(PutProjectDataRetentionStorageInputDict)
+    )
     await client.put_resource_policy(resource_arn=_, resource_policy=_)
     await client.put_resource_policy(**_request(PutResourcePolicyInputDict))
     await client.put_resource_policy(_request(PutResourcePolicyInput))
     await client.put_resource_policy(_request(PutResourcePolicyInputDict))
+    await client.put_trusted_access_program_account_enrollment(
+        program_identifier=_, opt_in=_
+    )
+    await client.put_trusted_access_program_account_enrollment(
+        **_request(PutTrustedAccessProgramAccountEnrollmentInputDict)
+    )
+    await client.put_trusted_access_program_account_enrollment(
+        _request(PutTrustedAccessProgramAccountEnrollmentInput)
+    )
+    await client.put_trusted_access_program_account_enrollment(
+        _request(PutTrustedAccessProgramAccountEnrollmentInputDict)
+    )
+    await client.put_trusted_access_program_organization_enrollment(
+        program_identifier=_, opt_in=_
+    )
+    await client.put_trusted_access_program_organization_enrollment(
+        **_request(PutTrustedAccessProgramOrganizationEnrollmentInputDict)
+    )
+    await client.put_trusted_access_program_organization_enrollment(
+        _request(PutTrustedAccessProgramOrganizationEnrollmentInput)
+    )
+    await client.put_trusted_access_program_organization_enrollment(
+        _request(PutTrustedAccessProgramOrganizationEnrollmentInputDict)
+    )
+    await client.put_trusted_access_program_project_enrollment(
+        program_identifier=_, project_identifier=_, opt_in=_
+    )
+    await client.put_trusted_access_program_project_enrollment(
+        **_request(PutTrustedAccessProgramProjectEnrollmentInputDict)
+    )
+    await client.put_trusted_access_program_project_enrollment(
+        _request(PutTrustedAccessProgramProjectEnrollmentInput)
+    )
+    await client.put_trusted_access_program_project_enrollment(
+        _request(PutTrustedAccessProgramProjectEnrollmentInputDict)
+    )
     await client.put_use_case_for_model_access(form_data=_)
     await client.put_use_case_for_model_access(
         **_request(PutUseCaseForModelAccessInputDict)
@@ -2599,6 +3041,40 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     )
     await client.start_automated_reasoning_policy_test_workflow(
         _request(StartAutomatedReasoningPolicyTestWorkflowInputDict)
+    )
+    await client.start_trusted_access_program_account_application(program_identifier=_)
+    await client.start_trusted_access_program_account_application(
+        **_request(StartTrustedAccessProgramAccountApplicationInputDict)
+    )
+    await client.start_trusted_access_program_account_application(
+        _request(StartTrustedAccessProgramAccountApplicationInput)
+    )
+    await client.start_trusted_access_program_account_application(
+        _request(StartTrustedAccessProgramAccountApplicationInputDict)
+    )
+    await client.start_trusted_access_program_organization_application(
+        program_identifier=_
+    )
+    await client.start_trusted_access_program_organization_application(
+        **_request(StartTrustedAccessProgramOrganizationApplicationInputDict)
+    )
+    await client.start_trusted_access_program_organization_application(
+        _request(StartTrustedAccessProgramOrganizationApplicationInput)
+    )
+    await client.start_trusted_access_program_organization_application(
+        _request(StartTrustedAccessProgramOrganizationApplicationInputDict)
+    )
+    await client.start_trusted_access_program_project_application(
+        program_identifier=_, project_identifier=_
+    )
+    await client.start_trusted_access_program_project_application(
+        **_request(StartTrustedAccessProgramProjectApplicationInputDict)
+    )
+    await client.start_trusted_access_program_project_application(
+        _request(StartTrustedAccessProgramProjectApplicationInput)
+    )
+    await client.start_trusted_access_program_project_application(
+        _request(StartTrustedAccessProgramProjectApplicationInputDict)
     )
     await client.stop_advanced_prompt_optimization_job(job_identifier=_)
     await client.stop_advanced_prompt_optimization_job(
@@ -2706,6 +3182,10 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
     await client.update_marketplace_model_endpoint(
         _request(UpdateMarketplaceModelEndpointInputDict)
     )
+    await client.update_project(project_identifier=_)
+    await client.update_project(**_request(UpdateProjectInputDict))
+    await client.update_project(_request(UpdateProjectInput))
+    await client.update_project(_request(UpdateProjectInputDict))
     await client.update_provisioned_model_throughput(provisioned_model_id=_)
     await client.update_provisioned_model_throughput(
         **_request(UpdateProvisionedModelThroughputInputDict)
@@ -2720,6 +3200,10 @@ async def check_async_calls(client: AsyncBedrockClient) -> None:
 
 def check_sync_calls(client: BedrockClient) -> None:
     pass
+    client.archive_project(project_identifier=_)
+    client.archive_project(**_request(ArchiveProjectInputDict))
+    client.archive_project(_request(ArchiveProjectInput))
+    client.archive_project(_request(ArchiveProjectInputDict))
     client.batch_delete_advanced_prompt_optimization_job(job_identifiers=_)
     client.batch_delete_advanced_prompt_optimization_job(
         **_request(BatchDeleteAdvancedPromptOptimizationJobInputDict)
@@ -2881,6 +3365,10 @@ def check_sync_calls(client: BedrockClient) -> None:
     client.create_model_invocation_job(**_request(CreateModelInvocationJobInputDict))
     client.create_model_invocation_job(_request(CreateModelInvocationJobInput))
     client.create_model_invocation_job(_request(CreateModelInvocationJobInputDict))
+    client.create_project(name=_)
+    client.create_project(**_request(CreateProjectInputDict))
+    client.create_project(_request(CreateProjectInput))
+    client.create_project(_request(CreateProjectInputDict))
     client.create_prompt_router(
         prompt_router_name=_, models=_, routing_criteria=_, fallback_model=_
     )
@@ -2898,6 +3386,16 @@ def check_sync_calls(client: BedrockClient) -> None:
     )
     client.create_provisioned_model_throughput(
         _request(CreateProvisionedModelThroughputInputDict)
+    )
+    client.delete_account_data_retention_storage(model_provider=_)
+    client.delete_account_data_retention_storage(
+        **_request(DeleteAccountDataRetentionStorageInputDict)
+    )
+    client.delete_account_data_retention_storage(
+        _request(DeleteAccountDataRetentionStorageInput)
+    )
+    client.delete_account_data_retention_storage(
+        _request(DeleteAccountDataRetentionStorageInputDict)
     )
     client.delete_automated_reasoning_policy(policy_arn=_)
     client.delete_automated_reasoning_policy(
@@ -2997,6 +3495,26 @@ def check_sync_calls(client: BedrockClient) -> None:
     client.delete_model_invocation_logging_configuration(
         _request(DeleteModelInvocationLoggingConfigurationInputDict)
     )
+    client.delete_organization_data_retention_storage(model_provider=_)
+    client.delete_organization_data_retention_storage(
+        **_request(DeleteOrganizationDataRetentionStorageInputDict)
+    )
+    client.delete_organization_data_retention_storage(
+        _request(DeleteOrganizationDataRetentionStorageInput)
+    )
+    client.delete_organization_data_retention_storage(
+        _request(DeleteOrganizationDataRetentionStorageInputDict)
+    )
+    client.delete_project_data_retention_storage(project_identifier=_, model_provider=_)
+    client.delete_project_data_retention_storage(
+        **_request(DeleteProjectDataRetentionStorageInputDict)
+    )
+    client.delete_project_data_retention_storage(
+        _request(DeleteProjectDataRetentionStorageInput)
+    )
+    client.delete_project_data_retention_storage(
+        _request(DeleteProjectDataRetentionStorageInputDict)
+    )
     client.delete_prompt_router(prompt_router_arn=_)
     client.delete_prompt_router(**_request(DeletePromptRouterInputDict))
     client.delete_prompt_router(_request(DeletePromptRouterInput))
@@ -3039,6 +3557,16 @@ def check_sync_calls(client: BedrockClient) -> None:
     client.get_account_data_retention(**_request(GetAccountDataRetentionInputDict))
     client.get_account_data_retention(_request(GetAccountDataRetentionInput))
     client.get_account_data_retention(_request(GetAccountDataRetentionInputDict))
+    client.get_account_data_retention_storage(model_provider=_)
+    client.get_account_data_retention_storage(
+        **_request(GetAccountDataRetentionStorageInputDict)
+    )
+    client.get_account_data_retention_storage(
+        _request(GetAccountDataRetentionStorageInput)
+    )
+    client.get_account_data_retention_storage(
+        _request(GetAccountDataRetentionStorageInputDict)
+    )
     client.get_advanced_prompt_optimization_job(job_identifier=_)
     client.get_advanced_prompt_optimization_job(
         **_request(GetAdvancedPromptOptimizationJobInputDict)
@@ -3197,6 +3725,30 @@ def check_sync_calls(client: BedrockClient) -> None:
     client.get_model_invocation_logging_configuration(
         _request(GetModelInvocationLoggingConfigurationInputDict)
     )
+    client.get_organization_data_retention_storage(model_provider=_)
+    client.get_organization_data_retention_storage(
+        **_request(GetOrganizationDataRetentionStorageInputDict)
+    )
+    client.get_organization_data_retention_storage(
+        _request(GetOrganizationDataRetentionStorageInput)
+    )
+    client.get_organization_data_retention_storage(
+        _request(GetOrganizationDataRetentionStorageInputDict)
+    )
+    client.get_project(project_identifier=_)
+    client.get_project(**_request(GetProjectInputDict))
+    client.get_project(_request(GetProjectInput))
+    client.get_project(_request(GetProjectInputDict))
+    client.get_project_data_retention_storage(project_identifier=_, model_provider=_)
+    client.get_project_data_retention_storage(
+        **_request(GetProjectDataRetentionStorageInputDict)
+    )
+    client.get_project_data_retention_storage(
+        _request(GetProjectDataRetentionStorageInput)
+    )
+    client.get_project_data_retention_storage(
+        _request(GetProjectDataRetentionStorageInputDict)
+    )
     client.get_prompt_router(prompt_router_arn=_)
     client.get_prompt_router(**_request(GetPromptRouterInputDict))
     client.get_prompt_router(_request(GetPromptRouterInput))
@@ -3215,6 +3767,42 @@ def check_sync_calls(client: BedrockClient) -> None:
     client.get_resource_policy(**_request(GetResourcePolicyInputDict))
     client.get_resource_policy(_request(GetResourcePolicyInput))
     client.get_resource_policy(_request(GetResourcePolicyInputDict))
+    client.get_trusted_access_program(program_identifier=_)
+    client.get_trusted_access_program(**_request(GetTrustedAccessProgramInputDict))
+    client.get_trusted_access_program(_request(GetTrustedAccessProgramInput))
+    client.get_trusted_access_program(_request(GetTrustedAccessProgramInputDict))
+    client.get_trusted_access_program_account_enrollment(program_identifier=_)
+    client.get_trusted_access_program_account_enrollment(
+        **_request(GetTrustedAccessProgramAccountEnrollmentInputDict)
+    )
+    client.get_trusted_access_program_account_enrollment(
+        _request(GetTrustedAccessProgramAccountEnrollmentInput)
+    )
+    client.get_trusted_access_program_account_enrollment(
+        _request(GetTrustedAccessProgramAccountEnrollmentInputDict)
+    )
+    client.get_trusted_access_program_organization_enrollment(program_identifier=_)
+    client.get_trusted_access_program_organization_enrollment(
+        **_request(GetTrustedAccessProgramOrganizationEnrollmentInputDict)
+    )
+    client.get_trusted_access_program_organization_enrollment(
+        _request(GetTrustedAccessProgramOrganizationEnrollmentInput)
+    )
+    client.get_trusted_access_program_organization_enrollment(
+        _request(GetTrustedAccessProgramOrganizationEnrollmentInputDict)
+    )
+    client.get_trusted_access_program_project_enrollment(
+        program_identifier=_, project_identifier=_
+    )
+    client.get_trusted_access_program_project_enrollment(
+        **_request(GetTrustedAccessProgramProjectEnrollmentInputDict)
+    )
+    client.get_trusted_access_program_project_enrollment(
+        _request(GetTrustedAccessProgramProjectEnrollmentInput)
+    )
+    client.get_trusted_access_program_project_enrollment(
+        _request(GetTrustedAccessProgramProjectEnrollmentInputDict)
+    )
     client.get_use_case_for_model_access()
     client.get_use_case_for_model_access(**_request(GetUseCaseForModelAccessInputDict))
     client.get_use_case_for_model_access(_request(GetUseCaseForModelAccessInput))
@@ -3349,6 +3937,10 @@ def check_sync_calls(client: BedrockClient) -> None:
     client.list_model_invocation_jobs(**_request(ListModelInvocationJobsInputDict))
     client.list_model_invocation_jobs(_request(ListModelInvocationJobsInput))
     client.list_model_invocation_jobs(_request(ListModelInvocationJobsInputDict))
+    client.list_projects()
+    client.list_projects(**_request(ListProjectsInputDict))
+    client.list_projects(_request(ListProjectsInput))
+    client.list_projects(_request(ListProjectsInputDict))
     client.list_prompt_routers()
     client.list_prompt_routers(**_request(ListPromptRoutersInputDict))
     client.list_prompt_routers(_request(ListPromptRoutersInput))
@@ -3367,10 +3959,24 @@ def check_sync_calls(client: BedrockClient) -> None:
     client.list_tags_for_resource(**_request(ListTagsForResourceInputDict))
     client.list_tags_for_resource(_request(ListTagsForResourceInput))
     client.list_tags_for_resource(_request(ListTagsForResourceInputDict))
+    client.list_trusted_access_programs()
+    client.list_trusted_access_programs(**_request(ListTrustedAccessProgramsInputDict))
+    client.list_trusted_access_programs(_request(ListTrustedAccessProgramsInput))
+    client.list_trusted_access_programs(_request(ListTrustedAccessProgramsInputDict))
     client.put_account_data_retention(mode=_)
     client.put_account_data_retention(**_request(PutAccountDataRetentionInputDict))
     client.put_account_data_retention(_request(PutAccountDataRetentionInput))
     client.put_account_data_retention(_request(PutAccountDataRetentionInputDict))
+    client.put_account_data_retention_storage(model_provider=_, storage_destination=_)
+    client.put_account_data_retention_storage(
+        **_request(PutAccountDataRetentionStorageInputDict)
+    )
+    client.put_account_data_retention_storage(
+        _request(PutAccountDataRetentionStorageInput)
+    )
+    client.put_account_data_retention_storage(
+        _request(PutAccountDataRetentionStorageInputDict)
+    )
     client.put_enforced_guardrail_configuration(guardrail_inference_config=_)
     client.put_enforced_guardrail_configuration(
         **_request(PutEnforcedGuardrailConfigurationInputDict)
@@ -3391,10 +3997,68 @@ def check_sync_calls(client: BedrockClient) -> None:
     client.put_model_invocation_logging_configuration(
         _request(PutModelInvocationLoggingConfigurationInputDict)
     )
+    client.put_organization_data_retention_storage(
+        model_provider=_, storage_destination=_
+    )
+    client.put_organization_data_retention_storage(
+        **_request(PutOrganizationDataRetentionStorageInputDict)
+    )
+    client.put_organization_data_retention_storage(
+        _request(PutOrganizationDataRetentionStorageInput)
+    )
+    client.put_organization_data_retention_storage(
+        _request(PutOrganizationDataRetentionStorageInputDict)
+    )
+    client.put_project_data_retention_storage(
+        project_identifier=_, model_provider=_, storage_destination=_
+    )
+    client.put_project_data_retention_storage(
+        **_request(PutProjectDataRetentionStorageInputDict)
+    )
+    client.put_project_data_retention_storage(
+        _request(PutProjectDataRetentionStorageInput)
+    )
+    client.put_project_data_retention_storage(
+        _request(PutProjectDataRetentionStorageInputDict)
+    )
     client.put_resource_policy(resource_arn=_, resource_policy=_)
     client.put_resource_policy(**_request(PutResourcePolicyInputDict))
     client.put_resource_policy(_request(PutResourcePolicyInput))
     client.put_resource_policy(_request(PutResourcePolicyInputDict))
+    client.put_trusted_access_program_account_enrollment(program_identifier=_, opt_in=_)
+    client.put_trusted_access_program_account_enrollment(
+        **_request(PutTrustedAccessProgramAccountEnrollmentInputDict)
+    )
+    client.put_trusted_access_program_account_enrollment(
+        _request(PutTrustedAccessProgramAccountEnrollmentInput)
+    )
+    client.put_trusted_access_program_account_enrollment(
+        _request(PutTrustedAccessProgramAccountEnrollmentInputDict)
+    )
+    client.put_trusted_access_program_organization_enrollment(
+        program_identifier=_, opt_in=_
+    )
+    client.put_trusted_access_program_organization_enrollment(
+        **_request(PutTrustedAccessProgramOrganizationEnrollmentInputDict)
+    )
+    client.put_trusted_access_program_organization_enrollment(
+        _request(PutTrustedAccessProgramOrganizationEnrollmentInput)
+    )
+    client.put_trusted_access_program_organization_enrollment(
+        _request(PutTrustedAccessProgramOrganizationEnrollmentInputDict)
+    )
+    client.put_trusted_access_program_project_enrollment(
+        program_identifier=_, project_identifier=_, opt_in=_
+    )
+    client.put_trusted_access_program_project_enrollment(
+        **_request(PutTrustedAccessProgramProjectEnrollmentInputDict)
+    )
+    client.put_trusted_access_program_project_enrollment(
+        _request(PutTrustedAccessProgramProjectEnrollmentInput)
+    )
+    client.put_trusted_access_program_project_enrollment(
+        _request(PutTrustedAccessProgramProjectEnrollmentInputDict)
+    )
     client.put_use_case_for_model_access(form_data=_)
     client.put_use_case_for_model_access(**_request(PutUseCaseForModelAccessInputDict))
     client.put_use_case_for_model_access(_request(PutUseCaseForModelAccessInput))
@@ -3434,6 +4098,38 @@ def check_sync_calls(client: BedrockClient) -> None:
     )
     client.start_automated_reasoning_policy_test_workflow(
         _request(StartAutomatedReasoningPolicyTestWorkflowInputDict)
+    )
+    client.start_trusted_access_program_account_application(program_identifier=_)
+    client.start_trusted_access_program_account_application(
+        **_request(StartTrustedAccessProgramAccountApplicationInputDict)
+    )
+    client.start_trusted_access_program_account_application(
+        _request(StartTrustedAccessProgramAccountApplicationInput)
+    )
+    client.start_trusted_access_program_account_application(
+        _request(StartTrustedAccessProgramAccountApplicationInputDict)
+    )
+    client.start_trusted_access_program_organization_application(program_identifier=_)
+    client.start_trusted_access_program_organization_application(
+        **_request(StartTrustedAccessProgramOrganizationApplicationInputDict)
+    )
+    client.start_trusted_access_program_organization_application(
+        _request(StartTrustedAccessProgramOrganizationApplicationInput)
+    )
+    client.start_trusted_access_program_organization_application(
+        _request(StartTrustedAccessProgramOrganizationApplicationInputDict)
+    )
+    client.start_trusted_access_program_project_application(
+        program_identifier=_, project_identifier=_
+    )
+    client.start_trusted_access_program_project_application(
+        **_request(StartTrustedAccessProgramProjectApplicationInputDict)
+    )
+    client.start_trusted_access_program_project_application(
+        _request(StartTrustedAccessProgramProjectApplicationInput)
+    )
+    client.start_trusted_access_program_project_application(
+        _request(StartTrustedAccessProgramProjectApplicationInputDict)
     )
     client.stop_advanced_prompt_optimization_job(job_identifier=_)
     client.stop_advanced_prompt_optimization_job(
@@ -3535,6 +4231,10 @@ def check_sync_calls(client: BedrockClient) -> None:
     client.update_marketplace_model_endpoint(
         _request(UpdateMarketplaceModelEndpointInputDict)
     )
+    client.update_project(project_identifier=_)
+    client.update_project(**_request(UpdateProjectInputDict))
+    client.update_project(_request(UpdateProjectInput))
+    client.update_project(_request(UpdateProjectInputDict))
     client.update_provisioned_model_throughput(provisioned_model_id=_)
     client.update_provisioned_model_throughput(
         **_request(UpdateProvisionedModelThroughputInputDict)

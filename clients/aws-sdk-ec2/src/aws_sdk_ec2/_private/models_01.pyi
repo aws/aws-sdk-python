@@ -10,8 +10,6 @@ from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
-    AccessScopePathRequest,
-    AccessScopePathRequestDict,
     AddIpamOperatingRegion,
     AddIpamOperatingRegionDict,
     AddPrefixListEntry,
@@ -23,7 +21,6 @@ from ..models import (
     BlockDeviceMapping,
     BlockDeviceMappingDict,
     CancellationTerms,
-    CancelledSpotInstanceRequest,
     CustomerGateway,
     DestinationOptionsRequest,
     DestinationOptionsRequestDict,
@@ -146,6 +143,28 @@ from ..models import (
     Vpc,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class CancelledSpotInstanceRequest(_SerdeShape):
+    """Describes a request to cancel a Spot Instance."""
+
+    spot_instance_request_id: str | None = ...
+    """The ID of the Spot Instance request."""
+    state: str | None = ...
+    """The state of the Spot Instance request."""
+
+@dataclass(kw_only=True)
+class CancelReservedInstancesListingInput(_SerdeShape):
+    """Contains the parameters for CancelReservedInstancesListing."""
+
+    reserved_instances_listing_id: str | None = ...
+    """The ID of the Reserved Instance listing."""
+
+class CancelReservedInstancesListingInputDict(TypedDict, total=False):
+    """Dictionary form of `CancelReservedInstancesListingInput`."""
+
+    reserved_instances_listing_id: Required[str]
+    """The ID of the Reserved Instance listing."""
 
 @dataclass(kw_only=True)
 class CancelReservedInstancesListingOutput(_SerdeShape):
@@ -3817,18 +3836,22 @@ class CopyVolumesInput(_SerdeShape):
     iops: int | None = ...
     """
     The number of I/O operations per second (IOPS) to provision for the
-    volume copy. Required for `io1` and `io2` volumes. Optional for `gp3`
-    volumes. Omit for all other volume types. Full provisioned IOPS
-    performance can be achieved only once the volume copy is fully
-    initialized.
+    volume copy. Required for `io1`, `io2`, and `io2a` volumes. Optional for
+    `gp3` and `gp3a` volumes. Omit for all other volume types. Full
+    provisioned IOPS performance can be achieved only once the volume copy
+    is fully initialized.
 
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
 
+    - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+
     - io1: `100 - 64,000` IOPS
 
     - io2: `100 - 256,000` IOPS
+
+    - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
@@ -3848,9 +3871,13 @@ class CopyVolumesInput(_SerdeShape):
 
     - gp3: `65,536` GiB
 
+    - gp3a: `65,536` GiB
+
     - io1: `16,384` GiB
 
     - io2: `65,536` GiB
+
+    - io2a: `65,536` GiB
 
     - st1 and sc1: `16,384` GiB
 
@@ -3875,15 +3902,16 @@ class CopyVolumesInput(_SerdeShape):
     Indicates whether to enable Amazon EBS Multi-Attach for the volume copy.
     If you enable Multi-Attach, you can attach the volume to up to 16 Nitro
     instances in the same Availability Zone simultaneously. Supported with
-    `io1` and `io2` volumes only. For more information, see [Amazon EBS
+    `io1`, `io2`, and `io2a` volumes only. For more information, see [Amazon
+    EBS
     Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html).
     """
     throughput: int | None = ...
     """
     The throughput to provision for the volume copy, in MiB/s. Supported for
-    `gp3` volumes only. Omit for all other volume types. Full provisioned
-    throughput performance can be achieved only once the volume copy is
-    fully initialized.
+    `gp3` and `gp3a` volumes only. Omit for all other volume types. Full
+    provisioned throughput performance can be achieved only once the volume
+    copy is fully initialized.
 
     Valid Range: `125 - 2000` MiB/s
     """
@@ -3922,18 +3950,22 @@ class CopyVolumesInputDict(TypedDict, total=False):
     iops: int | None
     """
     The number of I/O operations per second (IOPS) to provision for the
-    volume copy. Required for `io1` and `io2` volumes. Optional for `gp3`
-    volumes. Omit for all other volume types. Full provisioned IOPS
-    performance can be achieved only once the volume copy is fully
-    initialized.
+    volume copy. Required for `io1`, `io2`, and `io2a` volumes. Optional for
+    `gp3` and `gp3a` volumes. Omit for all other volume types. Full
+    provisioned IOPS performance can be achieved only once the volume copy
+    is fully initialized.
 
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
 
+    - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+
     - io1: `100 - 64,000` IOPS
 
     - io2: `100 - 256,000` IOPS
+
+    - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
@@ -3953,9 +3985,13 @@ class CopyVolumesInputDict(TypedDict, total=False):
 
     - gp3: `65,536` GiB
 
+    - gp3a: `65,536` GiB
+
     - io1: `16,384` GiB
 
     - io2: `65,536` GiB
+
+    - io2a: `65,536` GiB
 
     - st1 and sc1: `16,384` GiB
 
@@ -3980,15 +4016,16 @@ class CopyVolumesInputDict(TypedDict, total=False):
     Indicates whether to enable Amazon EBS Multi-Attach for the volume copy.
     If you enable Multi-Attach, you can attach the volume to up to 16 Nitro
     instances in the same Availability Zone simultaneously. Supported with
-    `io1` and `io2` volumes only. For more information, see [Amazon EBS
+    `io1`, `io2`, and `io2a` volumes only. For more information, see [Amazon
+    EBS
     Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html).
     """
     throughput: int | None
     """
     The throughput to provision for the volume copy, in MiB/s. Supported for
-    `gp3` volumes only. Omit for all other volume types. Full provisioned
-    throughput performance can be achieved only once the volume copy is
-    fully initialized.
+    `gp3` and `gp3a` volumes only. Omit for all other volume types. Full
+    provisioned throughput performance can be achieved only once the volume
+    copy is fully initialized.
 
     Valid Range: `125 - 2000` MiB/s
     """
@@ -10835,80 +10872,6 @@ class CreateNetworkingFlexCostAllocationPolicyInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class CreateNetworkingFlexCostAllocationPolicyOutput(_SerdeShape):
-    """Dataclass for CreateNetworkingFlexCostAllocationPolicyOutput structure."""
-
-    fca_policy_id: str | None = ...
-    """The ID of the flex cost allocation policy."""
-    fca_policy_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the flex cost allocation policy."""
-    created_at: datetime | None = ...
-    """The date and time when the policy was created."""
-    expected_effective_at: datetime | None = ...
-    """
-    The date and time when the policy is expected to apply to network
-    traffic.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreateNetworkInsightsAccessScopeInput(_SerdeShape):
-    """Dataclass for CreateNetworkInsightsAccessScopeInput structure."""
-
-    match_paths: list[AccessScopePathRequest] | None = ...
-    """The paths to match."""
-    exclude_paths: list[AccessScopePathRequest] | None = ...
-    """The paths to exclude."""
-    client_token: str | None = ...
-    """
-    Unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. For more information, see [How to ensure
-    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    tag_specifications: list[TagSpecification] | None = ...
-    """The tags to apply."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class CreateNetworkInsightsAccessScopeInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateNetworkInsightsAccessScopeInput`."""
-
-    match_paths: Sequence[AccessScopePathRequest | AccessScopePathRequestDict] | None
-    """The paths to match."""
-    exclude_paths: Sequence[AccessScopePathRequest | AccessScopePathRequestDict] | None
-    """The paths to exclude."""
-    client_token: str | None
-    """
-    Unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. For more information, see [How to ensure
-    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
-    """The tags to apply."""
     dry_run: bool | None
     """
     Checks whether you have the required permissions for the action, without

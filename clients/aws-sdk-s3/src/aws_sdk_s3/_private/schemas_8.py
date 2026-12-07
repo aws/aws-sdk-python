@@ -10,6 +10,7 @@ from . import schemas
 n0 = "com.amazonaws.s3"
 _E = "Enabled"
 _sV = "smithy.api#enumValue"
+_BN = "BucketName"
 _RP = "RequestPayer"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
@@ -35,6 +36,8 @@ _AR = "AcceptRanges"
 _T = "Type"
 _sN = "smithy.api#xmlName"
 _sNm = "smithy.api#xmlNamespace"
+_m = "member"
+_ACL = "AccessControlList"
 _AQRD = "AllowQuotedRecordDelimiter"
 _CCRC = "ChecksumCRC32"
 _CCRCC = "ChecksumCRC32C"
@@ -103,12 +106,15 @@ _xam = "x-amz-meta-"
 _xacssseca = "x-amz-copy-source-server-side-encryption-customer-algorithm"
 _xacssseck = "x-amz-copy-source-server-side-encryption-customer-key"
 _xacssseckM = "x-amz-copy-source-server-side-encryption-customer-key-MD5"
+_Ta = "Tagging"
 _ESBO = "ExpectedSourceBucketOwner"
 _xasebo = "x-amz-source-expected-bucket-owner"
 _LM = "LastModified"
 _CSVI = "CopySourceVersionId"
 _xacsvi = "x-amz-copy-source-version-id"
 _sCP = "smithy.rules#staticContextParams"
+_N = "Name"
+_V = "Value"
 _CMDo = "ContentMD5"
 _R = "Role"
 _ATC = "AnnotationTableConfiguration"
@@ -124,11 +130,13 @@ _sU = "smithy.api#Unit"
 _aC = "aws.protocols#httpChecksum"
 _vI = "versionId"
 _DM = "DeleteMarker"
+_Pr = "Prefix"
 _CSV = "CSV"
 _NONE = "NONE"
 _SSEKMS = "SSEKMS"
 _SK = "SSE-KMS"
 _Parq = "Parquet"
+_En = "Encryption"
 _RS = "ReplicationStatus"
 _ECr = "ErrorCode"
 _EM = "ErrorMessage"
@@ -147,6 +155,10 @@ _CL__ = "Content-Length"
 _Des = "Description"
 _Tier = "Tier"
 _GJP = "GlacierJobParameters"
+_ME = "MetadataEntry"
+_UM = "UserMetadata"
+_SL = "S3Location"
+_CACL = "CannedACL"
 _OLu = "OutputLocation"
 _S_ = "S3"
 _Expr = "Expression"
@@ -306,14 +318,36 @@ _awsa = "aws.auth#sigv4"
 _aX = "aws.protocols#restXml"
 _awsap = "aws.api#service"
 
-OUTPUT_LOCATION: StaticSchema = (
+METADATA_ENTRY: StaticSchema = (
     18,
     n0,
-    _OLu,
+    _ME,
     0,
-    (_S_,),
-    ((lambda: schemas.S3_LOCATION, 0),),
+    (_N, _V),
+    ((lambda: schemas.METADATA_KEY, 0), (lambda: schemas.METADATA_VALUE, 0)),
 )
+
+USER_METADATA: StaticSchema = (16, n0, _UM, 0, (_m,), ((METADATA_ENTRY, {_sN: _ME}),))
+
+S3_LOCATION: StaticSchema = (
+    18,
+    n0,
+    _SL,
+    0,
+    (_BN, _Pr, _En, _CACL, _ACL, _Ta, _UM, _SC),
+    (
+        (lambda: schemas.BUCKET_NAME, 1),
+        (lambda: schemas.LOCATION_PREFIX, 1),
+        (lambda: schemas.ENCRYPTION, 0),
+        (lambda: schemas.OBJECT_CANNED_ACL, 0),
+        (lambda: schemas.GRANTS, 0),
+        (lambda: schemas.TAGGING, 0),
+        (USER_METADATA, 0),
+        (lambda: schemas.STORAGE_CLASS, 0),
+    ),
+)
+
+OUTPUT_LOCATION: StaticSchema = (18, n0, _OLu, 0, (_S_,), ((S3_LOCATION, 0),))
 
 EXPRESSION: StaticSchema = (3, n0, _Expr, 0)
 

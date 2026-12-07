@@ -11,6 +11,8 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
+_tg_ = "transit_gateway"
+_ve = "vpc_endpoint"
 _TS = "TagSpecification"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -35,7 +37,6 @@ _st = "state"
 _fa = "failed"
 _SIu = "SubnetId"
 _sI = "subnetId"
-_As = "Associations"
 _OIw = "OwnerId"
 _oI = "ownerId"
 _e = "enable"
@@ -47,6 +48,10 @@ _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
+_ena = "enabling"
+_disab = "disabling"
+_Ass = "Association"
+_assoc = "association"
 _VI = "VpcId"
 _vI = "vpcId"
 _VEI = "VpcEndpointId"
@@ -84,11 +89,11 @@ _cNA = "coreNetworkArn"
 _LGI = "LocalGatewayId"
 _lGI = "localGatewayId"
 _ROo = "RouteOrigin"
+_nG = "natGateway"
 _NI = "NetworkInterface"
 _RTo = "RouteTable"
 _rTo = "routeTable"
-_ena = "enabling"
-_disab = "disabling"
+_la = "lambda"
 _Des = "Description"
 _PIAr = "PrivateIpAddress"
 _pIAr = "privateIpAddress"
@@ -106,6 +111,7 @@ _CTl = "ClientToken"
 _cTl = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _IPp = "Ipv6Prefixes"
+_IPpv = "Ipv6Prefix"
 _IAp = "Ipv6Addresses"
 _IPpvr = "Ipv4Prefixes"
 _PIAri = "PrivateIpAddresses"
@@ -121,8 +127,6 @@ _rTIo = "routeTableId"
 _ASss = "AssociationState"
 _aSs = "associationState"
 _GIr = "GroupId"
-_Ass = "Association"
-_assoc = "association"
 _gIr = "groupId"
 _G = "Groups"
 _IIm = "ImageId"
@@ -161,6 +165,8 @@ _iApd = "ipAddress"
 _IN = "Ipv6Native"
 _iN = "ipv6Native"
 _df____ = "delete-failed"
+_FAi = "FirewallArn"
+_fA = "firewallArn"
 _ip_____ = "in-progress"
 _TSas = "TaskState"
 _tSa = "taskState"
@@ -172,6 +178,9 @@ _Prim = "Primary"
 _prim = "primary"
 _ITnte = "InterfaceType"
 _iApv = "ipv6Address"
+_IPIs = "IsPrimaryIpv6"
+_iPIs = "isPrimaryIpv6"
+_iPpvr = "ipv6Prefix"
 _GS = "GroupSet"
 _gS = "groupSet"
 _iTnt = "interfaceType"
@@ -191,15 +200,33 @@ _pAe = "peerAddress"
 _AVAILABLE = "AVAILABLE"
 _DELETING = "DELETING"
 _DELETED = "DELETED"
-_ASsso = "AssociationSet"
-_aSss = "associationSet"
+_efa = "efa"
+_eo = "efa_only"
+_eo_ = "efa-only"
+_br = "branch"
+_tru = "trunk"
 _PDNu = "PublicDnsName"
 _pDNu = "publicDnsName"
 _IOIn = "InstanceOwnerId"
 _iOIn = "instanceOwnerId"
 _CTC = "ConnectionTrackingConfiguration"
+_NIT = "NetworkInterfaceType"
+_inter = "interface"
+_lb = "load_balancer"
+_nlb = "network_load_balancer"
+_qu = "quicksight"
+_gam = "global_accelerator_managed"
+_agm = "api_gateway_managed"
+_glb = "gateway_load_balancer"
+_glbe = "gateway_load_balancer_endpoint"
+_irm = "iot_rules_managed"
+_accm = "aws_codestar_connections_managed"
+_NIIA = "NetworkInterfaceIpv6Address"
 _PIDN = "PublicIpv6DnsName"
 _pIDN = "publicIpv6DnsName"
+_NIIAL = "NetworkInterfaceIpv6AddressesList"
+_IPSpvre = "Ipv6PrefixSpecification"
+_IPLpvre = "Ipv6PrefixesList"
 _NIPIA = "NetworkInterfacePrivateIpAddress"
 _PDNr = "PrivateDnsName"
 _pDNr = "privateDnsName"
@@ -414,31 +441,103 @@ _rTAI = "routeTableAssociationId"
 _RTAL = "RouteTableAssociationList"
 _PVr = "PropagatingVgw"
 _PVL = "PropagatingVgwList"
+_IFg = "IgwFirewall"
 _CRTr = "CreateRouteTable"
 _EVRP = "EnableVgwRoutePropagation"
 _Adv = "Advertisement"
 _RSou = "RouteState"
 _fil = "filtered"
 _oNA = "odbNetworkArn"
-_RL = "RouteList"
-_PVro = "PropagatingVgws"
-_PVS = "PropagatingVgwSet"
-_pVS = "propagatingVgwSet"
-_Rout = "Routes"
-_RSout = "RouteSet"
-_rSou = "routeSet"
+_iFg = "igwFirewall"
 _CRTO = "CreateRouteTableOutput"
 _cCRTRo = "com.amazonaws.ec2#CreateRouteTableResult"
-_CSNI = "CreateSecondaryNetworkInput"
-_cCSNR = "com.amazonaws.ec2#CreateSecondaryNetworkRequest"
-_ICBp = "Ipv4CidrBlock"
-_NTe = "NetworkType"
-_SNec = "SecondaryNetwork"
-_CSNO = "CreateSecondaryNetworkOutput"
-_cCSNRo = "com.amazonaws.ec2#CreateSecondaryNetworkResult"
-_sNec = "secondaryNetwork"
-_CSN = "CreateSecondaryNetwork"
-_RSMR = "RouteServerMaxResults"
+
+NETWORK_INTERFACE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _NIT,
+    0,
+    (
+        _inter,
+        _nG,
+        _efa,
+        _eo,
+        _tru,
+        _lb,
+        _nlb,
+        _ve,
+        _br,
+        _tg_,
+        _la,
+        _qu,
+        _gam,
+        _agm,
+        _glb,
+        _glbe,
+        _irm,
+        _accm,
+    ),
+    (
+        (-1, {_sV: _inter}),
+        (-1, {_sV: _nG}),
+        (-1, {_sV: _efa}),
+        (-1, {_sV: _eo_}),
+        (-1, {_sV: _tru}),
+        (-1, {_sV: _lb}),
+        (-1, {_sV: _nlb}),
+        (-1, {_sV: _ve}),
+        (-1, {_sV: _br}),
+        (-1, {_sV: _tg_}),
+        (-1, {_sV: _la}),
+        (-1, {_sV: _qu}),
+        (-1, {_sV: _gam}),
+        (-1, {_sV: _agm}),
+        (-1, {_sV: _glb}),
+        (-1, {_sV: _glbe}),
+        (-1, {_sV: _irm}),
+        (-1, {_sV: _accm}),
+    ),
+)
+
+NETWORK_INTERFACE_IPV6_ADDRESS: StaticSchema = (
+    18,
+    n0,
+    _NIIA,
+    0,
+    (_IApv, _PIDN, _IPIs),
+    (
+        (lambda: schemas.STRING, {_aQN: _IApv, _sN: _iApv}),
+        (lambda: schemas.STRING, {_aQN: _PIDN, _sN: _pIDN}),
+        (lambda: schemas.BOOLEAN, {_aQN: _IPIs, _sN: _iPIs}),
+    ),
+)
+
+NETWORK_INTERFACE_IPV6_ADDRESSES_LIST: StaticSchema = (
+    16,
+    n0,
+    _NIIAL,
+    0,
+    (_me,),
+    ((NETWORK_INTERFACE_IPV6_ADDRESS, {_sN: _i}),),
+)
+
+IPV6_PREFIX_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _IPSpvre,
+    0,
+    (_IPpv,),
+    ((lambda: schemas.STRING, {_aQN: _IPpv, _sN: _iPpvr}),),
+)
+
+IPV6_PREFIXES_LIST: StaticSchema = (
+    16,
+    n0,
+    _IPLpvre,
+    0,
+    (_me,),
+    ((IPV6_PREFIX_SPECIFICATION, {_sN: _i}),),
+)
 
 NETWORK_INTERFACE_PRIVATE_IP_ADDRESS: StaticSchema = (
     18,
@@ -523,11 +622,8 @@ NETWORK_INTERFACE: StaticSchema = (
         (lambda: schemas.CONNECTION_TRACKING_CONFIGURATION, {_aQN: _CTC, _sN: _cTC}),
         (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
         (lambda: schemas.GROUP_IDENTIFIER_LIST, {_aQN: _GS, _sN: _gS}),
-        (lambda: schemas.NETWORK_INTERFACE_TYPE, {_aQN: _ITnte, _sN: _iTnt}),
-        (
-            lambda: schemas.NETWORK_INTERFACE_IPV6_ADDRESSES_LIST,
-            {_aQN: _IAS, _sN: _iAS},
-        ),
+        (NETWORK_INTERFACE_TYPE, {_aQN: _ITnte, _sN: _iTnt}),
+        (NETWORK_INTERFACE_IPV6_ADDRESSES_LIST, {_aQN: _IAS, _sN: _iAS}),
         (lambda: schemas.STRING, {_aQN: _MAa, _sN: _mAa}),
         (lambda: schemas.STRING, {_aQN: _NII, _sN: _nII}),
         (lambda: schemas.STRING, {_aQN: _OA, _sN: _oAu}),
@@ -538,7 +634,7 @@ NETWORK_INTERFACE: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _PIAr, _sN: _pIAr}),
         (NETWORK_INTERFACE_PRIVATE_IP_ADDRESS_LIST, {_aQN: _PIASr, _sN: _pIAS}),
         (lambda: schemas.IPV4_PREFIXES_LIST, {_aQN: _IPSpv, _sN: _iPS}),
-        (lambda: schemas.IPV6_PREFIXES_LIST, {_aQN: _IPSpvr, _sN: _iPSp}),
+        (IPV6_PREFIXES_LIST, {_aQN: _IPSpvr, _sN: _iPSp}),
         (lambda: schemas.STRING, {_aQN: _RIeq, _sN: _rIeq}),
         (lambda: schemas.BOOLEAN, {_aQN: _RMe, _sN: _rMe}),
         (lambda: schemas.BOOLEAN, {_aQN: _SDC, _sN: _sDC}),
@@ -1328,7 +1424,7 @@ CREATE_ROUTE_TABLE_OUTPUT: StaticSchema = (
     {_sSI: _cCRTRo, _smit: None},
     (_RTo, _CTl),
     (
-        (lambda: ROUTE_TABLE, {_aQN: _RTo, _sN: _rTo}),
+        (lambda: schemas.ROUTE_TABLE, {_aQN: _RTo, _sN: _rTo}),
         (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
     ),
 )
@@ -1387,6 +1483,18 @@ PROPAGATING_VGW_LIST: StaticSchema = (
     ((PROPAGATING_VGW, {_sN: _i}),),
 )
 
+IGW_FIREWALL: StaticSchema = (
+    18,
+    n0,
+    _IFg,
+    0,
+    (_FAi, _Sta),
+    (
+        (lambda: schemas.FIREWALL_ARN, {_aQN: _FAi, _sN: _fA}),
+        (lambda: schemas.FIREWALL_ONBOARDING_STATUS, {_aQN: _Sta, _sN: _sta}),
+    ),
+)
+
 ROUTE_ORIGIN: StaticSchema = (
     14,
     n0,
@@ -1429,6 +1537,7 @@ ROUTE: StaticSchema = (
         _CNA,
         _ONA,
         _IA,
+        _IFg,
     ),
     (
         (lambda: schemas.STRING, {_aQN: _DCB, _sN: _dCB}),
@@ -1449,63 +1558,6 @@ ROUTE: StaticSchema = (
         (CORE_NETWORK_ARN, {_aQN: _CNA, _sN: _cNA}),
         (ODB_NETWORK_ARN, {_aQN: _ONA, _sN: _oNA}),
         (lambda: schemas.STRING, {_aQN: _IA, _sN: _iApd}),
+        (IGW_FIREWALL, {_aQN: _IFg, _sN: _iFg}),
     ),
 )
-
-ROUTE_LIST: StaticSchema = (16, n0, _RL, 0, (_me,), ((ROUTE, {_sN: _i}),))
-
-ROUTE_TABLE: StaticSchema = (
-    18,
-    n0,
-    _RTo,
-    0,
-    (_As, _PVro, _RTIo, _Rout, _Tag, _VI, _OIw),
-    (
-        (ROUTE_TABLE_ASSOCIATION_LIST, {_aQN: _ASsso, _sN: _aSss}),
-        (PROPAGATING_VGW_LIST, {_aQN: _PVS, _sN: _pVS}),
-        (lambda: schemas.STRING, {_aQN: _RTIo, _sN: _rTIo}),
-        (ROUTE_LIST, {_aQN: _RSout, _sN: _rSou}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
-        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-    ),
-)
-
-CREATE_SECONDARY_NETWORK_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CSNI,
-    {_sSI: _cCSNR, _sm: None},
-    (_CTl, _DR, _ICBp, _NTe, _TSa),
-    (
-        (lambda: schemas.STRING, 2),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.SECONDARY_NETWORK_TYPE, {_sO: None, _smi: None}),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-    ),
-)
-
-CREATE_SECONDARY_NETWORK_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CSNO,
-    {_sSI: _cCSNRo, _smit: None},
-    (_SNec, _CTl),
-    (
-        (lambda: schemas.SECONDARY_NETWORK, {_aQN: _SNec, _sN: _sNec}),
-        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
-    ),
-)
-
-CREATE_SECONDARY_NETWORK: StaticOperationSchema = (
-    23,
-    n0,
-    _CSN,
-    0,
-    CREATE_SECONDARY_NETWORK_INPUT,
-    CREATE_SECONDARY_NETWORK_OUTPUT,
-    (),
-)
-
-ROUTE_SERVER_MAX_RESULTS: StaticSchema = (7, n0, _RSMR, 0)

@@ -60,6 +60,7 @@ from ._private.models_0 import (
     BucketAlreadyExists as BucketAlreadyExists,
     BucketAlreadyOwnedByYou as BucketAlreadyOwnedByYou,
     BucketCannedACL as BucketCannedACL,
+    BucketDefaultStorageClass as BucketDefaultStorageClass,
     BucketInfo as BucketInfo,
     BucketInfoDict as BucketInfoDict,
     BucketLifecycleConfiguration as BucketLifecycleConfiguration,
@@ -120,6 +121,8 @@ from ._private.models_0 import (
     DataRedundancy as DataRedundancy,
     DefaultRetention as DefaultRetention,
     DefaultRetentionDict as DefaultRetentionDict,
+    DefaultStorageClassConfiguration as DefaultStorageClassConfiguration,
+    DefaultStorageClassConfigurationDict as DefaultStorageClassConfigurationDict,
     Delete as Delete,
     DeleteDict as DeleteDict,
     DeleteBucketAnalyticsConfigurationInput as DeleteBucketAnalyticsConfigurationInput,
@@ -232,6 +235,9 @@ from ._private.models_0 import (
     GetBucketCorsInput as GetBucketCorsInput,
     GetBucketCorsInputDict as GetBucketCorsInputDict,
     GetBucketCorsOutput as GetBucketCorsOutput,
+    GetBucketDefaultStorageClassInput as GetBucketDefaultStorageClassInput,
+    GetBucketDefaultStorageClassInputDict as GetBucketDefaultStorageClassInputDict,
+    GetBucketDefaultStorageClassOutput as GetBucketDefaultStorageClassOutput,
     GetBucketEncryptionInput as GetBucketEncryptionInput,
     GetBucketEncryptionInputDict as GetBucketEncryptionInputDict,
     GetBucketEncryptionOutput as GetBucketEncryptionOutput,
@@ -316,6 +322,9 @@ from ._private.models_0 import (
     GetObjectTorrentInput as GetObjectTorrentInput,
     GetObjectTorrentInputDict as GetObjectTorrentInputDict,
     GetObjectTorrentOutput as GetObjectTorrentOutput,
+    GetPartInput as GetPartInput,
+    GetPartInputDict as GetPartInputDict,
+    GetPartOutput as GetPartOutput,
     GetPublicAccessBlockInput as GetPublicAccessBlockInput,
     GetPublicAccessBlockInputDict as GetPublicAccessBlockInputDict,
     GetPublicAccessBlockOutput as GetPublicAccessBlockOutput,
@@ -375,6 +384,9 @@ from ._private.models_0 import (
     JournalTableConfiguration as JournalTableConfiguration,
     JournalTableConfigurationDict as JournalTableConfigurationDict,
     JournalTableConfigurationResult as JournalTableConfigurationResult,
+)
+
+from ._private.models_1 import (
     JournalTableConfigurationUpdates as JournalTableConfigurationUpdates,
     JournalTableConfigurationUpdatesDict as JournalTableConfigurationUpdatesDict,
     JSONInput as JSONInput,
@@ -386,9 +398,6 @@ from ._private.models_0 import (
     LambdaFunctionConfigurationDict as LambdaFunctionConfigurationDict,
     LifecycleExpiration as LifecycleExpiration,
     LifecycleExpirationDict as LifecycleExpirationDict,
-)
-
-from ._private.models_1 import (
     LifecycleRule as LifecycleRule,
     LifecycleRuleDict as LifecycleRuleDict,
     LifecycleRuleAndOperator as LifecycleRuleAndOperator,
@@ -469,6 +478,7 @@ from ._private.models_1 import (
     MFADelete as MFADelete,
     MFADeleteStatus as MFADeleteStatus,
     MultipartUpload as MultipartUpload,
+    MultipartUploadStatus as MultipartUploadStatus,
     NoncurrentVersionExpiration as NoncurrentVersionExpiration,
     NoncurrentVersionExpirationDict as NoncurrentVersionExpirationDict,
     NoncurrentVersionTransition as NoncurrentVersionTransition,
@@ -476,6 +486,7 @@ from ._private.models_1 import (
     NoSuchAnnotation as NoSuchAnnotation,
     NoSuchBucket as NoSuchBucket,
     NoSuchKey as NoSuchKey,
+    NoSuchPart as NoSuchPart,
     NoSuchUpload as NoSuchUpload,
     NotFound as NotFound,
     NotificationConfiguration as NotificationConfiguration,
@@ -554,6 +565,9 @@ from ._private.models_1 import (
     PutBucketCorsInput as PutBucketCorsInput,
     PutBucketCorsInputDict as PutBucketCorsInputDict,
     PutBucketCorsOutput as PutBucketCorsOutput,
+    PutBucketDefaultStorageClassInput as PutBucketDefaultStorageClassInput,
+    PutBucketDefaultStorageClassInputDict as PutBucketDefaultStorageClassInputDict,
+    PutBucketDefaultStorageClassOutput as PutBucketDefaultStorageClassOutput,
     PutBucketEncryptionInput as PutBucketEncryptionInput,
     PutBucketEncryptionInputDict as PutBucketEncryptionInputDict,
     PutBucketEncryptionOutput as PutBucketEncryptionOutput,
@@ -867,6 +881,9 @@ GET_BUCKET_ANALYTICS_CONFIGURATION: APIOperation[
     GetBucketAnalyticsConfigurationInput, GetBucketAnalyticsConfigurationOutput
 ]
 GET_BUCKET_CORS: APIOperation[GetBucketCorsInput, GetBucketCorsOutput]
+GET_BUCKET_DEFAULT_STORAGE_CLASS: APIOperation[
+    GetBucketDefaultStorageClassInput, GetBucketDefaultStorageClassOutput
+]
 GET_BUCKET_ENCRYPTION: APIOperation[GetBucketEncryptionInput, GetBucketEncryptionOutput]
 GET_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: APIOperation[
     GetBucketIntelligentTieringConfigurationInput,
@@ -919,6 +936,7 @@ GET_OBJECT_LOCK_CONFIGURATION: APIOperation[
 GET_OBJECT_RETENTION: APIOperation[GetObjectRetentionInput, GetObjectRetentionOutput]
 GET_OBJECT_TAGGING: APIOperation[GetObjectTaggingInput, GetObjectTaggingOutput]
 GET_OBJECT_TORRENT: APIOperation[GetObjectTorrentInput, GetObjectTorrentOutput]
+GET_PART: APIOperation[GetPartInput, GetPartOutput]
 GET_PUBLIC_ACCESS_BLOCK: APIOperation[
     GetPublicAccessBlockInput, GetPublicAccessBlockOutput
 ]
@@ -960,6 +978,9 @@ PUT_BUCKET_ANALYTICS_CONFIGURATION: APIOperation[
     PutBucketAnalyticsConfigurationInput, PutBucketAnalyticsConfigurationOutput
 ]
 PUT_BUCKET_CORS: APIOperation[PutBucketCorsInput, PutBucketCorsOutput]
+PUT_BUCKET_DEFAULT_STORAGE_CLASS: APIOperation[
+    PutBucketDefaultStorageClassInput, PutBucketDefaultStorageClassOutput
+]
 PUT_BUCKET_ENCRYPTION: APIOperation[PutBucketEncryptionInput, PutBucketEncryptionOutput]
 PUT_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: APIOperation[
     PutBucketIntelligentTieringConfigurationInput,

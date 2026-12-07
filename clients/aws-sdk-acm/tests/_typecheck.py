@@ -5,8 +5,18 @@ from typing import Any
 from aws_sdk_acm.aio.client import AsyncACMClient
 from aws_sdk_acm.client import ACMClient
 from aws_sdk_acm.models import (
+    AccountScope,
+    AccountScopeDict,
+    AcmCertificateArnPredicate,
+    AcmCertificateArnPredicateDict,
     AcmCertificateMetadata,
     AcmCertificateMetadataFilterDict,
+    AcmCertificateOptions,
+    AcmCertificateOptionsDict,
+    AcmMetadataCertificate,
+    AcmMetadataCertificateOptions,
+    AcmRenewalSummary,
+    AcmUpdateSummary,
     AcmeAccount,
     AcmeAccountSummary,
     AcmeDomainValidation,
@@ -18,6 +28,8 @@ from aws_sdk_acm.models import (
     AddTagsToCertificateInput,
     AddTagsToCertificateInputDict,
     AddTagsToCertificateOutput,
+    AgentAutomationDetail,
+    AgentDiscoveryDetail,
     CertificateAuthorityDict,
     CertificateDetail,
     CertificateFilterDict,
@@ -50,6 +62,12 @@ from aws_sdk_acm.models import (
     DeleteCertificateInput,
     DeleteCertificateInputDict,
     DeleteCertificateOutput,
+    DeleteMemberCertificateAuthorityInput,
+    DeleteMemberCertificateAuthorityInputDict,
+    DeleteMemberCertificateAuthorityOutput,
+    DeleteMemberCertificateInput,
+    DeleteMemberCertificateInputDict,
+    DeleteMemberCertificateOutput,
     DescribeAcmeAccountInput,
     DescribeAcmeAccountInputDict,
     DescribeAcmeAccountOutput,
@@ -72,6 +90,8 @@ from aws_sdk_acm.models import (
     DnsPrevalidationOptions,
     DnsPrevalidationOptionsDict,
     DnsValidationChallenge,
+    DomainPredicate,
+    DomainPredicateDict,
     DomainScope,
     DomainScopeDict,
     DomainValidation,
@@ -91,6 +111,7 @@ from aws_sdk_acm.models import (
     FailureDetails,
     Filters,
     FiltersDict,
+    FindingCounts,
     GetAccountConfigurationInput,
     GetAccountConfigurationInputDict,
     GetAccountConfigurationOutput,
@@ -100,11 +121,52 @@ from aws_sdk_acm.models import (
     GetCertificateInput,
     GetCertificateInputDict,
     GetCertificateOutput,
+    GetInventoryConfigurationInput,
+    GetInventoryConfigurationInputDict,
+    GetInventoryConfigurationOutput,
+    GetInventoryInsightsInput,
+    GetInventoryInsightsInputDict,
+    GetInventoryInsightsOutput,
     HttpRedirect,
     ImportCertificateInput,
     ImportCertificateInputDict,
     ImportCertificateOutput,
+    InventoryAggregateGroup,
+    InventoryAggregateRequestDict,
+    InventoryAggregateResult,
+    InventoryCertificate,
+    InventoryCertificateIdentity,
+    InventoryCertificateTypeGroup,
+    InventoryConfiguration,
+    InventoryExpiryNotification,
+    InventoryExpiryNotificationDict,
+    InventoryExpiryWindowOptions,
+    InventoryExpiryWindowOptionsDict,
+    InventoryFilterPredicateDict,
+    InventoryFilterStatementDict,
+    InventoryFinding,
+    InventoryHighestFindingSeverityOptions,
+    InventoryHighestFindingSeverityOptionsDict,
+    InventoryInUseOptions,
+    InventoryInUseOptionsDict,
+    InventoryIssuanceTypeOptions,
+    InventoryIssuanceTypeOptionsDict,
+    InventoryKeyAlgorithmOptions,
+    InventoryKeyAlgorithmOptionsDict,
+    InventoryNotificationDeliveryStatus,
+    InventoryRegionOptions,
+    InventoryRegionOptionsDict,
+    InventoryRelatedResource,
+    InventoryTierConfiguration,
+    InventoryTierScheduledChange,
+    InventoryTimeRange,
+    InventoryTimeRangeDict,
+    InventoryUsage,
+    InventoryX509Details,
     KeyUsage,
+    LifecycleManagement,
+    LifecycleManagementConfiguration,
+    LifecycleManagementDict,
     ListAcmeAccountsInput,
     ListAcmeAccountsInputDict,
     ListAcmeAccountsOutput,
@@ -123,6 +185,15 @@ from aws_sdk_acm.models import (
     ListCertificatesInput,
     ListCertificatesInputDict,
     ListCertificatesOutput,
+    ListInventoryFindingsInput,
+    ListInventoryFindingsInputDict,
+    ListInventoryFindingsOutput,
+    ListInventoryRelatedResourcesInput,
+    ListInventoryRelatedResourcesInputDict,
+    ListInventoryRelatedResourcesOutput,
+    ListInventoryUsagesInput,
+    ListInventoryUsagesInputDict,
+    ListInventoryUsagesOutput,
     ListTagsForCertificateInput,
     ListTagsForCertificateInputDict,
     ListTagsForCertificateOutput,
@@ -131,17 +202,37 @@ from aws_sdk_acm.models import (
     ListTagsForResourceOutput,
     OtherName,
     PrevalidationOptionsDict,
+    PrivateCaCertificateAuthorityArnPredicate,
+    PrivateCaCertificateAuthorityArnPredicateDict,
+    PrivateCaCrlConfiguration,
+    PrivateCaCrlConfigurationDict,
+    PrivateCaCrlDistributionPointExtensionConfiguration,
+    PrivateCaCrlDistributionPointExtensionConfigurationDict,
+    PrivateCaMetadataCertificateAuthority,
+    PrivateCaOcspConfiguration,
+    PrivateCaOcspConfigurationDict,
+    PrivateCaRevocationConfiguration,
+    PrivateCaRevocationConfigurationDict,
+    ProvisioningStatusReason,
     PublicCertificateAuthority,
     PublicCertificateAuthorityDict,
     PutAccountConfigurationInput,
     PutAccountConfigurationInputDict,
     PutAccountConfigurationOutput,
+    PutInventoryConfigurationInput,
+    PutInventoryConfigurationInputDict,
+    PutInventoryConfigurationOutput,
+    RegionalScope,
+    RegionalScopeDict,
     RemoveTagsFromCertificateInput,
     RemoveTagsFromCertificateInputDict,
     RemoveTagsFromCertificateOutput,
     RenewCertificateInput,
     RenewCertificateInputDict,
     RenewCertificateOutput,
+    RenewMemberCertificateInput,
+    RenewMemberCertificateInputDict,
+    RenewMemberCertificateOutput,
     RenewalSummary,
     RequestCertificateInput,
     RequestCertificateInputDict,
@@ -149,7 +240,11 @@ from aws_sdk_acm.models import (
     ResendValidationEmailInput,
     ResendValidationEmailInputDict,
     ResendValidationEmailOutput,
+    ResourceIdentifier,
     ResourceRecord,
+    RestoreMemberCertificateAuthorityInput,
+    RestoreMemberCertificateAuthorityInputDict,
+    RestoreMemberCertificateAuthorityOutput,
     RevokeAcmeAccountInput,
     RevokeAcmeAccountInputDict,
     RevokeAcmeAccountOutput,
@@ -159,9 +254,19 @@ from aws_sdk_acm.models import (
     RevokeCertificateInput,
     RevokeCertificateInputDict,
     RevokeCertificateOutput,
+    RevokeMemberCertificateInput,
+    RevokeMemberCertificateInputDict,
+    RevokeMemberCertificateOutput,
+    RevokeMemberIssuedCertificateInput,
+    RevokeMemberIssuedCertificateInputDict,
+    RevokeMemberIssuedCertificateOutput,
     SearchCertificatesInput,
     SearchCertificatesInputDict,
     SearchCertificatesOutput,
+    SearchInventoryInput,
+    SearchInventoryInputDict,
+    SearchInventoryOutput,
+    SeriesFindingContext,
     SubjectAlternativeNameFilterDict,
     SubjectFilterDict,
     Tag,
@@ -184,8 +289,15 @@ from aws_sdk_acm.models import (
     UpdateCertificateOptionsInput,
     UpdateCertificateOptionsInputDict,
     UpdateCertificateOptionsOutput,
+    UpdateMemberCertificateAuthorityInput,
+    UpdateMemberCertificateAuthorityInputDict,
+    UpdateMemberCertificateAuthorityOutput,
+    UpdateMemberCertificateOptionsInput,
+    UpdateMemberCertificateOptionsInputDict,
+    UpdateMemberCertificateOptionsOutput,
     UpdateSummary,
     ValidationConfiguration,
+    ValidityWindow,
     X509AttributeFilterDict,
     X509Attributes,
 )
@@ -197,7 +309,10 @@ from aws_sdk_acm.models import (
 
 _: Any = ...
 
+AccountScope(mode=_)
+AcmCertificateArnPredicate(value=_, match=_)
 AcmCertificateMetadata()
+AcmCertificateOptions()
 AcmeAccount()
 AcmeAccountSummary()
 AcmeDomainValidation()
@@ -206,8 +321,14 @@ AcmeEndpoint()
 AcmeEndpointSummary()
 AcmeExternalAccountBinding()
 AcmeExternalAccountBindingSummary()
+AcmMetadataCertificate(updated_at=_)
+AcmMetadataCertificateOptions()
+AcmRenewalSummary(renewal_status=_, updated_at=_)
+AcmUpdateSummary()
 AddTagsToCertificateInput()
 AddTagsToCertificateOutput()
+AgentAutomationDetail(certificate_arn=_)
+AgentDiscoveryDetail(port=_)
 CertificateDetail()
 CertificateOptions()
 CertificateSearchResult()
@@ -228,6 +349,10 @@ DeleteAcmeExternalAccountBindingInput()
 DeleteAcmeExternalAccountBindingOutput()
 DeleteCertificateInput()
 DeleteCertificateOutput()
+DeleteMemberCertificateAuthorityInput()
+DeleteMemberCertificateAuthorityOutput()
+DeleteMemberCertificateInput()
+DeleteMemberCertificateOutput()
 DescribeAcmeAccountInput()
 DescribeAcmeAccountOutput()
 DescribeAcmeDomainValidationInput()
@@ -243,6 +368,7 @@ DnsNameFilter(value=_, comparison_operator=_)
 DnsPrevalidationDetails()
 DnsPrevalidationOptions()
 DnsValidationChallenge()
+DomainPredicate(value=_, match=_)
 DomainScope()
 DomainValidation(domain_name=_)
 DomainValidationMethodUpdateSummary()
@@ -256,16 +382,70 @@ ExportCertificateOutput()
 ExtendedKeyUsage()
 FailureDetails()
 Filters()
+FindingCounts(critical=_, high=_, medium=_, low=_, informational=_)
 GetAccountConfigurationInput()
 GetAccountConfigurationOutput()
 GetAcmeExternalAccountBindingCredentialsInput()
 GetAcmeExternalAccountBindingCredentialsOutput()
 GetCertificateInput()
 GetCertificateOutput()
+GetInventoryConfigurationInput()
+GetInventoryConfigurationOutput(configuration=_)
+GetInventoryInsightsInput()
+GetInventoryInsightsOutput(certificate_count=_, aggregates=_)
 HttpRedirect()
 ImportCertificateInput()
 ImportCertificateOutput()
+InventoryAggregateGroup(count=_)
+InventoryAggregateResult(aggregate=_, status=_)
+InventoryCertificate(
+    identifier=_, material_type=_, validity=_, identity=_, usage_count=_
+)
+InventoryCertificateIdentity(identifiers=_)
+InventoryCertificateTypeGroup(certificate_type=_, certificate_count=_, groups=_)
+InventoryConfiguration(
+    regional_scope=_,
+    account_scope=_,
+    data_retention_days=_,
+    status=_,
+    provisioning_status=_,
+    home_region=_,
+    lifecycle_management=_,
+    expiry_notification=_,
+)
+InventoryExpiryNotification()
+InventoryExpiryWindowOptions()
+InventoryFinding(
+    finding_id=_,
+    certificate_identifier=_,
+    rule_id=_,
+    severity=_,
+    scope=_,
+    evaluated_at=_,
+)
+InventoryHighestFindingSeverityOptions()
+InventoryInUseOptions()
+InventoryIssuanceTypeOptions()
+InventoryKeyAlgorithmOptions()
+InventoryNotificationDeliveryStatus(status=_)
+InventoryRegionOptions()
+InventoryRelatedResource(resource_type=_, resource_arn=_)
+InventoryTierConfiguration(tier=_, status=_)
+InventoryTierScheduledChange(effective_at=_)
+InventoryTimeRange()
+InventoryUsage(certificate_identifier=_, target=_, last_observed_at=_)
+InventoryX509Details(
+    issuer=_,
+    serial_number=_,
+    not_before=_,
+    not_after=_,
+    subject_alternative_names=_,
+    key_algorithm=_,
+    issuance_type=_,
+)
 KeyUsage()
+LifecycleManagement(status=_)
+LifecycleManagementConfiguration(status=_, provisioning_status=_)
 ListAcmeAccountsInput()
 ListAcmeAccountsOutput()
 ListAcmeDomainValidationsInput()
@@ -278,32 +458,64 @@ ListCertificateDomainValidationsInput()
 ListCertificateDomainValidationsOutput()
 ListCertificatesInput()
 ListCertificatesOutput()
+ListInventoryFindingsInput()
+ListInventoryFindingsOutput(
+    findings=_, highest_finding_severity=_, total_count=_, total_count_relation=_
+)
+ListInventoryRelatedResourcesInput()
+ListInventoryRelatedResourcesOutput(
+    related_resources=_, total_count=_, total_count_relation=_
+)
+ListInventoryUsagesInput()
+ListInventoryUsagesOutput(usages=_, total_count=_, total_count_relation=_)
 ListTagsForCertificateInput()
 ListTagsForCertificateOutput()
 ListTagsForResourceInput()
 ListTagsForResourceOutput()
 OtherName()
+PrivateCaCertificateAuthorityArnPredicate(value=_, relationship=_)
+PrivateCaCrlConfiguration(enabled=_)
+PrivateCaCrlDistributionPointExtensionConfiguration(omit_extension=_)
+PrivateCaMetadataCertificateAuthority(updated_at=_)
+PrivateCaOcspConfiguration(enabled=_)
+PrivateCaRevocationConfiguration()
+ProvisioningStatusReason(code=_)
 PublicCertificateAuthority()
 PutAccountConfigurationInput()
 PutAccountConfigurationOutput()
+PutInventoryConfigurationInput()
+PutInventoryConfigurationOutput(configuration=_)
+RegionalScope(mode=_)
 RemoveTagsFromCertificateInput()
 RemoveTagsFromCertificateOutput()
 RenewalSummary(renewal_status=_, domain_validation_options=_, updated_at=_)
 RenewCertificateInput()
 RenewCertificateOutput()
+RenewMemberCertificateInput()
+RenewMemberCertificateOutput()
 RequestCertificateInput()
 RequestCertificateOutput()
 ResendValidationEmailInput()
 ResendValidationEmailOutput()
+ResourceIdentifier(resource_type=_, value=_)
 ResourceRecord(name=_, type=_, value=_)
+RestoreMemberCertificateAuthorityInput()
+RestoreMemberCertificateAuthorityOutput()
 RevokeAcmeAccountInput()
 RevokeAcmeAccountOutput()
 RevokeAcmeExternalAccountBindingInput()
 RevokeAcmeExternalAccountBindingOutput()
 RevokeCertificateInput()
 RevokeCertificateOutput()
+RevokeMemberCertificateInput()
+RevokeMemberCertificateOutput()
+RevokeMemberIssuedCertificateInput()
+RevokeMemberIssuedCertificateOutput()
 SearchCertificatesInput()
 SearchCertificatesOutput()
+SearchInventoryInput()
+SearchInventoryOutput(certificates=_, total_count=_, total_count_relation=_)
+SeriesFindingContext(certificate_arn=_, account_id=_, region=_)
 Tag(key=_)
 TagResourceInput()
 TagResourceOutput()
@@ -317,91 +529,154 @@ UpdateAcmeEndpointInput()
 UpdateAcmeEndpointOutput()
 UpdateCertificateOptionsInput()
 UpdateCertificateOptionsOutput()
+UpdateMemberCertificateAuthorityInput()
+UpdateMemberCertificateAuthorityOutput()
+UpdateMemberCertificateOptionsInput()
+UpdateMemberCertificateOptionsOutput()
 UpdateSummary()
 ValidationConfiguration()
+ValidityWindow(not_before=_, not_after=_)
 X509Attributes()
-_params_0: AcmCertificateMetadataFilterDict = {"status": _}
-_params_1: AddTagsToCertificateInputDict = {"certificate_arn": _, "tags": _}
-_params_2: CertificateAuthorityDict = {"public_certificate_authority": _}
-_params_3: CertificateFilterDict = {"certificate_arn": _}
-_params_4: CertificateFilterStatementDict = {"and_": _}
-_params_5: CertificateOptionsDict = {}
-_params_6: CommonNameFilterDict = {"value": _, "comparison_operator": _}
-_params_7: CreateAcmeDomainValidationInputDict = {
+_params_0: AccountScopeDict = {"mode": _}
+_params_1: AcmCertificateArnPredicateDict = {"value": _, "match": _}
+_params_2: AcmCertificateMetadataFilterDict = {"status": _}
+_params_3: AcmCertificateOptionsDict = {}
+_params_4: AddTagsToCertificateInputDict = {"certificate_arn": _, "tags": _}
+_params_5: CertificateAuthorityDict = {"public_certificate_authority": _}
+_params_6: CertificateFilterDict = {"certificate_arn": _}
+_params_7: CertificateFilterStatementDict = {"and_": _}
+_params_8: CertificateOptionsDict = {}
+_params_9: CommonNameFilterDict = {"value": _, "comparison_operator": _}
+_params_10: CreateAcmeDomainValidationInputDict = {
     "acme_endpoint_arn": _,
     "domain_name": _,
     "prevalidation_options": _,
 }
-_params_8: CreateAcmeEndpointInputDict = {
+_params_11: CreateAcmeEndpointInputDict = {
     "authorization_behavior": _,
     "certificate_authority": _,
 }
-_params_9: CreateAcmeExternalAccountBindingInputDict = {
+_params_12: CreateAcmeExternalAccountBindingInputDict = {
     "acme_endpoint_arn": _,
     "role_arn": _,
 }
-_params_10: DeleteAcmeDomainValidationInputDict = {"acme_domain_validation_arn": _}
-_params_11: DeleteAcmeEndpointInputDict = {"acme_endpoint_arn": _}
-_params_12: DeleteAcmeExternalAccountBindingInputDict = {
+_params_13: DeleteAcmeDomainValidationInputDict = {"acme_domain_validation_arn": _}
+_params_14: DeleteAcmeEndpointInputDict = {"acme_endpoint_arn": _}
+_params_15: DeleteAcmeExternalAccountBindingInputDict = {
     "acme_external_account_binding_arn": _
 }
-_params_13: DeleteCertificateInputDict = {"certificate_arn": _}
-_params_14: DescribeAcmeAccountInputDict = {"acme_endpoint_arn": _, "account_url": _}
-_params_15: DescribeAcmeDomainValidationInputDict = {"acme_domain_validation_arn": _}
-_params_16: DescribeAcmeEndpointInputDict = {"acme_endpoint_arn": _}
-_params_17: DescribeAcmeExternalAccountBindingInputDict = {
+_params_16: DeleteCertificateInputDict = {"certificate_arn": _}
+_params_17: DeleteMemberCertificateAuthorityInputDict = {"certificate_authority_arn": _}
+_params_18: DeleteMemberCertificateInputDict = {"certificate_arn": _}
+_params_19: DescribeAcmeAccountInputDict = {"acme_endpoint_arn": _, "account_url": _}
+_params_20: DescribeAcmeDomainValidationInputDict = {"acme_domain_validation_arn": _}
+_params_21: DescribeAcmeEndpointInputDict = {"acme_endpoint_arn": _}
+_params_22: DescribeAcmeExternalAccountBindingInputDict = {
     "acme_external_account_binding_arn": _
 }
-_params_18: DescribeCertificateInputDict = {"certificate_arn": _}
-_params_19: DnsNameFilterDict = {"value": _, "comparison_operator": _}
-_params_20: DnsPrevalidationOptionsDict = {}
-_params_21: DomainScopeDict = {}
-_params_22: DomainValidationOptionDict = {"domain_name": _, "validation_domain": _}
-_params_23: ExpirationDict = {"value": _, "type": _}
-_params_24: ExpiryEventsConfigurationDict = {}
-_params_25: ExportCertificateInputDict = {"certificate_arn": _, "passphrase": _}
-_params_26: FiltersDict = {}
-_params_27: GetAccountConfigurationInputDict = {}
-_params_28: GetAcmeExternalAccountBindingCredentialsInputDict = {
+_params_23: DescribeCertificateInputDict = {"certificate_arn": _}
+_params_24: DnsNameFilterDict = {"value": _, "comparison_operator": _}
+_params_25: DnsPrevalidationOptionsDict = {}
+_params_26: DomainPredicateDict = {"value": _, "match": _}
+_params_27: DomainScopeDict = {}
+_params_28: DomainValidationOptionDict = {"domain_name": _, "validation_domain": _}
+_params_29: ExpirationDict = {"value": _, "type": _}
+_params_30: ExpiryEventsConfigurationDict = {}
+_params_31: ExportCertificateInputDict = {"certificate_arn": _, "passphrase": _}
+_params_32: FiltersDict = {}
+_params_33: GetAccountConfigurationInputDict = {}
+_params_34: GetAcmeExternalAccountBindingCredentialsInputDict = {
     "acme_external_account_binding_arn": _
 }
-_params_29: GetCertificateInputDict = {"certificate_arn": _}
-_params_30: ImportCertificateInputDict = {"certificate": _, "private_key": _}
-_params_31: ListAcmeAccountsInputDict = {"acme_endpoint_arn": _}
-_params_32: ListAcmeDomainValidationsInputDict = {"acme_endpoint_arn": _}
-_params_33: ListAcmeEndpointsInputDict = {}
-_params_34: ListAcmeExternalAccountBindingsInputDict = {"acme_endpoint_arn": _}
-_params_35: ListCertificateDomainValidationsInputDict = {"certificate_arn": _}
-_params_36: ListCertificatesInputDict = {}
-_params_37: ListTagsForCertificateInputDict = {"certificate_arn": _}
-_params_38: ListTagsForResourceInputDict = {"resource_arn": _}
-_params_39: PrevalidationOptionsDict = {"dns_prevalidation": _}
-_params_40: PublicCertificateAuthorityDict = {}
-_params_41: PutAccountConfigurationInputDict = {"idempotency_token": _}
-_params_42: RemoveTagsFromCertificateInputDict = {"certificate_arn": _, "tags": _}
-_params_43: RenewCertificateInputDict = {"certificate_arn": _}
-_params_44: RequestCertificateInputDict = {"domain_name": _}
-_params_45: ResendValidationEmailInputDict = {
+_params_35: GetCertificateInputDict = {"certificate_arn": _}
+_params_36: GetInventoryConfigurationInputDict = {}
+_params_37: GetInventoryInsightsInputDict = {"requested_aggregates": _}
+_params_38: ImportCertificateInputDict = {"certificate": _, "private_key": _}
+_params_39: InventoryAggregateRequestDict = {"expiry_window": _}
+_params_40: InventoryExpiryNotificationDict = {}
+_params_41: InventoryExpiryWindowOptionsDict = {}
+_params_42: InventoryFilterPredicateDict = {"identifier": _}
+_params_43: InventoryFilterStatementDict = {"and_": _}
+_params_44: InventoryHighestFindingSeverityOptionsDict = {}
+_params_45: InventoryInUseOptionsDict = {}
+_params_46: InventoryIssuanceTypeOptionsDict = {}
+_params_47: InventoryKeyAlgorithmOptionsDict = {}
+_params_48: InventoryRegionOptionsDict = {}
+_params_49: InventoryTimeRangeDict = {}
+_params_50: LifecycleManagementDict = {"status": _}
+_params_51: ListAcmeAccountsInputDict = {"acme_endpoint_arn": _}
+_params_52: ListAcmeDomainValidationsInputDict = {"acme_endpoint_arn": _}
+_params_53: ListAcmeEndpointsInputDict = {}
+_params_54: ListAcmeExternalAccountBindingsInputDict = {"acme_endpoint_arn": _}
+_params_55: ListCertificateDomainValidationsInputDict = {"certificate_arn": _}
+_params_56: ListCertificatesInputDict = {}
+_params_57: ListInventoryFindingsInputDict = {"certificate_identifier": _}
+_params_58: ListInventoryRelatedResourcesInputDict = {"certificate_identifier": _}
+_params_59: ListInventoryUsagesInputDict = {"certificate_identifier": _}
+_params_60: ListTagsForCertificateInputDict = {"certificate_arn": _}
+_params_61: ListTagsForResourceInputDict = {"resource_arn": _}
+_params_62: PrevalidationOptionsDict = {"dns_prevalidation": _}
+_params_63: PrivateCaCertificateAuthorityArnPredicateDict = {
+    "value": _,
+    "relationship": _,
+}
+_params_64: PrivateCaCrlConfigurationDict = {"enabled": _}
+_params_65: PrivateCaCrlDistributionPointExtensionConfigurationDict = {
+    "omit_extension": _
+}
+_params_66: PrivateCaOcspConfigurationDict = {"enabled": _}
+_params_67: PrivateCaRevocationConfigurationDict = {}
+_params_68: PublicCertificateAuthorityDict = {}
+_params_69: PutAccountConfigurationInputDict = {"idempotency_token": _}
+_params_70: PutInventoryConfigurationInputDict = {
+    "regional_scope": _,
+    "account_scope": _,
+    "status": _,
+}
+_params_71: RegionalScopeDict = {"mode": _}
+_params_72: RemoveTagsFromCertificateInputDict = {"certificate_arn": _, "tags": _}
+_params_73: RenewCertificateInputDict = {"certificate_arn": _}
+_params_74: RenewMemberCertificateInputDict = {"certificate_arn": _}
+_params_75: RequestCertificateInputDict = {"domain_name": _}
+_params_76: ResendValidationEmailInputDict = {
     "certificate_arn": _,
     "domain": _,
     "validation_domain": _,
 }
-_params_46: RevokeAcmeAccountInputDict = {"acme_endpoint_arn": _, "account_url": _}
-_params_47: RevokeAcmeExternalAccountBindingInputDict = {
+_params_77: RestoreMemberCertificateAuthorityInputDict = {
+    "certificate_authority_arn": _
+}
+_params_78: RevokeAcmeAccountInputDict = {"acme_endpoint_arn": _, "account_url": _}
+_params_79: RevokeAcmeExternalAccountBindingInputDict = {
     "acme_external_account_binding_arn": _
 }
-_params_48: RevokeCertificateInputDict = {"certificate_arn": _, "revocation_reason": _}
-_params_49: SearchCertificatesInputDict = {}
-_params_50: SubjectAlternativeNameFilterDict = {"dns_name": _}
-_params_51: SubjectFilterDict = {"common_name": _}
-_params_52: TagDict = {"key": _}
-_params_53: TagResourceInputDict = {"resource_arn": _, "tags": _}
-_params_54: TimestampRangeDict = {}
-_params_55: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
-_params_56: UpdateAcmeDomainValidationInputDict = {"acme_domain_validation_arn": _}
-_params_57: UpdateAcmeEndpointInputDict = {"acme_endpoint_arn": _}
-_params_58: UpdateCertificateOptionsInputDict = {"certificate_arn": _, "options": _}
-_params_59: X509AttributeFilterDict = {"subject": _}
+_params_80: RevokeCertificateInputDict = {"certificate_arn": _, "revocation_reason": _}
+_params_81: RevokeMemberCertificateInputDict = {
+    "certificate_arn": _,
+    "revocation_reason": _,
+}
+_params_82: RevokeMemberIssuedCertificateInputDict = {
+    "certificate_authority_arn": _,
+    "certificate_serial": _,
+    "revocation_reason": _,
+}
+_params_83: SearchCertificatesInputDict = {}
+_params_84: SearchInventoryInputDict = {}
+_params_85: SubjectAlternativeNameFilterDict = {"dns_name": _}
+_params_86: SubjectFilterDict = {"common_name": _}
+_params_87: TagDict = {"key": _}
+_params_88: TagResourceInputDict = {"resource_arn": _, "tags": _}
+_params_89: TimestampRangeDict = {}
+_params_90: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_91: UpdateAcmeDomainValidationInputDict = {"acme_domain_validation_arn": _}
+_params_92: UpdateAcmeEndpointInputDict = {"acme_endpoint_arn": _}
+_params_93: UpdateCertificateOptionsInputDict = {"certificate_arn": _, "options": _}
+_params_94: UpdateMemberCertificateAuthorityInputDict = {"certificate_authority_arn": _}
+_params_95: UpdateMemberCertificateOptionsInputDict = {
+    "certificate_arn": _,
+    "options": _,
+}
+_params_96: X509AttributeFilterDict = {"subject": _}
 
 
 def _request[T](form: type[T]) -> T:
@@ -470,6 +745,20 @@ async def check_async_calls(client: AsyncACMClient) -> None:
     await client.delete_certificate(**_request(DeleteCertificateInputDict))
     await client.delete_certificate(_request(DeleteCertificateInput))
     await client.delete_certificate(_request(DeleteCertificateInputDict))
+    await client.delete_member_certificate(certificate_arn=_)
+    await client.delete_member_certificate(**_request(DeleteMemberCertificateInputDict))
+    await client.delete_member_certificate(_request(DeleteMemberCertificateInput))
+    await client.delete_member_certificate(_request(DeleteMemberCertificateInputDict))
+    await client.delete_member_certificate_authority(certificate_authority_arn=_)
+    await client.delete_member_certificate_authority(
+        **_request(DeleteMemberCertificateAuthorityInputDict)
+    )
+    await client.delete_member_certificate_authority(
+        _request(DeleteMemberCertificateAuthorityInput)
+    )
+    await client.delete_member_certificate_authority(
+        _request(DeleteMemberCertificateAuthorityInputDict)
+    )
     await client.describe_acme_account(acme_endpoint_arn=_, account_url=_)
     await client.describe_acme_account(**_request(DescribeAcmeAccountInputDict))
     await client.describe_acme_account(_request(DescribeAcmeAccountInput))
@@ -528,6 +817,18 @@ async def check_async_calls(client: AsyncACMClient) -> None:
     await client.get_certificate(**_request(GetCertificateInputDict))
     await client.get_certificate(_request(GetCertificateInput))
     await client.get_certificate(_request(GetCertificateInputDict))
+    await client.get_inventory_configuration()
+    await client.get_inventory_configuration(
+        **_request(GetInventoryConfigurationInputDict)
+    )
+    await client.get_inventory_configuration(_request(GetInventoryConfigurationInput))
+    await client.get_inventory_configuration(
+        _request(GetInventoryConfigurationInputDict)
+    )
+    await client.get_inventory_insights(requested_aggregates=_)
+    await client.get_inventory_insights(**_request(GetInventoryInsightsInputDict))
+    await client.get_inventory_insights(_request(GetInventoryInsightsInput))
+    await client.get_inventory_insights(_request(GetInventoryInsightsInputDict))
     await client.import_certificate(certificate=_, private_key=_)
     await client.import_certificate(**_request(ImportCertificateInputDict))
     await client.import_certificate(_request(ImportCertificateInput))
@@ -572,6 +873,24 @@ async def check_async_calls(client: AsyncACMClient) -> None:
     await client.list_certificates(**_request(ListCertificatesInputDict))
     await client.list_certificates(_request(ListCertificatesInput))
     await client.list_certificates(_request(ListCertificatesInputDict))
+    await client.list_inventory_findings(certificate_identifier=_)
+    await client.list_inventory_findings(**_request(ListInventoryFindingsInputDict))
+    await client.list_inventory_findings(_request(ListInventoryFindingsInput))
+    await client.list_inventory_findings(_request(ListInventoryFindingsInputDict))
+    await client.list_inventory_related_resources(certificate_identifier=_)
+    await client.list_inventory_related_resources(
+        **_request(ListInventoryRelatedResourcesInputDict)
+    )
+    await client.list_inventory_related_resources(
+        _request(ListInventoryRelatedResourcesInput)
+    )
+    await client.list_inventory_related_resources(
+        _request(ListInventoryRelatedResourcesInputDict)
+    )
+    await client.list_inventory_usages(certificate_identifier=_)
+    await client.list_inventory_usages(**_request(ListInventoryUsagesInputDict))
+    await client.list_inventory_usages(_request(ListInventoryUsagesInput))
+    await client.list_inventory_usages(_request(ListInventoryUsagesInputDict))
     await client.list_tags_for_certificate(certificate_arn=_)
     await client.list_tags_for_certificate(**_request(ListTagsForCertificateInputDict))
     await client.list_tags_for_certificate(_request(ListTagsForCertificateInput))
@@ -584,6 +903,16 @@ async def check_async_calls(client: AsyncACMClient) -> None:
     await client.put_account_configuration(**_request(PutAccountConfigurationInputDict))
     await client.put_account_configuration(_request(PutAccountConfigurationInput))
     await client.put_account_configuration(_request(PutAccountConfigurationInputDict))
+    await client.put_inventory_configuration(
+        regional_scope=_, account_scope=_, status=_
+    )
+    await client.put_inventory_configuration(
+        **_request(PutInventoryConfigurationInputDict)
+    )
+    await client.put_inventory_configuration(_request(PutInventoryConfigurationInput))
+    await client.put_inventory_configuration(
+        _request(PutInventoryConfigurationInputDict)
+    )
     await client.remove_tags_from_certificate(certificate_arn=_, tags=_)
     await client.remove_tags_from_certificate(
         **_request(RemoveTagsFromCertificateInputDict)
@@ -596,6 +925,10 @@ async def check_async_calls(client: AsyncACMClient) -> None:
     await client.renew_certificate(**_request(RenewCertificateInputDict))
     await client.renew_certificate(_request(RenewCertificateInput))
     await client.renew_certificate(_request(RenewCertificateInputDict))
+    await client.renew_member_certificate(certificate_arn=_)
+    await client.renew_member_certificate(**_request(RenewMemberCertificateInputDict))
+    await client.renew_member_certificate(_request(RenewMemberCertificateInput))
+    await client.renew_member_certificate(_request(RenewMemberCertificateInputDict))
     await client.request_certificate(domain_name=_)
     await client.request_certificate(**_request(RequestCertificateInputDict))
     await client.request_certificate(_request(RequestCertificateInput))
@@ -606,6 +939,16 @@ async def check_async_calls(client: AsyncACMClient) -> None:
     await client.resend_validation_email(**_request(ResendValidationEmailInputDict))
     await client.resend_validation_email(_request(ResendValidationEmailInput))
     await client.resend_validation_email(_request(ResendValidationEmailInputDict))
+    await client.restore_member_certificate_authority(certificate_authority_arn=_)
+    await client.restore_member_certificate_authority(
+        **_request(RestoreMemberCertificateAuthorityInputDict)
+    )
+    await client.restore_member_certificate_authority(
+        _request(RestoreMemberCertificateAuthorityInput)
+    )
+    await client.restore_member_certificate_authority(
+        _request(RestoreMemberCertificateAuthorityInputDict)
+    )
     await client.revoke_acme_account(acme_endpoint_arn=_, account_url=_)
     await client.revoke_acme_account(**_request(RevokeAcmeAccountInputDict))
     await client.revoke_acme_account(_request(RevokeAcmeAccountInput))
@@ -626,10 +969,30 @@ async def check_async_calls(client: AsyncACMClient) -> None:
     await client.revoke_certificate(**_request(RevokeCertificateInputDict))
     await client.revoke_certificate(_request(RevokeCertificateInput))
     await client.revoke_certificate(_request(RevokeCertificateInputDict))
+    await client.revoke_member_certificate(certificate_arn=_, revocation_reason=_)
+    await client.revoke_member_certificate(**_request(RevokeMemberCertificateInputDict))
+    await client.revoke_member_certificate(_request(RevokeMemberCertificateInput))
+    await client.revoke_member_certificate(_request(RevokeMemberCertificateInputDict))
+    await client.revoke_member_issued_certificate(
+        certificate_authority_arn=_, certificate_serial=_, revocation_reason=_
+    )
+    await client.revoke_member_issued_certificate(
+        **_request(RevokeMemberIssuedCertificateInputDict)
+    )
+    await client.revoke_member_issued_certificate(
+        _request(RevokeMemberIssuedCertificateInput)
+    )
+    await client.revoke_member_issued_certificate(
+        _request(RevokeMemberIssuedCertificateInputDict)
+    )
     await client.search_certificates()
     await client.search_certificates(**_request(SearchCertificatesInputDict))
     await client.search_certificates(_request(SearchCertificatesInput))
     await client.search_certificates(_request(SearchCertificatesInputDict))
+    await client.search_inventory()
+    await client.search_inventory(**_request(SearchInventoryInputDict))
+    await client.search_inventory(_request(SearchInventoryInput))
+    await client.search_inventory(_request(SearchInventoryInputDict))
     await client.tag_resource(resource_arn=_, tags=_)
     await client.tag_resource(**_request(TagResourceInputDict))
     await client.tag_resource(_request(TagResourceInput))
@@ -658,6 +1021,26 @@ async def check_async_calls(client: AsyncACMClient) -> None:
     )
     await client.update_certificate_options(_request(UpdateCertificateOptionsInput))
     await client.update_certificate_options(_request(UpdateCertificateOptionsInputDict))
+    await client.update_member_certificate_authority(certificate_authority_arn=_)
+    await client.update_member_certificate_authority(
+        **_request(UpdateMemberCertificateAuthorityInputDict)
+    )
+    await client.update_member_certificate_authority(
+        _request(UpdateMemberCertificateAuthorityInput)
+    )
+    await client.update_member_certificate_authority(
+        _request(UpdateMemberCertificateAuthorityInputDict)
+    )
+    await client.update_member_certificate_options(certificate_arn=_, options=_)
+    await client.update_member_certificate_options(
+        **_request(UpdateMemberCertificateOptionsInputDict)
+    )
+    await client.update_member_certificate_options(
+        _request(UpdateMemberCertificateOptionsInput)
+    )
+    await client.update_member_certificate_options(
+        _request(UpdateMemberCertificateOptionsInputDict)
+    )
 
 
 def check_sync_calls(client: ACMClient) -> None:
@@ -712,6 +1095,20 @@ def check_sync_calls(client: ACMClient) -> None:
     client.delete_certificate(**_request(DeleteCertificateInputDict))
     client.delete_certificate(_request(DeleteCertificateInput))
     client.delete_certificate(_request(DeleteCertificateInputDict))
+    client.delete_member_certificate(certificate_arn=_)
+    client.delete_member_certificate(**_request(DeleteMemberCertificateInputDict))
+    client.delete_member_certificate(_request(DeleteMemberCertificateInput))
+    client.delete_member_certificate(_request(DeleteMemberCertificateInputDict))
+    client.delete_member_certificate_authority(certificate_authority_arn=_)
+    client.delete_member_certificate_authority(
+        **_request(DeleteMemberCertificateAuthorityInputDict)
+    )
+    client.delete_member_certificate_authority(
+        _request(DeleteMemberCertificateAuthorityInput)
+    )
+    client.delete_member_certificate_authority(
+        _request(DeleteMemberCertificateAuthorityInputDict)
+    )
     client.describe_acme_account(acme_endpoint_arn=_, account_url=_)
     client.describe_acme_account(**_request(DescribeAcmeAccountInputDict))
     client.describe_acme_account(_request(DescribeAcmeAccountInput))
@@ -766,6 +1163,14 @@ def check_sync_calls(client: ACMClient) -> None:
     client.get_certificate(**_request(GetCertificateInputDict))
     client.get_certificate(_request(GetCertificateInput))
     client.get_certificate(_request(GetCertificateInputDict))
+    client.get_inventory_configuration()
+    client.get_inventory_configuration(**_request(GetInventoryConfigurationInputDict))
+    client.get_inventory_configuration(_request(GetInventoryConfigurationInput))
+    client.get_inventory_configuration(_request(GetInventoryConfigurationInputDict))
+    client.get_inventory_insights(requested_aggregates=_)
+    client.get_inventory_insights(**_request(GetInventoryInsightsInputDict))
+    client.get_inventory_insights(_request(GetInventoryInsightsInput))
+    client.get_inventory_insights(_request(GetInventoryInsightsInputDict))
     client.import_certificate(certificate=_, private_key=_)
     client.import_certificate(**_request(ImportCertificateInputDict))
     client.import_certificate(_request(ImportCertificateInput))
@@ -806,6 +1211,24 @@ def check_sync_calls(client: ACMClient) -> None:
     client.list_certificates(**_request(ListCertificatesInputDict))
     client.list_certificates(_request(ListCertificatesInput))
     client.list_certificates(_request(ListCertificatesInputDict))
+    client.list_inventory_findings(certificate_identifier=_)
+    client.list_inventory_findings(**_request(ListInventoryFindingsInputDict))
+    client.list_inventory_findings(_request(ListInventoryFindingsInput))
+    client.list_inventory_findings(_request(ListInventoryFindingsInputDict))
+    client.list_inventory_related_resources(certificate_identifier=_)
+    client.list_inventory_related_resources(
+        **_request(ListInventoryRelatedResourcesInputDict)
+    )
+    client.list_inventory_related_resources(
+        _request(ListInventoryRelatedResourcesInput)
+    )
+    client.list_inventory_related_resources(
+        _request(ListInventoryRelatedResourcesInputDict)
+    )
+    client.list_inventory_usages(certificate_identifier=_)
+    client.list_inventory_usages(**_request(ListInventoryUsagesInputDict))
+    client.list_inventory_usages(_request(ListInventoryUsagesInput))
+    client.list_inventory_usages(_request(ListInventoryUsagesInputDict))
     client.list_tags_for_certificate(certificate_arn=_)
     client.list_tags_for_certificate(**_request(ListTagsForCertificateInputDict))
     client.list_tags_for_certificate(_request(ListTagsForCertificateInput))
@@ -818,6 +1241,10 @@ def check_sync_calls(client: ACMClient) -> None:
     client.put_account_configuration(**_request(PutAccountConfigurationInputDict))
     client.put_account_configuration(_request(PutAccountConfigurationInput))
     client.put_account_configuration(_request(PutAccountConfigurationInputDict))
+    client.put_inventory_configuration(regional_scope=_, account_scope=_, status=_)
+    client.put_inventory_configuration(**_request(PutInventoryConfigurationInputDict))
+    client.put_inventory_configuration(_request(PutInventoryConfigurationInput))
+    client.put_inventory_configuration(_request(PutInventoryConfigurationInputDict))
     client.remove_tags_from_certificate(certificate_arn=_, tags=_)
     client.remove_tags_from_certificate(**_request(RemoveTagsFromCertificateInputDict))
     client.remove_tags_from_certificate(_request(RemoveTagsFromCertificateInput))
@@ -826,6 +1253,10 @@ def check_sync_calls(client: ACMClient) -> None:
     client.renew_certificate(**_request(RenewCertificateInputDict))
     client.renew_certificate(_request(RenewCertificateInput))
     client.renew_certificate(_request(RenewCertificateInputDict))
+    client.renew_member_certificate(certificate_arn=_)
+    client.renew_member_certificate(**_request(RenewMemberCertificateInputDict))
+    client.renew_member_certificate(_request(RenewMemberCertificateInput))
+    client.renew_member_certificate(_request(RenewMemberCertificateInputDict))
     client.request_certificate(domain_name=_)
     client.request_certificate(**_request(RequestCertificateInputDict))
     client.request_certificate(_request(RequestCertificateInput))
@@ -834,6 +1265,16 @@ def check_sync_calls(client: ACMClient) -> None:
     client.resend_validation_email(**_request(ResendValidationEmailInputDict))
     client.resend_validation_email(_request(ResendValidationEmailInput))
     client.resend_validation_email(_request(ResendValidationEmailInputDict))
+    client.restore_member_certificate_authority(certificate_authority_arn=_)
+    client.restore_member_certificate_authority(
+        **_request(RestoreMemberCertificateAuthorityInputDict)
+    )
+    client.restore_member_certificate_authority(
+        _request(RestoreMemberCertificateAuthorityInput)
+    )
+    client.restore_member_certificate_authority(
+        _request(RestoreMemberCertificateAuthorityInputDict)
+    )
     client.revoke_acme_account(acme_endpoint_arn=_, account_url=_)
     client.revoke_acme_account(**_request(RevokeAcmeAccountInputDict))
     client.revoke_acme_account(_request(RevokeAcmeAccountInput))
@@ -852,10 +1293,30 @@ def check_sync_calls(client: ACMClient) -> None:
     client.revoke_certificate(**_request(RevokeCertificateInputDict))
     client.revoke_certificate(_request(RevokeCertificateInput))
     client.revoke_certificate(_request(RevokeCertificateInputDict))
+    client.revoke_member_certificate(certificate_arn=_, revocation_reason=_)
+    client.revoke_member_certificate(**_request(RevokeMemberCertificateInputDict))
+    client.revoke_member_certificate(_request(RevokeMemberCertificateInput))
+    client.revoke_member_certificate(_request(RevokeMemberCertificateInputDict))
+    client.revoke_member_issued_certificate(
+        certificate_authority_arn=_, certificate_serial=_, revocation_reason=_
+    )
+    client.revoke_member_issued_certificate(
+        **_request(RevokeMemberIssuedCertificateInputDict)
+    )
+    client.revoke_member_issued_certificate(
+        _request(RevokeMemberIssuedCertificateInput)
+    )
+    client.revoke_member_issued_certificate(
+        _request(RevokeMemberIssuedCertificateInputDict)
+    )
     client.search_certificates()
     client.search_certificates(**_request(SearchCertificatesInputDict))
     client.search_certificates(_request(SearchCertificatesInput))
     client.search_certificates(_request(SearchCertificatesInputDict))
+    client.search_inventory()
+    client.search_inventory(**_request(SearchInventoryInputDict))
+    client.search_inventory(_request(SearchInventoryInput))
+    client.search_inventory(_request(SearchInventoryInputDict))
     client.tag_resource(resource_arn=_, tags=_)
     client.tag_resource(**_request(TagResourceInputDict))
     client.tag_resource(_request(TagResourceInput))
@@ -878,3 +1339,23 @@ def check_sync_calls(client: ACMClient) -> None:
     client.update_certificate_options(**_request(UpdateCertificateOptionsInputDict))
     client.update_certificate_options(_request(UpdateCertificateOptionsInput))
     client.update_certificate_options(_request(UpdateCertificateOptionsInputDict))
+    client.update_member_certificate_authority(certificate_authority_arn=_)
+    client.update_member_certificate_authority(
+        **_request(UpdateMemberCertificateAuthorityInputDict)
+    )
+    client.update_member_certificate_authority(
+        _request(UpdateMemberCertificateAuthorityInput)
+    )
+    client.update_member_certificate_authority(
+        _request(UpdateMemberCertificateAuthorityInputDict)
+    )
+    client.update_member_certificate_options(certificate_arn=_, options=_)
+    client.update_member_certificate_options(
+        **_request(UpdateMemberCertificateOptionsInputDict)
+    )
+    client.update_member_certificate_options(
+        _request(UpdateMemberCertificateOptionsInput)
+    )
+    client.update_member_certificate_options(
+        _request(UpdateMemberCertificateOptionsInputDict)
+    )

@@ -11,10 +11,6 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
-_Ke = "Key"
-_ke = "key"
-_Va = "Value"
-_va = "value"
 _TS = "TagSpecification"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -24,7 +20,9 @@ _smi = "smithy.api#required"
 _TSa = "TagSpecifications"
 _DR = "DryRun"
 _p = "pending"
+_d = "disabled"
 _smit = "smithy.api#output"
+_CRI = "CapacityReservationId"
 _R = "Return"
 _r = "return"
 _IC = "InstanceCount"
@@ -33,13 +31,12 @@ _de = "deleting"
 _del = "deleted"
 _St = "State"
 _st = "state"
-_CT = "CreationTime"
-_cT = "creationTime"
 _fa = "failed"
 _SIu = "SubnetId"
 _sI = "subnetId"
 _OIw = "OwnerId"
 _oI = "ownerId"
+_en = "enabled"
 _mo = "modifying"
 _C = "Code"
 _co = "code"
@@ -55,7 +52,6 @@ _dRr = "dryRun"
 _act = "active"
 _ex = "expired"
 _P = "Protocol"
-_pro = "protocol"
 _N = "Name"
 _Po = "Port"
 _D = "Destinations"
@@ -65,7 +61,6 @@ _AZ = "AvailabilityZone"
 _aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
-_po = "port"
 _II = "InstanceId"
 _iI = "instanceId"
 _SGI = "SecurityGroupId"
@@ -89,9 +84,6 @@ _cTl = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _ca = "cancelling"
 _FAILED = "FAILED"
-_ASCI = "ApplicationStatusCheckId"
-_TTA = "TargetTagAssociations"
-_aSCI = "applicationStatusCheckId"
 _sU = "smithy.api#Unit"
 _cre = "creating"
 _ACTIVE = "ACTIVE"
@@ -101,18 +93,12 @@ _no = "none"
 _priv = "private"
 _IIm = "ImageId"
 _DI = "DeviceIndex"
-_dI = "deviceIndex"
 _dev = "device"
 _smith = "smithy.api#sensitive"
 _VIo = "VolumeId"
 _Dev = "Device"
 _ECI = "EbsCardIndex"
-_VAS = "VolumeAttachmentState"
-_at = "attaching"
-_att = "attached"
-_det = "detaching"
-_deta = "detached"
-_bu = "busy"
+_TSr = "TrimState"
 _DOT = "DeleteOnTermination"
 _dOT = "deleteOnTermination"
 _ARs = "AssociatedResource"
@@ -120,9 +106,20 @@ _aRs = "associatedResource"
 _IOS = "InstanceOwningService"
 _iOS = "instanceOwningService"
 _eCI = "ebsCardIndex"
+_tSr = "trimState"
 _vIo = "volumeId"
 _ATtt = "AttachTime"
 _aTtt = "attachTime"
+_ACC = "ApplyCancellationCharges"
+_CWD = "COMMITMENT_WIND_DOWN"
+_cwd = "commitment-wind-down"
+_CRCQI = "CapacityReservationCancellationQuoteId"
+_CCRI = "CancelCapacityReservationInput"
+_cCCRR = "com.amazonaws.ec2#CancelCapacityReservationRequest"
+_QI = "QuoteId"
+_CCRO = "CancelCapacityReservationOutput"
+_cCCRRo = "com.amazonaws.ec2#CancelCapacityReservationResult"
+_CCR = "CancelCapacityReservation"
 _CRFI = "CapacityReservationFleetId"
 _CRFIS = "CapacityReservationFleetIdSet"
 _CCRFI = "CancelCapacityReservationFleetsInput"
@@ -207,8 +204,6 @@ _LSi = "ListingState"
 _sol = "sold"
 _iC = "instanceCount"
 _ICL = "InstanceCountList"
-_CCV = "CurrencyCodeValues"
-_USD = "USD"
 _Dou = "Double"
 _Lo = "Long"
 _PSri = "PriceSchedule"
@@ -346,9 +341,11 @@ _VT = "VolumeType"
 _io = "io1"
 _io_ = "io2"
 _gp = "gp2"
-_sc_ = "sc1"
+_sc__ = "sc1"
 _st_ = "st1"
 _gp_ = "gp3"
+_gpa = "gp3a"
+_ioa = "io2a"
 _CVI = "CopyVolumesInput"
 _cCVR = "com.amazonaws.ec2#CopyVolumesRequest"
 _SVI = "SourceVolumeId"
@@ -358,6 +355,19 @@ _MAE = "MultiAttachEnabled"
 _Th = "Throughput"
 _VAo = "VolumeAttachment"
 _VAL = "VolumeAttachmentList"
+_MACT = "MultiAzConfigurationType"
+_MA = "MULTI_AZ_1"
+_ma_ = "multi-az-1"
+_SAZN = "SupplementaryAvailabilityZoneName"
+_SAZI = "SupplementaryAvailabilityZoneId"
+_SVAZ = "StandbyVolumeAvailabilityZone"
+_SVAZL = "StandbyVolumeAvailabilityZoneList"
+_MAZVC = "MultiAvailabilityZoneVolumeConfiguration"
+_CTo = "ConfigurationType"
+_cTo = "configurationType"
+_SAZ = "StandbyAvailabilityZones"
+_SAZt = "StandbyAvailabilityZone"
+_sAZS = "standbyAvailabilityZoneSet"
 _OR = "OperatorResponse"
 _Man = "Managed"
 _man = "managed"
@@ -371,6 +381,7 @@ _sk_ = "sse-kms"
 _VS = "VolumeState"
 _iu = "in_use"
 _iu_ = "in-use"
+_TOA = "TrimOnAttach"
 _Vo = "Volume"
 _oAu = "outpostArn"
 _sVI = "sourceVolumeId"
@@ -388,6 +399,9 @@ _VIR = "VolumeInitializationRate"
 _vIR = "volumeInitializationRate"
 _VAol = "VolumeArn"
 _vA = "volumeArn"
+_MAZC = "MultiAvailabilityZoneConfiguration"
+_mAZC = "multiAvailabilityZoneConfiguration"
+_tOA = "trimOnAttach"
 _siz = "size"
 _CTr = "CreateTime"
 _cTr = "createTime"
@@ -436,46 +450,11 @@ _HCPDRL = "HealthCheckPathDestinationResponseList"
 _HCPSROe = "HealthCheckPathSourceResponseObject"
 _HCPROe = "HealthCheckPathResponseObject"
 _HCPRLe = "HealthCheckPathResponseList"
-_CTKVRPu = "CustomTagKeyValueResponsePair"
-_CKVPRSu = "CustomKeyValuePairResponseSet"
-_ASCRO = "ApplicationStatusCheckResponseObject"
-_agg = "aggregation"
-_HCPS = "HealthCheckPathSet"
-_hCPS = "healthCheckPathSet"
-_pat = "path"
-_iVp = "ipVersion"
-_iSpc = "ipScope"
-_int = "interval"
-_tim = "timeout"
-_fT = "failureThreshold"
-_sTu = "successThreshold"
-_sCM = "statusCodeMatcher"
-_iGPS = "initializationGracePeriodSeconds"
-_LUA = "LastUpdatedAt"
-_lUA = "lastUpdatedAt"
-_TTAS = "TargetTagAssociationSet"
-_tTAS = "targetTagAssociationSet"
-_MT = "ModifyTime"
-_mT = "modifyTime"
-_DTe = "DeletionTime"
-_dT = "deletionTime"
 _CASCO = "CreateApplicationStatusCheckOutput"
 _cCASCRo = "com.amazonaws.ec2#CreateApplicationStatusCheckResult"
 _ASCp = "ApplicationStatusCheck"
 _aSC = "applicationStatusCheck"
 _CASC = "CreateApplicationStatusCheck"
-_OF = "OutputFormat"
-_CSV = "CSV"
-_cs = "csv"
-_PARQUET = "PARQUET"
-_par = "parquet"
-_Sch = "Schedule"
-_HOURLY = "HOURLY"
-_hou = "hourly"
-_CMDEI = "CapacityManagerDataExportId"
-_W = "Windows"
-_LTI = "LaunchTemplateId"
-_LTN = "LaunchTemplateName"
 _TCUT = "TargetCapacityUnitType"
 _VCPU = "VCPU"
 _vcp = "vcpu"
@@ -483,38 +462,49 @@ _MM = "MEMORY_MIB"
 _mm_____________________________________________________________________ = "memory-mib"
 _UNITS = "UNITS"
 _uni = "units"
-_lTI = "launchTemplateId"
-_lTN = "launchTemplateName"
-_PV = "PlatformValues"
-_SLE = "SnapshotLocationEnum"
-_REGIONAL = "REGIONAL"
-_regi = "regional"
-_LOCAL = "LOCAL"
-_lo = "local"
-_ORper = "OperatorRequest"
-_LT = "LaunchTemplate"
-_CBr = "CreatedBy"
-_cBr = "createdBy"
-_DVN = "DefaultVersionNumber"
-_dVN = "defaultVersionNumber"
-_LVN = "LatestVersionNumber"
-_lVN = "latestVersionNumber"
 
-VOLUME_ID: StaticSchema = (3, n0, _VIo, 0)
-
-VOLUME_ATTACHMENT_STATE: StaticSchema = (
+APPLY_CANCELLATION_CHARGES: StaticSchema = (
     14,
     n0,
-    _VAS,
+    _ACC,
     0,
-    (_at, _att, _det, _deta, _bu),
+    (_CWD,),
+    ((-1, {_sV: _cwd}),),
+)
+
+CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID: StaticSchema = (3, n0, _CRCQI, 0)
+
+CANCEL_CAPACITY_RESERVATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CCRI,
+    {_sSI: _cCCRR, _sm: None},
+    (_CRI, _DR, _ACC, _QI),
     (
-        (-1, {_sV: _at}),
-        (-1, {_sV: _att}),
-        (-1, {_sV: _det}),
-        (-1, {_sV: _deta}),
-        (-1, {_sV: _bu}),
+        (lambda: schemas.CAPACITY_RESERVATION_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+        (APPLY_CANCELLATION_CHARGES, 0),
+        (CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID, 0),
     ),
+)
+
+CANCEL_CAPACITY_RESERVATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CCRO,
+    {_sSI: _cCCRRo, _smit: None},
+    (_R,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
+)
+
+CANCEL_CAPACITY_RESERVATION: StaticOperationSchema = (
+    23,
+    n0,
+    _CCR,
+    0,
+    CANCEL_CAPACITY_RESERVATION_INPUT,
+    CANCEL_CAPACITY_RESERVATION_OUTPUT,
+    (),
 )
 
 CAPACITY_RESERVATION_FLEET_ID: StaticSchema = (3, n0, _CRFI, 0)
@@ -866,8 +856,6 @@ INSTANCE_COUNT_LIST: StaticSchema = (
     ((INSTANCE_COUNT, {_sN: _i}),),
 )
 
-CURRENCY_CODE_VALUES: StaticSchema = (14, n0, _CCV, 0, (_USD,), ((-1, {_sV: _USD}),))
-
 DOUBLE: StaticSchema = (10, n0, _Dou, 0)
 
 LONG: StaticSchema = (8, n0, _Lo, 0)
@@ -880,7 +868,7 @@ PRICE_SCHEDULE: StaticSchema = (
     (_Act, _CC, _Pric, _Te),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _Act, _sN: _act}),
-        (CURRENCY_CODE_VALUES, {_aQN: _CC, _sN: _cC}),
+        (lambda: schemas.CURRENCY_CODE_VALUES, {_aQN: _CC, _sN: _cC}),
         (DOUBLE, {_aQN: _Pric, _sN: _pric}),
         (LONG, {_aQN: _Te, _sN: _te}),
     ),
@@ -933,13 +921,15 @@ RESERVED_INSTANCES_LISTING_LIST: StaticSchema = (
     ((RESERVED_INSTANCES_LISTING, {_sN: _i}),),
 )
 
+SPOT_FLEET_REQUEST_ID: StaticSchema = (3, n0, _SFRI, 0)
+
 SPOT_FLEET_REQUEST_ID_LIST: StaticSchema = (
     16,
     n0,
     _SFRIL,
     0,
     (_me,),
-    ((lambda: schemas.SPOT_FLEET_REQUEST_ID, {_sN: _i}),),
+    ((SPOT_FLEET_REQUEST_ID, {_sN: _i}),),
 )
 
 CANCEL_SPOT_FLEET_REQUESTS_INPUT: StaticSchema = (
@@ -1323,15 +1313,17 @@ VOLUME_TYPE: StaticSchema = (
     n0,
     _VT,
     0,
-    (_stan, _io, _io_, _gp, _sc_, _st_, _gp_),
+    (_stan, _io, _io_, _gp, _sc__, _st_, _gp_, _gpa, _ioa),
     (
         (-1, {_sV: _stan}),
         (-1, {_sV: _io}),
         (-1, {_sV: _io_}),
         (-1, {_sV: _gp}),
-        (-1, {_sV: _sc_}),
+        (-1, {_sV: _sc__}),
         (-1, {_sV: _st_}),
         (-1, {_sV: _gp_}),
+        (-1, {_sV: _gpa}),
+        (-1, {_sV: _ioa}),
     ),
 )
 
@@ -1342,7 +1334,7 @@ COPY_VOLUMES_INPUT: StaticSchema = (
     {_sSI: _cCVR, _sm: None},
     (_SVI, _Io, _Si, _VT, _DR, _TSa, _MAE, _Th, _CTl, _En, _KKI),
     (
-        (VOLUME_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.VOLUME_ID, {_sO: None, _smi: None}),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.INTEGER, 0),
         (VOLUME_TYPE, 0),
@@ -1380,16 +1372,19 @@ VOLUME_ATTACHMENT: StaticSchema = (
     n0,
     _VAo,
     0,
-    (_DOT, _ARs, _IOS, _ECI, _VIo, _II, _Dev, _St, _ATtt),
+    (_DOT, _ARs, _IOS, _ECI, _AZ, _AZI, _TSr, _VIo, _II, _Dev, _St, _ATtt),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
         (lambda: schemas.STRING, {_aQN: _ARs, _sN: _aRs}),
         (lambda: schemas.STRING, {_aQN: _IOS, _sN: _iOS}),
         (lambda: schemas.INTEGER, {_aQN: _ECI, _sN: _eCI}),
+        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.TRIM_STATE, {_aQN: _TSr, _sN: _tSr}),
         (lambda: schemas.STRING, {_aQN: _VIo, _sN: _vIo}),
         (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
         (lambda: schemas.STRING, {_aQN: _Dev, _sN: _dev}),
-        (VOLUME_ATTACHMENT_STATE, {_aQN: _Sta, _sN: _sta}),
+        (lambda: schemas.VOLUME_ATTACHMENT_STATE, {_aQN: _Sta, _sN: _sta}),
         (lambda: schemas.DATE_TIME, {_aQN: _ATtt, _sN: _aTtt}),
     ),
 )
@@ -1401,6 +1396,52 @@ VOLUME_ATTACHMENT_LIST: StaticSchema = (
     0,
     (_me,),
     ((VOLUME_ATTACHMENT, {_sN: _i}),),
+)
+
+MULTI_AZ_CONFIGURATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _MACT,
+    0,
+    (_MA,),
+    ((-1, {_sV: _ma_}),),
+)
+
+SUPPLEMENTARY_AVAILABILITY_ZONE_NAME: StaticSchema = (3, n0, _SAZN, 0)
+
+SUPPLEMENTARY_AVAILABILITY_ZONE_ID: StaticSchema = (3, n0, _SAZI, 0)
+
+STANDBY_VOLUME_AVAILABILITY_ZONE: StaticSchema = (
+    18,
+    n0,
+    _SVAZ,
+    0,
+    (_AZ, _AZI),
+    (
+        (SUPPLEMENTARY_AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
+        (SUPPLEMENTARY_AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
+    ),
+)
+
+STANDBY_VOLUME_AVAILABILITY_ZONE_LIST: StaticSchema = (
+    16,
+    n0,
+    _SVAZL,
+    0,
+    (_me,),
+    ((STANDBY_VOLUME_AVAILABILITY_ZONE, {_sN: _i}),),
+)
+
+MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _MAZVC,
+    0,
+    (_CTo, _SAZ),
+    (
+        (MULTI_AZ_CONFIGURATION_TYPE, {_aQN: _CTo, _sN: _cTo}),
+        (STANDBY_VOLUME_AVAILABILITY_ZONE_LIST, {_aQN: _SAZt, _sN: _sAZS}),
+    ),
 )
 
 OPERATOR_RESPONSE: StaticSchema = (
@@ -1441,6 +1482,15 @@ VOLUME_STATE: StaticSchema = (
     ),
 )
 
+TRIM_ON_ATTACH: StaticSchema = (
+    14,
+    n0,
+    _TOA,
+    0,
+    (_en, _d),
+    ((-1, {_sV: _en}), (-1, {_sV: _d})),
+)
+
 VOLUME: StaticSchema = (
     18,
     n0,
@@ -1461,6 +1511,8 @@ VOLUME: StaticSchema = (
         _VIR,
         _VAol,
         _OIw,
+        _MAZC,
+        _TOA,
         _VIo,
         _Si,
         _SIn,
@@ -1486,6 +1538,8 @@ VOLUME: StaticSchema = (
         (lambda: schemas.INTEGER, {_aQN: _VIR, _sN: _vIR}),
         (lambda: schemas.STRING, {_aQN: _VAol, _sN: _vA}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION, {_aQN: _MAZC, _sN: _mAZC}),
+        (TRIM_ON_ATTACH, {_aQN: _TOA, _sN: _tOA}),
         (lambda: schemas.STRING, {_aQN: _VIo, _sN: _vIo}),
         (lambda: schemas.INTEGER, {_aQN: _Si, _sN: _siz}),
         (lambda: schemas.STRING, {_aQN: _SIn, _sN: _sIn}),
@@ -1623,7 +1677,12 @@ CREATE_APPLICATION_STATUS_CHECK_OUTPUT: StaticSchema = (
     _CASCO,
     {_sSI: _cCASCRo, _smit: None},
     (_ASCp,),
-    ((lambda: APPLICATION_STATUS_CHECK_RESPONSE_OBJECT, {_aQN: _ASCp, _sN: _aSC}),),
+    (
+        (
+            lambda: schemas.APPLICATION_STATUS_CHECK_RESPONSE_OBJECT,
+            {_aQN: _ASCp, _sN: _aSC},
+        ),
+    ),
 )
 
 CREATE_APPLICATION_STATUS_CHECK: StaticOperationSchema = (
@@ -1690,93 +1749,6 @@ HEALTH_CHECK_PATH_RESPONSE_LIST: StaticSchema = (
     ((HEALTH_CHECK_PATH_RESPONSE_OBJECT, {_sN: _i}),),
 )
 
-CUSTOM_TAG_KEY_VALUE_RESPONSE_PAIR: StaticSchema = (
-    18,
-    n0,
-    _CTKVRPu,
-    0,
-    (_Ke, _Va),
-    (
-        (lambda: schemas.STRING, {_aQN: _Ke, _sN: _ke}),
-        (lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),
-    ),
-)
-
-CUSTOM_KEY_VALUE_PAIR_RESPONSE_SET: StaticSchema = (
-    16,
-    n0,
-    _CKVPRSu,
-    0,
-    (_me,),
-    ((CUSTOM_TAG_KEY_VALUE_RESPONSE_PAIR, {_sN: _i}),),
-)
-
-APPLICATION_STATUS_CHECK_RESPONSE_OBJECT: StaticSchema = (
-    18,
-    n0,
-    _ASCRO,
-    0,
-    (
-        _ASCI,
-        _Ag,
-        _HCP,
-        _P,
-        _Po,
-        _Pa,
-        _DI,
-        _IVp,
-        _ISpc,
-        _Int,
-        _Tim,
-        _FT,
-        _STu,
-        _SCM,
-        _IGPS,
-        _LUA,
-        _TTA,
-        _Tag,
-        _CT,
-        _MT,
-        _DTe,
-    ),
-    (
-        (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_aQN: _ASCI, _sN: _aSCI}),
-        (lambda: schemas.AGGREGATION_STATUS_ENUM, {_aQN: _Ag, _sN: _agg}),
-        (HEALTH_CHECK_PATH_RESPONSE_LIST, {_aQN: _HCPS, _sN: _hCPS}),
-        (NETWORK_PROTOCOL_ENUM, {_aQN: _P, _sN: _pro}),
-        (lambda: schemas.INTEGER, {_aQN: _Po, _sN: _po}),
-        (lambda: schemas.STRING, {_aQN: _Pa, _sN: _pat}),
-        (lambda: schemas.INTEGER, {_aQN: _DI, _sN: _dI}),
-        (IP_VERSION_ENUM, {_aQN: _IVp, _sN: _iVp}),
-        (IP_SCOPE_ENUM, {_aQN: _ISpc, _sN: _iSpc}),
-        (lambda: schemas.INTEGER, {_aQN: _Int, _sN: _int}),
-        (lambda: schemas.INTEGER, {_aQN: _Tim, _sN: _tim}),
-        (lambda: schemas.INTEGER, {_aQN: _FT, _sN: _fT}),
-        (lambda: schemas.INTEGER, {_aQN: _STu, _sN: _sTu}),
-        (lambda: schemas.STRING, {_aQN: _SCM, _sN: _sCM}),
-        (INITIALIZATION_GRACE_PERIOD_SECONDS, {_aQN: _IGPS, _sN: _iGPS}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LUA, _sN: _lUA}),
-        (CUSTOM_KEY_VALUE_PAIR_RESPONSE_SET, {_aQN: _TTAS, _sN: _tTAS}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CT, _sN: _cT}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _MT, _sN: _mT}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _DTe, _sN: _dT}),
-    ),
-)
-
-OUTPUT_FORMAT: StaticSchema = (
-    14,
-    n0,
-    _OF,
-    0,
-    (_CSV, _PARQUET),
-    ((-1, {_sV: _cs}), (-1, {_sV: _par})),
-)
-
-SCHEDULE: StaticSchema = (14, n0, _Sch, 0, (_HOURLY,), ((-1, {_sV: _hou}),))
-
-CAPACITY_MANAGER_DATA_EXPORT_ID: StaticSchema = (3, n0, _CMDEI, 0)
-
 TARGET_CAPACITY_UNIT_TYPE: StaticSchema = (
     14,
     n0,
@@ -1792,43 +1764,5 @@ TARGET_CAPACITY_UNIT_TYPE: StaticSchema = (
             },
         ),
         (-1, {_sV: _uni}),
-    ),
-)
-
-PLATFORM_VALUES: StaticSchema = (14, n0, _PV, 0, (_W,), ((-1, {_sV: _W}),))
-
-SNAPSHOT_LOCATION_ENUM: StaticSchema = (
-    14,
-    n0,
-    _SLE,
-    0,
-    (_REGIONAL, _LOCAL),
-    ((-1, {_sV: _regi}), (-1, {_sV: _lo})),
-)
-
-OPERATOR_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _ORper,
-    0,
-    (_Pri,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-LAUNCH_TEMPLATE: StaticSchema = (
-    18,
-    n0,
-    _LT,
-    0,
-    (_LTI, _LTN, _CTr, _CBr, _DVN, _LVN, _Tag, _Op),
-    (
-        (lambda: schemas.STRING, {_aQN: _LTI, _sN: _lTI}),
-        (lambda: schemas.LAUNCH_TEMPLATE_NAME, {_aQN: _LTN, _sN: _lTN}),
-        (lambda: schemas.DATE_TIME, {_aQN: _CTr, _sN: _cTr}),
-        (lambda: schemas.STRING, {_aQN: _CBr, _sN: _cBr}),
-        (LONG, {_aQN: _DVN, _sN: _dVN}),
-        (LONG, {_aQN: _LVN, _sN: _lVN}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (OPERATOR_RESPONSE, {_aQN: _Op, _sN: _oper}),
     ),
 )

@@ -10,8 +10,8 @@ from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
-    AccessScopeAnalysisFinding,
     ActiveVpnTunnelStatus,
+    AddressTransfer,
     AnalysisAclRule,
     AnalysisComponent,
     AnalysisLoadBalancerListener,
@@ -61,26 +61,19 @@ from ..models import (
     IpamDiscoveredPublicAddress,
     IpamDiscoveredResourceCidr,
     IpamDiscoveredRoute,
+    IpamInternetRegistryAssociation,
     IpamInternetRegistryAssociationAsn,
     IpamInternetRegistryAssociationCidr,
     IpamPolicyDocument,
     IpamPolicyOrganizationTarget,
     IpamPoolAllocation,
     IpamPoolCidr,
-    IpamPrefixListResolverRule,
-    IpamPrefixListResolverVersion,
-    IpamPrefixListResolverVersionEntry,
-    IpamResourceCidr,
-    IpamRouteOriginAuthorizationInfo,
-    IpamRouteProtectionFinding,
-    IpamRoutingPolicyRegistration,
-    IpamRoutingPolicyRegistrationDelta,
     Ipv6CidrAssociation,
     LoadPermission,
-    ManagedResourceVisibilitySettings,
     MetricDataResult,
+    MultiAvailabilityZoneVolumeConfigurationRequest,
+    MultiAvailabilityZoneVolumeConfigurationRequestDict,
     NatFlexCostAllocationPolicyDocument,
-    NetworkInsightsAccessScopeContent,
     OnDemandOptions,
     PciId,
     PcxFlexCostAllocationPolicyDocument,
@@ -88,44 +81,1723 @@ from ..models import (
     PlacementDict,
     PlacementResponse,
     PortRange,
-    PrefixListAssociation,
-    PrefixListEntry,
     ProductCode,
     Purchase,
-    RequestIpamResourceTag,
-    RequestIpamResourceTagDict,
-    ReservationValue,
+    RegisteredInstance,
     ReservedCapacityOptions,
-    ReservedInstanceReservationValue,
-    ResponseLaunchTemplateData,
-    RouteServerAssociation,
     RouteServerPropagation,
-    RouteServerRoute,
-    SecurityGroupForVpc,
     SpotOptions,
-    SpotPlacementScore,
-    SubnetCidrReservation,
+    SuccessfulSuppressionResponseObject,
     Tag,
     TagFieldSpecificationResponse,
     TagSpecification,
     TagSpecificationDict,
     TargetCapacitySpecification,
-    TargetConfigurationRequest,
-    TargetConfigurationRequestDict,
-    TargetReservationValue,
-    TransitGatewayAttachmentPropagation,
-    TransitGatewayMeteringPolicyEntry,
-    TransitGatewayMulticastDomainAssociation,
-    TransitGatewayNatRule,
-    TransitGatewayPolicyTableAssociation,
-    TransitGatewayPolicyTableEntry,
-    TransitGatewayPrefixListReference,
-    TransitGatewayRouteTableAssociation,
+    TransitGatewayPropagation,
     TransitGatewayRouteTableRoute,
+    UnsuccessfulSuppressionResponseObject,
     VerifiedAccessInstanceOpenVpnClientConfiguration,
     VerifiedAccessInstanceUserTrustProviderClientConfiguration,
+    VolumeFailoverInfo,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class EnableAddressTransferOutput(_SerdeShape):
+    """Dataclass for EnableAddressTransferOutput structure."""
+
+    address_transfer: AddressTransfer | None = ...
+    """An Elastic IP address transfer."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableAllowedImagesSettingsInput(_SerdeShape):
+    """Dataclass for EnableAllowedImagesSettingsInput structure."""
+
+    allowed_images_settings_state: str | None = ...
+    """
+    Specify `enabled` to apply the image criteria specified by the Allowed
+    AMIs settings. Specify `audit-mode` so that you can check which AMIs
+    will be allowed or not allowed by the image criteria.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableAllowedImagesSettingsInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableAllowedImagesSettingsInput`."""
+
+    allowed_images_settings_state: Required[str]
+    """
+    Specify `enabled` to apply the image criteria specified by the Allowed
+    AMIs settings. Specify `audit-mode` so that you can check which AMIs
+    will be allowed or not allowed by the image criteria.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableAllowedImagesSettingsOutput(_SerdeShape):
+    """Dataclass for EnableAllowedImagesSettingsOutput structure."""
+
+    allowed_images_settings_state: str | None = ...
+    """
+    Returns `enabled` or `audit-mode` if the request succeeds; otherwise, it
+    returns an error.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableApplicationStatusCheckSuppressionInput(_SerdeShape):
+    """Dataclass for EnableApplicationStatusCheckSuppressionInput structure."""
+
+    instance_ids: list[str] | None = ...
+    """
+    The IDs of the instances for which to suppress application status
+    checks.
+    """
+    duration_seconds: int | None = ...
+    """
+    The duration, in seconds, for which to suppress application status
+    checks. If omitted, the application status check is suppressed
+    indefinitely until you call `DisableApplicationStatusCheckSuppression`.
+    """
+    client_token: str | None = ...
+    """
+    A unique, case-sensitive identifier that you provide to ensure that the
+    operation completes no more than one time. If you retry a request with
+    the same token, the service ignores the request but does not return an
+    error. For more information, see [Ensuring
+    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableApplicationStatusCheckSuppressionInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableApplicationStatusCheckSuppressionInput`."""
+
+    instance_ids: Sequence[str] | None
+    """
+    The IDs of the instances for which to suppress application status
+    checks.
+    """
+    duration_seconds: int | None
+    """
+    The duration, in seconds, for which to suppress application status
+    checks. If omitted, the application status check is suppressed
+    indefinitely until you call `DisableApplicationStatusCheckSuppression`.
+    """
+    client_token: str | None
+    """
+    A unique, case-sensitive identifier that you provide to ensure that the
+    operation completes no more than one time. If you retry a request with
+    the same token, the service ignores the request but does not return an
+    error. For more information, see [Ensuring
+    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableApplicationStatusCheckSuppressionOutput(_SerdeShape):
+    """Dataclass for EnableApplicationStatusCheckSuppressionOutput structure."""
+
+    successful_results: list[SuccessfulSuppressionResponseObject] | None = ...
+    """The instances for which suppression was successfully enabled."""
+    unsuccessful_results: list[UnsuccessfulSuppressionResponseObject] | None = ...
+    """The instances for which suppression failed to be enabled."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableAwsNetworkPerformanceMetricSubscriptionInput(_SerdeShape):
+    """
+    Dataclass for EnableAwsNetworkPerformanceMetricSubscriptionInput
+    structure.
+    """
+
+    source: str | None = ...
+    """
+    The source Region (like `us-east-1`) or Availability Zone ID (like
+    `use1-az1`) that the metric subscription is enabled for. If you use
+    Availability Zone IDs, the Source and Destination Availability Zones
+    must be in the same Region.
+    """
+    destination: str | None = ...
+    """
+    The target Region (like `us-east-2`) or Availability Zone ID (like
+    `use2-az2`) that the metric subscription is enabled for. If you use
+    Availability Zone IDs, the Source and Destination Availability Zones
+    must be in the same Region.
+    """
+    metric: str | None = ...
+    """The metric used for the enabled subscription."""
+    statistic: str | None = ...
+    """The statistic used for the enabled subscription."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableAwsNetworkPerformanceMetricSubscriptionInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableAwsNetworkPerformanceMetricSubscriptionInput`."""
+
+    source: str | None
+    """
+    The source Region (like `us-east-1`) or Availability Zone ID (like
+    `use1-az1`) that the metric subscription is enabled for. If you use
+    Availability Zone IDs, the Source and Destination Availability Zones
+    must be in the same Region.
+    """
+    destination: str | None
+    """
+    The target Region (like `us-east-2`) or Availability Zone ID (like
+    `use2-az2`) that the metric subscription is enabled for. If you use
+    Availability Zone IDs, the Source and Destination Availability Zones
+    must be in the same Region.
+    """
+    metric: str | None
+    """The metric used for the enabled subscription."""
+    statistic: str | None
+    """The statistic used for the enabled subscription."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableAwsNetworkPerformanceMetricSubscriptionOutput(_SerdeShape):
+    """
+    Dataclass for EnableAwsNetworkPerformanceMetricSubscriptionOutput
+    structure.
+    """
+
+    output: bool | None = ...
+    """Indicates whether the subscribe action was successful."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableCapacityManagerInput(_SerdeShape):
+    """Dataclass for EnableCapacityManagerInput structure."""
+
+    organizations_access: bool | None = ...
+    """
+    Specifies whether to enable cross-account access for Amazon Web Services
+    Organizations. When enabled, Capacity Manager can aggregate data from
+    all accounts in your organization. Default is false.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
+    """
+
+class EnableCapacityManagerInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableCapacityManagerInput`."""
+
+    organizations_access: bool | None
+    """
+    Specifies whether to enable cross-account access for Amazon Web Services
+    Organizations. When enabled, Capacity Manager can aggregate data from
+    all accounts in your organization. Default is false.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    client_token: str | None
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
+    """
+
+@dataclass(kw_only=True)
+class EnableCapacityManagerOutput(_SerdeShape):
+    """Dataclass for EnableCapacityManagerOutput structure."""
+
+    capacity_manager_status: str | None = ...
+    """The current status of Capacity Manager after the enable operation."""
+    organizations_access: bool | None = ...
+    """
+    Indicates whether Organizations access is enabled for cross-account data
+    aggregation.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableEbsEncryptionByDefaultInput(_SerdeShape):
+    """Dataclass for EnableEbsEncryptionByDefaultInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableEbsEncryptionByDefaultInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableEbsEncryptionByDefaultInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableEbsEncryptionByDefaultOutput(_SerdeShape):
+    """Dataclass for EnableEbsEncryptionByDefaultOutput structure."""
+
+    ebs_encryption_by_default: bool | None = ...
+    """The updated status of encryption by default."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableFastLaunchInput(_SerdeShape):
+    """Dataclass for EnableFastLaunchInput structure."""
+
+    image_id: str | None = ...
+    """Specify the ID of the image for which to enable Windows fast launch."""
+    resource_type: str | None = ...
+    """
+    The type of resource to use for pre-provisioning the AMI for Windows
+    fast launch. Supported values include: `snapshot`, which is the default
+    value.
+    """
+    snapshot_configuration: FastLaunchSnapshotConfigurationRequest | None = ...
+    """
+    Configuration settings for creating and managing the snapshots that are
+    used for pre-provisioning the AMI for Windows fast launch. The
+    associated `ResourceType` must be `snapshot`.
+    """
+    launch_template: FastLaunchLaunchTemplateSpecificationRequest | None = ...
+    """
+    The launch template to use when launching Windows instances from
+    pre-provisioned snapshots. Launch template parameters can include either
+    the name or ID of the launch template, but not both.
+    """
+    max_parallel_launches: int | None = ...
+    """
+    The maximum number of instances that Amazon EC2 can launch at the same
+    time to create pre-provisioned snapshots for Windows fast launch. Value
+    must be `6` or greater.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableFastLaunchInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableFastLaunchInput`."""
+
+    image_id: Required[str]
+    """Specify the ID of the image for which to enable Windows fast launch."""
+    resource_type: str | None
+    """
+    The type of resource to use for pre-provisioning the AMI for Windows
+    fast launch. Supported values include: `snapshot`, which is the default
+    value.
+    """
+    snapshot_configuration: (
+        FastLaunchSnapshotConfigurationRequest
+        | FastLaunchSnapshotConfigurationRequestDict
+        | None
+    )
+    """
+    Configuration settings for creating and managing the snapshots that are
+    used for pre-provisioning the AMI for Windows fast launch. The
+    associated `ResourceType` must be `snapshot`.
+    """
+    launch_template: (
+        FastLaunchLaunchTemplateSpecificationRequest
+        | FastLaunchLaunchTemplateSpecificationRequestDict
+        | None
+    )
+    """
+    The launch template to use when launching Windows instances from
+    pre-provisioned snapshots. Launch template parameters can include either
+    the name or ID of the launch template, but not both.
+    """
+    max_parallel_launches: int | None
+    """
+    The maximum number of instances that Amazon EC2 can launch at the same
+    time to create pre-provisioned snapshots for Windows fast launch. Value
+    must be `6` or greater.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableFastLaunchOutput(_SerdeShape):
+    """Dataclass for EnableFastLaunchOutput structure."""
+
+    image_id: str | None = ...
+    """
+    The image ID that identifies the AMI for which Windows fast launch was
+    enabled.
+    """
+    resource_type: str | None = ...
+    """
+    The type of resource that was defined for pre-provisioning the AMI for
+    Windows fast launch.
+    """
+    snapshot_configuration: FastLaunchSnapshotConfigurationResponse | None = ...
+    """
+    Settings to create and manage the pre-provisioned snapshots that Amazon
+    EC2 uses for faster launches from the Windows AMI. This property is
+    returned when the associated `resourceType` is `snapshot`.
+    """
+    launch_template: FastLaunchLaunchTemplateSpecificationResponse | None = ...
+    """
+    The launch template that is used when launching Windows instances from
+    pre-provisioned snapshots.
+    """
+    max_parallel_launches: int | None = ...
+    """
+    The maximum number of instances that Amazon EC2 can launch at the same
+    time to create pre-provisioned snapshots for Windows fast launch.
+    """
+    owner_id: str | None = ...
+    """The owner ID for the AMI for which Windows fast launch was enabled."""
+    state: str | None = ...
+    """The current state of Windows fast launch for the specified AMI."""
+    state_transition_reason: str | None = ...
+    """The reason that the state changed for Windows fast launch for the AMI."""
+    state_transition_time: datetime | None = ...
+    """The time that the state changed for Windows fast launch for the AMI."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableFastSnapshotRestoreErrorItem(_SerdeShape):
+    """
+    Contains information about the errors that occurred when enabling fast
+    snapshot restores.
+    """
+
+    snapshot_id: str | None = ...
+    """The ID of the snapshot."""
+    fast_snapshot_restore_state_errors: (
+        list[EnableFastSnapshotRestoreStateErrorItem] | None
+    ) = ...
+    """The errors."""
+
+@dataclass(kw_only=True)
+class EnableFastSnapshotRestoresInput(_SerdeShape):
+    """Dataclass for EnableFastSnapshotRestoresInput structure."""
+
+    availability_zones: list[str] | None = ...
+    """
+    One or more Availability Zones. For example, `us-east-2a`.
+
+    Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
+    the request, but not both.
+    """
+    availability_zone_ids: list[str] | None = ...
+    """
+    One or more Availability Zone IDs. For example, `use2-az1`.
+
+    Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
+    the request, but not both.
+    """
+    source_snapshot_ids: list[str] | None = ...
+    """
+    The IDs of one or more snapshots. For example, `snap-1234567890abcdef0`.
+    You can specify a snapshot that was shared with you from another Amazon
+    Web Services account.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableFastSnapshotRestoresInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableFastSnapshotRestoresInput`."""
+
+    availability_zones: Sequence[str] | None
+    """
+    One or more Availability Zones. For example, `us-east-2a`.
+
+    Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
+    the request, but not both.
+    """
+    availability_zone_ids: Sequence[str] | None
+    """
+    One or more Availability Zone IDs. For example, `use2-az1`.
+
+    Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
+    the request, but not both.
+    """
+    source_snapshot_ids: Required[Sequence[str]]
+    """
+    The IDs of one or more snapshots. For example, `snap-1234567890abcdef0`.
+    You can specify a snapshot that was shared with you from another Amazon
+    Web Services account.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableFastSnapshotRestoresOutput(_SerdeShape):
+    """Dataclass for EnableFastSnapshotRestoresOutput structure."""
+
+    successful: list[EnableFastSnapshotRestoreSuccessItem] | None = ...
+    """
+    Information about the snapshots for which fast snapshot restores were
+    successfully enabled.
+    """
+    unsuccessful: list[EnableFastSnapshotRestoreErrorItem] | None = ...
+    """
+    Information about the snapshots for which fast snapshot restores could
+    not be enabled.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableFastSnapshotRestoreStateError(_SerdeShape):
+    """Describes an error that occurred when enabling fast snapshot restores."""
+
+    code: str | None = ...
+    """The error code."""
+    message: str | None = ...
+    """The error message."""
+
+@dataclass(kw_only=True)
+class EnableFastSnapshotRestoreStateErrorItem(_SerdeShape):
+    """
+    Contains information about an error that occurred when enabling fast
+    snapshot restores.
+    """
+
+    availability_zone: str | None = ...
+    """The Availability Zone."""
+    availability_zone_id: str | None = ...
+    """The ID of the Availability Zone."""
+    error: EnableFastSnapshotRestoreStateError | None = ...
+    """The error."""
+
+@dataclass(kw_only=True)
+class EnableFastSnapshotRestoreSuccessItem(_SerdeShape):
+    """Describes fast snapshot restores that were successfully enabled."""
+
+    snapshot_id: str | None = ...
+    """The ID of the snapshot."""
+    availability_zone: str | None = ...
+    """The Availability Zone."""
+    availability_zone_id: str | None = ...
+    """The ID of the Availability Zone."""
+    state: str | None = ...
+    """The state of fast snapshot restores."""
+    state_transition_reason: str | None = ...
+    """
+    The reason for the state transition. The possible values are as follows:
+
+    - `Client.UserInitiated` - The state successfully transitioned to
+      `enabling` or `disabling`.
+
+    - `Client.UserInitiated - Lifecycle state transition` - The state
+      successfully transitioned to `optimizing`, `enabled`, or `disabled`.
+    """
+    owner_id: str | None = ...
+    """
+    The ID of the Amazon Web Services account that enabled fast snapshot
+    restores on the snapshot.
+    """
+    owner_alias: str | None = ...
+    """
+    The Amazon Web Services owner alias that enabled fast snapshot restores
+    on the snapshot. This is intended for future use.
+    """
+    enabling_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `enabling` state."""
+    optimizing_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `optimizing` state."""
+    enabled_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `enabled` state."""
+    disabling_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `disabling` state."""
+    disabled_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `disabled` state."""
+
+@dataclass(kw_only=True)
+class EnableImageBlockPublicAccessInput(_SerdeShape):
+    """Dataclass for EnableImageBlockPublicAccessInput structure."""
+
+    image_block_public_access_state: str | None = ...
+    """
+    Specify `block-new-sharing` to enable block public access for AMIs at
+    the account level in the specified Region. This will block any attempt
+    to publicly share your AMIs in the specified Region.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableImageBlockPublicAccessInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableImageBlockPublicAccessInput`."""
+
+    image_block_public_access_state: Required[str]
+    """
+    Specify `block-new-sharing` to enable block public access for AMIs at
+    the account level in the specified Region. This will block any attempt
+    to publicly share your AMIs in the specified Region.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableImageBlockPublicAccessOutput(_SerdeShape):
+    """Dataclass for EnableImageBlockPublicAccessOutput structure."""
+
+    image_block_public_access_state: str | None = ...
+    """
+    Returns `block-new-sharing` if the request succeeds; otherwise, it
+    returns an error.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableImageDeprecationInput(_SerdeShape):
+    """Dataclass for EnableImageDeprecationInput structure."""
+
+    image_id: str | None = ...
+    """The ID of the AMI."""
+    deprecate_at: datetime | None = ...
+    """
+    The date and time to deprecate the AMI, in UTC, in the following format:
+    *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z. If you specify a value for seconds,
+    Amazon EC2 rounds the seconds to the nearest minute.
+
+    You can't specify a date in the past. The upper limit for `DeprecateAt`
+    is 10 years from now, except for public AMIs, where the upper limit is 2
+    years from the creation date.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableImageDeprecationInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableImageDeprecationInput`."""
+
+    image_id: Required[str]
+    """The ID of the AMI."""
+    deprecate_at: Required[datetime]
+    """
+    The date and time to deprecate the AMI, in UTC, in the following format:
+    *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z. If you specify a value for seconds,
+    Amazon EC2 rounds the seconds to the nearest minute.
+
+    You can't specify a date in the past. The upper limit for `DeprecateAt`
+    is 10 years from now, except for public AMIs, where the upper limit is 2
+    years from the creation date.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableImageDeprecationOutput(_SerdeShape):
+    """Dataclass for EnableImageDeprecationOutput structure."""
+
+    return_: bool | None = ...
+    """Returns `true` if the request succeeds; otherwise, it returns an error."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableImageDeregistrationProtectionInput(_SerdeShape):
+    """Dataclass for EnableImageDeregistrationProtectionInput structure."""
+
+    image_id: str | None = ...
+    """The ID of the AMI."""
+    with_cooldown: bool | None = ...
+    """
+    If `true`, enforces deregistration protection for 24 hours after
+    deregistration protection is disabled.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableImageDeregistrationProtectionInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableImageDeregistrationProtectionInput`."""
+
+    image_id: Required[str]
+    """The ID of the AMI."""
+    with_cooldown: bool | None
+    """
+    If `true`, enforces deregistration protection for 24 hours after
+    deregistration protection is disabled.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableImageDeregistrationProtectionOutput(_SerdeShape):
+    """Dataclass for EnableImageDeregistrationProtectionOutput structure."""
+
+    return_: str | None = ...
+    """Returns `true` if the request succeeds; otherwise, it returns an error."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableImageInput(_SerdeShape):
+    """Dataclass for EnableImageInput structure."""
+
+    image_id: str | None = ...
+    """The ID of the AMI."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableImageInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableImageInput`."""
+
+    image_id: Required[str]
+    """The ID of the AMI."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableImageOutput(_SerdeShape):
+    """Dataclass for EnableImageOutput structure."""
+
+    return_: bool | None = ...
+    """Returns `true` if the request succeeds; otherwise, it returns an error."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableInstanceSqlHaStandbyDetectionsInput(_SerdeShape):
+    """Dataclass for EnableInstanceSqlHaStandbyDetectionsInput structure."""
+
+    instance_ids: list[str] | None = ...
+    """
+    The IDs of the instances to enable for SQL Server High Availability
+    standby detection monitoring.
+    """
+    sql_server_credentials: str | None = ...
+    """
+    The ARN of the Secrets Manager secret containing the SQL Server access
+    credentials. The specified secret must contain valid SQL Server
+    credentials for the specified instances. If not specified, deafult local
+    user credentials will be used by the Amazon Web Services Systems Manager
+    agent. To enable instances with different credentials, you must make
+    separate requests.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableInstanceSqlHaStandbyDetectionsInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableInstanceSqlHaStandbyDetectionsInput`."""
+
+    instance_ids: Required[Sequence[str]]
+    """
+    The IDs of the instances to enable for SQL Server High Availability
+    standby detection monitoring.
+    """
+    sql_server_credentials: str | None
+    """
+    The ARN of the Secrets Manager secret containing the SQL Server access
+    credentials. The specified secret must contain valid SQL Server
+    credentials for the specified instances. If not specified, deafult local
+    user credentials will be used by the Amazon Web Services Systems Manager
+    agent. To enable instances with different credentials, you must make
+    separate requests.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableInstanceSqlHaStandbyDetectionsOutput(_SerdeShape):
+    """Dataclass for EnableInstanceSqlHaStandbyDetectionsOutput structure."""
+
+    instances: list[RegisteredInstance] | None = ...
+    """
+    Information about the instances that were enabled for SQL Server High
+    Availability standby detection monitoring.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableIpamInternetRegistryAssociationInput(_SerdeShape):
+    """Dataclass for EnableIpamInternetRegistryAssociationInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: str | None = ...
+    """The ID of the IPAM internet registry association to enable."""
+    rpki_version: str | None = ...
+    """The RPKI version to use from the Parent Response XML."""
+    service_uri: str | None = ...
+    """
+    The RPKI service URI for the publication point from the Parent Response
+    XML.
+    """
+    child_handle: str | None = ...
+    """
+    The child handle for the BPKI certificate hierarchy from the Parent
+    Response XML.
+    """
+    parent_handle: str | None = ...
+    """
+    The parent handle for the BPKI certificate hierarchy from the Parent
+    Response XML.
+    """
+    parent_bpki_ta: str | None = ...
+    """
+    The parent BPKI Trust Anchor certificate in PEM format from the Parent
+    Response XML.
+    """
+    client_token: str | None = ...
+    """
+    A unique, case-sensitive identifier to ensure that the operation
+    completes no more than one time. If this token matches a previous
+    request, the operation ignores the request, but does not return an
+    error.
+
+    This field is autopopulated if not provided.
+    """
+
+class EnableIpamInternetRegistryAssociationInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableIpamInternetRegistryAssociationInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: Required[str]
+    """The ID of the IPAM internet registry association to enable."""
+    rpki_version: Required[str]
+    """The RPKI version to use from the Parent Response XML."""
+    service_uri: Required[str]
+    """
+    The RPKI service URI for the publication point from the Parent Response
+    XML.
+    """
+    child_handle: Required[str]
+    """
+    The child handle for the BPKI certificate hierarchy from the Parent
+    Response XML.
+    """
+    parent_handle: Required[str]
+    """
+    The parent handle for the BPKI certificate hierarchy from the Parent
+    Response XML.
+    """
+    parent_bpki_ta: Required[str]
+    """
+    The parent BPKI Trust Anchor certificate in PEM format from the Parent
+    Response XML.
+    """
+    client_token: str | None
+    """
+    A unique, case-sensitive identifier to ensure that the operation
+    completes no more than one time. If this token matches a previous
+    request, the operation ignores the request, but does not return an
+    error.
+
+    This field is autopopulated if not provided.
+    """
+
+@dataclass(kw_only=True)
+class EnableIpamInternetRegistryAssociationOutput(_SerdeShape):
+    """Dataclass for EnableIpamInternetRegistryAssociationOutput structure."""
+
+    ipam_internet_registry_association: IpamInternetRegistryAssociation | None = ...
+    """Information about the enabled internet registry association."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableIpamOrganizationAdminAccountInput(_SerdeShape):
+    """Dataclass for EnableIpamOrganizationAdminAccountInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    delegated_admin_account_id: str | None = ...
+    """
+    The Organizations member account ID that you want to enable as the IPAM
+    account.
+    """
+
+class EnableIpamOrganizationAdminAccountInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableIpamOrganizationAdminAccountInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    delegated_admin_account_id: Required[str]
+    """
+    The Organizations member account ID that you want to enable as the IPAM
+    account.
+    """
+
+@dataclass(kw_only=True)
+class EnableIpamOrganizationAdminAccountOutput(_SerdeShape):
+    """Dataclass for EnableIpamOrganizationAdminAccountOutput structure."""
+
+    success: bool | None = ...
+    """The result of enabling the IPAM account."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableIpamPolicyInput(_SerdeShape):
+    """Dataclass for EnableIpamPolicyInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_policy_id: str | None = ...
+    """The ID of the IPAM policy to enable."""
+    organization_target_id: str | None = ...
+    """
+    A target can be an individual Amazon Web Services account or an entity
+    within an Amazon Web Services Organization to which an IPAM policy can
+    be applied.
+
+    The ID of the Amazon Web Services Organizations target for which to
+    enable the IPAM policy. This parameter is required only when IPAM is
+    integrated with Amazon Web Services Organizations. When IPAM is not
+    integrated with Amazon Web Services Organizations, omit this parameter
+    and the policy will apply to the current account.
+    """
+
+class EnableIpamPolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableIpamPolicyInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_policy_id: Required[str]
+    """The ID of the IPAM policy to enable."""
+    organization_target_id: str | None
+    """
+    A target can be an individual Amazon Web Services account or an entity
+    within an Amazon Web Services Organization to which an IPAM policy can
+    be applied.
+
+    The ID of the Amazon Web Services Organizations target for which to
+    enable the IPAM policy. This parameter is required only when IPAM is
+    integrated with Amazon Web Services Organizations. When IPAM is not
+    integrated with Amazon Web Services Organizations, omit this parameter
+    and the policy will apply to the current account.
+    """
+
+@dataclass(kw_only=True)
+class EnableIpamPolicyOutput(_SerdeShape):
+    """Dataclass for EnableIpamPolicyOutput structure."""
+
+    ipam_policy_id: str | None = ...
+    """The ID of the IPAM policy that was enabled."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableReachabilityAnalyzerOrganizationSharingInput(_SerdeShape):
+    """
+    Dataclass for EnableReachabilityAnalyzerOrganizationSharingInput
+    structure.
+    """
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableReachabilityAnalyzerOrganizationSharingInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableReachabilityAnalyzerOrganizationSharingInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableReachabilityAnalyzerOrganizationSharingOutput(_SerdeShape):
+    """
+    Dataclass for EnableReachabilityAnalyzerOrganizationSharingOutput
+    structure.
+    """
+
+    return_value: bool | None = ...
+    """Returns `true` if the request succeeds; otherwise, returns an error."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableRouteServerPropagationInput(_SerdeShape):
+    """Dataclass for EnableRouteServerPropagationInput structure."""
+
+    route_server_id: str | None = ...
+    """The ID of the route server for which to enable propagation."""
+    route_table_id: str | None = ...
+    """The ID of the route table to which route server will propagate routes."""
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableRouteServerPropagationInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableRouteServerPropagationInput`."""
+
+    route_server_id: Required[str]
+    """The ID of the route server for which to enable propagation."""
+    route_table_id: Required[str]
+    """The ID of the route table to which route server will propagate routes."""
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableRouteServerPropagationOutput(_SerdeShape):
+    """Dataclass for EnableRouteServerPropagationOutput structure."""
+
+    route_server_propagation: RouteServerPropagation | None = ...
+    """Information about the enabled route server propagation."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableSerialConsoleAccessInput(_SerdeShape):
+    """Dataclass for EnableSerialConsoleAccessInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableSerialConsoleAccessInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableSerialConsoleAccessInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableSerialConsoleAccessOutput(_SerdeShape):
+    """Dataclass for EnableSerialConsoleAccessOutput structure."""
+
+    serial_console_access_enabled: bool | None = ...
+    """
+    If `true`, access to the EC2 serial console of all instances is enabled
+    for your account. If `false`, access to the EC2 serial console of all
+    instances is disabled for your account.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableSnapshotBlockPublicAccessInput(_SerdeShape):
+    """Dataclass for EnableSnapshotBlockPublicAccessInput structure."""
+
+    state: str | None = ...
+    """
+    The mode in which to enable block public access for snapshots for the
+    Region. Specify one of the following values:
+
+    - `block-all-sharing` - Prevents all public sharing of snapshots in the
+      Region. Users in the account will no longer be able to request new
+      public sharing. Additionally, snapshots that are already publicly
+      shared are treated as private and they are no longer publicly
+      available.
+
+    - `block-new-sharing` - Prevents only new public sharing of snapshots in
+      the Region. Users in the account will no longer be able to request new
+      public sharing. However, snapshots that are already publicly shared,
+      remain publicly available.
+
+    `unblocked` is not a valid value for
+    **EnableSnapshotBlockPublicAccess**.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableSnapshotBlockPublicAccessInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableSnapshotBlockPublicAccessInput`."""
+
+    state: Required[str]
+    """
+    The mode in which to enable block public access for snapshots for the
+    Region. Specify one of the following values:
+
+    - `block-all-sharing` - Prevents all public sharing of snapshots in the
+      Region. Users in the account will no longer be able to request new
+      public sharing. Additionally, snapshots that are already publicly
+      shared are treated as private and they are no longer publicly
+      available.
+
+    - `block-new-sharing` - Prevents only new public sharing of snapshots in
+      the Region. Users in the account will no longer be able to request new
+      public sharing. However, snapshots that are already publicly shared,
+      remain publicly available.
+
+    `unblocked` is not a valid value for
+    **EnableSnapshotBlockPublicAccess**.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableSnapshotBlockPublicAccessOutput(_SerdeShape):
+    """Dataclass for EnableSnapshotBlockPublicAccessOutput structure."""
+
+    state: str | None = ...
+    """
+    The state of block public access for snapshots for the account and
+    Region. Returns either `block-all-sharing` or `block-new-sharing` if the
+    request succeeds.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableTransitGatewayRouteTablePropagationInput(_SerdeShape):
+    """Dataclass for EnableTransitGatewayRouteTablePropagationInput structure."""
+
+    transit_gateway_route_table_id: str | None = ...
+    """The ID of the propagation route table."""
+    transit_gateway_attachment_id: str | None = ...
+    """The ID of the attachment."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    transit_gateway_route_table_announcement_id: str | None = ...
+    """The ID of the transit gateway route table announcement."""
+
+class EnableTransitGatewayRouteTablePropagationInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableTransitGatewayRouteTablePropagationInput`."""
+
+    transit_gateway_route_table_id: Required[str]
+    """The ID of the propagation route table."""
+    transit_gateway_attachment_id: str | None
+    """The ID of the attachment."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    transit_gateway_route_table_announcement_id: str | None
+    """The ID of the transit gateway route table announcement."""
+
+@dataclass(kw_only=True)
+class EnableTransitGatewayRouteTablePropagationOutput(_SerdeShape):
+    """Dataclass for EnableTransitGatewayRouteTablePropagationOutput structure."""
+
+    propagation: TransitGatewayPropagation | None = ...
+    """Information about route propagation."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableVgwRoutePropagationInput(_SerdeShape):
+    """Contains the parameters for EnableVgwRoutePropagation."""
+
+    gateway_id: str | None = ...
+    """
+    The ID of the virtual private gateway that is attached to a VPC. The
+    virtual private gateway must be attached to the same VPC that the
+    routing tables are associated with.
+    """
+    route_table_id: str | None = ...
+    """
+    The ID of the route table. The routing table must be associated with the
+    same VPC that the virtual private gateway is attached to.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableVgwRoutePropagationInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableVgwRoutePropagationInput`."""
+
+    gateway_id: Required[str]
+    """
+    The ID of the virtual private gateway that is attached to a VPC. The
+    virtual private gateway must be attached to the same VPC that the
+    routing tables are associated with.
+    """
+    route_table_id: Required[str]
+    """
+    The ID of the route table. The routing table must be associated with the
+    same VPC that the virtual private gateway is attached to.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableVgwRoutePropagationOutput(_SerdeShape):
+    """Dataclass for EnableVgwRoutePropagationOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableVolumeIOInput(_SerdeShape):
+    """Dataclass for EnableVolumeIOInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    volume_id: str | None = ...
+    """The ID of the volume."""
+
+class EnableVolumeIOInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableVolumeIOInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    volume_id: Required[str]
+    """The ID of the volume."""
+
+@dataclass(kw_only=True)
+class EnableVolumeIOOutput(_SerdeShape):
+    """Dataclass for EnableVolumeIOOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableVpcClassicLinkDnsSupportInput(_SerdeShape):
+    """Dataclass for EnableVpcClassicLinkDnsSupportInput structure."""
+
+    vpc_id: str | None = ...
+    """The ID of the VPC."""
+
+class EnableVpcClassicLinkDnsSupportInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableVpcClassicLinkDnsSupportInput`."""
+
+    vpc_id: str | None
+    """The ID of the VPC."""
+
+@dataclass(kw_only=True)
+class EnableVpcClassicLinkDnsSupportOutput(_SerdeShape):
+    """Dataclass for EnableVpcClassicLinkDnsSupportOutput structure."""
+
+    return_: bool | None = ...
+    """Returns `true` if the request succeeds; otherwise, it returns an error."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableVpcClassicLinkInput(_SerdeShape):
+    """Dataclass for EnableVpcClassicLinkInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    vpc_id: str | None = ...
+    """The ID of the VPC."""
+
+class EnableVpcClassicLinkInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableVpcClassicLinkInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    vpc_id: Required[str]
+    """The ID of the VPC."""
+
+@dataclass(kw_only=True)
+class EnableVpcClassicLinkOutput(_SerdeShape):
+    """Dataclass for EnableVpcClassicLinkOutput structure."""
+
+    return_: bool | None = ...
+    """Returns `true` if the request succeeds; otherwise, it returns an error."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnaSrdSpecification(_SerdeShape):
+    """
+    ENA Express uses Amazon Web Services Scalable Reliable Datagram (SRD)
+    technology to increase the maximum bandwidth used per stream and
+    minimize tail latency of network traffic between EC2 instances. With ENA
+    Express, you can communicate between two EC2 instances in the same
+    subnet within the same account, or in different accounts. Both sending
+    and receiving instances must have ENA Express enabled.
+
+    To improve the reliability of network packet delivery, ENA Express
+    reorders network packets on the receiving end by default. However, some
+    UDP-based applications are designed to handle network packets that are
+    out of order to reduce the overhead for packet delivery at the network
+    layer. When ENA Express is enabled, you can specify whether UDP network
+    traffic uses it.
+    """
+
+    ena_srd_enabled: bool | None = ...
+    """Indicates whether ENA Express is enabled for the network interface."""
+    ena_srd_udp_specification: EnaSrdUdpSpecification | None = ...
+    """Configures ENA Express for UDP network traffic."""
+
+class EnaSrdSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `EnaSrdSpecification`."""
+
+    ena_srd_enabled: bool | None
+    """Indicates whether ENA Express is enabled for the network interface."""
+    ena_srd_udp_specification: (
+        EnaSrdUdpSpecification | EnaSrdUdpSpecificationDict | None
+    )
+    """Configures ENA Express for UDP network traffic."""
+
+@dataclass(kw_only=True)
+class EnaSrdSpecificationRequest(_SerdeShape):
+    """
+    Launch instances with ENA Express settings configured from your launch
+    template.
+    """
+
+    ena_srd_enabled: bool | None = ...
+    """
+    Specifies whether ENA Express is enabled for the network interface when
+    you launch an instance.
+    """
+    ena_srd_udp_specification: EnaSrdUdpSpecificationRequest | None = ...
+    """
+    Contains ENA Express settings for UDP network traffic for the network
+    interface attached to the instance.
+    """
+
+class EnaSrdSpecificationRequestDict(TypedDict, total=False):
+    """Dictionary form of `EnaSrdSpecificationRequest`."""
+
+    ena_srd_enabled: bool | None
+    """
+    Specifies whether ENA Express is enabled for the network interface when
+    you launch an instance.
+    """
+    ena_srd_udp_specification: (
+        EnaSrdUdpSpecificationRequest | EnaSrdUdpSpecificationRequestDict | None
+    )
+    """
+    Contains ENA Express settings for UDP network traffic for the network
+    interface attached to the instance.
+    """
+
+@dataclass(kw_only=True)
+class EnaSrdUdpSpecification(_SerdeShape):
+    """
+    ENA Express is compatible with both TCP and UDP transport protocols.
+    When it's enabled, TCP traffic automatically uses it. However, some
+    UDP-based applications are designed to handle network packets that are
+    out of order, without a need for retransmission, such as live video
+    broadcasting or other near-real-time applications. For UDP traffic, you
+    can specify whether to use ENA Express, based on your application
+    environment needs.
+    """
+
+    ena_srd_udp_enabled: bool | None = ...
+    """
+    Indicates whether UDP traffic to and from the instance uses ENA Express.
+    To specify this setting, you must first enable ENA Express.
+    """
+
+class EnaSrdUdpSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `EnaSrdUdpSpecification`."""
+
+    ena_srd_udp_enabled: bool | None
+    """
+    Indicates whether UDP traffic to and from the instance uses ENA Express.
+    To specify this setting, you must first enable ENA Express.
+    """
+
+@dataclass(kw_only=True)
+class EnaSrdUdpSpecificationRequest(_SerdeShape):
+    """
+    Configures ENA Express for UDP network traffic from your launch
+    template.
+    """
+
+    ena_srd_udp_enabled: bool | None = ...
+    """
+    Indicates whether UDP traffic uses ENA Express for your instance. To
+    ensure that UDP traffic can use ENA Express when you launch an instance,
+    you must also set **EnaSrdEnabled** in the
+    **EnaSrdSpecificationRequest** to `true`.
+    """
+
+class EnaSrdUdpSpecificationRequestDict(TypedDict, total=False):
+    """Dictionary form of `EnaSrdUdpSpecificationRequest`."""
+
+    ena_srd_udp_enabled: bool | None
+    """
+    Indicates whether UDP traffic uses ENA Express for your instance. To
+    ensure that UDP traffic can use ENA Express when you launch an instance,
+    you must also set **EnaSrdEnabled** in the
+    **EnaSrdSpecificationRequest** to `true`.
+    """
+
+class EnaSupport(UnknownEnumMixin, StrEnum):
+    UNSUPPORTED = "unsupported"
+    SUPPORTED = "supported"
+    REQUIRED = "required"
+
+@dataclass(kw_only=True)
+class EnclaveOptions(_SerdeShape):
+    """
+    Indicates whether the instance is enabled for Amazon Web Services Nitro
+    Enclaves.
+    """
+
+    enabled: bool | None = ...
+    """
+    If this parameter is set to `true`, the instance is enabled for Amazon
+    Web Services Nitro Enclaves; otherwise, it is not enabled for Amazon Web
+    Services Nitro Enclaves.
+    """
+
+@dataclass(kw_only=True)
+class EnclaveOptionsRequest(_SerdeShape):
+    """
+    Indicates whether the instance is enabled for Amazon Web Services Nitro
+    Enclaves. For more information, see [What is Amazon Web Services Nitro
+    Enclaves?](https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html)
+    in the *Amazon Web Services Nitro Enclaves User Guide*.
+    """
+
+    enabled: bool | None = ...
+    """
+    To enable the instance for Amazon Web Services Nitro Enclaves, set this
+    parameter to `true`.
+    """
+
+class EnclaveOptionsRequestDict(TypedDict, total=False):
+    """Dictionary form of `EnclaveOptionsRequest`."""
+
+    enabled: bool | None
+    """
+    To enable the instance for Amazon Web Services Nitro Enclaves, set this
+    parameter to `true`.
+    """
 
 class EncryptionStateValue(UnknownEnumMixin, StrEnum):
     ENABLING = "enabling"
@@ -998,6 +2670,128 @@ class FailedQueuedPurchaseDeletion(_SerdeShape):
     """The ID of the Reserved Instance."""
 
 @dataclass(kw_only=True)
+class FailoverAvailabilityZone(_SerdeShape):
+    """Describes an Availability Zone by both its name and ID."""
+
+    availability_zone: str | None = ...
+    """The name of the Availability Zone."""
+    availability_zone_id: str | None = ...
+    """The ID of the Availability Zone."""
+
+class FailoverReadiness(UnknownEnumMixin, StrEnum):
+    READY = "ready"
+    NOT_READY = "not-ready"
+    INSUFFICIENT_DATA = "insufficient-data"
+
+@dataclass(kw_only=True)
+class FailoverVolumesInput(_SerdeShape):
+    """Dataclass for FailoverVolumesInput structure."""
+
+    volume_id: str | None = ...
+    """
+    The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's
+    active replica must be in the Availability Zone specified by
+    `SourceActiveAvailabilityZone` or `SourceActiveAvailabilityZoneId`.
+
+    Either `VolumeId` or `InstanceId` must be specified, but not both.
+    """
+    instance_id: str | None = ...
+    """
+    The ID of the instance. The instance must be in the Availability Zone
+    specified by `SourceActiveAvailabilityZone` or
+    `SourceActiveAvailabilityZoneId`. EBS fails over all Multi-AZ volumes
+    that are attached to the instance and have their active replica in the
+    specified Availability Zone.
+
+    Either `VolumeId` or `InstanceId` must be specified, but not both.
+    """
+    source_active_availability_zone: str | None = ...
+    """
+    The name of the Availability Zone that the volume's active replica is
+    in, or that the instance is in. For example, `us-east-1a`.
+
+    Either `SourceActiveAvailabilityZone` or
+    `SourceActiveAvailabilityZoneId` must be specified, but not both.
+    """
+    source_active_availability_zone_id: str | None = ...
+    """
+    The ID of the Availability Zone that the volume's active replica is in,
+    or that the instance is in. For example, `use1-az1`.
+
+    Either `SourceActiveAvailabilityZone` or
+    `SourceActiveAvailabilityZoneId` must be specified, but not both.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class FailoverVolumesInputDict(TypedDict, total=False):
+    """Dictionary form of `FailoverVolumesInput`."""
+
+    volume_id: str | None
+    """
+    The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's
+    active replica must be in the Availability Zone specified by
+    `SourceActiveAvailabilityZone` or `SourceActiveAvailabilityZoneId`.
+
+    Either `VolumeId` or `InstanceId` must be specified, but not both.
+    """
+    instance_id: str | None
+    """
+    The ID of the instance. The instance must be in the Availability Zone
+    specified by `SourceActiveAvailabilityZone` or
+    `SourceActiveAvailabilityZoneId`. EBS fails over all Multi-AZ volumes
+    that are attached to the instance and have their active replica in the
+    specified Availability Zone.
+
+    Either `VolumeId` or `InstanceId` must be specified, but not both.
+    """
+    source_active_availability_zone: str | None
+    """
+    The name of the Availability Zone that the volume's active replica is
+    in, or that the instance is in. For example, `us-east-1a`.
+
+    Either `SourceActiveAvailabilityZone` or
+    `SourceActiveAvailabilityZoneId` must be specified, but not both.
+    """
+    source_active_availability_zone_id: str | None
+    """
+    The ID of the Availability Zone that the volume's active replica is in,
+    or that the instance is in. For example, `use1-az1`.
+
+    Either `SourceActiveAvailabilityZone` or
+    `SourceActiveAvailabilityZoneId` must be specified, but not both.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class FailoverVolumesOutput(_SerdeShape):
+    """Dataclass for FailoverVolumesOutput structure."""
+
+    volume_failovers: list[VolumeFailoverInfo] | None = ...
+    """
+    The failover details for each volume that was failed over, including its
+    volume ID and the Availability Zones that it failed over from and to.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class FastLaunchLaunchTemplateSpecificationRequest(_SerdeShape):
     """
     Request to create a launch template for a Windows fast launch enabled
@@ -1224,6 +3018,15 @@ class FindingsFound(UnknownEnumMixin, StrEnum):
     TRUE = "true"
     FALSE = "false"
     UNKNOWN = "unknown"
+
+class FirewallMode(UnknownEnumMixin, StrEnum):
+    MONITOR = "monitor"
+    ENFORCE = "enforce"
+
+class FirewallOnboardingStatus(UnknownEnumMixin, StrEnum):
+    PENDING = "pending"
+    ACTIVE = "active"
+    DISABLING = "disabling"
 
 @dataclass(kw_only=True)
 class FirewallStatefulRule(_SerdeShape):
@@ -1637,33 +3440,37 @@ class FleetEbsBlockDeviceRequest(_SerdeShape):
     """
     iops: int | None = ...
     """
-    The number of I/O operations per second (IOPS). For `gp3`, `io1`, and
-    `io2` volumes, this represents the number of IOPS that are provisioned
-    for the volume. For `gp2` volumes, this represents the baseline
-    performance of the volume and the rate at which the volume accumulates
-    I/O credits for bursting.
+    The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    that are provisioned for the volume. For `gp2` volumes, this represents
+    the baseline performance of the volume and the rate at which the volume
+    accumulates I/O credits for bursting.
 
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
 
+    - `gp3a`: 1,000 - 80,000 IOPS
+
     - `io1`: 100 - 64,000 IOPS
 
     - `io2`: 100 - 256,000 IOPS
 
-    For `io2` volumes, you can achieve up to 256,000 IOPS on [instances
-    built on the Nitro
+    - `io2a`: 100 - 256,000 IOPS
+
+    For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
+    [instances built on the Nitro
     System](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
     On other instances, you can achieve performance up to 32,000 IOPS.
 
-    This parameter is required for `io1` and `io2` volumes. The default for
-    `gp3` volumes is 3,000 IOPS.
+    This parameter is required for `io1`, `io2`, and `io2a` volumes. The
+    default for `gp3` and `gp3a` volumes is 3,000 IOPS.
     """
     throughput: int | None = ...
     """
     The throughput that the volume supports, in MiB/s.
 
-    This parameter is valid only for `gp3` volumes.
+    This parameter is valid only for `gp3` and `gp3a` volumes.
 
     Valid Range: Minimum value of 125. Maximum value of 2,000.
     """
@@ -1694,9 +3501,13 @@ class FleetEbsBlockDeviceRequest(_SerdeShape):
 
     - `gp3`: 1 - 65,536 GiB
 
+    - `gp3a`: 1 - 65,536 GiB
+
     - `io1`: 4 - 16,384 GiB
 
     - `io2`: 4 - 65,536 GiB
+
+    - `io2a`: 4 - 65,536 GiB
 
     - `st1` and `sc1`: 125 - 16,384 GiB
 
@@ -1707,6 +3518,14 @@ class FleetEbsBlockDeviceRequest(_SerdeShape):
     The volume type. For more information, see [Amazon EBS volume
     types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)
     in the *Amazon EBS User Guide*.
+    """
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfigurationRequest | None
+    ) = ...
+    """
+    The Multi-Availability Zone configuration for the volume. To create a
+    Multi-Availability Zone volume, specify the configuration type and the
+    standby Availability Zone.
     """
 
 class FleetEbsBlockDeviceRequestDict(TypedDict, total=False):
@@ -1768,33 +3587,37 @@ class FleetEbsBlockDeviceRequestDict(TypedDict, total=False):
     """
     iops: int | None
     """
-    The number of I/O operations per second (IOPS). For `gp3`, `io1`, and
-    `io2` volumes, this represents the number of IOPS that are provisioned
-    for the volume. For `gp2` volumes, this represents the baseline
-    performance of the volume and the rate at which the volume accumulates
-    I/O credits for bursting.
+    The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    that are provisioned for the volume. For `gp2` volumes, this represents
+    the baseline performance of the volume and the rate at which the volume
+    accumulates I/O credits for bursting.
 
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
 
+    - `gp3a`: 1,000 - 80,000 IOPS
+
     - `io1`: 100 - 64,000 IOPS
 
     - `io2`: 100 - 256,000 IOPS
 
-    For `io2` volumes, you can achieve up to 256,000 IOPS on [instances
-    built on the Nitro
+    - `io2a`: 100 - 256,000 IOPS
+
+    For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
+    [instances built on the Nitro
     System](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
     On other instances, you can achieve performance up to 32,000 IOPS.
 
-    This parameter is required for `io1` and `io2` volumes. The default for
-    `gp3` volumes is 3,000 IOPS.
+    This parameter is required for `io1`, `io2`, and `io2a` volumes. The
+    default for `gp3` and `gp3a` volumes is 3,000 IOPS.
     """
     throughput: int | None
     """
     The throughput that the volume supports, in MiB/s.
 
-    This parameter is valid only for `gp3` volumes.
+    This parameter is valid only for `gp3` and `gp3a` volumes.
 
     Valid Range: Minimum value of 125. Maximum value of 2,000.
     """
@@ -1825,9 +3648,13 @@ class FleetEbsBlockDeviceRequestDict(TypedDict, total=False):
 
     - `gp3`: 1 - 65,536 GiB
 
+    - `gp3a`: 1 - 65,536 GiB
+
     - `io1`: 4 - 16,384 GiB
 
     - `io2`: 4 - 65,536 GiB
+
+    - `io2a`: 4 - 65,536 GiB
 
     - `st1` and `sc1`: 125 - 16,384 GiB
 
@@ -1838,6 +3665,16 @@ class FleetEbsBlockDeviceRequestDict(TypedDict, total=False):
     The volume type. For more information, see [Amazon EBS volume
     types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)
     in the *Amazon EBS User Guide*.
+    """
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfigurationRequest
+        | MultiAvailabilityZoneVolumeConfigurationRequestDict
+        | None
+    )
+    """
+    The Multi-Availability Zone configuration for the volume. To create a
+    Multi-Availability Zone volume, specify the configuration type and the
+    standby Availability Zone.
     """
 
 class FleetEventType(UnknownEnumMixin, StrEnum):
@@ -5959,6 +7796,16 @@ class GetIpamPolicyAllocationRulesInput(_SerdeShape):
     include:
 
     - Elastic IP addresses
+
+    - Application Load Balancers
+
+    - Amazon RDS
+
+    - NAT gateways in regional availability mode
+
+    - Lambda Network Connector
+
+    - Automated Internet Firewall
     """
     max_results: int | None = ...
     """The maximum number of results to return in a single call."""
@@ -5990,6 +7837,16 @@ class GetIpamPolicyAllocationRulesInputDict(TypedDict, total=False):
     include:
 
     - Elastic IP addresses
+
+    - Application Load Balancers
+
+    - Amazon RDS
+
+    - NAT gateways in regional availability mode
+
+    - Lambda Network Connector
+
+    - Automated Internet Firewall
     """
     max_results: int | None
     """The maximum number of results to return in a single call."""
@@ -6219,2441 +8076,6 @@ class GetIpamPoolCidrsOutput(_SerdeShape):
 
     ipam_pool_cidrs: list[IpamPoolCidr] | None = ...
     """Information about the CIDRs provisioned to an IPAM pool."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamPrefixListResolverRulesInput(_SerdeShape):
-    """Dataclass for GetIpamPrefixListResolverRulesInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_prefix_list_resolver_id: str | None = ...
-    """
-    The ID of the IPAM prefix list resolver whose rules you want to
-    retrieve.
-    """
-    filters: list[Filter] | None = ...
-    """One or more filters to limit the results."""
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetIpamPrefixListResolverRulesInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamPrefixListResolverRulesInput`."""
-
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_prefix_list_resolver_id: Required[str]
-    """
-    The ID of the IPAM prefix list resolver whose rules you want to
-    retrieve.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters to limit the results."""
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetIpamPrefixListResolverRulesOutput(_SerdeShape):
-    """Dataclass for GetIpamPrefixListResolverRulesOutput structure."""
-
-    rules: list[IpamPrefixListResolverRule] | None = ...
-    """The CIDR selection rules for the IPAM prefix list resolver."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamPrefixListResolverVersionEntriesInput(_SerdeShape):
-    """Dataclass for GetIpamPrefixListResolverVersionEntriesInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_prefix_list_resolver_id: str | None = ...
-    """
-    The ID of the IPAM prefix list resolver whose version entries you want
-    to retrieve.
-    """
-    ipam_prefix_list_resolver_version: int | None = ...
-    """
-    The version number of the resolver for which to retrieve CIDR entries.
-    If not specified, the latest version is used.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetIpamPrefixListResolverVersionEntriesInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamPrefixListResolverVersionEntriesInput`."""
-
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_prefix_list_resolver_id: Required[str]
-    """
-    The ID of the IPAM prefix list resolver whose version entries you want
-    to retrieve.
-    """
-    ipam_prefix_list_resolver_version: Required[int]
-    """
-    The version number of the resolver for which to retrieve CIDR entries.
-    If not specified, the latest version is used.
-    """
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetIpamPrefixListResolverVersionEntriesOutput(_SerdeShape):
-    """Dataclass for GetIpamPrefixListResolverVersionEntriesOutput structure."""
-
-    entries: list[IpamPrefixListResolverVersionEntry] | None = ...
-    """The CIDR entries for the specified resolver version."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamPrefixListResolverVersionsInput(_SerdeShape):
-    """Dataclass for GetIpamPrefixListResolverVersionsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_prefix_list_resolver_id: str | None = ...
-    """
-    The ID of the IPAM prefix list resolver whose versions you want to
-    retrieve.
-    """
-    ipam_prefix_list_resolver_versions: list[int] | None = ...
-    """
-    Specific version numbers to retrieve. If not specified, all versions are
-    returned.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    filters: list[Filter] | None = ...
-    """One or more filters to limit the results."""
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetIpamPrefixListResolverVersionsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamPrefixListResolverVersionsInput`."""
-
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_prefix_list_resolver_id: Required[str]
-    """
-    The ID of the IPAM prefix list resolver whose versions you want to
-    retrieve.
-    """
-    ipam_prefix_list_resolver_versions: Sequence[int] | None
-    """
-    Specific version numbers to retrieve. If not specified, all versions are
-    returned.
-    """
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters to limit the results."""
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetIpamPrefixListResolverVersionsOutput(_SerdeShape):
-    """Dataclass for GetIpamPrefixListResolverVersionsOutput structure."""
-
-    ipam_prefix_list_resolver_versions: list[IpamPrefixListResolverVersion] | None = ...
-    """Information about the IPAM prefix list resolver versions."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamResourceCidrsInput(_SerdeShape):
-    """Dataclass for GetIpamResourceCidrsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: list[Filter] | None = ...
-    """
-    One or more filters for the request. For more information about
-    filtering, see [Filtering CLI
-    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    ipam_scope_id: str | None = ...
-    """The ID of the scope that the resource is in."""
-    ipam_pool_id: str | None = ...
-    """The ID of the IPAM pool that the resource is in."""
-    resource_id: str | None = ...
-    """The ID of the resource."""
-    resource_type: str | None = ...
-    """The resource type."""
-    resource_tag: RequestIpamResourceTag | None = ...
-    """The resource tag."""
-    resource_owner: str | None = ...
-    """The ID of the Amazon Web Services account that owns the resource."""
-
-class GetIpamResourceCidrsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamResourceCidrsInput`."""
-
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters for the request. For more information about
-    filtering, see [Filtering CLI
-    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
-    """
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    ipam_scope_id: Required[str]
-    """The ID of the scope that the resource is in."""
-    ipam_pool_id: str | None
-    """The ID of the IPAM pool that the resource is in."""
-    resource_id: str | None
-    """The ID of the resource."""
-    resource_type: str | None
-    """The resource type."""
-    resource_tag: RequestIpamResourceTag | RequestIpamResourceTagDict | None
-    """The resource tag."""
-    resource_owner: str | None
-    """The ID of the Amazon Web Services account that owns the resource."""
-
-@dataclass(kw_only=True)
-class GetIpamResourceCidrsOutput(_SerdeShape):
-    """Dataclass for GetIpamResourceCidrsOutput structure."""
-
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    ipam_resource_cidrs: list[IpamResourceCidr] | None = ...
-    """The resource CIDRs."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamRouteOriginAuthorizationsInput(_SerdeShape):
-    """Dataclass for GetIpamRouteOriginAuthorizationsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: str | None = ...
-    """The ID of the IPAM internet registry association."""
-    cidr: str | None = ...
-    """Filter results to a specific CIDR prefix."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetIpamRouteOriginAuthorizationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamRouteOriginAuthorizationsInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: Required[str]
-    """The ID of the IPAM internet registry association."""
-    cidr: str | None
-    """Filter results to a specific CIDR prefix."""
-    max_results: int | None
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetIpamRouteOriginAuthorizationsOutput(_SerdeShape):
-    """Dataclass for GetIpamRouteOriginAuthorizationsOutput structure."""
-
-    ipam_route_origin_authorizations: (
-        list[IpamRouteOriginAuthorizationInfo] | None
-    ) = ...
-    """The Route Origin Authorizations published to the RPKI."""
-    next_token: str | None = ...
-    """The token to use to retrieve the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamRouteProtectionFindingsInput(_SerdeShape):
-    """Dataclass for GetIpamRouteProtectionFindingsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_id: str | None = ...
-    """The ID of the IPAM to retrieve route protection findings for."""
-    filters: list[Filter] | None = ...
-    """One or more filters to apply to the results."""
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-
-class GetIpamRouteProtectionFindingsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamRouteProtectionFindingsInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_id: Required[str]
-    """The ID of the IPAM to retrieve route protection findings for."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters to apply to the results."""
-    next_token: str | None
-    """The token for the next page of results."""
-    max_results: int | None
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamRouteProtectionFindingsOutput(_SerdeShape):
-    """Dataclass for GetIpamRouteProtectionFindingsOutput structure."""
-
-    ipam_id: str | None = ...
-    """The ID of the IPAM."""
-    route_protection_findings: list[IpamRouteProtectionFinding] | None = ...
-    """The route protection findings."""
-    next_token: str | None = ...
-    """The token to use to retrieve the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamRoutingPolicyRegistrationDeltasInput(_SerdeShape):
-    """Dataclass for GetIpamRoutingPolicyRegistrationDeltasInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: str | None = ...
-    """The ID of the IPAM internet registry association."""
-    delta_id: str | None = ...
-    """Filter results to a specific delta ID."""
-    start_time: datetime | None = ...
-    """The start of the time range to filter deltas by."""
-    end_time: datetime | None = ...
-    """The end of the time range to filter deltas by."""
-    chronological_order: str | None = ...
-    """
-    The chronological order to return results in. Valid values: `forward` |
-    `reverse`.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetIpamRoutingPolicyRegistrationDeltasInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamRoutingPolicyRegistrationDeltasInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: Required[str]
-    """The ID of the IPAM internet registry association."""
-    delta_id: str | None
-    """Filter results to a specific delta ID."""
-    start_time: datetime | None
-    """The start of the time range to filter deltas by."""
-    end_time: datetime | None
-    """The end of the time range to filter deltas by."""
-    chronological_order: str | None
-    """
-    The chronological order to return results in. Valid values: `forward` |
-    `reverse`.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetIpamRoutingPolicyRegistrationDeltasOutput(_SerdeShape):
-    """Dataclass for GetIpamRoutingPolicyRegistrationDeltasOutput structure."""
-
-    ipam_routing_policy_registration_deltas: (
-        list[IpamRoutingPolicyRegistrationDelta] | None
-    ) = ...
-    """The routing policy registration deltas."""
-    next_token: str | None = ...
-    """The token to use to retrieve the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamRoutingPolicyRegistrationsInput(_SerdeShape):
-    """Dataclass for GetIpamRoutingPolicyRegistrationsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: str | None = ...
-    """The ID of the IPAM internet registry association."""
-    cidr: str | None = ...
-    """Filter results to a specific CIDR prefix."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetIpamRoutingPolicyRegistrationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamRoutingPolicyRegistrationsInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: Required[str]
-    """The ID of the IPAM internet registry association."""
-    cidr: str | None
-    """Filter results to a specific CIDR prefix."""
-    max_results: int | None
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetIpamRoutingPolicyRegistrationsOutput(_SerdeShape):
-    """Dataclass for GetIpamRoutingPolicyRegistrationsOutput structure."""
-
-    ipam_routing_policy_registrations: list[IpamRoutingPolicyRegistration] | None = ...
-    """The routing policy registrations."""
-    next_token: str | None = ...
-    """The token to use to retrieve the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetLaunchTemplateDataInput(_SerdeShape):
-    """Dataclass for GetLaunchTemplateDataInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_id: str | None = ...
-    """The ID of the instance."""
-
-class GetLaunchTemplateDataInputDict(TypedDict, total=False):
-    """Dictionary form of `GetLaunchTemplateDataInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_id: Required[str]
-    """The ID of the instance."""
-
-@dataclass(kw_only=True)
-class GetLaunchTemplateDataOutput(_SerdeShape):
-    """Dataclass for GetLaunchTemplateDataOutput structure."""
-
-    launch_template_data: ResponseLaunchTemplateData | None = ...
-    """The instance data."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetManagedPrefixListAssociationsInput(_SerdeShape):
-    """Dataclass for GetManagedPrefixListAssociationsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    prefix_list_id: str | None = ...
-    """The ID of the prefix list."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetManagedPrefixListAssociationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetManagedPrefixListAssociationsInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    prefix_list_id: Required[str]
-    """The ID of the prefix list."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetManagedPrefixListAssociationsOutput(_SerdeShape):
-    """Dataclass for GetManagedPrefixListAssociationsOutput structure."""
-
-    prefix_list_associations: list[PrefixListAssociation] | None = ...
-    """Information about the associations."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetManagedPrefixListEntriesInput(_SerdeShape):
-    """Dataclass for GetManagedPrefixListEntriesInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    prefix_list_id: str | None = ...
-    """The ID of the prefix list."""
-    target_version: int | None = ...
-    """
-    The version of the prefix list for which to return the entries. The
-    default is the current version.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetManagedPrefixListEntriesInputDict(TypedDict, total=False):
-    """Dictionary form of `GetManagedPrefixListEntriesInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    prefix_list_id: Required[str]
-    """The ID of the prefix list."""
-    target_version: int | None
-    """
-    The version of the prefix list for which to return the entries. The
-    default is the current version.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetManagedPrefixListEntriesOutput(_SerdeShape):
-    """Dataclass for GetManagedPrefixListEntriesOutput structure."""
-
-    entries: list[PrefixListEntry] | None = ...
-    """Information about the prefix list entries."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetManagedResourceVisibilityInput(_SerdeShape):
-    """Dataclass for GetManagedResourceVisibilityInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetManagedResourceVisibilityInputDict(TypedDict, total=False):
-    """Dictionary form of `GetManagedResourceVisibilityInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetManagedResourceVisibilityOutput(_SerdeShape):
-    """Dataclass for GetManagedResourceVisibilityOutput structure."""
-
-    visibility: ManagedResourceVisibilitySettings | None = ...
-    """The managed resource visibility settings for the account."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetNetworkingFlexCostAllocationPolicyVersionsInput(_SerdeShape):
-    """
-    Dataclass for GetNetworkingFlexCostAllocationPolicyVersionsInput
-    structure.
-    """
-
-    fca_policy_id: str | None = ...
-    """The ID of the flex cost allocation policy. This parameter is required."""
-    versions_to_include: list[int] | None = ...
-    """The policy versions to include in the results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetNetworkingFlexCostAllocationPolicyVersionsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetNetworkingFlexCostAllocationPolicyVersionsInput`."""
-
-    fca_policy_id: Required[str]
-    """The ID of the flex cost allocation policy. This parameter is required."""
-    versions_to_include: Sequence[int] | None
-    """The policy versions to include in the results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetNetworkingFlexCostAllocationPolicyVersionsOutput(_SerdeShape):
-    """
-    Dataclass for GetNetworkingFlexCostAllocationPolicyVersionsOutput
-    structure.
-    """
-
-    fca_policy_versions: list[FlexCostAllocationPolicyVersion] | None = ...
-    """Information about the policy versions."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetNetworkInsightsAccessScopeAnalysisFindingsInput(_SerdeShape):
-    """
-    Dataclass for GetNetworkInsightsAccessScopeAnalysisFindingsInput
-    structure.
-    """
-
-    network_insights_access_scope_analysis_id: str | None = ...
-    """The ID of the Network Access Scope analysis."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetNetworkInsightsAccessScopeAnalysisFindingsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetNetworkInsightsAccessScopeAnalysisFindingsInput`."""
-
-    network_insights_access_scope_analysis_id: Required[str]
-    """The ID of the Network Access Scope analysis."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetNetworkInsightsAccessScopeAnalysisFindingsOutput(_SerdeShape):
-    """
-    Dataclass for GetNetworkInsightsAccessScopeAnalysisFindingsOutput
-    structure.
-    """
-
-    network_insights_access_scope_analysis_id: str | None = ...
-    """The ID of the Network Access Scope analysis."""
-    analysis_status: str | None = ...
-    """The status of Network Access Scope Analysis."""
-    analysis_findings: list[AccessScopeAnalysisFinding] | None = ...
-    """The findings associated with Network Access Scope Analysis."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetNetworkInsightsAccessScopeContentInput(_SerdeShape):
-    """Dataclass for GetNetworkInsightsAccessScopeContentInput structure."""
-
-    network_insights_access_scope_id: str | None = ...
-    """The ID of the Network Access Scope."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetNetworkInsightsAccessScopeContentInputDict(TypedDict, total=False):
-    """Dictionary form of `GetNetworkInsightsAccessScopeContentInput`."""
-
-    network_insights_access_scope_id: Required[str]
-    """The ID of the Network Access Scope."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetNetworkInsightsAccessScopeContentOutput(_SerdeShape):
-    """Dataclass for GetNetworkInsightsAccessScopeContentOutput structure."""
-
-    network_insights_access_scope_content: (
-        NetworkInsightsAccessScopeContent | None
-    ) = ...
-    """The Network Access Scope content."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetPasswordDataInput(_SerdeShape):
-    """Dataclass for GetPasswordDataInput structure."""
-
-    instance_id: str | None = ...
-    """The ID of the Windows instance."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetPasswordDataInputDict(TypedDict, total=False):
-    """Dictionary form of `GetPasswordDataInput`."""
-
-    instance_id: Required[str]
-    """The ID of the Windows instance."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetPasswordDataOutput(_SerdeShape):
-    """Dataclass for GetPasswordDataOutput structure."""
-
-    instance_id: str | None = ...
-    """The ID of the Windows instance."""
-    timestamp: datetime | None = ...
-    """The time the data was last updated."""
-    password_data: str | None = ...
-    """
-    The password of the instance. Returns an empty string if the password is
-    not available.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetReservedInstancesExchangeQuoteInput(_SerdeShape):
-    """Contains the parameters for GetReservedInstanceExchangeQuote."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    reserved_instance_ids: list[str] | None = ...
-    """The IDs of the Convertible Reserved Instances to exchange."""
-    target_configurations: list[TargetConfigurationRequest] | None = ...
-    """
-    The configuration of the target Convertible Reserved Instance to
-    exchange for your current Convertible Reserved Instances.
-    """
-
-class GetReservedInstancesExchangeQuoteInputDict(TypedDict, total=False):
-    """Dictionary form of `GetReservedInstancesExchangeQuoteInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    reserved_instance_ids: Required[Sequence[str]]
-    """The IDs of the Convertible Reserved Instances to exchange."""
-    target_configurations: (
-        Sequence[TargetConfigurationRequest | TargetConfigurationRequestDict] | None
-    )
-    """
-    The configuration of the target Convertible Reserved Instance to
-    exchange for your current Convertible Reserved Instances.
-    """
-
-@dataclass(kw_only=True)
-class GetReservedInstancesExchangeQuoteOutput(_SerdeShape):
-    """Contains the output of GetReservedInstancesExchangeQuote."""
-
-    currency_code: str | None = ...
-    """The currency of the transaction."""
-    is_valid_exchange: bool | None = ...
-    """
-    If `true`, the exchange is valid. If `false`, the exchange cannot be
-    completed.
-    """
-    output_reserved_instances_will_expire_at: datetime | None = ...
-    """The new end date of the reservation term."""
-    payment_due: str | None = ...
-    """The total true upfront charge for the exchange."""
-    reserved_instance_value_rollup: ReservationValue | None = ...
-    """The cost associated with the Reserved Instance."""
-    reserved_instance_value_set: list[ReservedInstanceReservationValue] | None = ...
-    """The configuration of your Convertible Reserved Instances."""
-    target_configuration_value_rollup: ReservationValue | None = ...
-    """The cost associated with the Reserved Instance."""
-    target_configuration_value_set: list[TargetReservationValue] | None = ...
-    """The values of the target Convertible Reserved Instances."""
-    validation_failure_reason: str | None = ...
-    """Describes the reason why the exchange cannot be completed."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetRouteServerAssociationsInput(_SerdeShape):
-    """Dataclass for GetRouteServerAssociationsInput structure."""
-
-    route_server_id: str | None = ...
-    """The ID of the route server for which to get association information."""
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetRouteServerAssociationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetRouteServerAssociationsInput`."""
-
-    route_server_id: Required[str]
-    """The ID of the route server for which to get association information."""
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetRouteServerAssociationsOutput(_SerdeShape):
-    """Dataclass for GetRouteServerAssociationsOutput structure."""
-
-    route_server_associations: list[RouteServerAssociation] | None = ...
-    """Information about the associations for the specified route server."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetRouteServerPropagationsInput(_SerdeShape):
-    """Dataclass for GetRouteServerPropagationsInput structure."""
-
-    route_server_id: str | None = ...
-    """The ID of the route server for which to get propagation information."""
-    route_table_id: str | None = ...
-    """The ID of the route table for which to get propagation information."""
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetRouteServerPropagationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetRouteServerPropagationsInput`."""
-
-    route_server_id: Required[str]
-    """The ID of the route server for which to get propagation information."""
-    route_table_id: str | None
-    """The ID of the route table for which to get propagation information."""
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetRouteServerPropagationsOutput(_SerdeShape):
-    """Dataclass for GetRouteServerPropagationsOutput structure."""
-
-    route_server_propagations: list[RouteServerPropagation] | None = ...
-    """Information about the route propagations for the specified route server."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetRouteServerRoutingDatabaseInput(_SerdeShape):
-    """Dataclass for GetRouteServerRoutingDatabaseInput structure."""
-
-    route_server_id: str | None = ...
-    """The ID of the route server for which to get the routing database."""
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    max_results: int | None = ...
-    """
-    The maximum number of routing database entries to return in a single
-    response.
-    """
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: list[Filter] | None = ...
-    """Filters to apply to the routing database query."""
-
-class GetRouteServerRoutingDatabaseInputDict(TypedDict, total=False):
-    """Dictionary form of `GetRouteServerRoutingDatabaseInput`."""
-
-    route_server_id: Required[str]
-    """The ID of the route server for which to get the routing database."""
-    next_token: str | None
-    """The token for the next page of results."""
-    max_results: int | None
-    """
-    The maximum number of routing database entries to return in a single
-    response.
-    """
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """Filters to apply to the routing database query."""
-
-@dataclass(kw_only=True)
-class GetRouteServerRoutingDatabaseOutput(_SerdeShape):
-    """Dataclass for GetRouteServerRoutingDatabaseOutput structure."""
-
-    are_routes_persisted: bool | None = ...
-    """Indicates whether routes are being persisted in the routing database."""
-    routes: list[RouteServerRoute] | None = ...
-    """The collection of routes in the route server's routing database."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetSecurityGroupsForVpcInput(_SerdeShape):
-    """Dataclass for GetSecurityGroupsForVpcInput structure."""
-
-    vpc_id: str | None = ...
-    """The VPC ID where the security group can be used."""
-    next_token: str | None = ...
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    filters: list[Filter] | None = ...
-    """
-    The filters. If using multiple filters, the results include security
-    groups which match all filters.
-
-    - `group-id`: The security group ID.
-
-    - `description`: The security group's description.
-
-    - `group-name`: The security group name.
-
-    - `owner-id`: The security group owner ID.
-
-    - `primary-vpc-id`: The VPC ID in which the security group was created.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetSecurityGroupsForVpcInputDict(TypedDict, total=False):
-    """Dictionary form of `GetSecurityGroupsForVpcInput`."""
-
-    vpc_id: Required[str]
-    """The VPC ID where the security group can be used."""
-    next_token: str | None
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    The filters. If using multiple filters, the results include security
-    groups which match all filters.
-
-    - `group-id`: The security group ID.
-
-    - `description`: The security group's description.
-
-    - `group-name`: The security group name.
-
-    - `owner-id`: The security group owner ID.
-
-    - `primary-vpc-id`: The VPC ID in which the security group was created.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetSecurityGroupsForVpcOutput(_SerdeShape):
-    """Dataclass for GetSecurityGroupsForVpcOutput structure."""
-
-    next_token: str | None = ...
-    """
-    The token to include in another request to get the next page of items.
-    This value is `null` when there are no more items to return.
-    """
-    security_group_for_vpcs: list[SecurityGroupForVpc] | None = ...
-    """The security group that can be used by interfaces in the VPC."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetSerialConsoleAccessStatusInput(_SerdeShape):
-    """Dataclass for GetSerialConsoleAccessStatusInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetSerialConsoleAccessStatusInputDict(TypedDict, total=False):
-    """Dictionary form of `GetSerialConsoleAccessStatusInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetSerialConsoleAccessStatusOutput(_SerdeShape):
-    """Dataclass for GetSerialConsoleAccessStatusOutput structure."""
-
-    serial_console_access_enabled: bool | None = ...
-    """
-    If `true`, access to the EC2 serial console of all instances is enabled
-    for your account. If `false`, access to the EC2 serial console of all
-    instances is disabled for your account.
-    """
-    managed_by: str | None = ...
-    """
-    The entity that manages access to the serial console. Possible values
-    include:
-
-    - `account` - Access is managed by the account.
-
-    - `declarative-policy` - Access is managed by a declarative policy and
-      can't be modified by the account.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetSnapshotBlockPublicAccessStateInput(_SerdeShape):
-    """Dataclass for GetSnapshotBlockPublicAccessStateInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetSnapshotBlockPublicAccessStateInputDict(TypedDict, total=False):
-    """Dictionary form of `GetSnapshotBlockPublicAccessStateInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetSnapshotBlockPublicAccessStateOutput(_SerdeShape):
-    """Dataclass for GetSnapshotBlockPublicAccessStateOutput structure."""
-
-    state: str | None = ...
-    """
-    The current state of block public access for snapshots. Possible values
-    include:
-
-    - `block-all-sharing` - All public sharing of snapshots is blocked.
-      Users in the account can't request new public sharing. Additionally,
-      snapshots that were already publicly shared are treated as private and
-      are not publicly available.
-
-    - `block-new-sharing` - Only new public sharing of snapshots is blocked.
-      Users in the account can't request new public sharing. However,
-      snapshots that were already publicly shared, remain publicly
-      available.
-
-    - `unblocked` - Public sharing is not blocked. Users can publicly share
-      snapshots.
-    """
-    managed_by: str | None = ...
-    """
-    The entity that manages the state for block public access for snapshots.
-    Possible values include:
-
-    - `account` - The state is managed by the account.
-
-    - `declarative-policy` - The state is managed by a declarative policy
-      and can't be modified by the account.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetSpotPlacementScoresInput(_SerdeShape):
-    """Dataclass for GetSpotPlacementScoresInput structure."""
-
-    instance_types: list[str] | None = ...
-    """
-    The instance types. We recommend that you specify at least three
-    instance types. If you specify one or two instance types, or specify
-    variations of a single instance type (for example, an `m3.xlarge` with
-    and without instance storage), the returned placement score will always
-    be low.
-
-    If you specify `InstanceTypes`, you can't specify
-    `InstanceRequirementsWithMetadata`.
-    """
-    target_capacity: int | None = ...
-    """The target capacity."""
-    target_capacity_unit_type: str | None = ...
-    """The unit for the target capacity."""
-    single_availability_zone: bool | None = ...
-    """
-    Specify `true` so that the response returns a list of scored
-    Availability Zones. Otherwise, the response returns a list of scored
-    Regions.
-
-    A list of scored Availability Zones is useful if you want to launch all
-    of your Spot capacity into a single Availability Zone.
-    """
-    region_names: list[str] | None = ...
-    """
-    The Regions used to narrow down the list of Regions to be scored. Enter
-    the Region code, for example, `us-east-1`.
-    """
-    instance_requirements_with_metadata: (
-        InstanceRequirementsWithMetadataRequest | None
-    ) = ...
-    """
-    The attributes for the instance types. When you specify instance
-    attributes, Amazon EC2 will identify instance types with those
-    attributes.
-
-    If you specify `InstanceRequirementsWithMetadata`, you can't specify
-    `InstanceTypes`.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None = ...
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    include_local_zones: bool | None = ...
-    """
-    Specify `true` so that the response returns scores that include Local
-    Zones. Otherwise, the response ignores Local Zones.
-
-    When you request regional scores, Local Zone capacity counts toward its
-    parent Region.
-    """
-
-class GetSpotPlacementScoresInputDict(TypedDict, total=False):
-    """Dictionary form of `GetSpotPlacementScoresInput`."""
-
-    instance_types: Sequence[str] | None
-    """
-    The instance types. We recommend that you specify at least three
-    instance types. If you specify one or two instance types, or specify
-    variations of a single instance type (for example, an `m3.xlarge` with
-    and without instance storage), the returned placement score will always
-    be low.
-
-    If you specify `InstanceTypes`, you can't specify
-    `InstanceRequirementsWithMetadata`.
-    """
-    target_capacity: Required[int]
-    """The target capacity."""
-    target_capacity_unit_type: str | None
-    """The unit for the target capacity."""
-    single_availability_zone: bool | None
-    """
-    Specify `true` so that the response returns a list of scored
-    Availability Zones. Otherwise, the response returns a list of scored
-    Regions.
-
-    A list of scored Availability Zones is useful if you want to launch all
-    of your Spot capacity into a single Availability Zone.
-    """
-    region_names: Sequence[str] | None
-    """
-    The Regions used to narrow down the list of Regions to be scored. Enter
-    the Region code, for example, `us-east-1`.
-    """
-    instance_requirements_with_metadata: (
-        InstanceRequirementsWithMetadataRequest
-        | InstanceRequirementsWithMetadataRequestDict
-        | None
-    )
-    """
-    The attributes for the instance types. When you specify instance
-    attributes, Amazon EC2 will identify instance types with those
-    attributes.
-
-    If you specify `InstanceRequirementsWithMetadata`, you can't specify
-    `InstanceTypes`.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    include_local_zones: bool | None
-    """
-    Specify `true` so that the response returns scores that include Local
-    Zones. Otherwise, the response ignores Local Zones.
-
-    When you request regional scores, Local Zone capacity counts toward its
-    parent Region.
-    """
-
-@dataclass(kw_only=True)
-class GetSpotPlacementScoresOutput(_SerdeShape):
-    """Dataclass for GetSpotPlacementScoresOutput structure."""
-
-    spot_placement_scores: list[SpotPlacementScore] | None = ...
-    """
-    The Spot placement score for the top 10 Regions or Availability Zones,
-    scored on a scale from 1 to 10. Each score  reflects how likely it is
-    that each Region or Availability Zone will succeed at fulfilling the
-    specified target capacity  *at the time of the Spot placement score
-    request*. A score of `10` means that your Spot capacity request is
-    highly likely to succeed in that Region or Availability Zone.
-
-    If you request a Spot placement score for Regions, a high score assumes
-    that your fleet request will be configured to use all Availability Zones
-    and the `capacity-optimized` allocation strategy. If you request a Spot
-    placement score for Availability Zones, a high score assumes that your
-    fleet request will be configured to use a single Availability Zone and
-    the `capacity-optimized` allocation strategy.
-
-    Different  Regions or Availability Zones might return the same score.
-
-    Note:
-        The Spot placement score serves as a recommendation only. No score
-        guarantees that your Spot request will be fully or partially fulfilled.
-    """
-    next_token: str | None = ...
-    """
-    The token to include in another request to get the next page of items.
-    This value is `null` when there are no more items to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetSubnetCidrReservationsInput(_SerdeShape):
-    """Dataclass for GetSubnetCidrReservationsInput structure."""
-
-    filters: list[Filter] | None = ...
-    """
-    One or more filters.
-
-    - `reservationType` - The type of reservation (`prefix` | `explicit`).
-
-    - `subnet-id` - The ID of the subnet.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
-    """
-    subnet_id: str | None = ...
-    """The ID of the subnet."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-
-class GetSubnetCidrReservationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetSubnetCidrReservationsInput`."""
-
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters.
-
-    - `reservationType` - The type of reservation (`prefix` | `explicit`).
-
-    - `subnet-id` - The ID of the subnet.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
-    """
-    subnet_id: Required[str]
-    """The ID of the subnet."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-
-@dataclass(kw_only=True)
-class GetSubnetCidrReservationsOutput(_SerdeShape):
-    """Dataclass for GetSubnetCidrReservationsOutput structure."""
-
-    subnet_ipv4_cidr_reservations: list[SubnetCidrReservation] | None = ...
-    """Information about the IPv4 subnet CIDR reservations."""
-    subnet_ipv6_cidr_reservations: list[SubnetCidrReservation] | None = ...
-    """Information about the IPv6 subnet CIDR reservations."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayAttachmentNatConfigurationInput(_SerdeShape):
-    """
-    Dataclass for GetTransitGatewayAttachmentNatConfigurationInput
-    structure.
-    """
-
-    transit_gateway_attachment_id: str | None = ...
-    """The ID of the transit gateway attachment."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetTransitGatewayAttachmentNatConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `GetTransitGatewayAttachmentNatConfigurationInput`."""
-
-    transit_gateway_attachment_id: Required[str]
-    """The ID of the transit gateway attachment."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayAttachmentNatConfigurationOutput(_SerdeShape):
-    """
-    Dataclass for GetTransitGatewayAttachmentNatConfigurationOutput
-    structure.
-    """
-
-    transit_gateway_attachment_id: str | None = ...
-    """The ID of the transit gateway attachment."""
-    nat_gateway_support: str | None = ...
-    """The state of NAT gateway support for the attachment."""
-    nat_system_route_support: str | None = ...
-    """
-    Specifies whether the transit gateway installs routes for the NAT CIDRs
-    in the route tables to which the attachment propagates.
-    """
-    nat_gateway_rules: list[TransitGatewayNatRule] | None = ...
-    """The NAT gateway rules for the attachment."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayAttachmentPropagationsInput(_SerdeShape):
-    """Dataclass for GetTransitGatewayAttachmentPropagationsInput structure."""
-
-    transit_gateway_attachment_id: str | None = ...
-    """The ID of the attachment."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `transit-gateway-route-table-id` - The ID of the transit gateway route
-      table.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetTransitGatewayAttachmentPropagationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetTransitGatewayAttachmentPropagationsInput`."""
-
-    transit_gateway_attachment_id: Required[str]
-    """The ID of the attachment."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `transit-gateway-route-table-id` - The ID of the transit gateway route
-      table.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayAttachmentPropagationsOutput(_SerdeShape):
-    """Dataclass for GetTransitGatewayAttachmentPropagationsOutput structure."""
-
-    transit_gateway_attachment_propagations: (
-        list[TransitGatewayAttachmentPropagation] | None
-    ) = ...
-    """Information about the propagation route tables."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayMeteringPolicyEntriesInput(_SerdeShape):
-    """Dataclass for GetTransitGatewayMeteringPolicyEntriesInput structure."""
-
-    transit_gateway_metering_policy_id: str | None = ...
-    """The ID of the transit gateway metering policy to retrieve entries for."""
-    filters: list[Filter] | None = ...
-    """One or more filters to apply when retrieving metering policy entries."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetTransitGatewayMeteringPolicyEntriesInputDict(TypedDict, total=False):
-    """Dictionary form of `GetTransitGatewayMeteringPolicyEntriesInput`."""
-
-    transit_gateway_metering_policy_id: Required[str]
-    """The ID of the transit gateway metering policy to retrieve entries for."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters to apply when retrieving metering policy entries."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayMeteringPolicyEntriesOutput(_SerdeShape):
-    """Dataclass for GetTransitGatewayMeteringPolicyEntriesOutput structure."""
-
-    transit_gateway_metering_policy_entries: (
-        list[TransitGatewayMeteringPolicyEntry] | None
-    ) = ...
-    """Information about the transit gateway metering policy entries."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayMulticastDomainAssociationsInput(_SerdeShape):
-    """
-    Dataclass for GetTransitGatewayMulticastDomainAssociationsInput
-    structure.
-    """
-
-    transit_gateway_multicast_domain_id: str | None = ...
-    """The ID of the transit gateway multicast domain."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The type of resource. The valid value is: `vpc`.
-
-    - `state` - The state of the subnet association. Valid values are
-      `associated` | `associating` | `disassociated` | `disassociating`.
-
-    - `subnet-id` - The ID of the subnet.
-
-    - `transit-gateway-attachment-id` - The id of the transit gateway
-      attachment.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetTransitGatewayMulticastDomainAssociationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetTransitGatewayMulticastDomainAssociationsInput`."""
-
-    transit_gateway_multicast_domain_id: Required[str]
-    """The ID of the transit gateway multicast domain."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The type of resource. The valid value is: `vpc`.
-
-    - `state` - The state of the subnet association. Valid values are
-      `associated` | `associating` | `disassociated` | `disassociating`.
-
-    - `subnet-id` - The ID of the subnet.
-
-    - `transit-gateway-attachment-id` - The id of the transit gateway
-      attachment.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayMulticastDomainAssociationsOutput(_SerdeShape):
-    """
-    Dataclass for GetTransitGatewayMulticastDomainAssociationsOutput
-    structure.
-    """
-
-    multicast_domain_associations: (
-        list[TransitGatewayMulticastDomainAssociation] | None
-    ) = ...
-    """Information about the multicast domain associations."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayPolicyTableAssociationsInput(_SerdeShape):
-    """Dataclass for GetTransitGatewayPolicyTableAssociationsInput structure."""
-
-    transit_gateway_policy_table_id: str | None = ...
-    """The ID of the transit gateway policy table."""
-    filters: list[Filter] | None = ...
-    """The filters associated with the transit gateway policy table."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetTransitGatewayPolicyTableAssociationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetTransitGatewayPolicyTableAssociationsInput`."""
-
-    transit_gateway_policy_table_id: Required[str]
-    """The ID of the transit gateway policy table."""
-    filters: Sequence[Filter | FilterDict] | None
-    """The filters associated with the transit gateway policy table."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayPolicyTableAssociationsOutput(_SerdeShape):
-    """Dataclass for GetTransitGatewayPolicyTableAssociationsOutput structure."""
-
-    associations: list[TransitGatewayPolicyTableAssociation] | None = ...
-    """Returns details about the transit gateway policy table association."""
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayPolicyTableEntriesInput(_SerdeShape):
-    """Dataclass for GetTransitGatewayPolicyTableEntriesInput structure."""
-
-    transit_gateway_policy_table_id: str | None = ...
-    """The ID of the transit gateway policy table."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `policy-rule-number` - The rule number for the transit gateway policy
-      table entry.
-
-    - `target-route-table-id` - The ID of the target route table.
-
-    - `policy-rule.source-ip` - The source CIDR block for the policy rule.
-
-    - `policy-rule.destination-ip` - The destination CIDR block for the
-      policy rule.
-
-    - `policy-rule.source-port` - The source port or port range for the
-      policy rule.
-
-    - `policy-rule.destination-port` - The destination port or port range
-      for the policy rule.
-
-    - `policy-rule.protocol` - The protocol for the policy rule.
-
-    - `policy-rule.meta-data.key` - The metadata key for the policy rule.
-
-    - `policy-rule.meta-data.value` - The metadata value for the policy
-      rule.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetTransitGatewayPolicyTableEntriesInputDict(TypedDict, total=False):
-    """Dictionary form of `GetTransitGatewayPolicyTableEntriesInput`."""
-
-    transit_gateway_policy_table_id: Required[str]
-    """The ID of the transit gateway policy table."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `policy-rule-number` - The rule number for the transit gateway policy
-      table entry.
-
-    - `target-route-table-id` - The ID of the target route table.
-
-    - `policy-rule.source-ip` - The source CIDR block for the policy rule.
-
-    - `policy-rule.destination-ip` - The destination CIDR block for the
-      policy rule.
-
-    - `policy-rule.source-port` - The source port or port range for the
-      policy rule.
-
-    - `policy-rule.destination-port` - The destination port or port range
-      for the policy rule.
-
-    - `policy-rule.protocol` - The protocol for the policy rule.
-
-    - `policy-rule.meta-data.key` - The metadata key for the policy rule.
-
-    - `policy-rule.meta-data.value` - The metadata value for the policy
-      rule.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayPolicyTableEntriesOutput(_SerdeShape):
-    """Dataclass for GetTransitGatewayPolicyTableEntriesOutput structure."""
-
-    transit_gateway_policy_table_entries: (
-        list[TransitGatewayPolicyTableEntry] | None
-    ) = ...
-    """The entries for the transit gateway policy table."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayPrefixListReferencesInput(_SerdeShape):
-    """Dataclass for GetTransitGatewayPrefixListReferencesInput structure."""
-
-    transit_gateway_route_table_id: str | None = ...
-    """The ID of the transit gateway route table."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `attachment.resource-id` - The ID of the resource for the attachment.
-
-    - `attachment.resource-type` - The type of resource for the attachment.
-      Valid values are `vpc` | `vpn` | `direct-connect-gateway` |
-      `peering`.
-
-    - `attachment.transit-gateway-attachment-id` - The ID of the attachment.
-
-    - `is-blackhole` - Whether traffic matching the route is blocked (`true`
-      | `false`).
-
-    - `prefix-list-id` - The ID of the prefix list.
-
-    - `prefix-list-owner-id` - The ID of the owner of the prefix list.
-
-    - `state` - The state of the prefix list reference (`pending` |
-      `available` | `modifying` | `deleting`).
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetTransitGatewayPrefixListReferencesInputDict(TypedDict, total=False):
-    """Dictionary form of `GetTransitGatewayPrefixListReferencesInput`."""
-
-    transit_gateway_route_table_id: Required[str]
-    """The ID of the transit gateway route table."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `attachment.resource-id` - The ID of the resource for the attachment.
-
-    - `attachment.resource-type` - The type of resource for the attachment.
-      Valid values are `vpc` | `vpn` | `direct-connect-gateway` |
-      `peering`.
-
-    - `attachment.transit-gateway-attachment-id` - The ID of the attachment.
-
-    - `is-blackhole` - Whether traffic matching the route is blocked (`true`
-      | `false`).
-
-    - `prefix-list-id` - The ID of the prefix list.
-
-    - `prefix-list-owner-id` - The ID of the owner of the prefix list.
-
-    - `state` - The state of the prefix list reference (`pending` |
-      `available` | `modifying` | `deleting`).
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayPrefixListReferencesOutput(_SerdeShape):
-    """Dataclass for GetTransitGatewayPrefixListReferencesOutput structure."""
-
-    transit_gateway_prefix_list_references: (
-        list[TransitGatewayPrefixListReference] | None
-    ) = ...
-    """Information about the prefix list references."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayRouteTableAssociationsInput(_SerdeShape):
-    """Dataclass for GetTransitGatewayRouteTableAssociationsInput structure."""
-
-    transit_gateway_route_table_id: str | None = ...
-    """The ID of the transit gateway route table."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
-      | `direct-connect-gateway` | `peering` | `connect`.
-
-    - `transit-gateway-attachment-id` - The ID of the attachment.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class GetTransitGatewayRouteTableAssociationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetTransitGatewayRouteTableAssociationsInput`."""
-
-    transit_gateway_route_table_id: Required[str]
-    """The ID of the transit gateway route table."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
-      | `direct-connect-gateway` | `peering` | `connect`.
-
-    - `transit-gateway-attachment-id` - The ID of the attachment.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class GetTransitGatewayRouteTableAssociationsOutput(_SerdeShape):
-    """Dataclass for GetTransitGatewayRouteTableAssociationsOutput structure."""
-
-    associations: list[TransitGatewayRouteTableAssociation] | None = ...
-    """Information about the associations."""
     next_token: str | None = ...
     """
     The token to use to retrieve the next page of results. This value is

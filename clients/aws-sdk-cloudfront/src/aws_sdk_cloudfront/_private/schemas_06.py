@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.cloudfront"
-_sV = "smithy.api#enumValue"
 _sm = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
@@ -23,6 +22,7 @@ _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
+_sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _IM = "IfMatch"
@@ -38,14 +38,12 @@ _CFOAI = "CloudFrontOriginAccessIdentity"
 _CFCo = "ConnectionFunctionCode"
 _CFS = "ConnectionFunctionSummary"
 _Stag = "Stage"
+_DI = "DistributionId"
 _CG = "ConnectionGroup"
 _RE = "RoutingEndpoint"
 _CDPC = "ContinuousDeploymentPolicyConfig"
 _CDP = "ContinuousDeploymentPolicy"
 _Do = "Domain"
-_DIi = "DistributionId"
-_In = "Inactive"
-_in = "inactive"
 _DT = "DistributionTenant"
 _CTon = "ContentType"
 _FLEC = "FieldLevelEncryptionConfig"
@@ -57,9 +55,11 @@ _FSu = "FunctionSummary"
 _Inv = "Invalidation"
 _KGC = "KeyGroupConfig"
 _KVS = "KeyValueStore"
-_Fa = "Failed"
-_fai = "failed"
 _VO = "VpcOrigin"
+_DTSI = "DeleteTrustStoreInput"
+_cDTSR = "com.amazonaws.cloudfront#DeleteTrustStoreRequest"
+_DTSO = "DeleteTrustStoreOutput"
+_DTS = "DeleteTrustStore"
 _DVOI = "DeleteVpcOriginInput"
 _cDVOR = "com.amazonaws.cloudfront#DeleteVpcOriginRequest"
 _DVOO = "DeleteVpcOriginOutput"
@@ -212,24 +212,45 @@ _cGKGCRo = "com.amazonaws.cloudfront#GetKeyGroupConfigResult"
 _GKGC = "GetKeyGroupConfig"
 _GMCDI = "GetManagedCertificateDetailsInput"
 _cGMCDR = "com.amazonaws.cloudfront#GetManagedCertificateDetailsRequest"
-_MCS = "ManagedCertificateStatus"
-_PVe = "PendingValidation"
-_pv = "pending-validation"
-_Is = "Issued"
-_is = "issued"
-_Ex = "Expired"
-_ex = "expired"
-_VTO = "ValidationTimedOut"
-_vto = "validation-timed-out"
-_Rev = "Revoked"
-_re = "revoked"
-_VTD = "ValidationTokenDetail"
-_RTe = "RedirectTo"
-_RF = "RedirectFrom"
 _MCD = "ManagedCertificateDetails"
 _GMCDO = "GetManagedCertificateDetailsOutput"
 _cGMCDRo = "com.amazonaws.cloudfront#GetManagedCertificateDetailsResult"
 _GMCD = "GetManagedCertificateDetails"
+
+DELETE_TRUST_STORE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTSI,
+    {_sSI: _cDTSR, _smit: None},
+    (_Id, _IM),
+    (
+        (lambda: schemas.RESOURCE_ID, 9),
+        (lambda: schemas.STRING, {_sH: _IM_, _smi: None}),
+    ),
+)
+
+DELETE_TRUST_STORE_OUTPUT: StaticSchema = (18, n0, _DTSO, {_sSI: _sU, _smith: None})
+
+DELETE_TRUST_STORE: StaticOperationSchema = (
+    23,
+    n0,
+    _DTS,
+    {
+        _smithy: MappingProxyType(
+            {"method": "DELETE", "uri": "/2020-05-31/trust-store/{Id}", "code": 204}
+        )
+    },
+    DELETE_TRUST_STORE_INPUT,
+    DELETE_TRUST_STORE_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED,
+        lambda: schemas.CANNOT_DELETE_ENTITY_WHILE_IN_USE,
+        lambda: schemas.ENTITY_NOT_FOUND,
+        lambda: schemas.INVALID_ARGUMENT,
+        lambda: schemas.INVALID_IF_MATCH_VERSION,
+        lambda: schemas.PRECONDITION_FAILED,
+    ),
+)
 
 DELETE_VPC_ORIGIN_INPUT: StaticSchema = (
     18,
@@ -1209,7 +1230,7 @@ GET_INVALIDATION_INPUT: StaticSchema = (
     n0,
     _GII,
     {_sSI: _cGIR, _smit: None},
-    (_DIi, _Id),
+    (_DI, _Id),
     ((lambda: schemas.STRING, 9), (lambda: schemas.STRING, 9)),
 )
 
@@ -1391,34 +1412,4 @@ GET_MANAGED_CERTIFICATE_DETAILS: StaticOperationSchema = (
     GET_MANAGED_CERTIFICATE_DETAILS_INPUT,
     GET_MANAGED_CERTIFICATE_DETAILS_OUTPUT,
     (lambda: schemas.ACCESS_DENIED, lambda: schemas.ENTITY_NOT_FOUND),
-)
-
-MANAGED_CERTIFICATE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _MCS,
-    0,
-    (_PVe, _Is, _In, _Ex, _VTO, _Rev, _Fa),
-    (
-        (-1, {_sV: _pv}),
-        (-1, {_sV: _is}),
-        (-1, {_sV: _in}),
-        (-1, {_sV: _ex}),
-        (-1, {_sV: _vto}),
-        (-1, {_sV: _re}),
-        (-1, {_sV: _fai}),
-    ),
-)
-
-VALIDATION_TOKEN_DETAIL: StaticSchema = (
-    18,
-    n0,
-    _VTD,
-    0,
-    (_Do, _RTe, _RF),
-    (
-        (lambda: schemas.STRING, 1),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-    ),
 )

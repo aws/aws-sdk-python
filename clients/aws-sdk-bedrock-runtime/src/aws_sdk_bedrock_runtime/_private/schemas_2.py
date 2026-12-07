@@ -47,9 +47,6 @@ _ass = "assistant"
 _SYSTEM = "SYSTEM"
 _sy = "system"
 _ro = "role"
-_res = "results"
-_GCSIR = "GuardrailChecksSensitiveInformationResult"
-_tru = "truncated"
 _GCRu = "GuardrailChecksResults"
 _GCCFU = "GuardrailChecksContentFilterUsage"
 _tU = "textUnits"
@@ -268,6 +265,7 @@ _OPTIMIZED = "OPTIMIZED"
 _opt = "optimized"
 _PC = "PerformanceConfiguration"
 _la = "latency"
+_PIr = "ProjectIdentifier"
 _PVV = "PromptVariableValues"
 _PVM = "PromptVariableMap"
 _RM = "RequestMetadata"
@@ -300,15 +298,6 @@ _TCo = "ToolConfiguration"
 _tool = "tools"
 _tCo = "toolChoice"
 
-GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT: StaticSchema = (
-    18,
-    n0,
-    _GCSIR,
-    0,
-    (_res, _tru),
-    ((lambda: schemas.GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT_LIST, 1), (2, 0)),
-)
-
 GUARDRAIL_CHECKS_RESULTS: StaticSchema = (
     18,
     n0,
@@ -318,7 +307,7 @@ GUARDRAIL_CHECKS_RESULTS: StaticSchema = (
     (
         (lambda: schemas.GUARDRAIL_CHECKS_CONTENT_FILTER_RESULT, 0),
         (lambda: schemas.GUARDRAIL_CHECKS_PROMPT_ATTACK_RESULT, 0),
-        (GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT, 0),
+        (lambda: schemas.GUARDRAIL_CHECKS_SENSITIVE_INFORMATION_RESULT, 0),
     ),
 )
 
@@ -954,6 +943,8 @@ PERFORMANCE_CONFIGURATION: StaticSchema = (
     (_la,),
     ((PERFORMANCE_CONFIG_LATENCY, {_smithya: _stan}),),
 )
+
+PROJECT_IDENTIFIER: StaticSchema = (3, n0, _PIr, 0)
 
 PROMPT_VARIABLE_VALUES: StaticSchema = (19, n0, _PVV, 0, (_te,), ((3, 0),))
 
