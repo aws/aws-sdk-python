@@ -1,4 +1,0 @@
-{
-  "type": "api-change",
-  "description": "This release adds API support for configuring trusted identity propagation for IAM SAML and OpenIDConnect providers."
-}

@@ -1,4 +1,0 @@
-{
-  "type": "api-change",
-  "description": "Increase function timeout limit to 30 minutes for Lambda Event Functions."
-}

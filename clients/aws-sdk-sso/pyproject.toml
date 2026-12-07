@@ -2,7 +2,7 @@
 
 [project]
 name = "aws_sdk_sso"
-version = "0.13.0"
+version = "0.14.0"
 description = "Python client for AWS Single Sign-On"
 readme = "README.md"
 requires-python = ">=3.12"

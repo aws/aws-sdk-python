@@ -1,4 +1,0 @@
-{
-  "type": "feature",
-  "description": "Errors raised by operations report the service's error code in `response_metadata.error_code`."
-}

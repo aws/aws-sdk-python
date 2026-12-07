@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.14.0
+
+### API Changes
+* AWS STS adds GetScopedCredentials and expands Trusted Identity Propagation (TIP) to IAM federation and IAM Roles Anywhere. GetScopedCredentials reduces an existing session's permissions and duration. TIP carries verified user or workload identity for authorization and CloudTrail auditing.
+* Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions.
+* AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
+
+### Breaking Changes
+* Codegen sync for [smithy-python d185e3b...c010236](https://github.com/smithy-lang/smithy-python/compare/d185e3b5b5ef2e24661a6256be721101631bdcb2...c0102363b952a390f7aca8f9201ae1e3ab5ab21c): `STSClient` and `AsyncSTSClient` now extend `AwsClient` and `AsyncAwsClient` from `smithy_aws_core`, which apply the request features that every AWS client shares. The `aws_sdk_sts.user_agent` and `aws_sdk_sts.aio.user_agent` modules are removed. The `user_agent_extra` and `sdk_ua_app_id` config options work as before.
+
+### Features
+* Errors raised by operations report the service's error code in `response_metadata.error_code`.
+
+### Enhancements
+* When running in AWS Lambda, send the invocation's `X-Amzn-Trace-Id` header, which lets services detect and stop runaway recursive workloads.
+* Retry errors with a known throttling or transient error code, and errors with a 500, 502, 503 or 504 status code.
+
+### Dependencies
+* Bump `smithy-core` from `~=0.13.0` to `~=0.14.0`.
+* Bump `smithy-http` from `~=0.10.0` to `~=0.11.0`.
+* Bump `smithy-aws-core` from `~=0.16.0` to `~=0.17.0`.
+
 ## v0.13.1
 
 ### Enhancements

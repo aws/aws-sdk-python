@@ -297,8 +297,6 @@ _EOR = "ExistingObjectReplication"
 _RPL = "ReplicationPrefixList"
 _RROO = "ReplicationRuleOrOperator"
 _Pre = "Prefixes"
-_RRNO = "ReplicationRuleNotOperator"
-_Or = "Or"
 _RCe = "ReplicationConfiguration"
 _GBRO = "GetBucketReplicationOutput"
 _GBR = "GetBucketReplication"
@@ -1483,18 +1481,5 @@ REPLICATION_RULE_OR_OPERATOR: StaticSchema = (
     (
         (REPLICATION_PREFIX_LIST, {_sN: _Pr, _sFm: None}),
         (lambda: schemas.TAG_SET, {_sN: _Tag, _sFm: None}),
-    ),
-)
-
-REPLICATION_RULE_NOT_OPERATOR: StaticSchema = (
-    18,
-    n0,
-    _RRNO,
-    0,
-    (_Pr, _Tag, _Or),
-    (
-        (lambda: schemas.PREFIX, 0),
-        (lambda: schemas.TAG, 0),
-        (REPLICATION_RULE_OR_OPERATOR, 0),
     ),
 )

@@ -1,6 +1,6 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 from .providers import (
     ProfileAssumeRoleProvider,

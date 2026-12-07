@@ -1,4 +1,0 @@
-{
-  "type": "enhancement",
-  "description": "When running in AWS Lambda, send the invocation's `X-Amzn-Trace-Id` header, which lets services detect and stop runaway recursive workloads."
-}
