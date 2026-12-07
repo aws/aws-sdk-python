@@ -18,10 +18,8 @@ _sE = "smithy.api#httpError"
 _aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _sV = "smithy.api#enumValue"
-_SN = "ServiceName"
 _SNe = "ServiceNamespace"
 _R = "Region"
-_TAE = "TotalAuthenticatedEntities"
 _me = "member"
 _UN = "UserName"
 _S = "Status"
@@ -55,6 +53,7 @@ _PPat = "PathPattern"
 _APt = "AttestationPolicy"
 _TI = "TemplateId"
 _DTI = "DeletionTaskId"
+_pKIT = "publicKeyIdType"
 _SSHPKI = "SSHPublicKeyId"
 _SUCCEEDED = "SUCCEEDED"
 _WITA = "WorkloadIdentityTemplateArn"
@@ -66,15 +65,12 @@ _Gro = "Groups"
 _OIw = "OwnerId"
 _IP_ = "IN_PROGRESS"
 _FAILED = "FAILED"
+_smithyw = "smithy.waiters#waitable"
 _JS = "JobStatus"
 _JCD = "JobCreationDate"
 _JCDo = "JobCompletionDate"
 _UDp = "UploadDate"
-_TALAr = "TrackedActionsLastAccessed"
-_SLA = "ServiceLastAccessed"
 _LA = "LastAuthenticated"
-_LAEa = "LastAuthenticatedEntity"
-_LARa = "LastAuthenticatedRegion"
 _SLAe = "ServicesLastAccessed"
 _Er = "Error"
 _GSLADWEI = "GetServiceLastAccessedDetailsWithEntitiesInput"
@@ -216,22 +212,7 @@ _LGO = "ListGroupsOutput"
 _cLGRo = "com.amazonaws.iam#ListGroupsResponse"
 _LG = "ListGroups"
 
-SERVICE_LAST_ACCESSED: StaticSchema = (
-    18,
-    n0,
-    _SLA,
-    0,
-    (_SN, _LA, _SNe, _LAEa, _LARa, _TAE, _TALAr),
-    (
-        (lambda: schemas.SERVICE_NAME_TYPE, 1),
-        (lambda: schemas.DATE_TYPE, 0),
-        (lambda: schemas.SERVICE_NAMESPACE_TYPE, 1),
-        (lambda: schemas.ARN_TYPE, 0),
-        (lambda: schemas.STRING_TYPE, 0),
-        (lambda: schemas.INTEGER_TYPE, 0),
-        (lambda: schemas.TRACKED_ACTIONS_LAST_ACCESSED, 0),
-    ),
-)
+PUBLIC_KEY_ID_TYPE: StaticSchema = (3, n0, _pKIT, 0)
 
 SERVICES_LAST_ACCESSED: StaticSchema = (
     16,
@@ -239,7 +220,7 @@ SERVICES_LAST_ACCESSED: StaticSchema = (
     _SLAe,
     0,
     (_me,),
-    ((SERVICE_LAST_ACCESSED, 0),),
+    ((lambda: schemas.SERVICE_LAST_ACCESSED, 0),),
 )
 
 GET_SERVICE_LAST_ACCESSED_DETAILS_WITH_ENTITIES_INPUT: StaticSchema = (
@@ -404,11 +385,7 @@ GET_SSH_PUBLIC_KEY_INPUT: StaticSchema = (
     _GSSHPKI,
     {_sSI: _cGSSHPKR, _s: None},
     (_UN, _SSHPKI, _Enc),
-    (
-        (lambda: schemas.USER_NAME_TYPE, 1),
-        (lambda: schemas.PUBLIC_KEY_ID_TYPE, 1),
-        (ENCODING_TYPE, 1),
-    ),
+    ((lambda: schemas.USER_NAME_TYPE, 1), (PUBLIC_KEY_ID_TYPE, 1), (ENCODING_TYPE, 1)),
 )
 
 GET_SSH_PUBLIC_KEY_OUTPUT: StaticSchema = (
@@ -445,7 +422,7 @@ SSH_PUBLIC_KEY: StaticSchema = (
     (_UN, _SSHPKI, _Fi, _SSHPKB, _S, _UDp),
     (
         (lambda: schemas.USER_NAME_TYPE, 1),
-        (lambda: schemas.PUBLIC_KEY_ID_TYPE, 1),
+        (PUBLIC_KEY_ID_TYPE, 1),
         (PUBLIC_KEY_FINGERPRINT_TYPE, 1),
         (PUBLIC_KEY_MATERIAL_TYPE, 1),
         (lambda: schemas.STATUS_TYPE, 1),
@@ -492,7 +469,33 @@ GET_USER: StaticOperationSchema = (
     23,
     n0,
     _GU,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "UserExists": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType({"success": True}),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "NoSuchEntity"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 1,
+                    }
+                )
+            }
+        )
+    },
     GET_USER_INPUT,
     GET_USER_OUTPUT,
     (

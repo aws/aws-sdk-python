@@ -8,7 +8,7 @@ from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.documents import Document
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import JsonString, UnknownEnumMixin
 
 from ..models import (
@@ -154,12 +154,12 @@ class AccessControlPrincipalType(UnknownEnumMixin, StrEnum):
 class AccessDeniedException(ServiceError, _SerdeShape):
     """The request is denied because of missing access permissions."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass
@@ -1611,12 +1611,12 @@ class ConditionFlowNodeConfigurationDict(TypedDict, total=False):
 class ConflictException(ServiceError, _SerdeShape):
     """There was a conflict performing an operation."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class ConfluenceAuthType(UnknownEnumMixin, StrEnum):
@@ -7634,12 +7634,12 @@ class IntermediateStorageDict(TypedDict, total=False):
 class InternalServerException(ServiceError, _SerdeShape):
     """An internal server error occurred. Retry your request."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)

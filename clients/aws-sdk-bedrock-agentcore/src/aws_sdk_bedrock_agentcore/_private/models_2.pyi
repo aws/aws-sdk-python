@@ -7,7 +7,7 @@ from enum import StrEnum
 from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -1165,12 +1165,12 @@ class SubscriptionRequiredException(ServiceError, _SerdeShape):
     """The URL to the Marketplace listing where you can subscribe."""
     product_name: str | None = ...
     """The name of the product that requires a Marketplace subscription."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass
@@ -1330,12 +1330,12 @@ class ThrottledException(ServiceError, _SerdeShape):
     of requests and try again.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1347,12 +1347,12 @@ class ThrottlingException(ServiceError, _SerdeShape):
     backoff retry logic in your application.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1968,12 +1968,12 @@ class UnauthorizedException(ServiceError, _SerdeShape):
     found for OAuth bearer token based access
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2280,12 +2280,12 @@ class ValidationException(ServiceError, _SerdeShape):
 
     reason: str
     field_list: list[ValidationExceptionField] | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)

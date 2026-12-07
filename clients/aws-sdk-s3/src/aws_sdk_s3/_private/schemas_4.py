@@ -151,8 +151,6 @@ _AT = "AccessTier"
 _RS = "ReplicationStatus"
 _DMR = "DeleteMarkerReplication"
 _EOR = "ExistingObjectReplication"
-_RRNO = "ReplicationRuleNotOperator"
-_Or = "Or"
 _RRAO = "ReplicationRuleAndOperator"
 _No = "Not"
 _RRF = "ReplicationRuleFilter"
@@ -313,19 +311,6 @@ _OLRb = "ObjectLockRetention"
 _RUD = "RetainUntilDate"
 _EHv = "EventHold"
 
-REPLICATION_RULE_NOT_OPERATOR: StaticSchema = (
-    18,
-    n0,
-    _RRNO,
-    0,
-    (_Pr, _Tag, _Or),
-    (
-        (lambda: schemas.PREFIX, 0),
-        (lambda: schemas.TAG, 0),
-        (lambda: schemas.REPLICATION_RULE_OR_OPERATOR, 0),
-    ),
-)
-
 REPLICATION_RULE_AND_OPERATOR: StaticSchema = (
     18,
     n0,
@@ -335,7 +320,7 @@ REPLICATION_RULE_AND_OPERATOR: StaticSchema = (
     (
         (lambda: schemas.PREFIX, 0),
         (lambda: schemas.TAG_SET, {_sN: _Tag, _sFm: None}),
-        (REPLICATION_RULE_NOT_OPERATOR, 0),
+        (lambda: schemas.REPLICATION_RULE_NOT_OPERATOR, 0),
     ),
 )
 
@@ -349,7 +334,7 @@ REPLICATION_RULE_FILTER: StaticSchema = (
         (lambda: schemas.PREFIX, 0),
         (lambda: schemas.TAG, 0),
         (REPLICATION_RULE_AND_OPERATOR, 0),
-        (REPLICATION_RULE_NOT_OPERATOR, 0),
+        (lambda: schemas.REPLICATION_RULE_NOT_OPERATOR, 0),
     ),
 )
 

@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import Plugin, QBusinessConfig
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -108,7 +108,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class QBusinessClient(Client[QBusinessConfig]):
+class QBusinessClient(AwsClient[QBusinessConfig]):
     """
     This is the *Amazon Q Business* API Reference. Amazon Q Business is a
     fully managed, generative-AI powered enterprise chat assistant that you
@@ -143,8 +143,6 @@ class QBusinessClient(Client[QBusinessConfig]):
     - *[Amazon Web Services General
       Reference](https://docs.aws.amazon.com/general/latest/gr/amazonq.html)*
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def associate_permission(
@@ -1626,6 +1624,76 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_get_chat_controls_configuration(
+        self,
+        request: _models.GetChatControlsConfigurationInput
+        | _models.GetChatControlsConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetChatControlsConfigurationOutput, _models.TopicConfiguration
+    ]: ...
+
+    @_overload
+    def paginate_get_chat_controls_configuration(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetChatControlsConfigurationInputDict],
+    ) -> ItemPaginator[
+        _models.GetChatControlsConfigurationOutput, _models.TopicConfiguration
+    ]:
+        """
+        Iterates the pages of the GetChatControlsConfiguration operation.
+
+        Takes the same request as `get_chat_controls_configuration`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetChatControlsConfigurationOutput` pages.
+        """
+
+    def paginate_get_chat_controls_configuration(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetChatControlsConfigurationOutput, _models.TopicConfiguration
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_CHAT_CONTROLS_CONFIGURATION, args, kwargs
+                ),
+                _models.GET_CHAT_CONTROLS_CONFIGURATION,
+            ),
+            self.get_chat_controls_configuration,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("topic_configurations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_chat_response_configuration(
         self,
         request: _models.GetChatResponseConfigurationInput
@@ -2190,6 +2258,67 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_list_applications(
+        self,
+        request: _models.ListApplicationsInput | _models.ListApplicationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListApplicationsOutput, _models.Application]: ...
+
+    @_overload
+    def paginate_list_applications(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListApplicationsInputDict],
+    ) -> ItemPaginator[_models.ListApplicationsOutput, _models.Application]:
+        """
+        Iterates the pages of the ListApplications operation.
+
+        Takes the same request as `list_applications`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListApplicationsOutput` pages.
+        """
+
+    def paginate_list_applications(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListApplicationsOutput, _models.Application]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_APPLICATIONS, args, kwargs),
+                _models.LIST_APPLICATIONS,
+            ),
+            self.list_applications,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("applications",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_attachments(
         self,
         request: _models.ListAttachmentsInput | _models.ListAttachmentsInputDict,
@@ -2230,6 +2359,67 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.LIST_ATTACHMENTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_attachments(
+        self,
+        request: _models.ListAttachmentsInput | _models.ListAttachmentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListAttachmentsOutput, _models.Attachment]: ...
+
+    @_overload
+    def paginate_list_attachments(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAttachmentsInputDict],
+    ) -> ItemPaginator[_models.ListAttachmentsOutput, _models.Attachment]:
+        """
+        Iterates the pages of the ListAttachments operation.
+
+        Takes the same request as `list_attachments`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAttachmentsOutput` pages.
+        """
+
+    def paginate_list_attachments(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListAttachmentsOutput, _models.Attachment]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ATTACHMENTS, args, kwargs),
+                _models.LIST_ATTACHMENTS,
+            ),
+            self.list_attachments,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("attachments",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2278,6 +2468,76 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_list_chat_response_configurations(
+        self,
+        request: _models.ListChatResponseConfigurationsInput
+        | _models.ListChatResponseConfigurationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListChatResponseConfigurationsOutput, _models.ChatResponseConfiguration
+    ]: ...
+
+    @_overload
+    def paginate_list_chat_response_configurations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListChatResponseConfigurationsInputDict],
+    ) -> ItemPaginator[
+        _models.ListChatResponseConfigurationsOutput, _models.ChatResponseConfiguration
+    ]:
+        """
+        Iterates the pages of the ListChatResponseConfigurations operation.
+
+        Takes the same request as `list_chat_response_configurations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListChatResponseConfigurationsOutput` pages.
+        """
+
+    def paginate_list_chat_response_configurations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListChatResponseConfigurationsOutput, _models.ChatResponseConfiguration
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_CHAT_RESPONSE_CONFIGURATIONS, args, kwargs
+                ),
+                _models.LIST_CHAT_RESPONSE_CONFIGURATIONS,
+            ),
+            self.list_chat_response_configurations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("chat_response_configurations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_conversations(
         self,
         request: _models.ListConversationsInput | _models.ListConversationsInputDict,
@@ -2316,6 +2576,67 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.LIST_CONVERSATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_conversations(
+        self,
+        request: _models.ListConversationsInput | _models.ListConversationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListConversationsOutput, _models.Conversation]: ...
+
+    @_overload
+    def paginate_list_conversations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListConversationsInputDict],
+    ) -> ItemPaginator[_models.ListConversationsOutput, _models.Conversation]:
+        """
+        Iterates the pages of the ListConversations operation.
+
+        Takes the same request as `list_conversations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListConversationsOutput` pages.
+        """
+
+    def paginate_list_conversations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListConversationsOutput, _models.Conversation]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CONVERSATIONS, args, kwargs),
+                _models.LIST_CONVERSATIONS,
+            ),
+            self.list_conversations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("conversations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2363,6 +2684,67 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_list_data_accessors(
+        self,
+        request: _models.ListDataAccessorsInput | _models.ListDataAccessorsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListDataAccessorsOutput, _models.DataAccessor]: ...
+
+    @_overload
+    def paginate_list_data_accessors(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDataAccessorsInputDict],
+    ) -> ItemPaginator[_models.ListDataAccessorsOutput, _models.DataAccessor]:
+        """
+        Iterates the pages of the ListDataAccessors operation.
+
+        Takes the same request as `list_data_accessors`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDataAccessorsOutput` pages.
+        """
+
+    def paginate_list_data_accessors(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListDataAccessorsOutput, _models.DataAccessor]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DATA_ACCESSORS, args, kwargs),
+                _models.LIST_DATA_ACCESSORS,
+            ),
+            self.list_data_accessors,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("data_accessors",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_data_sources(
         self,
         request: _models.ListDataSourcesInput | _models.ListDataSourcesInputDict,
@@ -2402,6 +2784,67 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.LIST_DATA_SOURCES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_data_sources(
+        self,
+        request: _models.ListDataSourcesInput | _models.ListDataSourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListDataSourcesOutput, _models.DataSource]: ...
+
+    @_overload
+    def paginate_list_data_sources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDataSourcesInputDict],
+    ) -> ItemPaginator[_models.ListDataSourcesOutput, _models.DataSource]:
+        """
+        Iterates the pages of the ListDataSources operation.
+
+        Takes the same request as `list_data_sources`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDataSourcesOutput` pages.
+        """
+
+    def paginate_list_data_sources(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListDataSourcesOutput, _models.DataSource]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DATA_SOURCES, args, kwargs),
+                _models.LIST_DATA_SOURCES,
+            ),
+            self.list_data_sources,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("data_sources",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2448,6 +2891,70 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_list_data_source_sync_jobs(
+        self,
+        request: _models.ListDataSourceSyncJobsInput
+        | _models.ListDataSourceSyncJobsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListDataSourceSyncJobsOutput, _models.DataSourceSyncJob
+    ]: ...
+
+    @_overload
+    def paginate_list_data_source_sync_jobs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDataSourceSyncJobsInputDict],
+    ) -> ItemPaginator[_models.ListDataSourceSyncJobsOutput, _models.DataSourceSyncJob]:
+        """
+        Iterates the pages of the ListDataSourceSyncJobs operation.
+
+        Takes the same request as `list_data_source_sync_jobs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDataSourceSyncJobsOutput` pages.
+        """
+
+    def paginate_list_data_source_sync_jobs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListDataSourceSyncJobsOutput, _models.DataSourceSyncJob]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DATA_SOURCE_SYNC_JOBS, args, kwargs),
+                _models.LIST_DATA_SOURCE_SYNC_JOBS,
+            ),
+            self.list_data_source_sync_jobs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("history",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_documents(
         self,
         request: _models.ListDocumentsInput | _models.ListDocumentsInputDict,
@@ -2486,6 +2993,67 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.LIST_DOCUMENTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_documents(
+        self,
+        request: _models.ListDocumentsInput | _models.ListDocumentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListDocumentsOutput, _models.DocumentDetails]: ...
+
+    @_overload
+    def paginate_list_documents(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDocumentsInputDict],
+    ) -> ItemPaginator[_models.ListDocumentsOutput, _models.DocumentDetails]:
+        """
+        Iterates the pages of the ListDocuments operation.
+
+        Takes the same request as `list_documents`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDocumentsOutput` pages.
+        """
+
+    def paginate_list_documents(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListDocumentsOutput, _models.DocumentDetails]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DOCUMENTS, args, kwargs),
+                _models.LIST_DOCUMENTS,
+            ),
+            self.list_documents,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("document_detail_list",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2530,6 +3098,67 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_list_groups(
+        self,
+        request: _models.ListGroupsInput | _models.ListGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListGroupsOutput, _models.GroupSummary]: ...
+
+    @_overload
+    def paginate_list_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGroupsInputDict],
+    ) -> ItemPaginator[_models.ListGroupsOutput, _models.GroupSummary]:
+        """
+        Iterates the pages of the ListGroups operation.
+
+        Takes the same request as `list_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGroupsOutput` pages.
+        """
+
+    def paginate_list_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListGroupsOutput, _models.GroupSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GROUPS, args, kwargs),
+                _models.LIST_GROUPS,
+            ),
+            self.list_groups,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_indices(
         self,
         request: _models.ListIndicesInput | _models.ListIndicesInputDict,
@@ -2568,6 +3197,67 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.LIST_INDICES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_indices(
+        self,
+        request: _models.ListIndicesInput | _models.ListIndicesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListIndicesOutput, _models.Index]: ...
+
+    @_overload
+    def paginate_list_indices(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListIndicesInputDict],
+    ) -> ItemPaginator[_models.ListIndicesOutput, _models.Index]:
+        """
+        Iterates the pages of the ListIndices operation.
+
+        Takes the same request as `list_indices`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListIndicesOutput` pages.
+        """
+
+    def paginate_list_indices(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListIndicesOutput, _models.Index]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INDICES, args, kwargs),
+                _models.LIST_INDICES,
+            ),
+            self.list_indices,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("indices",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2613,6 +3303,67 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_list_messages(
+        self,
+        request: _models.ListMessagesInput | _models.ListMessagesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListMessagesOutput, _models.Message]: ...
+
+    @_overload
+    def paginate_list_messages(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListMessagesInputDict],
+    ) -> ItemPaginator[_models.ListMessagesOutput, _models.Message]:
+        """
+        Iterates the pages of the ListMessages operation.
+
+        Takes the same request as `list_messages`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListMessagesOutput` pages.
+        """
+
+    def paginate_list_messages(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListMessagesOutput, _models.Message]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MESSAGES, args, kwargs),
+                _models.LIST_MESSAGES,
+            ),
+            self.list_messages,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("messages",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_plugin_actions(
         self,
         request: _models.ListPluginActionsInput | _models.ListPluginActionsInputDict,
@@ -2655,6 +3406,67 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_list_plugin_actions(
+        self,
+        request: _models.ListPluginActionsInput | _models.ListPluginActionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListPluginActionsOutput, _models.ActionSummary]: ...
+
+    @_overload
+    def paginate_list_plugin_actions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPluginActionsInputDict],
+    ) -> ItemPaginator[_models.ListPluginActionsOutput, _models.ActionSummary]:
+        """
+        Iterates the pages of the ListPluginActions operation.
+
+        Takes the same request as `list_plugin_actions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPluginActionsOutput` pages.
+        """
+
+    def paginate_list_plugin_actions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListPluginActionsOutput, _models.ActionSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PLUGIN_ACTIONS, args, kwargs),
+                _models.LIST_PLUGIN_ACTIONS,
+            ),
+            self.list_plugin_actions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_plugins(
         self,
         request: _models.ListPluginsInput | _models.ListPluginsInputDict,
@@ -2693,6 +3505,67 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.LIST_PLUGINS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_plugins(
+        self,
+        request: _models.ListPluginsInput | _models.ListPluginsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListPluginsOutput, _models.Plugin]: ...
+
+    @_overload
+    def paginate_list_plugins(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPluginsInputDict],
+    ) -> ItemPaginator[_models.ListPluginsOutput, _models.Plugin]:
+        """
+        Iterates the pages of the ListPlugins operation.
+
+        Takes the same request as `list_plugins`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPluginsOutput` pages.
+        """
+
+    def paginate_list_plugins(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListPluginsOutput, _models.Plugin]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PLUGINS, args, kwargs),
+                _models.LIST_PLUGINS,
+            ),
+            self.list_plugins,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("plugins",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2739,6 +3612,68 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_list_plugin_type_actions(
+        self,
+        request: _models.ListPluginTypeActionsInput
+        | _models.ListPluginTypeActionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListPluginTypeActionsOutput, _models.ActionSummary]: ...
+
+    @_overload
+    def paginate_list_plugin_type_actions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPluginTypeActionsInputDict],
+    ) -> ItemPaginator[_models.ListPluginTypeActionsOutput, _models.ActionSummary]:
+        """
+        Iterates the pages of the ListPluginTypeActions operation.
+
+        Takes the same request as `list_plugin_type_actions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPluginTypeActionsOutput` pages.
+        """
+
+    def paginate_list_plugin_type_actions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListPluginTypeActionsOutput, _models.ActionSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PLUGIN_TYPE_ACTIONS, args, kwargs),
+                _models.LIST_PLUGIN_TYPE_ACTIONS,
+            ),
+            self.list_plugin_type_actions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_plugin_type_metadata(
         self,
         request: _models.ListPluginTypeMetadataInput
@@ -2778,6 +3713,74 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.LIST_PLUGIN_TYPE_METADATA,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_plugin_type_metadata(
+        self,
+        request: _models.ListPluginTypeMetadataInput
+        | _models.ListPluginTypeMetadataInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListPluginTypeMetadataOutput, _models.PluginTypeMetadataSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_plugin_type_metadata(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPluginTypeMetadataInputDict],
+    ) -> ItemPaginator[
+        _models.ListPluginTypeMetadataOutput, _models.PluginTypeMetadataSummary
+    ]:
+        """
+        Iterates the pages of the ListPluginTypeMetadata operation.
+
+        Takes the same request as `list_plugin_type_metadata`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPluginTypeMetadataOutput` pages.
+        """
+
+    def paginate_list_plugin_type_metadata(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListPluginTypeMetadataOutput, _models.PluginTypeMetadataSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PLUGIN_TYPE_METADATA, args, kwargs),
+                _models.LIST_PLUGIN_TYPE_METADATA,
+            ),
+            self.list_plugin_type_metadata,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2822,6 +3825,67 @@ class QBusinessClient(Client[QBusinessConfig]):
         )
 
     @_overload
+    def paginate_list_retrievers(
+        self,
+        request: _models.ListRetrieversInput | _models.ListRetrieversInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListRetrieversOutput, _models.Retriever]: ...
+
+    @_overload
+    def paginate_list_retrievers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRetrieversInputDict],
+    ) -> ItemPaginator[_models.ListRetrieversOutput, _models.Retriever]:
+        """
+        Iterates the pages of the ListRetrievers operation.
+
+        Takes the same request as `list_retrievers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRetrieversOutput` pages.
+        """
+
+    def paginate_list_retrievers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListRetrieversOutput, _models.Retriever]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_RETRIEVERS, args, kwargs),
+                _models.LIST_RETRIEVERS,
+            ),
+            self.list_retrievers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("retrievers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_subscriptions(
         self,
         request: _models.ListSubscriptionsInput | _models.ListSubscriptionsInputDict,
@@ -2860,6 +3924,67 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.LIST_SUBSCRIPTIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_subscriptions(
+        self,
+        request: _models.ListSubscriptionsInput | _models.ListSubscriptionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListSubscriptionsOutput, _models.Subscription]: ...
+
+    @_overload
+    def paginate_list_subscriptions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSubscriptionsInputDict],
+    ) -> ItemPaginator[_models.ListSubscriptionsOutput, _models.Subscription]:
+        """
+        Iterates the pages of the ListSubscriptions operation.
+
+        Takes the same request as `list_subscriptions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSubscriptionsOutput` pages.
+        """
+
+    def paginate_list_subscriptions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListSubscriptionsOutput, _models.Subscription]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SUBSCRIPTIONS, args, kwargs),
+                _models.LIST_SUBSCRIPTIONS,
+            ),
+            self.list_subscriptions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("subscriptions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2945,6 +4070,67 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.LIST_WEB_EXPERIENCES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_web_experiences(
+        self,
+        request: _models.ListWebExperiencesInput | _models.ListWebExperiencesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListWebExperiencesOutput, _models.WebExperience]: ...
+
+    @_overload
+    def paginate_list_web_experiences(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWebExperiencesInputDict],
+    ) -> ItemPaginator[_models.ListWebExperiencesOutput, _models.WebExperience]:
+        """
+        Iterates the pages of the ListWebExperiences operation.
+
+        Takes the same request as `list_web_experiences`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWebExperiencesOutput` pages.
+        """
+
+    def paginate_list_web_experiences(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListWebExperiencesOutput, _models.WebExperience]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_WEB_EXPERIENCES, args, kwargs),
+                _models.LIST_WEB_EXPERIENCES,
+            ),
+            self.list_web_experiences,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("web_experiences",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3093,6 +4279,70 @@ class QBusinessClient(Client[QBusinessConfig]):
             _models.SEARCH_RELEVANT_CONTENT,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_search_relevant_content(
+        self,
+        request: _models.SearchRelevantContentInput
+        | _models.SearchRelevantContentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.SearchRelevantContentOutput, _models.RelevantContent
+    ]: ...
+
+    @_overload
+    def paginate_search_relevant_content(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SearchRelevantContentInputDict],
+    ) -> ItemPaginator[_models.SearchRelevantContentOutput, _models.RelevantContent]:
+        """
+        Iterates the pages of the SearchRelevantContent operation.
+
+        Takes the same request as `search_relevant_content`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SearchRelevantContentOutput` pages.
+        """
+
+    def paginate_search_relevant_content(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.SearchRelevantContentOutput, _models.RelevantContent]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.SEARCH_RELEVANT_CONTENT, args, kwargs),
+                _models.SEARCH_RELEVANT_CONTENT,
+            ),
+            self.search_relevant_content,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("relevant_content",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3752,13 +5002,7 @@ class QBusinessClient(Client[QBusinessConfig]):
 
     def _post_setup(self, config: QBusinessConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -3766,3 +5010,18 @@ class QBusinessClient(Client[QBusinessConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: QBusinessConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "QBusiness"
+    _sdk_version = __version__

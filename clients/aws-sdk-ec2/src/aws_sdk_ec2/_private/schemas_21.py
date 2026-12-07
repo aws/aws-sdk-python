@@ -23,13 +23,11 @@ _TSa = "TagSpecifications"
 _DR = "DryRun"
 _p = "pending"
 _smit = "smithy.api#output"
-_TGAI = "TransitGatewayAttachmentId"
 _CVEI = "ClientVpnEndpointId"
 _av = "available"
 _de = "deleting"
 _del = "deleted"
 _TGI = "TransitGatewayId"
-_tGAI = "transitGatewayAttachmentId"
 _tGI = "transitGatewayId"
 _St = "State"
 _st = "state"
@@ -38,12 +36,18 @@ _ass = "associated"
 _di = "disassociating"
 _fa = "failed"
 _mo = "modifying"
+_C = "Code"
+_co = "code"
+_Me = "Message"
+_mes = "message"
 _O = "Options"
 _o = "options"
 _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
+_E = "Error"
+_er = "error"
 _dRr = "dryRun"
 _act = "active"
 _Ci = "Cidr"
@@ -94,6 +98,8 @@ _cFS = "currentFleetState"
 _PFS = "PreviousFleetState"
 _pFS = "previousFleetState"
 _TIe = "TerminateInstances"
+_UE = "UNEXPECTED_ERROR"
+_uE = "unexpectedError"
 _Att = "Attachments"
 _ASCp = "ApplicationStatusCheck"
 _aSC = "applicationStatusCheck"
@@ -134,7 +140,6 @@ _DOWN = "DOWN"
 _Rout = "Routes"
 _TTGAI = "TransportTransitGatewayAttachmentId"
 _tTGAI = "transportTransitGatewayAttachmentId"
-_VCp = "VpnConcentrator"
 _VCI = "VpnConcentratorId"
 _vCI = "vpnConcentratorId"
 _VTB = "VpnTunnelBandwidth"
@@ -382,6 +387,15 @@ _DTI = "DELETED_TERMINATING_INSTANCES"
 _dt_ = "deleted_terminating"
 _DFSI = "DeleteFleetSuccessItem"
 _DFSS = "DeleteFleetSuccessSet"
+_DFEC = "DeleteFleetErrorCode"
+_FIDNE = "FLEET_ID_DOES_NOT_EXIST"
+_fIDNE = "fleetIdDoesNotExist"
+_FIM = "FLEET_ID_MALFORMED"
+_fIM = "fleetIdMalformed"
+_FNIDS = "FLEET_NOT_IN_DELETABLE_STATE"
+_fNIDS = "fleetNotInDeletableState"
+_DFE = "DeleteFleetError"
+_DFEI = "DeleteFleetErrorItem"
 _DFO = "DeleteFleetsOutput"
 _cDFRo = "com.amazonaws.ec2#DeleteFleetsResult"
 _SFD = "SuccessfulFleetDeletions"
@@ -417,22 +431,6 @@ CUSTOMER_GATEWAY: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _Ty, _sN: _ty}),
         (lambda: schemas.STRING, {_aQN: _IA, _sN: _iApd}),
         (lambda: schemas.STRING, {_aQN: _BA, _sN: _bA}),
-    ),
-)
-
-VPN_CONCENTRATOR: StaticSchema = (
-    18,
-    n0,
-    _VCp,
-    0,
-    (_VCI, _St, _TGI, _TGAI, _Ty, _Tag),
-    (
-        (lambda: schemas.STRING, {_aQN: _VCI, _sN: _vCI}),
-        (lambda: schemas.STRING, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.STRING, {_aQN: _TGI, _sN: _tGI}),
-        (lambda: schemas.STRING, {_aQN: _TGAI, _sN: _tGAI}),
-        (lambda: schemas.STRING, {_aQN: _Ty, _sN: _ty}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
     ),
 )
 
@@ -1630,4 +1628,37 @@ DELETE_FLEET_SUCCESS_SET: StaticSchema = (
     0,
     (_me,),
     ((DELETE_FLEET_SUCCESS_ITEM, {_sN: _i}),),
+)
+
+DELETE_FLEET_ERROR_CODE: StaticSchema = (
+    14,
+    n0,
+    _DFEC,
+    0,
+    (_FIDNE, _FIM, _FNIDS, _UE),
+    ((-1, {_sV: _fIDNE}), (-1, {_sV: _fIM}), (-1, {_sV: _fNIDS}), (-1, {_sV: _uE})),
+)
+
+DELETE_FLEET_ERROR: StaticSchema = (
+    18,
+    n0,
+    _DFE,
+    0,
+    (_C, _Me),
+    (
+        (DELETE_FLEET_ERROR_CODE, {_aQN: _C, _sN: _co}),
+        (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
+    ),
+)
+
+DELETE_FLEET_ERROR_ITEM: StaticSchema = (
+    18,
+    n0,
+    _DFEI,
+    0,
+    (_E, _FIl),
+    (
+        (DELETE_FLEET_ERROR, {_aQN: _E, _sN: _er}),
+        (lambda: schemas.FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
+    ),
 )

@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -3336,7 +3336,7 @@ class IpamPrefixListResolverRuleConditionRequest(_SerdeShape):
 class IpamPrefixListResolverRuleConditionRequestDict(TypedDict, total=False):
     """Dictionary form of `IpamPrefixListResolverRuleConditionRequest`."""
 
-    operation: Required[str]
+    operation: str | None
     """The operation to perform when evaluating this condition."""
     ipam_pool_id: str | None
     """
@@ -3467,7 +3467,7 @@ class IpamPrefixListResolverRuleRequest(_SerdeShape):
 class IpamPrefixListResolverRuleRequestDict(TypedDict, total=False):
     """Dictionary form of `IpamPrefixListResolverRuleRequest`."""
 
-    rule_type: Required[str]
+    rule_type: str | None
     """
     The type of CIDR selection rule. Valid values include `include` for
     selecting CIDRs that match the conditions, and `exclude` for excluding
@@ -5439,7 +5439,7 @@ class LaunchTemplateElasticInferenceAccelerator(_SerdeShape):
 class LaunchTemplateElasticInferenceAcceleratorDict(TypedDict, total=False):
     """Dictionary form of `LaunchTemplateElasticInferenceAccelerator`."""
 
-    type: Required[str]
+    type: str | None
     """
     The type of elastic inference accelerator. The possible values are
     eia1.medium, eia1.large, and eia1.xlarge.
@@ -7940,7 +7940,7 @@ class LockSnapshotInput(_SerdeShape):
 class LockSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `LockSnapshotInput`."""
 
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the snapshot to lock."""
     dry_run: bool | None
     """
@@ -7949,7 +7949,7 @@ class LockSnapshotInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    lock_mode: Required[str]
+    lock_mode: str | None
     """
     The mode in which to lock the snapshot. Specify one of the following:
 

@@ -27,8 +27,6 @@ _C = "Code"
 _co = "code"
 _Me = "Message"
 _mes = "message"
-_E = "Error"
-_er = "error"
 _Un = "Unsuccessful"
 _un = "unsuccessful"
 _dRr = "dryRun"
@@ -40,6 +38,8 @@ _rN = "ruleNumber"
 _DPLI = "DestinationPrefixListId"
 _NGI = "NatGatewayId"
 _nGI = "natGatewayId"
+_NII = "NetworkInterfaceId"
+_nII = "networkInterfaceId"
 _PLI = "PrefixListId"
 _PL = "PrefixList"
 _pL = "prefixList"
@@ -74,8 +74,6 @@ _LTN = "LaunchTemplateName"
 _KN = "KeyName"
 _lTI = "launchTemplateId"
 _lTN = "launchTemplateName"
-_FIl = "FleetId"
-_fIl = "fleetId"
 _FLI = "FlowLogIds"
 _ICEI = "InstanceConnectEndpointId"
 _ICE = "InstanceConnectEndpoint"
@@ -132,15 +130,6 @@ _nAI = "networkAclId"
 _NIPI = "NetworkInsightsPathId"
 _nIPI = "networkInsightsPathId"
 _Fai = "Failed"
-_DFEC = "DeleteFleetErrorCode"
-_FIDNE = "FLEET_ID_DOES_NOT_EXIST"
-_fIDNE = "fleetIdDoesNotExist"
-_FIM = "FLEET_ID_MALFORMED"
-_fIM = "fleetIdMalformed"
-_FNIDS = "FLEET_NOT_IN_DELETABLE_STATE"
-_fNIDS = "fleetNotInDeletableState"
-_DFE = "DeleteFleetError"
-_DFEI = "DeleteFleetErrorItem"
 _DFES = "DeleteFleetErrorSet"
 _VFLI = "VpcFlowLogId"
 _FLIL = "FlowLogIdList"
@@ -351,39 +340,10 @@ _cDNIPR = "com.amazonaws.ec2#DeleteNetworkInsightsPathRequest"
 _DNIPO = "DeleteNetworkInsightsPathOutput"
 _cDNIPRo = "com.amazonaws.ec2#DeleteNetworkInsightsPathResult"
 _DNIP = "DeleteNetworkInsightsPath"
-
-DELETE_FLEET_ERROR_CODE: StaticSchema = (
-    14,
-    n0,
-    _DFEC,
-    0,
-    (_FIDNE, _FIM, _FNIDS, _UE),
-    ((-1, {_sV: _fIDNE}), (-1, {_sV: _fIM}), (-1, {_sV: _fNIDS}), (-1, {_sV: _uE})),
-)
-
-DELETE_FLEET_ERROR: StaticSchema = (
-    18,
-    n0,
-    _DFE,
-    0,
-    (_C, _Me),
-    (
-        (DELETE_FLEET_ERROR_CODE, {_aQN: _C, _sN: _co}),
-        (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
-    ),
-)
-
-DELETE_FLEET_ERROR_ITEM: StaticSchema = (
-    18,
-    n0,
-    _DFEI,
-    0,
-    (_E, _FIl),
-    (
-        (DELETE_FLEET_ERROR, {_aQN: _E, _sN: _er}),
-        (lambda: schemas.FLEET_ID, {_aQN: _FIl, _sN: _fIl}),
-    ),
-)
+_DNII = "DeleteNetworkInterfaceInput"
+_cDNIR = "com.amazonaws.ec2#DeleteNetworkInterfaceRequest"
+_DNIO = "DeleteNetworkInterfaceOutput"
+_DNI = "DeleteNetworkInterface"
 
 DELETE_FLEET_ERROR_SET: StaticSchema = (
     16,
@@ -391,7 +351,7 @@ DELETE_FLEET_ERROR_SET: StaticSchema = (
     _DFES,
     0,
     (_me,),
-    ((DELETE_FLEET_ERROR_ITEM, {_sN: _i}),),
+    ((lambda: schemas.DELETE_FLEET_ERROR_ITEM, {_sN: _i}),),
 )
 
 VPC_FLOW_LOG_ID: StaticSchema = (3, n0, _VFLI, 0)
@@ -1665,5 +1625,37 @@ DELETE_NETWORK_INSIGHTS_PATH: StaticOperationSchema = (
     0,
     DELETE_NETWORK_INSIGHTS_PATH_INPUT,
     DELETE_NETWORK_INSIGHTS_PATH_OUTPUT,
+    (),
+)
+
+DELETE_NETWORK_INTERFACE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DNII,
+    {_sSI: _cDNIR, _sm: None},
+    (_DR, _NII),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+        (
+            lambda: schemas.NETWORK_INTERFACE_ID,
+            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+        ),
+    ),
+)
+
+DELETE_NETWORK_INTERFACE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DNIO,
+    {_sSI: _sU, _smit: None},
+)
+
+DELETE_NETWORK_INTERFACE: StaticOperationSchema = (
+    23,
+    n0,
+    _DNI,
+    0,
+    DELETE_NETWORK_INTERFACE_INPUT,
+    DELETE_NETWORK_INTERFACE_OUTPUT,
     (),
 )

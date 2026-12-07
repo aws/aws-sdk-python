@@ -49,7 +49,6 @@ _OSu = "OutboundSigner"
 _SDIH = "SigningDelayInHours"
 _SCN = "ServerCertificateName"
 _CI = "CertificateId"
-_pKIT = "publicKeyIdType"
 _SSHPKI = "SSHPublicKeyId"
 _WITA = "WorkloadIdentityTemplateArn"
 _bOT = "booleanObjectType"
@@ -208,8 +207,6 @@ _aw = "aws.auth#sigv4"
 _aQ = "aws.protocols#awsQuery"
 _aws = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
-
-PUBLIC_KEY_ID_TYPE: StaticSchema = (3, n0, _pKIT, 0)
 
 BOOLEAN_OBJECT_TYPE: StaticSchema = (2, n0, _bOT, 0)
 
@@ -868,7 +865,7 @@ UPDATE_SSH_PUBLIC_KEY_INPUT: StaticSchema = (
     (_UN, _SSHPKI, _S),
     (
         (lambda: schemas.USER_NAME_TYPE, 1),
-        (PUBLIC_KEY_ID_TYPE, 1),
+        (lambda: schemas.PUBLIC_KEY_ID_TYPE, 1),
         (lambda: schemas.STATUS_TYPE, 1),
     ),
 )

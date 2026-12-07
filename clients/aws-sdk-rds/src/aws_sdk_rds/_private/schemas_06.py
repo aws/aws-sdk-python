@@ -253,6 +253,7 @@ _DDBCOe = "DescribeDBClustersOutput"
 _cDBCM = "com.amazonaws.rds#DBClusterMessage"
 _DBCl = "DBClusters"
 _DDBCe = "DescribeDBClusters"
+_smithyw = "smithy.waiters#waitable"
 _DDBCSAI = "DescribeDBClusterSnapshotAttributesInput"
 _cDDBCSAM = "com.amazonaws.rds#DescribeDBClusterSnapshotAttributesMessage"
 _AVL = "AttributeValueList"
@@ -1138,7 +1139,212 @@ DESCRIBE_DB_CLUSTERS: StaticOperationSchema = (
     23,
     n0,
     _DDBCe,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "DBClusterAvailable": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "available",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "deleted",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "deleting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "failed",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "incompatible-restore",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "incompatible-parameters",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+                "DBClusterDeleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(DBClusters) == `0`",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "DBClusterNotFoundFault"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "creating",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "modifying",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "rebooting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusters[].Status",
+                                                    "expected": "resetting-master-credentials",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_DB_CLUSTERS_INPUT,
     DESCRIBE_DB_CLUSTERS_OUTPUT,
     (lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,),
@@ -1327,7 +1533,212 @@ DESCRIBE_DB_CLUSTER_SNAPSHOTS: StaticOperationSchema = (
     23,
     n0,
     _DDBCSe,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "DBClusterSnapshotAvailable": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "available",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "deleted",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "deleting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "failed",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "incompatible-restore",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "incompatible-parameters",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+                "DBClusterSnapshotDeleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(DBClusterSnapshots) == `0`",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "DBClusterSnapshotNotFoundFault"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "creating",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "modifying",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "rebooting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBClusterSnapshots[].Status",
+                                                    "expected": "resetting-master-credentials",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_DB_CLUSTER_SNAPSHOTS_INPUT,
     DESCRIBE_DB_CLUSTER_SNAPSHOTS_OUTPUT,
     (lambda: schemas.DB_CLUSTER_SNAPSHOT_NOT_FOUND_FAULT,),
@@ -1550,7 +1961,212 @@ DESCRIBE_DB_INSTANCES: StaticOperationSchema = (
     23,
     n0,
     _DDBIes,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "DBInstanceAvailable": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "available",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "deleted",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "deleting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "failed",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "incompatible-restore",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "incompatible-parameters",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+                "DBInstanceDeleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(DBInstances) == `0`",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "DBInstanceNotFound"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "creating",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "modifying",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "rebooting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DBInstances[].DBInstanceStatus",
+                                                    "expected": "resetting-master-credentials",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_DB_INSTANCES_INPUT,
     DESCRIBE_DB_INSTANCES_OUTPUT,
     (lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT,),

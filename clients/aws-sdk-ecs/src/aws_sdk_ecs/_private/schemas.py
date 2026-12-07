@@ -314,8 +314,8 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DAEMON_CONTAINER_IMAGES",
         "DAEMON_REVISION",
         "IAM_ROLE_ARN",
+        "TASK_SETS",
         "SERVICE_NOT_ACTIVE_EXCEPTION",
-        "TASK_SET_NOT_FOUND_EXCEPTION",
     ),
     (
         "DAEMON_REVISIONS",
@@ -684,7 +684,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "SCALE",
         "STABILITY_STATUS",
         "TASK_SET",
-        "TASK_SETS",
+        "TASK_SET_NOT_FOUND_EXCEPTION",
     ),
     (
         "DELETE_EXPRESS_GATEWAY_SERVICE_INPUT",

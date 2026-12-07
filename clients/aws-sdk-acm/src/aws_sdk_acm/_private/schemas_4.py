@@ -67,7 +67,7 @@ _EQUALS = "EQUALS"
 _CN = "CommonName"
 _DNn = "DnsName"
 _PO = "PrevalidationOptions"
-_smithy = "smithy.api#default"
+_smithya = "smithy.api#default"
 _Ena = "Enabled"
 _Re = "Region"
 _ITs = "IssuanceType"
@@ -458,7 +458,7 @@ REVOKE_MEMBER_ISSUED_CERTIFICATE: StaticOperationSchema = (
     ),
 )
 
-SEARCH_MAX_RESULTS: StaticSchema = (7, n0, _SMR, {_smithy: 100})
+SEARCH_MAX_RESULTS: StaticSchema = (7, n0, _SMR, {_smithya: 100})
 
 SEARCH_CERTIFICATES_SORT_BY: StaticSchema = (
     14,
@@ -676,10 +676,10 @@ SEARCH_CERTIFICATES_INPUT: StaticSchema = (
     (_FSil, _MR, _NT, _SB, _SO),
     (
         (lambda: CERTIFICATE_FILTER_STATEMENT, 0),
-        (SEARCH_MAX_RESULTS, {_smithy: 100}),
+        (SEARCH_MAX_RESULTS, {_smithya: 100}),
         (lambda: schemas.NEXT_TOKEN, 0),
-        (SEARCH_CERTIFICATES_SORT_BY, {_smithy: _CA_}),
-        (SEARCH_CERTIFICATES_SORT_ORDER, {_smithy: _ASCENDING}),
+        (SEARCH_CERTIFICATES_SORT_BY, {_smithya: _CA_}),
+        (SEARCH_CERTIFICATES_SORT_ORDER, {_smithya: _ASCENDING}),
     ),
 )
 

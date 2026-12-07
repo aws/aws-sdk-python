@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
+from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import EC2Config, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -888,7 +889,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class EC2Client(Client[EC2Config]):
+class EC2Client(AwsClient[EC2Config]):
     """
     This is the *Amazon EC2 API Reference*. It provides descriptions, API
     request parameters, and the XML response for each of the Amazon EC2
@@ -929,8 +930,6 @@ class EC2Client(Client[EC2Config]):
 
     - [Amazon Web Services SDKs](https://builder.aws.com/build/tools)
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def accept_address_transfer(
@@ -16533,6 +16532,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_addresses_attribute(
+        self,
+        request: _models.DescribeAddressesAttributeInput
+        | _models.DescribeAddressesAttributeInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeAddressesAttributeOutput, _models.AddressAttribute
+    ]: ...
+
+    @_overload
+    def paginate_describe_addresses_attribute(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeAddressesAttributeInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeAddressesAttributeOutput, _models.AddressAttribute
+    ]:
+        """
+        Iterates the pages of the DescribeAddressesAttribute operation.
+
+        Takes the same request as `describe_addresses_attribute`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeAddressesAttributeOutput` pages.
+        """
+
+    def paginate_describe_addresses_attribute(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeAddressesAttributeOutput, _models.AddressAttribute
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ADDRESSES_ATTRIBUTE, args, kwargs),
+                _models.DESCRIBE_ADDRESSES_ATTRIBUTE,
+            ),
+            self.describe_addresses_attribute,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("addresses",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_address_transfers(
         self,
         request: _models.DescribeAddressTransfersInput
@@ -16584,6 +16651,70 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_ADDRESS_TRANSFERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_address_transfers(
+        self,
+        request: _models.DescribeAddressTransfersInput
+        | _models.DescribeAddressTransfersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeAddressTransfersOutput, _models.AddressTransfer
+    ]: ...
+
+    @_overload
+    def paginate_describe_address_transfers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeAddressTransfersInputDict],
+    ) -> ItemPaginator[_models.DescribeAddressTransfersOutput, _models.AddressTransfer]:
+        """
+        Iterates the pages of the DescribeAddressTransfers operation.
+
+        Takes the same request as `describe_address_transfers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeAddressTransfersOutput` pages.
+        """
+
+    def paginate_describe_address_transfers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeAddressTransfersOutput, _models.AddressTransfer]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ADDRESS_TRANSFERS, args, kwargs),
+                _models.DESCRIBE_ADDRESS_TRANSFERS,
+            ),
+            self.describe_address_transfers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("address_transfers",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -16905,6 +17036,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_aws_network_performance_metric_subscriptions(
+        self,
+        request: _models.DescribeAwsNetworkPerformanceMetricSubscriptionsInput
+        | _models.DescribeAwsNetworkPerformanceMetricSubscriptionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeAwsNetworkPerformanceMetricSubscriptionsOutput,
+        _models.Subscription,
+    ]: ...
+
+    @_overload
+    def paginate_describe_aws_network_performance_metric_subscriptions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeAwsNetworkPerformanceMetricSubscriptionsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeAwsNetworkPerformanceMetricSubscriptionsOutput,
+        _models.Subscription,
+    ]:
+        """
+        Iterates the pages of the DescribeAwsNetworkPerformanceMetricSubscriptions operation.
+
+        Takes the same request as `describe_aws_network_performance_metric_subscriptions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeAwsNetworkPerformanceMetricSubscriptionsOutput` pages.
+        """
+
+    def paginate_describe_aws_network_performance_metric_subscriptions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeAwsNetworkPerformanceMetricSubscriptionsOutput,
+        _models.Subscription,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTIONS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTIONS,
+            ),
+            self.describe_aws_network_performance_metric_subscriptions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("subscriptions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_bundle_tasks(
         self,
         request: _models.DescribeBundleTasksInput
@@ -16957,6 +17165,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def wait_until_bundle_task_complete(
+        self,
+        request: _models.DescribeBundleTasksInput
+        | _models.DescribeBundleTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeBundleTasksOutput | None: ...
+
+    @_overload
+    def wait_until_bundle_task_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeBundleTasksInputDict],
+    ) -> _models.DescribeBundleTasksOutput | None:
+        """
+        Polls `describe_bundle_tasks` until the BundleTaskComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeBundleTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_bundle_task_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeBundleTasksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_BUNDLE_TASKS, args, kwargs),
+                _models.DESCRIBE_BUNDLE_TASKS,
+            ),
+            _models.DESCRIBE_BUNDLE_TASKS,
+            self.describe_bundle_tasks,
+            "BundleTaskComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_byoip_cidrs(
         self,
         request: _models.DescribeByoipCidrsInput | _models.DescribeByoipCidrsInputDict,
@@ -16997,6 +17278,67 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_BYOIP_CIDRS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_byoip_cidrs(
+        self,
+        request: _models.DescribeByoipCidrsInput | _models.DescribeByoipCidrsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeByoipCidrsOutput, _models.ByoipCidr]: ...
+
+    @_overload
+    def paginate_describe_byoip_cidrs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeByoipCidrsInputDict],
+    ) -> ItemPaginator[_models.DescribeByoipCidrsOutput, _models.ByoipCidr]:
+        """
+        Iterates the pages of the DescribeByoipCidrs operation.
+
+        Takes the same request as `describe_byoip_cidrs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeByoipCidrsOutput` pages.
+        """
+
+    def paginate_describe_byoip_cidrs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeByoipCidrsOutput, _models.ByoipCidr]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_BYOIP_CIDRS, args, kwargs),
+                _models.DESCRIBE_BYOIP_CIDRS,
+            ),
+            self.describe_byoip_cidrs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("byoip_cidrs",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -17045,6 +17387,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_capacity_block_extension_history(
+        self,
+        request: _models.DescribeCapacityBlockExtensionHistoryInput
+        | _models.DescribeCapacityBlockExtensionHistoryInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockExtensionHistoryOutput,
+        _models.CapacityBlockExtension,
+    ]: ...
+
+    @_overload
+    def paginate_describe_capacity_block_extension_history(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityBlockExtensionHistoryInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockExtensionHistoryOutput,
+        _models.CapacityBlockExtension,
+    ]:
+        """
+        Iterates the pages of the DescribeCapacityBlockExtensionHistory operation.
+
+        Takes the same request as `describe_capacity_block_extension_history`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityBlockExtensionHistoryOutput` pages.
+        """
+
+    def paginate_describe_capacity_block_extension_history(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockExtensionHistoryOutput,
+        _models.CapacityBlockExtension,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CAPACITY_BLOCK_EXTENSION_HISTORY, args, kwargs
+                ),
+                _models.DESCRIBE_CAPACITY_BLOCK_EXTENSION_HISTORY,
+            ),
+            self.describe_capacity_block_extension_history,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_block_extensions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_capacity_block_extension_offerings(
         self,
         request: _models.DescribeCapacityBlockExtensionOfferingsInput
@@ -17087,6 +17502,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_capacity_block_extension_offerings(
+        self,
+        request: _models.DescribeCapacityBlockExtensionOfferingsInput
+        | _models.DescribeCapacityBlockExtensionOfferingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockExtensionOfferingsOutput,
+        _models.CapacityBlockExtensionOffering,
+    ]: ...
+
+    @_overload
+    def paginate_describe_capacity_block_extension_offerings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityBlockExtensionOfferingsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockExtensionOfferingsOutput,
+        _models.CapacityBlockExtensionOffering,
+    ]:
+        """
+        Iterates the pages of the DescribeCapacityBlockExtensionOfferings operation.
+
+        Takes the same request as `describe_capacity_block_extension_offerings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityBlockExtensionOfferingsOutput` pages.
+        """
+
+    def paginate_describe_capacity_block_extension_offerings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockExtensionOfferingsOutput,
+        _models.CapacityBlockExtensionOffering,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS, args, kwargs
+                ),
+                _models.DESCRIBE_CAPACITY_BLOCK_EXTENSION_OFFERINGS,
+            ),
+            self.describe_capacity_block_extension_offerings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_block_extension_offerings",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -17138,6 +17626,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_capacity_block_offerings(
+        self,
+        request: _models.DescribeCapacityBlockOfferingsInput
+        | _models.DescribeCapacityBlockOfferingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockOfferingsOutput, _models.CapacityBlockOffering
+    ]: ...
+
+    @_overload
+    def paginate_describe_capacity_block_offerings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityBlockOfferingsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockOfferingsOutput, _models.CapacityBlockOffering
+    ]:
+        """
+        Iterates the pages of the DescribeCapacityBlockOfferings operation.
+
+        Takes the same request as `describe_capacity_block_offerings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityBlockOfferingsOutput` pages.
+        """
+
+    def paginate_describe_capacity_block_offerings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockOfferingsOutput, _models.CapacityBlockOffering
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CAPACITY_BLOCK_OFFERINGS, args, kwargs
+                ),
+                _models.DESCRIBE_CAPACITY_BLOCK_OFFERINGS,
+            ),
+            self.describe_capacity_block_offerings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_block_offerings",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_capacity_blocks(
         self,
         request: _models.DescribeCapacityBlocksInput
@@ -17181,6 +17739,68 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_capacity_blocks(
+        self,
+        request: _models.DescribeCapacityBlocksInput
+        | _models.DescribeCapacityBlocksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeCapacityBlocksOutput, _models.CapacityBlock]: ...
+
+    @_overload
+    def paginate_describe_capacity_blocks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityBlocksInputDict],
+    ) -> ItemPaginator[_models.DescribeCapacityBlocksOutput, _models.CapacityBlock]:
+        """
+        Iterates the pages of the DescribeCapacityBlocks operation.
+
+        Takes the same request as `describe_capacity_blocks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityBlocksOutput` pages.
+        """
+
+    def paginate_describe_capacity_blocks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeCapacityBlocksOutput, _models.CapacityBlock]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CAPACITY_BLOCKS, args, kwargs),
+                _models.DESCRIBE_CAPACITY_BLOCKS,
+            ),
+            self.describe_capacity_blocks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_blocks",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_capacity_block_status(
         self,
         request: _models.DescribeCapacityBlockStatusInput
@@ -17221,6 +17841,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_CAPACITY_BLOCK_STATUS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_capacity_block_status(
+        self,
+        request: _models.DescribeCapacityBlockStatusInput
+        | _models.DescribeCapacityBlockStatusInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockStatusOutput, _models.CapacityBlockStatus
+    ]: ...
+
+    @_overload
+    def paginate_describe_capacity_block_status(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityBlockStatusInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockStatusOutput, _models.CapacityBlockStatus
+    ]:
+        """
+        Iterates the pages of the DescribeCapacityBlockStatus operation.
+
+        Takes the same request as `describe_capacity_block_status`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityBlockStatusOutput` pages.
+        """
+
+    def paginate_describe_capacity_block_status(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityBlockStatusOutput, _models.CapacityBlockStatus
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CAPACITY_BLOCK_STATUS, args, kwargs
+                ),
+                _models.DESCRIBE_CAPACITY_BLOCK_STATUS,
+            ),
+            self.describe_capacity_block_status,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_block_statuses",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -17270,6 +17960,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_capacity_manager_data_exports(
+        self,
+        request: _models.DescribeCapacityManagerDataExportsInput
+        | _models.DescribeCapacityManagerDataExportsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityManagerDataExportsOutput,
+        _models.CapacityManagerDataExportResponse,
+    ]: ...
+
+    @_overload
+    def paginate_describe_capacity_manager_data_exports(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityManagerDataExportsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCapacityManagerDataExportsOutput,
+        _models.CapacityManagerDataExportResponse,
+    ]:
+        """
+        Iterates the pages of the DescribeCapacityManagerDataExports operation.
+
+        Takes the same request as `describe_capacity_manager_data_exports`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityManagerDataExportsOutput` pages.
+        """
+
+    def paginate_describe_capacity_manager_data_exports(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityManagerDataExportsOutput,
+        _models.CapacityManagerDataExportResponse,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS, args, kwargs
+                ),
+                _models.DESCRIBE_CAPACITY_MANAGER_DATA_EXPORTS,
+            ),
+            self.describe_capacity_manager_data_exports,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_manager_data_exports",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_capacity_reservation_billing_requests(
         self,
         request: _models.DescribeCapacityReservationBillingRequestsInput
@@ -17314,6 +18077,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_capacity_reservation_billing_requests(
+        self,
+        request: _models.DescribeCapacityReservationBillingRequestsInput
+        | _models.DescribeCapacityReservationBillingRequestsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationBillingRequestsOutput,
+        _models.CapacityReservationBillingRequest,
+    ]: ...
+
+    @_overload
+    def paginate_describe_capacity_reservation_billing_requests(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityReservationBillingRequestsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationBillingRequestsOutput,
+        _models.CapacityReservationBillingRequest,
+    ]:
+        """
+        Iterates the pages of the DescribeCapacityReservationBillingRequests operation.
+
+        Takes the same request as `describe_capacity_reservation_billing_requests`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityReservationBillingRequestsOutput` pages.
+        """
+
+    def paginate_describe_capacity_reservation_billing_requests(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationBillingRequestsOutput,
+        _models.CapacityReservationBillingRequest,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS, args, kwargs
+                ),
+                _models.DESCRIBE_CAPACITY_RESERVATION_BILLING_REQUESTS,
+            ),
+            self.describe_capacity_reservation_billing_requests,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_reservation_billing_requests",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -17411,6 +18247,81 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_capacity_reservation_date_change_quotes(
+        self,
+        request: _models.DescribeCapacityReservationDateChangeQuotesInput
+        | _models.DescribeCapacityReservationDateChangeQuotesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationDateChangeQuotesOutput,
+        _models.CapacityReservationModificationQuote,
+    ]: ...
+
+    @_overload
+    def paginate_describe_capacity_reservation_date_change_quotes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityReservationDateChangeQuotesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationDateChangeQuotesOutput,
+        _models.CapacityReservationModificationQuote,
+    ]:
+        """
+        Iterates the pages of the DescribeCapacityReservationDateChangeQuotes operation.
+
+        Takes the same request as `describe_capacity_reservation_date_change_quotes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityReservationDateChangeQuotesOutput` pages.
+        """
+
+    def paginate_describe_capacity_reservation_date_change_quotes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationDateChangeQuotesOutput,
+        _models.CapacityReservationModificationQuote,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CAPACITY_RESERVATION_DATE_CHANGE_QUOTES,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_CAPACITY_RESERVATION_DATE_CHANGE_QUOTES,
+            ),
+            self.describe_capacity_reservation_date_change_quotes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_reservation_modification_quotes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_capacity_reservation_fleets(
         self,
         request: _models.DescribeCapacityReservationFleetsInput
@@ -17455,6 +18366,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_capacity_reservation_fleets(
+        self,
+        request: _models.DescribeCapacityReservationFleetsInput
+        | _models.DescribeCapacityReservationFleetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationFleetsOutput,
+        _models.CapacityReservationFleet,
+    ]: ...
+
+    @_overload
+    def paginate_describe_capacity_reservation_fleets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityReservationFleetsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationFleetsOutput,
+        _models.CapacityReservationFleet,
+    ]:
+        """
+        Iterates the pages of the DescribeCapacityReservationFleets operation.
+
+        Takes the same request as `describe_capacity_reservation_fleets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityReservationFleetsOutput` pages.
+        """
+
+    def paginate_describe_capacity_reservation_fleets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationFleetsOutput,
+        _models.CapacityReservationFleet,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CAPACITY_RESERVATION_FLEETS, args, kwargs
+                ),
+                _models.DESCRIBE_CAPACITY_RESERVATION_FLEETS,
+            ),
+            self.describe_capacity_reservation_fleets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_reservation_fleets",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_capacity_reservations(
         self,
         request: _models.DescribeCapacityReservationsInput
@@ -17496,6 +18480,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_CAPACITY_RESERVATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_capacity_reservations(
+        self,
+        request: _models.DescribeCapacityReservationsInput
+        | _models.DescribeCapacityReservationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationsOutput, _models.CapacityReservation
+    ]: ...
+
+    @_overload
+    def paginate_describe_capacity_reservations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCapacityReservationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationsOutput, _models.CapacityReservation
+    ]:
+        """
+        Iterates the pages of the DescribeCapacityReservations operation.
+
+        Takes the same request as `describe_capacity_reservations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCapacityReservationsOutput` pages.
+        """
+
+    def paginate_describe_capacity_reservations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeCapacityReservationsOutput, _models.CapacityReservation
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CAPACITY_RESERVATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_CAPACITY_RESERVATIONS,
+            ),
+            self.describe_capacity_reservations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_reservations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -17610,6 +18664,70 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_carrier_gateways(
+        self,
+        request: _models.DescribeCarrierGatewaysInput
+        | _models.DescribeCarrierGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeCarrierGatewaysOutput, _models.CarrierGateway
+    ]: ...
+
+    @_overload
+    def paginate_describe_carrier_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCarrierGatewaysInputDict],
+    ) -> ItemPaginator[_models.DescribeCarrierGatewaysOutput, _models.CarrierGateway]:
+        """
+        Iterates the pages of the DescribeCarrierGateways operation.
+
+        Takes the same request as `describe_carrier_gateways`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCarrierGatewaysOutput` pages.
+        """
+
+    def paginate_describe_carrier_gateways(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeCarrierGatewaysOutput, _models.CarrierGateway]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CARRIER_GATEWAYS, args, kwargs),
+                _models.DESCRIBE_CARRIER_GATEWAYS,
+            ),
+            self.describe_carrier_gateways,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("carrier_gateways",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_classic_link_instances(
         self,
         request: _models.DescribeClassicLinkInstancesInput
@@ -17658,6 +18776,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_classic_link_instances(
+        self,
+        request: _models.DescribeClassicLinkInstancesInput
+        | _models.DescribeClassicLinkInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeClassicLinkInstancesOutput, _models.ClassicLinkInstance
+    ]: ...
+
+    @_overload
+    def paginate_describe_classic_link_instances(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeClassicLinkInstancesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeClassicLinkInstancesOutput, _models.ClassicLinkInstance
+    ]:
+        """
+        Iterates the pages of the DescribeClassicLinkInstances operation.
+
+        Takes the same request as `describe_classic_link_instances`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeClassicLinkInstancesOutput` pages.
+        """
+
+    def paginate_describe_classic_link_instances(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeClassicLinkInstancesOutput, _models.ClassicLinkInstance
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CLASSIC_LINK_INSTANCES, args, kwargs
+                ),
+                _models.DESCRIBE_CLASSIC_LINK_INSTANCES,
+            ),
+            self.describe_classic_link_instances,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instances",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_client_vpn_authorization_rules(
         self,
         request: _models.DescribeClientVpnAuthorizationRulesInput
@@ -17699,6 +18887,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_CLIENT_VPN_AUTHORIZATION_RULES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_client_vpn_authorization_rules(
+        self,
+        request: _models.DescribeClientVpnAuthorizationRulesInput
+        | _models.DescribeClientVpnAuthorizationRulesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnAuthorizationRulesOutput, _models.AuthorizationRule
+    ]: ...
+
+    @_overload
+    def paginate_describe_client_vpn_authorization_rules(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeClientVpnAuthorizationRulesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnAuthorizationRulesOutput, _models.AuthorizationRule
+    ]:
+        """
+        Iterates the pages of the DescribeClientVpnAuthorizationRules operation.
+
+        Takes the same request as `describe_client_vpn_authorization_rules`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeClientVpnAuthorizationRulesOutput` pages.
+        """
+
+    def paginate_describe_client_vpn_authorization_rules(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnAuthorizationRulesOutput, _models.AuthorizationRule
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CLIENT_VPN_AUTHORIZATION_RULES, args, kwargs
+                ),
+                _models.DESCRIBE_CLIENT_VPN_AUTHORIZATION_RULES,
+            ),
+            self.describe_client_vpn_authorization_rules,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("authorization_rules",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -17746,6 +19004,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_client_vpn_connections(
+        self,
+        request: _models.DescribeClientVpnConnectionsInput
+        | _models.DescribeClientVpnConnectionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnConnectionsOutput, _models.ClientVpnConnection
+    ]: ...
+
+    @_overload
+    def paginate_describe_client_vpn_connections(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeClientVpnConnectionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnConnectionsOutput, _models.ClientVpnConnection
+    ]:
+        """
+        Iterates the pages of the DescribeClientVpnConnections operation.
+
+        Takes the same request as `describe_client_vpn_connections`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeClientVpnConnectionsOutput` pages.
+        """
+
+    def paginate_describe_client_vpn_connections(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnConnectionsOutput, _models.ClientVpnConnection
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CLIENT_VPN_CONNECTIONS, args, kwargs
+                ),
+                _models.DESCRIBE_CLIENT_VPN_CONNECTIONS,
+            ),
+            self.describe_client_vpn_connections,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("connections",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_client_vpn_endpoints(
         self,
         request: _models.DescribeClientVpnEndpointsInput
@@ -17788,6 +19116,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_client_vpn_endpoints(
+        self,
+        request: _models.DescribeClientVpnEndpointsInput
+        | _models.DescribeClientVpnEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnEndpointsOutput, _models.ClientVpnEndpoint
+    ]: ...
+
+    @_overload
+    def paginate_describe_client_vpn_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeClientVpnEndpointsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnEndpointsOutput, _models.ClientVpnEndpoint
+    ]:
+        """
+        Iterates the pages of the DescribeClientVpnEndpoints operation.
+
+        Takes the same request as `describe_client_vpn_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeClientVpnEndpointsOutput` pages.
+        """
+
+    def paginate_describe_client_vpn_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnEndpointsOutput, _models.ClientVpnEndpoint
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CLIENT_VPN_ENDPOINTS, args, kwargs),
+                _models.DESCRIBE_CLIENT_VPN_ENDPOINTS,
+            ),
+            self.describe_client_vpn_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("client_vpn_endpoints",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_client_vpn_routes(
         self,
         request: _models.DescribeClientVpnRoutesInput
@@ -17827,6 +19223,70 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_CLIENT_VPN_ROUTES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_client_vpn_routes(
+        self,
+        request: _models.DescribeClientVpnRoutesInput
+        | _models.DescribeClientVpnRoutesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnRoutesOutput, _models.ClientVpnRoute
+    ]: ...
+
+    @_overload
+    def paginate_describe_client_vpn_routes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeClientVpnRoutesInputDict],
+    ) -> ItemPaginator[_models.DescribeClientVpnRoutesOutput, _models.ClientVpnRoute]:
+        """
+        Iterates the pages of the DescribeClientVpnRoutes operation.
+
+        Takes the same request as `describe_client_vpn_routes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeClientVpnRoutesOutput` pages.
+        """
+
+    def paginate_describe_client_vpn_routes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeClientVpnRoutesOutput, _models.ClientVpnRoute]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CLIENT_VPN_ROUTES, args, kwargs),
+                _models.DESCRIBE_CLIENT_VPN_ROUTES,
+            ),
+            self.describe_client_vpn_routes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("routes",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -17875,6 +19335,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_client_vpn_target_networks(
+        self,
+        request: _models.DescribeClientVpnTargetNetworksInput
+        | _models.DescribeClientVpnTargetNetworksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnTargetNetworksOutput, _models.TargetNetwork
+    ]: ...
+
+    @_overload
+    def paginate_describe_client_vpn_target_networks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeClientVpnTargetNetworksInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnTargetNetworksOutput, _models.TargetNetwork
+    ]:
+        """
+        Iterates the pages of the DescribeClientVpnTargetNetworks operation.
+
+        Takes the same request as `describe_client_vpn_target_networks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeClientVpnTargetNetworksOutput` pages.
+        """
+
+    def paginate_describe_client_vpn_target_networks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeClientVpnTargetNetworksOutput, _models.TargetNetwork
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_CLIENT_VPN_TARGET_NETWORKS, args, kwargs
+                ),
+                _models.DESCRIBE_CLIENT_VPN_TARGET_NETWORKS,
+            ),
+            self.describe_client_vpn_target_networks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("client_vpn_target_networks",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_coip_pools(
         self,
         request: _models.DescribeCoipPoolsInput | _models.DescribeCoipPoolsInputDict,
@@ -17914,6 +19444,67 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_COIP_POOLS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_coip_pools(
+        self,
+        request: _models.DescribeCoipPoolsInput | _models.DescribeCoipPoolsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeCoipPoolsOutput, _models.CoipPool]: ...
+
+    @_overload
+    def paginate_describe_coip_pools(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCoipPoolsInputDict],
+    ) -> ItemPaginator[_models.DescribeCoipPoolsOutput, _models.CoipPool]:
+        """
+        Iterates the pages of the DescribeCoipPools operation.
+
+        Takes the same request as `describe_coip_pools`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCoipPoolsOutput` pages.
+        """
+
+    def paginate_describe_coip_pools(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeCoipPoolsOutput, _models.CoipPool]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_COIP_POOLS, args, kwargs),
+                _models.DESCRIBE_COIP_POOLS,
+            ),
+            self.describe_coip_pools,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("coip_pools",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -17965,6 +19556,225 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def wait_until_conversion_task_cancelled(
+        self,
+        request: _models.DescribeConversionTasksInput
+        | _models.DescribeConversionTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeConversionTasksOutput | None: ...
+
+    @_overload
+    def wait_until_conversion_task_cancelled(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeConversionTasksInputDict],
+    ) -> _models.DescribeConversionTasksOutput | None:
+        """
+        Polls `describe_conversion_tasks` until the ConversionTaskCancelled waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeConversionTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_conversion_task_cancelled(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeConversionTasksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CONVERSION_TASKS, args, kwargs),
+                _models.DESCRIBE_CONVERSION_TASKS,
+            ),
+            _models.DESCRIBE_CONVERSION_TASKS,
+            self.describe_conversion_tasks,
+            "ConversionTaskCancelled",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_conversion_task_completed(
+        self,
+        request: _models.DescribeConversionTasksInput
+        | _models.DescribeConversionTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeConversionTasksOutput | None: ...
+
+    @_overload
+    def wait_until_conversion_task_completed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeConversionTasksInputDict],
+    ) -> _models.DescribeConversionTasksOutput | None:
+        """
+        Polls `describe_conversion_tasks` until the ConversionTaskCompleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeConversionTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_conversion_task_completed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeConversionTasksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CONVERSION_TASKS, args, kwargs),
+                _models.DESCRIBE_CONVERSION_TASKS,
+            ),
+            _models.DESCRIBE_CONVERSION_TASKS,
+            self.describe_conversion_tasks,
+            "ConversionTaskCompleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_conversion_task_deleted(
+        self,
+        request: _models.DescribeConversionTasksInput
+        | _models.DescribeConversionTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeConversionTasksOutput | None: ...
+
+    @_overload
+    def wait_until_conversion_task_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeConversionTasksInputDict],
+    ) -> _models.DescribeConversionTasksOutput | None:
+        """
+        Polls `describe_conversion_tasks` until the ConversionTaskDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeConversionTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_conversion_task_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeConversionTasksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CONVERSION_TASKS, args, kwargs),
+                _models.DESCRIBE_CONVERSION_TASKS,
+            ),
+            _models.DESCRIBE_CONVERSION_TASKS,
+            self.describe_conversion_tasks,
+            "ConversionTaskDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_customer_gateways(
         self,
         request: _models.DescribeCustomerGatewaysInput
@@ -18008,6 +19818,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_CUSTOMER_GATEWAYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_customer_gateway_available(
+        self,
+        request: _models.DescribeCustomerGatewaysInput
+        | _models.DescribeCustomerGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeCustomerGatewaysOutput | None: ...
+
+    @_overload
+    def wait_until_customer_gateway_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeCustomerGatewaysInputDict],
+    ) -> _models.DescribeCustomerGatewaysOutput | None:
+        """
+        Polls `describe_customer_gateways` until the CustomerGatewayAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeCustomerGatewaysOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_customer_gateway_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeCustomerGatewaysOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CUSTOMER_GATEWAYS, args, kwargs),
+                _models.DESCRIBE_CUSTOMER_GATEWAYS,
+            ),
+            _models.DESCRIBE_CUSTOMER_GATEWAYS,
+            self.describe_customer_gateways,
+            "CustomerGatewayAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -18118,6 +20001,68 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_dhcp_options(
+        self,
+        request: _models.DescribeDhcpOptionsInput
+        | _models.DescribeDhcpOptionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeDhcpOptionsOutput, _models.DhcpOptions]: ...
+
+    @_overload
+    def paginate_describe_dhcp_options(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDhcpOptionsInputDict],
+    ) -> ItemPaginator[_models.DescribeDhcpOptionsOutput, _models.DhcpOptions]:
+        """
+        Iterates the pages of the DescribeDhcpOptions operation.
+
+        Takes the same request as `describe_dhcp_options`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDhcpOptionsOutput` pages.
+        """
+
+    def paginate_describe_dhcp_options(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDhcpOptionsOutput, _models.DhcpOptions]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DHCP_OPTIONS, args, kwargs),
+                _models.DESCRIBE_DHCP_OPTIONS,
+            ),
+            self.describe_dhcp_options,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("dhcp_options",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_egress_only_internet_gateways(
         self,
         request: _models.DescribeEgressOnlyInternetGatewaysInput
@@ -18163,6 +20108,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_EGRESS_ONLY_INTERNET_GATEWAYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_egress_only_internet_gateways(
+        self,
+        request: _models.DescribeEgressOnlyInternetGatewaysInput
+        | _models.DescribeEgressOnlyInternetGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeEgressOnlyInternetGatewaysOutput,
+        _models.EgressOnlyInternetGateway,
+    ]: ...
+
+    @_overload
+    def paginate_describe_egress_only_internet_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeEgressOnlyInternetGatewaysInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeEgressOnlyInternetGatewaysOutput,
+        _models.EgressOnlyInternetGateway,
+    ]:
+        """
+        Iterates the pages of the DescribeEgressOnlyInternetGateways operation.
+
+        Takes the same request as `describe_egress_only_internet_gateways`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeEgressOnlyInternetGatewaysOutput` pages.
+        """
+
+    def paginate_describe_egress_only_internet_gateways(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeEgressOnlyInternetGatewaysOutput,
+        _models.EgressOnlyInternetGateway,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_EGRESS_ONLY_INTERNET_GATEWAYS, args, kwargs
+                ),
+                _models.DESCRIBE_EGRESS_ONLY_INTERNET_GATEWAYS,
+            ),
+            self.describe_egress_only_internet_gateways,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("egress_only_internet_gateways",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -18255,6 +20273,70 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_export_image_tasks(
+        self,
+        request: _models.DescribeExportImageTasksInput
+        | _models.DescribeExportImageTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeExportImageTasksOutput, _models.ExportImageTask
+    ]: ...
+
+    @_overload
+    def paginate_describe_export_image_tasks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeExportImageTasksInputDict],
+    ) -> ItemPaginator[_models.DescribeExportImageTasksOutput, _models.ExportImageTask]:
+        """
+        Iterates the pages of the DescribeExportImageTasks operation.
+
+        Takes the same request as `describe_export_image_tasks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeExportImageTasksOutput` pages.
+        """
+
+    def paginate_describe_export_image_tasks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeExportImageTasksOutput, _models.ExportImageTask]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_EXPORT_IMAGE_TASKS, args, kwargs),
+                _models.DESCRIBE_EXPORT_IMAGE_TASKS,
+            ),
+            self.describe_export_image_tasks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("export_image_tasks",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_export_tasks(
         self,
         request: _models.DescribeExportTasksInput
@@ -18295,6 +20377,152 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_EXPORT_TASKS,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_export_task_cancelled(
+        self,
+        request: _models.DescribeExportTasksInput
+        | _models.DescribeExportTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeExportTasksOutput | None: ...
+
+    @_overload
+    def wait_until_export_task_cancelled(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeExportTasksInputDict],
+    ) -> _models.DescribeExportTasksOutput | None:
+        """
+        Polls `describe_export_tasks` until the ExportTaskCancelled waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeExportTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_export_task_cancelled(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeExportTasksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_EXPORT_TASKS, args, kwargs),
+                _models.DESCRIBE_EXPORT_TASKS,
+            ),
+            _models.DESCRIBE_EXPORT_TASKS,
+            self.describe_export_tasks,
+            "ExportTaskCancelled",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_export_task_completed(
+        self,
+        request: _models.DescribeExportTasksInput
+        | _models.DescribeExportTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeExportTasksOutput | None: ...
+
+    @_overload
+    def wait_until_export_task_completed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeExportTasksInputDict],
+    ) -> _models.DescribeExportTasksOutput | None:
+        """
+        Polls `describe_export_tasks` until the ExportTaskCompleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeExportTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_export_task_completed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeExportTasksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_EXPORT_TASKS, args, kwargs),
+                _models.DESCRIBE_EXPORT_TASKS,
+            ),
+            _models.DESCRIBE_EXPORT_TASKS,
+            self.describe_export_tasks,
+            "ExportTaskCompleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -18341,6 +20569,77 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_fast_launch_images(
+        self,
+        request: _models.DescribeFastLaunchImagesInput
+        | _models.DescribeFastLaunchImagesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeFastLaunchImagesOutput,
+        _models.DescribeFastLaunchImagesSuccessItem,
+    ]: ...
+
+    @_overload
+    def paginate_describe_fast_launch_images(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeFastLaunchImagesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeFastLaunchImagesOutput,
+        _models.DescribeFastLaunchImagesSuccessItem,
+    ]:
+        """
+        Iterates the pages of the DescribeFastLaunchImages operation.
+
+        Takes the same request as `describe_fast_launch_images`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeFastLaunchImagesOutput` pages.
+        """
+
+    def paginate_describe_fast_launch_images(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeFastLaunchImagesOutput,
+        _models.DescribeFastLaunchImagesSuccessItem,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_FAST_LAUNCH_IMAGES, args, kwargs),
+                _models.DESCRIBE_FAST_LAUNCH_IMAGES,
+            ),
+            self.describe_fast_launch_images,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("fast_launch_images",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_fast_snapshot_restores(
         self,
         request: _models.DescribeFastSnapshotRestoresInput
@@ -18380,6 +20679,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_FAST_SNAPSHOT_RESTORES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_fast_snapshot_restores(
+        self,
+        request: _models.DescribeFastSnapshotRestoresInput
+        | _models.DescribeFastSnapshotRestoresInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeFastSnapshotRestoresOutput,
+        _models.DescribeFastSnapshotRestoreSuccessItem,
+    ]: ...
+
+    @_overload
+    def paginate_describe_fast_snapshot_restores(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeFastSnapshotRestoresInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeFastSnapshotRestoresOutput,
+        _models.DescribeFastSnapshotRestoreSuccessItem,
+    ]:
+        """
+        Iterates the pages of the DescribeFastSnapshotRestores operation.
+
+        Takes the same request as `describe_fast_snapshot_restores`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeFastSnapshotRestoresOutput` pages.
+        """
+
+    def paginate_describe_fast_snapshot_restores(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeFastSnapshotRestoresOutput,
+        _models.DescribeFastSnapshotRestoreSuccessItem,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_FAST_SNAPSHOT_RESTORES, args, kwargs
+                ),
+                _models.DESCRIBE_FAST_SNAPSHOT_RESTORES,
+            ),
+            self.describe_fast_snapshot_restores,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("fast_snapshot_restores",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -18535,6 +20907,67 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_fleets(
+        self,
+        request: _models.DescribeFleetsInput | _models.DescribeFleetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeFleetsOutput, _models.FleetData]: ...
+
+    @_overload
+    def paginate_describe_fleets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeFleetsInputDict],
+    ) -> ItemPaginator[_models.DescribeFleetsOutput, _models.FleetData]:
+        """
+        Iterates the pages of the DescribeFleets operation.
+
+        Takes the same request as `describe_fleets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeFleetsOutput` pages.
+        """
+
+    def paginate_describe_fleets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeFleetsOutput, _models.FleetData]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_FLEETS, args, kwargs),
+                _models.DESCRIBE_FLEETS,
+            ),
+            self.describe_fleets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("fleets",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_flow_logs(
         self,
         request: _models.DescribeFlowLogsInput | _models.DescribeFlowLogsInputDict,
@@ -18577,6 +21010,67 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_FLOW_LOGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_flow_logs(
+        self,
+        request: _models.DescribeFlowLogsInput | _models.DescribeFlowLogsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeFlowLogsOutput, _models.FlowLog]: ...
+
+    @_overload
+    def paginate_describe_flow_logs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeFlowLogsInputDict],
+    ) -> ItemPaginator[_models.DescribeFlowLogsOutput, _models.FlowLog]:
+        """
+        Iterates the pages of the DescribeFlowLogs operation.
+
+        Takes the same request as `describe_flow_logs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeFlowLogsOutput` pages.
+        """
+
+    def paginate_describe_flow_logs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeFlowLogsOutput, _models.FlowLog]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_FLOW_LOGS, args, kwargs),
+                _models.DESCRIBE_FLOW_LOGS,
+            ),
+            self.describe_flow_logs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("flow_logs",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -18666,6 +21160,67 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_fpga_images(
+        self,
+        request: _models.DescribeFpgaImagesInput | _models.DescribeFpgaImagesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeFpgaImagesOutput, _models.FpgaImage]: ...
+
+    @_overload
+    def paginate_describe_fpga_images(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeFpgaImagesInputDict],
+    ) -> ItemPaginator[_models.DescribeFpgaImagesOutput, _models.FpgaImage]:
+        """
+        Iterates the pages of the DescribeFpgaImages operation.
+
+        Takes the same request as `describe_fpga_images`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeFpgaImagesOutput` pages.
+        """
+
+    def paginate_describe_fpga_images(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeFpgaImagesOutput, _models.FpgaImage]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_FPGA_IMAGES, args, kwargs),
+                _models.DESCRIBE_FPGA_IMAGES,
+            ),
+            self.describe_fpga_images,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("fpga_images",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_host_reservation_offerings(
         self,
         request: _models.DescribeHostReservationOfferingsInput
@@ -18720,6 +21275,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_host_reservation_offerings(
+        self,
+        request: _models.DescribeHostReservationOfferingsInput
+        | _models.DescribeHostReservationOfferingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeHostReservationOfferingsOutput, _models.HostOffering
+    ]: ...
+
+    @_overload
+    def paginate_describe_host_reservation_offerings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeHostReservationOfferingsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeHostReservationOfferingsOutput, _models.HostOffering
+    ]:
+        """
+        Iterates the pages of the DescribeHostReservationOfferings operation.
+
+        Takes the same request as `describe_host_reservation_offerings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeHostReservationOfferingsOutput` pages.
+        """
+
+    def paginate_describe_host_reservation_offerings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeHostReservationOfferingsOutput, _models.HostOffering
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_HOST_RESERVATION_OFFERINGS, args, kwargs
+                ),
+                _models.DESCRIBE_HOST_RESERVATION_OFFERINGS,
+            ),
+            self.describe_host_reservation_offerings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("offering_set",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_host_reservations(
         self,
         request: _models.DescribeHostReservationsInput
@@ -18760,6 +21385,70 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_HOST_RESERVATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_host_reservations(
+        self,
+        request: _models.DescribeHostReservationsInput
+        | _models.DescribeHostReservationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeHostReservationsOutput, _models.HostReservation
+    ]: ...
+
+    @_overload
+    def paginate_describe_host_reservations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeHostReservationsInputDict],
+    ) -> ItemPaginator[_models.DescribeHostReservationsOutput, _models.HostReservation]:
+        """
+        Iterates the pages of the DescribeHostReservations operation.
+
+        Takes the same request as `describe_host_reservations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeHostReservationsOutput` pages.
+        """
+
+    def paginate_describe_host_reservations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeHostReservationsOutput, _models.HostReservation]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_HOST_RESERVATIONS, args, kwargs),
+                _models.DESCRIBE_HOST_RESERVATIONS,
+            ),
+            self.describe_host_reservations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("host_reservation_set",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -18809,6 +21498,67 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_hosts(
+        self,
+        request: _models.DescribeHostsInput | _models.DescribeHostsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeHostsOutput, _models.Host]: ...
+
+    @_overload
+    def paginate_describe_hosts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeHostsInputDict],
+    ) -> ItemPaginator[_models.DescribeHostsOutput, _models.Host]:
+        """
+        Iterates the pages of the DescribeHosts operation.
+
+        Takes the same request as `describe_hosts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeHostsOutput` pages.
+        """
+
+    def paginate_describe_hosts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeHostsOutput, _models.Host]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_HOSTS, args, kwargs),
+                _models.DESCRIBE_HOSTS,
+            ),
+            self.describe_hosts,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("hosts",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_iam_instance_profile_associations(
         self,
         request: _models.DescribeIamInstanceProfileAssociationsInput
@@ -18850,6 +21600,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_IAM_INSTANCE_PROFILE_ASSOCIATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_iam_instance_profile_associations(
+        self,
+        request: _models.DescribeIamInstanceProfileAssociationsInput
+        | _models.DescribeIamInstanceProfileAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeIamInstanceProfileAssociationsOutput,
+        _models.IamInstanceProfileAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_describe_iam_instance_profile_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIamInstanceProfileAssociationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeIamInstanceProfileAssociationsOutput,
+        _models.IamInstanceProfileAssociation,
+    ]:
+        """
+        Iterates the pages of the DescribeIamInstanceProfileAssociations operation.
+
+        Takes the same request as `describe_iam_instance_profile_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIamInstanceProfileAssociationsOutput` pages.
+        """
+
+    def paginate_describe_iam_instance_profile_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeIamInstanceProfileAssociationsOutput,
+        _models.IamInstanceProfileAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_IAM_INSTANCE_PROFILE_ASSOCIATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_IAM_INSTANCE_PROFILE_ASSOCIATIONS,
+            ),
+            self.describe_iam_instance_profile_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("iam_instance_profile_associations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -19077,6 +21900,70 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_image_references(
+        self,
+        request: _models.DescribeImageReferencesInput
+        | _models.DescribeImageReferencesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeImageReferencesOutput, _models.ImageReference
+    ]: ...
+
+    @_overload
+    def paginate_describe_image_references(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeImageReferencesInputDict],
+    ) -> ItemPaginator[_models.DescribeImageReferencesOutput, _models.ImageReference]:
+        """
+        Iterates the pages of the DescribeImageReferences operation.
+
+        Takes the same request as `describe_image_references`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeImageReferencesOutput` pages.
+        """
+
+    def paginate_describe_image_references(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeImageReferencesOutput, _models.ImageReference]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IMAGE_REFERENCES, args, kwargs),
+                _models.DESCRIBE_IMAGE_REFERENCES,
+            ),
+            self.describe_image_references,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("image_references",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_images(
         self,
         request: _models.DescribeImagesInput | _models.DescribeImagesInputDict,
@@ -19152,6 +22039,211 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_images(
+        self,
+        request: _models.DescribeImagesInput | _models.DescribeImagesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeImagesOutput, _models.Image]: ...
+
+    @_overload
+    def paginate_describe_images(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeImagesInputDict],
+    ) -> ItemPaginator[_models.DescribeImagesOutput, _models.Image]:
+        """
+        Iterates the pages of the DescribeImages operation.
+
+        Takes the same request as `describe_images`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeImagesOutput` pages.
+        """
+
+    def paginate_describe_images(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeImagesOutput, _models.Image]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IMAGES, args, kwargs),
+                _models.DESCRIBE_IMAGES,
+            ),
+            self.describe_images,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("images",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_image_available(
+        self,
+        request: _models.DescribeImagesInput | _models.DescribeImagesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeImagesOutput | None: ...
+
+    @_overload
+    def wait_until_image_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeImagesInputDict],
+    ) -> _models.DescribeImagesOutput | None:
+        """
+        Polls `describe_images` until the ImageAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeImagesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_image_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeImagesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IMAGES, args, kwargs),
+                _models.DESCRIBE_IMAGES,
+            ),
+            _models.DESCRIBE_IMAGES,
+            self.describe_images,
+            "ImageAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_image_exists(
+        self,
+        request: _models.DescribeImagesInput | _models.DescribeImagesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeImagesOutput | None: ...
+
+    @_overload
+    def wait_until_image_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeImagesInputDict],
+    ) -> _models.DescribeImagesOutput | None:
+        """
+        Polls `describe_images` until the ImageExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeImagesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_image_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeImagesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IMAGES, args, kwargs),
+                _models.DESCRIBE_IMAGES,
+            ),
+            _models.DESCRIBE_IMAGES,
+            self.describe_images,
+            "ImageExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_image_usage_report_entries(
         self,
         request: _models.DescribeImageUsageReportEntriesInput
@@ -19198,6 +22290,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_image_usage_report_entries(
+        self,
+        request: _models.DescribeImageUsageReportEntriesInput
+        | _models.DescribeImageUsageReportEntriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeImageUsageReportEntriesOutput, _models.ImageUsageReportEntry
+    ]: ...
+
+    @_overload
+    def paginate_describe_image_usage_report_entries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeImageUsageReportEntriesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeImageUsageReportEntriesOutput, _models.ImageUsageReportEntry
+    ]:
+        """
+        Iterates the pages of the DescribeImageUsageReportEntries operation.
+
+        Takes the same request as `describe_image_usage_report_entries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeImageUsageReportEntriesOutput` pages.
+        """
+
+    def paginate_describe_image_usage_report_entries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeImageUsageReportEntriesOutput, _models.ImageUsageReportEntry
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES, args, kwargs
+                ),
+                _models.DESCRIBE_IMAGE_USAGE_REPORT_ENTRIES,
+            ),
+            self.describe_image_usage_report_entries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("image_usage_report_entries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -19248,6 +22410,147 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_image_usage_reports(
+        self,
+        request: _models.DescribeImageUsageReportsInput
+        | _models.DescribeImageUsageReportsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeImageUsageReportsOutput, _models.ImageUsageReport
+    ]: ...
+
+    @_overload
+    def paginate_describe_image_usage_reports(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeImageUsageReportsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeImageUsageReportsOutput, _models.ImageUsageReport
+    ]:
+        """
+        Iterates the pages of the DescribeImageUsageReports operation.
+
+        Takes the same request as `describe_image_usage_reports`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeImageUsageReportsOutput` pages.
+        """
+
+    def paginate_describe_image_usage_reports(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeImageUsageReportsOutput, _models.ImageUsageReport
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IMAGE_USAGE_REPORTS, args, kwargs),
+                _models.DESCRIBE_IMAGE_USAGE_REPORTS,
+            ),
+            self.describe_image_usage_reports,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("image_usage_reports",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_image_usage_report_available(
+        self,
+        request: _models.DescribeImageUsageReportsInput
+        | _models.DescribeImageUsageReportsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeImageUsageReportsOutput | None: ...
+
+    @_overload
+    def wait_until_image_usage_report_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeImageUsageReportsInputDict],
+    ) -> _models.DescribeImageUsageReportsOutput | None:
+        """
+        Polls `describe_image_usage_reports` until the ImageUsageReportAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeImageUsageReportsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_image_usage_report_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeImageUsageReportsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IMAGE_USAGE_REPORTS, args, kwargs),
+                _models.DESCRIBE_IMAGE_USAGE_REPORTS,
+            ),
+            _models.DESCRIBE_IMAGE_USAGE_REPORTS,
+            self.describe_image_usage_reports,
+            "ImageUsageReportAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_import_image_tasks(
         self,
         request: _models.DescribeImportImageTasksInput
@@ -19291,6 +22594,70 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_import_image_tasks(
+        self,
+        request: _models.DescribeImportImageTasksInput
+        | _models.DescribeImportImageTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeImportImageTasksOutput, _models.ImportImageTask
+    ]: ...
+
+    @_overload
+    def paginate_describe_import_image_tasks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeImportImageTasksInputDict],
+    ) -> ItemPaginator[_models.DescribeImportImageTasksOutput, _models.ImportImageTask]:
+        """
+        Iterates the pages of the DescribeImportImageTasks operation.
+
+        Takes the same request as `describe_import_image_tasks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeImportImageTasksOutput` pages.
+        """
+
+    def paginate_describe_import_image_tasks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeImportImageTasksOutput, _models.ImportImageTask]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IMPORT_IMAGE_TASKS, args, kwargs),
+                _models.DESCRIBE_IMPORT_IMAGE_TASKS,
+            ),
+            self.describe_import_image_tasks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("import_image_tasks",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_import_snapshot_tasks(
         self,
         request: _models.DescribeImportSnapshotTasksInput
@@ -19330,6 +22697,151 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_IMPORT_SNAPSHOT_TASKS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_import_snapshot_tasks(
+        self,
+        request: _models.DescribeImportSnapshotTasksInput
+        | _models.DescribeImportSnapshotTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeImportSnapshotTasksOutput, _models.ImportSnapshotTask
+    ]: ...
+
+    @_overload
+    def paginate_describe_import_snapshot_tasks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeImportSnapshotTasksInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeImportSnapshotTasksOutput, _models.ImportSnapshotTask
+    ]:
+        """
+        Iterates the pages of the DescribeImportSnapshotTasks operation.
+
+        Takes the same request as `describe_import_snapshot_tasks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeImportSnapshotTasksOutput` pages.
+        """
+
+    def paginate_describe_import_snapshot_tasks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeImportSnapshotTasksOutput, _models.ImportSnapshotTask
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_IMPORT_SNAPSHOT_TASKS, args, kwargs
+                ),
+                _models.DESCRIBE_IMPORT_SNAPSHOT_TASKS,
+            ),
+            self.describe_import_snapshot_tasks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("import_snapshot_tasks",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_snapshot_imported(
+        self,
+        request: _models.DescribeImportSnapshotTasksInput
+        | _models.DescribeImportSnapshotTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeImportSnapshotTasksOutput | None: ...
+
+    @_overload
+    def wait_until_snapshot_imported(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeImportSnapshotTasksInputDict],
+    ) -> _models.DescribeImportSnapshotTasksOutput | None:
+        """
+        Polls `describe_import_snapshot_tasks` until the SnapshotImported waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeImportSnapshotTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_snapshot_imported(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeImportSnapshotTasksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_IMPORT_SNAPSHOT_TASKS, args, kwargs
+                ),
+                _models.DESCRIBE_IMPORT_SNAPSHOT_TASKS,
+            ),
+            _models.DESCRIBE_IMPORT_SNAPSHOT_TASKS,
+            self.describe_import_snapshot_tasks,
+            "SnapshotImported",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -19423,6 +22935,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_instance_connect_endpoints(
+        self,
+        request: _models.DescribeInstanceConnectEndpointsInput
+        | _models.DescribeInstanceConnectEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceConnectEndpointsOutput,
+        _models.Ec2InstanceConnectEndpoint,
+    ]: ...
+
+    @_overload
+    def paginate_describe_instance_connect_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInstanceConnectEndpointsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeInstanceConnectEndpointsOutput,
+        _models.Ec2InstanceConnectEndpoint,
+    ]:
+        """
+        Iterates the pages of the DescribeInstanceConnectEndpoints operation.
+
+        Takes the same request as `describe_instance_connect_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInstanceConnectEndpointsOutput` pages.
+        """
+
+    def paginate_describe_instance_connect_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceConnectEndpointsOutput,
+        _models.Ec2InstanceConnectEndpoint,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_INSTANCE_CONNECT_ENDPOINTS, args, kwargs
+                ),
+                _models.DESCRIBE_INSTANCE_CONNECT_ENDPOINTS,
+            ),
+            self.describe_instance_connect_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instance_connect_endpoints",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_instance_credit_specifications(
         self,
         request: _models.DescribeInstanceCreditSpecificationsInput
@@ -19490,6 +23075,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_INSTANCE_CREDIT_SPECIFICATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_instance_credit_specifications(
+        self,
+        request: _models.DescribeInstanceCreditSpecificationsInput
+        | _models.DescribeInstanceCreditSpecificationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceCreditSpecificationsOutput,
+        _models.InstanceCreditSpecification,
+    ]: ...
+
+    @_overload
+    def paginate_describe_instance_credit_specifications(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInstanceCreditSpecificationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeInstanceCreditSpecificationsOutput,
+        _models.InstanceCreditSpecification,
+    ]:
+        """
+        Iterates the pages of the DescribeInstanceCreditSpecifications operation.
+
+        Takes the same request as `describe_instance_credit_specifications`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInstanceCreditSpecificationsOutput` pages.
+        """
+
+    def paginate_describe_instance_credit_specifications(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceCreditSpecificationsOutput,
+        _models.InstanceCreditSpecification,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_INSTANCE_CREDIT_SPECIFICATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_INSTANCE_CREDIT_SPECIFICATIONS,
+            ),
+            self.describe_instance_credit_specifications,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instance_credit_specifications",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -19592,6 +23250,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_instance_event_windows(
+        self,
+        request: _models.DescribeInstanceEventWindowsInput
+        | _models.DescribeInstanceEventWindowsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceEventWindowsOutput, _models.InstanceEventWindow
+    ]: ...
+
+    @_overload
+    def paginate_describe_instance_event_windows(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInstanceEventWindowsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeInstanceEventWindowsOutput, _models.InstanceEventWindow
+    ]:
+        """
+        Iterates the pages of the DescribeInstanceEventWindows operation.
+
+        Takes the same request as `describe_instance_event_windows`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInstanceEventWindowsOutput` pages.
+        """
+
+    def paginate_describe_instance_event_windows(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceEventWindowsOutput, _models.InstanceEventWindow
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_INSTANCE_EVENT_WINDOWS, args, kwargs
+                ),
+                _models.DESCRIBE_INSTANCE_EVENT_WINDOWS,
+            ),
+            self.describe_instance_event_windows,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instance_event_windows",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_instance_image_metadata(
         self,
         request: _models.DescribeInstanceImageMetadataInput
@@ -19657,6 +23385,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_INSTANCE_IMAGE_METADATA,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_instance_image_metadata(
+        self,
+        request: _models.DescribeInstanceImageMetadataInput
+        | _models.DescribeInstanceImageMetadataInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceImageMetadataOutput, _models.InstanceImageMetadata
+    ]: ...
+
+    @_overload
+    def paginate_describe_instance_image_metadata(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInstanceImageMetadataInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeInstanceImageMetadataOutput, _models.InstanceImageMetadata
+    ]:
+        """
+        Iterates the pages of the DescribeInstanceImageMetadata operation.
+
+        Takes the same request as `describe_instance_image_metadata`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInstanceImageMetadataOutput` pages.
+        """
+
+    def paginate_describe_instance_image_metadata(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceImageMetadataOutput, _models.InstanceImageMetadata
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_INSTANCE_IMAGE_METADATA, args, kwargs
+                ),
+                _models.DESCRIBE_INSTANCE_IMAGE_METADATA,
+            ),
+            self.describe_instance_image_metadata,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instance_image_metadata",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -19739,6 +23537,355 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_INSTANCES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_instances(
+        self,
+        request: _models.DescribeInstancesInput | _models.DescribeInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeInstancesOutput, _models.Reservation]: ...
+
+    @_overload
+    def paginate_describe_instances(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInstancesInputDict],
+    ) -> ItemPaginator[_models.DescribeInstancesOutput, _models.Reservation]:
+        """
+        Iterates the pages of the DescribeInstances operation.
+
+        Takes the same request as `describe_instances`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInstancesOutput` pages.
+        """
+
+    def paginate_describe_instances(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeInstancesOutput, _models.Reservation]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCES, args, kwargs),
+                _models.DESCRIBE_INSTANCES,
+            ),
+            self.describe_instances,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("reservations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_instance_exists(
+        self,
+        request: _models.DescribeInstancesInput | _models.DescribeInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeInstancesOutput | None: ...
+
+    @_overload
+    def wait_until_instance_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeInstancesInputDict],
+    ) -> _models.DescribeInstancesOutput | None:
+        """
+        Polls `describe_instances` until the InstanceExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeInstancesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_instance_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeInstancesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCES, args, kwargs),
+                _models.DESCRIBE_INSTANCES,
+            ),
+            _models.DESCRIBE_INSTANCES,
+            self.describe_instances,
+            "InstanceExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_instance_running(
+        self,
+        request: _models.DescribeInstancesInput | _models.DescribeInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeInstancesOutput | None: ...
+
+    @_overload
+    def wait_until_instance_running(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeInstancesInputDict],
+    ) -> _models.DescribeInstancesOutput | None:
+        """
+        Polls `describe_instances` until the InstanceRunning waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeInstancesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_instance_running(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeInstancesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCES, args, kwargs),
+                _models.DESCRIBE_INSTANCES,
+            ),
+            _models.DESCRIBE_INSTANCES,
+            self.describe_instances,
+            "InstanceRunning",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_instance_stopped(
+        self,
+        request: _models.DescribeInstancesInput | _models.DescribeInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeInstancesOutput | None: ...
+
+    @_overload
+    def wait_until_instance_stopped(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeInstancesInputDict],
+    ) -> _models.DescribeInstancesOutput | None:
+        """
+        Polls `describe_instances` until the InstanceStopped waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeInstancesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_instance_stopped(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeInstancesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCES, args, kwargs),
+                _models.DESCRIBE_INSTANCES,
+            ),
+            _models.DESCRIBE_INSTANCES,
+            self.describe_instances,
+            "InstanceStopped",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_instance_terminated(
+        self,
+        request: _models.DescribeInstancesInput | _models.DescribeInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeInstancesOutput | None: ...
+
+    @_overload
+    def wait_until_instance_terminated(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeInstancesInputDict],
+    ) -> _models.DescribeInstancesOutput | None:
+        """
+        Polls `describe_instances` until the InstanceTerminated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeInstancesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_instance_terminated(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeInstancesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCES, args, kwargs),
+                _models.DESCRIBE_INSTANCES,
+            ),
+            _models.DESCRIBE_INSTANCES,
+            self.describe_instances,
+            "InstanceTerminated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -19916,6 +24063,216 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_instance_status(
+        self,
+        request: _models.DescribeInstanceStatusInput
+        | _models.DescribeInstanceStatusInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceStatusOutput, _models.InstanceStatus
+    ]: ...
+
+    @_overload
+    def paginate_describe_instance_status(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInstanceStatusInputDict],
+    ) -> ItemPaginator[_models.DescribeInstanceStatusOutput, _models.InstanceStatus]:
+        """
+        Iterates the pages of the DescribeInstanceStatus operation.
+
+        Takes the same request as `describe_instance_status`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInstanceStatusOutput` pages.
+        """
+
+    def paginate_describe_instance_status(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeInstanceStatusOutput, _models.InstanceStatus]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCE_STATUS, args, kwargs),
+                _models.DESCRIBE_INSTANCE_STATUS,
+            ),
+            self.describe_instance_status,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instance_statuses",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_instance_status_ok(
+        self,
+        request: _models.DescribeInstanceStatusInput
+        | _models.DescribeInstanceStatusInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeInstanceStatusOutput | None: ...
+
+    @_overload
+    def wait_until_instance_status_ok(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeInstanceStatusInputDict],
+    ) -> _models.DescribeInstanceStatusOutput | None:
+        """
+        Polls `describe_instance_status` until the InstanceStatusOk waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeInstanceStatusOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_instance_status_ok(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeInstanceStatusOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCE_STATUS, args, kwargs),
+                _models.DESCRIBE_INSTANCE_STATUS,
+            ),
+            _models.DESCRIBE_INSTANCE_STATUS,
+            self.describe_instance_status,
+            "InstanceStatusOk",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_system_status_ok(
+        self,
+        request: _models.DescribeInstanceStatusInput
+        | _models.DescribeInstanceStatusInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeInstanceStatusOutput | None: ...
+
+    @_overload
+    def wait_until_system_status_ok(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeInstanceStatusInputDict],
+    ) -> _models.DescribeInstanceStatusOutput | None:
+        """
+        Polls `describe_instance_status` until the SystemStatusOk waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeInstanceStatusOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_system_status_ok(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeInstanceStatusOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCE_STATUS, args, kwargs),
+                _models.DESCRIBE_INSTANCE_STATUS,
+            ),
+            _models.DESCRIBE_INSTANCE_STATUS,
+            self.describe_instance_status,
+            "SystemStatusOk",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_instance_topology(
         self,
         request: _models.DescribeInstanceTopologyInput
@@ -19982,6 +24339,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_instance_topology(
+        self,
+        request: _models.DescribeInstanceTopologyInput
+        | _models.DescribeInstanceTopologyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceTopologyOutput, _models.InstanceTopology
+    ]: ...
+
+    @_overload
+    def paginate_describe_instance_topology(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInstanceTopologyInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeInstanceTopologyOutput, _models.InstanceTopology
+    ]:
+        """
+        Iterates the pages of the DescribeInstanceTopology operation.
+
+        Takes the same request as `describe_instance_topology`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInstanceTopologyOutput` pages.
+        """
+
+    def paginate_describe_instance_topology(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceTopologyOutput, _models.InstanceTopology
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCE_TOPOLOGY, args, kwargs),
+                _models.DESCRIBE_INSTANCE_TOPOLOGY,
+            ),
+            self.describe_instance_topology,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instances",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_instance_type_offerings(
         self,
         request: _models.DescribeInstanceTypeOfferingsInput
@@ -20023,6 +24448,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_INSTANCE_TYPE_OFFERINGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_instance_type_offerings(
+        self,
+        request: _models.DescribeInstanceTypeOfferingsInput
+        | _models.DescribeInstanceTypeOfferingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceTypeOfferingsOutput, _models.InstanceTypeOffering
+    ]: ...
+
+    @_overload
+    def paginate_describe_instance_type_offerings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInstanceTypeOfferingsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeInstanceTypeOfferingsOutput, _models.InstanceTypeOffering
+    ]:
+        """
+        Iterates the pages of the DescribeInstanceTypeOfferings operation.
+
+        Takes the same request as `describe_instance_type_offerings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInstanceTypeOfferingsOutput` pages.
+        """
+
+    def paginate_describe_instance_type_offerings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceTypeOfferingsOutput, _models.InstanceTypeOffering
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_INSTANCE_TYPE_OFFERINGS, args, kwargs
+                ),
+                _models.DESCRIBE_INSTANCE_TYPE_OFFERINGS,
+            ),
+            self.describe_instance_type_offerings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instance_type_offerings",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -20071,6 +24566,70 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_instance_types(
+        self,
+        request: _models.DescribeInstanceTypesInput
+        | _models.DescribeInstanceTypesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeInstanceTypesOutput, _models.InstanceTypeInfo
+    ]: ...
+
+    @_overload
+    def paginate_describe_instance_types(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInstanceTypesInputDict],
+    ) -> ItemPaginator[_models.DescribeInstanceTypesOutput, _models.InstanceTypeInfo]:
+        """
+        Iterates the pages of the DescribeInstanceTypes operation.
+
+        Takes the same request as `describe_instance_types`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInstanceTypesOutput` pages.
+        """
+
+    def paginate_describe_instance_types(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeInstanceTypesOutput, _models.InstanceTypeInfo]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INSTANCE_TYPES, args, kwargs),
+                _models.DESCRIBE_INSTANCE_TYPES,
+            ),
+            self.describe_instance_types,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instance_types",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_internet_gateways(
         self,
         request: _models.DescribeInternetGatewaysInput
@@ -20113,6 +24672,143 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_INTERNET_GATEWAYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_internet_gateways(
+        self,
+        request: _models.DescribeInternetGatewaysInput
+        | _models.DescribeInternetGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeInternetGatewaysOutput, _models.InternetGateway
+    ]: ...
+
+    @_overload
+    def paginate_describe_internet_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeInternetGatewaysInputDict],
+    ) -> ItemPaginator[_models.DescribeInternetGatewaysOutput, _models.InternetGateway]:
+        """
+        Iterates the pages of the DescribeInternetGateways operation.
+
+        Takes the same request as `describe_internet_gateways`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeInternetGatewaysOutput` pages.
+        """
+
+    def paginate_describe_internet_gateways(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeInternetGatewaysOutput, _models.InternetGateway]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INTERNET_GATEWAYS, args, kwargs),
+                _models.DESCRIBE_INTERNET_GATEWAYS,
+            ),
+            self.describe_internet_gateways,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("internet_gateways",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_internet_gateway_exists(
+        self,
+        request: _models.DescribeInternetGatewaysInput
+        | _models.DescribeInternetGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeInternetGatewaysOutput | None: ...
+
+    @_overload
+    def wait_until_internet_gateway_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeInternetGatewaysInputDict],
+    ) -> _models.DescribeInternetGatewaysOutput | None:
+        """
+        Polls `describe_internet_gateways` until the InternetGatewayExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeInternetGatewaysOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_internet_gateway_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeInternetGatewaysOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INTERNET_GATEWAYS, args, kwargs),
+                _models.DESCRIBE_INTERNET_GATEWAYS,
+            ),
+            _models.DESCRIBE_INTERNET_GATEWAYS,
+            self.describe_internet_gateways,
+            "InternetGatewayExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -20366,6 +25062,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_ipam_pool_allocations(
+        self,
+        request: _models.DescribeIpamPoolAllocationsInput
+        | _models.DescribeIpamPoolAllocationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeIpamPoolAllocationsOutput, _models.IpamPoolAllocation
+    ]: ...
+
+    @_overload
+    def paginate_describe_ipam_pool_allocations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIpamPoolAllocationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeIpamPoolAllocationsOutput, _models.IpamPoolAllocation
+    ]:
+        """
+        Iterates the pages of the DescribeIpamPoolAllocations operation.
+
+        Takes the same request as `describe_ipam_pool_allocations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIpamPoolAllocationsOutput` pages.
+        """
+
+    def paginate_describe_ipam_pool_allocations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeIpamPoolAllocationsOutput, _models.IpamPoolAllocation
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_IPAM_POOL_ALLOCATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_IPAM_POOL_ALLOCATIONS,
+            ),
+            self.describe_ipam_pool_allocations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_pool_allocations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_ipam_pools(
         self,
         request: _models.DescribeIpamPoolsInput | _models.DescribeIpamPoolsInputDict,
@@ -20404,6 +25170,67 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_IPAM_POOLS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_ipam_pools(
+        self,
+        request: _models.DescribeIpamPoolsInput | _models.DescribeIpamPoolsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeIpamPoolsOutput, _models.IpamPool]: ...
+
+    @_overload
+    def paginate_describe_ipam_pools(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIpamPoolsInputDict],
+    ) -> ItemPaginator[_models.DescribeIpamPoolsOutput, _models.IpamPool]:
+        """
+        Iterates the pages of the DescribeIpamPools operation.
+
+        Takes the same request as `describe_ipam_pools`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIpamPoolsOutput` pages.
+        """
+
+    def paginate_describe_ipam_pools(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeIpamPoolsOutput, _models.IpamPool]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IPAM_POOLS, args, kwargs),
+                _models.DESCRIBE_IPAM_POOLS,
+            ),
+            self.describe_ipam_pools,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_pools",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -20452,6 +25279,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_ipam_prefix_list_resolvers(
+        self,
+        request: _models.DescribeIpamPrefixListResolversInput
+        | _models.DescribeIpamPrefixListResolversInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeIpamPrefixListResolversOutput, _models.IpamPrefixListResolver
+    ]: ...
+
+    @_overload
+    def paginate_describe_ipam_prefix_list_resolvers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIpamPrefixListResolversInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeIpamPrefixListResolversOutput, _models.IpamPrefixListResolver
+    ]:
+        """
+        Iterates the pages of the DescribeIpamPrefixListResolvers operation.
+
+        Takes the same request as `describe_ipam_prefix_list_resolvers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIpamPrefixListResolversOutput` pages.
+        """
+
+    def paginate_describe_ipam_prefix_list_resolvers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeIpamPrefixListResolversOutput, _models.IpamPrefixListResolver
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_IPAM_PREFIX_LIST_RESOLVERS, args, kwargs
+                ),
+                _models.DESCRIBE_IPAM_PREFIX_LIST_RESOLVERS,
+            ),
+            self.describe_ipam_prefix_list_resolvers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_prefix_list_resolvers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_ipam_prefix_list_resolver_targets(
         self,
         request: _models.DescribeIpamPrefixListResolverTargetsInput
@@ -20494,6 +25391,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_IPAM_PREFIX_LIST_RESOLVER_TARGETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_ipam_prefix_list_resolver_targets(
+        self,
+        request: _models.DescribeIpamPrefixListResolverTargetsInput
+        | _models.DescribeIpamPrefixListResolverTargetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeIpamPrefixListResolverTargetsOutput,
+        _models.IpamPrefixListResolverTarget,
+    ]: ...
+
+    @_overload
+    def paginate_describe_ipam_prefix_list_resolver_targets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIpamPrefixListResolverTargetsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeIpamPrefixListResolverTargetsOutput,
+        _models.IpamPrefixListResolverTarget,
+    ]:
+        """
+        Iterates the pages of the DescribeIpamPrefixListResolverTargets operation.
+
+        Takes the same request as `describe_ipam_prefix_list_resolver_targets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIpamPrefixListResolverTargetsOutput` pages.
+        """
+
+    def paginate_describe_ipam_prefix_list_resolver_targets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeIpamPrefixListResolverTargetsOutput,
+        _models.IpamPrefixListResolverTarget,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_IPAM_PREFIX_LIST_RESOLVER_TARGETS, args, kwargs
+                ),
+                _models.DESCRIBE_IPAM_PREFIX_LIST_RESOLVER_TARGETS,
+            ),
+            self.describe_ipam_prefix_list_resolver_targets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_prefix_list_resolver_targets",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -20543,6 +25513,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_ipam_resource_discoveries(
+        self,
+        request: _models.DescribeIpamResourceDiscoveriesInput
+        | _models.DescribeIpamResourceDiscoveriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeIpamResourceDiscoveriesOutput, _models.IpamResourceDiscovery
+    ]: ...
+
+    @_overload
+    def paginate_describe_ipam_resource_discoveries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIpamResourceDiscoveriesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeIpamResourceDiscoveriesOutput, _models.IpamResourceDiscovery
+    ]:
+        """
+        Iterates the pages of the DescribeIpamResourceDiscoveries operation.
+
+        Takes the same request as `describe_ipam_resource_discoveries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIpamResourceDiscoveriesOutput` pages.
+        """
+
+    def paginate_describe_ipam_resource_discoveries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeIpamResourceDiscoveriesOutput, _models.IpamResourceDiscovery
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_IPAM_RESOURCE_DISCOVERIES, args, kwargs
+                ),
+                _models.DESCRIBE_IPAM_RESOURCE_DISCOVERIES,
+            ),
+            self.describe_ipam_resource_discoveries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_resource_discoveries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_ipam_resource_discovery_associations(
         self,
         request: _models.DescribeIpamResourceDiscoveryAssociationsInput
@@ -20586,6 +25626,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_IPAM_RESOURCE_DISCOVERY_ASSOCIATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_ipam_resource_discovery_associations(
+        self,
+        request: _models.DescribeIpamResourceDiscoveryAssociationsInput
+        | _models.DescribeIpamResourceDiscoveryAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeIpamResourceDiscoveryAssociationsOutput,
+        _models.IpamResourceDiscoveryAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_describe_ipam_resource_discovery_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIpamResourceDiscoveryAssociationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeIpamResourceDiscoveryAssociationsOutput,
+        _models.IpamResourceDiscoveryAssociation,
+    ]:
+        """
+        Iterates the pages of the DescribeIpamResourceDiscoveryAssociations operation.
+
+        Takes the same request as `describe_ipam_resource_discovery_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIpamResourceDiscoveryAssociationsOutput` pages.
+        """
+
+    def paginate_describe_ipam_resource_discovery_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeIpamResourceDiscoveryAssociationsOutput,
+        _models.IpamResourceDiscoveryAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_IPAM_RESOURCE_DISCOVERY_ASSOCIATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_IPAM_RESOURCE_DISCOVERY_ASSOCIATIONS,
+            ),
+            self.describe_ipam_resource_discovery_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_resource_discovery_associations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -20634,6 +25747,67 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_ipams(
+        self,
+        request: _models.DescribeIpamsInput | _models.DescribeIpamsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeIpamsOutput, _models.Ipam]: ...
+
+    @_overload
+    def paginate_describe_ipams(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIpamsInputDict],
+    ) -> ItemPaginator[_models.DescribeIpamsOutput, _models.Ipam]:
+        """
+        Iterates the pages of the DescribeIpams operation.
+
+        Takes the same request as `describe_ipams`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIpamsOutput` pages.
+        """
+
+    def paginate_describe_ipams(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeIpamsOutput, _models.Ipam]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IPAMS, args, kwargs),
+                _models.DESCRIBE_IPAMS,
+            ),
+            self.describe_ipams,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipams",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_ipam_scopes(
         self,
         request: _models.DescribeIpamScopesInput | _models.DescribeIpamScopesInputDict,
@@ -20675,6 +25849,67 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_ipam_scopes(
+        self,
+        request: _models.DescribeIpamScopesInput | _models.DescribeIpamScopesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeIpamScopesOutput, _models.IpamScope]: ...
+
+    @_overload
+    def paginate_describe_ipam_scopes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIpamScopesInputDict],
+    ) -> ItemPaginator[_models.DescribeIpamScopesOutput, _models.IpamScope]:
+        """
+        Iterates the pages of the DescribeIpamScopes operation.
+
+        Takes the same request as `describe_ipam_scopes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIpamScopesOutput` pages.
+        """
+
+    def paginate_describe_ipam_scopes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeIpamScopesOutput, _models.IpamScope]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IPAM_SCOPES, args, kwargs),
+                _models.DESCRIBE_IPAM_SCOPES,
+            ),
+            self.describe_ipam_scopes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_scopes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_ipv6_pools(
         self,
         request: _models.DescribeIpv6PoolsInput | _models.DescribeIpv6PoolsInputDict,
@@ -20713,6 +25948,67 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_IPV6_POOLS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_ipv6_pools(
+        self,
+        request: _models.DescribeIpv6PoolsInput | _models.DescribeIpv6PoolsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeIpv6PoolsOutput, _models.Ipv6Pool]: ...
+
+    @_overload
+    def paginate_describe_ipv6_pools(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIpv6PoolsInputDict],
+    ) -> ItemPaginator[_models.DescribeIpv6PoolsOutput, _models.Ipv6Pool]:
+        """
+        Iterates the pages of the DescribeIpv6Pools operation.
+
+        Takes the same request as `describe_ipv6_pools`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIpv6PoolsOutput` pages.
+        """
+
+    def paginate_describe_ipv6_pools(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeIpv6PoolsOutput, _models.Ipv6Pool]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IPV6_POOLS, args, kwargs),
+                _models.DESCRIBE_IPV6_POOLS,
+            ),
+            self.describe_ipv6_pools,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipv6_pools",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -20761,6 +26057,78 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def wait_until_key_pair_exists(
+        self,
+        request: _models.DescribeKeyPairsInput | _models.DescribeKeyPairsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeKeyPairsOutput | None: ...
+
+    @_overload
+    def wait_until_key_pair_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeKeyPairsInputDict],
+    ) -> _models.DescribeKeyPairsOutput | None:
+        """
+        Polls `describe_key_pairs` until the KeyPairExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeKeyPairsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_key_pair_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeKeyPairsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_KEY_PAIRS, args, kwargs),
+                _models.DESCRIBE_KEY_PAIRS,
+            ),
+            _models.DESCRIBE_KEY_PAIRS,
+            self.describe_key_pairs,
+            "KeyPairExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_launch_templates(
         self,
         request: _models.DescribeLaunchTemplatesInput
@@ -20800,6 +26168,70 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_LAUNCH_TEMPLATES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_launch_templates(
+        self,
+        request: _models.DescribeLaunchTemplatesInput
+        | _models.DescribeLaunchTemplatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeLaunchTemplatesOutput, _models.LaunchTemplate
+    ]: ...
+
+    @_overload
+    def paginate_describe_launch_templates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeLaunchTemplatesInputDict],
+    ) -> ItemPaginator[_models.DescribeLaunchTemplatesOutput, _models.LaunchTemplate]:
+        """
+        Iterates the pages of the DescribeLaunchTemplates operation.
+
+        Takes the same request as `describe_launch_templates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeLaunchTemplatesOutput` pages.
+        """
+
+    def paginate_describe_launch_templates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeLaunchTemplatesOutput, _models.LaunchTemplate]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_LAUNCH_TEMPLATES, args, kwargs),
+                _models.DESCRIBE_LAUNCH_TEMPLATES,
+            ),
+            self.describe_launch_templates,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("launch_templates",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -20848,6 +26280,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_launch_template_versions(
+        self,
+        request: _models.DescribeLaunchTemplateVersionsInput
+        | _models.DescribeLaunchTemplateVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeLaunchTemplateVersionsOutput, _models.LaunchTemplateVersion
+    ]: ...
+
+    @_overload
+    def paginate_describe_launch_template_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeLaunchTemplateVersionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeLaunchTemplateVersionsOutput, _models.LaunchTemplateVersion
+    ]:
+        """
+        Iterates the pages of the DescribeLaunchTemplateVersions operation.
+
+        Takes the same request as `describe_launch_template_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeLaunchTemplateVersionsOutput` pages.
+        """
+
+    def paginate_describe_launch_template_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeLaunchTemplateVersionsOutput, _models.LaunchTemplateVersion
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_LAUNCH_TEMPLATE_VERSIONS, args, kwargs
+                ),
+                _models.DESCRIBE_LAUNCH_TEMPLATE_VERSIONS,
+            ),
+            self.describe_launch_template_versions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("launch_template_versions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_local_gateway_route_tables(
         self,
         request: _models.DescribeLocalGatewayRouteTablesInput
@@ -20891,6 +26393,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_local_gateway_route_tables(
+        self,
+        request: _models.DescribeLocalGatewayRouteTablesInput
+        | _models.DescribeLocalGatewayRouteTablesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayRouteTablesOutput, _models.LocalGatewayRouteTable
+    ]: ...
+
+    @_overload
+    def paginate_describe_local_gateway_route_tables(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeLocalGatewayRouteTablesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayRouteTablesOutput, _models.LocalGatewayRouteTable
+    ]:
+        """
+        Iterates the pages of the DescribeLocalGatewayRouteTables operation.
+
+        Takes the same request as `describe_local_gateway_route_tables`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeLocalGatewayRouteTablesOutput` pages.
+        """
+
+    def paginate_describe_local_gateway_route_tables(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayRouteTablesOutput, _models.LocalGatewayRouteTable
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLES, args, kwargs
+                ),
+                _models.DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLES,
+            ),
+            self.describe_local_gateway_route_tables,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("local_gateway_route_tables",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -20943,6 +26515,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_local_gateway_route_table_virtual_interface_group_associations(
+        self,
+        request: _models.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInput
+        | _models.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput,
+        _models.LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_describe_local_gateway_route_table_virtual_interface_group_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput,
+        _models.LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
+    ]:
+        """
+        Iterates the pages of the DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations operation.
+
+        Takes the same request as `describe_local_gateway_route_table_virtual_interface_group_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput` pages.
+        """
+
+    def paginate_describe_local_gateway_route_table_virtual_interface_group_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput,
+        _models.LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLE_VIRTUAL_INTERFACE_GROUP_ASSOCIATIONS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLE_VIRTUAL_INTERFACE_GROUP_ASSOCIATIONS,
+            ),
+            self.describe_local_gateway_route_table_virtual_interface_group_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("local_gateway_route_table_virtual_interface_group_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_local_gateway_route_table_vpc_associations(
         self,
         request: _models.DescribeLocalGatewayRouteTableVpcAssociationsInput
@@ -20992,6 +26641,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_local_gateway_route_table_vpc_associations(
+        self,
+        request: _models.DescribeLocalGatewayRouteTableVpcAssociationsInput
+        | _models.DescribeLocalGatewayRouteTableVpcAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayRouteTableVpcAssociationsOutput,
+        _models.LocalGatewayRouteTableVpcAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_describe_local_gateway_route_table_vpc_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeLocalGatewayRouteTableVpcAssociationsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayRouteTableVpcAssociationsOutput,
+        _models.LocalGatewayRouteTableVpcAssociation,
+    ]:
+        """
+        Iterates the pages of the DescribeLocalGatewayRouteTableVpcAssociations operation.
+
+        Takes the same request as `describe_local_gateway_route_table_vpc_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeLocalGatewayRouteTableVpcAssociationsOutput` pages.
+        """
+
+    def paginate_describe_local_gateway_route_table_vpc_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayRouteTableVpcAssociationsOutput,
+        _models.LocalGatewayRouteTableVpcAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLE_VPC_ASSOCIATIONS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLE_VPC_ASSOCIATIONS,
+            ),
+            self.describe_local_gateway_route_table_vpc_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("local_gateway_route_table_vpc_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_local_gateways(
         self,
         request: _models.DescribeLocalGatewaysInput
@@ -21032,6 +26758,68 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_LOCAL_GATEWAYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_local_gateways(
+        self,
+        request: _models.DescribeLocalGatewaysInput
+        | _models.DescribeLocalGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeLocalGatewaysOutput, _models.LocalGateway]: ...
+
+    @_overload
+    def paginate_describe_local_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeLocalGatewaysInputDict],
+    ) -> ItemPaginator[_models.DescribeLocalGatewaysOutput, _models.LocalGateway]:
+        """
+        Iterates the pages of the DescribeLocalGateways operation.
+
+        Takes the same request as `describe_local_gateways`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeLocalGatewaysOutput` pages.
+        """
+
+    def paginate_describe_local_gateways(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeLocalGatewaysOutput, _models.LocalGateway]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_LOCAL_GATEWAYS, args, kwargs),
+                _models.DESCRIBE_LOCAL_GATEWAYS,
+            ),
+            self.describe_local_gateways,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("local_gateways",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -21079,6 +26867,81 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_local_gateway_virtual_interface_groups(
+        self,
+        request: _models.DescribeLocalGatewayVirtualInterfaceGroupsInput
+        | _models.DescribeLocalGatewayVirtualInterfaceGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayVirtualInterfaceGroupsOutput,
+        _models.LocalGatewayVirtualInterfaceGroup,
+    ]: ...
+
+    @_overload
+    def paginate_describe_local_gateway_virtual_interface_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeLocalGatewayVirtualInterfaceGroupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayVirtualInterfaceGroupsOutput,
+        _models.LocalGatewayVirtualInterfaceGroup,
+    ]:
+        """
+        Iterates the pages of the DescribeLocalGatewayVirtualInterfaceGroups operation.
+
+        Takes the same request as `describe_local_gateway_virtual_interface_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeLocalGatewayVirtualInterfaceGroupsOutput` pages.
+        """
+
+    def paginate_describe_local_gateway_virtual_interface_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayVirtualInterfaceGroupsOutput,
+        _models.LocalGatewayVirtualInterfaceGroup,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_LOCAL_GATEWAY_VIRTUAL_INTERFACE_GROUPS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_LOCAL_GATEWAY_VIRTUAL_INTERFACE_GROUPS,
+            ),
+            self.describe_local_gateway_virtual_interface_groups,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("local_gateway_virtual_interface_groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_local_gateway_virtual_interfaces(
         self,
         request: _models.DescribeLocalGatewayVirtualInterfacesInput
@@ -21120,6 +26983,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_LOCAL_GATEWAY_VIRTUAL_INTERFACES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_local_gateway_virtual_interfaces(
+        self,
+        request: _models.DescribeLocalGatewayVirtualInterfacesInput
+        | _models.DescribeLocalGatewayVirtualInterfacesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayVirtualInterfacesOutput,
+        _models.LocalGatewayVirtualInterface,
+    ]: ...
+
+    @_overload
+    def paginate_describe_local_gateway_virtual_interfaces(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeLocalGatewayVirtualInterfacesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayVirtualInterfacesOutput,
+        _models.LocalGatewayVirtualInterface,
+    ]:
+        """
+        Iterates the pages of the DescribeLocalGatewayVirtualInterfaces operation.
+
+        Takes the same request as `describe_local_gateway_virtual_interfaces`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeLocalGatewayVirtualInterfacesOutput` pages.
+        """
+
+    def paginate_describe_local_gateway_virtual_interfaces(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeLocalGatewayVirtualInterfacesOutput,
+        _models.LocalGatewayVirtualInterface,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_LOCAL_GATEWAY_VIRTUAL_INTERFACES, args, kwargs
+                ),
+                _models.DESCRIBE_LOCAL_GATEWAY_VIRTUAL_INTERFACES,
+            ),
+            self.describe_local_gateway_virtual_interfaces,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("local_gateway_virtual_interfaces",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -21207,6 +27143,67 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_mac_hosts(
+        self,
+        request: _models.DescribeMacHostsInput | _models.DescribeMacHostsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeMacHostsOutput, _models.MacHost]: ...
+
+    @_overload
+    def paginate_describe_mac_hosts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeMacHostsInputDict],
+    ) -> ItemPaginator[_models.DescribeMacHostsOutput, _models.MacHost]:
+        """
+        Iterates the pages of the DescribeMacHosts operation.
+
+        Takes the same request as `describe_mac_hosts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeMacHostsOutput` pages.
+        """
+
+    def paginate_describe_mac_hosts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeMacHostsOutput, _models.MacHost]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_MAC_HOSTS, args, kwargs),
+                _models.DESCRIBE_MAC_HOSTS,
+            ),
+            self.describe_mac_hosts,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("mac_hosts",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_mac_modification_tasks(
         self,
         request: _models.DescribeMacModificationTasksInput
@@ -21253,6 +27250,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_mac_modification_tasks(
+        self,
+        request: _models.DescribeMacModificationTasksInput
+        | _models.DescribeMacModificationTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeMacModificationTasksOutput, _models.MacModificationTask
+    ]: ...
+
+    @_overload
+    def paginate_describe_mac_modification_tasks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeMacModificationTasksInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeMacModificationTasksOutput, _models.MacModificationTask
+    ]:
+        """
+        Iterates the pages of the DescribeMacModificationTasks operation.
+
+        Takes the same request as `describe_mac_modification_tasks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeMacModificationTasksOutput` pages.
+        """
+
+    def paginate_describe_mac_modification_tasks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeMacModificationTasksOutput, _models.MacModificationTask
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_MAC_MODIFICATION_TASKS, args, kwargs
+                ),
+                _models.DESCRIBE_MAC_MODIFICATION_TASKS,
+            ),
+            self.describe_mac_modification_tasks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("mac_modification_tasks",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_managed_prefix_lists(
         self,
         request: _models.DescribeManagedPrefixListsInput
@@ -21293,6 +27360,74 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_MANAGED_PREFIX_LISTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_managed_prefix_lists(
+        self,
+        request: _models.DescribeManagedPrefixListsInput
+        | _models.DescribeManagedPrefixListsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeManagedPrefixListsOutput, _models.ManagedPrefixList
+    ]: ...
+
+    @_overload
+    def paginate_describe_managed_prefix_lists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeManagedPrefixListsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeManagedPrefixListsOutput, _models.ManagedPrefixList
+    ]:
+        """
+        Iterates the pages of the DescribeManagedPrefixLists operation.
+
+        Takes the same request as `describe_managed_prefix_lists`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeManagedPrefixListsOutput` pages.
+        """
+
+    def paginate_describe_managed_prefix_lists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeManagedPrefixListsOutput, _models.ManagedPrefixList
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_MANAGED_PREFIX_LISTS, args, kwargs),
+                _models.DESCRIBE_MANAGED_PREFIX_LISTS,
+            ),
+            self.describe_managed_prefix_lists,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("prefix_lists",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -21343,6 +27478,70 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_metric_categories(
+        self,
+        request: _models.DescribeMetricCategoriesInput
+        | _models.DescribeMetricCategoriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeMetricCategoriesOutput, _models.MetricCategory
+    ]: ...
+
+    @_overload
+    def paginate_describe_metric_categories(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeMetricCategoriesInputDict],
+    ) -> ItemPaginator[_models.DescribeMetricCategoriesOutput, _models.MetricCategory]:
+        """
+        Iterates the pages of the DescribeMetricCategories operation.
+
+        Takes the same request as `describe_metric_categories`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeMetricCategoriesOutput` pages.
+        """
+
+    def paginate_describe_metric_categories(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeMetricCategoriesOutput, _models.MetricCategory]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_METRIC_CATEGORIES, args, kwargs),
+                _models.DESCRIBE_METRIC_CATEGORIES,
+            ),
+            self.describe_metric_categories,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("metric_categories",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_moving_addresses(
         self,
         request: _models.DescribeMovingAddressesInput
@@ -21390,6 +27589,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_moving_addresses(
+        self,
+        request: _models.DescribeMovingAddressesInput
+        | _models.DescribeMovingAddressesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeMovingAddressesOutput, _models.MovingAddressStatus
+    ]: ...
+
+    @_overload
+    def paginate_describe_moving_addresses(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeMovingAddressesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeMovingAddressesOutput, _models.MovingAddressStatus
+    ]:
+        """
+        Iterates the pages of the DescribeMovingAddresses operation.
+
+        Takes the same request as `describe_moving_addresses`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeMovingAddressesOutput` pages.
+        """
+
+    def paginate_describe_moving_addresses(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeMovingAddressesOutput, _models.MovingAddressStatus
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_MOVING_ADDRESSES, args, kwargs),
+                _models.DESCRIBE_MOVING_ADDRESSES,
+            ),
+            self.describe_moving_addresses,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("moving_address_statuses",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_nat_gateways(
         self,
         request: _models.DescribeNatGatewaysInput
@@ -21432,6 +27699,214 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_NAT_GATEWAYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_nat_gateways(
+        self,
+        request: _models.DescribeNatGatewaysInput
+        | _models.DescribeNatGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeNatGatewaysOutput, _models.NatGateway]: ...
+
+    @_overload
+    def paginate_describe_nat_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeNatGatewaysInputDict],
+    ) -> ItemPaginator[_models.DescribeNatGatewaysOutput, _models.NatGateway]:
+        """
+        Iterates the pages of the DescribeNatGateways operation.
+
+        Takes the same request as `describe_nat_gateways`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNatGatewaysOutput` pages.
+        """
+
+    def paginate_describe_nat_gateways(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeNatGatewaysOutput, _models.NatGateway]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_NAT_GATEWAYS, args, kwargs),
+                _models.DESCRIBE_NAT_GATEWAYS,
+            ),
+            self.describe_nat_gateways,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("nat_gateways",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_nat_gateway_available(
+        self,
+        request: _models.DescribeNatGatewaysInput
+        | _models.DescribeNatGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeNatGatewaysOutput | None: ...
+
+    @_overload
+    def wait_until_nat_gateway_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeNatGatewaysInputDict],
+    ) -> _models.DescribeNatGatewaysOutput | None:
+        """
+        Polls `describe_nat_gateways` until the NatGatewayAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeNatGatewaysOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_nat_gateway_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeNatGatewaysOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_NAT_GATEWAYS, args, kwargs),
+                _models.DESCRIBE_NAT_GATEWAYS,
+            ),
+            _models.DESCRIBE_NAT_GATEWAYS,
+            self.describe_nat_gateways,
+            "NatGatewayAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_nat_gateway_deleted(
+        self,
+        request: _models.DescribeNatGatewaysInput
+        | _models.DescribeNatGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeNatGatewaysOutput | None: ...
+
+    @_overload
+    def wait_until_nat_gateway_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeNatGatewaysInputDict],
+    ) -> _models.DescribeNatGatewaysOutput | None:
+        """
+        Polls `describe_nat_gateways` until the NatGatewayDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeNatGatewaysOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_nat_gateway_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeNatGatewaysOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_NAT_GATEWAYS, args, kwargs),
+                _models.DESCRIBE_NAT_GATEWAYS,
+            ),
+            _models.DESCRIBE_NAT_GATEWAYS,
+            self.describe_nat_gateways,
+            "NatGatewayDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -21484,6 +27959,68 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_network_acls(
+        self,
+        request: _models.DescribeNetworkAclsInput
+        | _models.DescribeNetworkAclsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeNetworkAclsOutput, _models.NetworkAcl]: ...
+
+    @_overload
+    def paginate_describe_network_acls(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeNetworkAclsInputDict],
+    ) -> ItemPaginator[_models.DescribeNetworkAclsOutput, _models.NetworkAcl]:
+        """
+        Iterates the pages of the DescribeNetworkAcls operation.
+
+        Takes the same request as `describe_network_acls`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNetworkAclsOutput` pages.
+        """
+
+    def paginate_describe_network_acls(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeNetworkAclsOutput, _models.NetworkAcl]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_NETWORK_ACLS, args, kwargs),
+                _models.DESCRIBE_NETWORK_ACLS,
+            ),
+            self.describe_network_acls,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("network_acls",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_networking_flex_cost_allocation_policies(
         self,
         request: _models.DescribeNetworkingFlexCostAllocationPoliciesInput
@@ -21529,6 +28066,83 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_NETWORKING_FLEX_COST_ALLOCATION_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_networking_flex_cost_allocation_policies(
+        self,
+        request: _models.DescribeNetworkingFlexCostAllocationPoliciesInput
+        | _models.DescribeNetworkingFlexCostAllocationPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkingFlexCostAllocationPoliciesOutput,
+        _models.FlexCostAllocationPolicyDescription,
+    ]: ...
+
+    @_overload
+    def paginate_describe_networking_flex_cost_allocation_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeNetworkingFlexCostAllocationPoliciesInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeNetworkingFlexCostAllocationPoliciesOutput,
+        _models.FlexCostAllocationPolicyDescription,
+    ]:
+        """
+        Iterates the pages of the DescribeNetworkingFlexCostAllocationPolicies operation.
+
+        Takes the same request as `describe_networking_flex_cost_allocation_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNetworkingFlexCostAllocationPoliciesOutput` pages.
+        """
+
+    def paginate_describe_networking_flex_cost_allocation_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkingFlexCostAllocationPoliciesOutput,
+        _models.FlexCostAllocationPolicyDescription,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_NETWORKING_FLEX_COST_ALLOCATION_POLICIES,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_NETWORKING_FLEX_COST_ALLOCATION_POLICIES,
+            ),
+            self.describe_networking_flex_cost_allocation_policies,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("flex_cost_allocation_policies",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -21582,6 +28196,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_networking_flex_cost_allocation_policy_associations(
+        self,
+        request: _models.DescribeNetworkingFlexCostAllocationPolicyAssociationsInput
+        | _models.DescribeNetworkingFlexCostAllocationPolicyAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkingFlexCostAllocationPolicyAssociationsOutput,
+        _models.FlexCostAllocationPolicyAssociationDescription,
+    ]: ...
+
+    @_overload
+    def paginate_describe_networking_flex_cost_allocation_policy_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeNetworkingFlexCostAllocationPolicyAssociationsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeNetworkingFlexCostAllocationPolicyAssociationsOutput,
+        _models.FlexCostAllocationPolicyAssociationDescription,
+    ]:
+        """
+        Iterates the pages of the DescribeNetworkingFlexCostAllocationPolicyAssociations operation.
+
+        Takes the same request as `describe_networking_flex_cost_allocation_policy_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNetworkingFlexCostAllocationPolicyAssociationsOutput` pages.
+        """
+
+    def paginate_describe_networking_flex_cost_allocation_policy_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkingFlexCostAllocationPolicyAssociationsOutput,
+        _models.FlexCostAllocationPolicyAssociationDescription,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_NETWORKING_FLEX_COST_ALLOCATION_POLICY_ASSOCIATIONS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_NETWORKING_FLEX_COST_ALLOCATION_POLICY_ASSOCIATIONS,
+            ),
+            self.describe_networking_flex_cost_allocation_policy_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("fca_policy_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_network_insights_access_scope_analyses(
         self,
         request: _models.DescribeNetworkInsightsAccessScopeAnalysesInput
@@ -21623,6 +28314,81 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_network_insights_access_scope_analyses(
+        self,
+        request: _models.DescribeNetworkInsightsAccessScopeAnalysesInput
+        | _models.DescribeNetworkInsightsAccessScopeAnalysesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsAccessScopeAnalysesOutput,
+        _models.NetworkInsightsAccessScopeAnalysis,
+    ]: ...
+
+    @_overload
+    def paginate_describe_network_insights_access_scope_analyses(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeNetworkInsightsAccessScopeAnalysesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsAccessScopeAnalysesOutput,
+        _models.NetworkInsightsAccessScopeAnalysis,
+    ]:
+        """
+        Iterates the pages of the DescribeNetworkInsightsAccessScopeAnalyses operation.
+
+        Takes the same request as `describe_network_insights_access_scope_analyses`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNetworkInsightsAccessScopeAnalysesOutput` pages.
+        """
+
+    def paginate_describe_network_insights_access_scope_analyses(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsAccessScopeAnalysesOutput,
+        _models.NetworkInsightsAccessScopeAnalysis,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSES,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSES,
+            ),
+            self.describe_network_insights_access_scope_analyses,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("network_insights_access_scope_analyses",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -21670,6 +28436,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_network_insights_access_scopes(
+        self,
+        request: _models.DescribeNetworkInsightsAccessScopesInput
+        | _models.DescribeNetworkInsightsAccessScopesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsAccessScopesOutput,
+        _models.NetworkInsightsAccessScope,
+    ]: ...
+
+    @_overload
+    def paginate_describe_network_insights_access_scopes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeNetworkInsightsAccessScopesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsAccessScopesOutput,
+        _models.NetworkInsightsAccessScope,
+    ]:
+        """
+        Iterates the pages of the DescribeNetworkInsightsAccessScopes operation.
+
+        Takes the same request as `describe_network_insights_access_scopes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNetworkInsightsAccessScopesOutput` pages.
+        """
+
+    def paginate_describe_network_insights_access_scopes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsAccessScopesOutput,
+        _models.NetworkInsightsAccessScope,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_NETWORK_INSIGHTS_ACCESS_SCOPES, args, kwargs
+                ),
+                _models.DESCRIBE_NETWORK_INSIGHTS_ACCESS_SCOPES,
+            ),
+            self.describe_network_insights_access_scopes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("network_insights_access_scopes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_network_insights_analyses(
         self,
         request: _models.DescribeNetworkInsightsAnalysesInput
@@ -21714,6 +28553,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_network_insights_analyses(
+        self,
+        request: _models.DescribeNetworkInsightsAnalysesInput
+        | _models.DescribeNetworkInsightsAnalysesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsAnalysesOutput, _models.NetworkInsightsAnalysis
+    ]: ...
+
+    @_overload
+    def paginate_describe_network_insights_analyses(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeNetworkInsightsAnalysesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsAnalysesOutput, _models.NetworkInsightsAnalysis
+    ]:
+        """
+        Iterates the pages of the DescribeNetworkInsightsAnalyses operation.
+
+        Takes the same request as `describe_network_insights_analyses`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNetworkInsightsAnalysesOutput` pages.
+        """
+
+    def paginate_describe_network_insights_analyses(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsAnalysesOutput, _models.NetworkInsightsAnalysis
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_NETWORK_INSIGHTS_ANALYSES, args, kwargs
+                ),
+                _models.DESCRIBE_NETWORK_INSIGHTS_ANALYSES,
+            ),
+            self.describe_network_insights_analyses,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("network_insights_analyses",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_network_insights_paths(
         self,
         request: _models.DescribeNetworkInsightsPathsInput
@@ -21753,6 +28662,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_NETWORK_INSIGHTS_PATHS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_network_insights_paths(
+        self,
+        request: _models.DescribeNetworkInsightsPathsInput
+        | _models.DescribeNetworkInsightsPathsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsPathsOutput, _models.NetworkInsightsPath
+    ]: ...
+
+    @_overload
+    def paginate_describe_network_insights_paths(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeNetworkInsightsPathsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsPathsOutput, _models.NetworkInsightsPath
+    ]:
+        """
+        Iterates the pages of the DescribeNetworkInsightsPaths operation.
+
+        Takes the same request as `describe_network_insights_paths`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNetworkInsightsPathsOutput` pages.
+        """
+
+    def paginate_describe_network_insights_paths(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInsightsPathsOutput, _models.NetworkInsightsPath
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_NETWORK_INSIGHTS_PATHS, args, kwargs
+                ),
+                _models.DESCRIBE_NETWORK_INSIGHTS_PATHS,
+            ),
+            self.describe_network_insights_paths,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("network_insights_paths",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -21845,6 +28824,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_network_interface_permissions(
+        self,
+        request: _models.DescribeNetworkInterfacePermissionsInput
+        | _models.DescribeNetworkInterfacePermissionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInterfacePermissionsOutput,
+        _models.NetworkInterfacePermission,
+    ]: ...
+
+    @_overload
+    def paginate_describe_network_interface_permissions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeNetworkInterfacePermissionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInterfacePermissionsOutput,
+        _models.NetworkInterfacePermission,
+    ]:
+        """
+        Iterates the pages of the DescribeNetworkInterfacePermissions operation.
+
+        Takes the same request as `describe_network_interface_permissions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNetworkInterfacePermissionsOutput` pages.
+        """
+
+    def paginate_describe_network_interface_permissions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInterfacePermissionsOutput,
+        _models.NetworkInterfacePermission,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_NETWORK_INTERFACE_PERMISSIONS, args, kwargs
+                ),
+                _models.DESCRIBE_NETWORK_INTERFACE_PERMISSIONS,
+            ),
+            self.describe_network_interface_permissions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("network_interface_permissions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_network_interfaces(
         self,
         request: _models.DescribeNetworkInterfacesInput
@@ -21894,6 +28946,147 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_NETWORK_INTERFACES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_network_interfaces(
+        self,
+        request: _models.DescribeNetworkInterfacesInput
+        | _models.DescribeNetworkInterfacesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInterfacesOutput, _models.NetworkInterface
+    ]: ...
+
+    @_overload
+    def paginate_describe_network_interfaces(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeNetworkInterfacesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInterfacesOutput, _models.NetworkInterface
+    ]:
+        """
+        Iterates the pages of the DescribeNetworkInterfaces operation.
+
+        Takes the same request as `describe_network_interfaces`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeNetworkInterfacesOutput` pages.
+        """
+
+    def paginate_describe_network_interfaces(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeNetworkInterfacesOutput, _models.NetworkInterface
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_NETWORK_INTERFACES, args, kwargs),
+                _models.DESCRIBE_NETWORK_INTERFACES,
+            ),
+            self.describe_network_interfaces,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("network_interfaces",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_network_interface_available(
+        self,
+        request: _models.DescribeNetworkInterfacesInput
+        | _models.DescribeNetworkInterfacesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeNetworkInterfacesOutput | None: ...
+
+    @_overload
+    def wait_until_network_interface_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeNetworkInterfacesInputDict],
+    ) -> _models.DescribeNetworkInterfacesOutput | None:
+        """
+        Polls `describe_network_interfaces` until the NetworkInterfaceAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeNetworkInterfacesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_network_interface_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeNetworkInterfacesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_NETWORK_INTERFACES, args, kwargs),
+                _models.DESCRIBE_NETWORK_INTERFACES,
+            ),
+            _models.DESCRIBE_NETWORK_INTERFACES,
+            self.describe_network_interfaces,
+            "NetworkInterfaceAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -22040,6 +29233,68 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_prefix_lists(
+        self,
+        request: _models.DescribePrefixListsInput
+        | _models.DescribePrefixListsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribePrefixListsOutput, _models.PrefixList]: ...
+
+    @_overload
+    def paginate_describe_prefix_lists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribePrefixListsInputDict],
+    ) -> ItemPaginator[_models.DescribePrefixListsOutput, _models.PrefixList]:
+        """
+        Iterates the pages of the DescribePrefixLists operation.
+
+        Takes the same request as `describe_prefix_lists`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribePrefixListsOutput` pages.
+        """
+
+    def paginate_describe_prefix_lists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribePrefixListsOutput, _models.PrefixList]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_PREFIX_LISTS, args, kwargs),
+                _models.DESCRIBE_PREFIX_LISTS,
+            ),
+            self.describe_prefix_lists,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("prefix_lists",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_principal_id_format(
         self,
         request: _models.DescribePrincipalIdFormatInput
@@ -22101,6 +29356,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_principal_id_format(
+        self,
+        request: _models.DescribePrincipalIdFormatInput
+        | _models.DescribePrincipalIdFormatInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribePrincipalIdFormatOutput, _models.PrincipalIdFormat
+    ]: ...
+
+    @_overload
+    def paginate_describe_principal_id_format(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribePrincipalIdFormatInputDict],
+    ) -> ItemPaginator[
+        _models.DescribePrincipalIdFormatOutput, _models.PrincipalIdFormat
+    ]:
+        """
+        Iterates the pages of the DescribePrincipalIdFormat operation.
+
+        Takes the same request as `describe_principal_id_format`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribePrincipalIdFormatOutput` pages.
+        """
+
+    def paginate_describe_principal_id_format(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribePrincipalIdFormatOutput, _models.PrincipalIdFormat
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_PRINCIPAL_ID_FORMAT, args, kwargs),
+                _models.DESCRIBE_PRINCIPAL_ID_FORMAT,
+            ),
+            self.describe_principal_id_format,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("principals",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_public_ipv4_pools(
         self,
         request: _models.DescribePublicIpv4PoolsInput
@@ -22140,6 +29463,70 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_PUBLIC_IPV4_POOLS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_public_ipv4_pools(
+        self,
+        request: _models.DescribePublicIpv4PoolsInput
+        | _models.DescribePublicIpv4PoolsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribePublicIpv4PoolsOutput, _models.PublicIpv4Pool
+    ]: ...
+
+    @_overload
+    def paginate_describe_public_ipv4_pools(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribePublicIpv4PoolsInputDict],
+    ) -> ItemPaginator[_models.DescribePublicIpv4PoolsOutput, _models.PublicIpv4Pool]:
+        """
+        Iterates the pages of the DescribePublicIpv4Pools operation.
+
+        Takes the same request as `describe_public_ipv4_pools`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribePublicIpv4PoolsOutput` pages.
+        """
+
+    def paginate_describe_public_ipv4_pools(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribePublicIpv4PoolsOutput, _models.PublicIpv4Pool]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_PUBLIC_IPV4_POOLS, args, kwargs),
+                _models.DESCRIBE_PUBLIC_IPV4_POOLS,
+            ),
+            self.describe_public_ipv4_pools,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("public_ipv4_pools",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -22242,6 +29629,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_REPLACE_ROOT_VOLUME_TASKS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_replace_root_volume_tasks(
+        self,
+        request: _models.DescribeReplaceRootVolumeTasksInput
+        | _models.DescribeReplaceRootVolumeTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeReplaceRootVolumeTasksOutput, _models.ReplaceRootVolumeTask
+    ]: ...
+
+    @_overload
+    def paginate_describe_replace_root_volume_tasks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeReplaceRootVolumeTasksInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeReplaceRootVolumeTasksOutput, _models.ReplaceRootVolumeTask
+    ]:
+        """
+        Iterates the pages of the DescribeReplaceRootVolumeTasks operation.
+
+        Takes the same request as `describe_replace_root_volume_tasks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeReplaceRootVolumeTasksOutput` pages.
+        """
+
+    def paginate_describe_replace_root_volume_tasks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeReplaceRootVolumeTasksOutput, _models.ReplaceRootVolumeTask
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_REPLACE_ROOT_VOLUME_TASKS, args, kwargs
+                ),
+                _models.DESCRIBE_REPLACE_ROOT_VOLUME_TASKS,
+            ),
+            self.describe_replace_root_volume_tasks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("replace_root_volume_tasks",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -22424,6 +29881,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_reserved_instances_modifications(
+        self,
+        request: _models.DescribeReservedInstancesModificationsInput
+        | _models.DescribeReservedInstancesModificationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeReservedInstancesModificationsOutput,
+        _models.ReservedInstancesModification,
+    ]: ...
+
+    @_overload
+    def paginate_describe_reserved_instances_modifications(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeReservedInstancesModificationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeReservedInstancesModificationsOutput,
+        _models.ReservedInstancesModification,
+    ]:
+        """
+        Iterates the pages of the DescribeReservedInstancesModifications operation.
+
+        Takes the same request as `describe_reserved_instances_modifications`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeReservedInstancesModificationsOutput` pages.
+        """
+
+    def paginate_describe_reserved_instances_modifications(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeReservedInstancesModificationsOutput,
+        _models.ReservedInstancesModification,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_RESERVED_INSTANCES_MODIFICATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_RESERVED_INSTANCES_MODIFICATIONS,
+            ),
+            self.describe_reserved_instances_modifications,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("reserved_instances_modifications",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_reserved_instances_offerings(
         self,
         request: _models.DescribeReservedInstancesOfferingsInput
@@ -22485,6 +30015,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_reserved_instances_offerings(
+        self,
+        request: _models.DescribeReservedInstancesOfferingsInput
+        | _models.DescribeReservedInstancesOfferingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeReservedInstancesOfferingsOutput,
+        _models.ReservedInstancesOffering,
+    ]: ...
+
+    @_overload
+    def paginate_describe_reserved_instances_offerings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeReservedInstancesOfferingsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeReservedInstancesOfferingsOutput,
+        _models.ReservedInstancesOffering,
+    ]:
+        """
+        Iterates the pages of the DescribeReservedInstancesOfferings operation.
+
+        Takes the same request as `describe_reserved_instances_offerings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeReservedInstancesOfferingsOutput` pages.
+        """
+
+    def paginate_describe_reserved_instances_offerings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeReservedInstancesOfferingsOutput,
+        _models.ReservedInstancesOffering,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_RESERVED_INSTANCES_OFFERINGS, args, kwargs
+                ),
+                _models.DESCRIBE_RESERVED_INSTANCES_OFFERINGS,
+            ),
+            self.describe_reserved_instances_offerings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("reserved_instances_offerings",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_route_server_endpoints(
         self,
         request: _models.DescribeRouteServerEndpointsInput
@@ -22533,6 +30136,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_ROUTE_SERVER_ENDPOINTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_route_server_endpoints(
+        self,
+        request: _models.DescribeRouteServerEndpointsInput
+        | _models.DescribeRouteServerEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeRouteServerEndpointsOutput, _models.RouteServerEndpoint
+    ]: ...
+
+    @_overload
+    def paginate_describe_route_server_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeRouteServerEndpointsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeRouteServerEndpointsOutput, _models.RouteServerEndpoint
+    ]:
+        """
+        Iterates the pages of the DescribeRouteServerEndpoints operation.
+
+        Takes the same request as `describe_route_server_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeRouteServerEndpointsOutput` pages.
+        """
+
+    def paginate_describe_route_server_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeRouteServerEndpointsOutput, _models.RouteServerEndpoint
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_ROUTE_SERVER_ENDPOINTS, args, kwargs
+                ),
+                _models.DESCRIBE_ROUTE_SERVER_ENDPOINTS,
+            ),
+            self.describe_route_server_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("route_server_endpoints",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -22590,6 +30263,70 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_ROUTE_SERVER_PEERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_route_server_peers(
+        self,
+        request: _models.DescribeRouteServerPeersInput
+        | _models.DescribeRouteServerPeersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeRouteServerPeersOutput, _models.RouteServerPeer
+    ]: ...
+
+    @_overload
+    def paginate_describe_route_server_peers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeRouteServerPeersInputDict],
+    ) -> ItemPaginator[_models.DescribeRouteServerPeersOutput, _models.RouteServerPeer]:
+        """
+        Iterates the pages of the DescribeRouteServerPeers operation.
+
+        Takes the same request as `describe_route_server_peers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeRouteServerPeersOutput` pages.
+        """
+
+    def paginate_describe_route_server_peers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeRouteServerPeersOutput, _models.RouteServerPeer]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ROUTE_SERVER_PEERS, args, kwargs),
+                _models.DESCRIBE_ROUTE_SERVER_PEERS,
+            ),
+            self.describe_route_server_peers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("route_server_peers",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -22660,6 +30397,68 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_route_servers(
+        self,
+        request: _models.DescribeRouteServersInput
+        | _models.DescribeRouteServersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeRouteServersOutput, _models.RouteServer]: ...
+
+    @_overload
+    def paginate_describe_route_servers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeRouteServersInputDict],
+    ) -> ItemPaginator[_models.DescribeRouteServersOutput, _models.RouteServer]:
+        """
+        Iterates the pages of the DescribeRouteServers operation.
+
+        Takes the same request as `describe_route_servers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeRouteServersOutput` pages.
+        """
+
+    def paginate_describe_route_servers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeRouteServersOutput, _models.RouteServer]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ROUTE_SERVERS, args, kwargs),
+                _models.DESCRIBE_ROUTE_SERVERS,
+            ),
+            self.describe_route_servers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("route_servers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_route_tables(
         self,
         request: _models.DescribeRouteTablesInput
@@ -22711,6 +30510,68 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_ROUTE_TABLES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_route_tables(
+        self,
+        request: _models.DescribeRouteTablesInput
+        | _models.DescribeRouteTablesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeRouteTablesOutput, _models.RouteTable]: ...
+
+    @_overload
+    def paginate_describe_route_tables(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeRouteTablesInputDict],
+    ) -> ItemPaginator[_models.DescribeRouteTablesOutput, _models.RouteTable]:
+        """
+        Iterates the pages of the DescribeRouteTables operation.
+
+        Takes the same request as `describe_route_tables`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeRouteTablesOutput` pages.
+        """
+
+    def paginate_describe_route_tables(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeRouteTablesOutput, _models.RouteTable]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ROUTE_TABLES, args, kwargs),
+                _models.DESCRIBE_ROUTE_TABLES,
+            ),
+            self.describe_route_tables,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("route_tables",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -22768,6 +30629,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_scheduled_instance_availability(
+        self,
+        request: _models.DescribeScheduledInstanceAvailabilityInput
+        | _models.DescribeScheduledInstanceAvailabilityInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeScheduledInstanceAvailabilityOutput,
+        _models.ScheduledInstanceAvailability,
+    ]: ...
+
+    @_overload
+    def paginate_describe_scheduled_instance_availability(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeScheduledInstanceAvailabilityInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeScheduledInstanceAvailabilityOutput,
+        _models.ScheduledInstanceAvailability,
+    ]:
+        """
+        Iterates the pages of the DescribeScheduledInstanceAvailability operation.
+
+        Takes the same request as `describe_scheduled_instance_availability`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeScheduledInstanceAvailabilityOutput` pages.
+        """
+
+    def paginate_describe_scheduled_instance_availability(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeScheduledInstanceAvailabilityOutput,
+        _models.ScheduledInstanceAvailability,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SCHEDULED_INSTANCE_AVAILABILITY, args, kwargs
+                ),
+                _models.DESCRIBE_SCHEDULED_INSTANCE_AVAILABILITY,
+            ),
+            self.describe_scheduled_instance_availability,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("scheduled_instance_availability_set",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_scheduled_instances(
         self,
         request: _models.DescribeScheduledInstancesInput
@@ -22811,6 +30745,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_scheduled_instances(
+        self,
+        request: _models.DescribeScheduledInstancesInput
+        | _models.DescribeScheduledInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeScheduledInstancesOutput, _models.ScheduledInstance
+    ]: ...
+
+    @_overload
+    def paginate_describe_scheduled_instances(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeScheduledInstancesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeScheduledInstancesOutput, _models.ScheduledInstance
+    ]:
+        """
+        Iterates the pages of the DescribeScheduledInstances operation.
+
+        Takes the same request as `describe_scheduled_instances`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeScheduledInstancesOutput` pages.
+        """
+
+    def paginate_describe_scheduled_instances(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeScheduledInstancesOutput, _models.ScheduledInstance
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SCHEDULED_INSTANCES, args, kwargs),
+                _models.DESCRIBE_SCHEDULED_INSTANCES,
+            ),
+            self.describe_scheduled_instances,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("scheduled_instance_set",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_secondary_interfaces(
         self,
         request: _models.DescribeSecondaryInterfacesInput
@@ -22850,6 +30852,74 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_SECONDARY_INTERFACES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_secondary_interfaces(
+        self,
+        request: _models.DescribeSecondaryInterfacesInput
+        | _models.DescribeSecondaryInterfacesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryInterfacesOutput, _models.SecondaryInterface
+    ]: ...
+
+    @_overload
+    def paginate_describe_secondary_interfaces(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSecondaryInterfacesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryInterfacesOutput, _models.SecondaryInterface
+    ]:
+        """
+        Iterates the pages of the DescribeSecondaryInterfaces operation.
+
+        Takes the same request as `describe_secondary_interfaces`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSecondaryInterfacesOutput` pages.
+        """
+
+    def paginate_describe_secondary_interfaces(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryInterfacesOutput, _models.SecondaryInterface
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECONDARY_INTERFACES, args, kwargs),
+                _models.DESCRIBE_SECONDARY_INTERFACES,
+            ),
+            self.describe_secondary_interfaces,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("secondary_interfaces",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -22897,6 +30967,229 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_secondary_network_acl_associations(
+        self,
+        request: _models.DescribeSecondaryNetworkAclAssociationsInput
+        | _models.DescribeSecondaryNetworkAclAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworkAclAssociationsOutput,
+        _models.SecondaryNetworkAclAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_describe_secondary_network_acl_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclAssociationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworkAclAssociationsOutput,
+        _models.SecondaryNetworkAclAssociation,
+    ]:
+        """
+        Iterates the pages of the DescribeSecondaryNetworkAclAssociations operation.
+
+        Takes the same request as `describe_secondary_network_acl_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSecondaryNetworkAclAssociationsOutput` pages.
+        """
+
+    def paginate_describe_secondary_network_acl_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworkAclAssociationsOutput,
+        _models.SecondaryNetworkAclAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS,
+            ),
+            self.describe_secondary_network_acl_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("secondary_network_acl_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_secondary_network_acl_association_create_complete(
+        self,
+        request: _models.DescribeSecondaryNetworkAclAssociationsInput
+        | _models.DescribeSecondaryNetworkAclAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecondaryNetworkAclAssociationsOutput | None: ...
+
+    @_overload
+    def wait_until_secondary_network_acl_association_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclAssociationsInputDict],
+    ) -> _models.DescribeSecondaryNetworkAclAssociationsOutput | None:
+        """
+        Polls `describe_secondary_network_acl_associations` until the SecondaryNetworkAclAssociationCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecondaryNetworkAclAssociationsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_secondary_network_acl_association_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecondaryNetworkAclAssociationsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS,
+            ),
+            _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS,
+            self.describe_secondary_network_acl_associations,
+            "SecondaryNetworkAclAssociationCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_secondary_network_acl_association_delete_complete(
+        self,
+        request: _models.DescribeSecondaryNetworkAclAssociationsInput
+        | _models.DescribeSecondaryNetworkAclAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecondaryNetworkAclAssociationsOutput | None: ...
+
+    @_overload
+    def wait_until_secondary_network_acl_association_delete_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclAssociationsInputDict],
+    ) -> _models.DescribeSecondaryNetworkAclAssociationsOutput | None:
+        """
+        Polls `describe_secondary_network_acl_associations` until the SecondaryNetworkAclAssociationDeleteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecondaryNetworkAclAssociationsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_secondary_network_acl_association_delete_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecondaryNetworkAclAssociationsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS,
+            ),
+            _models.DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS,
+            self.describe_secondary_network_acl_associations,
+            "SecondaryNetworkAclAssociationDeleteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_secondary_network_acl_entries(
         self,
         request: _models.DescribeSecondaryNetworkAclEntriesInput
@@ -22938,6 +31231,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_SECONDARY_NETWORK_ACL_ENTRIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_secondary_network_acl_entries(
+        self,
+        request: _models.DescribeSecondaryNetworkAclEntriesInput
+        | _models.DescribeSecondaryNetworkAclEntriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworkAclEntriesOutput,
+        _models.SecondaryNetworkAclEntry,
+    ]: ...
+
+    @_overload
+    def paginate_describe_secondary_network_acl_entries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclEntriesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworkAclEntriesOutput,
+        _models.SecondaryNetworkAclEntry,
+    ]:
+        """
+        Iterates the pages of the DescribeSecondaryNetworkAclEntries operation.
+
+        Takes the same request as `describe_secondary_network_acl_entries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSecondaryNetworkAclEntriesOutput` pages.
+        """
+
+    def paginate_describe_secondary_network_acl_entries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworkAclEntriesOutput,
+        _models.SecondaryNetworkAclEntry,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECONDARY_NETWORK_ACL_ENTRIES, args, kwargs
+                ),
+                _models.DESCRIBE_SECONDARY_NETWORK_ACL_ENTRIES,
+            ),
+            self.describe_secondary_network_acl_entries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("secondary_network_acl_entries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -22983,6 +31349,226 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_secondary_network_acls(
+        self,
+        request: _models.DescribeSecondaryNetworkAclsInput
+        | _models.DescribeSecondaryNetworkAclsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworkAclsOutput, _models.SecondaryNetworkAcl
+    ]: ...
+
+    @_overload
+    def paginate_describe_secondary_network_acls(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworkAclsOutput, _models.SecondaryNetworkAcl
+    ]:
+        """
+        Iterates the pages of the DescribeSecondaryNetworkAcls operation.
+
+        Takes the same request as `describe_secondary_network_acls`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSecondaryNetworkAclsOutput` pages.
+        """
+
+    def paginate_describe_secondary_network_acls(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworkAclsOutput, _models.SecondaryNetworkAcl
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECONDARY_NETWORK_ACLS, args, kwargs
+                ),
+                _models.DESCRIBE_SECONDARY_NETWORK_ACLS,
+            ),
+            self.describe_secondary_network_acls,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("secondary_network_acls",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_secondary_network_acl_create_complete(
+        self,
+        request: _models.DescribeSecondaryNetworkAclsInput
+        | _models.DescribeSecondaryNetworkAclsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecondaryNetworkAclsOutput | None: ...
+
+    @_overload
+    def wait_until_secondary_network_acl_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclsInputDict],
+    ) -> _models.DescribeSecondaryNetworkAclsOutput | None:
+        """
+        Polls `describe_secondary_network_acls` until the SecondaryNetworkAclCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecondaryNetworkAclsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_secondary_network_acl_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecondaryNetworkAclsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECONDARY_NETWORK_ACLS, args, kwargs
+                ),
+                _models.DESCRIBE_SECONDARY_NETWORK_ACLS,
+            ),
+            _models.DESCRIBE_SECONDARY_NETWORK_ACLS,
+            self.describe_secondary_network_acls,
+            "SecondaryNetworkAclCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_secondary_network_acl_delete_complete(
+        self,
+        request: _models.DescribeSecondaryNetworkAclsInput
+        | _models.DescribeSecondaryNetworkAclsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecondaryNetworkAclsOutput | None: ...
+
+    @_overload
+    def wait_until_secondary_network_acl_delete_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworkAclsInputDict],
+    ) -> _models.DescribeSecondaryNetworkAclsOutput | None:
+        """
+        Polls `describe_secondary_network_acls` until the SecondaryNetworkAclDeleteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecondaryNetworkAclsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_secondary_network_acl_delete_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecondaryNetworkAclsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECONDARY_NETWORK_ACLS, args, kwargs
+                ),
+                _models.DESCRIBE_SECONDARY_NETWORK_ACLS,
+            ),
+            _models.DESCRIBE_SECONDARY_NETWORK_ACLS,
+            self.describe_secondary_network_acls,
+            "SecondaryNetworkAclDeleteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_secondary_networks(
         self,
         request: _models.DescribeSecondaryNetworksInput
@@ -23025,6 +31611,220 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_secondary_networks(
+        self,
+        request: _models.DescribeSecondaryNetworksInput
+        | _models.DescribeSecondaryNetworksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworksOutput, _models.SecondaryNetwork
+    ]: ...
+
+    @_overload
+    def paginate_describe_secondary_networks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworksInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworksOutput, _models.SecondaryNetwork
+    ]:
+        """
+        Iterates the pages of the DescribeSecondaryNetworks operation.
+
+        Takes the same request as `describe_secondary_networks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSecondaryNetworksOutput` pages.
+        """
+
+    def paginate_describe_secondary_networks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSecondaryNetworksOutput, _models.SecondaryNetwork
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECONDARY_NETWORKS, args, kwargs),
+                _models.DESCRIBE_SECONDARY_NETWORKS,
+            ),
+            self.describe_secondary_networks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("secondary_networks",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_secondary_network_create_complete(
+        self,
+        request: _models.DescribeSecondaryNetworksInput
+        | _models.DescribeSecondaryNetworksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecondaryNetworksOutput | None: ...
+
+    @_overload
+    def wait_until_secondary_network_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworksInputDict],
+    ) -> _models.DescribeSecondaryNetworksOutput | None:
+        """
+        Polls `describe_secondary_networks` until the SecondaryNetworkCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecondaryNetworksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_secondary_network_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecondaryNetworksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECONDARY_NETWORKS, args, kwargs),
+                _models.DESCRIBE_SECONDARY_NETWORKS,
+            ),
+            _models.DESCRIBE_SECONDARY_NETWORKS,
+            self.describe_secondary_networks,
+            "SecondaryNetworkCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_secondary_network_delete_complete(
+        self,
+        request: _models.DescribeSecondaryNetworksInput
+        | _models.DescribeSecondaryNetworksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecondaryNetworksOutput | None: ...
+
+    @_overload
+    def wait_until_secondary_network_delete_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondaryNetworksInputDict],
+    ) -> _models.DescribeSecondaryNetworksOutput | None:
+        """
+        Polls `describe_secondary_networks` until the SecondaryNetworkDeleteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecondaryNetworksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_secondary_network_delete_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecondaryNetworksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECONDARY_NETWORKS, args, kwargs),
+                _models.DESCRIBE_SECONDARY_NETWORKS,
+            ),
+            _models.DESCRIBE_SECONDARY_NETWORKS,
+            self.describe_secondary_networks,
+            "SecondaryNetworkDeleteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_secondary_subnets(
         self,
         request: _models.DescribeSecondarySubnetsInput
@@ -23064,6 +31864,216 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_SECONDARY_SUBNETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_secondary_subnets(
+        self,
+        request: _models.DescribeSecondarySubnetsInput
+        | _models.DescribeSecondarySubnetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSecondarySubnetsOutput, _models.SecondarySubnet
+    ]: ...
+
+    @_overload
+    def paginate_describe_secondary_subnets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSecondarySubnetsInputDict],
+    ) -> ItemPaginator[_models.DescribeSecondarySubnetsOutput, _models.SecondarySubnet]:
+        """
+        Iterates the pages of the DescribeSecondarySubnets operation.
+
+        Takes the same request as `describe_secondary_subnets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSecondarySubnetsOutput` pages.
+        """
+
+    def paginate_describe_secondary_subnets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeSecondarySubnetsOutput, _models.SecondarySubnet]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECONDARY_SUBNETS, args, kwargs),
+                _models.DESCRIBE_SECONDARY_SUBNETS,
+            ),
+            self.describe_secondary_subnets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("secondary_subnets",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_secondary_subnet_create_complete(
+        self,
+        request: _models.DescribeSecondarySubnetsInput
+        | _models.DescribeSecondarySubnetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecondarySubnetsOutput | None: ...
+
+    @_overload
+    def wait_until_secondary_subnet_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondarySubnetsInputDict],
+    ) -> _models.DescribeSecondarySubnetsOutput | None:
+        """
+        Polls `describe_secondary_subnets` until the SecondarySubnetCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecondarySubnetsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_secondary_subnet_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecondarySubnetsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECONDARY_SUBNETS, args, kwargs),
+                _models.DESCRIBE_SECONDARY_SUBNETS,
+            ),
+            _models.DESCRIBE_SECONDARY_SUBNETS,
+            self.describe_secondary_subnets,
+            "SecondarySubnetCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_secondary_subnet_delete_complete(
+        self,
+        request: _models.DescribeSecondarySubnetsInput
+        | _models.DescribeSecondarySubnetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecondarySubnetsOutput | None: ...
+
+    @_overload
+    def wait_until_secondary_subnet_delete_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecondarySubnetsInputDict],
+    ) -> _models.DescribeSecondarySubnetsOutput | None:
+        """
+        Polls `describe_secondary_subnets` until the SecondarySubnetDeleteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecondarySubnetsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_secondary_subnet_delete_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecondarySubnetsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECONDARY_SUBNETS, args, kwargs),
+                _models.DESCRIBE_SECONDARY_SUBNETS,
+            ),
+            _models.DESCRIBE_SECONDARY_SUBNETS,
+            self.describe_secondary_subnets,
+            "SecondarySubnetDeleteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -23155,6 +32165,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_security_group_rules(
+        self,
+        request: _models.DescribeSecurityGroupRulesInput
+        | _models.DescribeSecurityGroupRulesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSecurityGroupRulesOutput, _models.SecurityGroupRule
+    ]: ...
+
+    @_overload
+    def paginate_describe_security_group_rules(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSecurityGroupRulesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSecurityGroupRulesOutput, _models.SecurityGroupRule
+    ]:
+        """
+        Iterates the pages of the DescribeSecurityGroupRules operation.
+
+        Takes the same request as `describe_security_group_rules`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSecurityGroupRulesOutput` pages.
+        """
+
+    def paginate_describe_security_group_rules(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSecurityGroupRulesOutput, _models.SecurityGroupRule
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECURITY_GROUP_RULES, args, kwargs),
+                _models.DESCRIBE_SECURITY_GROUP_RULES,
+            ),
+            self.describe_security_group_rules,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("security_group_rules",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_security_groups(
         self,
         request: _models.DescribeSecurityGroupsInput
@@ -23194,6 +32272,141 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_SECURITY_GROUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_security_groups(
+        self,
+        request: _models.DescribeSecurityGroupsInput
+        | _models.DescribeSecurityGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeSecurityGroupsOutput, _models.SecurityGroup]: ...
+
+    @_overload
+    def paginate_describe_security_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSecurityGroupsInputDict],
+    ) -> ItemPaginator[_models.DescribeSecurityGroupsOutput, _models.SecurityGroup]:
+        """
+        Iterates the pages of the DescribeSecurityGroups operation.
+
+        Takes the same request as `describe_security_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSecurityGroupsOutput` pages.
+        """
+
+    def paginate_describe_security_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeSecurityGroupsOutput, _models.SecurityGroup]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECURITY_GROUPS, args, kwargs),
+                _models.DESCRIBE_SECURITY_GROUPS,
+            ),
+            self.describe_security_groups,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("security_groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_security_group_exists(
+        self,
+        request: _models.DescribeSecurityGroupsInput
+        | _models.DescribeSecurityGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecurityGroupsOutput | None: ...
+
+    @_overload
+    def wait_until_security_group_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecurityGroupsInputDict],
+    ) -> _models.DescribeSecurityGroupsOutput | None:
+        """
+        Polls `describe_security_groups` until the SecurityGroupExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecurityGroupsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_security_group_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecurityGroupsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SECURITY_GROUPS, args, kwargs),
+                _models.DESCRIBE_SECURITY_GROUPS,
+            ),
+            _models.DESCRIBE_SECURITY_GROUPS,
+            self.describe_security_groups,
+            "SecurityGroupExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -23239,6 +32452,229 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_security_group_vpc_associations(
+        self,
+        request: _models.DescribeSecurityGroupVpcAssociationsInput
+        | _models.DescribeSecurityGroupVpcAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSecurityGroupVpcAssociationsOutput,
+        _models.SecurityGroupVpcAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_describe_security_group_vpc_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSecurityGroupVpcAssociationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSecurityGroupVpcAssociationsOutput,
+        _models.SecurityGroupVpcAssociation,
+    ]:
+        """
+        Iterates the pages of the DescribeSecurityGroupVpcAssociations operation.
+
+        Takes the same request as `describe_security_group_vpc_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSecurityGroupVpcAssociationsOutput` pages.
+        """
+
+    def paginate_describe_security_group_vpc_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSecurityGroupVpcAssociationsOutput,
+        _models.SecurityGroupVpcAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS,
+            ),
+            self.describe_security_group_vpc_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("security_group_vpc_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_security_group_vpc_association_associated(
+        self,
+        request: _models.DescribeSecurityGroupVpcAssociationsInput
+        | _models.DescribeSecurityGroupVpcAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecurityGroupVpcAssociationsOutput | None: ...
+
+    @_overload
+    def wait_until_security_group_vpc_association_associated(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecurityGroupVpcAssociationsInputDict],
+    ) -> _models.DescribeSecurityGroupVpcAssociationsOutput | None:
+        """
+        Polls `describe_security_group_vpc_associations` until the SecurityGroupVpcAssociationAssociated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecurityGroupVpcAssociationsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_security_group_vpc_association_associated(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecurityGroupVpcAssociationsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS,
+            ),
+            _models.DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS,
+            self.describe_security_group_vpc_associations,
+            "SecurityGroupVpcAssociationAssociated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_security_group_vpc_association_disassociated(
+        self,
+        request: _models.DescribeSecurityGroupVpcAssociationsInput
+        | _models.DescribeSecurityGroupVpcAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSecurityGroupVpcAssociationsOutput | None: ...
+
+    @_overload
+    def wait_until_security_group_vpc_association_disassociated(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSecurityGroupVpcAssociationsInputDict],
+    ) -> _models.DescribeSecurityGroupVpcAssociationsOutput | None:
+        """
+        Polls `describe_security_group_vpc_associations` until the SecurityGroupVpcAssociationDisassociated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSecurityGroupVpcAssociationsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_security_group_vpc_association_disassociated(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSecurityGroupVpcAssociationsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS,
+            ),
+            _models.DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS,
+            self.describe_security_group_vpc_associations,
+            "SecurityGroupVpcAssociationDisassociated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -23426,6 +32862,139 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_snapshots(
+        self,
+        request: _models.DescribeSnapshotsInput | _models.DescribeSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeSnapshotsOutput, _models.Snapshot]: ...
+
+    @_overload
+    def paginate_describe_snapshots(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSnapshotsInputDict],
+    ) -> ItemPaginator[_models.DescribeSnapshotsOutput, _models.Snapshot]:
+        """
+        Iterates the pages of the DescribeSnapshots operation.
+
+        Takes the same request as `describe_snapshots`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSnapshotsOutput` pages.
+        """
+
+    def paginate_describe_snapshots(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeSnapshotsOutput, _models.Snapshot]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SNAPSHOTS, args, kwargs),
+                _models.DESCRIBE_SNAPSHOTS,
+            ),
+            self.describe_snapshots,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("snapshots",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_snapshot_completed(
+        self,
+        request: _models.DescribeSnapshotsInput | _models.DescribeSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSnapshotsOutput | None: ...
+
+    @_overload
+    def wait_until_snapshot_completed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSnapshotsInputDict],
+    ) -> _models.DescribeSnapshotsOutput | None:
+        """
+        Polls `describe_snapshots` until the SnapshotCompleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSnapshotsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_snapshot_completed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSnapshotsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SNAPSHOTS, args, kwargs),
+                _models.DESCRIBE_SNAPSHOTS,
+            ),
+            _models.DESCRIBE_SNAPSHOTS,
+            self.describe_snapshots,
+            "SnapshotCompleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_snapshot_tier_status(
         self,
         request: _models.DescribeSnapshotTierStatusInput
@@ -23465,6 +33034,74 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_SNAPSHOT_TIER_STATUS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_snapshot_tier_status(
+        self,
+        request: _models.DescribeSnapshotTierStatusInput
+        | _models.DescribeSnapshotTierStatusInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSnapshotTierStatusOutput, _models.SnapshotTierStatus
+    ]: ...
+
+    @_overload
+    def paginate_describe_snapshot_tier_status(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSnapshotTierStatusInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSnapshotTierStatusOutput, _models.SnapshotTierStatus
+    ]:
+        """
+        Iterates the pages of the DescribeSnapshotTierStatus operation.
+
+        Takes the same request as `describe_snapshot_tier_status`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSnapshotTierStatusOutput` pages.
+        """
+
+    def paginate_describe_snapshot_tier_status(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSnapshotTierStatusOutput, _models.SnapshotTierStatus
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SNAPSHOT_TIER_STATUS, args, kwargs),
+                _models.DESCRIBE_SNAPSHOT_TIER_STATUS,
+            ),
+            self.describe_snapshot_tier_status,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("snapshot_tier_statuses",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -23656,6 +33293,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_spot_fleet_requests(
+        self,
+        request: _models.DescribeSpotFleetRequestsInput
+        | _models.DescribeSpotFleetRequestsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSpotFleetRequestsOutput, _models.SpotFleetRequestConfig
+    ]: ...
+
+    @_overload
+    def paginate_describe_spot_fleet_requests(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSpotFleetRequestsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSpotFleetRequestsOutput, _models.SpotFleetRequestConfig
+    ]:
+        """
+        Iterates the pages of the DescribeSpotFleetRequests operation.
+
+        Takes the same request as `describe_spot_fleet_requests`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSpotFleetRequestsOutput` pages.
+        """
+
+    def paginate_describe_spot_fleet_requests(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSpotFleetRequestsOutput, _models.SpotFleetRequestConfig
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SPOT_FLEET_REQUESTS, args, kwargs),
+                _models.DESCRIBE_SPOT_FLEET_REQUESTS,
+            ),
+            self.describe_spot_fleet_requests,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("spot_fleet_request_configs",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_spot_instance_requests(
         self,
         request: _models.DescribeSpotInstanceRequestsInput
@@ -23717,6 +33422,151 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_spot_instance_requests(
+        self,
+        request: _models.DescribeSpotInstanceRequestsInput
+        | _models.DescribeSpotInstanceRequestsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeSpotInstanceRequestsOutput, _models.SpotInstanceRequest
+    ]: ...
+
+    @_overload
+    def paginate_describe_spot_instance_requests(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSpotInstanceRequestsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeSpotInstanceRequestsOutput, _models.SpotInstanceRequest
+    ]:
+        """
+        Iterates the pages of the DescribeSpotInstanceRequests operation.
+
+        Takes the same request as `describe_spot_instance_requests`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSpotInstanceRequestsOutput` pages.
+        """
+
+    def paginate_describe_spot_instance_requests(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeSpotInstanceRequestsOutput, _models.SpotInstanceRequest
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SPOT_INSTANCE_REQUESTS, args, kwargs
+                ),
+                _models.DESCRIBE_SPOT_INSTANCE_REQUESTS,
+            ),
+            self.describe_spot_instance_requests,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("spot_instance_requests",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_spot_instance_request_fulfilled(
+        self,
+        request: _models.DescribeSpotInstanceRequestsInput
+        | _models.DescribeSpotInstanceRequestsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSpotInstanceRequestsOutput | None: ...
+
+    @_overload
+    def wait_until_spot_instance_request_fulfilled(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSpotInstanceRequestsInputDict],
+    ) -> _models.DescribeSpotInstanceRequestsOutput | None:
+        """
+        Polls `describe_spot_instance_requests` until the SpotInstanceRequestFulfilled waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSpotInstanceRequestsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_spot_instance_request_fulfilled(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSpotInstanceRequestsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SPOT_INSTANCE_REQUESTS, args, kwargs
+                ),
+                _models.DESCRIBE_SPOT_INSTANCE_REQUESTS,
+            ),
+            _models.DESCRIBE_SPOT_INSTANCE_REQUESTS,
+            self.describe_spot_instance_requests,
+            "SpotInstanceRequestFulfilled",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_spot_price_history(
         self,
         request: _models.DescribeSpotPriceHistoryInput
@@ -23764,6 +33614,68 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_SPOT_PRICE_HISTORY,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_spot_price_history(
+        self,
+        request: _models.DescribeSpotPriceHistoryInput
+        | _models.DescribeSpotPriceHistoryInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeSpotPriceHistoryOutput, _models.SpotPrice]: ...
+
+    @_overload
+    def paginate_describe_spot_price_history(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSpotPriceHistoryInputDict],
+    ) -> ItemPaginator[_models.DescribeSpotPriceHistoryOutput, _models.SpotPrice]:
+        """
+        Iterates the pages of the DescribeSpotPriceHistory operation.
+
+        Takes the same request as `describe_spot_price_history`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSpotPriceHistoryOutput` pages.
+        """
+
+    def paginate_describe_spot_price_history(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeSpotPriceHistoryOutput, _models.SpotPrice]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SPOT_PRICE_HISTORY, args, kwargs),
+                _models.DESCRIBE_SPOT_PRICE_HISTORY,
+            ),
+            self.describe_spot_price_history,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("spot_price_history",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -23815,6 +33727,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_STALE_SECURITY_GROUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_stale_security_groups(
+        self,
+        request: _models.DescribeStaleSecurityGroupsInput
+        | _models.DescribeStaleSecurityGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeStaleSecurityGroupsOutput, _models.StaleSecurityGroup
+    ]: ...
+
+    @_overload
+    def paginate_describe_stale_security_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeStaleSecurityGroupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeStaleSecurityGroupsOutput, _models.StaleSecurityGroup
+    ]:
+        """
+        Iterates the pages of the DescribeStaleSecurityGroups operation.
+
+        Takes the same request as `describe_stale_security_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeStaleSecurityGroupsOutput` pages.
+        """
+
+    def paginate_describe_stale_security_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeStaleSecurityGroupsOutput, _models.StaleSecurityGroup
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_STALE_SECURITY_GROUPS, args, kwargs
+                ),
+                _models.DESCRIBE_STALE_SECURITY_GROUPS,
+            ),
+            self.describe_stale_security_groups,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("stale_security_group_set",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -23878,6 +33860,147 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_store_image_tasks(
+        self,
+        request: _models.DescribeStoreImageTasksInput
+        | _models.DescribeStoreImageTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeStoreImageTasksOutput, _models.StoreImageTaskResult
+    ]: ...
+
+    @_overload
+    def paginate_describe_store_image_tasks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeStoreImageTasksInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeStoreImageTasksOutput, _models.StoreImageTaskResult
+    ]:
+        """
+        Iterates the pages of the DescribeStoreImageTasks operation.
+
+        Takes the same request as `describe_store_image_tasks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeStoreImageTasksOutput` pages.
+        """
+
+    def paginate_describe_store_image_tasks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeStoreImageTasksOutput, _models.StoreImageTaskResult
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STORE_IMAGE_TASKS, args, kwargs),
+                _models.DESCRIBE_STORE_IMAGE_TASKS,
+            ),
+            self.describe_store_image_tasks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("store_image_task_results",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_store_image_task_complete(
+        self,
+        request: _models.DescribeStoreImageTasksInput
+        | _models.DescribeStoreImageTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStoreImageTasksOutput | None: ...
+
+    @_overload
+    def wait_until_store_image_task_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStoreImageTasksInputDict],
+    ) -> _models.DescribeStoreImageTasksOutput | None:
+        """
+        Polls `describe_store_image_tasks` until the StoreImageTaskComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStoreImageTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_store_image_task_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStoreImageTasksOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STORE_IMAGE_TASKS, args, kwargs),
+                _models.DESCRIBE_STORE_IMAGE_TASKS,
+            ),
+            _models.DESCRIBE_STORE_IMAGE_TASKS,
+            self.describe_store_image_tasks,
+            "StoreImageTaskComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_subnets(
         self,
         request: _models.DescribeSubnetsInput | _models.DescribeSubnetsInputDict,
@@ -23922,6 +34045,139 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_SUBNETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_subnets(
+        self,
+        request: _models.DescribeSubnetsInput | _models.DescribeSubnetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeSubnetsOutput, _models.Subnet]: ...
+
+    @_overload
+    def paginate_describe_subnets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSubnetsInputDict],
+    ) -> ItemPaginator[_models.DescribeSubnetsOutput, _models.Subnet]:
+        """
+        Iterates the pages of the DescribeSubnets operation.
+
+        Takes the same request as `describe_subnets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSubnetsOutput` pages.
+        """
+
+    def paginate_describe_subnets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeSubnetsOutput, _models.Subnet]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SUBNETS, args, kwargs),
+                _models.DESCRIBE_SUBNETS,
+            ),
+            self.describe_subnets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("subnets",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_subnet_available(
+        self,
+        request: _models.DescribeSubnetsInput | _models.DescribeSubnetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeSubnetsOutput | None: ...
+
+    @_overload
+    def wait_until_subnet_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeSubnetsInputDict],
+    ) -> _models.DescribeSubnetsOutput | None:
+        """
+        Polls `describe_subnets` until the SubnetAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeSubnetsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_subnet_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeSubnetsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SUBNETS, args, kwargs),
+                _models.DESCRIBE_SUBNETS,
+            ),
+            _models.DESCRIBE_SUBNETS,
+            self.describe_subnets,
+            "SubnetAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -23975,6 +34231,67 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_tags(
+        self,
+        request: _models.DescribeTagsInput | _models.DescribeTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeTagsOutput, _models.TagDescription]: ...
+
+    @_overload
+    def paginate_describe_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTagsInputDict],
+    ) -> ItemPaginator[_models.DescribeTagsOutput, _models.TagDescription]:
+        """
+        Iterates the pages of the DescribeTags operation.
+
+        Takes the same request as `describe_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTagsOutput` pages.
+        """
+
+    def paginate_describe_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeTagsOutput, _models.TagDescription]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TAGS, args, kwargs),
+                _models.DESCRIBE_TAGS,
+            ),
+            self.describe_tags,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -24065,6 +34382,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_traffic_mirror_filters(
+        self,
+        request: _models.DescribeTrafficMirrorFiltersInput
+        | _models.DescribeTrafficMirrorFiltersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTrafficMirrorFiltersOutput, _models.TrafficMirrorFilter
+    ]: ...
+
+    @_overload
+    def paginate_describe_traffic_mirror_filters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTrafficMirrorFiltersInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTrafficMirrorFiltersOutput, _models.TrafficMirrorFilter
+    ]:
+        """
+        Iterates the pages of the DescribeTrafficMirrorFilters operation.
+
+        Takes the same request as `describe_traffic_mirror_filters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTrafficMirrorFiltersOutput` pages.
+        """
+
+    def paginate_describe_traffic_mirror_filters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTrafficMirrorFiltersOutput, _models.TrafficMirrorFilter
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRAFFIC_MIRROR_FILTERS, args, kwargs
+                ),
+                _models.DESCRIBE_TRAFFIC_MIRROR_FILTERS,
+            ),
+            self.describe_traffic_mirror_filters,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("traffic_mirror_filters",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_traffic_mirror_sessions(
         self,
         request: _models.DescribeTrafficMirrorSessionsInput
@@ -24109,6 +34496,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_traffic_mirror_sessions(
+        self,
+        request: _models.DescribeTrafficMirrorSessionsInput
+        | _models.DescribeTrafficMirrorSessionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTrafficMirrorSessionsOutput, _models.TrafficMirrorSession
+    ]: ...
+
+    @_overload
+    def paginate_describe_traffic_mirror_sessions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTrafficMirrorSessionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTrafficMirrorSessionsOutput, _models.TrafficMirrorSession
+    ]:
+        """
+        Iterates the pages of the DescribeTrafficMirrorSessions operation.
+
+        Takes the same request as `describe_traffic_mirror_sessions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTrafficMirrorSessionsOutput` pages.
+        """
+
+    def paginate_describe_traffic_mirror_sessions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTrafficMirrorSessionsOutput, _models.TrafficMirrorSession
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRAFFIC_MIRROR_SESSIONS, args, kwargs
+                ),
+                _models.DESCRIBE_TRAFFIC_MIRROR_SESSIONS,
+            ),
+            self.describe_traffic_mirror_sessions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("traffic_mirror_sessions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_traffic_mirror_targets(
         self,
         request: _models.DescribeTrafficMirrorTargetsInput
@@ -24148,6 +34605,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_TRAFFIC_MIRROR_TARGETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_traffic_mirror_targets(
+        self,
+        request: _models.DescribeTrafficMirrorTargetsInput
+        | _models.DescribeTrafficMirrorTargetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTrafficMirrorTargetsOutput, _models.TrafficMirrorTarget
+    ]: ...
+
+    @_overload
+    def paginate_describe_traffic_mirror_targets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTrafficMirrorTargetsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTrafficMirrorTargetsOutput, _models.TrafficMirrorTarget
+    ]:
+        """
+        Iterates the pages of the DescribeTrafficMirrorTargets operation.
+
+        Takes the same request as `describe_traffic_mirror_targets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTrafficMirrorTargetsOutput` pages.
+        """
+
+    def paginate_describe_traffic_mirror_targets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTrafficMirrorTargetsOutput, _models.TrafficMirrorTarget
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRAFFIC_MIRROR_TARGETS, args, kwargs
+                ),
+                _models.DESCRIBE_TRAFFIC_MIRROR_TARGETS,
+            ),
+            self.describe_traffic_mirror_targets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("traffic_mirror_targets",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -24198,6 +34725,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_transit_gateway_attachments(
+        self,
+        request: _models.DescribeTransitGatewayAttachmentsInput
+        | _models.DescribeTransitGatewayAttachmentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayAttachmentsOutput,
+        _models.TransitGatewayAttachment,
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateway_attachments(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTransitGatewayAttachmentsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayAttachmentsOutput,
+        _models.TransitGatewayAttachment,
+    ]:
+        """
+        Iterates the pages of the DescribeTransitGatewayAttachments operation.
+
+        Takes the same request as `describe_transit_gateway_attachments`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewayAttachmentsOutput` pages.
+        """
+
+    def paginate_describe_transit_gateway_attachments(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayAttachmentsOutput,
+        _models.TransitGatewayAttachment,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRANSIT_GATEWAY_ATTACHMENTS, args, kwargs
+                ),
+                _models.DESCRIBE_TRANSIT_GATEWAY_ATTACHMENTS,
+            ),
+            self.describe_transit_gateway_attachments,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_attachments",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_transit_gateway_connect_peers(
         self,
         request: _models.DescribeTransitGatewayConnectPeersInput
@@ -24242,6 +34842,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_transit_gateway_connect_peers(
+        self,
+        request: _models.DescribeTransitGatewayConnectPeersInput
+        | _models.DescribeTransitGatewayConnectPeersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayConnectPeersOutput,
+        _models.TransitGatewayConnectPeer,
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateway_connect_peers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTransitGatewayConnectPeersInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayConnectPeersOutput,
+        _models.TransitGatewayConnectPeer,
+    ]:
+        """
+        Iterates the pages of the DescribeTransitGatewayConnectPeers operation.
+
+        Takes the same request as `describe_transit_gateway_connect_peers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewayConnectPeersOutput` pages.
+        """
+
+    def paginate_describe_transit_gateway_connect_peers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayConnectPeersOutput,
+        _models.TransitGatewayConnectPeer,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRANSIT_GATEWAY_CONNECT_PEERS, args, kwargs
+                ),
+                _models.DESCRIBE_TRANSIT_GATEWAY_CONNECT_PEERS,
+            ),
+            self.describe_transit_gateway_connect_peers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_connect_peers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_transit_gateway_connects(
         self,
         request: _models.DescribeTransitGatewayConnectsInput
@@ -24281,6 +34954,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_TRANSIT_GATEWAY_CONNECTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_transit_gateway_connects(
+        self,
+        request: _models.DescribeTransitGatewayConnectsInput
+        | _models.DescribeTransitGatewayConnectsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayConnectsOutput, _models.TransitGatewayConnect
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateway_connects(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTransitGatewayConnectsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayConnectsOutput, _models.TransitGatewayConnect
+    ]:
+        """
+        Iterates the pages of the DescribeTransitGatewayConnects operation.
+
+        Takes the same request as `describe_transit_gateway_connects`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewayConnectsOutput` pages.
+        """
+
+    def paginate_describe_transit_gateway_connects(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayConnectsOutput, _models.TransitGatewayConnect
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRANSIT_GATEWAY_CONNECTS, args, kwargs
+                ),
+                _models.DESCRIBE_TRANSIT_GATEWAY_CONNECTS,
+            ),
+            self.describe_transit_gateway_connects,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_connects",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -24369,6 +35112,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_TRANSIT_GATEWAY_MULTICAST_DOMAINS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_transit_gateway_multicast_domains(
+        self,
+        request: _models.DescribeTransitGatewayMulticastDomainsInput
+        | _models.DescribeTransitGatewayMulticastDomainsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayMulticastDomainsOutput,
+        _models.TransitGatewayMulticastDomain,
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateway_multicast_domains(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTransitGatewayMulticastDomainsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayMulticastDomainsOutput,
+        _models.TransitGatewayMulticastDomain,
+    ]:
+        """
+        Iterates the pages of the DescribeTransitGatewayMulticastDomains operation.
+
+        Takes the same request as `describe_transit_gateway_multicast_domains`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewayMulticastDomainsOutput` pages.
+        """
+
+    def paginate_describe_transit_gateway_multicast_domains(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayMulticastDomainsOutput,
+        _models.TransitGatewayMulticastDomain,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRANSIT_GATEWAY_MULTICAST_DOMAINS, args, kwargs
+                ),
+                _models.DESCRIBE_TRANSIT_GATEWAY_MULTICAST_DOMAINS,
+            ),
+            self.describe_transit_gateway_multicast_domains,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_multicast_domains",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -24466,6 +35282,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_transit_gateway_peering_attachments(
+        self,
+        request: _models.DescribeTransitGatewayPeeringAttachmentsInput
+        | _models.DescribeTransitGatewayPeeringAttachmentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayPeeringAttachmentsOutput,
+        _models.TransitGatewayPeeringAttachment,
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateway_peering_attachments(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTransitGatewayPeeringAttachmentsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayPeeringAttachmentsOutput,
+        _models.TransitGatewayPeeringAttachment,
+    ]:
+        """
+        Iterates the pages of the DescribeTransitGatewayPeeringAttachments operation.
+
+        Takes the same request as `describe_transit_gateway_peering_attachments`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewayPeeringAttachmentsOutput` pages.
+        """
+
+    def paginate_describe_transit_gateway_peering_attachments(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayPeeringAttachmentsOutput,
+        _models.TransitGatewayPeeringAttachment,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRANSIT_GATEWAY_PEERING_ATTACHMENTS, args, kwargs
+                ),
+                _models.DESCRIBE_TRANSIT_GATEWAY_PEERING_ATTACHMENTS,
+            ),
+            self.describe_transit_gateway_peering_attachments,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_peering_attachments",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_transit_gateway_policy_tables(
         self,
         request: _models.DescribeTransitGatewayPolicyTablesInput
@@ -24507,6 +35396,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_TRANSIT_GATEWAY_POLICY_TABLES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_transit_gateway_policy_tables(
+        self,
+        request: _models.DescribeTransitGatewayPolicyTablesInput
+        | _models.DescribeTransitGatewayPolicyTablesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayPolicyTablesOutput,
+        _models.TransitGatewayPolicyTable,
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateway_policy_tables(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTransitGatewayPolicyTablesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayPolicyTablesOutput,
+        _models.TransitGatewayPolicyTable,
+    ]:
+        """
+        Iterates the pages of the DescribeTransitGatewayPolicyTables operation.
+
+        Takes the same request as `describe_transit_gateway_policy_tables`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewayPolicyTablesOutput` pages.
+        """
+
+    def paginate_describe_transit_gateway_policy_tables(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayPolicyTablesOutput,
+        _models.TransitGatewayPolicyTable,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRANSIT_GATEWAY_POLICY_TABLES, args, kwargs
+                ),
+                _models.DESCRIBE_TRANSIT_GATEWAY_POLICY_TABLES,
+            ),
+            self.describe_transit_gateway_policy_tables,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_policy_tables",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -24556,6 +35518,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_transit_gateway_route_table_announcements(
+        self,
+        request: _models.DescribeTransitGatewayRouteTableAnnouncementsInput
+        | _models.DescribeTransitGatewayRouteTableAnnouncementsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayRouteTableAnnouncementsOutput,
+        _models.TransitGatewayRouteTableAnnouncement,
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateway_route_table_announcements(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeTransitGatewayRouteTableAnnouncementsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayRouteTableAnnouncementsOutput,
+        _models.TransitGatewayRouteTableAnnouncement,
+    ]:
+        """
+        Iterates the pages of the DescribeTransitGatewayRouteTableAnnouncements operation.
+
+        Takes the same request as `describe_transit_gateway_route_table_announcements`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewayRouteTableAnnouncementsOutput` pages.
+        """
+
+    def paginate_describe_transit_gateway_route_table_announcements(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayRouteTableAnnouncementsOutput,
+        _models.TransitGatewayRouteTableAnnouncement,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENTS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENTS,
+            ),
+            self.describe_transit_gateway_route_table_announcements,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_route_table_announcements",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_transit_gateway_route_tables(
         self,
         request: _models.DescribeTransitGatewayRouteTablesInput
@@ -24602,6 +35641,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_transit_gateway_route_tables(
+        self,
+        request: _models.DescribeTransitGatewayRouteTablesInput
+        | _models.DescribeTransitGatewayRouteTablesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayRouteTablesOutput,
+        _models.TransitGatewayRouteTable,
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateway_route_tables(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTransitGatewayRouteTablesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayRouteTablesOutput,
+        _models.TransitGatewayRouteTable,
+    ]:
+        """
+        Iterates the pages of the DescribeTransitGatewayRouteTables operation.
+
+        Takes the same request as `describe_transit_gateway_route_tables`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewayRouteTablesOutput` pages.
+        """
+
+    def paginate_describe_transit_gateway_route_tables(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayRouteTablesOutput,
+        _models.TransitGatewayRouteTable,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRANSIT_GATEWAY_ROUTE_TABLES, args, kwargs
+                ),
+                _models.DESCRIBE_TRANSIT_GATEWAY_ROUTE_TABLES,
+            ),
+            self.describe_transit_gateway_route_tables,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_route_tables",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_transit_gateways(
         self,
         request: _models.DescribeTransitGatewaysInput
@@ -24642,6 +35754,70 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_TRANSIT_GATEWAYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_transit_gateways(
+        self,
+        request: _models.DescribeTransitGatewaysInput
+        | _models.DescribeTransitGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewaysOutput, _models.TransitGateway
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTransitGatewaysInputDict],
+    ) -> ItemPaginator[_models.DescribeTransitGatewaysOutput, _models.TransitGateway]:
+        """
+        Iterates the pages of the DescribeTransitGateways operation.
+
+        Takes the same request as `describe_transit_gateways`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewaysOutput` pages.
+        """
+
+    def paginate_describe_transit_gateways(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeTransitGatewaysOutput, _models.TransitGateway]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TRANSIT_GATEWAYS, args, kwargs),
+                _models.DESCRIBE_TRANSIT_GATEWAYS,
+            ),
+            self.describe_transit_gateways,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateways",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -24690,6 +35866,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_transit_gateway_vpc_attachments(
+        self,
+        request: _models.DescribeTransitGatewayVpcAttachmentsInput
+        | _models.DescribeTransitGatewayVpcAttachmentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayVpcAttachmentsOutput,
+        _models.TransitGatewayVpcAttachment,
+    ]: ...
+
+    @_overload
+    def paginate_describe_transit_gateway_vpc_attachments(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTransitGatewayVpcAttachmentsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayVpcAttachmentsOutput,
+        _models.TransitGatewayVpcAttachment,
+    ]:
+        """
+        Iterates the pages of the DescribeTransitGatewayVpcAttachments operation.
+
+        Takes the same request as `describe_transit_gateway_vpc_attachments`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTransitGatewayVpcAttachmentsOutput` pages.
+        """
+
+    def paginate_describe_transit_gateway_vpc_attachments(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTransitGatewayVpcAttachmentsOutput,
+        _models.TransitGatewayVpcAttachment,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRANSIT_GATEWAY_VPC_ATTACHMENTS, args, kwargs
+                ),
+                _models.DESCRIBE_TRANSIT_GATEWAY_VPC_ATTACHMENTS,
+            ),
+            self.describe_transit_gateway_vpc_attachments,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_vpc_attachments",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_trunk_interface_associations(
         self,
         request: _models.DescribeTrunkInterfaceAssociationsInput
@@ -24731,6 +35980,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_TRUNK_INTERFACE_ASSOCIATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_trunk_interface_associations(
+        self,
+        request: _models.DescribeTrunkInterfaceAssociationsInput
+        | _models.DescribeTrunkInterfaceAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTrunkInterfaceAssociationsOutput,
+        _models.TrunkInterfaceAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_describe_trunk_interface_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTrunkInterfaceAssociationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeTrunkInterfaceAssociationsOutput,
+        _models.TrunkInterfaceAssociation,
+    ]:
+        """
+        Iterates the pages of the DescribeTrunkInterfaceAssociations operation.
+
+        Takes the same request as `describe_trunk_interface_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTrunkInterfaceAssociationsOutput` pages.
+        """
+
+    def paginate_describe_trunk_interface_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeTrunkInterfaceAssociationsOutput,
+        _models.TrunkInterfaceAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_TRUNK_INTERFACE_ASSOCIATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_TRUNK_INTERFACE_ASSOCIATIONS,
+            ),
+            self.describe_trunk_interface_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("interface_associations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -24778,6 +36100,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_verified_access_endpoints(
+        self,
+        request: _models.DescribeVerifiedAccessEndpointsInput
+        | _models.DescribeVerifiedAccessEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessEndpointsOutput, _models.VerifiedAccessEndpoint
+    ]: ...
+
+    @_overload
+    def paginate_describe_verified_access_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVerifiedAccessEndpointsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessEndpointsOutput, _models.VerifiedAccessEndpoint
+    ]:
+        """
+        Iterates the pages of the DescribeVerifiedAccessEndpoints operation.
+
+        Takes the same request as `describe_verified_access_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVerifiedAccessEndpointsOutput` pages.
+        """
+
+    def paginate_describe_verified_access_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessEndpointsOutput, _models.VerifiedAccessEndpoint
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VERIFIED_ACCESS_ENDPOINTS, args, kwargs
+                ),
+                _models.DESCRIBE_VERIFIED_ACCESS_ENDPOINTS,
+            ),
+            self.describe_verified_access_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("verified_access_endpoints",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_verified_access_groups(
         self,
         request: _models.DescribeVerifiedAccessGroupsInput
@@ -24817,6 +36209,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VERIFIED_ACCESS_GROUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_verified_access_groups(
+        self,
+        request: _models.DescribeVerifiedAccessGroupsInput
+        | _models.DescribeVerifiedAccessGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessGroupsOutput, _models.VerifiedAccessGroup
+    ]: ...
+
+    @_overload
+    def paginate_describe_verified_access_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVerifiedAccessGroupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessGroupsOutput, _models.VerifiedAccessGroup
+    ]:
+        """
+        Iterates the pages of the DescribeVerifiedAccessGroups operation.
+
+        Takes the same request as `describe_verified_access_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVerifiedAccessGroupsOutput` pages.
+        """
+
+    def paginate_describe_verified_access_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessGroupsOutput, _models.VerifiedAccessGroup
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VERIFIED_ACCESS_GROUPS, args, kwargs
+                ),
+                _models.DESCRIBE_VERIFIED_ACCESS_GROUPS,
+            ),
+            self.describe_verified_access_groups,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("verified_access_groups",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -24868,6 +36330,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_verified_access_instance_logging_configurations(
+        self,
+        request: _models.DescribeVerifiedAccessInstanceLoggingConfigurationsInput
+        | _models.DescribeVerifiedAccessInstanceLoggingConfigurationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessInstanceLoggingConfigurationsOutput,
+        _models.VerifiedAccessInstanceLoggingConfiguration,
+    ]: ...
+
+    @_overload
+    def paginate_describe_verified_access_instance_logging_configurations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeVerifiedAccessInstanceLoggingConfigurationsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessInstanceLoggingConfigurationsOutput,
+        _models.VerifiedAccessInstanceLoggingConfiguration,
+    ]:
+        """
+        Iterates the pages of the DescribeVerifiedAccessInstanceLoggingConfigurations operation.
+
+        Takes the same request as `describe_verified_access_instance_logging_configurations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVerifiedAccessInstanceLoggingConfigurationsOutput` pages.
+        """
+
+    def paginate_describe_verified_access_instance_logging_configurations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessInstanceLoggingConfigurationsOutput,
+        _models.VerifiedAccessInstanceLoggingConfiguration,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VERIFIED_ACCESS_INSTANCE_LOGGING_CONFIGURATIONS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VERIFIED_ACCESS_INSTANCE_LOGGING_CONFIGURATIONS,
+            ),
+            self.describe_verified_access_instance_logging_configurations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("logging_configurations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_verified_access_instances(
         self,
         request: _models.DescribeVerifiedAccessInstancesInput
@@ -24909,6 +36448,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VERIFIED_ACCESS_INSTANCES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_verified_access_instances(
+        self,
+        request: _models.DescribeVerifiedAccessInstancesInput
+        | _models.DescribeVerifiedAccessInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessInstancesOutput, _models.VerifiedAccessInstance
+    ]: ...
+
+    @_overload
+    def paginate_describe_verified_access_instances(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVerifiedAccessInstancesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessInstancesOutput, _models.VerifiedAccessInstance
+    ]:
+        """
+        Iterates the pages of the DescribeVerifiedAccessInstances operation.
+
+        Takes the same request as `describe_verified_access_instances`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVerifiedAccessInstancesOutput` pages.
+        """
+
+    def paginate_describe_verified_access_instances(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessInstancesOutput, _models.VerifiedAccessInstance
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VERIFIED_ACCESS_INSTANCES, args, kwargs
+                ),
+                _models.DESCRIBE_VERIFIED_ACCESS_INSTANCES,
+            ),
+            self.describe_verified_access_instances,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("verified_access_instances",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -24954,6 +36563,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_verified_access_trust_providers(
+        self,
+        request: _models.DescribeVerifiedAccessTrustProvidersInput
+        | _models.DescribeVerifiedAccessTrustProvidersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessTrustProvidersOutput,
+        _models.VerifiedAccessTrustProvider,
+    ]: ...
+
+    @_overload
+    def paginate_describe_verified_access_trust_providers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVerifiedAccessTrustProvidersInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessTrustProvidersOutput,
+        _models.VerifiedAccessTrustProvider,
+    ]:
+        """
+        Iterates the pages of the DescribeVerifiedAccessTrustProviders operation.
+
+        Takes the same request as `describe_verified_access_trust_providers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVerifiedAccessTrustProvidersOutput` pages.
+        """
+
+    def paginate_describe_verified_access_trust_providers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVerifiedAccessTrustProvidersOutput,
+        _models.VerifiedAccessTrustProvider,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS, args, kwargs
+                ),
+                _models.DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS,
+            ),
+            self.describe_verified_access_trust_providers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("verified_access_trust_providers",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -25006,6 +36688,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_virtual_edge_network_gateway_allowed_advertisements(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput
+        | _models.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput,
+        _models.VirtualEdgeNetworkGatewayAllowedAdvertisement,
+    ]: ...
+
+    @_overload
+    def paginate_describe_virtual_edge_network_gateway_allowed_advertisements(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput,
+        _models.VirtualEdgeNetworkGatewayAllowedAdvertisement,
+    ]:
+        """
+        Iterates the pages of the DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements operation.
+
+        Takes the same request as `describe_virtual_edge_network_gateway_allowed_advertisements`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput` pages.
+        """
+
+    def paginate_describe_virtual_edge_network_gateway_allowed_advertisements(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput,
+        _models.VirtualEdgeNetworkGatewayAllowedAdvertisement,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS,
+            ),
+            self.describe_virtual_edge_network_gateway_allowed_advertisements,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("virtual_edge_network_gateway_allowed_advertisements",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_virtual_edge_network_gateway_routes(
         self,
         request: _models.DescribeVirtualEdgeNetworkGatewayRoutesInput
@@ -25055,6 +36814,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_virtual_edge_network_gateway_routes(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRoutesInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRoutesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRoutesOutput,
+        _models.VirtualEdgeNetworkGatewayRoute,
+    ]: ...
+
+    @_overload
+    def paginate_describe_virtual_edge_network_gateway_routes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkGatewayRoutesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRoutesOutput,
+        _models.VirtualEdgeNetworkGatewayRoute,
+    ]:
+        """
+        Iterates the pages of the DescribeVirtualEdgeNetworkGatewayRoutes operation.
+
+        Takes the same request as `describe_virtual_edge_network_gateway_routes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVirtualEdgeNetworkGatewayRoutesOutput` pages.
+        """
+
+    def paginate_describe_virtual_edge_network_gateway_routes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRoutesOutput,
+        _models.VirtualEdgeNetworkGatewayRoute,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES, args, kwargs
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES,
+            ),
+            self.describe_virtual_edge_network_gateway_routes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("virtual_edge_network_gateway_routes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_virtual_edge_network_gateway_route_table_associations(
         self,
         request: _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput
@@ -25101,6 +36933,245 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_virtual_edge_network_gateway_route_table_associations(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+        _models.VirtualEdgeNetworkGatewayRouteTableAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_describe_virtual_edge_network_gateway_route_table_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+        _models.VirtualEdgeNetworkGatewayRouteTableAssociation,
+    ]:
+        """
+        Iterates the pages of the DescribeVirtualEdgeNetworkGatewayRouteTableAssociations operation.
+
+        Takes the same request as `describe_virtual_edge_network_gateway_route_table_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput` pages.
+        """
+
+    def paginate_describe_virtual_edge_network_gateway_route_table_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+        _models.VirtualEdgeNetworkGatewayRouteTableAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+            ),
+            self.describe_virtual_edge_network_gateway_route_table_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("virtual_edge_network_gateway_route_table_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_route_table_association_create_complete(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> (
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput | None
+    ): ...
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_route_table_association_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict
+        ],
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput | None:
+        """
+        Polls `describe_virtual_edge_network_gateway_route_table_associations` until the VirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_virtual_edge_network_gateway_route_table_association_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+            self.describe_virtual_edge_network_gateway_route_table_associations,
+            "VirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_route_table_association_delete_complete(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> (
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput | None
+    ): ...
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_route_table_association_delete_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict
+        ],
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput | None:
+        """
+        Polls `describe_virtual_edge_network_gateway_route_table_associations` until the VirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_virtual_edge_network_gateway_route_table_association_delete_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+            self.describe_virtual_edge_network_gateway_route_table_associations,
+            "VirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -25155,6 +37226,83 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_FIB,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_virtual_edge_network_gateway_route_table_fib(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTableFibInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput,
+        _models.VirtualEdgeNetworkGatewayRouteFibEntry,
+    ]: ...
+
+    @_overload
+    def paginate_describe_virtual_edge_network_gateway_route_table_fib(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput,
+        _models.VirtualEdgeNetworkGatewayRouteFibEntry,
+    ]:
+        """
+        Iterates the pages of the DescribeVirtualEdgeNetworkGatewayRouteTableFib operation.
+
+        Takes the same request as `describe_virtual_edge_network_gateway_route_table_fib`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput` pages.
+        """
+
+    def paginate_describe_virtual_edge_network_gateway_route_table_fib(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput,
+        _models.VirtualEdgeNetworkGatewayRouteFibEntry,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_FIB,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_FIB,
+            ),
+            self.describe_virtual_edge_network_gateway_route_table_fib,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("virtual_edge_network_gateway_routes",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -25214,6 +37362,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_virtual_edge_network_gateway_route_table_rib(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTableRibInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput,
+        _models.VirtualEdgeNetworkGatewayRouteRibEntry,
+    ]: ...
+
+    @_overload
+    def paginate_describe_virtual_edge_network_gateway_route_table_rib(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput,
+        _models.VirtualEdgeNetworkGatewayRouteRibEntry,
+    ]:
+        """
+        Iterates the pages of the DescribeVirtualEdgeNetworkGatewayRouteTableRib operation.
+
+        Takes the same request as `describe_virtual_edge_network_gateway_route_table_rib`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput` pages.
+        """
+
+    def paginate_describe_virtual_edge_network_gateway_route_table_rib(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput,
+        _models.VirtualEdgeNetworkGatewayRouteRibEntry,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_RIB,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_RIB,
+            ),
+            self.describe_virtual_edge_network_gateway_route_table_rib,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("virtual_edge_network_gateway_routes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_virtual_edge_network_gateway_route_tables(
         self,
         request: _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInput
@@ -25265,6 +37490,241 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_virtual_edge_network_gateway_route_tables(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+        _models.VirtualEdgeNetworkGatewayRouteTable,
+    ]: ...
+
+    @_overload
+    def paginate_describe_virtual_edge_network_gateway_route_tables(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+        _models.VirtualEdgeNetworkGatewayRouteTable,
+    ]:
+        """
+        Iterates the pages of the DescribeVirtualEdgeNetworkGatewayRouteTables operation.
+
+        Takes the same request as `describe_virtual_edge_network_gateway_route_tables`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVirtualEdgeNetworkGatewayRouteTablesOutput` pages.
+        """
+
+    def paginate_describe_virtual_edge_network_gateway_route_tables(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+        _models.VirtualEdgeNetworkGatewayRouteTable,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES,
+            ),
+            self.describe_virtual_edge_network_gateway_route_tables,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("virtual_edge_network_gateway_route_tables",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_route_table_create_complete(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTablesOutput | None: ...
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_route_table_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict
+        ],
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTablesOutput | None:
+        """
+        Polls `describe_virtual_edge_network_gateway_route_tables` until the VirtualEdgeNetworkGatewayRouteTableCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVirtualEdgeNetworkGatewayRouteTablesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_virtual_edge_network_gateway_route_table_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTablesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES,
+            self.describe_virtual_edge_network_gateway_route_tables,
+            "VirtualEdgeNetworkGatewayRouteTableCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_route_table_delete_complete(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInput
+        | _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTablesOutput | None: ...
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_route_table_delete_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[
+            _models.DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict
+        ],
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTablesOutput | None:
+        """
+        Polls `describe_virtual_edge_network_gateway_route_tables` until the VirtualEdgeNetworkGatewayRouteTableDeleteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVirtualEdgeNetworkGatewayRouteTablesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_virtual_edge_network_gateway_route_table_delete_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewayRouteTablesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES,
+            self.describe_virtual_edge_network_gateway_route_tables,
+            "VirtualEdgeNetworkGatewayRouteTableDeleteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_virtual_edge_network_gateways(
         self,
         request: _models.DescribeVirtualEdgeNetworkGatewaysInput
@@ -25309,6 +37769,229 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_virtual_edge_network_gateways(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewaysInput
+        | _models.DescribeVirtualEdgeNetworkGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewaysOutput,
+        _models.VirtualEdgeNetworkGateway,
+    ]: ...
+
+    @_overload
+    def paginate_describe_virtual_edge_network_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkGatewaysInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewaysOutput,
+        _models.VirtualEdgeNetworkGateway,
+    ]:
+        """
+        Iterates the pages of the DescribeVirtualEdgeNetworkGateways operation.
+
+        Takes the same request as `describe_virtual_edge_network_gateways`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVirtualEdgeNetworkGatewaysOutput` pages.
+        """
+
+    def paginate_describe_virtual_edge_network_gateways(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkGatewaysOutput,
+        _models.VirtualEdgeNetworkGateway,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS, args, kwargs
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS,
+            ),
+            self.describe_virtual_edge_network_gateways,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("virtual_edge_network_gateways",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_create_complete(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewaysInput
+        | _models.DescribeVirtualEdgeNetworkGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewaysOutput | None: ...
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkGatewaysInputDict],
+    ) -> _models.DescribeVirtualEdgeNetworkGatewaysOutput | None:
+        """
+        Polls `describe_virtual_edge_network_gateways` until the VirtualEdgeNetworkGatewayCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVirtualEdgeNetworkGatewaysOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_virtual_edge_network_gateway_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewaysOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS, args, kwargs
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS,
+            self.describe_virtual_edge_network_gateways,
+            "VirtualEdgeNetworkGatewayCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_delete_complete(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkGatewaysInput
+        | _models.DescribeVirtualEdgeNetworkGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewaysOutput | None: ...
+
+    @_overload
+    def wait_until_virtual_edge_network_gateway_delete_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkGatewaysInputDict],
+    ) -> _models.DescribeVirtualEdgeNetworkGatewaysOutput | None:
+        """
+        Polls `describe_virtual_edge_network_gateways` until the VirtualEdgeNetworkGatewayDeleteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVirtualEdgeNetworkGatewaysOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_virtual_edge_network_gateway_delete_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVirtualEdgeNetworkGatewaysOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS, args, kwargs
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS,
+            self.describe_virtual_edge_network_gateways,
+            "VirtualEdgeNetworkGatewayDeleteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_virtual_edge_network_route_server_peers(
         self,
         request: _models.DescribeVirtualEdgeNetworkRouteServerPeersInput
@@ -25350,6 +38033,235 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_virtual_edge_network_route_server_peers(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkRouteServerPeersInput
+        | _models.DescribeVirtualEdgeNetworkRouteServerPeersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+        _models.VirtualEdgeNetworkRouteServerPeer,
+    ]: ...
+
+    @_overload
+    def paginate_describe_virtual_edge_network_route_server_peers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkRouteServerPeersInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+        _models.VirtualEdgeNetworkRouteServerPeer,
+    ]:
+        """
+        Iterates the pages of the DescribeVirtualEdgeNetworkRouteServerPeers operation.
+
+        Takes the same request as `describe_virtual_edge_network_route_server_peers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVirtualEdgeNetworkRouteServerPeersOutput` pages.
+        """
+
+    def paginate_describe_virtual_edge_network_route_server_peers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+        _models.VirtualEdgeNetworkRouteServerPeer,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
+            ),
+            self.describe_virtual_edge_network_route_server_peers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("virtual_edge_network_route_server_peers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_virtual_edge_network_route_server_peer_create_complete(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkRouteServerPeersInput
+        | _models.DescribeVirtualEdgeNetworkRouteServerPeersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVirtualEdgeNetworkRouteServerPeersOutput | None: ...
+
+    @_overload
+    def wait_until_virtual_edge_network_route_server_peer_create_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkRouteServerPeersInputDict],
+    ) -> _models.DescribeVirtualEdgeNetworkRouteServerPeersOutput | None:
+        """
+        Polls `describe_virtual_edge_network_route_server_peers` until the VirtualEdgeNetworkRouteServerPeerCreateComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVirtualEdgeNetworkRouteServerPeersOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_virtual_edge_network_route_server_peer_create_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVirtualEdgeNetworkRouteServerPeersOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
+            self.describe_virtual_edge_network_route_server_peers,
+            "VirtualEdgeNetworkRouteServerPeerCreateComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_virtual_edge_network_route_server_peer_delete_complete(
+        self,
+        request: _models.DescribeVirtualEdgeNetworkRouteServerPeersInput
+        | _models.DescribeVirtualEdgeNetworkRouteServerPeersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVirtualEdgeNetworkRouteServerPeersOutput | None: ...
+
+    @_overload
+    def wait_until_virtual_edge_network_route_server_peer_delete_complete(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVirtualEdgeNetworkRouteServerPeersInputDict],
+    ) -> _models.DescribeVirtualEdgeNetworkRouteServerPeersOutput | None:
+        """
+        Polls `describe_virtual_edge_network_route_server_peers` until the VirtualEdgeNetworkRouteServerPeerDeleteComplete waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVirtualEdgeNetworkRouteServerPeersOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_virtual_edge_network_route_server_peer_delete_complete(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVirtualEdgeNetworkRouteServerPeersOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
+            ),
+            _models.DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS,
+            self.describe_virtual_edge_network_route_server_peers,
+            "VirtualEdgeNetworkRouteServerPeerDeleteComplete",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -25458,6 +38370,283 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_volumes(
+        self,
+        request: _models.DescribeVolumesInput | _models.DescribeVolumesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeVolumesOutput, _models.Volume]: ...
+
+    @_overload
+    def paginate_describe_volumes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVolumesInputDict],
+    ) -> ItemPaginator[_models.DescribeVolumesOutput, _models.Volume]:
+        """
+        Iterates the pages of the DescribeVolumes operation.
+
+        Takes the same request as `describe_volumes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVolumesOutput` pages.
+        """
+
+    def paginate_describe_volumes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeVolumesOutput, _models.Volume]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VOLUMES, args, kwargs),
+                _models.DESCRIBE_VOLUMES,
+            ),
+            self.describe_volumes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("volumes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_volume_available(
+        self,
+        request: _models.DescribeVolumesInput | _models.DescribeVolumesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVolumesOutput | None: ...
+
+    @_overload
+    def wait_until_volume_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVolumesInputDict],
+    ) -> _models.DescribeVolumesOutput | None:
+        """
+        Polls `describe_volumes` until the VolumeAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVolumesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_volume_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVolumesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VOLUMES, args, kwargs),
+                _models.DESCRIBE_VOLUMES,
+            ),
+            _models.DESCRIBE_VOLUMES,
+            self.describe_volumes,
+            "VolumeAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_volume_deleted(
+        self,
+        request: _models.DescribeVolumesInput | _models.DescribeVolumesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVolumesOutput | None: ...
+
+    @_overload
+    def wait_until_volume_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVolumesInputDict],
+    ) -> _models.DescribeVolumesOutput | None:
+        """
+        Polls `describe_volumes` until the VolumeDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVolumesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_volume_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVolumesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VOLUMES, args, kwargs),
+                _models.DESCRIBE_VOLUMES,
+            ),
+            _models.DESCRIBE_VOLUMES,
+            self.describe_volumes,
+            "VolumeDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_volume_in_use(
+        self,
+        request: _models.DescribeVolumesInput | _models.DescribeVolumesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVolumesOutput | None: ...
+
+    @_overload
+    def wait_until_volume_in_use(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVolumesInputDict],
+    ) -> _models.DescribeVolumesOutput | None:
+        """
+        Polls `describe_volumes` until the VolumeInUse waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVolumesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_volume_in_use(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVolumesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VOLUMES, args, kwargs),
+                _models.DESCRIBE_VOLUMES,
+            ),
+            _models.DESCRIBE_VOLUMES,
+            self.describe_volumes,
+            "VolumeInUse",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_volumes_modifications(
         self,
         request: _models.DescribeVolumesModificationsInput
@@ -25502,6 +38691,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VOLUMES_MODIFICATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_volumes_modifications(
+        self,
+        request: _models.DescribeVolumesModificationsInput
+        | _models.DescribeVolumesModificationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVolumesModificationsOutput, _models.VolumeModification
+    ]: ...
+
+    @_overload
+    def paginate_describe_volumes_modifications(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVolumesModificationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVolumesModificationsOutput, _models.VolumeModification
+    ]:
+        """
+        Iterates the pages of the DescribeVolumesModifications operation.
+
+        Takes the same request as `describe_volumes_modifications`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVolumesModificationsOutput` pages.
+        """
+
+    def paginate_describe_volumes_modifications(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVolumesModificationsOutput, _models.VolumeModification
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VOLUMES_MODIFICATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_VOLUMES_MODIFICATIONS,
+            ),
+            self.describe_volumes_modifications,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("volumes_modifications",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -25589,6 +38848,70 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VOLUME_STATUS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_volume_status(
+        self,
+        request: _models.DescribeVolumeStatusInput
+        | _models.DescribeVolumeStatusInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVolumeStatusOutput, _models.VolumeStatusItem
+    ]: ...
+
+    @_overload
+    def paginate_describe_volume_status(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVolumeStatusInputDict],
+    ) -> ItemPaginator[_models.DescribeVolumeStatusOutput, _models.VolumeStatusItem]:
+        """
+        Iterates the pages of the DescribeVolumeStatus operation.
+
+        Takes the same request as `describe_volume_status`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVolumeStatusOutput` pages.
+        """
+
+    def paginate_describe_volume_status(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeVolumeStatusOutput, _models.VolumeStatusItem]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VOLUME_STATUS, args, kwargs),
+                _models.DESCRIBE_VOLUME_STATUS,
+            ),
+            self.describe_volume_status,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("volume_statuses",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -25834,6 +39157,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_vpc_classic_link_dns_support(
+        self,
+        request: _models.DescribeVpcClassicLinkDnsSupportInput
+        | _models.DescribeVpcClassicLinkDnsSupportInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVpcClassicLinkDnsSupportOutput, _models.ClassicLinkDnsSupport
+    ]: ...
+
+    @_overload
+    def paginate_describe_vpc_classic_link_dns_support(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVpcClassicLinkDnsSupportInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVpcClassicLinkDnsSupportOutput, _models.ClassicLinkDnsSupport
+    ]:
+        """
+        Iterates the pages of the DescribeVpcClassicLinkDnsSupport operation.
+
+        Takes the same request as `describe_vpc_classic_link_dns_support`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVpcClassicLinkDnsSupportOutput` pages.
+        """
+
+    def paginate_describe_vpc_classic_link_dns_support(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVpcClassicLinkDnsSupportOutput, _models.ClassicLinkDnsSupport
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VPC_CLASSIC_LINK_DNS_SUPPORT, args, kwargs
+                ),
+                _models.DESCRIBE_VPC_CLASSIC_LINK_DNS_SUPPORT,
+            ),
+            self.describe_vpc_classic_link_dns_support,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("vpcs",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_vpc_encryption_controls(
         self,
         request: _models.DescribeVpcEncryptionControlsInput
@@ -25974,6 +39367,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_vpc_endpoint_connection_notifications(
+        self,
+        request: _models.DescribeVpcEndpointConnectionNotificationsInput
+        | _models.DescribeVpcEndpointConnectionNotificationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointConnectionNotificationsOutput,
+        _models.ConnectionNotification,
+    ]: ...
+
+    @_overload
+    def paginate_describe_vpc_endpoint_connection_notifications(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVpcEndpointConnectionNotificationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointConnectionNotificationsOutput,
+        _models.ConnectionNotification,
+    ]:
+        """
+        Iterates the pages of the DescribeVpcEndpointConnectionNotifications operation.
+
+        Takes the same request as `describe_vpc_endpoint_connection_notifications`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVpcEndpointConnectionNotificationsOutput` pages.
+        """
+
+    def paginate_describe_vpc_endpoint_connection_notifications(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointConnectionNotificationsOutput,
+        _models.ConnectionNotification,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VPC_ENDPOINT_CONNECTION_NOTIFICATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_VPC_ENDPOINT_CONNECTION_NOTIFICATIONS,
+            ),
+            self.describe_vpc_endpoint_connection_notifications,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("connection_notification_set",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_vpc_endpoint_connections(
         self,
         request: _models.DescribeVpcEndpointConnectionsInput
@@ -26014,6 +39480,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VPC_ENDPOINT_CONNECTIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_vpc_endpoint_connections(
+        self,
+        request: _models.DescribeVpcEndpointConnectionsInput
+        | _models.DescribeVpcEndpointConnectionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointConnectionsOutput, _models.VpcEndpointConnection
+    ]: ...
+
+    @_overload
+    def paginate_describe_vpc_endpoint_connections(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVpcEndpointConnectionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointConnectionsOutput, _models.VpcEndpointConnection
+    ]:
+        """
+        Iterates the pages of the DescribeVpcEndpointConnections operation.
+
+        Takes the same request as `describe_vpc_endpoint_connections`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVpcEndpointConnectionsOutput` pages.
+        """
+
+    def paginate_describe_vpc_endpoint_connections(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointConnectionsOutput, _models.VpcEndpointConnection
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VPC_ENDPOINT_CONNECTIONS, args, kwargs
+                ),
+                _models.DESCRIBE_VPC_ENDPOINT_CONNECTIONS,
+            ),
+            self.describe_vpc_endpoint_connections,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("vpc_endpoint_connections",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -26062,6 +39598,68 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_vpc_endpoints(
+        self,
+        request: _models.DescribeVpcEndpointsInput
+        | _models.DescribeVpcEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeVpcEndpointsOutput, _models.VpcEndpoint]: ...
+
+    @_overload
+    def paginate_describe_vpc_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVpcEndpointsInputDict],
+    ) -> ItemPaginator[_models.DescribeVpcEndpointsOutput, _models.VpcEndpoint]:
+        """
+        Iterates the pages of the DescribeVpcEndpoints operation.
+
+        Takes the same request as `describe_vpc_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVpcEndpointsOutput` pages.
+        """
+
+    def paginate_describe_vpc_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeVpcEndpointsOutput, _models.VpcEndpoint]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VPC_ENDPOINTS, args, kwargs),
+                _models.DESCRIBE_VPC_ENDPOINTS,
+            ),
+            self.describe_vpc_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("vpc_endpoints",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_vpc_endpoint_service_configurations(
         self,
         request: _models.DescribeVpcEndpointServiceConfigurationsInput
@@ -26104,6 +39702,79 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_vpc_endpoint_service_configurations(
+        self,
+        request: _models.DescribeVpcEndpointServiceConfigurationsInput
+        | _models.DescribeVpcEndpointServiceConfigurationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointServiceConfigurationsOutput,
+        _models.ServiceConfiguration,
+    ]: ...
+
+    @_overload
+    def paginate_describe_vpc_endpoint_service_configurations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVpcEndpointServiceConfigurationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointServiceConfigurationsOutput,
+        _models.ServiceConfiguration,
+    ]:
+        """
+        Iterates the pages of the DescribeVpcEndpointServiceConfigurations operation.
+
+        Takes the same request as `describe_vpc_endpoint_service_configurations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVpcEndpointServiceConfigurationsOutput` pages.
+        """
+
+    def paginate_describe_vpc_endpoint_service_configurations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointServiceConfigurationsOutput,
+        _models.ServiceConfiguration,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS,
+            ),
+            self.describe_vpc_endpoint_service_configurations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("service_configurations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -26150,6 +39821,76 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VPC_ENDPOINT_SERVICE_PERMISSIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_vpc_endpoint_service_permissions(
+        self,
+        request: _models.DescribeVpcEndpointServicePermissionsInput
+        | _models.DescribeVpcEndpointServicePermissionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointServicePermissionsOutput, _models.AllowedPrincipal
+    ]: ...
+
+    @_overload
+    def paginate_describe_vpc_endpoint_service_permissions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVpcEndpointServicePermissionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointServicePermissionsOutput, _models.AllowedPrincipal
+    ]:
+        """
+        Iterates the pages of the DescribeVpcEndpointServicePermissions operation.
+
+        Takes the same request as `describe_vpc_endpoint_service_permissions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVpcEndpointServicePermissionsOutput` pages.
+        """
+
+    def paginate_describe_vpc_endpoint_service_permissions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVpcEndpointServicePermissionsOutput, _models.AllowedPrincipal
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VPC_ENDPOINT_SERVICE_PERMISSIONS, args, kwargs
+                ),
+                _models.DESCRIBE_VPC_ENDPOINT_SERVICE_PERMISSIONS,
+            ),
+            self.describe_vpc_endpoint_service_permissions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("allowed_principals",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -26248,6 +39989,226 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_vpc_peering_connections(
+        self,
+        request: _models.DescribeVpcPeeringConnectionsInput
+        | _models.DescribeVpcPeeringConnectionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVpcPeeringConnectionsOutput, _models.VpcPeeringConnection
+    ]: ...
+
+    @_overload
+    def paginate_describe_vpc_peering_connections(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVpcPeeringConnectionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeVpcPeeringConnectionsOutput, _models.VpcPeeringConnection
+    ]:
+        """
+        Iterates the pages of the DescribeVpcPeeringConnections operation.
+
+        Takes the same request as `describe_vpc_peering_connections`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVpcPeeringConnectionsOutput` pages.
+        """
+
+    def paginate_describe_vpc_peering_connections(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeVpcPeeringConnectionsOutput, _models.VpcPeeringConnection
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VPC_PEERING_CONNECTIONS, args, kwargs
+                ),
+                _models.DESCRIBE_VPC_PEERING_CONNECTIONS,
+            ),
+            self.describe_vpc_peering_connections,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("vpc_peering_connections",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_vpc_peering_connection_deleted(
+        self,
+        request: _models.DescribeVpcPeeringConnectionsInput
+        | _models.DescribeVpcPeeringConnectionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVpcPeeringConnectionsOutput | None: ...
+
+    @_overload
+    def wait_until_vpc_peering_connection_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVpcPeeringConnectionsInputDict],
+    ) -> _models.DescribeVpcPeeringConnectionsOutput | None:
+        """
+        Polls `describe_vpc_peering_connections` until the VpcPeeringConnectionDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVpcPeeringConnectionsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_vpc_peering_connection_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVpcPeeringConnectionsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VPC_PEERING_CONNECTIONS, args, kwargs
+                ),
+                _models.DESCRIBE_VPC_PEERING_CONNECTIONS,
+            ),
+            _models.DESCRIBE_VPC_PEERING_CONNECTIONS,
+            self.describe_vpc_peering_connections,
+            "VpcPeeringConnectionDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_vpc_peering_connection_exists(
+        self,
+        request: _models.DescribeVpcPeeringConnectionsInput
+        | _models.DescribeVpcPeeringConnectionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVpcPeeringConnectionsOutput | None: ...
+
+    @_overload
+    def wait_until_vpc_peering_connection_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVpcPeeringConnectionsInputDict],
+    ) -> _models.DescribeVpcPeeringConnectionsOutput | None:
+        """
+        Polls `describe_vpc_peering_connections` until the VpcPeeringConnectionExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVpcPeeringConnectionsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_vpc_peering_connection_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVpcPeeringConnectionsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_VPC_PEERING_CONNECTIONS, args, kwargs
+                ),
+                _models.DESCRIBE_VPC_PEERING_CONNECTIONS,
+            ),
+            _models.DESCRIBE_VPC_PEERING_CONNECTIONS,
+            self.describe_vpc_peering_connections,
+            "VpcPeeringConnectionExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_vpcs(
         self,
         request: _models.DescribeVpcsInput | _models.DescribeVpcsInputDict,
@@ -26291,6 +40252,211 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_describe_vpcs(
+        self,
+        request: _models.DescribeVpcsInput | _models.DescribeVpcsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeVpcsOutput, _models.Vpc]: ...
+
+    @_overload
+    def paginate_describe_vpcs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVpcsInputDict],
+    ) -> ItemPaginator[_models.DescribeVpcsOutput, _models.Vpc]:
+        """
+        Iterates the pages of the DescribeVpcs operation.
+
+        Takes the same request as `describe_vpcs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVpcsOutput` pages.
+        """
+
+    def paginate_describe_vpcs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeVpcsOutput, _models.Vpc]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VPCS, args, kwargs),
+                _models.DESCRIBE_VPCS,
+            ),
+            self.describe_vpcs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("vpcs",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_vpc_available(
+        self,
+        request: _models.DescribeVpcsInput | _models.DescribeVpcsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVpcsOutput | None: ...
+
+    @_overload
+    def wait_until_vpc_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVpcsInputDict],
+    ) -> _models.DescribeVpcsOutput | None:
+        """
+        Polls `describe_vpcs` until the VpcAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVpcsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_vpc_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVpcsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VPCS, args, kwargs),
+                _models.DESCRIBE_VPCS,
+            ),
+            _models.DESCRIBE_VPCS,
+            self.describe_vpcs,
+            "VpcAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_vpc_exists(
+        self,
+        request: _models.DescribeVpcsInput | _models.DescribeVpcsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVpcsOutput | None: ...
+
+    @_overload
+    def wait_until_vpc_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVpcsInputDict],
+    ) -> _models.DescribeVpcsOutput | None:
+        """
+        Polls `describe_vpcs` until the VpcExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVpcsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_vpc_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVpcsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VPCS, args, kwargs),
+                _models.DESCRIBE_VPCS,
+            ),
+            _models.DESCRIBE_VPCS,
+            self.describe_vpcs,
+            "VpcExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_vpn_concentrators(
         self,
         request: _models.DescribeVpnConcentratorsInput
@@ -26330,6 +40496,70 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VPN_CONCENTRATORS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_vpn_concentrators(
+        self,
+        request: _models.DescribeVpnConcentratorsInput
+        | _models.DescribeVpnConcentratorsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeVpnConcentratorsOutput, _models.VpnConcentrator
+    ]: ...
+
+    @_overload
+    def paginate_describe_vpn_concentrators(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeVpnConcentratorsInputDict],
+    ) -> ItemPaginator[_models.DescribeVpnConcentratorsOutput, _models.VpnConcentrator]:
+        """
+        Iterates the pages of the DescribeVpnConcentrators operation.
+
+        Takes the same request as `describe_vpn_concentrators`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeVpnConcentratorsOutput` pages.
+        """
+
+    def paginate_describe_vpn_concentrators(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeVpnConcentratorsOutput, _models.VpnConcentrator]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VPN_CONCENTRATORS, args, kwargs),
+                _models.DESCRIBE_VPN_CONCENTRATORS,
+            ),
+            self.describe_vpn_concentrators,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("vpn_concentrators",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -26376,6 +40606,152 @@ class EC2Client(Client[EC2Config]):
             _models.DESCRIBE_VPN_CONNECTIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_vpn_connection_available(
+        self,
+        request: _models.DescribeVpnConnectionsInput
+        | _models.DescribeVpnConnectionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVpnConnectionsOutput | None: ...
+
+    @_overload
+    def wait_until_vpn_connection_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVpnConnectionsInputDict],
+    ) -> _models.DescribeVpnConnectionsOutput | None:
+        """
+        Polls `describe_vpn_connections` until the VpnConnectionAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVpnConnectionsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_vpn_connection_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVpnConnectionsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VPN_CONNECTIONS, args, kwargs),
+                _models.DESCRIBE_VPN_CONNECTIONS,
+            ),
+            _models.DESCRIBE_VPN_CONNECTIONS,
+            self.describe_vpn_connections,
+            "VpnConnectionAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_vpn_connection_deleted(
+        self,
+        request: _models.DescribeVpnConnectionsInput
+        | _models.DescribeVpnConnectionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeVpnConnectionsOutput | None: ...
+
+    @_overload
+    def wait_until_vpn_connection_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeVpnConnectionsInputDict],
+    ) -> _models.DescribeVpnConnectionsOutput | None:
+        """
+        Polls `describe_vpn_connections` until the VpnConnectionDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeVpnConnectionsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_vpn_connection_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeVpnConnectionsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_VPN_CONNECTIONS, args, kwargs),
+                _models.DESCRIBE_VPN_CONNECTIONS,
+            ),
+            _models.DESCRIBE_VPN_CONNECTIONS,
+            self.describe_vpn_connections,
+            "VpnConnectionDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -30650,6 +45026,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_associated_ipv6_pool_cidrs(
+        self,
+        request: _models.GetAssociatedIpv6PoolCidrsInput
+        | _models.GetAssociatedIpv6PoolCidrsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetAssociatedIpv6PoolCidrsOutput, _models.Ipv6CidrAssociation
+    ]: ...
+
+    @_overload
+    def paginate_get_associated_ipv6_pool_cidrs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetAssociatedIpv6PoolCidrsInputDict],
+    ) -> ItemPaginator[
+        _models.GetAssociatedIpv6PoolCidrsOutput, _models.Ipv6CidrAssociation
+    ]:
+        """
+        Iterates the pages of the GetAssociatedIpv6PoolCidrs operation.
+
+        Takes the same request as `get_associated_ipv6_pool_cidrs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetAssociatedIpv6PoolCidrsOutput` pages.
+        """
+
+    def paginate_get_associated_ipv6_pool_cidrs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetAssociatedIpv6PoolCidrsOutput, _models.Ipv6CidrAssociation
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_ASSOCIATED_IPV6_POOL_CIDRS, args, kwargs
+                ),
+                _models.GET_ASSOCIATED_IPV6_POOL_CIDRS,
+            ),
+            self.get_associated_ipv6_pool_cidrs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipv6_cidr_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_aws_network_performance_data(
         self,
         request: _models.GetAwsNetworkPerformanceDataInput
@@ -30689,6 +45135,76 @@ class EC2Client(Client[EC2Config]):
             _models.GET_AWS_NETWORK_PERFORMANCE_DATA,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_aws_network_performance_data(
+        self,
+        request: _models.GetAwsNetworkPerformanceDataInput
+        | _models.GetAwsNetworkPerformanceDataInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetAwsNetworkPerformanceDataOutput, _models.DataResponse
+    ]: ...
+
+    @_overload
+    def paginate_get_aws_network_performance_data(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetAwsNetworkPerformanceDataInputDict],
+    ) -> ItemPaginator[
+        _models.GetAwsNetworkPerformanceDataOutput, _models.DataResponse
+    ]:
+        """
+        Iterates the pages of the GetAwsNetworkPerformanceData operation.
+
+        Takes the same request as `get_aws_network_performance_data`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetAwsNetworkPerformanceDataOutput` pages.
+        """
+
+    def paginate_get_aws_network_performance_data(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetAwsNetworkPerformanceDataOutput, _models.DataResponse
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_AWS_NETWORK_PERFORMANCE_DATA, args, kwargs
+                ),
+                _models.GET_AWS_NETWORK_PERFORMANCE_DATA,
+            ),
+            self.get_aws_network_performance_data,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("data_responses",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -30782,6 +45298,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_capacity_manager_metric_data(
+        self,
+        request: _models.GetCapacityManagerMetricDataInput
+        | _models.GetCapacityManagerMetricDataInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetCapacityManagerMetricDataOutput, _models.MetricDataResult
+    ]: ...
+
+    @_overload
+    def paginate_get_capacity_manager_metric_data(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetCapacityManagerMetricDataInputDict],
+    ) -> ItemPaginator[
+        _models.GetCapacityManagerMetricDataOutput, _models.MetricDataResult
+    ]:
+        """
+        Iterates the pages of the GetCapacityManagerMetricData operation.
+
+        Takes the same request as `get_capacity_manager_metric_data`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetCapacityManagerMetricDataOutput` pages.
+        """
+
+    def paginate_get_capacity_manager_metric_data(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetCapacityManagerMetricDataOutput, _models.MetricDataResult
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_CAPACITY_MANAGER_METRIC_DATA, args, kwargs
+                ),
+                _models.GET_CAPACITY_MANAGER_METRIC_DATA,
+            ),
+            self.get_capacity_manager_metric_data,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("metric_data_results",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_capacity_manager_metric_dimensions(
         self,
         request: _models.GetCapacityManagerMetricDimensionsInput
@@ -30829,6 +45415,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_capacity_manager_metric_dimensions(
+        self,
+        request: _models.GetCapacityManagerMetricDimensionsInput
+        | _models.GetCapacityManagerMetricDimensionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetCapacityManagerMetricDimensionsOutput,
+        _models.CapacityManagerDimension,
+    ]: ...
+
+    @_overload
+    def paginate_get_capacity_manager_metric_dimensions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetCapacityManagerMetricDimensionsInputDict],
+    ) -> ItemPaginator[
+        _models.GetCapacityManagerMetricDimensionsOutput,
+        _models.CapacityManagerDimension,
+    ]:
+        """
+        Iterates the pages of the GetCapacityManagerMetricDimensions operation.
+
+        Takes the same request as `get_capacity_manager_metric_dimensions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetCapacityManagerMetricDimensionsOutput` pages.
+        """
+
+    def paginate_get_capacity_manager_metric_dimensions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetCapacityManagerMetricDimensionsOutput,
+        _models.CapacityManagerDimension,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_CAPACITY_MANAGER_METRIC_DIMENSIONS, args, kwargs
+                ),
+                _models.GET_CAPACITY_MANAGER_METRIC_DIMENSIONS,
+            ),
+            self.get_capacity_manager_metric_dimensions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("metric_dimension_results",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_capacity_manager_monitored_tag_keys(
         self,
         request: _models.GetCapacityManagerMonitoredTagKeysInput
@@ -30873,6 +45532,79 @@ class EC2Client(Client[EC2Config]):
             _models.GET_CAPACITY_MANAGER_MONITORED_TAG_KEYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_capacity_manager_monitored_tag_keys(
+        self,
+        request: _models.GetCapacityManagerMonitoredTagKeysInput
+        | _models.GetCapacityManagerMonitoredTagKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetCapacityManagerMonitoredTagKeysOutput,
+        _models.CapacityManagerMonitoredTagKey,
+    ]: ...
+
+    @_overload
+    def paginate_get_capacity_manager_monitored_tag_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetCapacityManagerMonitoredTagKeysInputDict],
+    ) -> ItemPaginator[
+        _models.GetCapacityManagerMonitoredTagKeysOutput,
+        _models.CapacityManagerMonitoredTagKey,
+    ]:
+        """
+        Iterates the pages of the GetCapacityManagerMonitoredTagKeys operation.
+
+        Takes the same request as `get_capacity_manager_monitored_tag_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetCapacityManagerMonitoredTagKeysOutput` pages.
+        """
+
+    def paginate_get_capacity_manager_monitored_tag_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetCapacityManagerMonitoredTagKeysOutput,
+        _models.CapacityManagerMonitoredTagKey,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_CAPACITY_MANAGER_MONITORED_TAG_KEYS, args, kwargs
+                ),
+                _models.GET_CAPACITY_MANAGER_MONITORED_TAG_KEYS,
+            ),
+            self.get_capacity_manager_monitored_tag_keys,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_manager_tag_keys",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -31521,6 +46253,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_groups_for_capacity_reservation(
+        self,
+        request: _models.GetGroupsForCapacityReservationInput
+        | _models.GetGroupsForCapacityReservationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetGroupsForCapacityReservationOutput, _models.CapacityReservationGroup
+    ]: ...
+
+    @_overload
+    def paginate_get_groups_for_capacity_reservation(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetGroupsForCapacityReservationInputDict],
+    ) -> ItemPaginator[
+        _models.GetGroupsForCapacityReservationOutput, _models.CapacityReservationGroup
+    ]:
+        """
+        Iterates the pages of the GetGroupsForCapacityReservation operation.
+
+        Takes the same request as `get_groups_for_capacity_reservation`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetGroupsForCapacityReservationOutput` pages.
+        """
+
+    def paginate_get_groups_for_capacity_reservation(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetGroupsForCapacityReservationOutput, _models.CapacityReservationGroup
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_GROUPS_FOR_CAPACITY_RESERVATION, args, kwargs
+                ),
+                _models.GET_GROUPS_FOR_CAPACITY_RESERVATION,
+            ),
+            self.get_groups_for_capacity_reservation,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_reservation_groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_host_reservation_purchase_preview(
         self,
         request: _models.GetHostReservationPurchasePreviewInput
@@ -31709,6 +46511,67 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_image_findings(
+        self,
+        request: _models.GetImageFindingsInput | _models.GetImageFindingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.GetImageFindingsOutput, _models.ImageFinding]: ...
+
+    @_overload
+    def paginate_get_image_findings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetImageFindingsInputDict],
+    ) -> ItemPaginator[_models.GetImageFindingsOutput, _models.ImageFinding]:
+        """
+        Iterates the pages of the GetImageFindings operation.
+
+        Takes the same request as `get_image_findings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetImageFindingsOutput` pages.
+        """
+
+    def paginate_get_image_findings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.GetImageFindingsOutput, _models.ImageFinding]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_IMAGE_FINDINGS, args, kwargs),
+                _models.GET_IMAGE_FINDINGS,
+            ),
+            self.get_image_findings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("image_findings",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_instance_metadata_defaults(
         self,
         request: _models.GetInstanceMetadataDefaultsInput
@@ -31861,6 +46724,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_instance_types_from_instance_requirements(
+        self,
+        request: _models.GetInstanceTypesFromInstanceRequirementsInput
+        | _models.GetInstanceTypesFromInstanceRequirementsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetInstanceTypesFromInstanceRequirementsOutput,
+        _models.InstanceTypeInfoFromInstanceRequirements,
+    ]: ...
+
+    @_overload
+    def paginate_get_instance_types_from_instance_requirements(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetInstanceTypesFromInstanceRequirementsInputDict],
+    ) -> ItemPaginator[
+        _models.GetInstanceTypesFromInstanceRequirementsOutput,
+        _models.InstanceTypeInfoFromInstanceRequirements,
+    ]:
+        """
+        Iterates the pages of the GetInstanceTypesFromInstanceRequirements operation.
+
+        Takes the same request as `get_instance_types_from_instance_requirements`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetInstanceTypesFromInstanceRequirementsOutput` pages.
+        """
+
+    def paginate_get_instance_types_from_instance_requirements(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetInstanceTypesFromInstanceRequirementsOutput,
+        _models.InstanceTypeInfoFromInstanceRequirements,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_INSTANCE_TYPES_FROM_INSTANCE_REQUIREMENTS, args, kwargs
+                ),
+                _models.GET_INSTANCE_TYPES_FROM_INSTANCE_REQUIREMENTS,
+            ),
+            self.get_instance_types_from_instance_requirements,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("instance_types",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_instance_uefi_data(
         self,
         request: _models.GetInstanceUefiDataInput
@@ -31964,6 +46900,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_ipam_address_history(
+        self,
+        request: _models.GetIpamAddressHistoryInput
+        | _models.GetIpamAddressHistoryInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetIpamAddressHistoryOutput, _models.IpamAddressHistoryRecord
+    ]: ...
+
+    @_overload
+    def paginate_get_ipam_address_history(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetIpamAddressHistoryInputDict],
+    ) -> ItemPaginator[
+        _models.GetIpamAddressHistoryOutput, _models.IpamAddressHistoryRecord
+    ]:
+        """
+        Iterates the pages of the GetIpamAddressHistory operation.
+
+        Takes the same request as `get_ipam_address_history`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetIpamAddressHistoryOutput` pages.
+        """
+
+    def paginate_get_ipam_address_history(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetIpamAddressHistoryOutput, _models.IpamAddressHistoryRecord
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_IPAM_ADDRESS_HISTORY, args, kwargs),
+                _models.GET_IPAM_ADDRESS_HISTORY,
+            ),
+            self.get_ipam_address_history,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("history_records",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_ipam_discovered_accounts(
         self,
         request: _models.GetIpamDiscoveredAccountsInput
@@ -32007,6 +47011,74 @@ class EC2Client(Client[EC2Config]):
             _models.GET_IPAM_DISCOVERED_ACCOUNTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_ipam_discovered_accounts(
+        self,
+        request: _models.GetIpamDiscoveredAccountsInput
+        | _models.GetIpamDiscoveredAccountsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetIpamDiscoveredAccountsOutput, _models.IpamDiscoveredAccount
+    ]: ...
+
+    @_overload
+    def paginate_get_ipam_discovered_accounts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetIpamDiscoveredAccountsInputDict],
+    ) -> ItemPaginator[
+        _models.GetIpamDiscoveredAccountsOutput, _models.IpamDiscoveredAccount
+    ]:
+        """
+        Iterates the pages of the GetIpamDiscoveredAccounts operation.
+
+        Takes the same request as `get_ipam_discovered_accounts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetIpamDiscoveredAccountsOutput` pages.
+        """
+
+    def paginate_get_ipam_discovered_accounts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetIpamDiscoveredAccountsOutput, _models.IpamDiscoveredAccount
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_IPAM_DISCOVERED_ACCOUNTS, args, kwargs),
+                _models.GET_IPAM_DISCOVERED_ACCOUNTS,
+            ),
+            self.get_ipam_discovered_accounts,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_discovered_accounts",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -32098,6 +47170,76 @@ class EC2Client(Client[EC2Config]):
             _models.GET_IPAM_DISCOVERED_RESOURCE_CIDRS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_ipam_discovered_resource_cidrs(
+        self,
+        request: _models.GetIpamDiscoveredResourceCidrsInput
+        | _models.GetIpamDiscoveredResourceCidrsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetIpamDiscoveredResourceCidrsOutput, _models.IpamDiscoveredResourceCidr
+    ]: ...
+
+    @_overload
+    def paginate_get_ipam_discovered_resource_cidrs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetIpamDiscoveredResourceCidrsInputDict],
+    ) -> ItemPaginator[
+        _models.GetIpamDiscoveredResourceCidrsOutput, _models.IpamDiscoveredResourceCidr
+    ]:
+        """
+        Iterates the pages of the GetIpamDiscoveredResourceCidrs operation.
+
+        Takes the same request as `get_ipam_discovered_resource_cidrs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetIpamDiscoveredResourceCidrsOutput` pages.
+        """
+
+    def paginate_get_ipam_discovered_resource_cidrs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetIpamDiscoveredResourceCidrsOutput, _models.IpamDiscoveredResourceCidr
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_IPAM_DISCOVERED_RESOURCE_CIDRS, args, kwargs
+                ),
+                _models.GET_IPAM_DISCOVERED_RESOURCE_CIDRS,
+            ),
+            self.get_ipam_discovered_resource_cidrs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_discovered_resource_cidrs",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -32406,6 +47548,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_ipam_pool_allocations(
+        self,
+        request: _models.GetIpamPoolAllocationsInput
+        | _models.GetIpamPoolAllocationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetIpamPoolAllocationsOutput, _models.IpamPoolAllocation
+    ]: ...
+
+    @_overload
+    def paginate_get_ipam_pool_allocations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetIpamPoolAllocationsInputDict],
+    ) -> ItemPaginator[
+        _models.GetIpamPoolAllocationsOutput, _models.IpamPoolAllocation
+    ]:
+        """
+        Iterates the pages of the GetIpamPoolAllocations operation.
+
+        Takes the same request as `get_ipam_pool_allocations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetIpamPoolAllocationsOutput` pages.
+        """
+
+    def paginate_get_ipam_pool_allocations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetIpamPoolAllocationsOutput, _models.IpamPoolAllocation
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_IPAM_POOL_ALLOCATIONS, args, kwargs),
+                _models.GET_IPAM_POOL_ALLOCATIONS,
+            ),
+            self.get_ipam_pool_allocations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_pool_allocations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_ipam_pool_cidrs(
         self,
         request: _models.GetIpamPoolCidrsInput | _models.GetIpamPoolCidrsInputDict,
@@ -32444,6 +47654,67 @@ class EC2Client(Client[EC2Config]):
             _models.GET_IPAM_POOL_CIDRS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_ipam_pool_cidrs(
+        self,
+        request: _models.GetIpamPoolCidrsInput | _models.GetIpamPoolCidrsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.GetIpamPoolCidrsOutput, _models.IpamPoolCidr]: ...
+
+    @_overload
+    def paginate_get_ipam_pool_cidrs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetIpamPoolCidrsInputDict],
+    ) -> ItemPaginator[_models.GetIpamPoolCidrsOutput, _models.IpamPoolCidr]:
+        """
+        Iterates the pages of the GetIpamPoolCidrs operation.
+
+        Takes the same request as `get_ipam_pool_cidrs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetIpamPoolCidrsOutput` pages.
+        """
+
+    def paginate_get_ipam_pool_cidrs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.GetIpamPoolCidrsOutput, _models.IpamPoolCidr]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_IPAM_POOL_CIDRS, args, kwargs),
+                _models.GET_IPAM_POOL_CIDRS,
+            ),
+            self.get_ipam_pool_cidrs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_pool_cidrs",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -32493,6 +47764,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_ipam_prefix_list_resolver_rules(
+        self,
+        request: _models.GetIpamPrefixListResolverRulesInput
+        | _models.GetIpamPrefixListResolverRulesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetIpamPrefixListResolverRulesOutput, _models.IpamPrefixListResolverRule
+    ]: ...
+
+    @_overload
+    def paginate_get_ipam_prefix_list_resolver_rules(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetIpamPrefixListResolverRulesInputDict],
+    ) -> ItemPaginator[
+        _models.GetIpamPrefixListResolverRulesOutput, _models.IpamPrefixListResolverRule
+    ]:
+        """
+        Iterates the pages of the GetIpamPrefixListResolverRules operation.
+
+        Takes the same request as `get_ipam_prefix_list_resolver_rules`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetIpamPrefixListResolverRulesOutput` pages.
+        """
+
+    def paginate_get_ipam_prefix_list_resolver_rules(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetIpamPrefixListResolverRulesOutput, _models.IpamPrefixListResolverRule
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_IPAM_PREFIX_LIST_RESOLVER_RULES, args, kwargs
+                ),
+                _models.GET_IPAM_PREFIX_LIST_RESOLVER_RULES,
+            ),
+            self.get_ipam_prefix_list_resolver_rules,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("rules",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_ipam_prefix_list_resolver_version_entries(
         self,
         request: _models.GetIpamPrefixListResolverVersionEntriesInput
@@ -32536,6 +47877,79 @@ class EC2Client(Client[EC2Config]):
             _models.GET_IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_ipam_prefix_list_resolver_version_entries(
+        self,
+        request: _models.GetIpamPrefixListResolverVersionEntriesInput
+        | _models.GetIpamPrefixListResolverVersionEntriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetIpamPrefixListResolverVersionEntriesOutput,
+        _models.IpamPrefixListResolverVersionEntry,
+    ]: ...
+
+    @_overload
+    def paginate_get_ipam_prefix_list_resolver_version_entries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetIpamPrefixListResolverVersionEntriesInputDict],
+    ) -> ItemPaginator[
+        _models.GetIpamPrefixListResolverVersionEntriesOutput,
+        _models.IpamPrefixListResolverVersionEntry,
+    ]:
+        """
+        Iterates the pages of the GetIpamPrefixListResolverVersionEntries operation.
+
+        Takes the same request as `get_ipam_prefix_list_resolver_version_entries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetIpamPrefixListResolverVersionEntriesOutput` pages.
+        """
+
+    def paginate_get_ipam_prefix_list_resolver_version_entries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetIpamPrefixListResolverVersionEntriesOutput,
+        _models.IpamPrefixListResolverVersionEntry,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRIES, args, kwargs
+                ),
+                _models.GET_IPAM_PREFIX_LIST_RESOLVER_VERSION_ENTRIES,
+            ),
+            self.get_ipam_prefix_list_resolver_version_entries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("entries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -32611,6 +48025,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_ipam_prefix_list_resolver_versions(
+        self,
+        request: _models.GetIpamPrefixListResolverVersionsInput
+        | _models.GetIpamPrefixListResolverVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetIpamPrefixListResolverVersionsOutput,
+        _models.IpamPrefixListResolverVersion,
+    ]: ...
+
+    @_overload
+    def paginate_get_ipam_prefix_list_resolver_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetIpamPrefixListResolverVersionsInputDict],
+    ) -> ItemPaginator[
+        _models.GetIpamPrefixListResolverVersionsOutput,
+        _models.IpamPrefixListResolverVersion,
+    ]:
+        """
+        Iterates the pages of the GetIpamPrefixListResolverVersions operation.
+
+        Takes the same request as `get_ipam_prefix_list_resolver_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetIpamPrefixListResolverVersionsOutput` pages.
+        """
+
+    def paginate_get_ipam_prefix_list_resolver_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetIpamPrefixListResolverVersionsOutput,
+        _models.IpamPrefixListResolverVersion,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_IPAM_PREFIX_LIST_RESOLVER_VERSIONS, args, kwargs
+                ),
+                _models.GET_IPAM_PREFIX_LIST_RESOLVER_VERSIONS,
+            ),
+            self.get_ipam_prefix_list_resolver_versions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_prefix_list_resolver_versions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_ipam_resource_cidrs(
         self,
         request: _models.GetIpamResourceCidrsInput
@@ -32654,6 +48141,70 @@ class EC2Client(Client[EC2Config]):
             _models.GET_IPAM_RESOURCE_CIDRS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_ipam_resource_cidrs(
+        self,
+        request: _models.GetIpamResourceCidrsInput
+        | _models.GetIpamResourceCidrsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetIpamResourceCidrsOutput, _models.IpamResourceCidr
+    ]: ...
+
+    @_overload
+    def paginate_get_ipam_resource_cidrs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetIpamResourceCidrsInputDict],
+    ) -> ItemPaginator[_models.GetIpamResourceCidrsOutput, _models.IpamResourceCidr]:
+        """
+        Iterates the pages of the GetIpamResourceCidrs operation.
+
+        Takes the same request as `get_ipam_resource_cidrs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetIpamResourceCidrsOutput` pages.
+        """
+
+    def paginate_get_ipam_resource_cidrs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.GetIpamResourceCidrsOutput, _models.IpamResourceCidr]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_IPAM_RESOURCE_CIDRS, args, kwargs),
+                _models.GET_IPAM_RESOURCE_CIDRS,
+            ),
+            self.get_ipam_resource_cidrs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ipam_resource_cidrs",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -32942,6 +48493,76 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_managed_prefix_list_associations(
+        self,
+        request: _models.GetManagedPrefixListAssociationsInput
+        | _models.GetManagedPrefixListAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetManagedPrefixListAssociationsOutput, _models.PrefixListAssociation
+    ]: ...
+
+    @_overload
+    def paginate_get_managed_prefix_list_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetManagedPrefixListAssociationsInputDict],
+    ) -> ItemPaginator[
+        _models.GetManagedPrefixListAssociationsOutput, _models.PrefixListAssociation
+    ]:
+        """
+        Iterates the pages of the GetManagedPrefixListAssociations operation.
+
+        Takes the same request as `get_managed_prefix_list_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetManagedPrefixListAssociationsOutput` pages.
+        """
+
+    def paginate_get_managed_prefix_list_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetManagedPrefixListAssociationsOutput, _models.PrefixListAssociation
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_MANAGED_PREFIX_LIST_ASSOCIATIONS, args, kwargs
+                ),
+                _models.GET_MANAGED_PREFIX_LIST_ASSOCIATIONS,
+            ),
+            self.get_managed_prefix_list_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("prefix_list_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_managed_prefix_list_entries(
         self,
         request: _models.GetManagedPrefixListEntriesInput
@@ -32981,6 +48602,76 @@ class EC2Client(Client[EC2Config]):
             _models.GET_MANAGED_PREFIX_LIST_ENTRIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_managed_prefix_list_entries(
+        self,
+        request: _models.GetManagedPrefixListEntriesInput
+        | _models.GetManagedPrefixListEntriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetManagedPrefixListEntriesOutput, _models.PrefixListEntry
+    ]: ...
+
+    @_overload
+    def paginate_get_managed_prefix_list_entries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetManagedPrefixListEntriesInputDict],
+    ) -> ItemPaginator[
+        _models.GetManagedPrefixListEntriesOutput, _models.PrefixListEntry
+    ]:
+        """
+        Iterates the pages of the GetManagedPrefixListEntries operation.
+
+        Takes the same request as `get_managed_prefix_list_entries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetManagedPrefixListEntriesOutput` pages.
+        """
+
+    def paginate_get_managed_prefix_list_entries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetManagedPrefixListEntriesOutput, _models.PrefixListEntry
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_MANAGED_PREFIX_LIST_ENTRIES, args, kwargs
+                ),
+                _models.GET_MANAGED_PREFIX_LIST_ENTRIES,
+            ),
+            self.get_managed_prefix_list_entries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("entries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -33124,6 +48815,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_network_insights_access_scope_analysis_findings(
+        self,
+        request: _models.GetNetworkInsightsAccessScopeAnalysisFindingsInput
+        | _models.GetNetworkInsightsAccessScopeAnalysisFindingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetNetworkInsightsAccessScopeAnalysisFindingsOutput,
+        _models.AccessScopeAnalysisFinding,
+    ]: ...
+
+    @_overload
+    def paginate_get_network_insights_access_scope_analysis_findings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.GetNetworkInsightsAccessScopeAnalysisFindingsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.GetNetworkInsightsAccessScopeAnalysisFindingsOutput,
+        _models.AccessScopeAnalysisFinding,
+    ]:
+        """
+        Iterates the pages of the GetNetworkInsightsAccessScopeAnalysisFindings operation.
+
+        Takes the same request as `get_network_insights_access_scope_analysis_findings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetNetworkInsightsAccessScopeAnalysisFindingsOutput` pages.
+        """
+
+    def paginate_get_network_insights_access_scope_analysis_findings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetNetworkInsightsAccessScopeAnalysisFindingsOutput,
+        _models.AccessScopeAnalysisFinding,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSIS_FINDINGS,
+                    args,
+                    kwargs,
+                ),
+                _models.GET_NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSIS_FINDINGS,
+            ),
+            self.get_network_insights_access_scope_analysis_findings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("analysis_findings",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_network_insights_access_scope_content(
         self,
         request: _models.GetNetworkInsightsAccessScopeContentInput
@@ -33228,6 +48996,78 @@ class EC2Client(Client[EC2Config]):
             _models.GET_PASSWORD_DATA,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_password_data_available(
+        self,
+        request: _models.GetPasswordDataInput | _models.GetPasswordDataInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetPasswordDataOutput | None: ...
+
+    @_overload
+    def wait_until_password_data_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetPasswordDataInputDict],
+    ) -> _models.GetPasswordDataOutput | None:
+        """
+        Polls `get_password_data` until the PasswordDataAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetPasswordDataOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_password_data_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetPasswordDataOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.GET_PASSWORD_DATA, args, kwargs),
+                _models.GET_PASSWORD_DATA,
+            ),
+            _models.GET_PASSWORD_DATA,
+            self.get_password_data,
+            "PasswordDataAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -33509,6 +49349,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_security_groups_for_vpc(
+        self,
+        request: _models.GetSecurityGroupsForVpcInput
+        | _models.GetSecurityGroupsForVpcInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetSecurityGroupsForVpcOutput, _models.SecurityGroupForVpc
+    ]: ...
+
+    @_overload
+    def paginate_get_security_groups_for_vpc(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetSecurityGroupsForVpcInputDict],
+    ) -> ItemPaginator[
+        _models.GetSecurityGroupsForVpcOutput, _models.SecurityGroupForVpc
+    ]:
+        """
+        Iterates the pages of the GetSecurityGroupsForVpc operation.
+
+        Takes the same request as `get_security_groups_for_vpc`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetSecurityGroupsForVpcOutput` pages.
+        """
+
+    def paginate_get_security_groups_for_vpc(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetSecurityGroupsForVpcOutput, _models.SecurityGroupForVpc
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_SECURITY_GROUPS_FOR_VPC, args, kwargs),
+                _models.GET_SECURITY_GROUPS_FOR_VPC,
+            ),
+            self.get_security_groups_for_vpc,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("security_group_for_vpcs",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_serial_console_access_status(
         self,
         request: _models.GetSerialConsoleAccessStatusInput
@@ -33657,6 +49565,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_spot_placement_scores(
+        self,
+        request: _models.GetSpotPlacementScoresInput
+        | _models.GetSpotPlacementScoresInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetSpotPlacementScoresOutput, _models.SpotPlacementScore
+    ]: ...
+
+    @_overload
+    def paginate_get_spot_placement_scores(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetSpotPlacementScoresInputDict],
+    ) -> ItemPaginator[
+        _models.GetSpotPlacementScoresOutput, _models.SpotPlacementScore
+    ]:
+        """
+        Iterates the pages of the GetSpotPlacementScores operation.
+
+        Takes the same request as `get_spot_placement_scores`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetSpotPlacementScoresOutput` pages.
+        """
+
+    def paginate_get_spot_placement_scores(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetSpotPlacementScoresOutput, _models.SpotPlacementScore
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_SPOT_PLACEMENT_SCORES, args, kwargs),
+                _models.GET_SPOT_PLACEMENT_SCORES,
+            ),
+            self.get_spot_placement_scores,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("spot_placement_scores",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_subnet_cidr_reservations(
         self,
         request: _models.GetSubnetCidrReservationsInput
@@ -33790,6 +49766,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_transit_gateway_attachment_propagations(
+        self,
+        request: _models.GetTransitGatewayAttachmentPropagationsInput
+        | _models.GetTransitGatewayAttachmentPropagationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayAttachmentPropagationsOutput,
+        _models.TransitGatewayAttachmentPropagation,
+    ]: ...
+
+    @_overload
+    def paginate_get_transit_gateway_attachment_propagations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetTransitGatewayAttachmentPropagationsInputDict],
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayAttachmentPropagationsOutput,
+        _models.TransitGatewayAttachmentPropagation,
+    ]:
+        """
+        Iterates the pages of the GetTransitGatewayAttachmentPropagations operation.
+
+        Takes the same request as `get_transit_gateway_attachment_propagations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetTransitGatewayAttachmentPropagationsOutput` pages.
+        """
+
+    def paginate_get_transit_gateway_attachment_propagations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayAttachmentPropagationsOutput,
+        _models.TransitGatewayAttachmentPropagation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_TRANSIT_GATEWAY_ATTACHMENT_PROPAGATIONS, args, kwargs
+                ),
+                _models.GET_TRANSIT_GATEWAY_ATTACHMENT_PROPAGATIONS,
+            ),
+            self.get_transit_gateway_attachment_propagations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_attachment_propagations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_transit_gateway_metering_policy_entries(
         self,
         request: _models.GetTransitGatewayMeteringPolicyEntriesInput
@@ -33881,6 +49930,83 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_transit_gateway_multicast_domain_associations(
+        self,
+        request: _models.GetTransitGatewayMulticastDomainAssociationsInput
+        | _models.GetTransitGatewayMulticastDomainAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayMulticastDomainAssociationsOutput,
+        _models.TransitGatewayMulticastDomainAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_get_transit_gateway_multicast_domain_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.GetTransitGatewayMulticastDomainAssociationsInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayMulticastDomainAssociationsOutput,
+        _models.TransitGatewayMulticastDomainAssociation,
+    ]:
+        """
+        Iterates the pages of the GetTransitGatewayMulticastDomainAssociations operation.
+
+        Takes the same request as `get_transit_gateway_multicast_domain_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetTransitGatewayMulticastDomainAssociationsOutput` pages.
+        """
+
+    def paginate_get_transit_gateway_multicast_domain_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayMulticastDomainAssociationsOutput,
+        _models.TransitGatewayMulticastDomainAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_TRANSIT_GATEWAY_MULTICAST_DOMAIN_ASSOCIATIONS,
+                    args,
+                    kwargs,
+                ),
+                _models.GET_TRANSIT_GATEWAY_MULTICAST_DOMAIN_ASSOCIATIONS,
+            ),
+            self.get_transit_gateway_multicast_domain_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("multicast_domain_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_transit_gateway_policy_table_associations(
         self,
         request: _models.GetTransitGatewayPolicyTableAssociationsInput
@@ -33925,6 +50051,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_transit_gateway_policy_table_associations(
+        self,
+        request: _models.GetTransitGatewayPolicyTableAssociationsInput
+        | _models.GetTransitGatewayPolicyTableAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayPolicyTableAssociationsOutput,
+        _models.TransitGatewayPolicyTableAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_get_transit_gateway_policy_table_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetTransitGatewayPolicyTableAssociationsInputDict],
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayPolicyTableAssociationsOutput,
+        _models.TransitGatewayPolicyTableAssociation,
+    ]:
+        """
+        Iterates the pages of the GetTransitGatewayPolicyTableAssociations operation.
+
+        Takes the same request as `get_transit_gateway_policy_table_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetTransitGatewayPolicyTableAssociationsOutput` pages.
+        """
+
+    def paginate_get_transit_gateway_policy_table_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayPolicyTableAssociationsOutput,
+        _models.TransitGatewayPolicyTableAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_TRANSIT_GATEWAY_POLICY_TABLE_ASSOCIATIONS, args, kwargs
+                ),
+                _models.GET_TRANSIT_GATEWAY_POLICY_TABLE_ASSOCIATIONS,
+            ),
+            self.get_transit_gateway_policy_table_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_transit_gateway_policy_table_entries(
         self,
         request: _models.GetTransitGatewayPolicyTableEntriesInput
@@ -33966,6 +50165,79 @@ class EC2Client(Client[EC2Config]):
             _models.GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_transit_gateway_policy_table_entries(
+        self,
+        request: _models.GetTransitGatewayPolicyTableEntriesInput
+        | _models.GetTransitGatewayPolicyTableEntriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayPolicyTableEntriesOutput,
+        _models.TransitGatewayPolicyTableEntry,
+    ]: ...
+
+    @_overload
+    def paginate_get_transit_gateway_policy_table_entries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetTransitGatewayPolicyTableEntriesInputDict],
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayPolicyTableEntriesOutput,
+        _models.TransitGatewayPolicyTableEntry,
+    ]:
+        """
+        Iterates the pages of the GetTransitGatewayPolicyTableEntries operation.
+
+        Takes the same request as `get_transit_gateway_policy_table_entries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetTransitGatewayPolicyTableEntriesOutput` pages.
+        """
+
+    def paginate_get_transit_gateway_policy_table_entries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayPolicyTableEntriesOutput,
+        _models.TransitGatewayPolicyTableEntry,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES, args, kwargs
+                ),
+                _models.GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES,
+            ),
+            self.get_transit_gateway_policy_table_entries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_policy_table_entries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -34014,6 +50286,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_transit_gateway_prefix_list_references(
+        self,
+        request: _models.GetTransitGatewayPrefixListReferencesInput
+        | _models.GetTransitGatewayPrefixListReferencesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayPrefixListReferencesOutput,
+        _models.TransitGatewayPrefixListReference,
+    ]: ...
+
+    @_overload
+    def paginate_get_transit_gateway_prefix_list_references(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetTransitGatewayPrefixListReferencesInputDict],
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayPrefixListReferencesOutput,
+        _models.TransitGatewayPrefixListReference,
+    ]:
+        """
+        Iterates the pages of the GetTransitGatewayPrefixListReferences operation.
+
+        Takes the same request as `get_transit_gateway_prefix_list_references`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetTransitGatewayPrefixListReferencesOutput` pages.
+        """
+
+    def paginate_get_transit_gateway_prefix_list_references(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayPrefixListReferencesOutput,
+        _models.TransitGatewayPrefixListReference,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCES, args, kwargs
+                ),
+                _models.GET_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCES,
+            ),
+            self.get_transit_gateway_prefix_list_references,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_prefix_list_references",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_transit_gateway_route_table_associations(
         self,
         request: _models.GetTransitGatewayRouteTableAssociationsInput
@@ -34059,6 +50404,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_get_transit_gateway_route_table_associations(
+        self,
+        request: _models.GetTransitGatewayRouteTableAssociationsInput
+        | _models.GetTransitGatewayRouteTableAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayRouteTableAssociationsOutput,
+        _models.TransitGatewayRouteTableAssociation,
+    ]: ...
+
+    @_overload
+    def paginate_get_transit_gateway_route_table_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetTransitGatewayRouteTableAssociationsInputDict],
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayRouteTableAssociationsOutput,
+        _models.TransitGatewayRouteTableAssociation,
+    ]:
+        """
+        Iterates the pages of the GetTransitGatewayRouteTableAssociations operation.
+
+        Takes the same request as `get_transit_gateway_route_table_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetTransitGatewayRouteTableAssociationsOutput` pages.
+        """
+
+    def paginate_get_transit_gateway_route_table_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayRouteTableAssociationsOutput,
+        _models.TransitGatewayRouteTableAssociation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATIONS, args, kwargs
+                ),
+                _models.GET_TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATIONS,
+            ),
+            self.get_transit_gateway_route_table_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_transit_gateway_route_table_propagations(
         self,
         request: _models.GetTransitGatewayRouteTablePropagationsInput
@@ -34101,6 +50519,79 @@ class EC2Client(Client[EC2Config]):
             _models.GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_transit_gateway_route_table_propagations(
+        self,
+        request: _models.GetTransitGatewayRouteTablePropagationsInput
+        | _models.GetTransitGatewayRouteTablePropagationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayRouteTablePropagationsOutput,
+        _models.TransitGatewayRouteTablePropagation,
+    ]: ...
+
+    @_overload
+    def paginate_get_transit_gateway_route_table_propagations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetTransitGatewayRouteTablePropagationsInputDict],
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayRouteTablePropagationsOutput,
+        _models.TransitGatewayRouteTablePropagation,
+    ]:
+        """
+        Iterates the pages of the GetTransitGatewayRouteTablePropagations operation.
+
+        Takes the same request as `get_transit_gateway_route_table_propagations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetTransitGatewayRouteTablePropagationsOutput` pages.
+        """
+
+    def paginate_get_transit_gateway_route_table_propagations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetTransitGatewayRouteTablePropagationsOutput,
+        _models.TransitGatewayRouteTablePropagation,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS, args, kwargs
+                ),
+                _models.GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS,
+            ),
+            self.get_transit_gateway_route_table_propagations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("transit_gateway_route_table_propagations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -34377,6 +50868,76 @@ class EC2Client(Client[EC2Config]):
             _models.GET_VPN_CONNECTION_DEVICE_TYPES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_vpn_connection_device_types(
+        self,
+        request: _models.GetVpnConnectionDeviceTypesInput
+        | _models.GetVpnConnectionDeviceTypesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.GetVpnConnectionDeviceTypesOutput, _models.VpnConnectionDeviceType
+    ]: ...
+
+    @_overload
+    def paginate_get_vpn_connection_device_types(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetVpnConnectionDeviceTypesInputDict],
+    ) -> ItemPaginator[
+        _models.GetVpnConnectionDeviceTypesOutput, _models.VpnConnectionDeviceType
+    ]:
+        """
+        Iterates the pages of the GetVpnConnectionDeviceTypes operation.
+
+        Takes the same request as `get_vpn_connection_device_types`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetVpnConnectionDeviceTypesOutput` pages.
+        """
+
+    def paginate_get_vpn_connection_device_types(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.GetVpnConnectionDeviceTypesOutput, _models.VpnConnectionDeviceType
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_VPN_CONNECTION_DEVICE_TYPES, args, kwargs
+                ),
+                _models.GET_VPN_CONNECTION_DEVICE_TYPES,
+            ),
+            self.get_vpn_connection_device_types,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("vpn_connection_device_types",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -34787,6 +51348,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_list_images_in_recycle_bin(
+        self,
+        request: _models.ListImagesInRecycleBinInput
+        | _models.ListImagesInRecycleBinInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListImagesInRecycleBinOutput, _models.ImageRecycleBinInfo
+    ]: ...
+
+    @_overload
+    def paginate_list_images_in_recycle_bin(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListImagesInRecycleBinInputDict],
+    ) -> ItemPaginator[
+        _models.ListImagesInRecycleBinOutput, _models.ImageRecycleBinInfo
+    ]:
+        """
+        Iterates the pages of the ListImagesInRecycleBin operation.
+
+        Takes the same request as `list_images_in_recycle_bin`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListImagesInRecycleBinOutput` pages.
+        """
+
+    def paginate_list_images_in_recycle_bin(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListImagesInRecycleBinOutput, _models.ImageRecycleBinInfo
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_IMAGES_IN_RECYCLE_BIN, args, kwargs),
+                _models.LIST_IMAGES_IN_RECYCLE_BIN,
+            ),
+            self.list_images_in_recycle_bin,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("images",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_snapshots_in_recycle_bin(
         self,
         request: _models.ListSnapshotsInRecycleBinInput
@@ -34826,6 +51455,74 @@ class EC2Client(Client[EC2Config]):
             _models.LIST_SNAPSHOTS_IN_RECYCLE_BIN,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_snapshots_in_recycle_bin(
+        self,
+        request: _models.ListSnapshotsInRecycleBinInput
+        | _models.ListSnapshotsInRecycleBinInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListSnapshotsInRecycleBinOutput, _models.SnapshotRecycleBinInfo
+    ]: ...
+
+    @_overload
+    def paginate_list_snapshots_in_recycle_bin(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSnapshotsInRecycleBinInputDict],
+    ) -> ItemPaginator[
+        _models.ListSnapshotsInRecycleBinOutput, _models.SnapshotRecycleBinInfo
+    ]:
+        """
+        Iterates the pages of the ListSnapshotsInRecycleBin operation.
+
+        Takes the same request as `list_snapshots_in_recycle_bin`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSnapshotsInRecycleBinOutput` pages.
+        """
+
+    def paginate_list_snapshots_in_recycle_bin(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListSnapshotsInRecycleBinOutput, _models.SnapshotRecycleBinInfo
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SNAPSHOTS_IN_RECYCLE_BIN, args, kwargs),
+                _models.LIST_SNAPSHOTS_IN_RECYCLE_BIN,
+            ),
+            self.list_snapshots_in_recycle_bin,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("snapshots",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -42577,6 +59274,74 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_search_local_gateway_routes(
+        self,
+        request: _models.SearchLocalGatewayRoutesInput
+        | _models.SearchLocalGatewayRoutesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.SearchLocalGatewayRoutesOutput, _models.LocalGatewayRoute
+    ]: ...
+
+    @_overload
+    def paginate_search_local_gateway_routes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SearchLocalGatewayRoutesInputDict],
+    ) -> ItemPaginator[
+        _models.SearchLocalGatewayRoutesOutput, _models.LocalGatewayRoute
+    ]:
+        """
+        Iterates the pages of the SearchLocalGatewayRoutes operation.
+
+        Takes the same request as `search_local_gateway_routes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SearchLocalGatewayRoutesOutput` pages.
+        """
+
+    def paginate_search_local_gateway_routes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.SearchLocalGatewayRoutesOutput, _models.LocalGatewayRoute
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.SEARCH_LOCAL_GATEWAY_ROUTES, args, kwargs),
+                _models.SEARCH_LOCAL_GATEWAY_ROUTES,
+            ),
+            self.search_local_gateway_routes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("routes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def search_transit_gateway_multicast_groups(
         self,
         request: _models.SearchTransitGatewayMulticastGroupsInput
@@ -42622,6 +59387,79 @@ class EC2Client(Client[EC2Config]):
         )
 
     @_overload
+    def paginate_search_transit_gateway_multicast_groups(
+        self,
+        request: _models.SearchTransitGatewayMulticastGroupsInput
+        | _models.SearchTransitGatewayMulticastGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.SearchTransitGatewayMulticastGroupsOutput,
+        _models.TransitGatewayMulticastGroup,
+    ]: ...
+
+    @_overload
+    def paginate_search_transit_gateway_multicast_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SearchTransitGatewayMulticastGroupsInputDict],
+    ) -> ItemPaginator[
+        _models.SearchTransitGatewayMulticastGroupsOutput,
+        _models.TransitGatewayMulticastGroup,
+    ]:
+        """
+        Iterates the pages of the SearchTransitGatewayMulticastGroups operation.
+
+        Takes the same request as `search_transit_gateway_multicast_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SearchTransitGatewayMulticastGroupsOutput` pages.
+        """
+
+    def paginate_search_transit_gateway_multicast_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.SearchTransitGatewayMulticastGroupsOutput,
+        _models.TransitGatewayMulticastGroup,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.SEARCH_TRANSIT_GATEWAY_MULTICAST_GROUPS, args, kwargs
+                ),
+                _models.SEARCH_TRANSIT_GATEWAY_MULTICAST_GROUPS,
+            ),
+            self.search_transit_gateway_multicast_groups,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("multicast_groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def search_transit_gateway_routes(
         self,
         request: _models.SearchTransitGatewayRoutesInput
@@ -42661,6 +59499,74 @@ class EC2Client(Client[EC2Config]):
             _models.SEARCH_TRANSIT_GATEWAY_ROUTES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_search_transit_gateway_routes(
+        self,
+        request: _models.SearchTransitGatewayRoutesInput
+        | _models.SearchTransitGatewayRoutesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.SearchTransitGatewayRoutesOutput, _models.TransitGatewayRoute
+    ]: ...
+
+    @_overload
+    def paginate_search_transit_gateway_routes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SearchTransitGatewayRoutesInputDict],
+    ) -> ItemPaginator[
+        _models.SearchTransitGatewayRoutesOutput, _models.TransitGatewayRoute
+    ]:
+        """
+        Iterates the pages of the SearchTransitGatewayRoutes operation.
+
+        Takes the same request as `search_transit_gateway_routes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SearchTransitGatewayRoutesOutput` pages.
+        """
+
+    def paginate_search_transit_gateway_routes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.SearchTransitGatewayRoutesOutput, _models.TransitGatewayRoute
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.SEARCH_TRANSIT_GATEWAY_ROUTES, args, kwargs),
+                _models.SEARCH_TRANSIT_GATEWAY_ROUTES,
+            ),
+            self.search_transit_gateway_routes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("routes",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -43852,13 +60758,7 @@ class EC2Client(Client[EC2Config]):
 
     def _post_setup(self, config: EC2Config) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -43866,3 +60766,18 @@ class EC2Client(Client[EC2Config]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: EC2Config
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "EC2"
+    _sdk_version = __version__

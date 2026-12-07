@@ -18,6 +18,7 @@ _su = "subnet"
 _tga_ = "transit-gateway-attachment"
 _vp = "vpc"
 _ve_ = "vpc-endpoint"
+_Ke = "Key"
 _Va = "Value"
 _va = "value"
 _TS = "TagSpecification"
@@ -83,7 +84,6 @@ _VE = "VpcEndpoint"
 _AKER = "AdditionalKeyExchangeRound"
 _aKER = "additionalKeyExchangeRound"
 _KEM = "KeyExchangeMethod"
-_AAKEL = "ActiveAdditionalKeyExchangesList"
 _IHS = "InstanceHealthStatus"
 _HS = "HEALTHY_STATUS"
 _he = "healthy"
@@ -461,6 +461,8 @@ _AAOs = "AssociateAddressOutput"
 _cAARoma = "com.amazonaws.ec2#AssociateAddressResult"
 _AAss = "AssociateAddress"
 _IIL = "InstanceIdList"
+_CTKVRP = "CustomTagKeyValueRequestPair"
+_RGI = "RouteGatewayId"
 _GIr = "GroupId"
 _GISL = "GroupIdStringList"
 _gIr = "groupId"
@@ -481,16 +483,6 @@ _FIl = "FleetId"
 _PV = "PlatformValues"
 _IAT = "IpAddressType"
 _du = "dualstack"
-_ABV = "AttributeBooleanValue"
-
-ACTIVE_ADDITIONAL_KEY_EXCHANGES_LIST: StaticSchema = (
-    16,
-    n0,
-    _AAKEL,
-    0,
-    (_me,),
-    ((lambda: schemas.ACTIVE_VPN_TUNNEL_ADDITIONAL_KEY_EXCHANGE, {_sN: _i}),),
-)
 
 INSTANCE_HEALTH_STATUS: StaticSchema = (
     14,
@@ -549,8 +541,14 @@ ACTIVE_VPN_TUNNEL_STATUS: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _IV, _sN: _iV}),
         (VPN_TUNNEL_PROVISIONING_STATUS, {_aQN: _PSr, _sN: _pSr}),
         (lambda: schemas.STRING, {_aQN: _PSRr, _sN: _pSR}),
-        (ACTIVE_ADDITIONAL_KEY_EXCHANGES_LIST, {_aQN: _PAKES, _sN: _pAKES}),
-        (ACTIVE_ADDITIONAL_KEY_EXCHANGES_LIST, {_aQN: _PAKESh, _sN: _pAKESh}),
+        (
+            lambda: schemas.ACTIVE_ADDITIONAL_KEY_EXCHANGES_LIST,
+            {_aQN: _PAKES, _sN: _pAKES},
+        ),
+        (
+            lambda: schemas.ACTIVE_ADDITIONAL_KEY_EXCHANGES_LIST,
+            {_aQN: _PAKESh, _sN: _pAKESh},
+        ),
     ),
 )
 
@@ -1674,6 +1672,17 @@ ASSOCIATE_ADDRESS: StaticOperationSchema = (
 
 INSTANCE_ID_LIST: StaticSchema = (16, n0, _IIL, 0, (_me,), ((INSTANCE_ID, {_sN: _i}),))
 
+CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR: StaticSchema = (
+    18,
+    n0,
+    _CTKVRP,
+    0,
+    (_Ke, _Va),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
+)
+
+ROUTE_GATEWAY_ID: StaticSchema = (3, n0, _RGI, 0)
+
 GROUP_ID_STRING_LIST: StaticSchema = (
     16,
     n0,
@@ -1728,13 +1737,4 @@ IP_ADDRESS_TYPE: StaticSchema = (
     0,
     (_ipv, _du, _ipv_),
     ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_})),
-)
-
-ATTRIBUTE_BOOLEAN_VALUE: StaticSchema = (
-    18,
-    n0,
-    _ABV,
-    0,
-    (_Va,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _Va, _sN: _va}),),
 )

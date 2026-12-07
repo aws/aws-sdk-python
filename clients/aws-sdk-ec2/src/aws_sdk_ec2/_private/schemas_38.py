@@ -37,7 +37,6 @@ _S_ = "S3"
 _Ena = "Enabled"
 _s_ = "s3"
 _succe = "success"
-_TMFI = "TrafficMirrorFilterId"
 _TMTI = "TrafficMirrorTargetId"
 _TMSI = "TrafficMirrorSessionId"
 _TGAransi = "TransitGatewayAttachments"
@@ -51,16 +50,6 @@ _NTex = "NextToken"
 _MR = "MaxResults"
 _nT = "nextToken"
 _AIsso = "AssociationIds"
-_DTMFIe = "DescribeTrafficMirrorFiltersInput"
-_cDTMFRom = "com.amazonaws.ec2#DescribeTrafficMirrorFiltersRequest"
-_TMFIr = "TrafficMirrorFilterIds"
-_TMFS = "TrafficMirrorFilterSet"
-_DTMFOe = "DescribeTrafficMirrorFiltersOutput"
-_cDTMFRoma = "com.amazonaws.ec2#DescribeTrafficMirrorFiltersResult"
-_TMFr = "TrafficMirrorFilters"
-_tMFS = "trafficMirrorFilterSet"
-_DTMFe = "DescribeTrafficMirrorFilters"
-_TMSIL = "TrafficMirrorSessionIdList"
 _DTMSIe = "DescribeTrafficMirrorSessionsInput"
 _cDTMSRom = "com.amazonaws.ec2#DescribeTrafficMirrorSessionsRequest"
 _TMSIr = "TrafficMirrorSessionIds"
@@ -80,7 +69,6 @@ _cDTMTRoma = "com.amazonaws.ec2#DescribeTrafficMirrorTargetsResult"
 _TMTr = "TrafficMirrorTargets"
 _tMTS = "trafficMirrorTargetSet"
 _DTMTe = "DescribeTrafficMirrorTargets"
-_TGMR = "TransitGatewayMaxResults"
 _DTGAIe = "DescribeTransitGatewayAttachmentsInput"
 _cDTGAR = "com.amazonaws.ec2#DescribeTransitGatewayAttachmentsRequest"
 _TGAL = "TransitGatewayAttachmentList"
@@ -291,64 +279,23 @@ _VATPIL = "VerifiedAccessTrustProviderIdList"
 _DVATPIe = "DescribeVerifiedAccessTrustProvidersInput"
 _cDVATPRom = "com.amazonaws.ec2#DescribeVerifiedAccessTrustProvidersRequest"
 _VATPIe = "VerifiedAccessTrustProviderIds"
+_VATPL = "VerifiedAccessTrustProviderList"
 _DVATPOe = "DescribeVerifiedAccessTrustProvidersOutput"
 _cDVATPRoma = "com.amazonaws.ec2#DescribeVerifiedAccessTrustProvidersResult"
 _DVATPe = "DescribeVerifiedAccessTrustProviders"
-
-DESCRIBE_TRAFFIC_MIRROR_FILTERS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DTMFIe,
-    {_sSI: _cDTMFRom, _sm: None},
-    (_TMFIr, _DR, _Fil, _MR, _NTex),
-    (
-        (lambda: schemas.TRAFFIC_MIRROR_FILTER_ID_LIST, {_sN: _TMFI}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.TRAFFIC_MIRRORING_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
+_DVENGAAMR = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsMaxResults"
+_DVENGAAIe = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput"
+_cDVENGAARom = (
+    "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest"
 )
-
-DESCRIBE_TRAFFIC_MIRROR_FILTERS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DTMFOe,
-    {_sSI: _cDTMFRoma, _smit: None},
-    (_TMFr, _NTex),
-    (
-        (lambda: TRAFFIC_MIRROR_FILTER_SET, {_aQN: _TMFS, _sN: _tMFS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
+_DVENGAAOe = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput"
+_cDVENGAARoma = (
+    "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult"
 )
-
-DESCRIBE_TRAFFIC_MIRROR_FILTERS: StaticOperationSchema = (
-    23,
-    n0,
-    _DTMFe,
-    0,
-    DESCRIBE_TRAFFIC_MIRROR_FILTERS_INPUT,
-    DESCRIBE_TRAFFIC_MIRROR_FILTERS_OUTPUT,
-    (),
-)
-
-TRAFFIC_MIRROR_FILTER_SET: StaticSchema = (
-    16,
-    n0,
-    _TMFS,
-    0,
-    (_me,),
-    ((lambda: schemas.TRAFFIC_MIRROR_FILTER, {_sN: _i}),),
-)
-
-TRAFFIC_MIRROR_SESSION_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _TMSIL,
-    0,
-    (_me,),
-    ((lambda: schemas.TRAFFIC_MIRROR_SESSION_ID, {_sN: _i}),),
-)
+_VENGAAi = "VirtualEdgeNetworkGatewayAllowedAdvertisements"
+_VENGAASi = "VirtualEdgeNetworkGatewayAllowedAdvertisementSet"
+_vENGAAS = "virtualEdgeNetworkGatewayAllowedAdvertisementSet"
+_DVENGAAe = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements"
 
 DESCRIBE_TRAFFIC_MIRROR_SESSIONS_INPUT: StaticSchema = (
     18,
@@ -357,7 +304,7 @@ DESCRIBE_TRAFFIC_MIRROR_SESSIONS_INPUT: StaticSchema = (
     {_sSI: _cDTMSRom, _sm: None},
     (_TMSIr, _DR, _Fil, _MR, _NTex),
     (
-        (TRAFFIC_MIRROR_SESSION_ID_LIST, {_sN: _TMSI}),
+        (lambda: schemas.TRAFFIC_MIRROR_SESSION_ID_LIST, {_sN: _TMSI}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.TRAFFIC_MIRRORING_MAX_RESULTS, 0),
@@ -451,8 +398,6 @@ TRAFFIC_MIRROR_TARGET_SET: StaticSchema = (
     ((lambda: schemas.TRAFFIC_MIRROR_TARGET, {_sN: _i}),),
 )
 
-TRANSIT_GATEWAY_MAX_RESULTS: StaticSchema = (7, n0, _TGMR, 0)
-
 DESCRIBE_TRANSIT_GATEWAY_ATTACHMENTS_INPUT: StaticSchema = (
     18,
     n0,
@@ -462,7 +407,7 @@ DESCRIBE_TRANSIT_GATEWAY_ATTACHMENTS_INPUT: StaticSchema = (
     (
         (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -517,7 +462,7 @@ DESCRIBE_TRANSIT_GATEWAY_CONNECT_PEERS_INPUT: StaticSchema = (
     (
         (TRANSIT_GATEWAY_CONNECT_PEER_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -563,7 +508,7 @@ DESCRIBE_TRANSIT_GATEWAY_CONNECTS_INPUT: StaticSchema = (
     (
         (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -618,7 +563,7 @@ DESCRIBE_TRANSIT_GATEWAY_METERING_POLICIES_INPUT: StaticSchema = (
     (
         (TRANSIT_GATEWAY_METERING_POLICY_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -673,7 +618,7 @@ DESCRIBE_TRANSIT_GATEWAY_MULTICAST_DOMAINS_INPUT: StaticSchema = (
     (
         (TRANSIT_GATEWAY_MULTICAST_DOMAIN_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -728,7 +673,7 @@ DESCRIBE_TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENTS_INPUT: StaticSchema = (
     (
         (TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT_ID_LIST, {_sN: _TGAI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -777,7 +722,7 @@ DESCRIBE_TRANSIT_GATEWAY_PEERING_ATTACHMENTS_INPUT: StaticSchema = (
     (
         (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -832,7 +777,7 @@ DESCRIBE_TRANSIT_GATEWAY_POLICY_TABLES_INPUT: StaticSchema = (
     (
         (TRANSIT_GATEWAY_POLICY_TABLE_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -887,7 +832,7 @@ DESCRIBE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENTS_INPUT: StaticSchema = (
     (
         (TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -945,7 +890,7 @@ DESCRIBE_TRANSIT_GATEWAY_ROUTE_TABLES_INPUT: StaticSchema = (
     (
         (TRANSIT_GATEWAY_ROUTE_TABLE_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1000,7 +945,7 @@ DESCRIBE_TRANSIT_GATEWAYS_INPUT: StaticSchema = (
     (
         (TRANSIT_GATEWAY_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1046,7 +991,7 @@ DESCRIBE_TRANSIT_GATEWAY_VPC_ATTACHMENTS_INPUT: StaticSchema = (
     (
         (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1500,10 +1445,7 @@ DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS_OUTPUT: StaticSchema = (
     {_sSI: _cDVATPRoma, _smit: None},
     (_VATP, _NTex),
     (
-        (
-            lambda: schemas.VERIFIED_ACCESS_TRUST_PROVIDER_LIST,
-            {_aQN: _VATPS, _sN: _vATPS},
-        ),
+        (lambda: VERIFIED_ACCESS_TRUST_PROVIDER_LIST, {_aQN: _VATPS, _sN: _vATPS}),
         (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1515,5 +1457,60 @@ DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS: StaticOperationSchema = (
     0,
     DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS_INPUT,
     DESCRIBE_VERIFIED_ACCESS_TRUST_PROVIDERS_OUTPUT,
+    (),
+)
+
+VERIFIED_ACCESS_TRUST_PROVIDER_LIST: StaticSchema = (
+    16,
+    n0,
+    _VATPL,
+    0,
+    (_me,),
+    ((lambda: schemas.VERIFIED_ACCESS_TRUST_PROVIDER, {_sN: _i}),),
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS_MAX_RESULTS: StaticSchema = (
+    7,
+    n0,
+    _DVENGAAMR,
+    0,
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGAAIe,
+    {_sSI: _cDVENGAARom, _sm: None},
+    (_DR, _Fil, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS_MAX_RESULTS, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGAAOe,
+    {_sSI: _cDVENGAARoma, _smit: None},
+    (_VENGAAi, _NTex),
+    (
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT_LIST,
+            {_aQN: _VENGAASi, _sN: _vENGAAS},
+        ),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DVENGAAe,
+    0,
+    DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS_INPUT,
+    DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS_OUTPUT,
     (),
 )

@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Required, TypedDict
 
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -278,7 +278,7 @@ class AdditionalStorageVolume(_SerdeShape):
 class AdditionalStorageVolumeDict(TypedDict, total=False):
     """Dictionary form of `AdditionalStorageVolume`."""
 
-    volume_name: Required[str]
+    volume_name: str | None
     """
     The name of the additional storage volume.
 
@@ -401,9 +401,9 @@ class AddRoleToDBClusterInput(_SerdeShape):
 class AddRoleToDBClusterInputDict(TypedDict, total=False):
     """Dictionary form of `AddRoleToDBClusterInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """The name of the DB cluster to associate the IAM role with."""
-    role_arn: Required[str]
+    role_arn: str | None
     """
     The Amazon Resource Name (ARN) of the IAM role to associate with the
     Aurora DB cluster, for example
@@ -449,14 +449,14 @@ class AddRoleToDBInstanceInput(_SerdeShape):
 class AddRoleToDBInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `AddRoleToDBInstanceInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """The name of the DB instance to associate the IAM role with."""
-    role_arn: Required[str]
+    role_arn: str | None
     """
     The Amazon Resource Name (ARN) of the IAM role to associate with the DB
     instance, for example `arn:aws:iam::123456789012:role/AccessRole`.
     """
-    feature_name: Required[str]
+    feature_name: str | None
     """
     The name of the feature for the DB instance that the IAM role is to be
     associated with. For information about supported feature names, see
@@ -515,12 +515,12 @@ class AddSourceIdentifierToSubscriptionInput(_SerdeShape):
 class AddSourceIdentifierToSubscriptionInputDict(TypedDict, total=False):
     """Dictionary form of `AddSourceIdentifierToSubscriptionInput`."""
 
-    subscription_name: Required[str]
+    subscription_name: str | None
     """
     The name of the RDS event notification subscription you want to add a
     source identifier to.
     """
-    source_identifier: Required[str]
+    source_identifier: str | None
     """
     The identifier of the event source to be added.
 
@@ -582,14 +582,14 @@ class AddTagsToResourceInput(_SerdeShape):
 class AddTagsToResourceInputDict(TypedDict, total=False):
     """Dictionary form of `AddTagsToResourceInput`."""
 
-    resource_name: Required[str]
+    resource_name: str | None
     """
     The Amazon RDS resource that the tags are added to. This value is an
     Amazon Resource Name (ARN). For information about creating an ARN, see
     [Constructing an RDS Amazon Resource Name
     (ARN)](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.ARN.html#USER_Tagging.ARN.Constructing).
     """
-    tags: Required[Sequence[Tag | TagDict]]
+    tags: Sequence[Tag | TagDict] | None
     """The tags to be assigned to the Amazon RDS resource."""
 
 @dataclass(kw_only=True)
@@ -662,14 +662,14 @@ class ApplyPendingMaintenanceActionInput(_SerdeShape):
 class ApplyPendingMaintenanceActionInputDict(TypedDict, total=False):
     """Dictionary form of `ApplyPendingMaintenanceActionInput`."""
 
-    resource_identifier: Required[str]
+    resource_identifier: str | None
     """
     The RDS Amazon Resource Name (ARN) of the resource that the pending
     maintenance action applies to. For information about creating an ARN,
     see [Constructing an RDS Amazon Resource Name
     (ARN)](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.ARN.html#USER_Tagging.ARN.Constructing).
     """
-    apply_action: Required[str]
+    apply_action: str | None
     """
     The pending maintenance action to apply to this resource.
 
@@ -693,7 +693,7 @@ class ApplyPendingMaintenanceActionInputDict(TypedDict, total=False):
     or [Maintenance actions for Amazon
     RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html#maintenance-actions-rds).
     """
-    opt_in_type: Required[str]
+    opt_in_type: str | None
     """
     A value that specifies the type of opt-in request, or undoes an opt-in
     request. An opt-in request of type `immediate` can't be undone.
@@ -734,12 +734,12 @@ class AuthorizationAlreadyExistsFault(ServiceError, _SerdeShape):
     authorized for the specified DB security group.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -752,24 +752,24 @@ class AuthorizationNotFoundFault(ServiceError, _SerdeShape):
     on your behalf.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class AuthorizationQuotaExceededFault(ServiceError, _SerdeShape):
     """The DB security group authorization quota has been reached."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -807,7 +807,7 @@ class AuthorizeDBSecurityGroupIngressInput(_SerdeShape):
 class AuthorizeDBSecurityGroupIngressInputDict(TypedDict, total=False):
     """Dictionary form of `AuthorizeDBSecurityGroupIngressInput`."""
 
-    db_security_group_name: Required[str]
+    db_security_group_name: str | None
     """The name of the DB security group to add authorization to."""
     cidrip: str | None
     """The IP range to authorize."""
@@ -1059,7 +1059,7 @@ class BacktrackDBClusterInput(_SerdeShape):
 class BacktrackDBClusterInputDict(TypedDict, total=False):
     """Dictionary form of `BacktrackDBClusterInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The DB cluster identifier of the DB cluster to be backtracked. This
     parameter is stored as a lowercase string.
@@ -1074,7 +1074,7 @@ class BacktrackDBClusterInputDict(TypedDict, total=False):
 
     Example: `my-cluster1`
     """
-    backtrack_to: Required[datetime]
+    backtrack_to: datetime | None
     """
     The timestamp of the time to backtrack the DB cluster to, specified in
     ISO 8601 format. For more information about ISO 8601, see the [ISO8601
@@ -1157,12 +1157,12 @@ class BacktrackDBClusterOutput(_SerdeShape):
 class BackupPolicyNotFoundFault(ServiceError, _SerdeShape):
     """"""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1257,12 +1257,12 @@ class BlueGreenDeployment(_SerdeShape):
 class BlueGreenDeploymentAlreadyExistsFault(ServiceError, _SerdeShape):
     """A blue/green deployment with the specified name already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1272,12 +1272,12 @@ class BlueGreenDeploymentNotFoundFault(ServiceError, _SerdeShape):
     deployment.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1423,24 +1423,24 @@ class Branch(_SerdeShape):
 class BranchAlreadyExistsFault(ServiceError, _SerdeShape):
     """The DB cluster already has a branch with the specified name."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class BranchNotFoundFault(ServiceError, _SerdeShape):
     """The specified branch doesn't exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1450,12 +1450,12 @@ class BranchQuotaExceededFault(ServiceError, _SerdeShape):
     cluster, or for branches of the account, has been reached.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1535,7 +1535,7 @@ class CancelDBCapacityReservationInput(_SerdeShape):
 class CancelDBCapacityReservationInputDict(TypedDict, total=False):
     """Dictionary form of `CancelDBCapacityReservationInput`."""
 
-    db_capacity_reservation_identifier: Required[str]
+    db_capacity_reservation_identifier: str | None
     """
     The identifier or the name of the DB capacity reservation to cancel. You
     can specify the identifier, which has the prefix `dbcr-`, or the
@@ -1566,7 +1566,7 @@ class CancelExportTaskInput(_SerdeShape):
 class CancelExportTaskInputDict(TypedDict, total=False):
     """Dictionary form of `CancelExportTaskInput`."""
 
-    export_task_identifier: Required[str]
+    export_task_identifier: str | None
     """The identifier of the snapshot or cluster export task to cancel."""
 
 @dataclass(kw_only=True)
@@ -1731,12 +1731,12 @@ class CertificateDetails(_SerdeShape):
 class CertificateNotFoundFault(ServiceError, _SerdeShape):
     """`CertificateIdentifier` doesn't refer to an existing certificate."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2211,7 +2211,7 @@ class CopyDBClusterParameterGroupInput(_SerdeShape):
 class CopyDBClusterParameterGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CopyDBClusterParameterGroupInput`."""
 
-    source_db_cluster_parameter_group_identifier: Required[str]
+    source_db_cluster_parameter_group_identifier: str | None
     """
     The identifier or Amazon Resource Name (ARN) for the source DB cluster
     parameter group. For information about creating an ARN, see
@@ -2223,7 +2223,7 @@ class CopyDBClusterParameterGroupInputDict(TypedDict, total=False):
 
     - Must specify a valid DB cluster parameter group.
     """
-    target_db_cluster_parameter_group_identifier: Required[str]
+    target_db_cluster_parameter_group_identifier: str | None
     """
     The identifier for the copied DB cluster parameter group.
 
@@ -2239,7 +2239,7 @@ class CopyDBClusterParameterGroupInputDict(TypedDict, total=False):
 
     Example: `my-cluster-param-group1`
     """
-    target_db_cluster_parameter_group_description: Required[str]
+    target_db_cluster_parameter_group_description: str | None
     """A description for the copied DB cluster parameter group."""
     tags: Sequence[Tag | TagDict] | None
     """
@@ -2411,7 +2411,7 @@ class CopyDBClusterSnapshotInput(_SerdeShape):
 class CopyDBClusterSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `CopyDBClusterSnapshotInput`."""
 
-    source_db_cluster_snapshot_identifier: Required[str]
+    source_db_cluster_snapshot_identifier: str | None
     """
     The identifier of the DB cluster snapshot to copy. This parameter isn't
     case-sensitive.
@@ -2433,7 +2433,7 @@ class CopyDBClusterSnapshotInputDict(TypedDict, total=False):
 
     Example: `my-cluster-snapshot1`
     """
-    target_db_cluster_snapshot_identifier: Required[str]
+    target_db_cluster_snapshot_identifier: str | None
     """
     The identifier of the new DB cluster snapshot to create from the source
     DB cluster snapshot. This parameter isn't case-sensitive.
@@ -2610,7 +2610,7 @@ class CopyDBParameterGroupInput(_SerdeShape):
 class CopyDBParameterGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CopyDBParameterGroupInput`."""
 
-    source_db_parameter_group_identifier: Required[str]
+    source_db_parameter_group_identifier: str | None
     """
     The identifier or ARN for the source DB parameter group. For information
     about creating an ARN, see [Constructing an ARN for Amazon
@@ -2621,7 +2621,7 @@ class CopyDBParameterGroupInputDict(TypedDict, total=False):
 
     - Must specify a valid DB parameter group.
     """
-    target_db_parameter_group_identifier: Required[str]
+    target_db_parameter_group_identifier: str | None
     """
     The identifier for the copied DB parameter group.
 
@@ -2637,7 +2637,7 @@ class CopyDBParameterGroupInputDict(TypedDict, total=False):
 
     Example: `my-db-parameter-group`
     """
-    target_db_parameter_group_description: Required[str]
+    target_db_parameter_group_description: str | None
     """A description for the copied DB parameter group."""
     tags: Sequence[Tag | TagDict] | None
     """
@@ -2878,7 +2878,7 @@ class CopyDBSnapshotInput(_SerdeShape):
 class CopyDBSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `CopyDBSnapshotInput`."""
 
-    source_db_snapshot_identifier: Required[str]
+    source_db_snapshot_identifier: str | None
     """
     The identifier for the source DB snapshot.
 
@@ -2904,7 +2904,7 @@ class CopyDBSnapshotInputDict(TypedDict, total=False):
     Example:
     `arn:aws:rds:us-west-2:123456789012:snapshot:mysql-instance1-snapshot-20130805`
     """
-    target_db_snapshot_identifier: Required[str]
+    target_db_snapshot_identifier: str | None
     """
     The identifier for the copy of the snapshot.
 
@@ -3143,7 +3143,7 @@ class CopyOptionGroupInput(_SerdeShape):
 class CopyOptionGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CopyOptionGroupInput`."""
 
-    source_option_group_identifier: Required[str]
+    source_option_group_identifier: str | None
     """
     The identifier for the source option group.
 
@@ -3151,7 +3151,7 @@ class CopyOptionGroupInputDict(TypedDict, total=False):
 
     - Must specify a valid option group.
     """
-    target_option_group_identifier: Required[str]
+    target_option_group_identifier: str | None
     """
     The identifier for the copied option group.
 
@@ -3167,7 +3167,7 @@ class CopyOptionGroupInputDict(TypedDict, total=False):
 
     Example: `my-option-group`
     """
-    target_option_group_description: Required[str]
+    target_option_group_description: str | None
     """The description for the copied option group."""
     tags: Sequence[Tag | TagDict] | None
     """
@@ -3318,7 +3318,7 @@ class CreateBlueGreenDeploymentInput(_SerdeShape):
 class CreateBlueGreenDeploymentInputDict(TypedDict, total=False):
     """Dictionary form of `CreateBlueGreenDeploymentInput`."""
 
-    blue_green_deployment_name: Required[str]
+    blue_green_deployment_name: str | None
     """
     The name of the blue/green deployment.
 
@@ -3327,7 +3327,7 @@ class CreateBlueGreenDeploymentInputDict(TypedDict, total=False):
     - Can't be the same as an existing blue/green deployment name in the
       same account and Amazon Web Services Region.
     """
-    source: Required[str]
+    source: str | None
     """
     The Amazon Resource Name (ARN) of the source production database.
 
@@ -3661,12 +3661,12 @@ class CreateBranchOutput(_SerdeShape):
 class CreateCustomDBEngineVersionFault(ServiceError, _SerdeShape):
     """An error occurred while trying to create the CEV."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3833,7 +3833,7 @@ class CreateCustomDBEngineVersionInput(_SerdeShape):
 class CreateCustomDBEngineVersionInputDict(TypedDict, total=False):
     """Dictionary form of `CreateCustomDBEngineVersionInput`."""
 
-    engine: Required[str]
+    engine: str | None
     """
     The database engine.
 
@@ -3865,7 +3865,7 @@ class CreateCustomDBEngineVersionInputDict(TypedDict, total=False):
 
     - `sqlserver-dev-ee`
     """
-    engine_version: Required[str]
+    engine_version: str | None
     """
     The name of your custom engine version (CEV).
 
@@ -4272,9 +4272,9 @@ class CreateDataGroupInput(_SerdeShape):
 class CreateDataGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDataGroupInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """The identifier of the DB cluster to create the data group in."""
-    data_group_name: Required[str]
+    data_group_name: str | None
     """
     The name of the data group. The name must be unique within the DB
     cluster.
@@ -4587,7 +4587,7 @@ class CreateDBCapacityReservationInput(_SerdeShape):
 class CreateDBCapacityReservationInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBCapacityReservationInput`."""
 
-    db_capacity_reservation_name: Required[str]
+    db_capacity_reservation_name: str | None
     """
     The name of the DB capacity reservation. This name must be unique for
     your Amazon Web Services account in the Amazon Web Services Region.
@@ -4604,7 +4604,7 @@ class CreateDBCapacityReservationInputDict(TypedDict, total=False):
 
     - Can't begin with `dbcr-`.
     """
-    db_instance_class: Required[str]
+    db_instance_class: str | None
     """
     The compute and memory capacity to reserve, for example `db.m5.large`.
     Not all DB instance classes are available in all Amazon Web Services
@@ -4621,7 +4621,7 @@ class CreateDBCapacityReservationInputDict(TypedDict, total=False):
       DB instance classes aren't supported. Either choose a supported DB
       instance class, or set `LicenseModel` to `bring-your-own-license`.
     """
-    engine: Required[str]
+    engine: str | None
     """
     The database engine to reserve capacity for.
 
@@ -4636,7 +4636,7 @@ class CreateDBCapacityReservationInputDict(TypedDict, total=False):
         support no Multi-AZ DB instance and no read replica. Therefore, a
         reservation for either engine serves Single-AZ DB instances only.
     """
-    capacity_per_availability_zone: Required[int]
+    capacity_per_availability_zone: int | None
     """
     The number of DB instances to reserve in each Availability Zone that you
     list in `AvailabilityZones`. Amazon RDS reserves this number of DB
@@ -4672,7 +4672,7 @@ class CreateDBCapacityReservationInputDict(TypedDict, total=False):
 
     - Minimum 1.
     """
-    availability_zones: Required[Sequence[str]]
+    availability_zones: Sequence[str] | None
     """
     A list of Availability Zones for the reservation.
 
@@ -4868,17 +4868,17 @@ class CreateDBClusterEndpointInput(_SerdeShape):
 class CreateDBClusterEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBClusterEndpointInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The DB cluster identifier of the DB cluster associated with the
     endpoint. This parameter is stored as a lowercase string.
     """
-    db_cluster_endpoint_identifier: Required[str]
+    db_cluster_endpoint_identifier: str | None
     """
     The identifier to use for the new endpoint. This parameter is stored as
     a lowercase string.
     """
-    endpoint_type: Required[str]
+    endpoint_type: str | None
     """The type of the endpoint, one of: `READER`, `WRITER`, `ANY`."""
     static_members: Sequence[str] | None
     """
@@ -6323,7 +6323,7 @@ class CreateDBClusterInputDict(TypedDict, total=False):
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     """
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The identifier for this DB cluster. This parameter is stored as a
     lowercase string.
@@ -6380,7 +6380,7 @@ class CreateDBClusterInputDict(TypedDict, total=False):
 
     Example: `mydbsubnetgroup`
     """
-    engine: Required[str]
+    engine: str | None
     """
     The database engine to use for this DB cluster.
 
@@ -7364,7 +7364,7 @@ class CreateDBClusterParameterGroupInput(_SerdeShape):
 class CreateDBClusterParameterGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBClusterParameterGroupInput`."""
 
-    db_cluster_parameter_group_name: Required[str]
+    db_cluster_parameter_group_name: str | None
     """
     The name of the DB cluster parameter group.
 
@@ -7375,7 +7375,7 @@ class CreateDBClusterParameterGroupInputDict(TypedDict, total=False):
     Note:
         This value is stored as a lowercase string.
     """
-    db_parameter_group_family: Required[str]
+    db_parameter_group_family: str | None
     """
     The DB cluster parameter group family name. A DB cluster parameter group
     can be associated with one and only one DB cluster parameter group
@@ -7422,7 +7422,7 @@ class CreateDBClusterParameterGroupInputDict(TypedDict, total=False):
 
     - `postgres`
     """
-    description: Required[str]
+    description: str | None
     """The description for the DB cluster parameter group."""
     tags: Sequence[Tag | TagDict] | None
     """Tags to assign to the DB cluster parameter group."""
@@ -7482,7 +7482,7 @@ class CreateDBClusterSnapshotInput(_SerdeShape):
 class CreateDBClusterSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBClusterSnapshotInput`."""
 
-    db_cluster_snapshot_identifier: Required[str]
+    db_cluster_snapshot_identifier: str | None
     """
     The identifier of the DB cluster snapshot. This parameter is stored as a
     lowercase string.
@@ -7497,7 +7497,7 @@ class CreateDBClusterSnapshotInputDict(TypedDict, total=False):
 
     Example: `my-cluster1-snapshot1`
     """
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The identifier of the DB cluster to create a snapshot for. This
     parameter isn't case-sensitive.
@@ -9018,7 +9018,7 @@ class CreateDBInstanceInputDict(TypedDict, total=False):
 
     :   Not applicable. Must be null.
     """
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The identifier for this DB instance. This parameter is stored as a
     lowercase string.
@@ -9145,7 +9145,7 @@ class CreateDBInstanceInputDict(TypedDict, total=False):
 
           - Web and Express editions: Must be an integer from 20 to 1024.
     """
-    db_instance_class: Required[str]
+    db_instance_class: str | None
     """
     The compute and memory capacity of the DB instance, for example
     `db.m5.large`. Not all DB instance classes are available in all Amazon
@@ -9156,7 +9156,7 @@ class CreateDBInstanceInputDict(TypedDict, total=False):
     classes](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.DBInstanceClass.html)
     in the *Amazon Aurora User Guide*.
     """
-    engine: Required[str]
+    engine: str | None
     """
     The database engine to use for this DB instance.
 
@@ -11028,7 +11028,7 @@ class CreateDBInstanceReadReplicaInput(_SerdeShape):
 class CreateDBInstanceReadReplicaInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBInstanceReadReplicaInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The DB instance identifier of the read replica. This identifier is the
     unique key that identifies a DB instance. This parameter is stored as a
@@ -11901,7 +11901,7 @@ class CreateDBParameterGroupInput(_SerdeShape):
 class CreateDBParameterGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBParameterGroupInput`."""
 
-    db_parameter_group_name: Required[str]
+    db_parameter_group_name: str | None
     """
     The name of the DB parameter group.
 
@@ -11916,7 +11916,7 @@ class CreateDBParameterGroupInputDict(TypedDict, total=False):
     Note:
         This value is stored as a lowercase string.
     """
-    db_parameter_group_family: Required[str]
+    db_parameter_group_family: str | None
     """
     The DB parameter group family name. A DB parameter group can be
     associated with one and only one DB parameter group family, and can be
@@ -11968,7 +11968,7 @@ class CreateDBParameterGroupInputDict(TypedDict, total=False):
 
     - `sqlserver-web`
     """
-    description: Required[str]
+    description: str | None
     """The description for the DB parameter group."""
     tags: Sequence[Tag | TagDict] | None
     """Tags to assign to the DB parameter group."""
@@ -12059,14 +12059,14 @@ class CreateDBProxyEndpointInput(_SerdeShape):
 class CreateDBProxyEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBProxyEndpointInput`."""
 
-    db_proxy_name: Required[str]
+    db_proxy_name: str | None
     """
     The name of the DB proxy associated with the DB proxy endpoint that you
     create.
     """
-    db_proxy_endpoint_name: Required[str]
+    db_proxy_endpoint_name: str | None
     """The name of the DB proxy endpoint to create."""
-    vpc_subnet_ids: Required[Sequence[str]]
+    vpc_subnet_ids: Sequence[str] | None
     """
     The VPC subnet IDs for the DB proxy endpoint that you create. You can
     specify a different set of subnet IDs than for the original DB proxy.
@@ -12254,7 +12254,7 @@ class CreateDBProxyInput(_SerdeShape):
 class CreateDBProxyInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBProxyInput`."""
 
-    db_proxy_name: Required[str]
+    db_proxy_name: str | None
     """
     The identifier for the proxy. This name must be unique for all proxies
     owned by your Amazon Web Services account in the specified Amazon Web
@@ -12262,7 +12262,7 @@ class CreateDBProxyInputDict(TypedDict, total=False):
     only ASCII letters, digits, and hyphens; it can't end with a hyphen or
     contain two consecutive hyphens.
     """
-    engine_family: Required[str]
+    engine_family: str | None
     """
     The kinds of databases that the proxy can connect to. This value
     determines which database network protocol the proxy recognizes when it
@@ -12282,12 +12282,12 @@ class CreateDBProxyInputDict(TypedDict, total=False):
     """
     auth: Sequence[UserAuthConfig | UserAuthConfigDict] | None
     """The authorization mechanism that the proxy uses."""
-    role_arn: Required[str]
+    role_arn: str | None
     """
     The Amazon Resource Name (ARN) of the IAM role that the proxy uses to
     access secrets in Amazon Web Services Secrets Manager.
     """
-    vpc_subnet_ids: Required[Sequence[str]]
+    vpc_subnet_ids: Sequence[str] | None
     """One or more VPC subnet IDs to associate with the new proxy."""
     vpc_security_group_ids: Sequence[str] | None
     """One or more VPC security group IDs to associate with the new proxy."""
@@ -12406,7 +12406,7 @@ class CreateDBSecurityGroupInput(_SerdeShape):
 class CreateDBSecurityGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBSecurityGroupInput`."""
 
-    db_security_group_name: Required[str]
+    db_security_group_name: str | None
     """
     The name for the DB security group. This value is stored as a lowercase
     string.
@@ -12423,7 +12423,7 @@ class CreateDBSecurityGroupInputDict(TypedDict, total=False):
 
     Example: `mysecuritygroup`
     """
-    db_security_group_description: Required[str]
+    db_security_group_description: str | None
     """The description for the DB security group."""
     tags: Sequence[Tag | TagDict] | None
     """Tags to assign to the DB security group."""
@@ -12529,9 +12529,9 @@ class CreateDBShardGroupInput(_SerdeShape):
 class CreateDBShardGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBShardGroupInput`."""
 
-    db_shard_group_identifier: Required[str]
+    db_shard_group_identifier: str | None
     """The name of the DB shard group."""
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """The name of the primary DB cluster for the DB shard group."""
     compute_redundancy: int | None
     """
@@ -12547,7 +12547,7 @@ class CreateDBShardGroupInputDict(TypedDict, total=False):
     - 2 - Creates a DB shard group with two standby DB data access shard in
       two different AZs.
     """
-    max_acu: Required[float]
+    max_acu: float | None
     """
     The maximum capacity of the DB shard group in Aurora capacity units
     (ACUs).
@@ -12727,7 +12727,7 @@ class CreateDBSnapshotInput(_SerdeShape):
 class CreateDBSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBSnapshotInput`."""
 
-    db_snapshot_identifier: Required[str]
+    db_snapshot_identifier: str | None
     """
     The identifier for the DB snapshot.
 
@@ -12743,7 +12743,7 @@ class CreateDBSnapshotInputDict(TypedDict, total=False):
 
     Example: `my-snapshot-id`
     """
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The identifier of the DB instance that you want to create the snapshot
     of.
@@ -12812,7 +12812,7 @@ class CreateDBSubnetGroupInput(_SerdeShape):
 class CreateDBSubnetGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDBSubnetGroupInput`."""
 
-    db_subnet_group_name: Required[str]
+    db_subnet_group_name: str | None
     """
     The name for the DB subnet group. This value is stored as a lowercase
     string.
@@ -12828,9 +12828,9 @@ class CreateDBSubnetGroupInputDict(TypedDict, total=False):
 
     Example: `mydbsubnetgroup`
     """
-    db_subnet_group_description: Required[str]
+    db_subnet_group_description: str | None
     """The description for the DB subnet group."""
-    subnet_ids: Required[Sequence[str]]
+    subnet_ids: Sequence[str] | None
     """The EC2 Subnet IDs for the DB subnet group."""
     tags: Sequence[Tag | TagDict] | None
     """Tags to assign to the DB subnet group."""
@@ -12951,13 +12951,13 @@ class CreateEventSubscriptionInput(_SerdeShape):
 class CreateEventSubscriptionInputDict(TypedDict, total=False):
     """Dictionary form of `CreateEventSubscriptionInput`."""
 
-    subscription_name: Required[str]
+    subscription_name: str | None
     """
     The name of the subscription.
 
     Constraints: The name must be less than 255 characters.
     """
-    sns_topic_arn: Required[str]
+    sns_topic_arn: str | None
     """
     The Amazon Resource Name (ARN) of the SNS topic created for event
     notification. SNS automatically creates the ARN when you create a topic
@@ -13166,7 +13166,7 @@ class CreateGlobalClusterInput(_SerdeShape):
 class CreateGlobalClusterInputDict(TypedDict, total=False):
     """Dictionary form of `CreateGlobalClusterInput`."""
 
-    global_cluster_identifier: Required[str]
+    global_cluster_identifier: str | None
     """
     The cluster identifier for this global database cluster. This parameter
     is stored as a lowercase string.
@@ -13344,17 +13344,17 @@ class CreateIntegrationInput(_SerdeShape):
 class CreateIntegrationInputDict(TypedDict, total=False):
     """Dictionary form of `CreateIntegrationInput`."""
 
-    source_arn: Required[str]
+    source_arn: str | None
     """
     The Amazon Resource Name (ARN) of the database to use as the source for
     replication.
     """
-    target_arn: Required[str]
+    target_arn: str | None
     """
     The ARN of the Redshift data warehouse to use as the target for
     replication.
     """
-    integration_name: Required[str]
+    integration_name: str | None
     """The name of the integration."""
     kms_key_id: str | None
     """
@@ -13545,7 +13545,7 @@ class CreateOptionGroupInput(_SerdeShape):
 class CreateOptionGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateOptionGroupInput`."""
 
-    option_group_name: Required[str]
+    option_group_name: str | None
     """
     Specifies the name of the option group to be created.
 
@@ -13559,7 +13559,7 @@ class CreateOptionGroupInputDict(TypedDict, total=False):
 
     Example: `myoptiongroup`
     """
-    engine_name: Required[str]
+    engine_name: str | None
     """
     The name of the engine to associate this option group with.
 
@@ -13593,12 +13593,12 @@ class CreateOptionGroupInputDict(TypedDict, total=False):
 
     - `sqlserver-web`
     """
-    major_engine_version: Required[str]
+    major_engine_version: str | None
     """
     Specifies the major version of the engine that this option group should
     be associated with.
     """
-    option_group_description: Required[str]
+    option_group_description: str | None
     """The description of the option group."""
     tags: Sequence[Tag | TagDict] | None
     """Tags to assign to the option group."""
@@ -13719,18 +13719,18 @@ class CreateTenantDatabaseInput(_SerdeShape):
 class CreateTenantDatabaseInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTenantDatabaseInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The user-supplied DB instance identifier. RDS creates your tenant
     database in this DB instance. This parameter isn't case-sensitive.
     """
-    tenant_db_name: Required[str]
+    tenant_db_name: str | None
     """
     The user-supplied name of the tenant database that you want to create in
     your DB instance. This parameter has the same constraints as `DBName` in
     `CreateDBInstance`.
     """
-    master_username: Required[str]
+    master_username: str | None
     """
     The name for the master user account in your tenant database. RDS
     creates this user account in the tenant database and grants privileges
@@ -13838,24 +13838,24 @@ class CustomAvailabilityZoneNotFoundFault(ServiceError, _SerdeShape):
     Availability Zone identifier.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class CustomDBEngineVersionAlreadyExistsFault(ServiceError, _SerdeShape):
     """A CEV with the specified name already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -13871,24 +13871,24 @@ class CustomDBEngineVersionAMI(_SerdeShape):
 class CustomDBEngineVersionNotFoundFault(ServiceError, _SerdeShape):
     """The specified CEV was not found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class CustomDBEngineVersionQuotaExceededFault(ServiceError, _SerdeShape):
     """You have exceeded your CEV quota."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class CustomEngineVersionStatus(UnknownEnumMixin, StrEnum):
@@ -14016,12 +14016,12 @@ class DataGroupEndpointAlreadyExistsFault(ServiceError, _SerdeShape):
     a different name.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14031,12 +14031,12 @@ class DataGroupEndpointNameRequiredFault(ServiceError, _SerdeShape):
     endpoint.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14046,12 +14046,12 @@ class DataGroupEndpointQuotaExceededFault(ServiceError, _SerdeShape):
     group endpoints.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14061,12 +14061,12 @@ class DataGroupNameInUseFault(ServiceError, _SerdeShape):
     move, the name is in use on the target DB cluster.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14076,12 +14076,12 @@ class DataGroupNotFoundFault(ServiceError, _SerdeShape):
     group identifier is correct.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14092,12 +14092,12 @@ class DataGroupQuotaExceededFault(ServiceError, _SerdeShape):
     groups.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14213,12 +14213,12 @@ class DataGroupRestoreWindowNotFoundFault(ServiceError, _SerdeShape):
     contains that time.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class DataGroupStatus(UnknownEnumMixin, StrEnum):
@@ -14403,12 +14403,12 @@ class DBCapacityReservationAlreadyExistsFault(ServiceError, _SerdeShape):
     different name for the new reservation, or use the existing reservation.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14456,12 +14456,12 @@ class DBCapacityReservationNotFoundFault(ServiceError, _SerdeShape):
     capacity reservation.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class DBCapacityReservationState(UnknownEnumMixin, StrEnum):
@@ -14482,12 +14482,12 @@ class DBCapacityReservationUnsupportedFault(ServiceError, _SerdeShape):
     reservations.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15084,12 +15084,12 @@ class DBCluster(_SerdeShape):
 class DBClusterAlreadyExistsFault(ServiceError, _SerdeShape):
     """The user already has a DB cluster with the given identifier."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15278,12 +15278,12 @@ class DBClusterAutomatedBackup(_SerdeShape):
 class DBClusterAutomatedBackupNotFoundFault(ServiceError, _SerdeShape):
     """No automated backup for this DB cluster was found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15294,12 +15294,12 @@ class DBClusterAutomatedBackupQuotaExceededFault(ServiceError, _SerdeShape):
     backups quota is the same as your DB cluster quota.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15344,12 +15344,12 @@ class DBClusterBacktrack(_SerdeShape):
 class DBClusterBacktrackNotFoundFault(ServiceError, _SerdeShape):
     """`BacktrackIdentifier` doesn't refer to an existing backtrack."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15424,36 +15424,36 @@ class DBClusterEndpointAlreadyExistsFault(ServiceError, _SerdeShape):
     exists.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class DBClusterEndpointNotFoundFault(ServiceError, _SerdeShape):
     """The specified custom endpoint doesn't exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class DBClusterEndpointQuotaExceededFault(ServiceError, _SerdeShape):
     """The cluster already has the maximum number of custom endpoints."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15575,12 +15575,12 @@ class DBClusterGroupAlreadyExistsFault(ServiceError, _SerdeShape):
     Specify a different identifier.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15681,12 +15681,12 @@ class DBClusterGroupAutomatedBackupNotFoundFault(ServiceError, _SerdeShape):
     Verify that the DB cluster group identifier or resource ID is correct.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class DBClusterGroupAutomatedBackupStatus(UnknownEnumMixin, StrEnum):
@@ -15716,12 +15716,12 @@ class DBClusterGroupMemberQuotaExceededFault(ServiceError, _SerdeShape):
     clusters.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15755,12 +15755,12 @@ class DBClusterGroupNotFoundFault(ServiceError, _SerdeShape):
     group identifier is correct.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15781,12 +15781,12 @@ class DBClusterGroupQuotaExceededFault(ServiceError, _SerdeShape):
     request a quota increase.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15878,12 +15878,12 @@ class DBClusterGroupSnapshotAlreadyExistsFault(ServiceError, _SerdeShape):
     exists.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15893,12 +15893,12 @@ class DBClusterGroupSnapshotNotFoundFault(ServiceError, _SerdeShape):
     DB cluster group snapshot identifier is correct.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15909,12 +15909,12 @@ class DBClusterGroupSnapshotQuotaExceededFault(ServiceError, _SerdeShape):
     longer need, or request a quota increase.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class DBClusterGroupSnapshotStatus(UnknownEnumMixin, StrEnum):
@@ -15964,12 +15964,12 @@ class DBClusterMember(_SerdeShape):
 class DBClusterNotFoundFault(ServiceError, _SerdeShape):
     """`DBClusterIdentifier` doesn't refer to an existing DB cluster."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -16012,12 +16012,12 @@ class DBClusterParameterGroupNotFoundFault(ServiceError, _SerdeShape):
     parameter group.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -16027,12 +16027,12 @@ class DBClusterQuotaExceededFault(ServiceError, _SerdeShape):
     reached the maximum allowed DB cluster quota.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -16075,12 +16075,12 @@ class DBClusterRoleAlreadyExistsFault(ServiceError, _SerdeShape):
     with the specified DB cluster.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -16090,12 +16090,12 @@ class DBClusterRoleNotFoundFault(ServiceError, _SerdeShape):
     the specified DB cluster.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -16105,12 +16105,12 @@ class DBClusterRoleQuotaExceededFault(ServiceError, _SerdeShape):
     with the specified DB cluster.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -16279,12 +16279,12 @@ class DBClusterSnapshot(_SerdeShape):
 class DBClusterSnapshotAlreadyExistsFault(ServiceError, _SerdeShape):
     """The user already has a DB cluster snapshot with the given identifier."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -16387,12 +16387,12 @@ class DBClusterSnapshotDataGroupNotFoundFault(ServiceError, _SerdeShape):
     snapshot.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -16402,12 +16402,12 @@ class DBClusterSnapshotNotFoundFault(ServiceError, _SerdeShape):
     snapshot.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17260,12 +17260,12 @@ class DBInstance(_SerdeShape):
 class DBInstanceAlreadyExistsFault(ServiceError, _SerdeShape):
     """The user already has a DB instance with the given identifier."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17440,12 +17440,12 @@ class DBInstanceAutomatedBackup(_SerdeShape):
 class DBInstanceAutomatedBackupNotFoundFault(ServiceError, _SerdeShape):
     """No automated backup for this DB instance was found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17456,12 +17456,12 @@ class DBInstanceAutomatedBackupQuotaExceededFault(ServiceError, _SerdeShape):
     backups quota is the same as your DB instance quota.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17479,12 +17479,12 @@ class DBInstanceAutomatedBackupsReplication(_SerdeShape):
 class DBInstanceNotFoundFault(ServiceError, _SerdeShape):
     """`DBInstanceIdentifier` doesn't refer to an existing DB instance."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17494,12 +17494,12 @@ class DBInstanceNotReadyFault(ServiceError, _SerdeShape):
     Aurora Serverless v2 instance was paused.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17542,12 +17542,12 @@ class DBInstanceRoleAlreadyExistsFault(ServiceError, _SerdeShape):
     with the DB instance.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17557,12 +17557,12 @@ class DBInstanceRoleNotFoundFault(ServiceError, _SerdeShape):
     the DB instance.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17573,12 +17573,12 @@ class DBInstanceRoleQuotaExceededFault(ServiceError, _SerdeShape):
     reached.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17608,12 +17608,12 @@ class DBInstanceStatusInfo(_SerdeShape):
 class DBLogFileNotFoundFault(ServiceError, _SerdeShape):
     """`LogFileName` doesn't refer to an existing DB log file."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17658,24 +17658,24 @@ class DBParameterGroup(_SerdeShape):
 class DBParameterGroupAlreadyExistsFault(ServiceError, _SerdeShape):
     """A DB parameter group with the same name exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class DBParameterGroupNotFoundFault(ServiceError, _SerdeShape):
     """`DBParameterGroupName` doesn't refer to an existing DB parameter group."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17685,12 +17685,12 @@ class DBParameterGroupQuotaExceededFault(ServiceError, _SerdeShape):
     parameter groups.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17858,12 +17858,12 @@ class DBProxyAlreadyExistsFault(ServiceError, _SerdeShape):
     Amazon Web Services account in the specified Amazon Web Services Region.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -17950,36 +17950,36 @@ class DBProxyEndpointAlreadyExistsFault(ServiceError, _SerdeShape):
     Amazon Web Services Region.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class DBProxyEndpointNotFoundFault(ServiceError, _SerdeShape):
     """The DB proxy endpoint doesn't exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class DBProxyEndpointQuotaExceededFault(ServiceError, _SerdeShape):
     """The DB proxy already has the maximum number of endpoints."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class DBProxyEndpointStatus(UnknownEnumMixin, StrEnum):
@@ -18001,12 +18001,12 @@ class DBProxyNotFoundFault(ServiceError, _SerdeShape):
     Amazon Web Services account in the specified Amazon Web Services Region.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18016,12 +18016,12 @@ class DBProxyQuotaExceededFault(ServiceError, _SerdeShape):
     proxies in the specified Amazon Web Services Region.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class DBProxyStatus(UnknownEnumMixin, StrEnum):
@@ -18090,12 +18090,12 @@ class DBProxyTargetAlreadyRegisteredFault(ServiceError, _SerdeShape):
     Aurora DB cluster.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18150,12 +18150,12 @@ class DBProxyTargetGroupNotFoundFault(ServiceError, _SerdeShape):
     Amazon Web Services account in the specified Amazon Web Services Region.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18166,12 +18166,12 @@ class DBProxyTargetNotFoundFault(ServiceError, _SerdeShape):
     Amazon Web Services Region.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18332,12 +18332,12 @@ class DBSecurityGroupAlreadyExistsFault(ServiceError, _SerdeShape):
     already exists.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18363,24 +18363,24 @@ class DBSecurityGroupMembership(_SerdeShape):
 class DBSecurityGroupNotFoundFault(ServiceError, _SerdeShape):
     """`DBSecurityGroupName` doesn't refer to an existing DB security group."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class DBSecurityGroupNotSupportedFault(ServiceError, _SerdeShape):
     """A DB security group isn't allowed for this action."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18390,12 +18390,12 @@ class DBSecurityGroupQuotaExceededFault(ServiceError, _SerdeShape):
     security groups.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18478,24 +18478,24 @@ class DBShardGroupAlreadyExistsFault(ServiceError, _SerdeShape):
     Services account in the specified Amazon Web Services Region.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class DBShardGroupNotFoundFault(ServiceError, _SerdeShape):
     """The specified DB shard group name wasn't found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18737,12 +18737,12 @@ class DBSnapshot(_SerdeShape):
 class DBSnapshotAlreadyExistsFault(ServiceError, _SerdeShape):
     """`DBSnapshotIdentifier` is already used by an existing snapshot."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18795,12 +18795,12 @@ class DBSnapshotAttributesResult(_SerdeShape):
 class DBSnapshotNotFoundFault(ServiceError, _SerdeShape):
     """`DBSnapshotIdentifier` doesn't refer to an existing DB snapshot."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18855,12 +18855,12 @@ class DBSnapshotTenantDatabase(_SerdeShape):
 class DBSnapshotTenantDatabaseNotFoundFault(ServiceError, _SerdeShape):
     """The specified snapshot tenant database wasn't found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -18910,10 +18910,10 @@ class DBSubnetGroup(_SerdeShape):
 class DBSubnetGroupAlreadyExistsFault(ServiceError, _SerdeShape):
     """`DBSubnetGroupName` is already used by an existing DB subnet group."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """

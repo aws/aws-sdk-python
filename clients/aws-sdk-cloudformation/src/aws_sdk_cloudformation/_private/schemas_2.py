@@ -159,6 +159,7 @@ _DCSIe = "DescribeChangeSetInput"
 _SDS = "StackDriftStatus"
 _DCSOe = "DescribeChangeSetOutput"
 _DCSe = "DescribeChangeSet"
+_smith = "smithy.waiters#waitable"
 _DCSHI = "DescribeChangeSetHooksInput"
 _DCSHO = "DescribeChangeSetHooksOutput"
 _H = "Hooks"
@@ -847,7 +848,60 @@ DESCRIBE_CHANGE_SET: StaticOperationSchema = (
     23,
     n0,
     _DCSe,
-    0,
+    {
+        _smith: MappingProxyType(
+            {
+                "ChangeSetCreateComplete": MappingProxyType(
+                    {
+                        "documentation": "Wait until change set status is CREATE_COMPLETE.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Status",
+                                                    "expected": "CREATE_COMPLETE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Status",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ValidationError"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                    }
+                )
+            }
+        )
+    },
     DESCRIBE_CHANGE_SET_INPUT,
     DESCRIBE_CHANGE_SET_OUTPUT,
     (lambda: schemas.CHANGE_SET_NOT_FOUND_EXCEPTION,),

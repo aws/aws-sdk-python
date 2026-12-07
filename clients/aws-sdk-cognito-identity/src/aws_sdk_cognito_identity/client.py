@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import CognitoIdentityConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -49,7 +49,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class CognitoIdentityClient(Client[CognitoIdentityConfig]):
+class CognitoIdentityClient(AwsClient[CognitoIdentityConfig]):
     """
     Amazon Cognito Federated Identities is a web service that delivers
     scoped temporary credentials to mobile devices and other untrusted
@@ -71,8 +71,6 @@ class CognitoIdentityClient(Client[CognitoIdentityConfig]):
     For more information see [Amazon Cognito Federated
     Identities](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html).
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def create_identity_pool(
@@ -693,6 +691,73 @@ class CognitoIdentityClient(Client[CognitoIdentityConfig]):
         )
 
     @_overload
+    def paginate_list_identity_pools(
+        self,
+        request: _models.ListIdentityPoolsInput | _models.ListIdentityPoolsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListIdentityPoolsOutput, _models.IdentityPoolShortDescription
+    ]: ...
+
+    @_overload
+    def paginate_list_identity_pools(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListIdentityPoolsInputDict],
+    ) -> ItemPaginator[
+        _models.ListIdentityPoolsOutput, _models.IdentityPoolShortDescription
+    ]:
+        """
+        Iterates the pages of the ListIdentityPools operation.
+
+        Takes the same request as `list_identity_pools`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListIdentityPoolsOutput` pages.
+        """
+
+    def paginate_list_identity_pools(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListIdentityPoolsOutput, _models.IdentityPoolShortDescription
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_IDENTITY_POOLS, args, kwargs),
+                _models.LIST_IDENTITY_POOLS,
+            ),
+            self.list_identity_pools,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("identity_pools",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_tags_for_resource(
         self,
         request: _models.ListTagsForResourceInput
@@ -1196,13 +1261,7 @@ class CognitoIdentityClient(Client[CognitoIdentityConfig]):
 
     def _post_setup(self, config: CognitoIdentityConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -1210,3 +1269,18 @@ class CognitoIdentityClient(Client[CognitoIdentityConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: CognitoIdentityConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "Cognito_Identity"
+    _sdk_version = __version__

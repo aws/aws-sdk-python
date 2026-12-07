@@ -80,8 +80,6 @@ _ST = "StartTime"
 _sTt = "startTime"
 _UT = "UpdateTime"
 _uT = "updateTime"
-_ETI = "ExportTaskId"
-_eTI = "exportTaskId"
 _CC = "CurrencyCode"
 _cC = "currencyCode"
 _PCr = "ProductCode"
@@ -194,18 +192,6 @@ _NTex = "NextToken"
 _Attr = "Attribute"
 _MR = "MaxResults"
 _nT = "nextToken"
-_DETI = "DescribeExportTasksInput"
-_cDETR = "com.amazonaws.ec2#DescribeExportTasksRequest"
-_ETIx = "ExportTaskIds"
-_ETL = "ExportTaskList"
-_DETO = "DescribeExportTasksOutput"
-_cDETRo = "com.amazonaws.ec2#DescribeExportTasksResult"
-_ETxp = "ExportTasks"
-_ETSxp = "ExportTaskSet"
-_eTSx = "exportTaskSet"
-_DET = "DescribeExportTasks"
-_FLIIL = "FastLaunchImageIdList"
-_DFLIRMR = "DescribeFastLaunchImagesRequestMaxResults"
 _DFLII = "DescribeFastLaunchImagesInput"
 _cDFLIR = "com.amazonaws.ec2#DescribeFastLaunchImagesRequest"
 _IIma = "ImageIds"
@@ -467,6 +453,7 @@ _HRI = "HostReservationId"
 _HRIS = "HostReservationIdSet"
 _DHRI = "DescribeHostReservationsInput"
 _cDHRR = "com.amazonaws.ec2#DescribeHostReservationsRequest"
+_RHIS = "ResponseHostIdSet"
 _HRSo = "HostReservationSet"
 _DHROe = "DescribeHostReservationsOutput"
 _cDHRRo = "com.amazonaws.ec2#DescribeHostReservationsResult"
@@ -475,57 +462,6 @@ _DHR = "DescribeHostReservations"
 
 FPGA_IMAGE_ID: StaticSchema = (3, n0, _FII, 0)
 
-DESCRIBE_EXPORT_TASKS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DETI,
-    {_sSI: _cDETR, _sm: None},
-    (_Fil, _ETIx),
-    (
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.EXPORT_TASK_ID_STRING_LIST, {_aQN: _ETI, _sN: _eTI}),
-    ),
-)
-
-DESCRIBE_EXPORT_TASKS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DETO,
-    {_sSI: _cDETRo, _smit: None},
-    (_ETxp,),
-    ((lambda: EXPORT_TASK_LIST, {_aQN: _ETSxp, _sN: _eTSx}),),
-)
-
-DESCRIBE_EXPORT_TASKS: StaticOperationSchema = (
-    23,
-    n0,
-    _DET,
-    0,
-    DESCRIBE_EXPORT_TASKS_INPUT,
-    DESCRIBE_EXPORT_TASKS_OUTPUT,
-    (),
-)
-
-EXPORT_TASK_LIST: StaticSchema = (
-    16,
-    n0,
-    _ETL,
-    0,
-    (_me,),
-    ((lambda: schemas.EXPORT_TASK, {_sN: _i}),),
-)
-
-FAST_LAUNCH_IMAGE_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _FLIIL,
-    0,
-    (_me,),
-    ((lambda: schemas.IMAGE_ID, {_sN: _IIm}),),
-)
-
-DESCRIBE_FAST_LAUNCH_IMAGES_REQUEST_MAX_RESULTS: StaticSchema = (7, n0, _DFLIRMR, 0)
-
 DESCRIBE_FAST_LAUNCH_IMAGES_INPUT: StaticSchema = (
     18,
     n0,
@@ -533,9 +469,9 @@ DESCRIBE_FAST_LAUNCH_IMAGES_INPUT: StaticSchema = (
     {_sSI: _cDFLIR, _sm: None},
     (_IIma, _Fil, _MR, _NTex, _DR),
     (
-        (FAST_LAUNCH_IMAGE_ID_LIST, {_sN: _IIm}),
+        (lambda: schemas.FAST_LAUNCH_IMAGE_ID_LIST, {_sN: _IIm}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (DESCRIBE_FAST_LAUNCH_IMAGES_REQUEST_MAX_RESULTS, 0),
+        (lambda: schemas.DESCRIBE_FAST_LAUNCH_IMAGES_REQUEST_MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1627,4 +1563,13 @@ DESCRIBE_HOST_RESERVATIONS: StaticOperationSchema = (
     DESCRIBE_HOST_RESERVATIONS_INPUT,
     DESCRIBE_HOST_RESERVATIONS_OUTPUT,
     (),
+)
+
+RESPONSE_HOST_ID_SET: StaticSchema = (
+    16,
+    n0,
+    _RHIS,
+    0,
+    (_me,),
+    ((lambda: schemas.STRING, {_sN: _i}),),
 )

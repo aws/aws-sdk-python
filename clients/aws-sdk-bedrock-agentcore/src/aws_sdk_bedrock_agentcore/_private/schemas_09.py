@@ -30,8 +30,8 @@ _sH = "smithy.api#httpHeader"
 _sT = "smithy.api#idempotencyToken"
 _sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
-_smithy = "smithy.api#http"
-_smithyap = "smithy.api#default"
+_smithya = "smithy.api#http"
+_smithyapi = "smithy.api#default"
 _cTl = "clientToken"
 _va = "value"
 _x = "x"
@@ -257,7 +257,7 @@ LIST_SESSIONS_INPUT: StaticSchema = (
     (
         (lambda: schemas.MEMORY_ID, 9),
         (lambda: schemas.ACTOR_ID, 9),
-        (lambda: schemas.MAX_RESULTS, {_smithyap: 100}),
+        (lambda: schemas.MAX_RESULTS, {_smithyapi: 100}),
         (lambda: schemas.PAGINATION_TOKEN, 0),
         (lambda: schemas.SESSION_FILTER, 0),
     ),
@@ -277,7 +277,7 @@ LIST_SESSIONS: StaticOperationSchema = (
     n0,
     _LS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/memories/{memoryId}/actor/{actorId}/sessions"}
         )
     },
@@ -314,7 +314,7 @@ SEARCH_CRITERIA: StaticSchema = (
     (
         (lambda: schemas.SENSITIVE_STRING, 1),
         (lambda: schemas.MEMORY_STRATEGY_ID, 0),
-        (7, {_smithyap: 10}),
+        (7, {_smithyapi: 10}),
         (lambda: schemas.MEMORY_METADATA_FILTER_LIST, 0),
     ),
 )
@@ -331,7 +331,7 @@ RETRIEVE_MEMORY_RECORDS_INPUT: StaticSchema = (
         (lambda: schemas.NAMESPACE, 0),
         (SEARCH_CRITERIA, 1),
         (lambda: schemas.PAGINATION_TOKEN, 0),
-        (lambda: schemas.MAX_RESULTS, {_smithyap: 100}),
+        (lambda: schemas.MAX_RESULTS, {_smithyapi: 100}),
     ),
 )
 
@@ -352,7 +352,7 @@ RETRIEVE_MEMORY_RECORDS: StaticOperationSchema = (
     n0,
     _RMR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/memories/{memoryId}/retrieve"}
         )
     },
@@ -394,7 +394,7 @@ START_MEMORY_EXTRACTION_JOB: StaticOperationSchema = (
     n0,
     _SMEJ,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/memories/{memoryId}/extractionJobs/start"}
         )
     },
@@ -544,7 +544,7 @@ CREATE_PAYMENT_INSTRUMENT: StaticOperationSchema = (
     n0,
     _CPIr,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 201, "method": "POST", "uri": "/payments/createPaymentInstrument"}
         )
     },
@@ -635,7 +635,7 @@ DELETE_PAYMENT_INSTRUMENT: StaticOperationSchema = (
     n0,
     _DPI,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/deletePaymentInstrument"}
         )
     },
@@ -679,7 +679,7 @@ GET_PAYMENT_INSTRUMENT: StaticOperationSchema = (
     n0,
     _GPI,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/getPaymentInstrument"}
         )
     },
@@ -749,7 +749,7 @@ GET_PAYMENT_INSTRUMENT_BALANCE: StaticOperationSchema = (
     n0,
     _GPIB,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "code": 200,
                 "method": "POST",
@@ -813,7 +813,7 @@ LIST_PAYMENT_INSTRUMENTS: StaticOperationSchema = (
     n0,
     _LPI,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/listPaymentInstruments"}
         )
     },
@@ -888,7 +888,7 @@ AUTHORIZE_PAYMENT_INTENT: StaticOperationSchema = (
     n0,
     _API,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/authorizePaymentIntent"}
         )
     },

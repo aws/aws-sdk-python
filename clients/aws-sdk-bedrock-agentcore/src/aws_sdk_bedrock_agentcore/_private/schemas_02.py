@@ -38,11 +38,11 @@ _sT = "smithy.api#idempotencyToken"
 _sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
-_smithy = "smithy.api#http"
+_smithya = "smithy.api#http"
 _XATI = "X-Amzn-Trace-Id"
 _tP = "traceParent"
 _t = "traceparent"
-_smithyap = "smithy.api#default"
+_smithyapi = "smithy.api#default"
 _COMPLETED = "COMPLETED"
 _cTl = "clientToken"
 _bEI = "batchEvaluationId"
@@ -254,7 +254,7 @@ START_BROWSER_SESSION_INPUT: StaticSchema = (
         (3, {_sH: _t}),
         (3, 9),
         (lambda: schemas.NAME, 0),
-        (lambda: schemas.BROWSER_SESSION_TIMEOUT, {_smithyap: 3600}),
+        (lambda: schemas.BROWSER_SESSION_TIMEOUT, {_smithyapi: 3600}),
         (lambda: schemas.VIEW_PORT, 0),
         (lambda: schemas.BROWSER_EXTENSIONS, 0),
         (lambda: schemas.BROWSER_PROFILE_CONFIGURATION, 0),
@@ -285,7 +285,7 @@ START_BROWSER_SESSION: StaticOperationSchema = (
     n0,
     _SBS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/browsers/{browserIdentifier}/sessions/start",
@@ -339,7 +339,7 @@ STOP_BROWSER_SESSION: StaticOperationSchema = (
     n0,
     _SBSt,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/browsers/{browserIdentifier}/sessions/stop",
@@ -411,7 +411,7 @@ UPDATE_BROWSER_STREAM: StaticOperationSchema = (
     n0,
     _UBS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/browsers/{browserIdentifier}/sessions/streams/update",
@@ -461,7 +461,7 @@ DELETE_CAPACITY_PROVIDER_SESSION: StaticOperationSchema = (
     n0,
     _DCPS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/capacity-providers/{capacityProviderId}/sessions/{sessionId}",
@@ -530,7 +530,7 @@ GET_CODE_INTERPRETER_SESSION: StaticOperationSchema = (
     n0,
     _GCIS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/code-interpreters/{codeInterpreterIdentifier}/sessions/get",
@@ -588,7 +588,7 @@ LIST_CODE_INTERPRETER_SESSIONS: StaticOperationSchema = (
     n0,
     _LCIS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/code-interpreters/{codeInterpreterIdentifier}/sessions/list",
@@ -643,7 +643,7 @@ START_CODE_INTERPRETER_SESSION_INPUT: StaticSchema = (
         (3, {_sH: _t}),
         (3, 9),
         (lambda: schemas.NAME, 0),
-        (CODE_INTERPRETER_SESSION_TIMEOUT, {_smithyap: 900}),
+        (CODE_INTERPRETER_SESSION_TIMEOUT, {_smithyapi: 900}),
         (lambda: schemas.CERTIFICATES, 0),
         (lambda: schemas.TOOLS_FILE_SYSTEM_CONFIGURATIONS, 0),
         (lambda: schemas.CLIENT_TOKEN, 2),
@@ -668,7 +668,7 @@ START_CODE_INTERPRETER_SESSION: StaticOperationSchema = (
     n0,
     _SCIS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/code-interpreters/{codeInterpreterIdentifier}/sessions/start",
@@ -722,7 +722,7 @@ STOP_CODE_INTERPRETER_SESSION: StaticOperationSchema = (
     n0,
     _SCISt,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/code-interpreters/{codeInterpreterIdentifier}/sessions/stop",
@@ -773,7 +773,7 @@ COMPLETE_RESOURCE_TOKEN_AUTH: StaticOperationSchema = (
     n0,
     _CRTA,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"uri": "/identities/CompleteResourceTokenAuth", "method": "POST"}
         )
     },
@@ -880,7 +880,7 @@ CREATE_AB_TEST: StaticOperationSchema = (
     23,
     n0,
     _CABT,
-    {_smithy: MappingProxyType({"method": "POST", "uri": "/ab-tests", "code": 202})},
+    {_smithya: MappingProxyType({"method": "POST", "uri": "/ab-tests", "code": 202})},
     CREATE_AB_TEST_INPUT,
     CREATE_AB_TEST_OUTPUT,
     (
@@ -921,7 +921,7 @@ DELETE_AB_TEST: StaticOperationSchema = (
     n0,
     _DABT,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "DELETE", "uri": "/ab-tests/{abTestId}", "code": 202}
         )
     },
@@ -965,7 +965,7 @@ DELETE_BATCH_EVALUATION: StaticOperationSchema = (
     n0,
     _DBE,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/evaluations/batch-evaluate/{batchEvaluationId}",
@@ -1011,7 +1011,7 @@ DELETE_DATASET_GENERATION: StaticOperationSchema = (
     n0,
     _DDG,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/datasets/{datasetId}/generations/{generationId}",
@@ -1072,7 +1072,7 @@ DELETE_RECOMMENDATION: StaticOperationSchema = (
     n0,
     _DR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/recommendations/{recommendationId}",

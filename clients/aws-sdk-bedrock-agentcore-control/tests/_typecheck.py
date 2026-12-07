@@ -2810,7 +2810,7 @@ _params_23: BrowserEnterprisePolicyDict = {"location": _}
 _params_24: BrowserNetworkConfigurationDict = {}
 _params_25: BrowserSigningConfigInputDict = {}
 _params_26: BuildLifecycleHooksDict = {}
-_params_27: CapacityProviderConfigurationDict = {"capacity_provider_arn": _}
+_params_27: CapacityProviderConfigurationDict = {}
 _params_28: CapacityProviderVolumeConfigurationDict = {
     "volume_name": _,
     "mount_path": _,

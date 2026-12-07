@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator, Paginator
+from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import KinesisConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -82,14 +83,12 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class KinesisClient(Client[KinesisConfig]):
+class KinesisClient(AwsClient[KinesisConfig]):
     """
     Amazon Kinesis Data Streams is a serverless data streaming service that
     ingests data once and fans it out to multiple consumer applications for
     real-time processing.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def acknowledge_dead_letter_queue_records(
@@ -936,6 +935,78 @@ class KinesisClient(Client[KinesisConfig]):
         )
 
     @_overload
+    def wait_until_channel_active(
+        self,
+        request: _models.DescribeChannelInput | _models.DescribeChannelInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeChannelOutput | None: ...
+
+    @_overload
+    def wait_until_channel_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeChannelInputDict],
+    ) -> _models.DescribeChannelOutput | None:
+        """
+        Polls `describe_channel` until the ChannelActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeChannelOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_channel_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeChannelOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CHANNEL, args, kwargs),
+                _models.DESCRIBE_CHANNEL,
+            ),
+            _models.DESCRIBE_CHANNEL,
+            self.describe_channel,
+            "ChannelActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_limits(
         self,
         request: _models.DescribeLimitsInput | _models.DescribeLimitsInputDict,
@@ -1091,6 +1162,150 @@ class KinesisClient(Client[KinesisConfig]):
             _models.DESCRIBE_STREAM,
             [],
             plugins,
+        )
+
+    @_overload
+    def wait_until_stream_exists(
+        self,
+        request: _models.DescribeStreamInput | _models.DescribeStreamInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStreamOutput | None: ...
+
+    @_overload
+    def wait_until_stream_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStreamInputDict],
+    ) -> _models.DescribeStreamOutput | None:
+        """
+        Polls `describe_stream` until the StreamExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStreamOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stream_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStreamOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STREAM, args, kwargs),
+                _models.DESCRIBE_STREAM,
+            ),
+            _models.DESCRIBE_STREAM,
+            self.describe_stream,
+            "StreamExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_stream_not_exists(
+        self,
+        request: _models.DescribeStreamInput | _models.DescribeStreamInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeStreamOutput | None: ...
+
+    @_overload
+    def wait_until_stream_not_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeStreamInputDict],
+    ) -> _models.DescribeStreamOutput | None:
+        """
+        Polls `describe_stream` until the StreamNotExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 10.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeStreamOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_stream_not_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeStreamOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_STREAM, args, kwargs),
+                _models.DESCRIBE_STREAM,
+            ),
+            _models.DESCRIBE_STREAM,
+            self.describe_stream,
+            "StreamNotExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -1658,6 +1873,67 @@ class KinesisClient(Client[KinesisConfig]):
         )
 
     @_overload
+    def paginate_list_channels(
+        self,
+        request: _models.ListChannelsInput | _models.ListChannelsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListChannelsOutput, _models.ChannelSummary]: ...
+
+    @_overload
+    def paginate_list_channels(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListChannelsInputDict],
+    ) -> ItemPaginator[_models.ListChannelsOutput, _models.ChannelSummary]:
+        """
+        Iterates the pages of the ListChannels operation.
+
+        Takes the same request as `list_channels`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListChannelsOutput` pages.
+        """
+
+    def paginate_list_channels(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListChannelsOutput, _models.ChannelSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CHANNELS, args, kwargs),
+                _models.LIST_CHANNELS,
+            ),
+            self.list_channels,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("channel_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_queues(
         self,
         request: _models.ListQueuesInput | _models.ListQueuesInputDict,
@@ -1701,6 +1977,67 @@ class KinesisClient(Client[KinesisConfig]):
             _models.LIST_QUEUES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_queues(
+        self,
+        request: _models.ListQueuesInput | _models.ListQueuesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListQueuesOutput, _models.QueueSummary]: ...
+
+    @_overload
+    def paginate_list_queues(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListQueuesInputDict],
+    ) -> ItemPaginator[_models.ListQueuesOutput, _models.QueueSummary]:
+        """
+        Iterates the pages of the ListQueues operation.
+
+        Takes the same request as `list_queues`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListQueuesOutput` pages.
+        """
+
+    def paginate_list_queues(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListQueuesOutput, _models.QueueSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_QUEUES, args, kwargs),
+                _models.LIST_QUEUES,
+            ),
+            self.list_queues,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("queue_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1809,6 +2146,67 @@ class KinesisClient(Client[KinesisConfig]):
         )
 
     @_overload
+    def paginate_list_stream_consumers(
+        self,
+        request: _models.ListStreamConsumersInput
+        | _models.ListStreamConsumersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListStreamConsumersOutput]: ...
+
+    @_overload
+    def paginate_list_stream_consumers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStreamConsumersInputDict],
+    ) -> Paginator[_models.ListStreamConsumersOutput]:
+        """
+        Iterates the pages of the ListStreamConsumers operation.
+
+        Takes the same request as `list_stream_consumers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStreamConsumersOutput` pages.
+        """
+
+    def paginate_list_stream_consumers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListStreamConsumersOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_STREAM_CONSUMERS, args, kwargs),
+                _models.LIST_STREAM_CONSUMERS,
+            ),
+            self.list_stream_consumers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_streams(
         self,
         request: _models.ListStreamsInput | _models.ListStreamsInputDict,
@@ -1864,6 +2262,66 @@ class KinesisClient(Client[KinesisConfig]):
             _models.LIST_STREAMS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_streams(
+        self,
+        request: _models.ListStreamsInput | _models.ListStreamsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListStreamsOutput]: ...
+
+    @_overload
+    def paginate_list_streams(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListStreamsInputDict],
+    ) -> Paginator[_models.ListStreamsOutput]:
+        """
+        Iterates the pages of the ListStreams operation.
+
+        Takes the same request as `list_streams`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListStreamsOutput` pages.
+        """
+
+    def paginate_list_streams(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListStreamsOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_STREAMS, args, kwargs),
+                _models.LIST_STREAMS,
+            ),
+            self.list_streams,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3582,13 +4040,7 @@ class KinesisClient(Client[KinesisConfig]):
 
     def _post_setup(self, config: KinesisConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -3596,3 +4048,18 @@ class KinesisClient(Client[KinesisConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: KinesisConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "Kinesis"
+    _sdk_version = __version__

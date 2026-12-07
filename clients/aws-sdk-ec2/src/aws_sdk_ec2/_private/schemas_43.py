@@ -1531,5 +1531,3 @@ GROUP_BY: StaticSchema = (
 )
 
 GROUP_BY_SET: StaticSchema = (16, n0, _GBS, 0, (_me,), ((GROUP_BY, {_sN: _i}),))
-
-MAX_RESULTS: StaticSchema = (7, n0, _MR, 0)

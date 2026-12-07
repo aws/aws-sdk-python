@@ -243,6 +243,7 @@ _fre = "frequencies"
 _LGNP = "LogGroupNamePrefix"
 _LGNPL = "LogGroupNamePrefixList"
 _LGN = "LogGroupName"
+_LGNL = "LogGroupNamesList"
 
 MODIFY_SELF_MANAGED_CONFIGURATION: StaticSchema = (
     18,
@@ -1181,3 +1182,5 @@ LOG_GROUP_NAME_PREFIX_LIST: StaticSchema = (
 )
 
 LOG_GROUP_NAME: StaticSchema = (3, n0, _LGN, 0)
+
+LOG_GROUP_NAMES_LIST: StaticSchema = (16, n0, _LGNL, 0, (_mem,), ((LOG_GROUP_NAME, 0),))

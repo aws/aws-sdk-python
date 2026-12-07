@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator
+from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncECSConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -114,7 +115,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncECSClient(AsyncClient[AsyncECSConfig]):
+class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
     """
     Amazon Elastic Container Service (Amazon ECS) is a highly scalable,
     fast, container management service. It makes it easy to run, stop, and
@@ -135,8 +136,6 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
     your own cluster management and configuration management systems. You
     also don't need to worry about scaling your management infrastructure.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def associate_gateway_with_cluster(
@@ -1660,6 +1659,78 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
         )
 
     @_overload
+    async def wait_until_daemon_active(
+        self,
+        request: _models.DescribeDaemonInput | _models.DescribeDaemonInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDaemonOutput | None: ...
+
+    @_overload
+    async def wait_until_daemon_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDaemonInputDict],
+    ) -> _models.DescribeDaemonOutput | None:
+        """
+        Polls `describe_daemon` until the DaemonActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeDaemonOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_daemon_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDaemonOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DAEMON, args, kwargs),
+                _models.DESCRIBE_DAEMON,
+            ),
+            _models.DESCRIBE_DAEMON,
+            self.describe_daemon,
+            "DaemonActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def describe_daemon_deployments(
         self,
         request: _models.DescribeDaemonDeploymentsInput
@@ -1704,6 +1775,152 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
             _models.DESCRIBE_DAEMON_DEPLOYMENTS,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_daemon_deployment_stopped(
+        self,
+        request: _models.DescribeDaemonDeploymentsInput
+        | _models.DescribeDaemonDeploymentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDaemonDeploymentsOutput | None: ...
+
+    @_overload
+    async def wait_until_daemon_deployment_stopped(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDaemonDeploymentsInputDict],
+    ) -> _models.DescribeDaemonDeploymentsOutput | None:
+        """
+        Polls `describe_daemon_deployments` until the DaemonDeploymentStopped waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeDaemonDeploymentsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_daemon_deployment_stopped(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDaemonDeploymentsOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DAEMON_DEPLOYMENTS, args, kwargs),
+                _models.DESCRIBE_DAEMON_DEPLOYMENTS,
+            ),
+            _models.DESCRIBE_DAEMON_DEPLOYMENTS,
+            self.describe_daemon_deployments,
+            "DaemonDeploymentStopped",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_daemon_deployment_successful(
+        self,
+        request: _models.DescribeDaemonDeploymentsInput
+        | _models.DescribeDaemonDeploymentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDaemonDeploymentsOutput | None: ...
+
+    @_overload
+    async def wait_until_daemon_deployment_successful(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDaemonDeploymentsInputDict],
+    ) -> _models.DescribeDaemonDeploymentsOutput | None:
+        """
+        Polls `describe_daemon_deployments` until the DaemonDeploymentSuccessful waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeDaemonDeploymentsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_daemon_deployment_successful(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDaemonDeploymentsOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DAEMON_DEPLOYMENTS, args, kwargs),
+                _models.DESCRIBE_DAEMON_DEPLOYMENTS,
+            ),
+            _models.DESCRIBE_DAEMON_DEPLOYMENTS,
+            self.describe_daemon_deployments,
+            "DaemonDeploymentSuccessful",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -1796,6 +2013,156 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
             _models.DESCRIBE_DAEMON_TASK_DEFINITION,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_daemon_task_definition_active(
+        self,
+        request: _models.DescribeDaemonTaskDefinitionInput
+        | _models.DescribeDaemonTaskDefinitionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDaemonTaskDefinitionOutput | None: ...
+
+    @_overload
+    async def wait_until_daemon_task_definition_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDaemonTaskDefinitionInputDict],
+    ) -> _models.DescribeDaemonTaskDefinitionOutput | None:
+        """
+        Polls `describe_daemon_task_definition` until the DaemonTaskDefinitionActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeDaemonTaskDefinitionOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_daemon_task_definition_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDaemonTaskDefinitionOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DAEMON_TASK_DEFINITION, args, kwargs
+                ),
+                _models.DESCRIBE_DAEMON_TASK_DEFINITION,
+            ),
+            _models.DESCRIBE_DAEMON_TASK_DEFINITION,
+            self.describe_daemon_task_definition,
+            "DaemonTaskDefinitionActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_daemon_task_definition_deleted(
+        self,
+        request: _models.DescribeDaemonTaskDefinitionInput
+        | _models.DescribeDaemonTaskDefinitionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDaemonTaskDefinitionOutput | None: ...
+
+    @_overload
+    async def wait_until_daemon_task_definition_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDaemonTaskDefinitionInputDict],
+    ) -> _models.DescribeDaemonTaskDefinitionOutput | None:
+        """
+        Polls `describe_daemon_task_definition` until the DaemonTaskDefinitionDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeDaemonTaskDefinitionOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_daemon_task_definition_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDaemonTaskDefinitionOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DAEMON_TASK_DEFINITION, args, kwargs
+                ),
+                _models.DESCRIBE_DAEMON_TASK_DEFINITION,
+            ),
+            _models.DESCRIBE_DAEMON_TASK_DEFINITION,
+            self.describe_daemon_task_definition,
+            "DaemonTaskDefinitionDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -2124,6 +2491,150 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
         )
 
     @_overload
+    async def wait_until_services_inactive(
+        self,
+        request: _models.DescribeServicesInput | _models.DescribeServicesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeServicesOutput | None: ...
+
+    @_overload
+    async def wait_until_services_inactive(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeServicesInputDict],
+    ) -> _models.DescribeServicesOutput | None:
+        """
+        Polls `describe_services` until the ServicesInactive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 600.
+
+        Returns:
+            The matching `DescribeServicesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_services_inactive(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeServicesOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SERVICES, args, kwargs),
+                _models.DESCRIBE_SERVICES,
+            ),
+            _models.DESCRIBE_SERVICES,
+            self.describe_services,
+            "ServicesInactive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_services_stable(
+        self,
+        request: _models.DescribeServicesInput | _models.DescribeServicesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeServicesOutput | None: ...
+
+    @_overload
+    async def wait_until_services_stable(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeServicesInputDict],
+    ) -> _models.DescribeServicesOutput | None:
+        """
+        Polls `describe_services` until the ServicesStable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 600.
+
+        Returns:
+            The matching `DescribeServicesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_services_stable(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeServicesOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SERVICES, args, kwargs),
+                _models.DESCRIBE_SERVICES,
+            ),
+            _models.DESCRIBE_SERVICES,
+            self.describe_services,
+            "ServicesStable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def describe_task_definition(
         self,
         request: _models.DescribeTaskDefinitionInput
@@ -2218,6 +2729,150 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
             _models.DESCRIBE_TASKS,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_tasks_running(
+        self,
+        request: _models.DescribeTasksInput | _models.DescribeTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeTasksOutput | None: ...
+
+    @_overload
+    async def wait_until_tasks_running(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeTasksInputDict],
+    ) -> _models.DescribeTasksOutput | None:
+        """
+        Polls `describe_tasks` until the TasksRunning waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 6.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 600.
+
+        Returns:
+            The matching `DescribeTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_tasks_running(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeTasksOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TASKS, args, kwargs),
+                _models.DESCRIBE_TASKS,
+            ),
+            _models.DESCRIBE_TASKS,
+            self.describe_tasks,
+            "TasksRunning",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_tasks_stopped(
+        self,
+        request: _models.DescribeTasksInput | _models.DescribeTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeTasksOutput | None: ...
+
+    @_overload
+    async def wait_until_tasks_stopped(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeTasksInputDict],
+    ) -> _models.DescribeTasksOutput | None:
+        """
+        Polls `describe_tasks` until the TasksStopped waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 6.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 600.
+
+        Returns:
+            The matching `DescribeTasksOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_tasks_stopped(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeTasksOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TASKS, args, kwargs),
+                _models.DESCRIBE_TASKS,
+            ),
+            _models.DESCRIBE_TASKS,
+            self.describe_tasks,
+            "TasksStopped",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -2493,6 +3148,68 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
         )
 
     @_overload
+    def paginate_list_account_settings(
+        self,
+        request: _models.ListAccountSettingsInput
+        | _models.ListAccountSettingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListAccountSettingsOutput, _models.Setting]: ...
+
+    @_overload
+    def paginate_list_account_settings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAccountSettingsInputDict],
+    ) -> AsyncItemPaginator[_models.ListAccountSettingsOutput, _models.Setting]:
+        """
+        Iterates the pages of the ListAccountSettings operation.
+
+        Takes the same request as `list_account_settings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAccountSettingsOutput` pages.
+        """
+
+    def paginate_list_account_settings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListAccountSettingsOutput, _models.Setting]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACCOUNT_SETTINGS, args, kwargs),
+                _models.LIST_ACCOUNT_SETTINGS,
+            ),
+            self.list_account_settings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("settings",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_attributes(
         self,
         request: _models.ListAttributesInput | _models.ListAttributesInputDict,
@@ -2541,6 +3258,67 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
         )
 
     @_overload
+    def paginate_list_attributes(
+        self,
+        request: _models.ListAttributesInput | _models.ListAttributesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListAttributesOutput, _models.Attribute]: ...
+
+    @_overload
+    def paginate_list_attributes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAttributesInputDict],
+    ) -> AsyncItemPaginator[_models.ListAttributesOutput, _models.Attribute]:
+        """
+        Iterates the pages of the ListAttributes operation.
+
+        Takes the same request as `list_attributes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAttributesOutput` pages.
+        """
+
+    def paginate_list_attributes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListAttributesOutput, _models.Attribute]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ATTRIBUTES, args, kwargs),
+                _models.LIST_ATTRIBUTES,
+            ),
+            self.list_attributes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("attributes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_clusters(
         self,
         request: _models.ListClustersInput | _models.ListClustersInputDict,
@@ -2579,6 +3357,67 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
             _models.LIST_CLUSTERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_clusters(
+        self,
+        request: _models.ListClustersInput | _models.ListClustersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListClustersOutput, str]: ...
+
+    @_overload
+    def paginate_list_clusters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListClustersInputDict],
+    ) -> AsyncItemPaginator[_models.ListClustersOutput, str]:
+        """
+        Iterates the pages of the ListClusters operation.
+
+        Takes the same request as `list_clusters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListClustersOutput` pages.
+        """
+
+    def paginate_list_clusters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListClustersOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CLUSTERS, args, kwargs),
+                _models.LIST_CLUSTERS,
+            ),
+            self.list_clusters,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("cluster_arns",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2626,6 +3465,68 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
             _models.LIST_CONTAINER_INSTANCES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_container_instances(
+        self,
+        request: _models.ListContainerInstancesInput
+        | _models.ListContainerInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListContainerInstancesOutput, str]: ...
+
+    @_overload
+    def paginate_list_container_instances(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListContainerInstancesInputDict],
+    ) -> AsyncItemPaginator[_models.ListContainerInstancesOutput, str]:
+        """
+        Iterates the pages of the ListContainerInstances operation.
+
+        Takes the same request as `list_container_instances`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListContainerInstancesOutput` pages.
+        """
+
+    def paginate_list_container_instances(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListContainerInstancesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CONTAINER_INSTANCES, args, kwargs),
+                _models.LIST_CONTAINER_INSTANCES,
+            ),
+            self.list_container_instances,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("container_instance_arns",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2803,6 +3704,79 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
         )
 
     @_overload
+    def paginate_list_gateway_cluster_associations(
+        self,
+        request: _models.ListGatewayClusterAssociationsInput
+        | _models.ListGatewayClusterAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayClusterAssociationsOutput,
+        _models.GatewayClusterAssociationSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_gateway_cluster_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGatewayClusterAssociationsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayClusterAssociationsOutput,
+        _models.GatewayClusterAssociationSummary,
+    ]:
+        """
+        Iterates the pages of the ListGatewayClusterAssociations operation.
+
+        Takes the same request as `list_gateway_cluster_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGatewayClusterAssociationsOutput` pages.
+        """
+
+    def paginate_list_gateway_cluster_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayClusterAssociationsOutput,
+        _models.GatewayClusterAssociationSummary,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_GATEWAY_CLUSTER_ASSOCIATIONS, args, kwargs
+                ),
+                _models.LIST_GATEWAY_CLUSTER_ASSOCIATIONS,
+            ),
+            self.list_gateway_cluster_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("gateway_cluster_associations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_gateway_routes(
         self,
         request: _models.ListGatewayRoutesInput | _models.ListGatewayRoutesInputDict,
@@ -2849,6 +3823,73 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
         )
 
     @_overload
+    def paginate_list_gateway_routes(
+        self,
+        request: _models.ListGatewayRoutesInput | _models.ListGatewayRoutesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayRoutesOutput, _models.GatewayRouteSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_gateway_routes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGatewayRoutesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayRoutesOutput, _models.GatewayRouteSummary
+    ]:
+        """
+        Iterates the pages of the ListGatewayRoutes operation.
+
+        Takes the same request as `list_gateway_routes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGatewayRoutesOutput` pages.
+        """
+
+    def paginate_list_gateway_routes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayRoutesOutput, _models.GatewayRouteSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GATEWAY_ROUTES, args, kwargs),
+                _models.LIST_GATEWAY_ROUTES,
+            ),
+            self.list_gateway_routes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("gateway_routes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_gateways(
         self,
         request: _models.ListGatewaysInput | _models.ListGatewaysInputDict,
@@ -2890,6 +3931,67 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
             _models.LIST_GATEWAYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_gateways(
+        self,
+        request: _models.ListGatewaysInput | _models.ListGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListGatewaysOutput, _models.GatewaySummary]: ...
+
+    @_overload
+    def paginate_list_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGatewaysInputDict],
+    ) -> AsyncItemPaginator[_models.ListGatewaysOutput, _models.GatewaySummary]:
+        """
+        Iterates the pages of the ListGateways operation.
+
+        Takes the same request as `list_gateways`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGatewaysOutput` pages.
+        """
+
+    def paginate_list_gateways(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGatewaysOutput, _models.GatewaySummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GATEWAYS, args, kwargs),
+                _models.LIST_GATEWAYS,
+            ),
+            self.list_gateways,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("gateways",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2985,6 +4087,67 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
         )
 
     @_overload
+    def paginate_list_services(
+        self,
+        request: _models.ListServicesInput | _models.ListServicesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListServicesOutput, str]: ...
+
+    @_overload
+    def paginate_list_services(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListServicesInputDict],
+    ) -> AsyncItemPaginator[_models.ListServicesOutput, str]:
+        """
+        Iterates the pages of the ListServices operation.
+
+        Takes the same request as `list_services`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListServicesOutput` pages.
+        """
+
+    def paginate_list_services(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListServicesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SERVICES, args, kwargs),
+                _models.LIST_SERVICES,
+            ),
+            self.list_services,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("service_arns",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_services_by_namespace(
         self,
         request: _models.ListServicesByNamespaceInput
@@ -3031,6 +4194,68 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
             _models.LIST_SERVICES_BY_NAMESPACE,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_services_by_namespace(
+        self,
+        request: _models.ListServicesByNamespaceInput
+        | _models.ListServicesByNamespaceInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListServicesByNamespaceOutput, str]: ...
+
+    @_overload
+    def paginate_list_services_by_namespace(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListServicesByNamespaceInputDict],
+    ) -> AsyncItemPaginator[_models.ListServicesByNamespaceOutput, str]:
+        """
+        Iterates the pages of the ListServicesByNamespace operation.
+
+        Takes the same request as `list_services_by_namespace`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListServicesByNamespaceOutput` pages.
+        """
+
+    def paginate_list_services_by_namespace(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListServicesByNamespaceOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SERVICES_BY_NAMESPACE, args, kwargs),
+                _models.LIST_SERVICES_BY_NAMESPACE,
+            ),
+            self.list_services_by_namespace,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("service_arns",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3125,6 +4350,68 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
         )
 
     @_overload
+    def paginate_list_task_definition_families(
+        self,
+        request: _models.ListTaskDefinitionFamiliesInput
+        | _models.ListTaskDefinitionFamiliesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListTaskDefinitionFamiliesOutput, str]: ...
+
+    @_overload
+    def paginate_list_task_definition_families(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTaskDefinitionFamiliesInputDict],
+    ) -> AsyncItemPaginator[_models.ListTaskDefinitionFamiliesOutput, str]:
+        """
+        Iterates the pages of the ListTaskDefinitionFamilies operation.
+
+        Takes the same request as `list_task_definition_families`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTaskDefinitionFamiliesOutput` pages.
+        """
+
+    def paginate_list_task_definition_families(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListTaskDefinitionFamiliesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TASK_DEFINITION_FAMILIES, args, kwargs),
+                _models.LIST_TASK_DEFINITION_FAMILIES,
+            ),
+            self.list_task_definition_families,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("families",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_task_definitions(
         self,
         request: _models.ListTaskDefinitionsInput
@@ -3166,6 +4453,68 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
             _models.LIST_TASK_DEFINITIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_task_definitions(
+        self,
+        request: _models.ListTaskDefinitionsInput
+        | _models.ListTaskDefinitionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListTaskDefinitionsOutput, str]: ...
+
+    @_overload
+    def paginate_list_task_definitions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTaskDefinitionsInputDict],
+    ) -> AsyncItemPaginator[_models.ListTaskDefinitionsOutput, str]:
+        """
+        Iterates the pages of the ListTaskDefinitions operation.
+
+        Takes the same request as `list_task_definitions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTaskDefinitionsOutput` pages.
+        """
+
+    def paginate_list_task_definitions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListTaskDefinitionsOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TASK_DEFINITIONS, args, kwargs),
+                _models.LIST_TASK_DEFINITIONS,
+            ),
+            self.list_task_definitions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("task_definition_arns",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3211,6 +4560,66 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
             _models.LIST_TASKS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_tasks(
+        self,
+        request: _models.ListTasksInput | _models.ListTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListTasksOutput, str]: ...
+
+    @_overload
+    def paginate_list_tasks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTasksInputDict],
+    ) -> AsyncItemPaginator[_models.ListTasksOutput, str]:
+        """
+        Iterates the pages of the ListTasks operation.
+
+        Takes the same request as `list_tasks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTasksOutput` pages.
+        """
+
+    def paginate_list_tasks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListTasksOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TASKS, args, kwargs), _models.LIST_TASKS
+            ),
+            self.list_tasks,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("task_arns",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4889,13 +6298,7 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
 
     async def _post_setup(self, config: AsyncECSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -4903,3 +6306,18 @@ class AsyncECSClient(AsyncClient[AsyncECSConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncECSConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "ECS"
+    _sdk_version = __version__

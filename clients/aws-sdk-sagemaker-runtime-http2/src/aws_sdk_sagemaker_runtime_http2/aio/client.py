@@ -5,15 +5,15 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
 from smithy_core.aio.eventstream import AsyncDuplexEventStream
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from ..models import (
     InvokeEndpointWithBidirectionalStreamOutput,
     RequestStreamEvent,
@@ -21,16 +21,15 @@ from ..models import (
     _ResponseStreamEventDeserializer,
 )
 from .config import AsyncSageMakerRuntimeHTTP2Config, Plugin
-from .user_agent import aws_user_agent_plugin
 
 
 logger = logging.getLogger(__name__)
 
 
-class AsyncSageMakerRuntimeHTTP2Client(AsyncClient[AsyncSageMakerRuntimeHTTP2Config]):
+class AsyncSageMakerRuntimeHTTP2Client(
+    AsyncAwsClient[AsyncSageMakerRuntimeHTTP2Config]
+):
     """The Amazon SageMaker AI runtime HTTP/2 API."""
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def invoke_endpoint_with_bidirectional_stream(
@@ -133,13 +132,7 @@ class AsyncSageMakerRuntimeHTTP2Client(AsyncClient[AsyncSageMakerRuntimeHTTP2Con
 
     async def _post_setup(self, config: AsyncSageMakerRuntimeHTTP2Config) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -147,3 +140,18 @@ class AsyncSageMakerRuntimeHTTP2Client(AsyncClient[AsyncSageMakerRuntimeHTTP2Con
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncSageMakerRuntimeHTTP2Config
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "SageMaker_Runtime_HTTP2"
+    _sdk_version = __version__

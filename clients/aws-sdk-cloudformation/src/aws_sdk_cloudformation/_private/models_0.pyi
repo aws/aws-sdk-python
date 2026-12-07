@@ -4,9 +4,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -367,12 +367,12 @@ class AfterValueFrom(UnknownEnumMixin, StrEnum):
 class AlreadyExistsException(ServiceError, _SerdeShape):
     """The resource with the name requested already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -511,9 +511,9 @@ class BatchDescribeTypeConfigurationsInput(_SerdeShape):
 class BatchDescribeTypeConfigurationsInputDict(TypedDict, total=False):
     """Dictionary form of `BatchDescribeTypeConfigurationsInput`."""
 
-    type_configuration_identifiers: Required[
-        Sequence[TypeConfigurationIdentifier | TypeConfigurationIdentifierDict]
-    ]
+    type_configuration_identifiers: (
+        Sequence[TypeConfigurationIdentifier | TypeConfigurationIdentifierDict] | None
+    )
     """The list of identifiers for the desired extension configurations."""
 
 @dataclass(kw_only=True)
@@ -586,7 +586,7 @@ class CancelUpdateStackInput(_SerdeShape):
 class CancelUpdateStackInputDict(TypedDict, total=False):
     """Dictionary form of `CancelUpdateStackInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """
     Note:
         If you don't pass a parameter to `StackName`, the API returns a
@@ -637,12 +637,12 @@ class Category(UnknownEnumMixin, StrEnum):
 class CFNRegistryException(ServiceError, _SerdeShape):
     """An error occurred during a CloudFormation registry operation."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -757,12 +757,12 @@ class ChangeSetNotFoundException(ServiceError, _SerdeShape):
     sets for a stack, use the `ListChangeSets` operation.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class ChangeSetStatus(UnknownEnumMixin, StrEnum):
@@ -853,12 +853,12 @@ class ConcurrentResourcesLimitExceededException(ServiceError, _SerdeShape):
     be updated or deleted.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -974,7 +974,7 @@ class ContinueUpdateRollbackInput(_SerdeShape):
 class ContinueUpdateRollbackInputDict(TypedDict, total=False):
     """Dictionary form of `ContinueUpdateRollbackInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """
     The name or the unique ID of the stack that you want to continue rolling
     back.
@@ -1397,7 +1397,7 @@ class CreateChangeSetInput(_SerdeShape):
 class CreateChangeSetInputDict(TypedDict, total=False):
     """Dictionary form of `CreateChangeSetInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """
     The name or the unique ID of the stack for which you are creating a
     change set. CloudFormation generates the change set by comparing this
@@ -1580,7 +1580,7 @@ class CreateChangeSetInputDict(TypedDict, total=False):
     propagates these tags to resources in the stack. You can specify a
     maximum of 50 tags.
     """
-    change_set_name: Required[str]
+    change_set_name: str | None
     """
     The name of the change set. The name must be unique among all change
     sets that are associated with the specified stack.
@@ -1715,12 +1715,12 @@ class CreateChangeSetOutput(_SerdeShape):
 class CreatedButModifiedException(ServiceError, _SerdeShape):
     """The specified resource exists, but has been changed."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1759,7 +1759,7 @@ class CreateGeneratedTemplateInputDict(TypedDict, total=False):
     resources. Resources can be added to the template using the
     `UpdateGeneratedTemplate` API action.
     """
-    generated_template_name: Required[str]
+    generated_template_name: str | None
     """The name assigned to the generated template."""
     stack_name: str | None
     """
@@ -2067,7 +2067,7 @@ class CreateStackInput(_SerdeShape):
 class CreateStackInputDict(TypedDict, total=False):
     """Dictionary form of `CreateStackInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """
     The name that's associated with the stack. The name must be unique in
     the Region in which you are creating the stack.
@@ -2445,7 +2445,7 @@ class CreateStackInstancesInput(_SerdeShape):
 class CreateStackInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `CreateStackInstancesInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name or unique ID of the StackSet that you want to create stack
     instances from.
@@ -2465,7 +2465,7 @@ class CreateStackInstancesInputDict(TypedDict, total=False):
 
     You can specify `Accounts` or `DeploymentTargets`, but not both.
     """
-    regions: Required[Sequence[str]]
+    regions: Sequence[str] | None
     """
     The names of one or more Amazon Web Services Regions where you want to
     create stack instances using the specified Amazon Web Services accounts.
@@ -2605,7 +2605,7 @@ class CreateStackRefactorInputDict(TypedDict, total=False):
     The mappings for the stack resource `Source` and stack resource
     `Destination`.
     """
-    stack_definitions: Required[Sequence[StackDefinition | StackDefinitionDict]]
+    stack_definitions: Sequence[StackDefinition | StackDefinitionDict] | None
     """The stacks being refactored."""
 
 @dataclass(kw_only=True)
@@ -2888,7 +2888,7 @@ class CreateStackSetInput(_SerdeShape):
 class CreateStackSetInputDict(TypedDict, total=False):
     """Dictionary form of `CreateStackSetInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name to associate with the StackSet. The name must be unique in the
     Region where you create your StackSet.
@@ -3258,7 +3258,7 @@ class DeleteChangeSetInput(_SerdeShape):
 class DeleteChangeSetInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteChangeSetInput`."""
 
-    change_set_name: Required[str]
+    change_set_name: str | None
     """
     The name or Amazon Resource Name (ARN) of the change set that you want
     to delete.
@@ -3291,7 +3291,7 @@ class DeleteGeneratedTemplateInput(_SerdeShape):
 class DeleteGeneratedTemplateInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteGeneratedTemplateInput`."""
 
-    generated_template_name: Required[str]
+    generated_template_name: str | None
     """The name or Amazon Resource Name (ARN) of a generated template."""
 
 @dataclass(kw_only=True)
@@ -3374,7 +3374,7 @@ class DeleteStackInput(_SerdeShape):
 class DeleteStackInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteStackInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """The name or the unique stack ID that's associated with the stack."""
     retain_resources: Sequence[str] | None
     """
@@ -3515,7 +3515,7 @@ class DeleteStackInstancesInput(_SerdeShape):
 class DeleteStackInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteStackInstancesInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name or unique ID of the StackSet that you want to delete stack
     instances for.
@@ -3534,7 +3534,7 @@ class DeleteStackInstancesInputDict(TypedDict, total=False):
 
     You can specify `Accounts` or `DeploymentTargets`, but not both.
     """
-    regions: Required[Sequence[str]]
+    regions: Sequence[str] | None
     """
     The Amazon Web Services Regions where you want to delete StackSet
     instances.
@@ -3543,7 +3543,7 @@ class DeleteStackInstancesInputDict(TypedDict, total=False):
         StackSetOperationPreferences | StackSetOperationPreferencesDict | None
     )
     """Preferences for how CloudFormation performs this StackSet operation."""
-    retain_stacks: Required[bool]
+    retain_stacks: bool | None
     """
     Removes the stack instances from the specified StackSet, but doesn't
     delete the stacks. You can't reassociate a retained stack or add an
@@ -3649,7 +3649,7 @@ class DeleteStackSetInput(_SerdeShape):
 class DeleteStackSetInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteStackSetInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name or unique ID of the StackSet that you're deleting. You can
     obtain this value by running ListStackSets.
@@ -4022,7 +4022,7 @@ class DescribeChangeSetHooksInput(_SerdeShape):
 class DescribeChangeSetHooksInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeChangeSetHooksInput`."""
 
-    change_set_name: Required[str]
+    change_set_name: str | None
     """
     The name or Amazon Resource Name (ARN) of the change set that you want
     to describe.
@@ -4097,7 +4097,7 @@ class DescribeChangeSetInput(_SerdeShape):
 class DescribeChangeSetInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeChangeSetInput`."""
 
-    change_set_name: Required[str]
+    change_set_name: str | None
     """
     The name or Amazon Resource Name (ARN) of the change set that you want
     to describe.
@@ -4359,7 +4359,7 @@ class DescribeGeneratedTemplateInput(_SerdeShape):
 class DescribeGeneratedTemplateInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeGeneratedTemplateInput`."""
 
-    generated_template_name: Required[str]
+    generated_template_name: str | None
     """The name or Amazon Resource Name (ARN) of a generated template."""
 
 @dataclass(kw_only=True)
@@ -4556,7 +4556,7 @@ class DescribeResourceScanInput(_SerdeShape):
 class DescribeResourceScanInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeResourceScanInput`."""
 
-    resource_scan_id: Required[str]
+    resource_scan_id: str | None
     """The Amazon Resource Name (ARN) of the resource scan."""
 
 @dataclass(kw_only=True)
@@ -4646,7 +4646,7 @@ class DescribeStackDriftDetectionStatusInput(_SerdeShape):
 class DescribeStackDriftDetectionStatusInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeStackDriftDetectionStatusInput`."""
 
-    stack_drift_detection_id: Required[str]
+    stack_drift_detection_id: str | None
     """
     The ID of the drift detection results of this operation.
 
@@ -4749,7 +4749,7 @@ class DescribeStackEventsInput(_SerdeShape):
 class DescribeStackEventsInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeStackEventsInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """
     The name or the unique stack ID that's associated with the stack, which
     aren't always interchangeable:
@@ -4824,17 +4824,17 @@ class DescribeStackInstanceInput(_SerdeShape):
 class DescribeStackInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeStackInstanceInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name or the unique stack ID of the StackSet that you want to get
     stack instance information for.
     """
-    stack_instance_account: Required[str]
+    stack_instance_account: str | None
     """
     The ID of an Amazon Web Services account that's associated with this
     stack instance.
     """
-    stack_instance_region: Required[str]
+    stack_instance_region: str | None
     """The name of a Region that's associated with this stack instance."""
     call_as: str | None
     """
@@ -4884,7 +4884,7 @@ class DescribeStackRefactorInput(_SerdeShape):
 class DescribeStackRefactorInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeStackRefactorInput`."""
 
-    stack_refactor_id: Required[str]
+    stack_refactor_id: str | None
     """
     The ID associated with the stack refactor created from the
     CreateStackRefactor action.
@@ -4966,7 +4966,7 @@ class DescribeStackResourceDriftsInput(_SerdeShape):
 class DescribeStackResourceDriftsInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeStackResourceDriftsInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """The name of the stack for which you want drift information."""
     stack_resource_drift_status_filters: Sequence[str] | None
     """
@@ -5054,7 +5054,7 @@ class DescribeStackResourceInput(_SerdeShape):
 class DescribeStackResourceInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeStackResourceInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """
     The name or the unique stack ID that's associated with the stack, which
     aren't always interchangeable:
@@ -5064,7 +5064,7 @@ class DescribeStackResourceInputDict(TypedDict, total=False):
 
     - Deleted stacks: You must specify the unique stack ID.
     """
-    logical_resource_id: Required[str]
+    logical_resource_id: str | None
     """The logical name of the resource as specified in the template."""
 
 @dataclass(kw_only=True)
@@ -5193,7 +5193,7 @@ class DescribeStackSetInput(_SerdeShape):
 class DescribeStackSetInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeStackSetInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """The name or unique ID of the StackSet whose description you want."""
     call_as: str | None
     """
@@ -5248,9 +5248,9 @@ class DescribeStackSetOperationInput(_SerdeShape):
 class DescribeStackSetOperationInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeStackSetOperationInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """The name or the unique stack ID of the StackSet for the stack operation."""
-    operation_id: Required[str]
+    operation_id: str | None
     """The unique ID of the StackSet operation."""
     call_as: str | None
     """
@@ -5756,7 +5756,7 @@ class DescribeTypeRegistrationInput(_SerdeShape):
 class DescribeTypeRegistrationInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeTypeRegistrationInput`."""
 
-    registration_token: Required[str]
+    registration_token: str | None
     """
     The identifier for this registration request.
 
@@ -5811,7 +5811,7 @@ class DetectStackDriftInput(_SerdeShape):
 class DetectStackDriftInputDict(TypedDict, total=False):
     """Dictionary form of `DetectStackDriftInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """The name of the stack for which you want to detect drift."""
     logical_resource_ids: Sequence[str] | None
     """The logical names of any resources you want to use as filters."""
@@ -5848,9 +5848,9 @@ class DetectStackResourceDriftInput(_SerdeShape):
 class DetectStackResourceDriftInputDict(TypedDict, total=False):
     """Dictionary form of `DetectStackResourceDriftInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """The name of the stack to which the resource belongs."""
-    logical_resource_id: Required[str]
+    logical_resource_id: str | None
     """The logical name of the resource for which to return drift information."""
 
 @dataclass(kw_only=True)
@@ -5919,7 +5919,7 @@ class DetectStackSetDriftInput(_SerdeShape):
 class DetectStackSetDriftInputDict(TypedDict, total=False):
     """Dictionary form of `DetectStackSetDriftInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name of the StackSet on which to perform the drift detection
     operation.
@@ -6143,7 +6143,7 @@ class ExecuteChangeSetInput(_SerdeShape):
 class ExecuteChangeSetInputDict(TypedDict, total=False):
     """Dictionary form of `ExecuteChangeSetInput`."""
 
-    change_set_name: Required[str]
+    change_set_name: str | None
     """
     The name or Amazon Resource Name (ARN) of the change set that you want
     use to update the specified stack.
@@ -6217,7 +6217,7 @@ class ExecuteStackRefactorInput(_SerdeShape):
 class ExecuteStackRefactorInputDict(TypedDict, total=False):
     """Dictionary form of `ExecuteStackRefactorInput`."""
 
-    stack_refactor_id: Required[str]
+    stack_refactor_id: str | None
     """
     The ID associated with the stack refactor created from the
     CreateStackRefactor action.
@@ -6277,12 +6277,12 @@ class GeneratedTemplateDeletionPolicy(UnknownEnumMixin, StrEnum):
 class GeneratedTemplateNotFoundException(ServiceError, _SerdeShape):
     """The generated template was not found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class GeneratedTemplateResourceStatus(UnknownEnumMixin, StrEnum):
@@ -6339,7 +6339,7 @@ class GetGeneratedTemplateInputDict(TypedDict, total=False):
 
     - `YAML`
     """
-    generated_template_name: Required[str]
+    generated_template_name: str | None
     """
     The name or Amazon Resource Name (ARN) of the generated template. The
     format is
@@ -6488,7 +6488,7 @@ class GetStackPolicyInput(_SerdeShape):
 class GetStackPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `GetStackPolicyInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """
     The name or unique stack ID that's associated with the stack whose
     policy you want to get.
@@ -6822,12 +6822,12 @@ class HookInvocationPoint(UnknownEnumMixin, StrEnum):
 class HookResultNotFoundException(ServiceError, _SerdeShape):
     """The specified target doesn't have any requested Hook invocations."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -6979,7 +6979,7 @@ class ImportStacksToStackSetInput(_SerdeShape):
 class ImportStacksToStackSetInputDict(TypedDict, total=False):
     """Dictionary form of `ImportStacksToStackSetInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name of the StackSet. The name must be unique in the Region where
     you create your StackSet.
@@ -7050,12 +7050,12 @@ class InsufficientCapabilitiesException(ServiceError, _SerdeShape):
     specified in the Capabilities parameter.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7066,24 +7066,24 @@ class InvalidChangeSetStatusException(ServiceError, _SerdeShape):
     stack status might be `UPDATE_IN_PROGRESS`.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidOperationException(ServiceError, _SerdeShape):
     """The specified operation isn't valid."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7094,12 +7094,12 @@ class InvalidStateTransitionException(ServiceError, _SerdeShape):
     CloudFormation doesn't return this error to users.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7113,12 +7113,12 @@ class LimitExceededException(ServiceError, _SerdeShape):
     in the *CloudFormation User Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7139,7 +7139,7 @@ class ListChangeSetsInput(_SerdeShape):
 class ListChangeSetsInputDict(TypedDict, total=False):
     """Dictionary form of `ListChangeSetsInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """
     The name or the Amazon Resource Name (ARN) of the stack for which you
     want to list change sets.
@@ -7440,7 +7440,7 @@ class ListImportsInput(_SerdeShape):
 class ListImportsInputDict(TypedDict, total=False):
     """Dictionary form of `ListImportsInput`."""
 
-    export_name: Required[str]
+    export_name: str | None
     """
     The name of the exported output value. CloudFormation returns the stack
     names that are importing this value.
@@ -7501,11 +7501,11 @@ class ListResourceScanRelatedResourcesInput(_SerdeShape):
 class ListResourceScanRelatedResourcesInputDict(TypedDict, total=False):
     """Dictionary form of `ListResourceScanRelatedResourcesInput`."""
 
-    resource_scan_id: Required[str]
+    resource_scan_id: str | None
     """The Amazon Resource Name (ARN) of the resource scan."""
-    resources: Required[
-        Sequence[ScannedResourceIdentifier | ScannedResourceIdentifierDict]
-    ]
+    resources: (
+        Sequence[ScannedResourceIdentifier | ScannedResourceIdentifierDict] | None
+    )
     """
     The list of resources for which you want to get the related resources.
     Up to 100 resources can be provided.
@@ -7587,7 +7587,7 @@ class ListResourceScanResourcesInput(_SerdeShape):
 class ListResourceScanResourcesInputDict(TypedDict, total=False):
     """Dictionary form of `ListResourceScanResourcesInput`."""
 
-    resource_scan_id: Required[str]
+    resource_scan_id: str | None
     """The Amazon Resource Name (ARN) of the resource scan."""
     resource_identifier: str | None
     """
@@ -7777,7 +7777,7 @@ class ListStackInstanceResourceDriftsInput(_SerdeShape):
 class ListStackInstanceResourceDriftsInputDict(TypedDict, total=False):
     """Dictionary form of `ListStackInstanceResourceDriftsInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name or unique ID of the StackSet that you want to list drifted
     resources for.
@@ -7809,14 +7809,14 @@ class ListStackInstanceResourceDriftsInputDict(TypedDict, total=False):
 
     - `NOT_CHECKED`: CloudFormation doesn't currently return this value.
     """
-    stack_instance_account: Required[str]
+    stack_instance_account: str | None
     """
     The name of the Amazon Web Services account that you want to list
     resource drifts for.
     """
-    stack_instance_region: Required[str]
+    stack_instance_region: str | None
     """The name of the Region where you want to list resource drifts."""
-    operation_id: Required[str]
+    operation_id: str | None
     """The unique ID of the drift operation."""
     call_as: str | None
     """
@@ -7919,7 +7919,7 @@ class ListStackInstancesInput(_SerdeShape):
 class ListStackInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `ListStackInstancesInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name or unique ID of the StackSet that you want to list stack
     instances for.
@@ -8016,7 +8016,7 @@ class ListStackRefactorActionsInput(_SerdeShape):
 class ListStackRefactorActionsInputDict(TypedDict, total=False):
     """Dictionary form of `ListStackRefactorActionsInput`."""
 
-    stack_refactor_id: Required[str]
+    stack_refactor_id: str | None
     """
     The ID associated with the stack refactor created from the
     CreateStackRefactor action.
@@ -8160,7 +8160,7 @@ class ListStackResourcesInput(_SerdeShape):
 class ListStackResourcesInputDict(TypedDict, total=False):
     """Dictionary form of `ListStackResourcesInput`."""
 
-    stack_name: Required[str]
+    stack_name: str | None
     """
     The name or the unique stack ID that is associated with the stack, which
     aren't always interchangeable:
@@ -8240,7 +8240,7 @@ class ListStackSetAutoDeploymentTargetsInput(_SerdeShape):
 class ListStackSetAutoDeploymentTargetsInputDict(TypedDict, total=False):
     """Dictionary form of `ListStackSetAutoDeploymentTargetsInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name or unique ID of the StackSet that you want to get automatic
     deployment targets for.
@@ -8349,12 +8349,12 @@ class ListStackSetOperationResultsInput(_SerdeShape):
 class ListStackSetOperationResultsInputDict(TypedDict, total=False):
     """Dictionary form of `ListStackSetOperationResultsInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name or unique ID of the StackSet that you want to get operation
     results for.
     """
-    operation_id: Required[str]
+    operation_id: str | None
     """The ID of the StackSet operation."""
     next_token: str | None
     """
@@ -8462,7 +8462,7 @@ class ListStackSetOperationsInput(_SerdeShape):
 class ListStackSetOperationsInputDict(TypedDict, total=False):
     """Dictionary form of `ListStackSetOperationsInput`."""
 
-    stack_set_name: Required[str]
+    stack_set_name: str | None
     """
     The name or unique ID of the StackSet that you want to get operation
     summaries for.
@@ -9158,12 +9158,12 @@ class LoggingConfig(_SerdeShape):
 class LoggingConfigDict(TypedDict, total=False):
     """Dictionary form of `LoggingConfig`."""
 
-    log_role_arn: Required[str]
+    log_role_arn: str | None
     """
     The Amazon Resource Name (ARN) of the role that CloudFormation should
     assume when sending log entries to CloudWatch Logs.
     """
-    log_group_name: Required[str]
+    log_group_name: str | None
     """
     The Amazon CloudWatch Logs group to which CloudFormation sends error
     logging information when invoking the extension's handlers.
@@ -9260,12 +9260,12 @@ class ModuleInfo(_SerdeShape):
 class NameAlreadyExistsException(ServiceError, _SerdeShape):
     """The specified name is already in use."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class OnFailure(UnknownEnumMixin, StrEnum):
@@ -9356,12 +9356,12 @@ class OperationEvent(_SerdeShape):
 class OperationIdAlreadyExistsException(ServiceError, _SerdeShape):
     """The specified operation ID already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -9371,24 +9371,24 @@ class OperationInProgressException(ServiceError, _SerdeShape):
     operation can be performed for a stack set at a given time.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class OperationNotFoundException(ServiceError, _SerdeShape):
     """The specified ID refers to an operation that doesn't exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -9425,12 +9425,12 @@ class OperationStatusCheckFailedException(ServiceError, _SerdeShape):
     CloudFormation doesn't return this error to users.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class OperationType(UnknownEnumMixin, StrEnum):
@@ -9760,12 +9760,12 @@ class RecordHandlerProgressInput(_SerdeShape):
 class RecordHandlerProgressInputDict(TypedDict, total=False):
     """Dictionary form of `RecordHandlerProgressInput`."""
 
-    bearer_token: Required[str]
+    bearer_token: str | None
     """
     Reserved for use by the [CloudFormation
     CLI](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html).
     """
-    operation_status: Required[str]
+    operation_status: str | None
     """
     Reserved for use by the [CloudFormation
     CLI](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html).

@@ -205,6 +205,7 @@ _cUPMR = "com.amazonaws.bedrockagentcorecontrol#UpdatePaymentManagerRequest"
 _UPMO = "UpdatePaymentManagerOutput"
 _cUPMRo = "com.amazonaws.bedrockagentcorecontrol#UpdatePaymentManagerResponse"
 _UPM = "UpdatePaymentManager"
+_PEN = "PolicyEngineName"
 _PIPTI = "PolicyInformationProviderTemplateId"
 _PIPAKCP = "PolicyInformationProviderApiKeyCredentialProvider"
 _PIPIC = "PolicyInformationProviderIamCredentials"
@@ -216,6 +217,7 @@ _CPIPCr = "CreatePolicyInformationProviderConfigurations"
 _CPEI = "CreatePolicyEngineInput"
 _cCPER = "com.amazonaws.bedrockagentcorecontrol#CreatePolicyEngineRequest"
 _pIPC = "policyInformationProviderConfiguration"
+_PEA = "PolicyEngineArn"
 _pEI = "policyEngineId"
 _pEA = "policyEngineArn"
 _CPEO = "CreatePolicyEngineOutput"
@@ -1164,6 +1166,8 @@ UPDATE_PAYMENT_MANAGER: StaticOperationSchema = (
     ),
 )
 
+POLICY_ENGINE_NAME: StaticSchema = (3, n0, _PEN, 0)
+
 POLICY_INFORMATION_PROVIDER_TEMPLATE_ID: StaticSchema = (3, n0, _PIPTI, 0)
 
 POLICY_INFORMATION_PROVIDER_API_KEY_CREDENTIAL_PROVIDER: StaticSchema = (
@@ -1222,7 +1226,7 @@ CREATE_POLICY_ENGINE_INPUT: StaticSchema = (
     {_sSI: _cCPER, _smith: None},
     (_n, _d, _cT, _eKA, _t, _pIPC),
     (
-        (lambda: schemas.POLICY_ENGINE_NAME, 1),
+        (POLICY_ENGINE_NAME, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.CLIENT_TOKEN, 2),
         (lambda: schemas.KMS_KEY_ARN, 0),
@@ -1239,10 +1243,10 @@ CREATE_POLICY_ENGINE_OUTPUT: StaticSchema = (
     (_pEI, _n, _cA, _uA, _pEA, _st, _eKA, _d, _sRta, _pIPC),
     (
         (lambda: schemas.RESOURCE_ID, 1),
-        (lambda: schemas.POLICY_ENGINE_NAME, 1),
+        (POLICY_ENGINE_NAME, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.POLICY_ENGINE_ARN, 1),
+        (lambda: POLICY_ENGINE_ARN, 1),
         (lambda: schemas.POLICY_ENGINE_STATUS, 1),
         (lambda: schemas.KMS_KEY_ARN, 0),
         (lambda: schemas.DESCRIPTION, 0),
@@ -1272,3 +1276,5 @@ CREATE_POLICY_ENGINE: StaticOperationSchema = (
         lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )
+
+POLICY_ENGINE_ARN: StaticSchema = (3, n0, _PEA, 0)

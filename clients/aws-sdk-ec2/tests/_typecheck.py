@@ -6744,164 +6744,91 @@ _params_0: AcceleratorCountDict = {}
 _params_1: AcceleratorCountRequestDict = {}
 _params_2: AcceleratorTotalMemoryMiBDict = {}
 _params_3: AcceleratorTotalMemoryMiBRequestDict = {}
-_params_4: AcceptAddressTransferInputDict = {"address": _}
-_params_5: AcceptCapacityReservationBillingOwnershipInputDict = {
-    "capacity_reservation_id": _
-}
-_params_6: AcceptReservedInstancesExchangeQuoteInputDict = {"reserved_instance_ids": _}
-_params_7: AcceptTransitGatewayClientVpnAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
+_params_4: AcceptAddressTransferInputDict = {}
+_params_5: AcceptCapacityReservationBillingOwnershipInputDict = {}
+_params_6: AcceptReservedInstancesExchangeQuoteInputDict = {}
+_params_7: AcceptTransitGatewayClientVpnAttachmentInputDict = {}
 _params_8: AcceptTransitGatewayMulticastDomainAssociationsInputDict = {}
-_params_9: AcceptTransitGatewayPeeringAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_10: AcceptTransitGatewaySseConnectAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_11: AcceptTransitGatewayVpcAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_12: AcceptVpcEndpointConnectionsInputDict = {
-    "service_id": _,
-    "vpc_endpoint_ids": _,
-}
-_params_13: AcceptVpcPeeringConnectionInputDict = {"vpc_peering_connection_id": _}
+_params_9: AcceptTransitGatewayPeeringAttachmentInputDict = {}
+_params_10: AcceptTransitGatewaySseConnectAttachmentInputDict = {}
+_params_11: AcceptTransitGatewayVpcAttachmentInputDict = {}
+_params_12: AcceptVpcEndpointConnectionsInputDict = {}
+_params_13: AcceptVpcPeeringConnectionInputDict = {}
 _params_14: AccessScopePathRequestDict = {}
 _params_15: AddIpamOperatingRegionDict = {}
 _params_16: AddIpamOrganizationalUnitExclusionDict = {}
 _params_17: AdditionalKeyExchangeMethodsRequestListValueDict = {}
-_params_18: AddPrefixListEntryDict = {"cidr": _}
-_params_19: AdvertiseByoipCidrInputDict = {"cidr": _}
+_params_18: AddPrefixListEntryDict = {}
+_params_19: AdvertiseByoipCidrInputDict = {}
 _params_20: AllocateAddressInputDict = {}
 _params_21: AllocateHostsInputDict = {}
-_params_22: AllocateIpamPoolCidrInputDict = {"ipam_pool_id": _}
-_params_23: ApplySecurityGroupsToClientVpnTargetNetworkInputDict = {
-    "client_vpn_endpoint_id": _,
-    "vpc_id": _,
-    "security_group_ids": _,
-}
-_params_24: AsnAuthorizationContextDict = {"message": _, "signature": _}
-_params_25: AssignIpv6AddressesInputDict = {"network_interface_id": _}
-_params_26: AssignPrivateIpAddressesInputDict = {"network_interface_id": _}
-_params_27: AssignPrivateNatGatewayAddressInputDict = {"nat_gateway_id": _}
+_params_22: AllocateIpamPoolCidrInputDict = {}
+_params_23: ApplySecurityGroupsToClientVpnTargetNetworkInputDict = {}
+_params_24: AsnAuthorizationContextDict = {}
+_params_25: AssignIpv6AddressesInputDict = {}
+_params_26: AssignPrivateIpAddressesInputDict = {}
+_params_27: AssignPrivateNatGatewayAddressInputDict = {}
 _params_28: AssociateAddressInputDict = {}
-_params_29: AssociateApplicationStatusCheckInputDict = {
-    "application_status_check_id": _
-}
-_params_30: AssociateCapacityReservationBillingOwnerInputDict = {
-    "capacity_reservation_id": _,
-    "unused_reservation_billing_owner_id": _,
-}
-_params_31: AssociateClientVpnTargetNetworkInputDict = {"client_vpn_endpoint_id": _}
-_params_32: AssociateDhcpOptionsInputDict = {"dhcp_options_id": _, "vpc_id": _}
-_params_33: AssociateEnclaveCertificateIamRoleInputDict = {
-    "certificate_arn": _,
-    "role_arn": _,
-}
-_params_34: AssociateIamInstanceProfileInputDict = {
-    "iam_instance_profile": _,
-    "instance_id": _,
-}
-_params_35: AssociateInstanceEventWindowInputDict = {
-    "instance_event_window_id": _,
-    "association_target": _,
-}
-_params_36: AssociateIpamByoasnInputDict = {"asn": _, "cidr": _}
-_params_37: AssociateIpamResourceDiscoveryInputDict = {
-    "ipam_id": _,
-    "ipam_resource_discovery_id": _,
-}
-_params_38: AssociateKmsKeyIdInputDict = {"kms_key_id": _}
-_params_39: AssociateNatGatewayAddressInputDict = {
-    "nat_gateway_id": _,
-    "allocation_ids": _,
-}
-_params_40: AssociateNetworkingFlexCostAllocationPolicyInputDict = {"fca_policy_id": _}
-_params_41: AssociateRouteServerInputDict = {"route_server_id": _, "vpc_id": _}
-_params_42: AssociateRouteTableInputDict = {"route_table_id": _}
-_params_43: AssociateSecurityGroupVpcInputDict = {"group_id": _, "vpc_id": _}
-_params_44: AssociateSubnetCidrBlockInputDict = {"subnet_id": _}
-_params_45: AssociateTransitGatewayMulticastDomainInputDict = {
-    "transit_gateway_multicast_domain_id": _,
-    "transit_gateway_attachment_id": _,
-    "subnet_ids": _,
-}
-_params_46: AssociateTransitGatewayPolicyTableInputDict = {
-    "transit_gateway_policy_table_id": _,
-    "transit_gateway_attachment_id": _,
-}
-_params_47: AssociateTransitGatewayRouteTableInputDict = {
-    "transit_gateway_route_table_id": _,
-    "transit_gateway_attachment_id": _,
-}
-_params_48: AssociateTrunkInterfaceInputDict = {
-    "branch_interface_id": _,
-    "trunk_interface_id": _,
-}
-_params_49: AssociateVpcCidrBlockInputDict = {"vpc_id": _}
-_params_50: AthenaIntegrationDict = {
-    "integration_result_s3_destination_arn": _,
-    "partition_load_frequency": _,
-}
-_params_51: AttachClassicLinkVpcInputDict = {"instance_id": _, "vpc_id": _, "groups": _}
-_params_52: AttachImageWatermarkInputDict = {"image_id": _, "watermark_name": _}
-_params_53: AttachInternetGatewayInputDict = {"internet_gateway_id": _, "vpc_id": _}
-_params_54: AttachNetworkInterfaceInputDict = {
-    "network_interface_id": _,
-    "instance_id": _,
-    "device_index": _,
-}
-_params_55: AttachVerifiedAccessTrustProviderInputDict = {
-    "verified_access_instance_id": _,
-    "verified_access_trust_provider_id": _,
-}
-_params_56: AttachVolumeInputDict = {"device": _, "instance_id": _, "volume_id": _}
-_params_57: AttachVpnGatewayInputDict = {"vpc_id": _, "vpn_gateway_id": _}
+_params_29: AssociateApplicationStatusCheckInputDict = {}
+_params_30: AssociateCapacityReservationBillingOwnerInputDict = {}
+_params_31: AssociateClientVpnTargetNetworkInputDict = {}
+_params_32: AssociateDhcpOptionsInputDict = {}
+_params_33: AssociateEnclaveCertificateIamRoleInputDict = {}
+_params_34: AssociateIamInstanceProfileInputDict = {}
+_params_35: AssociateInstanceEventWindowInputDict = {}
+_params_36: AssociateIpamByoasnInputDict = {}
+_params_37: AssociateIpamResourceDiscoveryInputDict = {}
+_params_38: AssociateKmsKeyIdInputDict = {}
+_params_39: AssociateNatGatewayAddressInputDict = {}
+_params_40: AssociateNetworkingFlexCostAllocationPolicyInputDict = {}
+_params_41: AssociateRouteServerInputDict = {}
+_params_42: AssociateRouteTableInputDict = {}
+_params_43: AssociateSecurityGroupVpcInputDict = {}
+_params_44: AssociateSubnetCidrBlockInputDict = {}
+_params_45: AssociateTransitGatewayMulticastDomainInputDict = {}
+_params_46: AssociateTransitGatewayPolicyTableInputDict = {}
+_params_47: AssociateTransitGatewayRouteTableInputDict = {}
+_params_48: AssociateTrunkInterfaceInputDict = {}
+_params_49: AssociateVpcCidrBlockInputDict = {}
+_params_50: AthenaIntegrationDict = {}
+_params_51: AttachClassicLinkVpcInputDict = {}
+_params_52: AttachImageWatermarkInputDict = {}
+_params_53: AttachInternetGatewayInputDict = {}
+_params_54: AttachNetworkInterfaceInputDict = {}
+_params_55: AttachVerifiedAccessTrustProviderInputDict = {}
+_params_56: AttachVolumeInputDict = {}
+_params_57: AttachVpnGatewayInputDict = {}
 _params_58: AttributeBooleanValueDict = {}
 _params_59: AttributeValueDict = {}
-_params_60: AuthorizeClientVpnIngressInputDict = {
-    "client_vpn_endpoint_id": _,
-    "target_network_cidr": _,
-}
-_params_61: AuthorizeSecurityGroupEgressInputDict = {"group_id": _}
+_params_60: AuthorizeClientVpnIngressInputDict = {}
+_params_61: AuthorizeSecurityGroupEgressInputDict = {}
 _params_62: AuthorizeSecurityGroupIngressInputDict = {}
 _params_63: AvailabilityZoneAddressDict = {}
 _params_64: BaselineEbsBandwidthMbpsDict = {}
 _params_65: BaselineEbsBandwidthMbpsRequestDict = {}
 _params_66: BaselinePerformanceFactorsDict = {}
 _params_67: BaselinePerformanceFactorsRequestDict = {}
-_params_68: BatchModifyIpamRoutingPolicyRegistrationsInputDict = {
-    "ipam_internet_registry_association_id": _,
-    "delta_json": _,
-}
+_params_68: BatchModifyIpamRoutingPolicyRegistrationsInputDict = {}
 _params_69: BlockDeviceMappingDict = {}
-_params_70: BundleInstanceInputDict = {"instance_id": _, "storage": _}
-_params_71: CancelBundleTaskInputDict = {"bundle_id": _}
-_params_72: CancelCapacityReservationFleetsInputDict = {
-    "capacity_reservation_fleet_ids": _
-}
-_params_73: CancelCapacityReservationInputDict = {"capacity_reservation_id": _}
-_params_74: CancelConversionTaskInputDict = {"conversion_task_id": _}
-_params_75: CancelDeclarativePoliciesReportInputDict = {"report_id": _}
-_params_76: CancelExportTaskInputDict = {"export_task_id": _}
-_params_77: CancelImageLaunchPermissionInputDict = {"image_id": _}
+_params_70: BundleInstanceInputDict = {}
+_params_71: CancelBundleTaskInputDict = {}
+_params_72: CancelCapacityReservationFleetsInputDict = {}
+_params_73: CancelCapacityReservationInputDict = {}
+_params_74: CancelConversionTaskInputDict = {}
+_params_75: CancelDeclarativePoliciesReportInputDict = {}
+_params_76: CancelExportTaskInputDict = {}
+_params_77: CancelImageLaunchPermissionInputDict = {}
 _params_78: CancelImportTaskInputDict = {}
-_params_79: CancelReservedInstancesListingInputDict = {
-    "reserved_instances_listing_id": _
-}
-_params_80: CancelSpotFleetRequestsInputDict = {
-    "spot_fleet_request_ids": _,
-    "terminate_instances": _,
-}
-_params_81: CancelSpotInstanceRequestsInputDict = {"spot_instance_request_ids": _}
+_params_79: CancelReservedInstancesListingInputDict = {}
+_params_80: CancelSpotFleetRequestsInputDict = {}
+_params_81: CancelSpotInstanceRequestsInputDict = {}
 _params_82: CapacityBlockInstanceTypePreferenceDict = {}
 _params_83: CapacityManagerConditionDict = {}
 _params_84: CapacityReservationOptionsRequestDict = {}
 _params_85: CapacityReservationSpecificationDict = {}
 _params_86: CapacityReservationTargetDict = {}
 _params_87: CertificateAuthenticationRequestDict = {}
-_params_88: CidrAuthorizationContextDict = {"message": _, "signature": _}
+_params_88: CidrAuthorizationContextDict = {}
 _params_89: ClassicLoadBalancerDict = {}
 _params_90: ClassicLoadBalancersConfigDict = {}
 _params_91: ClientConnectOptionsDict = {}
@@ -6911,549 +6838,274 @@ _params_94: ClientRouteEnforcementOptionsDict = {}
 _params_95: ClientVpnAuthenticationRequestDict = {}
 _params_96: ClientVpnTrustProviderRequestDict = {}
 _params_97: CloudWatchLogOptionsSpecificationDict = {}
-_params_98: ConfirmProductInstanceInputDict = {"instance_id": _, "product_code": _}
+_params_98: ConfirmProductInstanceInputDict = {}
 _params_99: ConnectionLogOptionsDict = {}
 _params_100: ConnectionTrackingSpecificationRequestDict = {}
-_params_101: CopyFpgaImageInputDict = {"source_fpga_image_id": _, "source_region": _}
-_params_102: CopyImageInputDict = {"name": _, "source_image_id": _, "source_region": _}
-_params_103: CopySnapshotInputDict = {"source_region": _, "source_snapshot_id": _}
-_params_104: CopyVolumesInputDict = {"source_volume_id": _}
+_params_101: CopyFpgaImageInputDict = {}
+_params_102: CopyImageInputDict = {}
+_params_103: CopySnapshotInputDict = {}
+_params_104: CopyVolumesInputDict = {}
 _params_105: CpuOptionsRequestDict = {}
 _params_106: CpuPerformanceFactorDict = {}
 _params_107: CpuPerformanceFactorRequestDict = {}
-_params_108: CreateApplicationStatusCheckInputDict = {"protocol": _, "port": _}
-_params_109: CreateCapacityManagerDataExportInputDict = {
-    "s3_bucket_name": _,
-    "schedule": _,
-    "output_format": _,
-}
-_params_110: CreateCapacityReservationBySplittingInputDict = {
-    "source_capacity_reservation_id": _,
-    "instance_count": _,
-}
-_params_111: CreateCapacityReservationCancellationQuoteInputDict = {
-    "capacity_reservation_id": _
-}
-_params_112: CreateCapacityReservationDateChangeQuoteInputDict = {
-    "capacity_reservation_id": _,
-    "new_start_date": _,
-}
-_params_113: CreateCapacityReservationFleetInputDict = {"total_target_capacity": _}
-_params_114: CreateCapacityReservationInputDict = {
-    "instance_type": _,
-    "instance_platform": _,
-    "instance_count": _,
-}
-_params_115: CreateCarrierGatewayInputDict = {"vpc_id": _}
-_params_116: CreateClientVpnEndpointInputDict = {
-    "server_certificate_arn": _,
-    "authentication_options": _,
-    "connection_log_options": _,
-}
-_params_117: CreateClientVpnRouteInputDict = {
-    "client_vpn_endpoint_id": _,
-    "destination_cidr_block": _,
-}
-_params_118: CreateCoipCidrInputDict = {"cidr": _, "coip_pool_id": _}
-_params_119: CreateCoipPoolInputDict = {"local_gateway_route_table_id": _}
-_params_120: CreateCustomerGatewayInputDict = {"type": _}
+_params_108: CreateApplicationStatusCheckInputDict = {}
+_params_109: CreateCapacityManagerDataExportInputDict = {}
+_params_110: CreateCapacityReservationBySplittingInputDict = {}
+_params_111: CreateCapacityReservationCancellationQuoteInputDict = {}
+_params_112: CreateCapacityReservationDateChangeQuoteInputDict = {}
+_params_113: CreateCapacityReservationFleetInputDict = {}
+_params_114: CreateCapacityReservationInputDict = {}
+_params_115: CreateCarrierGatewayInputDict = {}
+_params_116: CreateClientVpnEndpointInputDict = {}
+_params_117: CreateClientVpnRouteInputDict = {}
+_params_118: CreateCoipCidrInputDict = {}
+_params_119: CreateCoipPoolInputDict = {}
+_params_120: CreateCustomerGatewayInputDict = {}
 _params_121: CreateDefaultSubnetInputDict = {}
 _params_122: CreateDefaultVpcInputDict = {}
-_params_123: CreateDelegateMacVolumeOwnershipTaskInputDict = {
-    "instance_id": _,
-    "mac_credentials": _,
-}
-_params_124: CreateDhcpOptionsInputDict = {"dhcp_configurations": _}
-_params_125: CreateEgressOnlyInternetGatewayInputDict = {"vpc_id": _}
-_params_126: CreateFleetInputDict = {
-    "launch_template_configs": _,
-    "target_capacity_specification": _,
-}
-_params_127: CreateFlowLogsInputDict = {"resource_ids": _, "resource_type": _}
-_params_128: CreateFpgaImageInputDict = {"input_storage_location": _}
-_params_129: CreateImageInputDict = {"instance_id": _, "name": _}
-_params_130: CreateImageUsageReportInputDict = {"image_id": _, "resource_types": _}
-_params_131: CreateInstanceConnectEndpointInputDict = {"subnet_id": _}
+_params_123: CreateDelegateMacVolumeOwnershipTaskInputDict = {}
+_params_124: CreateDhcpOptionsInputDict = {}
+_params_125: CreateEgressOnlyInternetGatewayInputDict = {}
+_params_126: CreateFleetInputDict = {}
+_params_127: CreateFlowLogsInputDict = {}
+_params_128: CreateFpgaImageInputDict = {}
+_params_129: CreateImageInputDict = {}
+_params_130: CreateImageUsageReportInputDict = {}
+_params_131: CreateInstanceConnectEndpointInputDict = {}
 _params_132: CreateInstanceEventWindowInputDict = {}
-_params_133: CreateInstanceExportTaskInputDict = {
-    "instance_id": _,
-    "target_environment": _,
-    "export_to_s3_task": _,
-}
+_params_133: CreateInstanceExportTaskInputDict = {}
 _params_134: CreateInternetGatewayInputDict = {}
-_params_135: CreateInterruptibleCapacityReservationAllocationInputDict = {
-    "capacity_reservation_id": _,
-    "instance_count": _,
-}
-_params_136: CreateIpamExternalResourceVerificationTokenInputDict = {"ipam_id": _}
+_params_135: CreateInterruptibleCapacityReservationAllocationInputDict = {}
+_params_136: CreateIpamExternalResourceVerificationTokenInputDict = {}
 _params_137: CreateIpamInputDict = {}
-_params_138: CreateIpamInternetRegistryAssociationInputDict = {
-    "ipam_id": _,
-    "rir": _,
-    "organization_handle": _,
-}
-_params_139: CreateIpamPolicyInputDict = {"ipam_id": _}
-_params_140: CreateIpamPoolInputDict = {"ipam_scope_id": _, "address_family": _}
-_params_141: CreateIpamPrefixListResolverInputDict = {"ipam_id": _, "address_family": _}
-_params_142: CreateIpamPrefixListResolverTargetInputDict = {
-    "ipam_prefix_list_resolver_id": _,
-    "prefix_list_id": _,
-    "prefix_list_region": _,
-    "track_latest_version": _,
-}
+_params_138: CreateIpamInternetRegistryAssociationInputDict = {}
+_params_139: CreateIpamPolicyInputDict = {}
+_params_140: CreateIpamPoolInputDict = {}
+_params_141: CreateIpamPrefixListResolverInputDict = {}
+_params_142: CreateIpamPrefixListResolverTargetInputDict = {}
 _params_143: CreateIpamResourceDiscoveryInputDict = {}
-_params_144: CreateIpamRoutingPolicyRegistrationInputDict = {
-    "ipam_internet_registry_association_id": _,
-    "cidr": _,
-    "asns": _,
-}
-_params_145: CreateIpamScopeInputDict = {"ipam_id": _}
-_params_146: CreateKeyPairInputDict = {"key_name": _}
-_params_147: CreateLaunchTemplateInputDict = {
-    "launch_template_name": _,
-    "launch_template_data": _,
-}
-_params_148: CreateLaunchTemplateVersionInputDict = {"launch_template_data": _}
-_params_149: CreateLocalGatewayRouteInputDict = {"local_gateway_route_table_id": _}
-_params_150: CreateLocalGatewayRouteTableInputDict = {"local_gateway_id": _}
-_params_151: CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict = {
-    "local_gateway_route_table_id": _,
-    "local_gateway_virtual_interface_group_id": _,
-}
-_params_152: CreateLocalGatewayRouteTableVpcAssociationInputDict = {
-    "local_gateway_route_table_id": _,
-    "vpc_id": _,
-}
-_params_153: CreateLocalGatewayVirtualInterfaceGroupInputDict = {"local_gateway_id": _}
-_params_154: CreateLocalGatewayVirtualInterfaceInputDict = {
-    "local_gateway_virtual_interface_group_id": _,
-    "outpost_lag_id": _,
-    "vlan": _,
-    "local_address": _,
-    "peer_address": _,
-}
-_params_155: CreateMacSystemIntegrityProtectionModificationTaskInputDict = {
-    "instance_id": _,
-    "mac_system_integrity_protection_status": _,
-}
-_params_156: CreateManagedPrefixListInputDict = {
-    "prefix_list_name": _,
-    "max_entries": _,
-    "address_family": _,
-}
-_params_157: CreateMetricCategoryInputDict = {"metrics": _}
+_params_144: CreateIpamRoutingPolicyRegistrationInputDict = {}
+_params_145: CreateIpamScopeInputDict = {}
+_params_146: CreateKeyPairInputDict = {}
+_params_147: CreateLaunchTemplateInputDict = {}
+_params_148: CreateLaunchTemplateVersionInputDict = {}
+_params_149: CreateLocalGatewayRouteInputDict = {}
+_params_150: CreateLocalGatewayRouteTableInputDict = {}
+_params_151: CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict = {}
+_params_152: CreateLocalGatewayRouteTableVpcAssociationInputDict = {}
+_params_153: CreateLocalGatewayVirtualInterfaceGroupInputDict = {}
+_params_154: CreateLocalGatewayVirtualInterfaceInputDict = {}
+_params_155: CreateMacSystemIntegrityProtectionModificationTaskInputDict = {}
+_params_156: CreateManagedPrefixListInputDict = {}
+_params_157: CreateMetricCategoryInputDict = {}
 _params_158: CreateNatGatewayInputDict = {}
-_params_159: CreateNetworkAclEntryInputDict = {
-    "network_acl_id": _,
-    "rule_number": _,
-    "protocol": _,
-    "rule_action": _,
-    "egress": _,
-}
-_params_160: CreateNetworkAclInputDict = {"vpc_id": _}
-_params_161: CreateNetworkingFlexCostAllocationPolicyInputDict = {
-    "network_resource_type": _
-}
+_params_159: CreateNetworkAclEntryInputDict = {}
+_params_160: CreateNetworkAclInputDict = {}
+_params_161: CreateNetworkingFlexCostAllocationPolicyInputDict = {}
 _params_162: CreateNetworkInsightsAccessScopeInputDict = {}
-_params_163: CreateNetworkInsightsPathInputDict = {"source": _, "protocol": _}
-_params_164: CreateNetworkInterfaceInputDict = {"subnet_id": _}
-_params_165: CreateNetworkInterfacePermissionInputDict = {
-    "network_interface_id": _,
-    "permission": _,
-}
+_params_163: CreateNetworkInsightsPathInputDict = {}
+_params_164: CreateNetworkInterfaceInputDict = {}
+_params_165: CreateNetworkInterfacePermissionInputDict = {}
 _params_166: CreatePeeringConnectionOptionsRequestDict = {}
 _params_167: CreatePlacementGroupInputDict = {}
 _params_168: CreatePublicIpv4PoolInputDict = {}
-_params_169: CreateReplaceRootVolumeTaskInputDict = {"instance_id": _}
-_params_170: CreateReservedInstancesListingInputDict = {
-    "reserved_instances_id": _,
-    "instance_count": _,
-    "price_schedules": _,
-    "client_token": _,
-}
-_params_171: CreateRestoreImageTaskInputDict = {"bucket": _, "object_key": _}
-_params_172: CreateRouteInputDict = {"route_table_id": _}
-_params_173: CreateRouteServerEndpointInputDict = {"route_server_id": _, "subnet_id": _}
-_params_174: CreateRouteServerInputDict = {"amazon_side_asn": _}
-_params_175: CreateRouteServerPeerInputDict = {
-    "route_server_endpoint_id": _,
-    "peer_address": _,
-    "bgp_options": _,
-}
-_params_176: CreateRouteTableInputDict = {"vpc_id": _}
-_params_177: CreateSecondaryNetworkAclAssociationInputDict = {
-    "secondary_network_acl_id": _,
-    "secondary_subnet_id": _,
-}
-_params_178: CreateSecondaryNetworkAclEntriesInputDict = {
-    "entries": _,
-    "secondary_network_acl_id": _,
-}
-_params_179: CreateSecondaryNetworkAclInputDict = {"secondary_network_id": _}
-_params_180: CreateSecondaryNetworkInputDict = {"network_type": _}
-_params_181: CreateSecondarySubnetInputDict = {"secondary_network_id": _}
-_params_182: CreateSecurityGroupInputDict = {"description": _, "group_name": _}
-_params_183: CreateSnapshotInputDict = {"volume_id": _}
-_params_184: CreateSnapshotsInputDict = {"instance_specification": _}
-_params_185: CreateSpotDatafeedSubscriptionInputDict = {"bucket": _}
-_params_186: CreateStoreImageTaskInputDict = {"image_id": _, "bucket": _}
-_params_187: CreateSubnetCidrReservationInputDict = {
-    "subnet_id": _,
-    "cidr": _,
-    "reservation_type": _,
-}
-_params_188: CreateSubnetInputDict = {"vpc_id": _}
-_params_189: CreateTagsInputDict = {"resources": _, "tags": _}
+_params_169: CreateReplaceRootVolumeTaskInputDict = {}
+_params_170: CreateReservedInstancesListingInputDict = {}
+_params_171: CreateRestoreImageTaskInputDict = {}
+_params_172: CreateRouteInputDict = {}
+_params_173: CreateRouteServerEndpointInputDict = {}
+_params_174: CreateRouteServerInputDict = {}
+_params_175: CreateRouteServerPeerInputDict = {}
+_params_176: CreateRouteTableInputDict = {}
+_params_177: CreateSecondaryNetworkAclAssociationInputDict = {}
+_params_178: CreateSecondaryNetworkAclEntriesInputDict = {}
+_params_179: CreateSecondaryNetworkAclInputDict = {}
+_params_180: CreateSecondaryNetworkInputDict = {}
+_params_181: CreateSecondarySubnetInputDict = {}
+_params_182: CreateSecurityGroupInputDict = {}
+_params_183: CreateSnapshotInputDict = {}
+_params_184: CreateSnapshotsInputDict = {}
+_params_185: CreateSpotDatafeedSubscriptionInputDict = {}
+_params_186: CreateStoreImageTaskInputDict = {}
+_params_187: CreateSubnetCidrReservationInputDict = {}
+_params_188: CreateSubnetInputDict = {}
+_params_189: CreateTagsInputDict = {}
 _params_190: CreateTrafficMirrorFilterInputDict = {}
-_params_191: CreateTrafficMirrorFilterRuleInputDict = {
-    "traffic_mirror_filter_id": _,
-    "traffic_direction": _,
-    "rule_number": _,
-    "rule_action": _,
-    "destination_cidr_block": _,
-    "source_cidr_block": _,
-}
-_params_192: CreateTrafficMirrorSessionInputDict = {
-    "network_interface_id": _,
-    "traffic_mirror_target_id": _,
-    "traffic_mirror_filter_id": _,
-    "session_number": _,
-}
+_params_191: CreateTrafficMirrorFilterRuleInputDict = {}
+_params_192: CreateTrafficMirrorSessionInputDict = {}
 _params_193: CreateTrafficMirrorTargetInputDict = {}
-_params_194: CreateTransitGatewayConnectInputDict = {
-    "transport_transit_gateway_attachment_id": _,
-    "options": _,
-}
-_params_195: CreateTransitGatewayConnectPeerInputDict = {
-    "transit_gateway_attachment_id": _,
-    "peer_address": _,
-    "inside_cidr_blocks": _,
-}
-_params_196: CreateTransitGatewayConnectRequestOptionsDict = {"protocol": _}
+_params_194: CreateTransitGatewayConnectInputDict = {}
+_params_195: CreateTransitGatewayConnectPeerInputDict = {}
+_params_196: CreateTransitGatewayConnectRequestOptionsDict = {}
 _params_197: CreateTransitGatewayInputDict = {}
-_params_198: CreateTransitGatewayMeteringPolicyEntryInputDict = {
-    "transit_gateway_metering_policy_id": _,
-    "policy_rule_number": _,
-    "metered_account": _,
-}
-_params_199: CreateTransitGatewayMeteringPolicyInputDict = {"transit_gateway_id": _}
-_params_200: CreateTransitGatewayMulticastDomainInputDict = {"transit_gateway_id": _}
+_params_198: CreateTransitGatewayMeteringPolicyEntryInputDict = {}
+_params_199: CreateTransitGatewayMeteringPolicyInputDict = {}
+_params_200: CreateTransitGatewayMulticastDomainInputDict = {}
 _params_201: CreateTransitGatewayMulticastDomainRequestOptionsDict = {}
-_params_202: CreateTransitGatewayNetworkFunctionAttachmentInputDict = {
-    "transit_gateway_id": _,
-    "service_name": _,
-}
-_params_203: CreateTransitGatewayPeeringAttachmentInputDict = {
-    "transit_gateway_id": _,
-    "peer_transit_gateway_id": _,
-    "peer_account_id": _,
-    "peer_region": _,
-}
+_params_202: CreateTransitGatewayNetworkFunctionAttachmentInputDict = {}
+_params_203: CreateTransitGatewayPeeringAttachmentInputDict = {}
 _params_204: CreateTransitGatewayPeeringAttachmentRequestOptionsDict = {}
-_params_205: CreateTransitGatewayPolicyTableEntryInputDict = {
-    "transit_gateway_policy_table_id": _,
-    "policy_rule_number": _,
-    "target_route_table_id": _,
-}
-_params_206: CreateTransitGatewayPolicyTableInputDict = {"transit_gateway_id": _}
-_params_207: CreateTransitGatewayPrefixListReferenceInputDict = {
-    "transit_gateway_route_table_id": _,
-    "prefix_list_id": _,
-}
-_params_208: CreateTransitGatewayRouteInputDict = {
-    "destination_cidr_block": _,
-    "transit_gateway_route_table_id": _,
-}
-_params_209: CreateTransitGatewayRouteTableAnnouncementInputDict = {
-    "transit_gateway_route_table_id": _,
-    "peering_attachment_id": _,
-}
-_params_210: CreateTransitGatewayRouteTableInputDict = {"transit_gateway_id": _}
-_params_211: CreateTransitGatewayVpcAttachmentInputDict = {
-    "transit_gateway_id": _,
-    "vpc_id": _,
-    "subnet_ids": _,
-}
+_params_205: CreateTransitGatewayPolicyTableEntryInputDict = {}
+_params_206: CreateTransitGatewayPolicyTableInputDict = {}
+_params_207: CreateTransitGatewayPrefixListReferenceInputDict = {}
+_params_208: CreateTransitGatewayRouteInputDict = {}
+_params_209: CreateTransitGatewayRouteTableAnnouncementInputDict = {}
+_params_210: CreateTransitGatewayRouteTableInputDict = {}
+_params_211: CreateTransitGatewayVpcAttachmentInputDict = {}
 _params_212: CreateTransitGatewayVpcAttachmentRequestOptionsDict = {}
 _params_213: CreateVerifiedAccessEndpointCidrOptionsDict = {}
 _params_214: CreateVerifiedAccessEndpointEniOptionsDict = {}
-_params_215: CreateVerifiedAccessEndpointInputDict = {
-    "verified_access_group_id": _,
-    "endpoint_type": _,
-    "attachment_type": _,
-}
+_params_215: CreateVerifiedAccessEndpointInputDict = {}
 _params_216: CreateVerifiedAccessEndpointLoadBalancerOptionsDict = {}
 _params_217: CreateVerifiedAccessEndpointPortRangeDict = {}
 _params_218: CreateVerifiedAccessEndpointRdsOptionsDict = {}
-_params_219: CreateVerifiedAccessGroupInputDict = {"verified_access_instance_id": _}
+_params_219: CreateVerifiedAccessGroupInputDict = {}
 _params_220: CreateVerifiedAccessInstanceInputDict = {}
 _params_221: CreateVerifiedAccessNativeApplicationOidcOptionsDict = {}
 _params_222: CreateVerifiedAccessTrustProviderDeviceOptionsDict = {}
-_params_223: CreateVerifiedAccessTrustProviderInputDict = {
-    "trust_provider_type": _,
-    "policy_reference_name": _,
-}
+_params_223: CreateVerifiedAccessTrustProviderInputDict = {}
 _params_224: CreateVerifiedAccessTrustProviderOidcOptionsDict = {}
-_params_225: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict = {
-    "virtual_edge_network_gateway_id": _
-}
-_params_226: CreateVirtualEdgeNetworkGatewayInputDict = {"secondary_network_id": _}
-_params_227: CreateVirtualEdgeNetworkGatewayRoutesInputDict = {
-    "virtual_edge_network_gateway_route_table_id": _,
-    "routes": _,
-}
-_params_228: CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict = {
-    "virtual_edge_network_gateway_route_table_id": _,
-    "secondary_subnet_id": _,
-}
-_params_229: CreateVirtualEdgeNetworkGatewayRouteTableInputDict = {
-    "virtual_edge_network_gateway_id": _
-}
-_params_230: CreateVirtualEdgeNetworkRouteServerPeerInputDict = {
-    "amazon_side_asn": _,
-    "bgp_options": _,
-    "secondary_subnet_id": _,
-}
+_params_225: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict = {}
+_params_226: CreateVirtualEdgeNetworkGatewayInputDict = {}
+_params_227: CreateVirtualEdgeNetworkGatewayRoutesInputDict = {}
+_params_228: CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict = {}
+_params_229: CreateVirtualEdgeNetworkGatewayRouteTableInputDict = {}
+_params_230: CreateVirtualEdgeNetworkRouteServerPeerInputDict = {}
 _params_231: CreateVolumeInputDict = {}
 _params_232: CreateVolumePermissionDict = {}
 _params_233: CreateVolumePermissionModificationsDict = {}
-_params_234: CreateVpcBlockPublicAccessExclusionInputDict = {
-    "internet_gateway_exclusion_mode": _
-}
-_params_235: CreateVpcEncryptionControlInputDict = {"vpc_id": _}
-_params_236: CreateVpcEndpointConnectionNotificationInputDict = {
-    "connection_notification_arn": _,
-    "connection_events": _,
-}
-_params_237: CreateVpcEndpointInputDict = {"vpc_id": _}
+_params_234: CreateVpcBlockPublicAccessExclusionInputDict = {}
+_params_235: CreateVpcEncryptionControlInputDict = {}
+_params_236: CreateVpcEndpointConnectionNotificationInputDict = {}
+_params_237: CreateVpcEndpointInputDict = {}
 _params_238: CreateVpcEndpointServiceConfigurationInputDict = {}
 _params_239: CreateVpcInputDict = {}
-_params_240: CreateVpcPeeringConnectionInputDict = {"vpc_id": _}
-_params_241: CreateVpnConcentratorInputDict = {"type": _}
-_params_242: CreateVpnConnectionInputDict = {"customer_gateway_id": _, "type": _}
-_params_243: CreateVpnConnectionRouteInputDict = {
-    "destination_cidr_block": _,
-    "vpn_connection_id": _,
-}
-_params_244: CreateVpnGatewayInputDict = {"type": _}
+_params_240: CreateVpcPeeringConnectionInputDict = {}
+_params_241: CreateVpnConcentratorInputDict = {}
+_params_242: CreateVpnConnectionInputDict = {}
+_params_243: CreateVpnConnectionRouteInputDict = {}
+_params_244: CreateVpnGatewayInputDict = {}
 _params_245: CreationDateConditionRequestDict = {}
-_params_246: CreditSpecificationRequestDict = {"cpu_credits": _}
+_params_246: CreditSpecificationRequestDict = {}
 _params_247: CustomTagKeyValueRequestPairDict = {}
 _params_248: DataQueryDict = {}
-_params_249: DeleteApplicationStatusCheckInputDict = {"application_status_check_id": _}
-_params_250: DeleteCapacityManagerDataExportInputDict = {
-    "capacity_manager_data_export_id": _
-}
-_params_251: DeleteCarrierGatewayInputDict = {"carrier_gateway_id": _}
-_params_252: DeleteClientVpnEndpointAuthorizationPolicyInputDict = {
-    "client_vpn_endpoint_id": _
-}
-_params_253: DeleteClientVpnEndpointInputDict = {"client_vpn_endpoint_id": _}
-_params_254: DeleteClientVpnRouteInputDict = {
-    "client_vpn_endpoint_id": _,
-    "destination_cidr_block": _,
-}
-_params_255: DeleteCoipCidrInputDict = {"cidr": _, "coip_pool_id": _}
-_params_256: DeleteCoipPoolInputDict = {"coip_pool_id": _}
-_params_257: DeleteCustomerGatewayInputDict = {"customer_gateway_id": _}
-_params_258: DeleteDhcpOptionsInputDict = {"dhcp_options_id": _}
-_params_259: DeleteEgressOnlyInternetGatewayInputDict = {
-    "egress_only_internet_gateway_id": _
-}
-_params_260: DeleteFleetsInputDict = {"fleet_ids": _, "terminate_instances": _}
-_params_261: DeleteFlowLogsInputDict = {"flow_log_ids": _}
-_params_262: DeleteFpgaImageInputDict = {"fpga_image_id": _}
-_params_263: DeleteImageUsageReportInputDict = {"report_id": _}
-_params_264: DeleteInstanceConnectEndpointInputDict = {
-    "instance_connect_endpoint_id": _
-}
-_params_265: DeleteInstanceEventWindowInputDict = {"instance_event_window_id": _}
-_params_266: DeleteInternetGatewayInputDict = {"internet_gateway_id": _}
-_params_267: DeleteIpamExternalResourceVerificationTokenInputDict = {
-    "ipam_external_resource_verification_token_id": _
-}
-_params_268: DeleteIpamInputDict = {"ipam_id": _}
-_params_269: DeleteIpamInternetRegistryAssociationInputDict = {
-    "ipam_internet_registry_association_id": _
-}
-_params_270: DeleteIpamPolicyInputDict = {"ipam_policy_id": _}
-_params_271: DeleteIpamPoolInputDict = {"ipam_pool_id": _}
-_params_272: DeleteIpamPrefixListResolverInputDict = {"ipam_prefix_list_resolver_id": _}
-_params_273: DeleteIpamPrefixListResolverTargetInputDict = {
-    "ipam_prefix_list_resolver_target_id": _
-}
-_params_274: DeleteIpamResourceDiscoveryInputDict = {"ipam_resource_discovery_id": _}
-_params_275: DeleteIpamRoutingPolicyRegistrationInputDict = {
-    "ipam_internet_registry_association_id": _,
-    "cidr": _,
-}
-_params_276: DeleteIpamScopeInputDict = {"ipam_scope_id": _}
+_params_249: DeleteApplicationStatusCheckInputDict = {}
+_params_250: DeleteCapacityManagerDataExportInputDict = {}
+_params_251: DeleteCarrierGatewayInputDict = {}
+_params_252: DeleteClientVpnEndpointAuthorizationPolicyInputDict = {}
+_params_253: DeleteClientVpnEndpointInputDict = {}
+_params_254: DeleteClientVpnRouteInputDict = {}
+_params_255: DeleteCoipCidrInputDict = {}
+_params_256: DeleteCoipPoolInputDict = {}
+_params_257: DeleteCustomerGatewayInputDict = {}
+_params_258: DeleteDhcpOptionsInputDict = {}
+_params_259: DeleteEgressOnlyInternetGatewayInputDict = {}
+_params_260: DeleteFleetsInputDict = {}
+_params_261: DeleteFlowLogsInputDict = {}
+_params_262: DeleteFpgaImageInputDict = {}
+_params_263: DeleteImageUsageReportInputDict = {}
+_params_264: DeleteInstanceConnectEndpointInputDict = {}
+_params_265: DeleteInstanceEventWindowInputDict = {}
+_params_266: DeleteInternetGatewayInputDict = {}
+_params_267: DeleteIpamExternalResourceVerificationTokenInputDict = {}
+_params_268: DeleteIpamInputDict = {}
+_params_269: DeleteIpamInternetRegistryAssociationInputDict = {}
+_params_270: DeleteIpamPolicyInputDict = {}
+_params_271: DeleteIpamPoolInputDict = {}
+_params_272: DeleteIpamPrefixListResolverInputDict = {}
+_params_273: DeleteIpamPrefixListResolverTargetInputDict = {}
+_params_274: DeleteIpamResourceDiscoveryInputDict = {}
+_params_275: DeleteIpamRoutingPolicyRegistrationInputDict = {}
+_params_276: DeleteIpamScopeInputDict = {}
 _params_277: DeleteKeyPairInputDict = {}
 _params_278: DeleteLaunchTemplateInputDict = {}
-_params_279: DeleteLaunchTemplateVersionsInputDict = {"versions": _}
-_params_280: DeleteLocalGatewayRouteInputDict = {"local_gateway_route_table_id": _}
-_params_281: DeleteLocalGatewayRouteTableInputDict = {"local_gateway_route_table_id": _}
-_params_282: DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict = {
-    "local_gateway_route_table_virtual_interface_group_association_id": _
-}
-_params_283: DeleteLocalGatewayRouteTableVpcAssociationInputDict = {
-    "local_gateway_route_table_vpc_association_id": _
-}
-_params_284: DeleteLocalGatewayVirtualInterfaceGroupInputDict = {
-    "local_gateway_virtual_interface_group_id": _
-}
-_params_285: DeleteLocalGatewayVirtualInterfaceInputDict = {
-    "local_gateway_virtual_interface_id": _
-}
-_params_286: DeleteManagedPrefixListInputDict = {"prefix_list_id": _}
-_params_287: DeleteMetricCategoryInputDict = {"metric_category_id": _}
-_params_288: DeleteNatGatewayInputDict = {"nat_gateway_id": _}
-_params_289: DeleteNetworkAclEntryInputDict = {
-    "network_acl_id": _,
-    "rule_number": _,
-    "egress": _,
-}
-_params_290: DeleteNetworkAclInputDict = {"network_acl_id": _}
-_params_291: DeleteNetworkingFlexCostAllocationPoliciesInputDict = {"fca_policy_ids": _}
-_params_292: DeleteNetworkInsightsAccessScopeAnalysisInputDict = {
-    "network_insights_access_scope_analysis_id": _
-}
-_params_293: DeleteNetworkInsightsAccessScopeInputDict = {
-    "network_insights_access_scope_id": _
-}
-_params_294: DeleteNetworkInsightsAnalysisInputDict = {
-    "network_insights_analysis_id": _
-}
-_params_295: DeleteNetworkInsightsPathInputDict = {"network_insights_path_id": _}
-_params_296: DeleteNetworkInterfaceInputDict = {"network_interface_id": _}
-_params_297: DeleteNetworkInterfacePermissionInputDict = {
-    "network_interface_permission_id": _
-}
-_params_298: DeletePlacementGroupInputDict = {"group_name": _}
-_params_299: DeletePublicIpv4PoolInputDict = {"pool_id": _}
-_params_300: DeleteQueuedReservedInstancesInputDict = {"reserved_instances_ids": _}
-_params_301: DeleteRouteInputDict = {"route_table_id": _}
-_params_302: DeleteRouteServerEndpointInputDict = {"route_server_endpoint_id": _}
-_params_303: DeleteRouteServerInputDict = {"route_server_id": _}
-_params_304: DeleteRouteServerPeerInputDict = {"route_server_peer_id": _}
-_params_305: DeleteRouteTableInputDict = {"route_table_id": _}
-_params_306: DeleteSecondaryNetworkAclAssociationInputDict = {
-    "secondary_network_acl_association_id": _
-}
-_params_307: DeleteSecondaryNetworkAclEntriesInputDict = {"secondary_network_acl_id": _}
-_params_308: DeleteSecondaryNetworkAclInputDict = {"secondary_network_acl_id": _}
-_params_309: DeleteSecondaryNetworkInputDict = {"secondary_network_id": _}
-_params_310: DeleteSecondarySubnetInputDict = {"secondary_subnet_id": _}
+_params_279: DeleteLaunchTemplateVersionsInputDict = {}
+_params_280: DeleteLocalGatewayRouteInputDict = {}
+_params_281: DeleteLocalGatewayRouteTableInputDict = {}
+_params_282: DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict = {}
+_params_283: DeleteLocalGatewayRouteTableVpcAssociationInputDict = {}
+_params_284: DeleteLocalGatewayVirtualInterfaceGroupInputDict = {}
+_params_285: DeleteLocalGatewayVirtualInterfaceInputDict = {}
+_params_286: DeleteManagedPrefixListInputDict = {}
+_params_287: DeleteMetricCategoryInputDict = {}
+_params_288: DeleteNatGatewayInputDict = {}
+_params_289: DeleteNetworkAclEntryInputDict = {}
+_params_290: DeleteNetworkAclInputDict = {}
+_params_291: DeleteNetworkingFlexCostAllocationPoliciesInputDict = {}
+_params_292: DeleteNetworkInsightsAccessScopeAnalysisInputDict = {}
+_params_293: DeleteNetworkInsightsAccessScopeInputDict = {}
+_params_294: DeleteNetworkInsightsAnalysisInputDict = {}
+_params_295: DeleteNetworkInsightsPathInputDict = {}
+_params_296: DeleteNetworkInterfaceInputDict = {}
+_params_297: DeleteNetworkInterfacePermissionInputDict = {}
+_params_298: DeletePlacementGroupInputDict = {}
+_params_299: DeletePublicIpv4PoolInputDict = {}
+_params_300: DeleteQueuedReservedInstancesInputDict = {}
+_params_301: DeleteRouteInputDict = {}
+_params_302: DeleteRouteServerEndpointInputDict = {}
+_params_303: DeleteRouteServerInputDict = {}
+_params_304: DeleteRouteServerPeerInputDict = {}
+_params_305: DeleteRouteTableInputDict = {}
+_params_306: DeleteSecondaryNetworkAclAssociationInputDict = {}
+_params_307: DeleteSecondaryNetworkAclEntriesInputDict = {}
+_params_308: DeleteSecondaryNetworkAclInputDict = {}
+_params_309: DeleteSecondaryNetworkInputDict = {}
+_params_310: DeleteSecondarySubnetInputDict = {}
 _params_311: DeleteSecurityGroupInputDict = {}
-_params_312: DeleteSnapshotInputDict = {"snapshot_id": _}
+_params_312: DeleteSnapshotInputDict = {}
 _params_313: DeleteSpotDatafeedSubscriptionInputDict = {}
-_params_314: DeleteSubnetCidrReservationInputDict = {"subnet_cidr_reservation_id": _}
-_params_315: DeleteSubnetInputDict = {"subnet_id": _}
-_params_316: DeleteTagsInputDict = {"resources": _}
-_params_317: DeleteTrafficMirrorFilterInputDict = {"traffic_mirror_filter_id": _}
-_params_318: DeleteTrafficMirrorFilterRuleInputDict = {
-    "traffic_mirror_filter_rule_id": _
-}
-_params_319: DeleteTrafficMirrorSessionInputDict = {"traffic_mirror_session_id": _}
-_params_320: DeleteTrafficMirrorTargetInputDict = {"traffic_mirror_target_id": _}
-_params_321: DeleteTransitGatewayClientVpnAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_322: DeleteTransitGatewayConnectInputDict = {"transit_gateway_attachment_id": _}
-_params_323: DeleteTransitGatewayConnectPeerInputDict = {
-    "transit_gateway_connect_peer_id": _
-}
-_params_324: DeleteTransitGatewayInputDict = {"transit_gateway_id": _}
-_params_325: DeleteTransitGatewayMeteringPolicyEntryInputDict = {
-    "transit_gateway_metering_policy_id": _,
-    "policy_rule_number": _,
-}
-_params_326: DeleteTransitGatewayMeteringPolicyInputDict = {
-    "transit_gateway_metering_policy_id": _
-}
-_params_327: DeleteTransitGatewayMulticastDomainInputDict = {
-    "transit_gateway_multicast_domain_id": _
-}
-_params_328: DeleteTransitGatewayNetworkFunctionAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_329: DeleteTransitGatewayPeeringAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_330: DeleteTransitGatewayPolicyTableEntryInputDict = {
-    "transit_gateway_policy_table_id": _,
-    "policy_rule_number": _,
-}
-_params_331: DeleteTransitGatewayPolicyTableInputDict = {
-    "transit_gateway_policy_table_id": _
-}
-_params_332: DeleteTransitGatewayPrefixListReferenceInputDict = {
-    "transit_gateway_route_table_id": _,
-    "prefix_list_id": _,
-}
-_params_333: DeleteTransitGatewayRouteInputDict = {
-    "transit_gateway_route_table_id": _,
-    "destination_cidr_block": _,
-}
-_params_334: DeleteTransitGatewayRouteTableAnnouncementInputDict = {
-    "transit_gateway_route_table_announcement_id": _
-}
-_params_335: DeleteTransitGatewayRouteTableInputDict = {
-    "transit_gateway_route_table_id": _
-}
-_params_336: DeleteTransitGatewayVpcAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_337: DeleteVerifiedAccessEndpointInputDict = {"verified_access_endpoint_id": _}
-_params_338: DeleteVerifiedAccessGroupInputDict = {"verified_access_group_id": _}
-_params_339: DeleteVerifiedAccessInstanceInputDict = {"verified_access_instance_id": _}
-_params_340: DeleteVerifiedAccessTrustProviderInputDict = {
-    "verified_access_trust_provider_id": _
-}
-_params_341: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict = {
-    "virtual_edge_network_gateway_id": _
-}
-_params_342: DeleteVirtualEdgeNetworkGatewayInputDict = {
-    "virtual_edge_network_gateway_id": _
-}
-_params_343: DeleteVirtualEdgeNetworkGatewayRoutesInputDict = {
-    "virtual_edge_network_gateway_route_table_id": _
-}
-_params_344: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict = {
-    "virtual_edge_network_gateway_route_table_association_id": _
-}
-_params_345: DeleteVirtualEdgeNetworkGatewayRouteTableInputDict = {
-    "virtual_edge_network_gateway_route_table_id": _
-}
-_params_346: DeleteVirtualEdgeNetworkRouteServerPeerInputDict = {
-    "virtual_edge_network_route_server_peer_id": _
-}
-_params_347: DeleteVolumeInputDict = {"volume_id": _}
-_params_348: DeleteVpcBlockPublicAccessExclusionInputDict = {"exclusion_id": _}
-_params_349: DeleteVpcEncryptionControlInputDict = {"vpc_encryption_control_id": _}
-_params_350: DeleteVpcEndpointConnectionNotificationsInputDict = {
-    "connection_notification_ids": _
-}
-_params_351: DeleteVpcEndpointServiceConfigurationsInputDict = {"service_ids": _}
-_params_352: DeleteVpcEndpointsInputDict = {"vpc_endpoint_ids": _}
-_params_353: DeleteVpcInputDict = {"vpc_id": _}
-_params_354: DeleteVpcPeeringConnectionInputDict = {"vpc_peering_connection_id": _}
-_params_355: DeleteVpnConcentratorInputDict = {"vpn_concentrator_id": _}
-_params_356: DeleteVpnConnectionInputDict = {"vpn_connection_id": _}
-_params_357: DeleteVpnConnectionRouteInputDict = {
-    "destination_cidr_block": _,
-    "vpn_connection_id": _,
-}
-_params_358: DeleteVpnGatewayInputDict = {"vpn_gateway_id": _}
+_params_314: DeleteSubnetCidrReservationInputDict = {}
+_params_315: DeleteSubnetInputDict = {}
+_params_316: DeleteTagsInputDict = {}
+_params_317: DeleteTrafficMirrorFilterInputDict = {}
+_params_318: DeleteTrafficMirrorFilterRuleInputDict = {}
+_params_319: DeleteTrafficMirrorSessionInputDict = {}
+_params_320: DeleteTrafficMirrorTargetInputDict = {}
+_params_321: DeleteTransitGatewayClientVpnAttachmentInputDict = {}
+_params_322: DeleteTransitGatewayConnectInputDict = {}
+_params_323: DeleteTransitGatewayConnectPeerInputDict = {}
+_params_324: DeleteTransitGatewayInputDict = {}
+_params_325: DeleteTransitGatewayMeteringPolicyEntryInputDict = {}
+_params_326: DeleteTransitGatewayMeteringPolicyInputDict = {}
+_params_327: DeleteTransitGatewayMulticastDomainInputDict = {}
+_params_328: DeleteTransitGatewayNetworkFunctionAttachmentInputDict = {}
+_params_329: DeleteTransitGatewayPeeringAttachmentInputDict = {}
+_params_330: DeleteTransitGatewayPolicyTableEntryInputDict = {}
+_params_331: DeleteTransitGatewayPolicyTableInputDict = {}
+_params_332: DeleteTransitGatewayPrefixListReferenceInputDict = {}
+_params_333: DeleteTransitGatewayRouteInputDict = {}
+_params_334: DeleteTransitGatewayRouteTableAnnouncementInputDict = {}
+_params_335: DeleteTransitGatewayRouteTableInputDict = {}
+_params_336: DeleteTransitGatewayVpcAttachmentInputDict = {}
+_params_337: DeleteVerifiedAccessEndpointInputDict = {}
+_params_338: DeleteVerifiedAccessGroupInputDict = {}
+_params_339: DeleteVerifiedAccessInstanceInputDict = {}
+_params_340: DeleteVerifiedAccessTrustProviderInputDict = {}
+_params_341: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict = {}
+_params_342: DeleteVirtualEdgeNetworkGatewayInputDict = {}
+_params_343: DeleteVirtualEdgeNetworkGatewayRoutesInputDict = {}
+_params_344: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict = {}
+_params_345: DeleteVirtualEdgeNetworkGatewayRouteTableInputDict = {}
+_params_346: DeleteVirtualEdgeNetworkRouteServerPeerInputDict = {}
+_params_347: DeleteVolumeInputDict = {}
+_params_348: DeleteVpcBlockPublicAccessExclusionInputDict = {}
+_params_349: DeleteVpcEncryptionControlInputDict = {}
+_params_350: DeleteVpcEndpointConnectionNotificationsInputDict = {}
+_params_351: DeleteVpcEndpointServiceConfigurationsInputDict = {}
+_params_352: DeleteVpcEndpointsInputDict = {}
+_params_353: DeleteVpcInputDict = {}
+_params_354: DeleteVpcPeeringConnectionInputDict = {}
+_params_355: DeleteVpnConcentratorInputDict = {}
+_params_356: DeleteVpnConnectionInputDict = {}
+_params_357: DeleteVpnConnectionRouteInputDict = {}
+_params_358: DeleteVpnGatewayInputDict = {}
 _params_359: DeprecationTimeConditionRequestDict = {}
-_params_360: DeprovisionByoipCidrInputDict = {"cidr": _}
-_params_361: DeprovisionIpamByoasnInputDict = {"ipam_id": _, "asn": _}
-_params_362: DeprovisionIpamPoolCidrInputDict = {"ipam_pool_id": _}
-_params_363: DeprovisionPublicIpv4PoolCidrInputDict = {"pool_id": _, "cidr": _}
-_params_364: DeregisterImageInputDict = {"image_id": _}
-_params_365: DeregisterInstanceEventNotificationAttributesInputDict = {
-    "instance_tag_attribute": _
-}
+_params_360: DeprovisionByoipCidrInputDict = {}
+_params_361: DeprovisionIpamByoasnInputDict = {}
+_params_362: DeprovisionIpamPoolCidrInputDict = {}
+_params_363: DeprovisionPublicIpv4PoolCidrInputDict = {}
+_params_364: DeregisterImageInputDict = {}
+_params_365: DeregisterInstanceEventNotificationAttributesInputDict = {}
 _params_366: DeregisterInstanceTagAttributeRequestDict = {}
 _params_367: DeregisterTransitGatewayMulticastGroupMembersInputDict = {}
 _params_368: DeregisterTransitGatewayMulticastGroupSourcesInputDict = {}
@@ -7469,17 +7121,14 @@ _params_377: DescribeApplicationStatusInputDict = {}
 _params_378: DescribeAvailabilityZonesInputDict = {}
 _params_379: DescribeAwsNetworkPerformanceMetricSubscriptionsInputDict = {}
 _params_380: DescribeBundleTasksInputDict = {}
-_params_381: DescribeByoipCidrsInputDict = {"max_results": _}
+_params_381: DescribeByoipCidrsInputDict = {}
 _params_382: DescribeCapacityBlockExtensionHistoryInputDict = {}
-_params_383: DescribeCapacityBlockExtensionOfferingsInputDict = {
-    "capacity_block_extension_duration_hours": _,
-    "capacity_reservation_id": _,
-}
-_params_384: DescribeCapacityBlockOfferingsInputDict = {"capacity_duration_hours": _}
+_params_383: DescribeCapacityBlockExtensionOfferingsInputDict = {}
+_params_384: DescribeCapacityBlockOfferingsInputDict = {}
 _params_385: DescribeCapacityBlocksInputDict = {}
 _params_386: DescribeCapacityBlockStatusInputDict = {}
 _params_387: DescribeCapacityManagerDataExportsInputDict = {}
-_params_388: DescribeCapacityReservationBillingRequestsInputDict = {"role": _}
+_params_388: DescribeCapacityReservationBillingRequestsInputDict = {}
 _params_389: DescribeCapacityReservationCancellationQuotesInputDict = {}
 _params_390: DescribeCapacityReservationDateChangeQuotesInputDict = {}
 _params_391: DescribeCapacityReservationFleetsInputDict = {}
@@ -7487,13 +7136,11 @@ _params_392: DescribeCapacityReservationsInputDict = {}
 _params_393: DescribeCapacityReservationTopologyInputDict = {}
 _params_394: DescribeCarrierGatewaysInputDict = {}
 _params_395: DescribeClassicLinkInstancesInputDict = {}
-_params_396: DescribeClientVpnAuthorizationRulesInputDict = {
-    "client_vpn_endpoint_id": _
-}
-_params_397: DescribeClientVpnConnectionsInputDict = {"client_vpn_endpoint_id": _}
+_params_396: DescribeClientVpnAuthorizationRulesInputDict = {}
+_params_397: DescribeClientVpnConnectionsInputDict = {}
 _params_398: DescribeClientVpnEndpointsInputDict = {}
-_params_399: DescribeClientVpnRoutesInputDict = {"client_vpn_endpoint_id": _}
-_params_400: DescribeClientVpnTargetNetworksInputDict = {"client_vpn_endpoint_id": _}
+_params_399: DescribeClientVpnRoutesInputDict = {}
+_params_400: DescribeClientVpnTargetNetworksInputDict = {}
 _params_401: DescribeCoipPoolsInputDict = {}
 _params_402: DescribeConversionTasksInputDict = {}
 _params_403: DescribeCustomerGatewaysInputDict = {}
@@ -7505,26 +7152,26 @@ _params_408: DescribeExportImageTasksInputDict = {}
 _params_409: DescribeExportTasksInputDict = {}
 _params_410: DescribeFastLaunchImagesInputDict = {}
 _params_411: DescribeFastSnapshotRestoresInputDict = {}
-_params_412: DescribeFleetHistoryInputDict = {"fleet_id": _, "start_time": _}
-_params_413: DescribeFleetInstancesInputDict = {"fleet_id": _}
+_params_412: DescribeFleetHistoryInputDict = {}
+_params_413: DescribeFleetInstancesInputDict = {}
 _params_414: DescribeFleetsInputDict = {}
 _params_415: DescribeFlowLogsInputDict = {}
-_params_416: DescribeFpgaImageAttributeInputDict = {"fpga_image_id": _, "attribute": _}
+_params_416: DescribeFpgaImageAttributeInputDict = {}
 _params_417: DescribeFpgaImagesInputDict = {}
 _params_418: DescribeHostReservationOfferingsInputDict = {}
 _params_419: DescribeHostReservationsInputDict = {}
 _params_420: DescribeHostsInputDict = {}
 _params_421: DescribeIamInstanceProfileAssociationsInputDict = {}
-_params_422: DescribeIdentityIdFormatInputDict = {"principal_arn": _}
+_params_422: DescribeIdentityIdFormatInputDict = {}
 _params_423: DescribeIdFormatInputDict = {}
-_params_424: DescribeImageAttributeInputDict = {"attribute": _, "image_id": _}
-_params_425: DescribeImageReferencesInputDict = {"image_ids": _}
+_params_424: DescribeImageAttributeInputDict = {}
+_params_425: DescribeImageReferencesInputDict = {}
 _params_426: DescribeImagesInputDict = {}
 _params_427: DescribeImageUsageReportEntriesInputDict = {}
 _params_428: DescribeImageUsageReportsInputDict = {}
 _params_429: DescribeImportImageTasksInputDict = {}
 _params_430: DescribeImportSnapshotTasksInputDict = {}
-_params_431: DescribeInstanceAttributeInputDict = {"instance_id": _, "attribute": _}
+_params_431: DescribeInstanceAttributeInputDict = {}
 _params_432: DescribeInstanceConnectEndpointsInputDict = {}
 _params_433: DescribeInstanceCreditSpecificationsInputDict = {}
 _params_434: DescribeInstanceEventNotificationAttributesInputDict = {}
@@ -7574,7 +7221,7 @@ _params_477: DescribeNetworkInsightsAccessScopeAnalysesInputDict = {}
 _params_478: DescribeNetworkInsightsAccessScopesInputDict = {}
 _params_479: DescribeNetworkInsightsAnalysesInputDict = {}
 _params_480: DescribeNetworkInsightsPathsInputDict = {}
-_params_481: DescribeNetworkInterfaceAttributeInputDict = {"network_interface_id": _}
+_params_481: DescribeNetworkInterfaceAttributeInputDict = {}
 _params_482: DescribeNetworkInterfacePermissionsInputDict = {}
 _params_483: DescribeNetworkInterfacesInputDict = {}
 _params_484: DescribeOutpostLagsInputDict = {}
@@ -7592,10 +7239,7 @@ _params_495: DescribeRouteServerEndpointsInputDict = {}
 _params_496: DescribeRouteServerPeersInputDict = {}
 _params_497: DescribeRouteServersInputDict = {}
 _params_498: DescribeRouteTablesInputDict = {}
-_params_499: DescribeScheduledInstanceAvailabilityInputDict = {
-    "first_slot_start_time_range": _,
-    "recurrence": _,
-}
+_params_499: DescribeScheduledInstanceAvailabilityInputDict = {}
 _params_500: DescribeScheduledInstancesInputDict = {}
 _params_501: DescribeSecondaryInterfacesInputDict = {}
 _params_502: DescribeSecondaryNetworkAclAssociationsInputDict = {}
@@ -7603,24 +7247,21 @@ _params_503: DescribeSecondaryNetworkAclEntriesInputDict = {}
 _params_504: DescribeSecondaryNetworkAclsInputDict = {}
 _params_505: DescribeSecondaryNetworksInputDict = {}
 _params_506: DescribeSecondarySubnetsInputDict = {}
-_params_507: DescribeSecurityGroupReferencesInputDict = {"group_id": _}
+_params_507: DescribeSecurityGroupReferencesInputDict = {}
 _params_508: DescribeSecurityGroupRulesInputDict = {}
 _params_509: DescribeSecurityGroupsInputDict = {}
 _params_510: DescribeSecurityGroupVpcAssociationsInputDict = {}
 _params_511: DescribeServiceLinkVirtualInterfacesInputDict = {}
-_params_512: DescribeSnapshotAttributeInputDict = {"attribute": _, "snapshot_id": _}
+_params_512: DescribeSnapshotAttributeInputDict = {}
 _params_513: DescribeSnapshotsInputDict = {}
 _params_514: DescribeSnapshotTierStatusInputDict = {}
 _params_515: DescribeSpotDatafeedSubscriptionInputDict = {}
-_params_516: DescribeSpotFleetInstancesInputDict = {"spot_fleet_request_id": _}
-_params_517: DescribeSpotFleetRequestHistoryInputDict = {
-    "spot_fleet_request_id": _,
-    "start_time": _,
-}
+_params_516: DescribeSpotFleetInstancesInputDict = {}
+_params_517: DescribeSpotFleetRequestHistoryInputDict = {}
 _params_518: DescribeSpotFleetRequestsInputDict = {}
 _params_519: DescribeSpotInstanceRequestsInputDict = {}
 _params_520: DescribeSpotPriceHistoryInputDict = {}
-_params_521: DescribeStaleSecurityGroupsInputDict = {"vpc_id": _}
+_params_521: DescribeStaleSecurityGroupsInputDict = {}
 _params_522: DescribeStoreImageTasksInputDict = {}
 _params_523: DescribeSubnetsInputDict = {}
 _params_524: DescribeTagsInputDict = {}
@@ -7649,20 +7290,16 @@ _params_546: DescribeVerifiedAccessTrustProvidersInputDict = {}
 _params_547: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInputDict = {}
 _params_548: DescribeVirtualEdgeNetworkGatewayRoutesInputDict = {}
 _params_549: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict = {}
-_params_550: DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict = {
-    "virtual_edge_network_gateway_route_table_id": _
-}
-_params_551: DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict = {
-    "virtual_edge_network_gateway_route_table_id": _
-}
+_params_550: DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict = {}
+_params_551: DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict = {}
 _params_552: DescribeVirtualEdgeNetworkGatewayRouteTablesInputDict = {}
 _params_553: DescribeVirtualEdgeNetworkGatewaysInputDict = {}
 _params_554: DescribeVirtualEdgeNetworkRouteServerPeersInputDict = {}
-_params_555: DescribeVolumeAttributeInputDict = {"attribute": _, "volume_id": _}
+_params_555: DescribeVolumeAttributeInputDict = {}
 _params_556: DescribeVolumesInputDict = {}
 _params_557: DescribeVolumesModificationsInputDict = {}
 _params_558: DescribeVolumeStatusInputDict = {}
-_params_559: DescribeVpcAttributeInputDict = {"attribute": _, "vpc_id": _}
+_params_559: DescribeVpcAttributeInputDict = {}
 _params_560: DescribeVpcBlockPublicAccessExclusionsInputDict = {}
 _params_561: DescribeVpcBlockPublicAccessOptionsInputDict = {}
 _params_562: DescribeVpcClassicLinkDnsSupportInputDict = {}
@@ -7672,7 +7309,7 @@ _params_565: DescribeVpcEndpointAssociationsInputDict = {}
 _params_566: DescribeVpcEndpointConnectionNotificationsInputDict = {}
 _params_567: DescribeVpcEndpointConnectionsInputDict = {}
 _params_568: DescribeVpcEndpointServiceConfigurationsInputDict = {}
-_params_569: DescribeVpcEndpointServicePermissionsInputDict = {"service_id": _}
+_params_569: DescribeVpcEndpointServicePermissionsInputDict = {}
 _params_570: DescribeVpcEndpointServicesInputDict = {}
 _params_571: DescribeVpcEndpointsInputDict = {}
 _params_572: DescribeVpcPeeringConnectionsInputDict = {}
@@ -7681,181 +7318,107 @@ _params_574: DescribeVpnConcentratorsInputDict = {}
 _params_575: DescribeVpnConnectionsInputDict = {}
 _params_576: DescribeVpnGatewaysInputDict = {}
 _params_577: DestinationOptionsRequestDict = {}
-_params_578: DetachClassicLinkVpcInputDict = {"instance_id": _, "vpc_id": _}
-_params_579: DetachImageWatermarkInputDict = {"image_id": _, "watermark_key": _}
-_params_580: DetachInternetGatewayInputDict = {"internet_gateway_id": _, "vpc_id": _}
-_params_581: DetachNetworkInterfaceInputDict = {"attachment_id": _}
-_params_582: DetachVerifiedAccessTrustProviderInputDict = {
-    "verified_access_instance_id": _,
-    "verified_access_trust_provider_id": _,
-}
-_params_583: DetachVolumeInputDict = {"volume_id": _}
-_params_584: DetachVpnGatewayInputDict = {"vpc_id": _, "vpn_gateway_id": _}
+_params_578: DetachClassicLinkVpcInputDict = {}
+_params_579: DetachImageWatermarkInputDict = {}
+_params_580: DetachInternetGatewayInputDict = {}
+_params_581: DetachNetworkInterfaceInputDict = {}
+_params_582: DetachVerifiedAccessTrustProviderInputDict = {}
+_params_583: DetachVolumeInputDict = {}
+_params_584: DetachVpnGatewayInputDict = {}
 _params_585: DevicePostureOptionsDict = {}
 _params_586: DimensionConditionDict = {}
 _params_587: DirectoryServiceAuthenticationRequestDict = {}
-_params_588: DisableAddressTransferInputDict = {"allocation_id": _}
+_params_588: DisableAddressTransferInputDict = {}
 _params_589: DisableAllowedImagesSettingsInputDict = {}
 _params_590: DisableApplicationStatusCheckSuppressionInputDict = {}
 _params_591: DisableAwsNetworkPerformanceMetricSubscriptionInputDict = {}
 _params_592: DisableCapacityManagerInputDict = {}
 _params_593: DisableEbsEncryptionByDefaultInputDict = {}
-_params_594: DisableFastLaunchInputDict = {"image_id": _}
-_params_595: DisableFastSnapshotRestoresInputDict = {"source_snapshot_ids": _}
+_params_594: DisableFastLaunchInputDict = {}
+_params_595: DisableFastSnapshotRestoresInputDict = {}
 _params_596: DisableImageBlockPublicAccessInputDict = {}
-_params_597: DisableImageDeprecationInputDict = {"image_id": _}
-_params_598: DisableImageDeregistrationProtectionInputDict = {"image_id": _}
-_params_599: DisableImageInputDict = {"image_id": _}
-_params_600: DisableInstanceSqlHaStandbyDetectionsInputDict = {"instance_ids": _}
-_params_601: DisableIpamOrganizationAdminAccountInputDict = {
-    "delegated_admin_account_id": _
-}
-_params_602: DisableIpamPolicyInputDict = {"ipam_policy_id": _}
-_params_603: DisableRouteServerPropagationInputDict = {
-    "route_server_id": _,
-    "route_table_id": _,
-}
+_params_597: DisableImageDeprecationInputDict = {}
+_params_598: DisableImageDeregistrationProtectionInputDict = {}
+_params_599: DisableImageInputDict = {}
+_params_600: DisableInstanceSqlHaStandbyDetectionsInputDict = {}
+_params_601: DisableIpamOrganizationAdminAccountInputDict = {}
+_params_602: DisableIpamPolicyInputDict = {}
+_params_603: DisableRouteServerPropagationInputDict = {}
 _params_604: DisableSerialConsoleAccessInputDict = {}
 _params_605: DisableSnapshotBlockPublicAccessInputDict = {}
-_params_606: DisableTransitGatewayRouteTablePropagationInputDict = {
-    "transit_gateway_route_table_id": _
-}
-_params_607: DisableVgwRoutePropagationInputDict = {
-    "gateway_id": _,
-    "route_table_id": _,
-}
+_params_606: DisableTransitGatewayRouteTablePropagationInputDict = {}
+_params_607: DisableVgwRoutePropagationInputDict = {}
 _params_608: DisableVpcClassicLinkDnsSupportInputDict = {}
-_params_609: DisableVpcClassicLinkInputDict = {"vpc_id": _}
+_params_609: DisableVpcClassicLinkInputDict = {}
 _params_610: DisassociateAddressInputDict = {}
-_params_611: DisassociateApplicationStatusCheckInputDict = {
-    "application_status_check_id": _
-}
-_params_612: DisassociateCapacityReservationBillingOwnerInputDict = {
-    "capacity_reservation_id": _,
-    "unused_reservation_billing_owner_id": _,
-}
-_params_613: DisassociateClientVpnTargetNetworkInputDict = {
-    "client_vpn_endpoint_id": _,
-    "association_id": _,
-}
-_params_614: DisassociateEnclaveCertificateIamRoleInputDict = {
-    "certificate_arn": _,
-    "role_arn": _,
-}
-_params_615: DisassociateIamInstanceProfileInputDict = {"association_id": _}
-_params_616: DisassociateInstanceEventWindowInputDict = {
-    "instance_event_window_id": _,
-    "association_target": _,
-}
-_params_617: DisassociateIpamByoasnInputDict = {"asn": _, "cidr": _}
-_params_618: DisassociateIpamResourceDiscoveryInputDict = {
-    "ipam_resource_discovery_association_id": _
-}
-_params_619: DisassociateKmsKeyIdInputDict = {"kms_key_id": _}
-_params_620: DisassociateNatGatewayAddressInputDict = {
-    "nat_gateway_id": _,
-    "association_ids": _,
-}
-_params_621: DisassociateNetworkingFlexCostAllocationPolicyInputDict = {
-    "fca_policy_association_ids": _
-}
-_params_622: DisassociateRouteServerInputDict = {"route_server_id": _, "vpc_id": _}
-_params_623: DisassociateRouteTableInputDict = {"association_id": _}
-_params_624: DisassociateSecurityGroupVpcInputDict = {"group_id": _, "vpc_id": _}
-_params_625: DisassociateSubnetCidrBlockInputDict = {"association_id": _}
-_params_626: DisassociateTransitGatewayMulticastDomainInputDict = {
-    "transit_gateway_multicast_domain_id": _,
-    "transit_gateway_attachment_id": _,
-    "subnet_ids": _,
-}
-_params_627: DisassociateTransitGatewayPolicyTableInputDict = {
-    "transit_gateway_policy_table_id": _,
-    "transit_gateway_attachment_id": _,
-}
-_params_628: DisassociateTransitGatewayRouteTableInputDict = {
-    "transit_gateway_route_table_id": _,
-    "transit_gateway_attachment_id": _,
-}
-_params_629: DisassociateTrunkInterfaceInputDict = {"association_id": _}
-_params_630: DisassociateVpcCidrBlockInputDict = {"association_id": _}
+_params_611: DisassociateApplicationStatusCheckInputDict = {}
+_params_612: DisassociateCapacityReservationBillingOwnerInputDict = {}
+_params_613: DisassociateClientVpnTargetNetworkInputDict = {}
+_params_614: DisassociateEnclaveCertificateIamRoleInputDict = {}
+_params_615: DisassociateIamInstanceProfileInputDict = {}
+_params_616: DisassociateInstanceEventWindowInputDict = {}
+_params_617: DisassociateIpamByoasnInputDict = {}
+_params_618: DisassociateIpamResourceDiscoveryInputDict = {}
+_params_619: DisassociateKmsKeyIdInputDict = {}
+_params_620: DisassociateNatGatewayAddressInputDict = {}
+_params_621: DisassociateNetworkingFlexCostAllocationPolicyInputDict = {}
+_params_622: DisassociateRouteServerInputDict = {}
+_params_623: DisassociateRouteTableInputDict = {}
+_params_624: DisassociateSecurityGroupVpcInputDict = {}
+_params_625: DisassociateSubnetCidrBlockInputDict = {}
+_params_626: DisassociateTransitGatewayMulticastDomainInputDict = {}
+_params_627: DisassociateTransitGatewayPolicyTableInputDict = {}
+_params_628: DisassociateTransitGatewayRouteTableInputDict = {}
+_params_629: DisassociateTrunkInterfaceInputDict = {}
+_params_630: DisassociateVpcCidrBlockInputDict = {}
 _params_631: DiskImageDict = {}
-_params_632: DiskImageDetailDict = {"format": _, "bytes_": _, "import_manifest_url": _}
+_params_632: DiskImageDetailDict = {}
 _params_633: DnsOptionsSpecificationDict = {}
 _params_634: DnsServersOptionsModifyStructureDict = {}
 _params_635: EbsBlockDeviceDict = {}
 _params_636: EbsInstanceBlockDeviceSpecificationDict = {}
-_params_637: ElasticGpuSpecificationDict = {"type": _}
-_params_638: ElasticInferenceAcceleratorDict = {"type": _}
-_params_639: EnableAddressTransferInputDict = {
-    "allocation_id": _,
-    "transfer_account_id": _,
-}
-_params_640: EnableAllowedImagesSettingsInputDict = {"allowed_images_settings_state": _}
+_params_637: ElasticGpuSpecificationDict = {}
+_params_638: ElasticInferenceAcceleratorDict = {}
+_params_639: EnableAddressTransferInputDict = {}
+_params_640: EnableAllowedImagesSettingsInputDict = {}
 _params_641: EnableApplicationStatusCheckSuppressionInputDict = {}
 _params_642: EnableAwsNetworkPerformanceMetricSubscriptionInputDict = {}
 _params_643: EnableCapacityManagerInputDict = {}
 _params_644: EnableEbsEncryptionByDefaultInputDict = {}
-_params_645: EnableFastLaunchInputDict = {"image_id": _}
-_params_646: EnableFastSnapshotRestoresInputDict = {"source_snapshot_ids": _}
-_params_647: EnableImageBlockPublicAccessInputDict = {
-    "image_block_public_access_state": _
-}
-_params_648: EnableImageDeprecationInputDict = {"image_id": _, "deprecate_at": _}
-_params_649: EnableImageDeregistrationProtectionInputDict = {"image_id": _}
-_params_650: EnableImageInputDict = {"image_id": _}
-_params_651: EnableInstanceSqlHaStandbyDetectionsInputDict = {"instance_ids": _}
-_params_652: EnableIpamInternetRegistryAssociationInputDict = {
-    "ipam_internet_registry_association_id": _,
-    "rpki_version": _,
-    "service_uri": _,
-    "child_handle": _,
-    "parent_handle": _,
-    "parent_bpki_ta": _,
-}
-_params_653: EnableIpamOrganizationAdminAccountInputDict = {
-    "delegated_admin_account_id": _
-}
-_params_654: EnableIpamPolicyInputDict = {"ipam_policy_id": _}
+_params_645: EnableFastLaunchInputDict = {}
+_params_646: EnableFastSnapshotRestoresInputDict = {}
+_params_647: EnableImageBlockPublicAccessInputDict = {}
+_params_648: EnableImageDeprecationInputDict = {}
+_params_649: EnableImageDeregistrationProtectionInputDict = {}
+_params_650: EnableImageInputDict = {}
+_params_651: EnableInstanceSqlHaStandbyDetectionsInputDict = {}
+_params_652: EnableIpamInternetRegistryAssociationInputDict = {}
+_params_653: EnableIpamOrganizationAdminAccountInputDict = {}
+_params_654: EnableIpamPolicyInputDict = {}
 _params_655: EnableReachabilityAnalyzerOrganizationSharingInputDict = {}
-_params_656: EnableRouteServerPropagationInputDict = {
-    "route_server_id": _,
-    "route_table_id": _,
-}
+_params_656: EnableRouteServerPropagationInputDict = {}
 _params_657: EnableSerialConsoleAccessInputDict = {}
-_params_658: EnableSnapshotBlockPublicAccessInputDict = {"state": _}
-_params_659: EnableTransitGatewayRouteTablePropagationInputDict = {
-    "transit_gateway_route_table_id": _
-}
-_params_660: EnableVgwRoutePropagationInputDict = {"gateway_id": _, "route_table_id": _}
-_params_661: EnableVolumeIOInputDict = {"volume_id": _}
+_params_658: EnableSnapshotBlockPublicAccessInputDict = {}
+_params_659: EnableTransitGatewayRouteTablePropagationInputDict = {}
+_params_660: EnableVgwRoutePropagationInputDict = {}
+_params_661: EnableVolumeIOInputDict = {}
 _params_662: EnableVpcClassicLinkDnsSupportInputDict = {}
-_params_663: EnableVpcClassicLinkInputDict = {"vpc_id": _}
+_params_663: EnableVpcClassicLinkInputDict = {}
 _params_664: EnaSrdSpecificationDict = {}
 _params_665: EnaSrdSpecificationRequestDict = {}
 _params_666: EnaSrdUdpSpecificationDict = {}
 _params_667: EnaSrdUdpSpecificationRequestDict = {}
 _params_668: EnclaveOptionsRequestDict = {}
-_params_669: ExportClientVpnClientCertificateRevocationListInputDict = {
-    "client_vpn_endpoint_id": _
-}
-_params_670: ExportClientVpnClientConfigurationInputDict = {"client_vpn_endpoint_id": _}
-_params_671: ExportImageInputDict = {
-    "disk_image_format": _,
-    "image_id": _,
-    "s3_export_location": _,
-}
-_params_672: ExportTaskS3LocationRequestDict = {"s3_bucket": _}
+_params_669: ExportClientVpnClientCertificateRevocationListInputDict = {}
+_params_670: ExportClientVpnClientConfigurationInputDict = {}
+_params_671: ExportImageInputDict = {}
+_params_672: ExportTaskS3LocationRequestDict = {}
 _params_673: ExportToS3TaskSpecificationDict = {}
-_params_674: ExportTransitGatewayRoutesInputDict = {
-    "transit_gateway_route_table_id": _,
-    "s3_bucket": _,
-}
-_params_675: ExportVerifiedAccessInstanceClientConfigurationInputDict = {
-    "verified_access_instance_id": _
-}
+_params_674: ExportTransitGatewayRoutesInputDict = {}
+_params_675: ExportVerifiedAccessInstanceClientConfigurationInputDict = {}
 _params_676: ExternalAuthorityConfigurationDict = {}
 _params_677: FailoverVolumesInputDict = {}
-_params_678: FastLaunchLaunchTemplateSpecificationRequestDict = {"version": _}
+_params_678: FastLaunchLaunchTemplateSpecificationRequestDict = {}
 _params_679: FastLaunchSnapshotConfigurationRequestDict = {}
 _params_680: FederatedAuthenticationRequestDict = {}
 _params_681: FilterDict = {}
@@ -7870,195 +7433,91 @@ _params_689: FleetLaunchTemplateSpecificationDict = {}
 _params_690: FleetLaunchTemplateSpecificationRequestDict = {}
 _params_691: FleetSpotCapacityRebalanceRequestDict = {}
 _params_692: FleetSpotMaintenanceStrategiesRequestDict = {}
-_params_693: FlexCostAllocationCidrMappingDict = {"cidr_range": _, "cidr_label": _}
-_params_694: FlexCostAllocationCidrRangeSpecificationsDict = {
-    "prefixes_type": _,
-    "prefixes": _,
-}
-_params_695: FlexCostAllocationNetworkResourceScopeDict = {
-    "resource_type": _,
-    "resource_ids": _,
-}
-_params_696: GetActiveVpnTunnelStatusInputDict = {
-    "vpn_connection_id": _,
-    "vpn_tunnel_outside_ip_address": _,
-}
+_params_693: FlexCostAllocationCidrMappingDict = {}
+_params_694: FlexCostAllocationCidrRangeSpecificationsDict = {}
+_params_695: FlexCostAllocationNetworkResourceScopeDict = {}
+_params_696: GetActiveVpnTunnelStatusInputDict = {}
 _params_697: GetAllowedImagesSettingsInputDict = {}
-_params_698: GetAssociatedEnclaveCertificateIamRolesInputDict = {"certificate_arn": _}
-_params_699: GetAssociatedIpv6PoolCidrsInputDict = {"pool_id": _}
+_params_698: GetAssociatedEnclaveCertificateIamRolesInputDict = {}
+_params_699: GetAssociatedIpv6PoolCidrsInputDict = {}
 _params_700: GetAwsNetworkPerformanceDataInputDict = {}
 _params_701: GetCapacityManagerAttributesInputDict = {}
-_params_702: GetCapacityManagerMetricDataInputDict = {
-    "metric_names": _,
-    "start_time": _,
-    "end_time": _,
-    "period": _,
-}
-_params_703: GetCapacityManagerMetricDimensionsInputDict = {
-    "group_by": _,
-    "start_time": _,
-    "end_time": _,
-    "metric_names": _,
-}
+_params_702: GetCapacityManagerMetricDataInputDict = {}
+_params_703: GetCapacityManagerMetricDimensionsInputDict = {}
 _params_704: GetCapacityManagerMonitoredTagKeysInputDict = {}
-_params_705: GetCapacityManagerSupportabilityScoresInputDict = {
-    "market_type": _,
-    "capacity_amount": _,
-    "capacity_unit": _,
-    "capacity_availability_zone_ids": _,
-}
-_params_706: GetCapacityReservationUsageInputDict = {"capacity_reservation_id": _}
-_params_707: GetClientVpnEndpointAuthorizationPolicyInputDict = {
-    "client_vpn_endpoint_id": _
-}
-_params_708: GetCoipPoolUsageInputDict = {"pool_id": _}
-_params_709: GetConsoleOutputInputDict = {"instance_id": _}
-_params_710: GetConsoleScreenshotInputDict = {"instance_id": _}
-_params_711: GetDeclarativePoliciesReportSummaryInputDict = {"report_id": _}
-_params_712: GetDefaultCreditSpecificationInputDict = {"instance_family": _}
+_params_705: GetCapacityManagerSupportabilityScoresInputDict = {}
+_params_706: GetCapacityReservationUsageInputDict = {}
+_params_707: GetClientVpnEndpointAuthorizationPolicyInputDict = {}
+_params_708: GetCoipPoolUsageInputDict = {}
+_params_709: GetConsoleOutputInputDict = {}
+_params_710: GetConsoleScreenshotInputDict = {}
+_params_711: GetDeclarativePoliciesReportSummaryInputDict = {}
+_params_712: GetDefaultCreditSpecificationInputDict = {}
 _params_713: GetEbsDefaultKmsKeyIdInputDict = {}
 _params_714: GetEbsEncryptionByDefaultInputDict = {}
 _params_715: GetEnabledIpamPolicyInputDict = {}
-_params_716: GetFlowLogsIntegrationTemplateInputDict = {
-    "flow_log_id": _,
-    "config_delivery_s3_destination_arn": _,
-    "integrate_services": _,
-}
-_params_717: GetGroupsForCapacityReservationInputDict = {"capacity_reservation_id": _}
-_params_718: GetHostReservationPurchasePreviewInputDict = {
-    "host_id_set": _,
-    "offering_id": _,
-}
-_params_719: GetImageAncestryInputDict = {"image_id": _}
+_params_716: GetFlowLogsIntegrationTemplateInputDict = {}
+_params_717: GetGroupsForCapacityReservationInputDict = {}
+_params_718: GetHostReservationPurchasePreviewInputDict = {}
+_params_719: GetImageAncestryInputDict = {}
 _params_720: GetImageBlockPublicAccessStateInputDict = {}
-_params_721: GetImageFindingsInputDict = {"image_id": _}
+_params_721: GetImageFindingsInputDict = {}
 _params_722: GetInstanceMetadataDefaultsInputDict = {}
-_params_723: GetInstanceTpmEkPubInputDict = {
-    "instance_id": _,
-    "key_type": _,
-    "key_format": _,
-}
-_params_724: GetInstanceTypesFromInstanceRequirementsInputDict = {
-    "architecture_types": _,
-    "virtualization_types": _,
-    "instance_requirements": _,
-}
-_params_725: GetInstanceUefiDataInputDict = {"instance_id": _}
-_params_726: GetIpamAddressHistoryInputDict = {"cidr": _, "ipam_scope_id": _}
-_params_727: GetIpamDiscoveredAccountsInputDict = {
-    "ipam_resource_discovery_id": _,
-    "discovery_region": _,
-}
-_params_728: GetIpamDiscoveredPublicAddressesInputDict = {
-    "ipam_resource_discovery_id": _,
-    "address_region": _,
-}
-_params_729: GetIpamDiscoveredResourceCidrsInputDict = {
-    "ipam_resource_discovery_id": _,
-    "resource_region": _,
-}
-_params_730: GetIpamDiscoveredRoutesInputDict = {
-    "ipam_resource_discovery_id": _,
-    "resource_region": _,
-}
-_params_731: GetIpamInternetRegistryAssociationAsnsInputDict = {
-    "ipam_internet_registry_association_id": _
-}
-_params_732: GetIpamInternetRegistryAssociationCidrsInputDict = {
-    "ipam_internet_registry_association_id": _
-}
-_params_733: GetIpamPolicyAllocationRulesInputDict = {"ipam_policy_id": _}
-_params_734: GetIpamPolicyOrganizationTargetsInputDict = {"ipam_policy_id": _}
-_params_735: GetIpamPoolAllocationsInputDict = {"ipam_pool_id": _}
-_params_736: GetIpamPoolCidrsInputDict = {"ipam_pool_id": _}
-_params_737: GetIpamPrefixListResolverRulesInputDict = {
-    "ipam_prefix_list_resolver_id": _
-}
-_params_738: GetIpamPrefixListResolverVersionEntriesInputDict = {
-    "ipam_prefix_list_resolver_id": _,
-    "ipam_prefix_list_resolver_version": _,
-}
-_params_739: GetIpamPrefixListResolverVersionsInputDict = {
-    "ipam_prefix_list_resolver_id": _
-}
-_params_740: GetIpamResourceCidrsInputDict = {"ipam_scope_id": _}
-_params_741: GetIpamRouteOriginAuthorizationsInputDict = {
-    "ipam_internet_registry_association_id": _
-}
-_params_742: GetIpamRouteProtectionFindingsInputDict = {"ipam_id": _}
-_params_743: GetIpamRoutingPolicyRegistrationDeltasInputDict = {
-    "ipam_internet_registry_association_id": _
-}
-_params_744: GetIpamRoutingPolicyRegistrationsInputDict = {
-    "ipam_internet_registry_association_id": _
-}
-_params_745: GetLaunchTemplateDataInputDict = {"instance_id": _}
-_params_746: GetManagedPrefixListAssociationsInputDict = {"prefix_list_id": _}
-_params_747: GetManagedPrefixListEntriesInputDict = {"prefix_list_id": _}
+_params_723: GetInstanceTpmEkPubInputDict = {}
+_params_724: GetInstanceTypesFromInstanceRequirementsInputDict = {}
+_params_725: GetInstanceUefiDataInputDict = {}
+_params_726: GetIpamAddressHistoryInputDict = {}
+_params_727: GetIpamDiscoveredAccountsInputDict = {}
+_params_728: GetIpamDiscoveredPublicAddressesInputDict = {}
+_params_729: GetIpamDiscoveredResourceCidrsInputDict = {}
+_params_730: GetIpamDiscoveredRoutesInputDict = {}
+_params_731: GetIpamInternetRegistryAssociationAsnsInputDict = {}
+_params_732: GetIpamInternetRegistryAssociationCidrsInputDict = {}
+_params_733: GetIpamPolicyAllocationRulesInputDict = {}
+_params_734: GetIpamPolicyOrganizationTargetsInputDict = {}
+_params_735: GetIpamPoolAllocationsInputDict = {}
+_params_736: GetIpamPoolCidrsInputDict = {}
+_params_737: GetIpamPrefixListResolverRulesInputDict = {}
+_params_738: GetIpamPrefixListResolverVersionEntriesInputDict = {}
+_params_739: GetIpamPrefixListResolverVersionsInputDict = {}
+_params_740: GetIpamResourceCidrsInputDict = {}
+_params_741: GetIpamRouteOriginAuthorizationsInputDict = {}
+_params_742: GetIpamRouteProtectionFindingsInputDict = {}
+_params_743: GetIpamRoutingPolicyRegistrationDeltasInputDict = {}
+_params_744: GetIpamRoutingPolicyRegistrationsInputDict = {}
+_params_745: GetLaunchTemplateDataInputDict = {}
+_params_746: GetManagedPrefixListAssociationsInputDict = {}
+_params_747: GetManagedPrefixListEntriesInputDict = {}
 _params_748: GetManagedResourceVisibilityInputDict = {}
-_params_749: GetNetworkingFlexCostAllocationPolicyVersionsInputDict = {
-    "fca_policy_id": _
-}
-_params_750: GetNetworkInsightsAccessScopeAnalysisFindingsInputDict = {
-    "network_insights_access_scope_analysis_id": _
-}
-_params_751: GetNetworkInsightsAccessScopeContentInputDict = {
-    "network_insights_access_scope_id": _
-}
-_params_752: GetPasswordDataInputDict = {"instance_id": _}
-_params_753: GetReservedInstancesExchangeQuoteInputDict = {"reserved_instance_ids": _}
-_params_754: GetRouteServerAssociationsInputDict = {"route_server_id": _}
-_params_755: GetRouteServerPropagationsInputDict = {"route_server_id": _}
-_params_756: GetRouteServerRoutingDatabaseInputDict = {"route_server_id": _}
-_params_757: GetSecurityGroupsForVpcInputDict = {"vpc_id": _}
+_params_749: GetNetworkingFlexCostAllocationPolicyVersionsInputDict = {}
+_params_750: GetNetworkInsightsAccessScopeAnalysisFindingsInputDict = {}
+_params_751: GetNetworkInsightsAccessScopeContentInputDict = {}
+_params_752: GetPasswordDataInputDict = {}
+_params_753: GetReservedInstancesExchangeQuoteInputDict = {}
+_params_754: GetRouteServerAssociationsInputDict = {}
+_params_755: GetRouteServerPropagationsInputDict = {}
+_params_756: GetRouteServerRoutingDatabaseInputDict = {}
+_params_757: GetSecurityGroupsForVpcInputDict = {}
 _params_758: GetSerialConsoleAccessStatusInputDict = {}
 _params_759: GetSnapshotBlockPublicAccessStateInputDict = {}
-_params_760: GetSpotPlacementScoresInputDict = {"target_capacity": _}
-_params_761: GetSubnetCidrReservationsInputDict = {"subnet_id": _}
-_params_762: GetTransitGatewayAttachmentNatConfigurationInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_763: GetTransitGatewayAttachmentPropagationsInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_764: GetTransitGatewayMeteringPolicyEntriesInputDict = {
-    "transit_gateway_metering_policy_id": _
-}
-_params_765: GetTransitGatewayMulticastDomainAssociationsInputDict = {
-    "transit_gateway_multicast_domain_id": _
-}
-_params_766: GetTransitGatewayPolicyTableAssociationsInputDict = {
-    "transit_gateway_policy_table_id": _
-}
-_params_767: GetTransitGatewayPolicyTableEntriesInputDict = {
-    "transit_gateway_policy_table_id": _
-}
-_params_768: GetTransitGatewayPrefixListReferencesInputDict = {
-    "transit_gateway_route_table_id": _
-}
-_params_769: GetTransitGatewayRouteTableAssociationsInputDict = {
-    "transit_gateway_route_table_id": _
-}
-_params_770: GetTransitGatewayRouteTablePropagationsInputDict = {
-    "transit_gateway_route_table_id": _
-}
-_params_771: GetVerifiedAccessEndpointPolicyInputDict = {
-    "verified_access_endpoint_id": _
-}
-_params_772: GetVerifiedAccessEndpointTargetsInputDict = {
-    "verified_access_endpoint_id": _
-}
-_params_773: GetVerifiedAccessGroupPolicyInputDict = {"verified_access_group_id": _}
-_params_774: GetVpcResourcesBlockingEncryptionEnforcementInputDict = {"vpc_id": _}
-_params_775: GetVpnConnectionDeviceSampleConfigurationInputDict = {
-    "vpn_connection_id": _,
-    "vpn_connection_device_type_id": _,
-}
+_params_760: GetSpotPlacementScoresInputDict = {}
+_params_761: GetSubnetCidrReservationsInputDict = {}
+_params_762: GetTransitGatewayAttachmentNatConfigurationInputDict = {}
+_params_763: GetTransitGatewayAttachmentPropagationsInputDict = {}
+_params_764: GetTransitGatewayMeteringPolicyEntriesInputDict = {}
+_params_765: GetTransitGatewayMulticastDomainAssociationsInputDict = {}
+_params_766: GetTransitGatewayPolicyTableAssociationsInputDict = {}
+_params_767: GetTransitGatewayPolicyTableEntriesInputDict = {}
+_params_768: GetTransitGatewayPrefixListReferencesInputDict = {}
+_params_769: GetTransitGatewayRouteTableAssociationsInputDict = {}
+_params_770: GetTransitGatewayRouteTablePropagationsInputDict = {}
+_params_771: GetVerifiedAccessEndpointPolicyInputDict = {}
+_params_772: GetVerifiedAccessEndpointTargetsInputDict = {}
+_params_773: GetVerifiedAccessGroupPolicyInputDict = {}
+_params_774: GetVpcResourcesBlockingEncryptionEnforcementInputDict = {}
+_params_775: GetVpnConnectionDeviceSampleConfigurationInputDict = {}
 _params_776: GetVpnConnectionDeviceTypesInputDict = {}
-_params_777: GetVpnTunnelReplacementStatusInputDict = {
-    "vpn_connection_id": _,
-    "vpn_tunnel_outside_ip_address": _,
-}
+_params_777: GetVpnTunnelReplacementStatusInputDict = {}
 _params_778: GroupIdentifierDict = {}
 _params_779: HealthCheckPathDestinationRequestObjectDict = {}
 _params_780: HealthCheckPathRequestObjectDict = {}
@@ -8073,26 +7532,20 @@ _params_788: ImageDiskContainerDict = {}
 _params_789: ImageUsageResourceTypeOptionRequestDict = {}
 _params_790: ImageUsageResourceTypeRequestDict = {}
 _params_791: ImageWatermarkFilterRequestDict = {}
-_params_792: ImportClientVpnClientCertificateRevocationListInputDict = {
-    "client_vpn_endpoint_id": _,
-    "certificate_revocation_list": _,
-}
+_params_792: ImportClientVpnClientCertificateRevocationListInputDict = {}
 _params_793: ImportImageInputDict = {}
 _params_794: ImportImageLicenseConfigurationRequestDict = {}
-_params_795: ImportInstanceInputDict = {"platform": _}
+_params_795: ImportInstanceInputDict = {}
 _params_796: ImportInstanceLaunchSpecificationDict = {}
-_params_797: ImportKeyPairInputDict = {"key_name": _, "public_key_material": _}
+_params_797: ImportKeyPairInputDict = {}
 _params_798: ImportSnapshotInputDict = {}
-_params_799: ImportVolumeInputDict = {"image": _, "volume": _}
+_params_799: ImportVolumeInputDict = {}
 _params_800: InstanceBlockDeviceMappingSpecificationDict = {}
-_params_801: InstanceCreditSpecificationRequestDict = {"instance_id": _}
+_params_801: InstanceCreditSpecificationRequestDict = {}
 _params_802: InstanceEventWindowAssociationRequestDict = {}
 _params_803: InstanceEventWindowDisassociationRequestDict = {}
 _params_804: InstanceEventWindowTimeRangeRequestDict = {}
-_params_805: InstanceFlexCostAllocationPolicyDocumentDict = {
-    "reporting_granularity": _,
-    "dimensions": _,
-}
+_params_805: InstanceFlexCostAllocationPolicyDocumentDict = {}
 _params_806: InstanceIpv6AddressDict = {}
 _params_807: InstanceIpv6AddressRequestDict = {}
 _params_808: InstanceMaintenanceOptionsRequestDict = {}
@@ -8101,21 +7554,19 @@ _params_810: InstanceMetadataOptionsRequestDict = {}
 _params_811: InstanceNetworkInterfaceSpecificationDict = {}
 _params_812: InstanceNetworkPerformanceOptionsRequestDict = {}
 _params_813: InstanceRequirementsDict = {}
-_params_814: InstanceRequirementsRequestDict = {"v_cpu_count": _, "memory_mi_b": _}
+_params_814: InstanceRequirementsRequestDict = {}
 _params_815: InstanceRequirementsWithMetadataRequestDict = {}
 _params_816: InstanceSecondaryInterfaceIpv6AddressRequestDict = {}
-_params_817: InstanceSecondaryInterfacePrivateIpAddressRequestDict = {
-    "private_ip_address": _
-}
+_params_817: InstanceSecondaryInterfacePrivateIpAddressRequestDict = {}
 _params_818: InstanceSecondaryInterfaceSpecificationRequestDict = {}
-_params_819: InstanceSpecificationDict = {"instance_id": _}
+_params_819: InstanceSpecificationDict = {}
 _params_820: InstanceTypeSpecificationRequestDict = {}
 _params_821: IntegrateServicesDict = {}
 _params_822: IpamCidrAuthorizationContextDict = {}
 _params_823: IpamPolicyAllocationRuleRequestDict = {}
 _params_824: IpamPoolSourceResourceRequestDict = {}
-_params_825: IpamPrefixListResolverRuleConditionRequestDict = {"operation": _}
-_params_826: IpamPrefixListResolverRuleRequestDict = {"rule_type": _}
+_params_825: IpamPrefixListResolverRuleConditionRequestDict = {}
+_params_826: IpamPrefixListResolverRuleRequestDict = {}
 _params_827: IpPermissionDict = {}
 _params_828: IpRangeDict = {}
 _params_829: Ipv4PrefixSpecificationRequestDict = {}
@@ -8128,7 +7579,7 @@ _params_835: LaunchTemplateCapacityReservationSpecificationRequestDict = {}
 _params_836: LaunchTemplateConfigDict = {}
 _params_837: LaunchTemplateCpuOptionsRequestDict = {}
 _params_838: LaunchTemplateEbsBlockDeviceRequestDict = {}
-_params_839: LaunchTemplateElasticInferenceAcceleratorDict = {"type": _}
+_params_839: LaunchTemplateElasticInferenceAcceleratorDict = {}
 _params_840: LaunchTemplateEnclaveOptionsRequestDict = {}
 _params_841: LaunchTemplateHibernationOptionsRequestDict = {}
 _params_842: LaunchTemplateIamInstanceProfileSpecificationRequestDict = {}
@@ -8154,236 +7605,122 @@ _params_861: ListVolumesInRecycleBinInputDict = {}
 _params_862: LoadBalancersConfigDict = {}
 _params_863: LoadPermissionModificationsDict = {}
 _params_864: LoadPermissionRequestDict = {}
-_params_865: LockSnapshotInputDict = {"snapshot_id": _, "lock_mode": _}
+_params_865: LockSnapshotInputDict = {}
 _params_866: MacSystemIntegrityProtectionConfigurationRequestDict = {}
 _params_867: MemoryGiBPerVCpuDict = {}
 _params_868: MemoryGiBPerVCpuRequestDict = {}
 _params_869: MemoryMiBDict = {}
-_params_870: MemoryMiBRequestDict = {"min": _}
+_params_870: MemoryMiBRequestDict = {}
 _params_871: ModifyAccountVpcEncryptionControlInputDict = {}
-_params_872: ModifyAddressAttributeInputDict = {"allocation_id": _}
-_params_873: ModifyApplicationStatusCheckInputDict = {"application_status_check_id": _}
-_params_874: ModifyAvailabilityZoneGroupInputDict = {
-    "group_name": _,
-    "opt_in_status": _,
-}
-_params_875: ModifyCapacityReservationFleetInputDict = {
-    "capacity_reservation_fleet_id": _
-}
-_params_876: ModifyCapacityReservationInputDict = {"capacity_reservation_id": _}
-_params_877: ModifyClientVpnEndpointAuthorizationPolicyInputDict = {
-    "client_vpn_endpoint_id": _
-}
-_params_878: ModifyClientVpnEndpointInputDict = {"client_vpn_endpoint_id": _}
-_params_879: ModifyDefaultCreditSpecificationInputDict = {
-    "instance_family": _,
-    "cpu_credits": _,
-}
-_params_880: ModifyEbsDefaultKmsKeyIdInputDict = {"kms_key_id": _}
-_params_881: ModifyFleetInputDict = {"fleet_id": _}
-_params_882: ModifyFpgaImageAttributeInputDict = {"fpga_image_id": _}
-_params_883: ModifyHostsInputDict = {"host_ids": _}
-_params_884: ModifyIdentityIdFormatInputDict = {
-    "resource": _,
-    "use_long_ids": _,
-    "principal_arn": _,
-}
-_params_885: ModifyIdFormatInputDict = {"resource": _, "use_long_ids": _}
-_params_886: ModifyImageAttributeInputDict = {"image_id": _}
-_params_887: ModifyInstanceAttributeInputDict = {"instance_id": _}
-_params_888: ModifyInstanceCapacityReservationAttributesInputDict = {
-    "instance_id": _,
-    "capacity_reservation_specification": _,
-}
-_params_889: ModifyInstanceConnectEndpointInputDict = {
-    "instance_connect_endpoint_id": _
-}
-_params_890: ModifyInstanceCpuOptionsInputDict = {"instance_id": _}
-_params_891: ModifyInstanceCreditSpecificationInputDict = {
-    "instance_credit_specifications": _
-}
-_params_892: ModifyInstanceEventStartTimeInputDict = {
-    "instance_id": _,
-    "instance_event_id": _,
-    "not_before": _,
-}
-_params_893: ModifyInstanceEventWindowInputDict = {"instance_event_window_id": _}
-_params_894: ModifyInstanceMaintenanceOptionsInputDict = {"instance_id": _}
+_params_872: ModifyAddressAttributeInputDict = {}
+_params_873: ModifyApplicationStatusCheckInputDict = {}
+_params_874: ModifyAvailabilityZoneGroupInputDict = {}
+_params_875: ModifyCapacityReservationFleetInputDict = {}
+_params_876: ModifyCapacityReservationInputDict = {}
+_params_877: ModifyClientVpnEndpointAuthorizationPolicyInputDict = {}
+_params_878: ModifyClientVpnEndpointInputDict = {}
+_params_879: ModifyDefaultCreditSpecificationInputDict = {}
+_params_880: ModifyEbsDefaultKmsKeyIdInputDict = {}
+_params_881: ModifyFleetInputDict = {}
+_params_882: ModifyFpgaImageAttributeInputDict = {}
+_params_883: ModifyHostsInputDict = {}
+_params_884: ModifyIdentityIdFormatInputDict = {}
+_params_885: ModifyIdFormatInputDict = {}
+_params_886: ModifyImageAttributeInputDict = {}
+_params_887: ModifyInstanceAttributeInputDict = {}
+_params_888: ModifyInstanceCapacityReservationAttributesInputDict = {}
+_params_889: ModifyInstanceConnectEndpointInputDict = {}
+_params_890: ModifyInstanceCpuOptionsInputDict = {}
+_params_891: ModifyInstanceCreditSpecificationInputDict = {}
+_params_892: ModifyInstanceEventStartTimeInputDict = {}
+_params_893: ModifyInstanceEventWindowInputDict = {}
+_params_894: ModifyInstanceMaintenanceOptionsInputDict = {}
 _params_895: ModifyInstanceMetadataDefaultsInputDict = {}
-_params_896: ModifyInstanceMetadataOptionsInputDict = {"instance_id": _}
-_params_897: ModifyInstanceNetworkPerformanceOptionsInputDict = {
-    "instance_id": _,
-    "bandwidth_weighting": _,
-}
-_params_898: ModifyInstancePlacementInputDict = {"instance_id": _}
-_params_899: ModifyIpamInputDict = {"ipam_id": _}
-_params_900: ModifyIpamPolicyAllocationRulesInputDict = {
-    "ipam_policy_id": _,
-    "locale": _,
-    "resource_type": _,
-}
-_params_901: ModifyIpamPoolAllocationInputDict = {"ipam_pool_allocation_id": _}
-_params_902: ModifyIpamPoolInputDict = {"ipam_pool_id": _}
-_params_903: ModifyIpamPrefixListResolverInputDict = {"ipam_prefix_list_resolver_id": _}
-_params_904: ModifyIpamPrefixListResolverTargetInputDict = {
-    "ipam_prefix_list_resolver_target_id": _
-}
-_params_905: ModifyIpamResourceCidrInputDict = {
-    "resource_id": _,
-    "resource_cidr": _,
-    "resource_region": _,
-    "current_ipam_scope_id": _,
-    "monitored": _,
-}
-_params_906: ModifyIpamResourceDiscoveryInputDict = {"ipam_resource_discovery_id": _}
-_params_907: ModifyIpamRoutingPolicyRegistrationInputDict = {
-    "ipam_internet_registry_association_id": _,
-    "cidr": _,
-    "asns": _,
-}
-_params_908: ModifyIpamScopeInputDict = {"ipam_scope_id": _}
+_params_896: ModifyInstanceMetadataOptionsInputDict = {}
+_params_897: ModifyInstanceNetworkPerformanceOptionsInputDict = {}
+_params_898: ModifyInstancePlacementInputDict = {}
+_params_899: ModifyIpamInputDict = {}
+_params_900: ModifyIpamPolicyAllocationRulesInputDict = {}
+_params_901: ModifyIpamPoolAllocationInputDict = {}
+_params_902: ModifyIpamPoolInputDict = {}
+_params_903: ModifyIpamPrefixListResolverInputDict = {}
+_params_904: ModifyIpamPrefixListResolverTargetInputDict = {}
+_params_905: ModifyIpamResourceCidrInputDict = {}
+_params_906: ModifyIpamResourceDiscoveryInputDict = {}
+_params_907: ModifyIpamRoutingPolicyRegistrationInputDict = {}
+_params_908: ModifyIpamScopeInputDict = {}
 _params_909: ModifyLaunchTemplateInputDict = {}
-_params_910: ModifyLocalGatewayRouteInputDict = {"local_gateway_route_table_id": _}
-_params_911: ModifyManagedPrefixListInputDict = {"prefix_list_id": _}
-_params_912: ModifyManagedResourceVisibilityInputDict = {"default_visibility": _}
-_params_913: ModifyMetricCategoryInputDict = {"metric_category_id": _, "metrics": _}
-_params_914: ModifyNetworkingFlexCostAllocationPolicyInputDict = {"fca_policy_id": _}
-_params_915: ModifyNetworkInterfaceAttributeInputDict = {"network_interface_id": _}
-_params_916: ModifyPrivateDnsNameOptionsInputDict = {"instance_id": _}
-_params_917: ModifyPublicIpDnsNameOptionsInputDict = {
-    "network_interface_id": _,
-    "hostname_type": _,
-}
-_params_918: ModifyReservedInstancesInputDict = {
-    "reserved_instances_ids": _,
-    "target_configurations": _,
-}
-_params_919: ModifyRouteServerInputDict = {"route_server_id": _}
-_params_920: ModifySecurityGroupRulesInputDict = {
-    "group_id": _,
-    "security_group_rules": _,
-}
-_params_921: ModifySnapshotAttributeInputDict = {"snapshot_id": _}
-_params_922: ModifySnapshotTierInputDict = {"snapshot_id": _}
-_params_923: ModifySpotFleetRequestInputDict = {"spot_fleet_request_id": _}
-_params_924: ModifySubnetAttributeInputDict = {"subnet_id": _}
-_params_925: ModifyTrafficMirrorFilterNetworkServicesInputDict = {
-    "traffic_mirror_filter_id": _
-}
-_params_926: ModifyTrafficMirrorFilterRuleInputDict = {
-    "traffic_mirror_filter_rule_id": _
-}
-_params_927: ModifyTrafficMirrorSessionInputDict = {"traffic_mirror_session_id": _}
-_params_928: ModifyTransitGatewayAttachmentNatConfigurationInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_929: ModifyTransitGatewayInputDict = {"transit_gateway_id": _}
-_params_930: ModifyTransitGatewayMeteringPolicyInputDict = {
-    "transit_gateway_metering_policy_id": _
-}
-_params_931: ModifyTransitGatewayNetworkFunctionAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
+_params_910: ModifyLocalGatewayRouteInputDict = {}
+_params_911: ModifyManagedPrefixListInputDict = {}
+_params_912: ModifyManagedResourceVisibilityInputDict = {}
+_params_913: ModifyMetricCategoryInputDict = {}
+_params_914: ModifyNetworkingFlexCostAllocationPolicyInputDict = {}
+_params_915: ModifyNetworkInterfaceAttributeInputDict = {}
+_params_916: ModifyPrivateDnsNameOptionsInputDict = {}
+_params_917: ModifyPublicIpDnsNameOptionsInputDict = {}
+_params_918: ModifyReservedInstancesInputDict = {}
+_params_919: ModifyRouteServerInputDict = {}
+_params_920: ModifySecurityGroupRulesInputDict = {}
+_params_921: ModifySnapshotAttributeInputDict = {}
+_params_922: ModifySnapshotTierInputDict = {}
+_params_923: ModifySpotFleetRequestInputDict = {}
+_params_924: ModifySubnetAttributeInputDict = {}
+_params_925: ModifyTrafficMirrorFilterNetworkServicesInputDict = {}
+_params_926: ModifyTrafficMirrorFilterRuleInputDict = {}
+_params_927: ModifyTrafficMirrorSessionInputDict = {}
+_params_928: ModifyTransitGatewayAttachmentNatConfigurationInputDict = {}
+_params_929: ModifyTransitGatewayInputDict = {}
+_params_930: ModifyTransitGatewayMeteringPolicyInputDict = {}
+_params_931: ModifyTransitGatewayNetworkFunctionAttachmentInputDict = {}
 _params_932: ModifyTransitGatewayOptionsDict = {}
-_params_933: ModifyTransitGatewayPeeringAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
+_params_933: ModifyTransitGatewayPeeringAttachmentInputDict = {}
 _params_934: ModifyTransitGatewayPeeringAttachmentRequestOptionsDict = {}
-_params_935: ModifyTransitGatewayPolicyTableEntryInputDict = {
-    "transit_gateway_policy_table_id": _,
-    "policy_rule_number": _,
-}
-_params_936: ModifyTransitGatewayPrefixListReferenceInputDict = {
-    "transit_gateway_route_table_id": _,
-    "prefix_list_id": _,
-}
-_params_937: ModifyTransitGatewayVpcAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
+_params_935: ModifyTransitGatewayPolicyTableEntryInputDict = {}
+_params_936: ModifyTransitGatewayPrefixListReferenceInputDict = {}
+_params_937: ModifyTransitGatewayVpcAttachmentInputDict = {}
 _params_938: ModifyTransitGatewayVpcAttachmentRequestOptionsDict = {}
 _params_939: ModifyVerifiedAccessEndpointCidrOptionsDict = {}
 _params_940: ModifyVerifiedAccessEndpointEniOptionsDict = {}
-_params_941: ModifyVerifiedAccessEndpointInputDict = {"verified_access_endpoint_id": _}
+_params_941: ModifyVerifiedAccessEndpointInputDict = {}
 _params_942: ModifyVerifiedAccessEndpointLoadBalancerOptionsDict = {}
-_params_943: ModifyVerifiedAccessEndpointPolicyInputDict = {
-    "verified_access_endpoint_id": _
-}
+_params_943: ModifyVerifiedAccessEndpointPolicyInputDict = {}
 _params_944: ModifyVerifiedAccessEndpointPortRangeDict = {}
 _params_945: ModifyVerifiedAccessEndpointRdsOptionsDict = {}
-_params_946: ModifyVerifiedAccessGroupInputDict = {"verified_access_group_id": _}
-_params_947: ModifyVerifiedAccessGroupPolicyInputDict = {"verified_access_group_id": _}
-_params_948: ModifyVerifiedAccessInstanceInputDict = {"verified_access_instance_id": _}
-_params_949: ModifyVerifiedAccessInstanceLoggingConfigurationInputDict = {
-    "verified_access_instance_id": _,
-    "access_logs": _,
-}
+_params_946: ModifyVerifiedAccessGroupInputDict = {}
+_params_947: ModifyVerifiedAccessGroupPolicyInputDict = {}
+_params_948: ModifyVerifiedAccessInstanceInputDict = {}
+_params_949: ModifyVerifiedAccessInstanceLoggingConfigurationInputDict = {}
 _params_950: ModifyVerifiedAccessNativeApplicationOidcOptionsDict = {}
 _params_951: ModifyVerifiedAccessTrustProviderDeviceOptionsDict = {}
-_params_952: ModifyVerifiedAccessTrustProviderInputDict = {
-    "verified_access_trust_provider_id": _
-}
+_params_952: ModifyVerifiedAccessTrustProviderInputDict = {}
 _params_953: ModifyVerifiedAccessTrustProviderOidcOptionsDict = {}
-_params_954: ModifyVolumeAttributeInputDict = {"volume_id": _}
-_params_955: ModifyVolumeInputDict = {"volume_id": _}
-_params_956: ModifyVpcAttributeInputDict = {"vpc_id": _}
-_params_957: ModifyVpcBlockPublicAccessExclusionInputDict = {
-    "exclusion_id": _,
-    "internet_gateway_exclusion_mode": _,
-}
-_params_958: ModifyVpcBlockPublicAccessOptionsInputDict = {
-    "internet_gateway_block_mode": _
-}
-_params_959: ModifyVpcEncryptionControlInputDict = {"vpc_encryption_control_id": _}
-_params_960: ModifyVpcEndpointConnectionNotificationInputDict = {
-    "connection_notification_id": _
-}
-_params_961: ModifyVpcEndpointInputDict = {"vpc_endpoint_id": _}
-_params_962: ModifyVpcEndpointPayerResponsibilityInputDict = {
-    "vpc_endpoint_id": _,
-    "payer_responsibility": _,
-    "scope": _,
-}
-_params_963: ModifyVpcEndpointServiceConfigurationInputDict = {"service_id": _}
-_params_964: ModifyVpcEndpointServicePayerResponsibilityInputDict = {
-    "service_id": _,
-    "payer_responsibility": _,
-}
-_params_965: ModifyVpcEndpointServicePermissionsInputDict = {"service_id": _}
-_params_966: ModifyVpcPeeringConnectionOptionsInputDict = {
-    "vpc_peering_connection_id": _
-}
-_params_967: ModifyVpcTenancyInputDict = {"vpc_id": _, "instance_tenancy": _}
-_params_968: ModifyVpnConnectionInputDict = {"vpn_connection_id": _}
-_params_969: ModifyVpnConnectionOptionsInputDict = {"vpn_connection_id": _}
-_params_970: ModifyVpnTunnelCertificateInputDict = {
-    "vpn_connection_id": _,
-    "vpn_tunnel_outside_ip_address": _,
-}
-_params_971: ModifyVpnTunnelOptionsInputDict = {
-    "vpn_connection_id": _,
-    "vpn_tunnel_outside_ip_address": _,
-    "tunnel_options": _,
-}
+_params_954: ModifyVolumeAttributeInputDict = {}
+_params_955: ModifyVolumeInputDict = {}
+_params_956: ModifyVpcAttributeInputDict = {}
+_params_957: ModifyVpcBlockPublicAccessExclusionInputDict = {}
+_params_958: ModifyVpcBlockPublicAccessOptionsInputDict = {}
+_params_959: ModifyVpcEncryptionControlInputDict = {}
+_params_960: ModifyVpcEndpointConnectionNotificationInputDict = {}
+_params_961: ModifyVpcEndpointInputDict = {}
+_params_962: ModifyVpcEndpointPayerResponsibilityInputDict = {}
+_params_963: ModifyVpcEndpointServiceConfigurationInputDict = {}
+_params_964: ModifyVpcEndpointServicePayerResponsibilityInputDict = {}
+_params_965: ModifyVpcEndpointServicePermissionsInputDict = {}
+_params_966: ModifyVpcPeeringConnectionOptionsInputDict = {}
+_params_967: ModifyVpcTenancyInputDict = {}
+_params_968: ModifyVpnConnectionInputDict = {}
+_params_969: ModifyVpnConnectionOptionsInputDict = {}
+_params_970: ModifyVpnTunnelCertificateInputDict = {}
+_params_971: ModifyVpnTunnelOptionsInputDict = {}
 _params_972: ModifyVpnTunnelOptionsSpecificationDict = {}
-_params_973: MonitorInstancesInputDict = {"instance_ids": _}
-_params_974: MoveAddressToVpcInputDict = {"public_ip": _}
-_params_975: MoveByoipCidrToIpamInputDict = {
-    "cidr": _,
-    "ipam_pool_id": _,
-    "ipam_pool_owner": _,
-}
-_params_976: MoveCapacityReservationInstancesInputDict = {
-    "source_capacity_reservation_id": _,
-    "destination_capacity_reservation_id": _,
-    "instance_count": _,
-}
+_params_973: MonitorInstancesInputDict = {}
+_params_974: MoveAddressToVpcInputDict = {}
+_params_975: MoveByoipCidrToIpamInputDict = {}
+_params_976: MoveCapacityReservationInstancesInputDict = {}
 _params_977: MultiAvailabilityZoneVolumeConfigurationDict = {}
 _params_978: MultiAvailabilityZoneVolumeConfigurationModifyRequestDict = {}
 _params_979: MultiAvailabilityZoneVolumeConfigurationRequestDict = {}
-_params_980: NatFlexCostAllocationPolicyDocumentDict = {
-    "reporting_granularity": _,
-    "dimensions": _,
-}
+_params_980: NatFlexCostAllocationPolicyDocumentDict = {}
 _params_981: NetworkBandwidthGbpsDict = {}
 _params_982: NetworkBandwidthGbpsRequestDict = {}
 _params_983: NetworkInterfaceAttachmentChangesDict = {}
@@ -8395,10 +7732,7 @@ _params_988: OperatorRequestDict = {}
 _params_989: PacketHeaderStatementRequestDict = {}
 _params_990: PathRequestFilterDict = {}
 _params_991: PathStatementRequestDict = {}
-_params_992: PcxFlexCostAllocationPolicyDocumentDict = {
-    "reporting_granularity": _,
-    "dimensions": _,
-}
+_params_992: PcxFlexCostAllocationPolicyDocumentDict = {}
 _params_993: PeeringConnectionOptionsRequestDict = {}
 _params_994: PerformanceFactorReferenceDict = {}
 _params_995: PerformanceFactorReferenceRequestDict = {}
@@ -8414,117 +7748,50 @@ _params_1004: PrefixListIdDict = {}
 _params_1005: PriceScheduleSpecificationDict = {}
 _params_1006: PrivateDnsNameOptionsRequestDict = {}
 _params_1007: PrivateIpAddressSpecificationDict = {}
-_params_1008: ProvisionByoipCidrInputDict = {"cidr": _}
-_params_1009: ProvisionIpamByoasnInputDict = {
-    "ipam_id": _,
-    "asn": _,
-    "asn_authorization_context": _,
-}
-_params_1010: ProvisionIpamPoolCidrInputDict = {"ipam_pool_id": _}
-_params_1011: ProvisionPublicIpv4PoolCidrInputDict = {
-    "ipam_pool_id": _,
-    "pool_id": _,
-    "netmask_length": _,
-}
-_params_1012: PurchaseCapacityBlockExtensionInputDict = {
-    "capacity_block_extension_offering_id": _,
-    "capacity_reservation_id": _,
-}
-_params_1013: PurchaseCapacityBlockInputDict = {
-    "capacity_block_offering_id": _,
-    "instance_platform": _,
-}
-_params_1014: PurchaseHostReservationInputDict = {"host_id_set": _, "offering_id": _}
-_params_1015: PurchaseRequestDict = {"instance_count": _, "purchase_token": _}
-_params_1016: PurchaseReservedInstancesOfferingInputDict = {
-    "instance_count": _,
-    "reserved_instances_offering_id": _,
-}
-_params_1017: PurchaseScheduledInstancesInputDict = {"purchase_requests": _}
-_params_1018: RebootInstancesInputDict = {"instance_ids": _}
-_params_1019: RegisterImageInputDict = {"name": _}
-_params_1020: RegisterInstanceEventNotificationAttributesInputDict = {
-    "instance_tag_attribute": _
-}
+_params_1008: ProvisionByoipCidrInputDict = {}
+_params_1009: ProvisionIpamByoasnInputDict = {}
+_params_1010: ProvisionIpamPoolCidrInputDict = {}
+_params_1011: ProvisionPublicIpv4PoolCidrInputDict = {}
+_params_1012: PurchaseCapacityBlockExtensionInputDict = {}
+_params_1013: PurchaseCapacityBlockInputDict = {}
+_params_1014: PurchaseHostReservationInputDict = {}
+_params_1015: PurchaseRequestDict = {}
+_params_1016: PurchaseReservedInstancesOfferingInputDict = {}
+_params_1017: PurchaseScheduledInstancesInputDict = {}
+_params_1018: RebootInstancesInputDict = {}
+_params_1019: RegisterImageInputDict = {}
+_params_1020: RegisterInstanceEventNotificationAttributesInputDict = {}
 _params_1021: RegisterInstanceTagAttributeRequestDict = {}
-_params_1022: RegisterTransitGatewayMulticastGroupMembersInputDict = {
-    "transit_gateway_multicast_domain_id": _,
-    "network_interface_ids": _,
-}
-_params_1023: RegisterTransitGatewayMulticastGroupSourcesInputDict = {
-    "transit_gateway_multicast_domain_id": _,
-    "network_interface_ids": _,
-}
-_params_1024: RejectCapacityReservationBillingOwnershipInputDict = {
-    "capacity_reservation_id": _
-}
-_params_1025: RejectTransitGatewayClientVpnAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
+_params_1022: RegisterTransitGatewayMulticastGroupMembersInputDict = {}
+_params_1023: RegisterTransitGatewayMulticastGroupSourcesInputDict = {}
+_params_1024: RejectCapacityReservationBillingOwnershipInputDict = {}
+_params_1025: RejectTransitGatewayClientVpnAttachmentInputDict = {}
 _params_1026: RejectTransitGatewayMulticastDomainAssociationsInputDict = {}
-_params_1027: RejectTransitGatewayPeeringAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_1028: RejectTransitGatewaySseConnectAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_1029: RejectTransitGatewayVpcAttachmentInputDict = {
-    "transit_gateway_attachment_id": _
-}
-_params_1030: RejectVpcEndpointConnectionsInputDict = {
-    "service_id": _,
-    "vpc_endpoint_ids": _,
-}
-_params_1031: RejectVpcPeeringConnectionInputDict = {"vpc_peering_connection_id": _}
+_params_1027: RejectTransitGatewayPeeringAttachmentInputDict = {}
+_params_1028: RejectTransitGatewaySseConnectAttachmentInputDict = {}
+_params_1029: RejectTransitGatewayVpcAttachmentInputDict = {}
+_params_1030: RejectVpcEndpointConnectionsInputDict = {}
+_params_1031: RejectVpcPeeringConnectionInputDict = {}
 _params_1032: ReleaseAddressInputDict = {}
-_params_1033: ReleaseHostsInputDict = {"host_ids": _}
-_params_1034: ReleaseIpamPoolAllocationInputDict = {
-    "ipam_pool_id": _,
-    "cidr": _,
-    "ipam_pool_allocation_id": _,
-}
+_params_1033: ReleaseHostsInputDict = {}
+_params_1034: ReleaseIpamPoolAllocationInputDict = {}
 _params_1035: RemoveIpamOperatingRegionDict = {}
 _params_1036: RemoveIpamOrganizationalUnitExclusionDict = {}
-_params_1037: RemovePrefixListEntryDict = {"cidr": _}
-_params_1038: ReplaceIamInstanceProfileAssociationInputDict = {
-    "iam_instance_profile": _,
-    "association_id": _,
-}
+_params_1037: RemovePrefixListEntryDict = {}
+_params_1038: ReplaceIamInstanceProfileAssociationInputDict = {}
 _params_1039: ReplaceImageCriteriaInAllowedImagesSettingsInputDict = {}
-_params_1040: ReplaceImageInstanceTypeSpecificationInputDict = {"image_id": _}
-_params_1041: ReplaceNetworkAclAssociationInputDict = {
-    "association_id": _,
-    "network_acl_id": _,
-}
-_params_1042: ReplaceNetworkAclEntryInputDict = {
-    "network_acl_id": _,
-    "rule_number": _,
-    "protocol": _,
-    "rule_action": _,
-    "egress": _,
-}
-_params_1043: ReplaceRouteInputDict = {"route_table_id": _}
-_params_1044: ReplaceRouteTableAssociationInputDict = {
-    "association_id": _,
-    "route_table_id": _,
-}
-_params_1045: ReplaceTransitGatewayRouteInputDict = {
-    "destination_cidr_block": _,
-    "transit_gateway_route_table_id": _,
-}
-_params_1046: ReplaceVpnTunnelInputDict = {
-    "vpn_connection_id": _,
-    "vpn_tunnel_outside_ip_address": _,
-}
-_params_1047: ReportInstanceStatusInputDict = {
-    "instances": _,
-    "status": _,
-    "reason_codes": _,
-}
+_params_1040: ReplaceImageInstanceTypeSpecificationInputDict = {}
+_params_1041: ReplaceNetworkAclAssociationInputDict = {}
+_params_1042: ReplaceNetworkAclEntryInputDict = {}
+_params_1043: ReplaceRouteInputDict = {}
+_params_1044: ReplaceRouteTableAssociationInputDict = {}
+_params_1045: ReplaceTransitGatewayRouteInputDict = {}
+_params_1046: ReplaceVpnTunnelInputDict = {}
+_params_1047: ReportInstanceStatusInputDict = {}
 _params_1048: RequestFilterPortRangeDict = {}
 _params_1049: RequestIpamResourceTagDict = {}
 _params_1050: RequestLaunchTemplateDataDict = {}
-_params_1051: RequestSpotFleetInputDict = {"spot_fleet_request_config": _}
+_params_1051: RequestSpotFleetInputDict = {}
 _params_1052: RequestSpotInstancesInputDict = {}
 _params_1053: RequestSpotLaunchSpecificationDict = {}
 _params_1054: ReservationFleetInstanceSpecificationDict = {}
@@ -8532,39 +7799,29 @@ _params_1055: ReservedCapacityFallbackOptionsRequestDict = {}
 _params_1056: ReservedCapacityOptionsRequestDict = {}
 _params_1057: ReservedInstanceLimitPriceDict = {}
 _params_1058: ReservedInstancesConfigurationDict = {}
-_params_1059: ResetAddressAttributeInputDict = {"allocation_id": _, "attribute": _}
+_params_1059: ResetAddressAttributeInputDict = {}
 _params_1060: ResetEbsDefaultKmsKeyIdInputDict = {}
-_params_1061: ResetFpgaImageAttributeInputDict = {"fpga_image_id": _}
-_params_1062: ResetImageAttributeInputDict = {"attribute": _, "image_id": _}
-_params_1063: ResetInstanceAttributeInputDict = {"instance_id": _, "attribute": _}
-_params_1064: ResetNetworkInterfaceAttributeInputDict = {"network_interface_id": _}
-_params_1065: ResetSnapshotAttributeInputDict = {"attribute": _, "snapshot_id": _}
+_params_1061: ResetFpgaImageAttributeInputDict = {}
+_params_1062: ResetImageAttributeInputDict = {}
+_params_1063: ResetInstanceAttributeInputDict = {}
+_params_1064: ResetNetworkInterfaceAttributeInputDict = {}
+_params_1065: ResetSnapshotAttributeInputDict = {}
 _params_1066: ResourceStatementRequestDict = {}
 _params_1067: ResourceTypeOptionDict = {}
 _params_1068: ResourceTypeRequestDict = {}
-_params_1069: RestoreAddressToClassicInputDict = {"public_ip": _}
-_params_1070: RestoreImageFromRecycleBinInputDict = {"image_id": _}
-_params_1071: RestoreManagedPrefixListVersionInputDict = {
-    "prefix_list_id": _,
-    "previous_version": _,
-    "current_version": _,
-}
-_params_1072: RestoreSnapshotFromRecycleBinInputDict = {"snapshot_id": _}
-_params_1073: RestoreSnapshotTierInputDict = {"snapshot_id": _}
-_params_1074: RestoreVolumeFromRecycleBinInputDict = {"volume_id": _}
-_params_1075: RevokeClientVpnIngressInputDict = {
-    "client_vpn_endpoint_id": _,
-    "target_network_cidr": _,
-}
-_params_1076: RevokeSecurityGroupEgressInputDict = {"group_id": _}
+_params_1069: RestoreAddressToClassicInputDict = {}
+_params_1070: RestoreImageFromRecycleBinInputDict = {}
+_params_1071: RestoreManagedPrefixListVersionInputDict = {}
+_params_1072: RestoreSnapshotFromRecycleBinInputDict = {}
+_params_1073: RestoreSnapshotTierInputDict = {}
+_params_1074: RestoreVolumeFromRecycleBinInputDict = {}
+_params_1075: RevokeClientVpnIngressInputDict = {}
+_params_1076: RevokeSecurityGroupEgressInputDict = {}
 _params_1077: RevokeSecurityGroupIngressInputDict = {}
-_params_1078: RouteServerBgpOptionsRequestDict = {"peer_asn": _}
-_params_1079: RunInstancesInputDict = {"max_count": _, "min_count": _}
-_params_1080: RunInstancesMonitoringEnabledDict = {"enabled": _}
-_params_1081: RunScheduledInstancesInputDict = {
-    "launch_specification": _,
-    "scheduled_instance_id": _,
-}
+_params_1078: RouteServerBgpOptionsRequestDict = {}
+_params_1079: RunInstancesInputDict = {}
+_params_1080: RunInstancesMonitoringEnabledDict = {}
+_params_1081: RunScheduledInstancesInputDict = {}
 _params_1082: S3ObjectTagDict = {}
 _params_1083: S3StorageDict = {}
 _params_1084: ScanResultConditionRequestDict = {}
@@ -8573,19 +7830,14 @@ _params_1086: ScheduledInstancesBlockDeviceMappingDict = {}
 _params_1087: ScheduledInstancesEbsDict = {}
 _params_1088: ScheduledInstancesIamInstanceProfileDict = {}
 _params_1089: ScheduledInstancesIpv6AddressDict = {}
-_params_1090: ScheduledInstancesLaunchSpecificationDict = {"image_id": _}
+_params_1090: ScheduledInstancesLaunchSpecificationDict = {}
 _params_1091: ScheduledInstancesMonitoringDict = {}
 _params_1092: ScheduledInstancesNetworkInterfaceDict = {}
 _params_1093: ScheduledInstancesPlacementDict = {}
 _params_1094: ScheduledInstancesPrivateIpAddressConfigDict = {}
-_params_1095: SearchLocalGatewayRoutesInputDict = {"local_gateway_route_table_id": _}
-_params_1096: SearchTransitGatewayMulticastGroupsInputDict = {
-    "transit_gateway_multicast_domain_id": _
-}
-_params_1097: SearchTransitGatewayRoutesInputDict = {
-    "transit_gateway_route_table_id": _,
-    "filters": _,
-}
+_params_1095: SearchLocalGatewayRoutesInputDict = {}
+_params_1096: SearchTransitGatewayMulticastGroupsInputDict = {}
+_params_1097: SearchTransitGatewayRoutesInputDict = {}
 _params_1098: SecondaryInterfacePrivateIpAddressSpecificationRequestDict = {}
 _params_1099: SecondaryNetworkAclEntryIcmpTypeCodeRequestDict = {}
 _params_1100: SecondaryNetworkAclEntryKeyRequestDict = {}
@@ -8594,18 +7846,15 @@ _params_1102: SecondaryNetworkAclEntryRequestDict = {}
 _params_1103: SecureBlobAttributeValueDict = {}
 _params_1104: SecurityGroupRuleDescriptionDict = {}
 _params_1105: SecurityGroupRuleRequestDict = {}
-_params_1106: SecurityGroupRuleUpdateDict = {"security_group_rule_id": _}
-_params_1107: SendDiagnosticInterruptInputDict = {"instance_id": _}
-_params_1108: SlotDateTimeRangeRequestDict = {"earliest_time": _, "latest_time": _}
+_params_1106: SecurityGroupRuleUpdateDict = {}
+_params_1107: SendDiagnosticInterruptInputDict = {}
+_params_1108: SlotDateTimeRangeRequestDict = {}
 _params_1109: SlotStartTimeRangeRequestDict = {}
 _params_1110: SnapshotDiskContainerDict = {}
 _params_1111: SpotCapacityRebalanceDict = {}
 _params_1112: SpotFleetLaunchSpecificationDict = {}
 _params_1113: SpotFleetMonitoringDict = {}
-_params_1114: SpotFleetRequestConfigDataDict = {
-    "iam_fleet_role": _,
-    "target_capacity": _,
-}
+_params_1114: SpotFleetRequestConfigDataDict = {}
 _params_1115: SpotFleetTagSpecificationDict = {}
 _params_1116: SpotMaintenanceStrategiesDict = {}
 _params_1117: SpotMarketOptionsDict = {}
@@ -8613,26 +7862,24 @@ _params_1118: SpotOptionsRequestDict = {}
 _params_1119: SpotPlacementDict = {}
 _params_1120: StandbyVolumeAvailabilityZoneDict = {}
 _params_1121: StandbyVolumeAvailabilityZoneRequestDict = {}
-_params_1122: StartDeclarativePoliciesReportInputDict = {"s3_bucket": _, "target_id": _}
-_params_1123: StartInstancesInputDict = {"instance_ids": _}
-_params_1124: StartNetworkInsightsAccessScopeAnalysisInputDict = {
-    "network_insights_access_scope_id": _
-}
-_params_1125: StartNetworkInsightsAnalysisInputDict = {"network_insights_path_id": _}
-_params_1126: StartVpcEndpointServicePrivateDnsVerificationInputDict = {"service_id": _}
-_params_1127: StopInstancesInputDict = {"instance_ids": _}
+_params_1122: StartDeclarativePoliciesReportInputDict = {}
+_params_1123: StartInstancesInputDict = {}
+_params_1124: StartNetworkInsightsAccessScopeAnalysisInputDict = {}
+_params_1125: StartNetworkInsightsAnalysisInputDict = {}
+_params_1126: StartVpcEndpointServicePrivateDnsVerificationInputDict = {}
+_params_1127: StopInstancesInputDict = {}
 _params_1128: StorageDict = {}
 _params_1129: StorageLocationDict = {}
 _params_1130: SubnetConfigurationDict = {}
 _params_1131: TagDict = {}
 _params_1132: TagFieldSpecificationRequestDict = {}
 _params_1133: TagSpecificationDict = {}
-_params_1134: TargetCapacitySpecificationRequestDict = {"total_target_capacity": _}
-_params_1135: TargetConfigurationRequestDict = {"offering_id": _}
+_params_1134: TargetCapacitySpecificationRequestDict = {}
+_params_1135: TargetConfigurationRequestDict = {}
 _params_1136: TargetGroupDict = {}
 _params_1137: TargetGroupsConfigDict = {}
-_params_1138: TerminateClientVpnConnectionsInputDict = {"client_vpn_endpoint_id": _}
-_params_1139: TerminateInstancesInputDict = {"instance_ids": _}
+_params_1138: TerminateClientVpnConnectionsInputDict = {}
+_params_1139: TerminateInstancesInputDict = {}
 _params_1140: ThroughResourcesStatementRequestDict = {}
 _params_1141: TotalLocalStorageGBDict = {}
 _params_1142: TotalLocalStorageGBRequestDict = {}
@@ -8643,51 +7890,40 @@ _params_1146: TransitGatewayNatRuleRequestDict = {}
 _params_1147: TransitGatewayRequestOptionsDict = {}
 _params_1148: TransitGatewayRequestPolicyRuleDict = {}
 _params_1149: TransitGatewayRequestPolicyRuleMetaDataDict = {}
-_params_1150: UnassignIpv6AddressesInputDict = {"network_interface_id": _}
-_params_1151: UnassignPrivateIpAddressesInputDict = {"network_interface_id": _}
-_params_1152: UnassignPrivateNatGatewayAddressInputDict = {
-    "nat_gateway_id": _,
-    "private_ip_addresses": _,
-}
-_params_1153: UnlockSnapshotInputDict = {"snapshot_id": _}
-_params_1154: UnmonitorInstancesInputDict = {"instance_ids": _}
+_params_1150: UnassignIpv6AddressesInputDict = {}
+_params_1151: UnassignPrivateIpAddressesInputDict = {}
+_params_1152: UnassignPrivateNatGatewayAddressInputDict = {}
+_params_1153: UnlockSnapshotInputDict = {}
+_params_1154: UnmonitorInstancesInputDict = {}
 _params_1155: UpdateCapacityManagerMonitoredTagKeysInputDict = {}
-_params_1156: UpdateCapacityManagerOrganizationsAccessInputDict = {
-    "organizations_access": _
-}
-_params_1157: UpdateInterruptibleCapacityReservationAllocationInputDict = {
-    "capacity_reservation_id": _
-}
+_params_1156: UpdateCapacityManagerOrganizationsAccessInputDict = {}
+_params_1157: UpdateInterruptibleCapacityReservationAllocationInputDict = {}
 _params_1158: UpdateSecurityGroupRuleDescriptionsEgressInputDict = {}
 _params_1159: UpdateSecurityGroupRuleDescriptionsIngressInputDict = {}
 _params_1160: UserBucketDict = {}
 _params_1161: UserDataDict = {}
 _params_1162: UserIdGroupPairDict = {}
-_params_1163: ValidateSecurityGroupQuotasForInterfaceInputDict = {
-    "security_group_ids": _
-}
+_params_1163: ValidateSecurityGroupQuotasForInterfaceInputDict = {}
 _params_1164: VCpuCountRangeDict = {}
-_params_1165: VCpuCountRangeRequestDict = {"min": _}
-_params_1166: VerifiedAccessLogCloudWatchLogsDestinationOptionsDict = {"enabled": _}
-_params_1167: VerifiedAccessLogKinesisDataFirehoseDestinationOptionsDict = {
-    "enabled": _
-}
+_params_1165: VCpuCountRangeRequestDict = {}
+_params_1166: VerifiedAccessLogCloudWatchLogsDestinationOptionsDict = {}
+_params_1167: VerifiedAccessLogKinesisDataFirehoseDestinationOptionsDict = {}
 _params_1168: VerifiedAccessLogOptionsDict = {}
-_params_1169: VerifiedAccessLogS3DestinationOptionsDict = {"enabled": _}
+_params_1169: VerifiedAccessLogS3DestinationOptionsDict = {}
 _params_1170: VerifiedAccessSseSpecificationRequestDict = {}
 _params_1171: VirtualEdgeNetworkGatewayRouteRequestDict = {}
 _params_1172: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequestDict = {}
 _params_1173: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequestDict = {}
 _params_1174: VirtualEdgeNetworkGatewayRouteTargetRequestDict = {}
 _params_1175: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequestDict = {}
-_params_1176: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict = {"peer_asn": _}
-_params_1177: VolumeDetailDict = {"size": _}
-_params_1178: VpcEncryptionControlConfigurationDict = {"mode": _}
-_params_1179: VpnAdditionalKeyExchangeRequestDict = {"additional_key_exchange_round": _}
+_params_1176: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict = {}
+_params_1177: VolumeDetailDict = {}
+_params_1178: VpcEncryptionControlConfigurationDict = {}
+_params_1179: VpnAdditionalKeyExchangeRequestDict = {}
 _params_1180: VpnConnectionOptionsSpecificationDict = {}
 _params_1181: VpnTunnelLogOptionsSpecificationDict = {}
 _params_1182: VpnTunnelOptionsSpecificationDict = {}
-_params_1183: WithdrawByoipCidrInputDict = {"cidr": _}
+_params_1183: WithdrawByoipCidrInputDict = {}
 
 
 def _request[T](form: type[T]) -> T:
@@ -8696,13 +7932,11 @@ def _request[T](form: type[T]) -> T:
 
 async def check_async_calls(client: AsyncEC2Client) -> None:
     pass
-    await client.accept_address_transfer(address=_)
+    await client.accept_address_transfer()
     await client.accept_address_transfer(**_request(AcceptAddressTransferInputDict))
     await client.accept_address_transfer(_request(AcceptAddressTransferInput))
     await client.accept_address_transfer(_request(AcceptAddressTransferInputDict))
-    await client.accept_capacity_reservation_billing_ownership(
-        capacity_reservation_id=_
-    )
+    await client.accept_capacity_reservation_billing_ownership()
     await client.accept_capacity_reservation_billing_ownership(
         **_request(AcceptCapacityReservationBillingOwnershipInputDict)
     )
@@ -8712,7 +7946,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.accept_capacity_reservation_billing_ownership(
         _request(AcceptCapacityReservationBillingOwnershipInputDict)
     )
-    await client.accept_reserved_instances_exchange_quote(reserved_instance_ids=_)
+    await client.accept_reserved_instances_exchange_quote()
     await client.accept_reserved_instances_exchange_quote(
         **_request(AcceptReservedInstancesExchangeQuoteInputDict)
     )
@@ -8722,9 +7956,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.accept_reserved_instances_exchange_quote(
         _request(AcceptReservedInstancesExchangeQuoteInputDict)
     )
-    await client.accept_transit_gateway_client_vpn_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.accept_transit_gateway_client_vpn_attachment()
     await client.accept_transit_gateway_client_vpn_attachment(
         **_request(AcceptTransitGatewayClientVpnAttachmentInputDict)
     )
@@ -8744,9 +7976,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.accept_transit_gateway_multicast_domain_associations(
         _request(AcceptTransitGatewayMulticastDomainAssociationsInputDict)
     )
-    await client.accept_transit_gateway_peering_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.accept_transit_gateway_peering_attachment()
     await client.accept_transit_gateway_peering_attachment(
         **_request(AcceptTransitGatewayPeeringAttachmentInputDict)
     )
@@ -8756,9 +7986,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.accept_transit_gateway_peering_attachment(
         _request(AcceptTransitGatewayPeeringAttachmentInputDict)
     )
-    await client.accept_transit_gateway_sse_connect_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.accept_transit_gateway_sse_connect_attachment()
     await client.accept_transit_gateway_sse_connect_attachment(
         **_request(AcceptTransitGatewaySseConnectAttachmentInputDict)
     )
@@ -8768,7 +7996,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.accept_transit_gateway_sse_connect_attachment(
         _request(AcceptTransitGatewaySseConnectAttachmentInputDict)
     )
-    await client.accept_transit_gateway_vpc_attachment(transit_gateway_attachment_id=_)
+    await client.accept_transit_gateway_vpc_attachment()
     await client.accept_transit_gateway_vpc_attachment(
         **_request(AcceptTransitGatewayVpcAttachmentInputDict)
     )
@@ -8778,7 +8006,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.accept_transit_gateway_vpc_attachment(
         _request(AcceptTransitGatewayVpcAttachmentInputDict)
     )
-    await client.accept_vpc_endpoint_connections(service_id=_, vpc_endpoint_ids=_)
+    await client.accept_vpc_endpoint_connections()
     await client.accept_vpc_endpoint_connections(
         **_request(AcceptVpcEndpointConnectionsInputDict)
     )
@@ -8788,7 +8016,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.accept_vpc_endpoint_connections(
         _request(AcceptVpcEndpointConnectionsInputDict)
     )
-    await client.accept_vpc_peering_connection(vpc_peering_connection_id=_)
+    await client.accept_vpc_peering_connection()
     await client.accept_vpc_peering_connection(
         **_request(AcceptVpcPeeringConnectionInputDict)
     )
@@ -8798,7 +8026,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.accept_vpc_peering_connection(
         _request(AcceptVpcPeeringConnectionInputDict)
     )
-    await client.advertise_byoip_cidr(cidr=_)
+    await client.advertise_byoip_cidr()
     await client.advertise_byoip_cidr(**_request(AdvertiseByoipCidrInputDict))
     await client.advertise_byoip_cidr(_request(AdvertiseByoipCidrInput))
     await client.advertise_byoip_cidr(_request(AdvertiseByoipCidrInputDict))
@@ -8810,13 +8038,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.allocate_hosts(**_request(AllocateHostsInputDict))
     await client.allocate_hosts(_request(AllocateHostsInput))
     await client.allocate_hosts(_request(AllocateHostsInputDict))
-    await client.allocate_ipam_pool_cidr(ipam_pool_id=_)
+    await client.allocate_ipam_pool_cidr()
     await client.allocate_ipam_pool_cidr(**_request(AllocateIpamPoolCidrInputDict))
     await client.allocate_ipam_pool_cidr(_request(AllocateIpamPoolCidrInput))
     await client.allocate_ipam_pool_cidr(_request(AllocateIpamPoolCidrInputDict))
-    await client.apply_security_groups_to_client_vpn_target_network(
-        client_vpn_endpoint_id=_, vpc_id=_, security_group_ids=_
-    )
+    await client.apply_security_groups_to_client_vpn_target_network()
     await client.apply_security_groups_to_client_vpn_target_network(
         **_request(ApplySecurityGroupsToClientVpnTargetNetworkInputDict)
     )
@@ -8826,11 +8052,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.apply_security_groups_to_client_vpn_target_network(
         _request(ApplySecurityGroupsToClientVpnTargetNetworkInputDict)
     )
-    await client.assign_ipv6_addresses(network_interface_id=_)
+    await client.assign_ipv6_addresses()
     await client.assign_ipv6_addresses(**_request(AssignIpv6AddressesInputDict))
     await client.assign_ipv6_addresses(_request(AssignIpv6AddressesInput))
     await client.assign_ipv6_addresses(_request(AssignIpv6AddressesInputDict))
-    await client.assign_private_ip_addresses(network_interface_id=_)
+    await client.assign_private_ip_addresses()
     await client.assign_private_ip_addresses(
         **_request(AssignPrivateIpAddressesInputDict)
     )
@@ -8838,7 +8064,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.assign_private_ip_addresses(
         _request(AssignPrivateIpAddressesInputDict)
     )
-    await client.assign_private_nat_gateway_address(nat_gateway_id=_)
+    await client.assign_private_nat_gateway_address()
     await client.assign_private_nat_gateway_address(
         **_request(AssignPrivateNatGatewayAddressInputDict)
     )
@@ -8852,7 +8078,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_address(**_request(AssociateAddressInputDict))
     await client.associate_address(_request(AssociateAddressInput))
     await client.associate_address(_request(AssociateAddressInputDict))
-    await client.associate_application_status_check(application_status_check_id=_)
+    await client.associate_application_status_check()
     await client.associate_application_status_check(
         **_request(AssociateApplicationStatusCheckInputDict)
     )
@@ -8862,9 +8088,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_application_status_check(
         _request(AssociateApplicationStatusCheckInputDict)
     )
-    await client.associate_capacity_reservation_billing_owner(
-        capacity_reservation_id=_, unused_reservation_billing_owner_id=_
-    )
+    await client.associate_capacity_reservation_billing_owner()
     await client.associate_capacity_reservation_billing_owner(
         **_request(AssociateCapacityReservationBillingOwnerInputDict)
     )
@@ -8874,7 +8098,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_capacity_reservation_billing_owner(
         _request(AssociateCapacityReservationBillingOwnerInputDict)
     )
-    await client.associate_client_vpn_target_network(client_vpn_endpoint_id=_)
+    await client.associate_client_vpn_target_network()
     await client.associate_client_vpn_target_network(
         **_request(AssociateClientVpnTargetNetworkInputDict)
     )
@@ -8884,11 +8108,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_client_vpn_target_network(
         _request(AssociateClientVpnTargetNetworkInputDict)
     )
-    await client.associate_dhcp_options(dhcp_options_id=_, vpc_id=_)
+    await client.associate_dhcp_options()
     await client.associate_dhcp_options(**_request(AssociateDhcpOptionsInputDict))
     await client.associate_dhcp_options(_request(AssociateDhcpOptionsInput))
     await client.associate_dhcp_options(_request(AssociateDhcpOptionsInputDict))
-    await client.associate_enclave_certificate_iam_role(certificate_arn=_, role_arn=_)
+    await client.associate_enclave_certificate_iam_role()
     await client.associate_enclave_certificate_iam_role(
         **_request(AssociateEnclaveCertificateIamRoleInputDict)
     )
@@ -8898,7 +8122,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_enclave_certificate_iam_role(
         _request(AssociateEnclaveCertificateIamRoleInputDict)
     )
-    await client.associate_iam_instance_profile(iam_instance_profile=_, instance_id=_)
+    await client.associate_iam_instance_profile()
     await client.associate_iam_instance_profile(
         **_request(AssociateIamInstanceProfileInputDict)
     )
@@ -8908,9 +8132,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_iam_instance_profile(
         _request(AssociateIamInstanceProfileInputDict)
     )
-    await client.associate_instance_event_window(
-        instance_event_window_id=_, association_target=_
-    )
+    await client.associate_instance_event_window()
     await client.associate_instance_event_window(
         **_request(AssociateInstanceEventWindowInputDict)
     )
@@ -8920,13 +8142,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_instance_event_window(
         _request(AssociateInstanceEventWindowInputDict)
     )
-    await client.associate_ipam_byoasn(asn=_, cidr=_)
+    await client.associate_ipam_byoasn()
     await client.associate_ipam_byoasn(**_request(AssociateIpamByoasnInputDict))
     await client.associate_ipam_byoasn(_request(AssociateIpamByoasnInput))
     await client.associate_ipam_byoasn(_request(AssociateIpamByoasnInputDict))
-    await client.associate_ipam_resource_discovery(
-        ipam_id=_, ipam_resource_discovery_id=_
-    )
+    await client.associate_ipam_resource_discovery()
     await client.associate_ipam_resource_discovery(
         **_request(AssociateIpamResourceDiscoveryInputDict)
     )
@@ -8936,11 +8156,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_ipam_resource_discovery(
         _request(AssociateIpamResourceDiscoveryInputDict)
     )
-    await client.associate_kms_key_id(kms_key_id=_)
+    await client.associate_kms_key_id()
     await client.associate_kms_key_id(**_request(AssociateKmsKeyIdInputDict))
     await client.associate_kms_key_id(_request(AssociateKmsKeyIdInput))
     await client.associate_kms_key_id(_request(AssociateKmsKeyIdInputDict))
-    await client.associate_nat_gateway_address(nat_gateway_id=_, allocation_ids=_)
+    await client.associate_nat_gateway_address()
     await client.associate_nat_gateway_address(
         **_request(AssociateNatGatewayAddressInputDict)
     )
@@ -8950,7 +8170,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_nat_gateway_address(
         _request(AssociateNatGatewayAddressInputDict)
     )
-    await client.associate_networking_flex_cost_allocation_policy(fca_policy_id=_)
+    await client.associate_networking_flex_cost_allocation_policy()
     await client.associate_networking_flex_cost_allocation_policy(
         **_request(AssociateNetworkingFlexCostAllocationPolicyInputDict)
     )
@@ -8960,15 +8180,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_networking_flex_cost_allocation_policy(
         _request(AssociateNetworkingFlexCostAllocationPolicyInputDict)
     )
-    await client.associate_route_server(route_server_id=_, vpc_id=_)
+    await client.associate_route_server()
     await client.associate_route_server(**_request(AssociateRouteServerInputDict))
     await client.associate_route_server(_request(AssociateRouteServerInput))
     await client.associate_route_server(_request(AssociateRouteServerInputDict))
-    await client.associate_route_table(route_table_id=_)
+    await client.associate_route_table()
     await client.associate_route_table(**_request(AssociateRouteTableInputDict))
     await client.associate_route_table(_request(AssociateRouteTableInput))
     await client.associate_route_table(_request(AssociateRouteTableInputDict))
-    await client.associate_security_group_vpc(group_id=_, vpc_id=_)
+    await client.associate_security_group_vpc()
     await client.associate_security_group_vpc(
         **_request(AssociateSecurityGroupVpcInputDict)
     )
@@ -8976,7 +8196,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_security_group_vpc(
         _request(AssociateSecurityGroupVpcInputDict)
     )
-    await client.associate_subnet_cidr_block(subnet_id=_)
+    await client.associate_subnet_cidr_block()
     await client.associate_subnet_cidr_block(
         **_request(AssociateSubnetCidrBlockInputDict)
     )
@@ -8984,11 +8204,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_subnet_cidr_block(
         _request(AssociateSubnetCidrBlockInputDict)
     )
-    await client.associate_transit_gateway_multicast_domain(
-        transit_gateway_multicast_domain_id=_,
-        transit_gateway_attachment_id=_,
-        subnet_ids=_,
-    )
+    await client.associate_transit_gateway_multicast_domain()
     await client.associate_transit_gateway_multicast_domain(
         **_request(AssociateTransitGatewayMulticastDomainInputDict)
     )
@@ -8998,9 +8214,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_transit_gateway_multicast_domain(
         _request(AssociateTransitGatewayMulticastDomainInputDict)
     )
-    await client.associate_transit_gateway_policy_table(
-        transit_gateway_policy_table_id=_, transit_gateway_attachment_id=_
-    )
+    await client.associate_transit_gateway_policy_table()
     await client.associate_transit_gateway_policy_table(
         **_request(AssociateTransitGatewayPolicyTableInputDict)
     )
@@ -9010,9 +8224,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_transit_gateway_policy_table(
         _request(AssociateTransitGatewayPolicyTableInputDict)
     )
-    await client.associate_transit_gateway_route_table(
-        transit_gateway_route_table_id=_, transit_gateway_attachment_id=_
-    )
+    await client.associate_transit_gateway_route_table()
     await client.associate_transit_gateway_route_table(
         **_request(AssociateTransitGatewayRouteTableInputDict)
     )
@@ -9022,35 +8234,31 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.associate_transit_gateway_route_table(
         _request(AssociateTransitGatewayRouteTableInputDict)
     )
-    await client.associate_trunk_interface(branch_interface_id=_, trunk_interface_id=_)
+    await client.associate_trunk_interface()
     await client.associate_trunk_interface(**_request(AssociateTrunkInterfaceInputDict))
     await client.associate_trunk_interface(_request(AssociateTrunkInterfaceInput))
     await client.associate_trunk_interface(_request(AssociateTrunkInterfaceInputDict))
-    await client.associate_vpc_cidr_block(vpc_id=_)
+    await client.associate_vpc_cidr_block()
     await client.associate_vpc_cidr_block(**_request(AssociateVpcCidrBlockInputDict))
     await client.associate_vpc_cidr_block(_request(AssociateVpcCidrBlockInput))
     await client.associate_vpc_cidr_block(_request(AssociateVpcCidrBlockInputDict))
-    await client.attach_classic_link_vpc(instance_id=_, vpc_id=_, groups=_)
+    await client.attach_classic_link_vpc()
     await client.attach_classic_link_vpc(**_request(AttachClassicLinkVpcInputDict))
     await client.attach_classic_link_vpc(_request(AttachClassicLinkVpcInput))
     await client.attach_classic_link_vpc(_request(AttachClassicLinkVpcInputDict))
-    await client.attach_image_watermark(image_id=_, watermark_name=_)
+    await client.attach_image_watermark()
     await client.attach_image_watermark(**_request(AttachImageWatermarkInputDict))
     await client.attach_image_watermark(_request(AttachImageWatermarkInput))
     await client.attach_image_watermark(_request(AttachImageWatermarkInputDict))
-    await client.attach_internet_gateway(internet_gateway_id=_, vpc_id=_)
+    await client.attach_internet_gateway()
     await client.attach_internet_gateway(**_request(AttachInternetGatewayInputDict))
     await client.attach_internet_gateway(_request(AttachInternetGatewayInput))
     await client.attach_internet_gateway(_request(AttachInternetGatewayInputDict))
-    await client.attach_network_interface(
-        network_interface_id=_, instance_id=_, device_index=_
-    )
+    await client.attach_network_interface()
     await client.attach_network_interface(**_request(AttachNetworkInterfaceInputDict))
     await client.attach_network_interface(_request(AttachNetworkInterfaceInput))
     await client.attach_network_interface(_request(AttachNetworkInterfaceInputDict))
-    await client.attach_verified_access_trust_provider(
-        verified_access_instance_id=_, verified_access_trust_provider_id=_
-    )
+    await client.attach_verified_access_trust_provider()
     await client.attach_verified_access_trust_provider(
         **_request(AttachVerifiedAccessTrustProviderInputDict)
     )
@@ -9060,17 +8268,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.attach_verified_access_trust_provider(
         _request(AttachVerifiedAccessTrustProviderInputDict)
     )
-    await client.attach_volume(device=_, instance_id=_, volume_id=_)
+    await client.attach_volume()
     await client.attach_volume(**_request(AttachVolumeInputDict))
     await client.attach_volume(_request(AttachVolumeInput))
     await client.attach_volume(_request(AttachVolumeInputDict))
-    await client.attach_vpn_gateway(vpc_id=_, vpn_gateway_id=_)
+    await client.attach_vpn_gateway()
     await client.attach_vpn_gateway(**_request(AttachVpnGatewayInputDict))
     await client.attach_vpn_gateway(_request(AttachVpnGatewayInput))
     await client.attach_vpn_gateway(_request(AttachVpnGatewayInputDict))
-    await client.authorize_client_vpn_ingress(
-        client_vpn_endpoint_id=_, target_network_cidr=_
-    )
+    await client.authorize_client_vpn_ingress()
     await client.authorize_client_vpn_ingress(
         **_request(AuthorizeClientVpnIngressInputDict)
     )
@@ -9078,7 +8284,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.authorize_client_vpn_ingress(
         _request(AuthorizeClientVpnIngressInputDict)
     )
-    await client.authorize_security_group_egress(group_id=_)
+    await client.authorize_security_group_egress()
     await client.authorize_security_group_egress(
         **_request(AuthorizeSecurityGroupEgressInputDict)
     )
@@ -9098,9 +8304,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.authorize_security_group_ingress(
         _request(AuthorizeSecurityGroupIngressInputDict)
     )
-    await client.batch_modify_ipam_routing_policy_registrations(
-        ipam_internet_registry_association_id=_, delta_json=_
-    )
+    await client.batch_modify_ipam_routing_policy_registrations()
     await client.batch_modify_ipam_routing_policy_registrations(
         **_request(BatchModifyIpamRoutingPolicyRegistrationsInputDict)
     )
@@ -9110,15 +8314,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.batch_modify_ipam_routing_policy_registrations(
         _request(BatchModifyIpamRoutingPolicyRegistrationsInputDict)
     )
-    await client.bundle_instance(instance_id=_, storage=_)
+    await client.bundle_instance()
     await client.bundle_instance(**_request(BundleInstanceInputDict))
     await client.bundle_instance(_request(BundleInstanceInput))
     await client.bundle_instance(_request(BundleInstanceInputDict))
-    await client.cancel_bundle_task(bundle_id=_)
+    await client.cancel_bundle_task()
     await client.cancel_bundle_task(**_request(CancelBundleTaskInputDict))
     await client.cancel_bundle_task(_request(CancelBundleTaskInput))
     await client.cancel_bundle_task(_request(CancelBundleTaskInputDict))
-    await client.cancel_capacity_reservation(capacity_reservation_id=_)
+    await client.cancel_capacity_reservation()
     await client.cancel_capacity_reservation(
         **_request(CancelCapacityReservationInputDict)
     )
@@ -9126,7 +8330,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.cancel_capacity_reservation(
         _request(CancelCapacityReservationInputDict)
     )
-    await client.cancel_capacity_reservation_fleets(capacity_reservation_fleet_ids=_)
+    await client.cancel_capacity_reservation_fleets()
     await client.cancel_capacity_reservation_fleets(
         **_request(CancelCapacityReservationFleetsInputDict)
     )
@@ -9136,11 +8340,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.cancel_capacity_reservation_fleets(
         _request(CancelCapacityReservationFleetsInputDict)
     )
-    await client.cancel_conversion_task(conversion_task_id=_)
+    await client.cancel_conversion_task()
     await client.cancel_conversion_task(**_request(CancelConversionTaskInputDict))
     await client.cancel_conversion_task(_request(CancelConversionTaskInput))
     await client.cancel_conversion_task(_request(CancelConversionTaskInputDict))
-    await client.cancel_declarative_policies_report(report_id=_)
+    await client.cancel_declarative_policies_report()
     await client.cancel_declarative_policies_report(
         **_request(CancelDeclarativePoliciesReportInputDict)
     )
@@ -9150,11 +8354,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.cancel_declarative_policies_report(
         _request(CancelDeclarativePoliciesReportInputDict)
     )
-    await client.cancel_export_task(export_task_id=_)
+    await client.cancel_export_task()
     await client.cancel_export_task(**_request(CancelExportTaskInputDict))
     await client.cancel_export_task(_request(CancelExportTaskInput))
     await client.cancel_export_task(_request(CancelExportTaskInputDict))
-    await client.cancel_image_launch_permission(image_id=_)
+    await client.cancel_image_launch_permission()
     await client.cancel_image_launch_permission(
         **_request(CancelImageLaunchPermissionInputDict)
     )
@@ -9168,7 +8372,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.cancel_import_task(**_request(CancelImportTaskInputDict))
     await client.cancel_import_task(_request(CancelImportTaskInput))
     await client.cancel_import_task(_request(CancelImportTaskInputDict))
-    await client.cancel_reserved_instances_listing(reserved_instances_listing_id=_)
+    await client.cancel_reserved_instances_listing()
     await client.cancel_reserved_instances_listing(
         **_request(CancelReservedInstancesListingInputDict)
     )
@@ -9178,15 +8382,13 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.cancel_reserved_instances_listing(
         _request(CancelReservedInstancesListingInputDict)
     )
-    await client.cancel_spot_fleet_requests(
-        spot_fleet_request_ids=_, terminate_instances=_
-    )
+    await client.cancel_spot_fleet_requests()
     await client.cancel_spot_fleet_requests(
         **_request(CancelSpotFleetRequestsInputDict)
     )
     await client.cancel_spot_fleet_requests(_request(CancelSpotFleetRequestsInput))
     await client.cancel_spot_fleet_requests(_request(CancelSpotFleetRequestsInputDict))
-    await client.cancel_spot_instance_requests(spot_instance_request_ids=_)
+    await client.cancel_spot_instance_requests()
     await client.cancel_spot_instance_requests(
         **_request(CancelSpotInstanceRequestsInputDict)
     )
@@ -9196,27 +8398,27 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.cancel_spot_instance_requests(
         _request(CancelSpotInstanceRequestsInputDict)
     )
-    await client.confirm_product_instance(instance_id=_, product_code=_)
+    await client.confirm_product_instance()
     await client.confirm_product_instance(**_request(ConfirmProductInstanceInputDict))
     await client.confirm_product_instance(_request(ConfirmProductInstanceInput))
     await client.confirm_product_instance(_request(ConfirmProductInstanceInputDict))
-    await client.copy_fpga_image(source_fpga_image_id=_, source_region=_)
+    await client.copy_fpga_image()
     await client.copy_fpga_image(**_request(CopyFpgaImageInputDict))
     await client.copy_fpga_image(_request(CopyFpgaImageInput))
     await client.copy_fpga_image(_request(CopyFpgaImageInputDict))
-    await client.copy_image(name=_, source_image_id=_, source_region=_)
+    await client.copy_image()
     await client.copy_image(**_request(CopyImageInputDict))
     await client.copy_image(_request(CopyImageInput))
     await client.copy_image(_request(CopyImageInputDict))
-    await client.copy_snapshot(source_region=_, source_snapshot_id=_)
+    await client.copy_snapshot()
     await client.copy_snapshot(**_request(CopySnapshotInputDict))
     await client.copy_snapshot(_request(CopySnapshotInput))
     await client.copy_snapshot(_request(CopySnapshotInputDict))
-    await client.copy_volumes(source_volume_id=_)
+    await client.copy_volumes()
     await client.copy_volumes(**_request(CopyVolumesInputDict))
     await client.copy_volumes(_request(CopyVolumesInput))
     await client.copy_volumes(_request(CopyVolumesInputDict))
-    await client.create_application_status_check(protocol=_, port=_)
+    await client.create_application_status_check()
     await client.create_application_status_check(
         **_request(CreateApplicationStatusCheckInputDict)
     )
@@ -9226,9 +8428,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_application_status_check(
         _request(CreateApplicationStatusCheckInputDict)
     )
-    await client.create_capacity_manager_data_export(
-        s3_bucket_name=_, schedule=_, output_format=_
-    )
+    await client.create_capacity_manager_data_export()
     await client.create_capacity_manager_data_export(
         **_request(CreateCapacityManagerDataExportInputDict)
     )
@@ -9238,9 +8438,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_capacity_manager_data_export(
         _request(CreateCapacityManagerDataExportInputDict)
     )
-    await client.create_capacity_reservation(
-        instance_type=_, instance_platform=_, instance_count=_
-    )
+    await client.create_capacity_reservation()
     await client.create_capacity_reservation(
         **_request(CreateCapacityReservationInputDict)
     )
@@ -9248,9 +8446,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_capacity_reservation(
         _request(CreateCapacityReservationInputDict)
     )
-    await client.create_capacity_reservation_by_splitting(
-        source_capacity_reservation_id=_, instance_count=_
-    )
+    await client.create_capacity_reservation_by_splitting()
     await client.create_capacity_reservation_by_splitting(
         **_request(CreateCapacityReservationBySplittingInputDict)
     )
@@ -9260,9 +8456,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_capacity_reservation_by_splitting(
         _request(CreateCapacityReservationBySplittingInputDict)
     )
-    await client.create_capacity_reservation_cancellation_quote(
-        capacity_reservation_id=_
-    )
+    await client.create_capacity_reservation_cancellation_quote()
     await client.create_capacity_reservation_cancellation_quote(
         **_request(CreateCapacityReservationCancellationQuoteInputDict)
     )
@@ -9272,9 +8466,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_capacity_reservation_cancellation_quote(
         _request(CreateCapacityReservationCancellationQuoteInputDict)
     )
-    await client.create_capacity_reservation_date_change_quote(
-        capacity_reservation_id=_, new_start_date=_
-    )
+    await client.create_capacity_reservation_date_change_quote()
     await client.create_capacity_reservation_date_change_quote(
         **_request(CreateCapacityReservationDateChangeQuoteInputDict)
     )
@@ -9284,7 +8476,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_capacity_reservation_date_change_quote(
         _request(CreateCapacityReservationDateChangeQuoteInputDict)
     )
-    await client.create_capacity_reservation_fleet(total_target_capacity=_)
+    await client.create_capacity_reservation_fleet()
     await client.create_capacity_reservation_fleet(
         **_request(CreateCapacityReservationFleetInputDict)
     )
@@ -9294,33 +8486,29 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_capacity_reservation_fleet(
         _request(CreateCapacityReservationFleetInputDict)
     )
-    await client.create_carrier_gateway(vpc_id=_)
+    await client.create_carrier_gateway()
     await client.create_carrier_gateway(**_request(CreateCarrierGatewayInputDict))
     await client.create_carrier_gateway(_request(CreateCarrierGatewayInput))
     await client.create_carrier_gateway(_request(CreateCarrierGatewayInputDict))
-    await client.create_client_vpn_endpoint(
-        server_certificate_arn=_, authentication_options=_, connection_log_options=_
-    )
+    await client.create_client_vpn_endpoint()
     await client.create_client_vpn_endpoint(
         **_request(CreateClientVpnEndpointInputDict)
     )
     await client.create_client_vpn_endpoint(_request(CreateClientVpnEndpointInput))
     await client.create_client_vpn_endpoint(_request(CreateClientVpnEndpointInputDict))
-    await client.create_client_vpn_route(
-        client_vpn_endpoint_id=_, destination_cidr_block=_
-    )
+    await client.create_client_vpn_route()
     await client.create_client_vpn_route(**_request(CreateClientVpnRouteInputDict))
     await client.create_client_vpn_route(_request(CreateClientVpnRouteInput))
     await client.create_client_vpn_route(_request(CreateClientVpnRouteInputDict))
-    await client.create_coip_cidr(cidr=_, coip_pool_id=_)
+    await client.create_coip_cidr()
     await client.create_coip_cidr(**_request(CreateCoipCidrInputDict))
     await client.create_coip_cidr(_request(CreateCoipCidrInput))
     await client.create_coip_cidr(_request(CreateCoipCidrInputDict))
-    await client.create_coip_pool(local_gateway_route_table_id=_)
+    await client.create_coip_pool()
     await client.create_coip_pool(**_request(CreateCoipPoolInputDict))
     await client.create_coip_pool(_request(CreateCoipPoolInput))
     await client.create_coip_pool(_request(CreateCoipPoolInputDict))
-    await client.create_customer_gateway(type=_)
+    await client.create_customer_gateway()
     await client.create_customer_gateway(**_request(CreateCustomerGatewayInputDict))
     await client.create_customer_gateway(_request(CreateCustomerGatewayInput))
     await client.create_customer_gateway(_request(CreateCustomerGatewayInputDict))
@@ -9332,9 +8520,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_default_vpc(**_request(CreateDefaultVpcInputDict))
     await client.create_default_vpc(_request(CreateDefaultVpcInput))
     await client.create_default_vpc(_request(CreateDefaultVpcInputDict))
-    await client.create_delegate_mac_volume_ownership_task(
-        instance_id=_, mac_credentials=_
-    )
+    await client.create_delegate_mac_volume_ownership_task()
     await client.create_delegate_mac_volume_ownership_task(
         **_request(CreateDelegateMacVolumeOwnershipTaskInputDict)
     )
@@ -9344,11 +8530,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_delegate_mac_volume_ownership_task(
         _request(CreateDelegateMacVolumeOwnershipTaskInputDict)
     )
-    await client.create_dhcp_options(dhcp_configurations=_)
+    await client.create_dhcp_options()
     await client.create_dhcp_options(**_request(CreateDhcpOptionsInputDict))
     await client.create_dhcp_options(_request(CreateDhcpOptionsInput))
     await client.create_dhcp_options(_request(CreateDhcpOptionsInputDict))
-    await client.create_egress_only_internet_gateway(vpc_id=_)
+    await client.create_egress_only_internet_gateway()
     await client.create_egress_only_internet_gateway(
         **_request(CreateEgressOnlyInternetGatewayInputDict)
     )
@@ -9358,29 +8544,27 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_egress_only_internet_gateway(
         _request(CreateEgressOnlyInternetGatewayInputDict)
     )
-    await client.create_fleet(
-        launch_template_configs=_, target_capacity_specification=_
-    )
+    await client.create_fleet()
     await client.create_fleet(**_request(CreateFleetInputDict))
     await client.create_fleet(_request(CreateFleetInput))
     await client.create_fleet(_request(CreateFleetInputDict))
-    await client.create_flow_logs(resource_ids=_, resource_type=_)
+    await client.create_flow_logs()
     await client.create_flow_logs(**_request(CreateFlowLogsInputDict))
     await client.create_flow_logs(_request(CreateFlowLogsInput))
     await client.create_flow_logs(_request(CreateFlowLogsInputDict))
-    await client.create_fpga_image(input_storage_location=_)
+    await client.create_fpga_image()
     await client.create_fpga_image(**_request(CreateFpgaImageInputDict))
     await client.create_fpga_image(_request(CreateFpgaImageInput))
     await client.create_fpga_image(_request(CreateFpgaImageInputDict))
-    await client.create_image(instance_id=_, name=_)
+    await client.create_image()
     await client.create_image(**_request(CreateImageInputDict))
     await client.create_image(_request(CreateImageInput))
     await client.create_image(_request(CreateImageInputDict))
-    await client.create_image_usage_report(image_id=_, resource_types=_)
+    await client.create_image_usage_report()
     await client.create_image_usage_report(**_request(CreateImageUsageReportInputDict))
     await client.create_image_usage_report(_request(CreateImageUsageReportInput))
     await client.create_image_usage_report(_request(CreateImageUsageReportInputDict))
-    await client.create_instance_connect_endpoint(subnet_id=_)
+    await client.create_instance_connect_endpoint()
     await client.create_instance_connect_endpoint(
         **_request(CreateInstanceConnectEndpointInputDict)
     )
@@ -9398,9 +8582,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_instance_event_window(
         _request(CreateInstanceEventWindowInputDict)
     )
-    await client.create_instance_export_task(
-        instance_id=_, target_environment=_, export_to_s3_task=_
-    )
+    await client.create_instance_export_task()
     await client.create_instance_export_task(
         **_request(CreateInstanceExportTaskInputDict)
     )
@@ -9412,9 +8594,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_internet_gateway(**_request(CreateInternetGatewayInputDict))
     await client.create_internet_gateway(_request(CreateInternetGatewayInput))
     await client.create_internet_gateway(_request(CreateInternetGatewayInputDict))
-    await client.create_interruptible_capacity_reservation_allocation(
-        capacity_reservation_id=_, instance_count=_
-    )
+    await client.create_interruptible_capacity_reservation_allocation()
     await client.create_interruptible_capacity_reservation_allocation(
         **_request(CreateInterruptibleCapacityReservationAllocationInputDict)
     )
@@ -9428,7 +8608,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_ipam(**_request(CreateIpamInputDict))
     await client.create_ipam(_request(CreateIpamInput))
     await client.create_ipam(_request(CreateIpamInputDict))
-    await client.create_ipam_external_resource_verification_token(ipam_id=_)
+    await client.create_ipam_external_resource_verification_token()
     await client.create_ipam_external_resource_verification_token(
         **_request(CreateIpamExternalResourceVerificationTokenInputDict)
     )
@@ -9438,9 +8618,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_ipam_external_resource_verification_token(
         _request(CreateIpamExternalResourceVerificationTokenInputDict)
     )
-    await client.create_ipam_internet_registry_association(
-        ipam_id=_, rir=_, organization_handle=_
-    )
+    await client.create_ipam_internet_registry_association()
     await client.create_ipam_internet_registry_association(
         **_request(CreateIpamInternetRegistryAssociationInputDict)
     )
@@ -9450,15 +8628,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_ipam_internet_registry_association(
         _request(CreateIpamInternetRegistryAssociationInputDict)
     )
-    await client.create_ipam_policy(ipam_id=_)
+    await client.create_ipam_policy()
     await client.create_ipam_policy(**_request(CreateIpamPolicyInputDict))
     await client.create_ipam_policy(_request(CreateIpamPolicyInput))
     await client.create_ipam_policy(_request(CreateIpamPolicyInputDict))
-    await client.create_ipam_pool(ipam_scope_id=_, address_family=_)
+    await client.create_ipam_pool()
     await client.create_ipam_pool(**_request(CreateIpamPoolInputDict))
     await client.create_ipam_pool(_request(CreateIpamPoolInput))
     await client.create_ipam_pool(_request(CreateIpamPoolInputDict))
-    await client.create_ipam_prefix_list_resolver(ipam_id=_, address_family=_)
+    await client.create_ipam_prefix_list_resolver()
     await client.create_ipam_prefix_list_resolver(
         **_request(CreateIpamPrefixListResolverInputDict)
     )
@@ -9468,12 +8646,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_ipam_prefix_list_resolver(
         _request(CreateIpamPrefixListResolverInputDict)
     )
-    await client.create_ipam_prefix_list_resolver_target(
-        ipam_prefix_list_resolver_id=_,
-        prefix_list_id=_,
-        prefix_list_region=_,
-        track_latest_version=_,
-    )
+    await client.create_ipam_prefix_list_resolver_target()
     await client.create_ipam_prefix_list_resolver_target(
         **_request(CreateIpamPrefixListResolverTargetInputDict)
     )
@@ -9493,9 +8666,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_ipam_resource_discovery(
         _request(CreateIpamResourceDiscoveryInputDict)
     )
-    await client.create_ipam_routing_policy_registration(
-        ipam_internet_registry_association_id=_, cidr=_, asns=_
-    )
+    await client.create_ipam_routing_policy_registration()
     await client.create_ipam_routing_policy_registration(
         **_request(CreateIpamRoutingPolicyRegistrationInputDict)
     )
@@ -9505,19 +8676,19 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_ipam_routing_policy_registration(
         _request(CreateIpamRoutingPolicyRegistrationInputDict)
     )
-    await client.create_ipam_scope(ipam_id=_)
+    await client.create_ipam_scope()
     await client.create_ipam_scope(**_request(CreateIpamScopeInputDict))
     await client.create_ipam_scope(_request(CreateIpamScopeInput))
     await client.create_ipam_scope(_request(CreateIpamScopeInputDict))
-    await client.create_key_pair(key_name=_)
+    await client.create_key_pair()
     await client.create_key_pair(**_request(CreateKeyPairInputDict))
     await client.create_key_pair(_request(CreateKeyPairInput))
     await client.create_key_pair(_request(CreateKeyPairInputDict))
-    await client.create_launch_template(launch_template_name=_, launch_template_data=_)
+    await client.create_launch_template()
     await client.create_launch_template(**_request(CreateLaunchTemplateInputDict))
     await client.create_launch_template(_request(CreateLaunchTemplateInput))
     await client.create_launch_template(_request(CreateLaunchTemplateInputDict))
-    await client.create_launch_template_version(launch_template_data=_)
+    await client.create_launch_template_version()
     await client.create_launch_template_version(
         **_request(CreateLaunchTemplateVersionInputDict)
     )
@@ -9527,13 +8698,13 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_launch_template_version(
         _request(CreateLaunchTemplateVersionInputDict)
     )
-    await client.create_local_gateway_route(local_gateway_route_table_id=_)
+    await client.create_local_gateway_route()
     await client.create_local_gateway_route(
         **_request(CreateLocalGatewayRouteInputDict)
     )
     await client.create_local_gateway_route(_request(CreateLocalGatewayRouteInput))
     await client.create_local_gateway_route(_request(CreateLocalGatewayRouteInputDict))
-    await client.create_local_gateway_route_table(local_gateway_id=_)
+    await client.create_local_gateway_route_table()
     await client.create_local_gateway_route_table(
         **_request(CreateLocalGatewayRouteTableInputDict)
     )
@@ -9543,9 +8714,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_local_gateway_route_table(
         _request(CreateLocalGatewayRouteTableInputDict)
     )
-    await client.create_local_gateway_route_table_virtual_interface_group_association(
-        local_gateway_route_table_id=_, local_gateway_virtual_interface_group_id=_
-    )
+    await client.create_local_gateway_route_table_virtual_interface_group_association()
     await client.create_local_gateway_route_table_virtual_interface_group_association(
         **_request(
             CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict
@@ -9557,9 +8726,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_local_gateway_route_table_virtual_interface_group_association(
         _request(CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict)
     )
-    await client.create_local_gateway_route_table_vpc_association(
-        local_gateway_route_table_id=_, vpc_id=_
-    )
+    await client.create_local_gateway_route_table_vpc_association()
     await client.create_local_gateway_route_table_vpc_association(
         **_request(CreateLocalGatewayRouteTableVpcAssociationInputDict)
     )
@@ -9569,13 +8736,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_local_gateway_route_table_vpc_association(
         _request(CreateLocalGatewayRouteTableVpcAssociationInputDict)
     )
-    await client.create_local_gateway_virtual_interface(
-        local_gateway_virtual_interface_group_id=_,
-        outpost_lag_id=_,
-        vlan=_,
-        local_address=_,
-        peer_address=_,
-    )
+    await client.create_local_gateway_virtual_interface()
     await client.create_local_gateway_virtual_interface(
         **_request(CreateLocalGatewayVirtualInterfaceInputDict)
     )
@@ -9585,7 +8746,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_local_gateway_virtual_interface(
         _request(CreateLocalGatewayVirtualInterfaceInputDict)
     )
-    await client.create_local_gateway_virtual_interface_group(local_gateway_id=_)
+    await client.create_local_gateway_virtual_interface_group()
     await client.create_local_gateway_virtual_interface_group(
         **_request(CreateLocalGatewayVirtualInterfaceGroupInputDict)
     )
@@ -9595,9 +8756,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_local_gateway_virtual_interface_group(
         _request(CreateLocalGatewayVirtualInterfaceGroupInputDict)
     )
-    await client.create_mac_system_integrity_protection_modification_task(
-        instance_id=_, mac_system_integrity_protection_status=_
-    )
+    await client.create_mac_system_integrity_protection_modification_task()
     await client.create_mac_system_integrity_protection_modification_task(
         **_request(CreateMacSystemIntegrityProtectionModificationTaskInputDict)
     )
@@ -9607,15 +8766,13 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_mac_system_integrity_protection_modification_task(
         _request(CreateMacSystemIntegrityProtectionModificationTaskInputDict)
     )
-    await client.create_managed_prefix_list(
-        prefix_list_name=_, max_entries=_, address_family=_
-    )
+    await client.create_managed_prefix_list()
     await client.create_managed_prefix_list(
         **_request(CreateManagedPrefixListInputDict)
     )
     await client.create_managed_prefix_list(_request(CreateManagedPrefixListInput))
     await client.create_managed_prefix_list(_request(CreateManagedPrefixListInputDict))
-    await client.create_metric_category(metrics=_)
+    await client.create_metric_category()
     await client.create_metric_category(**_request(CreateMetricCategoryInputDict))
     await client.create_metric_category(_request(CreateMetricCategoryInput))
     await client.create_metric_category(_request(CreateMetricCategoryInputDict))
@@ -9623,17 +8780,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_nat_gateway(**_request(CreateNatGatewayInputDict))
     await client.create_nat_gateway(_request(CreateNatGatewayInput))
     await client.create_nat_gateway(_request(CreateNatGatewayInputDict))
-    await client.create_network_acl(vpc_id=_)
+    await client.create_network_acl()
     await client.create_network_acl(**_request(CreateNetworkAclInputDict))
     await client.create_network_acl(_request(CreateNetworkAclInput))
     await client.create_network_acl(_request(CreateNetworkAclInputDict))
-    await client.create_network_acl_entry(
-        network_acl_id=_, rule_number=_, protocol=_, rule_action=_, egress=_
-    )
+    await client.create_network_acl_entry()
     await client.create_network_acl_entry(**_request(CreateNetworkAclEntryInputDict))
     await client.create_network_acl_entry(_request(CreateNetworkAclEntryInput))
     await client.create_network_acl_entry(_request(CreateNetworkAclEntryInputDict))
-    await client.create_networking_flex_cost_allocation_policy(network_resource_type=_)
+    await client.create_networking_flex_cost_allocation_policy()
     await client.create_networking_flex_cost_allocation_policy(
         **_request(CreateNetworkingFlexCostAllocationPolicyInputDict)
     )
@@ -9653,7 +8808,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_network_insights_access_scope(
         _request(CreateNetworkInsightsAccessScopeInputDict)
     )
-    await client.create_network_insights_path(source=_, protocol=_)
+    await client.create_network_insights_path()
     await client.create_network_insights_path(
         **_request(CreateNetworkInsightsPathInputDict)
     )
@@ -9661,13 +8816,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_network_insights_path(
         _request(CreateNetworkInsightsPathInputDict)
     )
-    await client.create_network_interface(subnet_id=_)
+    await client.create_network_interface()
     await client.create_network_interface(**_request(CreateNetworkInterfaceInputDict))
     await client.create_network_interface(_request(CreateNetworkInterfaceInput))
     await client.create_network_interface(_request(CreateNetworkInterfaceInputDict))
-    await client.create_network_interface_permission(
-        network_interface_id=_, permission=_
-    )
+    await client.create_network_interface_permission()
     await client.create_network_interface_permission(
         **_request(CreateNetworkInterfacePermissionInputDict)
     )
@@ -9685,7 +8838,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_public_ipv4_pool(**_request(CreatePublicIpv4PoolInputDict))
     await client.create_public_ipv4_pool(_request(CreatePublicIpv4PoolInput))
     await client.create_public_ipv4_pool(_request(CreatePublicIpv4PoolInputDict))
-    await client.create_replace_root_volume_task(instance_id=_)
+    await client.create_replace_root_volume_task()
     await client.create_replace_root_volume_task(
         **_request(CreateReplaceRootVolumeTaskInputDict)
     )
@@ -9695,9 +8848,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_replace_root_volume_task(
         _request(CreateReplaceRootVolumeTaskInputDict)
     )
-    await client.create_reserved_instances_listing(
-        reserved_instances_id=_, instance_count=_, price_schedules=_, client_token=_
-    )
+    await client.create_reserved_instances_listing()
     await client.create_reserved_instances_listing(
         **_request(CreateReservedInstancesListingInputDict)
     )
@@ -9707,19 +8858,19 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_reserved_instances_listing(
         _request(CreateReservedInstancesListingInputDict)
     )
-    await client.create_restore_image_task(bucket=_, object_key=_)
+    await client.create_restore_image_task()
     await client.create_restore_image_task(**_request(CreateRestoreImageTaskInputDict))
     await client.create_restore_image_task(_request(CreateRestoreImageTaskInput))
     await client.create_restore_image_task(_request(CreateRestoreImageTaskInputDict))
-    await client.create_route(route_table_id=_)
+    await client.create_route()
     await client.create_route(**_request(CreateRouteInputDict))
     await client.create_route(_request(CreateRouteInput))
     await client.create_route(_request(CreateRouteInputDict))
-    await client.create_route_server(amazon_side_asn=_)
+    await client.create_route_server()
     await client.create_route_server(**_request(CreateRouteServerInputDict))
     await client.create_route_server(_request(CreateRouteServerInput))
     await client.create_route_server(_request(CreateRouteServerInputDict))
-    await client.create_route_server_endpoint(route_server_id=_, subnet_id=_)
+    await client.create_route_server_endpoint()
     await client.create_route_server_endpoint(
         **_request(CreateRouteServerEndpointInputDict)
     )
@@ -9727,21 +8878,19 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_route_server_endpoint(
         _request(CreateRouteServerEndpointInputDict)
     )
-    await client.create_route_server_peer(
-        route_server_endpoint_id=_, peer_address=_, bgp_options=_
-    )
+    await client.create_route_server_peer()
     await client.create_route_server_peer(**_request(CreateRouteServerPeerInputDict))
     await client.create_route_server_peer(_request(CreateRouteServerPeerInput))
     await client.create_route_server_peer(_request(CreateRouteServerPeerInputDict))
-    await client.create_route_table(vpc_id=_)
+    await client.create_route_table()
     await client.create_route_table(**_request(CreateRouteTableInputDict))
     await client.create_route_table(_request(CreateRouteTableInput))
     await client.create_route_table(_request(CreateRouteTableInputDict))
-    await client.create_secondary_network(network_type=_)
+    await client.create_secondary_network()
     await client.create_secondary_network(**_request(CreateSecondaryNetworkInputDict))
     await client.create_secondary_network(_request(CreateSecondaryNetworkInput))
     await client.create_secondary_network(_request(CreateSecondaryNetworkInputDict))
-    await client.create_secondary_network_acl(secondary_network_id=_)
+    await client.create_secondary_network_acl()
     await client.create_secondary_network_acl(
         **_request(CreateSecondaryNetworkAclInputDict)
     )
@@ -9749,9 +8898,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_secondary_network_acl(
         _request(CreateSecondaryNetworkAclInputDict)
     )
-    await client.create_secondary_network_acl_association(
-        secondary_network_acl_id=_, secondary_subnet_id=_
-    )
+    await client.create_secondary_network_acl_association()
     await client.create_secondary_network_acl_association(
         **_request(CreateSecondaryNetworkAclAssociationInputDict)
     )
@@ -9761,9 +8908,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_secondary_network_acl_association(
         _request(CreateSecondaryNetworkAclAssociationInputDict)
     )
-    await client.create_secondary_network_acl_entries(
-        entries=_, secondary_network_acl_id=_
-    )
+    await client.create_secondary_network_acl_entries()
     await client.create_secondary_network_acl_entries(
         **_request(CreateSecondaryNetworkAclEntriesInputDict)
     )
@@ -9773,23 +8918,23 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_secondary_network_acl_entries(
         _request(CreateSecondaryNetworkAclEntriesInputDict)
     )
-    await client.create_secondary_subnet(secondary_network_id=_)
+    await client.create_secondary_subnet()
     await client.create_secondary_subnet(**_request(CreateSecondarySubnetInputDict))
     await client.create_secondary_subnet(_request(CreateSecondarySubnetInput))
     await client.create_secondary_subnet(_request(CreateSecondarySubnetInputDict))
-    await client.create_security_group(description=_, group_name=_)
+    await client.create_security_group()
     await client.create_security_group(**_request(CreateSecurityGroupInputDict))
     await client.create_security_group(_request(CreateSecurityGroupInput))
     await client.create_security_group(_request(CreateSecurityGroupInputDict))
-    await client.create_snapshot(volume_id=_)
+    await client.create_snapshot()
     await client.create_snapshot(**_request(CreateSnapshotInputDict))
     await client.create_snapshot(_request(CreateSnapshotInput))
     await client.create_snapshot(_request(CreateSnapshotInputDict))
-    await client.create_snapshots(instance_specification=_)
+    await client.create_snapshots()
     await client.create_snapshots(**_request(CreateSnapshotsInputDict))
     await client.create_snapshots(_request(CreateSnapshotsInput))
     await client.create_snapshots(_request(CreateSnapshotsInputDict))
-    await client.create_spot_datafeed_subscription(bucket=_)
+    await client.create_spot_datafeed_subscription()
     await client.create_spot_datafeed_subscription(
         **_request(CreateSpotDatafeedSubscriptionInputDict)
     )
@@ -9799,15 +8944,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_spot_datafeed_subscription(
         _request(CreateSpotDatafeedSubscriptionInputDict)
     )
-    await client.create_store_image_task(image_id=_, bucket=_)
+    await client.create_store_image_task()
     await client.create_store_image_task(**_request(CreateStoreImageTaskInputDict))
     await client.create_store_image_task(_request(CreateStoreImageTaskInput))
     await client.create_store_image_task(_request(CreateStoreImageTaskInputDict))
-    await client.create_subnet(vpc_id=_)
+    await client.create_subnet()
     await client.create_subnet(**_request(CreateSubnetInputDict))
     await client.create_subnet(_request(CreateSubnetInput))
     await client.create_subnet(_request(CreateSubnetInputDict))
-    await client.create_subnet_cidr_reservation(subnet_id=_, cidr=_, reservation_type=_)
+    await client.create_subnet_cidr_reservation()
     await client.create_subnet_cidr_reservation(
         **_request(CreateSubnetCidrReservationInputDict)
     )
@@ -9817,7 +8962,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_subnet_cidr_reservation(
         _request(CreateSubnetCidrReservationInputDict)
     )
-    await client.create_tags(resources=_, tags=_)
+    await client.create_tags()
     await client.create_tags(**_request(CreateTagsInputDict))
     await client.create_tags(_request(CreateTagsInput))
     await client.create_tags(_request(CreateTagsInputDict))
@@ -9829,14 +8974,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_traffic_mirror_filter(
         _request(CreateTrafficMirrorFilterInputDict)
     )
-    await client.create_traffic_mirror_filter_rule(
-        traffic_mirror_filter_id=_,
-        traffic_direction=_,
-        rule_number=_,
-        rule_action=_,
-        destination_cidr_block=_,
-        source_cidr_block=_,
-    )
+    await client.create_traffic_mirror_filter_rule()
     await client.create_traffic_mirror_filter_rule(
         **_request(CreateTrafficMirrorFilterRuleInputDict)
     )
@@ -9846,12 +8984,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_traffic_mirror_filter_rule(
         _request(CreateTrafficMirrorFilterRuleInputDict)
     )
-    await client.create_traffic_mirror_session(
-        network_interface_id=_,
-        traffic_mirror_target_id=_,
-        traffic_mirror_filter_id=_,
-        session_number=_,
-    )
+    await client.create_traffic_mirror_session()
     await client.create_traffic_mirror_session(
         **_request(CreateTrafficMirrorSessionInputDict)
     )
@@ -9873,9 +9006,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway(**_request(CreateTransitGatewayInputDict))
     await client.create_transit_gateway(_request(CreateTransitGatewayInput))
     await client.create_transit_gateway(_request(CreateTransitGatewayInputDict))
-    await client.create_transit_gateway_connect(
-        transport_transit_gateway_attachment_id=_, options=_
-    )
+    await client.create_transit_gateway_connect()
     await client.create_transit_gateway_connect(
         **_request(CreateTransitGatewayConnectInputDict)
     )
@@ -9885,9 +9016,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_connect(
         _request(CreateTransitGatewayConnectInputDict)
     )
-    await client.create_transit_gateway_connect_peer(
-        transit_gateway_attachment_id=_, peer_address=_, inside_cidr_blocks=_
-    )
+    await client.create_transit_gateway_connect_peer()
     await client.create_transit_gateway_connect_peer(
         **_request(CreateTransitGatewayConnectPeerInputDict)
     )
@@ -9897,7 +9026,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_connect_peer(
         _request(CreateTransitGatewayConnectPeerInputDict)
     )
-    await client.create_transit_gateway_metering_policy(transit_gateway_id=_)
+    await client.create_transit_gateway_metering_policy()
     await client.create_transit_gateway_metering_policy(
         **_request(CreateTransitGatewayMeteringPolicyInputDict)
     )
@@ -9907,9 +9036,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_metering_policy(
         _request(CreateTransitGatewayMeteringPolicyInputDict)
     )
-    await client.create_transit_gateway_metering_policy_entry(
-        transit_gateway_metering_policy_id=_, policy_rule_number=_, metered_account=_
-    )
+    await client.create_transit_gateway_metering_policy_entry()
     await client.create_transit_gateway_metering_policy_entry(
         **_request(CreateTransitGatewayMeteringPolicyEntryInputDict)
     )
@@ -9919,7 +9046,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_metering_policy_entry(
         _request(CreateTransitGatewayMeteringPolicyEntryInputDict)
     )
-    await client.create_transit_gateway_multicast_domain(transit_gateway_id=_)
+    await client.create_transit_gateway_multicast_domain()
     await client.create_transit_gateway_multicast_domain(
         **_request(CreateTransitGatewayMulticastDomainInputDict)
     )
@@ -9929,9 +9056,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_multicast_domain(
         _request(CreateTransitGatewayMulticastDomainInputDict)
     )
-    await client.create_transit_gateway_network_function_attachment(
-        transit_gateway_id=_, service_name=_
-    )
+    await client.create_transit_gateway_network_function_attachment()
     await client.create_transit_gateway_network_function_attachment(
         **_request(CreateTransitGatewayNetworkFunctionAttachmentInputDict)
     )
@@ -9941,12 +9066,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_network_function_attachment(
         _request(CreateTransitGatewayNetworkFunctionAttachmentInputDict)
     )
-    await client.create_transit_gateway_peering_attachment(
-        transit_gateway_id=_,
-        peer_transit_gateway_id=_,
-        peer_account_id=_,
-        peer_region=_,
-    )
+    await client.create_transit_gateway_peering_attachment()
     await client.create_transit_gateway_peering_attachment(
         **_request(CreateTransitGatewayPeeringAttachmentInputDict)
     )
@@ -9956,7 +9076,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_peering_attachment(
         _request(CreateTransitGatewayPeeringAttachmentInputDict)
     )
-    await client.create_transit_gateway_policy_table(transit_gateway_id=_)
+    await client.create_transit_gateway_policy_table()
     await client.create_transit_gateway_policy_table(
         **_request(CreateTransitGatewayPolicyTableInputDict)
     )
@@ -9966,9 +9086,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_policy_table(
         _request(CreateTransitGatewayPolicyTableInputDict)
     )
-    await client.create_transit_gateway_policy_table_entry(
-        transit_gateway_policy_table_id=_, policy_rule_number=_, target_route_table_id=_
-    )
+    await client.create_transit_gateway_policy_table_entry()
     await client.create_transit_gateway_policy_table_entry(
         **_request(CreateTransitGatewayPolicyTableEntryInputDict)
     )
@@ -9978,9 +9096,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_policy_table_entry(
         _request(CreateTransitGatewayPolicyTableEntryInputDict)
     )
-    await client.create_transit_gateway_prefix_list_reference(
-        transit_gateway_route_table_id=_, prefix_list_id=_
-    )
+    await client.create_transit_gateway_prefix_list_reference()
     await client.create_transit_gateway_prefix_list_reference(
         **_request(CreateTransitGatewayPrefixListReferenceInputDict)
     )
@@ -9990,9 +9106,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_prefix_list_reference(
         _request(CreateTransitGatewayPrefixListReferenceInputDict)
     )
-    await client.create_transit_gateway_route(
-        destination_cidr_block=_, transit_gateway_route_table_id=_
-    )
+    await client.create_transit_gateway_route()
     await client.create_transit_gateway_route(
         **_request(CreateTransitGatewayRouteInputDict)
     )
@@ -10000,7 +9114,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_route(
         _request(CreateTransitGatewayRouteInputDict)
     )
-    await client.create_transit_gateway_route_table(transit_gateway_id=_)
+    await client.create_transit_gateway_route_table()
     await client.create_transit_gateway_route_table(
         **_request(CreateTransitGatewayRouteTableInputDict)
     )
@@ -10010,9 +9124,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_route_table(
         _request(CreateTransitGatewayRouteTableInputDict)
     )
-    await client.create_transit_gateway_route_table_announcement(
-        transit_gateway_route_table_id=_, peering_attachment_id=_
-    )
+    await client.create_transit_gateway_route_table_announcement()
     await client.create_transit_gateway_route_table_announcement(
         **_request(CreateTransitGatewayRouteTableAnnouncementInputDict)
     )
@@ -10022,9 +9134,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_route_table_announcement(
         _request(CreateTransitGatewayRouteTableAnnouncementInputDict)
     )
-    await client.create_transit_gateway_vpc_attachment(
-        transit_gateway_id=_, vpc_id=_, subnet_ids=_
-    )
+    await client.create_transit_gateway_vpc_attachment()
     await client.create_transit_gateway_vpc_attachment(
         **_request(CreateTransitGatewayVpcAttachmentInputDict)
     )
@@ -10034,9 +9144,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_transit_gateway_vpc_attachment(
         _request(CreateTransitGatewayVpcAttachmentInputDict)
     )
-    await client.create_verified_access_endpoint(
-        verified_access_group_id=_, endpoint_type=_, attachment_type=_
-    )
+    await client.create_verified_access_endpoint()
     await client.create_verified_access_endpoint(
         **_request(CreateVerifiedAccessEndpointInputDict)
     )
@@ -10046,7 +9154,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_verified_access_endpoint(
         _request(CreateVerifiedAccessEndpointInputDict)
     )
-    await client.create_verified_access_group(verified_access_instance_id=_)
+    await client.create_verified_access_group()
     await client.create_verified_access_group(
         **_request(CreateVerifiedAccessGroupInputDict)
     )
@@ -10064,9 +9172,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_verified_access_instance(
         _request(CreateVerifiedAccessInstanceInputDict)
     )
-    await client.create_verified_access_trust_provider(
-        trust_provider_type=_, policy_reference_name=_
-    )
+    await client.create_verified_access_trust_provider()
     await client.create_verified_access_trust_provider(
         **_request(CreateVerifiedAccessTrustProviderInputDict)
     )
@@ -10076,7 +9182,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_verified_access_trust_provider(
         _request(CreateVerifiedAccessTrustProviderInputDict)
     )
-    await client.create_virtual_edge_network_gateway(secondary_network_id=_)
+    await client.create_virtual_edge_network_gateway()
     await client.create_virtual_edge_network_gateway(
         **_request(CreateVirtualEdgeNetworkGatewayInputDict)
     )
@@ -10086,9 +9192,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_virtual_edge_network_gateway(
         _request(CreateVirtualEdgeNetworkGatewayInputDict)
     )
-    await client.create_virtual_edge_network_gateway_allowed_advertisement(
-        virtual_edge_network_gateway_id=_
-    )
+    await client.create_virtual_edge_network_gateway_allowed_advertisement()
     await client.create_virtual_edge_network_gateway_allowed_advertisement(
         **_request(CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict)
     )
@@ -10098,9 +9202,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_virtual_edge_network_gateway_allowed_advertisement(
         _request(CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict)
     )
-    await client.create_virtual_edge_network_gateway_routes(
-        virtual_edge_network_gateway_route_table_id=_, routes=_
-    )
+    await client.create_virtual_edge_network_gateway_routes()
     await client.create_virtual_edge_network_gateway_routes(
         **_request(CreateVirtualEdgeNetworkGatewayRoutesInputDict)
     )
@@ -10110,9 +9212,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_virtual_edge_network_gateway_routes(
         _request(CreateVirtualEdgeNetworkGatewayRoutesInputDict)
     )
-    await client.create_virtual_edge_network_gateway_route_table(
-        virtual_edge_network_gateway_id=_
-    )
+    await client.create_virtual_edge_network_gateway_route_table()
     await client.create_virtual_edge_network_gateway_route_table(
         **_request(CreateVirtualEdgeNetworkGatewayRouteTableInputDict)
     )
@@ -10122,9 +9222,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_virtual_edge_network_gateway_route_table(
         _request(CreateVirtualEdgeNetworkGatewayRouteTableInputDict)
     )
-    await client.create_virtual_edge_network_gateway_route_table_association(
-        virtual_edge_network_gateway_route_table_id=_, secondary_subnet_id=_
-    )
+    await client.create_virtual_edge_network_gateway_route_table_association()
     await client.create_virtual_edge_network_gateway_route_table_association(
         **_request(CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict)
     )
@@ -10134,9 +9232,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_virtual_edge_network_gateway_route_table_association(
         _request(CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict)
     )
-    await client.create_virtual_edge_network_route_server_peer(
-        amazon_side_asn=_, bgp_options=_, secondary_subnet_id=_
-    )
+    await client.create_virtual_edge_network_route_server_peer()
     await client.create_virtual_edge_network_route_server_peer(
         **_request(CreateVirtualEdgeNetworkRouteServerPeerInputDict)
     )
@@ -10154,9 +9250,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_vpc(**_request(CreateVpcInputDict))
     await client.create_vpc(_request(CreateVpcInput))
     await client.create_vpc(_request(CreateVpcInputDict))
-    await client.create_vpc_block_public_access_exclusion(
-        internet_gateway_exclusion_mode=_
-    )
+    await client.create_vpc_block_public_access_exclusion()
     await client.create_vpc_block_public_access_exclusion(
         **_request(CreateVpcBlockPublicAccessExclusionInputDict)
     )
@@ -10166,7 +9260,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_vpc_block_public_access_exclusion(
         _request(CreateVpcBlockPublicAccessExclusionInputDict)
     )
-    await client.create_vpc_encryption_control(vpc_id=_)
+    await client.create_vpc_encryption_control()
     await client.create_vpc_encryption_control(
         **_request(CreateVpcEncryptionControlInputDict)
     )
@@ -10176,13 +9270,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_vpc_encryption_control(
         _request(CreateVpcEncryptionControlInputDict)
     )
-    await client.create_vpc_endpoint(vpc_id=_)
+    await client.create_vpc_endpoint()
     await client.create_vpc_endpoint(**_request(CreateVpcEndpointInputDict))
     await client.create_vpc_endpoint(_request(CreateVpcEndpointInput))
     await client.create_vpc_endpoint(_request(CreateVpcEndpointInputDict))
-    await client.create_vpc_endpoint_connection_notification(
-        connection_notification_arn=_, connection_events=_
-    )
+    await client.create_vpc_endpoint_connection_notification()
     await client.create_vpc_endpoint_connection_notification(
         **_request(CreateVpcEndpointConnectionNotificationInputDict)
     )
@@ -10202,7 +9294,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_vpc_endpoint_service_configuration(
         _request(CreateVpcEndpointServiceConfigurationInputDict)
     )
-    await client.create_vpc_peering_connection(vpc_id=_)
+    await client.create_vpc_peering_connection()
     await client.create_vpc_peering_connection(
         **_request(CreateVpcPeeringConnectionInputDict)
     )
@@ -10212,17 +9304,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_vpc_peering_connection(
         _request(CreateVpcPeeringConnectionInputDict)
     )
-    await client.create_vpn_concentrator(type=_)
+    await client.create_vpn_concentrator()
     await client.create_vpn_concentrator(**_request(CreateVpnConcentratorInputDict))
     await client.create_vpn_concentrator(_request(CreateVpnConcentratorInput))
     await client.create_vpn_concentrator(_request(CreateVpnConcentratorInputDict))
-    await client.create_vpn_connection(customer_gateway_id=_, type=_)
+    await client.create_vpn_connection()
     await client.create_vpn_connection(**_request(CreateVpnConnectionInputDict))
     await client.create_vpn_connection(_request(CreateVpnConnectionInput))
     await client.create_vpn_connection(_request(CreateVpnConnectionInputDict))
-    await client.create_vpn_connection_route(
-        destination_cidr_block=_, vpn_connection_id=_
-    )
+    await client.create_vpn_connection_route()
     await client.create_vpn_connection_route(
         **_request(CreateVpnConnectionRouteInputDict)
     )
@@ -10230,11 +9320,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.create_vpn_connection_route(
         _request(CreateVpnConnectionRouteInputDict)
     )
-    await client.create_vpn_gateway(type=_)
+    await client.create_vpn_gateway()
     await client.create_vpn_gateway(**_request(CreateVpnGatewayInputDict))
     await client.create_vpn_gateway(_request(CreateVpnGatewayInput))
     await client.create_vpn_gateway(_request(CreateVpnGatewayInputDict))
-    await client.delete_application_status_check(application_status_check_id=_)
+    await client.delete_application_status_check()
     await client.delete_application_status_check(
         **_request(DeleteApplicationStatusCheckInputDict)
     )
@@ -10244,7 +9334,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_application_status_check(
         _request(DeleteApplicationStatusCheckInputDict)
     )
-    await client.delete_capacity_manager_data_export(capacity_manager_data_export_id=_)
+    await client.delete_capacity_manager_data_export()
     await client.delete_capacity_manager_data_export(
         **_request(DeleteCapacityManagerDataExportInputDict)
     )
@@ -10254,19 +9344,17 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_capacity_manager_data_export(
         _request(DeleteCapacityManagerDataExportInputDict)
     )
-    await client.delete_carrier_gateway(carrier_gateway_id=_)
+    await client.delete_carrier_gateway()
     await client.delete_carrier_gateway(**_request(DeleteCarrierGatewayInputDict))
     await client.delete_carrier_gateway(_request(DeleteCarrierGatewayInput))
     await client.delete_carrier_gateway(_request(DeleteCarrierGatewayInputDict))
-    await client.delete_client_vpn_endpoint(client_vpn_endpoint_id=_)
+    await client.delete_client_vpn_endpoint()
     await client.delete_client_vpn_endpoint(
         **_request(DeleteClientVpnEndpointInputDict)
     )
     await client.delete_client_vpn_endpoint(_request(DeleteClientVpnEndpointInput))
     await client.delete_client_vpn_endpoint(_request(DeleteClientVpnEndpointInputDict))
-    await client.delete_client_vpn_endpoint_authorization_policy(
-        client_vpn_endpoint_id=_
-    )
+    await client.delete_client_vpn_endpoint_authorization_policy()
     await client.delete_client_vpn_endpoint_authorization_policy(
         **_request(DeleteClientVpnEndpointAuthorizationPolicyInputDict)
     )
@@ -10276,29 +9364,27 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_client_vpn_endpoint_authorization_policy(
         _request(DeleteClientVpnEndpointAuthorizationPolicyInputDict)
     )
-    await client.delete_client_vpn_route(
-        client_vpn_endpoint_id=_, destination_cidr_block=_
-    )
+    await client.delete_client_vpn_route()
     await client.delete_client_vpn_route(**_request(DeleteClientVpnRouteInputDict))
     await client.delete_client_vpn_route(_request(DeleteClientVpnRouteInput))
     await client.delete_client_vpn_route(_request(DeleteClientVpnRouteInputDict))
-    await client.delete_coip_cidr(cidr=_, coip_pool_id=_)
+    await client.delete_coip_cidr()
     await client.delete_coip_cidr(**_request(DeleteCoipCidrInputDict))
     await client.delete_coip_cidr(_request(DeleteCoipCidrInput))
     await client.delete_coip_cidr(_request(DeleteCoipCidrInputDict))
-    await client.delete_coip_pool(coip_pool_id=_)
+    await client.delete_coip_pool()
     await client.delete_coip_pool(**_request(DeleteCoipPoolInputDict))
     await client.delete_coip_pool(_request(DeleteCoipPoolInput))
     await client.delete_coip_pool(_request(DeleteCoipPoolInputDict))
-    await client.delete_customer_gateway(customer_gateway_id=_)
+    await client.delete_customer_gateway()
     await client.delete_customer_gateway(**_request(DeleteCustomerGatewayInputDict))
     await client.delete_customer_gateway(_request(DeleteCustomerGatewayInput))
     await client.delete_customer_gateway(_request(DeleteCustomerGatewayInputDict))
-    await client.delete_dhcp_options(dhcp_options_id=_)
+    await client.delete_dhcp_options()
     await client.delete_dhcp_options(**_request(DeleteDhcpOptionsInputDict))
     await client.delete_dhcp_options(_request(DeleteDhcpOptionsInput))
     await client.delete_dhcp_options(_request(DeleteDhcpOptionsInputDict))
-    await client.delete_egress_only_internet_gateway(egress_only_internet_gateway_id=_)
+    await client.delete_egress_only_internet_gateway()
     await client.delete_egress_only_internet_gateway(
         **_request(DeleteEgressOnlyInternetGatewayInputDict)
     )
@@ -10308,23 +9394,23 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_egress_only_internet_gateway(
         _request(DeleteEgressOnlyInternetGatewayInputDict)
     )
-    await client.delete_fleets(fleet_ids=_, terminate_instances=_)
+    await client.delete_fleets()
     await client.delete_fleets(**_request(DeleteFleetsInputDict))
     await client.delete_fleets(_request(DeleteFleetsInput))
     await client.delete_fleets(_request(DeleteFleetsInputDict))
-    await client.delete_flow_logs(flow_log_ids=_)
+    await client.delete_flow_logs()
     await client.delete_flow_logs(**_request(DeleteFlowLogsInputDict))
     await client.delete_flow_logs(_request(DeleteFlowLogsInput))
     await client.delete_flow_logs(_request(DeleteFlowLogsInputDict))
-    await client.delete_fpga_image(fpga_image_id=_)
+    await client.delete_fpga_image()
     await client.delete_fpga_image(**_request(DeleteFpgaImageInputDict))
     await client.delete_fpga_image(_request(DeleteFpgaImageInput))
     await client.delete_fpga_image(_request(DeleteFpgaImageInputDict))
-    await client.delete_image_usage_report(report_id=_)
+    await client.delete_image_usage_report()
     await client.delete_image_usage_report(**_request(DeleteImageUsageReportInputDict))
     await client.delete_image_usage_report(_request(DeleteImageUsageReportInput))
     await client.delete_image_usage_report(_request(DeleteImageUsageReportInputDict))
-    await client.delete_instance_connect_endpoint(instance_connect_endpoint_id=_)
+    await client.delete_instance_connect_endpoint()
     await client.delete_instance_connect_endpoint(
         **_request(DeleteInstanceConnectEndpointInputDict)
     )
@@ -10334,7 +9420,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_instance_connect_endpoint(
         _request(DeleteInstanceConnectEndpointInputDict)
     )
-    await client.delete_instance_event_window(instance_event_window_id=_)
+    await client.delete_instance_event_window()
     await client.delete_instance_event_window(
         **_request(DeleteInstanceEventWindowInputDict)
     )
@@ -10342,17 +9428,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_instance_event_window(
         _request(DeleteInstanceEventWindowInputDict)
     )
-    await client.delete_internet_gateway(internet_gateway_id=_)
+    await client.delete_internet_gateway()
     await client.delete_internet_gateway(**_request(DeleteInternetGatewayInputDict))
     await client.delete_internet_gateway(_request(DeleteInternetGatewayInput))
     await client.delete_internet_gateway(_request(DeleteInternetGatewayInputDict))
-    await client.delete_ipam(ipam_id=_)
+    await client.delete_ipam()
     await client.delete_ipam(**_request(DeleteIpamInputDict))
     await client.delete_ipam(_request(DeleteIpamInput))
     await client.delete_ipam(_request(DeleteIpamInputDict))
-    await client.delete_ipam_external_resource_verification_token(
-        ipam_external_resource_verification_token_id=_
-    )
+    await client.delete_ipam_external_resource_verification_token()
     await client.delete_ipam_external_resource_verification_token(
         **_request(DeleteIpamExternalResourceVerificationTokenInputDict)
     )
@@ -10362,9 +9446,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_ipam_external_resource_verification_token(
         _request(DeleteIpamExternalResourceVerificationTokenInputDict)
     )
-    await client.delete_ipam_internet_registry_association(
-        ipam_internet_registry_association_id=_
-    )
+    await client.delete_ipam_internet_registry_association()
     await client.delete_ipam_internet_registry_association(
         **_request(DeleteIpamInternetRegistryAssociationInputDict)
     )
@@ -10374,15 +9456,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_ipam_internet_registry_association(
         _request(DeleteIpamInternetRegistryAssociationInputDict)
     )
-    await client.delete_ipam_policy(ipam_policy_id=_)
+    await client.delete_ipam_policy()
     await client.delete_ipam_policy(**_request(DeleteIpamPolicyInputDict))
     await client.delete_ipam_policy(_request(DeleteIpamPolicyInput))
     await client.delete_ipam_policy(_request(DeleteIpamPolicyInputDict))
-    await client.delete_ipam_pool(ipam_pool_id=_)
+    await client.delete_ipam_pool()
     await client.delete_ipam_pool(**_request(DeleteIpamPoolInputDict))
     await client.delete_ipam_pool(_request(DeleteIpamPoolInput))
     await client.delete_ipam_pool(_request(DeleteIpamPoolInputDict))
-    await client.delete_ipam_prefix_list_resolver(ipam_prefix_list_resolver_id=_)
+    await client.delete_ipam_prefix_list_resolver()
     await client.delete_ipam_prefix_list_resolver(
         **_request(DeleteIpamPrefixListResolverInputDict)
     )
@@ -10392,9 +9474,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_ipam_prefix_list_resolver(
         _request(DeleteIpamPrefixListResolverInputDict)
     )
-    await client.delete_ipam_prefix_list_resolver_target(
-        ipam_prefix_list_resolver_target_id=_
-    )
+    await client.delete_ipam_prefix_list_resolver_target()
     await client.delete_ipam_prefix_list_resolver_target(
         **_request(DeleteIpamPrefixListResolverTargetInputDict)
     )
@@ -10404,7 +9484,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_ipam_prefix_list_resolver_target(
         _request(DeleteIpamPrefixListResolverTargetInputDict)
     )
-    await client.delete_ipam_resource_discovery(ipam_resource_discovery_id=_)
+    await client.delete_ipam_resource_discovery()
     await client.delete_ipam_resource_discovery(
         **_request(DeleteIpamResourceDiscoveryInputDict)
     )
@@ -10414,9 +9494,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_ipam_resource_discovery(
         _request(DeleteIpamResourceDiscoveryInputDict)
     )
-    await client.delete_ipam_routing_policy_registration(
-        ipam_internet_registry_association_id=_, cidr=_
-    )
+    await client.delete_ipam_routing_policy_registration()
     await client.delete_ipam_routing_policy_registration(
         **_request(DeleteIpamRoutingPolicyRegistrationInputDict)
     )
@@ -10426,7 +9504,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_ipam_routing_policy_registration(
         _request(DeleteIpamRoutingPolicyRegistrationInputDict)
     )
-    await client.delete_ipam_scope(ipam_scope_id=_)
+    await client.delete_ipam_scope()
     await client.delete_ipam_scope(**_request(DeleteIpamScopeInputDict))
     await client.delete_ipam_scope(_request(DeleteIpamScopeInput))
     await client.delete_ipam_scope(_request(DeleteIpamScopeInputDict))
@@ -10438,7 +9516,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_launch_template(**_request(DeleteLaunchTemplateInputDict))
     await client.delete_launch_template(_request(DeleteLaunchTemplateInput))
     await client.delete_launch_template(_request(DeleteLaunchTemplateInputDict))
-    await client.delete_launch_template_versions(versions=_)
+    await client.delete_launch_template_versions()
     await client.delete_launch_template_versions(
         **_request(DeleteLaunchTemplateVersionsInputDict)
     )
@@ -10448,13 +9526,13 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_launch_template_versions(
         _request(DeleteLaunchTemplateVersionsInputDict)
     )
-    await client.delete_local_gateway_route(local_gateway_route_table_id=_)
+    await client.delete_local_gateway_route()
     await client.delete_local_gateway_route(
         **_request(DeleteLocalGatewayRouteInputDict)
     )
     await client.delete_local_gateway_route(_request(DeleteLocalGatewayRouteInput))
     await client.delete_local_gateway_route(_request(DeleteLocalGatewayRouteInputDict))
-    await client.delete_local_gateway_route_table(local_gateway_route_table_id=_)
+    await client.delete_local_gateway_route_table()
     await client.delete_local_gateway_route_table(
         **_request(DeleteLocalGatewayRouteTableInputDict)
     )
@@ -10464,9 +9542,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_local_gateway_route_table(
         _request(DeleteLocalGatewayRouteTableInputDict)
     )
-    await client.delete_local_gateway_route_table_virtual_interface_group_association(
-        local_gateway_route_table_virtual_interface_group_association_id=_
-    )
+    await client.delete_local_gateway_route_table_virtual_interface_group_association()
     await client.delete_local_gateway_route_table_virtual_interface_group_association(
         **_request(
             DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict
@@ -10478,9 +9554,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_local_gateway_route_table_virtual_interface_group_association(
         _request(DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict)
     )
-    await client.delete_local_gateway_route_table_vpc_association(
-        local_gateway_route_table_vpc_association_id=_
-    )
+    await client.delete_local_gateway_route_table_vpc_association()
     await client.delete_local_gateway_route_table_vpc_association(
         **_request(DeleteLocalGatewayRouteTableVpcAssociationInputDict)
     )
@@ -10490,9 +9564,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_local_gateway_route_table_vpc_association(
         _request(DeleteLocalGatewayRouteTableVpcAssociationInputDict)
     )
-    await client.delete_local_gateway_virtual_interface(
-        local_gateway_virtual_interface_id=_
-    )
+    await client.delete_local_gateway_virtual_interface()
     await client.delete_local_gateway_virtual_interface(
         **_request(DeleteLocalGatewayVirtualInterfaceInputDict)
     )
@@ -10502,9 +9574,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_local_gateway_virtual_interface(
         _request(DeleteLocalGatewayVirtualInterfaceInputDict)
     )
-    await client.delete_local_gateway_virtual_interface_group(
-        local_gateway_virtual_interface_group_id=_
-    )
+    await client.delete_local_gateway_virtual_interface_group()
     await client.delete_local_gateway_virtual_interface_group(
         **_request(DeleteLocalGatewayVirtualInterfaceGroupInputDict)
     )
@@ -10514,29 +9584,29 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_local_gateway_virtual_interface_group(
         _request(DeleteLocalGatewayVirtualInterfaceGroupInputDict)
     )
-    await client.delete_managed_prefix_list(prefix_list_id=_)
+    await client.delete_managed_prefix_list()
     await client.delete_managed_prefix_list(
         **_request(DeleteManagedPrefixListInputDict)
     )
     await client.delete_managed_prefix_list(_request(DeleteManagedPrefixListInput))
     await client.delete_managed_prefix_list(_request(DeleteManagedPrefixListInputDict))
-    await client.delete_metric_category(metric_category_id=_)
+    await client.delete_metric_category()
     await client.delete_metric_category(**_request(DeleteMetricCategoryInputDict))
     await client.delete_metric_category(_request(DeleteMetricCategoryInput))
     await client.delete_metric_category(_request(DeleteMetricCategoryInputDict))
-    await client.delete_nat_gateway(nat_gateway_id=_)
+    await client.delete_nat_gateway()
     await client.delete_nat_gateway(**_request(DeleteNatGatewayInputDict))
     await client.delete_nat_gateway(_request(DeleteNatGatewayInput))
     await client.delete_nat_gateway(_request(DeleteNatGatewayInputDict))
-    await client.delete_network_acl(network_acl_id=_)
+    await client.delete_network_acl()
     await client.delete_network_acl(**_request(DeleteNetworkAclInputDict))
     await client.delete_network_acl(_request(DeleteNetworkAclInput))
     await client.delete_network_acl(_request(DeleteNetworkAclInputDict))
-    await client.delete_network_acl_entry(network_acl_id=_, rule_number=_, egress=_)
+    await client.delete_network_acl_entry()
     await client.delete_network_acl_entry(**_request(DeleteNetworkAclEntryInputDict))
     await client.delete_network_acl_entry(_request(DeleteNetworkAclEntryInput))
     await client.delete_network_acl_entry(_request(DeleteNetworkAclEntryInputDict))
-    await client.delete_networking_flex_cost_allocation_policies(fca_policy_ids=_)
+    await client.delete_networking_flex_cost_allocation_policies()
     await client.delete_networking_flex_cost_allocation_policies(
         **_request(DeleteNetworkingFlexCostAllocationPoliciesInputDict)
     )
@@ -10546,9 +9616,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_networking_flex_cost_allocation_policies(
         _request(DeleteNetworkingFlexCostAllocationPoliciesInputDict)
     )
-    await client.delete_network_insights_access_scope(
-        network_insights_access_scope_id=_
-    )
+    await client.delete_network_insights_access_scope()
     await client.delete_network_insights_access_scope(
         **_request(DeleteNetworkInsightsAccessScopeInputDict)
     )
@@ -10558,9 +9626,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_network_insights_access_scope(
         _request(DeleteNetworkInsightsAccessScopeInputDict)
     )
-    await client.delete_network_insights_access_scope_analysis(
-        network_insights_access_scope_analysis_id=_
-    )
+    await client.delete_network_insights_access_scope_analysis()
     await client.delete_network_insights_access_scope_analysis(
         **_request(DeleteNetworkInsightsAccessScopeAnalysisInputDict)
     )
@@ -10570,7 +9636,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_network_insights_access_scope_analysis(
         _request(DeleteNetworkInsightsAccessScopeAnalysisInputDict)
     )
-    await client.delete_network_insights_analysis(network_insights_analysis_id=_)
+    await client.delete_network_insights_analysis()
     await client.delete_network_insights_analysis(
         **_request(DeleteNetworkInsightsAnalysisInputDict)
     )
@@ -10580,7 +9646,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_network_insights_analysis(
         _request(DeleteNetworkInsightsAnalysisInputDict)
     )
-    await client.delete_network_insights_path(network_insights_path_id=_)
+    await client.delete_network_insights_path()
     await client.delete_network_insights_path(
         **_request(DeleteNetworkInsightsPathInputDict)
     )
@@ -10588,11 +9654,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_network_insights_path(
         _request(DeleteNetworkInsightsPathInputDict)
     )
-    await client.delete_network_interface(network_interface_id=_)
+    await client.delete_network_interface()
     await client.delete_network_interface(**_request(DeleteNetworkInterfaceInputDict))
     await client.delete_network_interface(_request(DeleteNetworkInterfaceInput))
     await client.delete_network_interface(_request(DeleteNetworkInterfaceInputDict))
-    await client.delete_network_interface_permission(network_interface_permission_id=_)
+    await client.delete_network_interface_permission()
     await client.delete_network_interface_permission(
         **_request(DeleteNetworkInterfacePermissionInputDict)
     )
@@ -10602,15 +9668,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_network_interface_permission(
         _request(DeleteNetworkInterfacePermissionInputDict)
     )
-    await client.delete_placement_group(group_name=_)
+    await client.delete_placement_group()
     await client.delete_placement_group(**_request(DeletePlacementGroupInputDict))
     await client.delete_placement_group(_request(DeletePlacementGroupInput))
     await client.delete_placement_group(_request(DeletePlacementGroupInputDict))
-    await client.delete_public_ipv4_pool(pool_id=_)
+    await client.delete_public_ipv4_pool()
     await client.delete_public_ipv4_pool(**_request(DeletePublicIpv4PoolInputDict))
     await client.delete_public_ipv4_pool(_request(DeletePublicIpv4PoolInput))
     await client.delete_public_ipv4_pool(_request(DeletePublicIpv4PoolInputDict))
-    await client.delete_queued_reserved_instances(reserved_instances_ids=_)
+    await client.delete_queued_reserved_instances()
     await client.delete_queued_reserved_instances(
         **_request(DeleteQueuedReservedInstancesInputDict)
     )
@@ -10620,15 +9686,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_queued_reserved_instances(
         _request(DeleteQueuedReservedInstancesInputDict)
     )
-    await client.delete_route(route_table_id=_)
+    await client.delete_route()
     await client.delete_route(**_request(DeleteRouteInputDict))
     await client.delete_route(_request(DeleteRouteInput))
     await client.delete_route(_request(DeleteRouteInputDict))
-    await client.delete_route_server(route_server_id=_)
+    await client.delete_route_server()
     await client.delete_route_server(**_request(DeleteRouteServerInputDict))
     await client.delete_route_server(_request(DeleteRouteServerInput))
     await client.delete_route_server(_request(DeleteRouteServerInputDict))
-    await client.delete_route_server_endpoint(route_server_endpoint_id=_)
+    await client.delete_route_server_endpoint()
     await client.delete_route_server_endpoint(
         **_request(DeleteRouteServerEndpointInputDict)
     )
@@ -10636,19 +9702,19 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_route_server_endpoint(
         _request(DeleteRouteServerEndpointInputDict)
     )
-    await client.delete_route_server_peer(route_server_peer_id=_)
+    await client.delete_route_server_peer()
     await client.delete_route_server_peer(**_request(DeleteRouteServerPeerInputDict))
     await client.delete_route_server_peer(_request(DeleteRouteServerPeerInput))
     await client.delete_route_server_peer(_request(DeleteRouteServerPeerInputDict))
-    await client.delete_route_table(route_table_id=_)
+    await client.delete_route_table()
     await client.delete_route_table(**_request(DeleteRouteTableInputDict))
     await client.delete_route_table(_request(DeleteRouteTableInput))
     await client.delete_route_table(_request(DeleteRouteTableInputDict))
-    await client.delete_secondary_network(secondary_network_id=_)
+    await client.delete_secondary_network()
     await client.delete_secondary_network(**_request(DeleteSecondaryNetworkInputDict))
     await client.delete_secondary_network(_request(DeleteSecondaryNetworkInput))
     await client.delete_secondary_network(_request(DeleteSecondaryNetworkInputDict))
-    await client.delete_secondary_network_acl(secondary_network_acl_id=_)
+    await client.delete_secondary_network_acl()
     await client.delete_secondary_network_acl(
         **_request(DeleteSecondaryNetworkAclInputDict)
     )
@@ -10656,9 +9722,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_secondary_network_acl(
         _request(DeleteSecondaryNetworkAclInputDict)
     )
-    await client.delete_secondary_network_acl_association(
-        secondary_network_acl_association_id=_
-    )
+    await client.delete_secondary_network_acl_association()
     await client.delete_secondary_network_acl_association(
         **_request(DeleteSecondaryNetworkAclAssociationInputDict)
     )
@@ -10668,7 +9732,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_secondary_network_acl_association(
         _request(DeleteSecondaryNetworkAclAssociationInputDict)
     )
-    await client.delete_secondary_network_acl_entries(secondary_network_acl_id=_)
+    await client.delete_secondary_network_acl_entries()
     await client.delete_secondary_network_acl_entries(
         **_request(DeleteSecondaryNetworkAclEntriesInputDict)
     )
@@ -10678,7 +9742,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_secondary_network_acl_entries(
         _request(DeleteSecondaryNetworkAclEntriesInputDict)
     )
-    await client.delete_secondary_subnet(secondary_subnet_id=_)
+    await client.delete_secondary_subnet()
     await client.delete_secondary_subnet(**_request(DeleteSecondarySubnetInputDict))
     await client.delete_secondary_subnet(_request(DeleteSecondarySubnetInput))
     await client.delete_secondary_subnet(_request(DeleteSecondarySubnetInputDict))
@@ -10686,7 +9750,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_security_group(**_request(DeleteSecurityGroupInputDict))
     await client.delete_security_group(_request(DeleteSecurityGroupInput))
     await client.delete_security_group(_request(DeleteSecurityGroupInputDict))
-    await client.delete_snapshot(snapshot_id=_)
+    await client.delete_snapshot()
     await client.delete_snapshot(**_request(DeleteSnapshotInputDict))
     await client.delete_snapshot(_request(DeleteSnapshotInput))
     await client.delete_snapshot(_request(DeleteSnapshotInputDict))
@@ -10700,11 +9764,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_spot_datafeed_subscription(
         _request(DeleteSpotDatafeedSubscriptionInputDict)
     )
-    await client.delete_subnet(subnet_id=_)
+    await client.delete_subnet()
     await client.delete_subnet(**_request(DeleteSubnetInputDict))
     await client.delete_subnet(_request(DeleteSubnetInput))
     await client.delete_subnet(_request(DeleteSubnetInputDict))
-    await client.delete_subnet_cidr_reservation(subnet_cidr_reservation_id=_)
+    await client.delete_subnet_cidr_reservation()
     await client.delete_subnet_cidr_reservation(
         **_request(DeleteSubnetCidrReservationInputDict)
     )
@@ -10714,11 +9778,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_subnet_cidr_reservation(
         _request(DeleteSubnetCidrReservationInputDict)
     )
-    await client.delete_tags(resources=_)
+    await client.delete_tags()
     await client.delete_tags(**_request(DeleteTagsInputDict))
     await client.delete_tags(_request(DeleteTagsInput))
     await client.delete_tags(_request(DeleteTagsInputDict))
-    await client.delete_traffic_mirror_filter(traffic_mirror_filter_id=_)
+    await client.delete_traffic_mirror_filter()
     await client.delete_traffic_mirror_filter(
         **_request(DeleteTrafficMirrorFilterInputDict)
     )
@@ -10726,7 +9790,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_traffic_mirror_filter(
         _request(DeleteTrafficMirrorFilterInputDict)
     )
-    await client.delete_traffic_mirror_filter_rule(traffic_mirror_filter_rule_id=_)
+    await client.delete_traffic_mirror_filter_rule()
     await client.delete_traffic_mirror_filter_rule(
         **_request(DeleteTrafficMirrorFilterRuleInputDict)
     )
@@ -10736,7 +9800,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_traffic_mirror_filter_rule(
         _request(DeleteTrafficMirrorFilterRuleInputDict)
     )
-    await client.delete_traffic_mirror_session(traffic_mirror_session_id=_)
+    await client.delete_traffic_mirror_session()
     await client.delete_traffic_mirror_session(
         **_request(DeleteTrafficMirrorSessionInputDict)
     )
@@ -10746,7 +9810,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_traffic_mirror_session(
         _request(DeleteTrafficMirrorSessionInputDict)
     )
-    await client.delete_traffic_mirror_target(traffic_mirror_target_id=_)
+    await client.delete_traffic_mirror_target()
     await client.delete_traffic_mirror_target(
         **_request(DeleteTrafficMirrorTargetInputDict)
     )
@@ -10754,13 +9818,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_traffic_mirror_target(
         _request(DeleteTrafficMirrorTargetInputDict)
     )
-    await client.delete_transit_gateway(transit_gateway_id=_)
+    await client.delete_transit_gateway()
     await client.delete_transit_gateway(**_request(DeleteTransitGatewayInputDict))
     await client.delete_transit_gateway(_request(DeleteTransitGatewayInput))
     await client.delete_transit_gateway(_request(DeleteTransitGatewayInputDict))
-    await client.delete_transit_gateway_client_vpn_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.delete_transit_gateway_client_vpn_attachment()
     await client.delete_transit_gateway_client_vpn_attachment(
         **_request(DeleteTransitGatewayClientVpnAttachmentInputDict)
     )
@@ -10770,7 +9832,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_client_vpn_attachment(
         _request(DeleteTransitGatewayClientVpnAttachmentInputDict)
     )
-    await client.delete_transit_gateway_connect(transit_gateway_attachment_id=_)
+    await client.delete_transit_gateway_connect()
     await client.delete_transit_gateway_connect(
         **_request(DeleteTransitGatewayConnectInputDict)
     )
@@ -10780,7 +9842,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_connect(
         _request(DeleteTransitGatewayConnectInputDict)
     )
-    await client.delete_transit_gateway_connect_peer(transit_gateway_connect_peer_id=_)
+    await client.delete_transit_gateway_connect_peer()
     await client.delete_transit_gateway_connect_peer(
         **_request(DeleteTransitGatewayConnectPeerInputDict)
     )
@@ -10790,9 +9852,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_connect_peer(
         _request(DeleteTransitGatewayConnectPeerInputDict)
     )
-    await client.delete_transit_gateway_metering_policy(
-        transit_gateway_metering_policy_id=_
-    )
+    await client.delete_transit_gateway_metering_policy()
     await client.delete_transit_gateway_metering_policy(
         **_request(DeleteTransitGatewayMeteringPolicyInputDict)
     )
@@ -10802,9 +9862,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_metering_policy(
         _request(DeleteTransitGatewayMeteringPolicyInputDict)
     )
-    await client.delete_transit_gateway_metering_policy_entry(
-        transit_gateway_metering_policy_id=_, policy_rule_number=_
-    )
+    await client.delete_transit_gateway_metering_policy_entry()
     await client.delete_transit_gateway_metering_policy_entry(
         **_request(DeleteTransitGatewayMeteringPolicyEntryInputDict)
     )
@@ -10814,9 +9872,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_metering_policy_entry(
         _request(DeleteTransitGatewayMeteringPolicyEntryInputDict)
     )
-    await client.delete_transit_gateway_multicast_domain(
-        transit_gateway_multicast_domain_id=_
-    )
+    await client.delete_transit_gateway_multicast_domain()
     await client.delete_transit_gateway_multicast_domain(
         **_request(DeleteTransitGatewayMulticastDomainInputDict)
     )
@@ -10826,9 +9882,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_multicast_domain(
         _request(DeleteTransitGatewayMulticastDomainInputDict)
     )
-    await client.delete_transit_gateway_network_function_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.delete_transit_gateway_network_function_attachment()
     await client.delete_transit_gateway_network_function_attachment(
         **_request(DeleteTransitGatewayNetworkFunctionAttachmentInputDict)
     )
@@ -10838,9 +9892,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_network_function_attachment(
         _request(DeleteTransitGatewayNetworkFunctionAttachmentInputDict)
     )
-    await client.delete_transit_gateway_peering_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.delete_transit_gateway_peering_attachment()
     await client.delete_transit_gateway_peering_attachment(
         **_request(DeleteTransitGatewayPeeringAttachmentInputDict)
     )
@@ -10850,7 +9902,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_peering_attachment(
         _request(DeleteTransitGatewayPeeringAttachmentInputDict)
     )
-    await client.delete_transit_gateway_policy_table(transit_gateway_policy_table_id=_)
+    await client.delete_transit_gateway_policy_table()
     await client.delete_transit_gateway_policy_table(
         **_request(DeleteTransitGatewayPolicyTableInputDict)
     )
@@ -10860,9 +9912,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_policy_table(
         _request(DeleteTransitGatewayPolicyTableInputDict)
     )
-    await client.delete_transit_gateway_policy_table_entry(
-        transit_gateway_policy_table_id=_, policy_rule_number=_
-    )
+    await client.delete_transit_gateway_policy_table_entry()
     await client.delete_transit_gateway_policy_table_entry(
         **_request(DeleteTransitGatewayPolicyTableEntryInputDict)
     )
@@ -10872,9 +9922,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_policy_table_entry(
         _request(DeleteTransitGatewayPolicyTableEntryInputDict)
     )
-    await client.delete_transit_gateway_prefix_list_reference(
-        transit_gateway_route_table_id=_, prefix_list_id=_
-    )
+    await client.delete_transit_gateway_prefix_list_reference()
     await client.delete_transit_gateway_prefix_list_reference(
         **_request(DeleteTransitGatewayPrefixListReferenceInputDict)
     )
@@ -10884,9 +9932,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_prefix_list_reference(
         _request(DeleteTransitGatewayPrefixListReferenceInputDict)
     )
-    await client.delete_transit_gateway_route(
-        transit_gateway_route_table_id=_, destination_cidr_block=_
-    )
+    await client.delete_transit_gateway_route()
     await client.delete_transit_gateway_route(
         **_request(DeleteTransitGatewayRouteInputDict)
     )
@@ -10894,7 +9940,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_route(
         _request(DeleteTransitGatewayRouteInputDict)
     )
-    await client.delete_transit_gateway_route_table(transit_gateway_route_table_id=_)
+    await client.delete_transit_gateway_route_table()
     await client.delete_transit_gateway_route_table(
         **_request(DeleteTransitGatewayRouteTableInputDict)
     )
@@ -10904,9 +9950,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_route_table(
         _request(DeleteTransitGatewayRouteTableInputDict)
     )
-    await client.delete_transit_gateway_route_table_announcement(
-        transit_gateway_route_table_announcement_id=_
-    )
+    await client.delete_transit_gateway_route_table_announcement()
     await client.delete_transit_gateway_route_table_announcement(
         **_request(DeleteTransitGatewayRouteTableAnnouncementInputDict)
     )
@@ -10916,7 +9960,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_route_table_announcement(
         _request(DeleteTransitGatewayRouteTableAnnouncementInputDict)
     )
-    await client.delete_transit_gateway_vpc_attachment(transit_gateway_attachment_id=_)
+    await client.delete_transit_gateway_vpc_attachment()
     await client.delete_transit_gateway_vpc_attachment(
         **_request(DeleteTransitGatewayVpcAttachmentInputDict)
     )
@@ -10926,7 +9970,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_transit_gateway_vpc_attachment(
         _request(DeleteTransitGatewayVpcAttachmentInputDict)
     )
-    await client.delete_verified_access_endpoint(verified_access_endpoint_id=_)
+    await client.delete_verified_access_endpoint()
     await client.delete_verified_access_endpoint(
         **_request(DeleteVerifiedAccessEndpointInputDict)
     )
@@ -10936,7 +9980,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_verified_access_endpoint(
         _request(DeleteVerifiedAccessEndpointInputDict)
     )
-    await client.delete_verified_access_group(verified_access_group_id=_)
+    await client.delete_verified_access_group()
     await client.delete_verified_access_group(
         **_request(DeleteVerifiedAccessGroupInputDict)
     )
@@ -10944,7 +9988,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_verified_access_group(
         _request(DeleteVerifiedAccessGroupInputDict)
     )
-    await client.delete_verified_access_instance(verified_access_instance_id=_)
+    await client.delete_verified_access_instance()
     await client.delete_verified_access_instance(
         **_request(DeleteVerifiedAccessInstanceInputDict)
     )
@@ -10954,9 +9998,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_verified_access_instance(
         _request(DeleteVerifiedAccessInstanceInputDict)
     )
-    await client.delete_verified_access_trust_provider(
-        verified_access_trust_provider_id=_
-    )
+    await client.delete_verified_access_trust_provider()
     await client.delete_verified_access_trust_provider(
         **_request(DeleteVerifiedAccessTrustProviderInputDict)
     )
@@ -10966,7 +10008,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_verified_access_trust_provider(
         _request(DeleteVerifiedAccessTrustProviderInputDict)
     )
-    await client.delete_virtual_edge_network_gateway(virtual_edge_network_gateway_id=_)
+    await client.delete_virtual_edge_network_gateway()
     await client.delete_virtual_edge_network_gateway(
         **_request(DeleteVirtualEdgeNetworkGatewayInputDict)
     )
@@ -10976,9 +10018,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_virtual_edge_network_gateway(
         _request(DeleteVirtualEdgeNetworkGatewayInputDict)
     )
-    await client.delete_virtual_edge_network_gateway_allowed_advertisement(
-        virtual_edge_network_gateway_id=_
-    )
+    await client.delete_virtual_edge_network_gateway_allowed_advertisement()
     await client.delete_virtual_edge_network_gateway_allowed_advertisement(
         **_request(DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict)
     )
@@ -10988,9 +10028,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_virtual_edge_network_gateway_allowed_advertisement(
         _request(DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict)
     )
-    await client.delete_virtual_edge_network_gateway_routes(
-        virtual_edge_network_gateway_route_table_id=_
-    )
+    await client.delete_virtual_edge_network_gateway_routes()
     await client.delete_virtual_edge_network_gateway_routes(
         **_request(DeleteVirtualEdgeNetworkGatewayRoutesInputDict)
     )
@@ -11000,9 +10038,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_virtual_edge_network_gateway_routes(
         _request(DeleteVirtualEdgeNetworkGatewayRoutesInputDict)
     )
-    await client.delete_virtual_edge_network_gateway_route_table(
-        virtual_edge_network_gateway_route_table_id=_
-    )
+    await client.delete_virtual_edge_network_gateway_route_table()
     await client.delete_virtual_edge_network_gateway_route_table(
         **_request(DeleteVirtualEdgeNetworkGatewayRouteTableInputDict)
     )
@@ -11012,9 +10048,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_virtual_edge_network_gateway_route_table(
         _request(DeleteVirtualEdgeNetworkGatewayRouteTableInputDict)
     )
-    await client.delete_virtual_edge_network_gateway_route_table_association(
-        virtual_edge_network_gateway_route_table_association_id=_
-    )
+    await client.delete_virtual_edge_network_gateway_route_table_association()
     await client.delete_virtual_edge_network_gateway_route_table_association(
         **_request(DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict)
     )
@@ -11024,9 +10058,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_virtual_edge_network_gateway_route_table_association(
         _request(DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict)
     )
-    await client.delete_virtual_edge_network_route_server_peer(
-        virtual_edge_network_route_server_peer_id=_
-    )
+    await client.delete_virtual_edge_network_route_server_peer()
     await client.delete_virtual_edge_network_route_server_peer(
         **_request(DeleteVirtualEdgeNetworkRouteServerPeerInputDict)
     )
@@ -11036,15 +10068,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_virtual_edge_network_route_server_peer(
         _request(DeleteVirtualEdgeNetworkRouteServerPeerInputDict)
     )
-    await client.delete_volume(volume_id=_)
+    await client.delete_volume()
     await client.delete_volume(**_request(DeleteVolumeInputDict))
     await client.delete_volume(_request(DeleteVolumeInput))
     await client.delete_volume(_request(DeleteVolumeInputDict))
-    await client.delete_vpc(vpc_id=_)
+    await client.delete_vpc()
     await client.delete_vpc(**_request(DeleteVpcInputDict))
     await client.delete_vpc(_request(DeleteVpcInput))
     await client.delete_vpc(_request(DeleteVpcInputDict))
-    await client.delete_vpc_block_public_access_exclusion(exclusion_id=_)
+    await client.delete_vpc_block_public_access_exclusion()
     await client.delete_vpc_block_public_access_exclusion(
         **_request(DeleteVpcBlockPublicAccessExclusionInputDict)
     )
@@ -11054,7 +10086,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_vpc_block_public_access_exclusion(
         _request(DeleteVpcBlockPublicAccessExclusionInputDict)
     )
-    await client.delete_vpc_encryption_control(vpc_encryption_control_id=_)
+    await client.delete_vpc_encryption_control()
     await client.delete_vpc_encryption_control(
         **_request(DeleteVpcEncryptionControlInputDict)
     )
@@ -11064,9 +10096,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_vpc_encryption_control(
         _request(DeleteVpcEncryptionControlInputDict)
     )
-    await client.delete_vpc_endpoint_connection_notifications(
-        connection_notification_ids=_
-    )
+    await client.delete_vpc_endpoint_connection_notifications()
     await client.delete_vpc_endpoint_connection_notifications(
         **_request(DeleteVpcEndpointConnectionNotificationsInputDict)
     )
@@ -11076,11 +10106,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_vpc_endpoint_connection_notifications(
         _request(DeleteVpcEndpointConnectionNotificationsInputDict)
     )
-    await client.delete_vpc_endpoints(vpc_endpoint_ids=_)
+    await client.delete_vpc_endpoints()
     await client.delete_vpc_endpoints(**_request(DeleteVpcEndpointsInputDict))
     await client.delete_vpc_endpoints(_request(DeleteVpcEndpointsInput))
     await client.delete_vpc_endpoints(_request(DeleteVpcEndpointsInputDict))
-    await client.delete_vpc_endpoint_service_configurations(service_ids=_)
+    await client.delete_vpc_endpoint_service_configurations()
     await client.delete_vpc_endpoint_service_configurations(
         **_request(DeleteVpcEndpointServiceConfigurationsInputDict)
     )
@@ -11090,7 +10120,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_vpc_endpoint_service_configurations(
         _request(DeleteVpcEndpointServiceConfigurationsInputDict)
     )
-    await client.delete_vpc_peering_connection(vpc_peering_connection_id=_)
+    await client.delete_vpc_peering_connection()
     await client.delete_vpc_peering_connection(
         **_request(DeleteVpcPeeringConnectionInputDict)
     )
@@ -11100,17 +10130,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_vpc_peering_connection(
         _request(DeleteVpcPeeringConnectionInputDict)
     )
-    await client.delete_vpn_concentrator(vpn_concentrator_id=_)
+    await client.delete_vpn_concentrator()
     await client.delete_vpn_concentrator(**_request(DeleteVpnConcentratorInputDict))
     await client.delete_vpn_concentrator(_request(DeleteVpnConcentratorInput))
     await client.delete_vpn_concentrator(_request(DeleteVpnConcentratorInputDict))
-    await client.delete_vpn_connection(vpn_connection_id=_)
+    await client.delete_vpn_connection()
     await client.delete_vpn_connection(**_request(DeleteVpnConnectionInputDict))
     await client.delete_vpn_connection(_request(DeleteVpnConnectionInput))
     await client.delete_vpn_connection(_request(DeleteVpnConnectionInputDict))
-    await client.delete_vpn_connection_route(
-        destination_cidr_block=_, vpn_connection_id=_
-    )
+    await client.delete_vpn_connection_route()
     await client.delete_vpn_connection_route(
         **_request(DeleteVpnConnectionRouteInputDict)
     )
@@ -11118,25 +10146,25 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.delete_vpn_connection_route(
         _request(DeleteVpnConnectionRouteInputDict)
     )
-    await client.delete_vpn_gateway(vpn_gateway_id=_)
+    await client.delete_vpn_gateway()
     await client.delete_vpn_gateway(**_request(DeleteVpnGatewayInputDict))
     await client.delete_vpn_gateway(_request(DeleteVpnGatewayInput))
     await client.delete_vpn_gateway(_request(DeleteVpnGatewayInputDict))
-    await client.deprovision_byoip_cidr(cidr=_)
+    await client.deprovision_byoip_cidr()
     await client.deprovision_byoip_cidr(**_request(DeprovisionByoipCidrInputDict))
     await client.deprovision_byoip_cidr(_request(DeprovisionByoipCidrInput))
     await client.deprovision_byoip_cidr(_request(DeprovisionByoipCidrInputDict))
-    await client.deprovision_ipam_byoasn(ipam_id=_, asn=_)
+    await client.deprovision_ipam_byoasn()
     await client.deprovision_ipam_byoasn(**_request(DeprovisionIpamByoasnInputDict))
     await client.deprovision_ipam_byoasn(_request(DeprovisionIpamByoasnInput))
     await client.deprovision_ipam_byoasn(_request(DeprovisionIpamByoasnInputDict))
-    await client.deprovision_ipam_pool_cidr(ipam_pool_id=_)
+    await client.deprovision_ipam_pool_cidr()
     await client.deprovision_ipam_pool_cidr(
         **_request(DeprovisionIpamPoolCidrInputDict)
     )
     await client.deprovision_ipam_pool_cidr(_request(DeprovisionIpamPoolCidrInput))
     await client.deprovision_ipam_pool_cidr(_request(DeprovisionIpamPoolCidrInputDict))
-    await client.deprovision_public_ipv4_pool_cidr(pool_id=_, cidr=_)
+    await client.deprovision_public_ipv4_pool_cidr()
     await client.deprovision_public_ipv4_pool_cidr(
         **_request(DeprovisionPublicIpv4PoolCidrInputDict)
     )
@@ -11146,13 +10174,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.deprovision_public_ipv4_pool_cidr(
         _request(DeprovisionPublicIpv4PoolCidrInputDict)
     )
-    await client.deregister_image(image_id=_)
+    await client.deregister_image()
     await client.deregister_image(**_request(DeregisterImageInputDict))
     await client.deregister_image(_request(DeregisterImageInput))
     await client.deregister_image(_request(DeregisterImageInputDict))
-    await client.deregister_instance_event_notification_attributes(
-        instance_tag_attribute=_
-    )
+    await client.deregister_instance_event_notification_attributes()
     await client.deregister_instance_event_notification_attributes(
         **_request(DeregisterInstanceEventNotificationAttributesInputDict)
     )
@@ -11276,7 +10302,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_bundle_tasks(**_request(DescribeBundleTasksInputDict))
     await client.describe_bundle_tasks(_request(DescribeBundleTasksInput))
     await client.describe_bundle_tasks(_request(DescribeBundleTasksInputDict))
-    await client.describe_byoip_cidrs(max_results=_)
+    await client.describe_byoip_cidrs()
     await client.describe_byoip_cidrs(**_request(DescribeByoipCidrsInputDict))
     await client.describe_byoip_cidrs(_request(DescribeByoipCidrsInput))
     await client.describe_byoip_cidrs(_request(DescribeByoipCidrsInputDict))
@@ -11290,9 +10316,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_capacity_block_extension_history(
         _request(DescribeCapacityBlockExtensionHistoryInputDict)
     )
-    await client.describe_capacity_block_extension_offerings(
-        capacity_block_extension_duration_hours=_, capacity_reservation_id=_
-    )
+    await client.describe_capacity_block_extension_offerings()
     await client.describe_capacity_block_extension_offerings(
         **_request(DescribeCapacityBlockExtensionOfferingsInputDict)
     )
@@ -11302,7 +10326,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_capacity_block_extension_offerings(
         _request(DescribeCapacityBlockExtensionOfferingsInputDict)
     )
-    await client.describe_capacity_block_offerings(capacity_duration_hours=_)
+    await client.describe_capacity_block_offerings()
     await client.describe_capacity_block_offerings(
         **_request(DescribeCapacityBlockOfferingsInputDict)
     )
@@ -11336,7 +10360,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_capacity_manager_data_exports(
         _request(DescribeCapacityManagerDataExportsInputDict)
     )
-    await client.describe_capacity_reservation_billing_requests(role=_)
+    await client.describe_capacity_reservation_billing_requests()
     await client.describe_capacity_reservation_billing_requests(
         **_request(DescribeCapacityReservationBillingRequestsInputDict)
     )
@@ -11410,7 +10434,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_classic_link_instances(
         _request(DescribeClassicLinkInstancesInputDict)
     )
-    await client.describe_client_vpn_authorization_rules(client_vpn_endpoint_id=_)
+    await client.describe_client_vpn_authorization_rules()
     await client.describe_client_vpn_authorization_rules(
         **_request(DescribeClientVpnAuthorizationRulesInputDict)
     )
@@ -11420,7 +10444,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_client_vpn_authorization_rules(
         _request(DescribeClientVpnAuthorizationRulesInputDict)
     )
-    await client.describe_client_vpn_connections(client_vpn_endpoint_id=_)
+    await client.describe_client_vpn_connections()
     await client.describe_client_vpn_connections(
         **_request(DescribeClientVpnConnectionsInputDict)
     )
@@ -11440,13 +10464,13 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_client_vpn_endpoints(
         _request(DescribeClientVpnEndpointsInputDict)
     )
-    await client.describe_client_vpn_routes(client_vpn_endpoint_id=_)
+    await client.describe_client_vpn_routes()
     await client.describe_client_vpn_routes(
         **_request(DescribeClientVpnRoutesInputDict)
     )
     await client.describe_client_vpn_routes(_request(DescribeClientVpnRoutesInput))
     await client.describe_client_vpn_routes(_request(DescribeClientVpnRoutesInputDict))
-    await client.describe_client_vpn_target_networks(client_vpn_endpoint_id=_)
+    await client.describe_client_vpn_target_networks()
     await client.describe_client_vpn_target_networks(
         **_request(DescribeClientVpnTargetNetworksInputDict)
     )
@@ -11528,11 +10552,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_fast_snapshot_restores(
         _request(DescribeFastSnapshotRestoresInputDict)
     )
-    await client.describe_fleet_history(fleet_id=_, start_time=_)
+    await client.describe_fleet_history()
     await client.describe_fleet_history(**_request(DescribeFleetHistoryInputDict))
     await client.describe_fleet_history(_request(DescribeFleetHistoryInput))
     await client.describe_fleet_history(_request(DescribeFleetHistoryInputDict))
-    await client.describe_fleet_instances(fleet_id=_)
+    await client.describe_fleet_instances()
     await client.describe_fleet_instances(**_request(DescribeFleetInstancesInputDict))
     await client.describe_fleet_instances(_request(DescribeFleetInstancesInput))
     await client.describe_fleet_instances(_request(DescribeFleetInstancesInputDict))
@@ -11544,7 +10568,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_flow_logs(**_request(DescribeFlowLogsInputDict))
     await client.describe_flow_logs(_request(DescribeFlowLogsInput))
     await client.describe_flow_logs(_request(DescribeFlowLogsInputDict))
-    await client.describe_fpga_image_attribute(fpga_image_id=_, attribute=_)
+    await client.describe_fpga_image_attribute()
     await client.describe_fpga_image_attribute(
         **_request(DescribeFpgaImageAttributeInputDict)
     )
@@ -11588,7 +10612,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_iam_instance_profile_associations(
         _request(DescribeIamInstanceProfileAssociationsInputDict)
     )
-    await client.describe_identity_id_format(principal_arn=_)
+    await client.describe_identity_id_format()
     await client.describe_identity_id_format(
         **_request(DescribeIdentityIdFormatInputDict)
     )
@@ -11600,11 +10624,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_id_format(**_request(DescribeIdFormatInputDict))
     await client.describe_id_format(_request(DescribeIdFormatInput))
     await client.describe_id_format(_request(DescribeIdFormatInputDict))
-    await client.describe_image_attribute(attribute=_, image_id=_)
+    await client.describe_image_attribute()
     await client.describe_image_attribute(**_request(DescribeImageAttributeInputDict))
     await client.describe_image_attribute(_request(DescribeImageAttributeInput))
     await client.describe_image_attribute(_request(DescribeImageAttributeInputDict))
-    await client.describe_image_references(image_ids=_)
+    await client.describe_image_references()
     await client.describe_image_references(**_request(DescribeImageReferencesInputDict))
     await client.describe_image_references(_request(DescribeImageReferencesInput))
     await client.describe_image_references(_request(DescribeImageReferencesInputDict))
@@ -11648,7 +10672,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_import_snapshot_tasks(
         _request(DescribeImportSnapshotTasksInputDict)
     )
-    await client.describe_instance_attribute(instance_id=_, attribute=_)
+    await client.describe_instance_attribute()
     await client.describe_instance_attribute(
         **_request(DescribeInstanceAttributeInputDict)
     )
@@ -12046,7 +11070,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_network_insights_paths(
         _request(DescribeNetworkInsightsPathsInputDict)
     )
-    await client.describe_network_interface_attribute(network_interface_id=_)
+    await client.describe_network_interface_attribute()
     await client.describe_network_interface_attribute(
         **_request(DescribeNetworkInterfaceAttributeInputDict)
     )
@@ -12178,9 +11202,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_route_tables(**_request(DescribeRouteTablesInputDict))
     await client.describe_route_tables(_request(DescribeRouteTablesInput))
     await client.describe_route_tables(_request(DescribeRouteTablesInputDict))
-    await client.describe_scheduled_instance_availability(
-        first_slot_start_time_range=_, recurrence=_
-    )
+    await client.describe_scheduled_instance_availability()
     await client.describe_scheduled_instance_availability(
         **_request(DescribeScheduledInstanceAvailabilityInputDict)
     )
@@ -12252,7 +11274,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     )
     await client.describe_secondary_subnets(_request(DescribeSecondarySubnetsInput))
     await client.describe_secondary_subnets(_request(DescribeSecondarySubnetsInputDict))
-    await client.describe_security_group_references(group_id=_)
+    await client.describe_security_group_references()
     await client.describe_security_group_references(
         **_request(DescribeSecurityGroupReferencesInputDict)
     )
@@ -12296,7 +11318,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_service_link_virtual_interfaces(
         _request(DescribeServiceLinkVirtualInterfacesInputDict)
     )
-    await client.describe_snapshot_attribute(attribute=_, snapshot_id=_)
+    await client.describe_snapshot_attribute()
     await client.describe_snapshot_attribute(
         **_request(DescribeSnapshotAttributeInputDict)
     )
@@ -12328,7 +11350,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_spot_datafeed_subscription(
         _request(DescribeSpotDatafeedSubscriptionInputDict)
     )
-    await client.describe_spot_fleet_instances(spot_fleet_request_id=_)
+    await client.describe_spot_fleet_instances()
     await client.describe_spot_fleet_instances(
         **_request(DescribeSpotFleetInstancesInputDict)
     )
@@ -12338,9 +11360,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_spot_fleet_instances(
         _request(DescribeSpotFleetInstancesInputDict)
     )
-    await client.describe_spot_fleet_request_history(
-        spot_fleet_request_id=_, start_time=_
-    )
+    await client.describe_spot_fleet_request_history()
     await client.describe_spot_fleet_request_history(
         **_request(DescribeSpotFleetRequestHistoryInputDict)
     )
@@ -12376,7 +11396,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_spot_price_history(
         _request(DescribeSpotPriceHistoryInputDict)
     )
-    await client.describe_stale_security_groups(vpc_id=_)
+    await client.describe_stale_security_groups()
     await client.describe_stale_security_groups(
         **_request(DescribeStaleSecurityGroupsInputDict)
     )
@@ -12644,9 +11664,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_virtual_edge_network_gateway_route_table_associations(
         _request(DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict)
     )
-    await client.describe_virtual_edge_network_gateway_route_table_fib(
-        virtual_edge_network_gateway_route_table_id=_
-    )
+    await client.describe_virtual_edge_network_gateway_route_table_fib()
     await client.describe_virtual_edge_network_gateway_route_table_fib(
         **_request(DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict)
     )
@@ -12656,9 +11674,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_virtual_edge_network_gateway_route_table_fib(
         _request(DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict)
     )
-    await client.describe_virtual_edge_network_gateway_route_table_rib(
-        virtual_edge_network_gateway_route_table_id=_
-    )
+    await client.describe_virtual_edge_network_gateway_route_table_rib()
     await client.describe_virtual_edge_network_gateway_route_table_rib(
         **_request(DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict)
     )
@@ -12698,7 +11714,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_virtual_edge_network_route_server_peers(
         _request(DescribeVirtualEdgeNetworkRouteServerPeersInputDict)
     )
-    await client.describe_volume_attribute(attribute=_, volume_id=_)
+    await client.describe_volume_attribute()
     await client.describe_volume_attribute(**_request(DescribeVolumeAttributeInputDict))
     await client.describe_volume_attribute(_request(DescribeVolumeAttributeInput))
     await client.describe_volume_attribute(_request(DescribeVolumeAttributeInputDict))
@@ -12720,7 +11736,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_volume_status(**_request(DescribeVolumeStatusInputDict))
     await client.describe_volume_status(_request(DescribeVolumeStatusInput))
     await client.describe_volume_status(_request(DescribeVolumeStatusInputDict))
-    await client.describe_vpc_attribute(attribute=_, vpc_id=_)
+    await client.describe_vpc_attribute()
     await client.describe_vpc_attribute(**_request(DescribeVpcAttributeInputDict))
     await client.describe_vpc_attribute(_request(DescribeVpcAttributeInput))
     await client.describe_vpc_attribute(_request(DescribeVpcAttributeInputDict))
@@ -12812,7 +11828,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_vpc_endpoint_service_configurations(
         _request(DescribeVpcEndpointServiceConfigurationsInputDict)
     )
-    await client.describe_vpc_endpoint_service_permissions(service_id=_)
+    await client.describe_vpc_endpoint_service_permissions()
     await client.describe_vpc_endpoint_service_permissions(
         **_request(DescribeVpcEndpointServicePermissionsInputDict)
     )
@@ -12860,25 +11876,23 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.describe_vpn_gateways(**_request(DescribeVpnGatewaysInputDict))
     await client.describe_vpn_gateways(_request(DescribeVpnGatewaysInput))
     await client.describe_vpn_gateways(_request(DescribeVpnGatewaysInputDict))
-    await client.detach_classic_link_vpc(instance_id=_, vpc_id=_)
+    await client.detach_classic_link_vpc()
     await client.detach_classic_link_vpc(**_request(DetachClassicLinkVpcInputDict))
     await client.detach_classic_link_vpc(_request(DetachClassicLinkVpcInput))
     await client.detach_classic_link_vpc(_request(DetachClassicLinkVpcInputDict))
-    await client.detach_image_watermark(image_id=_, watermark_key=_)
+    await client.detach_image_watermark()
     await client.detach_image_watermark(**_request(DetachImageWatermarkInputDict))
     await client.detach_image_watermark(_request(DetachImageWatermarkInput))
     await client.detach_image_watermark(_request(DetachImageWatermarkInputDict))
-    await client.detach_internet_gateway(internet_gateway_id=_, vpc_id=_)
+    await client.detach_internet_gateway()
     await client.detach_internet_gateway(**_request(DetachInternetGatewayInputDict))
     await client.detach_internet_gateway(_request(DetachInternetGatewayInput))
     await client.detach_internet_gateway(_request(DetachInternetGatewayInputDict))
-    await client.detach_network_interface(attachment_id=_)
+    await client.detach_network_interface()
     await client.detach_network_interface(**_request(DetachNetworkInterfaceInputDict))
     await client.detach_network_interface(_request(DetachNetworkInterfaceInput))
     await client.detach_network_interface(_request(DetachNetworkInterfaceInputDict))
-    await client.detach_verified_access_trust_provider(
-        verified_access_instance_id=_, verified_access_trust_provider_id=_
-    )
+    await client.detach_verified_access_trust_provider()
     await client.detach_verified_access_trust_provider(
         **_request(DetachVerifiedAccessTrustProviderInputDict)
     )
@@ -12888,15 +11902,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.detach_verified_access_trust_provider(
         _request(DetachVerifiedAccessTrustProviderInputDict)
     )
-    await client.detach_volume(volume_id=_)
+    await client.detach_volume()
     await client.detach_volume(**_request(DetachVolumeInputDict))
     await client.detach_volume(_request(DetachVolumeInput))
     await client.detach_volume(_request(DetachVolumeInputDict))
-    await client.detach_vpn_gateway(vpc_id=_, vpn_gateway_id=_)
+    await client.detach_vpn_gateway()
     await client.detach_vpn_gateway(**_request(DetachVpnGatewayInputDict))
     await client.detach_vpn_gateway(_request(DetachVpnGatewayInput))
     await client.detach_vpn_gateway(_request(DetachVpnGatewayInputDict))
-    await client.disable_address_transfer(allocation_id=_)
+    await client.disable_address_transfer()
     await client.disable_address_transfer(**_request(DisableAddressTransferInputDict))
     await client.disable_address_transfer(_request(DisableAddressTransferInput))
     await client.disable_address_transfer(_request(DisableAddressTransferInputDict))
@@ -12944,11 +11958,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disable_ebs_encryption_by_default(
         _request(DisableEbsEncryptionByDefaultInputDict)
     )
-    await client.disable_fast_launch(image_id=_)
+    await client.disable_fast_launch()
     await client.disable_fast_launch(**_request(DisableFastLaunchInputDict))
     await client.disable_fast_launch(_request(DisableFastLaunchInput))
     await client.disable_fast_launch(_request(DisableFastLaunchInputDict))
-    await client.disable_fast_snapshot_restores(source_snapshot_ids=_)
+    await client.disable_fast_snapshot_restores()
     await client.disable_fast_snapshot_restores(
         **_request(DisableFastSnapshotRestoresInputDict)
     )
@@ -12958,7 +11972,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disable_fast_snapshot_restores(
         _request(DisableFastSnapshotRestoresInputDict)
     )
-    await client.disable_image(image_id=_)
+    await client.disable_image()
     await client.disable_image(**_request(DisableImageInputDict))
     await client.disable_image(_request(DisableImageInput))
     await client.disable_image(_request(DisableImageInputDict))
@@ -12972,11 +11986,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disable_image_block_public_access(
         _request(DisableImageBlockPublicAccessInputDict)
     )
-    await client.disable_image_deprecation(image_id=_)
+    await client.disable_image_deprecation()
     await client.disable_image_deprecation(**_request(DisableImageDeprecationInputDict))
     await client.disable_image_deprecation(_request(DisableImageDeprecationInput))
     await client.disable_image_deprecation(_request(DisableImageDeprecationInputDict))
-    await client.disable_image_deregistration_protection(image_id=_)
+    await client.disable_image_deregistration_protection()
     await client.disable_image_deregistration_protection(
         **_request(DisableImageDeregistrationProtectionInputDict)
     )
@@ -12986,7 +12000,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disable_image_deregistration_protection(
         _request(DisableImageDeregistrationProtectionInputDict)
     )
-    await client.disable_instance_sql_ha_standby_detections(instance_ids=_)
+    await client.disable_instance_sql_ha_standby_detections()
     await client.disable_instance_sql_ha_standby_detections(
         **_request(DisableInstanceSqlHaStandbyDetectionsInputDict)
     )
@@ -12996,7 +12010,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disable_instance_sql_ha_standby_detections(
         _request(DisableInstanceSqlHaStandbyDetectionsInputDict)
     )
-    await client.disable_ipam_organization_admin_account(delegated_admin_account_id=_)
+    await client.disable_ipam_organization_admin_account()
     await client.disable_ipam_organization_admin_account(
         **_request(DisableIpamOrganizationAdminAccountInputDict)
     )
@@ -13006,11 +12020,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disable_ipam_organization_admin_account(
         _request(DisableIpamOrganizationAdminAccountInputDict)
     )
-    await client.disable_ipam_policy(ipam_policy_id=_)
+    await client.disable_ipam_policy()
     await client.disable_ipam_policy(**_request(DisableIpamPolicyInputDict))
     await client.disable_ipam_policy(_request(DisableIpamPolicyInput))
     await client.disable_ipam_policy(_request(DisableIpamPolicyInputDict))
-    await client.disable_route_server_propagation(route_server_id=_, route_table_id=_)
+    await client.disable_route_server_propagation()
     await client.disable_route_server_propagation(
         **_request(DisableRouteServerPropagationInputDict)
     )
@@ -13040,9 +12054,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disable_snapshot_block_public_access(
         _request(DisableSnapshotBlockPublicAccessInputDict)
     )
-    await client.disable_transit_gateway_route_table_propagation(
-        transit_gateway_route_table_id=_
-    )
+    await client.disable_transit_gateway_route_table_propagation()
     await client.disable_transit_gateway_route_table_propagation(
         **_request(DisableTransitGatewayRouteTablePropagationInputDict)
     )
@@ -13052,7 +12064,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disable_transit_gateway_route_table_propagation(
         _request(DisableTransitGatewayRouteTablePropagationInputDict)
     )
-    await client.disable_vgw_route_propagation(gateway_id=_, route_table_id=_)
+    await client.disable_vgw_route_propagation()
     await client.disable_vgw_route_propagation(
         **_request(DisableVgwRoutePropagationInputDict)
     )
@@ -13062,7 +12074,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disable_vgw_route_propagation(
         _request(DisableVgwRoutePropagationInputDict)
     )
-    await client.disable_vpc_classic_link(vpc_id=_)
+    await client.disable_vpc_classic_link()
     await client.disable_vpc_classic_link(**_request(DisableVpcClassicLinkInputDict))
     await client.disable_vpc_classic_link(_request(DisableVpcClassicLinkInput))
     await client.disable_vpc_classic_link(_request(DisableVpcClassicLinkInputDict))
@@ -13080,7 +12092,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_address(**_request(DisassociateAddressInputDict))
     await client.disassociate_address(_request(DisassociateAddressInput))
     await client.disassociate_address(_request(DisassociateAddressInputDict))
-    await client.disassociate_application_status_check(application_status_check_id=_)
+    await client.disassociate_application_status_check()
     await client.disassociate_application_status_check(
         **_request(DisassociateApplicationStatusCheckInputDict)
     )
@@ -13090,9 +12102,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_application_status_check(
         _request(DisassociateApplicationStatusCheckInputDict)
     )
-    await client.disassociate_capacity_reservation_billing_owner(
-        capacity_reservation_id=_, unused_reservation_billing_owner_id=_
-    )
+    await client.disassociate_capacity_reservation_billing_owner()
     await client.disassociate_capacity_reservation_billing_owner(
         **_request(DisassociateCapacityReservationBillingOwnerInputDict)
     )
@@ -13102,9 +12112,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_capacity_reservation_billing_owner(
         _request(DisassociateCapacityReservationBillingOwnerInputDict)
     )
-    await client.disassociate_client_vpn_target_network(
-        client_vpn_endpoint_id=_, association_id=_
-    )
+    await client.disassociate_client_vpn_target_network()
     await client.disassociate_client_vpn_target_network(
         **_request(DisassociateClientVpnTargetNetworkInputDict)
     )
@@ -13114,9 +12122,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_client_vpn_target_network(
         _request(DisassociateClientVpnTargetNetworkInputDict)
     )
-    await client.disassociate_enclave_certificate_iam_role(
-        certificate_arn=_, role_arn=_
-    )
+    await client.disassociate_enclave_certificate_iam_role()
     await client.disassociate_enclave_certificate_iam_role(
         **_request(DisassociateEnclaveCertificateIamRoleInputDict)
     )
@@ -13126,7 +12132,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_enclave_certificate_iam_role(
         _request(DisassociateEnclaveCertificateIamRoleInputDict)
     )
-    await client.disassociate_iam_instance_profile(association_id=_)
+    await client.disassociate_iam_instance_profile()
     await client.disassociate_iam_instance_profile(
         **_request(DisassociateIamInstanceProfileInputDict)
     )
@@ -13136,9 +12142,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_iam_instance_profile(
         _request(DisassociateIamInstanceProfileInputDict)
     )
-    await client.disassociate_instance_event_window(
-        instance_event_window_id=_, association_target=_
-    )
+    await client.disassociate_instance_event_window()
     await client.disassociate_instance_event_window(
         **_request(DisassociateInstanceEventWindowInputDict)
     )
@@ -13148,13 +12152,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_instance_event_window(
         _request(DisassociateInstanceEventWindowInputDict)
     )
-    await client.disassociate_ipam_byoasn(asn=_, cidr=_)
+    await client.disassociate_ipam_byoasn()
     await client.disassociate_ipam_byoasn(**_request(DisassociateIpamByoasnInputDict))
     await client.disassociate_ipam_byoasn(_request(DisassociateIpamByoasnInput))
     await client.disassociate_ipam_byoasn(_request(DisassociateIpamByoasnInputDict))
-    await client.disassociate_ipam_resource_discovery(
-        ipam_resource_discovery_association_id=_
-    )
+    await client.disassociate_ipam_resource_discovery()
     await client.disassociate_ipam_resource_discovery(
         **_request(DisassociateIpamResourceDiscoveryInputDict)
     )
@@ -13164,11 +12166,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_ipam_resource_discovery(
         _request(DisassociateIpamResourceDiscoveryInputDict)
     )
-    await client.disassociate_kms_key_id(kms_key_id=_)
+    await client.disassociate_kms_key_id()
     await client.disassociate_kms_key_id(**_request(DisassociateKmsKeyIdInputDict))
     await client.disassociate_kms_key_id(_request(DisassociateKmsKeyIdInput))
     await client.disassociate_kms_key_id(_request(DisassociateKmsKeyIdInputDict))
-    await client.disassociate_nat_gateway_address(nat_gateway_id=_, association_ids=_)
+    await client.disassociate_nat_gateway_address()
     await client.disassociate_nat_gateway_address(
         **_request(DisassociateNatGatewayAddressInputDict)
     )
@@ -13178,9 +12180,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_nat_gateway_address(
         _request(DisassociateNatGatewayAddressInputDict)
     )
-    await client.disassociate_networking_flex_cost_allocation_policy(
-        fca_policy_association_ids=_
-    )
+    await client.disassociate_networking_flex_cost_allocation_policy()
     await client.disassociate_networking_flex_cost_allocation_policy(
         **_request(DisassociateNetworkingFlexCostAllocationPolicyInputDict)
     )
@@ -13190,15 +12190,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_networking_flex_cost_allocation_policy(
         _request(DisassociateNetworkingFlexCostAllocationPolicyInputDict)
     )
-    await client.disassociate_route_server(route_server_id=_, vpc_id=_)
+    await client.disassociate_route_server()
     await client.disassociate_route_server(**_request(DisassociateRouteServerInputDict))
     await client.disassociate_route_server(_request(DisassociateRouteServerInput))
     await client.disassociate_route_server(_request(DisassociateRouteServerInputDict))
-    await client.disassociate_route_table(association_id=_)
+    await client.disassociate_route_table()
     await client.disassociate_route_table(**_request(DisassociateRouteTableInputDict))
     await client.disassociate_route_table(_request(DisassociateRouteTableInput))
     await client.disassociate_route_table(_request(DisassociateRouteTableInputDict))
-    await client.disassociate_security_group_vpc(group_id=_, vpc_id=_)
+    await client.disassociate_security_group_vpc()
     await client.disassociate_security_group_vpc(
         **_request(DisassociateSecurityGroupVpcInputDict)
     )
@@ -13208,7 +12208,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_security_group_vpc(
         _request(DisassociateSecurityGroupVpcInputDict)
     )
-    await client.disassociate_subnet_cidr_block(association_id=_)
+    await client.disassociate_subnet_cidr_block()
     await client.disassociate_subnet_cidr_block(
         **_request(DisassociateSubnetCidrBlockInputDict)
     )
@@ -13218,11 +12218,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_subnet_cidr_block(
         _request(DisassociateSubnetCidrBlockInputDict)
     )
-    await client.disassociate_transit_gateway_multicast_domain(
-        transit_gateway_multicast_domain_id=_,
-        transit_gateway_attachment_id=_,
-        subnet_ids=_,
-    )
+    await client.disassociate_transit_gateway_multicast_domain()
     await client.disassociate_transit_gateway_multicast_domain(
         **_request(DisassociateTransitGatewayMulticastDomainInputDict)
     )
@@ -13232,9 +12228,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_transit_gateway_multicast_domain(
         _request(DisassociateTransitGatewayMulticastDomainInputDict)
     )
-    await client.disassociate_transit_gateway_policy_table(
-        transit_gateway_policy_table_id=_, transit_gateway_attachment_id=_
-    )
+    await client.disassociate_transit_gateway_policy_table()
     await client.disassociate_transit_gateway_policy_table(
         **_request(DisassociateTransitGatewayPolicyTableInputDict)
     )
@@ -13244,9 +12238,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_transit_gateway_policy_table(
         _request(DisassociateTransitGatewayPolicyTableInputDict)
     )
-    await client.disassociate_transit_gateway_route_table(
-        transit_gateway_route_table_id=_, transit_gateway_attachment_id=_
-    )
+    await client.disassociate_transit_gateway_route_table()
     await client.disassociate_transit_gateway_route_table(
         **_request(DisassociateTransitGatewayRouteTableInputDict)
     )
@@ -13256,7 +12248,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_transit_gateway_route_table(
         _request(DisassociateTransitGatewayRouteTableInputDict)
     )
-    await client.disassociate_trunk_interface(association_id=_)
+    await client.disassociate_trunk_interface()
     await client.disassociate_trunk_interface(
         **_request(DisassociateTrunkInterfaceInputDict)
     )
@@ -13264,7 +12256,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_trunk_interface(
         _request(DisassociateTrunkInterfaceInputDict)
     )
-    await client.disassociate_vpc_cidr_block(association_id=_)
+    await client.disassociate_vpc_cidr_block()
     await client.disassociate_vpc_cidr_block(
         **_request(DisassociateVpcCidrBlockInputDict)
     )
@@ -13272,11 +12264,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.disassociate_vpc_cidr_block(
         _request(DisassociateVpcCidrBlockInputDict)
     )
-    await client.enable_address_transfer(allocation_id=_, transfer_account_id=_)
+    await client.enable_address_transfer()
     await client.enable_address_transfer(**_request(EnableAddressTransferInputDict))
     await client.enable_address_transfer(_request(EnableAddressTransferInput))
     await client.enable_address_transfer(_request(EnableAddressTransferInputDict))
-    await client.enable_allowed_images_settings(allowed_images_settings_state=_)
+    await client.enable_allowed_images_settings()
     await client.enable_allowed_images_settings(
         **_request(EnableAllowedImagesSettingsInputDict)
     )
@@ -13320,11 +12312,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_ebs_encryption_by_default(
         _request(EnableEbsEncryptionByDefaultInputDict)
     )
-    await client.enable_fast_launch(image_id=_)
+    await client.enable_fast_launch()
     await client.enable_fast_launch(**_request(EnableFastLaunchInputDict))
     await client.enable_fast_launch(_request(EnableFastLaunchInput))
     await client.enable_fast_launch(_request(EnableFastLaunchInputDict))
-    await client.enable_fast_snapshot_restores(source_snapshot_ids=_)
+    await client.enable_fast_snapshot_restores()
     await client.enable_fast_snapshot_restores(
         **_request(EnableFastSnapshotRestoresInputDict)
     )
@@ -13334,11 +12326,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_fast_snapshot_restores(
         _request(EnableFastSnapshotRestoresInputDict)
     )
-    await client.enable_image(image_id=_)
+    await client.enable_image()
     await client.enable_image(**_request(EnableImageInputDict))
     await client.enable_image(_request(EnableImageInput))
     await client.enable_image(_request(EnableImageInputDict))
-    await client.enable_image_block_public_access(image_block_public_access_state=_)
+    await client.enable_image_block_public_access()
     await client.enable_image_block_public_access(
         **_request(EnableImageBlockPublicAccessInputDict)
     )
@@ -13348,11 +12340,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_image_block_public_access(
         _request(EnableImageBlockPublicAccessInputDict)
     )
-    await client.enable_image_deprecation(image_id=_, deprecate_at=_)
+    await client.enable_image_deprecation()
     await client.enable_image_deprecation(**_request(EnableImageDeprecationInputDict))
     await client.enable_image_deprecation(_request(EnableImageDeprecationInput))
     await client.enable_image_deprecation(_request(EnableImageDeprecationInputDict))
-    await client.enable_image_deregistration_protection(image_id=_)
+    await client.enable_image_deregistration_protection()
     await client.enable_image_deregistration_protection(
         **_request(EnableImageDeregistrationProtectionInputDict)
     )
@@ -13362,7 +12354,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_image_deregistration_protection(
         _request(EnableImageDeregistrationProtectionInputDict)
     )
-    await client.enable_instance_sql_ha_standby_detections(instance_ids=_)
+    await client.enable_instance_sql_ha_standby_detections()
     await client.enable_instance_sql_ha_standby_detections(
         **_request(EnableInstanceSqlHaStandbyDetectionsInputDict)
     )
@@ -13372,14 +12364,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_instance_sql_ha_standby_detections(
         _request(EnableInstanceSqlHaStandbyDetectionsInputDict)
     )
-    await client.enable_ipam_internet_registry_association(
-        ipam_internet_registry_association_id=_,
-        rpki_version=_,
-        service_uri=_,
-        child_handle=_,
-        parent_handle=_,
-        parent_bpki_ta=_,
-    )
+    await client.enable_ipam_internet_registry_association()
     await client.enable_ipam_internet_registry_association(
         **_request(EnableIpamInternetRegistryAssociationInputDict)
     )
@@ -13389,7 +12374,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_ipam_internet_registry_association(
         _request(EnableIpamInternetRegistryAssociationInputDict)
     )
-    await client.enable_ipam_organization_admin_account(delegated_admin_account_id=_)
+    await client.enable_ipam_organization_admin_account()
     await client.enable_ipam_organization_admin_account(
         **_request(EnableIpamOrganizationAdminAccountInputDict)
     )
@@ -13399,7 +12384,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_ipam_organization_admin_account(
         _request(EnableIpamOrganizationAdminAccountInputDict)
     )
-    await client.enable_ipam_policy(ipam_policy_id=_)
+    await client.enable_ipam_policy()
     await client.enable_ipam_policy(**_request(EnableIpamPolicyInputDict))
     await client.enable_ipam_policy(_request(EnableIpamPolicyInput))
     await client.enable_ipam_policy(_request(EnableIpamPolicyInputDict))
@@ -13413,7 +12398,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_reachability_analyzer_organization_sharing(
         _request(EnableReachabilityAnalyzerOrganizationSharingInputDict)
     )
-    await client.enable_route_server_propagation(route_server_id=_, route_table_id=_)
+    await client.enable_route_server_propagation()
     await client.enable_route_server_propagation(
         **_request(EnableRouteServerPropagationInputDict)
     )
@@ -13431,7 +12416,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_serial_console_access(
         _request(EnableSerialConsoleAccessInputDict)
     )
-    await client.enable_snapshot_block_public_access(state=_)
+    await client.enable_snapshot_block_public_access()
     await client.enable_snapshot_block_public_access(
         **_request(EnableSnapshotBlockPublicAccessInputDict)
     )
@@ -13441,9 +12426,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_snapshot_block_public_access(
         _request(EnableSnapshotBlockPublicAccessInputDict)
     )
-    await client.enable_transit_gateway_route_table_propagation(
-        transit_gateway_route_table_id=_
-    )
+    await client.enable_transit_gateway_route_table_propagation()
     await client.enable_transit_gateway_route_table_propagation(
         **_request(EnableTransitGatewayRouteTablePropagationInputDict)
     )
@@ -13453,7 +12436,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_transit_gateway_route_table_propagation(
         _request(EnableTransitGatewayRouteTablePropagationInputDict)
     )
-    await client.enable_vgw_route_propagation(gateway_id=_, route_table_id=_)
+    await client.enable_vgw_route_propagation()
     await client.enable_vgw_route_propagation(
         **_request(EnableVgwRoutePropagationInputDict)
     )
@@ -13461,11 +12444,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_vgw_route_propagation(
         _request(EnableVgwRoutePropagationInputDict)
     )
-    await client.enable_volume_io(volume_id=_)
+    await client.enable_volume_io()
     await client.enable_volume_io(**_request(EnableVolumeIOInputDict))
     await client.enable_volume_io(_request(EnableVolumeIOInput))
     await client.enable_volume_io(_request(EnableVolumeIOInputDict))
-    await client.enable_vpc_classic_link(vpc_id=_)
+    await client.enable_vpc_classic_link()
     await client.enable_vpc_classic_link(**_request(EnableVpcClassicLinkInputDict))
     await client.enable_vpc_classic_link(_request(EnableVpcClassicLinkInput))
     await client.enable_vpc_classic_link(_request(EnableVpcClassicLinkInputDict))
@@ -13479,9 +12462,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.enable_vpc_classic_link_dns_support(
         _request(EnableVpcClassicLinkDnsSupportInputDict)
     )
-    await client.export_client_vpn_client_certificate_revocation_list(
-        client_vpn_endpoint_id=_
-    )
+    await client.export_client_vpn_client_certificate_revocation_list()
     await client.export_client_vpn_client_certificate_revocation_list(
         **_request(ExportClientVpnClientCertificateRevocationListInputDict)
     )
@@ -13491,7 +12472,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.export_client_vpn_client_certificate_revocation_list(
         _request(ExportClientVpnClientCertificateRevocationListInputDict)
     )
-    await client.export_client_vpn_client_configuration(client_vpn_endpoint_id=_)
+    await client.export_client_vpn_client_configuration()
     await client.export_client_vpn_client_configuration(
         **_request(ExportClientVpnClientConfigurationInputDict)
     )
@@ -13501,13 +12482,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.export_client_vpn_client_configuration(
         _request(ExportClientVpnClientConfigurationInputDict)
     )
-    await client.export_image(disk_image_format=_, image_id=_, s3_export_location=_)
+    await client.export_image()
     await client.export_image(**_request(ExportImageInputDict))
     await client.export_image(_request(ExportImageInput))
     await client.export_image(_request(ExportImageInputDict))
-    await client.export_transit_gateway_routes(
-        transit_gateway_route_table_id=_, s3_bucket=_
-    )
+    await client.export_transit_gateway_routes()
     await client.export_transit_gateway_routes(
         **_request(ExportTransitGatewayRoutesInputDict)
     )
@@ -13517,9 +12496,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.export_transit_gateway_routes(
         _request(ExportTransitGatewayRoutesInputDict)
     )
-    await client.export_verified_access_instance_client_configuration(
-        verified_access_instance_id=_
-    )
+    await client.export_verified_access_instance_client_configuration()
     await client.export_verified_access_instance_client_configuration(
         **_request(ExportVerifiedAccessInstanceClientConfigurationInputDict)
     )
@@ -13533,9 +12510,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.failover_volumes(**_request(FailoverVolumesInputDict))
     await client.failover_volumes(_request(FailoverVolumesInput))
     await client.failover_volumes(_request(FailoverVolumesInputDict))
-    await client.get_active_vpn_tunnel_status(
-        vpn_connection_id=_, vpn_tunnel_outside_ip_address=_
-    )
+    await client.get_active_vpn_tunnel_status()
     await client.get_active_vpn_tunnel_status(
         **_request(GetActiveVpnTunnelStatusInputDict)
     )
@@ -13551,7 +12526,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_allowed_images_settings(
         _request(GetAllowedImagesSettingsInputDict)
     )
-    await client.get_associated_enclave_certificate_iam_roles(certificate_arn=_)
+    await client.get_associated_enclave_certificate_iam_roles()
     await client.get_associated_enclave_certificate_iam_roles(
         **_request(GetAssociatedEnclaveCertificateIamRolesInputDict)
     )
@@ -13561,7 +12536,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_associated_enclave_certificate_iam_roles(
         _request(GetAssociatedEnclaveCertificateIamRolesInputDict)
     )
-    await client.get_associated_ipv6_pool_cidrs(pool_id=_)
+    await client.get_associated_ipv6_pool_cidrs()
     await client.get_associated_ipv6_pool_cidrs(
         **_request(GetAssociatedIpv6PoolCidrsInputDict)
     )
@@ -13591,9 +12566,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_capacity_manager_attributes(
         _request(GetCapacityManagerAttributesInputDict)
     )
-    await client.get_capacity_manager_metric_data(
-        metric_names=_, start_time=_, end_time=_, period=_
-    )
+    await client.get_capacity_manager_metric_data()
     await client.get_capacity_manager_metric_data(
         **_request(GetCapacityManagerMetricDataInputDict)
     )
@@ -13603,9 +12576,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_capacity_manager_metric_data(
         _request(GetCapacityManagerMetricDataInputDict)
     )
-    await client.get_capacity_manager_metric_dimensions(
-        group_by=_, start_time=_, end_time=_, metric_names=_
-    )
+    await client.get_capacity_manager_metric_dimensions()
     await client.get_capacity_manager_metric_dimensions(
         **_request(GetCapacityManagerMetricDimensionsInputDict)
     )
@@ -13625,12 +12596,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_capacity_manager_monitored_tag_keys(
         _request(GetCapacityManagerMonitoredTagKeysInputDict)
     )
-    await client.get_capacity_manager_supportability_scores(
-        market_type=_,
-        capacity_amount=_,
-        capacity_unit=_,
-        capacity_availability_zone_ids=_,
-    )
+    await client.get_capacity_manager_supportability_scores()
     await client.get_capacity_manager_supportability_scores(
         **_request(GetCapacityManagerSupportabilityScoresInputDict)
     )
@@ -13640,7 +12606,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_capacity_manager_supportability_scores(
         _request(GetCapacityManagerSupportabilityScoresInputDict)
     )
-    await client.get_capacity_reservation_usage(capacity_reservation_id=_)
+    await client.get_capacity_reservation_usage()
     await client.get_capacity_reservation_usage(
         **_request(GetCapacityReservationUsageInputDict)
     )
@@ -13650,7 +12616,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_capacity_reservation_usage(
         _request(GetCapacityReservationUsageInputDict)
     )
-    await client.get_client_vpn_endpoint_authorization_policy(client_vpn_endpoint_id=_)
+    await client.get_client_vpn_endpoint_authorization_policy()
     await client.get_client_vpn_endpoint_authorization_policy(
         **_request(GetClientVpnEndpointAuthorizationPolicyInputDict)
     )
@@ -13660,19 +12626,19 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_client_vpn_endpoint_authorization_policy(
         _request(GetClientVpnEndpointAuthorizationPolicyInputDict)
     )
-    await client.get_coip_pool_usage(pool_id=_)
+    await client.get_coip_pool_usage()
     await client.get_coip_pool_usage(**_request(GetCoipPoolUsageInputDict))
     await client.get_coip_pool_usage(_request(GetCoipPoolUsageInput))
     await client.get_coip_pool_usage(_request(GetCoipPoolUsageInputDict))
-    await client.get_console_output(instance_id=_)
+    await client.get_console_output()
     await client.get_console_output(**_request(GetConsoleOutputInputDict))
     await client.get_console_output(_request(GetConsoleOutputInput))
     await client.get_console_output(_request(GetConsoleOutputInputDict))
-    await client.get_console_screenshot(instance_id=_)
+    await client.get_console_screenshot()
     await client.get_console_screenshot(**_request(GetConsoleScreenshotInputDict))
     await client.get_console_screenshot(_request(GetConsoleScreenshotInput))
     await client.get_console_screenshot(_request(GetConsoleScreenshotInputDict))
-    await client.get_declarative_policies_report_summary(report_id=_)
+    await client.get_declarative_policies_report_summary()
     await client.get_declarative_policies_report_summary(
         **_request(GetDeclarativePoliciesReportSummaryInputDict)
     )
@@ -13682,7 +12648,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_declarative_policies_report_summary(
         _request(GetDeclarativePoliciesReportSummaryInputDict)
     )
-    await client.get_default_credit_specification(instance_family=_)
+    await client.get_default_credit_specification()
     await client.get_default_credit_specification(
         **_request(GetDefaultCreditSpecificationInputDict)
     )
@@ -13708,9 +12674,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_enabled_ipam_policy(**_request(GetEnabledIpamPolicyInputDict))
     await client.get_enabled_ipam_policy(_request(GetEnabledIpamPolicyInput))
     await client.get_enabled_ipam_policy(_request(GetEnabledIpamPolicyInputDict))
-    await client.get_flow_logs_integration_template(
-        flow_log_id=_, config_delivery_s3_destination_arn=_, integrate_services=_
-    )
+    await client.get_flow_logs_integration_template()
     await client.get_flow_logs_integration_template(
         **_request(GetFlowLogsIntegrationTemplateInputDict)
     )
@@ -13720,7 +12684,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_flow_logs_integration_template(
         _request(GetFlowLogsIntegrationTemplateInputDict)
     )
-    await client.get_groups_for_capacity_reservation(capacity_reservation_id=_)
+    await client.get_groups_for_capacity_reservation()
     await client.get_groups_for_capacity_reservation(
         **_request(GetGroupsForCapacityReservationInputDict)
     )
@@ -13730,7 +12694,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_groups_for_capacity_reservation(
         _request(GetGroupsForCapacityReservationInputDict)
     )
-    await client.get_host_reservation_purchase_preview(host_id_set=_, offering_id=_)
+    await client.get_host_reservation_purchase_preview()
     await client.get_host_reservation_purchase_preview(
         **_request(GetHostReservationPurchasePreviewInputDict)
     )
@@ -13740,7 +12704,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_host_reservation_purchase_preview(
         _request(GetHostReservationPurchasePreviewInputDict)
     )
-    await client.get_image_ancestry(image_id=_)
+    await client.get_image_ancestry()
     await client.get_image_ancestry(**_request(GetImageAncestryInputDict))
     await client.get_image_ancestry(_request(GetImageAncestryInput))
     await client.get_image_ancestry(_request(GetImageAncestryInputDict))
@@ -13754,7 +12718,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_image_block_public_access_state(
         _request(GetImageBlockPublicAccessStateInputDict)
     )
-    await client.get_image_findings(image_id=_)
+    await client.get_image_findings()
     await client.get_image_findings(**_request(GetImageFindingsInputDict))
     await client.get_image_findings(_request(GetImageFindingsInput))
     await client.get_image_findings(_request(GetImageFindingsInputDict))
@@ -13768,13 +12732,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_instance_metadata_defaults(
         _request(GetInstanceMetadataDefaultsInputDict)
     )
-    await client.get_instance_tpm_ek_pub(instance_id=_, key_type=_, key_format=_)
+    await client.get_instance_tpm_ek_pub()
     await client.get_instance_tpm_ek_pub(**_request(GetInstanceTpmEkPubInputDict))
     await client.get_instance_tpm_ek_pub(_request(GetInstanceTpmEkPubInput))
     await client.get_instance_tpm_ek_pub(_request(GetInstanceTpmEkPubInputDict))
-    await client.get_instance_types_from_instance_requirements(
-        architecture_types=_, virtualization_types=_, instance_requirements=_
-    )
+    await client.get_instance_types_from_instance_requirements()
     await client.get_instance_types_from_instance_requirements(
         **_request(GetInstanceTypesFromInstanceRequirementsInputDict)
     )
@@ -13784,17 +12746,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_instance_types_from_instance_requirements(
         _request(GetInstanceTypesFromInstanceRequirementsInputDict)
     )
-    await client.get_instance_uefi_data(instance_id=_)
+    await client.get_instance_uefi_data()
     await client.get_instance_uefi_data(**_request(GetInstanceUefiDataInputDict))
     await client.get_instance_uefi_data(_request(GetInstanceUefiDataInput))
     await client.get_instance_uefi_data(_request(GetInstanceUefiDataInputDict))
-    await client.get_ipam_address_history(cidr=_, ipam_scope_id=_)
+    await client.get_ipam_address_history()
     await client.get_ipam_address_history(**_request(GetIpamAddressHistoryInputDict))
     await client.get_ipam_address_history(_request(GetIpamAddressHistoryInput))
     await client.get_ipam_address_history(_request(GetIpamAddressHistoryInputDict))
-    await client.get_ipam_discovered_accounts(
-        ipam_resource_discovery_id=_, discovery_region=_
-    )
+    await client.get_ipam_discovered_accounts()
     await client.get_ipam_discovered_accounts(
         **_request(GetIpamDiscoveredAccountsInputDict)
     )
@@ -13802,9 +12762,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_discovered_accounts(
         _request(GetIpamDiscoveredAccountsInputDict)
     )
-    await client.get_ipam_discovered_public_addresses(
-        ipam_resource_discovery_id=_, address_region=_
-    )
+    await client.get_ipam_discovered_public_addresses()
     await client.get_ipam_discovered_public_addresses(
         **_request(GetIpamDiscoveredPublicAddressesInputDict)
     )
@@ -13814,9 +12772,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_discovered_public_addresses(
         _request(GetIpamDiscoveredPublicAddressesInputDict)
     )
-    await client.get_ipam_discovered_resource_cidrs(
-        ipam_resource_discovery_id=_, resource_region=_
-    )
+    await client.get_ipam_discovered_resource_cidrs()
     await client.get_ipam_discovered_resource_cidrs(
         **_request(GetIpamDiscoveredResourceCidrsInputDict)
     )
@@ -13826,17 +12782,13 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_discovered_resource_cidrs(
         _request(GetIpamDiscoveredResourceCidrsInputDict)
     )
-    await client.get_ipam_discovered_routes(
-        ipam_resource_discovery_id=_, resource_region=_
-    )
+    await client.get_ipam_discovered_routes()
     await client.get_ipam_discovered_routes(
         **_request(GetIpamDiscoveredRoutesInputDict)
     )
     await client.get_ipam_discovered_routes(_request(GetIpamDiscoveredRoutesInput))
     await client.get_ipam_discovered_routes(_request(GetIpamDiscoveredRoutesInputDict))
-    await client.get_ipam_internet_registry_association_asns(
-        ipam_internet_registry_association_id=_
-    )
+    await client.get_ipam_internet_registry_association_asns()
     await client.get_ipam_internet_registry_association_asns(
         **_request(GetIpamInternetRegistryAssociationAsnsInputDict)
     )
@@ -13846,9 +12798,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_internet_registry_association_asns(
         _request(GetIpamInternetRegistryAssociationAsnsInputDict)
     )
-    await client.get_ipam_internet_registry_association_cidrs(
-        ipam_internet_registry_association_id=_
-    )
+    await client.get_ipam_internet_registry_association_cidrs()
     await client.get_ipam_internet_registry_association_cidrs(
         **_request(GetIpamInternetRegistryAssociationCidrsInputDict)
     )
@@ -13858,7 +12808,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_internet_registry_association_cidrs(
         _request(GetIpamInternetRegistryAssociationCidrsInputDict)
     )
-    await client.get_ipam_policy_allocation_rules(ipam_policy_id=_)
+    await client.get_ipam_policy_allocation_rules()
     await client.get_ipam_policy_allocation_rules(
         **_request(GetIpamPolicyAllocationRulesInputDict)
     )
@@ -13868,7 +12818,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_policy_allocation_rules(
         _request(GetIpamPolicyAllocationRulesInputDict)
     )
-    await client.get_ipam_policy_organization_targets(ipam_policy_id=_)
+    await client.get_ipam_policy_organization_targets()
     await client.get_ipam_policy_organization_targets(
         **_request(GetIpamPolicyOrganizationTargetsInputDict)
     )
@@ -13878,15 +12828,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_policy_organization_targets(
         _request(GetIpamPolicyOrganizationTargetsInputDict)
     )
-    await client.get_ipam_pool_allocations(ipam_pool_id=_)
+    await client.get_ipam_pool_allocations()
     await client.get_ipam_pool_allocations(**_request(GetIpamPoolAllocationsInputDict))
     await client.get_ipam_pool_allocations(_request(GetIpamPoolAllocationsInput))
     await client.get_ipam_pool_allocations(_request(GetIpamPoolAllocationsInputDict))
-    await client.get_ipam_pool_cidrs(ipam_pool_id=_)
+    await client.get_ipam_pool_cidrs()
     await client.get_ipam_pool_cidrs(**_request(GetIpamPoolCidrsInputDict))
     await client.get_ipam_pool_cidrs(_request(GetIpamPoolCidrsInput))
     await client.get_ipam_pool_cidrs(_request(GetIpamPoolCidrsInputDict))
-    await client.get_ipam_prefix_list_resolver_rules(ipam_prefix_list_resolver_id=_)
+    await client.get_ipam_prefix_list_resolver_rules()
     await client.get_ipam_prefix_list_resolver_rules(
         **_request(GetIpamPrefixListResolverRulesInputDict)
     )
@@ -13896,9 +12846,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_prefix_list_resolver_rules(
         _request(GetIpamPrefixListResolverRulesInputDict)
     )
-    await client.get_ipam_prefix_list_resolver_version_entries(
-        ipam_prefix_list_resolver_id=_, ipam_prefix_list_resolver_version=_
-    )
+    await client.get_ipam_prefix_list_resolver_version_entries()
     await client.get_ipam_prefix_list_resolver_version_entries(
         **_request(GetIpamPrefixListResolverVersionEntriesInputDict)
     )
@@ -13908,7 +12856,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_prefix_list_resolver_version_entries(
         _request(GetIpamPrefixListResolverVersionEntriesInputDict)
     )
-    await client.get_ipam_prefix_list_resolver_versions(ipam_prefix_list_resolver_id=_)
+    await client.get_ipam_prefix_list_resolver_versions()
     await client.get_ipam_prefix_list_resolver_versions(
         **_request(GetIpamPrefixListResolverVersionsInputDict)
     )
@@ -13918,13 +12866,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_prefix_list_resolver_versions(
         _request(GetIpamPrefixListResolverVersionsInputDict)
     )
-    await client.get_ipam_resource_cidrs(ipam_scope_id=_)
+    await client.get_ipam_resource_cidrs()
     await client.get_ipam_resource_cidrs(**_request(GetIpamResourceCidrsInputDict))
     await client.get_ipam_resource_cidrs(_request(GetIpamResourceCidrsInput))
     await client.get_ipam_resource_cidrs(_request(GetIpamResourceCidrsInputDict))
-    await client.get_ipam_route_origin_authorizations(
-        ipam_internet_registry_association_id=_
-    )
+    await client.get_ipam_route_origin_authorizations()
     await client.get_ipam_route_origin_authorizations(
         **_request(GetIpamRouteOriginAuthorizationsInputDict)
     )
@@ -13934,7 +12880,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_route_origin_authorizations(
         _request(GetIpamRouteOriginAuthorizationsInputDict)
     )
-    await client.get_ipam_route_protection_findings(ipam_id=_)
+    await client.get_ipam_route_protection_findings()
     await client.get_ipam_route_protection_findings(
         **_request(GetIpamRouteProtectionFindingsInputDict)
     )
@@ -13944,9 +12890,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_route_protection_findings(
         _request(GetIpamRouteProtectionFindingsInputDict)
     )
-    await client.get_ipam_routing_policy_registration_deltas(
-        ipam_internet_registry_association_id=_
-    )
+    await client.get_ipam_routing_policy_registration_deltas()
     await client.get_ipam_routing_policy_registration_deltas(
         **_request(GetIpamRoutingPolicyRegistrationDeltasInputDict)
     )
@@ -13956,9 +12900,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_routing_policy_registration_deltas(
         _request(GetIpamRoutingPolicyRegistrationDeltasInputDict)
     )
-    await client.get_ipam_routing_policy_registrations(
-        ipam_internet_registry_association_id=_
-    )
+    await client.get_ipam_routing_policy_registrations()
     await client.get_ipam_routing_policy_registrations(
         **_request(GetIpamRoutingPolicyRegistrationsInputDict)
     )
@@ -13968,11 +12910,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_ipam_routing_policy_registrations(
         _request(GetIpamRoutingPolicyRegistrationsInputDict)
     )
-    await client.get_launch_template_data(instance_id=_)
+    await client.get_launch_template_data()
     await client.get_launch_template_data(**_request(GetLaunchTemplateDataInputDict))
     await client.get_launch_template_data(_request(GetLaunchTemplateDataInput))
     await client.get_launch_template_data(_request(GetLaunchTemplateDataInputDict))
-    await client.get_managed_prefix_list_associations(prefix_list_id=_)
+    await client.get_managed_prefix_list_associations()
     await client.get_managed_prefix_list_associations(
         **_request(GetManagedPrefixListAssociationsInputDict)
     )
@@ -13982,7 +12924,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_managed_prefix_list_associations(
         _request(GetManagedPrefixListAssociationsInputDict)
     )
-    await client.get_managed_prefix_list_entries(prefix_list_id=_)
+    await client.get_managed_prefix_list_entries()
     await client.get_managed_prefix_list_entries(
         **_request(GetManagedPrefixListEntriesInputDict)
     )
@@ -14002,7 +12944,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_managed_resource_visibility(
         _request(GetManagedResourceVisibilityInputDict)
     )
-    await client.get_networking_flex_cost_allocation_policy_versions(fca_policy_id=_)
+    await client.get_networking_flex_cost_allocation_policy_versions()
     await client.get_networking_flex_cost_allocation_policy_versions(
         **_request(GetNetworkingFlexCostAllocationPolicyVersionsInputDict)
     )
@@ -14012,9 +12954,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_networking_flex_cost_allocation_policy_versions(
         _request(GetNetworkingFlexCostAllocationPolicyVersionsInputDict)
     )
-    await client.get_network_insights_access_scope_analysis_findings(
-        network_insights_access_scope_analysis_id=_
-    )
+    await client.get_network_insights_access_scope_analysis_findings()
     await client.get_network_insights_access_scope_analysis_findings(
         **_request(GetNetworkInsightsAccessScopeAnalysisFindingsInputDict)
     )
@@ -14024,9 +12964,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_network_insights_access_scope_analysis_findings(
         _request(GetNetworkInsightsAccessScopeAnalysisFindingsInputDict)
     )
-    await client.get_network_insights_access_scope_content(
-        network_insights_access_scope_id=_
-    )
+    await client.get_network_insights_access_scope_content()
     await client.get_network_insights_access_scope_content(
         **_request(GetNetworkInsightsAccessScopeContentInputDict)
     )
@@ -14036,11 +12974,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_network_insights_access_scope_content(
         _request(GetNetworkInsightsAccessScopeContentInputDict)
     )
-    await client.get_password_data(instance_id=_)
+    await client.get_password_data()
     await client.get_password_data(**_request(GetPasswordDataInputDict))
     await client.get_password_data(_request(GetPasswordDataInput))
     await client.get_password_data(_request(GetPasswordDataInputDict))
-    await client.get_reserved_instances_exchange_quote(reserved_instance_ids=_)
+    await client.get_reserved_instances_exchange_quote()
     await client.get_reserved_instances_exchange_quote(
         **_request(GetReservedInstancesExchangeQuoteInputDict)
     )
@@ -14050,7 +12988,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_reserved_instances_exchange_quote(
         _request(GetReservedInstancesExchangeQuoteInputDict)
     )
-    await client.get_route_server_associations(route_server_id=_)
+    await client.get_route_server_associations()
     await client.get_route_server_associations(
         **_request(GetRouteServerAssociationsInputDict)
     )
@@ -14060,7 +12998,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_route_server_associations(
         _request(GetRouteServerAssociationsInputDict)
     )
-    await client.get_route_server_propagations(route_server_id=_)
+    await client.get_route_server_propagations()
     await client.get_route_server_propagations(
         **_request(GetRouteServerPropagationsInputDict)
     )
@@ -14070,7 +13008,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_route_server_propagations(
         _request(GetRouteServerPropagationsInputDict)
     )
-    await client.get_route_server_routing_database(route_server_id=_)
+    await client.get_route_server_routing_database()
     await client.get_route_server_routing_database(
         **_request(GetRouteServerRoutingDatabaseInputDict)
     )
@@ -14080,7 +13018,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_route_server_routing_database(
         _request(GetRouteServerRoutingDatabaseInputDict)
     )
-    await client.get_security_groups_for_vpc(vpc_id=_)
+    await client.get_security_groups_for_vpc()
     await client.get_security_groups_for_vpc(
         **_request(GetSecurityGroupsForVpcInputDict)
     )
@@ -14106,11 +13044,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_snapshot_block_public_access_state(
         _request(GetSnapshotBlockPublicAccessStateInputDict)
     )
-    await client.get_spot_placement_scores(target_capacity=_)
+    await client.get_spot_placement_scores()
     await client.get_spot_placement_scores(**_request(GetSpotPlacementScoresInputDict))
     await client.get_spot_placement_scores(_request(GetSpotPlacementScoresInput))
     await client.get_spot_placement_scores(_request(GetSpotPlacementScoresInputDict))
-    await client.get_subnet_cidr_reservations(subnet_id=_)
+    await client.get_subnet_cidr_reservations()
     await client.get_subnet_cidr_reservations(
         **_request(GetSubnetCidrReservationsInputDict)
     )
@@ -14118,9 +13056,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_subnet_cidr_reservations(
         _request(GetSubnetCidrReservationsInputDict)
     )
-    await client.get_transit_gateway_attachment_nat_configuration(
-        transit_gateway_attachment_id=_
-    )
+    await client.get_transit_gateway_attachment_nat_configuration()
     await client.get_transit_gateway_attachment_nat_configuration(
         **_request(GetTransitGatewayAttachmentNatConfigurationInputDict)
     )
@@ -14130,9 +13066,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_transit_gateway_attachment_nat_configuration(
         _request(GetTransitGatewayAttachmentNatConfigurationInputDict)
     )
-    await client.get_transit_gateway_attachment_propagations(
-        transit_gateway_attachment_id=_
-    )
+    await client.get_transit_gateway_attachment_propagations()
     await client.get_transit_gateway_attachment_propagations(
         **_request(GetTransitGatewayAttachmentPropagationsInputDict)
     )
@@ -14142,9 +13076,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_transit_gateway_attachment_propagations(
         _request(GetTransitGatewayAttachmentPropagationsInputDict)
     )
-    await client.get_transit_gateway_metering_policy_entries(
-        transit_gateway_metering_policy_id=_
-    )
+    await client.get_transit_gateway_metering_policy_entries()
     await client.get_transit_gateway_metering_policy_entries(
         **_request(GetTransitGatewayMeteringPolicyEntriesInputDict)
     )
@@ -14154,9 +13086,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_transit_gateway_metering_policy_entries(
         _request(GetTransitGatewayMeteringPolicyEntriesInputDict)
     )
-    await client.get_transit_gateway_multicast_domain_associations(
-        transit_gateway_multicast_domain_id=_
-    )
+    await client.get_transit_gateway_multicast_domain_associations()
     await client.get_transit_gateway_multicast_domain_associations(
         **_request(GetTransitGatewayMulticastDomainAssociationsInputDict)
     )
@@ -14166,9 +13096,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_transit_gateway_multicast_domain_associations(
         _request(GetTransitGatewayMulticastDomainAssociationsInputDict)
     )
-    await client.get_transit_gateway_policy_table_associations(
-        transit_gateway_policy_table_id=_
-    )
+    await client.get_transit_gateway_policy_table_associations()
     await client.get_transit_gateway_policy_table_associations(
         **_request(GetTransitGatewayPolicyTableAssociationsInputDict)
     )
@@ -14178,9 +13106,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_transit_gateway_policy_table_associations(
         _request(GetTransitGatewayPolicyTableAssociationsInputDict)
     )
-    await client.get_transit_gateway_policy_table_entries(
-        transit_gateway_policy_table_id=_
-    )
+    await client.get_transit_gateway_policy_table_entries()
     await client.get_transit_gateway_policy_table_entries(
         **_request(GetTransitGatewayPolicyTableEntriesInputDict)
     )
@@ -14190,9 +13116,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_transit_gateway_policy_table_entries(
         _request(GetTransitGatewayPolicyTableEntriesInputDict)
     )
-    await client.get_transit_gateway_prefix_list_references(
-        transit_gateway_route_table_id=_
-    )
+    await client.get_transit_gateway_prefix_list_references()
     await client.get_transit_gateway_prefix_list_references(
         **_request(GetTransitGatewayPrefixListReferencesInputDict)
     )
@@ -14202,9 +13126,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_transit_gateway_prefix_list_references(
         _request(GetTransitGatewayPrefixListReferencesInputDict)
     )
-    await client.get_transit_gateway_route_table_associations(
-        transit_gateway_route_table_id=_
-    )
+    await client.get_transit_gateway_route_table_associations()
     await client.get_transit_gateway_route_table_associations(
         **_request(GetTransitGatewayRouteTableAssociationsInputDict)
     )
@@ -14214,9 +13136,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_transit_gateway_route_table_associations(
         _request(GetTransitGatewayRouteTableAssociationsInputDict)
     )
-    await client.get_transit_gateway_route_table_propagations(
-        transit_gateway_route_table_id=_
-    )
+    await client.get_transit_gateway_route_table_propagations()
     await client.get_transit_gateway_route_table_propagations(
         **_request(GetTransitGatewayRouteTablePropagationsInputDict)
     )
@@ -14226,7 +13146,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_transit_gateway_route_table_propagations(
         _request(GetTransitGatewayRouteTablePropagationsInputDict)
     )
-    await client.get_verified_access_endpoint_policy(verified_access_endpoint_id=_)
+    await client.get_verified_access_endpoint_policy()
     await client.get_verified_access_endpoint_policy(
         **_request(GetVerifiedAccessEndpointPolicyInputDict)
     )
@@ -14236,7 +13156,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_verified_access_endpoint_policy(
         _request(GetVerifiedAccessEndpointPolicyInputDict)
     )
-    await client.get_verified_access_endpoint_targets(verified_access_endpoint_id=_)
+    await client.get_verified_access_endpoint_targets()
     await client.get_verified_access_endpoint_targets(
         **_request(GetVerifiedAccessEndpointTargetsInputDict)
     )
@@ -14246,7 +13166,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_verified_access_endpoint_targets(
         _request(GetVerifiedAccessEndpointTargetsInputDict)
     )
-    await client.get_verified_access_group_policy(verified_access_group_id=_)
+    await client.get_verified_access_group_policy()
     await client.get_verified_access_group_policy(
         **_request(GetVerifiedAccessGroupPolicyInputDict)
     )
@@ -14256,7 +13176,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_verified_access_group_policy(
         _request(GetVerifiedAccessGroupPolicyInputDict)
     )
-    await client.get_vpc_resources_blocking_encryption_enforcement(vpc_id=_)
+    await client.get_vpc_resources_blocking_encryption_enforcement()
     await client.get_vpc_resources_blocking_encryption_enforcement(
         **_request(GetVpcResourcesBlockingEncryptionEnforcementInputDict)
     )
@@ -14266,9 +13186,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_vpc_resources_blocking_encryption_enforcement(
         _request(GetVpcResourcesBlockingEncryptionEnforcementInputDict)
     )
-    await client.get_vpn_connection_device_sample_configuration(
-        vpn_connection_id=_, vpn_connection_device_type_id=_
-    )
+    await client.get_vpn_connection_device_sample_configuration()
     await client.get_vpn_connection_device_sample_configuration(
         **_request(GetVpnConnectionDeviceSampleConfigurationInputDict)
     )
@@ -14288,9 +13206,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_vpn_connection_device_types(
         _request(GetVpnConnectionDeviceTypesInputDict)
     )
-    await client.get_vpn_tunnel_replacement_status(
-        vpn_connection_id=_, vpn_tunnel_outside_ip_address=_
-    )
+    await client.get_vpn_tunnel_replacement_status()
     await client.get_vpn_tunnel_replacement_status(
         **_request(GetVpnTunnelReplacementStatusInputDict)
     )
@@ -14300,9 +13216,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.get_vpn_tunnel_replacement_status(
         _request(GetVpnTunnelReplacementStatusInputDict)
     )
-    await client.import_client_vpn_client_certificate_revocation_list(
-        client_vpn_endpoint_id=_, certificate_revocation_list=_
-    )
+    await client.import_client_vpn_client_certificate_revocation_list()
     await client.import_client_vpn_client_certificate_revocation_list(
         **_request(ImportClientVpnClientCertificateRevocationListInputDict)
     )
@@ -14316,11 +13230,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.import_image(**_request(ImportImageInputDict))
     await client.import_image(_request(ImportImageInput))
     await client.import_image(_request(ImportImageInputDict))
-    await client.import_instance(platform=_)
+    await client.import_instance()
     await client.import_instance(**_request(ImportInstanceInputDict))
     await client.import_instance(_request(ImportInstanceInput))
     await client.import_instance(_request(ImportInstanceInputDict))
-    await client.import_key_pair(key_name=_, public_key_material=_)
+    await client.import_key_pair()
     await client.import_key_pair(**_request(ImportKeyPairInputDict))
     await client.import_key_pair(_request(ImportKeyPairInput))
     await client.import_key_pair(_request(ImportKeyPairInputDict))
@@ -14328,7 +13242,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.import_snapshot(**_request(ImportSnapshotInputDict))
     await client.import_snapshot(_request(ImportSnapshotInput))
     await client.import_snapshot(_request(ImportSnapshotInputDict))
-    await client.import_volume(image=_, volume=_)
+    await client.import_volume()
     await client.import_volume(**_request(ImportVolumeInputDict))
     await client.import_volume(_request(ImportVolumeInput))
     await client.import_volume(_request(ImportVolumeInputDict))
@@ -14350,7 +13264,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     )
     await client.list_volumes_in_recycle_bin(_request(ListVolumesInRecycleBinInput))
     await client.list_volumes_in_recycle_bin(_request(ListVolumesInRecycleBinInputDict))
-    await client.lock_snapshot(snapshot_id=_, lock_mode=_)
+    await client.lock_snapshot()
     await client.lock_snapshot(**_request(LockSnapshotInputDict))
     await client.lock_snapshot(_request(LockSnapshotInput))
     await client.lock_snapshot(_request(LockSnapshotInputDict))
@@ -14364,11 +13278,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_account_vpc_encryption_control(
         _request(ModifyAccountVpcEncryptionControlInputDict)
     )
-    await client.modify_address_attribute(allocation_id=_)
+    await client.modify_address_attribute()
     await client.modify_address_attribute(**_request(ModifyAddressAttributeInputDict))
     await client.modify_address_attribute(_request(ModifyAddressAttributeInput))
     await client.modify_address_attribute(_request(ModifyAddressAttributeInputDict))
-    await client.modify_application_status_check(application_status_check_id=_)
+    await client.modify_application_status_check()
     await client.modify_application_status_check(
         **_request(ModifyApplicationStatusCheckInputDict)
     )
@@ -14378,7 +13292,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_application_status_check(
         _request(ModifyApplicationStatusCheckInputDict)
     )
-    await client.modify_availability_zone_group(group_name=_, opt_in_status=_)
+    await client.modify_availability_zone_group()
     await client.modify_availability_zone_group(
         **_request(ModifyAvailabilityZoneGroupInputDict)
     )
@@ -14388,7 +13302,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_availability_zone_group(
         _request(ModifyAvailabilityZoneGroupInputDict)
     )
-    await client.modify_capacity_reservation(capacity_reservation_id=_)
+    await client.modify_capacity_reservation()
     await client.modify_capacity_reservation(
         **_request(ModifyCapacityReservationInputDict)
     )
@@ -14396,7 +13310,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_capacity_reservation(
         _request(ModifyCapacityReservationInputDict)
     )
-    await client.modify_capacity_reservation_fleet(capacity_reservation_fleet_id=_)
+    await client.modify_capacity_reservation_fleet()
     await client.modify_capacity_reservation_fleet(
         **_request(ModifyCapacityReservationFleetInputDict)
     )
@@ -14406,15 +13320,13 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_capacity_reservation_fleet(
         _request(ModifyCapacityReservationFleetInputDict)
     )
-    await client.modify_client_vpn_endpoint(client_vpn_endpoint_id=_)
+    await client.modify_client_vpn_endpoint()
     await client.modify_client_vpn_endpoint(
         **_request(ModifyClientVpnEndpointInputDict)
     )
     await client.modify_client_vpn_endpoint(_request(ModifyClientVpnEndpointInput))
     await client.modify_client_vpn_endpoint(_request(ModifyClientVpnEndpointInputDict))
-    await client.modify_client_vpn_endpoint_authorization_policy(
-        client_vpn_endpoint_id=_
-    )
+    await client.modify_client_vpn_endpoint_authorization_policy()
     await client.modify_client_vpn_endpoint_authorization_policy(
         **_request(ModifyClientVpnEndpointAuthorizationPolicyInputDict)
     )
@@ -14424,7 +13336,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_client_vpn_endpoint_authorization_policy(
         _request(ModifyClientVpnEndpointAuthorizationPolicyInputDict)
     )
-    await client.modify_default_credit_specification(instance_family=_, cpu_credits=_)
+    await client.modify_default_credit_specification()
     await client.modify_default_credit_specification(
         **_request(ModifyDefaultCreditSpecificationInputDict)
     )
@@ -14434,7 +13346,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_default_credit_specification(
         _request(ModifyDefaultCreditSpecificationInputDict)
     )
-    await client.modify_ebs_default_kms_key_id(kms_key_id=_)
+    await client.modify_ebs_default_kms_key_id()
     await client.modify_ebs_default_kms_key_id(
         **_request(ModifyEbsDefaultKmsKeyIdInputDict)
     )
@@ -14442,11 +13354,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_ebs_default_kms_key_id(
         _request(ModifyEbsDefaultKmsKeyIdInputDict)
     )
-    await client.modify_fleet(fleet_id=_)
+    await client.modify_fleet()
     await client.modify_fleet(**_request(ModifyFleetInputDict))
     await client.modify_fleet(_request(ModifyFleetInput))
     await client.modify_fleet(_request(ModifyFleetInputDict))
-    await client.modify_fpga_image_attribute(fpga_image_id=_)
+    await client.modify_fpga_image_attribute()
     await client.modify_fpga_image_attribute(
         **_request(ModifyFpgaImageAttributeInputDict)
     )
@@ -14454,29 +13366,27 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_fpga_image_attribute(
         _request(ModifyFpgaImageAttributeInputDict)
     )
-    await client.modify_hosts(host_ids=_)
+    await client.modify_hosts()
     await client.modify_hosts(**_request(ModifyHostsInputDict))
     await client.modify_hosts(_request(ModifyHostsInput))
     await client.modify_hosts(_request(ModifyHostsInputDict))
-    await client.modify_identity_id_format(resource=_, use_long_ids=_, principal_arn=_)
+    await client.modify_identity_id_format()
     await client.modify_identity_id_format(**_request(ModifyIdentityIdFormatInputDict))
     await client.modify_identity_id_format(_request(ModifyIdentityIdFormatInput))
     await client.modify_identity_id_format(_request(ModifyIdentityIdFormatInputDict))
-    await client.modify_id_format(resource=_, use_long_ids=_)
+    await client.modify_id_format()
     await client.modify_id_format(**_request(ModifyIdFormatInputDict))
     await client.modify_id_format(_request(ModifyIdFormatInput))
     await client.modify_id_format(_request(ModifyIdFormatInputDict))
-    await client.modify_image_attribute(image_id=_)
+    await client.modify_image_attribute()
     await client.modify_image_attribute(**_request(ModifyImageAttributeInputDict))
     await client.modify_image_attribute(_request(ModifyImageAttributeInput))
     await client.modify_image_attribute(_request(ModifyImageAttributeInputDict))
-    await client.modify_instance_attribute(instance_id=_)
+    await client.modify_instance_attribute()
     await client.modify_instance_attribute(**_request(ModifyInstanceAttributeInputDict))
     await client.modify_instance_attribute(_request(ModifyInstanceAttributeInput))
     await client.modify_instance_attribute(_request(ModifyInstanceAttributeInputDict))
-    await client.modify_instance_capacity_reservation_attributes(
-        instance_id=_, capacity_reservation_specification=_
-    )
+    await client.modify_instance_capacity_reservation_attributes()
     await client.modify_instance_capacity_reservation_attributes(
         **_request(ModifyInstanceCapacityReservationAttributesInputDict)
     )
@@ -14486,7 +13396,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_instance_capacity_reservation_attributes(
         _request(ModifyInstanceCapacityReservationAttributesInputDict)
     )
-    await client.modify_instance_connect_endpoint(instance_connect_endpoint_id=_)
+    await client.modify_instance_connect_endpoint()
     await client.modify_instance_connect_endpoint(
         **_request(ModifyInstanceConnectEndpointInputDict)
     )
@@ -14496,7 +13406,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_instance_connect_endpoint(
         _request(ModifyInstanceConnectEndpointInputDict)
     )
-    await client.modify_instance_cpu_options(instance_id=_)
+    await client.modify_instance_cpu_options()
     await client.modify_instance_cpu_options(
         **_request(ModifyInstanceCpuOptionsInputDict)
     )
@@ -14504,7 +13414,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_instance_cpu_options(
         _request(ModifyInstanceCpuOptionsInputDict)
     )
-    await client.modify_instance_credit_specification(instance_credit_specifications=_)
+    await client.modify_instance_credit_specification()
     await client.modify_instance_credit_specification(
         **_request(ModifyInstanceCreditSpecificationInputDict)
     )
@@ -14514,9 +13424,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_instance_credit_specification(
         _request(ModifyInstanceCreditSpecificationInputDict)
     )
-    await client.modify_instance_event_start_time(
-        instance_id=_, instance_event_id=_, not_before=_
-    )
+    await client.modify_instance_event_start_time()
     await client.modify_instance_event_start_time(
         **_request(ModifyInstanceEventStartTimeInputDict)
     )
@@ -14526,7 +13434,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_instance_event_start_time(
         _request(ModifyInstanceEventStartTimeInputDict)
     )
-    await client.modify_instance_event_window(instance_event_window_id=_)
+    await client.modify_instance_event_window()
     await client.modify_instance_event_window(
         **_request(ModifyInstanceEventWindowInputDict)
     )
@@ -14534,7 +13442,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_instance_event_window(
         _request(ModifyInstanceEventWindowInputDict)
     )
-    await client.modify_instance_maintenance_options(instance_id=_)
+    await client.modify_instance_maintenance_options()
     await client.modify_instance_maintenance_options(
         **_request(ModifyInstanceMaintenanceOptionsInputDict)
     )
@@ -14554,7 +13462,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_instance_metadata_defaults(
         _request(ModifyInstanceMetadataDefaultsInputDict)
     )
-    await client.modify_instance_metadata_options(instance_id=_)
+    await client.modify_instance_metadata_options()
     await client.modify_instance_metadata_options(
         **_request(ModifyInstanceMetadataOptionsInputDict)
     )
@@ -14564,9 +13472,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_instance_metadata_options(
         _request(ModifyInstanceMetadataOptionsInputDict)
     )
-    await client.modify_instance_network_performance_options(
-        instance_id=_, bandwidth_weighting=_
-    )
+    await client.modify_instance_network_performance_options()
     await client.modify_instance_network_performance_options(
         **_request(ModifyInstanceNetworkPerformanceOptionsInputDict)
     )
@@ -14576,17 +13482,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_instance_network_performance_options(
         _request(ModifyInstanceNetworkPerformanceOptionsInputDict)
     )
-    await client.modify_instance_placement(instance_id=_)
+    await client.modify_instance_placement()
     await client.modify_instance_placement(**_request(ModifyInstancePlacementInputDict))
     await client.modify_instance_placement(_request(ModifyInstancePlacementInput))
     await client.modify_instance_placement(_request(ModifyInstancePlacementInputDict))
-    await client.modify_ipam(ipam_id=_)
+    await client.modify_ipam()
     await client.modify_ipam(**_request(ModifyIpamInputDict))
     await client.modify_ipam(_request(ModifyIpamInput))
     await client.modify_ipam(_request(ModifyIpamInputDict))
-    await client.modify_ipam_policy_allocation_rules(
-        ipam_policy_id=_, locale=_, resource_type=_
-    )
+    await client.modify_ipam_policy_allocation_rules()
     await client.modify_ipam_policy_allocation_rules(
         **_request(ModifyIpamPolicyAllocationRulesInputDict)
     )
@@ -14596,11 +13500,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_ipam_policy_allocation_rules(
         _request(ModifyIpamPolicyAllocationRulesInputDict)
     )
-    await client.modify_ipam_pool(ipam_pool_id=_)
+    await client.modify_ipam_pool()
     await client.modify_ipam_pool(**_request(ModifyIpamPoolInputDict))
     await client.modify_ipam_pool(_request(ModifyIpamPoolInput))
     await client.modify_ipam_pool(_request(ModifyIpamPoolInputDict))
-    await client.modify_ipam_pool_allocation(ipam_pool_allocation_id=_)
+    await client.modify_ipam_pool_allocation()
     await client.modify_ipam_pool_allocation(
         **_request(ModifyIpamPoolAllocationInputDict)
     )
@@ -14608,7 +13512,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_ipam_pool_allocation(
         _request(ModifyIpamPoolAllocationInputDict)
     )
-    await client.modify_ipam_prefix_list_resolver(ipam_prefix_list_resolver_id=_)
+    await client.modify_ipam_prefix_list_resolver()
     await client.modify_ipam_prefix_list_resolver(
         **_request(ModifyIpamPrefixListResolverInputDict)
     )
@@ -14618,9 +13522,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_ipam_prefix_list_resolver(
         _request(ModifyIpamPrefixListResolverInputDict)
     )
-    await client.modify_ipam_prefix_list_resolver_target(
-        ipam_prefix_list_resolver_target_id=_
-    )
+    await client.modify_ipam_prefix_list_resolver_target()
     await client.modify_ipam_prefix_list_resolver_target(
         **_request(ModifyIpamPrefixListResolverTargetInputDict)
     )
@@ -14630,17 +13532,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_ipam_prefix_list_resolver_target(
         _request(ModifyIpamPrefixListResolverTargetInputDict)
     )
-    await client.modify_ipam_resource_cidr(
-        resource_id=_,
-        resource_cidr=_,
-        resource_region=_,
-        current_ipam_scope_id=_,
-        monitored=_,
-    )
+    await client.modify_ipam_resource_cidr()
     await client.modify_ipam_resource_cidr(**_request(ModifyIpamResourceCidrInputDict))
     await client.modify_ipam_resource_cidr(_request(ModifyIpamResourceCidrInput))
     await client.modify_ipam_resource_cidr(_request(ModifyIpamResourceCidrInputDict))
-    await client.modify_ipam_resource_discovery(ipam_resource_discovery_id=_)
+    await client.modify_ipam_resource_discovery()
     await client.modify_ipam_resource_discovery(
         **_request(ModifyIpamResourceDiscoveryInputDict)
     )
@@ -14650,9 +13546,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_ipam_resource_discovery(
         _request(ModifyIpamResourceDiscoveryInputDict)
     )
-    await client.modify_ipam_routing_policy_registration(
-        ipam_internet_registry_association_id=_, cidr=_, asns=_
-    )
+    await client.modify_ipam_routing_policy_registration()
     await client.modify_ipam_routing_policy_registration(
         **_request(ModifyIpamRoutingPolicyRegistrationInputDict)
     )
@@ -14662,7 +13556,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_ipam_routing_policy_registration(
         _request(ModifyIpamRoutingPolicyRegistrationInputDict)
     )
-    await client.modify_ipam_scope(ipam_scope_id=_)
+    await client.modify_ipam_scope()
     await client.modify_ipam_scope(**_request(ModifyIpamScopeInputDict))
     await client.modify_ipam_scope(_request(ModifyIpamScopeInput))
     await client.modify_ipam_scope(_request(ModifyIpamScopeInputDict))
@@ -14670,19 +13564,19 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_launch_template(**_request(ModifyLaunchTemplateInputDict))
     await client.modify_launch_template(_request(ModifyLaunchTemplateInput))
     await client.modify_launch_template(_request(ModifyLaunchTemplateInputDict))
-    await client.modify_local_gateway_route(local_gateway_route_table_id=_)
+    await client.modify_local_gateway_route()
     await client.modify_local_gateway_route(
         **_request(ModifyLocalGatewayRouteInputDict)
     )
     await client.modify_local_gateway_route(_request(ModifyLocalGatewayRouteInput))
     await client.modify_local_gateway_route(_request(ModifyLocalGatewayRouteInputDict))
-    await client.modify_managed_prefix_list(prefix_list_id=_)
+    await client.modify_managed_prefix_list()
     await client.modify_managed_prefix_list(
         **_request(ModifyManagedPrefixListInputDict)
     )
     await client.modify_managed_prefix_list(_request(ModifyManagedPrefixListInput))
     await client.modify_managed_prefix_list(_request(ModifyManagedPrefixListInputDict))
-    await client.modify_managed_resource_visibility(default_visibility=_)
+    await client.modify_managed_resource_visibility()
     await client.modify_managed_resource_visibility(
         **_request(ModifyManagedResourceVisibilityInputDict)
     )
@@ -14692,11 +13586,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_managed_resource_visibility(
         _request(ModifyManagedResourceVisibilityInputDict)
     )
-    await client.modify_metric_category(metric_category_id=_, metrics=_)
+    await client.modify_metric_category()
     await client.modify_metric_category(**_request(ModifyMetricCategoryInputDict))
     await client.modify_metric_category(_request(ModifyMetricCategoryInput))
     await client.modify_metric_category(_request(ModifyMetricCategoryInputDict))
-    await client.modify_networking_flex_cost_allocation_policy(fca_policy_id=_)
+    await client.modify_networking_flex_cost_allocation_policy()
     await client.modify_networking_flex_cost_allocation_policy(
         **_request(ModifyNetworkingFlexCostAllocationPolicyInputDict)
     )
@@ -14706,7 +13600,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_networking_flex_cost_allocation_policy(
         _request(ModifyNetworkingFlexCostAllocationPolicyInputDict)
     )
-    await client.modify_network_interface_attribute(network_interface_id=_)
+    await client.modify_network_interface_attribute()
     await client.modify_network_interface_attribute(
         **_request(ModifyNetworkInterfaceAttributeInputDict)
     )
@@ -14716,7 +13610,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_network_interface_attribute(
         _request(ModifyNetworkInterfaceAttributeInputDict)
     )
-    await client.modify_private_dns_name_options(instance_id=_)
+    await client.modify_private_dns_name_options()
     await client.modify_private_dns_name_options(
         **_request(ModifyPrivateDnsNameOptionsInputDict)
     )
@@ -14726,9 +13620,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_private_dns_name_options(
         _request(ModifyPrivateDnsNameOptionsInputDict)
     )
-    await client.modify_public_ip_dns_name_options(
-        network_interface_id=_, hostname_type=_
-    )
+    await client.modify_public_ip_dns_name_options()
     await client.modify_public_ip_dns_name_options(
         **_request(ModifyPublicIpDnsNameOptionsInputDict)
     )
@@ -14738,17 +13630,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_public_ip_dns_name_options(
         _request(ModifyPublicIpDnsNameOptionsInputDict)
     )
-    await client.modify_reserved_instances(
-        reserved_instances_ids=_, target_configurations=_
-    )
+    await client.modify_reserved_instances()
     await client.modify_reserved_instances(**_request(ModifyReservedInstancesInputDict))
     await client.modify_reserved_instances(_request(ModifyReservedInstancesInput))
     await client.modify_reserved_instances(_request(ModifyReservedInstancesInputDict))
-    await client.modify_route_server(route_server_id=_)
+    await client.modify_route_server()
     await client.modify_route_server(**_request(ModifyRouteServerInputDict))
     await client.modify_route_server(_request(ModifyRouteServerInput))
     await client.modify_route_server(_request(ModifyRouteServerInputDict))
-    await client.modify_security_group_rules(group_id=_, security_group_rules=_)
+    await client.modify_security_group_rules()
     await client.modify_security_group_rules(
         **_request(ModifySecurityGroupRulesInputDict)
     )
@@ -14756,25 +13646,23 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_security_group_rules(
         _request(ModifySecurityGroupRulesInputDict)
     )
-    await client.modify_snapshot_attribute(snapshot_id=_)
+    await client.modify_snapshot_attribute()
     await client.modify_snapshot_attribute(**_request(ModifySnapshotAttributeInputDict))
     await client.modify_snapshot_attribute(_request(ModifySnapshotAttributeInput))
     await client.modify_snapshot_attribute(_request(ModifySnapshotAttributeInputDict))
-    await client.modify_snapshot_tier(snapshot_id=_)
+    await client.modify_snapshot_tier()
     await client.modify_snapshot_tier(**_request(ModifySnapshotTierInputDict))
     await client.modify_snapshot_tier(_request(ModifySnapshotTierInput))
     await client.modify_snapshot_tier(_request(ModifySnapshotTierInputDict))
-    await client.modify_spot_fleet_request(spot_fleet_request_id=_)
+    await client.modify_spot_fleet_request()
     await client.modify_spot_fleet_request(**_request(ModifySpotFleetRequestInputDict))
     await client.modify_spot_fleet_request(_request(ModifySpotFleetRequestInput))
     await client.modify_spot_fleet_request(_request(ModifySpotFleetRequestInputDict))
-    await client.modify_subnet_attribute(subnet_id=_)
+    await client.modify_subnet_attribute()
     await client.modify_subnet_attribute(**_request(ModifySubnetAttributeInputDict))
     await client.modify_subnet_attribute(_request(ModifySubnetAttributeInput))
     await client.modify_subnet_attribute(_request(ModifySubnetAttributeInputDict))
-    await client.modify_traffic_mirror_filter_network_services(
-        traffic_mirror_filter_id=_
-    )
+    await client.modify_traffic_mirror_filter_network_services()
     await client.modify_traffic_mirror_filter_network_services(
         **_request(ModifyTrafficMirrorFilterNetworkServicesInputDict)
     )
@@ -14784,7 +13672,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_traffic_mirror_filter_network_services(
         _request(ModifyTrafficMirrorFilterNetworkServicesInputDict)
     )
-    await client.modify_traffic_mirror_filter_rule(traffic_mirror_filter_rule_id=_)
+    await client.modify_traffic_mirror_filter_rule()
     await client.modify_traffic_mirror_filter_rule(
         **_request(ModifyTrafficMirrorFilterRuleInputDict)
     )
@@ -14794,7 +13682,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_traffic_mirror_filter_rule(
         _request(ModifyTrafficMirrorFilterRuleInputDict)
     )
-    await client.modify_traffic_mirror_session(traffic_mirror_session_id=_)
+    await client.modify_traffic_mirror_session()
     await client.modify_traffic_mirror_session(
         **_request(ModifyTrafficMirrorSessionInputDict)
     )
@@ -14804,13 +13692,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_traffic_mirror_session(
         _request(ModifyTrafficMirrorSessionInputDict)
     )
-    await client.modify_transit_gateway(transit_gateway_id=_)
+    await client.modify_transit_gateway()
     await client.modify_transit_gateway(**_request(ModifyTransitGatewayInputDict))
     await client.modify_transit_gateway(_request(ModifyTransitGatewayInput))
     await client.modify_transit_gateway(_request(ModifyTransitGatewayInputDict))
-    await client.modify_transit_gateway_attachment_nat_configuration(
-        transit_gateway_attachment_id=_
-    )
+    await client.modify_transit_gateway_attachment_nat_configuration()
     await client.modify_transit_gateway_attachment_nat_configuration(
         **_request(ModifyTransitGatewayAttachmentNatConfigurationInputDict)
     )
@@ -14820,9 +13706,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_transit_gateway_attachment_nat_configuration(
         _request(ModifyTransitGatewayAttachmentNatConfigurationInputDict)
     )
-    await client.modify_transit_gateway_metering_policy(
-        transit_gateway_metering_policy_id=_
-    )
+    await client.modify_transit_gateway_metering_policy()
     await client.modify_transit_gateway_metering_policy(
         **_request(ModifyTransitGatewayMeteringPolicyInputDict)
     )
@@ -14832,9 +13716,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_transit_gateway_metering_policy(
         _request(ModifyTransitGatewayMeteringPolicyInputDict)
     )
-    await client.modify_transit_gateway_network_function_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.modify_transit_gateway_network_function_attachment()
     await client.modify_transit_gateway_network_function_attachment(
         **_request(ModifyTransitGatewayNetworkFunctionAttachmentInputDict)
     )
@@ -14844,9 +13726,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_transit_gateway_network_function_attachment(
         _request(ModifyTransitGatewayNetworkFunctionAttachmentInputDict)
     )
-    await client.modify_transit_gateway_peering_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.modify_transit_gateway_peering_attachment()
     await client.modify_transit_gateway_peering_attachment(
         **_request(ModifyTransitGatewayPeeringAttachmentInputDict)
     )
@@ -14856,9 +13736,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_transit_gateway_peering_attachment(
         _request(ModifyTransitGatewayPeeringAttachmentInputDict)
     )
-    await client.modify_transit_gateway_policy_table_entry(
-        transit_gateway_policy_table_id=_, policy_rule_number=_
-    )
+    await client.modify_transit_gateway_policy_table_entry()
     await client.modify_transit_gateway_policy_table_entry(
         **_request(ModifyTransitGatewayPolicyTableEntryInputDict)
     )
@@ -14868,9 +13746,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_transit_gateway_policy_table_entry(
         _request(ModifyTransitGatewayPolicyTableEntryInputDict)
     )
-    await client.modify_transit_gateway_prefix_list_reference(
-        transit_gateway_route_table_id=_, prefix_list_id=_
-    )
+    await client.modify_transit_gateway_prefix_list_reference()
     await client.modify_transit_gateway_prefix_list_reference(
         **_request(ModifyTransitGatewayPrefixListReferenceInputDict)
     )
@@ -14880,7 +13756,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_transit_gateway_prefix_list_reference(
         _request(ModifyTransitGatewayPrefixListReferenceInputDict)
     )
-    await client.modify_transit_gateway_vpc_attachment(transit_gateway_attachment_id=_)
+    await client.modify_transit_gateway_vpc_attachment()
     await client.modify_transit_gateway_vpc_attachment(
         **_request(ModifyTransitGatewayVpcAttachmentInputDict)
     )
@@ -14890,7 +13766,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_transit_gateway_vpc_attachment(
         _request(ModifyTransitGatewayVpcAttachmentInputDict)
     )
-    await client.modify_verified_access_endpoint(verified_access_endpoint_id=_)
+    await client.modify_verified_access_endpoint()
     await client.modify_verified_access_endpoint(
         **_request(ModifyVerifiedAccessEndpointInputDict)
     )
@@ -14900,7 +13776,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_verified_access_endpoint(
         _request(ModifyVerifiedAccessEndpointInputDict)
     )
-    await client.modify_verified_access_endpoint_policy(verified_access_endpoint_id=_)
+    await client.modify_verified_access_endpoint_policy()
     await client.modify_verified_access_endpoint_policy(
         **_request(ModifyVerifiedAccessEndpointPolicyInputDict)
     )
@@ -14910,7 +13786,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_verified_access_endpoint_policy(
         _request(ModifyVerifiedAccessEndpointPolicyInputDict)
     )
-    await client.modify_verified_access_group(verified_access_group_id=_)
+    await client.modify_verified_access_group()
     await client.modify_verified_access_group(
         **_request(ModifyVerifiedAccessGroupInputDict)
     )
@@ -14918,7 +13794,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_verified_access_group(
         _request(ModifyVerifiedAccessGroupInputDict)
     )
-    await client.modify_verified_access_group_policy(verified_access_group_id=_)
+    await client.modify_verified_access_group_policy()
     await client.modify_verified_access_group_policy(
         **_request(ModifyVerifiedAccessGroupPolicyInputDict)
     )
@@ -14928,7 +13804,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_verified_access_group_policy(
         _request(ModifyVerifiedAccessGroupPolicyInputDict)
     )
-    await client.modify_verified_access_instance(verified_access_instance_id=_)
+    await client.modify_verified_access_instance()
     await client.modify_verified_access_instance(
         **_request(ModifyVerifiedAccessInstanceInputDict)
     )
@@ -14938,9 +13814,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_verified_access_instance(
         _request(ModifyVerifiedAccessInstanceInputDict)
     )
-    await client.modify_verified_access_instance_logging_configuration(
-        verified_access_instance_id=_, access_logs=_
-    )
+    await client.modify_verified_access_instance_logging_configuration()
     await client.modify_verified_access_instance_logging_configuration(
         **_request(ModifyVerifiedAccessInstanceLoggingConfigurationInputDict)
     )
@@ -14950,9 +13824,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_verified_access_instance_logging_configuration(
         _request(ModifyVerifiedAccessInstanceLoggingConfigurationInputDict)
     )
-    await client.modify_verified_access_trust_provider(
-        verified_access_trust_provider_id=_
-    )
+    await client.modify_verified_access_trust_provider()
     await client.modify_verified_access_trust_provider(
         **_request(ModifyVerifiedAccessTrustProviderInputDict)
     )
@@ -14962,21 +13834,19 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_verified_access_trust_provider(
         _request(ModifyVerifiedAccessTrustProviderInputDict)
     )
-    await client.modify_volume(volume_id=_)
+    await client.modify_volume()
     await client.modify_volume(**_request(ModifyVolumeInputDict))
     await client.modify_volume(_request(ModifyVolumeInput))
     await client.modify_volume(_request(ModifyVolumeInputDict))
-    await client.modify_volume_attribute(volume_id=_)
+    await client.modify_volume_attribute()
     await client.modify_volume_attribute(**_request(ModifyVolumeAttributeInputDict))
     await client.modify_volume_attribute(_request(ModifyVolumeAttributeInput))
     await client.modify_volume_attribute(_request(ModifyVolumeAttributeInputDict))
-    await client.modify_vpc_attribute(vpc_id=_)
+    await client.modify_vpc_attribute()
     await client.modify_vpc_attribute(**_request(ModifyVpcAttributeInputDict))
     await client.modify_vpc_attribute(_request(ModifyVpcAttributeInput))
     await client.modify_vpc_attribute(_request(ModifyVpcAttributeInputDict))
-    await client.modify_vpc_block_public_access_exclusion(
-        exclusion_id=_, internet_gateway_exclusion_mode=_
-    )
+    await client.modify_vpc_block_public_access_exclusion()
     await client.modify_vpc_block_public_access_exclusion(
         **_request(ModifyVpcBlockPublicAccessExclusionInputDict)
     )
@@ -14986,7 +13856,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpc_block_public_access_exclusion(
         _request(ModifyVpcBlockPublicAccessExclusionInputDict)
     )
-    await client.modify_vpc_block_public_access_options(internet_gateway_block_mode=_)
+    await client.modify_vpc_block_public_access_options()
     await client.modify_vpc_block_public_access_options(
         **_request(ModifyVpcBlockPublicAccessOptionsInputDict)
     )
@@ -14996,7 +13866,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpc_block_public_access_options(
         _request(ModifyVpcBlockPublicAccessOptionsInputDict)
     )
-    await client.modify_vpc_encryption_control(vpc_encryption_control_id=_)
+    await client.modify_vpc_encryption_control()
     await client.modify_vpc_encryption_control(
         **_request(ModifyVpcEncryptionControlInputDict)
     )
@@ -15006,13 +13876,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpc_encryption_control(
         _request(ModifyVpcEncryptionControlInputDict)
     )
-    await client.modify_vpc_endpoint(vpc_endpoint_id=_)
+    await client.modify_vpc_endpoint()
     await client.modify_vpc_endpoint(**_request(ModifyVpcEndpointInputDict))
     await client.modify_vpc_endpoint(_request(ModifyVpcEndpointInput))
     await client.modify_vpc_endpoint(_request(ModifyVpcEndpointInputDict))
-    await client.modify_vpc_endpoint_connection_notification(
-        connection_notification_id=_
-    )
+    await client.modify_vpc_endpoint_connection_notification()
     await client.modify_vpc_endpoint_connection_notification(
         **_request(ModifyVpcEndpointConnectionNotificationInputDict)
     )
@@ -15022,9 +13890,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpc_endpoint_connection_notification(
         _request(ModifyVpcEndpointConnectionNotificationInputDict)
     )
-    await client.modify_vpc_endpoint_payer_responsibility(
-        vpc_endpoint_id=_, payer_responsibility=_, scope=_
-    )
+    await client.modify_vpc_endpoint_payer_responsibility()
     await client.modify_vpc_endpoint_payer_responsibility(
         **_request(ModifyVpcEndpointPayerResponsibilityInputDict)
     )
@@ -15034,7 +13900,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpc_endpoint_payer_responsibility(
         _request(ModifyVpcEndpointPayerResponsibilityInputDict)
     )
-    await client.modify_vpc_endpoint_service_configuration(service_id=_)
+    await client.modify_vpc_endpoint_service_configuration()
     await client.modify_vpc_endpoint_service_configuration(
         **_request(ModifyVpcEndpointServiceConfigurationInputDict)
     )
@@ -15044,9 +13910,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpc_endpoint_service_configuration(
         _request(ModifyVpcEndpointServiceConfigurationInputDict)
     )
-    await client.modify_vpc_endpoint_service_payer_responsibility(
-        service_id=_, payer_responsibility=_
-    )
+    await client.modify_vpc_endpoint_service_payer_responsibility()
     await client.modify_vpc_endpoint_service_payer_responsibility(
         **_request(ModifyVpcEndpointServicePayerResponsibilityInputDict)
     )
@@ -15056,7 +13920,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpc_endpoint_service_payer_responsibility(
         _request(ModifyVpcEndpointServicePayerResponsibilityInputDict)
     )
-    await client.modify_vpc_endpoint_service_permissions(service_id=_)
+    await client.modify_vpc_endpoint_service_permissions()
     await client.modify_vpc_endpoint_service_permissions(
         **_request(ModifyVpcEndpointServicePermissionsInputDict)
     )
@@ -15066,7 +13930,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpc_endpoint_service_permissions(
         _request(ModifyVpcEndpointServicePermissionsInputDict)
     )
-    await client.modify_vpc_peering_connection_options(vpc_peering_connection_id=_)
+    await client.modify_vpc_peering_connection_options()
     await client.modify_vpc_peering_connection_options(
         **_request(ModifyVpcPeeringConnectionOptionsInputDict)
     )
@@ -15076,15 +13940,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpc_peering_connection_options(
         _request(ModifyVpcPeeringConnectionOptionsInputDict)
     )
-    await client.modify_vpc_tenancy(vpc_id=_, instance_tenancy=_)
+    await client.modify_vpc_tenancy()
     await client.modify_vpc_tenancy(**_request(ModifyVpcTenancyInputDict))
     await client.modify_vpc_tenancy(_request(ModifyVpcTenancyInput))
     await client.modify_vpc_tenancy(_request(ModifyVpcTenancyInputDict))
-    await client.modify_vpn_connection(vpn_connection_id=_)
+    await client.modify_vpn_connection()
     await client.modify_vpn_connection(**_request(ModifyVpnConnectionInputDict))
     await client.modify_vpn_connection(_request(ModifyVpnConnectionInput))
     await client.modify_vpn_connection(_request(ModifyVpnConnectionInputDict))
-    await client.modify_vpn_connection_options(vpn_connection_id=_)
+    await client.modify_vpn_connection_options()
     await client.modify_vpn_connection_options(
         **_request(ModifyVpnConnectionOptionsInputDict)
     )
@@ -15094,9 +13958,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpn_connection_options(
         _request(ModifyVpnConnectionOptionsInputDict)
     )
-    await client.modify_vpn_tunnel_certificate(
-        vpn_connection_id=_, vpn_tunnel_outside_ip_address=_
-    )
+    await client.modify_vpn_tunnel_certificate()
     await client.modify_vpn_tunnel_certificate(
         **_request(ModifyVpnTunnelCertificateInputDict)
     )
@@ -15106,29 +13968,23 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.modify_vpn_tunnel_certificate(
         _request(ModifyVpnTunnelCertificateInputDict)
     )
-    await client.modify_vpn_tunnel_options(
-        vpn_connection_id=_, vpn_tunnel_outside_ip_address=_, tunnel_options=_
-    )
+    await client.modify_vpn_tunnel_options()
     await client.modify_vpn_tunnel_options(**_request(ModifyVpnTunnelOptionsInputDict))
     await client.modify_vpn_tunnel_options(_request(ModifyVpnTunnelOptionsInput))
     await client.modify_vpn_tunnel_options(_request(ModifyVpnTunnelOptionsInputDict))
-    await client.monitor_instances(instance_ids=_)
+    await client.monitor_instances()
     await client.monitor_instances(**_request(MonitorInstancesInputDict))
     await client.monitor_instances(_request(MonitorInstancesInput))
     await client.monitor_instances(_request(MonitorInstancesInputDict))
-    await client.move_address_to_vpc(public_ip=_)
+    await client.move_address_to_vpc()
     await client.move_address_to_vpc(**_request(MoveAddressToVpcInputDict))
     await client.move_address_to_vpc(_request(MoveAddressToVpcInput))
     await client.move_address_to_vpc(_request(MoveAddressToVpcInputDict))
-    await client.move_byoip_cidr_to_ipam(cidr=_, ipam_pool_id=_, ipam_pool_owner=_)
+    await client.move_byoip_cidr_to_ipam()
     await client.move_byoip_cidr_to_ipam(**_request(MoveByoipCidrToIpamInputDict))
     await client.move_byoip_cidr_to_ipam(_request(MoveByoipCidrToIpamInput))
     await client.move_byoip_cidr_to_ipam(_request(MoveByoipCidrToIpamInputDict))
-    await client.move_capacity_reservation_instances(
-        source_capacity_reservation_id=_,
-        destination_capacity_reservation_id=_,
-        instance_count=_,
-    )
+    await client.move_capacity_reservation_instances()
     await client.move_capacity_reservation_instances(
         **_request(MoveCapacityReservationInstancesInputDict)
     )
@@ -15138,21 +13994,19 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.move_capacity_reservation_instances(
         _request(MoveCapacityReservationInstancesInputDict)
     )
-    await client.provision_byoip_cidr(cidr=_)
+    await client.provision_byoip_cidr()
     await client.provision_byoip_cidr(**_request(ProvisionByoipCidrInputDict))
     await client.provision_byoip_cidr(_request(ProvisionByoipCidrInput))
     await client.provision_byoip_cidr(_request(ProvisionByoipCidrInputDict))
-    await client.provision_ipam_byoasn(ipam_id=_, asn=_, asn_authorization_context=_)
+    await client.provision_ipam_byoasn()
     await client.provision_ipam_byoasn(**_request(ProvisionIpamByoasnInputDict))
     await client.provision_ipam_byoasn(_request(ProvisionIpamByoasnInput))
     await client.provision_ipam_byoasn(_request(ProvisionIpamByoasnInputDict))
-    await client.provision_ipam_pool_cidr(ipam_pool_id=_)
+    await client.provision_ipam_pool_cidr()
     await client.provision_ipam_pool_cidr(**_request(ProvisionIpamPoolCidrInputDict))
     await client.provision_ipam_pool_cidr(_request(ProvisionIpamPoolCidrInput))
     await client.provision_ipam_pool_cidr(_request(ProvisionIpamPoolCidrInputDict))
-    await client.provision_public_ipv4_pool_cidr(
-        ipam_pool_id=_, pool_id=_, netmask_length=_
-    )
+    await client.provision_public_ipv4_pool_cidr()
     await client.provision_public_ipv4_pool_cidr(
         **_request(ProvisionPublicIpv4PoolCidrInputDict)
     )
@@ -15162,15 +14016,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.provision_public_ipv4_pool_cidr(
         _request(ProvisionPublicIpv4PoolCidrInputDict)
     )
-    await client.purchase_capacity_block(
-        capacity_block_offering_id=_, instance_platform=_
-    )
+    await client.purchase_capacity_block()
     await client.purchase_capacity_block(**_request(PurchaseCapacityBlockInputDict))
     await client.purchase_capacity_block(_request(PurchaseCapacityBlockInput))
     await client.purchase_capacity_block(_request(PurchaseCapacityBlockInputDict))
-    await client.purchase_capacity_block_extension(
-        capacity_block_extension_offering_id=_, capacity_reservation_id=_
-    )
+    await client.purchase_capacity_block_extension()
     await client.purchase_capacity_block_extension(
         **_request(PurchaseCapacityBlockExtensionInputDict)
     )
@@ -15180,13 +14030,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.purchase_capacity_block_extension(
         _request(PurchaseCapacityBlockExtensionInputDict)
     )
-    await client.purchase_host_reservation(host_id_set=_, offering_id=_)
+    await client.purchase_host_reservation()
     await client.purchase_host_reservation(**_request(PurchaseHostReservationInputDict))
     await client.purchase_host_reservation(_request(PurchaseHostReservationInput))
     await client.purchase_host_reservation(_request(PurchaseHostReservationInputDict))
-    await client.purchase_reserved_instances_offering(
-        instance_count=_, reserved_instances_offering_id=_
-    )
+    await client.purchase_reserved_instances_offering()
     await client.purchase_reserved_instances_offering(
         **_request(PurchaseReservedInstancesOfferingInputDict)
     )
@@ -15196,7 +14044,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.purchase_reserved_instances_offering(
         _request(PurchaseReservedInstancesOfferingInputDict)
     )
-    await client.purchase_scheduled_instances(purchase_requests=_)
+    await client.purchase_scheduled_instances()
     await client.purchase_scheduled_instances(
         **_request(PurchaseScheduledInstancesInputDict)
     )
@@ -15204,17 +14052,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.purchase_scheduled_instances(
         _request(PurchaseScheduledInstancesInputDict)
     )
-    await client.reboot_instances(instance_ids=_)
+    await client.reboot_instances()
     await client.reboot_instances(**_request(RebootInstancesInputDict))
     await client.reboot_instances(_request(RebootInstancesInput))
     await client.reboot_instances(_request(RebootInstancesInputDict))
-    await client.register_image(name=_)
+    await client.register_image()
     await client.register_image(**_request(RegisterImageInputDict))
     await client.register_image(_request(RegisterImageInput))
     await client.register_image(_request(RegisterImageInputDict))
-    await client.register_instance_event_notification_attributes(
-        instance_tag_attribute=_
-    )
+    await client.register_instance_event_notification_attributes()
     await client.register_instance_event_notification_attributes(
         **_request(RegisterInstanceEventNotificationAttributesInputDict)
     )
@@ -15224,9 +14070,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.register_instance_event_notification_attributes(
         _request(RegisterInstanceEventNotificationAttributesInputDict)
     )
-    await client.register_transit_gateway_multicast_group_members(
-        transit_gateway_multicast_domain_id=_, network_interface_ids=_
-    )
+    await client.register_transit_gateway_multicast_group_members()
     await client.register_transit_gateway_multicast_group_members(
         **_request(RegisterTransitGatewayMulticastGroupMembersInputDict)
     )
@@ -15236,9 +14080,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.register_transit_gateway_multicast_group_members(
         _request(RegisterTransitGatewayMulticastGroupMembersInputDict)
     )
-    await client.register_transit_gateway_multicast_group_sources(
-        transit_gateway_multicast_domain_id=_, network_interface_ids=_
-    )
+    await client.register_transit_gateway_multicast_group_sources()
     await client.register_transit_gateway_multicast_group_sources(
         **_request(RegisterTransitGatewayMulticastGroupSourcesInputDict)
     )
@@ -15248,9 +14090,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.register_transit_gateway_multicast_group_sources(
         _request(RegisterTransitGatewayMulticastGroupSourcesInputDict)
     )
-    await client.reject_capacity_reservation_billing_ownership(
-        capacity_reservation_id=_
-    )
+    await client.reject_capacity_reservation_billing_ownership()
     await client.reject_capacity_reservation_billing_ownership(
         **_request(RejectCapacityReservationBillingOwnershipInputDict)
     )
@@ -15260,9 +14100,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.reject_capacity_reservation_billing_ownership(
         _request(RejectCapacityReservationBillingOwnershipInputDict)
     )
-    await client.reject_transit_gateway_client_vpn_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.reject_transit_gateway_client_vpn_attachment()
     await client.reject_transit_gateway_client_vpn_attachment(
         **_request(RejectTransitGatewayClientVpnAttachmentInputDict)
     )
@@ -15282,9 +14120,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.reject_transit_gateway_multicast_domain_associations(
         _request(RejectTransitGatewayMulticastDomainAssociationsInputDict)
     )
-    await client.reject_transit_gateway_peering_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.reject_transit_gateway_peering_attachment()
     await client.reject_transit_gateway_peering_attachment(
         **_request(RejectTransitGatewayPeeringAttachmentInputDict)
     )
@@ -15294,9 +14130,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.reject_transit_gateway_peering_attachment(
         _request(RejectTransitGatewayPeeringAttachmentInputDict)
     )
-    await client.reject_transit_gateway_sse_connect_attachment(
-        transit_gateway_attachment_id=_
-    )
+    await client.reject_transit_gateway_sse_connect_attachment()
     await client.reject_transit_gateway_sse_connect_attachment(
         **_request(RejectTransitGatewaySseConnectAttachmentInputDict)
     )
@@ -15306,7 +14140,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.reject_transit_gateway_sse_connect_attachment(
         _request(RejectTransitGatewaySseConnectAttachmentInputDict)
     )
-    await client.reject_transit_gateway_vpc_attachment(transit_gateway_attachment_id=_)
+    await client.reject_transit_gateway_vpc_attachment()
     await client.reject_transit_gateway_vpc_attachment(
         **_request(RejectTransitGatewayVpcAttachmentInputDict)
     )
@@ -15316,7 +14150,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.reject_transit_gateway_vpc_attachment(
         _request(RejectTransitGatewayVpcAttachmentInputDict)
     )
-    await client.reject_vpc_endpoint_connections(service_id=_, vpc_endpoint_ids=_)
+    await client.reject_vpc_endpoint_connections()
     await client.reject_vpc_endpoint_connections(
         **_request(RejectVpcEndpointConnectionsInputDict)
     )
@@ -15326,7 +14160,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.reject_vpc_endpoint_connections(
         _request(RejectVpcEndpointConnectionsInputDict)
     )
-    await client.reject_vpc_peering_connection(vpc_peering_connection_id=_)
+    await client.reject_vpc_peering_connection()
     await client.reject_vpc_peering_connection(
         **_request(RejectVpcPeeringConnectionInputDict)
     )
@@ -15340,13 +14174,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.release_address(**_request(ReleaseAddressInputDict))
     await client.release_address(_request(ReleaseAddressInput))
     await client.release_address(_request(ReleaseAddressInputDict))
-    await client.release_hosts(host_ids=_)
+    await client.release_hosts()
     await client.release_hosts(**_request(ReleaseHostsInputDict))
     await client.release_hosts(_request(ReleaseHostsInput))
     await client.release_hosts(_request(ReleaseHostsInputDict))
-    await client.release_ipam_pool_allocation(
-        ipam_pool_id=_, cidr=_, ipam_pool_allocation_id=_
-    )
+    await client.release_ipam_pool_allocation()
     await client.release_ipam_pool_allocation(
         **_request(ReleaseIpamPoolAllocationInputDict)
     )
@@ -15354,9 +14186,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.release_ipam_pool_allocation(
         _request(ReleaseIpamPoolAllocationInputDict)
     )
-    await client.replace_iam_instance_profile_association(
-        iam_instance_profile=_, association_id=_
-    )
+    await client.replace_iam_instance_profile_association()
     await client.replace_iam_instance_profile_association(
         **_request(ReplaceIamInstanceProfileAssociationInputDict)
     )
@@ -15376,7 +14206,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.replace_image_criteria_in_allowed_images_settings(
         _request(ReplaceImageCriteriaInAllowedImagesSettingsInputDict)
     )
-    await client.replace_image_instance_type_specification(image_id=_)
+    await client.replace_image_instance_type_specification()
     await client.replace_image_instance_type_specification(
         **_request(ReplaceImageInstanceTypeSpecificationInputDict)
     )
@@ -15386,7 +14216,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.replace_image_instance_type_specification(
         _request(ReplaceImageInstanceTypeSpecificationInputDict)
     )
-    await client.replace_network_acl_association(association_id=_, network_acl_id=_)
+    await client.replace_network_acl_association()
     await client.replace_network_acl_association(
         **_request(ReplaceNetworkAclAssociationInputDict)
     )
@@ -15396,17 +14226,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.replace_network_acl_association(
         _request(ReplaceNetworkAclAssociationInputDict)
     )
-    await client.replace_network_acl_entry(
-        network_acl_id=_, rule_number=_, protocol=_, rule_action=_, egress=_
-    )
+    await client.replace_network_acl_entry()
     await client.replace_network_acl_entry(**_request(ReplaceNetworkAclEntryInputDict))
     await client.replace_network_acl_entry(_request(ReplaceNetworkAclEntryInput))
     await client.replace_network_acl_entry(_request(ReplaceNetworkAclEntryInputDict))
-    await client.replace_route(route_table_id=_)
+    await client.replace_route()
     await client.replace_route(**_request(ReplaceRouteInputDict))
     await client.replace_route(_request(ReplaceRouteInput))
     await client.replace_route(_request(ReplaceRouteInputDict))
-    await client.replace_route_table_association(association_id=_, route_table_id=_)
+    await client.replace_route_table_association()
     await client.replace_route_table_association(
         **_request(ReplaceRouteTableAssociationInputDict)
     )
@@ -15416,9 +14244,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.replace_route_table_association(
         _request(ReplaceRouteTableAssociationInputDict)
     )
-    await client.replace_transit_gateway_route(
-        destination_cidr_block=_, transit_gateway_route_table_id=_
-    )
+    await client.replace_transit_gateway_route()
     await client.replace_transit_gateway_route(
         **_request(ReplaceTransitGatewayRouteInputDict)
     )
@@ -15428,17 +14254,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.replace_transit_gateway_route(
         _request(ReplaceTransitGatewayRouteInputDict)
     )
-    await client.replace_vpn_tunnel(
-        vpn_connection_id=_, vpn_tunnel_outside_ip_address=_
-    )
+    await client.replace_vpn_tunnel()
     await client.replace_vpn_tunnel(**_request(ReplaceVpnTunnelInputDict))
     await client.replace_vpn_tunnel(_request(ReplaceVpnTunnelInput))
     await client.replace_vpn_tunnel(_request(ReplaceVpnTunnelInputDict))
-    await client.report_instance_status(instances=_, status=_, reason_codes=_)
+    await client.report_instance_status()
     await client.report_instance_status(**_request(ReportInstanceStatusInputDict))
     await client.report_instance_status(_request(ReportInstanceStatusInput))
     await client.report_instance_status(_request(ReportInstanceStatusInputDict))
-    await client.request_spot_fleet(spot_fleet_request_config=_)
+    await client.request_spot_fleet()
     await client.request_spot_fleet(**_request(RequestSpotFleetInputDict))
     await client.request_spot_fleet(_request(RequestSpotFleetInput))
     await client.request_spot_fleet(_request(RequestSpotFleetInputDict))
@@ -15446,7 +14270,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.request_spot_instances(**_request(RequestSpotInstancesInputDict))
     await client.request_spot_instances(_request(RequestSpotInstancesInput))
     await client.request_spot_instances(_request(RequestSpotInstancesInputDict))
-    await client.reset_address_attribute(allocation_id=_, attribute=_)
+    await client.reset_address_attribute()
     await client.reset_address_attribute(**_request(ResetAddressAttributeInputDict))
     await client.reset_address_attribute(_request(ResetAddressAttributeInput))
     await client.reset_address_attribute(_request(ResetAddressAttributeInputDict))
@@ -15458,21 +14282,21 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.reset_ebs_default_kms_key_id(
         _request(ResetEbsDefaultKmsKeyIdInputDict)
     )
-    await client.reset_fpga_image_attribute(fpga_image_id=_)
+    await client.reset_fpga_image_attribute()
     await client.reset_fpga_image_attribute(
         **_request(ResetFpgaImageAttributeInputDict)
     )
     await client.reset_fpga_image_attribute(_request(ResetFpgaImageAttributeInput))
     await client.reset_fpga_image_attribute(_request(ResetFpgaImageAttributeInputDict))
-    await client.reset_image_attribute(attribute=_, image_id=_)
+    await client.reset_image_attribute()
     await client.reset_image_attribute(**_request(ResetImageAttributeInputDict))
     await client.reset_image_attribute(_request(ResetImageAttributeInput))
     await client.reset_image_attribute(_request(ResetImageAttributeInputDict))
-    await client.reset_instance_attribute(instance_id=_, attribute=_)
+    await client.reset_instance_attribute()
     await client.reset_instance_attribute(**_request(ResetInstanceAttributeInputDict))
     await client.reset_instance_attribute(_request(ResetInstanceAttributeInput))
     await client.reset_instance_attribute(_request(ResetInstanceAttributeInputDict))
-    await client.reset_network_interface_attribute(network_interface_id=_)
+    await client.reset_network_interface_attribute()
     await client.reset_network_interface_attribute(
         **_request(ResetNetworkInterfaceAttributeInputDict)
     )
@@ -15482,17 +14306,17 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.reset_network_interface_attribute(
         _request(ResetNetworkInterfaceAttributeInputDict)
     )
-    await client.reset_snapshot_attribute(attribute=_, snapshot_id=_)
+    await client.reset_snapshot_attribute()
     await client.reset_snapshot_attribute(**_request(ResetSnapshotAttributeInputDict))
     await client.reset_snapshot_attribute(_request(ResetSnapshotAttributeInput))
     await client.reset_snapshot_attribute(_request(ResetSnapshotAttributeInputDict))
-    await client.restore_address_to_classic(public_ip=_)
+    await client.restore_address_to_classic()
     await client.restore_address_to_classic(
         **_request(RestoreAddressToClassicInputDict)
     )
     await client.restore_address_to_classic(_request(RestoreAddressToClassicInput))
     await client.restore_address_to_classic(_request(RestoreAddressToClassicInputDict))
-    await client.restore_image_from_recycle_bin(image_id=_)
+    await client.restore_image_from_recycle_bin()
     await client.restore_image_from_recycle_bin(
         **_request(RestoreImageFromRecycleBinInputDict)
     )
@@ -15502,9 +14326,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.restore_image_from_recycle_bin(
         _request(RestoreImageFromRecycleBinInputDict)
     )
-    await client.restore_managed_prefix_list_version(
-        prefix_list_id=_, previous_version=_, current_version=_
-    )
+    await client.restore_managed_prefix_list_version()
     await client.restore_managed_prefix_list_version(
         **_request(RestoreManagedPrefixListVersionInputDict)
     )
@@ -15514,7 +14336,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.restore_managed_prefix_list_version(
         _request(RestoreManagedPrefixListVersionInputDict)
     )
-    await client.restore_snapshot_from_recycle_bin(snapshot_id=_)
+    await client.restore_snapshot_from_recycle_bin()
     await client.restore_snapshot_from_recycle_bin(
         **_request(RestoreSnapshotFromRecycleBinInputDict)
     )
@@ -15524,11 +14346,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.restore_snapshot_from_recycle_bin(
         _request(RestoreSnapshotFromRecycleBinInputDict)
     )
-    await client.restore_snapshot_tier(snapshot_id=_)
+    await client.restore_snapshot_tier()
     await client.restore_snapshot_tier(**_request(RestoreSnapshotTierInputDict))
     await client.restore_snapshot_tier(_request(RestoreSnapshotTierInput))
     await client.restore_snapshot_tier(_request(RestoreSnapshotTierInputDict))
-    await client.restore_volume_from_recycle_bin(volume_id=_)
+    await client.restore_volume_from_recycle_bin()
     await client.restore_volume_from_recycle_bin(
         **_request(RestoreVolumeFromRecycleBinInputDict)
     )
@@ -15538,13 +14360,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.restore_volume_from_recycle_bin(
         _request(RestoreVolumeFromRecycleBinInputDict)
     )
-    await client.revoke_client_vpn_ingress(
-        client_vpn_endpoint_id=_, target_network_cidr=_
-    )
+    await client.revoke_client_vpn_ingress()
     await client.revoke_client_vpn_ingress(**_request(RevokeClientVpnIngressInputDict))
     await client.revoke_client_vpn_ingress(_request(RevokeClientVpnIngressInput))
     await client.revoke_client_vpn_ingress(_request(RevokeClientVpnIngressInputDict))
-    await client.revoke_security_group_egress(group_id=_)
+    await client.revoke_security_group_egress()
     await client.revoke_security_group_egress(
         **_request(RevokeSecurityGroupEgressInputDict)
     )
@@ -15562,17 +14382,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.revoke_security_group_ingress(
         _request(RevokeSecurityGroupIngressInputDict)
     )
-    await client.run_instances(max_count=_, min_count=_)
+    await client.run_instances()
     await client.run_instances(**_request(RunInstancesInputDict))
     await client.run_instances(_request(RunInstancesInput))
     await client.run_instances(_request(RunInstancesInputDict))
-    await client.run_scheduled_instances(
-        launch_specification=_, scheduled_instance_id=_
-    )
+    await client.run_scheduled_instances()
     await client.run_scheduled_instances(**_request(RunScheduledInstancesInputDict))
     await client.run_scheduled_instances(_request(RunScheduledInstancesInput))
     await client.run_scheduled_instances(_request(RunScheduledInstancesInputDict))
-    await client.search_local_gateway_routes(local_gateway_route_table_id=_)
+    await client.search_local_gateway_routes()
     await client.search_local_gateway_routes(
         **_request(SearchLocalGatewayRoutesInputDict)
     )
@@ -15580,9 +14398,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.search_local_gateway_routes(
         _request(SearchLocalGatewayRoutesInputDict)
     )
-    await client.search_transit_gateway_multicast_groups(
-        transit_gateway_multicast_domain_id=_
-    )
+    await client.search_transit_gateway_multicast_groups()
     await client.search_transit_gateway_multicast_groups(
         **_request(SearchTransitGatewayMulticastGroupsInputDict)
     )
@@ -15592,9 +14408,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.search_transit_gateway_multicast_groups(
         _request(SearchTransitGatewayMulticastGroupsInputDict)
     )
-    await client.search_transit_gateway_routes(
-        transit_gateway_route_table_id=_, filters=_
-    )
+    await client.search_transit_gateway_routes()
     await client.search_transit_gateway_routes(
         **_request(SearchTransitGatewayRoutesInputDict)
     )
@@ -15604,11 +14418,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.search_transit_gateway_routes(
         _request(SearchTransitGatewayRoutesInputDict)
     )
-    await client.send_diagnostic_interrupt(instance_id=_)
+    await client.send_diagnostic_interrupt()
     await client.send_diagnostic_interrupt(**_request(SendDiagnosticInterruptInputDict))
     await client.send_diagnostic_interrupt(_request(SendDiagnosticInterruptInput))
     await client.send_diagnostic_interrupt(_request(SendDiagnosticInterruptInputDict))
-    await client.start_declarative_policies_report(s3_bucket=_, target_id=_)
+    await client.start_declarative_policies_report()
     await client.start_declarative_policies_report(
         **_request(StartDeclarativePoliciesReportInputDict)
     )
@@ -15618,13 +14432,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.start_declarative_policies_report(
         _request(StartDeclarativePoliciesReportInputDict)
     )
-    await client.start_instances(instance_ids=_)
+    await client.start_instances()
     await client.start_instances(**_request(StartInstancesInputDict))
     await client.start_instances(_request(StartInstancesInput))
     await client.start_instances(_request(StartInstancesInputDict))
-    await client.start_network_insights_access_scope_analysis(
-        network_insights_access_scope_id=_
-    )
+    await client.start_network_insights_access_scope_analysis()
     await client.start_network_insights_access_scope_analysis(
         **_request(StartNetworkInsightsAccessScopeAnalysisInputDict)
     )
@@ -15634,7 +14446,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.start_network_insights_access_scope_analysis(
         _request(StartNetworkInsightsAccessScopeAnalysisInputDict)
     )
-    await client.start_network_insights_analysis(network_insights_path_id=_)
+    await client.start_network_insights_analysis()
     await client.start_network_insights_analysis(
         **_request(StartNetworkInsightsAnalysisInputDict)
     )
@@ -15644,7 +14456,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.start_network_insights_analysis(
         _request(StartNetworkInsightsAnalysisInputDict)
     )
-    await client.start_vpc_endpoint_service_private_dns_verification(service_id=_)
+    await client.start_vpc_endpoint_service_private_dns_verification()
     await client.start_vpc_endpoint_service_private_dns_verification(
         **_request(StartVpcEndpointServicePrivateDnsVerificationInputDict)
     )
@@ -15654,11 +14466,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.start_vpc_endpoint_service_private_dns_verification(
         _request(StartVpcEndpointServicePrivateDnsVerificationInputDict)
     )
-    await client.stop_instances(instance_ids=_)
+    await client.stop_instances()
     await client.stop_instances(**_request(StopInstancesInputDict))
     await client.stop_instances(_request(StopInstancesInput))
     await client.stop_instances(_request(StopInstancesInputDict))
-    await client.terminate_client_vpn_connections(client_vpn_endpoint_id=_)
+    await client.terminate_client_vpn_connections()
     await client.terminate_client_vpn_connections(
         **_request(TerminateClientVpnConnectionsInputDict)
     )
@@ -15668,15 +14480,15 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.terminate_client_vpn_connections(
         _request(TerminateClientVpnConnectionsInputDict)
     )
-    await client.terminate_instances(instance_ids=_)
+    await client.terminate_instances()
     await client.terminate_instances(**_request(TerminateInstancesInputDict))
     await client.terminate_instances(_request(TerminateInstancesInput))
     await client.terminate_instances(_request(TerminateInstancesInputDict))
-    await client.unassign_ipv6_addresses(network_interface_id=_)
+    await client.unassign_ipv6_addresses()
     await client.unassign_ipv6_addresses(**_request(UnassignIpv6AddressesInputDict))
     await client.unassign_ipv6_addresses(_request(UnassignIpv6AddressesInput))
     await client.unassign_ipv6_addresses(_request(UnassignIpv6AddressesInputDict))
-    await client.unassign_private_ip_addresses(network_interface_id=_)
+    await client.unassign_private_ip_addresses()
     await client.unassign_private_ip_addresses(
         **_request(UnassignPrivateIpAddressesInputDict)
     )
@@ -15686,9 +14498,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.unassign_private_ip_addresses(
         _request(UnassignPrivateIpAddressesInputDict)
     )
-    await client.unassign_private_nat_gateway_address(
-        nat_gateway_id=_, private_ip_addresses=_
-    )
+    await client.unassign_private_nat_gateway_address()
     await client.unassign_private_nat_gateway_address(
         **_request(UnassignPrivateNatGatewayAddressInputDict)
     )
@@ -15698,11 +14508,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.unassign_private_nat_gateway_address(
         _request(UnassignPrivateNatGatewayAddressInputDict)
     )
-    await client.unlock_snapshot(snapshot_id=_)
+    await client.unlock_snapshot()
     await client.unlock_snapshot(**_request(UnlockSnapshotInputDict))
     await client.unlock_snapshot(_request(UnlockSnapshotInput))
     await client.unlock_snapshot(_request(UnlockSnapshotInputDict))
-    await client.unmonitor_instances(instance_ids=_)
+    await client.unmonitor_instances()
     await client.unmonitor_instances(**_request(UnmonitorInstancesInputDict))
     await client.unmonitor_instances(_request(UnmonitorInstancesInput))
     await client.unmonitor_instances(_request(UnmonitorInstancesInputDict))
@@ -15716,7 +14526,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.update_capacity_manager_monitored_tag_keys(
         _request(UpdateCapacityManagerMonitoredTagKeysInputDict)
     )
-    await client.update_capacity_manager_organizations_access(organizations_access=_)
+    await client.update_capacity_manager_organizations_access()
     await client.update_capacity_manager_organizations_access(
         **_request(UpdateCapacityManagerOrganizationsAccessInputDict)
     )
@@ -15726,9 +14536,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.update_capacity_manager_organizations_access(
         _request(UpdateCapacityManagerOrganizationsAccessInputDict)
     )
-    await client.update_interruptible_capacity_reservation_allocation(
-        capacity_reservation_id=_
-    )
+    await client.update_interruptible_capacity_reservation_allocation()
     await client.update_interruptible_capacity_reservation_allocation(
         **_request(UpdateInterruptibleCapacityReservationAllocationInputDict)
     )
@@ -15758,7 +14566,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.update_security_group_rule_descriptions_ingress(
         _request(UpdateSecurityGroupRuleDescriptionsIngressInputDict)
     )
-    await client.validate_security_group_quotas_for_interface(security_group_ids=_)
+    await client.validate_security_group_quotas_for_interface()
     await client.validate_security_group_quotas_for_interface(
         **_request(ValidateSecurityGroupQuotasForInterfaceInputDict)
     )
@@ -15768,7 +14576,7 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
     await client.validate_security_group_quotas_for_interface(
         _request(ValidateSecurityGroupQuotasForInterfaceInputDict)
     )
-    await client.withdraw_byoip_cidr(cidr=_)
+    await client.withdraw_byoip_cidr()
     await client.withdraw_byoip_cidr(**_request(WithdrawByoipCidrInputDict))
     await client.withdraw_byoip_cidr(_request(WithdrawByoipCidrInput))
     await client.withdraw_byoip_cidr(_request(WithdrawByoipCidrInputDict))
@@ -15776,11 +14584,11 @@ async def check_async_calls(client: AsyncEC2Client) -> None:
 
 def check_sync_calls(client: EC2Client) -> None:
     pass
-    client.accept_address_transfer(address=_)
+    client.accept_address_transfer()
     client.accept_address_transfer(**_request(AcceptAddressTransferInputDict))
     client.accept_address_transfer(_request(AcceptAddressTransferInput))
     client.accept_address_transfer(_request(AcceptAddressTransferInputDict))
-    client.accept_capacity_reservation_billing_ownership(capacity_reservation_id=_)
+    client.accept_capacity_reservation_billing_ownership()
     client.accept_capacity_reservation_billing_ownership(
         **_request(AcceptCapacityReservationBillingOwnershipInputDict)
     )
@@ -15790,7 +14598,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.accept_capacity_reservation_billing_ownership(
         _request(AcceptCapacityReservationBillingOwnershipInputDict)
     )
-    client.accept_reserved_instances_exchange_quote(reserved_instance_ids=_)
+    client.accept_reserved_instances_exchange_quote()
     client.accept_reserved_instances_exchange_quote(
         **_request(AcceptReservedInstancesExchangeQuoteInputDict)
     )
@@ -15800,7 +14608,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.accept_reserved_instances_exchange_quote(
         _request(AcceptReservedInstancesExchangeQuoteInputDict)
     )
-    client.accept_transit_gateway_client_vpn_attachment(transit_gateway_attachment_id=_)
+    client.accept_transit_gateway_client_vpn_attachment()
     client.accept_transit_gateway_client_vpn_attachment(
         **_request(AcceptTransitGatewayClientVpnAttachmentInputDict)
     )
@@ -15820,7 +14628,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.accept_transit_gateway_multicast_domain_associations(
         _request(AcceptTransitGatewayMulticastDomainAssociationsInputDict)
     )
-    client.accept_transit_gateway_peering_attachment(transit_gateway_attachment_id=_)
+    client.accept_transit_gateway_peering_attachment()
     client.accept_transit_gateway_peering_attachment(
         **_request(AcceptTransitGatewayPeeringAttachmentInputDict)
     )
@@ -15830,9 +14638,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.accept_transit_gateway_peering_attachment(
         _request(AcceptTransitGatewayPeeringAttachmentInputDict)
     )
-    client.accept_transit_gateway_sse_connect_attachment(
-        transit_gateway_attachment_id=_
-    )
+    client.accept_transit_gateway_sse_connect_attachment()
     client.accept_transit_gateway_sse_connect_attachment(
         **_request(AcceptTransitGatewaySseConnectAttachmentInputDict)
     )
@@ -15842,7 +14648,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.accept_transit_gateway_sse_connect_attachment(
         _request(AcceptTransitGatewaySseConnectAttachmentInputDict)
     )
-    client.accept_transit_gateway_vpc_attachment(transit_gateway_attachment_id=_)
+    client.accept_transit_gateway_vpc_attachment()
     client.accept_transit_gateway_vpc_attachment(
         **_request(AcceptTransitGatewayVpcAttachmentInputDict)
     )
@@ -15852,7 +14658,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.accept_transit_gateway_vpc_attachment(
         _request(AcceptTransitGatewayVpcAttachmentInputDict)
     )
-    client.accept_vpc_endpoint_connections(service_id=_, vpc_endpoint_ids=_)
+    client.accept_vpc_endpoint_connections()
     client.accept_vpc_endpoint_connections(
         **_request(AcceptVpcEndpointConnectionsInputDict)
     )
@@ -15860,13 +14666,13 @@ def check_sync_calls(client: EC2Client) -> None:
     client.accept_vpc_endpoint_connections(
         _request(AcceptVpcEndpointConnectionsInputDict)
     )
-    client.accept_vpc_peering_connection(vpc_peering_connection_id=_)
+    client.accept_vpc_peering_connection()
     client.accept_vpc_peering_connection(
         **_request(AcceptVpcPeeringConnectionInputDict)
     )
     client.accept_vpc_peering_connection(_request(AcceptVpcPeeringConnectionInput))
     client.accept_vpc_peering_connection(_request(AcceptVpcPeeringConnectionInputDict))
-    client.advertise_byoip_cidr(cidr=_)
+    client.advertise_byoip_cidr()
     client.advertise_byoip_cidr(**_request(AdvertiseByoipCidrInputDict))
     client.advertise_byoip_cidr(_request(AdvertiseByoipCidrInput))
     client.advertise_byoip_cidr(_request(AdvertiseByoipCidrInputDict))
@@ -15878,13 +14684,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.allocate_hosts(**_request(AllocateHostsInputDict))
     client.allocate_hosts(_request(AllocateHostsInput))
     client.allocate_hosts(_request(AllocateHostsInputDict))
-    client.allocate_ipam_pool_cidr(ipam_pool_id=_)
+    client.allocate_ipam_pool_cidr()
     client.allocate_ipam_pool_cidr(**_request(AllocateIpamPoolCidrInputDict))
     client.allocate_ipam_pool_cidr(_request(AllocateIpamPoolCidrInput))
     client.allocate_ipam_pool_cidr(_request(AllocateIpamPoolCidrInputDict))
-    client.apply_security_groups_to_client_vpn_target_network(
-        client_vpn_endpoint_id=_, vpc_id=_, security_group_ids=_
-    )
+    client.apply_security_groups_to_client_vpn_target_network()
     client.apply_security_groups_to_client_vpn_target_network(
         **_request(ApplySecurityGroupsToClientVpnTargetNetworkInputDict)
     )
@@ -15894,15 +14698,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.apply_security_groups_to_client_vpn_target_network(
         _request(ApplySecurityGroupsToClientVpnTargetNetworkInputDict)
     )
-    client.assign_ipv6_addresses(network_interface_id=_)
+    client.assign_ipv6_addresses()
     client.assign_ipv6_addresses(**_request(AssignIpv6AddressesInputDict))
     client.assign_ipv6_addresses(_request(AssignIpv6AddressesInput))
     client.assign_ipv6_addresses(_request(AssignIpv6AddressesInputDict))
-    client.assign_private_ip_addresses(network_interface_id=_)
+    client.assign_private_ip_addresses()
     client.assign_private_ip_addresses(**_request(AssignPrivateIpAddressesInputDict))
     client.assign_private_ip_addresses(_request(AssignPrivateIpAddressesInput))
     client.assign_private_ip_addresses(_request(AssignPrivateIpAddressesInputDict))
-    client.assign_private_nat_gateway_address(nat_gateway_id=_)
+    client.assign_private_nat_gateway_address()
     client.assign_private_nat_gateway_address(
         **_request(AssignPrivateNatGatewayAddressInputDict)
     )
@@ -15916,7 +14720,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_address(**_request(AssociateAddressInputDict))
     client.associate_address(_request(AssociateAddressInput))
     client.associate_address(_request(AssociateAddressInputDict))
-    client.associate_application_status_check(application_status_check_id=_)
+    client.associate_application_status_check()
     client.associate_application_status_check(
         **_request(AssociateApplicationStatusCheckInputDict)
     )
@@ -15926,9 +14730,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_application_status_check(
         _request(AssociateApplicationStatusCheckInputDict)
     )
-    client.associate_capacity_reservation_billing_owner(
-        capacity_reservation_id=_, unused_reservation_billing_owner_id=_
-    )
+    client.associate_capacity_reservation_billing_owner()
     client.associate_capacity_reservation_billing_owner(
         **_request(AssociateCapacityReservationBillingOwnerInputDict)
     )
@@ -15938,7 +14740,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_capacity_reservation_billing_owner(
         _request(AssociateCapacityReservationBillingOwnerInputDict)
     )
-    client.associate_client_vpn_target_network(client_vpn_endpoint_id=_)
+    client.associate_client_vpn_target_network()
     client.associate_client_vpn_target_network(
         **_request(AssociateClientVpnTargetNetworkInputDict)
     )
@@ -15948,11 +14750,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_client_vpn_target_network(
         _request(AssociateClientVpnTargetNetworkInputDict)
     )
-    client.associate_dhcp_options(dhcp_options_id=_, vpc_id=_)
+    client.associate_dhcp_options()
     client.associate_dhcp_options(**_request(AssociateDhcpOptionsInputDict))
     client.associate_dhcp_options(_request(AssociateDhcpOptionsInput))
     client.associate_dhcp_options(_request(AssociateDhcpOptionsInputDict))
-    client.associate_enclave_certificate_iam_role(certificate_arn=_, role_arn=_)
+    client.associate_enclave_certificate_iam_role()
     client.associate_enclave_certificate_iam_role(
         **_request(AssociateEnclaveCertificateIamRoleInputDict)
     )
@@ -15962,7 +14764,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_enclave_certificate_iam_role(
         _request(AssociateEnclaveCertificateIamRoleInputDict)
     )
-    client.associate_iam_instance_profile(iam_instance_profile=_, instance_id=_)
+    client.associate_iam_instance_profile()
     client.associate_iam_instance_profile(
         **_request(AssociateIamInstanceProfileInputDict)
     )
@@ -15970,9 +14772,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_iam_instance_profile(
         _request(AssociateIamInstanceProfileInputDict)
     )
-    client.associate_instance_event_window(
-        instance_event_window_id=_, association_target=_
-    )
+    client.associate_instance_event_window()
     client.associate_instance_event_window(
         **_request(AssociateInstanceEventWindowInputDict)
     )
@@ -15980,11 +14780,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_instance_event_window(
         _request(AssociateInstanceEventWindowInputDict)
     )
-    client.associate_ipam_byoasn(asn=_, cidr=_)
+    client.associate_ipam_byoasn()
     client.associate_ipam_byoasn(**_request(AssociateIpamByoasnInputDict))
     client.associate_ipam_byoasn(_request(AssociateIpamByoasnInput))
     client.associate_ipam_byoasn(_request(AssociateIpamByoasnInputDict))
-    client.associate_ipam_resource_discovery(ipam_id=_, ipam_resource_discovery_id=_)
+    client.associate_ipam_resource_discovery()
     client.associate_ipam_resource_discovery(
         **_request(AssociateIpamResourceDiscoveryInputDict)
     )
@@ -15994,17 +14794,17 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_ipam_resource_discovery(
         _request(AssociateIpamResourceDiscoveryInputDict)
     )
-    client.associate_kms_key_id(kms_key_id=_)
+    client.associate_kms_key_id()
     client.associate_kms_key_id(**_request(AssociateKmsKeyIdInputDict))
     client.associate_kms_key_id(_request(AssociateKmsKeyIdInput))
     client.associate_kms_key_id(_request(AssociateKmsKeyIdInputDict))
-    client.associate_nat_gateway_address(nat_gateway_id=_, allocation_ids=_)
+    client.associate_nat_gateway_address()
     client.associate_nat_gateway_address(
         **_request(AssociateNatGatewayAddressInputDict)
     )
     client.associate_nat_gateway_address(_request(AssociateNatGatewayAddressInput))
     client.associate_nat_gateway_address(_request(AssociateNatGatewayAddressInputDict))
-    client.associate_networking_flex_cost_allocation_policy(fca_policy_id=_)
+    client.associate_networking_flex_cost_allocation_policy()
     client.associate_networking_flex_cost_allocation_policy(
         **_request(AssociateNetworkingFlexCostAllocationPolicyInputDict)
     )
@@ -16014,27 +14814,23 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_networking_flex_cost_allocation_policy(
         _request(AssociateNetworkingFlexCostAllocationPolicyInputDict)
     )
-    client.associate_route_server(route_server_id=_, vpc_id=_)
+    client.associate_route_server()
     client.associate_route_server(**_request(AssociateRouteServerInputDict))
     client.associate_route_server(_request(AssociateRouteServerInput))
     client.associate_route_server(_request(AssociateRouteServerInputDict))
-    client.associate_route_table(route_table_id=_)
+    client.associate_route_table()
     client.associate_route_table(**_request(AssociateRouteTableInputDict))
     client.associate_route_table(_request(AssociateRouteTableInput))
     client.associate_route_table(_request(AssociateRouteTableInputDict))
-    client.associate_security_group_vpc(group_id=_, vpc_id=_)
+    client.associate_security_group_vpc()
     client.associate_security_group_vpc(**_request(AssociateSecurityGroupVpcInputDict))
     client.associate_security_group_vpc(_request(AssociateSecurityGroupVpcInput))
     client.associate_security_group_vpc(_request(AssociateSecurityGroupVpcInputDict))
-    client.associate_subnet_cidr_block(subnet_id=_)
+    client.associate_subnet_cidr_block()
     client.associate_subnet_cidr_block(**_request(AssociateSubnetCidrBlockInputDict))
     client.associate_subnet_cidr_block(_request(AssociateSubnetCidrBlockInput))
     client.associate_subnet_cidr_block(_request(AssociateSubnetCidrBlockInputDict))
-    client.associate_transit_gateway_multicast_domain(
-        transit_gateway_multicast_domain_id=_,
-        transit_gateway_attachment_id=_,
-        subnet_ids=_,
-    )
+    client.associate_transit_gateway_multicast_domain()
     client.associate_transit_gateway_multicast_domain(
         **_request(AssociateTransitGatewayMulticastDomainInputDict)
     )
@@ -16044,9 +14840,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_transit_gateway_multicast_domain(
         _request(AssociateTransitGatewayMulticastDomainInputDict)
     )
-    client.associate_transit_gateway_policy_table(
-        transit_gateway_policy_table_id=_, transit_gateway_attachment_id=_
-    )
+    client.associate_transit_gateway_policy_table()
     client.associate_transit_gateway_policy_table(
         **_request(AssociateTransitGatewayPolicyTableInputDict)
     )
@@ -16056,9 +14850,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_transit_gateway_policy_table(
         _request(AssociateTransitGatewayPolicyTableInputDict)
     )
-    client.associate_transit_gateway_route_table(
-        transit_gateway_route_table_id=_, transit_gateway_attachment_id=_
-    )
+    client.associate_transit_gateway_route_table()
     client.associate_transit_gateway_route_table(
         **_request(AssociateTransitGatewayRouteTableInputDict)
     )
@@ -16068,35 +14860,31 @@ def check_sync_calls(client: EC2Client) -> None:
     client.associate_transit_gateway_route_table(
         _request(AssociateTransitGatewayRouteTableInputDict)
     )
-    client.associate_trunk_interface(branch_interface_id=_, trunk_interface_id=_)
+    client.associate_trunk_interface()
     client.associate_trunk_interface(**_request(AssociateTrunkInterfaceInputDict))
     client.associate_trunk_interface(_request(AssociateTrunkInterfaceInput))
     client.associate_trunk_interface(_request(AssociateTrunkInterfaceInputDict))
-    client.associate_vpc_cidr_block(vpc_id=_)
+    client.associate_vpc_cidr_block()
     client.associate_vpc_cidr_block(**_request(AssociateVpcCidrBlockInputDict))
     client.associate_vpc_cidr_block(_request(AssociateVpcCidrBlockInput))
     client.associate_vpc_cidr_block(_request(AssociateVpcCidrBlockInputDict))
-    client.attach_classic_link_vpc(instance_id=_, vpc_id=_, groups=_)
+    client.attach_classic_link_vpc()
     client.attach_classic_link_vpc(**_request(AttachClassicLinkVpcInputDict))
     client.attach_classic_link_vpc(_request(AttachClassicLinkVpcInput))
     client.attach_classic_link_vpc(_request(AttachClassicLinkVpcInputDict))
-    client.attach_image_watermark(image_id=_, watermark_name=_)
+    client.attach_image_watermark()
     client.attach_image_watermark(**_request(AttachImageWatermarkInputDict))
     client.attach_image_watermark(_request(AttachImageWatermarkInput))
     client.attach_image_watermark(_request(AttachImageWatermarkInputDict))
-    client.attach_internet_gateway(internet_gateway_id=_, vpc_id=_)
+    client.attach_internet_gateway()
     client.attach_internet_gateway(**_request(AttachInternetGatewayInputDict))
     client.attach_internet_gateway(_request(AttachInternetGatewayInput))
     client.attach_internet_gateway(_request(AttachInternetGatewayInputDict))
-    client.attach_network_interface(
-        network_interface_id=_, instance_id=_, device_index=_
-    )
+    client.attach_network_interface()
     client.attach_network_interface(**_request(AttachNetworkInterfaceInputDict))
     client.attach_network_interface(_request(AttachNetworkInterfaceInput))
     client.attach_network_interface(_request(AttachNetworkInterfaceInputDict))
-    client.attach_verified_access_trust_provider(
-        verified_access_instance_id=_, verified_access_trust_provider_id=_
-    )
+    client.attach_verified_access_trust_provider()
     client.attach_verified_access_trust_provider(
         **_request(AttachVerifiedAccessTrustProviderInputDict)
     )
@@ -16106,19 +14894,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.attach_verified_access_trust_provider(
         _request(AttachVerifiedAccessTrustProviderInputDict)
     )
-    client.attach_volume(device=_, instance_id=_, volume_id=_)
+    client.attach_volume()
     client.attach_volume(**_request(AttachVolumeInputDict))
     client.attach_volume(_request(AttachVolumeInput))
     client.attach_volume(_request(AttachVolumeInputDict))
-    client.attach_vpn_gateway(vpc_id=_, vpn_gateway_id=_)
+    client.attach_vpn_gateway()
     client.attach_vpn_gateway(**_request(AttachVpnGatewayInputDict))
     client.attach_vpn_gateway(_request(AttachVpnGatewayInput))
     client.attach_vpn_gateway(_request(AttachVpnGatewayInputDict))
-    client.authorize_client_vpn_ingress(client_vpn_endpoint_id=_, target_network_cidr=_)
+    client.authorize_client_vpn_ingress()
     client.authorize_client_vpn_ingress(**_request(AuthorizeClientVpnIngressInputDict))
     client.authorize_client_vpn_ingress(_request(AuthorizeClientVpnIngressInput))
     client.authorize_client_vpn_ingress(_request(AuthorizeClientVpnIngressInputDict))
-    client.authorize_security_group_egress(group_id=_)
+    client.authorize_security_group_egress()
     client.authorize_security_group_egress(
         **_request(AuthorizeSecurityGroupEgressInputDict)
     )
@@ -16136,9 +14924,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.authorize_security_group_ingress(
         _request(AuthorizeSecurityGroupIngressInputDict)
     )
-    client.batch_modify_ipam_routing_policy_registrations(
-        ipam_internet_registry_association_id=_, delta_json=_
-    )
+    client.batch_modify_ipam_routing_policy_registrations()
     client.batch_modify_ipam_routing_policy_registrations(
         **_request(BatchModifyIpamRoutingPolicyRegistrationsInputDict)
     )
@@ -16148,19 +14934,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.batch_modify_ipam_routing_policy_registrations(
         _request(BatchModifyIpamRoutingPolicyRegistrationsInputDict)
     )
-    client.bundle_instance(instance_id=_, storage=_)
+    client.bundle_instance()
     client.bundle_instance(**_request(BundleInstanceInputDict))
     client.bundle_instance(_request(BundleInstanceInput))
     client.bundle_instance(_request(BundleInstanceInputDict))
-    client.cancel_bundle_task(bundle_id=_)
+    client.cancel_bundle_task()
     client.cancel_bundle_task(**_request(CancelBundleTaskInputDict))
     client.cancel_bundle_task(_request(CancelBundleTaskInput))
     client.cancel_bundle_task(_request(CancelBundleTaskInputDict))
-    client.cancel_capacity_reservation(capacity_reservation_id=_)
+    client.cancel_capacity_reservation()
     client.cancel_capacity_reservation(**_request(CancelCapacityReservationInputDict))
     client.cancel_capacity_reservation(_request(CancelCapacityReservationInput))
     client.cancel_capacity_reservation(_request(CancelCapacityReservationInputDict))
-    client.cancel_capacity_reservation_fleets(capacity_reservation_fleet_ids=_)
+    client.cancel_capacity_reservation_fleets()
     client.cancel_capacity_reservation_fleets(
         **_request(CancelCapacityReservationFleetsInputDict)
     )
@@ -16170,11 +14956,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.cancel_capacity_reservation_fleets(
         _request(CancelCapacityReservationFleetsInputDict)
     )
-    client.cancel_conversion_task(conversion_task_id=_)
+    client.cancel_conversion_task()
     client.cancel_conversion_task(**_request(CancelConversionTaskInputDict))
     client.cancel_conversion_task(_request(CancelConversionTaskInput))
     client.cancel_conversion_task(_request(CancelConversionTaskInputDict))
-    client.cancel_declarative_policies_report(report_id=_)
+    client.cancel_declarative_policies_report()
     client.cancel_declarative_policies_report(
         **_request(CancelDeclarativePoliciesReportInputDict)
     )
@@ -16184,11 +14970,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.cancel_declarative_policies_report(
         _request(CancelDeclarativePoliciesReportInputDict)
     )
-    client.cancel_export_task(export_task_id=_)
+    client.cancel_export_task()
     client.cancel_export_task(**_request(CancelExportTaskInputDict))
     client.cancel_export_task(_request(CancelExportTaskInput))
     client.cancel_export_task(_request(CancelExportTaskInputDict))
-    client.cancel_image_launch_permission(image_id=_)
+    client.cancel_image_launch_permission()
     client.cancel_image_launch_permission(
         **_request(CancelImageLaunchPermissionInputDict)
     )
@@ -16200,7 +14986,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.cancel_import_task(**_request(CancelImportTaskInputDict))
     client.cancel_import_task(_request(CancelImportTaskInput))
     client.cancel_import_task(_request(CancelImportTaskInputDict))
-    client.cancel_reserved_instances_listing(reserved_instances_listing_id=_)
+    client.cancel_reserved_instances_listing()
     client.cancel_reserved_instances_listing(
         **_request(CancelReservedInstancesListingInputDict)
     )
@@ -16210,37 +14996,37 @@ def check_sync_calls(client: EC2Client) -> None:
     client.cancel_reserved_instances_listing(
         _request(CancelReservedInstancesListingInputDict)
     )
-    client.cancel_spot_fleet_requests(spot_fleet_request_ids=_, terminate_instances=_)
+    client.cancel_spot_fleet_requests()
     client.cancel_spot_fleet_requests(**_request(CancelSpotFleetRequestsInputDict))
     client.cancel_spot_fleet_requests(_request(CancelSpotFleetRequestsInput))
     client.cancel_spot_fleet_requests(_request(CancelSpotFleetRequestsInputDict))
-    client.cancel_spot_instance_requests(spot_instance_request_ids=_)
+    client.cancel_spot_instance_requests()
     client.cancel_spot_instance_requests(
         **_request(CancelSpotInstanceRequestsInputDict)
     )
     client.cancel_spot_instance_requests(_request(CancelSpotInstanceRequestsInput))
     client.cancel_spot_instance_requests(_request(CancelSpotInstanceRequestsInputDict))
-    client.confirm_product_instance(instance_id=_, product_code=_)
+    client.confirm_product_instance()
     client.confirm_product_instance(**_request(ConfirmProductInstanceInputDict))
     client.confirm_product_instance(_request(ConfirmProductInstanceInput))
     client.confirm_product_instance(_request(ConfirmProductInstanceInputDict))
-    client.copy_fpga_image(source_fpga_image_id=_, source_region=_)
+    client.copy_fpga_image()
     client.copy_fpga_image(**_request(CopyFpgaImageInputDict))
     client.copy_fpga_image(_request(CopyFpgaImageInput))
     client.copy_fpga_image(_request(CopyFpgaImageInputDict))
-    client.copy_image(name=_, source_image_id=_, source_region=_)
+    client.copy_image()
     client.copy_image(**_request(CopyImageInputDict))
     client.copy_image(_request(CopyImageInput))
     client.copy_image(_request(CopyImageInputDict))
-    client.copy_snapshot(source_region=_, source_snapshot_id=_)
+    client.copy_snapshot()
     client.copy_snapshot(**_request(CopySnapshotInputDict))
     client.copy_snapshot(_request(CopySnapshotInput))
     client.copy_snapshot(_request(CopySnapshotInputDict))
-    client.copy_volumes(source_volume_id=_)
+    client.copy_volumes()
     client.copy_volumes(**_request(CopyVolumesInputDict))
     client.copy_volumes(_request(CopyVolumesInput))
     client.copy_volumes(_request(CopyVolumesInputDict))
-    client.create_application_status_check(protocol=_, port=_)
+    client.create_application_status_check()
     client.create_application_status_check(
         **_request(CreateApplicationStatusCheckInputDict)
     )
@@ -16248,9 +15034,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_application_status_check(
         _request(CreateApplicationStatusCheckInputDict)
     )
-    client.create_capacity_manager_data_export(
-        s3_bucket_name=_, schedule=_, output_format=_
-    )
+    client.create_capacity_manager_data_export()
     client.create_capacity_manager_data_export(
         **_request(CreateCapacityManagerDataExportInputDict)
     )
@@ -16260,15 +15044,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_capacity_manager_data_export(
         _request(CreateCapacityManagerDataExportInputDict)
     )
-    client.create_capacity_reservation(
-        instance_type=_, instance_platform=_, instance_count=_
-    )
+    client.create_capacity_reservation()
     client.create_capacity_reservation(**_request(CreateCapacityReservationInputDict))
     client.create_capacity_reservation(_request(CreateCapacityReservationInput))
     client.create_capacity_reservation(_request(CreateCapacityReservationInputDict))
-    client.create_capacity_reservation_by_splitting(
-        source_capacity_reservation_id=_, instance_count=_
-    )
+    client.create_capacity_reservation_by_splitting()
     client.create_capacity_reservation_by_splitting(
         **_request(CreateCapacityReservationBySplittingInputDict)
     )
@@ -16278,7 +15058,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_capacity_reservation_by_splitting(
         _request(CreateCapacityReservationBySplittingInputDict)
     )
-    client.create_capacity_reservation_cancellation_quote(capacity_reservation_id=_)
+    client.create_capacity_reservation_cancellation_quote()
     client.create_capacity_reservation_cancellation_quote(
         **_request(CreateCapacityReservationCancellationQuoteInputDict)
     )
@@ -16288,9 +15068,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_capacity_reservation_cancellation_quote(
         _request(CreateCapacityReservationCancellationQuoteInputDict)
     )
-    client.create_capacity_reservation_date_change_quote(
-        capacity_reservation_id=_, new_start_date=_
-    )
+    client.create_capacity_reservation_date_change_quote()
     client.create_capacity_reservation_date_change_quote(
         **_request(CreateCapacityReservationDateChangeQuoteInputDict)
     )
@@ -16300,7 +15078,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_capacity_reservation_date_change_quote(
         _request(CreateCapacityReservationDateChangeQuoteInputDict)
     )
-    client.create_capacity_reservation_fleet(total_target_capacity=_)
+    client.create_capacity_reservation_fleet()
     client.create_capacity_reservation_fleet(
         **_request(CreateCapacityReservationFleetInputDict)
     )
@@ -16310,29 +15088,27 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_capacity_reservation_fleet(
         _request(CreateCapacityReservationFleetInputDict)
     )
-    client.create_carrier_gateway(vpc_id=_)
+    client.create_carrier_gateway()
     client.create_carrier_gateway(**_request(CreateCarrierGatewayInputDict))
     client.create_carrier_gateway(_request(CreateCarrierGatewayInput))
     client.create_carrier_gateway(_request(CreateCarrierGatewayInputDict))
-    client.create_client_vpn_endpoint(
-        server_certificate_arn=_, authentication_options=_, connection_log_options=_
-    )
+    client.create_client_vpn_endpoint()
     client.create_client_vpn_endpoint(**_request(CreateClientVpnEndpointInputDict))
     client.create_client_vpn_endpoint(_request(CreateClientVpnEndpointInput))
     client.create_client_vpn_endpoint(_request(CreateClientVpnEndpointInputDict))
-    client.create_client_vpn_route(client_vpn_endpoint_id=_, destination_cidr_block=_)
+    client.create_client_vpn_route()
     client.create_client_vpn_route(**_request(CreateClientVpnRouteInputDict))
     client.create_client_vpn_route(_request(CreateClientVpnRouteInput))
     client.create_client_vpn_route(_request(CreateClientVpnRouteInputDict))
-    client.create_coip_cidr(cidr=_, coip_pool_id=_)
+    client.create_coip_cidr()
     client.create_coip_cidr(**_request(CreateCoipCidrInputDict))
     client.create_coip_cidr(_request(CreateCoipCidrInput))
     client.create_coip_cidr(_request(CreateCoipCidrInputDict))
-    client.create_coip_pool(local_gateway_route_table_id=_)
+    client.create_coip_pool()
     client.create_coip_pool(**_request(CreateCoipPoolInputDict))
     client.create_coip_pool(_request(CreateCoipPoolInput))
     client.create_coip_pool(_request(CreateCoipPoolInputDict))
-    client.create_customer_gateway(type=_)
+    client.create_customer_gateway()
     client.create_customer_gateway(**_request(CreateCustomerGatewayInputDict))
     client.create_customer_gateway(_request(CreateCustomerGatewayInput))
     client.create_customer_gateway(_request(CreateCustomerGatewayInputDict))
@@ -16344,7 +15120,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_default_vpc(**_request(CreateDefaultVpcInputDict))
     client.create_default_vpc(_request(CreateDefaultVpcInput))
     client.create_default_vpc(_request(CreateDefaultVpcInputDict))
-    client.create_delegate_mac_volume_ownership_task(instance_id=_, mac_credentials=_)
+    client.create_delegate_mac_volume_ownership_task()
     client.create_delegate_mac_volume_ownership_task(
         **_request(CreateDelegateMacVolumeOwnershipTaskInputDict)
     )
@@ -16354,11 +15130,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_delegate_mac_volume_ownership_task(
         _request(CreateDelegateMacVolumeOwnershipTaskInputDict)
     )
-    client.create_dhcp_options(dhcp_configurations=_)
+    client.create_dhcp_options()
     client.create_dhcp_options(**_request(CreateDhcpOptionsInputDict))
     client.create_dhcp_options(_request(CreateDhcpOptionsInput))
     client.create_dhcp_options(_request(CreateDhcpOptionsInputDict))
-    client.create_egress_only_internet_gateway(vpc_id=_)
+    client.create_egress_only_internet_gateway()
     client.create_egress_only_internet_gateway(
         **_request(CreateEgressOnlyInternetGatewayInputDict)
     )
@@ -16368,27 +15144,27 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_egress_only_internet_gateway(
         _request(CreateEgressOnlyInternetGatewayInputDict)
     )
-    client.create_fleet(launch_template_configs=_, target_capacity_specification=_)
+    client.create_fleet()
     client.create_fleet(**_request(CreateFleetInputDict))
     client.create_fleet(_request(CreateFleetInput))
     client.create_fleet(_request(CreateFleetInputDict))
-    client.create_flow_logs(resource_ids=_, resource_type=_)
+    client.create_flow_logs()
     client.create_flow_logs(**_request(CreateFlowLogsInputDict))
     client.create_flow_logs(_request(CreateFlowLogsInput))
     client.create_flow_logs(_request(CreateFlowLogsInputDict))
-    client.create_fpga_image(input_storage_location=_)
+    client.create_fpga_image()
     client.create_fpga_image(**_request(CreateFpgaImageInputDict))
     client.create_fpga_image(_request(CreateFpgaImageInput))
     client.create_fpga_image(_request(CreateFpgaImageInputDict))
-    client.create_image(instance_id=_, name=_)
+    client.create_image()
     client.create_image(**_request(CreateImageInputDict))
     client.create_image(_request(CreateImageInput))
     client.create_image(_request(CreateImageInputDict))
-    client.create_image_usage_report(image_id=_, resource_types=_)
+    client.create_image_usage_report()
     client.create_image_usage_report(**_request(CreateImageUsageReportInputDict))
     client.create_image_usage_report(_request(CreateImageUsageReportInput))
     client.create_image_usage_report(_request(CreateImageUsageReportInputDict))
-    client.create_instance_connect_endpoint(subnet_id=_)
+    client.create_instance_connect_endpoint()
     client.create_instance_connect_endpoint(
         **_request(CreateInstanceConnectEndpointInputDict)
     )
@@ -16402,9 +15178,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_instance_event_window(**_request(CreateInstanceEventWindowInputDict))
     client.create_instance_event_window(_request(CreateInstanceEventWindowInput))
     client.create_instance_event_window(_request(CreateInstanceEventWindowInputDict))
-    client.create_instance_export_task(
-        instance_id=_, target_environment=_, export_to_s3_task=_
-    )
+    client.create_instance_export_task()
     client.create_instance_export_task(**_request(CreateInstanceExportTaskInputDict))
     client.create_instance_export_task(_request(CreateInstanceExportTaskInput))
     client.create_instance_export_task(_request(CreateInstanceExportTaskInputDict))
@@ -16412,9 +15186,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_internet_gateway(**_request(CreateInternetGatewayInputDict))
     client.create_internet_gateway(_request(CreateInternetGatewayInput))
     client.create_internet_gateway(_request(CreateInternetGatewayInputDict))
-    client.create_interruptible_capacity_reservation_allocation(
-        capacity_reservation_id=_, instance_count=_
-    )
+    client.create_interruptible_capacity_reservation_allocation()
     client.create_interruptible_capacity_reservation_allocation(
         **_request(CreateInterruptibleCapacityReservationAllocationInputDict)
     )
@@ -16428,7 +15200,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_ipam(**_request(CreateIpamInputDict))
     client.create_ipam(_request(CreateIpamInput))
     client.create_ipam(_request(CreateIpamInputDict))
-    client.create_ipam_external_resource_verification_token(ipam_id=_)
+    client.create_ipam_external_resource_verification_token()
     client.create_ipam_external_resource_verification_token(
         **_request(CreateIpamExternalResourceVerificationTokenInputDict)
     )
@@ -16438,9 +15210,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_ipam_external_resource_verification_token(
         _request(CreateIpamExternalResourceVerificationTokenInputDict)
     )
-    client.create_ipam_internet_registry_association(
-        ipam_id=_, rir=_, organization_handle=_
-    )
+    client.create_ipam_internet_registry_association()
     client.create_ipam_internet_registry_association(
         **_request(CreateIpamInternetRegistryAssociationInputDict)
     )
@@ -16450,15 +15220,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_ipam_internet_registry_association(
         _request(CreateIpamInternetRegistryAssociationInputDict)
     )
-    client.create_ipam_policy(ipam_id=_)
+    client.create_ipam_policy()
     client.create_ipam_policy(**_request(CreateIpamPolicyInputDict))
     client.create_ipam_policy(_request(CreateIpamPolicyInput))
     client.create_ipam_policy(_request(CreateIpamPolicyInputDict))
-    client.create_ipam_pool(ipam_scope_id=_, address_family=_)
+    client.create_ipam_pool()
     client.create_ipam_pool(**_request(CreateIpamPoolInputDict))
     client.create_ipam_pool(_request(CreateIpamPoolInput))
     client.create_ipam_pool(_request(CreateIpamPoolInputDict))
-    client.create_ipam_prefix_list_resolver(ipam_id=_, address_family=_)
+    client.create_ipam_prefix_list_resolver()
     client.create_ipam_prefix_list_resolver(
         **_request(CreateIpamPrefixListResolverInputDict)
     )
@@ -16466,12 +15236,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_ipam_prefix_list_resolver(
         _request(CreateIpamPrefixListResolverInputDict)
     )
-    client.create_ipam_prefix_list_resolver_target(
-        ipam_prefix_list_resolver_id=_,
-        prefix_list_id=_,
-        prefix_list_region=_,
-        track_latest_version=_,
-    )
+    client.create_ipam_prefix_list_resolver_target()
     client.create_ipam_prefix_list_resolver_target(
         **_request(CreateIpamPrefixListResolverTargetInputDict)
     )
@@ -16489,9 +15254,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_ipam_resource_discovery(
         _request(CreateIpamResourceDiscoveryInputDict)
     )
-    client.create_ipam_routing_policy_registration(
-        ipam_internet_registry_association_id=_, cidr=_, asns=_
-    )
+    client.create_ipam_routing_policy_registration()
     client.create_ipam_routing_policy_registration(
         **_request(CreateIpamRoutingPolicyRegistrationInputDict)
     )
@@ -16501,19 +15264,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_ipam_routing_policy_registration(
         _request(CreateIpamRoutingPolicyRegistrationInputDict)
     )
-    client.create_ipam_scope(ipam_id=_)
+    client.create_ipam_scope()
     client.create_ipam_scope(**_request(CreateIpamScopeInputDict))
     client.create_ipam_scope(_request(CreateIpamScopeInput))
     client.create_ipam_scope(_request(CreateIpamScopeInputDict))
-    client.create_key_pair(key_name=_)
+    client.create_key_pair()
     client.create_key_pair(**_request(CreateKeyPairInputDict))
     client.create_key_pair(_request(CreateKeyPairInput))
     client.create_key_pair(_request(CreateKeyPairInputDict))
-    client.create_launch_template(launch_template_name=_, launch_template_data=_)
+    client.create_launch_template()
     client.create_launch_template(**_request(CreateLaunchTemplateInputDict))
     client.create_launch_template(_request(CreateLaunchTemplateInput))
     client.create_launch_template(_request(CreateLaunchTemplateInputDict))
-    client.create_launch_template_version(launch_template_data=_)
+    client.create_launch_template_version()
     client.create_launch_template_version(
         **_request(CreateLaunchTemplateVersionInputDict)
     )
@@ -16521,11 +15284,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_launch_template_version(
         _request(CreateLaunchTemplateVersionInputDict)
     )
-    client.create_local_gateway_route(local_gateway_route_table_id=_)
+    client.create_local_gateway_route()
     client.create_local_gateway_route(**_request(CreateLocalGatewayRouteInputDict))
     client.create_local_gateway_route(_request(CreateLocalGatewayRouteInput))
     client.create_local_gateway_route(_request(CreateLocalGatewayRouteInputDict))
-    client.create_local_gateway_route_table(local_gateway_id=_)
+    client.create_local_gateway_route_table()
     client.create_local_gateway_route_table(
         **_request(CreateLocalGatewayRouteTableInputDict)
     )
@@ -16533,9 +15296,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_local_gateway_route_table(
         _request(CreateLocalGatewayRouteTableInputDict)
     )
-    client.create_local_gateway_route_table_virtual_interface_group_association(
-        local_gateway_route_table_id=_, local_gateway_virtual_interface_group_id=_
-    )
+    client.create_local_gateway_route_table_virtual_interface_group_association()
     client.create_local_gateway_route_table_virtual_interface_group_association(
         **_request(
             CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict
@@ -16547,9 +15308,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_local_gateway_route_table_virtual_interface_group_association(
         _request(CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict)
     )
-    client.create_local_gateway_route_table_vpc_association(
-        local_gateway_route_table_id=_, vpc_id=_
-    )
+    client.create_local_gateway_route_table_vpc_association()
     client.create_local_gateway_route_table_vpc_association(
         **_request(CreateLocalGatewayRouteTableVpcAssociationInputDict)
     )
@@ -16559,13 +15318,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_local_gateway_route_table_vpc_association(
         _request(CreateLocalGatewayRouteTableVpcAssociationInputDict)
     )
-    client.create_local_gateway_virtual_interface(
-        local_gateway_virtual_interface_group_id=_,
-        outpost_lag_id=_,
-        vlan=_,
-        local_address=_,
-        peer_address=_,
-    )
+    client.create_local_gateway_virtual_interface()
     client.create_local_gateway_virtual_interface(
         **_request(CreateLocalGatewayVirtualInterfaceInputDict)
     )
@@ -16575,7 +15328,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_local_gateway_virtual_interface(
         _request(CreateLocalGatewayVirtualInterfaceInputDict)
     )
-    client.create_local_gateway_virtual_interface_group(local_gateway_id=_)
+    client.create_local_gateway_virtual_interface_group()
     client.create_local_gateway_virtual_interface_group(
         **_request(CreateLocalGatewayVirtualInterfaceGroupInputDict)
     )
@@ -16585,9 +15338,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_local_gateway_virtual_interface_group(
         _request(CreateLocalGatewayVirtualInterfaceGroupInputDict)
     )
-    client.create_mac_system_integrity_protection_modification_task(
-        instance_id=_, mac_system_integrity_protection_status=_
-    )
+    client.create_mac_system_integrity_protection_modification_task()
     client.create_mac_system_integrity_protection_modification_task(
         **_request(CreateMacSystemIntegrityProtectionModificationTaskInputDict)
     )
@@ -16597,13 +15348,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_mac_system_integrity_protection_modification_task(
         _request(CreateMacSystemIntegrityProtectionModificationTaskInputDict)
     )
-    client.create_managed_prefix_list(
-        prefix_list_name=_, max_entries=_, address_family=_
-    )
+    client.create_managed_prefix_list()
     client.create_managed_prefix_list(**_request(CreateManagedPrefixListInputDict))
     client.create_managed_prefix_list(_request(CreateManagedPrefixListInput))
     client.create_managed_prefix_list(_request(CreateManagedPrefixListInputDict))
-    client.create_metric_category(metrics=_)
+    client.create_metric_category()
     client.create_metric_category(**_request(CreateMetricCategoryInputDict))
     client.create_metric_category(_request(CreateMetricCategoryInput))
     client.create_metric_category(_request(CreateMetricCategoryInputDict))
@@ -16611,17 +15360,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_nat_gateway(**_request(CreateNatGatewayInputDict))
     client.create_nat_gateway(_request(CreateNatGatewayInput))
     client.create_nat_gateway(_request(CreateNatGatewayInputDict))
-    client.create_network_acl(vpc_id=_)
+    client.create_network_acl()
     client.create_network_acl(**_request(CreateNetworkAclInputDict))
     client.create_network_acl(_request(CreateNetworkAclInput))
     client.create_network_acl(_request(CreateNetworkAclInputDict))
-    client.create_network_acl_entry(
-        network_acl_id=_, rule_number=_, protocol=_, rule_action=_, egress=_
-    )
+    client.create_network_acl_entry()
     client.create_network_acl_entry(**_request(CreateNetworkAclEntryInputDict))
     client.create_network_acl_entry(_request(CreateNetworkAclEntryInput))
     client.create_network_acl_entry(_request(CreateNetworkAclEntryInputDict))
-    client.create_networking_flex_cost_allocation_policy(network_resource_type=_)
+    client.create_networking_flex_cost_allocation_policy()
     client.create_networking_flex_cost_allocation_policy(
         **_request(CreateNetworkingFlexCostAllocationPolicyInputDict)
     )
@@ -16641,15 +15388,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_network_insights_access_scope(
         _request(CreateNetworkInsightsAccessScopeInputDict)
     )
-    client.create_network_insights_path(source=_, protocol=_)
+    client.create_network_insights_path()
     client.create_network_insights_path(**_request(CreateNetworkInsightsPathInputDict))
     client.create_network_insights_path(_request(CreateNetworkInsightsPathInput))
     client.create_network_insights_path(_request(CreateNetworkInsightsPathInputDict))
-    client.create_network_interface(subnet_id=_)
+    client.create_network_interface()
     client.create_network_interface(**_request(CreateNetworkInterfaceInputDict))
     client.create_network_interface(_request(CreateNetworkInterfaceInput))
     client.create_network_interface(_request(CreateNetworkInterfaceInputDict))
-    client.create_network_interface_permission(network_interface_id=_, permission=_)
+    client.create_network_interface_permission()
     client.create_network_interface_permission(
         **_request(CreateNetworkInterfacePermissionInputDict)
     )
@@ -16667,7 +15414,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_public_ipv4_pool(**_request(CreatePublicIpv4PoolInputDict))
     client.create_public_ipv4_pool(_request(CreatePublicIpv4PoolInput))
     client.create_public_ipv4_pool(_request(CreatePublicIpv4PoolInputDict))
-    client.create_replace_root_volume_task(instance_id=_)
+    client.create_replace_root_volume_task()
     client.create_replace_root_volume_task(
         **_request(CreateReplaceRootVolumeTaskInputDict)
     )
@@ -16675,9 +15422,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_replace_root_volume_task(
         _request(CreateReplaceRootVolumeTaskInputDict)
     )
-    client.create_reserved_instances_listing(
-        reserved_instances_id=_, instance_count=_, price_schedules=_, client_token=_
-    )
+    client.create_reserved_instances_listing()
     client.create_reserved_instances_listing(
         **_request(CreateReservedInstancesListingInputDict)
     )
@@ -16687,43 +15432,39 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_reserved_instances_listing(
         _request(CreateReservedInstancesListingInputDict)
     )
-    client.create_restore_image_task(bucket=_, object_key=_)
+    client.create_restore_image_task()
     client.create_restore_image_task(**_request(CreateRestoreImageTaskInputDict))
     client.create_restore_image_task(_request(CreateRestoreImageTaskInput))
     client.create_restore_image_task(_request(CreateRestoreImageTaskInputDict))
-    client.create_route(route_table_id=_)
+    client.create_route()
     client.create_route(**_request(CreateRouteInputDict))
     client.create_route(_request(CreateRouteInput))
     client.create_route(_request(CreateRouteInputDict))
-    client.create_route_server(amazon_side_asn=_)
+    client.create_route_server()
     client.create_route_server(**_request(CreateRouteServerInputDict))
     client.create_route_server(_request(CreateRouteServerInput))
     client.create_route_server(_request(CreateRouteServerInputDict))
-    client.create_route_server_endpoint(route_server_id=_, subnet_id=_)
+    client.create_route_server_endpoint()
     client.create_route_server_endpoint(**_request(CreateRouteServerEndpointInputDict))
     client.create_route_server_endpoint(_request(CreateRouteServerEndpointInput))
     client.create_route_server_endpoint(_request(CreateRouteServerEndpointInputDict))
-    client.create_route_server_peer(
-        route_server_endpoint_id=_, peer_address=_, bgp_options=_
-    )
+    client.create_route_server_peer()
     client.create_route_server_peer(**_request(CreateRouteServerPeerInputDict))
     client.create_route_server_peer(_request(CreateRouteServerPeerInput))
     client.create_route_server_peer(_request(CreateRouteServerPeerInputDict))
-    client.create_route_table(vpc_id=_)
+    client.create_route_table()
     client.create_route_table(**_request(CreateRouteTableInputDict))
     client.create_route_table(_request(CreateRouteTableInput))
     client.create_route_table(_request(CreateRouteTableInputDict))
-    client.create_secondary_network(network_type=_)
+    client.create_secondary_network()
     client.create_secondary_network(**_request(CreateSecondaryNetworkInputDict))
     client.create_secondary_network(_request(CreateSecondaryNetworkInput))
     client.create_secondary_network(_request(CreateSecondaryNetworkInputDict))
-    client.create_secondary_network_acl(secondary_network_id=_)
+    client.create_secondary_network_acl()
     client.create_secondary_network_acl(**_request(CreateSecondaryNetworkAclInputDict))
     client.create_secondary_network_acl(_request(CreateSecondaryNetworkAclInput))
     client.create_secondary_network_acl(_request(CreateSecondaryNetworkAclInputDict))
-    client.create_secondary_network_acl_association(
-        secondary_network_acl_id=_, secondary_subnet_id=_
-    )
+    client.create_secondary_network_acl_association()
     client.create_secondary_network_acl_association(
         **_request(CreateSecondaryNetworkAclAssociationInputDict)
     )
@@ -16733,7 +15474,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_secondary_network_acl_association(
         _request(CreateSecondaryNetworkAclAssociationInputDict)
     )
-    client.create_secondary_network_acl_entries(entries=_, secondary_network_acl_id=_)
+    client.create_secondary_network_acl_entries()
     client.create_secondary_network_acl_entries(
         **_request(CreateSecondaryNetworkAclEntriesInputDict)
     )
@@ -16743,23 +15484,23 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_secondary_network_acl_entries(
         _request(CreateSecondaryNetworkAclEntriesInputDict)
     )
-    client.create_secondary_subnet(secondary_network_id=_)
+    client.create_secondary_subnet()
     client.create_secondary_subnet(**_request(CreateSecondarySubnetInputDict))
     client.create_secondary_subnet(_request(CreateSecondarySubnetInput))
     client.create_secondary_subnet(_request(CreateSecondarySubnetInputDict))
-    client.create_security_group(description=_, group_name=_)
+    client.create_security_group()
     client.create_security_group(**_request(CreateSecurityGroupInputDict))
     client.create_security_group(_request(CreateSecurityGroupInput))
     client.create_security_group(_request(CreateSecurityGroupInputDict))
-    client.create_snapshot(volume_id=_)
+    client.create_snapshot()
     client.create_snapshot(**_request(CreateSnapshotInputDict))
     client.create_snapshot(_request(CreateSnapshotInput))
     client.create_snapshot(_request(CreateSnapshotInputDict))
-    client.create_snapshots(instance_specification=_)
+    client.create_snapshots()
     client.create_snapshots(**_request(CreateSnapshotsInputDict))
     client.create_snapshots(_request(CreateSnapshotsInput))
     client.create_snapshots(_request(CreateSnapshotsInputDict))
-    client.create_spot_datafeed_subscription(bucket=_)
+    client.create_spot_datafeed_subscription()
     client.create_spot_datafeed_subscription(
         **_request(CreateSpotDatafeedSubscriptionInputDict)
     )
@@ -16769,15 +15510,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_spot_datafeed_subscription(
         _request(CreateSpotDatafeedSubscriptionInputDict)
     )
-    client.create_store_image_task(image_id=_, bucket=_)
+    client.create_store_image_task()
     client.create_store_image_task(**_request(CreateStoreImageTaskInputDict))
     client.create_store_image_task(_request(CreateStoreImageTaskInput))
     client.create_store_image_task(_request(CreateStoreImageTaskInputDict))
-    client.create_subnet(vpc_id=_)
+    client.create_subnet()
     client.create_subnet(**_request(CreateSubnetInputDict))
     client.create_subnet(_request(CreateSubnetInput))
     client.create_subnet(_request(CreateSubnetInputDict))
-    client.create_subnet_cidr_reservation(subnet_id=_, cidr=_, reservation_type=_)
+    client.create_subnet_cidr_reservation()
     client.create_subnet_cidr_reservation(
         **_request(CreateSubnetCidrReservationInputDict)
     )
@@ -16785,7 +15526,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_subnet_cidr_reservation(
         _request(CreateSubnetCidrReservationInputDict)
     )
-    client.create_tags(resources=_, tags=_)
+    client.create_tags()
     client.create_tags(**_request(CreateTagsInputDict))
     client.create_tags(_request(CreateTagsInput))
     client.create_tags(_request(CreateTagsInputDict))
@@ -16793,14 +15534,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_traffic_mirror_filter(**_request(CreateTrafficMirrorFilterInputDict))
     client.create_traffic_mirror_filter(_request(CreateTrafficMirrorFilterInput))
     client.create_traffic_mirror_filter(_request(CreateTrafficMirrorFilterInputDict))
-    client.create_traffic_mirror_filter_rule(
-        traffic_mirror_filter_id=_,
-        traffic_direction=_,
-        rule_number=_,
-        rule_action=_,
-        destination_cidr_block=_,
-        source_cidr_block=_,
-    )
+    client.create_traffic_mirror_filter_rule()
     client.create_traffic_mirror_filter_rule(
         **_request(CreateTrafficMirrorFilterRuleInputDict)
     )
@@ -16810,12 +15544,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_traffic_mirror_filter_rule(
         _request(CreateTrafficMirrorFilterRuleInputDict)
     )
-    client.create_traffic_mirror_session(
-        network_interface_id=_,
-        traffic_mirror_target_id=_,
-        traffic_mirror_filter_id=_,
-        session_number=_,
-    )
+    client.create_traffic_mirror_session()
     client.create_traffic_mirror_session(
         **_request(CreateTrafficMirrorSessionInputDict)
     )
@@ -16829,9 +15558,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway(**_request(CreateTransitGatewayInputDict))
     client.create_transit_gateway(_request(CreateTransitGatewayInput))
     client.create_transit_gateway(_request(CreateTransitGatewayInputDict))
-    client.create_transit_gateway_connect(
-        transport_transit_gateway_attachment_id=_, options=_
-    )
+    client.create_transit_gateway_connect()
     client.create_transit_gateway_connect(
         **_request(CreateTransitGatewayConnectInputDict)
     )
@@ -16839,9 +15566,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_connect(
         _request(CreateTransitGatewayConnectInputDict)
     )
-    client.create_transit_gateway_connect_peer(
-        transit_gateway_attachment_id=_, peer_address=_, inside_cidr_blocks=_
-    )
+    client.create_transit_gateway_connect_peer()
     client.create_transit_gateway_connect_peer(
         **_request(CreateTransitGatewayConnectPeerInputDict)
     )
@@ -16851,7 +15576,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_connect_peer(
         _request(CreateTransitGatewayConnectPeerInputDict)
     )
-    client.create_transit_gateway_metering_policy(transit_gateway_id=_)
+    client.create_transit_gateway_metering_policy()
     client.create_transit_gateway_metering_policy(
         **_request(CreateTransitGatewayMeteringPolicyInputDict)
     )
@@ -16861,9 +15586,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_metering_policy(
         _request(CreateTransitGatewayMeteringPolicyInputDict)
     )
-    client.create_transit_gateway_metering_policy_entry(
-        transit_gateway_metering_policy_id=_, policy_rule_number=_, metered_account=_
-    )
+    client.create_transit_gateway_metering_policy_entry()
     client.create_transit_gateway_metering_policy_entry(
         **_request(CreateTransitGatewayMeteringPolicyEntryInputDict)
     )
@@ -16873,7 +15596,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_metering_policy_entry(
         _request(CreateTransitGatewayMeteringPolicyEntryInputDict)
     )
-    client.create_transit_gateway_multicast_domain(transit_gateway_id=_)
+    client.create_transit_gateway_multicast_domain()
     client.create_transit_gateway_multicast_domain(
         **_request(CreateTransitGatewayMulticastDomainInputDict)
     )
@@ -16883,9 +15606,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_multicast_domain(
         _request(CreateTransitGatewayMulticastDomainInputDict)
     )
-    client.create_transit_gateway_network_function_attachment(
-        transit_gateway_id=_, service_name=_
-    )
+    client.create_transit_gateway_network_function_attachment()
     client.create_transit_gateway_network_function_attachment(
         **_request(CreateTransitGatewayNetworkFunctionAttachmentInputDict)
     )
@@ -16895,12 +15616,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_network_function_attachment(
         _request(CreateTransitGatewayNetworkFunctionAttachmentInputDict)
     )
-    client.create_transit_gateway_peering_attachment(
-        transit_gateway_id=_,
-        peer_transit_gateway_id=_,
-        peer_account_id=_,
-        peer_region=_,
-    )
+    client.create_transit_gateway_peering_attachment()
     client.create_transit_gateway_peering_attachment(
         **_request(CreateTransitGatewayPeeringAttachmentInputDict)
     )
@@ -16910,7 +15626,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_peering_attachment(
         _request(CreateTransitGatewayPeeringAttachmentInputDict)
     )
-    client.create_transit_gateway_policy_table(transit_gateway_id=_)
+    client.create_transit_gateway_policy_table()
     client.create_transit_gateway_policy_table(
         **_request(CreateTransitGatewayPolicyTableInputDict)
     )
@@ -16920,9 +15636,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_policy_table(
         _request(CreateTransitGatewayPolicyTableInputDict)
     )
-    client.create_transit_gateway_policy_table_entry(
-        transit_gateway_policy_table_id=_, policy_rule_number=_, target_route_table_id=_
-    )
+    client.create_transit_gateway_policy_table_entry()
     client.create_transit_gateway_policy_table_entry(
         **_request(CreateTransitGatewayPolicyTableEntryInputDict)
     )
@@ -16932,9 +15646,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_policy_table_entry(
         _request(CreateTransitGatewayPolicyTableEntryInputDict)
     )
-    client.create_transit_gateway_prefix_list_reference(
-        transit_gateway_route_table_id=_, prefix_list_id=_
-    )
+    client.create_transit_gateway_prefix_list_reference()
     client.create_transit_gateway_prefix_list_reference(
         **_request(CreateTransitGatewayPrefixListReferenceInputDict)
     )
@@ -16944,13 +15656,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_prefix_list_reference(
         _request(CreateTransitGatewayPrefixListReferenceInputDict)
     )
-    client.create_transit_gateway_route(
-        destination_cidr_block=_, transit_gateway_route_table_id=_
-    )
+    client.create_transit_gateway_route()
     client.create_transit_gateway_route(**_request(CreateTransitGatewayRouteInputDict))
     client.create_transit_gateway_route(_request(CreateTransitGatewayRouteInput))
     client.create_transit_gateway_route(_request(CreateTransitGatewayRouteInputDict))
-    client.create_transit_gateway_route_table(transit_gateway_id=_)
+    client.create_transit_gateway_route_table()
     client.create_transit_gateway_route_table(
         **_request(CreateTransitGatewayRouteTableInputDict)
     )
@@ -16960,9 +15670,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_route_table(
         _request(CreateTransitGatewayRouteTableInputDict)
     )
-    client.create_transit_gateway_route_table_announcement(
-        transit_gateway_route_table_id=_, peering_attachment_id=_
-    )
+    client.create_transit_gateway_route_table_announcement()
     client.create_transit_gateway_route_table_announcement(
         **_request(CreateTransitGatewayRouteTableAnnouncementInputDict)
     )
@@ -16972,9 +15680,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_route_table_announcement(
         _request(CreateTransitGatewayRouteTableAnnouncementInputDict)
     )
-    client.create_transit_gateway_vpc_attachment(
-        transit_gateway_id=_, vpc_id=_, subnet_ids=_
-    )
+    client.create_transit_gateway_vpc_attachment()
     client.create_transit_gateway_vpc_attachment(
         **_request(CreateTransitGatewayVpcAttachmentInputDict)
     )
@@ -16984,9 +15690,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_transit_gateway_vpc_attachment(
         _request(CreateTransitGatewayVpcAttachmentInputDict)
     )
-    client.create_verified_access_endpoint(
-        verified_access_group_id=_, endpoint_type=_, attachment_type=_
-    )
+    client.create_verified_access_endpoint()
     client.create_verified_access_endpoint(
         **_request(CreateVerifiedAccessEndpointInputDict)
     )
@@ -16994,7 +15698,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_verified_access_endpoint(
         _request(CreateVerifiedAccessEndpointInputDict)
     )
-    client.create_verified_access_group(verified_access_instance_id=_)
+    client.create_verified_access_group()
     client.create_verified_access_group(**_request(CreateVerifiedAccessGroupInputDict))
     client.create_verified_access_group(_request(CreateVerifiedAccessGroupInput))
     client.create_verified_access_group(_request(CreateVerifiedAccessGroupInputDict))
@@ -17006,9 +15710,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_verified_access_instance(
         _request(CreateVerifiedAccessInstanceInputDict)
     )
-    client.create_verified_access_trust_provider(
-        trust_provider_type=_, policy_reference_name=_
-    )
+    client.create_verified_access_trust_provider()
     client.create_verified_access_trust_provider(
         **_request(CreateVerifiedAccessTrustProviderInputDict)
     )
@@ -17018,7 +15720,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_verified_access_trust_provider(
         _request(CreateVerifiedAccessTrustProviderInputDict)
     )
-    client.create_virtual_edge_network_gateway(secondary_network_id=_)
+    client.create_virtual_edge_network_gateway()
     client.create_virtual_edge_network_gateway(
         **_request(CreateVirtualEdgeNetworkGatewayInputDict)
     )
@@ -17028,9 +15730,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_virtual_edge_network_gateway(
         _request(CreateVirtualEdgeNetworkGatewayInputDict)
     )
-    client.create_virtual_edge_network_gateway_allowed_advertisement(
-        virtual_edge_network_gateway_id=_
-    )
+    client.create_virtual_edge_network_gateway_allowed_advertisement()
     client.create_virtual_edge_network_gateway_allowed_advertisement(
         **_request(CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict)
     )
@@ -17040,9 +15740,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_virtual_edge_network_gateway_allowed_advertisement(
         _request(CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict)
     )
-    client.create_virtual_edge_network_gateway_routes(
-        virtual_edge_network_gateway_route_table_id=_, routes=_
-    )
+    client.create_virtual_edge_network_gateway_routes()
     client.create_virtual_edge_network_gateway_routes(
         **_request(CreateVirtualEdgeNetworkGatewayRoutesInputDict)
     )
@@ -17052,9 +15750,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_virtual_edge_network_gateway_routes(
         _request(CreateVirtualEdgeNetworkGatewayRoutesInputDict)
     )
-    client.create_virtual_edge_network_gateway_route_table(
-        virtual_edge_network_gateway_id=_
-    )
+    client.create_virtual_edge_network_gateway_route_table()
     client.create_virtual_edge_network_gateway_route_table(
         **_request(CreateVirtualEdgeNetworkGatewayRouteTableInputDict)
     )
@@ -17064,9 +15760,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_virtual_edge_network_gateway_route_table(
         _request(CreateVirtualEdgeNetworkGatewayRouteTableInputDict)
     )
-    client.create_virtual_edge_network_gateway_route_table_association(
-        virtual_edge_network_gateway_route_table_id=_, secondary_subnet_id=_
-    )
+    client.create_virtual_edge_network_gateway_route_table_association()
     client.create_virtual_edge_network_gateway_route_table_association(
         **_request(CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict)
     )
@@ -17076,9 +15770,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_virtual_edge_network_gateway_route_table_association(
         _request(CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict)
     )
-    client.create_virtual_edge_network_route_server_peer(
-        amazon_side_asn=_, bgp_options=_, secondary_subnet_id=_
-    )
+    client.create_virtual_edge_network_route_server_peer()
     client.create_virtual_edge_network_route_server_peer(
         **_request(CreateVirtualEdgeNetworkRouteServerPeerInputDict)
     )
@@ -17096,7 +15788,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_vpc(**_request(CreateVpcInputDict))
     client.create_vpc(_request(CreateVpcInput))
     client.create_vpc(_request(CreateVpcInputDict))
-    client.create_vpc_block_public_access_exclusion(internet_gateway_exclusion_mode=_)
+    client.create_vpc_block_public_access_exclusion()
     client.create_vpc_block_public_access_exclusion(
         **_request(CreateVpcBlockPublicAccessExclusionInputDict)
     )
@@ -17106,19 +15798,17 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_vpc_block_public_access_exclusion(
         _request(CreateVpcBlockPublicAccessExclusionInputDict)
     )
-    client.create_vpc_encryption_control(vpc_id=_)
+    client.create_vpc_encryption_control()
     client.create_vpc_encryption_control(
         **_request(CreateVpcEncryptionControlInputDict)
     )
     client.create_vpc_encryption_control(_request(CreateVpcEncryptionControlInput))
     client.create_vpc_encryption_control(_request(CreateVpcEncryptionControlInputDict))
-    client.create_vpc_endpoint(vpc_id=_)
+    client.create_vpc_endpoint()
     client.create_vpc_endpoint(**_request(CreateVpcEndpointInputDict))
     client.create_vpc_endpoint(_request(CreateVpcEndpointInput))
     client.create_vpc_endpoint(_request(CreateVpcEndpointInputDict))
-    client.create_vpc_endpoint_connection_notification(
-        connection_notification_arn=_, connection_events=_
-    )
+    client.create_vpc_endpoint_connection_notification()
     client.create_vpc_endpoint_connection_notification(
         **_request(CreateVpcEndpointConnectionNotificationInputDict)
     )
@@ -17138,29 +15828,29 @@ def check_sync_calls(client: EC2Client) -> None:
     client.create_vpc_endpoint_service_configuration(
         _request(CreateVpcEndpointServiceConfigurationInputDict)
     )
-    client.create_vpc_peering_connection(vpc_id=_)
+    client.create_vpc_peering_connection()
     client.create_vpc_peering_connection(
         **_request(CreateVpcPeeringConnectionInputDict)
     )
     client.create_vpc_peering_connection(_request(CreateVpcPeeringConnectionInput))
     client.create_vpc_peering_connection(_request(CreateVpcPeeringConnectionInputDict))
-    client.create_vpn_concentrator(type=_)
+    client.create_vpn_concentrator()
     client.create_vpn_concentrator(**_request(CreateVpnConcentratorInputDict))
     client.create_vpn_concentrator(_request(CreateVpnConcentratorInput))
     client.create_vpn_concentrator(_request(CreateVpnConcentratorInputDict))
-    client.create_vpn_connection(customer_gateway_id=_, type=_)
+    client.create_vpn_connection()
     client.create_vpn_connection(**_request(CreateVpnConnectionInputDict))
     client.create_vpn_connection(_request(CreateVpnConnectionInput))
     client.create_vpn_connection(_request(CreateVpnConnectionInputDict))
-    client.create_vpn_connection_route(destination_cidr_block=_, vpn_connection_id=_)
+    client.create_vpn_connection_route()
     client.create_vpn_connection_route(**_request(CreateVpnConnectionRouteInputDict))
     client.create_vpn_connection_route(_request(CreateVpnConnectionRouteInput))
     client.create_vpn_connection_route(_request(CreateVpnConnectionRouteInputDict))
-    client.create_vpn_gateway(type=_)
+    client.create_vpn_gateway()
     client.create_vpn_gateway(**_request(CreateVpnGatewayInputDict))
     client.create_vpn_gateway(_request(CreateVpnGatewayInput))
     client.create_vpn_gateway(_request(CreateVpnGatewayInputDict))
-    client.delete_application_status_check(application_status_check_id=_)
+    client.delete_application_status_check()
     client.delete_application_status_check(
         **_request(DeleteApplicationStatusCheckInputDict)
     )
@@ -17168,7 +15858,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_application_status_check(
         _request(DeleteApplicationStatusCheckInputDict)
     )
-    client.delete_capacity_manager_data_export(capacity_manager_data_export_id=_)
+    client.delete_capacity_manager_data_export()
     client.delete_capacity_manager_data_export(
         **_request(DeleteCapacityManagerDataExportInputDict)
     )
@@ -17178,15 +15868,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_capacity_manager_data_export(
         _request(DeleteCapacityManagerDataExportInputDict)
     )
-    client.delete_carrier_gateway(carrier_gateway_id=_)
+    client.delete_carrier_gateway()
     client.delete_carrier_gateway(**_request(DeleteCarrierGatewayInputDict))
     client.delete_carrier_gateway(_request(DeleteCarrierGatewayInput))
     client.delete_carrier_gateway(_request(DeleteCarrierGatewayInputDict))
-    client.delete_client_vpn_endpoint(client_vpn_endpoint_id=_)
+    client.delete_client_vpn_endpoint()
     client.delete_client_vpn_endpoint(**_request(DeleteClientVpnEndpointInputDict))
     client.delete_client_vpn_endpoint(_request(DeleteClientVpnEndpointInput))
     client.delete_client_vpn_endpoint(_request(DeleteClientVpnEndpointInputDict))
-    client.delete_client_vpn_endpoint_authorization_policy(client_vpn_endpoint_id=_)
+    client.delete_client_vpn_endpoint_authorization_policy()
     client.delete_client_vpn_endpoint_authorization_policy(
         **_request(DeleteClientVpnEndpointAuthorizationPolicyInputDict)
     )
@@ -17196,27 +15886,27 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_client_vpn_endpoint_authorization_policy(
         _request(DeleteClientVpnEndpointAuthorizationPolicyInputDict)
     )
-    client.delete_client_vpn_route(client_vpn_endpoint_id=_, destination_cidr_block=_)
+    client.delete_client_vpn_route()
     client.delete_client_vpn_route(**_request(DeleteClientVpnRouteInputDict))
     client.delete_client_vpn_route(_request(DeleteClientVpnRouteInput))
     client.delete_client_vpn_route(_request(DeleteClientVpnRouteInputDict))
-    client.delete_coip_cidr(cidr=_, coip_pool_id=_)
+    client.delete_coip_cidr()
     client.delete_coip_cidr(**_request(DeleteCoipCidrInputDict))
     client.delete_coip_cidr(_request(DeleteCoipCidrInput))
     client.delete_coip_cidr(_request(DeleteCoipCidrInputDict))
-    client.delete_coip_pool(coip_pool_id=_)
+    client.delete_coip_pool()
     client.delete_coip_pool(**_request(DeleteCoipPoolInputDict))
     client.delete_coip_pool(_request(DeleteCoipPoolInput))
     client.delete_coip_pool(_request(DeleteCoipPoolInputDict))
-    client.delete_customer_gateway(customer_gateway_id=_)
+    client.delete_customer_gateway()
     client.delete_customer_gateway(**_request(DeleteCustomerGatewayInputDict))
     client.delete_customer_gateway(_request(DeleteCustomerGatewayInput))
     client.delete_customer_gateway(_request(DeleteCustomerGatewayInputDict))
-    client.delete_dhcp_options(dhcp_options_id=_)
+    client.delete_dhcp_options()
     client.delete_dhcp_options(**_request(DeleteDhcpOptionsInputDict))
     client.delete_dhcp_options(_request(DeleteDhcpOptionsInput))
     client.delete_dhcp_options(_request(DeleteDhcpOptionsInputDict))
-    client.delete_egress_only_internet_gateway(egress_only_internet_gateway_id=_)
+    client.delete_egress_only_internet_gateway()
     client.delete_egress_only_internet_gateway(
         **_request(DeleteEgressOnlyInternetGatewayInputDict)
     )
@@ -17226,23 +15916,23 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_egress_only_internet_gateway(
         _request(DeleteEgressOnlyInternetGatewayInputDict)
     )
-    client.delete_fleets(fleet_ids=_, terminate_instances=_)
+    client.delete_fleets()
     client.delete_fleets(**_request(DeleteFleetsInputDict))
     client.delete_fleets(_request(DeleteFleetsInput))
     client.delete_fleets(_request(DeleteFleetsInputDict))
-    client.delete_flow_logs(flow_log_ids=_)
+    client.delete_flow_logs()
     client.delete_flow_logs(**_request(DeleteFlowLogsInputDict))
     client.delete_flow_logs(_request(DeleteFlowLogsInput))
     client.delete_flow_logs(_request(DeleteFlowLogsInputDict))
-    client.delete_fpga_image(fpga_image_id=_)
+    client.delete_fpga_image()
     client.delete_fpga_image(**_request(DeleteFpgaImageInputDict))
     client.delete_fpga_image(_request(DeleteFpgaImageInput))
     client.delete_fpga_image(_request(DeleteFpgaImageInputDict))
-    client.delete_image_usage_report(report_id=_)
+    client.delete_image_usage_report()
     client.delete_image_usage_report(**_request(DeleteImageUsageReportInputDict))
     client.delete_image_usage_report(_request(DeleteImageUsageReportInput))
     client.delete_image_usage_report(_request(DeleteImageUsageReportInputDict))
-    client.delete_instance_connect_endpoint(instance_connect_endpoint_id=_)
+    client.delete_instance_connect_endpoint()
     client.delete_instance_connect_endpoint(
         **_request(DeleteInstanceConnectEndpointInputDict)
     )
@@ -17252,21 +15942,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_instance_connect_endpoint(
         _request(DeleteInstanceConnectEndpointInputDict)
     )
-    client.delete_instance_event_window(instance_event_window_id=_)
+    client.delete_instance_event_window()
     client.delete_instance_event_window(**_request(DeleteInstanceEventWindowInputDict))
     client.delete_instance_event_window(_request(DeleteInstanceEventWindowInput))
     client.delete_instance_event_window(_request(DeleteInstanceEventWindowInputDict))
-    client.delete_internet_gateway(internet_gateway_id=_)
+    client.delete_internet_gateway()
     client.delete_internet_gateway(**_request(DeleteInternetGatewayInputDict))
     client.delete_internet_gateway(_request(DeleteInternetGatewayInput))
     client.delete_internet_gateway(_request(DeleteInternetGatewayInputDict))
-    client.delete_ipam(ipam_id=_)
+    client.delete_ipam()
     client.delete_ipam(**_request(DeleteIpamInputDict))
     client.delete_ipam(_request(DeleteIpamInput))
     client.delete_ipam(_request(DeleteIpamInputDict))
-    client.delete_ipam_external_resource_verification_token(
-        ipam_external_resource_verification_token_id=_
-    )
+    client.delete_ipam_external_resource_verification_token()
     client.delete_ipam_external_resource_verification_token(
         **_request(DeleteIpamExternalResourceVerificationTokenInputDict)
     )
@@ -17276,9 +15964,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_ipam_external_resource_verification_token(
         _request(DeleteIpamExternalResourceVerificationTokenInputDict)
     )
-    client.delete_ipam_internet_registry_association(
-        ipam_internet_registry_association_id=_
-    )
+    client.delete_ipam_internet_registry_association()
     client.delete_ipam_internet_registry_association(
         **_request(DeleteIpamInternetRegistryAssociationInputDict)
     )
@@ -17288,15 +15974,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_ipam_internet_registry_association(
         _request(DeleteIpamInternetRegistryAssociationInputDict)
     )
-    client.delete_ipam_policy(ipam_policy_id=_)
+    client.delete_ipam_policy()
     client.delete_ipam_policy(**_request(DeleteIpamPolicyInputDict))
     client.delete_ipam_policy(_request(DeleteIpamPolicyInput))
     client.delete_ipam_policy(_request(DeleteIpamPolicyInputDict))
-    client.delete_ipam_pool(ipam_pool_id=_)
+    client.delete_ipam_pool()
     client.delete_ipam_pool(**_request(DeleteIpamPoolInputDict))
     client.delete_ipam_pool(_request(DeleteIpamPoolInput))
     client.delete_ipam_pool(_request(DeleteIpamPoolInputDict))
-    client.delete_ipam_prefix_list_resolver(ipam_prefix_list_resolver_id=_)
+    client.delete_ipam_prefix_list_resolver()
     client.delete_ipam_prefix_list_resolver(
         **_request(DeleteIpamPrefixListResolverInputDict)
     )
@@ -17304,9 +15990,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_ipam_prefix_list_resolver(
         _request(DeleteIpamPrefixListResolverInputDict)
     )
-    client.delete_ipam_prefix_list_resolver_target(
-        ipam_prefix_list_resolver_target_id=_
-    )
+    client.delete_ipam_prefix_list_resolver_target()
     client.delete_ipam_prefix_list_resolver_target(
         **_request(DeleteIpamPrefixListResolverTargetInputDict)
     )
@@ -17316,7 +16000,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_ipam_prefix_list_resolver_target(
         _request(DeleteIpamPrefixListResolverTargetInputDict)
     )
-    client.delete_ipam_resource_discovery(ipam_resource_discovery_id=_)
+    client.delete_ipam_resource_discovery()
     client.delete_ipam_resource_discovery(
         **_request(DeleteIpamResourceDiscoveryInputDict)
     )
@@ -17324,9 +16008,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_ipam_resource_discovery(
         _request(DeleteIpamResourceDiscoveryInputDict)
     )
-    client.delete_ipam_routing_policy_registration(
-        ipam_internet_registry_association_id=_, cidr=_
-    )
+    client.delete_ipam_routing_policy_registration()
     client.delete_ipam_routing_policy_registration(
         **_request(DeleteIpamRoutingPolicyRegistrationInputDict)
     )
@@ -17336,7 +16018,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_ipam_routing_policy_registration(
         _request(DeleteIpamRoutingPolicyRegistrationInputDict)
     )
-    client.delete_ipam_scope(ipam_scope_id=_)
+    client.delete_ipam_scope()
     client.delete_ipam_scope(**_request(DeleteIpamScopeInputDict))
     client.delete_ipam_scope(_request(DeleteIpamScopeInput))
     client.delete_ipam_scope(_request(DeleteIpamScopeInputDict))
@@ -17348,7 +16030,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_launch_template(**_request(DeleteLaunchTemplateInputDict))
     client.delete_launch_template(_request(DeleteLaunchTemplateInput))
     client.delete_launch_template(_request(DeleteLaunchTemplateInputDict))
-    client.delete_launch_template_versions(versions=_)
+    client.delete_launch_template_versions()
     client.delete_launch_template_versions(
         **_request(DeleteLaunchTemplateVersionsInputDict)
     )
@@ -17356,11 +16038,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_launch_template_versions(
         _request(DeleteLaunchTemplateVersionsInputDict)
     )
-    client.delete_local_gateway_route(local_gateway_route_table_id=_)
+    client.delete_local_gateway_route()
     client.delete_local_gateway_route(**_request(DeleteLocalGatewayRouteInputDict))
     client.delete_local_gateway_route(_request(DeleteLocalGatewayRouteInput))
     client.delete_local_gateway_route(_request(DeleteLocalGatewayRouteInputDict))
-    client.delete_local_gateway_route_table(local_gateway_route_table_id=_)
+    client.delete_local_gateway_route_table()
     client.delete_local_gateway_route_table(
         **_request(DeleteLocalGatewayRouteTableInputDict)
     )
@@ -17368,9 +16050,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_local_gateway_route_table(
         _request(DeleteLocalGatewayRouteTableInputDict)
     )
-    client.delete_local_gateway_route_table_virtual_interface_group_association(
-        local_gateway_route_table_virtual_interface_group_association_id=_
-    )
+    client.delete_local_gateway_route_table_virtual_interface_group_association()
     client.delete_local_gateway_route_table_virtual_interface_group_association(
         **_request(
             DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict
@@ -17382,9 +16062,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_local_gateway_route_table_virtual_interface_group_association(
         _request(DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict)
     )
-    client.delete_local_gateway_route_table_vpc_association(
-        local_gateway_route_table_vpc_association_id=_
-    )
+    client.delete_local_gateway_route_table_vpc_association()
     client.delete_local_gateway_route_table_vpc_association(
         **_request(DeleteLocalGatewayRouteTableVpcAssociationInputDict)
     )
@@ -17394,7 +16072,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_local_gateway_route_table_vpc_association(
         _request(DeleteLocalGatewayRouteTableVpcAssociationInputDict)
     )
-    client.delete_local_gateway_virtual_interface(local_gateway_virtual_interface_id=_)
+    client.delete_local_gateway_virtual_interface()
     client.delete_local_gateway_virtual_interface(
         **_request(DeleteLocalGatewayVirtualInterfaceInputDict)
     )
@@ -17404,9 +16082,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_local_gateway_virtual_interface(
         _request(DeleteLocalGatewayVirtualInterfaceInputDict)
     )
-    client.delete_local_gateway_virtual_interface_group(
-        local_gateway_virtual_interface_group_id=_
-    )
+    client.delete_local_gateway_virtual_interface_group()
     client.delete_local_gateway_virtual_interface_group(
         **_request(DeleteLocalGatewayVirtualInterfaceGroupInputDict)
     )
@@ -17416,27 +16092,27 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_local_gateway_virtual_interface_group(
         _request(DeleteLocalGatewayVirtualInterfaceGroupInputDict)
     )
-    client.delete_managed_prefix_list(prefix_list_id=_)
+    client.delete_managed_prefix_list()
     client.delete_managed_prefix_list(**_request(DeleteManagedPrefixListInputDict))
     client.delete_managed_prefix_list(_request(DeleteManagedPrefixListInput))
     client.delete_managed_prefix_list(_request(DeleteManagedPrefixListInputDict))
-    client.delete_metric_category(metric_category_id=_)
+    client.delete_metric_category()
     client.delete_metric_category(**_request(DeleteMetricCategoryInputDict))
     client.delete_metric_category(_request(DeleteMetricCategoryInput))
     client.delete_metric_category(_request(DeleteMetricCategoryInputDict))
-    client.delete_nat_gateway(nat_gateway_id=_)
+    client.delete_nat_gateway()
     client.delete_nat_gateway(**_request(DeleteNatGatewayInputDict))
     client.delete_nat_gateway(_request(DeleteNatGatewayInput))
     client.delete_nat_gateway(_request(DeleteNatGatewayInputDict))
-    client.delete_network_acl(network_acl_id=_)
+    client.delete_network_acl()
     client.delete_network_acl(**_request(DeleteNetworkAclInputDict))
     client.delete_network_acl(_request(DeleteNetworkAclInput))
     client.delete_network_acl(_request(DeleteNetworkAclInputDict))
-    client.delete_network_acl_entry(network_acl_id=_, rule_number=_, egress=_)
+    client.delete_network_acl_entry()
     client.delete_network_acl_entry(**_request(DeleteNetworkAclEntryInputDict))
     client.delete_network_acl_entry(_request(DeleteNetworkAclEntryInput))
     client.delete_network_acl_entry(_request(DeleteNetworkAclEntryInputDict))
-    client.delete_networking_flex_cost_allocation_policies(fca_policy_ids=_)
+    client.delete_networking_flex_cost_allocation_policies()
     client.delete_networking_flex_cost_allocation_policies(
         **_request(DeleteNetworkingFlexCostAllocationPoliciesInputDict)
     )
@@ -17446,7 +16122,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_networking_flex_cost_allocation_policies(
         _request(DeleteNetworkingFlexCostAllocationPoliciesInputDict)
     )
-    client.delete_network_insights_access_scope(network_insights_access_scope_id=_)
+    client.delete_network_insights_access_scope()
     client.delete_network_insights_access_scope(
         **_request(DeleteNetworkInsightsAccessScopeInputDict)
     )
@@ -17456,9 +16132,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_network_insights_access_scope(
         _request(DeleteNetworkInsightsAccessScopeInputDict)
     )
-    client.delete_network_insights_access_scope_analysis(
-        network_insights_access_scope_analysis_id=_
-    )
+    client.delete_network_insights_access_scope_analysis()
     client.delete_network_insights_access_scope_analysis(
         **_request(DeleteNetworkInsightsAccessScopeAnalysisInputDict)
     )
@@ -17468,7 +16142,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_network_insights_access_scope_analysis(
         _request(DeleteNetworkInsightsAccessScopeAnalysisInputDict)
     )
-    client.delete_network_insights_analysis(network_insights_analysis_id=_)
+    client.delete_network_insights_analysis()
     client.delete_network_insights_analysis(
         **_request(DeleteNetworkInsightsAnalysisInputDict)
     )
@@ -17478,15 +16152,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_network_insights_analysis(
         _request(DeleteNetworkInsightsAnalysisInputDict)
     )
-    client.delete_network_insights_path(network_insights_path_id=_)
+    client.delete_network_insights_path()
     client.delete_network_insights_path(**_request(DeleteNetworkInsightsPathInputDict))
     client.delete_network_insights_path(_request(DeleteNetworkInsightsPathInput))
     client.delete_network_insights_path(_request(DeleteNetworkInsightsPathInputDict))
-    client.delete_network_interface(network_interface_id=_)
+    client.delete_network_interface()
     client.delete_network_interface(**_request(DeleteNetworkInterfaceInputDict))
     client.delete_network_interface(_request(DeleteNetworkInterfaceInput))
     client.delete_network_interface(_request(DeleteNetworkInterfaceInputDict))
-    client.delete_network_interface_permission(network_interface_permission_id=_)
+    client.delete_network_interface_permission()
     client.delete_network_interface_permission(
         **_request(DeleteNetworkInterfacePermissionInputDict)
     )
@@ -17496,15 +16170,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_network_interface_permission(
         _request(DeleteNetworkInterfacePermissionInputDict)
     )
-    client.delete_placement_group(group_name=_)
+    client.delete_placement_group()
     client.delete_placement_group(**_request(DeletePlacementGroupInputDict))
     client.delete_placement_group(_request(DeletePlacementGroupInput))
     client.delete_placement_group(_request(DeletePlacementGroupInputDict))
-    client.delete_public_ipv4_pool(pool_id=_)
+    client.delete_public_ipv4_pool()
     client.delete_public_ipv4_pool(**_request(DeletePublicIpv4PoolInputDict))
     client.delete_public_ipv4_pool(_request(DeletePublicIpv4PoolInput))
     client.delete_public_ipv4_pool(_request(DeletePublicIpv4PoolInputDict))
-    client.delete_queued_reserved_instances(reserved_instances_ids=_)
+    client.delete_queued_reserved_instances()
     client.delete_queued_reserved_instances(
         **_request(DeleteQueuedReservedInstancesInputDict)
     )
@@ -17514,37 +16188,35 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_queued_reserved_instances(
         _request(DeleteQueuedReservedInstancesInputDict)
     )
-    client.delete_route(route_table_id=_)
+    client.delete_route()
     client.delete_route(**_request(DeleteRouteInputDict))
     client.delete_route(_request(DeleteRouteInput))
     client.delete_route(_request(DeleteRouteInputDict))
-    client.delete_route_server(route_server_id=_)
+    client.delete_route_server()
     client.delete_route_server(**_request(DeleteRouteServerInputDict))
     client.delete_route_server(_request(DeleteRouteServerInput))
     client.delete_route_server(_request(DeleteRouteServerInputDict))
-    client.delete_route_server_endpoint(route_server_endpoint_id=_)
+    client.delete_route_server_endpoint()
     client.delete_route_server_endpoint(**_request(DeleteRouteServerEndpointInputDict))
     client.delete_route_server_endpoint(_request(DeleteRouteServerEndpointInput))
     client.delete_route_server_endpoint(_request(DeleteRouteServerEndpointInputDict))
-    client.delete_route_server_peer(route_server_peer_id=_)
+    client.delete_route_server_peer()
     client.delete_route_server_peer(**_request(DeleteRouteServerPeerInputDict))
     client.delete_route_server_peer(_request(DeleteRouteServerPeerInput))
     client.delete_route_server_peer(_request(DeleteRouteServerPeerInputDict))
-    client.delete_route_table(route_table_id=_)
+    client.delete_route_table()
     client.delete_route_table(**_request(DeleteRouteTableInputDict))
     client.delete_route_table(_request(DeleteRouteTableInput))
     client.delete_route_table(_request(DeleteRouteTableInputDict))
-    client.delete_secondary_network(secondary_network_id=_)
+    client.delete_secondary_network()
     client.delete_secondary_network(**_request(DeleteSecondaryNetworkInputDict))
     client.delete_secondary_network(_request(DeleteSecondaryNetworkInput))
     client.delete_secondary_network(_request(DeleteSecondaryNetworkInputDict))
-    client.delete_secondary_network_acl(secondary_network_acl_id=_)
+    client.delete_secondary_network_acl()
     client.delete_secondary_network_acl(**_request(DeleteSecondaryNetworkAclInputDict))
     client.delete_secondary_network_acl(_request(DeleteSecondaryNetworkAclInput))
     client.delete_secondary_network_acl(_request(DeleteSecondaryNetworkAclInputDict))
-    client.delete_secondary_network_acl_association(
-        secondary_network_acl_association_id=_
-    )
+    client.delete_secondary_network_acl_association()
     client.delete_secondary_network_acl_association(
         **_request(DeleteSecondaryNetworkAclAssociationInputDict)
     )
@@ -17554,7 +16226,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_secondary_network_acl_association(
         _request(DeleteSecondaryNetworkAclAssociationInputDict)
     )
-    client.delete_secondary_network_acl_entries(secondary_network_acl_id=_)
+    client.delete_secondary_network_acl_entries()
     client.delete_secondary_network_acl_entries(
         **_request(DeleteSecondaryNetworkAclEntriesInputDict)
     )
@@ -17564,7 +16236,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_secondary_network_acl_entries(
         _request(DeleteSecondaryNetworkAclEntriesInputDict)
     )
-    client.delete_secondary_subnet(secondary_subnet_id=_)
+    client.delete_secondary_subnet()
     client.delete_secondary_subnet(**_request(DeleteSecondarySubnetInputDict))
     client.delete_secondary_subnet(_request(DeleteSecondarySubnetInput))
     client.delete_secondary_subnet(_request(DeleteSecondarySubnetInputDict))
@@ -17572,7 +16244,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_security_group(**_request(DeleteSecurityGroupInputDict))
     client.delete_security_group(_request(DeleteSecurityGroupInput))
     client.delete_security_group(_request(DeleteSecurityGroupInputDict))
-    client.delete_snapshot(snapshot_id=_)
+    client.delete_snapshot()
     client.delete_snapshot(**_request(DeleteSnapshotInputDict))
     client.delete_snapshot(_request(DeleteSnapshotInput))
     client.delete_snapshot(_request(DeleteSnapshotInputDict))
@@ -17586,11 +16258,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_spot_datafeed_subscription(
         _request(DeleteSpotDatafeedSubscriptionInputDict)
     )
-    client.delete_subnet(subnet_id=_)
+    client.delete_subnet()
     client.delete_subnet(**_request(DeleteSubnetInputDict))
     client.delete_subnet(_request(DeleteSubnetInput))
     client.delete_subnet(_request(DeleteSubnetInputDict))
-    client.delete_subnet_cidr_reservation(subnet_cidr_reservation_id=_)
+    client.delete_subnet_cidr_reservation()
     client.delete_subnet_cidr_reservation(
         **_request(DeleteSubnetCidrReservationInputDict)
     )
@@ -17598,15 +16270,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_subnet_cidr_reservation(
         _request(DeleteSubnetCidrReservationInputDict)
     )
-    client.delete_tags(resources=_)
+    client.delete_tags()
     client.delete_tags(**_request(DeleteTagsInputDict))
     client.delete_tags(_request(DeleteTagsInput))
     client.delete_tags(_request(DeleteTagsInputDict))
-    client.delete_traffic_mirror_filter(traffic_mirror_filter_id=_)
+    client.delete_traffic_mirror_filter()
     client.delete_traffic_mirror_filter(**_request(DeleteTrafficMirrorFilterInputDict))
     client.delete_traffic_mirror_filter(_request(DeleteTrafficMirrorFilterInput))
     client.delete_traffic_mirror_filter(_request(DeleteTrafficMirrorFilterInputDict))
-    client.delete_traffic_mirror_filter_rule(traffic_mirror_filter_rule_id=_)
+    client.delete_traffic_mirror_filter_rule()
     client.delete_traffic_mirror_filter_rule(
         **_request(DeleteTrafficMirrorFilterRuleInputDict)
     )
@@ -17616,21 +16288,21 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_traffic_mirror_filter_rule(
         _request(DeleteTrafficMirrorFilterRuleInputDict)
     )
-    client.delete_traffic_mirror_session(traffic_mirror_session_id=_)
+    client.delete_traffic_mirror_session()
     client.delete_traffic_mirror_session(
         **_request(DeleteTrafficMirrorSessionInputDict)
     )
     client.delete_traffic_mirror_session(_request(DeleteTrafficMirrorSessionInput))
     client.delete_traffic_mirror_session(_request(DeleteTrafficMirrorSessionInputDict))
-    client.delete_traffic_mirror_target(traffic_mirror_target_id=_)
+    client.delete_traffic_mirror_target()
     client.delete_traffic_mirror_target(**_request(DeleteTrafficMirrorTargetInputDict))
     client.delete_traffic_mirror_target(_request(DeleteTrafficMirrorTargetInput))
     client.delete_traffic_mirror_target(_request(DeleteTrafficMirrorTargetInputDict))
-    client.delete_transit_gateway(transit_gateway_id=_)
+    client.delete_transit_gateway()
     client.delete_transit_gateway(**_request(DeleteTransitGatewayInputDict))
     client.delete_transit_gateway(_request(DeleteTransitGatewayInput))
     client.delete_transit_gateway(_request(DeleteTransitGatewayInputDict))
-    client.delete_transit_gateway_client_vpn_attachment(transit_gateway_attachment_id=_)
+    client.delete_transit_gateway_client_vpn_attachment()
     client.delete_transit_gateway_client_vpn_attachment(
         **_request(DeleteTransitGatewayClientVpnAttachmentInputDict)
     )
@@ -17640,7 +16312,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_client_vpn_attachment(
         _request(DeleteTransitGatewayClientVpnAttachmentInputDict)
     )
-    client.delete_transit_gateway_connect(transit_gateway_attachment_id=_)
+    client.delete_transit_gateway_connect()
     client.delete_transit_gateway_connect(
         **_request(DeleteTransitGatewayConnectInputDict)
     )
@@ -17648,7 +16320,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_connect(
         _request(DeleteTransitGatewayConnectInputDict)
     )
-    client.delete_transit_gateway_connect_peer(transit_gateway_connect_peer_id=_)
+    client.delete_transit_gateway_connect_peer()
     client.delete_transit_gateway_connect_peer(
         **_request(DeleteTransitGatewayConnectPeerInputDict)
     )
@@ -17658,7 +16330,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_connect_peer(
         _request(DeleteTransitGatewayConnectPeerInputDict)
     )
-    client.delete_transit_gateway_metering_policy(transit_gateway_metering_policy_id=_)
+    client.delete_transit_gateway_metering_policy()
     client.delete_transit_gateway_metering_policy(
         **_request(DeleteTransitGatewayMeteringPolicyInputDict)
     )
@@ -17668,9 +16340,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_metering_policy(
         _request(DeleteTransitGatewayMeteringPolicyInputDict)
     )
-    client.delete_transit_gateway_metering_policy_entry(
-        transit_gateway_metering_policy_id=_, policy_rule_number=_
-    )
+    client.delete_transit_gateway_metering_policy_entry()
     client.delete_transit_gateway_metering_policy_entry(
         **_request(DeleteTransitGatewayMeteringPolicyEntryInputDict)
     )
@@ -17680,9 +16350,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_metering_policy_entry(
         _request(DeleteTransitGatewayMeteringPolicyEntryInputDict)
     )
-    client.delete_transit_gateway_multicast_domain(
-        transit_gateway_multicast_domain_id=_
-    )
+    client.delete_transit_gateway_multicast_domain()
     client.delete_transit_gateway_multicast_domain(
         **_request(DeleteTransitGatewayMulticastDomainInputDict)
     )
@@ -17692,9 +16360,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_multicast_domain(
         _request(DeleteTransitGatewayMulticastDomainInputDict)
     )
-    client.delete_transit_gateway_network_function_attachment(
-        transit_gateway_attachment_id=_
-    )
+    client.delete_transit_gateway_network_function_attachment()
     client.delete_transit_gateway_network_function_attachment(
         **_request(DeleteTransitGatewayNetworkFunctionAttachmentInputDict)
     )
@@ -17704,7 +16370,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_network_function_attachment(
         _request(DeleteTransitGatewayNetworkFunctionAttachmentInputDict)
     )
-    client.delete_transit_gateway_peering_attachment(transit_gateway_attachment_id=_)
+    client.delete_transit_gateway_peering_attachment()
     client.delete_transit_gateway_peering_attachment(
         **_request(DeleteTransitGatewayPeeringAttachmentInputDict)
     )
@@ -17714,7 +16380,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_peering_attachment(
         _request(DeleteTransitGatewayPeeringAttachmentInputDict)
     )
-    client.delete_transit_gateway_policy_table(transit_gateway_policy_table_id=_)
+    client.delete_transit_gateway_policy_table()
     client.delete_transit_gateway_policy_table(
         **_request(DeleteTransitGatewayPolicyTableInputDict)
     )
@@ -17724,9 +16390,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_policy_table(
         _request(DeleteTransitGatewayPolicyTableInputDict)
     )
-    client.delete_transit_gateway_policy_table_entry(
-        transit_gateway_policy_table_id=_, policy_rule_number=_
-    )
+    client.delete_transit_gateway_policy_table_entry()
     client.delete_transit_gateway_policy_table_entry(
         **_request(DeleteTransitGatewayPolicyTableEntryInputDict)
     )
@@ -17736,9 +16400,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_policy_table_entry(
         _request(DeleteTransitGatewayPolicyTableEntryInputDict)
     )
-    client.delete_transit_gateway_prefix_list_reference(
-        transit_gateway_route_table_id=_, prefix_list_id=_
-    )
+    client.delete_transit_gateway_prefix_list_reference()
     client.delete_transit_gateway_prefix_list_reference(
         **_request(DeleteTransitGatewayPrefixListReferenceInputDict)
     )
@@ -17748,13 +16410,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_prefix_list_reference(
         _request(DeleteTransitGatewayPrefixListReferenceInputDict)
     )
-    client.delete_transit_gateway_route(
-        transit_gateway_route_table_id=_, destination_cidr_block=_
-    )
+    client.delete_transit_gateway_route()
     client.delete_transit_gateway_route(**_request(DeleteTransitGatewayRouteInputDict))
     client.delete_transit_gateway_route(_request(DeleteTransitGatewayRouteInput))
     client.delete_transit_gateway_route(_request(DeleteTransitGatewayRouteInputDict))
-    client.delete_transit_gateway_route_table(transit_gateway_route_table_id=_)
+    client.delete_transit_gateway_route_table()
     client.delete_transit_gateway_route_table(
         **_request(DeleteTransitGatewayRouteTableInputDict)
     )
@@ -17764,9 +16424,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_route_table(
         _request(DeleteTransitGatewayRouteTableInputDict)
     )
-    client.delete_transit_gateway_route_table_announcement(
-        transit_gateway_route_table_announcement_id=_
-    )
+    client.delete_transit_gateway_route_table_announcement()
     client.delete_transit_gateway_route_table_announcement(
         **_request(DeleteTransitGatewayRouteTableAnnouncementInputDict)
     )
@@ -17776,7 +16434,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_route_table_announcement(
         _request(DeleteTransitGatewayRouteTableAnnouncementInputDict)
     )
-    client.delete_transit_gateway_vpc_attachment(transit_gateway_attachment_id=_)
+    client.delete_transit_gateway_vpc_attachment()
     client.delete_transit_gateway_vpc_attachment(
         **_request(DeleteTransitGatewayVpcAttachmentInputDict)
     )
@@ -17786,7 +16444,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_transit_gateway_vpc_attachment(
         _request(DeleteTransitGatewayVpcAttachmentInputDict)
     )
-    client.delete_verified_access_endpoint(verified_access_endpoint_id=_)
+    client.delete_verified_access_endpoint()
     client.delete_verified_access_endpoint(
         **_request(DeleteVerifiedAccessEndpointInputDict)
     )
@@ -17794,11 +16452,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_verified_access_endpoint(
         _request(DeleteVerifiedAccessEndpointInputDict)
     )
-    client.delete_verified_access_group(verified_access_group_id=_)
+    client.delete_verified_access_group()
     client.delete_verified_access_group(**_request(DeleteVerifiedAccessGroupInputDict))
     client.delete_verified_access_group(_request(DeleteVerifiedAccessGroupInput))
     client.delete_verified_access_group(_request(DeleteVerifiedAccessGroupInputDict))
-    client.delete_verified_access_instance(verified_access_instance_id=_)
+    client.delete_verified_access_instance()
     client.delete_verified_access_instance(
         **_request(DeleteVerifiedAccessInstanceInputDict)
     )
@@ -17806,7 +16464,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_verified_access_instance(
         _request(DeleteVerifiedAccessInstanceInputDict)
     )
-    client.delete_verified_access_trust_provider(verified_access_trust_provider_id=_)
+    client.delete_verified_access_trust_provider()
     client.delete_verified_access_trust_provider(
         **_request(DeleteVerifiedAccessTrustProviderInputDict)
     )
@@ -17816,7 +16474,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_verified_access_trust_provider(
         _request(DeleteVerifiedAccessTrustProviderInputDict)
     )
-    client.delete_virtual_edge_network_gateway(virtual_edge_network_gateway_id=_)
+    client.delete_virtual_edge_network_gateway()
     client.delete_virtual_edge_network_gateway(
         **_request(DeleteVirtualEdgeNetworkGatewayInputDict)
     )
@@ -17826,9 +16484,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_virtual_edge_network_gateway(
         _request(DeleteVirtualEdgeNetworkGatewayInputDict)
     )
-    client.delete_virtual_edge_network_gateway_allowed_advertisement(
-        virtual_edge_network_gateway_id=_
-    )
+    client.delete_virtual_edge_network_gateway_allowed_advertisement()
     client.delete_virtual_edge_network_gateway_allowed_advertisement(
         **_request(DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict)
     )
@@ -17838,9 +16494,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_virtual_edge_network_gateway_allowed_advertisement(
         _request(DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict)
     )
-    client.delete_virtual_edge_network_gateway_routes(
-        virtual_edge_network_gateway_route_table_id=_
-    )
+    client.delete_virtual_edge_network_gateway_routes()
     client.delete_virtual_edge_network_gateway_routes(
         **_request(DeleteVirtualEdgeNetworkGatewayRoutesInputDict)
     )
@@ -17850,9 +16504,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_virtual_edge_network_gateway_routes(
         _request(DeleteVirtualEdgeNetworkGatewayRoutesInputDict)
     )
-    client.delete_virtual_edge_network_gateway_route_table(
-        virtual_edge_network_gateway_route_table_id=_
-    )
+    client.delete_virtual_edge_network_gateway_route_table()
     client.delete_virtual_edge_network_gateway_route_table(
         **_request(DeleteVirtualEdgeNetworkGatewayRouteTableInputDict)
     )
@@ -17862,9 +16514,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_virtual_edge_network_gateway_route_table(
         _request(DeleteVirtualEdgeNetworkGatewayRouteTableInputDict)
     )
-    client.delete_virtual_edge_network_gateway_route_table_association(
-        virtual_edge_network_gateway_route_table_association_id=_
-    )
+    client.delete_virtual_edge_network_gateway_route_table_association()
     client.delete_virtual_edge_network_gateway_route_table_association(
         **_request(DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict)
     )
@@ -17874,9 +16524,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_virtual_edge_network_gateway_route_table_association(
         _request(DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict)
     )
-    client.delete_virtual_edge_network_route_server_peer(
-        virtual_edge_network_route_server_peer_id=_
-    )
+    client.delete_virtual_edge_network_route_server_peer()
     client.delete_virtual_edge_network_route_server_peer(
         **_request(DeleteVirtualEdgeNetworkRouteServerPeerInputDict)
     )
@@ -17886,15 +16534,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_virtual_edge_network_route_server_peer(
         _request(DeleteVirtualEdgeNetworkRouteServerPeerInputDict)
     )
-    client.delete_volume(volume_id=_)
+    client.delete_volume()
     client.delete_volume(**_request(DeleteVolumeInputDict))
     client.delete_volume(_request(DeleteVolumeInput))
     client.delete_volume(_request(DeleteVolumeInputDict))
-    client.delete_vpc(vpc_id=_)
+    client.delete_vpc()
     client.delete_vpc(**_request(DeleteVpcInputDict))
     client.delete_vpc(_request(DeleteVpcInput))
     client.delete_vpc(_request(DeleteVpcInputDict))
-    client.delete_vpc_block_public_access_exclusion(exclusion_id=_)
+    client.delete_vpc_block_public_access_exclusion()
     client.delete_vpc_block_public_access_exclusion(
         **_request(DeleteVpcBlockPublicAccessExclusionInputDict)
     )
@@ -17904,13 +16552,13 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_vpc_block_public_access_exclusion(
         _request(DeleteVpcBlockPublicAccessExclusionInputDict)
     )
-    client.delete_vpc_encryption_control(vpc_encryption_control_id=_)
+    client.delete_vpc_encryption_control()
     client.delete_vpc_encryption_control(
         **_request(DeleteVpcEncryptionControlInputDict)
     )
     client.delete_vpc_encryption_control(_request(DeleteVpcEncryptionControlInput))
     client.delete_vpc_encryption_control(_request(DeleteVpcEncryptionControlInputDict))
-    client.delete_vpc_endpoint_connection_notifications(connection_notification_ids=_)
+    client.delete_vpc_endpoint_connection_notifications()
     client.delete_vpc_endpoint_connection_notifications(
         **_request(DeleteVpcEndpointConnectionNotificationsInputDict)
     )
@@ -17920,11 +16568,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_vpc_endpoint_connection_notifications(
         _request(DeleteVpcEndpointConnectionNotificationsInputDict)
     )
-    client.delete_vpc_endpoints(vpc_endpoint_ids=_)
+    client.delete_vpc_endpoints()
     client.delete_vpc_endpoints(**_request(DeleteVpcEndpointsInputDict))
     client.delete_vpc_endpoints(_request(DeleteVpcEndpointsInput))
     client.delete_vpc_endpoints(_request(DeleteVpcEndpointsInputDict))
-    client.delete_vpc_endpoint_service_configurations(service_ids=_)
+    client.delete_vpc_endpoint_service_configurations()
     client.delete_vpc_endpoint_service_configurations(
         **_request(DeleteVpcEndpointServiceConfigurationsInputDict)
     )
@@ -17934,41 +16582,41 @@ def check_sync_calls(client: EC2Client) -> None:
     client.delete_vpc_endpoint_service_configurations(
         _request(DeleteVpcEndpointServiceConfigurationsInputDict)
     )
-    client.delete_vpc_peering_connection(vpc_peering_connection_id=_)
+    client.delete_vpc_peering_connection()
     client.delete_vpc_peering_connection(
         **_request(DeleteVpcPeeringConnectionInputDict)
     )
     client.delete_vpc_peering_connection(_request(DeleteVpcPeeringConnectionInput))
     client.delete_vpc_peering_connection(_request(DeleteVpcPeeringConnectionInputDict))
-    client.delete_vpn_concentrator(vpn_concentrator_id=_)
+    client.delete_vpn_concentrator()
     client.delete_vpn_concentrator(**_request(DeleteVpnConcentratorInputDict))
     client.delete_vpn_concentrator(_request(DeleteVpnConcentratorInput))
     client.delete_vpn_concentrator(_request(DeleteVpnConcentratorInputDict))
-    client.delete_vpn_connection(vpn_connection_id=_)
+    client.delete_vpn_connection()
     client.delete_vpn_connection(**_request(DeleteVpnConnectionInputDict))
     client.delete_vpn_connection(_request(DeleteVpnConnectionInput))
     client.delete_vpn_connection(_request(DeleteVpnConnectionInputDict))
-    client.delete_vpn_connection_route(destination_cidr_block=_, vpn_connection_id=_)
+    client.delete_vpn_connection_route()
     client.delete_vpn_connection_route(**_request(DeleteVpnConnectionRouteInputDict))
     client.delete_vpn_connection_route(_request(DeleteVpnConnectionRouteInput))
     client.delete_vpn_connection_route(_request(DeleteVpnConnectionRouteInputDict))
-    client.delete_vpn_gateway(vpn_gateway_id=_)
+    client.delete_vpn_gateway()
     client.delete_vpn_gateway(**_request(DeleteVpnGatewayInputDict))
     client.delete_vpn_gateway(_request(DeleteVpnGatewayInput))
     client.delete_vpn_gateway(_request(DeleteVpnGatewayInputDict))
-    client.deprovision_byoip_cidr(cidr=_)
+    client.deprovision_byoip_cidr()
     client.deprovision_byoip_cidr(**_request(DeprovisionByoipCidrInputDict))
     client.deprovision_byoip_cidr(_request(DeprovisionByoipCidrInput))
     client.deprovision_byoip_cidr(_request(DeprovisionByoipCidrInputDict))
-    client.deprovision_ipam_byoasn(ipam_id=_, asn=_)
+    client.deprovision_ipam_byoasn()
     client.deprovision_ipam_byoasn(**_request(DeprovisionIpamByoasnInputDict))
     client.deprovision_ipam_byoasn(_request(DeprovisionIpamByoasnInput))
     client.deprovision_ipam_byoasn(_request(DeprovisionIpamByoasnInputDict))
-    client.deprovision_ipam_pool_cidr(ipam_pool_id=_)
+    client.deprovision_ipam_pool_cidr()
     client.deprovision_ipam_pool_cidr(**_request(DeprovisionIpamPoolCidrInputDict))
     client.deprovision_ipam_pool_cidr(_request(DeprovisionIpamPoolCidrInput))
     client.deprovision_ipam_pool_cidr(_request(DeprovisionIpamPoolCidrInputDict))
-    client.deprovision_public_ipv4_pool_cidr(pool_id=_, cidr=_)
+    client.deprovision_public_ipv4_pool_cidr()
     client.deprovision_public_ipv4_pool_cidr(
         **_request(DeprovisionPublicIpv4PoolCidrInputDict)
     )
@@ -17978,11 +16626,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.deprovision_public_ipv4_pool_cidr(
         _request(DeprovisionPublicIpv4PoolCidrInputDict)
     )
-    client.deregister_image(image_id=_)
+    client.deregister_image()
     client.deregister_image(**_request(DeregisterImageInputDict))
     client.deregister_image(_request(DeregisterImageInput))
     client.deregister_image(_request(DeregisterImageInputDict))
-    client.deregister_instance_event_notification_attributes(instance_tag_attribute=_)
+    client.deregister_instance_event_notification_attributes()
     client.deregister_instance_event_notification_attributes(
         **_request(DeregisterInstanceEventNotificationAttributesInputDict)
     )
@@ -18084,7 +16732,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_bundle_tasks(**_request(DescribeBundleTasksInputDict))
     client.describe_bundle_tasks(_request(DescribeBundleTasksInput))
     client.describe_bundle_tasks(_request(DescribeBundleTasksInputDict))
-    client.describe_byoip_cidrs(max_results=_)
+    client.describe_byoip_cidrs()
     client.describe_byoip_cidrs(**_request(DescribeByoipCidrsInputDict))
     client.describe_byoip_cidrs(_request(DescribeByoipCidrsInput))
     client.describe_byoip_cidrs(_request(DescribeByoipCidrsInputDict))
@@ -18098,9 +16746,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_capacity_block_extension_history(
         _request(DescribeCapacityBlockExtensionHistoryInputDict)
     )
-    client.describe_capacity_block_extension_offerings(
-        capacity_block_extension_duration_hours=_, capacity_reservation_id=_
-    )
+    client.describe_capacity_block_extension_offerings()
     client.describe_capacity_block_extension_offerings(
         **_request(DescribeCapacityBlockExtensionOfferingsInputDict)
     )
@@ -18110,7 +16756,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_capacity_block_extension_offerings(
         _request(DescribeCapacityBlockExtensionOfferingsInputDict)
     )
-    client.describe_capacity_block_offerings(capacity_duration_hours=_)
+    client.describe_capacity_block_offerings()
     client.describe_capacity_block_offerings(
         **_request(DescribeCapacityBlockOfferingsInputDict)
     )
@@ -18142,7 +16788,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_capacity_manager_data_exports(
         _request(DescribeCapacityManagerDataExportsInputDict)
     )
-    client.describe_capacity_reservation_billing_requests(role=_)
+    client.describe_capacity_reservation_billing_requests()
     client.describe_capacity_reservation_billing_requests(
         **_request(DescribeCapacityReservationBillingRequestsInputDict)
     )
@@ -18212,7 +16858,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_classic_link_instances(
         _request(DescribeClassicLinkInstancesInputDict)
     )
-    client.describe_client_vpn_authorization_rules(client_vpn_endpoint_id=_)
+    client.describe_client_vpn_authorization_rules()
     client.describe_client_vpn_authorization_rules(
         **_request(DescribeClientVpnAuthorizationRulesInputDict)
     )
@@ -18222,7 +16868,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_client_vpn_authorization_rules(
         _request(DescribeClientVpnAuthorizationRulesInputDict)
     )
-    client.describe_client_vpn_connections(client_vpn_endpoint_id=_)
+    client.describe_client_vpn_connections()
     client.describe_client_vpn_connections(
         **_request(DescribeClientVpnConnectionsInputDict)
     )
@@ -18236,11 +16882,11 @@ def check_sync_calls(client: EC2Client) -> None:
     )
     client.describe_client_vpn_endpoints(_request(DescribeClientVpnEndpointsInput))
     client.describe_client_vpn_endpoints(_request(DescribeClientVpnEndpointsInputDict))
-    client.describe_client_vpn_routes(client_vpn_endpoint_id=_)
+    client.describe_client_vpn_routes()
     client.describe_client_vpn_routes(**_request(DescribeClientVpnRoutesInputDict))
     client.describe_client_vpn_routes(_request(DescribeClientVpnRoutesInput))
     client.describe_client_vpn_routes(_request(DescribeClientVpnRoutesInputDict))
-    client.describe_client_vpn_target_networks(client_vpn_endpoint_id=_)
+    client.describe_client_vpn_target_networks()
     client.describe_client_vpn_target_networks(
         **_request(DescribeClientVpnTargetNetworksInputDict)
     )
@@ -18310,11 +16956,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_fast_snapshot_restores(
         _request(DescribeFastSnapshotRestoresInputDict)
     )
-    client.describe_fleet_history(fleet_id=_, start_time=_)
+    client.describe_fleet_history()
     client.describe_fleet_history(**_request(DescribeFleetHistoryInputDict))
     client.describe_fleet_history(_request(DescribeFleetHistoryInput))
     client.describe_fleet_history(_request(DescribeFleetHistoryInputDict))
-    client.describe_fleet_instances(fleet_id=_)
+    client.describe_fleet_instances()
     client.describe_fleet_instances(**_request(DescribeFleetInstancesInputDict))
     client.describe_fleet_instances(_request(DescribeFleetInstancesInput))
     client.describe_fleet_instances(_request(DescribeFleetInstancesInputDict))
@@ -18326,7 +16972,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_flow_logs(**_request(DescribeFlowLogsInputDict))
     client.describe_flow_logs(_request(DescribeFlowLogsInput))
     client.describe_flow_logs(_request(DescribeFlowLogsInputDict))
-    client.describe_fpga_image_attribute(fpga_image_id=_, attribute=_)
+    client.describe_fpga_image_attribute()
     client.describe_fpga_image_attribute(
         **_request(DescribeFpgaImageAttributeInputDict)
     )
@@ -18364,7 +17010,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_iam_instance_profile_associations(
         _request(DescribeIamInstanceProfileAssociationsInputDict)
     )
-    client.describe_identity_id_format(principal_arn=_)
+    client.describe_identity_id_format()
     client.describe_identity_id_format(**_request(DescribeIdentityIdFormatInputDict))
     client.describe_identity_id_format(_request(DescribeIdentityIdFormatInput))
     client.describe_identity_id_format(_request(DescribeIdentityIdFormatInputDict))
@@ -18372,11 +17018,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_id_format(**_request(DescribeIdFormatInputDict))
     client.describe_id_format(_request(DescribeIdFormatInput))
     client.describe_id_format(_request(DescribeIdFormatInputDict))
-    client.describe_image_attribute(attribute=_, image_id=_)
+    client.describe_image_attribute()
     client.describe_image_attribute(**_request(DescribeImageAttributeInputDict))
     client.describe_image_attribute(_request(DescribeImageAttributeInput))
     client.describe_image_attribute(_request(DescribeImageAttributeInputDict))
-    client.describe_image_references(image_ids=_)
+    client.describe_image_references()
     client.describe_image_references(**_request(DescribeImageReferencesInputDict))
     client.describe_image_references(_request(DescribeImageReferencesInput))
     client.describe_image_references(_request(DescribeImageReferencesInputDict))
@@ -18410,7 +17056,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_import_snapshot_tasks(
         _request(DescribeImportSnapshotTasksInputDict)
     )
-    client.describe_instance_attribute(instance_id=_, attribute=_)
+    client.describe_instance_attribute()
     client.describe_instance_attribute(**_request(DescribeInstanceAttributeInputDict))
     client.describe_instance_attribute(_request(DescribeInstanceAttributeInput))
     client.describe_instance_attribute(_request(DescribeInstanceAttributeInputDict))
@@ -18774,7 +17420,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_network_insights_paths(
         _request(DescribeNetworkInsightsPathsInputDict)
     )
-    client.describe_network_interface_attribute(network_interface_id=_)
+    client.describe_network_interface_attribute()
     client.describe_network_interface_attribute(
         **_request(DescribeNetworkInterfaceAttributeInputDict)
     )
@@ -18886,9 +17532,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_route_tables(**_request(DescribeRouteTablesInputDict))
     client.describe_route_tables(_request(DescribeRouteTablesInput))
     client.describe_route_tables(_request(DescribeRouteTablesInputDict))
-    client.describe_scheduled_instance_availability(
-        first_slot_start_time_range=_, recurrence=_
-    )
+    client.describe_scheduled_instance_availability()
     client.describe_scheduled_instance_availability(
         **_request(DescribeScheduledInstanceAvailabilityInputDict)
     )
@@ -18944,7 +17588,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_secondary_subnets(**_request(DescribeSecondarySubnetsInputDict))
     client.describe_secondary_subnets(_request(DescribeSecondarySubnetsInput))
     client.describe_secondary_subnets(_request(DescribeSecondarySubnetsInputDict))
-    client.describe_security_group_references(group_id=_)
+    client.describe_security_group_references()
     client.describe_security_group_references(
         **_request(DescribeSecurityGroupReferencesInputDict)
     )
@@ -18984,7 +17628,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_service_link_virtual_interfaces(
         _request(DescribeServiceLinkVirtualInterfacesInputDict)
     )
-    client.describe_snapshot_attribute(attribute=_, snapshot_id=_)
+    client.describe_snapshot_attribute()
     client.describe_snapshot_attribute(**_request(DescribeSnapshotAttributeInputDict))
     client.describe_snapshot_attribute(_request(DescribeSnapshotAttributeInput))
     client.describe_snapshot_attribute(_request(DescribeSnapshotAttributeInputDict))
@@ -19008,13 +17652,13 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_spot_datafeed_subscription(
         _request(DescribeSpotDatafeedSubscriptionInputDict)
     )
-    client.describe_spot_fleet_instances(spot_fleet_request_id=_)
+    client.describe_spot_fleet_instances()
     client.describe_spot_fleet_instances(
         **_request(DescribeSpotFleetInstancesInputDict)
     )
     client.describe_spot_fleet_instances(_request(DescribeSpotFleetInstancesInput))
     client.describe_spot_fleet_instances(_request(DescribeSpotFleetInstancesInputDict))
-    client.describe_spot_fleet_request_history(spot_fleet_request_id=_, start_time=_)
+    client.describe_spot_fleet_request_history()
     client.describe_spot_fleet_request_history(
         **_request(DescribeSpotFleetRequestHistoryInputDict)
     )
@@ -19040,7 +17684,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_spot_price_history(**_request(DescribeSpotPriceHistoryInputDict))
     client.describe_spot_price_history(_request(DescribeSpotPriceHistoryInput))
     client.describe_spot_price_history(_request(DescribeSpotPriceHistoryInputDict))
-    client.describe_stale_security_groups(vpc_id=_)
+    client.describe_stale_security_groups()
     client.describe_stale_security_groups(
         **_request(DescribeStaleSecurityGroupsInputDict)
     )
@@ -19298,9 +17942,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_virtual_edge_network_gateway_route_table_associations(
         _request(DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputDict)
     )
-    client.describe_virtual_edge_network_gateway_route_table_fib(
-        virtual_edge_network_gateway_route_table_id=_
-    )
+    client.describe_virtual_edge_network_gateway_route_table_fib()
     client.describe_virtual_edge_network_gateway_route_table_fib(
         **_request(DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict)
     )
@@ -19310,9 +17952,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_virtual_edge_network_gateway_route_table_fib(
         _request(DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict)
     )
-    client.describe_virtual_edge_network_gateway_route_table_rib(
-        virtual_edge_network_gateway_route_table_id=_
-    )
+    client.describe_virtual_edge_network_gateway_route_table_rib()
     client.describe_virtual_edge_network_gateway_route_table_rib(
         **_request(DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict)
     )
@@ -19352,7 +17992,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_virtual_edge_network_route_server_peers(
         _request(DescribeVirtualEdgeNetworkRouteServerPeersInputDict)
     )
-    client.describe_volume_attribute(attribute=_, volume_id=_)
+    client.describe_volume_attribute()
     client.describe_volume_attribute(**_request(DescribeVolumeAttributeInputDict))
     client.describe_volume_attribute(_request(DescribeVolumeAttributeInput))
     client.describe_volume_attribute(_request(DescribeVolumeAttributeInputDict))
@@ -19372,7 +18012,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_volume_status(**_request(DescribeVolumeStatusInputDict))
     client.describe_volume_status(_request(DescribeVolumeStatusInput))
     client.describe_volume_status(_request(DescribeVolumeStatusInputDict))
-    client.describe_vpc_attribute(attribute=_, vpc_id=_)
+    client.describe_vpc_attribute()
     client.describe_vpc_attribute(**_request(DescribeVpcAttributeInputDict))
     client.describe_vpc_attribute(_request(DescribeVpcAttributeInput))
     client.describe_vpc_attribute(_request(DescribeVpcAttributeInputDict))
@@ -19464,7 +18104,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_vpc_endpoint_service_configurations(
         _request(DescribeVpcEndpointServiceConfigurationsInputDict)
     )
-    client.describe_vpc_endpoint_service_permissions(service_id=_)
+    client.describe_vpc_endpoint_service_permissions()
     client.describe_vpc_endpoint_service_permissions(
         **_request(DescribeVpcEndpointServicePermissionsInputDict)
     )
@@ -19508,25 +18148,23 @@ def check_sync_calls(client: EC2Client) -> None:
     client.describe_vpn_gateways(**_request(DescribeVpnGatewaysInputDict))
     client.describe_vpn_gateways(_request(DescribeVpnGatewaysInput))
     client.describe_vpn_gateways(_request(DescribeVpnGatewaysInputDict))
-    client.detach_classic_link_vpc(instance_id=_, vpc_id=_)
+    client.detach_classic_link_vpc()
     client.detach_classic_link_vpc(**_request(DetachClassicLinkVpcInputDict))
     client.detach_classic_link_vpc(_request(DetachClassicLinkVpcInput))
     client.detach_classic_link_vpc(_request(DetachClassicLinkVpcInputDict))
-    client.detach_image_watermark(image_id=_, watermark_key=_)
+    client.detach_image_watermark()
     client.detach_image_watermark(**_request(DetachImageWatermarkInputDict))
     client.detach_image_watermark(_request(DetachImageWatermarkInput))
     client.detach_image_watermark(_request(DetachImageWatermarkInputDict))
-    client.detach_internet_gateway(internet_gateway_id=_, vpc_id=_)
+    client.detach_internet_gateway()
     client.detach_internet_gateway(**_request(DetachInternetGatewayInputDict))
     client.detach_internet_gateway(_request(DetachInternetGatewayInput))
     client.detach_internet_gateway(_request(DetachInternetGatewayInputDict))
-    client.detach_network_interface(attachment_id=_)
+    client.detach_network_interface()
     client.detach_network_interface(**_request(DetachNetworkInterfaceInputDict))
     client.detach_network_interface(_request(DetachNetworkInterfaceInput))
     client.detach_network_interface(_request(DetachNetworkInterfaceInputDict))
-    client.detach_verified_access_trust_provider(
-        verified_access_instance_id=_, verified_access_trust_provider_id=_
-    )
+    client.detach_verified_access_trust_provider()
     client.detach_verified_access_trust_provider(
         **_request(DetachVerifiedAccessTrustProviderInputDict)
     )
@@ -19536,15 +18174,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.detach_verified_access_trust_provider(
         _request(DetachVerifiedAccessTrustProviderInputDict)
     )
-    client.detach_volume(volume_id=_)
+    client.detach_volume()
     client.detach_volume(**_request(DetachVolumeInputDict))
     client.detach_volume(_request(DetachVolumeInput))
     client.detach_volume(_request(DetachVolumeInputDict))
-    client.detach_vpn_gateway(vpc_id=_, vpn_gateway_id=_)
+    client.detach_vpn_gateway()
     client.detach_vpn_gateway(**_request(DetachVpnGatewayInputDict))
     client.detach_vpn_gateway(_request(DetachVpnGatewayInput))
     client.detach_vpn_gateway(_request(DetachVpnGatewayInputDict))
-    client.disable_address_transfer(allocation_id=_)
+    client.disable_address_transfer()
     client.disable_address_transfer(**_request(DisableAddressTransferInputDict))
     client.disable_address_transfer(_request(DisableAddressTransferInput))
     client.disable_address_transfer(_request(DisableAddressTransferInputDict))
@@ -19590,11 +18228,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disable_ebs_encryption_by_default(
         _request(DisableEbsEncryptionByDefaultInputDict)
     )
-    client.disable_fast_launch(image_id=_)
+    client.disable_fast_launch()
     client.disable_fast_launch(**_request(DisableFastLaunchInputDict))
     client.disable_fast_launch(_request(DisableFastLaunchInput))
     client.disable_fast_launch(_request(DisableFastLaunchInputDict))
-    client.disable_fast_snapshot_restores(source_snapshot_ids=_)
+    client.disable_fast_snapshot_restores()
     client.disable_fast_snapshot_restores(
         **_request(DisableFastSnapshotRestoresInputDict)
     )
@@ -19602,7 +18240,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disable_fast_snapshot_restores(
         _request(DisableFastSnapshotRestoresInputDict)
     )
-    client.disable_image(image_id=_)
+    client.disable_image()
     client.disable_image(**_request(DisableImageInputDict))
     client.disable_image(_request(DisableImageInput))
     client.disable_image(_request(DisableImageInputDict))
@@ -19616,11 +18254,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disable_image_block_public_access(
         _request(DisableImageBlockPublicAccessInputDict)
     )
-    client.disable_image_deprecation(image_id=_)
+    client.disable_image_deprecation()
     client.disable_image_deprecation(**_request(DisableImageDeprecationInputDict))
     client.disable_image_deprecation(_request(DisableImageDeprecationInput))
     client.disable_image_deprecation(_request(DisableImageDeprecationInputDict))
-    client.disable_image_deregistration_protection(image_id=_)
+    client.disable_image_deregistration_protection()
     client.disable_image_deregistration_protection(
         **_request(DisableImageDeregistrationProtectionInputDict)
     )
@@ -19630,7 +18268,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disable_image_deregistration_protection(
         _request(DisableImageDeregistrationProtectionInputDict)
     )
-    client.disable_instance_sql_ha_standby_detections(instance_ids=_)
+    client.disable_instance_sql_ha_standby_detections()
     client.disable_instance_sql_ha_standby_detections(
         **_request(DisableInstanceSqlHaStandbyDetectionsInputDict)
     )
@@ -19640,7 +18278,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disable_instance_sql_ha_standby_detections(
         _request(DisableInstanceSqlHaStandbyDetectionsInputDict)
     )
-    client.disable_ipam_organization_admin_account(delegated_admin_account_id=_)
+    client.disable_ipam_organization_admin_account()
     client.disable_ipam_organization_admin_account(
         **_request(DisableIpamOrganizationAdminAccountInputDict)
     )
@@ -19650,11 +18288,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disable_ipam_organization_admin_account(
         _request(DisableIpamOrganizationAdminAccountInputDict)
     )
-    client.disable_ipam_policy(ipam_policy_id=_)
+    client.disable_ipam_policy()
     client.disable_ipam_policy(**_request(DisableIpamPolicyInputDict))
     client.disable_ipam_policy(_request(DisableIpamPolicyInput))
     client.disable_ipam_policy(_request(DisableIpamPolicyInputDict))
-    client.disable_route_server_propagation(route_server_id=_, route_table_id=_)
+    client.disable_route_server_propagation()
     client.disable_route_server_propagation(
         **_request(DisableRouteServerPropagationInputDict)
     )
@@ -19680,9 +18318,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disable_snapshot_block_public_access(
         _request(DisableSnapshotBlockPublicAccessInputDict)
     )
-    client.disable_transit_gateway_route_table_propagation(
-        transit_gateway_route_table_id=_
-    )
+    client.disable_transit_gateway_route_table_propagation()
     client.disable_transit_gateway_route_table_propagation(
         **_request(DisableTransitGatewayRouteTablePropagationInputDict)
     )
@@ -19692,13 +18328,13 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disable_transit_gateway_route_table_propagation(
         _request(DisableTransitGatewayRouteTablePropagationInputDict)
     )
-    client.disable_vgw_route_propagation(gateway_id=_, route_table_id=_)
+    client.disable_vgw_route_propagation()
     client.disable_vgw_route_propagation(
         **_request(DisableVgwRoutePropagationInputDict)
     )
     client.disable_vgw_route_propagation(_request(DisableVgwRoutePropagationInput))
     client.disable_vgw_route_propagation(_request(DisableVgwRoutePropagationInputDict))
-    client.disable_vpc_classic_link(vpc_id=_)
+    client.disable_vpc_classic_link()
     client.disable_vpc_classic_link(**_request(DisableVpcClassicLinkInputDict))
     client.disable_vpc_classic_link(_request(DisableVpcClassicLinkInput))
     client.disable_vpc_classic_link(_request(DisableVpcClassicLinkInputDict))
@@ -19716,7 +18352,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_address(**_request(DisassociateAddressInputDict))
     client.disassociate_address(_request(DisassociateAddressInput))
     client.disassociate_address(_request(DisassociateAddressInputDict))
-    client.disassociate_application_status_check(application_status_check_id=_)
+    client.disassociate_application_status_check()
     client.disassociate_application_status_check(
         **_request(DisassociateApplicationStatusCheckInputDict)
     )
@@ -19726,9 +18362,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_application_status_check(
         _request(DisassociateApplicationStatusCheckInputDict)
     )
-    client.disassociate_capacity_reservation_billing_owner(
-        capacity_reservation_id=_, unused_reservation_billing_owner_id=_
-    )
+    client.disassociate_capacity_reservation_billing_owner()
     client.disassociate_capacity_reservation_billing_owner(
         **_request(DisassociateCapacityReservationBillingOwnerInputDict)
     )
@@ -19738,9 +18372,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_capacity_reservation_billing_owner(
         _request(DisassociateCapacityReservationBillingOwnerInputDict)
     )
-    client.disassociate_client_vpn_target_network(
-        client_vpn_endpoint_id=_, association_id=_
-    )
+    client.disassociate_client_vpn_target_network()
     client.disassociate_client_vpn_target_network(
         **_request(DisassociateClientVpnTargetNetworkInputDict)
     )
@@ -19750,7 +18382,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_client_vpn_target_network(
         _request(DisassociateClientVpnTargetNetworkInputDict)
     )
-    client.disassociate_enclave_certificate_iam_role(certificate_arn=_, role_arn=_)
+    client.disassociate_enclave_certificate_iam_role()
     client.disassociate_enclave_certificate_iam_role(
         **_request(DisassociateEnclaveCertificateIamRoleInputDict)
     )
@@ -19760,7 +18392,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_enclave_certificate_iam_role(
         _request(DisassociateEnclaveCertificateIamRoleInputDict)
     )
-    client.disassociate_iam_instance_profile(association_id=_)
+    client.disassociate_iam_instance_profile()
     client.disassociate_iam_instance_profile(
         **_request(DisassociateIamInstanceProfileInputDict)
     )
@@ -19770,9 +18402,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_iam_instance_profile(
         _request(DisassociateIamInstanceProfileInputDict)
     )
-    client.disassociate_instance_event_window(
-        instance_event_window_id=_, association_target=_
-    )
+    client.disassociate_instance_event_window()
     client.disassociate_instance_event_window(
         **_request(DisassociateInstanceEventWindowInputDict)
     )
@@ -19782,13 +18412,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_instance_event_window(
         _request(DisassociateInstanceEventWindowInputDict)
     )
-    client.disassociate_ipam_byoasn(asn=_, cidr=_)
+    client.disassociate_ipam_byoasn()
     client.disassociate_ipam_byoasn(**_request(DisassociateIpamByoasnInputDict))
     client.disassociate_ipam_byoasn(_request(DisassociateIpamByoasnInput))
     client.disassociate_ipam_byoasn(_request(DisassociateIpamByoasnInputDict))
-    client.disassociate_ipam_resource_discovery(
-        ipam_resource_discovery_association_id=_
-    )
+    client.disassociate_ipam_resource_discovery()
     client.disassociate_ipam_resource_discovery(
         **_request(DisassociateIpamResourceDiscoveryInputDict)
     )
@@ -19798,11 +18426,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_ipam_resource_discovery(
         _request(DisassociateIpamResourceDiscoveryInputDict)
     )
-    client.disassociate_kms_key_id(kms_key_id=_)
+    client.disassociate_kms_key_id()
     client.disassociate_kms_key_id(**_request(DisassociateKmsKeyIdInputDict))
     client.disassociate_kms_key_id(_request(DisassociateKmsKeyIdInput))
     client.disassociate_kms_key_id(_request(DisassociateKmsKeyIdInputDict))
-    client.disassociate_nat_gateway_address(nat_gateway_id=_, association_ids=_)
+    client.disassociate_nat_gateway_address()
     client.disassociate_nat_gateway_address(
         **_request(DisassociateNatGatewayAddressInputDict)
     )
@@ -19812,9 +18440,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_nat_gateway_address(
         _request(DisassociateNatGatewayAddressInputDict)
     )
-    client.disassociate_networking_flex_cost_allocation_policy(
-        fca_policy_association_ids=_
-    )
+    client.disassociate_networking_flex_cost_allocation_policy()
     client.disassociate_networking_flex_cost_allocation_policy(
         **_request(DisassociateNetworkingFlexCostAllocationPolicyInputDict)
     )
@@ -19824,15 +18450,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_networking_flex_cost_allocation_policy(
         _request(DisassociateNetworkingFlexCostAllocationPolicyInputDict)
     )
-    client.disassociate_route_server(route_server_id=_, vpc_id=_)
+    client.disassociate_route_server()
     client.disassociate_route_server(**_request(DisassociateRouteServerInputDict))
     client.disassociate_route_server(_request(DisassociateRouteServerInput))
     client.disassociate_route_server(_request(DisassociateRouteServerInputDict))
-    client.disassociate_route_table(association_id=_)
+    client.disassociate_route_table()
     client.disassociate_route_table(**_request(DisassociateRouteTableInputDict))
     client.disassociate_route_table(_request(DisassociateRouteTableInput))
     client.disassociate_route_table(_request(DisassociateRouteTableInputDict))
-    client.disassociate_security_group_vpc(group_id=_, vpc_id=_)
+    client.disassociate_security_group_vpc()
     client.disassociate_security_group_vpc(
         **_request(DisassociateSecurityGroupVpcInputDict)
     )
@@ -19840,7 +18466,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_security_group_vpc(
         _request(DisassociateSecurityGroupVpcInputDict)
     )
-    client.disassociate_subnet_cidr_block(association_id=_)
+    client.disassociate_subnet_cidr_block()
     client.disassociate_subnet_cidr_block(
         **_request(DisassociateSubnetCidrBlockInputDict)
     )
@@ -19848,11 +18474,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_subnet_cidr_block(
         _request(DisassociateSubnetCidrBlockInputDict)
     )
-    client.disassociate_transit_gateway_multicast_domain(
-        transit_gateway_multicast_domain_id=_,
-        transit_gateway_attachment_id=_,
-        subnet_ids=_,
-    )
+    client.disassociate_transit_gateway_multicast_domain()
     client.disassociate_transit_gateway_multicast_domain(
         **_request(DisassociateTransitGatewayMulticastDomainInputDict)
     )
@@ -19862,9 +18484,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_transit_gateway_multicast_domain(
         _request(DisassociateTransitGatewayMulticastDomainInputDict)
     )
-    client.disassociate_transit_gateway_policy_table(
-        transit_gateway_policy_table_id=_, transit_gateway_attachment_id=_
-    )
+    client.disassociate_transit_gateway_policy_table()
     client.disassociate_transit_gateway_policy_table(
         **_request(DisassociateTransitGatewayPolicyTableInputDict)
     )
@@ -19874,9 +18494,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_transit_gateway_policy_table(
         _request(DisassociateTransitGatewayPolicyTableInputDict)
     )
-    client.disassociate_transit_gateway_route_table(
-        transit_gateway_route_table_id=_, transit_gateway_attachment_id=_
-    )
+    client.disassociate_transit_gateway_route_table()
     client.disassociate_transit_gateway_route_table(
         **_request(DisassociateTransitGatewayRouteTableInputDict)
     )
@@ -19886,19 +18504,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.disassociate_transit_gateway_route_table(
         _request(DisassociateTransitGatewayRouteTableInputDict)
     )
-    client.disassociate_trunk_interface(association_id=_)
+    client.disassociate_trunk_interface()
     client.disassociate_trunk_interface(**_request(DisassociateTrunkInterfaceInputDict))
     client.disassociate_trunk_interface(_request(DisassociateTrunkInterfaceInput))
     client.disassociate_trunk_interface(_request(DisassociateTrunkInterfaceInputDict))
-    client.disassociate_vpc_cidr_block(association_id=_)
+    client.disassociate_vpc_cidr_block()
     client.disassociate_vpc_cidr_block(**_request(DisassociateVpcCidrBlockInputDict))
     client.disassociate_vpc_cidr_block(_request(DisassociateVpcCidrBlockInput))
     client.disassociate_vpc_cidr_block(_request(DisassociateVpcCidrBlockInputDict))
-    client.enable_address_transfer(allocation_id=_, transfer_account_id=_)
+    client.enable_address_transfer()
     client.enable_address_transfer(**_request(EnableAddressTransferInputDict))
     client.enable_address_transfer(_request(EnableAddressTransferInput))
     client.enable_address_transfer(_request(EnableAddressTransferInputDict))
-    client.enable_allowed_images_settings(allowed_images_settings_state=_)
+    client.enable_allowed_images_settings()
     client.enable_allowed_images_settings(
         **_request(EnableAllowedImagesSettingsInputDict)
     )
@@ -19938,21 +18556,21 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_ebs_encryption_by_default(
         _request(EnableEbsEncryptionByDefaultInputDict)
     )
-    client.enable_fast_launch(image_id=_)
+    client.enable_fast_launch()
     client.enable_fast_launch(**_request(EnableFastLaunchInputDict))
     client.enable_fast_launch(_request(EnableFastLaunchInput))
     client.enable_fast_launch(_request(EnableFastLaunchInputDict))
-    client.enable_fast_snapshot_restores(source_snapshot_ids=_)
+    client.enable_fast_snapshot_restores()
     client.enable_fast_snapshot_restores(
         **_request(EnableFastSnapshotRestoresInputDict)
     )
     client.enable_fast_snapshot_restores(_request(EnableFastSnapshotRestoresInput))
     client.enable_fast_snapshot_restores(_request(EnableFastSnapshotRestoresInputDict))
-    client.enable_image(image_id=_)
+    client.enable_image()
     client.enable_image(**_request(EnableImageInputDict))
     client.enable_image(_request(EnableImageInput))
     client.enable_image(_request(EnableImageInputDict))
-    client.enable_image_block_public_access(image_block_public_access_state=_)
+    client.enable_image_block_public_access()
     client.enable_image_block_public_access(
         **_request(EnableImageBlockPublicAccessInputDict)
     )
@@ -19960,11 +18578,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_image_block_public_access(
         _request(EnableImageBlockPublicAccessInputDict)
     )
-    client.enable_image_deprecation(image_id=_, deprecate_at=_)
+    client.enable_image_deprecation()
     client.enable_image_deprecation(**_request(EnableImageDeprecationInputDict))
     client.enable_image_deprecation(_request(EnableImageDeprecationInput))
     client.enable_image_deprecation(_request(EnableImageDeprecationInputDict))
-    client.enable_image_deregistration_protection(image_id=_)
+    client.enable_image_deregistration_protection()
     client.enable_image_deregistration_protection(
         **_request(EnableImageDeregistrationProtectionInputDict)
     )
@@ -19974,7 +18592,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_image_deregistration_protection(
         _request(EnableImageDeregistrationProtectionInputDict)
     )
-    client.enable_instance_sql_ha_standby_detections(instance_ids=_)
+    client.enable_instance_sql_ha_standby_detections()
     client.enable_instance_sql_ha_standby_detections(
         **_request(EnableInstanceSqlHaStandbyDetectionsInputDict)
     )
@@ -19984,14 +18602,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_instance_sql_ha_standby_detections(
         _request(EnableInstanceSqlHaStandbyDetectionsInputDict)
     )
-    client.enable_ipam_internet_registry_association(
-        ipam_internet_registry_association_id=_,
-        rpki_version=_,
-        service_uri=_,
-        child_handle=_,
-        parent_handle=_,
-        parent_bpki_ta=_,
-    )
+    client.enable_ipam_internet_registry_association()
     client.enable_ipam_internet_registry_association(
         **_request(EnableIpamInternetRegistryAssociationInputDict)
     )
@@ -20001,7 +18612,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_ipam_internet_registry_association(
         _request(EnableIpamInternetRegistryAssociationInputDict)
     )
-    client.enable_ipam_organization_admin_account(delegated_admin_account_id=_)
+    client.enable_ipam_organization_admin_account()
     client.enable_ipam_organization_admin_account(
         **_request(EnableIpamOrganizationAdminAccountInputDict)
     )
@@ -20011,7 +18622,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_ipam_organization_admin_account(
         _request(EnableIpamOrganizationAdminAccountInputDict)
     )
-    client.enable_ipam_policy(ipam_policy_id=_)
+    client.enable_ipam_policy()
     client.enable_ipam_policy(**_request(EnableIpamPolicyInputDict))
     client.enable_ipam_policy(_request(EnableIpamPolicyInput))
     client.enable_ipam_policy(_request(EnableIpamPolicyInputDict))
@@ -20025,7 +18636,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_reachability_analyzer_organization_sharing(
         _request(EnableReachabilityAnalyzerOrganizationSharingInputDict)
     )
-    client.enable_route_server_propagation(route_server_id=_, route_table_id=_)
+    client.enable_route_server_propagation()
     client.enable_route_server_propagation(
         **_request(EnableRouteServerPropagationInputDict)
     )
@@ -20037,7 +18648,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_serial_console_access(**_request(EnableSerialConsoleAccessInputDict))
     client.enable_serial_console_access(_request(EnableSerialConsoleAccessInput))
     client.enable_serial_console_access(_request(EnableSerialConsoleAccessInputDict))
-    client.enable_snapshot_block_public_access(state=_)
+    client.enable_snapshot_block_public_access()
     client.enable_snapshot_block_public_access(
         **_request(EnableSnapshotBlockPublicAccessInputDict)
     )
@@ -20047,9 +18658,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_snapshot_block_public_access(
         _request(EnableSnapshotBlockPublicAccessInputDict)
     )
-    client.enable_transit_gateway_route_table_propagation(
-        transit_gateway_route_table_id=_
-    )
+    client.enable_transit_gateway_route_table_propagation()
     client.enable_transit_gateway_route_table_propagation(
         **_request(EnableTransitGatewayRouteTablePropagationInputDict)
     )
@@ -20059,15 +18668,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_transit_gateway_route_table_propagation(
         _request(EnableTransitGatewayRouteTablePropagationInputDict)
     )
-    client.enable_vgw_route_propagation(gateway_id=_, route_table_id=_)
+    client.enable_vgw_route_propagation()
     client.enable_vgw_route_propagation(**_request(EnableVgwRoutePropagationInputDict))
     client.enable_vgw_route_propagation(_request(EnableVgwRoutePropagationInput))
     client.enable_vgw_route_propagation(_request(EnableVgwRoutePropagationInputDict))
-    client.enable_volume_io(volume_id=_)
+    client.enable_volume_io()
     client.enable_volume_io(**_request(EnableVolumeIOInputDict))
     client.enable_volume_io(_request(EnableVolumeIOInput))
     client.enable_volume_io(_request(EnableVolumeIOInputDict))
-    client.enable_vpc_classic_link(vpc_id=_)
+    client.enable_vpc_classic_link()
     client.enable_vpc_classic_link(**_request(EnableVpcClassicLinkInputDict))
     client.enable_vpc_classic_link(_request(EnableVpcClassicLinkInput))
     client.enable_vpc_classic_link(_request(EnableVpcClassicLinkInputDict))
@@ -20081,9 +18690,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.enable_vpc_classic_link_dns_support(
         _request(EnableVpcClassicLinkDnsSupportInputDict)
     )
-    client.export_client_vpn_client_certificate_revocation_list(
-        client_vpn_endpoint_id=_
-    )
+    client.export_client_vpn_client_certificate_revocation_list()
     client.export_client_vpn_client_certificate_revocation_list(
         **_request(ExportClientVpnClientCertificateRevocationListInputDict)
     )
@@ -20093,7 +18700,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.export_client_vpn_client_certificate_revocation_list(
         _request(ExportClientVpnClientCertificateRevocationListInputDict)
     )
-    client.export_client_vpn_client_configuration(client_vpn_endpoint_id=_)
+    client.export_client_vpn_client_configuration()
     client.export_client_vpn_client_configuration(
         **_request(ExportClientVpnClientConfigurationInputDict)
     )
@@ -20103,19 +18710,17 @@ def check_sync_calls(client: EC2Client) -> None:
     client.export_client_vpn_client_configuration(
         _request(ExportClientVpnClientConfigurationInputDict)
     )
-    client.export_image(disk_image_format=_, image_id=_, s3_export_location=_)
+    client.export_image()
     client.export_image(**_request(ExportImageInputDict))
     client.export_image(_request(ExportImageInput))
     client.export_image(_request(ExportImageInputDict))
-    client.export_transit_gateway_routes(transit_gateway_route_table_id=_, s3_bucket=_)
+    client.export_transit_gateway_routes()
     client.export_transit_gateway_routes(
         **_request(ExportTransitGatewayRoutesInputDict)
     )
     client.export_transit_gateway_routes(_request(ExportTransitGatewayRoutesInput))
     client.export_transit_gateway_routes(_request(ExportTransitGatewayRoutesInputDict))
-    client.export_verified_access_instance_client_configuration(
-        verified_access_instance_id=_
-    )
+    client.export_verified_access_instance_client_configuration()
     client.export_verified_access_instance_client_configuration(
         **_request(ExportVerifiedAccessInstanceClientConfigurationInputDict)
     )
@@ -20129,9 +18734,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.failover_volumes(**_request(FailoverVolumesInputDict))
     client.failover_volumes(_request(FailoverVolumesInput))
     client.failover_volumes(_request(FailoverVolumesInputDict))
-    client.get_active_vpn_tunnel_status(
-        vpn_connection_id=_, vpn_tunnel_outside_ip_address=_
-    )
+    client.get_active_vpn_tunnel_status()
     client.get_active_vpn_tunnel_status(**_request(GetActiveVpnTunnelStatusInputDict))
     client.get_active_vpn_tunnel_status(_request(GetActiveVpnTunnelStatusInput))
     client.get_active_vpn_tunnel_status(_request(GetActiveVpnTunnelStatusInputDict))
@@ -20139,7 +18742,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_allowed_images_settings(**_request(GetAllowedImagesSettingsInputDict))
     client.get_allowed_images_settings(_request(GetAllowedImagesSettingsInput))
     client.get_allowed_images_settings(_request(GetAllowedImagesSettingsInputDict))
-    client.get_associated_enclave_certificate_iam_roles(certificate_arn=_)
+    client.get_associated_enclave_certificate_iam_roles()
     client.get_associated_enclave_certificate_iam_roles(
         **_request(GetAssociatedEnclaveCertificateIamRolesInputDict)
     )
@@ -20149,7 +18752,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_associated_enclave_certificate_iam_roles(
         _request(GetAssociatedEnclaveCertificateIamRolesInputDict)
     )
-    client.get_associated_ipv6_pool_cidrs(pool_id=_)
+    client.get_associated_ipv6_pool_cidrs()
     client.get_associated_ipv6_pool_cidrs(
         **_request(GetAssociatedIpv6PoolCidrsInputDict)
     )
@@ -20171,9 +18774,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_capacity_manager_attributes(
         _request(GetCapacityManagerAttributesInputDict)
     )
-    client.get_capacity_manager_metric_data(
-        metric_names=_, start_time=_, end_time=_, period=_
-    )
+    client.get_capacity_manager_metric_data()
     client.get_capacity_manager_metric_data(
         **_request(GetCapacityManagerMetricDataInputDict)
     )
@@ -20181,9 +18782,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_capacity_manager_metric_data(
         _request(GetCapacityManagerMetricDataInputDict)
     )
-    client.get_capacity_manager_metric_dimensions(
-        group_by=_, start_time=_, end_time=_, metric_names=_
-    )
+    client.get_capacity_manager_metric_dimensions()
     client.get_capacity_manager_metric_dimensions(
         **_request(GetCapacityManagerMetricDimensionsInputDict)
     )
@@ -20203,12 +18802,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_capacity_manager_monitored_tag_keys(
         _request(GetCapacityManagerMonitoredTagKeysInputDict)
     )
-    client.get_capacity_manager_supportability_scores(
-        market_type=_,
-        capacity_amount=_,
-        capacity_unit=_,
-        capacity_availability_zone_ids=_,
-    )
+    client.get_capacity_manager_supportability_scores()
     client.get_capacity_manager_supportability_scores(
         **_request(GetCapacityManagerSupportabilityScoresInputDict)
     )
@@ -20218,7 +18812,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_capacity_manager_supportability_scores(
         _request(GetCapacityManagerSupportabilityScoresInputDict)
     )
-    client.get_capacity_reservation_usage(capacity_reservation_id=_)
+    client.get_capacity_reservation_usage()
     client.get_capacity_reservation_usage(
         **_request(GetCapacityReservationUsageInputDict)
     )
@@ -20226,7 +18820,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_capacity_reservation_usage(
         _request(GetCapacityReservationUsageInputDict)
     )
-    client.get_client_vpn_endpoint_authorization_policy(client_vpn_endpoint_id=_)
+    client.get_client_vpn_endpoint_authorization_policy()
     client.get_client_vpn_endpoint_authorization_policy(
         **_request(GetClientVpnEndpointAuthorizationPolicyInputDict)
     )
@@ -20236,19 +18830,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_client_vpn_endpoint_authorization_policy(
         _request(GetClientVpnEndpointAuthorizationPolicyInputDict)
     )
-    client.get_coip_pool_usage(pool_id=_)
+    client.get_coip_pool_usage()
     client.get_coip_pool_usage(**_request(GetCoipPoolUsageInputDict))
     client.get_coip_pool_usage(_request(GetCoipPoolUsageInput))
     client.get_coip_pool_usage(_request(GetCoipPoolUsageInputDict))
-    client.get_console_output(instance_id=_)
+    client.get_console_output()
     client.get_console_output(**_request(GetConsoleOutputInputDict))
     client.get_console_output(_request(GetConsoleOutputInput))
     client.get_console_output(_request(GetConsoleOutputInputDict))
-    client.get_console_screenshot(instance_id=_)
+    client.get_console_screenshot()
     client.get_console_screenshot(**_request(GetConsoleScreenshotInputDict))
     client.get_console_screenshot(_request(GetConsoleScreenshotInput))
     client.get_console_screenshot(_request(GetConsoleScreenshotInputDict))
-    client.get_declarative_policies_report_summary(report_id=_)
+    client.get_declarative_policies_report_summary()
     client.get_declarative_policies_report_summary(
         **_request(GetDeclarativePoliciesReportSummaryInputDict)
     )
@@ -20258,7 +18852,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_declarative_policies_report_summary(
         _request(GetDeclarativePoliciesReportSummaryInputDict)
     )
-    client.get_default_credit_specification(instance_family=_)
+    client.get_default_credit_specification()
     client.get_default_credit_specification(
         **_request(GetDefaultCreditSpecificationInputDict)
     )
@@ -20280,9 +18874,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_enabled_ipam_policy(**_request(GetEnabledIpamPolicyInputDict))
     client.get_enabled_ipam_policy(_request(GetEnabledIpamPolicyInput))
     client.get_enabled_ipam_policy(_request(GetEnabledIpamPolicyInputDict))
-    client.get_flow_logs_integration_template(
-        flow_log_id=_, config_delivery_s3_destination_arn=_, integrate_services=_
-    )
+    client.get_flow_logs_integration_template()
     client.get_flow_logs_integration_template(
         **_request(GetFlowLogsIntegrationTemplateInputDict)
     )
@@ -20292,7 +18884,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_flow_logs_integration_template(
         _request(GetFlowLogsIntegrationTemplateInputDict)
     )
-    client.get_groups_for_capacity_reservation(capacity_reservation_id=_)
+    client.get_groups_for_capacity_reservation()
     client.get_groups_for_capacity_reservation(
         **_request(GetGroupsForCapacityReservationInputDict)
     )
@@ -20302,7 +18894,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_groups_for_capacity_reservation(
         _request(GetGroupsForCapacityReservationInputDict)
     )
-    client.get_host_reservation_purchase_preview(host_id_set=_, offering_id=_)
+    client.get_host_reservation_purchase_preview()
     client.get_host_reservation_purchase_preview(
         **_request(GetHostReservationPurchasePreviewInputDict)
     )
@@ -20312,7 +18904,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_host_reservation_purchase_preview(
         _request(GetHostReservationPurchasePreviewInputDict)
     )
-    client.get_image_ancestry(image_id=_)
+    client.get_image_ancestry()
     client.get_image_ancestry(**_request(GetImageAncestryInputDict))
     client.get_image_ancestry(_request(GetImageAncestryInput))
     client.get_image_ancestry(_request(GetImageAncestryInputDict))
@@ -20326,7 +18918,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_image_block_public_access_state(
         _request(GetImageBlockPublicAccessStateInputDict)
     )
-    client.get_image_findings(image_id=_)
+    client.get_image_findings()
     client.get_image_findings(**_request(GetImageFindingsInputDict))
     client.get_image_findings(_request(GetImageFindingsInput))
     client.get_image_findings(_request(GetImageFindingsInputDict))
@@ -20338,13 +18930,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_instance_metadata_defaults(
         _request(GetInstanceMetadataDefaultsInputDict)
     )
-    client.get_instance_tpm_ek_pub(instance_id=_, key_type=_, key_format=_)
+    client.get_instance_tpm_ek_pub()
     client.get_instance_tpm_ek_pub(**_request(GetInstanceTpmEkPubInputDict))
     client.get_instance_tpm_ek_pub(_request(GetInstanceTpmEkPubInput))
     client.get_instance_tpm_ek_pub(_request(GetInstanceTpmEkPubInputDict))
-    client.get_instance_types_from_instance_requirements(
-        architecture_types=_, virtualization_types=_, instance_requirements=_
-    )
+    client.get_instance_types_from_instance_requirements()
     client.get_instance_types_from_instance_requirements(
         **_request(GetInstanceTypesFromInstanceRequirementsInputDict)
     )
@@ -20354,23 +18944,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_instance_types_from_instance_requirements(
         _request(GetInstanceTypesFromInstanceRequirementsInputDict)
     )
-    client.get_instance_uefi_data(instance_id=_)
+    client.get_instance_uefi_data()
     client.get_instance_uefi_data(**_request(GetInstanceUefiDataInputDict))
     client.get_instance_uefi_data(_request(GetInstanceUefiDataInput))
     client.get_instance_uefi_data(_request(GetInstanceUefiDataInputDict))
-    client.get_ipam_address_history(cidr=_, ipam_scope_id=_)
+    client.get_ipam_address_history()
     client.get_ipam_address_history(**_request(GetIpamAddressHistoryInputDict))
     client.get_ipam_address_history(_request(GetIpamAddressHistoryInput))
     client.get_ipam_address_history(_request(GetIpamAddressHistoryInputDict))
-    client.get_ipam_discovered_accounts(
-        ipam_resource_discovery_id=_, discovery_region=_
-    )
+    client.get_ipam_discovered_accounts()
     client.get_ipam_discovered_accounts(**_request(GetIpamDiscoveredAccountsInputDict))
     client.get_ipam_discovered_accounts(_request(GetIpamDiscoveredAccountsInput))
     client.get_ipam_discovered_accounts(_request(GetIpamDiscoveredAccountsInputDict))
-    client.get_ipam_discovered_public_addresses(
-        ipam_resource_discovery_id=_, address_region=_
-    )
+    client.get_ipam_discovered_public_addresses()
     client.get_ipam_discovered_public_addresses(
         **_request(GetIpamDiscoveredPublicAddressesInputDict)
     )
@@ -20380,9 +18966,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_discovered_public_addresses(
         _request(GetIpamDiscoveredPublicAddressesInputDict)
     )
-    client.get_ipam_discovered_resource_cidrs(
-        ipam_resource_discovery_id=_, resource_region=_
-    )
+    client.get_ipam_discovered_resource_cidrs()
     client.get_ipam_discovered_resource_cidrs(
         **_request(GetIpamDiscoveredResourceCidrsInputDict)
     )
@@ -20392,13 +18976,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_discovered_resource_cidrs(
         _request(GetIpamDiscoveredResourceCidrsInputDict)
     )
-    client.get_ipam_discovered_routes(ipam_resource_discovery_id=_, resource_region=_)
+    client.get_ipam_discovered_routes()
     client.get_ipam_discovered_routes(**_request(GetIpamDiscoveredRoutesInputDict))
     client.get_ipam_discovered_routes(_request(GetIpamDiscoveredRoutesInput))
     client.get_ipam_discovered_routes(_request(GetIpamDiscoveredRoutesInputDict))
-    client.get_ipam_internet_registry_association_asns(
-        ipam_internet_registry_association_id=_
-    )
+    client.get_ipam_internet_registry_association_asns()
     client.get_ipam_internet_registry_association_asns(
         **_request(GetIpamInternetRegistryAssociationAsnsInputDict)
     )
@@ -20408,9 +18990,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_internet_registry_association_asns(
         _request(GetIpamInternetRegistryAssociationAsnsInputDict)
     )
-    client.get_ipam_internet_registry_association_cidrs(
-        ipam_internet_registry_association_id=_
-    )
+    client.get_ipam_internet_registry_association_cidrs()
     client.get_ipam_internet_registry_association_cidrs(
         **_request(GetIpamInternetRegistryAssociationCidrsInputDict)
     )
@@ -20420,7 +19000,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_internet_registry_association_cidrs(
         _request(GetIpamInternetRegistryAssociationCidrsInputDict)
     )
-    client.get_ipam_policy_allocation_rules(ipam_policy_id=_)
+    client.get_ipam_policy_allocation_rules()
     client.get_ipam_policy_allocation_rules(
         **_request(GetIpamPolicyAllocationRulesInputDict)
     )
@@ -20428,7 +19008,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_policy_allocation_rules(
         _request(GetIpamPolicyAllocationRulesInputDict)
     )
-    client.get_ipam_policy_organization_targets(ipam_policy_id=_)
+    client.get_ipam_policy_organization_targets()
     client.get_ipam_policy_organization_targets(
         **_request(GetIpamPolicyOrganizationTargetsInputDict)
     )
@@ -20438,15 +19018,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_policy_organization_targets(
         _request(GetIpamPolicyOrganizationTargetsInputDict)
     )
-    client.get_ipam_pool_allocations(ipam_pool_id=_)
+    client.get_ipam_pool_allocations()
     client.get_ipam_pool_allocations(**_request(GetIpamPoolAllocationsInputDict))
     client.get_ipam_pool_allocations(_request(GetIpamPoolAllocationsInput))
     client.get_ipam_pool_allocations(_request(GetIpamPoolAllocationsInputDict))
-    client.get_ipam_pool_cidrs(ipam_pool_id=_)
+    client.get_ipam_pool_cidrs()
     client.get_ipam_pool_cidrs(**_request(GetIpamPoolCidrsInputDict))
     client.get_ipam_pool_cidrs(_request(GetIpamPoolCidrsInput))
     client.get_ipam_pool_cidrs(_request(GetIpamPoolCidrsInputDict))
-    client.get_ipam_prefix_list_resolver_rules(ipam_prefix_list_resolver_id=_)
+    client.get_ipam_prefix_list_resolver_rules()
     client.get_ipam_prefix_list_resolver_rules(
         **_request(GetIpamPrefixListResolverRulesInputDict)
     )
@@ -20456,9 +19036,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_prefix_list_resolver_rules(
         _request(GetIpamPrefixListResolverRulesInputDict)
     )
-    client.get_ipam_prefix_list_resolver_version_entries(
-        ipam_prefix_list_resolver_id=_, ipam_prefix_list_resolver_version=_
-    )
+    client.get_ipam_prefix_list_resolver_version_entries()
     client.get_ipam_prefix_list_resolver_version_entries(
         **_request(GetIpamPrefixListResolverVersionEntriesInputDict)
     )
@@ -20468,7 +19046,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_prefix_list_resolver_version_entries(
         _request(GetIpamPrefixListResolverVersionEntriesInputDict)
     )
-    client.get_ipam_prefix_list_resolver_versions(ipam_prefix_list_resolver_id=_)
+    client.get_ipam_prefix_list_resolver_versions()
     client.get_ipam_prefix_list_resolver_versions(
         **_request(GetIpamPrefixListResolverVersionsInputDict)
     )
@@ -20478,11 +19056,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_prefix_list_resolver_versions(
         _request(GetIpamPrefixListResolverVersionsInputDict)
     )
-    client.get_ipam_resource_cidrs(ipam_scope_id=_)
+    client.get_ipam_resource_cidrs()
     client.get_ipam_resource_cidrs(**_request(GetIpamResourceCidrsInputDict))
     client.get_ipam_resource_cidrs(_request(GetIpamResourceCidrsInput))
     client.get_ipam_resource_cidrs(_request(GetIpamResourceCidrsInputDict))
-    client.get_ipam_route_origin_authorizations(ipam_internet_registry_association_id=_)
+    client.get_ipam_route_origin_authorizations()
     client.get_ipam_route_origin_authorizations(
         **_request(GetIpamRouteOriginAuthorizationsInputDict)
     )
@@ -20492,7 +19070,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_route_origin_authorizations(
         _request(GetIpamRouteOriginAuthorizationsInputDict)
     )
-    client.get_ipam_route_protection_findings(ipam_id=_)
+    client.get_ipam_route_protection_findings()
     client.get_ipam_route_protection_findings(
         **_request(GetIpamRouteProtectionFindingsInputDict)
     )
@@ -20502,9 +19080,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_route_protection_findings(
         _request(GetIpamRouteProtectionFindingsInputDict)
     )
-    client.get_ipam_routing_policy_registration_deltas(
-        ipam_internet_registry_association_id=_
-    )
+    client.get_ipam_routing_policy_registration_deltas()
     client.get_ipam_routing_policy_registration_deltas(
         **_request(GetIpamRoutingPolicyRegistrationDeltasInputDict)
     )
@@ -20514,9 +19090,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_routing_policy_registration_deltas(
         _request(GetIpamRoutingPolicyRegistrationDeltasInputDict)
     )
-    client.get_ipam_routing_policy_registrations(
-        ipam_internet_registry_association_id=_
-    )
+    client.get_ipam_routing_policy_registrations()
     client.get_ipam_routing_policy_registrations(
         **_request(GetIpamRoutingPolicyRegistrationsInputDict)
     )
@@ -20526,11 +19100,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_ipam_routing_policy_registrations(
         _request(GetIpamRoutingPolicyRegistrationsInputDict)
     )
-    client.get_launch_template_data(instance_id=_)
+    client.get_launch_template_data()
     client.get_launch_template_data(**_request(GetLaunchTemplateDataInputDict))
     client.get_launch_template_data(_request(GetLaunchTemplateDataInput))
     client.get_launch_template_data(_request(GetLaunchTemplateDataInputDict))
-    client.get_managed_prefix_list_associations(prefix_list_id=_)
+    client.get_managed_prefix_list_associations()
     client.get_managed_prefix_list_associations(
         **_request(GetManagedPrefixListAssociationsInputDict)
     )
@@ -20540,7 +19114,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_managed_prefix_list_associations(
         _request(GetManagedPrefixListAssociationsInputDict)
     )
-    client.get_managed_prefix_list_entries(prefix_list_id=_)
+    client.get_managed_prefix_list_entries()
     client.get_managed_prefix_list_entries(
         **_request(GetManagedPrefixListEntriesInputDict)
     )
@@ -20556,7 +19130,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_managed_resource_visibility(
         _request(GetManagedResourceVisibilityInputDict)
     )
-    client.get_networking_flex_cost_allocation_policy_versions(fca_policy_id=_)
+    client.get_networking_flex_cost_allocation_policy_versions()
     client.get_networking_flex_cost_allocation_policy_versions(
         **_request(GetNetworkingFlexCostAllocationPolicyVersionsInputDict)
     )
@@ -20566,9 +19140,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_networking_flex_cost_allocation_policy_versions(
         _request(GetNetworkingFlexCostAllocationPolicyVersionsInputDict)
     )
-    client.get_network_insights_access_scope_analysis_findings(
-        network_insights_access_scope_analysis_id=_
-    )
+    client.get_network_insights_access_scope_analysis_findings()
     client.get_network_insights_access_scope_analysis_findings(
         **_request(GetNetworkInsightsAccessScopeAnalysisFindingsInputDict)
     )
@@ -20578,7 +19150,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_network_insights_access_scope_analysis_findings(
         _request(GetNetworkInsightsAccessScopeAnalysisFindingsInputDict)
     )
-    client.get_network_insights_access_scope_content(network_insights_access_scope_id=_)
+    client.get_network_insights_access_scope_content()
     client.get_network_insights_access_scope_content(
         **_request(GetNetworkInsightsAccessScopeContentInputDict)
     )
@@ -20588,11 +19160,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_network_insights_access_scope_content(
         _request(GetNetworkInsightsAccessScopeContentInputDict)
     )
-    client.get_password_data(instance_id=_)
+    client.get_password_data()
     client.get_password_data(**_request(GetPasswordDataInputDict))
     client.get_password_data(_request(GetPasswordDataInput))
     client.get_password_data(_request(GetPasswordDataInputDict))
-    client.get_reserved_instances_exchange_quote(reserved_instance_ids=_)
+    client.get_reserved_instances_exchange_quote()
     client.get_reserved_instances_exchange_quote(
         **_request(GetReservedInstancesExchangeQuoteInputDict)
     )
@@ -20602,19 +19174,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_reserved_instances_exchange_quote(
         _request(GetReservedInstancesExchangeQuoteInputDict)
     )
-    client.get_route_server_associations(route_server_id=_)
+    client.get_route_server_associations()
     client.get_route_server_associations(
         **_request(GetRouteServerAssociationsInputDict)
     )
     client.get_route_server_associations(_request(GetRouteServerAssociationsInput))
     client.get_route_server_associations(_request(GetRouteServerAssociationsInputDict))
-    client.get_route_server_propagations(route_server_id=_)
+    client.get_route_server_propagations()
     client.get_route_server_propagations(
         **_request(GetRouteServerPropagationsInputDict)
     )
     client.get_route_server_propagations(_request(GetRouteServerPropagationsInput))
     client.get_route_server_propagations(_request(GetRouteServerPropagationsInputDict))
-    client.get_route_server_routing_database(route_server_id=_)
+    client.get_route_server_routing_database()
     client.get_route_server_routing_database(
         **_request(GetRouteServerRoutingDatabaseInputDict)
     )
@@ -20624,7 +19196,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_route_server_routing_database(
         _request(GetRouteServerRoutingDatabaseInputDict)
     )
-    client.get_security_groups_for_vpc(vpc_id=_)
+    client.get_security_groups_for_vpc()
     client.get_security_groups_for_vpc(**_request(GetSecurityGroupsForVpcInputDict))
     client.get_security_groups_for_vpc(_request(GetSecurityGroupsForVpcInput))
     client.get_security_groups_for_vpc(_request(GetSecurityGroupsForVpcInputDict))
@@ -20646,17 +19218,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_snapshot_block_public_access_state(
         _request(GetSnapshotBlockPublicAccessStateInputDict)
     )
-    client.get_spot_placement_scores(target_capacity=_)
+    client.get_spot_placement_scores()
     client.get_spot_placement_scores(**_request(GetSpotPlacementScoresInputDict))
     client.get_spot_placement_scores(_request(GetSpotPlacementScoresInput))
     client.get_spot_placement_scores(_request(GetSpotPlacementScoresInputDict))
-    client.get_subnet_cidr_reservations(subnet_id=_)
+    client.get_subnet_cidr_reservations()
     client.get_subnet_cidr_reservations(**_request(GetSubnetCidrReservationsInputDict))
     client.get_subnet_cidr_reservations(_request(GetSubnetCidrReservationsInput))
     client.get_subnet_cidr_reservations(_request(GetSubnetCidrReservationsInputDict))
-    client.get_transit_gateway_attachment_nat_configuration(
-        transit_gateway_attachment_id=_
-    )
+    client.get_transit_gateway_attachment_nat_configuration()
     client.get_transit_gateway_attachment_nat_configuration(
         **_request(GetTransitGatewayAttachmentNatConfigurationInputDict)
     )
@@ -20666,7 +19236,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_transit_gateway_attachment_nat_configuration(
         _request(GetTransitGatewayAttachmentNatConfigurationInputDict)
     )
-    client.get_transit_gateway_attachment_propagations(transit_gateway_attachment_id=_)
+    client.get_transit_gateway_attachment_propagations()
     client.get_transit_gateway_attachment_propagations(
         **_request(GetTransitGatewayAttachmentPropagationsInputDict)
     )
@@ -20676,9 +19246,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_transit_gateway_attachment_propagations(
         _request(GetTransitGatewayAttachmentPropagationsInputDict)
     )
-    client.get_transit_gateway_metering_policy_entries(
-        transit_gateway_metering_policy_id=_
-    )
+    client.get_transit_gateway_metering_policy_entries()
     client.get_transit_gateway_metering_policy_entries(
         **_request(GetTransitGatewayMeteringPolicyEntriesInputDict)
     )
@@ -20688,9 +19256,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_transit_gateway_metering_policy_entries(
         _request(GetTransitGatewayMeteringPolicyEntriesInputDict)
     )
-    client.get_transit_gateway_multicast_domain_associations(
-        transit_gateway_multicast_domain_id=_
-    )
+    client.get_transit_gateway_multicast_domain_associations()
     client.get_transit_gateway_multicast_domain_associations(
         **_request(GetTransitGatewayMulticastDomainAssociationsInputDict)
     )
@@ -20700,9 +19266,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_transit_gateway_multicast_domain_associations(
         _request(GetTransitGatewayMulticastDomainAssociationsInputDict)
     )
-    client.get_transit_gateway_policy_table_associations(
-        transit_gateway_policy_table_id=_
-    )
+    client.get_transit_gateway_policy_table_associations()
     client.get_transit_gateway_policy_table_associations(
         **_request(GetTransitGatewayPolicyTableAssociationsInputDict)
     )
@@ -20712,7 +19276,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_transit_gateway_policy_table_associations(
         _request(GetTransitGatewayPolicyTableAssociationsInputDict)
     )
-    client.get_transit_gateway_policy_table_entries(transit_gateway_policy_table_id=_)
+    client.get_transit_gateway_policy_table_entries()
     client.get_transit_gateway_policy_table_entries(
         **_request(GetTransitGatewayPolicyTableEntriesInputDict)
     )
@@ -20722,7 +19286,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_transit_gateway_policy_table_entries(
         _request(GetTransitGatewayPolicyTableEntriesInputDict)
     )
-    client.get_transit_gateway_prefix_list_references(transit_gateway_route_table_id=_)
+    client.get_transit_gateway_prefix_list_references()
     client.get_transit_gateway_prefix_list_references(
         **_request(GetTransitGatewayPrefixListReferencesInputDict)
     )
@@ -20732,9 +19296,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_transit_gateway_prefix_list_references(
         _request(GetTransitGatewayPrefixListReferencesInputDict)
     )
-    client.get_transit_gateway_route_table_associations(
-        transit_gateway_route_table_id=_
-    )
+    client.get_transit_gateway_route_table_associations()
     client.get_transit_gateway_route_table_associations(
         **_request(GetTransitGatewayRouteTableAssociationsInputDict)
     )
@@ -20744,9 +19306,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_transit_gateway_route_table_associations(
         _request(GetTransitGatewayRouteTableAssociationsInputDict)
     )
-    client.get_transit_gateway_route_table_propagations(
-        transit_gateway_route_table_id=_
-    )
+    client.get_transit_gateway_route_table_propagations()
     client.get_transit_gateway_route_table_propagations(
         **_request(GetTransitGatewayRouteTablePropagationsInputDict)
     )
@@ -20756,7 +19316,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_transit_gateway_route_table_propagations(
         _request(GetTransitGatewayRouteTablePropagationsInputDict)
     )
-    client.get_verified_access_endpoint_policy(verified_access_endpoint_id=_)
+    client.get_verified_access_endpoint_policy()
     client.get_verified_access_endpoint_policy(
         **_request(GetVerifiedAccessEndpointPolicyInputDict)
     )
@@ -20766,7 +19326,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_verified_access_endpoint_policy(
         _request(GetVerifiedAccessEndpointPolicyInputDict)
     )
-    client.get_verified_access_endpoint_targets(verified_access_endpoint_id=_)
+    client.get_verified_access_endpoint_targets()
     client.get_verified_access_endpoint_targets(
         **_request(GetVerifiedAccessEndpointTargetsInputDict)
     )
@@ -20776,7 +19336,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_verified_access_endpoint_targets(
         _request(GetVerifiedAccessEndpointTargetsInputDict)
     )
-    client.get_verified_access_group_policy(verified_access_group_id=_)
+    client.get_verified_access_group_policy()
     client.get_verified_access_group_policy(
         **_request(GetVerifiedAccessGroupPolicyInputDict)
     )
@@ -20784,7 +19344,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_verified_access_group_policy(
         _request(GetVerifiedAccessGroupPolicyInputDict)
     )
-    client.get_vpc_resources_blocking_encryption_enforcement(vpc_id=_)
+    client.get_vpc_resources_blocking_encryption_enforcement()
     client.get_vpc_resources_blocking_encryption_enforcement(
         **_request(GetVpcResourcesBlockingEncryptionEnforcementInputDict)
     )
@@ -20794,9 +19354,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_vpc_resources_blocking_encryption_enforcement(
         _request(GetVpcResourcesBlockingEncryptionEnforcementInputDict)
     )
-    client.get_vpn_connection_device_sample_configuration(
-        vpn_connection_id=_, vpn_connection_device_type_id=_
-    )
+    client.get_vpn_connection_device_sample_configuration()
     client.get_vpn_connection_device_sample_configuration(
         **_request(GetVpnConnectionDeviceSampleConfigurationInputDict)
     )
@@ -20814,9 +19372,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_vpn_connection_device_types(
         _request(GetVpnConnectionDeviceTypesInputDict)
     )
-    client.get_vpn_tunnel_replacement_status(
-        vpn_connection_id=_, vpn_tunnel_outside_ip_address=_
-    )
+    client.get_vpn_tunnel_replacement_status()
     client.get_vpn_tunnel_replacement_status(
         **_request(GetVpnTunnelReplacementStatusInputDict)
     )
@@ -20826,9 +19382,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.get_vpn_tunnel_replacement_status(
         _request(GetVpnTunnelReplacementStatusInputDict)
     )
-    client.import_client_vpn_client_certificate_revocation_list(
-        client_vpn_endpoint_id=_, certificate_revocation_list=_
-    )
+    client.import_client_vpn_client_certificate_revocation_list()
     client.import_client_vpn_client_certificate_revocation_list(
         **_request(ImportClientVpnClientCertificateRevocationListInputDict)
     )
@@ -20842,11 +19396,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.import_image(**_request(ImportImageInputDict))
     client.import_image(_request(ImportImageInput))
     client.import_image(_request(ImportImageInputDict))
-    client.import_instance(platform=_)
+    client.import_instance()
     client.import_instance(**_request(ImportInstanceInputDict))
     client.import_instance(_request(ImportInstanceInput))
     client.import_instance(_request(ImportInstanceInputDict))
-    client.import_key_pair(key_name=_, public_key_material=_)
+    client.import_key_pair()
     client.import_key_pair(**_request(ImportKeyPairInputDict))
     client.import_key_pair(_request(ImportKeyPairInput))
     client.import_key_pair(_request(ImportKeyPairInputDict))
@@ -20854,7 +19408,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.import_snapshot(**_request(ImportSnapshotInputDict))
     client.import_snapshot(_request(ImportSnapshotInput))
     client.import_snapshot(_request(ImportSnapshotInputDict))
-    client.import_volume(image=_, volume=_)
+    client.import_volume()
     client.import_volume(**_request(ImportVolumeInputDict))
     client.import_volume(_request(ImportVolumeInput))
     client.import_volume(_request(ImportVolumeInputDict))
@@ -20870,7 +19424,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.list_volumes_in_recycle_bin(**_request(ListVolumesInRecycleBinInputDict))
     client.list_volumes_in_recycle_bin(_request(ListVolumesInRecycleBinInput))
     client.list_volumes_in_recycle_bin(_request(ListVolumesInRecycleBinInputDict))
-    client.lock_snapshot(snapshot_id=_, lock_mode=_)
+    client.lock_snapshot()
     client.lock_snapshot(**_request(LockSnapshotInputDict))
     client.lock_snapshot(_request(LockSnapshotInput))
     client.lock_snapshot(_request(LockSnapshotInputDict))
@@ -20884,11 +19438,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_account_vpc_encryption_control(
         _request(ModifyAccountVpcEncryptionControlInputDict)
     )
-    client.modify_address_attribute(allocation_id=_)
+    client.modify_address_attribute()
     client.modify_address_attribute(**_request(ModifyAddressAttributeInputDict))
     client.modify_address_attribute(_request(ModifyAddressAttributeInput))
     client.modify_address_attribute(_request(ModifyAddressAttributeInputDict))
-    client.modify_application_status_check(application_status_check_id=_)
+    client.modify_application_status_check()
     client.modify_application_status_check(
         **_request(ModifyApplicationStatusCheckInputDict)
     )
@@ -20896,7 +19450,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_application_status_check(
         _request(ModifyApplicationStatusCheckInputDict)
     )
-    client.modify_availability_zone_group(group_name=_, opt_in_status=_)
+    client.modify_availability_zone_group()
     client.modify_availability_zone_group(
         **_request(ModifyAvailabilityZoneGroupInputDict)
     )
@@ -20904,11 +19458,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_availability_zone_group(
         _request(ModifyAvailabilityZoneGroupInputDict)
     )
-    client.modify_capacity_reservation(capacity_reservation_id=_)
+    client.modify_capacity_reservation()
     client.modify_capacity_reservation(**_request(ModifyCapacityReservationInputDict))
     client.modify_capacity_reservation(_request(ModifyCapacityReservationInput))
     client.modify_capacity_reservation(_request(ModifyCapacityReservationInputDict))
-    client.modify_capacity_reservation_fleet(capacity_reservation_fleet_id=_)
+    client.modify_capacity_reservation_fleet()
     client.modify_capacity_reservation_fleet(
         **_request(ModifyCapacityReservationFleetInputDict)
     )
@@ -20918,11 +19472,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_capacity_reservation_fleet(
         _request(ModifyCapacityReservationFleetInputDict)
     )
-    client.modify_client_vpn_endpoint(client_vpn_endpoint_id=_)
+    client.modify_client_vpn_endpoint()
     client.modify_client_vpn_endpoint(**_request(ModifyClientVpnEndpointInputDict))
     client.modify_client_vpn_endpoint(_request(ModifyClientVpnEndpointInput))
     client.modify_client_vpn_endpoint(_request(ModifyClientVpnEndpointInputDict))
-    client.modify_client_vpn_endpoint_authorization_policy(client_vpn_endpoint_id=_)
+    client.modify_client_vpn_endpoint_authorization_policy()
     client.modify_client_vpn_endpoint_authorization_policy(
         **_request(ModifyClientVpnEndpointAuthorizationPolicyInputDict)
     )
@@ -20932,7 +19486,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_client_vpn_endpoint_authorization_policy(
         _request(ModifyClientVpnEndpointAuthorizationPolicyInputDict)
     )
-    client.modify_default_credit_specification(instance_family=_, cpu_credits=_)
+    client.modify_default_credit_specification()
     client.modify_default_credit_specification(
         **_request(ModifyDefaultCreditSpecificationInputDict)
     )
@@ -20942,41 +19496,39 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_default_credit_specification(
         _request(ModifyDefaultCreditSpecificationInputDict)
     )
-    client.modify_ebs_default_kms_key_id(kms_key_id=_)
+    client.modify_ebs_default_kms_key_id()
     client.modify_ebs_default_kms_key_id(**_request(ModifyEbsDefaultKmsKeyIdInputDict))
     client.modify_ebs_default_kms_key_id(_request(ModifyEbsDefaultKmsKeyIdInput))
     client.modify_ebs_default_kms_key_id(_request(ModifyEbsDefaultKmsKeyIdInputDict))
-    client.modify_fleet(fleet_id=_)
+    client.modify_fleet()
     client.modify_fleet(**_request(ModifyFleetInputDict))
     client.modify_fleet(_request(ModifyFleetInput))
     client.modify_fleet(_request(ModifyFleetInputDict))
-    client.modify_fpga_image_attribute(fpga_image_id=_)
+    client.modify_fpga_image_attribute()
     client.modify_fpga_image_attribute(**_request(ModifyFpgaImageAttributeInputDict))
     client.modify_fpga_image_attribute(_request(ModifyFpgaImageAttributeInput))
     client.modify_fpga_image_attribute(_request(ModifyFpgaImageAttributeInputDict))
-    client.modify_hosts(host_ids=_)
+    client.modify_hosts()
     client.modify_hosts(**_request(ModifyHostsInputDict))
     client.modify_hosts(_request(ModifyHostsInput))
     client.modify_hosts(_request(ModifyHostsInputDict))
-    client.modify_identity_id_format(resource=_, use_long_ids=_, principal_arn=_)
+    client.modify_identity_id_format()
     client.modify_identity_id_format(**_request(ModifyIdentityIdFormatInputDict))
     client.modify_identity_id_format(_request(ModifyIdentityIdFormatInput))
     client.modify_identity_id_format(_request(ModifyIdentityIdFormatInputDict))
-    client.modify_id_format(resource=_, use_long_ids=_)
+    client.modify_id_format()
     client.modify_id_format(**_request(ModifyIdFormatInputDict))
     client.modify_id_format(_request(ModifyIdFormatInput))
     client.modify_id_format(_request(ModifyIdFormatInputDict))
-    client.modify_image_attribute(image_id=_)
+    client.modify_image_attribute()
     client.modify_image_attribute(**_request(ModifyImageAttributeInputDict))
     client.modify_image_attribute(_request(ModifyImageAttributeInput))
     client.modify_image_attribute(_request(ModifyImageAttributeInputDict))
-    client.modify_instance_attribute(instance_id=_)
+    client.modify_instance_attribute()
     client.modify_instance_attribute(**_request(ModifyInstanceAttributeInputDict))
     client.modify_instance_attribute(_request(ModifyInstanceAttributeInput))
     client.modify_instance_attribute(_request(ModifyInstanceAttributeInputDict))
-    client.modify_instance_capacity_reservation_attributes(
-        instance_id=_, capacity_reservation_specification=_
-    )
+    client.modify_instance_capacity_reservation_attributes()
     client.modify_instance_capacity_reservation_attributes(
         **_request(ModifyInstanceCapacityReservationAttributesInputDict)
     )
@@ -20986,7 +19538,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_instance_capacity_reservation_attributes(
         _request(ModifyInstanceCapacityReservationAttributesInputDict)
     )
-    client.modify_instance_connect_endpoint(instance_connect_endpoint_id=_)
+    client.modify_instance_connect_endpoint()
     client.modify_instance_connect_endpoint(
         **_request(ModifyInstanceConnectEndpointInputDict)
     )
@@ -20996,11 +19548,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_instance_connect_endpoint(
         _request(ModifyInstanceConnectEndpointInputDict)
     )
-    client.modify_instance_cpu_options(instance_id=_)
+    client.modify_instance_cpu_options()
     client.modify_instance_cpu_options(**_request(ModifyInstanceCpuOptionsInputDict))
     client.modify_instance_cpu_options(_request(ModifyInstanceCpuOptionsInput))
     client.modify_instance_cpu_options(_request(ModifyInstanceCpuOptionsInputDict))
-    client.modify_instance_credit_specification(instance_credit_specifications=_)
+    client.modify_instance_credit_specification()
     client.modify_instance_credit_specification(
         **_request(ModifyInstanceCreditSpecificationInputDict)
     )
@@ -21010,9 +19562,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_instance_credit_specification(
         _request(ModifyInstanceCreditSpecificationInputDict)
     )
-    client.modify_instance_event_start_time(
-        instance_id=_, instance_event_id=_, not_before=_
-    )
+    client.modify_instance_event_start_time()
     client.modify_instance_event_start_time(
         **_request(ModifyInstanceEventStartTimeInputDict)
     )
@@ -21020,11 +19570,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_instance_event_start_time(
         _request(ModifyInstanceEventStartTimeInputDict)
     )
-    client.modify_instance_event_window(instance_event_window_id=_)
+    client.modify_instance_event_window()
     client.modify_instance_event_window(**_request(ModifyInstanceEventWindowInputDict))
     client.modify_instance_event_window(_request(ModifyInstanceEventWindowInput))
     client.modify_instance_event_window(_request(ModifyInstanceEventWindowInputDict))
-    client.modify_instance_maintenance_options(instance_id=_)
+    client.modify_instance_maintenance_options()
     client.modify_instance_maintenance_options(
         **_request(ModifyInstanceMaintenanceOptionsInputDict)
     )
@@ -21044,7 +19594,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_instance_metadata_defaults(
         _request(ModifyInstanceMetadataDefaultsInputDict)
     )
-    client.modify_instance_metadata_options(instance_id=_)
+    client.modify_instance_metadata_options()
     client.modify_instance_metadata_options(
         **_request(ModifyInstanceMetadataOptionsInputDict)
     )
@@ -21054,9 +19604,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_instance_metadata_options(
         _request(ModifyInstanceMetadataOptionsInputDict)
     )
-    client.modify_instance_network_performance_options(
-        instance_id=_, bandwidth_weighting=_
-    )
+    client.modify_instance_network_performance_options()
     client.modify_instance_network_performance_options(
         **_request(ModifyInstanceNetworkPerformanceOptionsInputDict)
     )
@@ -21066,17 +19614,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_instance_network_performance_options(
         _request(ModifyInstanceNetworkPerformanceOptionsInputDict)
     )
-    client.modify_instance_placement(instance_id=_)
+    client.modify_instance_placement()
     client.modify_instance_placement(**_request(ModifyInstancePlacementInputDict))
     client.modify_instance_placement(_request(ModifyInstancePlacementInput))
     client.modify_instance_placement(_request(ModifyInstancePlacementInputDict))
-    client.modify_ipam(ipam_id=_)
+    client.modify_ipam()
     client.modify_ipam(**_request(ModifyIpamInputDict))
     client.modify_ipam(_request(ModifyIpamInput))
     client.modify_ipam(_request(ModifyIpamInputDict))
-    client.modify_ipam_policy_allocation_rules(
-        ipam_policy_id=_, locale=_, resource_type=_
-    )
+    client.modify_ipam_policy_allocation_rules()
     client.modify_ipam_policy_allocation_rules(
         **_request(ModifyIpamPolicyAllocationRulesInputDict)
     )
@@ -21086,15 +19632,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_ipam_policy_allocation_rules(
         _request(ModifyIpamPolicyAllocationRulesInputDict)
     )
-    client.modify_ipam_pool(ipam_pool_id=_)
+    client.modify_ipam_pool()
     client.modify_ipam_pool(**_request(ModifyIpamPoolInputDict))
     client.modify_ipam_pool(_request(ModifyIpamPoolInput))
     client.modify_ipam_pool(_request(ModifyIpamPoolInputDict))
-    client.modify_ipam_pool_allocation(ipam_pool_allocation_id=_)
+    client.modify_ipam_pool_allocation()
     client.modify_ipam_pool_allocation(**_request(ModifyIpamPoolAllocationInputDict))
     client.modify_ipam_pool_allocation(_request(ModifyIpamPoolAllocationInput))
     client.modify_ipam_pool_allocation(_request(ModifyIpamPoolAllocationInputDict))
-    client.modify_ipam_prefix_list_resolver(ipam_prefix_list_resolver_id=_)
+    client.modify_ipam_prefix_list_resolver()
     client.modify_ipam_prefix_list_resolver(
         **_request(ModifyIpamPrefixListResolverInputDict)
     )
@@ -21102,9 +19648,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_ipam_prefix_list_resolver(
         _request(ModifyIpamPrefixListResolverInputDict)
     )
-    client.modify_ipam_prefix_list_resolver_target(
-        ipam_prefix_list_resolver_target_id=_
-    )
+    client.modify_ipam_prefix_list_resolver_target()
     client.modify_ipam_prefix_list_resolver_target(
         **_request(ModifyIpamPrefixListResolverTargetInputDict)
     )
@@ -21114,17 +19658,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_ipam_prefix_list_resolver_target(
         _request(ModifyIpamPrefixListResolverTargetInputDict)
     )
-    client.modify_ipam_resource_cidr(
-        resource_id=_,
-        resource_cidr=_,
-        resource_region=_,
-        current_ipam_scope_id=_,
-        monitored=_,
-    )
+    client.modify_ipam_resource_cidr()
     client.modify_ipam_resource_cidr(**_request(ModifyIpamResourceCidrInputDict))
     client.modify_ipam_resource_cidr(_request(ModifyIpamResourceCidrInput))
     client.modify_ipam_resource_cidr(_request(ModifyIpamResourceCidrInputDict))
-    client.modify_ipam_resource_discovery(ipam_resource_discovery_id=_)
+    client.modify_ipam_resource_discovery()
     client.modify_ipam_resource_discovery(
         **_request(ModifyIpamResourceDiscoveryInputDict)
     )
@@ -21132,9 +19670,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_ipam_resource_discovery(
         _request(ModifyIpamResourceDiscoveryInputDict)
     )
-    client.modify_ipam_routing_policy_registration(
-        ipam_internet_registry_association_id=_, cidr=_, asns=_
-    )
+    client.modify_ipam_routing_policy_registration()
     client.modify_ipam_routing_policy_registration(
         **_request(ModifyIpamRoutingPolicyRegistrationInputDict)
     )
@@ -21144,7 +19680,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_ipam_routing_policy_registration(
         _request(ModifyIpamRoutingPolicyRegistrationInputDict)
     )
-    client.modify_ipam_scope(ipam_scope_id=_)
+    client.modify_ipam_scope()
     client.modify_ipam_scope(**_request(ModifyIpamScopeInputDict))
     client.modify_ipam_scope(_request(ModifyIpamScopeInput))
     client.modify_ipam_scope(_request(ModifyIpamScopeInputDict))
@@ -21152,15 +19688,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_launch_template(**_request(ModifyLaunchTemplateInputDict))
     client.modify_launch_template(_request(ModifyLaunchTemplateInput))
     client.modify_launch_template(_request(ModifyLaunchTemplateInputDict))
-    client.modify_local_gateway_route(local_gateway_route_table_id=_)
+    client.modify_local_gateway_route()
     client.modify_local_gateway_route(**_request(ModifyLocalGatewayRouteInputDict))
     client.modify_local_gateway_route(_request(ModifyLocalGatewayRouteInput))
     client.modify_local_gateway_route(_request(ModifyLocalGatewayRouteInputDict))
-    client.modify_managed_prefix_list(prefix_list_id=_)
+    client.modify_managed_prefix_list()
     client.modify_managed_prefix_list(**_request(ModifyManagedPrefixListInputDict))
     client.modify_managed_prefix_list(_request(ModifyManagedPrefixListInput))
     client.modify_managed_prefix_list(_request(ModifyManagedPrefixListInputDict))
-    client.modify_managed_resource_visibility(default_visibility=_)
+    client.modify_managed_resource_visibility()
     client.modify_managed_resource_visibility(
         **_request(ModifyManagedResourceVisibilityInputDict)
     )
@@ -21170,11 +19706,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_managed_resource_visibility(
         _request(ModifyManagedResourceVisibilityInputDict)
     )
-    client.modify_metric_category(metric_category_id=_, metrics=_)
+    client.modify_metric_category()
     client.modify_metric_category(**_request(ModifyMetricCategoryInputDict))
     client.modify_metric_category(_request(ModifyMetricCategoryInput))
     client.modify_metric_category(_request(ModifyMetricCategoryInputDict))
-    client.modify_networking_flex_cost_allocation_policy(fca_policy_id=_)
+    client.modify_networking_flex_cost_allocation_policy()
     client.modify_networking_flex_cost_allocation_policy(
         **_request(ModifyNetworkingFlexCostAllocationPolicyInputDict)
     )
@@ -21184,7 +19720,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_networking_flex_cost_allocation_policy(
         _request(ModifyNetworkingFlexCostAllocationPolicyInputDict)
     )
-    client.modify_network_interface_attribute(network_interface_id=_)
+    client.modify_network_interface_attribute()
     client.modify_network_interface_attribute(
         **_request(ModifyNetworkInterfaceAttributeInputDict)
     )
@@ -21194,7 +19730,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_network_interface_attribute(
         _request(ModifyNetworkInterfaceAttributeInputDict)
     )
-    client.modify_private_dns_name_options(instance_id=_)
+    client.modify_private_dns_name_options()
     client.modify_private_dns_name_options(
         **_request(ModifyPrivateDnsNameOptionsInputDict)
     )
@@ -21202,7 +19738,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_private_dns_name_options(
         _request(ModifyPrivateDnsNameOptionsInputDict)
     )
-    client.modify_public_ip_dns_name_options(network_interface_id=_, hostname_type=_)
+    client.modify_public_ip_dns_name_options()
     client.modify_public_ip_dns_name_options(
         **_request(ModifyPublicIpDnsNameOptionsInputDict)
     )
@@ -21212,35 +19748,35 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_public_ip_dns_name_options(
         _request(ModifyPublicIpDnsNameOptionsInputDict)
     )
-    client.modify_reserved_instances(reserved_instances_ids=_, target_configurations=_)
+    client.modify_reserved_instances()
     client.modify_reserved_instances(**_request(ModifyReservedInstancesInputDict))
     client.modify_reserved_instances(_request(ModifyReservedInstancesInput))
     client.modify_reserved_instances(_request(ModifyReservedInstancesInputDict))
-    client.modify_route_server(route_server_id=_)
+    client.modify_route_server()
     client.modify_route_server(**_request(ModifyRouteServerInputDict))
     client.modify_route_server(_request(ModifyRouteServerInput))
     client.modify_route_server(_request(ModifyRouteServerInputDict))
-    client.modify_security_group_rules(group_id=_, security_group_rules=_)
+    client.modify_security_group_rules()
     client.modify_security_group_rules(**_request(ModifySecurityGroupRulesInputDict))
     client.modify_security_group_rules(_request(ModifySecurityGroupRulesInput))
     client.modify_security_group_rules(_request(ModifySecurityGroupRulesInputDict))
-    client.modify_snapshot_attribute(snapshot_id=_)
+    client.modify_snapshot_attribute()
     client.modify_snapshot_attribute(**_request(ModifySnapshotAttributeInputDict))
     client.modify_snapshot_attribute(_request(ModifySnapshotAttributeInput))
     client.modify_snapshot_attribute(_request(ModifySnapshotAttributeInputDict))
-    client.modify_snapshot_tier(snapshot_id=_)
+    client.modify_snapshot_tier()
     client.modify_snapshot_tier(**_request(ModifySnapshotTierInputDict))
     client.modify_snapshot_tier(_request(ModifySnapshotTierInput))
     client.modify_snapshot_tier(_request(ModifySnapshotTierInputDict))
-    client.modify_spot_fleet_request(spot_fleet_request_id=_)
+    client.modify_spot_fleet_request()
     client.modify_spot_fleet_request(**_request(ModifySpotFleetRequestInputDict))
     client.modify_spot_fleet_request(_request(ModifySpotFleetRequestInput))
     client.modify_spot_fleet_request(_request(ModifySpotFleetRequestInputDict))
-    client.modify_subnet_attribute(subnet_id=_)
+    client.modify_subnet_attribute()
     client.modify_subnet_attribute(**_request(ModifySubnetAttributeInputDict))
     client.modify_subnet_attribute(_request(ModifySubnetAttributeInput))
     client.modify_subnet_attribute(_request(ModifySubnetAttributeInputDict))
-    client.modify_traffic_mirror_filter_network_services(traffic_mirror_filter_id=_)
+    client.modify_traffic_mirror_filter_network_services()
     client.modify_traffic_mirror_filter_network_services(
         **_request(ModifyTrafficMirrorFilterNetworkServicesInputDict)
     )
@@ -21250,7 +19786,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_traffic_mirror_filter_network_services(
         _request(ModifyTrafficMirrorFilterNetworkServicesInputDict)
     )
-    client.modify_traffic_mirror_filter_rule(traffic_mirror_filter_rule_id=_)
+    client.modify_traffic_mirror_filter_rule()
     client.modify_traffic_mirror_filter_rule(
         **_request(ModifyTrafficMirrorFilterRuleInputDict)
     )
@@ -21260,19 +19796,17 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_traffic_mirror_filter_rule(
         _request(ModifyTrafficMirrorFilterRuleInputDict)
     )
-    client.modify_traffic_mirror_session(traffic_mirror_session_id=_)
+    client.modify_traffic_mirror_session()
     client.modify_traffic_mirror_session(
         **_request(ModifyTrafficMirrorSessionInputDict)
     )
     client.modify_traffic_mirror_session(_request(ModifyTrafficMirrorSessionInput))
     client.modify_traffic_mirror_session(_request(ModifyTrafficMirrorSessionInputDict))
-    client.modify_transit_gateway(transit_gateway_id=_)
+    client.modify_transit_gateway()
     client.modify_transit_gateway(**_request(ModifyTransitGatewayInputDict))
     client.modify_transit_gateway(_request(ModifyTransitGatewayInput))
     client.modify_transit_gateway(_request(ModifyTransitGatewayInputDict))
-    client.modify_transit_gateway_attachment_nat_configuration(
-        transit_gateway_attachment_id=_
-    )
+    client.modify_transit_gateway_attachment_nat_configuration()
     client.modify_transit_gateway_attachment_nat_configuration(
         **_request(ModifyTransitGatewayAttachmentNatConfigurationInputDict)
     )
@@ -21282,7 +19816,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_transit_gateway_attachment_nat_configuration(
         _request(ModifyTransitGatewayAttachmentNatConfigurationInputDict)
     )
-    client.modify_transit_gateway_metering_policy(transit_gateway_metering_policy_id=_)
+    client.modify_transit_gateway_metering_policy()
     client.modify_transit_gateway_metering_policy(
         **_request(ModifyTransitGatewayMeteringPolicyInputDict)
     )
@@ -21292,9 +19826,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_transit_gateway_metering_policy(
         _request(ModifyTransitGatewayMeteringPolicyInputDict)
     )
-    client.modify_transit_gateway_network_function_attachment(
-        transit_gateway_attachment_id=_
-    )
+    client.modify_transit_gateway_network_function_attachment()
     client.modify_transit_gateway_network_function_attachment(
         **_request(ModifyTransitGatewayNetworkFunctionAttachmentInputDict)
     )
@@ -21304,7 +19836,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_transit_gateway_network_function_attachment(
         _request(ModifyTransitGatewayNetworkFunctionAttachmentInputDict)
     )
-    client.modify_transit_gateway_peering_attachment(transit_gateway_attachment_id=_)
+    client.modify_transit_gateway_peering_attachment()
     client.modify_transit_gateway_peering_attachment(
         **_request(ModifyTransitGatewayPeeringAttachmentInputDict)
     )
@@ -21314,9 +19846,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_transit_gateway_peering_attachment(
         _request(ModifyTransitGatewayPeeringAttachmentInputDict)
     )
-    client.modify_transit_gateway_policy_table_entry(
-        transit_gateway_policy_table_id=_, policy_rule_number=_
-    )
+    client.modify_transit_gateway_policy_table_entry()
     client.modify_transit_gateway_policy_table_entry(
         **_request(ModifyTransitGatewayPolicyTableEntryInputDict)
     )
@@ -21326,9 +19856,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_transit_gateway_policy_table_entry(
         _request(ModifyTransitGatewayPolicyTableEntryInputDict)
     )
-    client.modify_transit_gateway_prefix_list_reference(
-        transit_gateway_route_table_id=_, prefix_list_id=_
-    )
+    client.modify_transit_gateway_prefix_list_reference()
     client.modify_transit_gateway_prefix_list_reference(
         **_request(ModifyTransitGatewayPrefixListReferenceInputDict)
     )
@@ -21338,7 +19866,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_transit_gateway_prefix_list_reference(
         _request(ModifyTransitGatewayPrefixListReferenceInputDict)
     )
-    client.modify_transit_gateway_vpc_attachment(transit_gateway_attachment_id=_)
+    client.modify_transit_gateway_vpc_attachment()
     client.modify_transit_gateway_vpc_attachment(
         **_request(ModifyTransitGatewayVpcAttachmentInputDict)
     )
@@ -21348,7 +19876,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_transit_gateway_vpc_attachment(
         _request(ModifyTransitGatewayVpcAttachmentInputDict)
     )
-    client.modify_verified_access_endpoint(verified_access_endpoint_id=_)
+    client.modify_verified_access_endpoint()
     client.modify_verified_access_endpoint(
         **_request(ModifyVerifiedAccessEndpointInputDict)
     )
@@ -21356,7 +19884,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_verified_access_endpoint(
         _request(ModifyVerifiedAccessEndpointInputDict)
     )
-    client.modify_verified_access_endpoint_policy(verified_access_endpoint_id=_)
+    client.modify_verified_access_endpoint_policy()
     client.modify_verified_access_endpoint_policy(
         **_request(ModifyVerifiedAccessEndpointPolicyInputDict)
     )
@@ -21366,11 +19894,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_verified_access_endpoint_policy(
         _request(ModifyVerifiedAccessEndpointPolicyInputDict)
     )
-    client.modify_verified_access_group(verified_access_group_id=_)
+    client.modify_verified_access_group()
     client.modify_verified_access_group(**_request(ModifyVerifiedAccessGroupInputDict))
     client.modify_verified_access_group(_request(ModifyVerifiedAccessGroupInput))
     client.modify_verified_access_group(_request(ModifyVerifiedAccessGroupInputDict))
-    client.modify_verified_access_group_policy(verified_access_group_id=_)
+    client.modify_verified_access_group_policy()
     client.modify_verified_access_group_policy(
         **_request(ModifyVerifiedAccessGroupPolicyInputDict)
     )
@@ -21380,7 +19908,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_verified_access_group_policy(
         _request(ModifyVerifiedAccessGroupPolicyInputDict)
     )
-    client.modify_verified_access_instance(verified_access_instance_id=_)
+    client.modify_verified_access_instance()
     client.modify_verified_access_instance(
         **_request(ModifyVerifiedAccessInstanceInputDict)
     )
@@ -21388,9 +19916,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_verified_access_instance(
         _request(ModifyVerifiedAccessInstanceInputDict)
     )
-    client.modify_verified_access_instance_logging_configuration(
-        verified_access_instance_id=_, access_logs=_
-    )
+    client.modify_verified_access_instance_logging_configuration()
     client.modify_verified_access_instance_logging_configuration(
         **_request(ModifyVerifiedAccessInstanceLoggingConfigurationInputDict)
     )
@@ -21400,7 +19926,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_verified_access_instance_logging_configuration(
         _request(ModifyVerifiedAccessInstanceLoggingConfigurationInputDict)
     )
-    client.modify_verified_access_trust_provider(verified_access_trust_provider_id=_)
+    client.modify_verified_access_trust_provider()
     client.modify_verified_access_trust_provider(
         **_request(ModifyVerifiedAccessTrustProviderInputDict)
     )
@@ -21410,21 +19936,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_verified_access_trust_provider(
         _request(ModifyVerifiedAccessTrustProviderInputDict)
     )
-    client.modify_volume(volume_id=_)
+    client.modify_volume()
     client.modify_volume(**_request(ModifyVolumeInputDict))
     client.modify_volume(_request(ModifyVolumeInput))
     client.modify_volume(_request(ModifyVolumeInputDict))
-    client.modify_volume_attribute(volume_id=_)
+    client.modify_volume_attribute()
     client.modify_volume_attribute(**_request(ModifyVolumeAttributeInputDict))
     client.modify_volume_attribute(_request(ModifyVolumeAttributeInput))
     client.modify_volume_attribute(_request(ModifyVolumeAttributeInputDict))
-    client.modify_vpc_attribute(vpc_id=_)
+    client.modify_vpc_attribute()
     client.modify_vpc_attribute(**_request(ModifyVpcAttributeInputDict))
     client.modify_vpc_attribute(_request(ModifyVpcAttributeInput))
     client.modify_vpc_attribute(_request(ModifyVpcAttributeInputDict))
-    client.modify_vpc_block_public_access_exclusion(
-        exclusion_id=_, internet_gateway_exclusion_mode=_
-    )
+    client.modify_vpc_block_public_access_exclusion()
     client.modify_vpc_block_public_access_exclusion(
         **_request(ModifyVpcBlockPublicAccessExclusionInputDict)
     )
@@ -21434,7 +19958,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_vpc_block_public_access_exclusion(
         _request(ModifyVpcBlockPublicAccessExclusionInputDict)
     )
-    client.modify_vpc_block_public_access_options(internet_gateway_block_mode=_)
+    client.modify_vpc_block_public_access_options()
     client.modify_vpc_block_public_access_options(
         **_request(ModifyVpcBlockPublicAccessOptionsInputDict)
     )
@@ -21444,17 +19968,17 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_vpc_block_public_access_options(
         _request(ModifyVpcBlockPublicAccessOptionsInputDict)
     )
-    client.modify_vpc_encryption_control(vpc_encryption_control_id=_)
+    client.modify_vpc_encryption_control()
     client.modify_vpc_encryption_control(
         **_request(ModifyVpcEncryptionControlInputDict)
     )
     client.modify_vpc_encryption_control(_request(ModifyVpcEncryptionControlInput))
     client.modify_vpc_encryption_control(_request(ModifyVpcEncryptionControlInputDict))
-    client.modify_vpc_endpoint(vpc_endpoint_id=_)
+    client.modify_vpc_endpoint()
     client.modify_vpc_endpoint(**_request(ModifyVpcEndpointInputDict))
     client.modify_vpc_endpoint(_request(ModifyVpcEndpointInput))
     client.modify_vpc_endpoint(_request(ModifyVpcEndpointInputDict))
-    client.modify_vpc_endpoint_connection_notification(connection_notification_id=_)
+    client.modify_vpc_endpoint_connection_notification()
     client.modify_vpc_endpoint_connection_notification(
         **_request(ModifyVpcEndpointConnectionNotificationInputDict)
     )
@@ -21464,9 +19988,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_vpc_endpoint_connection_notification(
         _request(ModifyVpcEndpointConnectionNotificationInputDict)
     )
-    client.modify_vpc_endpoint_payer_responsibility(
-        vpc_endpoint_id=_, payer_responsibility=_, scope=_
-    )
+    client.modify_vpc_endpoint_payer_responsibility()
     client.modify_vpc_endpoint_payer_responsibility(
         **_request(ModifyVpcEndpointPayerResponsibilityInputDict)
     )
@@ -21476,7 +19998,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_vpc_endpoint_payer_responsibility(
         _request(ModifyVpcEndpointPayerResponsibilityInputDict)
     )
-    client.modify_vpc_endpoint_service_configuration(service_id=_)
+    client.modify_vpc_endpoint_service_configuration()
     client.modify_vpc_endpoint_service_configuration(
         **_request(ModifyVpcEndpointServiceConfigurationInputDict)
     )
@@ -21486,9 +20008,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_vpc_endpoint_service_configuration(
         _request(ModifyVpcEndpointServiceConfigurationInputDict)
     )
-    client.modify_vpc_endpoint_service_payer_responsibility(
-        service_id=_, payer_responsibility=_
-    )
+    client.modify_vpc_endpoint_service_payer_responsibility()
     client.modify_vpc_endpoint_service_payer_responsibility(
         **_request(ModifyVpcEndpointServicePayerResponsibilityInputDict)
     )
@@ -21498,7 +20018,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_vpc_endpoint_service_payer_responsibility(
         _request(ModifyVpcEndpointServicePayerResponsibilityInputDict)
     )
-    client.modify_vpc_endpoint_service_permissions(service_id=_)
+    client.modify_vpc_endpoint_service_permissions()
     client.modify_vpc_endpoint_service_permissions(
         **_request(ModifyVpcEndpointServicePermissionsInputDict)
     )
@@ -21508,7 +20028,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_vpc_endpoint_service_permissions(
         _request(ModifyVpcEndpointServicePermissionsInputDict)
     )
-    client.modify_vpc_peering_connection_options(vpc_peering_connection_id=_)
+    client.modify_vpc_peering_connection_options()
     client.modify_vpc_peering_connection_options(
         **_request(ModifyVpcPeeringConnectionOptionsInputDict)
     )
@@ -21518,51 +20038,43 @@ def check_sync_calls(client: EC2Client) -> None:
     client.modify_vpc_peering_connection_options(
         _request(ModifyVpcPeeringConnectionOptionsInputDict)
     )
-    client.modify_vpc_tenancy(vpc_id=_, instance_tenancy=_)
+    client.modify_vpc_tenancy()
     client.modify_vpc_tenancy(**_request(ModifyVpcTenancyInputDict))
     client.modify_vpc_tenancy(_request(ModifyVpcTenancyInput))
     client.modify_vpc_tenancy(_request(ModifyVpcTenancyInputDict))
-    client.modify_vpn_connection(vpn_connection_id=_)
+    client.modify_vpn_connection()
     client.modify_vpn_connection(**_request(ModifyVpnConnectionInputDict))
     client.modify_vpn_connection(_request(ModifyVpnConnectionInput))
     client.modify_vpn_connection(_request(ModifyVpnConnectionInputDict))
-    client.modify_vpn_connection_options(vpn_connection_id=_)
+    client.modify_vpn_connection_options()
     client.modify_vpn_connection_options(
         **_request(ModifyVpnConnectionOptionsInputDict)
     )
     client.modify_vpn_connection_options(_request(ModifyVpnConnectionOptionsInput))
     client.modify_vpn_connection_options(_request(ModifyVpnConnectionOptionsInputDict))
-    client.modify_vpn_tunnel_certificate(
-        vpn_connection_id=_, vpn_tunnel_outside_ip_address=_
-    )
+    client.modify_vpn_tunnel_certificate()
     client.modify_vpn_tunnel_certificate(
         **_request(ModifyVpnTunnelCertificateInputDict)
     )
     client.modify_vpn_tunnel_certificate(_request(ModifyVpnTunnelCertificateInput))
     client.modify_vpn_tunnel_certificate(_request(ModifyVpnTunnelCertificateInputDict))
-    client.modify_vpn_tunnel_options(
-        vpn_connection_id=_, vpn_tunnel_outside_ip_address=_, tunnel_options=_
-    )
+    client.modify_vpn_tunnel_options()
     client.modify_vpn_tunnel_options(**_request(ModifyVpnTunnelOptionsInputDict))
     client.modify_vpn_tunnel_options(_request(ModifyVpnTunnelOptionsInput))
     client.modify_vpn_tunnel_options(_request(ModifyVpnTunnelOptionsInputDict))
-    client.monitor_instances(instance_ids=_)
+    client.monitor_instances()
     client.monitor_instances(**_request(MonitorInstancesInputDict))
     client.monitor_instances(_request(MonitorInstancesInput))
     client.monitor_instances(_request(MonitorInstancesInputDict))
-    client.move_address_to_vpc(public_ip=_)
+    client.move_address_to_vpc()
     client.move_address_to_vpc(**_request(MoveAddressToVpcInputDict))
     client.move_address_to_vpc(_request(MoveAddressToVpcInput))
     client.move_address_to_vpc(_request(MoveAddressToVpcInputDict))
-    client.move_byoip_cidr_to_ipam(cidr=_, ipam_pool_id=_, ipam_pool_owner=_)
+    client.move_byoip_cidr_to_ipam()
     client.move_byoip_cidr_to_ipam(**_request(MoveByoipCidrToIpamInputDict))
     client.move_byoip_cidr_to_ipam(_request(MoveByoipCidrToIpamInput))
     client.move_byoip_cidr_to_ipam(_request(MoveByoipCidrToIpamInputDict))
-    client.move_capacity_reservation_instances(
-        source_capacity_reservation_id=_,
-        destination_capacity_reservation_id=_,
-        instance_count=_,
-    )
+    client.move_capacity_reservation_instances()
     client.move_capacity_reservation_instances(
         **_request(MoveCapacityReservationInstancesInputDict)
     )
@@ -21572,19 +20084,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.move_capacity_reservation_instances(
         _request(MoveCapacityReservationInstancesInputDict)
     )
-    client.provision_byoip_cidr(cidr=_)
+    client.provision_byoip_cidr()
     client.provision_byoip_cidr(**_request(ProvisionByoipCidrInputDict))
     client.provision_byoip_cidr(_request(ProvisionByoipCidrInput))
     client.provision_byoip_cidr(_request(ProvisionByoipCidrInputDict))
-    client.provision_ipam_byoasn(ipam_id=_, asn=_, asn_authorization_context=_)
+    client.provision_ipam_byoasn()
     client.provision_ipam_byoasn(**_request(ProvisionIpamByoasnInputDict))
     client.provision_ipam_byoasn(_request(ProvisionIpamByoasnInput))
     client.provision_ipam_byoasn(_request(ProvisionIpamByoasnInputDict))
-    client.provision_ipam_pool_cidr(ipam_pool_id=_)
+    client.provision_ipam_pool_cidr()
     client.provision_ipam_pool_cidr(**_request(ProvisionIpamPoolCidrInputDict))
     client.provision_ipam_pool_cidr(_request(ProvisionIpamPoolCidrInput))
     client.provision_ipam_pool_cidr(_request(ProvisionIpamPoolCidrInputDict))
-    client.provision_public_ipv4_pool_cidr(ipam_pool_id=_, pool_id=_, netmask_length=_)
+    client.provision_public_ipv4_pool_cidr()
     client.provision_public_ipv4_pool_cidr(
         **_request(ProvisionPublicIpv4PoolCidrInputDict)
     )
@@ -21592,13 +20104,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.provision_public_ipv4_pool_cidr(
         _request(ProvisionPublicIpv4PoolCidrInputDict)
     )
-    client.purchase_capacity_block(capacity_block_offering_id=_, instance_platform=_)
+    client.purchase_capacity_block()
     client.purchase_capacity_block(**_request(PurchaseCapacityBlockInputDict))
     client.purchase_capacity_block(_request(PurchaseCapacityBlockInput))
     client.purchase_capacity_block(_request(PurchaseCapacityBlockInputDict))
-    client.purchase_capacity_block_extension(
-        capacity_block_extension_offering_id=_, capacity_reservation_id=_
-    )
+    client.purchase_capacity_block_extension()
     client.purchase_capacity_block_extension(
         **_request(PurchaseCapacityBlockExtensionInputDict)
     )
@@ -21608,13 +20118,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.purchase_capacity_block_extension(
         _request(PurchaseCapacityBlockExtensionInputDict)
     )
-    client.purchase_host_reservation(host_id_set=_, offering_id=_)
+    client.purchase_host_reservation()
     client.purchase_host_reservation(**_request(PurchaseHostReservationInputDict))
     client.purchase_host_reservation(_request(PurchaseHostReservationInput))
     client.purchase_host_reservation(_request(PurchaseHostReservationInputDict))
-    client.purchase_reserved_instances_offering(
-        instance_count=_, reserved_instances_offering_id=_
-    )
+    client.purchase_reserved_instances_offering()
     client.purchase_reserved_instances_offering(
         **_request(PurchaseReservedInstancesOfferingInputDict)
     )
@@ -21624,19 +20132,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.purchase_reserved_instances_offering(
         _request(PurchaseReservedInstancesOfferingInputDict)
     )
-    client.purchase_scheduled_instances(purchase_requests=_)
+    client.purchase_scheduled_instances()
     client.purchase_scheduled_instances(**_request(PurchaseScheduledInstancesInputDict))
     client.purchase_scheduled_instances(_request(PurchaseScheduledInstancesInput))
     client.purchase_scheduled_instances(_request(PurchaseScheduledInstancesInputDict))
-    client.reboot_instances(instance_ids=_)
+    client.reboot_instances()
     client.reboot_instances(**_request(RebootInstancesInputDict))
     client.reboot_instances(_request(RebootInstancesInput))
     client.reboot_instances(_request(RebootInstancesInputDict))
-    client.register_image(name=_)
+    client.register_image()
     client.register_image(**_request(RegisterImageInputDict))
     client.register_image(_request(RegisterImageInput))
     client.register_image(_request(RegisterImageInputDict))
-    client.register_instance_event_notification_attributes(instance_tag_attribute=_)
+    client.register_instance_event_notification_attributes()
     client.register_instance_event_notification_attributes(
         **_request(RegisterInstanceEventNotificationAttributesInputDict)
     )
@@ -21646,9 +20154,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.register_instance_event_notification_attributes(
         _request(RegisterInstanceEventNotificationAttributesInputDict)
     )
-    client.register_transit_gateway_multicast_group_members(
-        transit_gateway_multicast_domain_id=_, network_interface_ids=_
-    )
+    client.register_transit_gateway_multicast_group_members()
     client.register_transit_gateway_multicast_group_members(
         **_request(RegisterTransitGatewayMulticastGroupMembersInputDict)
     )
@@ -21658,9 +20164,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.register_transit_gateway_multicast_group_members(
         _request(RegisterTransitGatewayMulticastGroupMembersInputDict)
     )
-    client.register_transit_gateway_multicast_group_sources(
-        transit_gateway_multicast_domain_id=_, network_interface_ids=_
-    )
+    client.register_transit_gateway_multicast_group_sources()
     client.register_transit_gateway_multicast_group_sources(
         **_request(RegisterTransitGatewayMulticastGroupSourcesInputDict)
     )
@@ -21670,7 +20174,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.register_transit_gateway_multicast_group_sources(
         _request(RegisterTransitGatewayMulticastGroupSourcesInputDict)
     )
-    client.reject_capacity_reservation_billing_ownership(capacity_reservation_id=_)
+    client.reject_capacity_reservation_billing_ownership()
     client.reject_capacity_reservation_billing_ownership(
         **_request(RejectCapacityReservationBillingOwnershipInputDict)
     )
@@ -21680,7 +20184,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.reject_capacity_reservation_billing_ownership(
         _request(RejectCapacityReservationBillingOwnershipInputDict)
     )
-    client.reject_transit_gateway_client_vpn_attachment(transit_gateway_attachment_id=_)
+    client.reject_transit_gateway_client_vpn_attachment()
     client.reject_transit_gateway_client_vpn_attachment(
         **_request(RejectTransitGatewayClientVpnAttachmentInputDict)
     )
@@ -21700,7 +20204,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.reject_transit_gateway_multicast_domain_associations(
         _request(RejectTransitGatewayMulticastDomainAssociationsInputDict)
     )
-    client.reject_transit_gateway_peering_attachment(transit_gateway_attachment_id=_)
+    client.reject_transit_gateway_peering_attachment()
     client.reject_transit_gateway_peering_attachment(
         **_request(RejectTransitGatewayPeeringAttachmentInputDict)
     )
@@ -21710,9 +20214,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.reject_transit_gateway_peering_attachment(
         _request(RejectTransitGatewayPeeringAttachmentInputDict)
     )
-    client.reject_transit_gateway_sse_connect_attachment(
-        transit_gateway_attachment_id=_
-    )
+    client.reject_transit_gateway_sse_connect_attachment()
     client.reject_transit_gateway_sse_connect_attachment(
         **_request(RejectTransitGatewaySseConnectAttachmentInputDict)
     )
@@ -21722,7 +20224,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.reject_transit_gateway_sse_connect_attachment(
         _request(RejectTransitGatewaySseConnectAttachmentInputDict)
     )
-    client.reject_transit_gateway_vpc_attachment(transit_gateway_attachment_id=_)
+    client.reject_transit_gateway_vpc_attachment()
     client.reject_transit_gateway_vpc_attachment(
         **_request(RejectTransitGatewayVpcAttachmentInputDict)
     )
@@ -21732,7 +20234,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.reject_transit_gateway_vpc_attachment(
         _request(RejectTransitGatewayVpcAttachmentInputDict)
     )
-    client.reject_vpc_endpoint_connections(service_id=_, vpc_endpoint_ids=_)
+    client.reject_vpc_endpoint_connections()
     client.reject_vpc_endpoint_connections(
         **_request(RejectVpcEndpointConnectionsInputDict)
     )
@@ -21740,7 +20242,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.reject_vpc_endpoint_connections(
         _request(RejectVpcEndpointConnectionsInputDict)
     )
-    client.reject_vpc_peering_connection(vpc_peering_connection_id=_)
+    client.reject_vpc_peering_connection()
     client.reject_vpc_peering_connection(
         **_request(RejectVpcPeeringConnectionInputDict)
     )
@@ -21750,19 +20252,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.release_address(**_request(ReleaseAddressInputDict))
     client.release_address(_request(ReleaseAddressInput))
     client.release_address(_request(ReleaseAddressInputDict))
-    client.release_hosts(host_ids=_)
+    client.release_hosts()
     client.release_hosts(**_request(ReleaseHostsInputDict))
     client.release_hosts(_request(ReleaseHostsInput))
     client.release_hosts(_request(ReleaseHostsInputDict))
-    client.release_ipam_pool_allocation(
-        ipam_pool_id=_, cidr=_, ipam_pool_allocation_id=_
-    )
+    client.release_ipam_pool_allocation()
     client.release_ipam_pool_allocation(**_request(ReleaseIpamPoolAllocationInputDict))
     client.release_ipam_pool_allocation(_request(ReleaseIpamPoolAllocationInput))
     client.release_ipam_pool_allocation(_request(ReleaseIpamPoolAllocationInputDict))
-    client.replace_iam_instance_profile_association(
-        iam_instance_profile=_, association_id=_
-    )
+    client.replace_iam_instance_profile_association()
     client.replace_iam_instance_profile_association(
         **_request(ReplaceIamInstanceProfileAssociationInputDict)
     )
@@ -21782,7 +20280,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.replace_image_criteria_in_allowed_images_settings(
         _request(ReplaceImageCriteriaInAllowedImagesSettingsInputDict)
     )
-    client.replace_image_instance_type_specification(image_id=_)
+    client.replace_image_instance_type_specification()
     client.replace_image_instance_type_specification(
         **_request(ReplaceImageInstanceTypeSpecificationInputDict)
     )
@@ -21792,7 +20290,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.replace_image_instance_type_specification(
         _request(ReplaceImageInstanceTypeSpecificationInputDict)
     )
-    client.replace_network_acl_association(association_id=_, network_acl_id=_)
+    client.replace_network_acl_association()
     client.replace_network_acl_association(
         **_request(ReplaceNetworkAclAssociationInputDict)
     )
@@ -21800,17 +20298,15 @@ def check_sync_calls(client: EC2Client) -> None:
     client.replace_network_acl_association(
         _request(ReplaceNetworkAclAssociationInputDict)
     )
-    client.replace_network_acl_entry(
-        network_acl_id=_, rule_number=_, protocol=_, rule_action=_, egress=_
-    )
+    client.replace_network_acl_entry()
     client.replace_network_acl_entry(**_request(ReplaceNetworkAclEntryInputDict))
     client.replace_network_acl_entry(_request(ReplaceNetworkAclEntryInput))
     client.replace_network_acl_entry(_request(ReplaceNetworkAclEntryInputDict))
-    client.replace_route(route_table_id=_)
+    client.replace_route()
     client.replace_route(**_request(ReplaceRouteInputDict))
     client.replace_route(_request(ReplaceRouteInput))
     client.replace_route(_request(ReplaceRouteInputDict))
-    client.replace_route_table_association(association_id=_, route_table_id=_)
+    client.replace_route_table_association()
     client.replace_route_table_association(
         **_request(ReplaceRouteTableAssociationInputDict)
     )
@@ -21818,23 +20314,21 @@ def check_sync_calls(client: EC2Client) -> None:
     client.replace_route_table_association(
         _request(ReplaceRouteTableAssociationInputDict)
     )
-    client.replace_transit_gateway_route(
-        destination_cidr_block=_, transit_gateway_route_table_id=_
-    )
+    client.replace_transit_gateway_route()
     client.replace_transit_gateway_route(
         **_request(ReplaceTransitGatewayRouteInputDict)
     )
     client.replace_transit_gateway_route(_request(ReplaceTransitGatewayRouteInput))
     client.replace_transit_gateway_route(_request(ReplaceTransitGatewayRouteInputDict))
-    client.replace_vpn_tunnel(vpn_connection_id=_, vpn_tunnel_outside_ip_address=_)
+    client.replace_vpn_tunnel()
     client.replace_vpn_tunnel(**_request(ReplaceVpnTunnelInputDict))
     client.replace_vpn_tunnel(_request(ReplaceVpnTunnelInput))
     client.replace_vpn_tunnel(_request(ReplaceVpnTunnelInputDict))
-    client.report_instance_status(instances=_, status=_, reason_codes=_)
+    client.report_instance_status()
     client.report_instance_status(**_request(ReportInstanceStatusInputDict))
     client.report_instance_status(_request(ReportInstanceStatusInput))
     client.report_instance_status(_request(ReportInstanceStatusInputDict))
-    client.request_spot_fleet(spot_fleet_request_config=_)
+    client.request_spot_fleet()
     client.request_spot_fleet(**_request(RequestSpotFleetInputDict))
     client.request_spot_fleet(_request(RequestSpotFleetInput))
     client.request_spot_fleet(_request(RequestSpotFleetInputDict))
@@ -21842,7 +20336,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.request_spot_instances(**_request(RequestSpotInstancesInputDict))
     client.request_spot_instances(_request(RequestSpotInstancesInput))
     client.request_spot_instances(_request(RequestSpotInstancesInputDict))
-    client.reset_address_attribute(allocation_id=_, attribute=_)
+    client.reset_address_attribute()
     client.reset_address_attribute(**_request(ResetAddressAttributeInputDict))
     client.reset_address_attribute(_request(ResetAddressAttributeInput))
     client.reset_address_attribute(_request(ResetAddressAttributeInputDict))
@@ -21850,19 +20344,19 @@ def check_sync_calls(client: EC2Client) -> None:
     client.reset_ebs_default_kms_key_id(**_request(ResetEbsDefaultKmsKeyIdInputDict))
     client.reset_ebs_default_kms_key_id(_request(ResetEbsDefaultKmsKeyIdInput))
     client.reset_ebs_default_kms_key_id(_request(ResetEbsDefaultKmsKeyIdInputDict))
-    client.reset_fpga_image_attribute(fpga_image_id=_)
+    client.reset_fpga_image_attribute()
     client.reset_fpga_image_attribute(**_request(ResetFpgaImageAttributeInputDict))
     client.reset_fpga_image_attribute(_request(ResetFpgaImageAttributeInput))
     client.reset_fpga_image_attribute(_request(ResetFpgaImageAttributeInputDict))
-    client.reset_image_attribute(attribute=_, image_id=_)
+    client.reset_image_attribute()
     client.reset_image_attribute(**_request(ResetImageAttributeInputDict))
     client.reset_image_attribute(_request(ResetImageAttributeInput))
     client.reset_image_attribute(_request(ResetImageAttributeInputDict))
-    client.reset_instance_attribute(instance_id=_, attribute=_)
+    client.reset_instance_attribute()
     client.reset_instance_attribute(**_request(ResetInstanceAttributeInputDict))
     client.reset_instance_attribute(_request(ResetInstanceAttributeInput))
     client.reset_instance_attribute(_request(ResetInstanceAttributeInputDict))
-    client.reset_network_interface_attribute(network_interface_id=_)
+    client.reset_network_interface_attribute()
     client.reset_network_interface_attribute(
         **_request(ResetNetworkInterfaceAttributeInputDict)
     )
@@ -21872,23 +20366,21 @@ def check_sync_calls(client: EC2Client) -> None:
     client.reset_network_interface_attribute(
         _request(ResetNetworkInterfaceAttributeInputDict)
     )
-    client.reset_snapshot_attribute(attribute=_, snapshot_id=_)
+    client.reset_snapshot_attribute()
     client.reset_snapshot_attribute(**_request(ResetSnapshotAttributeInputDict))
     client.reset_snapshot_attribute(_request(ResetSnapshotAttributeInput))
     client.reset_snapshot_attribute(_request(ResetSnapshotAttributeInputDict))
-    client.restore_address_to_classic(public_ip=_)
+    client.restore_address_to_classic()
     client.restore_address_to_classic(**_request(RestoreAddressToClassicInputDict))
     client.restore_address_to_classic(_request(RestoreAddressToClassicInput))
     client.restore_address_to_classic(_request(RestoreAddressToClassicInputDict))
-    client.restore_image_from_recycle_bin(image_id=_)
+    client.restore_image_from_recycle_bin()
     client.restore_image_from_recycle_bin(
         **_request(RestoreImageFromRecycleBinInputDict)
     )
     client.restore_image_from_recycle_bin(_request(RestoreImageFromRecycleBinInput))
     client.restore_image_from_recycle_bin(_request(RestoreImageFromRecycleBinInputDict))
-    client.restore_managed_prefix_list_version(
-        prefix_list_id=_, previous_version=_, current_version=_
-    )
+    client.restore_managed_prefix_list_version()
     client.restore_managed_prefix_list_version(
         **_request(RestoreManagedPrefixListVersionInputDict)
     )
@@ -21898,7 +20390,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.restore_managed_prefix_list_version(
         _request(RestoreManagedPrefixListVersionInputDict)
     )
-    client.restore_snapshot_from_recycle_bin(snapshot_id=_)
+    client.restore_snapshot_from_recycle_bin()
     client.restore_snapshot_from_recycle_bin(
         **_request(RestoreSnapshotFromRecycleBinInputDict)
     )
@@ -21908,11 +20400,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.restore_snapshot_from_recycle_bin(
         _request(RestoreSnapshotFromRecycleBinInputDict)
     )
-    client.restore_snapshot_tier(snapshot_id=_)
+    client.restore_snapshot_tier()
     client.restore_snapshot_tier(**_request(RestoreSnapshotTierInputDict))
     client.restore_snapshot_tier(_request(RestoreSnapshotTierInput))
     client.restore_snapshot_tier(_request(RestoreSnapshotTierInputDict))
-    client.restore_volume_from_recycle_bin(volume_id=_)
+    client.restore_volume_from_recycle_bin()
     client.restore_volume_from_recycle_bin(
         **_request(RestoreVolumeFromRecycleBinInputDict)
     )
@@ -21920,11 +20412,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.restore_volume_from_recycle_bin(
         _request(RestoreVolumeFromRecycleBinInputDict)
     )
-    client.revoke_client_vpn_ingress(client_vpn_endpoint_id=_, target_network_cidr=_)
+    client.revoke_client_vpn_ingress()
     client.revoke_client_vpn_ingress(**_request(RevokeClientVpnIngressInputDict))
     client.revoke_client_vpn_ingress(_request(RevokeClientVpnIngressInput))
     client.revoke_client_vpn_ingress(_request(RevokeClientVpnIngressInputDict))
-    client.revoke_security_group_egress(group_id=_)
+    client.revoke_security_group_egress()
     client.revoke_security_group_egress(**_request(RevokeSecurityGroupEgressInputDict))
     client.revoke_security_group_egress(_request(RevokeSecurityGroupEgressInput))
     client.revoke_security_group_egress(_request(RevokeSecurityGroupEgressInputDict))
@@ -21934,21 +20426,19 @@ def check_sync_calls(client: EC2Client) -> None:
     )
     client.revoke_security_group_ingress(_request(RevokeSecurityGroupIngressInput))
     client.revoke_security_group_ingress(_request(RevokeSecurityGroupIngressInputDict))
-    client.run_instances(max_count=_, min_count=_)
+    client.run_instances()
     client.run_instances(**_request(RunInstancesInputDict))
     client.run_instances(_request(RunInstancesInput))
     client.run_instances(_request(RunInstancesInputDict))
-    client.run_scheduled_instances(launch_specification=_, scheduled_instance_id=_)
+    client.run_scheduled_instances()
     client.run_scheduled_instances(**_request(RunScheduledInstancesInputDict))
     client.run_scheduled_instances(_request(RunScheduledInstancesInput))
     client.run_scheduled_instances(_request(RunScheduledInstancesInputDict))
-    client.search_local_gateway_routes(local_gateway_route_table_id=_)
+    client.search_local_gateway_routes()
     client.search_local_gateway_routes(**_request(SearchLocalGatewayRoutesInputDict))
     client.search_local_gateway_routes(_request(SearchLocalGatewayRoutesInput))
     client.search_local_gateway_routes(_request(SearchLocalGatewayRoutesInputDict))
-    client.search_transit_gateway_multicast_groups(
-        transit_gateway_multicast_domain_id=_
-    )
+    client.search_transit_gateway_multicast_groups()
     client.search_transit_gateway_multicast_groups(
         **_request(SearchTransitGatewayMulticastGroupsInputDict)
     )
@@ -21958,17 +20448,17 @@ def check_sync_calls(client: EC2Client) -> None:
     client.search_transit_gateway_multicast_groups(
         _request(SearchTransitGatewayMulticastGroupsInputDict)
     )
-    client.search_transit_gateway_routes(transit_gateway_route_table_id=_, filters=_)
+    client.search_transit_gateway_routes()
     client.search_transit_gateway_routes(
         **_request(SearchTransitGatewayRoutesInputDict)
     )
     client.search_transit_gateway_routes(_request(SearchTransitGatewayRoutesInput))
     client.search_transit_gateway_routes(_request(SearchTransitGatewayRoutesInputDict))
-    client.send_diagnostic_interrupt(instance_id=_)
+    client.send_diagnostic_interrupt()
     client.send_diagnostic_interrupt(**_request(SendDiagnosticInterruptInputDict))
     client.send_diagnostic_interrupt(_request(SendDiagnosticInterruptInput))
     client.send_diagnostic_interrupt(_request(SendDiagnosticInterruptInputDict))
-    client.start_declarative_policies_report(s3_bucket=_, target_id=_)
+    client.start_declarative_policies_report()
     client.start_declarative_policies_report(
         **_request(StartDeclarativePoliciesReportInputDict)
     )
@@ -21978,13 +20468,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.start_declarative_policies_report(
         _request(StartDeclarativePoliciesReportInputDict)
     )
-    client.start_instances(instance_ids=_)
+    client.start_instances()
     client.start_instances(**_request(StartInstancesInputDict))
     client.start_instances(_request(StartInstancesInput))
     client.start_instances(_request(StartInstancesInputDict))
-    client.start_network_insights_access_scope_analysis(
-        network_insights_access_scope_id=_
-    )
+    client.start_network_insights_access_scope_analysis()
     client.start_network_insights_access_scope_analysis(
         **_request(StartNetworkInsightsAccessScopeAnalysisInputDict)
     )
@@ -21994,7 +20482,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.start_network_insights_access_scope_analysis(
         _request(StartNetworkInsightsAccessScopeAnalysisInputDict)
     )
-    client.start_network_insights_analysis(network_insights_path_id=_)
+    client.start_network_insights_analysis()
     client.start_network_insights_analysis(
         **_request(StartNetworkInsightsAnalysisInputDict)
     )
@@ -22002,7 +20490,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.start_network_insights_analysis(
         _request(StartNetworkInsightsAnalysisInputDict)
     )
-    client.start_vpc_endpoint_service_private_dns_verification(service_id=_)
+    client.start_vpc_endpoint_service_private_dns_verification()
     client.start_vpc_endpoint_service_private_dns_verification(
         **_request(StartVpcEndpointServicePrivateDnsVerificationInputDict)
     )
@@ -22012,11 +20500,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.start_vpc_endpoint_service_private_dns_verification(
         _request(StartVpcEndpointServicePrivateDnsVerificationInputDict)
     )
-    client.stop_instances(instance_ids=_)
+    client.stop_instances()
     client.stop_instances(**_request(StopInstancesInputDict))
     client.stop_instances(_request(StopInstancesInput))
     client.stop_instances(_request(StopInstancesInputDict))
-    client.terminate_client_vpn_connections(client_vpn_endpoint_id=_)
+    client.terminate_client_vpn_connections()
     client.terminate_client_vpn_connections(
         **_request(TerminateClientVpnConnectionsInputDict)
     )
@@ -22026,23 +20514,21 @@ def check_sync_calls(client: EC2Client) -> None:
     client.terminate_client_vpn_connections(
         _request(TerminateClientVpnConnectionsInputDict)
     )
-    client.terminate_instances(instance_ids=_)
+    client.terminate_instances()
     client.terminate_instances(**_request(TerminateInstancesInputDict))
     client.terminate_instances(_request(TerminateInstancesInput))
     client.terminate_instances(_request(TerminateInstancesInputDict))
-    client.unassign_ipv6_addresses(network_interface_id=_)
+    client.unassign_ipv6_addresses()
     client.unassign_ipv6_addresses(**_request(UnassignIpv6AddressesInputDict))
     client.unassign_ipv6_addresses(_request(UnassignIpv6AddressesInput))
     client.unassign_ipv6_addresses(_request(UnassignIpv6AddressesInputDict))
-    client.unassign_private_ip_addresses(network_interface_id=_)
+    client.unassign_private_ip_addresses()
     client.unassign_private_ip_addresses(
         **_request(UnassignPrivateIpAddressesInputDict)
     )
     client.unassign_private_ip_addresses(_request(UnassignPrivateIpAddressesInput))
     client.unassign_private_ip_addresses(_request(UnassignPrivateIpAddressesInputDict))
-    client.unassign_private_nat_gateway_address(
-        nat_gateway_id=_, private_ip_addresses=_
-    )
+    client.unassign_private_nat_gateway_address()
     client.unassign_private_nat_gateway_address(
         **_request(UnassignPrivateNatGatewayAddressInputDict)
     )
@@ -22052,11 +20538,11 @@ def check_sync_calls(client: EC2Client) -> None:
     client.unassign_private_nat_gateway_address(
         _request(UnassignPrivateNatGatewayAddressInputDict)
     )
-    client.unlock_snapshot(snapshot_id=_)
+    client.unlock_snapshot()
     client.unlock_snapshot(**_request(UnlockSnapshotInputDict))
     client.unlock_snapshot(_request(UnlockSnapshotInput))
     client.unlock_snapshot(_request(UnlockSnapshotInputDict))
-    client.unmonitor_instances(instance_ids=_)
+    client.unmonitor_instances()
     client.unmonitor_instances(**_request(UnmonitorInstancesInputDict))
     client.unmonitor_instances(_request(UnmonitorInstancesInput))
     client.unmonitor_instances(_request(UnmonitorInstancesInputDict))
@@ -22070,7 +20556,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.update_capacity_manager_monitored_tag_keys(
         _request(UpdateCapacityManagerMonitoredTagKeysInputDict)
     )
-    client.update_capacity_manager_organizations_access(organizations_access=_)
+    client.update_capacity_manager_organizations_access()
     client.update_capacity_manager_organizations_access(
         **_request(UpdateCapacityManagerOrganizationsAccessInputDict)
     )
@@ -22080,9 +20566,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.update_capacity_manager_organizations_access(
         _request(UpdateCapacityManagerOrganizationsAccessInputDict)
     )
-    client.update_interruptible_capacity_reservation_allocation(
-        capacity_reservation_id=_
-    )
+    client.update_interruptible_capacity_reservation_allocation()
     client.update_interruptible_capacity_reservation_allocation(
         **_request(UpdateInterruptibleCapacityReservationAllocationInputDict)
     )
@@ -22112,7 +20596,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.update_security_group_rule_descriptions_ingress(
         _request(UpdateSecurityGroupRuleDescriptionsIngressInputDict)
     )
-    client.validate_security_group_quotas_for_interface(security_group_ids=_)
+    client.validate_security_group_quotas_for_interface()
     client.validate_security_group_quotas_for_interface(
         **_request(ValidateSecurityGroupQuotasForInterfaceInputDict)
     )
@@ -22122,7 +20606,7 @@ def check_sync_calls(client: EC2Client) -> None:
     client.validate_security_group_quotas_for_interface(
         _request(ValidateSecurityGroupQuotasForInterfaceInputDict)
     )
-    client.withdraw_byoip_cidr(cidr=_)
+    client.withdraw_byoip_cidr()
     client.withdraw_byoip_cidr(**_request(WithdrawByoipCidrInputDict))
     client.withdraw_byoip_cidr(_request(WithdrawByoipCidrInput))
     client.withdraw_byoip_cidr(_request(WithdrawByoipCidrInputDict))

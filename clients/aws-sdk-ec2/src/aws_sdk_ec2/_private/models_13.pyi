@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -380,7 +380,7 @@ class VpcEncryptionControlConfiguration(_SerdeShape):
 class VpcEncryptionControlConfigurationDict(TypedDict, total=False):
     """Dictionary form of `VpcEncryptionControlConfiguration`."""
 
-    mode: Required[str]
+    mode: str | None
     """The encryption mode for the VPC Encryption Control configuration."""
     internet_gateway_exclusion: str | None
     """
@@ -911,7 +911,7 @@ class VpnAdditionalKeyExchangeRequest(_SerdeShape):
 class VpnAdditionalKeyExchangeRequestDict(TypedDict, total=False):
     """Dictionary form of `VpnAdditionalKeyExchangeRequest`."""
 
-    additional_key_exchange_round: Required[int]
+    additional_key_exchange_round: int | None
     """
     The additional key exchange round number.
 
@@ -1803,7 +1803,7 @@ class WithdrawByoipCidrInput(_SerdeShape):
 class WithdrawByoipCidrInputDict(TypedDict, total=False):
     """Dictionary form of `WithdrawByoipCidrInput`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """The address range, in CIDR notation."""
     dry_run: bool | None
     """

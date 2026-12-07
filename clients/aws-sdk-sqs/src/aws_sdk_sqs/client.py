@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import Plugin, SQSConfig
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -49,7 +49,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class SQSClient(Client[SQSConfig]):
+class SQSClient(AwsClient[SQSConfig]):
     """
     Welcome to the *Amazon SQS API Reference*.
 
@@ -96,8 +96,6 @@ class SQSClient(Client[SQSConfig]):
       - [Regions and
         Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#sqs_region)
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def add_permission(
@@ -806,6 +804,70 @@ class SQSClient(Client[SQSConfig]):
         )
 
     @_overload
+    def paginate_list_dead_letter_source_queues(
+        self,
+        request: _models.ListDeadLetterSourceQueuesInput
+        | _models.ListDeadLetterSourceQueuesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListDeadLetterSourceQueuesOutput, str]: ...
+
+    @_overload
+    def paginate_list_dead_letter_source_queues(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDeadLetterSourceQueuesInputDict],
+    ) -> ItemPaginator[_models.ListDeadLetterSourceQueuesOutput, str]:
+        """
+        Iterates the pages of the ListDeadLetterSourceQueues operation.
+
+        Takes the same request as `list_dead_letter_source_queues`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDeadLetterSourceQueuesOutput` pages.
+        """
+
+    def paginate_list_dead_letter_source_queues(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListDeadLetterSourceQueuesOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_DEAD_LETTER_SOURCE_QUEUES, args, kwargs
+                ),
+                _models.LIST_DEAD_LETTER_SOURCE_QUEUES,
+            ),
+            self.list_dead_letter_source_queues,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("queue_urls",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_message_move_tasks(
         self,
         request: _models.ListMessageMoveTasksInput
@@ -916,6 +978,67 @@ class SQSClient(Client[SQSConfig]):
             _models.LIST_QUEUES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_queues(
+        self,
+        request: _models.ListQueuesInput | _models.ListQueuesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListQueuesOutput, str]: ...
+
+    @_overload
+    def paginate_list_queues(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListQueuesInputDict],
+    ) -> ItemPaginator[_models.ListQueuesOutput, str]:
+        """
+        Iterates the pages of the ListQueues operation.
+
+        Takes the same request as `list_queues`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListQueuesOutput` pages.
+        """
+
+    def paginate_list_queues(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListQueuesOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_QUEUES, args, kwargs),
+                _models.LIST_QUEUES,
+            ),
+            self.list_queues,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("queue_urls",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1529,13 +1652,7 @@ class SQSClient(Client[SQSConfig]):
 
     def _post_setup(self, config: SQSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -1543,3 +1660,18 @@ class SQSClient(Client[SQSConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: SQSConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "SQS"
+    _sdk_version = __version__

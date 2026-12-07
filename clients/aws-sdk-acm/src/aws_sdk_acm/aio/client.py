@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator
+from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncACMConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -81,15 +82,13 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncACMClient(AsyncClient[AsyncACMConfig]):
+class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
     """
     You can use Certificate Manager (ACM) to manage SSL/TLS certificates for
     your Amazon Web Services-based websites and applications. For more
     information about using ACM, see the [Certificate Manager User
     Guide](https://docs.aws.amazon.com/acm/latest/userguide/).
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def add_tags_to_certificate(
@@ -684,6 +683,161 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
         )
 
     @_overload
+    async def wait_until_acme_domain_validation_deleted(
+        self,
+        request: _models.DescribeAcmeDomainValidationInput
+        | _models.DescribeAcmeDomainValidationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeAcmeDomainValidationOutput | None: ...
+
+    @_overload
+    async def wait_until_acme_domain_validation_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeAcmeDomainValidationInputDict],
+    ) -> _models.DescribeAcmeDomainValidationOutput | None:
+        """
+        Wait until an ACME domain validation has been deleted.
+
+        Polls `describe_acme_domain_validation` until the AcmeDomainValidationDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `DescribeAcmeDomainValidationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_acme_domain_validation_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeAcmeDomainValidationOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_ACME_DOMAIN_VALIDATION, args, kwargs
+                ),
+                _models.DESCRIBE_ACME_DOMAIN_VALIDATION,
+            ),
+            _models.DESCRIBE_ACME_DOMAIN_VALIDATION,
+            self.describe_acme_domain_validation,
+            "AcmeDomainValidationDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_acme_domain_validation_validated(
+        self,
+        request: _models.DescribeAcmeDomainValidationInput
+        | _models.DescribeAcmeDomainValidationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeAcmeDomainValidationOutput | None: ...
+
+    @_overload
+    async def wait_until_acme_domain_validation_validated(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeAcmeDomainValidationInputDict],
+    ) -> _models.DescribeAcmeDomainValidationOutput | None:
+        """
+        Wait until an ACME domain validation reaches a terminal validation
+        state.
+
+        Polls `describe_acme_domain_validation` until the AcmeDomainValidationValidated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `DescribeAcmeDomainValidationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_acme_domain_validation_validated(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeAcmeDomainValidationOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_ACME_DOMAIN_VALIDATION, args, kwargs
+                ),
+                _models.DESCRIBE_ACME_DOMAIN_VALIDATION,
+            ),
+            _models.DESCRIBE_ACME_DOMAIN_VALIDATION,
+            self.describe_acme_domain_validation,
+            "AcmeDomainValidationValidated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def describe_acme_endpoint(
         self,
         request: _models.DescribeAcmeEndpointInput
@@ -725,6 +879,156 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
             _models.DESCRIBE_ACME_ENDPOINT,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_acme_endpoint_active(
+        self,
+        request: _models.DescribeAcmeEndpointInput
+        | _models.DescribeAcmeEndpointInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeAcmeEndpointOutput | None: ...
+
+    @_overload
+    async def wait_until_acme_endpoint_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeAcmeEndpointInputDict],
+    ) -> _models.DescribeAcmeEndpointOutput | None:
+        """
+        Wait until an ACME endpoint has finished provisioning and is ACTIVE.
+
+        Polls `describe_acme_endpoint` until the AcmeEndpointActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `DescribeAcmeEndpointOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_acme_endpoint_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeAcmeEndpointOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ACME_ENDPOINT, args, kwargs),
+                _models.DESCRIBE_ACME_ENDPOINT,
+            ),
+            _models.DESCRIBE_ACME_ENDPOINT,
+            self.describe_acme_endpoint,
+            "AcmeEndpointActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_acme_endpoint_deleted(
+        self,
+        request: _models.DescribeAcmeEndpointInput
+        | _models.DescribeAcmeEndpointInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeAcmeEndpointOutput | None: ...
+
+    @_overload
+    async def wait_until_acme_endpoint_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeAcmeEndpointInputDict],
+    ) -> _models.DescribeAcmeEndpointOutput | None:
+        """
+        Wait until an ACME endpoint has been deleted.
+
+        Polls `describe_acme_endpoint` until the AcmeEndpointDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `DescribeAcmeEndpointOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_acme_endpoint_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeAcmeEndpointOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_ACME_ENDPOINT, args, kwargs),
+                _models.DESCRIBE_ACME_ENDPOINT,
+            ),
+            _models.DESCRIBE_ACME_ENDPOINT,
+            self.describe_acme_endpoint,
+            "AcmeEndpointDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -816,6 +1120,79 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
             _models.DESCRIBE_CERTIFICATE,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_certificate_validated(
+        self,
+        request: _models.DescribeCertificateInput
+        | _models.DescribeCertificateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeCertificateOutput | None: ...
+
+    @_overload
+    async def wait_until_certificate_validated(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeCertificateInputDict],
+    ) -> _models.DescribeCertificateOutput | None:
+        """
+        Polls `describe_certificate` until the CertificateValidated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 60.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeCertificateOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_certificate_validated(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeCertificateOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CERTIFICATE, args, kwargs),
+                _models.DESCRIBE_CERTIFICATE,
+            ),
+            _models.DESCRIBE_CERTIFICATE,
+            self.describe_certificate,
+            "CertificateValidated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -1276,6 +1653,69 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
         )
 
     @_overload
+    def paginate_list_acme_accounts(
+        self,
+        request: _models.ListAcmeAccountsInput | _models.ListAcmeAccountsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeAccountsOutput, _models.AcmeAccountSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_acme_accounts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAcmeAccountsInputDict],
+    ) -> AsyncItemPaginator[_models.ListAcmeAccountsOutput, _models.AcmeAccountSummary]:
+        """
+        Iterates the pages of the ListAcmeAccounts operation.
+
+        Takes the same request as `list_acme_accounts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAcmeAccountsOutput` pages.
+        """
+
+    def paginate_list_acme_accounts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListAcmeAccountsOutput, _models.AcmeAccountSummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACME_ACCOUNTS, args, kwargs),
+                _models.LIST_ACME_ACCOUNTS,
+            ),
+            self.list_acme_accounts,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("acme_accounts",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_acme_domain_validations(
         self,
         request: _models.ListAcmeDomainValidationsInput
@@ -1315,6 +1755,74 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
             _models.LIST_ACME_DOMAIN_VALIDATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_acme_domain_validations(
+        self,
+        request: _models.ListAcmeDomainValidationsInput
+        | _models.ListAcmeDomainValidationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeDomainValidationsOutput, _models.AcmeDomainValidationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_acme_domain_validations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAcmeDomainValidationsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeDomainValidationsOutput, _models.AcmeDomainValidationSummary
+    ]:
+        """
+        Iterates the pages of the ListAcmeDomainValidations operation.
+
+        Takes the same request as `list_acme_domain_validations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAcmeDomainValidationsOutput` pages.
+        """
+
+    def paginate_list_acme_domain_validations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeDomainValidationsOutput, _models.AcmeDomainValidationSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACME_DOMAIN_VALIDATIONS, args, kwargs),
+                _models.LIST_ACME_DOMAIN_VALIDATIONS,
+            ),
+            self.list_acme_domain_validations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("acme_domain_validations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1360,6 +1868,73 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
         )
 
     @_overload
+    def paginate_list_acme_endpoints(
+        self,
+        request: _models.ListAcmeEndpointsInput | _models.ListAcmeEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeEndpointsOutput, _models.AcmeEndpointSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_acme_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAcmeEndpointsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeEndpointsOutput, _models.AcmeEndpointSummary
+    ]:
+        """
+        Iterates the pages of the ListAcmeEndpoints operation.
+
+        Takes the same request as `list_acme_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAcmeEndpointsOutput` pages.
+        """
+
+    def paginate_list_acme_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeEndpointsOutput, _models.AcmeEndpointSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACME_ENDPOINTS, args, kwargs),
+                _models.LIST_ACME_ENDPOINTS,
+            ),
+            self.list_acme_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("acme_endpoints",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_acme_external_account_bindings(
         self,
         request: _models.ListAcmeExternalAccountBindingsInput
@@ -1402,6 +1977,79 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
             _models.LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_acme_external_account_bindings(
+        self,
+        request: _models.ListAcmeExternalAccountBindingsInput
+        | _models.ListAcmeExternalAccountBindingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeExternalAccountBindingsOutput,
+        _models.AcmeExternalAccountBindingSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_acme_external_account_bindings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAcmeExternalAccountBindingsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeExternalAccountBindingsOutput,
+        _models.AcmeExternalAccountBindingSummary,
+    ]:
+        """
+        Iterates the pages of the ListAcmeExternalAccountBindings operation.
+
+        Takes the same request as `list_acme_external_account_bindings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAcmeExternalAccountBindingsOutput` pages.
+        """
+
+    def paginate_list_acme_external_account_bindings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAcmeExternalAccountBindingsOutput,
+        _models.AcmeExternalAccountBindingSummary,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS, args, kwargs
+                ),
+                _models.LIST_ACME_EXTERNAL_ACCOUNT_BINDINGS,
+            ),
+            self.list_acme_external_account_bindings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("external_account_bindings",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1451,6 +2099,76 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
             _models.LIST_CERTIFICATE_DOMAIN_VALIDATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_certificate_domain_validations(
+        self,
+        request: _models.ListCertificateDomainValidationsInput
+        | _models.ListCertificateDomainValidationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListCertificateDomainValidationsOutput, _models.DomainValidationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_certificate_domain_validations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCertificateDomainValidationsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListCertificateDomainValidationsOutput, _models.DomainValidationSummary
+    ]:
+        """
+        Iterates the pages of the ListCertificateDomainValidations operation.
+
+        Takes the same request as `list_certificate_domain_validations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCertificateDomainValidationsOutput` pages.
+        """
+
+    def paginate_list_certificate_domain_validations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListCertificateDomainValidationsOutput, _models.DomainValidationSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_CERTIFICATE_DOMAIN_VALIDATIONS, args, kwargs
+                ),
+                _models.LIST_CERTIFICATE_DOMAIN_VALIDATIONS,
+            ),
+            self.list_certificate_domain_validations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("domain_validation_summary_list",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1505,6 +2223,69 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
             _models.LIST_CERTIFICATES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_certificates(
+        self,
+        request: _models.ListCertificatesInput | _models.ListCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListCertificatesOutput, _models.CertificateSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCertificatesInputDict],
+    ) -> AsyncItemPaginator[_models.ListCertificatesOutput, _models.CertificateSummary]:
+        """
+        Iterates the pages of the ListCertificates operation.
+
+        Takes the same request as `list_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCertificatesOutput` pages.
+        """
+
+    def paginate_list_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListCertificatesOutput, _models.CertificateSummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CERTIFICATES, args, kwargs),
+                _models.LIST_CERTIFICATES,
+            ),
+            self.list_certificates,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("certificate_summary_list",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1580,6 +2361,74 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
         )
 
     @_overload
+    def paginate_list_inventory_findings(
+        self,
+        request: _models.ListInventoryFindingsInput
+        | _models.ListInventoryFindingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListInventoryFindingsOutput, _models.InventoryFinding
+    ]: ...
+
+    @_overload
+    def paginate_list_inventory_findings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInventoryFindingsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListInventoryFindingsOutput, _models.InventoryFinding
+    ]:
+        """
+        Iterates the pages of the ListInventoryFindings operation.
+
+        Takes the same request as `list_inventory_findings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInventoryFindingsOutput` pages.
+        """
+
+    def paginate_list_inventory_findings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListInventoryFindingsOutput, _models.InventoryFinding
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INVENTORY_FINDINGS, args, kwargs),
+                _models.LIST_INVENTORY_FINDINGS,
+            ),
+            self.list_inventory_findings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("findings",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_inventory_related_resources(
         self,
         request: _models.ListInventoryRelatedResourcesInput
@@ -1638,6 +2487,76 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
         )
 
     @_overload
+    def paginate_list_inventory_related_resources(
+        self,
+        request: _models.ListInventoryRelatedResourcesInput
+        | _models.ListInventoryRelatedResourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListInventoryRelatedResourcesOutput, _models.InventoryRelatedResource
+    ]: ...
+
+    @_overload
+    def paginate_list_inventory_related_resources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInventoryRelatedResourcesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListInventoryRelatedResourcesOutput, _models.InventoryRelatedResource
+    ]:
+        """
+        Iterates the pages of the ListInventoryRelatedResources operation.
+
+        Takes the same request as `list_inventory_related_resources`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInventoryRelatedResourcesOutput` pages.
+        """
+
+    def paginate_list_inventory_related_resources(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListInventoryRelatedResourcesOutput, _models.InventoryRelatedResource
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_INVENTORY_RELATED_RESOURCES, args, kwargs
+                ),
+                _models.LIST_INVENTORY_RELATED_RESOURCES,
+            ),
+            self.list_inventory_related_resources,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("related_resources",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_inventory_usages(
         self,
         request: _models.ListInventoryUsagesInput
@@ -1691,6 +2610,70 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
             _models.LIST_INVENTORY_USAGES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_inventory_usages(
+        self,
+        request: _models.ListInventoryUsagesInput
+        | _models.ListInventoryUsagesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListInventoryUsagesOutput, _models.InventoryUsage
+    ]: ...
+
+    @_overload
+    def paginate_list_inventory_usages(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInventoryUsagesInputDict],
+    ) -> AsyncItemPaginator[_models.ListInventoryUsagesOutput, _models.InventoryUsage]:
+        """
+        Iterates the pages of the ListInventoryUsages operation.
+
+        Takes the same request as `list_inventory_usages`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInventoryUsagesOutput` pages.
+        """
+
+    def paginate_list_inventory_usages(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListInventoryUsagesOutput, _models.InventoryUsage]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INVENTORY_USAGES, args, kwargs),
+                _models.LIST_INVENTORY_USAGES,
+            ),
+            self.list_inventory_usages,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("usages",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2585,6 +3568,73 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
         )
 
     @_overload
+    def paginate_search_certificates(
+        self,
+        request: _models.SearchCertificatesInput | _models.SearchCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.SearchCertificatesOutput, _models.CertificateSearchResult
+    ]: ...
+
+    @_overload
+    def paginate_search_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SearchCertificatesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.SearchCertificatesOutput, _models.CertificateSearchResult
+    ]:
+        """
+        Iterates the pages of the SearchCertificates operation.
+
+        Takes the same request as `search_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SearchCertificatesOutput` pages.
+        """
+
+    def paginate_search_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.SearchCertificatesOutput, _models.CertificateSearchResult
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.SEARCH_CERTIFICATES, args, kwargs),
+                _models.SEARCH_CERTIFICATES,
+            ),
+            self.search_certificates,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("results",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def search_inventory(
         self,
         request: _models.SearchInventoryInput | _models.SearchInventoryInputDict,
@@ -2643,6 +3693,73 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
             _models.SEARCH_INVENTORY,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_search_inventory(
+        self,
+        request: _models.SearchInventoryInput | _models.SearchInventoryInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.SearchInventoryOutput, _models.InventoryCertificate
+    ]: ...
+
+    @_overload
+    def paginate_search_inventory(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SearchInventoryInputDict],
+    ) -> AsyncItemPaginator[
+        _models.SearchInventoryOutput, _models.InventoryCertificate
+    ]:
+        """
+        Iterates the pages of the SearchInventory operation.
+
+        Takes the same request as `search_inventory`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SearchInventoryOutput` pages.
+        """
+
+    def paginate_search_inventory(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.SearchInventoryOutput, _models.InventoryCertificate
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.SEARCH_INVENTORY, args, kwargs),
+                _models.SEARCH_INVENTORY,
+            ),
+            self.search_inventory,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("certificates",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3030,13 +4147,7 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
 
     async def _post_setup(self, config: AsyncACMConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -3044,3 +4155,18 @@ class AsyncACMClient(AsyncClient[AsyncACMConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncACMConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "ACM"
+    _sdk_version = __version__

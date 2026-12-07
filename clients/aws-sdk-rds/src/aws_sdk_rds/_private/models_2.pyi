@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Required, TypedDict
 
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -65,12 +65,12 @@ from ..models import (
 class InvalidDBSnapshotStateFault(ServiceError, _SerdeShape):
     """The state of the DB snapshot doesn't allow deletion."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -80,36 +80,36 @@ class InvalidDBSubnetGroupFault(ServiceError, _SerdeShape):
     cross-region read replica of the same source instance.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidDBSubnetGroupStateFault(ServiceError, _SerdeShape):
     """The DB subnet group cannot be deleted because it's in use."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidDBSubnetStateFault(ServiceError, _SerdeShape):
     """The DB subnet isn't in the *available* state."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -119,24 +119,24 @@ class InvalidEventSubscriptionStateFault(ServiceError, _SerdeShape):
     should retry the action.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidExportOnlyFault(ServiceError, _SerdeShape):
     """The export is invalid for exporting to an Amazon S3 bucket."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -146,24 +146,24 @@ class InvalidExportSourceStateFault(ServiceError, _SerdeShape):
     S3 bucket.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidExportTaskStateFault(ServiceError, _SerdeShape):
     """You can't cancel an export task that has completed."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -173,12 +173,12 @@ class InvalidGlobalClusterStateFault(ServiceError, _SerdeShape):
     requested operation.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -188,24 +188,24 @@ class InvalidIntegrationStateFault(ServiceError, _SerdeShape):
     operation.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidOptionGroupStateFault(ServiceError, _SerdeShape):
     """The option group isn't in the *available* state."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -215,24 +215,24 @@ class InvalidResourceStateFault(ServiceError, _SerdeShape):
     progress.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidRestoreFault(ServiceError, _SerdeShape):
     """Cannot restore from VPC backup to non-VPC DB instance."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -243,12 +243,12 @@ class InvalidS3BucketFault(ServiceError, _SerdeShape):
     **SourceS3BucketName** and **S3IngestionRoleArn** values and try again.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -258,12 +258,12 @@ class InvalidSubnet(ServiceError, _SerdeShape):
     are not all in a common VPC.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -273,12 +273,12 @@ class InvalidVPCNetworkStateFault(ServiceError, _SerdeShape):
     created because of users' change.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -313,12 +313,12 @@ class IssueDetails(_SerdeShape):
 class KMSKeyNotAccessibleFault(ServiceError, _SerdeShape):
     """An error occurred accessing an Amazon Web Services KMS key."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class LifecycleSupportName(UnknownEnumMixin, StrEnum):
@@ -365,7 +365,7 @@ class ListTagsForResourceInput(_SerdeShape):
 class ListTagsForResourceInputDict(TypedDict, total=False):
     """Dictionary form of `ListTagsForResourceInput`."""
 
-    resource_name: Required[str]
+    resource_name: str | None
     """
     The Amazon RDS resource with tags to be listed. This value is an Amazon
     Resource Name (ARN). For information about creating an ARN, see
@@ -454,12 +454,12 @@ class MaxDBShardGroupLimitReached(ServiceError, _SerdeShape):
     account in the specified Amazon Web Services Region has been reached.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -813,7 +813,7 @@ class ModifyAdditionalStorageVolume(_SerdeShape):
 class ModifyAdditionalStorageVolumeDict(TypedDict, total=False):
     """Dictionary form of `ModifyAdditionalStorageVolume`."""
 
-    volume_name: Required[str]
+    volume_name: str | None
     """
     The name of the additional storage volume that you want to modify.
 
@@ -964,7 +964,7 @@ class ModifyCurrentDBClusterCapacityInput(_SerdeShape):
 class ModifyCurrentDBClusterCapacityInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyCurrentDBClusterCapacityInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The DB cluster identifier for the cluster being modified. This parameter
     isn't case-sensitive.
@@ -1111,7 +1111,7 @@ class ModifyCustomDBEngineVersionInput(_SerdeShape):
 class ModifyCustomDBEngineVersionInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyCustomDBEngineVersionInput`."""
 
-    engine: Required[str]
+    engine: str | None
     """
     The database engine.
 
@@ -1143,7 +1143,7 @@ class ModifyCustomDBEngineVersionInputDict(TypedDict, total=False):
 
     - `sqlserver-dev-ee`
     """
-    engine_version: Required[str]
+    engine_version: str | None
     """
     The custom engine version (CEV) that you want to modify. This option is
     required for RDS Custom for Oracle, but optional for Amazon RDS. The
@@ -1427,7 +1427,7 @@ class ModifyDataGroupInput(_SerdeShape):
 class ModifyDataGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDataGroupInput`."""
 
-    data_group_identifier: Required[str]
+    data_group_identifier: str | None
     """
     The data group to modify. You can specify:
 
@@ -1539,7 +1539,7 @@ class ModifyDBCapacityReservationInput(_SerdeShape):
 class ModifyDBCapacityReservationInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBCapacityReservationInput`."""
 
-    db_capacity_reservation_identifier: Required[str]
+    db_capacity_reservation_identifier: str | None
     """
     The identifier or the name of the DB capacity reservation to modify. You
     can specify the identifier, which has the prefix `dbcr-`, or the
@@ -1640,7 +1640,7 @@ class ModifyDBClusterEndpointInput(_SerdeShape):
 class ModifyDBClusterEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBClusterEndpointInput`."""
 
-    db_cluster_endpoint_identifier: Required[str]
+    db_cluster_endpoint_identifier: str | None
     """
     The identifier of the endpoint to modify. This parameter is stored as a
     lowercase string.
@@ -2845,7 +2845,7 @@ class ModifyDBClusterInput(_SerdeShape):
 class ModifyDBClusterInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBClusterInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The DB cluster identifier for the cluster being modified. This parameter
     isn't case-sensitive.
@@ -3797,9 +3797,9 @@ class ModifyDBClusterParameterGroupInput(_SerdeShape):
 class ModifyDBClusterParameterGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBClusterParameterGroupInput`."""
 
-    db_cluster_parameter_group_name: Required[str]
+    db_cluster_parameter_group_name: str | None
     """The name of the DB cluster parameter group to modify."""
-    parameters: Required[Sequence[Parameter | ParameterDict]]
+    parameters: Sequence[Parameter | ParameterDict] | None
     """
     A list of parameters in the DB cluster parameter group to modify.
 
@@ -3890,9 +3890,9 @@ class ModifyDBClusterSnapshotAttributeInput(_SerdeShape):
 class ModifyDBClusterSnapshotAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBClusterSnapshotAttributeInput`."""
 
-    db_cluster_snapshot_identifier: Required[str]
+    db_cluster_snapshot_identifier: str | None
     """The identifier for the DB cluster snapshot to modify the attributes for."""
-    attribute_name: Required[str]
+    attribute_name: str | None
     """
     The name of the DB cluster snapshot attribute to modify.
 
@@ -5254,7 +5254,7 @@ class ModifyDBInstanceInput(_SerdeShape):
 class ModifyDBInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBInstanceInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The identifier of DB instance to modify. This value is stored as a
     lowercase string.
@@ -6620,7 +6620,7 @@ class ModifyDBParameterGroupInput(_SerdeShape):
 class ModifyDBParameterGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBParameterGroupInput`."""
 
-    db_parameter_group_name: Required[str]
+    db_parameter_group_name: str | None
     """
     The name of the DB parameter group.
 
@@ -6628,7 +6628,7 @@ class ModifyDBParameterGroupInputDict(TypedDict, total=False):
 
     - If supplied, must match the name of an existing `DBParameterGroup`.
     """
-    parameters: Required[Sequence[Parameter | ParameterDict]]
+    parameters: Sequence[Parameter | ParameterDict] | None
     """
     An array of parameter names, values, and the application methods for the
     parameter update. At least one parameter name, value, and application
@@ -6700,7 +6700,7 @@ class ModifyDBProxyEndpointInput(_SerdeShape):
 class ModifyDBProxyEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBProxyEndpointInput`."""
 
-    db_proxy_endpoint_name: Required[str]
+    db_proxy_endpoint_name: str | None
     """
     The name of the DB proxy sociated with the DB proxy endpoint that you
     want to modify.
@@ -6790,7 +6790,7 @@ class ModifyDBProxyInput(_SerdeShape):
 class ModifyDBProxyInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBProxyInput`."""
 
-    db_proxy_name: Required[str]
+    db_proxy_name: str | None
     """The identifier for the `DBProxy` to modify."""
     new_db_proxy_name: str | None
     """
@@ -6877,9 +6877,9 @@ class ModifyDBProxyTargetGroupInput(_SerdeShape):
 class ModifyDBProxyTargetGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBProxyTargetGroupInput`."""
 
-    target_group_name: Required[str]
+    target_group_name: str | None
     """The name of the target group to modify."""
-    db_proxy_name: Required[str]
+    db_proxy_name: str | None
     """The name of the proxy."""
     connection_pool_config: (
         ConnectionPoolConfiguration | ConnectionPoolConfigurationDict | None
@@ -6938,7 +6938,7 @@ class ModifyDBRecommendationInput(_SerdeShape):
 class ModifyDBRecommendationInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBRecommendationInput`."""
 
-    recommendation_id: Required[str]
+    recommendation_id: str | None
     """The identifier of the recommendation to update."""
     locale: str | None
     """The language of the modified recommendation."""
@@ -7011,7 +7011,7 @@ class ModifyDBShardGroupInput(_SerdeShape):
 class ModifyDBShardGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBShardGroupInput`."""
 
-    db_shard_group_identifier: Required[str]
+    db_shard_group_identifier: str | None
     """The name of the DB shard group to modify."""
     max_acu: float | None
     """
@@ -7164,9 +7164,9 @@ class ModifyDBSnapshotAttributeInput(_SerdeShape):
 class ModifyDBSnapshotAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBSnapshotAttributeInput`."""
 
-    db_snapshot_identifier: Required[str]
+    db_snapshot_identifier: str | None
     """The identifier for the DB snapshot to modify the attributes for."""
-    attribute_name: Required[str]
+    attribute_name: str | None
     """
     The name of the DB snapshot attribute to modify.
 
@@ -7297,7 +7297,7 @@ class ModifyDBSnapshotInput(_SerdeShape):
 class ModifyDBSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBSnapshotInput`."""
 
-    db_snapshot_identifier: Required[str]
+    db_snapshot_identifier: str | None
     """The identifier of the DB snapshot to modify."""
     engine_version: str | None
     """
@@ -7404,7 +7404,7 @@ class ModifyDBSubnetGroupInput(_SerdeShape):
 class ModifyDBSubnetGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyDBSubnetGroupInput`."""
 
-    db_subnet_group_name: Required[str]
+    db_subnet_group_name: str | None
     """
     The name for the DB subnet group. This value is stored as a lowercase
     string. You can't modify the default subnet group.
@@ -7416,7 +7416,7 @@ class ModifyDBSubnetGroupInputDict(TypedDict, total=False):
     """
     db_subnet_group_description: str | None
     """The description for the DB subnet group."""
-    subnet_ids: Required[Sequence[str]]
+    subnet_ids: Sequence[str] | None
     """The EC2 subnet IDs for the DB subnet group."""
 
 @dataclass(kw_only=True)
@@ -7475,7 +7475,7 @@ class ModifyEventSubscriptionInput(_SerdeShape):
 class ModifyEventSubscriptionInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyEventSubscriptionInput`."""
 
-    subscription_name: Required[str]
+    subscription_name: str | None
     """The name of the RDS event notification subscription."""
     sns_topic_arn: str | None
     """
@@ -7588,7 +7588,7 @@ class ModifyGlobalClusterInput(_SerdeShape):
 class ModifyGlobalClusterInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyGlobalClusterInput`."""
 
-    global_cluster_identifier: Required[str]
+    global_cluster_identifier: str | None
     """
     The cluster identifier for the global cluster to modify. This parameter
     isn't case-sensitive.
@@ -7688,7 +7688,7 @@ class ModifyIntegrationInput(_SerdeShape):
 class ModifyIntegrationInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyIntegrationInput`."""
 
-    integration_identifier: Required[str]
+    integration_identifier: str | None
     """The unique identifier of the integration to modify."""
     integration_name: str | None
     """A new name for the integration."""
@@ -7818,7 +7818,7 @@ class ModifyOptionGroupInput(_SerdeShape):
 class ModifyOptionGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyOptionGroupInput`."""
 
-    option_group_name: Required[str]
+    option_group_name: str | None
     """
     The name of the option group to be modified.
 
@@ -7998,7 +7998,7 @@ class ModifyTenantDatabaseInput(_SerdeShape):
 class ModifyTenantDatabaseInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTenantDatabaseInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The identifier of the DB instance that contains the tenant database that
     you are modifying. This parameter isn't case-sensitive.
@@ -8007,7 +8007,7 @@ class ModifyTenantDatabaseInputDict(TypedDict, total=False):
 
     - Must match the identifier of an existing DB instance.
     """
-    tenant_db_name: Required[str]
+    tenant_db_name: str | None
     """
     The user-supplied name of the tenant database that you want to modify.
     This parameter isn't case-sensitive.
@@ -8261,12 +8261,12 @@ class NetworkTypeNotSupported(ServiceError, _SerdeShape):
     values are `IPV4` and `DUAL`.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -8318,7 +8318,7 @@ class OptionConfiguration(_SerdeShape):
 class OptionConfigurationDict(TypedDict, total=False):
     """Dictionary form of `OptionConfiguration`."""
 
-    option_name: Required[str]
+    option_name: str | None
     """The configuration of options to include in a group."""
     port: int | None
     """The optional port for the option."""
@@ -8387,12 +8387,12 @@ class OptionGroup(_SerdeShape):
 class OptionGroupAlreadyExistsFault(ServiceError, _SerdeShape):
     """The option group you are trying to create already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -8416,12 +8416,12 @@ class OptionGroupMembership(_SerdeShape):
 class OptionGroupNotFoundFault(ServiceError, _SerdeShape):
     """The specified option group could not be found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -8540,12 +8540,12 @@ class OptionGroupQuotaExceededFault(ServiceError, _SerdeShape):
     account.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -9137,12 +9137,12 @@ class PointInTimeRestoreNotEnabledFault(ServiceError, _SerdeShape):
     `BackupRetentionPeriod` equal to 0.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -9260,7 +9260,7 @@ class PromoteReadReplicaDBClusterInput(_SerdeShape):
 class PromoteReadReplicaDBClusterInputDict(TypedDict, total=False):
     """Dictionary form of `PromoteReadReplicaDBClusterInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The identifier of the DB cluster read replica to promote. This parameter
     isn't case-sensitive.
@@ -9373,7 +9373,7 @@ class PromoteReadReplicaInput(_SerdeShape):
 class PromoteReadReplicaInputDict(TypedDict, total=False):
     """Dictionary form of `PromoteReadReplicaInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The DB instance identifier. This value is stored as a lowercase string.
 
@@ -9455,12 +9455,12 @@ class PromoteReadReplicaOutput(_SerdeShape):
 class ProvisionedIopsNotAvailableInAZFault(ServiceError, _SerdeShape):
     """Provisioned IOPS not available in the specified Availability Zone."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -9499,7 +9499,7 @@ class PurchaseReservedDBInstancesOfferingInput(_SerdeShape):
 class PurchaseReservedDBInstancesOfferingInputDict(TypedDict, total=False):
     """Dictionary form of `PurchaseReservedDBInstancesOfferingInput`."""
 
-    reserved_db_instances_offering_id: Required[str]
+    reserved_db_instances_offering_id: str | None
     """
     The ID of the Reserved DB instance offering to purchase.
 
@@ -9601,7 +9601,7 @@ class RebootDBClusterInput(_SerdeShape):
 class RebootDBClusterInputDict(TypedDict, total=False):
     """Dictionary form of `RebootDBClusterInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The DB cluster identifier. This parameter is stored as a lowercase
     string.
@@ -9674,7 +9674,7 @@ class RebootDBInstanceInput(_SerdeShape):
 class RebootDBInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `RebootDBInstanceInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The DB instance identifier. This parameter is stored as a lowercase
     string.
@@ -9724,7 +9724,7 @@ class RebootDBShardGroupInput(_SerdeShape):
 class RebootDBShardGroupInputDict(TypedDict, total=False):
     """Dictionary form of `RebootDBShardGroupInput`."""
 
-    db_shard_group_identifier: Required[str]
+    db_shard_group_identifier: str | None
     """The name of the DB shard group to reboot."""
 
 @dataclass(kw_only=True)
@@ -9900,9 +9900,9 @@ class RecommendedActionUpdate(_SerdeShape):
 class RecommendedActionUpdateDict(TypedDict, total=False):
     """Dictionary form of `RecommendedActionUpdate`."""
 
-    action_id: Required[str]
+    action_id: str | None
     """A unique identifier of the updated recommendation action."""
-    status: Required[str]
+    status: str | None
     """
     The status of the updated recommendation action.
 
@@ -9950,7 +9950,7 @@ class RegisterDBProxyTargetsInput(_SerdeShape):
 class RegisterDBProxyTargetsInputDict(TypedDict, total=False):
     """Dictionary form of `RegisterDBProxyTargetsInput`."""
 
-    db_proxy_name: Required[str]
+    db_proxy_name: str | None
     """
     The identifier of the `DBProxy` that is associated with the
     `DBProxyTargetGroup`.
@@ -10026,12 +10026,12 @@ class RemoveFromGlobalClusterInput(_SerdeShape):
 class RemoveFromGlobalClusterInputDict(TypedDict, total=False):
     """Dictionary form of `RemoveFromGlobalClusterInput`."""
 
-    global_cluster_identifier: Required[str]
+    global_cluster_identifier: str | None
     """
     The cluster identifier to detach from the Aurora global database
     cluster.
     """
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The Amazon Resource Name (ARN) identifying the cluster that was detached
     from the Aurora global database cluster.
@@ -10073,9 +10073,9 @@ class RemoveRoleFromDBClusterInput(_SerdeShape):
 class RemoveRoleFromDBClusterInputDict(TypedDict, total=False):
     """Dictionary form of `RemoveRoleFromDBClusterInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """The name of the DB cluster to disassociate the IAM role from."""
-    role_arn: Required[str]
+    role_arn: str | None
     """
     The Amazon Resource Name (ARN) of the IAM role to disassociate from the
     Aurora DB cluster, for example
@@ -10121,14 +10121,14 @@ class RemoveRoleFromDBInstanceInput(_SerdeShape):
 class RemoveRoleFromDBInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `RemoveRoleFromDBInstanceInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """The name of the DB instance to disassociate the IAM role from."""
-    role_arn: Required[str]
+    role_arn: str | None
     """
     The Amazon Resource Name (ARN) of the IAM role to disassociate from the
     DB instance, for example, `arn:aws:iam::123456789012:role/AccessRole`.
     """
-    feature_name: Required[str]
+    feature_name: str | None
     """
     The name of the feature for the DB instance that the IAM role is to be
     disassociated from. For information about supported feature names, see
@@ -10166,12 +10166,12 @@ class RemoveSourceIdentifierFromSubscriptionInput(_SerdeShape):
 class RemoveSourceIdentifierFromSubscriptionInputDict(TypedDict, total=False):
     """Dictionary form of `RemoveSourceIdentifierFromSubscriptionInput`."""
 
-    subscription_name: Required[str]
+    subscription_name: str | None
     """
     The name of the RDS event notification subscription you want to remove a
     source identifier from.
     """
-    source_identifier: Required[str]
+    source_identifier: str | None
     """
     The source identifier to be removed from the subscription, such as the
     **DB instance identifier** for a DB instance or the name of a security
@@ -10213,7 +10213,7 @@ class RemoveTagsFromResourceInput(_SerdeShape):
 class RemoveTagsFromResourceInputDict(TypedDict, total=False):
     """Dictionary form of `RemoveTagsFromResourceInput`."""
 
-    resource_name: Required[str]
+    resource_name: str | None
     """
     The Amazon RDS resource that the tags are removed from. This value is an
     Amazon Resource Name (ARN). For information about creating an ARN, see
@@ -10221,7 +10221,7 @@ class RemoveTagsFromResourceInputDict(TypedDict, total=False):
     RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.ARN.html#USER_Tagging.ARN.Constructing)
     in the *Amazon RDS User Guide.*
     """
-    tag_keys: Required[Sequence[str]]
+    tag_keys: Sequence[str] | None
     """The tag key (name) of the tag to be removed."""
 
 @dataclass(kw_only=True)
@@ -10292,36 +10292,36 @@ class ReservedDBInstance(_SerdeShape):
 class ReservedDBInstanceAlreadyExistsFault(ServiceError, _SerdeShape):
     """User already has a reservation with the given identifier."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class ReservedDBInstanceNotFoundFault(ServiceError, _SerdeShape):
     """The specified reserved DB Instance not found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class ReservedDBInstanceQuotaExceededFault(ServiceError, _SerdeShape):
     """Request would exceed the user's DB Instance quota."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -10356,12 +10356,12 @@ class ReservedDBInstancesOffering(_SerdeShape):
 class ReservedDBInstancesOfferingNotFoundFault(ServiceError, _SerdeShape):
     """Specified offering does not exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -10386,7 +10386,7 @@ class ResetDBClusterParameterGroupInput(_SerdeShape):
 class ResetDBClusterParameterGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ResetDBClusterParameterGroupInput`."""
 
-    db_cluster_parameter_group_name: Required[str]
+    db_cluster_parameter_group_name: str | None
     """The name of the DB cluster parameter group to reset."""
     reset_all_parameters: bool | None
     """
@@ -10477,7 +10477,7 @@ class ResetDBParameterGroupInput(_SerdeShape):
 class ResetDBParameterGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ResetDBParameterGroupInput`."""
 
-    db_parameter_group_name: Required[str]
+    db_parameter_group_name: str | None
     """
     The name of the DB parameter group.
 
@@ -10540,12 +10540,12 @@ class ResetDBParameterGroupOutput(_SerdeShape):
 class ResourceNotFoundFault(ServiceError, _SerdeShape):
     """The specified resource ID was not found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -11016,7 +11016,7 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     """
     database_name: str | None
     """The database name for the restored DB cluster."""
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The name of the DB cluster to create from the source data in the Amazon
     S3 bucket. This parameter isn't case-sensitive.
@@ -11056,7 +11056,7 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
 
     Example: `mydbsubnetgroup`
     """
-    engine: Required[str]
+    engine: str | None
     """
     The name of the database engine to be used for this DB cluster.
 
@@ -11082,7 +11082,7 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
 
     Default: `3306`
     """
-    master_username: Required[str]
+    master_username: str | None
     """
     The name of the master user for the restored DB cluster.
 
@@ -11190,14 +11190,14 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     Authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html)
     in the *Amazon Aurora User Guide*.
     """
-    source_engine: Required[str]
+    source_engine: str | None
     """
     The identifier for the database engine that was backed up to create the
     files stored in the Amazon S3 bucket.
 
     Valid Values: `mysql`
     """
-    source_engine_version: Required[str]
+    source_engine_version: str | None
     """
     The version of the database that the backup files were created from.
 
@@ -11205,7 +11205,7 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
 
     Example: `5.7.40`, `8.0.28`
     """
-    s3_bucket_name: Required[str]
+    s3_bucket_name: str | None
     """
     The name of the Amazon S3 bucket that contains the data used to create
     the Amazon Aurora DB cluster.
@@ -11217,7 +11217,7 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     **SourceS3Prefix** value, then the Amazon Aurora DB cluster is created
     by using all of the files in the Amazon S3 bucket.
     """
-    s3_ingestion_role_arn: Required[str]
+    s3_ingestion_role_arn: str | None
     """
     The Amazon Resource Name (ARN) of the Amazon Web Services Identity and
     Access Management (IAM) role that authorizes Amazon RDS to access the
@@ -12075,7 +12075,7 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
 
     Valid for: Aurora DB clusters only
     """
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The name of the DB cluster to create from the DB snapshot or DB cluster
     snapshot. This parameter isn't case-sensitive.
@@ -12092,7 +12092,7 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
 
     Valid for: Aurora DB clusters and Multi-AZ DB clusters
     """
-    snapshot_identifier: Required[str]
+    snapshot_identifier: str | None
     """
     The identifier for the DB snapshot or DB cluster snapshot to restore
     from.
@@ -12107,7 +12107,7 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
 
     Valid for: Aurora DB clusters and Multi-AZ DB clusters
     """
-    engine: Required[str]
+    engine: str | None
     """
     The database engine to use for the new DB cluster.
 
@@ -13913,7 +13913,7 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
 class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     """Dictionary form of `RestoreDBClusterToPointInTimeInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The name of the new DB cluster to be created.
 
@@ -15265,7 +15265,7 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
 class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `RestoreDBInstanceFromDBSnapshotInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The name of the DB instance to create from the DB snapshot. This
     parameter isn't case-sensitive.
@@ -16618,7 +16618,7 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     The name of the database to create when the DB instance is created.
     Follow the naming rules specified in `CreateDBInstance`.
     """
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The DB instance identifier. This parameter is stored as a lowercase
     string.
@@ -16645,7 +16645,7 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
         restore operation can succeed. You can also allocate additional storage
         for future growth.
     """
-    db_instance_class: Required[str]
+    db_instance_class: str | None
     """
     The compute and memory capacity of the DB instance, for example
     db.m4.large. Not all DB instance classes are available in all Amazon Web
@@ -16657,7 +16657,7 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     Importing from Amazon S3 isn't supported on the db.t2.micro DB instance
     class.
     """
-    engine: Required[str]
+    engine: str | None
     """
     The name of the database engine to be used for this instance.
 
@@ -16931,13 +16931,13 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html)
     in the *Amazon RDS User Guide.*
     """
-    source_engine: Required[str]
+    source_engine: str | None
     """
     The name of the engine of your source database.
 
     Valid Values: `mysql`
     """
-    source_engine_version: Required[str]
+    source_engine_version: str | None
     """
     The version of the database that the backup files were created from.
 
@@ -16945,14 +16945,14 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
 
     Example: `5.6.40`
     """
-    s3_bucket_name: Required[str]
+    s3_bucket_name: str | None
     """
     The name of your Amazon S3 bucket that contains your database backup
     file.
     """
     s3_prefix: str | None
     """The prefix of your Amazon S3 bucket."""
-    s3_ingestion_role_arn: Required[str]
+    s3_ingestion_role_arn: str | None
     """
     An Amazon Web Services Identity and Access Management (IAM) role with a
     trust policy and a permissions policy that allows Amazon RDS to access
@@ -17989,7 +17989,7 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
 
     - Must match the identifier of an existing DB instance.
     """
-    target_db_instance_identifier: Required[str]
+    target_db_instance_identifier: str | None
     """
     The name of the new DB instance to create.
 
@@ -18905,7 +18905,7 @@ class RevokeDBSecurityGroupIngressInput(_SerdeShape):
 class RevokeDBSecurityGroupIngressInputDict(TypedDict, total=False):
     """Dictionary form of `RevokeDBSecurityGroupIngressInput`."""
 
-    db_security_group_name: Required[str]
+    db_security_group_name: str | None
     """The name of the DB security group to revoke ingress from."""
     cidrip: str | None
     """
@@ -19466,12 +19466,12 @@ class SharedSnapshotQuotaExceededFault(ServiceError, _SerdeShape):
     manual DB snapshot with.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -19481,84 +19481,84 @@ class SnapshotQuotaExceededFault(ServiceError, _SerdeShape):
     snapshots.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class SNSInvalidTopicFault(ServiceError, _SerdeShape):
     """SNS has responded that there is a problem with the SNS topic specified."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class SNSNoAuthorizationFault(ServiceError, _SerdeShape):
     """You do not have permission to publish to the SNS topic ARN."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class SNSTopicArnNotFoundFault(ServiceError, _SerdeShape):
     """The SNS topic ARN does not exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class SourceClusterNotSupportedFault(ServiceError, _SerdeShape):
     """The source DB cluster isn't supported for a blue/green deployment."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class SourceDatabaseNotSupportedFault(ServiceError, _SerdeShape):
     """The source DB instance isn't supported for a blue/green deployment."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class SourceNotFoundFault(ServiceError, _SerdeShape):
     """The requested source could not be found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -19633,18 +19633,18 @@ class StartActivityStreamInput(_SerdeShape):
 class StartActivityStreamInputDict(TypedDict, total=False):
     """Dictionary form of `StartActivityStreamInput`."""
 
-    resource_arn: Required[str]
+    resource_arn: str | None
     """
     The Amazon Resource Name (ARN) of the DB cluster, for example,
     `arn:aws:rds:us-east-1:12345667890:cluster:das-cluster`.
     """
-    mode: Required[str]
+    mode: str | None
     """
     Specifies the mode of the database activity stream. Database events such
     as a change or access generate an activity stream event. The database
     session can handle these events either synchronously or asynchronously.
     """
-    kms_key_id: Required[str]
+    kms_key_id: str | None
     """
     The Amazon Web Services KMS key identifier for encrypting messages in
     the database activity stream. The Amazon Web Services KMS key identifier
@@ -19711,7 +19711,7 @@ class StartDBClusterInput(_SerdeShape):
 class StartDBClusterInputDict(TypedDict, total=False):
     """Dictionary form of `StartDBClusterInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The DB cluster identifier of the Amazon Aurora DB cluster to be started.
     This parameter is stored as a lowercase string.
@@ -19809,7 +19809,7 @@ class StartDBInstanceAutomatedBackupsReplicationInput(_SerdeShape):
 class StartDBInstanceAutomatedBackupsReplicationInputDict(TypedDict, total=False):
     """Dictionary form of `StartDBInstanceAutomatedBackupsReplicationInput`."""
 
-    source_db_instance_arn: Required[str]
+    source_db_instance_arn: str | None
     """
     The Amazon Resource Name (ARN) of the source DB instance for the
     replicated automated backups, for example,
@@ -19920,7 +19920,7 @@ class StartDBInstanceInput(_SerdeShape):
 class StartDBInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `StartDBInstanceInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """The user-supplied instance identifier."""
     db_capacity_reservation_identifier: str | None
     """
@@ -20068,22 +20068,22 @@ class StartExportTaskInput(_SerdeShape):
 class StartExportTaskInputDict(TypedDict, total=False):
     """Dictionary form of `StartExportTaskInput`."""
 
-    export_task_identifier: Required[str]
+    export_task_identifier: str | None
     """
     A unique identifier for the export task. This ID isn't an identifier
     for the Amazon S3 bucket where the data is to be exported.
     """
-    source_arn: Required[str]
+    source_arn: str | None
     """
     The Amazon Resource Name (ARN) of the snapshot or cluster to export to
     Amazon S3.
     """
-    s3_bucket_name: Required[str]
+    s3_bucket_name: str | None
     """
     The name of the Amazon S3 bucket to export the snapshot or cluster data
     to.
     """
-    iam_role_arn: Required[str]
+    iam_role_arn: str | None
     """
     The name of the IAM role to use for writing to the Amazon S3 bucket when
     exporting a snapshot or cluster.
@@ -20110,7 +20110,7 @@ class StartExportTaskInputDict(TypedDict, total=False):
 
     - `arn:aws:s3:::`*`your-s3-bucket`*`/*`
     """
-    kms_key_id: Required[str]
+    kms_key_id: str | None
     """
     The ID of the Amazon Web Services KMS key to use to encrypt the data
     exported to Amazon S3. The Amazon Web Services KMS key identifier is the
@@ -20269,7 +20269,7 @@ class StopActivityStreamInput(_SerdeShape):
 class StopActivityStreamInputDict(TypedDict, total=False):
     """Dictionary form of `StopActivityStreamInput`."""
 
-    resource_arn: Required[str]
+    resource_arn: str | None
     """
     The Amazon Resource Name (ARN) of the DB cluster for the database
     activity stream. For example,
@@ -20321,7 +20321,7 @@ class StopDBClusterInput(_SerdeShape):
 class StopDBClusterInputDict(TypedDict, total=False):
     """Dictionary form of `StopDBClusterInput`."""
 
-    db_cluster_identifier: Required[str]
+    db_cluster_identifier: str | None
     """
     The DB cluster identifier of the Amazon Aurora DB cluster to be stopped.
     This parameter is stored as a lowercase string.
@@ -20380,7 +20380,7 @@ class StopDBInstanceAutomatedBackupsReplicationInput(_SerdeShape):
 class StopDBInstanceAutomatedBackupsReplicationInputDict(TypedDict, total=False):
     """Dictionary form of `StopDBInstanceAutomatedBackupsReplicationInput`."""
 
-    source_db_instance_arn: Required[str]
+    source_db_instance_arn: str | None
     """
     The Amazon Resource Name (ARN) of the source DB instance for which to
     stop replicating automate backups, for example,
@@ -20447,7 +20447,7 @@ class StopDBInstanceInput(_SerdeShape):
 class StopDBInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `StopDBInstanceInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """The user-supplied instance identifier."""
     db_snapshot_identifier: str | None
     """
@@ -20517,12 +20517,12 @@ class StorageQuotaExceededFault(ServiceError, _SerdeShape):
     storage available across all DB instances.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -20532,24 +20532,24 @@ class StorageTypeNotAvailableFault(ServiceError, _SerdeShape):
     the DB cluster to use this storage type less than one month ago.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class StorageTypeNotSupportedFault(ServiceError, _SerdeShape):
     """The specified `StorageType` can't be associated with the DB instance."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -20585,48 +20585,48 @@ class Subnet(_SerdeShape):
 class SubnetAlreadyInUse(ServiceError, _SerdeShape):
     """The DB subnet is already in use in the Availability Zone."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class SubscriptionAlreadyExistFault(ServiceError, _SerdeShape):
     """The supplied subscription name already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class SubscriptionCategoryNotFoundFault(ServiceError, _SerdeShape):
     """The supplied category does not exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class SubscriptionNotFoundFault(ServiceError, _SerdeShape):
     """The subscription name does not exist."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -20704,7 +20704,7 @@ class SwitchoverBlueGreenDeploymentInput(_SerdeShape):
 class SwitchoverBlueGreenDeploymentInputDict(TypedDict, total=False):
     """Dictionary form of `SwitchoverBlueGreenDeploymentInput`."""
 
-    blue_green_deployment_identifier: Required[str]
+    blue_green_deployment_identifier: str | None
     """
     The resource ID of the blue/green deployment.
 
@@ -20811,7 +20811,7 @@ class SwitchoverGlobalClusterInput(_SerdeShape):
 class SwitchoverGlobalClusterInputDict(TypedDict, total=False):
     """Dictionary form of `SwitchoverGlobalClusterInput`."""
 
-    global_cluster_identifier: Required[str]
+    global_cluster_identifier: str | None
     """
     The identifier of the global database cluster to switch over. This
     parameter isn't case-sensitive.
@@ -20821,7 +20821,7 @@ class SwitchoverGlobalClusterInputDict(TypedDict, total=False):
     - Must match the identifier of an existing global database cluster
       (Aurora global database).
     """
-    target_db_cluster_identifier: Required[str]
+    target_db_cluster_identifier: str | None
     """
     The identifier of the secondary Aurora DB cluster to promote to the new
     primary for the global database cluster. Use the Amazon Resource Name
@@ -20861,7 +20861,7 @@ class SwitchoverReadReplicaInput(_SerdeShape):
 class SwitchoverReadReplicaInputDict(TypedDict, total=False):
     """Dictionary form of `SwitchoverReadReplicaInput`."""
 
-    db_instance_identifier: Required[str]
+    db_instance_identifier: str | None
     """
     The DB instance identifier of the current standby database. This value
     is stored as a lowercase string.
@@ -21201,22 +21201,22 @@ class TenantDatabaseAlreadyExistsFault(ServiceError, _SerdeShape):
     modify a tenant database to use the name of an existing tenant database.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class TenantDatabaseNotFoundFault(ServiceError, _SerdeShape):
     """The specified tenant database wasn't found in the DB instance."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """

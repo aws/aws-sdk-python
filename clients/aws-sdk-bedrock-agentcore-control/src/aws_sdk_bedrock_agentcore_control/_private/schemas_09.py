@@ -282,6 +282,8 @@ _MBTI = "MessageBasedTriggerInput"
 _mCes = "messageCount"
 _TBTI = "TimeBasedTriggerInput"
 _iST = "idleSessionTimeout"
+_TBTIo = "TokenBasedTriggerInput"
+_tC = "tokenCount"
 
 MEMORY_ARN: StaticSchema = (3, n0, _MA, 0)
 
@@ -1317,3 +1319,12 @@ MESSAGE_BASED_TRIGGER_INPUT: StaticSchema = (
 )
 
 TIME_BASED_TRIGGER_INPUT: StaticSchema = (18, n0, _TBTI, 0, (_iST,), ((7, {_smi: 20}),))
+
+TOKEN_BASED_TRIGGER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _TBTIo,
+    0,
+    (_tC,),
+    ((7, {_smi: 5000}),),
+)

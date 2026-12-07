@@ -68,6 +68,7 @@ _SRI = "StackRefactorId"
 _SSI = "StackSetId"
 _NT = "NextToken"
 _SDS = "StackDriftStatus"
+_smith = "smithy.waiters#waitable"
 _DSe = "DetailedStatus"
 _EI = "EventId"
 _HS = "HookStatus"
@@ -755,7 +756,124 @@ DESCRIBE_STACK_REFACTOR: StaticOperationSchema = (
     23,
     n0,
     _DSRe,
-    0,
+    {
+        _smith: MappingProxyType(
+            {
+                "StackRefactorCreateComplete": MappingProxyType(
+                    {
+                        "documentation": "Wait until the stack refactor status is CREATE_COMPLETE.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Status",
+                                                    "expected": "CREATE_COMPLETE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Status",
+                                                    "expected": "CREATE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ValidationError"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                    }
+                ),
+                "StackRefactorExecuteComplete": MappingProxyType(
+                    {
+                        "documentation": "Wait until the stack refactor status is EXECUTE_COMPLETE.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ExecutionStatus",
+                                                    "expected": "EXECUTE_COMPLETE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ExecutionStatus",
+                                                    "expected": "EXECUTE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ExecutionStatus",
+                                                    "expected": "ROLLBACK_COMPLETE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ValidationError"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 15,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_STACK_REFACTOR_INPUT,
     DESCRIBE_STACK_REFACTOR_OUTPUT,
     (lambda: STACK_REFACTOR_NOT_FOUND_EXCEPTION,),
@@ -900,7 +1018,7 @@ DESCRIBE_STACK_RESOURCE_DRIFTS_OUTPUT: StaticSchema = (
     {_sm: None},
     (_SRDta, _NT),
     (
-        (lambda: STACK_RESOURCE_DRIFTS, {_sO: None, _smit: None}),
+        (lambda: schemas.STACK_RESOURCE_DRIFTS, {_sO: None, _smit: None}),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -995,15 +1113,6 @@ STACK_RESOURCE_DRIFT: StaticSchema = (
         (lambda: schemas.MODULE_INFO, 0),
         (STACK_RESOURCE_DRIFT_STATUS_REASON, 0),
     ),
-)
-
-STACK_RESOURCE_DRIFTS: StaticSchema = (
-    16,
-    n0,
-    _SRDta,
-    0,
-    (_m,),
-    ((STACK_RESOURCE_DRIFT, 0),),
 )
 
 RESOURCE_SCAN_IN_PROGRESS_EXCEPTION: StaticSchema = (

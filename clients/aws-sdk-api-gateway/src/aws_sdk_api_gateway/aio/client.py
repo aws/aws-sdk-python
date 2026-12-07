@@ -5,17 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .accept_header import accept_header_plugin
 from .config import AsyncAPIGatewayConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -151,7 +151,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
+class AsyncAPIGatewayClient(AsyncAwsClient[AsyncAPIGatewayConfig]):
     """
     Amazon API Gateway helps developers deliver robust, secure, and scalable
     mobile and web application back ends. API Gateway allows developers to
@@ -160,7 +160,7 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
     outside of Amazon Web Services.
     """
 
-    _client_plugins = (accept_header_plugin, aws_user_agent_plugin, user_agent_plugin)
+    _client_plugins = (accept_header_plugin,)
 
     @_overload
     async def create_api_key(
@@ -2003,6 +2003,67 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
         )
 
     @_overload
+    def paginate_get_api_keys(
+        self,
+        request: _models.GetApiKeysInput | _models.GetApiKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetApiKeysOutput, _models.ApiKey]: ...
+
+    @_overload
+    def paginate_get_api_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetApiKeysInputDict],
+    ) -> AsyncItemPaginator[_models.GetApiKeysOutput, _models.ApiKey]:
+        """
+        Iterates the pages of the GetApiKeys operation.
+
+        Takes the same request as `get_api_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetApiKeysOutput` pages.
+        """
+
+    def paginate_get_api_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetApiKeysOutput, _models.ApiKey]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_API_KEYS, args, kwargs),
+                _models.GET_API_KEYS,
+            ),
+            self.get_api_keys,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_authorizer(
         self,
         request: _models.GetAuthorizerInput | _models.GetAuthorizerInputDict,
@@ -2168,6 +2229,70 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
         )
 
     @_overload
+    def paginate_get_base_path_mappings(
+        self,
+        request: _models.GetBasePathMappingsInput
+        | _models.GetBasePathMappingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.GetBasePathMappingsOutput, _models.BasePathMapping
+    ]: ...
+
+    @_overload
+    def paginate_get_base_path_mappings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetBasePathMappingsInputDict],
+    ) -> AsyncItemPaginator[_models.GetBasePathMappingsOutput, _models.BasePathMapping]:
+        """
+        Iterates the pages of the GetBasePathMappings operation.
+
+        Takes the same request as `get_base_path_mappings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetBasePathMappingsOutput` pages.
+        """
+
+    def paginate_get_base_path_mappings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetBasePathMappingsOutput, _models.BasePathMapping]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_BASE_PATH_MAPPINGS, args, kwargs),
+                _models.GET_BASE_PATH_MAPPINGS,
+            ),
+            self.get_base_path_mappings,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_client_certificate(
         self,
         request: _models.GetClientCertificateInput
@@ -2252,6 +2377,74 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
         )
 
     @_overload
+    def paginate_get_client_certificates(
+        self,
+        request: _models.GetClientCertificatesInput
+        | _models.GetClientCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.GetClientCertificatesOutput, _models.ClientCertificate
+    ]: ...
+
+    @_overload
+    def paginate_get_client_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetClientCertificatesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.GetClientCertificatesOutput, _models.ClientCertificate
+    ]:
+        """
+        Iterates the pages of the GetClientCertificates operation.
+
+        Takes the same request as `get_client_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetClientCertificatesOutput` pages.
+        """
+
+    def paginate_get_client_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.GetClientCertificatesOutput, _models.ClientCertificate
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_CLIENT_CERTIFICATES, args, kwargs),
+                _models.GET_CLIENT_CERTIFICATES,
+            ),
+            self.get_client_certificates,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_deployment(
         self,
         request: _models.GetDeploymentInput | _models.GetDeploymentInputDict,
@@ -2331,6 +2524,67 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
             _models.GET_DEPLOYMENTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_deployments(
+        self,
+        request: _models.GetDeploymentsInput | _models.GetDeploymentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetDeploymentsOutput, _models.Deployment]: ...
+
+    @_overload
+    def paginate_get_deployments(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetDeploymentsInputDict],
+    ) -> AsyncItemPaginator[_models.GetDeploymentsOutput, _models.Deployment]:
+        """
+        Iterates the pages of the GetDeployments operation.
+
+        Takes the same request as `get_deployments`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetDeploymentsOutput` pages.
+        """
+
+    def paginate_get_deployments(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetDeploymentsOutput, _models.Deployment]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_DEPLOYMENTS, args, kwargs),
+                _models.GET_DEPLOYMENTS,
+            ),
+            self.get_deployments,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2626,6 +2880,67 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
             _models.GET_DOMAIN_NAMES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_domain_names(
+        self,
+        request: _models.GetDomainNamesInput | _models.GetDomainNamesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetDomainNamesOutput, _models.DomainName]: ...
+
+    @_overload
+    def paginate_get_domain_names(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetDomainNamesInputDict],
+    ) -> AsyncItemPaginator[_models.GetDomainNamesOutput, _models.DomainName]:
+        """
+        Iterates the pages of the GetDomainNames operation.
+
+        Takes the same request as `get_domain_names`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetDomainNamesOutput` pages.
+        """
+
+    def paginate_get_domain_names(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetDomainNamesOutput, _models.DomainName]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_DOMAIN_NAMES, args, kwargs),
+                _models.GET_DOMAIN_NAMES,
+            ),
+            self.get_domain_names,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3004,6 +3319,66 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
         )
 
     @_overload
+    def paginate_get_models(
+        self,
+        request: _models.GetModelsInput | _models.GetModelsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetModelsOutput, _models.Model]: ...
+
+    @_overload
+    def paginate_get_models(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetModelsInputDict],
+    ) -> AsyncItemPaginator[_models.GetModelsOutput, _models.Model]:
+        """
+        Iterates the pages of the GetModels operation.
+
+        Takes the same request as `get_models`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetModelsOutput` pages.
+        """
+
+    def paginate_get_models(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetModelsOutput, _models.Model]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_MODELS, args, kwargs), _models.GET_MODELS
+            ),
+            self.get_models,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_model_template(
         self,
         request: _models.GetModelTemplateInput | _models.GetModelTemplateInputDict,
@@ -3212,6 +3587,67 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
         )
 
     @_overload
+    def paginate_get_resources(
+        self,
+        request: _models.GetResourcesInput | _models.GetResourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetResourcesOutput, _models.Resource]: ...
+
+    @_overload
+    def paginate_get_resources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetResourcesInputDict],
+    ) -> AsyncItemPaginator[_models.GetResourcesOutput, _models.Resource]:
+        """
+        Iterates the pages of the GetResources operation.
+
+        Takes the same request as `get_resources`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetResourcesOutput` pages.
+        """
+
+    def paginate_get_resources(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetResourcesOutput, _models.Resource]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_RESOURCES, args, kwargs),
+                _models.GET_RESOURCES,
+            ),
+            self.get_resources,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_rest_api(
         self,
         request: _models.GetRestApiInput | _models.GetRestApiInputDict,
@@ -3291,6 +3727,67 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
             _models.GET_REST_APIS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_rest_apis(
+        self,
+        request: _models.GetRestApisInput | _models.GetRestApisInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetRestApisOutput, _models.RestApi]: ...
+
+    @_overload
+    def paginate_get_rest_apis(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetRestApisInputDict],
+    ) -> AsyncItemPaginator[_models.GetRestApisOutput, _models.RestApi]:
+        """
+        Iterates the pages of the GetRestApis operation.
+
+        Takes the same request as `get_rest_apis`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetRestApisOutput` pages.
+        """
+
+    def paginate_get_rest_apis(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetRestApisOutput, _models.RestApi]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_REST_APIS, args, kwargs),
+                _models.GET_REST_APIS,
+            ),
+            self.get_rest_apis,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3581,6 +4078,66 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
         )
 
     @_overload
+    def paginate_get_usage(
+        self,
+        request: _models.GetUsageInput | _models.GetUsageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetUsageOutput, tuple[str, list[list[int]]]]: ...
+
+    @_overload
+    def paginate_get_usage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetUsageInputDict],
+    ) -> AsyncItemPaginator[_models.GetUsageOutput, tuple[str, list[list[int]]]]:
+        """
+        Iterates the pages of the GetUsage operation.
+
+        Takes the same request as `get_usage`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetUsageOutput` pages.
+        """
+
+    def paginate_get_usage(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetUsageOutput, tuple[str, list[list[int]]]]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_USAGE, args, kwargs), _models.GET_USAGE
+            ),
+            self.get_usage,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_usage_plan(
         self,
         request: _models.GetUsagePlanInput | _models.GetUsagePlanInputDict,
@@ -3705,6 +4262,67 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
         )
 
     @_overload
+    def paginate_get_usage_plan_keys(
+        self,
+        request: _models.GetUsagePlanKeysInput | _models.GetUsagePlanKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetUsagePlanKeysOutput, _models.UsagePlanKey]: ...
+
+    @_overload
+    def paginate_get_usage_plan_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetUsagePlanKeysInputDict],
+    ) -> AsyncItemPaginator[_models.GetUsagePlanKeysOutput, _models.UsagePlanKey]:
+        """
+        Iterates the pages of the GetUsagePlanKeys operation.
+
+        Takes the same request as `get_usage_plan_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetUsagePlanKeysOutput` pages.
+        """
+
+    def paginate_get_usage_plan_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetUsagePlanKeysOutput, _models.UsagePlanKey]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_USAGE_PLAN_KEYS, args, kwargs),
+                _models.GET_USAGE_PLAN_KEYS,
+            ),
+            self.get_usage_plan_keys,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_usage_plans(
         self,
         request: _models.GetUsagePlansInput | _models.GetUsagePlansInputDict,
@@ -3743,6 +4361,67 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
             _models.GET_USAGE_PLANS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_usage_plans(
+        self,
+        request: _models.GetUsagePlansInput | _models.GetUsagePlansInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetUsagePlansOutput, _models.UsagePlan]: ...
+
+    @_overload
+    def paginate_get_usage_plans(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetUsagePlansInputDict],
+    ) -> AsyncItemPaginator[_models.GetUsagePlansOutput, _models.UsagePlan]:
+        """
+        Iterates the pages of the GetUsagePlans operation.
+
+        Takes the same request as `get_usage_plans`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetUsagePlansOutput` pages.
+        """
+
+    def paginate_get_usage_plans(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetUsagePlansOutput, _models.UsagePlan]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_USAGE_PLANS, args, kwargs),
+                _models.GET_USAGE_PLANS,
+            ),
+            self.get_usage_plans,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3826,6 +4505,67 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
             _models.GET_VPC_LINKS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_get_vpc_links(
+        self,
+        request: _models.GetVpcLinksInput | _models.GetVpcLinksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetVpcLinksOutput, _models.VpcLink]: ...
+
+    @_overload
+    def paginate_get_vpc_links(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetVpcLinksInputDict],
+    ) -> AsyncItemPaginator[_models.GetVpcLinksOutput, _models.VpcLink]:
+        """
+        Iterates the pages of the GetVpcLinks operation.
+
+        Takes the same request as `get_vpc_links`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetVpcLinksOutput` pages.
+        """
+
+    def paginate_get_vpc_links(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetVpcLinksOutput, _models.VpcLink]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_VPC_LINKS, args, kwargs),
+                _models.GET_VPC_LINKS,
+            ),
+            self.get_vpc_links,
+            plugins,
+            input_token="position",
+            output_token=("position",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5345,13 +6085,7 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
 
     async def _post_setup(self, config: AsyncAPIGatewayConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -5359,3 +6093,18 @@ class AsyncAPIGatewayClient(AsyncClient[AsyncAPIGatewayConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncAPIGatewayConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "API_Gateway"
+    _sdk_version = __version__

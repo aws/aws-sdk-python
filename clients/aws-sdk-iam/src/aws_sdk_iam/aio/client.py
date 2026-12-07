@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator, AsyncPaginator
+from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncIAMConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -236,7 +237,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
+class AsyncIAMClient(AsyncAwsClient[AsyncIAMConfig]):
     """
     Identity and Access Management (IAM) is a web service for securely
     controlling access to Amazon Web Services services. With IAM, you can
@@ -302,8 +303,6 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
       This set of topics walk you through the process of signing a request
       using an access key ID and secret access key.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def accept_delegation_request(
@@ -4750,6 +4749,69 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_get_account_authorization_details(
+        self,
+        request: _models.GetAccountAuthorizationDetailsInput
+        | _models.GetAccountAuthorizationDetailsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.GetAccountAuthorizationDetailsOutput]: ...
+
+    @_overload
+    def paginate_get_account_authorization_details(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetAccountAuthorizationDetailsInputDict],
+    ) -> AsyncPaginator[_models.GetAccountAuthorizationDetailsOutput]:
+        """
+        Iterates the pages of the GetAccountAuthorizationDetails operation.
+
+        Takes the same request as `get_account_authorization_details`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetAccountAuthorizationDetailsOutput` pages.
+        """
+
+    def paginate_get_account_authorization_details(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.GetAccountAuthorizationDetailsOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_ACCOUNT_AUTHORIZATION_DETAILS, args, kwargs
+                ),
+                _models.GET_ACCOUNT_AUTHORIZATION_DETAILS,
+            ),
+            self.get_account_authorization_details,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_account_password_policy(
         self,
         request: _models.GetAccountPasswordPolicyInput
@@ -5159,6 +5221,66 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_get_group(
+        self,
+        request: _models.GetGroupInput | _models.GetGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetGroupOutput, _models.User]: ...
+
+    @_overload
+    def paginate_get_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetGroupInputDict],
+    ) -> AsyncItemPaginator[_models.GetGroupOutput, _models.User]:
+        """
+        Iterates the pages of the GetGroup operation.
+
+        Takes the same request as `get_group`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetGroupOutput` pages.
+        """
+
+    def paginate_get_group(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetGroupOutput, _models.User]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_GROUP, args, kwargs), _models.GET_GROUP
+            ),
+            self.get_group,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("users",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_group_policy(
         self,
         request: _models.GetGroupPolicyInput | _models.GetGroupPolicyInputDict,
@@ -5323,6 +5445,78 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.GET_INSTANCE_PROFILE,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_instance_profile_exists(
+        self,
+        request: _models.GetInstanceProfileInput | _models.GetInstanceProfileInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetInstanceProfileOutput | None: ...
+
+    @_overload
+    async def wait_until_instance_profile_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetInstanceProfileInputDict],
+    ) -> _models.GetInstanceProfileOutput | None:
+        """
+        Polls `get_instance_profile` until the InstanceProfileExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetInstanceProfileOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_instance_profile_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetInstanceProfileOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_INSTANCE_PROFILE, args, kwargs),
+                _models.GET_INSTANCE_PROFILE,
+            ),
+            _models.GET_INSTANCE_PROFILE,
+            self.get_instance_profile,
+            "InstanceProfileExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -5639,6 +5833,77 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def wait_until_policy_exists(
+        self,
+        request: _models.GetPolicyInput | _models.GetPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetPolicyOutput | None: ...
+
+    @_overload
+    async def wait_until_policy_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetPolicyInputDict],
+    ) -> _models.GetPolicyOutput | None:
+        """
+        Polls `get_policy` until the PolicyExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetPolicyOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_policy_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetPolicyOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_POLICY, args, kwargs), _models.GET_POLICY
+            ),
+            _models.GET_POLICY,
+            self.get_policy,
+            "PolicyExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def get_policy_version(
         self,
         request: _models.GetPolicyVersionInput | _models.GetPolicyVersionInputDict,
@@ -5762,6 +6027,77 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.GET_ROLE,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_role_exists(
+        self,
+        request: _models.GetRoleInput | _models.GetRoleInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetRoleOutput | None: ...
+
+    @_overload
+    async def wait_until_role_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetRoleInputDict],
+    ) -> _models.GetRoleOutput | None:
+        """
+        Polls `get_role` until the RoleExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetRoleOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_role_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetRoleOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_ROLE, args, kwargs), _models.GET_ROLE
+            ),
+            _models.GET_ROLE,
+            self.get_role,
+            "RoleExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -6281,6 +6617,77 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def wait_until_user_exists(
+        self,
+        request: _models.GetUserInput | _models.GetUserInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetUserOutput | None: ...
+
+    @_overload
+    async def wait_until_user_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetUserInputDict],
+    ) -> _models.GetUserOutput | None:
+        """
+        Polls `get_user` until the UserExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetUserOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_user_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetUserOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_USER, args, kwargs), _models.GET_USER
+            ),
+            _models.GET_USER,
+            self.get_user,
+            "UserExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def get_user_policy(
         self,
         request: _models.GetUserPolicyInput | _models.GetUserPolicyInputDict,
@@ -6638,6 +7045,69 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_access_keys(
+        self,
+        request: _models.ListAccessKeysInput | _models.ListAccessKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAccessKeysOutput, _models.AccessKeyMetadata
+    ]: ...
+
+    @_overload
+    def paginate_list_access_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAccessKeysInputDict],
+    ) -> AsyncItemPaginator[_models.ListAccessKeysOutput, _models.AccessKeyMetadata]:
+        """
+        Iterates the pages of the ListAccessKeys operation.
+
+        Takes the same request as `list_access_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAccessKeysOutput` pages.
+        """
+
+    def paginate_list_access_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListAccessKeysOutput, _models.AccessKeyMetadata]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACCESS_KEYS, args, kwargs),
+                _models.LIST_ACCESS_KEYS,
+            ),
+            self.list_access_keys,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("access_key_metadata",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_account_aliases(
         self,
         request: _models.ListAccountAliasesInput | _models.ListAccountAliasesInputDict,
@@ -6681,6 +7151,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_ACCOUNT_ALIASES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_account_aliases(
+        self,
+        request: _models.ListAccountAliasesInput | _models.ListAccountAliasesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListAccountAliasesOutput, str]: ...
+
+    @_overload
+    def paginate_list_account_aliases(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAccountAliasesInputDict],
+    ) -> AsyncItemPaginator[_models.ListAccountAliasesOutput, str]:
+        """
+        Iterates the pages of the ListAccountAliases operation.
+
+        Takes the same request as `list_account_aliases`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAccountAliasesOutput` pages.
+        """
+
+    def paginate_list_account_aliases(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListAccountAliasesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACCOUNT_ALIASES, args, kwargs),
+                _models.LIST_ACCOUNT_ALIASES,
+            ),
+            self.list_account_aliases,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("account_aliases",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6739,6 +7270,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_attached_group_policies(
+        self,
+        request: _models.ListAttachedGroupPoliciesInput
+        | _models.ListAttachedGroupPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedGroupPoliciesOutput, _models.AttachedPolicy
+    ]: ...
+
+    @_overload
+    def paginate_list_attached_group_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAttachedGroupPoliciesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedGroupPoliciesOutput, _models.AttachedPolicy
+    ]:
+        """
+        Iterates the pages of the ListAttachedGroupPolicies operation.
+
+        Takes the same request as `list_attached_group_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAttachedGroupPoliciesOutput` pages.
+        """
+
+    def paginate_list_attached_group_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedGroupPoliciesOutput, _models.AttachedPolicy
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ATTACHED_GROUP_POLICIES, args, kwargs),
+                _models.LIST_ATTACHED_GROUP_POLICIES,
+            ),
+            self.list_attached_group_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("attached_policies",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_attached_role_policies(
         self,
         request: _models.ListAttachedRolePoliciesInput
@@ -6794,6 +7393,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_attached_role_policies(
+        self,
+        request: _models.ListAttachedRolePoliciesInput
+        | _models.ListAttachedRolePoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedRolePoliciesOutput, _models.AttachedPolicy
+    ]: ...
+
+    @_overload
+    def paginate_list_attached_role_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAttachedRolePoliciesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedRolePoliciesOutput, _models.AttachedPolicy
+    ]:
+        """
+        Iterates the pages of the ListAttachedRolePolicies operation.
+
+        Takes the same request as `list_attached_role_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAttachedRolePoliciesOutput` pages.
+        """
+
+    def paginate_list_attached_role_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedRolePoliciesOutput, _models.AttachedPolicy
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ATTACHED_ROLE_POLICIES, args, kwargs),
+                _models.LIST_ATTACHED_ROLE_POLICIES,
+            ),
+            self.list_attached_role_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("attached_policies",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_attached_user_policies(
         self,
         request: _models.ListAttachedUserPoliciesInput
@@ -6846,6 +7513,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_ATTACHED_USER_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_attached_user_policies(
+        self,
+        request: _models.ListAttachedUserPoliciesInput
+        | _models.ListAttachedUserPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedUserPoliciesOutput, _models.AttachedPolicy
+    ]: ...
+
+    @_overload
+    def paginate_list_attached_user_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAttachedUserPoliciesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedUserPoliciesOutput, _models.AttachedPolicy
+    ]:
+        """
+        Iterates the pages of the ListAttachedUserPolicies operation.
+
+        Takes the same request as `list_attached_user_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAttachedUserPoliciesOutput` pages.
+        """
+
+    def paginate_list_attached_user_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedUserPoliciesOutput, _models.AttachedPolicy
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ATTACHED_USER_POLICIES, args, kwargs),
+                _models.LIST_ATTACHED_USER_POLICIES,
+            ),
+            self.list_attached_user_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("attached_policies",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6949,6 +7684,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_entities_for_policy(
+        self,
+        request: _models.ListEntitiesForPolicyInput
+        | _models.ListEntitiesForPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.ListEntitiesForPolicyOutput]: ...
+
+    @_overload
+    def paginate_list_entities_for_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListEntitiesForPolicyInputDict],
+    ) -> AsyncPaginator[_models.ListEntitiesForPolicyOutput]:
+        """
+        Iterates the pages of the ListEntitiesForPolicy operation.
+
+        Takes the same request as `list_entities_for_policy`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListEntitiesForPolicyOutput` pages.
+        """
+
+    def paginate_list_entities_for_policy(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.ListEntitiesForPolicyOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ENTITIES_FOR_POLICY, args, kwargs),
+                _models.LIST_ENTITIES_FOR_POLICY,
+            ),
+            self.list_entities_for_policy,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_group_policies(
         self,
         request: _models.ListGroupPoliciesInput | _models.ListGroupPoliciesInputDict,
@@ -7002,6 +7798,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_group_policies(
+        self,
+        request: _models.ListGroupPoliciesInput | _models.ListGroupPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListGroupPoliciesOutput, str]: ...
+
+    @_overload
+    def paginate_list_group_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGroupPoliciesInputDict],
+    ) -> AsyncItemPaginator[_models.ListGroupPoliciesOutput, str]:
+        """
+        Iterates the pages of the ListGroupPolicies operation.
+
+        Takes the same request as `list_group_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGroupPoliciesOutput` pages.
+        """
+
+    def paginate_list_group_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGroupPoliciesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GROUP_POLICIES, args, kwargs),
+                _models.LIST_GROUP_POLICIES,
+            ),
+            self.list_group_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("policy_names",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_groups(
         self,
         request: _models.ListGroupsInput | _models.ListGroupsInputDict,
@@ -7046,6 +7903,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_groups(
+        self,
+        request: _models.ListGroupsInput | _models.ListGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListGroupsOutput, _models.Group]: ...
+
+    @_overload
+    def paginate_list_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGroupsInputDict],
+    ) -> AsyncItemPaginator[_models.ListGroupsOutput, _models.Group]:
+        """
+        Iterates the pages of the ListGroups operation.
+
+        Takes the same request as `list_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGroupsOutput` pages.
+        """
+
+    def paginate_list_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGroupsOutput, _models.Group]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GROUPS, args, kwargs),
+                _models.LIST_GROUPS,
+            ),
+            self.list_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_groups_for_user(
         self,
         request: _models.ListGroupsForUserInput | _models.ListGroupsForUserInputDict,
@@ -7087,6 +8005,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_GROUPS_FOR_USER,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_groups_for_user(
+        self,
+        request: _models.ListGroupsForUserInput | _models.ListGroupsForUserInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListGroupsForUserOutput, _models.Group]: ...
+
+    @_overload
+    def paginate_list_groups_for_user(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGroupsForUserInputDict],
+    ) -> AsyncItemPaginator[_models.ListGroupsForUserOutput, _models.Group]:
+        """
+        Iterates the pages of the ListGroupsForUser operation.
+
+        Takes the same request as `list_groups_for_user`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGroupsForUserOutput` pages.
+        """
+
+    def paginate_list_groups_for_user(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGroupsForUserOutput, _models.Group]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GROUPS_FOR_USER, args, kwargs),
+                _models.LIST_GROUPS_FOR_USER,
+            ),
+            self.list_groups_for_user,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("groups",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7146,6 +8125,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_instance_profiles(
+        self,
+        request: _models.ListInstanceProfilesInput
+        | _models.ListInstanceProfilesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesOutput, _models.InstanceProfile
+    ]: ...
+
+    @_overload
+    def paginate_list_instance_profiles(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInstanceProfilesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesOutput, _models.InstanceProfile
+    ]:
+        """
+        Iterates the pages of the ListInstanceProfiles operation.
+
+        Takes the same request as `list_instance_profiles`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInstanceProfilesOutput` pages.
+        """
+
+    def paginate_list_instance_profiles(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesOutput, _models.InstanceProfile
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INSTANCE_PROFILES, args, kwargs),
+                _models.LIST_INSTANCE_PROFILES,
+            ),
+            self.list_instance_profiles,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("instance_profiles",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_instance_profiles_for_role(
         self,
         request: _models.ListInstanceProfilesForRoleInput
@@ -7195,6 +8242,76 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_instance_profiles_for_role(
+        self,
+        request: _models.ListInstanceProfilesForRoleInput
+        | _models.ListInstanceProfilesForRoleInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesForRoleOutput, _models.InstanceProfile
+    ]: ...
+
+    @_overload
+    def paginate_list_instance_profiles_for_role(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInstanceProfilesForRoleInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesForRoleOutput, _models.InstanceProfile
+    ]:
+        """
+        Iterates the pages of the ListInstanceProfilesForRole operation.
+
+        Takes the same request as `list_instance_profiles_for_role`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInstanceProfilesForRoleOutput` pages.
+        """
+
+    def paginate_list_instance_profiles_for_role(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesForRoleOutput, _models.InstanceProfile
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_INSTANCE_PROFILES_FOR_ROLE, args, kwargs
+                ),
+                _models.LIST_INSTANCE_PROFILES_FOR_ROLE,
+            ),
+            self.list_instance_profiles_for_role,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("instance_profiles",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_instance_profile_tags(
         self,
         request: _models.ListInstanceProfileTagsInput
@@ -7238,6 +8355,68 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_INSTANCE_PROFILE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_instance_profile_tags(
+        self,
+        request: _models.ListInstanceProfileTagsInput
+        | _models.ListInstanceProfileTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListInstanceProfileTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_instance_profile_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInstanceProfileTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListInstanceProfileTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListInstanceProfileTags operation.
+
+        Takes the same request as `list_instance_profile_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInstanceProfileTagsOutput` pages.
+        """
+
+    def paginate_list_instance_profile_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListInstanceProfileTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INSTANCE_PROFILE_TAGS, args, kwargs),
+                _models.LIST_INSTANCE_PROFILE_TAGS,
+            ),
+            self.list_instance_profile_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7289,6 +8468,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_mfa_devices(
+        self,
+        request: _models.ListMFADevicesInput | _models.ListMFADevicesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListMFADevicesOutput, _models.MFADevice]: ...
+
+    @_overload
+    def paginate_list_mfa_devices(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListMFADevicesInputDict],
+    ) -> AsyncItemPaginator[_models.ListMFADevicesOutput, _models.MFADevice]:
+        """
+        Iterates the pages of the ListMFADevices operation.
+
+        Takes the same request as `list_mfa_devices`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListMFADevicesOutput` pages.
+        """
+
+    def paginate_list_mfa_devices(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListMFADevicesOutput, _models.MFADevice]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MFA_DEVICES, args, kwargs),
+                _models.LIST_MFA_DEVICES,
+            ),
+            self.list_mfa_devices,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("mfa_devices",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_mfa_device_tags(
         self,
         request: _models.ListMFADeviceTagsInput | _models.ListMFADeviceTagsInputDict,
@@ -7331,6 +8571,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_MFA_DEVICE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_mfa_device_tags(
+        self,
+        request: _models.ListMFADeviceTagsInput | _models.ListMFADeviceTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListMFADeviceTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_mfa_device_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListMFADeviceTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListMFADeviceTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListMFADeviceTags operation.
+
+        Takes the same request as `list_mfa_device_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListMFADeviceTagsOutput` pages.
+        """
+
+    def paginate_list_mfa_device_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListMFADeviceTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MFA_DEVICE_TAGS, args, kwargs),
+                _models.LIST_MFA_DEVICE_TAGS,
+            ),
+            self.list_mfa_device_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7432,6 +8733,72 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_OPEN_ID_CONNECT_PROVIDER_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_open_id_connect_provider_tags(
+        self,
+        request: _models.ListOpenIDConnectProviderTagsInput
+        | _models.ListOpenIDConnectProviderTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListOpenIDConnectProviderTagsOutput, _models.Tag
+    ]: ...
+
+    @_overload
+    def paginate_list_open_id_connect_provider_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListOpenIDConnectProviderTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListOpenIDConnectProviderTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListOpenIDConnectProviderTags operation.
+
+        Takes the same request as `list_open_id_connect_provider_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListOpenIDConnectProviderTagsOutput` pages.
+        """
+
+    def paginate_list_open_id_connect_provider_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListOpenIDConnectProviderTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_OPEN_ID_CONNECT_PROVIDER_TAGS, args, kwargs
+                ),
+                _models.LIST_OPEN_ID_CONNECT_PROVIDER_TAGS,
+            ),
+            self.list_open_id_connect_provider_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7541,6 +8908,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_policies(
+        self,
+        request: _models.ListPoliciesInput | _models.ListPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListPoliciesOutput, _models.Policy]: ...
+
+    @_overload
+    def paginate_list_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPoliciesInputDict],
+    ) -> AsyncItemPaginator[_models.ListPoliciesOutput, _models.Policy]:
+        """
+        Iterates the pages of the ListPolicies operation.
+
+        Takes the same request as `list_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPoliciesOutput` pages.
+        """
+
+    def paginate_list_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPoliciesOutput, _models.Policy]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICIES, args, kwargs),
+                _models.LIST_POLICIES,
+            ),
+            self.list_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("policies",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7674,6 +9102,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_policy_tags(
+        self,
+        request: _models.ListPolicyTagsInput | _models.ListPolicyTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListPolicyTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_policy_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicyTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListPolicyTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListPolicyTags operation.
+
+        Takes the same request as `list_policy_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicyTagsOutput` pages.
+        """
+
+    def paginate_list_policy_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPolicyTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICY_TAGS, args, kwargs),
+                _models.LIST_POLICY_TAGS,
+            ),
+            self.list_policy_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_policy_versions(
         self,
         request: _models.ListPolicyVersionsInput | _models.ListPolicyVersionsInputDict,
@@ -7719,6 +9208,69 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_POLICY_VERSIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_policy_versions(
+        self,
+        request: _models.ListPolicyVersionsInput | _models.ListPolicyVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyVersionsOutput, _models.PolicyVersion
+    ]: ...
+
+    @_overload
+    def paginate_list_policy_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicyVersionsInputDict],
+    ) -> AsyncItemPaginator[_models.ListPolicyVersionsOutput, _models.PolicyVersion]:
+        """
+        Iterates the pages of the ListPolicyVersions operation.
+
+        Takes the same request as `list_policy_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicyVersionsOutput` pages.
+        """
+
+    def paginate_list_policy_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPolicyVersionsOutput, _models.PolicyVersion]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICY_VERSIONS, args, kwargs),
+                _models.LIST_POLICY_VERSIONS,
+            ),
+            self.list_policy_versions,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("versions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7772,6 +9324,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_ROLE_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_role_policies(
+        self,
+        request: _models.ListRolePoliciesInput | _models.ListRolePoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListRolePoliciesOutput, str]: ...
+
+    @_overload
+    def paginate_list_role_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRolePoliciesInputDict],
+    ) -> AsyncItemPaginator[_models.ListRolePoliciesOutput, str]:
+        """
+        Iterates the pages of the ListRolePolicies operation.
+
+        Takes the same request as `list_role_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRolePoliciesOutput` pages.
+        """
+
+    def paginate_list_role_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListRolePoliciesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ROLE_POLICIES, args, kwargs),
+                _models.LIST_ROLE_POLICIES,
+            ),
+            self.list_role_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("policy_names",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7838,6 +9451,66 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_roles(
+        self,
+        request: _models.ListRolesInput | _models.ListRolesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListRolesOutput, _models.Role]: ...
+
+    @_overload
+    def paginate_list_roles(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRolesInputDict],
+    ) -> AsyncItemPaginator[_models.ListRolesOutput, _models.Role]:
+        """
+        Iterates the pages of the ListRoles operation.
+
+        Takes the same request as `list_roles`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRolesOutput` pages.
+        """
+
+    def paginate_list_roles(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListRolesOutput, _models.Role]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ROLES, args, kwargs), _models.LIST_ROLES
+            ),
+            self.list_roles,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("roles",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_role_tags(
         self,
         request: _models.ListRoleTagsInput | _models.ListRoleTagsInputDict,
@@ -7880,6 +9553,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_ROLE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_role_tags(
+        self,
+        request: _models.ListRoleTagsInput | _models.ListRoleTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListRoleTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_role_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRoleTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListRoleTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListRoleTags operation.
+
+        Takes the same request as `list_role_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRoleTagsOutput` pages.
+        """
+
+    def paginate_list_role_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListRoleTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ROLE_TAGS, args, kwargs),
+                _models.LIST_ROLE_TAGS,
+            ),
+            self.list_role_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7982,6 +9716,68 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_saml_provider_tags(
+        self,
+        request: _models.ListSAMLProviderTagsInput
+        | _models.ListSAMLProviderTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListSAMLProviderTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_saml_provider_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSAMLProviderTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListSAMLProviderTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListSAMLProviderTags operation.
+
+        Takes the same request as `list_saml_provider_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSAMLProviderTagsOutput` pages.
+        """
+
+    def paginate_list_saml_provider_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListSAMLProviderTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SAML_PROVIDER_TAGS, args, kwargs),
+                _models.LIST_SAML_PROVIDER_TAGS,
+            ),
+            self.list_saml_provider_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_server_certificates(
         self,
         request: _models.ListServerCertificatesInput
@@ -8042,6 +9838,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_server_certificates(
+        self,
+        request: _models.ListServerCertificatesInput
+        | _models.ListServerCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListServerCertificatesOutput, _models.ServerCertificateMetadata
+    ]: ...
+
+    @_overload
+    def paginate_list_server_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListServerCertificatesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListServerCertificatesOutput, _models.ServerCertificateMetadata
+    ]:
+        """
+        Iterates the pages of the ListServerCertificates operation.
+
+        Takes the same request as `list_server_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListServerCertificatesOutput` pages.
+        """
+
+    def paginate_list_server_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListServerCertificatesOutput, _models.ServerCertificateMetadata
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SERVER_CERTIFICATES, args, kwargs),
+                _models.LIST_SERVER_CERTIFICATES,
+            ),
+            self.list_server_certificates,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("server_certificate_metadata_list",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_server_certificate_tags(
         self,
         request: _models.ListServerCertificateTagsInput
@@ -8093,6 +9957,68 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_SERVER_CERTIFICATE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_server_certificate_tags(
+        self,
+        request: _models.ListServerCertificateTagsInput
+        | _models.ListServerCertificateTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListServerCertificateTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_server_certificate_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListServerCertificateTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListServerCertificateTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListServerCertificateTags operation.
+
+        Takes the same request as `list_server_certificate_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListServerCertificateTagsOutput` pages.
+        """
+
+    def paginate_list_server_certificate_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListServerCertificateTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SERVER_CERTIFICATE_TAGS, args, kwargs),
+                _models.LIST_SERVER_CERTIFICATE_TAGS,
+            ),
+            self.list_server_certificate_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8214,6 +10140,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_signing_certificates(
+        self,
+        request: _models.ListSigningCertificatesInput
+        | _models.ListSigningCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListSigningCertificatesOutput, _models.SigningCertificate
+    ]: ...
+
+    @_overload
+    def paginate_list_signing_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSigningCertificatesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListSigningCertificatesOutput, _models.SigningCertificate
+    ]:
+        """
+        Iterates the pages of the ListSigningCertificates operation.
+
+        Takes the same request as `list_signing_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSigningCertificatesOutput` pages.
+        """
+
+    def paginate_list_signing_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListSigningCertificatesOutput, _models.SigningCertificate
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SIGNING_CERTIFICATES, args, kwargs),
+                _models.LIST_SIGNING_CERTIFICATES,
+            ),
+            self.list_signing_certificates,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("certificates",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_ssh_public_keys(
         self,
         request: _models.ListSSHPublicKeysInput | _models.ListSSHPublicKeysInputDict,
@@ -8263,6 +10257,73 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_SSH_PUBLIC_KEYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_ssh_public_keys(
+        self,
+        request: _models.ListSSHPublicKeysInput | _models.ListSSHPublicKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListSSHPublicKeysOutput, _models.SSHPublicKeyMetadata
+    ]: ...
+
+    @_overload
+    def paginate_list_ssh_public_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSSHPublicKeysInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListSSHPublicKeysOutput, _models.SSHPublicKeyMetadata
+    ]:
+        """
+        Iterates the pages of the ListSSHPublicKeys operation.
+
+        Takes the same request as `list_ssh_public_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSSHPublicKeysOutput` pages.
+        """
+
+    def paginate_list_ssh_public_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListSSHPublicKeysOutput, _models.SSHPublicKeyMetadata
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SSH_PUBLIC_KEYS, args, kwargs),
+                _models.LIST_SSH_PUBLIC_KEYS,
+            ),
+            self.list_ssh_public_keys,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("ssh_public_keys",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8316,6 +10377,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_USER_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_user_policies(
+        self,
+        request: _models.ListUserPoliciesInput | _models.ListUserPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListUserPoliciesOutput, str]: ...
+
+    @_overload
+    def paginate_list_user_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListUserPoliciesInputDict],
+    ) -> AsyncItemPaginator[_models.ListUserPoliciesOutput, str]:
+        """
+        Iterates the pages of the ListUserPolicies operation.
+
+        Takes the same request as `list_user_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListUserPoliciesOutput` pages.
+        """
+
+    def paginate_list_user_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListUserPoliciesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_USER_POLICIES, args, kwargs),
+                _models.LIST_USER_POLICIES,
+            ),
+            self.list_user_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("policy_names",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8379,6 +10501,66 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_users(
+        self,
+        request: _models.ListUsersInput | _models.ListUsersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListUsersOutput, _models.User]: ...
+
+    @_overload
+    def paginate_list_users(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListUsersInputDict],
+    ) -> AsyncItemPaginator[_models.ListUsersOutput, _models.User]:
+        """
+        Iterates the pages of the ListUsers operation.
+
+        Takes the same request as `list_users`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListUsersOutput` pages.
+        """
+
+    def paginate_list_users(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListUsersOutput, _models.User]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_USERS, args, kwargs), _models.LIST_USERS
+            ),
+            self.list_users,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("users",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_user_tags(
         self,
         request: _models.ListUserTagsInput | _models.ListUserTagsInputDict,
@@ -8421,6 +10603,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_USER_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_user_tags(
+        self,
+        request: _models.ListUserTagsInput | _models.ListUserTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListUserTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_user_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListUserTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListUserTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListUserTags operation.
+
+        Takes the same request as `list_user_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListUserTagsOutput` pages.
+        """
+
+    def paginate_list_user_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListUserTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_USER_TAGS, args, kwargs),
+                _models.LIST_USER_TAGS,
+            ),
+            self.list_user_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8476,6 +10719,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_VIRTUAL_MFA_DEVICES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_virtual_mfa_devices(
+        self,
+        request: _models.ListVirtualMFADevicesInput
+        | _models.ListVirtualMFADevicesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListVirtualMFADevicesOutput, _models.VirtualMFADevice
+    ]: ...
+
+    @_overload
+    def paginate_list_virtual_mfa_devices(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListVirtualMFADevicesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListVirtualMFADevicesOutput, _models.VirtualMFADevice
+    ]:
+        """
+        Iterates the pages of the ListVirtualMFADevices operation.
+
+        Takes the same request as `list_virtual_mfa_devices`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListVirtualMFADevicesOutput` pages.
+        """
+
+    def paginate_list_virtual_mfa_devices(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListVirtualMFADevicesOutput, _models.VirtualMFADevice
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_VIRTUAL_MFA_DEVICES, args, kwargs),
+                _models.LIST_VIRTUAL_MFA_DEVICES,
+            ),
+            self.list_virtual_mfa_devices,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("virtual_mfa_devices",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8552,6 +10863,81 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_workload_identity_provider_outbound_signers(
+        self,
+        request: _models.ListWorkloadIdentityProviderOutboundSignersInput
+        | _models.ListWorkloadIdentityProviderOutboundSignersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderOutboundSignersOutput,
+        _models.WorkloadIdentityOutboundSignerSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_provider_outbound_signers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityProviderOutboundSignersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderOutboundSignersOutput,
+        _models.WorkloadIdentityOutboundSignerSummary,
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityProviderOutboundSigners operation.
+
+        Takes the same request as `list_workload_identity_provider_outbound_signers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityProviderOutboundSignersOutput` pages.
+        """
+
+    def paginate_list_workload_identity_provider_outbound_signers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderOutboundSignersOutput,
+        _models.WorkloadIdentityOutboundSignerSummary,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS,
+                    args,
+                    kwargs,
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS,
+            ),
+            self.list_workload_identity_provider_outbound_signers,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("outbound_signers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_workload_identity_providers(
         self,
         request: _models.ListWorkloadIdentityProvidersInput
@@ -8599,6 +10985,79 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_WORKLOAD_IDENTITY_PROVIDERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_workload_identity_providers(
+        self,
+        request: _models.ListWorkloadIdentityProvidersInput
+        | _models.ListWorkloadIdentityProvidersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProvidersOutput,
+        _models.WorkloadIdentityProviderListEntry,
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_providers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityProvidersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProvidersOutput,
+        _models.WorkloadIdentityProviderListEntry,
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityProviders operation.
+
+        Takes the same request as `list_workload_identity_providers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityProvidersOutput` pages.
+        """
+
+    def paginate_list_workload_identity_providers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProvidersOutput,
+        _models.WorkloadIdentityProviderListEntry,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_PROVIDERS, args, kwargs
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_PROVIDERS,
+            ),
+            self.list_workload_identity_providers,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("workload_identity_providers",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8655,6 +11114,76 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_workload_identity_provider_tags(
+        self,
+        request: _models.ListWorkloadIdentityProviderTagsInput
+        | _models.ListWorkloadIdentityProviderTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderTagsOutput, _models.Tag
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_provider_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityProviderTagsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderTagsOutput, _models.Tag
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityProviderTags operation.
+
+        Takes the same request as `list_workload_identity_provider_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityProviderTagsOutput` pages.
+        """
+
+    def paginate_list_workload_identity_provider_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderTagsOutput, _models.Tag
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS, args, kwargs
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS,
+            ),
+            self.list_workload_identity_provider_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_workload_identity_templates(
         self,
         request: _models.ListWorkloadIdentityTemplatesInput
@@ -8698,6 +11227,79 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_WORKLOAD_IDENTITY_TEMPLATES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_workload_identity_templates(
+        self,
+        request: _models.ListWorkloadIdentityTemplatesInput
+        | _models.ListWorkloadIdentityTemplatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplatesOutput,
+        _models.WorkloadIdentityTemplateSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_templates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityTemplatesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplatesOutput,
+        _models.WorkloadIdentityTemplateSummary,
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityTemplates operation.
+
+        Takes the same request as `list_workload_identity_templates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityTemplatesOutput` pages.
+        """
+
+    def paginate_list_workload_identity_templates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplatesOutput,
+        _models.WorkloadIdentityTemplateSummary,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_TEMPLATES, args, kwargs
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_TEMPLATES,
+            ),
+            self.list_workload_identity_templates,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("workload_identity_templates",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8751,6 +11353,76 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_workload_identity_template_tags(
+        self,
+        request: _models.ListWorkloadIdentityTemplateTagsInput
+        | _models.ListWorkloadIdentityTemplateTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplateTagsOutput, _models.Tag
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_template_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityTemplateTagsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplateTagsOutput, _models.Tag
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityTemplateTags operation.
+
+        Takes the same request as `list_workload_identity_template_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityTemplateTagsOutput` pages.
+        """
+
+    def paginate_list_workload_identity_template_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplateTagsOutput, _models.Tag
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS, args, kwargs
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS,
+            ),
+            self.list_workload_identity_template_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -9759,6 +12431,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_simulate_custom_policy(
+        self,
+        request: _models.SimulateCustomPolicyInput
+        | _models.SimulateCustomPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.SimulateCustomPolicyOutput, _models.EvaluationResult
+    ]: ...
+
+    @_overload
+    def paginate_simulate_custom_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SimulateCustomPolicyInputDict],
+    ) -> AsyncItemPaginator[
+        _models.SimulateCustomPolicyOutput, _models.EvaluationResult
+    ]:
+        """
+        Iterates the pages of the SimulateCustomPolicy operation.
+
+        Takes the same request as `simulate_custom_policy`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SimulateCustomPolicyOutput` pages.
+        """
+
+    def paginate_simulate_custom_policy(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.SimulateCustomPolicyOutput, _models.EvaluationResult
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.SIMULATE_CUSTOM_POLICY, args, kwargs),
+                _models.SIMULATE_CUSTOM_POLICY,
+            ),
+            self.simulate_custom_policy,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("evaluation_results",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def simulate_principal_policy(
         self,
         request: _models.SimulatePrincipalPolicyInput
@@ -9852,6 +12592,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.SIMULATE_PRINCIPAL_POLICY,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_simulate_principal_policy(
+        self,
+        request: _models.SimulatePrincipalPolicyInput
+        | _models.SimulatePrincipalPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.SimulatePrincipalPolicyOutput, _models.EvaluationResult
+    ]: ...
+
+    @_overload
+    def paginate_simulate_principal_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SimulatePrincipalPolicyInputDict],
+    ) -> AsyncItemPaginator[
+        _models.SimulatePrincipalPolicyOutput, _models.EvaluationResult
+    ]:
+        """
+        Iterates the pages of the SimulatePrincipalPolicy operation.
+
+        Takes the same request as `simulate_principal_policy`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SimulatePrincipalPolicyOutput` pages.
+        """
+
+    def paginate_simulate_principal_policy(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.SimulatePrincipalPolicyOutput, _models.EvaluationResult
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.SIMULATE_PRINCIPAL_POLICY, args, kwargs),
+                _models.SIMULATE_PRINCIPAL_POLICY,
+            ),
+            self.simulate_principal_policy,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("evaluation_results",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -12210,13 +15018,7 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
 
     async def _post_setup(self, config: AsyncIAMConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -12224,3 +15026,18 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncIAMConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "IAM"
+    _sdk_version = __version__

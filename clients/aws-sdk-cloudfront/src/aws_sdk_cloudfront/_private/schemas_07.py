@@ -90,6 +90,7 @@ _VO = "VpcOrigin"
 _AIc = "AccountId"
 _RA = "ResourceArn"
 _Ide = "Identifier"
+_smithyw = "smithy.waiters#waitable"
 _MCS = "ManagedCertificateStatus"
 _PVe = "PendingValidation"
 _pv = "pending-validation"
@@ -737,13 +738,42 @@ GET_STREAMING_DISTRIBUTION: StaticOperationSchema = (
     n0,
     _GSD,
     {
+        _smithyw: MappingProxyType(
+            {
+                "StreamingDistributionDeployed": MappingProxyType(
+                    {
+                        "documentation": "Wait until a streaming distribution is deployed.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "StreamingDistribution.Status",
+                                                    "expected": "Deployed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 60,
+                        "maxDelay": 1500,
+                    }
+                )
+            }
+        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/2020-05-31/streaming-distribution/{Id}",
                 "code": 200,
             }
-        )
+        ),
     },
     GET_STREAMING_DISTRIBUTION_INPUT,
     GET_STREAMING_DISTRIBUTION_OUTPUT,

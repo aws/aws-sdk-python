@@ -210,6 +210,7 @@ _ISE = "InternalServerException"
 _se = "server"
 _RNFE = "ResourceNotFoundException"
 _RCE = "RetryableConflictException"
+_smithy = "smithy.api#retryable"
 _RCEu = "RuntimeClientError"
 _SQEE = "ServiceQuotaExceededException"
 _TE = "ThrottlingException"
@@ -230,7 +231,7 @@ _VE = "ValidationException"
 _re = "reason"
 _fL = "fieldList"
 _GAC = "GetAgentCard"
-_smithy = "smithy.api#http"
+_smithya = "smithy.api#http"
 _MT = "MimeType"
 _STt = "StringType"
 _B = "Body"
@@ -259,13 +260,13 @@ _b = "baggage"
 _aIc = "accountId"
 _p = "payload"
 _RS = "ResponseStream"
-_smithya = "smithy.api#streaming"
+_smithyap = "smithy.api#streaming"
 _IARO = "InvokeAgentRuntimeOutput"
 _cIARRo = "com.amazonaws.bedrockagentcore#InvokeAgentRuntimeResponse"
 _sEU = "sessionEndpointUrl"
 _XABARSEU = "X-Amzn-Bedrock-AgentCore-Runtime-Session-Endpoint-Url"
 _res = "response"
-_smithyap = "smithy.api#default"
+_smithyapi = "smithy.api#default"
 _v = ""
 _IAR = "InvokeAgentRuntime"
 _IARCRB = "InvokeAgentRuntimeCommandRequestBody"
@@ -689,7 +690,7 @@ GET_AGENT_CARD: StaticOperationSchema = (
     n0,
     _GAC,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/runtimes/{agentRuntimeArn}/invocations/.well-known/agent-card.json",
@@ -737,7 +738,7 @@ RETRYABLE_CONFLICT_EXCEPTION: StaticSchema = (
     18,
     n0,
     _RCE,
-    {_sm: _c, _sE: 409},
+    {_sm: _c, _sE: 409, _smithy: None},
     (_mes,),
     ((3, 1),),
 )
@@ -859,7 +860,7 @@ INVOKE_AGENT_RUNTIME_OUTPUT: StaticSchema = (
         (3, {_sH: _tr}),
         (3, {_sH: _b}),
         (3, {_sH: _CT, _s: None}),
-        (lambda: RESPONSE_STREAM, {_smithyap: _v, _sP: None}),
+        (lambda: RESPONSE_STREAM, {_smithyapi: _v, _sP: None}),
         (HTTP_RESPONSE_CODE, 128),
     ),
 )
@@ -869,7 +870,7 @@ INVOKE_AGENT_RUNTIME: StaticOperationSchema = (
     n0,
     _IAR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/runtimes/{agentRuntimeArn}/invocations",
@@ -891,7 +892,7 @@ INVOKE_AGENT_RUNTIME: StaticOperationSchema = (
     ),
 )
 
-RESPONSE_STREAM: StaticSchema = (1, n0, _RS, {_smithya: None, _smi: None})
+RESPONSE_STREAM: StaticSchema = (1, n0, _RS, {_smithyap: None, _smi: None})
 
 INVOKE_AGENT_RUNTIME_COMMAND_REQUEST_BODY: StaticSchema = (
     18,
@@ -946,7 +947,7 @@ INVOKE_AGENT_RUNTIME_COMMAND: StaticOperationSchema = (
     n0,
     _IARC,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/runtimes/{agentRuntimeArn}/commands",
@@ -1003,7 +1004,7 @@ INVOKE_AGENT_RUNTIME_COMMAND_STREAM_OUTPUT: StaticSchema = (
     19,
     n0,
     _IARCSO,
-    {_smithya: None},
+    {_smithyap: None},
     (_ch, _aDE, _iSE, _rNFE, _sQEE, _tE, _vE, _rCE),
     (
         (RESPONSE_CHUNK, 0),
@@ -1056,7 +1057,7 @@ STOP_RUNTIME_SESSION: StaticOperationSchema = (
     n0,
     _SRS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/runtimes/{agentRuntimeArn}/stopruntimesession",

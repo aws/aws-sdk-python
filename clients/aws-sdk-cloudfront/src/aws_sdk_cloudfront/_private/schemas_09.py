@@ -12,6 +12,7 @@ _m = "member"
 _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _sm = "smithy.api#error"
+_c = "client"
 _sE = "smithy.api#httpError"
 _Me = "Message"
 _Q = "Quantity"
@@ -73,6 +74,7 @@ _SOr = "S3Origin"
 _NOCC = "NumberOfCaCertificates"
 _Rea = "Reason"
 _AIc = "AccountId"
+_NSR = "NoSuchResource"
 _RA = "ResourceArn"
 _PDo = "PolicyDocument"
 _KGS = "KeyGroupSummary"
@@ -217,6 +219,15 @@ _cUCPR = "com.amazonaws.cloudfront#UpdateCachePolicyRequest"
 _UCPO = "UpdateCachePolicyOutput"
 _cUCPRo = "com.amazonaws.cloudfront#UpdateCachePolicyResult"
 _UCP = "UpdateCachePolicy"
+
+NO_SUCH_RESOURCE: StaticSchema = (
+    18,
+    n0,
+    _NSR,
+    {_sm: _c, _sE: 404},
+    (_Me,),
+    ((lambda: schemas.STRING, 0),),
+)
 
 KEY_GROUP_SUMMARY: StaticSchema = (
     18,
@@ -791,7 +802,7 @@ LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
         lambda: schemas.ACCESS_DENIED,
         lambda: schemas.INVALID_ARGUMENT,
         lambda: schemas.INVALID_TAGGING,
-        lambda: schemas.NO_SUCH_RESOURCE,
+        NO_SUCH_RESOURCE,
     ),
 )
 
@@ -1098,7 +1109,7 @@ TAG_RESOURCE: StaticOperationSchema = (
         lambda: schemas.ACCESS_DENIED,
         lambda: schemas.INVALID_ARGUMENT,
         lambda: schemas.INVALID_TAGGING,
-        lambda: schemas.NO_SUCH_RESOURCE,
+        NO_SUCH_RESOURCE,
     ),
 )
 
@@ -1287,7 +1298,7 @@ UNTAG_RESOURCE: StaticOperationSchema = (
         lambda: schemas.ACCESS_DENIED,
         lambda: schemas.INVALID_ARGUMENT,
         lambda: schemas.INVALID_TAGGING,
-        lambda: schemas.NO_SUCH_RESOURCE,
+        NO_SUCH_RESOURCE,
     ),
 )
 

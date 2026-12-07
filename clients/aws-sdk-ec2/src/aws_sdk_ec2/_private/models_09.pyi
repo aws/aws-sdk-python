@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -248,7 +248,7 @@ class MemoryMiBRequest(_SerdeShape):
 class MemoryMiBRequestDict(TypedDict, total=False):
     """Dictionary form of `MemoryMiBRequest`."""
 
-    min: Required[int]
+    min: int | None
     """
     The minimum amount of memory, in MiB. To specify no minimum limit,
     specify `0`.
@@ -637,7 +637,7 @@ class ModifyAddressAttributeInput(_SerdeShape):
 class ModifyAddressAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyAddressAttributeInput`."""
 
-    allocation_id: Required[str]
+    allocation_id: str | None
     """[EC2-VPC] The allocation ID."""
     domain_name: str | None
     """The domain name to modify for the IP address."""
@@ -755,7 +755,7 @@ class ModifyApplicationStatusCheckInput(_SerdeShape):
 class ModifyApplicationStatusCheckInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyApplicationStatusCheckInput`."""
 
-    application_status_check_id: Required[str]
+    application_status_check_id: str | None
     """The ID of the application status check to modify."""
     aggregation: str | None
     """
@@ -882,12 +882,12 @@ class ModifyAvailabilityZoneGroupInput(_SerdeShape):
 class ModifyAvailabilityZoneGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyAvailabilityZoneGroupInput`."""
 
-    group_name: Required[str]
+    group_name: str | None
     """
     The name of the Availability Zone group, Local Zone group, or Wavelength
     Zone group.
     """
-    opt_in_status: Required[str]
+    opt_in_status: str | None
     """
     Indicates whether to opt in to the zone group. The only valid value is
     `opted-in`. You must contact Amazon Web Services Support to opt out of a
@@ -971,7 +971,7 @@ class ModifyCapacityReservationFleetInput(_SerdeShape):
 class ModifyCapacityReservationFleetInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyCapacityReservationFleetInput`."""
 
-    capacity_reservation_fleet_id: Required[str]
+    capacity_reservation_fleet_id: str | None
     """The ID of the Capacity Reservation Fleet to modify."""
     total_target_capacity: int | None
     """
@@ -1122,7 +1122,7 @@ class ModifyCapacityReservationInput(_SerdeShape):
 class ModifyCapacityReservationInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyCapacityReservationInput`."""
 
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation."""
     instance_count: int | None
     """
@@ -1277,7 +1277,7 @@ class ModifyClientVpnEndpointAuthorizationPolicyInput(_SerdeShape):
 class ModifyClientVpnEndpointAuthorizationPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyClientVpnEndpointAuthorizationPolicyInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     policy_document: str | None
     """
@@ -1458,7 +1458,7 @@ class ModifyClientVpnEndpointInput(_SerdeShape):
 class ModifyClientVpnEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyClientVpnEndpointInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint to modify."""
     server_certificate_arn: str | None
     """
@@ -1629,9 +1629,9 @@ class ModifyDefaultCreditSpecificationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_family: Required[str]
+    instance_family: str | None
     """The instance family."""
-    cpu_credits: Required[str]
+    cpu_credits: str | None
     """
     The credit option for CPU usage of the instance family.
 
@@ -1691,7 +1691,7 @@ class ModifyEbsDefaultKmsKeyIdInput(_SerdeShape):
 class ModifyEbsDefaultKmsKeyIdInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyEbsDefaultKmsKeyIdInput`."""
 
-    kms_key_id: Required[str]
+    kms_key_id: str | None
     """
     The identifier of the KMS key to use for Amazon EBS encryption. If this
     parameter is not specified, your KMS key for Amazon EBS is used. If
@@ -1793,7 +1793,7 @@ class ModifyFleetInputDict(TypedDict, total=False):
         | None
     )
     """The launch template and overrides."""
-    fleet_id: Required[str]
+    fleet_id: str | None
     """The ID of the EC2 Fleet."""
     target_capacity_specification: (
         TargetCapacitySpecificationRequest
@@ -1872,7 +1872,7 @@ class ModifyFpgaImageAttributeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    fpga_image_id: Required[str]
+    fpga_image_id: str | None
     """The ID of the AFI."""
     attribute: str | None
     """The name of the attribute."""
@@ -2001,7 +2001,7 @@ class ModifyHostsInputDict(TypedDict, total=False):
     maintenance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-maintenance.html)
     in the *Amazon EC2 User Guide*.
     """
-    host_ids: Required[Sequence[str]]
+    host_ids: Sequence[str] | None
     """The IDs of the Dedicated Hosts to modify."""
     auto_placement: str | None
     """Specify whether to enable or disable auto-placement."""
@@ -2057,7 +2057,7 @@ class ModifyIdentityIdFormatInput(_SerdeShape):
 class ModifyIdentityIdFormatInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyIdentityIdFormatInput`."""
 
-    resource: Required[str]
+    resource: str | None
     """
     The type of resource: `bundle` | `conversion-task` |
     `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
@@ -2073,9 +2073,9 @@ class ModifyIdentityIdFormatInputDict(TypedDict, total=False):
     Alternatively, use the `all-current` option to include all resource
     types that are currently within their opt-in period for longer IDs.
     """
-    use_long_ids: Required[bool]
+    use_long_ids: bool | None
     """Indicates whether the resource should use longer IDs (17-character IDs)"""
-    principal_arn: Required[str]
+    principal_arn: str | None
     """
     The ARN of the principal, which can be an IAM user, IAM role, or the
     root user. Specify `all` to modify the ID format for all IAM users, IAM
@@ -2120,7 +2120,7 @@ class ModifyIdFormatInput(_SerdeShape):
 class ModifyIdFormatInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyIdFormatInput`."""
 
-    resource: Required[str]
+    resource: str | None
     """
     The type of resource: `bundle` | `conversion-task` |
     `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
@@ -2136,7 +2136,7 @@ class ModifyIdFormatInputDict(TypedDict, total=False):
     Alternatively, use the `all-current` option to include all resource
     types that are currently within their opt-in period for longer IDs.
     """
-    use_long_ids: Required[bool]
+    use_long_ids: bool | None
     """Indicate whether the resource should use longer IDs (17-character IDs)."""
 
 @dataclass(kw_only=True)
@@ -2235,7 +2235,7 @@ class ModifyImageAttributeInputDict(TypedDict, total=False):
     """
     description: AttributeValue | AttributeValueDict | None
     """A new description for the AMI."""
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     launch_permission: (
         LaunchPermissionModifications | LaunchPermissionModificationsDict | None
@@ -2490,7 +2490,7 @@ class ModifyInstanceAttributeInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
     attribute: str | None
     """
@@ -2647,11 +2647,11 @@ class ModifyInstanceCapacityReservationAttributesInput(_SerdeShape):
 class ModifyInstanceCapacityReservationAttributesInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyInstanceCapacityReservationAttributesInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance to be modified."""
-    capacity_reservation_specification: Required[
-        CapacityReservationSpecification | CapacityReservationSpecificationDict
-    ]
+    capacity_reservation_specification: (
+        CapacityReservationSpecification | CapacityReservationSpecificationDict | None
+    )
     """Information about the Capacity Reservation targeting option."""
     dry_run: bool | None
     """
@@ -2728,7 +2728,7 @@ class ModifyInstanceConnectEndpointInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_connect_endpoint_id: Required[str]
+    instance_connect_endpoint_id: str | None
     """The ID of the EC2 Instance Connect Endpoint to modify."""
     ip_address_type: str | None
     """
@@ -2798,7 +2798,7 @@ class ModifyInstanceCpuOptionsInput(_SerdeShape):
 class ModifyInstanceCpuOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyInstanceCpuOptionsInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance to update."""
     core_count: int | None
     """The number of CPU cores to activate for the specified instance."""
@@ -2882,11 +2882,12 @@ class ModifyInstanceCreditSpecificationInputDict(TypedDict, total=False):
     your modification request. For more information, see [Ensuring
     Idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
     """
-    instance_credit_specifications: Required[
+    instance_credit_specifications: (
         Sequence[
             InstanceCreditSpecificationRequest | InstanceCreditSpecificationRequestDict
         ]
-    ]
+        | None
+    )
     """Information about the credit option for CPU usage."""
 
 @dataclass(kw_only=True)
@@ -2943,11 +2944,11 @@ class ModifyInstanceEventStartTimeInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance with the scheduled event."""
-    instance_event_id: Required[str]
+    instance_event_id: str | None
     """The ID of the event whose date and time you are modifying."""
-    not_before: Required[datetime]
+    not_before: datetime | None
     """The new date and time when the event will take place."""
 
 @dataclass(kw_only=True)
@@ -3019,7 +3020,7 @@ class ModifyInstanceEventWindowInputDict(TypedDict, total=False):
     """
     name: str | None
     """The name of the event window."""
-    instance_event_window_id: Required[str]
+    instance_event_window_id: str | None
     """The ID of the event window."""
     time_ranges: (
         Sequence[
@@ -3109,7 +3110,7 @@ class ModifyInstanceMaintenanceOptionsInput(_SerdeShape):
 class ModifyInstanceMaintenanceOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyInstanceMaintenanceOptionsInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
     auto_recovery: str | None
     """
@@ -3377,7 +3378,7 @@ class ModifyInstanceMetadataOptionsInput(_SerdeShape):
 class ModifyInstanceMetadataOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyInstanceMetadataOptionsInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
     http_tokens: str | None
     """
@@ -3500,9 +3501,9 @@ class ModifyInstanceNetworkPerformanceOptionsInput(_SerdeShape):
 class ModifyInstanceNetworkPerformanceOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyInstanceNetworkPerformanceOptionsInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance to update."""
-    bandwidth_weighting: Required[str]
+    bandwidth_weighting: str | None
     """
     Specify the bandwidth weighting option to boost the associated type of
     baseline bandwidth, as follows:
@@ -3627,7 +3628,7 @@ class ModifyInstancePlacementInputDict(TypedDict, total=False):
     The Group Id of a placement group. You must specify the Placement Group
     **Group Id** to launch an instance in a shared placement group.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance that you are modifying."""
     tenancy: str | None
     """
@@ -3729,7 +3730,7 @@ class ModifyIpamInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """The ID of the IPAM you want to modify."""
     description: str | None
     """The description of the IPAM you want to modify."""
@@ -3848,11 +3849,11 @@ class ModifyIpamPolicyAllocationRulesInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_policy_id: Required[str]
+    ipam_policy_id: str | None
     """The ID of the IPAM policy whose allocation rules you want to modify."""
-    locale: Required[str]
+    locale: str | None
     """The locale for which to modify the allocation rules."""
-    resource_type: Required[str]
+    resource_type: str | None
     """
     The resource type for which to modify the allocation rules.
 
@@ -3928,7 +3929,7 @@ class ModifyIpamPoolAllocationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_allocation_id: Required[str]
+    ipam_pool_allocation_id: str | None
     """The ID of the IPAM pool allocation you want to modify."""
     description: str | None
     """
@@ -4022,7 +4023,7 @@ class ModifyIpamPoolInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the IPAM pool you want to modify."""
     description: str | None
     """The description of the IPAM pool you want to modify."""
@@ -4122,7 +4123,7 @@ class ModifyIpamPrefixListResolverInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_prefix_list_resolver_id: Required[str]
+    ipam_prefix_list_resolver_id: str | None
     """The ID of the IPAM prefix list resolver to modify."""
     description: str | None
     """A new description for the IPAM prefix list resolver."""
@@ -4197,7 +4198,7 @@ class ModifyIpamPrefixListResolverTargetInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_prefix_list_resolver_target_id: Required[str]
+    ipam_prefix_list_resolver_target_id: str | None
     """The ID of the IPAM prefix list resolver target to modify."""
     desired_version: int | None
     """
@@ -4274,17 +4275,17 @@ class ModifyIpamResourceCidrInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    resource_id: Required[str]
+    resource_id: str | None
     """The ID of the resource you want to modify."""
-    resource_cidr: Required[str]
+    resource_cidr: str | None
     """The CIDR of the resource you want to modify."""
-    resource_region: Required[str]
+    resource_region: str | None
     """The Amazon Web Services Region of the resource you want to modify."""
-    current_ipam_scope_id: Required[str]
+    current_ipam_scope_id: str | None
     """The ID of the current scope that the resource CIDR is in."""
     destination_ipam_scope_id: str | None
     """The ID of the scope you want to transfer the resource CIDR to."""
-    monitored: Required[bool]
+    monitored: bool | None
     """
     Determines if the resource is monitored by IPAM. If a resource is
     monitored, the resource is discovered by IPAM and you can view details
@@ -4382,7 +4383,7 @@ class ModifyIpamResourceDiscoveryInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_resource_discovery_id: Required[str]
+    ipam_resource_discovery_id: str | None
     """A resource discovery ID."""
     description: str | None
     """A resource discovery description."""
@@ -4523,14 +4524,14 @@ class ModifyIpamRoutingPolicyRegistrationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association."""
-    cidr: Required[str]
+    cidr: str | None
     """
     The IP address prefix in CIDR notation identifying the routing policy
     registration to modify.
     """
-    asns: Required[Sequence[str]]
+    asns: Sequence[str] | None
     """
     The updated list of Autonomous System Numbers (ASNs) authorized to
     originate the prefix.
@@ -4623,7 +4624,7 @@ class ModifyIpamScopeInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_scope_id: Required[str]
+    ipam_scope_id: str | None
     """The ID of the scope you want to modify."""
     description: str | None
     """The description of the scope you want to modify."""
@@ -4792,7 +4793,7 @@ class ModifyLocalGatewayRouteInputDict(TypedDict, total=False):
     The CIDR block used for destination matches. The value that you provide
     must match the CIDR of an existing route in the table.
     """
-    local_gateway_route_table_id: Required[str]
+    local_gateway_route_table_id: str | None
     """The ID of the local gateway route table."""
     local_gateway_virtual_interface_group_id: str | None
     """The ID of the virtual interface group."""
@@ -4876,7 +4877,7 @@ class ModifyManagedPrefixListInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    prefix_list_id: Required[str]
+    prefix_list_id: str | None
     """The ID of the prefix list."""
     current_version: int | None
     """The current version of the prefix list."""
@@ -4946,7 +4947,7 @@ class ModifyManagedResourceVisibilityInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    default_visibility: Required[str]
+    default_visibility: str | None
     """
     The default visibility setting for managed resources. Valid values:
     `hidden` | `visible`.
@@ -4995,9 +4996,9 @@ class ModifyMetricCategoryInput(_SerdeShape):
 class ModifyMetricCategoryInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyMetricCategoryInput`."""
 
-    metric_category_id: Required[str]
+    metric_category_id: str | None
     """The ID of the metric category."""
-    metrics: Required[Sequence[str]]
+    metrics: Sequence[str] | None
     """
     The names of the metrics for the metric category. These metrics replace
     the existing metrics, and must differ from the current set.
@@ -5084,7 +5085,7 @@ class ModifyNetworkingFlexCostAllocationPolicyInput(_SerdeShape):
 class ModifyNetworkingFlexCostAllocationPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyNetworkingFlexCostAllocationPolicyInput`."""
 
-    fca_policy_id: Required[str]
+    fca_policy_id: str | None
     """
     The ID of the flex cost allocation policy to modify. This parameter is
     required.
@@ -5285,7 +5286,7 @@ class ModifyNetworkInterfaceAttributeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     description: AttributeValue | AttributeValueDict | None
     """A description for the network interface."""
@@ -5368,7 +5369,7 @@ class ModifyPrivateDnsNameOptionsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
     private_dns_hostname_type: str | None
     """
@@ -5442,9 +5443,9 @@ class ModifyPublicIpDnsNameOptionsInput(_SerdeShape):
 class ModifyPublicIpDnsNameOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyPublicIpDnsNameOptionsInput`."""
 
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """A network interface ID."""
-    hostname_type: Required[str]
+    hostname_type: str | None
     """
     The public hostname type. For more information, see [EC2 instance
     hostnames, DNS names, and
@@ -5506,7 +5507,7 @@ class ModifyReservedInstancesInput(_SerdeShape):
 class ModifyReservedInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyReservedInstancesInput`."""
 
-    reserved_instances_ids: Required[Sequence[str]]
+    reserved_instances_ids: Sequence[str] | None
     """The IDs of the Reserved Instances to modify."""
     client_token: str | None
     """
@@ -5514,9 +5515,10 @@ class ModifyReservedInstancesInputDict(TypedDict, total=False):
     modification request. For more information, see [Ensuring
     Idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
     """
-    target_configurations: Required[
+    target_configurations: (
         Sequence[ReservedInstancesConfiguration | ReservedInstancesConfigurationDict]
-    ]
+        | None
+    )
     """The configuration settings for the Reserved Instances to modify."""
 
 @dataclass(kw_only=True)
@@ -5585,7 +5587,7 @@ class ModifyRouteServerInput(_SerdeShape):
 class ModifyRouteServerInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyRouteServerInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The ID of the route server to modify."""
     persist_routes: str | None
     """
@@ -5663,11 +5665,11 @@ class ModifySecurityGroupRulesInput(_SerdeShape):
 class ModifySecurityGroupRulesInputDict(TypedDict, total=False):
     """Dictionary form of `ModifySecurityGroupRulesInput`."""
 
-    group_id: Required[str]
+    group_id: str | None
     """The ID of the security group."""
-    security_group_rules: Required[
-        Sequence[SecurityGroupRuleUpdate | SecurityGroupRuleUpdateDict]
-    ]
+    security_group_rules: (
+        Sequence[SecurityGroupRuleUpdate | SecurityGroupRuleUpdateDict] | None
+    )
     """Information about the security group properties to update."""
     dry_run: bool | None
     """
@@ -5736,7 +5738,7 @@ class ModifySnapshotAttributeInputDict(TypedDict, total=False):
     """The group to modify for the snapshot."""
     operation_type: str | None
     """The type of operation to perform to the attribute."""
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the snapshot."""
     user_ids: Sequence[str] | None
     """The account ID to modify for the snapshot."""
@@ -5779,7 +5781,7 @@ class ModifySnapshotTierInput(_SerdeShape):
 class ModifySnapshotTierInputDict(TypedDict, total=False):
     """Dictionary form of `ModifySnapshotTierInput`."""
 
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the snapshot."""
     storage_tier: str | None
     """The name of the storage tier. You must specify `archive`."""
@@ -5851,7 +5853,7 @@ class ModifySpotFleetRequestInputDict(TypedDict, total=False):
     """The number of On-Demand Instances in the fleet."""
     context: str | None
     """Reserved."""
-    spot_fleet_request_id: Required[str]
+    spot_fleet_request_id: str | None
     """The ID of the Spot Fleet request."""
     target_capacity: int | None
     """The size of the fleet."""
@@ -5997,7 +5999,7 @@ class ModifySubnetAttributeInputDict(TypedDict, total=False):
     addresses. For more information, see the *Public IPv4 Address* tab on
     the [Amazon VPC pricing page](http://aws.amazon.com/vpc/pricing/).
     """
-    subnet_id: Required[str]
+    subnet_id: str | None
     """The ID of the subnet."""
     map_customer_owned_ip_on_launch: (
         AttributeBooleanValue | AttributeBooleanValueDict | None
@@ -6103,7 +6105,7 @@ class ModifyTrafficMirrorFilterNetworkServicesInput(_SerdeShape):
 class ModifyTrafficMirrorFilterNetworkServicesInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTrafficMirrorFilterNetworkServicesInput`."""
 
-    traffic_mirror_filter_id: Required[str]
+    traffic_mirror_filter_id: str | None
     """The ID of the Traffic Mirror filter."""
     add_network_services: Sequence[str] | None
     """The network service, for example Amazon DNS, that you want to mirror."""
@@ -6181,7 +6183,7 @@ class ModifyTrafficMirrorFilterRuleInput(_SerdeShape):
 class ModifyTrafficMirrorFilterRuleInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTrafficMirrorFilterRuleInput`."""
 
-    traffic_mirror_filter_rule_id: Required[str]
+    traffic_mirror_filter_rule_id: str | None
     """The ID of the Traffic Mirror rule."""
     traffic_direction: str | None
     """The type of traffic to assign to the rule."""
@@ -6300,7 +6302,7 @@ class ModifyTrafficMirrorSessionInput(_SerdeShape):
 class ModifyTrafficMirrorSessionInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTrafficMirrorSessionInput`."""
 
-    traffic_mirror_session_id: Required[str]
+    traffic_mirror_session_id: str | None
     """The ID of the Traffic Mirror session."""
     traffic_mirror_target_id: str | None
     """
@@ -6418,7 +6420,7 @@ class ModifyTransitGatewayAttachmentNatConfigurationInput(_SerdeShape):
 class ModifyTransitGatewayAttachmentNatConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTransitGatewayAttachmentNatConfigurationInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the transit gateway attachment."""
     nat_gateway_support: str | None
     """
@@ -6512,7 +6514,7 @@ class ModifyTransitGatewayInput(_SerdeShape):
 class ModifyTransitGatewayInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTransitGatewayInput`."""
 
-    transit_gateway_id: Required[str]
+    transit_gateway_id: str | None
     """The ID of the transit gateway."""
     description: str | None
     """The description for the transit gateway."""
@@ -6547,7 +6549,7 @@ class ModifyTransitGatewayMeteringPolicyInput(_SerdeShape):
 class ModifyTransitGatewayMeteringPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTransitGatewayMeteringPolicyInput`."""
 
-    transit_gateway_metering_policy_id: Required[str]
+    transit_gateway_metering_policy_id: str | None
     """The ID of the transit gateway metering policy to modify."""
     add_middlebox_attachment_ids: Sequence[str] | None
     """The IDs of middlebox attachments to add to the metering policy."""
@@ -6615,7 +6617,7 @@ class ModifyTransitGatewayNetworkFunctionAttachmentInput(_SerdeShape):
 class ModifyTransitGatewayNetworkFunctionAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTransitGatewayNetworkFunctionAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the network function attachment."""
     add_availability_zones: Sequence[str] | None
     """
@@ -6842,7 +6844,7 @@ class ModifyTransitGatewayPeeringAttachmentInput(_SerdeShape):
 class ModifyTransitGatewayPeeringAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTransitGatewayPeeringAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the transit gateway peering attachment."""
     options: (
         ModifyTransitGatewayPeeringAttachmentRequestOptions
@@ -6957,9 +6959,9 @@ class ModifyTransitGatewayPolicyTableEntryInput(_SerdeShape):
 class ModifyTransitGatewayPolicyTableEntryInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTransitGatewayPolicyTableEntryInput`."""
 
-    transit_gateway_policy_table_id: Required[str]
+    transit_gateway_policy_table_id: str | None
     """The ID of the transit gateway policy table."""
-    policy_rule_number: Required[str]
+    policy_rule_number: str | None
     """The rule number of the policy table entry to modify."""
     policy_rule: (
         TransitGatewayRequestPolicyRule | TransitGatewayRequestPolicyRuleDict | None
@@ -7018,9 +7020,9 @@ class ModifyTransitGatewayPrefixListReferenceInput(_SerdeShape):
 class ModifyTransitGatewayPrefixListReferenceInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTransitGatewayPrefixListReferenceInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
-    prefix_list_id: Required[str]
+    prefix_list_id: str | None
     """The ID of the prefix list."""
     transit_gateway_attachment_id: str | None
     """The ID of the attachment to which traffic is routed."""
@@ -7076,7 +7078,7 @@ class ModifyTransitGatewayVpcAttachmentInput(_SerdeShape):
 class ModifyTransitGatewayVpcAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyTransitGatewayVpcAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
     add_subnet_ids: Sequence[str] | None
     """
@@ -7269,7 +7271,7 @@ class ModifyVerifiedAccessEndpointInput(_SerdeShape):
 class ModifyVerifiedAccessEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVerifiedAccessEndpointInput`."""
 
-    verified_access_endpoint_id: Required[str]
+    verified_access_endpoint_id: str | None
     """The ID of the Verified Access endpoint."""
     verified_access_group_id: str | None
     """The ID of the Verified Access group."""
@@ -7397,7 +7399,7 @@ class ModifyVerifiedAccessEndpointPolicyInput(_SerdeShape):
 class ModifyVerifiedAccessEndpointPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVerifiedAccessEndpointPolicyInput`."""
 
-    verified_access_endpoint_id: Required[str]
+    verified_access_endpoint_id: str | None
     """The ID of the Verified Access endpoint."""
     policy_enabled: bool | None
     """The status of the Verified Access policy."""
@@ -7510,7 +7512,7 @@ class ModifyVerifiedAccessGroupInput(_SerdeShape):
 class ModifyVerifiedAccessGroupInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVerifiedAccessGroupInput`."""
 
-    verified_access_group_id: Required[str]
+    verified_access_group_id: str | None
     """The ID of the Verified Access group."""
     verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
@@ -7577,7 +7579,7 @@ class ModifyVerifiedAccessGroupPolicyInput(_SerdeShape):
 class ModifyVerifiedAccessGroupPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVerifiedAccessGroupPolicyInput`."""
 
-    verified_access_group_id: Required[str]
+    verified_access_group_id: str | None
     """The ID of the Verified Access group."""
     policy_enabled: bool | None
     """The status of the Verified Access policy."""
@@ -7652,7 +7654,7 @@ class ModifyVerifiedAccessInstanceInput(_SerdeShape):
 class ModifyVerifiedAccessInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVerifiedAccessInstanceInput`."""
 
-    verified_access_instance_id: Required[str]
+    verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
     description: str | None
     """A description for the Verified Access instance."""
@@ -7704,9 +7706,9 @@ class ModifyVerifiedAccessInstanceLoggingConfigurationInput(_SerdeShape):
 class ModifyVerifiedAccessInstanceLoggingConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVerifiedAccessInstanceLoggingConfigurationInput`."""
 
-    verified_access_instance_id: Required[str]
+    verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
-    access_logs: Required[VerifiedAccessLogOptions | VerifiedAccessLogOptionsDict]
+    access_logs: VerifiedAccessLogOptions | VerifiedAccessLogOptionsDict | None
     """The configuration options for Verified Access instances."""
     dry_run: bool | None
     """
@@ -7861,7 +7863,7 @@ class ModifyVerifiedAccessTrustProviderInput(_SerdeShape):
 class ModifyVerifiedAccessTrustProviderInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVerifiedAccessTrustProviderInput`."""
 
-    verified_access_trust_provider_id: Required[str]
+    verified_access_trust_provider_id: str | None
     """The ID of the Verified Access trust provider."""
     oidc_options: (
         ModifyVerifiedAccessTrustProviderOidcOptions
@@ -7991,7 +7993,7 @@ class ModifyVolumeAttributeInputDict(TypedDict, total=False):
 
     auto_enable_io: AttributeBooleanValue | AttributeBooleanValueDict | None
     """Indicates whether the volume should be auto-enabled for I/O operations."""
-    volume_id: Required[str]
+    volume_id: str | None
     """The ID of the volume."""
     dry_run: bool | None
     """
@@ -8149,7 +8151,7 @@ class ModifyVolumeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    volume_id: Required[str]
+    volume_id: str | None
     """The ID of the volume."""
     size: int | None
     """
@@ -8339,7 +8341,7 @@ class ModifyVpcAttributeInputDict(TypedDict, total=False):
     You cannot modify the DNS resolution and DNS hostnames attributes in the
     same request. Use separate requests for each attribute.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
     enable_network_address_usage_metrics: (
         AttributeBooleanValue | AttributeBooleanValueDict | None
@@ -8397,9 +8399,9 @@ class ModifyVpcBlockPublicAccessExclusionInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    exclusion_id: Required[str]
+    exclusion_id: str | None
     """The ID of an exclusion."""
-    internet_gateway_exclusion_mode: Required[str]
+    internet_gateway_exclusion_mode: str | None
     """
     The exclusion mode for internet gateway traffic.
 
@@ -8464,7 +8466,7 @@ class ModifyVpcBlockPublicAccessOptionsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    internet_gateway_block_mode: Required[str]
+    internet_gateway_block_mode: str | None
     """
     The mode of VPC BPA.
 
@@ -8571,7 +8573,7 @@ class ModifyVpcEncryptionControlInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_encryption_control_id: Required[str]
+    vpc_encryption_control_id: str | None
     """The ID of the VPC Encryption Control resource to modify."""
     mode: str | None
     """The encryption mode for the VPC Encryption Control configuration."""
@@ -8671,7 +8673,7 @@ class ModifyVpcEndpointConnectionNotificationInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    connection_notification_id: Required[str]
+    connection_notification_id: str | None
     """The ID of the notification."""
     connection_notification_arn: str | None
     """The ARN for the SNS topic for the notification."""
@@ -8772,7 +8774,7 @@ class ModifyVpcEndpointInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_endpoint_id: Required[str]
+    vpc_endpoint_id: str | None
     """The ID of the endpoint."""
     reset_policy: bool | None
     """
@@ -8882,14 +8884,14 @@ class ModifyVpcEndpointPayerResponsibilityInputDict(TypedDict, total=False):
     """
     service_id: str | None
     """The ID of the VPC endpoint service."""
-    vpc_endpoint_id: Required[str]
+    vpc_endpoint_id: str | None
     """The ID of the VPC endpoint."""
-    payer_responsibility: Required[str]
+    payer_responsibility: str | None
     """
     The Amazon Web Services account to which the usage of VPC endpoint is
     charged.
     """
-    scope: Required[str]
+    scope: str | None
     """
     The scope of usage/charges for which the billing account is being
     modified.
@@ -8978,7 +8980,7 @@ class ModifyVpcEndpointServiceConfigurationInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    service_id: Required[str]
+    service_id: str | None
     """The ID of the service."""
     private_dns_name: str | None
     """
@@ -9071,9 +9073,9 @@ class ModifyVpcEndpointServicePayerResponsibilityInputDict(TypedDict, total=Fals
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    service_id: Required[str]
+    service_id: str | None
     """The ID of the service."""
-    payer_responsibility: Required[str]
+    payer_responsibility: str | None
     """
     The entity that is responsible for the endpoint costs. The default is
     the endpoint owner. If you set the payer responsibility to the service
@@ -9149,7 +9151,7 @@ class ModifyVpcEndpointServicePermissionsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    service_id: Required[str]
+    service_id: str | None
     """The ID of the service."""
     add_allowed_principals: Sequence[str] | None
     """
@@ -9232,7 +9234,7 @@ class ModifyVpcPeeringConnectionOptionsInputDict(TypedDict, total=False):
         PeeringConnectionOptionsRequest | PeeringConnectionOptionsRequestDict | None
     )
     """The VPC peering connection options for the requester VPC."""
-    vpc_peering_connection_id: Required[str]
+    vpc_peering_connection_id: str | None
     """The ID of the VPC peering connection."""
 
 @dataclass(kw_only=True)
@@ -9276,9 +9278,9 @@ class ModifyVpcTenancyInput(_SerdeShape):
 class ModifyVpcTenancyInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVpcTenancyInput`."""
 
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
-    instance_tenancy: Required[str]
+    instance_tenancy: str | None
     """The instance tenancy attribute for the VPC."""
     dry_run: bool | None
     """
@@ -9328,7 +9330,7 @@ class ModifyVpnConnectionInput(_SerdeShape):
 class ModifyVpnConnectionInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVpnConnectionInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the VPN connection."""
     transit_gateway_id: str | None
     """The ID of the transit gateway."""
@@ -9398,7 +9400,7 @@ class ModifyVpnConnectionOptionsInput(_SerdeShape):
 class ModifyVpnConnectionOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVpnConnectionOptionsInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the Site-to-Site VPN connection."""
     local_ipv4_network_cidr: str | None
     """
@@ -9489,9 +9491,9 @@ class ModifyVpnTunnelCertificateInput(_SerdeShape):
 class ModifyVpnTunnelCertificateInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVpnTunnelCertificateInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the Amazon Web Services Site-to-Site VPN connection."""
-    vpn_tunnel_outside_ip_address: Required[str]
+    vpn_tunnel_outside_ip_address: str | None
     """The external IP address of the VPN tunnel."""
     dry_run: bool | None
     """
@@ -9549,13 +9551,15 @@ class ModifyVpnTunnelOptionsInput(_SerdeShape):
 class ModifyVpnTunnelOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `ModifyVpnTunnelOptionsInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the Amazon Web Services Site-to-Site VPN connection."""
-    vpn_tunnel_outside_ip_address: Required[str]
+    vpn_tunnel_outside_ip_address: str | None
     """The external IP address of the VPN tunnel."""
-    tunnel_options: Required[
-        ModifyVpnTunnelOptionsSpecification | ModifyVpnTunnelOptionsSpecificationDict
-    ]
+    tunnel_options: (
+        ModifyVpnTunnelOptionsSpecification
+        | ModifyVpnTunnelOptionsSpecificationDict
+        | None
+    )
     """The tunnel options to modify."""
     dry_run: bool | None
     """
@@ -10076,7 +10080,7 @@ class MonitorInstancesInput(_SerdeShape):
 class MonitorInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `MonitorInstancesInput`."""
 
-    instance_ids: Required[Sequence[str]]
+    instance_ids: Sequence[str] | None
     """The IDs of the instances."""
     metric_category_ids: Sequence[str] | None
     """
@@ -10130,7 +10134,7 @@ class MoveAddressToVpcInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    public_ip: Required[str]
+    public_ip: str | None
     """The Elastic IP address."""
 
 @dataclass(kw_only=True)
@@ -10177,11 +10181,11 @@ class MoveByoipCidrToIpamInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    cidr: Required[str]
+    cidr: str | None
     """The BYOIP CIDR."""
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The IPAM pool ID."""
-    ipam_pool_owner: Required[str]
+    ipam_pool_owner: str | None
     """The Amazon Web Services account ID of the owner of the IPAM pool."""
 
 @dataclass(kw_only=True)
@@ -10245,11 +10249,11 @@ class MoveCapacityReservationInstancesInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    source_capacity_reservation_id: Required[str]
+    source_capacity_reservation_id: str | None
     """The ID of the Capacity Reservation from which you want to move capacity."""
-    destination_capacity_reservation_id: Required[str]
+    destination_capacity_reservation_id: str | None
     """The ID of the Capacity Reservation that you want to move capacity into."""
-    instance_count: Required[int]
+    instance_count: int | None
     """
     The number of instances that you want to move from the source Capacity
     Reservation.
@@ -10530,13 +10534,13 @@ class NatFlexCostAllocationPolicyDocument(_SerdeShape):
 class NatFlexCostAllocationPolicyDocumentDict(TypedDict, total=False):
     """Dictionary form of `NatFlexCostAllocationPolicyDocument`."""
 
-    reporting_granularity: Required[Sequence[str]]
+    reporting_granularity: Sequence[str] | None
     """
     The resource granularity level at which networking costs are allocated.
     This parameter is required. Specify exactly one value. Valid values are
     `eni`, `ec2`, `subnet`, `vpc`, `account`, and `cidr`.
     """
-    dimensions: Required[Sequence[str]]
+    dimensions: Sequence[str] | None
     """
     The cost dimensions to report. This parameter is required. Valid values
     are `data-transfer` and `data-processing`.

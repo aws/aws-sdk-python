@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -137,7 +137,7 @@ class EnableAllowedImagesSettingsInput(_SerdeShape):
 class EnableAllowedImagesSettingsInputDict(TypedDict, total=False):
     """Dictionary form of `EnableAllowedImagesSettingsInput`."""
 
-    allowed_images_settings_state: Required[str]
+    allowed_images_settings_state: str | None
     """
     Specify `enabled` to apply the image criteria specified by the Allowed
     AMIs settings. Specify `audit-mode` so that you can check which AMIs
@@ -474,7 +474,7 @@ class EnableFastLaunchInput(_SerdeShape):
 class EnableFastLaunchInputDict(TypedDict, total=False):
     """Dictionary form of `EnableFastLaunchInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """Specify the ID of the image for which to enable Windows fast launch."""
     resource_type: str | None
     """
@@ -625,7 +625,7 @@ class EnableFastSnapshotRestoresInputDict(TypedDict, total=False):
     Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
     the request, but not both.
     """
-    source_snapshot_ids: Required[Sequence[str]]
+    source_snapshot_ids: Sequence[str] | None
     """
     The IDs of one or more snapshots. For example, `snap-1234567890abcdef0`.
     You can specify a snapshot that was shared with you from another Amazon
@@ -748,7 +748,7 @@ class EnableImageBlockPublicAccessInput(_SerdeShape):
 class EnableImageBlockPublicAccessInputDict(TypedDict, total=False):
     """Dictionary form of `EnableImageBlockPublicAccessInput`."""
 
-    image_block_public_access_state: Required[str]
+    image_block_public_access_state: str | None
     """
     Specify `block-new-sharing` to enable block public access for AMIs at
     the account level in the specified Region. This will block any attempt
@@ -806,9 +806,9 @@ class EnableImageDeprecationInput(_SerdeShape):
 class EnableImageDeprecationInputDict(TypedDict, total=False):
     """Dictionary form of `EnableImageDeprecationInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
-    deprecate_at: Required[datetime]
+    deprecate_at: datetime | None
     """
     The date and time to deprecate the AMI, in UTC, in the following format:
     *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z. If you specify a value for seconds,
@@ -862,7 +862,7 @@ class EnableImageDeregistrationProtectionInput(_SerdeShape):
 class EnableImageDeregistrationProtectionInputDict(TypedDict, total=False):
     """Dictionary form of `EnableImageDeregistrationProtectionInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     with_cooldown: bool | None
     """
@@ -908,7 +908,7 @@ class EnableImageInput(_SerdeShape):
 class EnableImageInputDict(TypedDict, total=False):
     """Dictionary form of `EnableImageInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     dry_run: bool | None
     """
@@ -961,7 +961,7 @@ class EnableInstanceSqlHaStandbyDetectionsInput(_SerdeShape):
 class EnableInstanceSqlHaStandbyDetectionsInputDict(TypedDict, total=False):
     """Dictionary form of `EnableInstanceSqlHaStandbyDetectionsInput`."""
 
-    instance_ids: Required[Sequence[str]]
+    instance_ids: Sequence[str] | None
     """
     The IDs of the instances to enable for SQL Server High Availability
     standby detection monitoring.
@@ -1055,26 +1055,26 @@ class EnableIpamInternetRegistryAssociationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association to enable."""
-    rpki_version: Required[str]
+    rpki_version: str | None
     """The RPKI version to use from the Parent Response XML."""
-    service_uri: Required[str]
+    service_uri: str | None
     """
     The RPKI service URI for the publication point from the Parent Response
     XML.
     """
-    child_handle: Required[str]
+    child_handle: str | None
     """
     The child handle for the BPKI certificate hierarchy from the Parent
     Response XML.
     """
-    parent_handle: Required[str]
+    parent_handle: str | None
     """
     The parent handle for the BPKI certificate hierarchy from the Parent
     Response XML.
     """
-    parent_bpki_ta: Required[str]
+    parent_bpki_ta: str | None
     """
     The parent BPKI Trust Anchor certificate in PEM format from the Parent
     Response XML.
@@ -1130,7 +1130,7 @@ class EnableIpamOrganizationAdminAccountInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    delegated_admin_account_id: Required[str]
+    delegated_admin_account_id: str | None
     """
     The Organizations member account ID that you want to enable as the IPAM
     account.
@@ -1186,7 +1186,7 @@ class EnableIpamPolicyInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_policy_id: Required[str]
+    ipam_policy_id: str | None
     """The ID of the IPAM policy to enable."""
     organization_target_id: str | None
     """
@@ -1277,9 +1277,9 @@ class EnableRouteServerPropagationInput(_SerdeShape):
 class EnableRouteServerPropagationInputDict(TypedDict, total=False):
     """Dictionary form of `EnableRouteServerPropagationInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The ID of the route server for which to enable propagation."""
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the route table to which route server will propagate routes."""
     dry_run: bool | None
     """
@@ -1378,7 +1378,7 @@ class EnableSnapshotBlockPublicAccessInput(_SerdeShape):
 class EnableSnapshotBlockPublicAccessInputDict(TypedDict, total=False):
     """Dictionary form of `EnableSnapshotBlockPublicAccessInput`."""
 
-    state: Required[str]
+    state: str | None
     """
     The mode in which to enable block public access for snapshots for the
     Region. Specify one of the following values:
@@ -1444,7 +1444,7 @@ class EnableTransitGatewayRouteTablePropagationInput(_SerdeShape):
 class EnableTransitGatewayRouteTablePropagationInputDict(TypedDict, total=False):
     """Dictionary form of `EnableTransitGatewayRouteTablePropagationInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the propagation route table."""
     transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
@@ -1498,13 +1498,13 @@ class EnableVgwRoutePropagationInput(_SerdeShape):
 class EnableVgwRoutePropagationInputDict(TypedDict, total=False):
     """Dictionary form of `EnableVgwRoutePropagationInput`."""
 
-    gateway_id: Required[str]
+    gateway_id: str | None
     """
     The ID of the virtual private gateway that is attached to a VPC. The
     virtual private gateway must be attached to the same VPC that the
     routing tables are associated with.
     """
-    route_table_id: Required[str]
+    route_table_id: str | None
     """
     The ID of the route table. The routing table must be associated with the
     same VPC that the virtual private gateway is attached to.
@@ -1553,7 +1553,7 @@ class EnableVolumeIOInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    volume_id: Required[str]
+    volume_id: str | None
     """The ID of the volume."""
 
 @dataclass(kw_only=True)
@@ -1619,7 +1619,7 @@ class EnableVpcClassicLinkInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
 
 @dataclass(kw_only=True)
@@ -2103,7 +2103,7 @@ class ExportClientVpnClientCertificateRevocationListInput(_SerdeShape):
 class ExportClientVpnClientCertificateRevocationListInputDict(TypedDict, total=False):
     """Dictionary form of `ExportClientVpnClientCertificateRevocationListInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     dry_run: bool | None
     """
@@ -2149,7 +2149,7 @@ class ExportClientVpnClientConfigurationInput(_SerdeShape):
 class ExportClientVpnClientConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `ExportClientVpnClientConfigurationInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     dry_run: bool | None
     """
@@ -2232,7 +2232,7 @@ class ExportImageInputDict(TypedDict, total=False):
     A description of the image being exported. The maximum length is 255
     characters.
     """
-    disk_image_format: Required[str]
+    disk_image_format: str | None
     """The disk image format."""
     dry_run: bool | None
     """
@@ -2241,11 +2241,11 @@ class ExportImageInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the image."""
-    s3_export_location: Required[
-        ExportTaskS3LocationRequest | ExportTaskS3LocationRequestDict
-    ]
+    s3_export_location: (
+        ExportTaskS3LocationRequest | ExportTaskS3LocationRequestDict | None
+    )
     """
     The Amazon S3 bucket for the destination image. The destination bucket
     must exist.
@@ -2361,7 +2361,7 @@ class ExportTaskS3LocationRequest(_SerdeShape):
 class ExportTaskS3LocationRequestDict(TypedDict, total=False):
     """Dictionary form of `ExportTaskS3LocationRequest`."""
 
-    s3_bucket: Required[str]
+    s3_bucket: str | None
     """The destination Amazon S3 bucket."""
     s3_prefix: str | None
     """The prefix (logical hierarchy) in the bucket."""
@@ -2494,7 +2494,7 @@ class ExportTransitGatewayRoutesInput(_SerdeShape):
 class ExportTransitGatewayRoutesInputDict(TypedDict, total=False):
     """Dictionary form of `ExportTransitGatewayRoutesInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the route table."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -2525,7 +2525,7 @@ class ExportTransitGatewayRoutesInputDict(TypedDict, total=False):
 
     - `type` - The type of route (`propagated` | `static`).
     """
-    s3_bucket: Required[str]
+    s3_bucket: str | None
     """The name of the S3 bucket."""
     dry_run: bool | None
     """
@@ -2572,7 +2572,7 @@ class ExportVerifiedAccessInstanceClientConfigurationInput(_SerdeShape):
 class ExportVerifiedAccessInstanceClientConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `ExportVerifiedAccessInstanceClientConfigurationInput`."""
 
-    verified_access_instance_id: Required[str]
+    verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
     dry_run: bool | None
     """
@@ -2831,7 +2831,7 @@ class FastLaunchLaunchTemplateSpecificationRequestDict(TypedDict, total=False):
     Specify the name of the launch template that the AMI should use for
     Windows fast launch.
     """
-    version: Required[str]
+    version: str | None
     """
     Specify the version of the launch template that the AMI should use for
     Windows fast launch.
@@ -4728,9 +4728,9 @@ class FlexCostAllocationCidrMapping(_SerdeShape):
 class FlexCostAllocationCidrMappingDict(TypedDict, total=False):
     """Dictionary form of `FlexCostAllocationCidrMapping`."""
 
-    cidr_range: Required[str]
+    cidr_range: str | None
     """The CIDR range. This parameter is required."""
-    cidr_label: Required[str]
+    cidr_label: str | None
     """
     The label to assign to the CIDR range. The label can be up to 64
     characters long. It can contain letters, numbers, hyphens (`-`), and
@@ -4759,14 +4759,15 @@ class FlexCostAllocationCidrRangeSpecifications(_SerdeShape):
 class FlexCostAllocationCidrRangeSpecificationsDict(TypedDict, total=False):
     """Dictionary form of `FlexCostAllocationCidrRangeSpecifications`."""
 
-    prefixes_type: Required[str]
+    prefixes_type: str | None
     """
     The type of prefixes to use. This parameter is required. Valid values
     are `source-prefixes` and `destination-prefixes`.
     """
-    prefixes: Required[
+    prefixes: (
         Sequence[FlexCostAllocationCidrMapping | FlexCostAllocationCidrMappingDict]
-    ]
+        | None
+    )
     """
     The CIDR range to label mappings. You can specify from 1 to 100
     mappings. This parameter is required.
@@ -4803,12 +4804,12 @@ class FlexCostAllocationNetworkResourceScope(_SerdeShape):
 class FlexCostAllocationNetworkResourceScopeDict(TypedDict, total=False):
     """Dictionary form of `FlexCostAllocationNetworkResourceScope`."""
 
-    resource_type: Required[str]
+    resource_type: str | None
     """
     The type of scope. This parameter is required. Valid values are
     `account`, `vpc`, and `subnet`.
     """
-    resource_ids: Required[Sequence[str]]
+    resource_ids: Sequence[str] | None
     """
     The IDs of the resources owned by you that define the scope. You can
     specify from 1 to 20 IDs. This parameter is required.
@@ -5248,12 +5249,12 @@ class GetActiveVpnTunnelStatusInput(_SerdeShape):
 class GetActiveVpnTunnelStatusInputDict(TypedDict, total=False):
     """Dictionary form of `GetActiveVpnTunnelStatusInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """
     The ID of the VPN connection for which to retrieve the active tunnel
     status.
     """
-    vpn_tunnel_outside_ip_address: Required[str]
+    vpn_tunnel_outside_ip_address: str | None
     """
     The external IP address of the VPN tunnel for which to retrieve the
     active status.
@@ -5364,7 +5365,7 @@ class GetAssociatedEnclaveCertificateIamRolesInput(_SerdeShape):
 class GetAssociatedEnclaveCertificateIamRolesInputDict(TypedDict, total=False):
     """Dictionary form of `GetAssociatedEnclaveCertificateIamRolesInput`."""
 
-    certificate_arn: Required[str]
+    certificate_arn: str | None
     """
     The ARN of the ACM certificate for which to view the associated IAM
     roles, encryption keys, and Amazon S3 object information.
@@ -5416,7 +5417,7 @@ class GetAssociatedIpv6PoolCidrsInput(_SerdeShape):
 class GetAssociatedIpv6PoolCidrsInputDict(TypedDict, total=False):
     """Dictionary form of `GetAssociatedIpv6PoolCidrsInput`."""
 
-    pool_id: Required[str]
+    pool_id: str | None
     """The ID of the IPv6 address pool."""
     next_token: str | None
     """The token for the next page of results."""
@@ -5661,21 +5662,21 @@ class GetCapacityManagerMetricDataInput(_SerdeShape):
 class GetCapacityManagerMetricDataInputDict(TypedDict, total=False):
     """Dictionary form of `GetCapacityManagerMetricDataInput`."""
 
-    metric_names: Required[Sequence[str]]
+    metric_names: Sequence[str] | None
     """The names of the metrics to retrieve. Maximum of 10 metrics per request."""
-    start_time: Required[datetime]
+    start_time: datetime | None
     """
     The start time for the metric data query, in ISO 8601 format. The time
     range (end time - start time) must be a multiple of the specified
     period.
     """
-    end_time: Required[datetime]
+    end_time: datetime | None
     """
     The end time for the metric data query, in ISO 8601 format. If the end
     time is beyond the latest ingested data, it will be automatically
     adjusted to the latest available data point.
     """
-    period: Required[int]
+    period: int | None
     """The granularity, in seconds, of the returned data points."""
     group_by: Sequence[str] | None
     """
@@ -5780,7 +5781,7 @@ class GetCapacityManagerMetricDimensionsInput(_SerdeShape):
 class GetCapacityManagerMetricDimensionsInputDict(TypedDict, total=False):
     """Dictionary form of `GetCapacityManagerMetricDimensionsInput`."""
 
-    group_by: Required[Sequence[str]]
+    group_by: Sequence[str] | None
     """
     The dimensions to group by when retrieving available dimension values.
     This determines which dimension combinations are returned. Required
@@ -5791,17 +5792,17 @@ class GetCapacityManagerMetricDimensionsInputDict(TypedDict, total=False):
     Conditions to filter which dimension values are returned. Each filter
     specifies a dimension, comparison operator, and values to match against.
     """
-    start_time: Required[datetime]
+    start_time: datetime | None
     """
     The start time for the dimension query, in ISO 8601 format. Only
     dimensions with data in this time range will be returned.
     """
-    end_time: Required[datetime]
+    end_time: datetime | None
     """
     The end time for the dimension query, in ISO 8601 format. Only
     dimensions with data in this time range will be returned.
     """
-    metric_names: Required[Sequence[str]]
+    metric_names: Sequence[str] | None
     """
     The metric names to use as an additional filter when retrieving
     dimensions. Only dimensions that have data for these metrics will be
@@ -5962,16 +5963,16 @@ class GetCapacityManagerSupportabilityScoresInput(_SerdeShape):
 class GetCapacityManagerSupportabilityScoresInputDict(TypedDict, total=False):
     """Dictionary form of `GetCapacityManagerSupportabilityScoresInput`."""
 
-    market_type: Required[str]
+    market_type: str | None
     """The capacity market to score."""
-    capacity_amount: Required[int]
+    capacity_amount: int | None
     """
     The amount of capacity that you need, in the unit that you specify for
     `CapacityUnit`. Each score is relative to this amount.
     """
-    capacity_unit: Required[str]
+    capacity_unit: str | None
     """The unit for `CapacityAmount`."""
-    capacity_availability_zone_ids: Required[Sequence[str]]
+    capacity_availability_zone_ids: Sequence[str] | None
     """
     The IDs of the Availability Zones to score, such as `use1-az1`. You can
     specify Availability Zones in different Regions. You can specify up to
@@ -6057,7 +6058,7 @@ class GetCapacityReservationUsageInput(_SerdeShape):
 class GetCapacityReservationUsageInputDict(TypedDict, total=False):
     """Dictionary form of `GetCapacityReservationUsageInput`."""
 
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation."""
     next_token: str | None
     """The token to use to retrieve the next page of results."""
@@ -6194,7 +6195,7 @@ class GetClientVpnEndpointAuthorizationPolicyInput(_SerdeShape):
 class GetClientVpnEndpointAuthorizationPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `GetClientVpnEndpointAuthorizationPolicyInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     dry_run: bool | None
     """
@@ -6273,7 +6274,7 @@ class GetCoipPoolUsageInput(_SerdeShape):
 class GetCoipPoolUsageInputDict(TypedDict, total=False):
     """Dictionary form of `GetCoipPoolUsageInput`."""
 
-    pool_id: Required[str]
+    pool_id: str | None
     """The ID of the address pool."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -6351,7 +6352,7 @@ class GetConsoleOutputInput(_SerdeShape):
 class GetConsoleOutputInputDict(TypedDict, total=False):
     """Dictionary form of `GetConsoleOutputInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
     latest: bool | None
     """
@@ -6417,7 +6418,7 @@ class GetConsoleScreenshotInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
     wake_up: bool | None
     """
@@ -6465,7 +6466,7 @@ class GetDeclarativePoliciesReportSummaryInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    report_id: Required[str]
+    report_id: str | None
     """The ID of the report."""
 
 @dataclass(kw_only=True)
@@ -6535,7 +6536,7 @@ class GetDefaultCreditSpecificationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_family: Required[str]
+    instance_family: str | None
     """The instance family."""
 
 @dataclass(kw_only=True)
@@ -6703,14 +6704,14 @@ class GetFlowLogsIntegrationTemplateInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    flow_log_id: Required[str]
+    flow_log_id: str | None
     """The ID of the flow log."""
-    config_delivery_s3_destination_arn: Required[str]
+    config_delivery_s3_destination_arn: str | None
     """
     To store the CloudFormation template in Amazon S3, specify the location
     in Amazon S3.
     """
-    integrate_services: Required[IntegrateServices | IntegrateServicesDict]
+    integrate_services: IntegrateServices | IntegrateServicesDict | None
     """Information about the service integration."""
 
 @dataclass(kw_only=True)
@@ -6757,7 +6758,7 @@ class GetGroupsForCapacityReservationInput(_SerdeShape):
 class GetGroupsForCapacityReservationInputDict(TypedDict, total=False):
     """Dictionary form of `GetGroupsForCapacityReservationInput`."""
 
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """
     The ID of the Capacity Reservation. If you specify a Capacity
     Reservation that is shared with you, the operation returns only Capacity
@@ -6814,9 +6815,9 @@ class GetHostReservationPurchasePreviewInput(_SerdeShape):
 class GetHostReservationPurchasePreviewInputDict(TypedDict, total=False):
     """Dictionary form of `GetHostReservationPurchasePreviewInput`."""
 
-    host_id_set: Required[Sequence[str]]
+    host_id_set: Sequence[str] | None
     """The IDs of the Dedicated Hosts with which the reservation is associated."""
-    offering_id: Required[str]
+    offering_id: str | None
     """The offering ID of the reservation."""
 
 @dataclass(kw_only=True)
@@ -6863,7 +6864,7 @@ class GetImageAncestryInput(_SerdeShape):
 class GetImageAncestryInputDict(TypedDict, total=False):
     """Dictionary form of `GetImageAncestryInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI whose ancestry you want to trace."""
     dry_run: bool | None
     """
@@ -6977,7 +6978,7 @@ class GetImageFindingsInput(_SerdeShape):
 class GetImageFindingsInputDict(TypedDict, total=False):
     """Dictionary form of `GetImageFindingsInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     max_results: int | None
     """
@@ -7081,11 +7082,11 @@ class GetInstanceTpmEkPubInput(_SerdeShape):
 class GetInstanceTpmEkPubInputDict(TypedDict, total=False):
     """Dictionary form of `GetInstanceTpmEkPubInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance for which to get the public endorsement key."""
-    key_type: Required[str]
+    key_type: str | None
     """The required public endorsement key type."""
-    key_format: Required[str]
+    key_format: str | None
     """
     The required public endorsement key format. Specify `der` for a
     DER-encoded public key that is compatible with OpenSSL. Specify `tpmt`
@@ -7162,13 +7163,13 @@ class GetInstanceTypesFromInstanceRequirementsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    architecture_types: Required[Sequence[str]]
+    architecture_types: Sequence[str] | None
     """The processor architecture type."""
-    virtualization_types: Required[Sequence[str]]
+    virtualization_types: Sequence[str] | None
     """The virtualization type."""
-    instance_requirements: Required[
-        InstanceRequirementsRequest | InstanceRequirementsRequestDict
-    ]
+    instance_requirements: (
+        InstanceRequirementsRequest | InstanceRequirementsRequestDict | None
+    )
     """The attributes required for the instance types."""
     max_results: int | None
     """
@@ -7221,7 +7222,7 @@ class GetInstanceUefiDataInput(_SerdeShape):
 class GetInstanceUefiDataInputDict(TypedDict, total=False):
     """Dictionary form of `GetInstanceUefiDataInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance from which to retrieve the UEFI data."""
     dry_run: bool | None
     """
@@ -7297,14 +7298,14 @@ class GetIpamAddressHistoryInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    cidr: Required[str]
+    cidr: str | None
     """
     The CIDR you want the history of. The CIDR can be an IPv4 or IPv6 IP
     address range. If you enter a /16 IPv4 CIDR, you will get records that
     match it exactly. You will not get records for any subnets within the
     /16 CIDR.
     """
-    ipam_scope_id: Required[str]
+    ipam_scope_id: str | None
     """The ID of the IPAM scope that the CIDR is in."""
     vpc_id: str | None
     """The ID of the VPC you want your history records filtered by."""
@@ -7390,9 +7391,9 @@ class GetIpamDiscoveredAccountsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_resource_discovery_id: Required[str]
+    ipam_resource_discovery_id: str | None
     """A resource discovery ID."""
-    discovery_region: Required[str]
+    discovery_region: str | None
     """
     The Amazon Web Services Region that the account information is returned
     from.
@@ -7464,9 +7465,9 @@ class GetIpamDiscoveredPublicAddressesInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_resource_discovery_id: Required[str]
+    ipam_resource_discovery_id: str | None
     """An IPAM resource discovery ID."""
-    address_region: Required[str]
+    address_region: str | None
     """The Amazon Web Services Region for the IP address."""
     filters: Sequence[Filter | FilterDict] | None
     """Filters."""
@@ -7537,9 +7538,9 @@ class GetIpamDiscoveredResourceCidrsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_resource_discovery_id: Required[str]
+    ipam_resource_discovery_id: str | None
     """A resource discovery ID."""
-    resource_region: Required[str]
+    resource_region: str | None
     """A resource Region."""
     filters: Sequence[Filter | FilterDict] | None
     """Filters."""
@@ -7609,9 +7610,9 @@ class GetIpamDiscoveredRoutesInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_resource_discovery_id: Required[str]
+    ipam_resource_discovery_id: str | None
     """The ID of the IPAM resource discovery."""
-    resource_region: Required[str]
+    resource_region: str | None
     """The Amazon Web Services Region to retrieve discovered routes for."""
     filters: Sequence[Filter | FilterDict] | None
     """One or more filters to apply to the results."""
@@ -7674,7 +7675,7 @@ class GetIpamInternetRegistryAssociationAsnsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association."""
     max_results: int | None
     """
@@ -7739,7 +7740,7 @@ class GetIpamInternetRegistryAssociationCidrsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association."""
     max_results: int | None
     """
@@ -7822,7 +7823,7 @@ class GetIpamPolicyAllocationRulesInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_policy_id: Required[str]
+    ipam_policy_id: str | None
     """The ID of the IPAM policy for which to get allocation rules."""
     filters: Sequence[Filter | FilterDict] | None
     """One or more filters for the allocation rules."""
@@ -7913,7 +7914,7 @@ class GetIpamPolicyOrganizationTargetsInputDict(TypedDict, total=False):
     """The maximum number of results to return in a single call."""
     next_token: str | None
     """The token for the next page of results."""
-    ipam_policy_id: Required[str]
+    ipam_policy_id: str | None
     """
     The ID of the IPAM policy for which to get Amazon Web Services
     Organizations targets.
@@ -7979,7 +7980,7 @@ class GetIpamPoolAllocationsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the IPAM pool you want to see the allocations for."""
     ipam_pool_allocation_id: str | None
     """The ID of the allocation."""
@@ -8052,7 +8053,7 @@ class GetIpamPoolCidrsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the IPAM pool you want the CIDR for."""
     filters: Sequence[Filter | FilterDict] | None
     """

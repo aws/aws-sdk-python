@@ -5,15 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
 from smithy_core.aio.eventstream import AsyncOutputEventStream
+from smithy_core.aio.pagination import AsyncItemPaginator, AsyncPaginator
+from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from ..models import (
     SelectObjectContentEventStream,
     SelectObjectContentOutput,
@@ -22,7 +24,6 @@ from ..models import (
 from .checksums import flexible_checksums_plugin
 from .config import AsyncS3Config, Plugin
 from .head_errors import head_not_found_plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -148,7 +149,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncS3Client(AsyncClient[AsyncS3Config]):
+class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     """
     Note:
         For information about using the Amazon S3 API---including
@@ -184,11 +185,7 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
         REST API or the Amazon Web Services SDKs instead.
     """
 
-    _client_plugins = (
-        aws_user_agent_plugin,
-        flexible_checksums_plugin,
-        user_agent_plugin,
-    )
+    _client_plugins = (flexible_checksums_plugin,)
 
     @_overload
     async def abort_multipart_upload(
@@ -6710,6 +6707,150 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
         )
 
     @_overload
+    async def wait_until_bucket_exists(
+        self,
+        request: _models.HeadBucketInput | _models.HeadBucketInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.HeadBucketOutput | None: ...
+
+    @_overload
+    async def wait_until_bucket_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.HeadBucketInputDict],
+    ) -> _models.HeadBucketOutput | None:
+        """
+        Polls `head_bucket` until the BucketExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `HeadBucketOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_bucket_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.HeadBucketOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.HEAD_BUCKET, args, kwargs),
+                _models.HEAD_BUCKET,
+            ),
+            _models.HEAD_BUCKET,
+            self.head_bucket,
+            "BucketExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_bucket_not_exists(
+        self,
+        request: _models.HeadBucketInput | _models.HeadBucketInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.HeadBucketOutput | None: ...
+
+    @_overload
+    async def wait_until_bucket_not_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.HeadBucketInputDict],
+    ) -> _models.HeadBucketOutput | None:
+        """
+        Polls `head_bucket` until the BucketNotExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `HeadBucketOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_bucket_not_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.HeadBucketOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.HEAD_BUCKET, args, kwargs),
+                _models.HEAD_BUCKET,
+            ),
+            _models.HEAD_BUCKET,
+            self.head_bucket,
+            "BucketNotExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def head_object(
         self,
         request: _models.HeadObjectInput | _models.HeadObjectInputDict,
@@ -6902,6 +7043,150 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
             _models.HEAD_OBJECT,
             [head_not_found_plugin],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_object_exists(
+        self,
+        request: _models.HeadObjectInput | _models.HeadObjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.HeadObjectOutput | None: ...
+
+    @_overload
+    async def wait_until_object_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.HeadObjectInputDict],
+    ) -> _models.HeadObjectOutput | None:
+        """
+        Polls `head_object` until the ObjectExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `HeadObjectOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_object_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.HeadObjectOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.HEAD_OBJECT, args, kwargs),
+                _models.HEAD_OBJECT,
+            ),
+            _models.HEAD_OBJECT,
+            self.head_object,
+            "ObjectExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_object_not_exists(
+        self,
+        request: _models.HeadObjectInput | _models.HeadObjectInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.HeadObjectOutput | None: ...
+
+    @_overload
+    async def wait_until_object_not_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.HeadObjectInputDict],
+    ) -> _models.HeadObjectOutput | None:
+        """
+        Polls `head_object` until the ObjectNotExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `HeadObjectOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_object_not_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.HeadObjectOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.HEAD_OBJECT, args, kwargs),
+                _models.HEAD_OBJECT,
+            ),
+            _models.HEAD_OBJECT,
+            self.head_object,
+            "ObjectNotExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -7374,6 +7659,67 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
         )
 
     @_overload
+    def paginate_list_buckets(
+        self,
+        request: _models.ListBucketsInput | _models.ListBucketsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListBucketsOutput, _models.Bucket]: ...
+
+    @_overload
+    def paginate_list_buckets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListBucketsInputDict],
+    ) -> AsyncItemPaginator[_models.ListBucketsOutput, _models.Bucket]:
+        """
+        Iterates the pages of the ListBuckets operation.
+
+        Takes the same request as `list_buckets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListBucketsOutput` pages.
+        """
+
+    def paginate_list_buckets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListBucketsOutput, _models.Bucket]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_BUCKETS, args, kwargs),
+                _models.LIST_BUCKETS,
+            ),
+            self.list_buckets,
+            plugins,
+            input_token="continuation_token",
+            output_token=("continuation_token",),
+            items=("buckets",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_directory_buckets(
         self,
         request: _models.ListDirectoryBucketsInput
@@ -7456,6 +7802,68 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
             _models.LIST_DIRECTORY_BUCKETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_directory_buckets(
+        self,
+        request: _models.ListDirectoryBucketsInput
+        | _models.ListDirectoryBucketsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListDirectoryBucketsOutput, _models.Bucket]: ...
+
+    @_overload
+    def paginate_list_directory_buckets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDirectoryBucketsInputDict],
+    ) -> AsyncItemPaginator[_models.ListDirectoryBucketsOutput, _models.Bucket]:
+        """
+        Iterates the pages of the ListDirectoryBuckets operation.
+
+        Takes the same request as `list_directory_buckets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDirectoryBucketsOutput` pages.
+        """
+
+    def paginate_list_directory_buckets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListDirectoryBucketsOutput, _models.Bucket]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DIRECTORY_BUCKETS, args, kwargs),
+                _models.LIST_DIRECTORY_BUCKETS,
+            ),
+            self.list_directory_buckets,
+            plugins,
+            input_token="continuation_token",
+            output_token=("continuation_token",),
+            items=("buckets",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7678,6 +8086,74 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
         )
 
     @_overload
+    def paginate_list_object_annotations(
+        self,
+        request: _models.ListObjectAnnotationsInput
+        | _models.ListObjectAnnotationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListObjectAnnotationsOutput, _models.AnnotationEntry
+    ]: ...
+
+    @_overload
+    def paginate_list_object_annotations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListObjectAnnotationsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListObjectAnnotationsOutput, _models.AnnotationEntry
+    ]:
+        """
+        Iterates the pages of the ListObjectAnnotations operation.
+
+        Takes the same request as `list_object_annotations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListObjectAnnotationsOutput` pages.
+        """
+
+    def paginate_list_object_annotations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListObjectAnnotationsOutput, _models.AnnotationEntry
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_OBJECT_ANNOTATIONS, args, kwargs),
+                _models.LIST_OBJECT_ANNOTATIONS,
+            ),
+            self.list_object_annotations,
+            plugins,
+            input_token="continuation_token",
+            output_token=("next_continuation_token",),
+            items=("annotations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_objects(
         self,
         request: _models.ListObjectsInput | _models.ListObjectsInputDict,
@@ -7885,6 +8361,66 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
         )
 
     @_overload
+    def paginate_list_objects_v2(
+        self,
+        request: _models.ListObjectsV2Input | _models.ListObjectsV2InputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.ListObjectsV2Output]: ...
+
+    @_overload
+    def paginate_list_objects_v2(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListObjectsV2InputDict],
+    ) -> AsyncPaginator[_models.ListObjectsV2Output]:
+        """
+        Iterates the pages of the ListObjectsV2 operation.
+
+        Takes the same request as `list_objects_v2`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListObjectsV2Output` pages.
+        """
+
+    def paginate_list_objects_v2(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.ListObjectsV2Output]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_OBJECTS_V2, args, kwargs),
+                _models.LIST_OBJECTS_V2,
+            ),
+            self.list_objects_v2,
+            plugins,
+            input_token="continuation_token",
+            output_token=("next_continuation_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_object_versions(
         self,
         request: _models.ListObjectVersionsInput | _models.ListObjectVersionsInputDict,
@@ -8083,6 +8619,66 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
             _models.LIST_PARTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_parts(
+        self,
+        request: _models.ListPartsInput | _models.ListPartsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListPartsOutput, _models.Part]: ...
+
+    @_overload
+    def paginate_list_parts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPartsInputDict],
+    ) -> AsyncItemPaginator[_models.ListPartsOutput, _models.Part]:
+        """
+        Iterates the pages of the ListParts operation.
+
+        Takes the same request as `list_parts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPartsOutput` pages.
+        """
+
+    def paginate_list_parts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPartsOutput, _models.Part]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PARTS, args, kwargs), _models.LIST_PARTS
+            ),
+            self.list_parts,
+            plugins,
+            input_token="part_number_marker",
+            output_token=("next_part_number_marker",),
+            items=("parts",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -12734,13 +13330,7 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
 
     async def _post_setup(self, config: AsyncS3Config) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -12748,3 +13338,18 @@ class AsyncS3Client(AsyncClient[AsyncS3Config]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncS3Config
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "S3"
+    _sdk_version = __version__

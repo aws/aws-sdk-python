@@ -206,6 +206,7 @@ _CPS = "CapacityProviderStatus"
 _CCPO = "CreateCapacityProviderOutput"
 _cPI = "capacityProviderId"
 _RCE = "RetryableConflictException"
+_smithyap = "smithy.api#retryable"
 _CCP = "CreateCapacityProvider"
 _DCPI = "DeleteCapacityProviderInput"
 _DCPO = "DeleteCapacityProviderOutput"
@@ -854,7 +855,7 @@ RETRYABLE_CONFLICT_EXCEPTION: StaticSchema = (
     18,
     n0,
     _RCE,
-    {_s: _c, _sE: 409},
+    {_s: _c, _sE: 409, _smithyap: None},
     (_m,),
     ((3, 1),),
 )

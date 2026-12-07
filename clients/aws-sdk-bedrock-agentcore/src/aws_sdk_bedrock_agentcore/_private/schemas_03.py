@@ -33,8 +33,8 @@ _smit = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
-_smithy = "smithy.api#http"
-_smithyap = "smithy.api#default"
+_smithya = "smithy.api#http"
+_smithyapi = "smithy.api#default"
 _v = ""
 _ty = "type"
 _sF = "smithy.api#timestampFormat"
@@ -318,7 +318,7 @@ EVALUATE: StaticOperationSchema = (
     n0,
     _Ev,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/evaluations/evaluate/{evaluatorId}"}
         )
     },
@@ -455,7 +455,7 @@ GET_AB_TEST: StaticOperationSchema = (
     23,
     n0,
     _GABT,
-    {_smithy: MappingProxyType({"method": "GET", "uri": "/ab-tests/{abTestId}"})},
+    {_smithya: MappingProxyType({"method": "GET", "uri": "/ab-tests/{abTestId}"})},
     GET_AB_TEST_INPUT,
     GET_AB_TEST_OUTPUT,
     (
@@ -511,7 +511,7 @@ GET_AGENT_INSIGHT: StaticOperationSchema = (
     n0,
     _GAI,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "GET", "uri": "/agentinsights/{agentInsightId}"}
         )
     },
@@ -667,7 +667,7 @@ GET_BATCH_EVALUATION: StaticOperationSchema = (
     n0,
     _GBE,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "GET", "uri": "/evaluations/batch-evaluate/{batchEvaluationId}"}
         )
     },
@@ -772,7 +772,7 @@ CLOUD_WATCH_LOGS_SOURCE: StaticSchema = (
     (_sN, _lGN, _lGNP, _fCi),
     (
         (EVALUATION_STRING_LIST, 1),
-        (LOG_GROUP_NAME_LIST, {_smithyap: ()}),
+        (LOG_GROUP_NAME_LIST, {_smithyapi: ()}),
         (LOG_GROUP_NAME_PREFIX_LIST, 0),
         (CLOUD_WATCH_FILTER_CONFIG, 0),
     ),
@@ -993,10 +993,10 @@ CLOUD_WATCH_OUTPUT_CONFIG: StaticSchema = (
     0,
     (_lGNo, _lSN, _mNe, _rD),
     (
-        (OPTIONAL_LOG_GROUP_NAME, {_smithyap: _v}),
-        (LOG_STREAM_NAME, {_smithyap: _v}),
+        (OPTIONAL_LOG_GROUP_NAME, {_smithyapi: _v}),
+        (LOG_STREAM_NAME, {_smithyapi: _v}),
         (METRICS_NAMESPACE, 0),
-        (RESULT_DESTINATION, {_smithyap: _DLG}),
+        (RESULT_DESTINATION, {_smithyapi: _DLG}),
     ),
 )
 

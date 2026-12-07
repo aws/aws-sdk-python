@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -165,7 +165,7 @@ class TerminateClientVpnConnectionsInput(_SerdeShape):
 class TerminateClientVpnConnectionsInputDict(TypedDict, total=False):
     """Dictionary form of `TerminateClientVpnConnectionsInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint to which the client is connected."""
     connection_id: str | None
     """The ID of the client connection to be terminated."""
@@ -249,7 +249,7 @@ class TerminateInstancesInput(_SerdeShape):
 class TerminateInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `TerminateInstancesInput`."""
 
-    instance_ids: Required[Sequence[str]]
+    instance_ids: Sequence[str] | None
     """
     The IDs of the instances.
 
@@ -2133,7 +2133,7 @@ class UnassignIpv6AddressesInputDict(TypedDict, total=False):
 
     ipv6_prefixes: Sequence[str] | None
     """The IPv6 prefixes to unassign from the network interface."""
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     ipv6_addresses: Sequence[str] | None
     """The IPv6 addresses to unassign from the network interface."""
@@ -2176,7 +2176,7 @@ class UnassignPrivateIpAddressesInputDict(TypedDict, total=False):
 
     ipv4_prefixes: Sequence[str] | None
     """The IPv4 prefixes to unassign from the network interface."""
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     private_ip_addresses: Sequence[str] | None
     """
@@ -2222,9 +2222,9 @@ class UnassignPrivateNatGatewayAddressInput(_SerdeShape):
 class UnassignPrivateNatGatewayAddressInputDict(TypedDict, total=False):
     """Dictionary form of `UnassignPrivateNatGatewayAddressInput`."""
 
-    nat_gateway_id: Required[str]
+    nat_gateway_id: str | None
     """The ID of the NAT gateway."""
-    private_ip_addresses: Required[Sequence[str]]
+    private_ip_addresses: Sequence[str] | None
     """The private IPv4 addresses you want to unassign."""
     max_drain_duration_seconds: int | None
     """
@@ -2281,7 +2281,7 @@ class UnlockSnapshotInput(_SerdeShape):
 class UnlockSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `UnlockSnapshotInput`."""
 
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the snapshot to unlock."""
     dry_run: bool | None
     """
@@ -2330,7 +2330,7 @@ class UnmonitorInstancesInput(_SerdeShape):
 class UnmonitorInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `UnmonitorInstancesInput`."""
 
-    instance_ids: Required[Sequence[str]]
+    instance_ids: Sequence[str] | None
     """The IDs of the instances."""
     metric_category_ids: Sequence[str] | None
     """
@@ -2553,7 +2553,7 @@ class UpdateCapacityManagerOrganizationsAccessInput(_SerdeShape):
 class UpdateCapacityManagerOrganizationsAccessInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateCapacityManagerOrganizationsAccessInput`."""
 
-    organizations_access: Required[bool]
+    organizations_access: bool | None
     """
     Specifies whether to enable or disable cross-account access for Amazon
     Web Services Organizations. When enabled, Capacity Manager aggregates
@@ -2629,7 +2629,7 @@ class UpdateInterruptibleCapacityReservationAllocationInput(_SerdeShape):
 class UpdateInterruptibleCapacityReservationAllocationInputDict(TypedDict, total=False):
     """Dictionary form of `UpdateInterruptibleCapacityReservationAllocationInput`."""
 
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """
     The ID of the source Capacity Reservation containing the interruptible
     allocation to modify.
@@ -3012,7 +3012,7 @@ class ValidateSecurityGroupQuotasForInterfaceInput(_SerdeShape):
 class ValidateSecurityGroupQuotasForInterfaceInputDict(TypedDict, total=False):
     """Dictionary form of `ValidateSecurityGroupQuotasForInterfaceInput`."""
 
-    security_group_ids: Required[Sequence[str]]
+    security_group_ids: Sequence[str] | None
     """
     The IDs of the security groups to validate for association with a single
     network interface. You must specify at least one ID, and each ID must be
@@ -3123,7 +3123,7 @@ class VCpuCountRangeRequest(_SerdeShape):
 class VCpuCountRangeRequestDict(TypedDict, total=False):
     """Dictionary form of `VCpuCountRangeRequest`."""
 
-    min: Required[int]
+    min: int | None
     """The minimum number of vCPUs. To specify no minimum limit, specify `0`."""
     max: int | None
     """
@@ -3471,7 +3471,7 @@ class VerifiedAccessLogCloudWatchLogsDestinationOptions(_SerdeShape):
 class VerifiedAccessLogCloudWatchLogsDestinationOptionsDict(TypedDict, total=False):
     """Dictionary form of `VerifiedAccessLogCloudWatchLogsDestinationOptions`."""
 
-    enabled: Required[bool]
+    enabled: bool | None
     """Indicates whether logging is enabled."""
     log_group: str | None
     """The ID of the CloudWatch Logs log group."""
@@ -3514,7 +3514,7 @@ class VerifiedAccessLogKinesisDataFirehoseDestinationOptionsDict(
 ):
     """Dictionary form of `VerifiedAccessLogKinesisDataFirehoseDestinationOptions`."""
 
-    enabled: Required[bool]
+    enabled: bool | None
     """Indicates whether logging is enabled."""
     delivery_stream: str | None
     """The ID of the delivery stream."""
@@ -3625,7 +3625,7 @@ class VerifiedAccessLogS3DestinationOptions(_SerdeShape):
 class VerifiedAccessLogS3DestinationOptionsDict(TypedDict, total=False):
     """Dictionary form of `VerifiedAccessLogS3DestinationOptions`."""
 
-    enabled: Required[bool]
+    enabled: bool | None
     """Indicates whether logging is enabled."""
     bucket_name: str | None
     """The bucket name."""
@@ -4618,7 +4618,7 @@ class VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest(_SerdeShape):
 class VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict(TypedDict, total=False):
     """Dictionary form of `VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest`."""
 
-    peer_asn: Required[int]
+    peer_asn: int | None
     """
     The autonomous system number (ASN) of the peer. The ASN must be a
     private ASN in the range 64512-65534 or 4200000000-4294967294.
@@ -4869,7 +4869,7 @@ class VolumeDetail(_SerdeShape):
 class VolumeDetailDict(TypedDict, total=False):
     """Dictionary form of `VolumeDetail`."""
 
-    size: Required[int]
+    size: int | None
     """The size of the volume, in GiB."""
 
 @dataclass(kw_only=True)

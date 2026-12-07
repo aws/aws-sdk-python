@@ -10,9 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.rds"
 _m = "member"
 _sN = "smithy.api#xmlName"
-_sV = "smithy.api#enumValue"
-_l = "locked"
-_u = "unlocked"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#required"
@@ -29,8 +26,6 @@ _STt = "StorageType"
 _DBII = "DBInstanceIdentifier"
 _St = "Status"
 _STo = "SourceType"
-_TL = "TagList"
-_RN = "ResourceName"
 _Ta = "Tags"
 _RI = "ResourceIdentifier"
 _D = "Description"
@@ -104,16 +99,22 @@ _MR = "MaxRecords"
 _Fil = "Filters"
 _Mar = "Marker"
 _MEVin = "MinimumEngineVersion"
+_smithyw = "smithy.waiters#waitable"
 _DOe = "DefaultOnly"
 _IAnc = "IncludeAll"
-_DBINRF = "DBInstanceNotReadyFault"
 _LFN = "LogFileName"
 _Dou = "Double"
 _STtar = "StartTime"
 _RAes = "ResourceArn"
 _Du = "Duration"
+_DETI = "DescribeExportTasksInput"
+_cDETM = "com.amazonaws.rds#DescribeExportTasksMessage"
 _ETx = "ExportTask"
 _ETL = "ExportTasksList"
+_DETO = "DescribeExportTasksOutput"
+_cETM = "com.amazonaws.rds#ExportTasksMessage"
+_ETxp = "ExportTasks"
+_DET = "DescribeExportTasks"
 _DGCIe = "DescribeGlobalClustersInput"
 _cDGCMo = "com.amazonaws.rds#DescribeGlobalClustersMessage"
 _GCL = "GlobalClusterList"
@@ -337,29 +338,43 @@ _Sw = "Switchover"
 _FGCO = "FailoverGlobalClusterOutput"
 _cFGCR = "com.amazonaws.rds#FailoverGlobalClusterResult"
 _FGC = "FailoverGlobalCluster"
-_LTFRI = "ListTagsForResourceInput"
-_cLTFRM = "com.amazonaws.rds#ListTagsForResourceMessage"
-_LTFRO = "ListTagsForResourceOutput"
-_cTLM = "com.amazonaws.rds#TagListMessage"
-_LTFR = "ListTagsForResource"
-_APS = "AuditPolicyState"
-_LP = "LOCKED_POLICY"
-_UP_ = "UNLOCKED_POLICY"
-
-DB_INSTANCE_NOT_READY_FAULT: StaticSchema = (
-    18,
-    n0,
-    _DBINRF,
-    {
-        _smith: _c,
-        _sE: 400,
-        _aQE: MappingProxyType({"code": "DBInstanceNotReady", "httpResponseCode": 400}),
-    },
-    (_me,),
-    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
-)
 
 DOUBLE: StaticSchema = (10, n0, _Dou, 0)
+
+DESCRIBE_EXPORT_TASKS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DETI,
+    {_sSI: _cDETM, _sm: None},
+    (_ETI, _SA, _Fil, _Mar, _MR, _STo),
+    (
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.FILTER_LIST, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.MAX_RECORDS, 0),
+        (lambda: schemas.EXPORT_SOURCE_TYPE, 0),
+    ),
+)
+
+DESCRIBE_EXPORT_TASKS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DETO,
+    {_sSI: _cETM, _smit: None},
+    (_Mar, _ETxp),
+    ((lambda: schemas.STRING, 0), (lambda: EXPORT_TASKS_LIST, 0)),
+)
+
+DESCRIBE_EXPORT_TASKS: StaticOperationSchema = (
+    23,
+    n0,
+    _DET,
+    0,
+    DESCRIBE_EXPORT_TASKS_INPUT,
+    DESCRIBE_EXPORT_TASKS_OUTPUT,
+    (lambda: schemas.EXPORT_TASK_NOT_FOUND_FAULT,),
+)
 
 EXPORT_TASK: StaticSchema = (
     18,
@@ -1342,7 +1357,116 @@ DESCRIBE_TENANT_DATABASES: StaticOperationSchema = (
     23,
     n0,
     _DTDe,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "TenantDatabaseAvailable": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "TenantDatabases[].Status",
+                                                    "expected": "available",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "TenantDatabases[].Status",
+                                                    "expected": "deleted",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "TenantDatabases[].Status",
+                                                    "expected": "incompatible-parameters",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "TenantDatabases[].Status",
+                                                    "expected": "incompatible-restore",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+                "TenantDatabaseDeleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(TenantDatabases) == `0`",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "DBInstanceNotFoundFault"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                        "maxDelay": 1800,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_TENANT_DATABASES_INPUT,
     DESCRIBE_TENANT_DATABASES_OUTPUT,
     (lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT,),
@@ -1575,7 +1699,7 @@ DOWNLOAD_DB_LOG_FILE_PORTION: StaticOperationSchema = (
     DOWNLOAD_DB_LOG_FILE_PORTION_OUTPUT,
     (
         lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT,
-        DB_INSTANCE_NOT_READY_FAULT,
+        lambda: schemas.DB_INSTANCE_NOT_READY_FAULT,
         DB_LOG_FILE_NOT_FOUND_FAULT,
     ),
 )
@@ -1676,62 +1800,4 @@ FAILOVER_GLOBAL_CLUSTER: StaticOperationSchema = (
         lambda: schemas.INVALID_DB_CLUSTER_STATE_FAULT,
         lambda: schemas.INVALID_GLOBAL_CLUSTER_STATE_FAULT,
     ),
-)
-
-LIST_TAGS_FOR_RESOURCE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LTFRI,
-    {_sSI: _cLTFRM, _sm: None},
-    (_RN, _Fil),
-    (
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.FILTER_LIST, 0),
-    ),
-)
-
-LIST_TAGS_FOR_RESOURCE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LTFRO,
-    {_sSI: _cTLM, _smit: None},
-    (_TL,),
-    ((lambda: schemas.TAG_LIST, 0),),
-)
-
-LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
-    23,
-    n0,
-    _LTFR,
-    0,
-    LIST_TAGS_FOR_RESOURCE_INPUT,
-    LIST_TAGS_FOR_RESOURCE_OUTPUT,
-    (
-        lambda: schemas.BLUE_GREEN_DEPLOYMENT_NOT_FOUND_FAULT,
-        lambda: schemas.BRANCH_NOT_FOUND_FAULT,
-        lambda: schemas.DATA_GROUP_NOT_FOUND_FAULT,
-        lambda: schemas.DB_CAPACITY_RESERVATION_NOT_FOUND_FAULT,
-        lambda: schemas.DB_CLUSTER_GROUP_AUTOMATED_BACKUP_NOT_FOUND_FAULT,
-        lambda: schemas.DB_CLUSTER_GROUP_NOT_FOUND_FAULT,
-        lambda: schemas.DB_CLUSTER_GROUP_SNAPSHOT_NOT_FOUND_FAULT,
-        lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,
-        lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT,
-        lambda: schemas.DB_PROXY_ENDPOINT_NOT_FOUND_FAULT,
-        lambda: schemas.DB_PROXY_NOT_FOUND_FAULT,
-        lambda: schemas.DB_PROXY_TARGET_GROUP_NOT_FOUND_FAULT,
-        lambda: schemas.DB_SHARD_GROUP_NOT_FOUND_FAULT,
-        lambda: schemas.DB_SNAPSHOT_NOT_FOUND_FAULT,
-        lambda: schemas.DB_SNAPSHOT_TENANT_DATABASE_NOT_FOUND_FAULT,
-        lambda: schemas.INTEGRATION_NOT_FOUND_FAULT,
-        lambda: schemas.TENANT_DATABASE_NOT_FOUND_FAULT,
-    ),
-)
-
-AUDIT_POLICY_STATE: StaticSchema = (
-    14,
-    n0,
-    _APS,
-    0,
-    (_LP, _UP_),
-    ((-1, {_sV: _l}), (-1, {_sV: _u})),
 )

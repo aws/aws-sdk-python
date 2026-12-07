@@ -62,6 +62,8 @@ _ASll = "AllocationStrategy"
 _FAILED = "FAILED"
 _IIn = "InstanceIds"
 _URBOI = "UnusedReservationBillingOwnerId"
+_Ti = "Timestamp"
+_ti = "timestamp"
 _GIr = "GroupId"
 _gIr = "groupId"
 _G = "Groups"
@@ -133,7 +135,6 @@ _UF = "UpfrontFee"
 _uF = "upfrontFee"
 _UTl = "UltraserverType"
 _UC = "UltraserverCount"
-_CBOS = "CapacityBlockOfferingSegment"
 _CBDH = "CapacityBlockDurationHours"
 _cBDH = "capacityBlockDurationHours"
 _CBDM = "CapacityBlockDurationMinutes"
@@ -336,32 +337,39 @@ _ftt_ = "failed-to-terminate"
 _termi = "terminating"
 _termin = "terminated"
 _CVCS = "ClientVpnConnectionStatus"
+_CVCl = "ClientVpnConnection"
+_CIon = "ConnectionId"
+_cIon = "connectionId"
+_Use = "Username"
+_user = "username"
+_CETo = "ConnectionEstablishedTime"
+_cET = "connectionEstablishedTime"
+_IB = "IngressBytes"
+_iB = "ingressBytes"
+_EB = "EgressBytes"
+_eB = "egressBytes"
+_IPng = "IngressPackets"
+_iPng = "ingressPackets"
+_EPg = "EgressPackets"
+_eP = "egressPackets"
+_CIli = "ClientIp"
+_cIli = "clientIp"
+_CIA = "ClientIpv6Address"
+_cIA = "clientIpv6Address"
+_CNom = "CommonName"
+_cNo = "commonName"
+_CETon = "ConnectionEndTime"
+_cETo = "connectionEndTime"
+_PCSo = "PostureComplianceStatuses"
+_PCSS = "PostureComplianceStatusSet"
+_pCSS = "postureComplianceStatusSet"
+_APLET = "AuthorizationPolicyLastEvaluatedTime"
+_aPLET = "authorizationPolicyLastEvaluatedTime"
 _DCVCO = "DescribeClientVpnConnectionsOutput"
 _cDCVCRo = "com.amazonaws.ec2#DescribeClientVpnConnectionsResult"
 _Conn = "Connections"
 _conn = "connections"
 _DCVC = "DescribeClientVpnConnections"
-
-CAPACITY_BLOCK_OFFERING_SEGMENT: StaticSchema = (
-    18,
-    n0,
-    _CBOS,
-    0,
-    (_IT, _AZ, _AZI, _IC, _SDt, _ED, _CBDH, _CBDM, _UF, _CC, _ZT),
-    (
-        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
-        (lambda: schemas.INTEGER, {_aQN: _IC, _sN: _iC}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _SDt, _sN: _sDt}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ED, _sN: _eD}),
-        (lambda: schemas.INTEGER, {_aQN: _CBDH, _sN: _cBDH}),
-        (lambda: schemas.INTEGER, {_aQN: _CBDM, _sN: _cBDM}),
-        (lambda: schemas.STRING, {_aQN: _UF, _sN: _uF}),
-        (lambda: schemas.STRING, {_aQN: _CC, _sN: _cC}),
-        (lambda: schemas.STRING, {_aQN: _ZT, _sN: _zT}),
-    ),
-)
 
 CAPACITY_BLOCK_OFFERING_SEGMENT_SET: StaticSchema = (
     16,
@@ -369,7 +377,7 @@ CAPACITY_BLOCK_OFFERING_SEGMENT_SET: StaticSchema = (
     _CBOSS,
     0,
     (_me,),
-    ((CAPACITY_BLOCK_OFFERING_SEGMENT, {_sN: _i}),),
+    ((lambda: schemas.CAPACITY_BLOCK_OFFERING_SEGMENT, {_sN: _i}),),
 )
 
 CAPACITY_BLOCK_OFFERING: StaticSchema = (
@@ -1403,5 +1411,48 @@ CLIENT_VPN_CONNECTION_STATUS: StaticSchema = (
     (
         (CLIENT_VPN_CONNECTION_STATUS_CODE, {_aQN: _C, _sN: _co}),
         (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
+    ),
+)
+
+CLIENT_VPN_CONNECTION: StaticSchema = (
+    18,
+    n0,
+    _CVCl,
+    0,
+    (
+        _CVEI,
+        _Ti,
+        _CIon,
+        _Use,
+        _CETo,
+        _IB,
+        _EB,
+        _IPng,
+        _EPg,
+        _CIli,
+        _CIA,
+        _CNom,
+        _Sta,
+        _CETon,
+        _PCSo,
+        _APLET,
+    ),
+    (
+        (lambda: schemas.STRING, {_aQN: _CVEI, _sN: _cVEI}),
+        (lambda: schemas.STRING, {_aQN: _Ti, _sN: _ti}),
+        (lambda: schemas.STRING, {_aQN: _CIon, _sN: _cIon}),
+        (lambda: schemas.STRING, {_aQN: _Use, _sN: _user}),
+        (lambda: schemas.STRING, {_aQN: _CETo, _sN: _cET}),
+        (lambda: schemas.STRING, {_aQN: _IB, _sN: _iB}),
+        (lambda: schemas.STRING, {_aQN: _EB, _sN: _eB}),
+        (lambda: schemas.STRING, {_aQN: _IPng, _sN: _iPng}),
+        (lambda: schemas.STRING, {_aQN: _EPg, _sN: _eP}),
+        (lambda: schemas.STRING, {_aQN: _CIli, _sN: _cIli}),
+        (lambda: schemas.STRING, {_aQN: _CIA, _sN: _cIA}),
+        (lambda: schemas.STRING, {_aQN: _CNom, _sN: _cNo}),
+        (CLIENT_VPN_CONNECTION_STATUS, {_aQN: _Sta, _sN: _sta}),
+        (lambda: schemas.STRING, {_aQN: _CETon, _sN: _cETo}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _PCSS, _sN: _pCSS}),
+        (lambda: schemas.STRING, {_aQN: _APLET, _sN: _aPLET}),
     ),
 )

@@ -43,6 +43,9 @@ _IPN = "InstanceProfileName"
 _GN = "GroupName"
 _PN = "PolicyName"
 _PA = "PolicyArn"
+_USER = "USER"
+_GROUP = "GROUP"
+_ROLE = "ROLE"
 _CAAI = "CreateAccountAliasInput"
 _cCAAR = "com.amazonaws.iam#CreateAccountAliasRequest"
 _AA = "AccountAlias"
@@ -233,7 +236,10 @@ _CVMFADO = "CreateVirtualMFADeviceOutput"
 _cCVMFADRo = "com.amazonaws.iam#CreateVirtualMFADeviceResponse"
 _CVMFAD = "CreateVirtualMFADevice"
 _pKITr = "privateKeyIdType"
-_pNLT = "policyNameListType"
+_pOET = "policyOwnerEntityType"
+_PUT = "PolicyUsageType"
+_PPer = "PermissionsPolicy"
+_gLT = "groupListType"
 
 CREATE_ACCOUNT_ALIAS_INPUT: StaticSchema = (
     18,
@@ -1102,11 +1108,22 @@ VIRTUAL_MFA_DEVICE: StaticSchema = (
 
 PRIVATE_KEY_ID_TYPE: StaticSchema = (3, n0, _pKITr, 0)
 
-POLICY_NAME_LIST_TYPE: StaticSchema = (
-    16,
+POLICY_OWNER_ENTITY_TYPE: StaticSchema = (
+    14,
     n0,
-    _pNLT,
+    _pOET,
     0,
-    (_me,),
-    ((lambda: schemas.POLICY_NAME_TYPE, 0),),
+    (_USER, _ROLE, _GROUP),
+    ((-1, {_sV: _USER}), (-1, {_sV: _ROLE}), (-1, {_sV: _GROUP})),
 )
+
+POLICY_USAGE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _PUT,
+    0,
+    (_PPer, _PB),
+    ((-1, {_sV: _PPer}), (-1, {_sV: _PB})),
+)
+
+GROUP_LIST_TYPE: StaticSchema = (16, n0, _gLT, 0, (_me,), ((GROUP, 0),))

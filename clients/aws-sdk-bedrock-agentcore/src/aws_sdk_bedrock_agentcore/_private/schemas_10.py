@@ -26,9 +26,9 @@ _sH = "smithy.api#httpHeader"
 _sT = "smithy.api#idempotencyToken"
 _smith = "smithy.api#output"
 _se = "server"
-_smithy = "smithy.api#http"
+_smithya = "smithy.api#http"
 _p = "payload"
-_smithyap = "smithy.api#default"
+_smithyapi = "smithy.api#default"
 _cTl = "clientToken"
 _va = "value"
 _f = "filters"
@@ -265,7 +265,7 @@ CANCEL_PAYMENT_INTENT: StaticOperationSchema = (
     n0,
     _CPIa,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/cancelPaymentIntent"}
         )
     },
@@ -311,7 +311,7 @@ CAPTURE_PAYMENT_INTENT: StaticOperationSchema = (
     n0,
     _CPIap,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/capturePaymentIntent"}
         )
     },
@@ -364,7 +364,7 @@ CREATE_BUYER_APPROVAL_URL: StaticOperationSchema = (
     n0,
     _CBAU,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 201, "method": "POST", "uri": "/payments/createBuyerApprovalUrl"}
         )
     },
@@ -413,7 +413,7 @@ CREATE_PAYMENT_INTENT: StaticOperationSchema = (
     n0,
     _CPIre,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 201, "method": "POST", "uri": "/payments/createPaymentIntent"}
         )
     },
@@ -458,7 +458,7 @@ GET_PAYMENT_INTENT: StaticOperationSchema = (
     n0,
     _GPIe,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/getPaymentIntent"}
         )
     },
@@ -508,7 +508,7 @@ INITIATE_PAYMENT_INTENT: StaticOperationSchema = (
     n0,
     _IPI,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/initiatePaymentIntent"}
         )
     },
@@ -569,7 +569,7 @@ CREATE_PAYMENT_SESSION: StaticOperationSchema = (
     n0,
     _CPS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 201, "method": "POST", "uri": "/payments/createPaymentSession"}
         )
     },
@@ -642,7 +642,7 @@ DELETE_PAYMENT_SESSION: StaticOperationSchema = (
     n0,
     _DPS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/deletePaymentSession"}
         )
     },
@@ -694,7 +694,7 @@ GET_PAYMENT_SESSION: StaticOperationSchema = (
     n0,
     _GPS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/getPaymentSession"}
         )
     },
@@ -738,7 +738,7 @@ LIST_PAYMENT_SESSIONS: StaticOperationSchema = (
     n0,
     _LPS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/listPaymentSessions"}
         )
     },
@@ -914,7 +914,7 @@ PROCESS_PAYMENT: StaticOperationSchema = (
     n0,
     _PPr,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/payments/processPayment"}
         )
     },
@@ -995,7 +995,7 @@ SEARCH_REGISTRY_RECORDS_INPUT: StaticSchema = (
     (
         (3, 1),
         (REGISTRY_ID_LIST, 1),
-        (7, {_smithyap: 10}),
+        (7, {_smithyapi: 10}),
         (METADATA_FILTER_EXPRESSION, 0),
     ),
 )
@@ -1014,7 +1014,7 @@ SEARCH_REGISTRY_RECORDS: StaticOperationSchema = (
     n0,
     _SRR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/registry-records/search", "code": 200}
         )
     },

@@ -184,6 +184,7 @@ _VIol = "VolumeIds"
 _CRL = "CertificateRevocationList"
 _RNo = "RoleName"
 _VTOIA = "VpnTunnelOutsideIpAddress"
+_TGPTEL = "TransitGatewayPolicyTableEntryList"
 _GTGPLRI = "GetTransitGatewayPrefixListReferencesInput"
 _cGTGPLRR = "com.amazonaws.ec2#GetTransitGatewayPrefixListReferencesRequest"
 _TGPLRSr = "TransitGatewayPrefixListReferenceSet"
@@ -376,6 +377,15 @@ _LVIRB = "ListVolumesInRecycleBin"
 _COPRHo = "CoolOffPeriodRequestHours"
 _RPRDe = "RetentionPeriodRequestDays"
 _LM = "LockMode"
+
+TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_LIST: StaticSchema = (
+    16,
+    n0,
+    _TGPTEL,
+    0,
+    (_me,),
+    ((lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ENTRY, {_sN: _i}),),
+)
 
 GET_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCES_INPUT: StaticSchema = (
     18,

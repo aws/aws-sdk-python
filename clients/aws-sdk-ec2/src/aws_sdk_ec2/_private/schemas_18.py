@@ -147,7 +147,6 @@ _SCB = "SourceCidrBlock"
 _sCB = "sourceCidrBlock"
 _PRNo = "PolicyRuleNumber"
 _pRNo = "policyRuleNumber"
-_CTGMDRO = "CreateTransitGatewayMulticastDomainRequestOptions"
 _ISg = "Igmpv2Support"
 _SSSt = "StaticSourcesSupport"
 _AASAu = "AutoAcceptSharedAssociations"
@@ -307,6 +306,11 @@ _SISu = "SubnetIdSet"
 _sISu = "subnetIdSet"
 _VAELBO = "VerifiedAccessEndpointLoadBalancerOptions"
 _VAEEO = "VerifiedAccessEndpointEniOptions"
+_VAERO = "VerifiedAccessEndpointRdsOptions"
+_rDIA = "rdsDbInstanceArn"
+_rDCA = "rdsDbClusterArn"
+_rDPA = "rdsDbProxyArn"
+_rEd = "rdsEndpoint"
 _VAE = "VerifiedAccessEndpoint"
 _CVAEO = "CreateVerifiedAccessEndpointOutput"
 _cCVAERo = "com.amazonaws.ec2#CreateVerifiedAccessEndpointResult"
@@ -314,19 +318,6 @@ _vAE = "verifiedAccessEndpoint"
 _CVAE = "CreateVerifiedAccessEndpoint"
 _TGPS = "TransitGatewayPropagationState"
 _TGP = "TransitGatewayPropagation"
-
-CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_REQUEST_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _CTGMDRO,
-    0,
-    (_ISg, _SSSt, _AASAu),
-    (
-        (lambda: schemas.IGMPV2_SUPPORT_VALUE, 0),
-        (lambda: schemas.STATIC_SOURCES_SUPPORT_VALUE, 0),
-        (lambda: schemas.AUTO_ACCEPT_SHARED_ASSOCIATIONS_VALUE, 0),
-    ),
-)
 
 CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_INPUT: StaticSchema = (
     18,
@@ -336,7 +327,7 @@ CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_INPUT: StaticSchema = (
     (_TGI, _O, _TSa, _DR),
     (
         (lambda: schemas.TRANSIT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_REQUEST_OPTIONS, 0),
+        (lambda: schemas.CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_REQUEST_OPTIONS, 0),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1338,6 +1329,23 @@ VERIFIED_ACCESS_ENDPOINT_ENI_OPTIONS: StaticSchema = (
         (VERIFIED_ACCESS_ENDPOINT_PROTOCOL, {_aQN: _P, _sN: _pro}),
         (VERIFIED_ACCESS_ENDPOINT_PORT_NUMBER, {_aQN: _Po, _sN: _po}),
         (VERIFIED_ACCESS_ENDPOINT_PORT_RANGE_LIST, {_aQN: _PRS, _sN: _pRS}),
+    ),
+)
+
+VERIFIED_ACCESS_ENDPOINT_RDS_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _VAERO,
+    0,
+    (_P, _Po, _RDIA, _RDCA, _RDPA, _REd, _SI),
+    (
+        (VERIFIED_ACCESS_ENDPOINT_PROTOCOL, {_aQN: _P, _sN: _pro}),
+        (VERIFIED_ACCESS_ENDPOINT_PORT_NUMBER, {_aQN: _Po, _sN: _po}),
+        (lambda: schemas.STRING, {_aQN: _RDIA, _sN: _rDIA}),
+        (lambda: schemas.STRING, {_aQN: _RDCA, _sN: _rDCA}),
+        (lambda: schemas.STRING, {_aQN: _RDPA, _sN: _rDPA}),
+        (lambda: schemas.STRING, {_aQN: _REd, _sN: _rEd}),
+        (VERIFIED_ACCESS_ENDPOINT_SUBNET_ID_LIST, {_aQN: _SISu, _sN: _sISu}),
     ),
 )
 

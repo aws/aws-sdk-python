@@ -40,9 +40,6 @@ _PB = "PermissionsBoundary"
 _Ta = "Tags"
 _GN = "GroupName"
 _PN = "PolicyName"
-_USER = "USER"
-_GROUP = "GROUP"
-_ROLE = "ROLE"
 _smithy = "smithy.api#default"
 _OAI = "OwnerAccountId"
 _Pe = "Permissions"
@@ -260,11 +257,13 @@ _uLT = "userListType"
 _GGO = "GetGroupOutput"
 _cGGRo = "com.amazonaws.iam#GetGroupResponse"
 _GG = "GetGroup"
-_pOET = "policyOwnerEntityType"
-_PUT = "PolicyUsageType"
-_PPer = "PermissionsPolicy"
+_GGPI = "GetGroupPolicyInput"
+_cGGPR = "com.amazonaws.iam#GetGroupPolicyRequest"
+_GGPO = "GetGroupPolicyOutput"
+_cGGPRo = "com.amazonaws.iam#GetGroupPolicyResponse"
+_GGP = "GetGroupPolicy"
+_pNLT = "policyNameListType"
 _pPTa = "pathPrefixType"
-_gLT = "groupListType"
 
 ORGANIZATIONS_ENTITY_PATH_TYPE: StaticSchema = (3, n0, _oEPT, 0)
 
@@ -1072,24 +1071,48 @@ GET_GROUP: StaticOperationSchema = (
 
 USER_LIST_TYPE: StaticSchema = (16, n0, _uLT, 0, (_me,), ((lambda: schemas.USER, 0),))
 
-POLICY_OWNER_ENTITY_TYPE: StaticSchema = (
-    14,
+GET_GROUP_POLICY_INPUT: StaticSchema = (
+    18,
     n0,
-    _pOET,
-    0,
-    (_USER, _ROLE, _GROUP),
-    ((-1, {_sV: _USER}), (-1, {_sV: _ROLE}), (-1, {_sV: _GROUP})),
+    _GGPI,
+    {_sSI: _cGGPR, _s: None},
+    (_GN, _PN),
+    ((lambda: schemas.GROUP_NAME_TYPE, 1), (lambda: schemas.POLICY_NAME_TYPE, 1)),
 )
 
-POLICY_USAGE_TYPE: StaticSchema = (
-    14,
+GET_GROUP_POLICY_OUTPUT: StaticSchema = (
+    18,
     n0,
-    _PUT,
+    _GGPO,
+    {_sSI: _cGGPRo, _smi: None},
+    (_GN, _PN, _PD),
+    (
+        (lambda: schemas.GROUP_NAME_TYPE, 1),
+        (lambda: schemas.POLICY_NAME_TYPE, 1),
+        (lambda: schemas.POLICY_DOCUMENT_TYPE, 1),
+    ),
+)
+
+GET_GROUP_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _GGP,
     0,
-    (_PPer, _PB),
-    ((-1, {_sV: _PPer}), (-1, {_sV: _PB})),
+    GET_GROUP_POLICY_INPUT,
+    GET_GROUP_POLICY_OUTPUT,
+    (
+        lambda: schemas.NO_SUCH_ENTITY_EXCEPTION,
+        lambda: schemas.SERVICE_FAILURE_EXCEPTION,
+    ),
+)
+
+POLICY_NAME_LIST_TYPE: StaticSchema = (
+    16,
+    n0,
+    _pNLT,
+    0,
+    (_me,),
+    ((lambda: schemas.POLICY_NAME_TYPE, 0),),
 )
 
 PATH_PREFIX_TYPE: StaticSchema = (3, n0, _pPTa, 0)
-
-GROUP_LIST_TYPE: StaticSchema = (16, n0, _gLT, 0, (_me,), ((lambda: schemas.GROUP, 0),))

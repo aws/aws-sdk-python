@@ -147,6 +147,7 @@ _cGDR = "com.amazonaws.cloudfront#GetDistributionRequest"
 _GDO = "GetDistributionOutput"
 _cGDRo = "com.amazonaws.cloudfront#GetDistributionResult"
 _GD = "GetDistribution"
+_smithyw = "smithy.waiters#waitable"
 _GDCI = "GetDistributionConfigInput"
 _cGDCR = "com.amazonaws.cloudfront#GetDistributionConfigRequest"
 _GDCO = "GetDistributionConfigOutput"
@@ -905,9 +906,38 @@ GET_DISTRIBUTION: StaticOperationSchema = (
     n0,
     _GD,
     {
+        _smithyw: MappingProxyType(
+            {
+                "DistributionDeployed": MappingProxyType(
+                    {
+                        "documentation": "Wait until a distribution is deployed.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Distribution.Status",
+                                                    "expected": "Deployed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 60,
+                        "maxDelay": 2100,
+                    }
+                )
+            }
+        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/2020-05-31/distribution/{Id}", "code": 200}
-        )
+        ),
     },
     GET_DISTRIBUTION_INPUT,
     GET_DISTRIBUTION_OUTPUT,
@@ -1248,13 +1278,42 @@ GET_INVALIDATION: StaticOperationSchema = (
     n0,
     _GI,
     {
+        _smithyw: MappingProxyType(
+            {
+                "InvalidationCompleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until an invalidation has completed.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Invalidation.Status",
+                                                    "expected": "Completed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 20,
+                        "maxDelay": 600,
+                    }
+                )
+            }
+        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/2020-05-31/distribution/{DistributionId}/invalidation/{Id}",
                 "code": 200,
             }
-        )
+        ),
     },
     GET_INVALIDATION_INPUT,
     GET_INVALIDATION_OUTPUT,
@@ -1297,13 +1356,42 @@ GET_INVALIDATION_FOR_DISTRIBUTION_TENANT: StaticOperationSchema = (
     n0,
     _GIFDT,
     {
+        _smithyw: MappingProxyType(
+            {
+                "InvalidationForDistributionTenantCompleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until an invalidation for distribution tenant has completed.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Invalidation.Status",
+                                                    "expected": "Completed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 20,
+                        "maxDelay": 600,
+                    }
+                )
+            }
+        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/2020-05-31/distribution-tenant/{DistributionTenantId}/invalidation/{Id}",
                 "code": 200,
             }
-        )
+        ),
     },
     GET_INVALIDATION_FOR_DISTRIBUTION_TENANT_INPUT,
     GET_INVALIDATION_FOR_DISTRIBUTION_TENANT_OUTPUT,

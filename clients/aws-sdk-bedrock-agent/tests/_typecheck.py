@@ -1818,7 +1818,6 @@ _params_258: UpdateAgentCollaboratorInputDict = {
 _params_259: UpdateAgentInputDict = {
     "agent_id": _,
     "agent_name": _,
-    "foundation_model": _,
     "agent_resource_role_arn": _,
 }
 _params_260: UpdateAgentKnowledgeBaseInputDict = {
@@ -2283,9 +2282,7 @@ async def check_async_calls(client: AsyncBedrockAgentClient) -> None:
     await client.untag_resource(**_request(UntagResourceInputDict))
     await client.untag_resource(_request(UntagResourceInput))
     await client.untag_resource(_request(UntagResourceInputDict))
-    await client.update_agent(
-        agent_id=_, agent_name=_, foundation_model=_, agent_resource_role_arn=_
-    )
+    await client.update_agent(agent_id=_, agent_name=_, agent_resource_role_arn=_)
     await client.update_agent(**_request(UpdateAgentInputDict))
     await client.update_agent(_request(UpdateAgentInput))
     await client.update_agent(_request(UpdateAgentInputDict))
@@ -2720,9 +2717,7 @@ def check_sync_calls(client: BedrockAgentClient) -> None:
     client.untag_resource(**_request(UntagResourceInputDict))
     client.untag_resource(_request(UntagResourceInput))
     client.untag_resource(_request(UntagResourceInputDict))
-    client.update_agent(
-        agent_id=_, agent_name=_, foundation_model=_, agent_resource_role_arn=_
-    )
+    client.update_agent(agent_id=_, agent_name=_, agent_resource_role_arn=_)
     client.update_agent(**_request(UpdateAgentInputDict))
     client.update_agent(_request(UpdateAgentInput))
     client.update_agent(_request(UpdateAgentInputDict))

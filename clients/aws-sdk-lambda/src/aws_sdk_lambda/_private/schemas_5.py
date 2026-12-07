@@ -98,6 +98,7 @@ _IM = "InvokeMode"
 _ATu = "AuthType"
 _FU = "FunctionUrl"
 _CTr = "CreationTime"
+_smithyw = "smithy.waiters#waitable"
 _GFCIe = "GetFunctionConfigurationInput"
 _cGFCRom = "com.amazonaws.lambda#GetFunctionConfigurationRequest"
 _GFCOe = "GetFunctionConfigurationOutput"
@@ -354,13 +355,188 @@ GET_FUNCTION_CONFIGURATION: StaticOperationSchema = (
     n0,
     _GFCe,
     {
+        _smithyw: MappingProxyType(
+            {
+                "FunctionActive": MappingProxyType(
+                    {
+                        "documentation": "Waits for the function's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new function creation.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Active",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Pending",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                    }
+                ),
+                "FunctionUpdated": MappingProxyType(
+                    {
+                        "documentation": "Waits for the function's LastUpdateStatus to be Successful. This waiter uses GetFunctionConfiguration API. This should be used after function updates.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "LastUpdateStatus",
+                                                    "expected": "Successful",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "LastUpdateStatus",
+                                                    "expected": "Failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "LastUpdateStatus",
+                                                    "expected": "InProgress",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                    }
+                ),
+                "PublishedVersionActive": MappingProxyType(
+                    {
+                        "documentation": "Waits for the published version's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new version is published.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Active",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Pending",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 1560,
+                    }
+                ),
+            }
+        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/2015-03-31/functions/{FunctionName}/configuration",
                 "code": 200,
             }
-        )
+        ),
     },
     GET_FUNCTION_CONFIGURATION_INPUT,
     GET_FUNCTION_CONFIGURATION_OUTPUT,

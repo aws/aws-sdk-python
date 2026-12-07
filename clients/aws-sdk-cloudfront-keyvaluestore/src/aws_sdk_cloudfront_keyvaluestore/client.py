@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import CloudFrontKeyValueStoreConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -32,15 +32,13 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
+class CloudFrontKeyValueStoreClient(AwsClient[CloudFrontKeyValueStoreConfig]):
     """
     You can use Amazon CloudFront KeyValueStore to view and update data in a
     key value store resource. For more information, see [Using CloudFront
     KeyValueStore](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html)
     in the *Amazon CloudFront Developer Guide*.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def delete_key(
@@ -208,6 +206,66 @@ class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
         )
 
     @_overload
+    def paginate_list_keys(
+        self,
+        request: _models.ListKeysInput | _models.ListKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListKeysOutput, _models.ListKeysResponseListItem]: ...
+
+    @_overload
+    def paginate_list_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListKeysInputDict],
+    ) -> ItemPaginator[_models.ListKeysOutput, _models.ListKeysResponseListItem]:
+        """
+        Iterates the pages of the ListKeys operation.
+
+        Takes the same request as `list_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListKeysOutput` pages.
+        """
+
+    def paginate_list_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListKeysOutput, _models.ListKeysResponseListItem]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_KEYS, args, kwargs), _models.LIST_KEYS
+            ),
+            self.list_keys,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def put_key(
         self,
         request: _models.PutKeyInput | _models.PutKeyInputDict,
@@ -295,13 +353,7 @@ class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
 
     def _post_setup(self, config: CloudFrontKeyValueStoreConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -309,3 +361,18 @@ class CloudFrontKeyValueStoreClient(Client[CloudFrontKeyValueStoreConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: CloudFrontKeyValueStoreConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "CloudFront_KeyValueStore"
+    _sdk_version = __version__

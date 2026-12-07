@@ -67,7 +67,6 @@ _CBa = "CacheBehaviors"
 _Comm = "Comment"
 _CTC = "CacheTagConfig"
 _HN = "HeaderName"
-_CCIPKF = "CannotChangeImmutablePublicKeyFields"
 _CUEWIU = "CannotUpdateEntityWhileInUse"
 _Ce = "Certificate"
 _CS = "CertificateSource"
@@ -276,15 +275,6 @@ _IWACLI = "InvalidWebACLId"
 _MB = "MissingBody"
 _CD = "CopyDistribution"
 _SOr = "S3Origin"
-
-CANNOT_CHANGE_IMMUTABLE_PUBLIC_KEY_FIELDS: StaticSchema = (
-    18,
-    n0,
-    _CCIPKF,
-    {_sm: _c, _sE: 400},
-    (_Me,),
-    ((lambda: schemas.STRING, 0),),
-)
 
 CANNOT_UPDATE_ENTITY_WHILE_IN_USE: StaticSchema = (
     18,

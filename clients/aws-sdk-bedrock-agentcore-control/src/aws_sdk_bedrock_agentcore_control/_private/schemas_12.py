@@ -63,7 +63,6 @@ _cSS = "clientSecretSource"
 _cPVr = "credentialProviderVendor"
 _cSA = "clientSecretArn"
 _cSJK = "clientSecretJsonKey"
-_LGNL = "LogGroupNamesList"
 _SNe = "ServiceName"
 _SNL = "ServiceNamesList"
 _CWLIC = "CloudWatchLogsInputConfig"
@@ -265,15 +264,6 @@ _GPCPO = "GetPaymentCredentialProviderOutput"
 _cGPCPRo = "com.amazonaws.bedrockagentcorecontrol#GetPaymentCredentialProviderResponse"
 _GPCP = "GetPaymentCredentialProvider"
 
-LOG_GROUP_NAMES_LIST: StaticSchema = (
-    16,
-    n0,
-    _LGNL,
-    0,
-    (_mem,),
-    ((lambda: schemas.LOG_GROUP_NAME, 0),),
-)
-
 SERVICE_NAME: StaticSchema = (3, n0, _SNe, 0)
 
 SERVICE_NAMES_LIST: StaticSchema = (16, n0, _SNL, 0, (_mem,), ((SERVICE_NAME, 0),))
@@ -285,7 +275,7 @@ CLOUD_WATCH_LOGS_INPUT_CONFIG: StaticSchema = (
     0,
     (_lGN, _lGNP, _sNe),
     (
-        (LOG_GROUP_NAMES_LIST, {_smi: ()}),
+        (lambda: schemas.LOG_GROUP_NAMES_LIST, {_smi: ()}),
         (lambda: schemas.LOG_GROUP_NAME_PREFIX_LIST, 0),
         (SERVICE_NAMES_LIST, 1),
     ),

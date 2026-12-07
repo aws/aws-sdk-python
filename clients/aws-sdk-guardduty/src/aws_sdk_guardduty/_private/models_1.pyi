@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Required, TypedDict
 
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -368,7 +368,7 @@ class GetCoverageStatisticsInputDict(TypedDict, total=False):
     """
     filter_criteria: CoverageFilterCriteria | CoverageFilterCriteriaDict | None
     """Represents the criteria used to filter the coverage statistics."""
-    statistics_type: Required[Sequence[str]]
+    statistics_type: Sequence[str] | None
     """Represents the statistics type used to aggregate the coverage details."""
 
 @dataclass(kw_only=True)
@@ -448,7 +448,7 @@ class GetCustomDetectionRuleOrgConfigurationInputDict(TypedDict, total=False):
 
     rule_id: Required[str]
     """The unique identifier for the custom detection rule."""
-    mode: Required[str]
+    mode: str | None
     """
     The execution mode of the organization configuration to retrieve. Valid
     values: `LIVE` | `DRY_RUN`.
@@ -649,7 +649,7 @@ class GetFindingsInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    finding_ids: Required[Sequence[str]]
+    finding_ids: Sequence[str] | None
     """The IDs of the findings that you want to retrieve."""
     sort_criteria: SortCriteria | SortCriteriaDict | None
     """Represents the criteria used for sorting findings."""
@@ -882,7 +882,7 @@ class GetIPSetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    ip_set_id: Required[str]
+    ip_set_id: str | None
     """The unique ID of the IPSet to retrieve."""
 
 @dataclass(kw_only=True)
@@ -923,7 +923,7 @@ class GetMalwareProtectionPlanInput(_SerdeShape):
 class GetMalwareProtectionPlanInputDict(TypedDict, total=False):
     """Dictionary form of `GetMalwareProtectionPlanInput`."""
 
-    malware_protection_plan_id: Required[str]
+    malware_protection_plan_id: str | None
     """A unique identifier associated with Malware Protection plan resource."""
 
 @dataclass(kw_only=True)
@@ -981,7 +981,7 @@ class GetMalwareScanInput(_SerdeShape):
 class GetMalwareScanInputDict(TypedDict, total=False):
     """Dictionary form of `GetMalwareScanInput`."""
 
-    scan_id: Required[str]
+    scan_id: str | None
     """
     A unique identifier that gets generated when you invoke the API without
     any error. Each malware scan has a corresponding scan ID. Using this
@@ -1201,7 +1201,7 @@ class GetMemberDetectorsInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    account_ids: Required[Sequence[str]]
+    account_ids: Sequence[str] | None
     """A list of member account IDs."""
 
 @dataclass(kw_only=True)
@@ -1259,7 +1259,7 @@ class GetMembersInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    account_ids: Required[Sequence[str]]
+    account_ids: Sequence[str] | None
     """
     A list of account IDs of the GuardDuty member accounts that you want to
     describe.
@@ -1388,7 +1388,7 @@ class GetThreatEntitySetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    threat_entity_set_id: Required[str]
+    threat_entity_set_id: str | None
     """The unique ID that helps GuardDuty identify the threat entity set."""
 
 @dataclass(kw_only=True)
@@ -1598,9 +1598,9 @@ class GetUsageStatisticsInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    usage_statistic_type: Required[str]
+    usage_statistic_type: str | None
     """The type of usage statistics to retrieve."""
-    usage_criteria: Required[UsageCriteria | UsageCriteriaDict]
+    usage_criteria: UsageCriteria | UsageCriteriaDict | None
     """Represents the criteria used for querying usage."""
     unit: str | None
     """
@@ -1730,7 +1730,7 @@ class IncrementalScanDetails(_SerdeShape):
 class IncrementalScanDetailsDict(TypedDict, total=False):
     """Dictionary form of `IncrementalScanDetails`."""
 
-    baseline_resource_arn: Required[str]
+    baseline_resource_arn: str | None
     """
     Amazon Resource Name (ARN) of the baseline resource used for incremental
     scanning. The scan will only process changes since this baseline
@@ -1825,12 +1825,12 @@ class InternalServerErrorException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The error type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2565,7 +2565,7 @@ class InviteMembersInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    account_ids: Required[Sequence[str]]
+    account_ids: Sequence[str] | None
     """
     A list of account IDs of the accounts that you want to invite to
     GuardDuty as members.
@@ -2764,7 +2764,7 @@ class KubernetesAuditLogsConfiguration(_SerdeShape):
 class KubernetesAuditLogsConfigurationDict(TypedDict, total=False):
     """Dictionary form of `KubernetesAuditLogsConfiguration`."""
 
-    enable: Required[bool]
+    enable: bool | None
     """The status of Kubernetes audit logs as a data source."""
 
 @dataclass(kw_only=True)
@@ -2787,9 +2787,9 @@ class KubernetesConfiguration(_SerdeShape):
 class KubernetesConfigurationDict(TypedDict, total=False):
     """Dictionary form of `KubernetesConfiguration`."""
 
-    audit_logs: Required[
-        KubernetesAuditLogsConfiguration | KubernetesAuditLogsConfigurationDict
-    ]
+    audit_logs: (
+        KubernetesAuditLogsConfiguration | KubernetesAuditLogsConfigurationDict | None
+    )
     """The status of Kubernetes audit logs as a data source."""
 
 @dataclass(kw_only=True)
@@ -3785,7 +3785,7 @@ class ListInvestigationRecordsInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    investigation_id: Required[str]
+    investigation_id: str | None
     """
     The unique identifier of the investigation whose records you want to
     list.
@@ -5913,7 +5913,7 @@ class OrganizationKubernetesAuditLogsConfiguration(_SerdeShape):
 class OrganizationKubernetesAuditLogsConfigurationDict(TypedDict, total=False):
     """Dictionary form of `OrganizationKubernetesAuditLogsConfiguration`."""
 
-    auto_enable: Required[bool]
+    auto_enable: bool | None
     """
     A value that contains information on whether Kubernetes audit logs
     should be enabled automatically as a data source for the organization.
@@ -5945,10 +5945,11 @@ class OrganizationKubernetesConfiguration(_SerdeShape):
 class OrganizationKubernetesConfigurationDict(TypedDict, total=False):
     """Dictionary form of `OrganizationKubernetesConfiguration`."""
 
-    audit_logs: Required[
+    audit_logs: (
         OrganizationKubernetesAuditLogsConfiguration
         | OrganizationKubernetesAuditLogsConfigurationDict
-    ]
+        | None
+    )
     """
     Whether Kubernetes audit logs data source should be auto-enabled for new
     members joining the organization.
@@ -6023,7 +6024,7 @@ class OrganizationS3LogsConfiguration(_SerdeShape):
 class OrganizationS3LogsConfigurationDict(TypedDict, total=False):
     """Dictionary form of `OrganizationS3LogsConfiguration`."""
 
-    auto_enable: Required[bool]
+    auto_enable: bool | None
     """
     A value that contains information on whether S3 data event logs will be
     enabled automatically as a data source for the organization.

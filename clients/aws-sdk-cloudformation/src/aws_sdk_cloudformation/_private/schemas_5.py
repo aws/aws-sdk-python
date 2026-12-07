@@ -74,6 +74,7 @@ _OP = "OperationPreferences"
 _sT = "smithy.api#idempotencyToken"
 _SRI = "StackRefactorId"
 _NT = "NextToken"
+_smith = "smithy.waiters#waitable"
 _HSR = "HookStatusReason"
 _LUT = "LastUpdatedTime"
 _COMPLETE = "COMPLETE"
@@ -85,6 +86,7 @@ _MR = "MaxResults"
 _SRDt = "StackResourceDrift"
 _EN = "ExportName"
 _OTN = "OriginalTypeName"
+_TTSD = "TypeTestsStatusDescription"
 _RTegi = "RegistrationToken"
 _DTRI = "DescribeTypeRegistrationInput"
 _RSegi = "RegistrationStatus"
@@ -215,6 +217,8 @@ _RRel = "RelatedResources"
 _LRSRRO = "ListResourceScanRelatedResourcesOutput"
 _LRSRR = "ListResourceScanRelatedResources"
 
+TYPE_TESTS_STATUS_DESCRIPTION: StaticSchema = (3, n0, _TTSD, 0)
+
 REGISTRATION_TOKEN: StaticSchema = (3, n0, _RTegi, 0)
 
 DESCRIBE_TYPE_REGISTRATION_INPUT: StaticSchema = (
@@ -244,7 +248,52 @@ DESCRIBE_TYPE_REGISTRATION: StaticOperationSchema = (
     23,
     n0,
     _DTR,
-    0,
+    {
+        _smith: MappingProxyType(
+            {
+                "TypeRegistrationComplete": MappingProxyType(
+                    {
+                        "documentation": "Wait until type registration is COMPLETE.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ProgressStatus",
+                                                    "expected": "COMPLETE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ProgressStatus",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 30,
+                    }
+                )
+            }
+        )
+    },
     DESCRIBE_TYPE_REGISTRATION_INPUT,
     DESCRIBE_TYPE_REGISTRATION_OUTPUT,
     (lambda: schemas.CFN_REGISTRY_EXCEPTION,),

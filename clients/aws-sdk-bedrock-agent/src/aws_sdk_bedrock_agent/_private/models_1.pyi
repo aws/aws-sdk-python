@@ -8,7 +8,7 @@ from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.documents import Document
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import JsonString, UnknownEnumMixin
 
 from ..models import (
@@ -4173,12 +4173,12 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
     the Amazon Resource Name (ARN) and try your request again.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -4757,12 +4757,12 @@ class ServiceQuotaExceededException(ServiceError, _SerdeShape):
     later.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5518,12 +5518,12 @@ class TextPromptTemplateConfigurationDict(TypedDict, total=False):
 class ThrottlingException(ServiceError, _SerdeShape):
     """The number of requests exceeds the limit. Resubmit your request later."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass
@@ -6411,7 +6411,7 @@ class UpdateAgentInputDict(TypedDict, total=False):
     Specifies new instructions that tell the agent what it should do and how
     it should interact with users.
     """
-    foundation_model: Required[str]
+    foundation_model: str | None
     """
     The identifier for the model that you want to be used for orchestration
     by the agent you create.

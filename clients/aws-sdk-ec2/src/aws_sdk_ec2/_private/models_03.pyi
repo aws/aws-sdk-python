@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -147,7 +147,7 @@ class DeleteManagedPrefixListInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    prefix_list_id: Required[str]
+    prefix_list_id: str | None
     """The ID of the prefix list."""
 
 @dataclass(kw_only=True)
@@ -181,7 +181,7 @@ class DeleteMetricCategoryInput(_SerdeShape):
 class DeleteMetricCategoryInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteMetricCategoryInput`."""
 
-    metric_category_id: Required[str]
+    metric_category_id: str | None
     """The ID of the metric category."""
     dry_run: bool | None
     """
@@ -229,7 +229,7 @@ class DeleteNatGatewayInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    nat_gateway_id: Required[str]
+    nat_gateway_id: str | None
     """The ID of the NAT gateway."""
 
 @dataclass(kw_only=True)
@@ -274,11 +274,11 @@ class DeleteNetworkAclEntryInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_acl_id: Required[str]
+    network_acl_id: str | None
     """The ID of the network ACL."""
-    rule_number: Required[int]
+    rule_number: int | None
     """The rule number of the entry to delete."""
-    egress: Required[bool]
+    egress: bool | None
     """Indicates whether the rule is an egress rule."""
 
 @dataclass(kw_only=True)
@@ -317,7 +317,7 @@ class DeleteNetworkAclInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_acl_id: Required[str]
+    network_acl_id: str | None
     """The ID of the network ACL."""
 
 @dataclass(kw_only=True)
@@ -352,7 +352,7 @@ class DeleteNetworkingFlexCostAllocationPoliciesInput(_SerdeShape):
 class DeleteNetworkingFlexCostAllocationPoliciesInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteNetworkingFlexCostAllocationPoliciesInput`."""
 
-    fca_policy_ids: Required[Sequence[str]]
+    fca_policy_ids: Sequence[str] | None
     """
     The IDs of the flex cost allocation policies to delete. You can specify
     up to 50 policy IDs. This parameter is required.
@@ -401,7 +401,7 @@ class DeleteNetworkInsightsAccessScopeAnalysisInput(_SerdeShape):
 class DeleteNetworkInsightsAccessScopeAnalysisInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteNetworkInsightsAccessScopeAnalysisInput`."""
 
-    network_insights_access_scope_analysis_id: Required[str]
+    network_insights_access_scope_analysis_id: str | None
     """The ID of the Network Access Scope analysis."""
     dry_run: bool | None
     """
@@ -449,7 +449,7 @@ class DeleteNetworkInsightsAccessScopeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_insights_access_scope_id: Required[str]
+    network_insights_access_scope_id: str | None
     """The ID of the Network Access Scope."""
 
 @dataclass(kw_only=True)
@@ -490,7 +490,7 @@ class DeleteNetworkInsightsAnalysisInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_insights_analysis_id: Required[str]
+    network_insights_analysis_id: str | None
     """The ID of the network insights analysis."""
 
 @dataclass(kw_only=True)
@@ -531,7 +531,7 @@ class DeleteNetworkInsightsPathInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_insights_path_id: Required[str]
+    network_insights_path_id: str | None
     """The ID of the path."""
 
 @dataclass(kw_only=True)
@@ -572,7 +572,7 @@ class DeleteNetworkInterfaceInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
 
 @dataclass(kw_only=True)
@@ -609,7 +609,7 @@ class DeleteNetworkInterfacePermissionInput(_SerdeShape):
 class DeleteNetworkInterfacePermissionInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteNetworkInterfacePermissionInput`."""
 
-    network_interface_permission_id: Required[str]
+    network_interface_permission_id: str | None
     """The ID of the network interface permission."""
     force: bool | None
     """
@@ -662,7 +662,7 @@ class DeletePlacementGroupInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    group_name: Required[str]
+    group_name: str | None
     """The name of the placement group."""
 
 @dataclass(kw_only=True)
@@ -710,7 +710,7 @@ class DeletePublicIpv4PoolInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    pool_id: Required[str]
+    pool_id: str | None
     """The ID of the public IPv4 pool you want to delete."""
     network_border_group: str | None
     """
@@ -777,7 +777,7 @@ class DeleteQueuedReservedInstancesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    reserved_instances_ids: Required[Sequence[str]]
+    reserved_instances_ids: Sequence[str] | None
     """The IDs of the Reserved Instances."""
 
 @dataclass(kw_only=True)
@@ -836,7 +836,7 @@ class DeleteRouteInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the route table."""
     destination_cidr_block: str | None
     """
@@ -878,7 +878,7 @@ class DeleteRouteServerEndpointInput(_SerdeShape):
 class DeleteRouteServerEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteRouteServerEndpointInput`."""
 
-    route_server_endpoint_id: Required[str]
+    route_server_endpoint_id: str | None
     """The ID of the route server endpoint to delete."""
     dry_run: bool | None
     """
@@ -919,7 +919,7 @@ class DeleteRouteServerInput(_SerdeShape):
 class DeleteRouteServerInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteRouteServerInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The ID of the route server to delete."""
     dry_run: bool | None
     """
@@ -960,7 +960,7 @@ class DeleteRouteServerPeerInput(_SerdeShape):
 class DeleteRouteServerPeerInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteRouteServerPeerInput`."""
 
-    route_server_peer_id: Required[str]
+    route_server_peer_id: str | None
     """The ID of the route server peer to delete."""
     dry_run: bool | None
     """
@@ -1008,7 +1008,7 @@ class DeleteRouteTableInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the route table."""
 
 @dataclass(kw_only=True)
@@ -1063,7 +1063,7 @@ class DeleteSecondaryNetworkAclAssociationInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    secondary_network_acl_association_id: Required[str]
+    secondary_network_acl_association_id: str | None
     """The ID of the secondary network ACL association."""
 
 @dataclass(kw_only=True)
@@ -1124,7 +1124,7 @@ class DeleteSecondaryNetworkAclEntriesInputDict(TypedDict, total=False):
     The entries to delete. Each entry must exist in the secondary network
     ACL.
     """
-    secondary_network_acl_id: Required[str]
+    secondary_network_acl_id: str | None
     """The ID of the secondary network ACL."""
 
 @dataclass(kw_only=True)
@@ -1181,7 +1181,7 @@ class DeleteSecondaryNetworkAclInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    secondary_network_acl_id: Required[str]
+    secondary_network_acl_id: str | None
     """The ID of the secondary network ACL."""
 
 @dataclass(kw_only=True)
@@ -1243,7 +1243,7 @@ class DeleteSecondaryNetworkInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    secondary_network_id: Required[str]
+    secondary_network_id: str | None
     """The ID of the secondary network."""
 
 @dataclass(kw_only=True)
@@ -1305,7 +1305,7 @@ class DeleteSecondarySubnetInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    secondary_subnet_id: Required[str]
+    secondary_subnet_id: str | None
     """The ID of the secondary subnet to delete."""
 
 @dataclass(kw_only=True)
@@ -1399,7 +1399,7 @@ class DeleteSnapshotInput(_SerdeShape):
 class DeleteSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteSnapshotInput`."""
 
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the EBS snapshot."""
     dry_run: bool | None
     """
@@ -1504,7 +1504,7 @@ class DeleteSubnetCidrReservationInput(_SerdeShape):
 class DeleteSubnetCidrReservationInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteSubnetCidrReservationInput`."""
 
-    subnet_cidr_reservation_id: Required[str]
+    subnet_cidr_reservation_id: str | None
     """The ID of the subnet CIDR reservation."""
     dry_run: bool | None
     """
@@ -1545,7 +1545,7 @@ class DeleteSubnetInput(_SerdeShape):
 class DeleteSubnetInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteSubnetInput`."""
 
-    subnet_id: Required[str]
+    subnet_id: str | None
     """The ID of the subnet."""
     dry_run: bool | None
     """
@@ -1610,7 +1610,7 @@ class DeleteTagsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    resources: Required[Sequence[str]]
+    resources: Sequence[str] | None
     """
     The IDs of the resources, separated by spaces.
 
@@ -1661,7 +1661,7 @@ class DeleteTrafficMirrorFilterInput(_SerdeShape):
 class DeleteTrafficMirrorFilterInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTrafficMirrorFilterInput`."""
 
-    traffic_mirror_filter_id: Required[str]
+    traffic_mirror_filter_id: str | None
     """The ID of the Traffic Mirror filter."""
     dry_run: bool | None
     """
@@ -1702,7 +1702,7 @@ class DeleteTrafficMirrorFilterRuleInput(_SerdeShape):
 class DeleteTrafficMirrorFilterRuleInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTrafficMirrorFilterRuleInput`."""
 
-    traffic_mirror_filter_rule_id: Required[str]
+    traffic_mirror_filter_rule_id: str | None
     """The ID of the Traffic Mirror rule."""
     dry_run: bool | None
     """
@@ -1743,7 +1743,7 @@ class DeleteTrafficMirrorSessionInput(_SerdeShape):
 class DeleteTrafficMirrorSessionInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTrafficMirrorSessionInput`."""
 
-    traffic_mirror_session_id: Required[str]
+    traffic_mirror_session_id: str | None
     """The ID of the Traffic Mirror session."""
     dry_run: bool | None
     """
@@ -1784,7 +1784,7 @@ class DeleteTrafficMirrorTargetInput(_SerdeShape):
 class DeleteTrafficMirrorTargetInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTrafficMirrorTargetInput`."""
 
-    traffic_mirror_target_id: Required[str]
+    traffic_mirror_target_id: str | None
     """The ID of the Traffic Mirror target."""
     dry_run: bool | None
     """
@@ -1825,7 +1825,7 @@ class DeleteTransitGatewayClientVpnAttachmentInput(_SerdeShape):
 class DeleteTransitGatewayClientVpnAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayClientVpnAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the Transit Gateway attachment."""
     dry_run: bool | None
     """
@@ -1868,7 +1868,7 @@ class DeleteTransitGatewayConnectInput(_SerdeShape):
 class DeleteTransitGatewayConnectInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayConnectInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the Connect attachment."""
     dry_run: bool | None
     """
@@ -1909,7 +1909,7 @@ class DeleteTransitGatewayConnectPeerInput(_SerdeShape):
 class DeleteTransitGatewayConnectPeerInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayConnectPeerInput`."""
 
-    transit_gateway_connect_peer_id: Required[str]
+    transit_gateway_connect_peer_id: str | None
     """The ID of the Connect peer."""
     dry_run: bool | None
     """
@@ -1950,7 +1950,7 @@ class DeleteTransitGatewayInput(_SerdeShape):
 class DeleteTransitGatewayInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayInput`."""
 
-    transit_gateway_id: Required[str]
+    transit_gateway_id: str | None
     """The ID of the transit gateway."""
     dry_run: bool | None
     """
@@ -1982,12 +1982,12 @@ class DeleteTransitGatewayMeteringPolicyEntryInput(_SerdeShape):
 class DeleteTransitGatewayMeteringPolicyEntryInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayMeteringPolicyEntryInput`."""
 
-    transit_gateway_metering_policy_id: Required[str]
+    transit_gateway_metering_policy_id: str | None
     """
     The ID of the transit gateway metering policy containing the entry to
     delete.
     """
-    policy_rule_number: Required[int]
+    policy_rule_number: int | None
     """The rule number of the metering policy entry to delete."""
     dry_run: bool | None
     """
@@ -2030,7 +2030,7 @@ class DeleteTransitGatewayMeteringPolicyInput(_SerdeShape):
 class DeleteTransitGatewayMeteringPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayMeteringPolicyInput`."""
 
-    transit_gateway_metering_policy_id: Required[str]
+    transit_gateway_metering_policy_id: str | None
     """The ID of the transit gateway metering policy to delete."""
     dry_run: bool | None
     """
@@ -2071,7 +2071,7 @@ class DeleteTransitGatewayMulticastDomainInput(_SerdeShape):
 class DeleteTransitGatewayMulticastDomainInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayMulticastDomainInput`."""
 
-    transit_gateway_multicast_domain_id: Required[str]
+    transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
     dry_run: bool | None
     """
@@ -2115,7 +2115,7 @@ class DeleteTransitGatewayNetworkFunctionAttachmentInput(_SerdeShape):
 class DeleteTransitGatewayNetworkFunctionAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayNetworkFunctionAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the network function attachment."""
     dry_run: bool | None
     """
@@ -2175,7 +2175,7 @@ class DeleteTransitGatewayPeeringAttachmentInput(_SerdeShape):
 class DeleteTransitGatewayPeeringAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayPeeringAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the transit gateway peering attachment."""
     dry_run: bool | None
     """
@@ -2218,9 +2218,9 @@ class DeleteTransitGatewayPolicyTableEntryInput(_SerdeShape):
 class DeleteTransitGatewayPolicyTableEntryInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayPolicyTableEntryInput`."""
 
-    transit_gateway_policy_table_id: Required[str]
+    transit_gateway_policy_table_id: str | None
     """The ID of the transit gateway policy table."""
-    policy_rule_number: Required[str]
+    policy_rule_number: str | None
     """The rule number of the policy table entry to delete."""
     dry_run: bool | None
     """
@@ -2261,7 +2261,7 @@ class DeleteTransitGatewayPolicyTableInput(_SerdeShape):
 class DeleteTransitGatewayPolicyTableInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayPolicyTableInput`."""
 
-    transit_gateway_policy_table_id: Required[str]
+    transit_gateway_policy_table_id: str | None
     """The transit gateway policy table to delete."""
     dry_run: bool | None
     """
@@ -2304,9 +2304,9 @@ class DeleteTransitGatewayPrefixListReferenceInput(_SerdeShape):
 class DeleteTransitGatewayPrefixListReferenceInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayPrefixListReferenceInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the route table."""
-    prefix_list_id: Required[str]
+    prefix_list_id: str | None
     """The ID of the prefix list."""
     dry_run: bool | None
     """
@@ -2354,9 +2354,9 @@ class DeleteTransitGatewayRouteInput(_SerdeShape):
 class DeleteTransitGatewayRouteInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayRouteInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
-    destination_cidr_block: Required[str]
+    destination_cidr_block: str | None
     """
     The CIDR range for the route. This must match the CIDR for the route
     exactly.
@@ -2400,7 +2400,7 @@ class DeleteTransitGatewayRouteTableAnnouncementInput(_SerdeShape):
 class DeleteTransitGatewayRouteTableAnnouncementInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayRouteTableAnnouncementInput`."""
 
-    transit_gateway_route_table_announcement_id: Required[str]
+    transit_gateway_route_table_announcement_id: str | None
     """The transit gateway route table ID that's being deleted."""
     dry_run: bool | None
     """
@@ -2446,7 +2446,7 @@ class DeleteTransitGatewayRouteTableInput(_SerdeShape):
 class DeleteTransitGatewayRouteTableInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayRouteTableInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
     dry_run: bool | None
     """
@@ -2487,7 +2487,7 @@ class DeleteTransitGatewayVpcAttachmentInput(_SerdeShape):
 class DeleteTransitGatewayVpcAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteTransitGatewayVpcAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
     dry_run: bool | None
     """
@@ -2536,7 +2536,7 @@ class DeleteVerifiedAccessEndpointInput(_SerdeShape):
 class DeleteVerifiedAccessEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVerifiedAccessEndpointInput`."""
 
-    verified_access_endpoint_id: Required[str]
+    verified_access_endpoint_id: str | None
     """The ID of the Verified Access endpoint."""
     client_token: str | None
     """
@@ -2593,7 +2593,7 @@ class DeleteVerifiedAccessGroupInput(_SerdeShape):
 class DeleteVerifiedAccessGroupInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVerifiedAccessGroupInput`."""
 
-    verified_access_group_id: Required[str]
+    verified_access_group_id: str | None
     """The ID of the Verified Access group."""
     client_token: str | None
     """
@@ -2650,7 +2650,7 @@ class DeleteVerifiedAccessInstanceInput(_SerdeShape):
 class DeleteVerifiedAccessInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVerifiedAccessInstanceInput`."""
 
-    verified_access_instance_id: Required[str]
+    verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
     dry_run: bool | None
     """
@@ -2707,7 +2707,7 @@ class DeleteVerifiedAccessTrustProviderInput(_SerdeShape):
 class DeleteVerifiedAccessTrustProviderInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVerifiedAccessTrustProviderInput`."""
 
-    verified_access_trust_provider_id: Required[str]
+    verified_access_trust_provider_id: str | None
     """The ID of the Verified Access trust provider."""
     dry_run: bool | None
     """
@@ -2771,7 +2771,7 @@ class DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict(
 ):
     """Dictionary form of `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput`."""
 
-    virtual_edge_network_gateway_id: Required[str]
+    virtual_edge_network_gateway_id: str | None
     """The ID of the virtual edge network gateway."""
     dry_run: bool | None
     """
@@ -2843,7 +2843,7 @@ class DeleteVirtualEdgeNetworkGatewayInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    virtual_edge_network_gateway_id: Required[str]
+    virtual_edge_network_gateway_id: str | None
     """The ID of the virtual edge network gateway."""
     dry_run: bool | None
     """
@@ -2901,7 +2901,7 @@ class DeleteVirtualEdgeNetworkGatewayRoutesInput(_SerdeShape):
 class DeleteVirtualEdgeNetworkGatewayRoutesInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVirtualEdgeNetworkGatewayRoutesInput`."""
 
-    virtual_edge_network_gateway_route_table_id: Required[str]
+    virtual_edge_network_gateway_route_table_id: str | None
     """The ID of the virtual edge network gateway route table."""
     dry_run: bool | None
     """
@@ -2977,7 +2977,7 @@ class DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict(
 
     This field is autopopulated if not provided.
     """
-    virtual_edge_network_gateway_route_table_association_id: Required[str]
+    virtual_edge_network_gateway_route_table_association_id: str | None
     """The ID of the virtual edge network gateway route table association."""
     dry_run: bool | None
     """
@@ -3047,7 +3047,7 @@ class DeleteVirtualEdgeNetworkGatewayRouteTableInputDict(TypedDict, total=False)
 
     This field is autopopulated if not provided.
     """
-    virtual_edge_network_gateway_route_table_id: Required[str]
+    virtual_edge_network_gateway_route_table_id: str | None
     """The ID of the virtual edge network gateway route table."""
     dry_run: bool | None
     """
@@ -3111,7 +3111,7 @@ class DeleteVirtualEdgeNetworkRouteServerPeerInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    virtual_edge_network_route_server_peer_id: Required[str]
+    virtual_edge_network_route_server_peer_id: str | None
     """The ID of the route server peer."""
     dry_run: bool | None
     """
@@ -3159,7 +3159,7 @@ class DeleteVolumeInput(_SerdeShape):
 class DeleteVolumeInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVolumeInput`."""
 
-    volume_id: Required[str]
+    volume_id: str | None
     """The ID of the volume."""
     dry_run: bool | None
     """
@@ -3205,7 +3205,7 @@ class DeleteVpcBlockPublicAccessExclusionInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    exclusion_id: Required[str]
+    exclusion_id: str | None
     """The ID of the exclusion."""
 
 @dataclass(kw_only=True)
@@ -3246,7 +3246,7 @@ class DeleteVpcEncryptionControlInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_encryption_control_id: Required[str]
+    vpc_encryption_control_id: str | None
     """The ID of the VPC Encryption Control resource to delete."""
 
 @dataclass(kw_only=True)
@@ -3287,7 +3287,7 @@ class DeleteVpcEndpointConnectionNotificationsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    connection_notification_ids: Required[Sequence[str]]
+    connection_notification_ids: Sequence[str] | None
     """The IDs of the notifications."""
 
 @dataclass(kw_only=True)
@@ -3331,7 +3331,7 @@ class DeleteVpcEndpointServiceConfigurationsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    service_ids: Required[Sequence[str]]
+    service_ids: Sequence[str] | None
     """The IDs of the services."""
 
 @dataclass(kw_only=True)
@@ -3375,7 +3375,7 @@ class DeleteVpcEndpointsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_endpoint_ids: Required[Sequence[str]]
+    vpc_endpoint_ids: Sequence[str] | None
     """The IDs of the VPC endpoints."""
 
 @dataclass(kw_only=True)
@@ -3409,7 +3409,7 @@ class DeleteVpcInput(_SerdeShape):
 class DeleteVpcInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVpcInput`."""
 
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
     dry_run: bool | None
     """
@@ -3455,7 +3455,7 @@ class DeleteVpcPeeringConnectionInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_peering_connection_id: Required[str]
+    vpc_peering_connection_id: str | None
     """The ID of the VPC peering connection."""
 
 @dataclass(kw_only=True)
@@ -3489,7 +3489,7 @@ class DeleteVpnConcentratorInput(_SerdeShape):
 class DeleteVpnConcentratorInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVpnConcentratorInput`."""
 
-    vpn_concentrator_id: Required[str]
+    vpn_concentrator_id: str | None
     """The ID of the VPN concentrator to delete."""
     dry_run: bool | None
     """
@@ -3530,7 +3530,7 @@ class DeleteVpnConnectionInput(_SerdeShape):
 class DeleteVpnConnectionInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVpnConnectionInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the VPN connection."""
     dry_run: bool | None
     """
@@ -3564,9 +3564,9 @@ class DeleteVpnConnectionRouteInput(_SerdeShape):
 class DeleteVpnConnectionRouteInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVpnConnectionRouteInput`."""
 
-    destination_cidr_block: Required[str]
+    destination_cidr_block: str | None
     """The CIDR block associated with the local subnet of the customer network."""
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the VPN connection."""
 
 @dataclass(kw_only=True)
@@ -3598,7 +3598,7 @@ class DeleteVpnGatewayInput(_SerdeShape):
 class DeleteVpnGatewayInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteVpnGatewayInput`."""
 
-    vpn_gateway_id: Required[str]
+    vpn_gateway_id: str | None
     """The ID of the virtual private gateway."""
     dry_run: bool | None
     """
@@ -3669,7 +3669,7 @@ class DeprovisionByoipCidrInput(_SerdeShape):
 class DeprovisionByoipCidrInputDict(TypedDict, total=False):
     """Dictionary form of `DeprovisionByoipCidrInput`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """
     The address range, in CIDR notation. The prefix must be the same prefix
     that you specified when you provisioned the address range.
@@ -3722,9 +3722,9 @@ class DeprovisionIpamByoasnInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """The IPAM ID."""
-    asn: Required[str]
+    asn: str | None
     """An ASN."""
 
 @dataclass(kw_only=True)
@@ -3767,7 +3767,7 @@ class DeprovisionIpamPoolCidrInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the pool that has the CIDR you want to deprovision."""
     cidr: str | None
     """The CIDR which you want to deprovision from the pool."""
@@ -3812,9 +3812,9 @@ class DeprovisionPublicIpv4PoolCidrInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    pool_id: Required[str]
+    pool_id: str | None
     """The ID of the pool that you want to deprovision the CIDR from."""
-    cidr: Required[str]
+    cidr: str | None
     """The CIDR you want to deprovision from the pool."""
 
 @dataclass(kw_only=True)
@@ -3861,7 +3861,7 @@ class DeregisterImageInput(_SerdeShape):
 class DeregisterImageInputDict(TypedDict, total=False):
     """Dictionary form of `DeregisterImageInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     delete_associated_snapshots: bool | None
     """
@@ -3928,10 +3928,11 @@ class DeregisterInstanceEventNotificationAttributesInputDict(TypedDict, total=Fa
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_tag_attribute: Required[
+    instance_tag_attribute: (
         DeregisterInstanceTagAttributeRequest
         | DeregisterInstanceTagAttributeRequestDict
-    ]
+        | None
+    )
     """Information about the tag keys to deregister."""
 
 @dataclass(kw_only=True)
@@ -5106,7 +5107,7 @@ class DescribeByoipCidrsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    max_results: Required[int]
+    max_results: int | None
     """
     The maximum number of results to return with a single call. To retrieve
     the remaining results, make another call with the returned `nextToken`
@@ -5279,9 +5280,9 @@ class DescribeCapacityBlockExtensionOfferingsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    capacity_block_extension_duration_hours: Required[int]
+    capacity_block_extension_duration_hours: int | None
     """The duration of the Capacity Block extension offering in hours."""
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity reservation to be extended."""
     next_token: str | None
     """The token to use to retrieve the next page of results."""
@@ -5401,7 +5402,7 @@ class DescribeCapacityBlockOfferingsInputDict(TypedDict, total=False):
     """The earliest start date for the Capacity Block offering."""
     end_date_range: datetime | None
     """The latest end date for the Capacity Block offering."""
-    capacity_duration_hours: Required[int]
+    capacity_duration_hours: int | None
     """
     The reservation duration for the Capacity Block, in hours. You must
     specify the duration in 1-day increments up 14 days, and in 7-day
@@ -5795,7 +5796,7 @@ class DescribeCapacityReservationBillingRequestsInputDict(TypedDict, total=False
 
     capacity_reservation_ids: Sequence[str] | None
     """The ID of the Capacity Reservation."""
-    role: Required[str]
+    role: str | None
     """
     Specify one of the following:
 
@@ -6726,7 +6727,7 @@ class DescribeClientVpnAuthorizationRulesInput(_SerdeShape):
 class DescribeClientVpnAuthorizationRulesInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeClientVpnAuthorizationRulesInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     dry_run: bool | None
     """
@@ -6809,7 +6810,7 @@ class DescribeClientVpnConnectionsInput(_SerdeShape):
 class DescribeClientVpnConnectionsInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeClientVpnConnectionsInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -6970,7 +6971,7 @@ class DescribeClientVpnRoutesInput(_SerdeShape):
 class DescribeClientVpnRoutesInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeClientVpnRoutesInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -7057,7 +7058,7 @@ class DescribeClientVpnTargetNetworksInput(_SerdeShape):
 class DescribeClientVpnTargetNetworksInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeClientVpnTargetNetworksInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     association_ids: Sequence[str] | None
     """The IDs of the target network associations."""

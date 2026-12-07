@@ -37,6 +37,8 @@ from smithy_core.interfaces import (
 from smithy_core.interfaces.auth import AuthScheme, AuthSchemeResolver
 from smithy_core.interfaces.identity import IdentityResolver
 from smithy_core.shapes import ShapeID
+from smithy_http.auth.bearer import BearerAuthScheme
+from smithy_http.identity import TokenIdentity, TokenIdentityProperties
 from smithy_http.urllib3 import Urllib3HTTPClient
 
 from ._private.endpoints import BDD
@@ -870,6 +872,10 @@ class _BedrockConfigOverrides(AwsConfigOverrides, total=False):
     auth_scheme_resolver: AuthSchemeResolver | None
     use_dualstack_endpoint: bool | None
     use_fips_endpoint: bool | None
+    token: str | None
+    token_identity_resolver: (
+        IdentityResolver[TokenIdentity, TokenIdentityProperties] | None
+    )
 
 
 @dataclass(kw_only=True, repr=False, init=False)
@@ -937,14 +943,13 @@ class BedrockConfig(AwsConfig):
     aws_session_token: str | None = None
     """The session token used with temporary AWS credentials."""
 
-    user_agent_extra: str | None = None
-    """Additional suffix to be added to the User-Agent header."""
+    token: str | None = None
+    """The bearer token to send along with requests."""
 
-    sdk_ua_app_id: str | None = None
-    """
-    A unique and opaque application ID that is appended to the User-Agent
-    header.
-    """
+    token_identity_resolver: (
+        IdentityResolver[TokenIdentity, TokenIdentityProperties] | None
+    ) = None
+    """Resolves the bearer token."""
 
     _FIELDS: ClassVar[dict[str, FieldSpec]] = {
         "use_dualstack_endpoint": FieldSpec(
@@ -958,8 +963,8 @@ class BedrockConfig(AwsConfig):
         "aws_access_key_id": FieldSpec(default=None),
         "aws_secret_access_key": FieldSpec(default=None),
         "aws_session_token": FieldSpec(default=None),
-        "user_agent_extra": FieldSpec(default=None),
-        "sdk_ua_app_id": FieldSpec(default=None),
+        "token": FieldSpec(default=None),
+        "token_identity_resolver": FieldSpec(default=None),
         **AwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
             default=None, resolver=EndpointUriResolver("bedrock").program
@@ -975,12 +980,18 @@ class BedrockConfig(AwsConfig):
         ),
         "auth_schemes": FieldSpec(
             default_factory=lambda: {
-                ShapeID("aws.auth#sigv4"): SigV4AuthScheme(service="bedrock")
+                ShapeID("aws.auth#sigv4"): SigV4AuthScheme(service="bedrock"),
+                ShapeID("smithy.api#httpBearerAuth"): BearerAuthScheme(),
             }
         ),
         "auth_scheme_resolver": FieldSpec(default_factory=HTTPAuthSchemeResolver),
         "transport": FieldSpec(default_factory=lambda: Urllib3HTTPClient()),
     }
+
+    _SHARED_FIELDS: ClassVar[tuple[str, ...]] = (
+        *AwsConfig._SHARED_FIELDS,
+        "token_identity_resolver",
+    )
 
     def set_auth_scheme(self, scheme: AuthScheme[Any, Any, Any, Any]) -> None:
         """

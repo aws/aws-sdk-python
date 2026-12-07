@@ -14,8 +14,6 @@ _i = "item"
 _RT = "ResourceType"
 _su = "subnet"
 _vp = "vpc"
-_Ke = "Key"
-_Va = "Value"
 _TS = "TagSpecification"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -113,7 +111,6 @@ _NGAa = "NatGatewayAddresses"
 _NGASa = "NatGatewayAddressSet"
 _nGAS = "natGatewayAddressSet"
 _ASCI = "ApplicationStatusCheckId"
-_CTKVRP = "CustomTagKeyValueRequestPair"
 _CKVPRS = "CustomKeyValuePairRequestSet"
 _AASCI = "AssociateApplicationStatusCheckInput"
 _cAASCR = "com.amazonaws.ec2#AssociateApplicationStatusCheckRequest"
@@ -420,6 +417,7 @@ _gIr = "groupId"
 _smith = "smithy.api#sensitive"
 _GN = "GroupName"
 _gN = "groupName"
+_pre = "prefix"
 _Ten = "Tenancy"
 _ten = "tenancy"
 _CPIo = "CoipPoolId"
@@ -440,8 +438,9 @@ _SDp = "SpreadDomain"
 _sDp = "spreadDomain"
 _HRGA = "HostResourceGroupArn"
 _hRGA = "hostResourceGroupArn"
-_ue = "uefi"
 _ORper = "OperatorRequest"
+_SCRT = "SubnetCidrReservationType"
+_expl = "explicit"
 _FSRSC = "FastSnapshotRestoreStateCode"
 _opt = "optimizing"
 _pCr = "productCodes"
@@ -453,24 +452,10 @@ _x______________________________________________________ = "x86_64"
 _arm = "arm64"
 _xm____________ = "x86_64_mac"
 _am______ = "arm64_mac"
-_BMV = "BootModeValues"
-_lb__ = "legacy_bios"
-_lb___ = "legacy-bios"
-_up__ = "uefi_preferred"
-_up___ = "uefi-preferred"
 _SISL = "SnapshotIdStringList"
 _FCAPAIL = "FlexCostAllocationPolicyAssociationIdList"
 _SAN = "SnapshotAttributeName"
 _cVP = "createVolumePermission"
-
-CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR: StaticSchema = (
-    18,
-    n0,
-    _CTKVRP,
-    0,
-    (_Ke, _Va),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
 
 CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
     16,
@@ -478,7 +463,7 @@ CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
     _CKVPRS,
     0,
     (_me,),
-    ((CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
+    ((lambda: schemas.CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
 )
 
 ASSOCIATE_APPLICATION_STATUS_CHECK_INPUT: StaticSchema = (
@@ -1676,6 +1661,15 @@ OPERATOR_REQUEST: StaticSchema = (
     ((lambda: schemas.STRING, 0),),
 )
 
+SUBNET_CIDR_RESERVATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _SCRT,
+    0,
+    (_pre, _expl),
+    ((-1, {_sV: _pre}), (-1, {_sV: _expl})),
+)
+
 FAST_SNAPSHOT_RESTORE_STATE_CODE: StaticSchema = (
     14,
     n0,
@@ -1726,15 +1720,6 @@ ARCHITECTURE_VALUES: StaticSchema = (
         (-1, {_sV: _xm____________}),
         (-1, {_sV: _am______}),
     ),
-)
-
-BOOT_MODE_VALUES: StaticSchema = (
-    14,
-    n0,
-    _BMV,
-    0,
-    (_lb__, _ue, _up__),
-    ((-1, {_sV: _lb___}), (-1, {_sV: _ue}), (-1, {_sV: _up___})),
 )
 
 SNAPSHOT_ID_STRING_LIST: StaticSchema = (

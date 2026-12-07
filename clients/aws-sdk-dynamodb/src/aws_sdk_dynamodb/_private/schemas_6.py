@@ -25,15 +25,15 @@ _PE = "ProjectionExpression"
 _M = "Message"
 _RICM = "ReturnItemCollectionMetrics"
 _CT = "ClientToken"
-_smi = "smithy.api#default"
+_smit = "smithy.api#default"
 _SB = "S3Bucket"
 _SBO = "S3BucketOwner"
 _SPr = "S3Prefix"
 _SSA = "S3SseAlgorithm"
 _SSKKI = "S3SseKmsKeyId"
-_smit = "smithy.api#input"
+_smith = "smithy.api#input"
 _sP = "smithy.rules#contextParam"
-_smith = "smithy.api#output"
+_smithy = "smithy.api#output"
 _CRT = "ClientRequestToken"
 _CO = "ComparisonOperator"
 _COo = "ConditionalOperator"
@@ -167,7 +167,7 @@ EXPORT_TABLE_TO_POINT_IN_TIME_INPUT: StaticSchema = (
     18,
     n0,
     _ETTPITI,
-    {_smit: None},
+    {_smith: None},
     (_TA, _ETx, _CT, _SB, _SBO, _SPr, _SSA, _SSKKI, _EF, _ETxp, _IES, _FS),
     (
         (
@@ -192,7 +192,7 @@ EXPORT_TABLE_TO_POINT_IN_TIME_OUTPUT: StaticSchema = (
     18,
     n0,
     _ETTPITO,
-    {_smith: None},
+    {_smithy: None},
     (_EDx,),
     ((lambda: schemas.EXPORT_DESCRIPTION, 0),),
 )
@@ -298,7 +298,7 @@ BATCH_EXECUTE_STATEMENT_INPUT: StaticSchema = (
     18,
     n0,
     _BESI,
-    {_smit: None},
+    {_smith: None},
     (_State, _RCC),
     ((PARTI_QL_BATCH_REQUEST, 1), (lambda: schemas.RETURN_CONSUMED_CAPACITY, 0)),
 )
@@ -307,7 +307,7 @@ BATCH_EXECUTE_STATEMENT_OUTPUT: StaticSchema = (
     18,
     n0,
     _BESO,
-    {_smith: None},
+    {_smithy: None},
     (_Res, _CC),
     (
         (lambda: PARTI_QL_BATCH_RESPONSE, 0),
@@ -342,7 +342,7 @@ EXECUTE_TRANSACTION_INPUT: StaticSchema = (
     18,
     n0,
     _ETI,
-    {_smit: None},
+    {_smith: None},
     (_TSr, _CRT, _RCC),
     (
         (PARAMETERIZED_STATEMENTS, 1),
@@ -355,7 +355,7 @@ EXECUTE_TRANSACTION_OUTPUT: StaticSchema = (
     18,
     n0,
     _ETO,
-    {_smith: None},
+    {_smithy: None},
     (_Res, _CC),
     ((ITEM_RESPONSE_LIST, 0), (lambda: schemas.CONSUMED_CAPACITY_MULTIPLE, 0)),
 )
@@ -392,7 +392,7 @@ SEARCH_VECTORS_OUTPUT: StaticSchema = (
     18,
     n0,
     _SVO,
-    {_smith: None},
+    {_smithy: None},
     (_CC, _SR),
     ((lambda: schemas.VECTOR_CAPACITY, 0), (SEARCH_RESULT_LIST, 0)),
 )
@@ -401,7 +401,7 @@ SEARCH_VECTORS_INPUT: StaticSchema = (
     18,
     n0,
     _SVI,
-    {_smit: None},
+    {_smith: None},
     (_TN, _IN, _RCC, _EAN, _EAV, _PE, _SV, _SCE, _TKo),
     (
         (
@@ -447,7 +447,7 @@ TRANSACT_GET_ITEMS_OUTPUT: StaticSchema = (
     18,
     n0,
     _TGIO,
-    {_smith: None},
+    {_smithy: None},
     (_CC, _Res),
     ((lambda: schemas.CONSUMED_CAPACITY_MULTIPLE, 0), (ITEM_RESPONSE_LIST, 0)),
 )
@@ -456,7 +456,7 @@ TRANSACT_GET_ITEMS_INPUT: StaticSchema = (
     18,
     n0,
     _TGII,
-    {_smit: None},
+    {_smith: None},
     (_TIr, _RCC),
     ((TRANSACT_GET_ITEM_LIST, 1), (lambda: schemas.RETURN_CONSUMED_CAPACITY, 0)),
 )
@@ -500,7 +500,7 @@ BATCH_GET_ITEM_INPUT: StaticSchema = (
     18,
     n0,
     _BGII,
-    {_smit: None},
+    {_smith: None},
     (_RIe, _RCC),
     ((BATCH_GET_REQUEST_MAP, 1), (lambda: schemas.RETURN_CONSUMED_CAPACITY, 0)),
 )
@@ -509,7 +509,7 @@ BATCH_GET_ITEM_OUTPUT: StaticSchema = (
     18,
     n0,
     _BGIO,
-    {_smith: None},
+    {_smithy: None},
     (_Res, _UK, _CC),
     (
         (lambda: schemas.BATCH_GET_RESPONSE_MAP, 0),
@@ -557,7 +557,7 @@ TRANSACT_WRITE_ITEMS_OUTPUT: StaticSchema = (
     18,
     n0,
     _TWIO,
-    {_smith: None},
+    {_smithy: None},
     (_CC, _ICM),
     (
         (lambda: schemas.CONSUMED_CAPACITY_MULTIPLE, 0),
@@ -569,7 +569,7 @@ TRANSACT_WRITE_ITEMS_INPUT: StaticSchema = (
     18,
     n0,
     _TWII,
-    {_smit: None},
+    {_smith: None},
     (_TIr, _RCC, _RICM, _CRT),
     (
         (lambda: TRANSACT_WRITE_ITEM_LIST, 1),
@@ -691,7 +691,7 @@ DELETE_ITEM_OUTPUT: StaticSchema = (
     18,
     n0,
     _DIOe,
-    {_smith: None},
+    {_smithy: None},
     (_At, _CC, _ICM),
     (
         (lambda: schemas.ATTRIBUTE_MAP, 0),
@@ -704,7 +704,7 @@ DELETE_ITEM_INPUT: StaticSchema = (
     18,
     n0,
     _DIIe,
-    {_smit: None},
+    {_smith: None},
     (_TN, _K, _Exp, _COo, _RVe, _RCC, _RICM, _CE, _EAN, _EAV, _RVOCCF),
     (
         (
@@ -758,7 +758,7 @@ PUT_ITEM_OUTPUT: StaticSchema = (
     18,
     n0,
     _PIOu,
-    {_smith: None},
+    {_smithy: None},
     (_At, _CC, _ICM),
     (
         (lambda: schemas.ATTRIBUTE_MAP, 0),
@@ -771,7 +771,7 @@ PUT_ITEM_INPUT: StaticSchema = (
     18,
     n0,
     _PII,
-    {_smit: None},
+    {_smith: None},
     (_TN, _It, _Exp, _RVe, _RCC, _RICM, _COo, _CE, _EAN, _EAV, _RVOCCF),
     (
         (
@@ -816,12 +816,12 @@ QUERY_OUTPUT: StaticSchema = (
     18,
     n0,
     _QO,
-    {_smith: None},
+    {_smithy: None},
     (_Ite, _Cou, _SC, _LEK, _CC),
     (
         (lambda: schemas.ITEM_LIST, 0),
-        (lambda: schemas.INTEGER, {_smi: 0}),
-        (lambda: schemas.INTEGER, {_smi: 0}),
+        (lambda: schemas.INTEGER, {_smit: 0}),
+        (lambda: schemas.INTEGER, {_smit: 0}),
         (lambda: schemas.KEY, 0),
         (lambda: schemas.CONSUMED_CAPACITY, 0),
     ),
@@ -831,7 +831,7 @@ QUERY_INPUT: StaticSchema = (
     18,
     n0,
     _QI,
-    {_smit: None},
+    {_smith: None},
     (
         _TN,
         _IN,
@@ -896,12 +896,12 @@ SCAN_OUTPUT: StaticSchema = (
     18,
     n0,
     _SO,
-    {_smith: None},
+    {_smithy: None},
     (_Ite, _Cou, _SC, _LEK, _CC),
     (
         (lambda: schemas.ITEM_LIST, 0),
-        (lambda: schemas.INTEGER, {_smi: 0}),
-        (lambda: schemas.INTEGER, {_smi: 0}),
+        (lambda: schemas.INTEGER, {_smit: 0}),
+        (lambda: schemas.INTEGER, {_smit: 0}),
         (lambda: schemas.KEY, 0),
         (lambda: schemas.CONSUMED_CAPACITY, 0),
     ),
@@ -911,7 +911,7 @@ SCAN_INPUT: StaticSchema = (
     18,
     n0,
     _SI,
-    {_smit: None},
+    {_smith: None},
     (
         _TN,
         _IN,
@@ -974,7 +974,7 @@ UPDATE_ITEM_OUTPUT: StaticSchema = (
     18,
     n0,
     _UIO,
-    {_smith: None},
+    {_smithy: None},
     (_At, _CC, _ICM),
     (
         (lambda: schemas.ATTRIBUTE_MAP, 0),
@@ -987,7 +987,7 @@ UPDATE_ITEM_INPUT: StaticSchema = (
     18,
     n0,
     _UII,
-    {_smit: None},
+    {_smith: None},
     (_TN, _K, _AU, _Exp, _COo, _RVe, _RCC, _RICM, _UE, _CE, _EAN, _EAV, _RVOCCF),
     (
         (
@@ -1063,7 +1063,7 @@ BATCH_WRITE_ITEM_INPUT: StaticSchema = (
     18,
     n0,
     _BWII,
-    {_smit: None},
+    {_smith: None},
     (_RIe, _RCC, _RICM),
     (
         (BATCH_WRITE_ITEM_REQUEST_MAP, 1),
@@ -1076,7 +1076,7 @@ BATCH_WRITE_ITEM_OUTPUT: StaticSchema = (
     18,
     n0,
     _BWIO,
-    {_smith: None},
+    {_smithy: None},
     (_UI, _ICM, _CC),
     (
         (BATCH_WRITE_ITEM_REQUEST_MAP, 0),

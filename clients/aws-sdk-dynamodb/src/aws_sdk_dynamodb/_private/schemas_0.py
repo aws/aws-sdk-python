@@ -204,10 +204,12 @@ _r = "reason"
 _re = "resource"
 _TRL = "ThrottlingReasonList"
 _ACTIVE = "ACTIVE"
-_SA = "StreamArn"
-_GTNFE = "GlobalTableNotFoundException"
-_DS = "DestinationStatus"
-_EF_ = "ENABLE_FAILED"
+_DELETING = "DELETING"
+_IEC = "INACCESSIBLE_ENCRYPTION_CREDENTIALS"
+_ARCHIVING = "ARCHIVING"
+_ARCHIVED = "ARCHIVED"
+_RNA = "REPLICATION_NOT_AUTHORIZED"
+_TS = "TableStatus"
 
 APPROXIMATE_CREATION_DATE_TIME_PRECISION: StaticSchema = (
     14,
@@ -963,29 +965,20 @@ THROTTLING_REASON_LIST: StaticSchema = (
     ((THROTTLING_REASON, 0),),
 )
 
-STREAM_ARN: StaticSchema = (3, n0, _SA, 0)
-
-GLOBAL_TABLE_NOT_FOUND_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _GTNFE,
-    {_sm: _c},
-    (_me,),
-    ((ERROR_MESSAGE, 0),),
-)
-
-DESTINATION_STATUS: StaticSchema = (
+TABLE_STATUS: StaticSchema = (
     14,
     n0,
-    _DS,
+    _TS,
     0,
-    (_ENABLING, _ACTIVE, _DISABLING, _DISABLED, _EF_, _UPDATING),
+    (_CREATING, _UPDATING, _DELETING, _ACTIVE, _IEC, _ARCHIVING, _ARCHIVED, _RNA),
     (
-        (-1, {_sV: _ENABLING}),
-        (-1, {_sV: _ACTIVE}),
-        (-1, {_sV: _DISABLING}),
-        (-1, {_sV: _DISABLED}),
-        (-1, {_sV: _EF_}),
+        (-1, {_sV: _CREATING}),
         (-1, {_sV: _UPDATING}),
+        (-1, {_sV: _DELETING}),
+        (-1, {_sV: _ACTIVE}),
+        (-1, {_sV: _IEC}),
+        (-1, {_sV: _ARCHIVING}),
+        (-1, {_sV: _ARCHIVED}),
+        (-1, {_sV: _RNA}),
     ),
 )

@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -275,7 +275,7 @@ class AcceptAddressTransferInput(_SerdeShape):
 class AcceptAddressTransferInputDict(TypedDict, total=False):
     """Dictionary form of `AcceptAddressTransferInput`."""
 
-    address: Required[str]
+    address: str | None
     """The Elastic IP address you are accepting for transfer."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """
@@ -331,7 +331,7 @@ class AcceptCapacityReservationBillingOwnershipInputDict(TypedDict, total=False)
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation for which to accept the request."""
 
 @dataclass(kw_only=True)
@@ -380,7 +380,7 @@ class AcceptReservedInstancesExchangeQuoteInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    reserved_instance_ids: Required[Sequence[str]]
+    reserved_instance_ids: Sequence[str] | None
     """
     The IDs of the Convertible Reserved Instances to exchange for another
     Convertible Reserved Instance of the same or higher value.
@@ -424,7 +424,7 @@ class AcceptTransitGatewayClientVpnAttachmentInput(_SerdeShape):
 class AcceptTransitGatewayClientVpnAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `AcceptTransitGatewayClientVpnAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the Transit Gateway attachment."""
     dry_run: bool | None
     """
@@ -528,7 +528,7 @@ class AcceptTransitGatewayPeeringAttachmentInput(_SerdeShape):
 class AcceptTransitGatewayPeeringAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `AcceptTransitGatewayPeeringAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the transit gateway attachment."""
     dry_run: bool | None
     """
@@ -569,7 +569,7 @@ class AcceptTransitGatewaySseConnectAttachmentInput(_SerdeShape):
 class AcceptTransitGatewaySseConnectAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `AcceptTransitGatewaySseConnectAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the SSE Connect attachment to accept."""
     dry_run: bool | None
     """
@@ -610,7 +610,7 @@ class AcceptTransitGatewayVpcAttachmentInput(_SerdeShape):
 class AcceptTransitGatewayVpcAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `AcceptTransitGatewayVpcAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
     dry_run: bool | None
     """
@@ -673,9 +673,9 @@ class AcceptVpcEndpointConnectionsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    service_id: Required[str]
+    service_id: str | None
     """The ID of the VPC endpoint service."""
-    vpc_endpoint_ids: Required[Sequence[str]]
+    vpc_endpoint_ids: Sequence[str] | None
     """
     The IDs of the interface VPC endpoints.
 
@@ -735,7 +735,7 @@ class AcceptVpcPeeringConnectionInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_peering_connection_id: Required[str]
+    vpc_peering_connection_id: str | None
     """
     The ID of the VPC peering connection. You must specify this parameter in
     the request.
@@ -1164,7 +1164,7 @@ class AddPrefixListEntry(_SerdeShape):
 class AddPrefixListEntryDict(TypedDict, total=False):
     """Dictionary form of `AddPrefixListEntry`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """The CIDR block."""
     description: str | None
     """
@@ -1320,7 +1320,7 @@ class AdvertiseByoipCidrInput(_SerdeShape):
 class AdvertiseByoipCidrInputDict(TypedDict, total=False):
     """Dictionary form of `AdvertiseByoipCidrInput`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """
     The address range, in CIDR notation. This must be the exact range that
     you provisioned. You can't advertise only a portion of the provisioned
@@ -1821,7 +1821,7 @@ class AllocateIpamPoolCidrInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the IPAM pool from which you would like to allocate a CIDR."""
     cidr: str | None
     """
@@ -2460,11 +2460,11 @@ class ApplySecurityGroupsToClientVpnTargetNetworkInput(_SerdeShape):
 class ApplySecurityGroupsToClientVpnTargetNetworkInputDict(TypedDict, total=False):
     """Dictionary form of `ApplySecurityGroupsToClientVpnTargetNetworkInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC in which the associated target network is located."""
-    security_group_ids: Required[Sequence[str]]
+    security_group_ids: Sequence[str] | None
     """
     The IDs of the security groups to apply to the associated target
     network. Up to 5 security groups can be applied to an associated target
@@ -2549,9 +2549,9 @@ class AsnAuthorizationContext(_SerdeShape):
 class AsnAuthorizationContextDict(TypedDict, total=False):
     """Dictionary form of `AsnAuthorizationContext`."""
 
-    message: Required[str]
+    message: str | None
     """The authorization context's message."""
-    signature: Required[str]
+    signature: str | None
     """The authorization context's signature."""
 
 class AsnState(UnknownEnumMixin, StrEnum):
@@ -2615,7 +2615,7 @@ class AssignIpv6AddressesInputDict(TypedDict, total=False):
     One or more IPv6 prefixes assigned to the network interface. You can't
     use this option if you use the `Ipv6PrefixCount` option.
     """
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     ipv6_addresses: Sequence[str] | None
     """
@@ -2707,7 +2707,7 @@ class AssignPrivateIpAddressesInputDict(TypedDict, total=False):
     assigns to the network interface. You can't use this option if you use
     the `Ipv4 Prefixes` option.
     """
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     private_ip_addresses: Sequence[str] | None
     """
@@ -2776,7 +2776,7 @@ class AssignPrivateNatGatewayAddressInput(_SerdeShape):
 class AssignPrivateNatGatewayAddressInputDict(TypedDict, total=False):
     """Dictionary form of `AssignPrivateNatGatewayAddressInput`."""
 
-    nat_gateway_id: Required[str]
+    nat_gateway_id: str | None
     """The ID of the NAT gateway."""
     private_ip_addresses: Sequence[str] | None
     """
@@ -2949,7 +2949,7 @@ class AssociateApplicationStatusCheckInput(_SerdeShape):
 class AssociateApplicationStatusCheckInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateApplicationStatusCheckInput`."""
 
-    application_status_check_id: Required[str]
+    application_status_check_id: str | None
     """The ID of the application status check to associate."""
     target_tag_associations: (
         Sequence[CustomTagKeyValueRequestPair | CustomTagKeyValueRequestPairDict] | None
@@ -3023,9 +3023,9 @@ class AssociateCapacityReservationBillingOwnerInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation."""
-    unused_reservation_billing_owner_id: Required[str]
+    unused_reservation_billing_owner_id: str | None
     """The ID of the consumer account to which to assign billing."""
 
 @dataclass(kw_only=True)
@@ -3087,7 +3087,7 @@ class AssociateClientVpnTargetNetworkInput(_SerdeShape):
 class AssociateClientVpnTargetNetworkInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateClientVpnTargetNetworkInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     subnet_id: str | None
     """
@@ -3163,12 +3163,12 @@ class AssociateDhcpOptionsInput(_SerdeShape):
 class AssociateDhcpOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateDhcpOptionsInput`."""
 
-    dhcp_options_id: Required[str]
+    dhcp_options_id: str | None
     """
     The ID of the DHCP options set, or `default` to associate no DHCP
     options with the VPC.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
     dry_run: bool | None
     """
@@ -3259,9 +3259,9 @@ class AssociateEnclaveCertificateIamRoleInput(_SerdeShape):
 class AssociateEnclaveCertificateIamRoleInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateEnclaveCertificateIamRoleInput`."""
 
-    certificate_arn: Required[str]
+    certificate_arn: str | None
     """The ARN of the ACM certificate with which to associate the IAM role."""
-    role_arn: Required[str]
+    role_arn: str | None
     """
     The ARN of the IAM role to associate with the ACM certificate. You can
     associate up to 16 IAM roles with an ACM certificate.
@@ -3311,11 +3311,11 @@ class AssociateIamInstanceProfileInput(_SerdeShape):
 class AssociateIamInstanceProfileInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateIamInstanceProfileInput`."""
 
-    iam_instance_profile: Required[
-        IamInstanceProfileSpecification | IamInstanceProfileSpecificationDict
-    ]
+    iam_instance_profile: (
+        IamInstanceProfileSpecification | IamInstanceProfileSpecificationDict | None
+    )
     """The IAM instance profile."""
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
 
 @dataclass(kw_only=True)
@@ -3358,12 +3358,13 @@ class AssociateInstanceEventWindowInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_event_window_id: Required[str]
+    instance_event_window_id: str | None
     """The ID of the event window."""
-    association_target: Required[
+    association_target: (
         InstanceEventWindowAssociationRequest
         | InstanceEventWindowAssociationRequestDict
-    ]
+        | None
+    )
     """One or more targets associated with the specified event window."""
 
 @dataclass(kw_only=True)
@@ -3406,9 +3407,9 @@ class AssociateIpamByoasnInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    asn: Required[str]
+    asn: str | None
     """A public 2-byte or 4-byte ASN."""
-    cidr: Required[str]
+    cidr: str | None
     """The BYOIP CIDR you want to associate with an ASN."""
 
 @dataclass(kw_only=True)
@@ -3459,9 +3460,9 @@ class AssociateIpamResourceDiscoveryInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """An IPAM ID."""
-    ipam_resource_discovery_id: Required[str]
+    ipam_resource_discovery_id: str | None
     """A resource discovery ID."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """Tag specifications."""
@@ -3513,7 +3514,7 @@ class AssociateKmsKeyIdInputDict(TypedDict, total=False):
 
     snapshot_id: str | None
     """The ID of the Amazon EBS snapshot."""
-    kms_key_id: Required[str]
+    kms_key_id: str | None
     """
     The ID, alias, or ARN of the KMS key to associate with the snapshot. You
     can specify a key ID, key alias, key ARN, or alias ARN.
@@ -3586,9 +3587,9 @@ class AssociateNatGatewayAddressInput(_SerdeShape):
 class AssociateNatGatewayAddressInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateNatGatewayAddressInput`."""
 
-    nat_gateway_id: Required[str]
+    nat_gateway_id: str | None
     """The ID of the NAT gateway."""
-    allocation_ids: Required[Sequence[str]]
+    allocation_ids: Sequence[str] | None
     """
     The allocation IDs of EIPs that you want to associate with your NAT
     gateway.
@@ -3688,7 +3689,7 @@ class AssociateNetworkingFlexCostAllocationPolicyInput(_SerdeShape):
 class AssociateNetworkingFlexCostAllocationPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateNetworkingFlexCostAllocationPolicyInput`."""
 
-    fca_policy_id: Required[str]
+    fca_policy_id: str | None
     """
     The ID of the flex cost allocation policy to associate. This parameter
     is required.
@@ -3774,9 +3775,9 @@ class AssociateRouteServerInput(_SerdeShape):
 class AssociateRouteServerInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateRouteServerInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The unique identifier for the route server to be associated."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC to associate with the route server."""
     dry_run: bool | None
     """
@@ -3842,7 +3843,7 @@ class AssociateRouteTableInputDict(TypedDict, total=False):
     """
     subnet_id: str | None
     """The ID of the subnet."""
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the route table."""
 
 @dataclass(kw_only=True)
@@ -3883,9 +3884,9 @@ class AssociateSecurityGroupVpcInput(_SerdeShape):
 class AssociateSecurityGroupVpcInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateSecurityGroupVpcInput`."""
 
-    group_id: Required[str]
+    group_id: str | None
     """A security group ID."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """A VPC ID."""
     dry_run: bool | None
     """
@@ -3929,7 +3930,7 @@ class AssociateSubnetCidrBlockInputDict(TypedDict, total=False):
     """An IPv6 IPAM pool ID."""
     ipv6_netmask_length: int | None
     """An IPv6 netmask length."""
-    subnet_id: Required[str]
+    subnet_id: str | None
     """The ID of your subnet."""
     ipv6_cidr_block: str | None
     """The IPv6 CIDR block for your subnet."""
@@ -3977,14 +3978,14 @@ class AssociateTransitGatewayMulticastDomainInput(_SerdeShape):
 class AssociateTransitGatewayMulticastDomainInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateTransitGatewayMulticastDomainInput`."""
 
-    transit_gateway_multicast_domain_id: Required[str]
+    transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """
     The ID of the transit gateway attachment to associate with the transit
     gateway multicast domain.
     """
-    subnet_ids: Required[Sequence[str]]
+    subnet_ids: Sequence[str] | None
     """
     The IDs of the subnets to associate with the transit gateway multicast
     domain.
@@ -4036,12 +4037,12 @@ class AssociateTransitGatewayPolicyTableInput(_SerdeShape):
 class AssociateTransitGatewayPolicyTableInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateTransitGatewayPolicyTableInput`."""
 
-    transit_gateway_policy_table_id: Required[str]
+    transit_gateway_policy_table_id: str | None
     """
     The ID of the transit gateway policy table to associate with the transit
     gateway attachment.
     """
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """
     The ID of the transit gateway attachment to associate with the policy
     table.
@@ -4090,9 +4091,9 @@ class AssociateTransitGatewayRouteTableInput(_SerdeShape):
 class AssociateTransitGatewayRouteTableInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateTransitGatewayRouteTableInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
     dry_run: bool | None
     """
@@ -4147,9 +4148,9 @@ class AssociateTrunkInterfaceInput(_SerdeShape):
 class AssociateTrunkInterfaceInputDict(TypedDict, total=False):
     """Dictionary form of `AssociateTrunkInterfaceInput`."""
 
-    branch_interface_id: Required[str]
+    branch_interface_id: str | None
     """The ID of the branch network interface."""
-    trunk_interface_id: Required[str]
+    trunk_interface_id: str | None
     """The ID of the trunk network interface."""
     vlan_id: int | None
     """The ID of the VLAN. This applies to the VLAN protocol."""
@@ -4318,7 +4319,7 @@ class AssociateVpcCidrBlockInputDict(TypedDict, total=False):
     IPAM?](https://docs.aws.amazon.com/vpc/latest/ipam/what-is-it-ipam.html)
     in the *Amazon VPC IPAM User Guide*.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
     amazon_provided_ipv6_cidr_block: bool | None
     """
@@ -4387,12 +4388,12 @@ class AthenaIntegration(_SerdeShape):
 class AthenaIntegrationDict(TypedDict, total=False):
     """Dictionary form of `AthenaIntegration`."""
 
-    integration_result_s3_destination_arn: Required[str]
+    integration_result_s3_destination_arn: str | None
     """
     The location in Amazon S3 to store the generated CloudFormation
     template.
     """
-    partition_load_frequency: Required[str]
+    partition_load_frequency: str | None
     """The schedule for adding new partitions to the table."""
     partition_start_date: datetime | None
     """The start date for the partition."""
@@ -4430,11 +4431,11 @@ class AttachClassicLinkVpcInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the EC2-Classic instance."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the ClassicLink-enabled VPC."""
-    groups: Required[Sequence[str]]
+    groups: Sequence[str] | None
     """
     The IDs of the security groups. You cannot specify security groups from
     a different VPC.
@@ -4480,9 +4481,9 @@ class AttachImageWatermarkInput(_SerdeShape):
 class AttachImageWatermarkInputDict(TypedDict, total=False):
     """Dictionary form of `AttachImageWatermarkInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
-    watermark_name: Required[str]
+    watermark_name: str | None
     """
     The name for the watermark. Combined with the caller's account ID to
     form the `WatermarkKey` (`accountId:watermarkName`).
@@ -4542,9 +4543,9 @@ class AttachInternetGatewayInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    internet_gateway_id: Required[str]
+    internet_gateway_id: str | None
     """The ID of the internet gateway."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
 
 @dataclass(kw_only=True)
@@ -4664,11 +4665,11 @@ class AttachNetworkInterfaceInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
-    device_index: Required[int]
+    device_index: int | None
     """The index of the device for the network interface attachment."""
 
 @dataclass(kw_only=True)
@@ -4714,9 +4715,9 @@ class AttachVerifiedAccessTrustProviderInput(_SerdeShape):
 class AttachVerifiedAccessTrustProviderInputDict(TypedDict, total=False):
     """Dictionary form of `AttachVerifiedAccessTrustProviderInput`."""
 
-    verified_access_instance_id: Required[str]
+    verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
-    verified_access_trust_provider_id: Required[str]
+    verified_access_trust_provider_id: str | None
     """The ID of the Verified Access trust provider."""
     client_token: str | None
     """
@@ -4779,11 +4780,11 @@ class AttachVolumeInput(_SerdeShape):
 class AttachVolumeInputDict(TypedDict, total=False):
     """Dictionary form of `AttachVolumeInput`."""
 
-    device: Required[str]
+    device: str | None
     """The device name (for example, `/dev/sdh` or `xvdh`)."""
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
-    volume_id: Required[str]
+    volume_id: str | None
     """
     The ID of the EBS volume. The volume and instance must be within the
     same Availability Zone.
@@ -4908,9 +4909,9 @@ class AttachVpnGatewayInput(_SerdeShape):
 class AttachVpnGatewayInputDict(TypedDict, total=False):
     """Dictionary form of `AttachVpnGatewayInput`."""
 
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
-    vpn_gateway_id: Required[str]
+    vpn_gateway_id: str | None
     """The ID of the virtual private gateway."""
     dry_run: bool | None
     """
@@ -5054,9 +5055,9 @@ class AuthorizeClientVpnIngressInput(_SerdeShape):
 class AuthorizeClientVpnIngressInputDict(TypedDict, total=False):
     """Dictionary form of `AuthorizeClientVpnIngressInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
-    target_network_cidr: Required[str]
+    target_network_cidr: str | None
     """
     The IPv4 address range, in CIDR notation, of the network for which
     access is being authorized.
@@ -5147,7 +5148,7 @@ class AuthorizeSecurityGroupEgressInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    group_id: Required[str]
+    group_id: str | None
     """The ID of the security group."""
     source_security_group_name: str | None
     """Not supported. Use IP permissions instead."""
@@ -5802,9 +5803,9 @@ class BatchModifyIpamRoutingPolicyRegistrationsInputDict(TypedDict, total=False)
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association."""
-    delta_json: Required[str]
+    delta_json: str | None
     """The batch modifications to apply, in JSON format."""
     force: bool | None
     """
@@ -6014,13 +6015,13 @@ class BundleInstanceInput(_SerdeShape):
 class BundleInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `BundleInstanceInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """
     The ID of the instance to bundle.
 
     Default: None
     """
-    storage: Required[Storage | StorageDict]
+    storage: Storage | StorageDict | None
     """
     The bucket in which to store the AMI. You can specify a bucket that you
     already own or a new bucket that Amazon EC2 creates on your behalf. If
@@ -6233,7 +6234,7 @@ class CancelBundleTaskInput(_SerdeShape):
 class CancelBundleTaskInputDict(TypedDict, total=False):
     """Dictionary form of `CancelBundleTaskInput`."""
 
-    bundle_id: Required[str]
+    bundle_id: str | None
     """The ID of the bundle task."""
     dry_run: bool | None
     """
@@ -6290,7 +6291,7 @@ class CancelCapacityReservationFleetsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    capacity_reservation_fleet_ids: Required[Sequence[str]]
+    capacity_reservation_fleet_ids: Sequence[str] | None
     """The IDs of the Capacity Reservation Fleets to cancel."""
 
 @dataclass(kw_only=True)
@@ -6350,7 +6351,7 @@ class CancelCapacityReservationInput(_SerdeShape):
 class CancelCapacityReservationInputDict(TypedDict, total=False):
     """Dictionary form of `CancelCapacityReservationInput`."""
 
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation to be cancelled."""
     dry_run: bool | None
     """
@@ -6414,7 +6415,7 @@ class CancelConversionTaskInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    conversion_task_id: Required[str]
+    conversion_task_id: str | None
     """The ID of the conversion task."""
     reason_message: str | None
     """The reason for canceling the conversion task."""
@@ -6455,7 +6456,7 @@ class CancelDeclarativePoliciesReportInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    report_id: Required[str]
+    report_id: str | None
     """The ID of the report."""
 
 @dataclass(kw_only=True)
@@ -6485,7 +6486,7 @@ class CancelExportTaskInput(_SerdeShape):
 class CancelExportTaskInputDict(TypedDict, total=False):
     """Dictionary form of `CancelExportTaskInput`."""
 
-    export_task_id: Required[str]
+    export_task_id: str | None
     """
     The ID of the export task. This is the ID returned by the
     `CreateInstanceExportTask` and `ExportImage` operations.
@@ -6520,7 +6521,7 @@ class CancelImageLaunchPermissionInput(_SerdeShape):
 class CancelImageLaunchPermissionInputDict(TypedDict, total=False):
     """Dictionary form of `CancelImageLaunchPermissionInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI that was shared with your Amazon Web Services account."""
     dry_run: bool | None
     """

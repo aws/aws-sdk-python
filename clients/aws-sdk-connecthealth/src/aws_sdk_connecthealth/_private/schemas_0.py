@@ -39,10 +39,11 @@ _smit = "smithy.api#output"
 _su = "subscription"
 _ISE = "InternalServerException"
 _se = "server"
+_smith = "smithy.api#retryable"
 _RNFE = "ResourceNotFoundException"
 _VE = "ValidationException"
 _AS = "ActivateSubscription"
-_smith = "smithy.api#http"
+_smithy = "smithy.api#http"
 _EM = "ErrorMessage"
 _U = "Uri"
 _PSAGS = "PostStreamArtifactGenerationStatus"
@@ -60,7 +61,7 @@ _AO = "AudioOffset"
 _BSS = "BoundedSafeString"
 _CI = "ChecklistId"
 _CIK = "ChecklistItemKey"
-_smithy = "smithy.api#sensitive"
+_smithya = "smithy.api#sensitive"
 _CIS = "ChecklistItemStatus"
 _DISCUSSED = "DISCUSSED"
 _PD = "PARTIALLY_DISCUSSED"
@@ -217,7 +218,7 @@ ACTIVATE_SUBSCRIPTION: StaticOperationSchema = (
     n0,
     _AS,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/domains/{domainId}/subscriptions/{subscriptionId}/activate",
@@ -268,7 +269,7 @@ INTERNAL_SERVER_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ISE,
-    {_s: _se, _sE: 500},
+    {_s: _se, _sE: 500, _smith: None},
     (_m,),
     ((3, 0),),
 )
@@ -535,7 +536,7 @@ CREATE_DATASET: StaticOperationSchema = (
     n0,
     _CD,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {"code": 201, "method": "POST", "uri": "/domains/{domainId}/datasets"}
         )
     },
@@ -583,7 +584,14 @@ SERVICE_QUOTA_EXCEEDED_EXCEPTION: StaticSchema = (
     ((3, 0),),
 )
 
-THROTTLING_EXCEPTION: StaticSchema = (18, n0, _TE, {_s: _c, _sE: 429}, (_m,), ((3, 0),))
+THROTTLING_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _TE,
+    {_s: _c, _sE: 429, _smith: MappingProxyType({"throttling": True})},
+    (_m,),
+    ((3, 0),),
+)
 
 KMS_KEY_ARN: StaticSchema = (3, n0, _KKA, 0)
 
@@ -641,7 +649,7 @@ CREATE_DOMAIN: StaticOperationSchema = (
     23,
     n0,
     _CDr,
-    {_smith: MappingProxyType({"method": "POST", "uri": "/domain", "code": 201})},
+    {_smithy: MappingProxyType({"method": "POST", "uri": "/domain", "code": 201})},
     CREATE_DOMAIN_INPUT,
     CREATE_DOMAIN_OUTPUT,
     (SERVICE_QUOTA_EXCEEDED_EXCEPTION,),
@@ -719,7 +727,7 @@ CREATE_SUBSCRIPTION: StaticOperationSchema = (
     n0,
     _CS,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {"method": "POST", "uri": "/domains/{domainId}/subscriptions", "code": 201}
         )
     },
@@ -757,7 +765,7 @@ DEACTIVATE_SUBSCRIPTION: StaticOperationSchema = (
     n0,
     _DSe,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/domains/{domainId}/subscriptions/{subscriptionId}/deactivate",
@@ -798,7 +806,7 @@ DELETE_DATASET: StaticOperationSchema = (
     n0,
     _DD,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {
                 "code": 202,
                 "method": "DELETE",
@@ -840,7 +848,7 @@ DELETE_DOMAIN: StaticOperationSchema = (
     23,
     n0,
     _DDe,
-    {_smith: MappingProxyType({"method": "DELETE", "uri": "/domain/{domainId}"})},
+    {_smithy: MappingProxyType({"method": "DELETE", "uri": "/domain/{domainId}"})},
     DELETE_DOMAIN_INPUT,
     DELETE_DOMAIN_OUTPUT,
     (RESOURCE_NOT_FOUND_EXCEPTION,),
@@ -880,7 +888,7 @@ GET_DATASET: StaticOperationSchema = (
     n0,
     _GD,
     {
-        _smith: MappingProxyType(
+        _smithy: MappingProxyType(
             {
                 "code": 200,
                 "method": "GET",

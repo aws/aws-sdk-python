@@ -30,8 +30,6 @@ _TSag = "TagSet"
 _tS = "tagSet"
 _dRr = "dryRun"
 _act = "active"
-_Ar = "Arn"
-_ar = "arn"
 _N = "Name"
 _nam = "name"
 _AZ = "AvailabilityZone"
@@ -89,9 +87,13 @@ _Pla = "Platform"
 _plat = "platform"
 _REGIONAL = "REGIONAL"
 _rNe = "regionName"
+_SIec = "SecondaryInterfaces"
+_SIS = "SecondaryInterfaceSet"
+_sIS = "secondaryInterfaceSet"
 _RRVTI = "ReplaceRootVolumeTaskId"
 _RSEI = "RouteServerEndpointId"
 _RSPI = "RouteServerPeerId"
+_SIIe = "SecondaryInterfaceId"
 _Dur = "Duration"
 _dur = "duration"
 _RTIou = "RouteTableIds"
@@ -101,16 +103,12 @@ _Fil = "Filters"
 _NTex = "NextToken"
 _MR = "MaxResults"
 _nT = "nextToken"
-_Statu = "Statuses"
-_SSta = "StatusSet"
-_sSt = "statusSet"
 _OIS = "OptInStatus"
 _oIS = "optInStatus"
 _Ge = "Geography"
 _GSe = "GeographySet"
 _gSe = "geographySet"
 _mR = "maxResults"
-_PIoo = "PoolIds"
 _mar = "marketplace"
 _MDa = "MaxDuration"
 _MDi = "MinDuration"
@@ -121,12 +119,6 @@ _End = "End"
 _end = "end"
 _Star = "Start"
 _star = "start"
-_PIF = "PrincipalIdFormat"
-_PIFL = "PrincipalIdFormatList"
-_PMR = "PoolMaxResults"
-_PIPISL = "PublicIpv4PoolIdStringList"
-_DPIPIe = "DescribePublicIpv4PoolsInput"
-_cDPIPRom = "com.amazonaws.ec2#DescribePublicIpv4PoolsRequest"
 _PIPR = "PublicIpv4PoolRange"
 _FAir = "FirstAddress"
 _fAi = "firstAddress"
@@ -145,11 +137,6 @@ _tACo = "totalAddressCount"
 _TAAC = "TotalAvailableAddressCount"
 _tAAC = "totalAvailableAddressCount"
 _PIPS = "PublicIpv4PoolSet"
-_DPIPOe = "DescribePublicIpv4PoolsOutput"
-_cDPIPRoma = "com.amazonaws.ec2#DescribePublicIpv4PoolsResult"
-_PIPu = "PublicIpv4Pools"
-_pIPS = "publicIpv4PoolSet"
-_DPIPe = "DescribePublicIpv4Pools"
 _RNSL = "RegionNameStringList"
 _DRIe = "DescribeRegionsInput"
 _cDRRo = "com.amazonaws.ec2#DescribeRegionsRequest"
@@ -389,74 +376,14 @@ _DSIO = "DescribeScheduledInstancesOutput"
 _cDSIRo = "com.amazonaws.ec2#DescribeScheduledInstancesResult"
 _sISc = "scheduledInstanceSet"
 _DSIes = "DescribeScheduledInstances"
-
-PRINCIPAL_ID_FORMAT: StaticSchema = (
-    18,
-    n0,
-    _PIF,
-    0,
-    (_Ar, _Statu),
-    (
-        (lambda: schemas.STRING, {_aQN: _Ar, _sN: _ar}),
-        (lambda: schemas.ID_FORMAT_LIST, {_aQN: _SSta, _sN: _sSt}),
-    ),
-)
-
-PRINCIPAL_ID_FORMAT_LIST: StaticSchema = (
-    16,
-    n0,
-    _PIFL,
-    0,
-    (_me,),
-    ((PRINCIPAL_ID_FORMAT, {_sN: _i}),),
-)
-
-POOL_MAX_RESULTS: StaticSchema = (7, n0, _PMR, 0)
-
-PUBLIC_IPV4_POOL_ID_STRING_LIST: StaticSchema = (
-    16,
-    n0,
-    _PIPISL,
-    0,
-    (_me,),
-    ((lambda: schemas.IPV4_POOL_EC2_ID, {_sN: _i}),),
-)
-
-DESCRIBE_PUBLIC_IPV4_POOLS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DPIPIe,
-    {_sSI: _cDPIPRom, _sm: None},
-    (_PIoo, _NTex, _MR, _Fil),
-    (
-        (PUBLIC_IPV4_POOL_ID_STRING_LIST, {_sN: _PIo}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (POOL_MAX_RESULTS, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-    ),
-)
-
-DESCRIBE_PUBLIC_IPV4_POOLS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DPIPOe,
-    {_sSI: _cDPIPRoma, _smit: None},
-    (_PIPu, _NTex),
-    (
-        (lambda: PUBLIC_IPV4_POOL_SET, {_aQN: _PIPS, _sN: _pIPS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_PUBLIC_IPV4_POOLS: StaticOperationSchema = (
-    23,
-    n0,
-    _DPIPe,
-    0,
-    DESCRIBE_PUBLIC_IPV4_POOLS_INPUT,
-    DESCRIBE_PUBLIC_IPV4_POOLS_OUTPUT,
-    (),
-)
+_DSIMR = "DescribeSecondaryInterfacesMaxResults"
+_SIIL = "SecondaryInterfaceIdList"
+_DSIIe = "DescribeSecondaryInterfacesInput"
+_cDSIRom = "com.amazonaws.ec2#DescribeSecondaryInterfacesRequest"
+_SIIec = "SecondaryInterfaceIds"
+_DSIOe = "DescribeSecondaryInterfacesOutput"
+_cDSIRoma = "com.amazonaws.ec2#DescribeSecondaryInterfacesResult"
+_DSIesc = "DescribeSecondaryInterfaces"
 
 PUBLIC_IPV4_POOL_RANGE: StaticSchema = (
     18,
@@ -1543,7 +1470,7 @@ DESCRIBE_SCHEDULED_INSTANCES_OUTPUT: StaticSchema = (
     (_NTex, _SISc),
     (
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: schemas.SCHEDULED_INSTANCE_SET, {_aQN: _SISc, _sN: _sISc}),
+        (lambda: SCHEDULED_INSTANCE_SET, {_aQN: _SISc, _sN: _sISc}),
     ),
 )
 
@@ -1596,4 +1523,61 @@ SCHEDULED_INSTANCE: StaticSchema = (
         (lambda: schemas.DATE_TIME, {_aQN: _TSD, _sN: _tSD}),
         (lambda: schemas.INTEGER, {_aQN: _TSIH, _sN: _tSIH}),
     ),
+)
+
+SCHEDULED_INSTANCE_SET: StaticSchema = (
+    16,
+    n0,
+    _SISc,
+    0,
+    (_me,),
+    ((SCHEDULED_INSTANCE, {_sN: _i}),),
+)
+
+DESCRIBE_SECONDARY_INTERFACES_MAX_RESULTS: StaticSchema = (7, n0, _DSIMR, 0)
+
+SECONDARY_INTERFACE_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _SIIL,
+    0,
+    (_me,),
+    ((lambda: schemas.SECONDARY_INTERFACE_ID, {_sN: _i}),),
+)
+
+DESCRIBE_SECONDARY_INTERFACES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DSIIe,
+    {_sSI: _cDSIRom, _sm: None},
+    (_DR, _Fil, _MR, _NTex, _SIIec),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (DESCRIBE_SECONDARY_INTERFACES_MAX_RESULTS, 0),
+        (lambda: schemas.STRING, 0),
+        (SECONDARY_INTERFACE_ID_LIST, {_sN: _SIIe}),
+    ),
+)
+
+DESCRIBE_SECONDARY_INTERFACES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DSIOe,
+    {_sSI: _cDSIRoma, _smit: None},
+    (_SIec, _NTex),
+    (
+        (lambda: schemas.SECONDARY_INTERFACE_LIST, {_aQN: _SIS, _sN: _sIS}),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_SECONDARY_INTERFACES: StaticOperationSchema = (
+    23,
+    n0,
+    _DSIesc,
+    0,
+    DESCRIBE_SECONDARY_INTERFACES_INPUT,
+    DESCRIBE_SECONDARY_INTERFACES_OUTPUT,
+    (),
 )

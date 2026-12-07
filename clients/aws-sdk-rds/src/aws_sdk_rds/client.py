@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator, Paginator
+from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import Plugin, RDSConfig
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -219,7 +220,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class RDSClient(Client[RDSConfig]):
+class RDSClient(AwsClient[RDSConfig]):
     """
     Amazon Relational Database Service (Amazon RDS) is a web service that
     makes it easier to set up, operate, and scale a relational database in
@@ -272,8 +273,6 @@ class RDSClient(Client[RDSConfig]):
       Query
       API](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Using_the_Query_API.html).
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def add_db_cluster_to_db_cluster_group(
@@ -3785,6 +3784,76 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_blue_green_deployments(
+        self,
+        request: _models.DescribeBlueGreenDeploymentsInput
+        | _models.DescribeBlueGreenDeploymentsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeBlueGreenDeploymentsOutput, _models.BlueGreenDeployment
+    ]: ...
+
+    @_overload
+    def paginate_describe_blue_green_deployments(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeBlueGreenDeploymentsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeBlueGreenDeploymentsOutput, _models.BlueGreenDeployment
+    ]:
+        """
+        Iterates the pages of the DescribeBlueGreenDeployments operation.
+
+        Takes the same request as `describe_blue_green_deployments`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeBlueGreenDeploymentsOutput` pages.
+        """
+
+    def paginate_describe_blue_green_deployments(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeBlueGreenDeploymentsOutput, _models.BlueGreenDeployment
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_BLUE_GREEN_DEPLOYMENTS, args, kwargs
+                ),
+                _models.DESCRIBE_BLUE_GREEN_DEPLOYMENTS,
+            ),
+            self.describe_blue_green_deployments,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("blue_green_deployments",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_branches(
         self,
         request: _models.DescribeBranchesInput | _models.DescribeBranchesInputDict,
@@ -3828,6 +3897,67 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_BRANCHES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_branches(
+        self,
+        request: _models.DescribeBranchesInput | _models.DescribeBranchesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeBranchesOutput, _models.Branch]: ...
+
+    @_overload
+    def paginate_describe_branches(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeBranchesInputDict],
+    ) -> ItemPaginator[_models.DescribeBranchesOutput, _models.Branch]:
+        """
+        Iterates the pages of the DescribeBranches operation.
+
+        Takes the same request as `describe_branches`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeBranchesOutput` pages.
+        """
+
+    def paginate_describe_branches(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeBranchesOutput, _models.Branch]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_BRANCHES, args, kwargs),
+                _models.DESCRIBE_BRANCHES,
+            ),
+            self.describe_branches,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("branches",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3881,6 +4011,68 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_certificates(
+        self,
+        request: _models.DescribeCertificatesInput
+        | _models.DescribeCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeCertificatesOutput, _models.Certificate]: ...
+
+    @_overload
+    def paginate_describe_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeCertificatesInputDict],
+    ) -> ItemPaginator[_models.DescribeCertificatesOutput, _models.Certificate]:
+        """
+        Iterates the pages of the DescribeCertificates operation.
+
+        Takes the same request as `describe_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeCertificatesOutput` pages.
+        """
+
+    def paginate_describe_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeCertificatesOutput, _models.Certificate]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CERTIFICATES, args, kwargs),
+                _models.DESCRIBE_CERTIFICATES,
+            ),
+            self.describe_certificates,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("certificates",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_data_group_restore_windows(
         self,
         request: _models.DescribeDataGroupRestoreWindowsInput
@@ -3931,6 +4123,76 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_data_group_restore_windows(
+        self,
+        request: _models.DescribeDataGroupRestoreWindowsInput
+        | _models.DescribeDataGroupRestoreWindowsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDataGroupRestoreWindowsOutput, _models.DataGroupRestoreWindow
+    ]: ...
+
+    @_overload
+    def paginate_describe_data_group_restore_windows(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDataGroupRestoreWindowsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDataGroupRestoreWindowsOutput, _models.DataGroupRestoreWindow
+    ]:
+        """
+        Iterates the pages of the DescribeDataGroupRestoreWindows operation.
+
+        Takes the same request as `describe_data_group_restore_windows`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDataGroupRestoreWindowsOutput` pages.
+        """
+
+    def paginate_describe_data_group_restore_windows(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDataGroupRestoreWindowsOutput, _models.DataGroupRestoreWindow
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DATA_GROUP_RESTORE_WINDOWS, args, kwargs
+                ),
+                _models.DESCRIBE_DATA_GROUP_RESTORE_WINDOWS,
+            ),
+            self.describe_data_group_restore_windows,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("data_group_restore_windows",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_data_groups(
         self,
         request: _models.DescribeDataGroupsInput | _models.DescribeDataGroupsInputDict,
@@ -3969,6 +4231,67 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DATA_GROUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_data_groups(
+        self,
+        request: _models.DescribeDataGroupsInput | _models.DescribeDataGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeDataGroupsOutput, _models.DataGroup]: ...
+
+    @_overload
+    def paginate_describe_data_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDataGroupsInputDict],
+    ) -> ItemPaginator[_models.DescribeDataGroupsOutput, _models.DataGroup]:
+        """
+        Iterates the pages of the DescribeDataGroups operation.
+
+        Takes the same request as `describe_data_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDataGroupsOutput` pages.
+        """
+
+    def paginate_describe_data_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDataGroupsOutput, _models.DataGroup]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DATA_GROUPS, args, kwargs),
+                _models.DESCRIBE_DATA_GROUPS,
+            ),
+            self.describe_data_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("data_groups",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4022,6 +4345,76 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_capacity_reservations(
+        self,
+        request: _models.DescribeDBCapacityReservationsInput
+        | _models.DescribeDBCapacityReservationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBCapacityReservationsOutput, _models.DBCapacityReservation
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_capacity_reservations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBCapacityReservationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBCapacityReservationsOutput, _models.DBCapacityReservation
+    ]:
+        """
+        Iterates the pages of the DescribeDBCapacityReservations operation.
+
+        Takes the same request as `describe_db_capacity_reservations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBCapacityReservationsOutput` pages.
+        """
+
+    def paginate_describe_db_capacity_reservations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBCapacityReservationsOutput, _models.DBCapacityReservation
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_CAPACITY_RESERVATIONS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_CAPACITY_RESERVATIONS,
+            ),
+            self.describe_db_capacity_reservations,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_capacity_reservations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_cluster_automated_backups(
         self,
         request: _models.DescribeDBClusterAutomatedBackupsInput
@@ -4068,6 +4461,79 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_CLUSTER_AUTOMATED_BACKUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_cluster_automated_backups(
+        self,
+        request: _models.DescribeDBClusterAutomatedBackupsInput
+        | _models.DescribeDBClusterAutomatedBackupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterAutomatedBackupsOutput,
+        _models.DBClusterAutomatedBackup,
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_automated_backups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterAutomatedBackupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterAutomatedBackupsOutput,
+        _models.DBClusterAutomatedBackup,
+    ]:
+        """
+        Iterates the pages of the DescribeDBClusterAutomatedBackups operation.
+
+        Takes the same request as `describe_db_cluster_automated_backups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterAutomatedBackupsOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_automated_backups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterAutomatedBackupsOutput,
+        _models.DBClusterAutomatedBackup,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_CLUSTER_AUTOMATED_BACKUPS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_CLUSTER_AUTOMATED_BACKUPS,
+            ),
+            self.describe_db_cluster_automated_backups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_automated_backups",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4120,6 +4586,76 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_cluster_backtracks(
+        self,
+        request: _models.DescribeDBClusterBacktracksInput
+        | _models.DescribeDBClusterBacktracksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterBacktracksOutput, _models.DBClusterBacktrack
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_backtracks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterBacktracksInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterBacktracksOutput, _models.DBClusterBacktrack
+    ]:
+        """
+        Iterates the pages of the DescribeDBClusterBacktracks operation.
+
+        Takes the same request as `describe_db_cluster_backtracks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterBacktracksOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_backtracks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterBacktracksOutput, _models.DBClusterBacktrack
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_CLUSTER_BACKTRACKS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_CLUSTER_BACKTRACKS,
+            ),
+            self.describe_db_cluster_backtracks,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_backtracks",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_cluster_endpoints(
         self,
         request: _models.DescribeDBClusterEndpointsInput
@@ -4162,6 +4698,74 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_CLUSTER_ENDPOINTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_cluster_endpoints(
+        self,
+        request: _models.DescribeDBClusterEndpointsInput
+        | _models.DescribeDBClusterEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterEndpointsOutput, _models.DBClusterEndpoint
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterEndpointsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterEndpointsOutput, _models.DBClusterEndpoint
+    ]:
+        """
+        Iterates the pages of the DescribeDBClusterEndpoints operation.
+
+        Takes the same request as `describe_db_cluster_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterEndpointsOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterEndpointsOutput, _models.DBClusterEndpoint
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_CLUSTER_ENDPOINTS, args, kwargs),
+                _models.DESCRIBE_DB_CLUSTER_ENDPOINTS,
+            ),
+            self.describe_db_cluster_endpoints,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_endpoints",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4218,6 +4822,83 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_cluster_group_automated_backup_members(
+        self,
+        request: _models.DescribeDBClusterGroupAutomatedBackupMembersInput
+        | _models.DescribeDBClusterGroupAutomatedBackupMembersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupAutomatedBackupMembersOutput,
+        _models.DBClusterGroupAutomatedBackupMember,
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_group_automated_backup_members(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[
+            _models.DescribeDBClusterGroupAutomatedBackupMembersInputDict
+        ],
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupAutomatedBackupMembersOutput,
+        _models.DBClusterGroupAutomatedBackupMember,
+    ]:
+        """
+        Iterates the pages of the DescribeDBClusterGroupAutomatedBackupMembers operation.
+
+        Takes the same request as `describe_db_cluster_group_automated_backup_members`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterGroupAutomatedBackupMembersOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_group_automated_backup_members(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupAutomatedBackupMembersOutput,
+        _models.DBClusterGroupAutomatedBackupMember,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS,
+                    args,
+                    kwargs,
+                ),
+                _models.DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS,
+            ),
+            self.describe_db_cluster_group_automated_backup_members,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_group_automated_backup_members",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_cluster_group_automated_backups(
         self,
         request: _models.DescribeDBClusterGroupAutomatedBackupsInput
@@ -4263,6 +4944,79 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_cluster_group_automated_backups(
+        self,
+        request: _models.DescribeDBClusterGroupAutomatedBackupsInput
+        | _models.DescribeDBClusterGroupAutomatedBackupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupAutomatedBackupsOutput,
+        _models.DBClusterGroupAutomatedBackup,
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_group_automated_backups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterGroupAutomatedBackupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupAutomatedBackupsOutput,
+        _models.DBClusterGroupAutomatedBackup,
+    ]:
+        """
+        Iterates the pages of the DescribeDBClusterGroupAutomatedBackups operation.
+
+        Takes the same request as `describe_db_cluster_group_automated_backups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterGroupAutomatedBackupsOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_group_automated_backups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupAutomatedBackupsOutput,
+        _models.DBClusterGroupAutomatedBackup,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS,
+            ),
+            self.describe_db_cluster_group_automated_backups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_group_automated_backups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_cluster_groups(
         self,
         request: _models.DescribeDBClusterGroupsInput
@@ -4302,6 +5056,70 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_CLUSTER_GROUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_cluster_groups(
+        self,
+        request: _models.DescribeDBClusterGroupsInput
+        | _models.DescribeDBClusterGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupsOutput, _models.DBClusterGroup
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterGroupsInputDict],
+    ) -> ItemPaginator[_models.DescribeDBClusterGroupsOutput, _models.DBClusterGroup]:
+        """
+        Iterates the pages of the DescribeDBClusterGroups operation.
+
+        Takes the same request as `describe_db_cluster_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterGroupsOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBClusterGroupsOutput, _models.DBClusterGroup]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_CLUSTER_GROUPS, args, kwargs),
+                _models.DESCRIBE_DB_CLUSTER_GROUPS,
+            ),
+            self.describe_db_cluster_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_groups",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4346,6 +5164,76 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_cluster_group_snapshots(
+        self,
+        request: _models.DescribeDBClusterGroupSnapshotsInput
+        | _models.DescribeDBClusterGroupSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupSnapshotsOutput, _models.DBClusterGroupSnapshot
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_group_snapshots(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterGroupSnapshotsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupSnapshotsOutput, _models.DBClusterGroupSnapshot
+    ]:
+        """
+        Iterates the pages of the DescribeDBClusterGroupSnapshots operation.
+
+        Takes the same request as `describe_db_cluster_group_snapshots`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterGroupSnapshotsOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_group_snapshots(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterGroupSnapshotsOutput, _models.DBClusterGroupSnapshot
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS,
+            ),
+            self.describe_db_cluster_group_snapshots,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_group_snapshots",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4404,6 +5292,76 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_cluster_parameter_groups(
+        self,
+        request: _models.DescribeDBClusterParameterGroupsInput
+        | _models.DescribeDBClusterParameterGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterParameterGroupsOutput, _models.DBClusterParameterGroup
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_parameter_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterParameterGroupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterParameterGroupsOutput, _models.DBClusterParameterGroup
+    ]:
+        """
+        Iterates the pages of the DescribeDBClusterParameterGroups operation.
+
+        Takes the same request as `describe_db_cluster_parameter_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterParameterGroupsOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_parameter_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterParameterGroupsOutput, _models.DBClusterParameterGroup
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_CLUSTER_PARAMETER_GROUPS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_CLUSTER_PARAMETER_GROUPS,
+            ),
+            self.describe_db_cluster_parameter_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_parameter_groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_cluster_parameters(
         self,
         request: _models.DescribeDBClusterParametersInput
@@ -4452,6 +5410,72 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_CLUSTER_PARAMETERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_cluster_parameters(
+        self,
+        request: _models.DescribeDBClusterParametersInput
+        | _models.DescribeDBClusterParametersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterParametersOutput, _models.Parameter
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_parameters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterParametersInputDict],
+    ) -> ItemPaginator[_models.DescribeDBClusterParametersOutput, _models.Parameter]:
+        """
+        Iterates the pages of the DescribeDBClusterParameters operation.
+
+        Takes the same request as `describe_db_cluster_parameters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterParametersOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_parameters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBClusterParametersOutput, _models.Parameter]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_CLUSTER_PARAMETERS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_CLUSTER_PARAMETERS,
+            ),
+            self.describe_db_cluster_parameters,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("parameters",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4505,6 +5529,211 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_CLUSTERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_clusters(
+        self,
+        request: _models.DescribeDBClustersInput | _models.DescribeDBClustersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeDBClustersOutput, _models.DBCluster]: ...
+
+    @_overload
+    def paginate_describe_db_clusters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClustersInputDict],
+    ) -> ItemPaginator[_models.DescribeDBClustersOutput, _models.DBCluster]:
+        """
+        Iterates the pages of the DescribeDBClusters operation.
+
+        Takes the same request as `describe_db_clusters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClustersOutput` pages.
+        """
+
+    def paginate_describe_db_clusters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBClustersOutput, _models.DBCluster]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_CLUSTERS, args, kwargs),
+                _models.DESCRIBE_DB_CLUSTERS,
+            ),
+            self.describe_db_clusters,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_clusters",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_db_cluster_available(
+        self,
+        request: _models.DescribeDBClustersInput | _models.DescribeDBClustersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDBClustersOutput | None: ...
+
+    @_overload
+    def wait_until_db_cluster_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDBClustersInputDict],
+    ) -> _models.DescribeDBClustersOutput | None:
+        """
+        Polls `describe_db_clusters` until the DBClusterAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDBClustersOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_db_cluster_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDBClustersOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_CLUSTERS, args, kwargs),
+                _models.DESCRIBE_DB_CLUSTERS,
+            ),
+            _models.DESCRIBE_DB_CLUSTERS,
+            self.describe_db_clusters,
+            "DBClusterAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_db_cluster_deleted(
+        self,
+        request: _models.DescribeDBClustersInput | _models.DescribeDBClustersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDBClustersOutput | None: ...
+
+    @_overload
+    def wait_until_db_cluster_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDBClustersInputDict],
+    ) -> _models.DescribeDBClustersOutput | None:
+        """
+        Polls `describe_db_clusters` until the DBClusterDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDBClustersOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_db_cluster_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDBClustersOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_CLUSTERS, args, kwargs),
+                _models.DESCRIBE_DB_CLUSTERS,
+            ),
+            _models.DESCRIBE_DB_CLUSTERS,
+            self.describe_db_clusters,
+            "DBClusterDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -4610,6 +5839,79 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_cluster_snapshot_data_groups(
+        self,
+        request: _models.DescribeDBClusterSnapshotDataGroupsInput
+        | _models.DescribeDBClusterSnapshotDataGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterSnapshotDataGroupsOutput,
+        _models.DBClusterSnapshotDataGroup,
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_snapshot_data_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterSnapshotDataGroupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterSnapshotDataGroupsOutput,
+        _models.DBClusterSnapshotDataGroup,
+    ]:
+        """
+        Iterates the pages of the DescribeDBClusterSnapshotDataGroups operation.
+
+        Takes the same request as `describe_db_cluster_snapshot_data_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterSnapshotDataGroupsOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_snapshot_data_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterSnapshotDataGroupsOutput,
+        _models.DBClusterSnapshotDataGroup,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS,
+            ),
+            self.describe_db_cluster_snapshot_data_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_snapshot_data_groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_cluster_snapshots(
         self,
         request: _models.DescribeDBClusterSnapshotsInput
@@ -4661,6 +5963,220 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_cluster_snapshots(
+        self,
+        request: _models.DescribeDBClusterSnapshotsInput
+        | _models.DescribeDBClusterSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterSnapshotsOutput, _models.DBClusterSnapshot
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_cluster_snapshots(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBClusterSnapshotsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterSnapshotsOutput, _models.DBClusterSnapshot
+    ]:
+        """
+        Iterates the pages of the DescribeDBClusterSnapshots operation.
+
+        Takes the same request as `describe_db_cluster_snapshots`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBClusterSnapshotsOutput` pages.
+        """
+
+    def paginate_describe_db_cluster_snapshots(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBClusterSnapshotsOutput, _models.DBClusterSnapshot
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_CLUSTER_SNAPSHOTS, args, kwargs),
+                _models.DESCRIBE_DB_CLUSTER_SNAPSHOTS,
+            ),
+            self.describe_db_cluster_snapshots,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_cluster_snapshots",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_db_cluster_snapshot_available(
+        self,
+        request: _models.DescribeDBClusterSnapshotsInput
+        | _models.DescribeDBClusterSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDBClusterSnapshotsOutput | None: ...
+
+    @_overload
+    def wait_until_db_cluster_snapshot_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDBClusterSnapshotsInputDict],
+    ) -> _models.DescribeDBClusterSnapshotsOutput | None:
+        """
+        Polls `describe_db_cluster_snapshots` until the DBClusterSnapshotAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDBClusterSnapshotsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_db_cluster_snapshot_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDBClusterSnapshotsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_CLUSTER_SNAPSHOTS, args, kwargs),
+                _models.DESCRIBE_DB_CLUSTER_SNAPSHOTS,
+            ),
+            _models.DESCRIBE_DB_CLUSTER_SNAPSHOTS,
+            self.describe_db_cluster_snapshots,
+            "DBClusterSnapshotAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_db_cluster_snapshot_deleted(
+        self,
+        request: _models.DescribeDBClusterSnapshotsInput
+        | _models.DescribeDBClusterSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDBClusterSnapshotsOutput | None: ...
+
+    @_overload
+    def wait_until_db_cluster_snapshot_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDBClusterSnapshotsInputDict],
+    ) -> _models.DescribeDBClusterSnapshotsOutput | None:
+        """
+        Polls `describe_db_cluster_snapshots` until the DBClusterSnapshotDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDBClusterSnapshotsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_db_cluster_snapshot_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDBClusterSnapshotsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_CLUSTER_SNAPSHOTS, args, kwargs),
+                _models.DESCRIBE_DB_CLUSTER_SNAPSHOTS,
+            ),
+            _models.DESCRIBE_DB_CLUSTER_SNAPSHOTS,
+            self.describe_db_cluster_snapshots,
+            "DBClusterSnapshotDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_db_engine_versions(
         self,
         request: _models.DescribeDBEngineVersionsInput
@@ -4700,6 +6216,70 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_ENGINE_VERSIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_engine_versions(
+        self,
+        request: _models.DescribeDBEngineVersionsInput
+        | _models.DescribeDBEngineVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBEngineVersionsOutput, _models.DBEngineVersion
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_engine_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBEngineVersionsInputDict],
+    ) -> ItemPaginator[_models.DescribeDBEngineVersionsOutput, _models.DBEngineVersion]:
+        """
+        Iterates the pages of the DescribeDBEngineVersions operation.
+
+        Takes the same request as `describe_db_engine_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBEngineVersionsOutput` pages.
+        """
+
+    def paginate_describe_db_engine_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBEngineVersionsOutput, _models.DBEngineVersion]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_ENGINE_VERSIONS, args, kwargs),
+                _models.DESCRIBE_DB_ENGINE_VERSIONS,
+            ),
+            self.describe_db_engine_versions,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_engine_versions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4754,6 +6334,79 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_instance_automated_backups(
+        self,
+        request: _models.DescribeDBInstanceAutomatedBackupsInput
+        | _models.DescribeDBInstanceAutomatedBackupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBInstanceAutomatedBackupsOutput,
+        _models.DBInstanceAutomatedBackup,
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_instance_automated_backups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBInstanceAutomatedBackupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBInstanceAutomatedBackupsOutput,
+        _models.DBInstanceAutomatedBackup,
+    ]:
+        """
+        Iterates the pages of the DescribeDBInstanceAutomatedBackups operation.
+
+        Takes the same request as `describe_db_instance_automated_backups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBInstanceAutomatedBackupsOutput` pages.
+        """
+
+    def paginate_describe_db_instance_automated_backups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBInstanceAutomatedBackupsOutput,
+        _models.DBInstanceAutomatedBackup,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_INSTANCE_AUTOMATED_BACKUPS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_INSTANCE_AUTOMATED_BACKUPS,
+            ),
+            self.describe_db_instance_automated_backups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_instance_automated_backups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_instances(
         self,
         request: _models.DescribeDBInstancesInput
@@ -4800,6 +6453,214 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_instances(
+        self,
+        request: _models.DescribeDBInstancesInput
+        | _models.DescribeDBInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeDBInstancesOutput, _models.DBInstance]: ...
+
+    @_overload
+    def paginate_describe_db_instances(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBInstancesInputDict],
+    ) -> ItemPaginator[_models.DescribeDBInstancesOutput, _models.DBInstance]:
+        """
+        Iterates the pages of the DescribeDBInstances operation.
+
+        Takes the same request as `describe_db_instances`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBInstancesOutput` pages.
+        """
+
+    def paginate_describe_db_instances(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBInstancesOutput, _models.DBInstance]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_INSTANCES, args, kwargs),
+                _models.DESCRIBE_DB_INSTANCES,
+            ),
+            self.describe_db_instances,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_instances",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_db_instance_available(
+        self,
+        request: _models.DescribeDBInstancesInput
+        | _models.DescribeDBInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDBInstancesOutput | None: ...
+
+    @_overload
+    def wait_until_db_instance_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDBInstancesInputDict],
+    ) -> _models.DescribeDBInstancesOutput | None:
+        """
+        Polls `describe_db_instances` until the DBInstanceAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDBInstancesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_db_instance_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDBInstancesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_INSTANCES, args, kwargs),
+                _models.DESCRIBE_DB_INSTANCES,
+            ),
+            _models.DESCRIBE_DB_INSTANCES,
+            self.describe_db_instances,
+            "DBInstanceAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_db_instance_deleted(
+        self,
+        request: _models.DescribeDBInstancesInput
+        | _models.DescribeDBInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDBInstancesOutput | None: ...
+
+    @_overload
+    def wait_until_db_instance_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDBInstancesInputDict],
+    ) -> _models.DescribeDBInstancesOutput | None:
+        """
+        Polls `describe_db_instances` until the DBInstanceDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDBInstancesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_db_instance_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDBInstancesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_INSTANCES, args, kwargs),
+                _models.DESCRIBE_DB_INSTANCES,
+            ),
+            _models.DESCRIBE_DB_INSTANCES,
+            self.describe_db_instances,
+            "DBInstanceDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_db_log_files(
         self,
         request: _models.DescribeDBLogFilesInput | _models.DescribeDBLogFilesInputDict,
@@ -4843,6 +6704,73 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_log_files(
+        self,
+        request: _models.DescribeDBLogFilesInput | _models.DescribeDBLogFilesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBLogFilesOutput, _models.DescribeDBLogFilesDetails
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_log_files(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBLogFilesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBLogFilesOutput, _models.DescribeDBLogFilesDetails
+    ]:
+        """
+        Iterates the pages of the DescribeDBLogFiles operation.
+
+        Takes the same request as `describe_db_log_files`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBLogFilesOutput` pages.
+        """
+
+    def paginate_describe_db_log_files(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBLogFilesOutput, _models.DescribeDBLogFilesDetails
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_LOG_FILES, args, kwargs),
+                _models.DESCRIBE_DB_LOG_FILES,
+            ),
+            self.describe_db_log_files,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("describe_db_log_files",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_major_engine_versions(
         self,
         request: _models.DescribeDBMajorEngineVersionsInput
@@ -4882,6 +6810,76 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_MAJOR_ENGINE_VERSIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_major_engine_versions(
+        self,
+        request: _models.DescribeDBMajorEngineVersionsInput
+        | _models.DescribeDBMajorEngineVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBMajorEngineVersionsOutput, _models.DBMajorEngineVersion
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_major_engine_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBMajorEngineVersionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBMajorEngineVersionsOutput, _models.DBMajorEngineVersion
+    ]:
+        """
+        Iterates the pages of the DescribeDBMajorEngineVersions operation.
+
+        Takes the same request as `describe_db_major_engine_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBMajorEngineVersionsOutput` pages.
+        """
+
+    def paginate_describe_db_major_engine_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBMajorEngineVersionsOutput, _models.DBMajorEngineVersion
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_MAJOR_ENGINE_VERSIONS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_MAJOR_ENGINE_VERSIONS,
+            ),
+            self.describe_db_major_engine_versions,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_major_engine_versions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4929,6 +6927,74 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_parameter_groups(
+        self,
+        request: _models.DescribeDBParameterGroupsInput
+        | _models.DescribeDBParameterGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBParameterGroupsOutput, _models.DBParameterGroup
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_parameter_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBParameterGroupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBParameterGroupsOutput, _models.DBParameterGroup
+    ]:
+        """
+        Iterates the pages of the DescribeDBParameterGroups operation.
+
+        Takes the same request as `describe_db_parameter_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBParameterGroupsOutput` pages.
+        """
+
+    def paginate_describe_db_parameter_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBParameterGroupsOutput, _models.DBParameterGroup
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_PARAMETER_GROUPS, args, kwargs),
+                _models.DESCRIBE_DB_PARAMETER_GROUPS,
+            ),
+            self.describe_db_parameter_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_parameter_groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_parameters(
         self,
         request: _models.DescribeDBParametersInput
@@ -4968,6 +7034,68 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_PARAMETERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_parameters(
+        self,
+        request: _models.DescribeDBParametersInput
+        | _models.DescribeDBParametersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeDBParametersOutput, _models.Parameter]: ...
+
+    @_overload
+    def paginate_describe_db_parameters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBParametersInputDict],
+    ) -> ItemPaginator[_models.DescribeDBParametersOutput, _models.Parameter]:
+        """
+        Iterates the pages of the DescribeDBParameters operation.
+
+        Takes the same request as `describe_db_parameters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBParametersOutput` pages.
+        """
+
+    def paginate_describe_db_parameters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBParametersOutput, _models.Parameter]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_PARAMETERS, args, kwargs),
+                _models.DESCRIBE_DB_PARAMETERS,
+            ),
+            self.describe_db_parameters,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("parameters",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5012,6 +7140,67 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_proxies(
+        self,
+        request: _models.DescribeDBProxiesInput | _models.DescribeDBProxiesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeDBProxiesOutput, _models.DBProxy]: ...
+
+    @_overload
+    def paginate_describe_db_proxies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBProxiesInputDict],
+    ) -> ItemPaginator[_models.DescribeDBProxiesOutput, _models.DBProxy]:
+        """
+        Iterates the pages of the DescribeDBProxies operation.
+
+        Takes the same request as `describe_db_proxies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBProxiesOutput` pages.
+        """
+
+    def paginate_describe_db_proxies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBProxiesOutput, _models.DBProxy]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_PROXIES, args, kwargs),
+                _models.DESCRIBE_DB_PROXIES,
+            ),
+            self.describe_db_proxies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_proxies",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_proxy_endpoints(
         self,
         request: _models.DescribeDBProxyEndpointsInput
@@ -5051,6 +7240,70 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_PROXY_ENDPOINTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_proxy_endpoints(
+        self,
+        request: _models.DescribeDBProxyEndpointsInput
+        | _models.DescribeDBProxyEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBProxyEndpointsOutput, _models.DBProxyEndpoint
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_proxy_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBProxyEndpointsInputDict],
+    ) -> ItemPaginator[_models.DescribeDBProxyEndpointsOutput, _models.DBProxyEndpoint]:
+        """
+        Iterates the pages of the DescribeDBProxyEndpoints operation.
+
+        Takes the same request as `describe_db_proxy_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBProxyEndpointsOutput` pages.
+        """
+
+    def paginate_describe_db_proxy_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBProxyEndpointsOutput, _models.DBProxyEndpoint]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_PROXY_ENDPOINTS, args, kwargs),
+                _models.DESCRIBE_DB_PROXY_ENDPOINTS,
+            ),
+            self.describe_db_proxy_endpoints,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_proxy_endpoints",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5097,6 +7350,76 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_proxy_target_groups(
+        self,
+        request: _models.DescribeDBProxyTargetGroupsInput
+        | _models.DescribeDBProxyTargetGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBProxyTargetGroupsOutput, _models.DBProxyTargetGroup
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_proxy_target_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBProxyTargetGroupsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBProxyTargetGroupsOutput, _models.DBProxyTargetGroup
+    ]:
+        """
+        Iterates the pages of the DescribeDBProxyTargetGroups operation.
+
+        Takes the same request as `describe_db_proxy_target_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBProxyTargetGroupsOutput` pages.
+        """
+
+    def paginate_describe_db_proxy_target_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBProxyTargetGroupsOutput, _models.DBProxyTargetGroup
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_PROXY_TARGET_GROUPS, args, kwargs
+                ),
+                _models.DESCRIBE_DB_PROXY_TARGET_GROUPS,
+            ),
+            self.describe_db_proxy_target_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("target_groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_proxy_targets(
         self,
         request: _models.DescribeDBProxyTargetsInput
@@ -5140,6 +7463,68 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_proxy_targets(
+        self,
+        request: _models.DescribeDBProxyTargetsInput
+        | _models.DescribeDBProxyTargetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeDBProxyTargetsOutput, _models.DBProxyTarget]: ...
+
+    @_overload
+    def paginate_describe_db_proxy_targets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBProxyTargetsInputDict],
+    ) -> ItemPaginator[_models.DescribeDBProxyTargetsOutput, _models.DBProxyTarget]:
+        """
+        Iterates the pages of the DescribeDBProxyTargets operation.
+
+        Takes the same request as `describe_db_proxy_targets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBProxyTargetsOutput` pages.
+        """
+
+    def paginate_describe_db_proxy_targets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBProxyTargetsOutput, _models.DBProxyTarget]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_PROXY_TARGETS, args, kwargs),
+                _models.DESCRIBE_DB_PROXY_TARGETS,
+            ),
+            self.describe_db_proxy_targets,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("targets",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_recommendations(
         self,
         request: _models.DescribeDBRecommendationsInput
@@ -5180,6 +7565,74 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_RECOMMENDATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_recommendations(
+        self,
+        request: _models.DescribeDBRecommendationsInput
+        | _models.DescribeDBRecommendationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBRecommendationsOutput, _models.DBRecommendation
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_recommendations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBRecommendationsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBRecommendationsOutput, _models.DBRecommendation
+    ]:
+        """
+        Iterates the pages of the DescribeDBRecommendations operation.
+
+        Takes the same request as `describe_db_recommendations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBRecommendationsOutput` pages.
+        """
+
+    def paginate_describe_db_recommendations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBRecommendationsOutput, _models.DBRecommendation
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_RECOMMENDATIONS, args, kwargs),
+                _models.DESCRIBE_DB_RECOMMENDATIONS,
+            ),
+            self.describe_db_recommendations,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_recommendations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5236,6 +7689,70 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_SECURITY_GROUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_security_groups(
+        self,
+        request: _models.DescribeDBSecurityGroupsInput
+        | _models.DescribeDBSecurityGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBSecurityGroupsOutput, _models.DBSecurityGroup
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_security_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBSecurityGroupsInputDict],
+    ) -> ItemPaginator[_models.DescribeDBSecurityGroupsOutput, _models.DBSecurityGroup]:
+        """
+        Iterates the pages of the DescribeDBSecurityGroups operation.
+
+        Takes the same request as `describe_db_security_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBSecurityGroupsOutput` pages.
+        """
+
+    def paginate_describe_db_security_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBSecurityGroupsOutput, _models.DBSecurityGroup]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_SECURITY_GROUPS, args, kwargs),
+                _models.DESCRIBE_DB_SECURITY_GROUPS,
+            ),
+            self.describe_db_security_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_security_groups",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5379,6 +7896,214 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_snapshots(
+        self,
+        request: _models.DescribeDBSnapshotsInput
+        | _models.DescribeDBSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeDBSnapshotsOutput, _models.DBSnapshot]: ...
+
+    @_overload
+    def paginate_describe_db_snapshots(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBSnapshotsInputDict],
+    ) -> ItemPaginator[_models.DescribeDBSnapshotsOutput, _models.DBSnapshot]:
+        """
+        Iterates the pages of the DescribeDBSnapshots operation.
+
+        Takes the same request as `describe_db_snapshots`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBSnapshotsOutput` pages.
+        """
+
+    def paginate_describe_db_snapshots(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBSnapshotsOutput, _models.DBSnapshot]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_SNAPSHOTS, args, kwargs),
+                _models.DESCRIBE_DB_SNAPSHOTS,
+            ),
+            self.describe_db_snapshots,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_snapshots",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_db_snapshot_available(
+        self,
+        request: _models.DescribeDBSnapshotsInput
+        | _models.DescribeDBSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDBSnapshotsOutput | None: ...
+
+    @_overload
+    def wait_until_db_snapshot_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDBSnapshotsInputDict],
+    ) -> _models.DescribeDBSnapshotsOutput | None:
+        """
+        Polls `describe_db_snapshots` until the DBSnapshotAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDBSnapshotsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_db_snapshot_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDBSnapshotsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_SNAPSHOTS, args, kwargs),
+                _models.DESCRIBE_DB_SNAPSHOTS,
+            ),
+            _models.DESCRIBE_DB_SNAPSHOTS,
+            self.describe_db_snapshots,
+            "DBSnapshotAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_db_snapshot_deleted(
+        self,
+        request: _models.DescribeDBSnapshotsInput
+        | _models.DescribeDBSnapshotsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDBSnapshotsOutput | None: ...
+
+    @_overload
+    def wait_until_db_snapshot_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDBSnapshotsInputDict],
+    ) -> _models.DescribeDBSnapshotsOutput | None:
+        """
+        Polls `describe_db_snapshots` until the DBSnapshotDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDBSnapshotsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_db_snapshot_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDBSnapshotsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_SNAPSHOTS, args, kwargs),
+                _models.DESCRIBE_DB_SNAPSHOTS,
+            ),
+            _models.DESCRIBE_DB_SNAPSHOTS,
+            self.describe_db_snapshots,
+            "DBSnapshotDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_db_snapshot_tenant_databases(
         self,
         request: _models.DescribeDBSnapshotTenantDatabasesInput
@@ -5431,6 +8156,79 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_db_snapshot_tenant_databases(
+        self,
+        request: _models.DescribeDBSnapshotTenantDatabasesInput
+        | _models.DescribeDBSnapshotTenantDatabasesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeDBSnapshotTenantDatabasesOutput,
+        _models.DBSnapshotTenantDatabase,
+    ]: ...
+
+    @_overload
+    def paginate_describe_db_snapshot_tenant_databases(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBSnapshotTenantDatabasesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeDBSnapshotTenantDatabasesOutput,
+        _models.DBSnapshotTenantDatabase,
+    ]:
+        """
+        Iterates the pages of the DescribeDBSnapshotTenantDatabases operation.
+
+        Takes the same request as `describe_db_snapshot_tenant_databases`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBSnapshotTenantDatabasesOutput` pages.
+        """
+
+    def paginate_describe_db_snapshot_tenant_databases(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeDBSnapshotTenantDatabasesOutput,
+        _models.DBSnapshotTenantDatabase,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_DB_SNAPSHOT_TENANT_DATABASES, args, kwargs
+                ),
+                _models.DESCRIBE_DB_SNAPSHOT_TENANT_DATABASES,
+            ),
+            self.describe_db_snapshot_tenant_databases,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_snapshot_tenant_databases",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_db_subnet_groups(
         self,
         request: _models.DescribeDBSubnetGroupsInput
@@ -5475,6 +8273,68 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_DB_SUBNET_GROUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_db_subnet_groups(
+        self,
+        request: _models.DescribeDBSubnetGroupsInput
+        | _models.DescribeDBSubnetGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeDBSubnetGroupsOutput, _models.DBSubnetGroup]: ...
+
+    @_overload
+    def paginate_describe_db_subnet_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeDBSubnetGroupsInputDict],
+    ) -> ItemPaginator[_models.DescribeDBSubnetGroupsOutput, _models.DBSubnetGroup]:
+        """
+        Iterates the pages of the DescribeDBSubnetGroups operation.
+
+        Takes the same request as `describe_db_subnet_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeDBSubnetGroupsOutput` pages.
+        """
+
+    def paginate_describe_db_subnet_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeDBSubnetGroupsOutput, _models.DBSubnetGroup]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DB_SUBNET_GROUPS, args, kwargs),
+                _models.DESCRIBE_DB_SUBNET_GROUPS,
+            ),
+            self.describe_db_subnet_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("db_subnet_groups",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5527,6 +8387,76 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_engine_default_cluster_parameters(
+        self,
+        request: _models.DescribeEngineDefaultClusterParametersInput
+        | _models.DescribeEngineDefaultClusterParametersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeEngineDefaultClusterParametersOutput, _models.Parameter
+    ]: ...
+
+    @_overload
+    def paginate_describe_engine_default_cluster_parameters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeEngineDefaultClusterParametersInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeEngineDefaultClusterParametersOutput, _models.Parameter
+    ]:
+        """
+        Iterates the pages of the DescribeEngineDefaultClusterParameters operation.
+
+        Takes the same request as `describe_engine_default_cluster_parameters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeEngineDefaultClusterParametersOutput` pages.
+        """
+
+    def paginate_describe_engine_default_cluster_parameters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeEngineDefaultClusterParametersOutput, _models.Parameter
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_ENGINE_DEFAULT_CLUSTER_PARAMETERS, args, kwargs
+                ),
+                _models.DESCRIBE_ENGINE_DEFAULT_CLUSTER_PARAMETERS,
+            ),
+            self.describe_engine_default_cluster_parameters,
+            plugins,
+            input_token="marker",
+            output_token=("engine_defaults", "marker"),
+            items=("engine_defaults", "parameters"),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_engine_default_parameters(
         self,
         request: _models.DescribeEngineDefaultParametersInput
@@ -5569,6 +8499,76 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_ENGINE_DEFAULT_PARAMETERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_engine_default_parameters(
+        self,
+        request: _models.DescribeEngineDefaultParametersInput
+        | _models.DescribeEngineDefaultParametersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeEngineDefaultParametersOutput, _models.Parameter
+    ]: ...
+
+    @_overload
+    def paginate_describe_engine_default_parameters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeEngineDefaultParametersInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeEngineDefaultParametersOutput, _models.Parameter
+    ]:
+        """
+        Iterates the pages of the DescribeEngineDefaultParameters operation.
+
+        Takes the same request as `describe_engine_default_parameters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeEngineDefaultParametersOutput` pages.
+        """
+
+    def paginate_describe_engine_default_parameters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeEngineDefaultParametersOutput, _models.Parameter
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_ENGINE_DEFAULT_PARAMETERS, args, kwargs
+                ),
+                _models.DESCRIBE_ENGINE_DEFAULT_PARAMETERS,
+            ),
+            self.describe_engine_default_parameters,
+            plugins,
+            input_token="marker",
+            output_token=("engine_defaults", "marker"),
+            items=("engine_defaults", "parameters"),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5676,6 +8676,67 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_events(
+        self,
+        request: _models.DescribeEventsInput | _models.DescribeEventsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeEventsOutput, _models.Event]: ...
+
+    @_overload
+    def paginate_describe_events(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeEventsInputDict],
+    ) -> ItemPaginator[_models.DescribeEventsOutput, _models.Event]:
+        """
+        Iterates the pages of the DescribeEvents operation.
+
+        Takes the same request as `describe_events`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeEventsOutput` pages.
+        """
+
+    def paginate_describe_events(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeEventsOutput, _models.Event]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_EVENTS, args, kwargs),
+                _models.DESCRIBE_EVENTS,
+            ),
+            self.describe_events,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("events",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_event_subscriptions(
         self,
         request: _models.DescribeEventSubscriptionsInput
@@ -5724,6 +8785,74 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_event_subscriptions(
+        self,
+        request: _models.DescribeEventSubscriptionsInput
+        | _models.DescribeEventSubscriptionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeEventSubscriptionsOutput, _models.EventSubscription
+    ]: ...
+
+    @_overload
+    def paginate_describe_event_subscriptions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeEventSubscriptionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeEventSubscriptionsOutput, _models.EventSubscription
+    ]:
+        """
+        Iterates the pages of the DescribeEventSubscriptions operation.
+
+        Takes the same request as `describe_event_subscriptions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeEventSubscriptionsOutput` pages.
+        """
+
+    def paginate_describe_event_subscriptions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeEventSubscriptionsOutput, _models.EventSubscription
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_EVENT_SUBSCRIPTIONS, args, kwargs),
+                _models.DESCRIBE_EVENT_SUBSCRIPTIONS,
+            ),
+            self.describe_event_subscriptions,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("event_subscriptions_list",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_export_tasks(
         self,
         request: _models.DescribeExportTasksInput
@@ -5764,6 +8893,68 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_EXPORT_TASKS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_export_tasks(
+        self,
+        request: _models.DescribeExportTasksInput
+        | _models.DescribeExportTasksInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeExportTasksOutput, _models.ExportTask]: ...
+
+    @_overload
+    def paginate_describe_export_tasks(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeExportTasksInputDict],
+    ) -> ItemPaginator[_models.DescribeExportTasksOutput, _models.ExportTask]:
+        """
+        Iterates the pages of the DescribeExportTasks operation.
+
+        Takes the same request as `describe_export_tasks`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeExportTasksOutput` pages.
+        """
+
+    def paginate_describe_export_tasks(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeExportTasksOutput, _models.ExportTask]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_EXPORT_TASKS, args, kwargs),
+                _models.DESCRIBE_EXPORT_TASKS,
+            ),
+            self.describe_export_tasks,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("export_tasks",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5817,6 +9008,68 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_global_clusters(
+        self,
+        request: _models.DescribeGlobalClustersInput
+        | _models.DescribeGlobalClustersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeGlobalClustersOutput, _models.GlobalCluster]: ...
+
+    @_overload
+    def paginate_describe_global_clusters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeGlobalClustersInputDict],
+    ) -> ItemPaginator[_models.DescribeGlobalClustersOutput, _models.GlobalCluster]:
+        """
+        Iterates the pages of the DescribeGlobalClusters operation.
+
+        Takes the same request as `describe_global_clusters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeGlobalClustersOutput` pages.
+        """
+
+    def paginate_describe_global_clusters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeGlobalClustersOutput, _models.GlobalCluster]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_GLOBAL_CLUSTERS, args, kwargs),
+                _models.DESCRIBE_GLOBAL_CLUSTERS,
+            ),
+            self.describe_global_clusters,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("global_clusters",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_integrations(
         self,
         request: _models.DescribeIntegrationsInput
@@ -5856,6 +9109,68 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_INTEGRATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_integrations(
+        self,
+        request: _models.DescribeIntegrationsInput
+        | _models.DescribeIntegrationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeIntegrationsOutput, _models.Integration]: ...
+
+    @_overload
+    def paginate_describe_integrations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeIntegrationsInputDict],
+    ) -> ItemPaginator[_models.DescribeIntegrationsOutput, _models.Integration]:
+        """
+        Iterates the pages of the DescribeIntegrations operation.
+
+        Takes the same request as `describe_integrations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeIntegrationsOutput` pages.
+        """
+
+    def paginate_describe_integrations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeIntegrationsOutput, _models.Integration]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_INTEGRATIONS, args, kwargs),
+                _models.DESCRIBE_INTEGRATIONS,
+            ),
+            self.describe_integrations,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("integrations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5901,6 +9216,74 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_option_group_options(
+        self,
+        request: _models.DescribeOptionGroupOptionsInput
+        | _models.DescribeOptionGroupOptionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeOptionGroupOptionsOutput, _models.OptionGroupOption
+    ]: ...
+
+    @_overload
+    def paginate_describe_option_group_options(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeOptionGroupOptionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeOptionGroupOptionsOutput, _models.OptionGroupOption
+    ]:
+        """
+        Iterates the pages of the DescribeOptionGroupOptions operation.
+
+        Takes the same request as `describe_option_group_options`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeOptionGroupOptionsOutput` pages.
+        """
+
+    def paginate_describe_option_group_options(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeOptionGroupOptionsOutput, _models.OptionGroupOption
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_OPTION_GROUP_OPTIONS, args, kwargs),
+                _models.DESCRIBE_OPTION_GROUP_OPTIONS,
+            ),
+            self.describe_option_group_options,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("option_group_options",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_option_groups(
         self,
         request: _models.DescribeOptionGroupsInput
@@ -5940,6 +9323,68 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_OPTION_GROUPS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_option_groups(
+        self,
+        request: _models.DescribeOptionGroupsInput
+        | _models.DescribeOptionGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeOptionGroupsOutput, _models.OptionGroup]: ...
+
+    @_overload
+    def paginate_describe_option_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeOptionGroupsInputDict],
+    ) -> ItemPaginator[_models.DescribeOptionGroupsOutput, _models.OptionGroup]:
+        """
+        Iterates the pages of the DescribeOptionGroups operation.
+
+        Takes the same request as `describe_option_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeOptionGroupsOutput` pages.
+        """
+
+    def paginate_describe_option_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeOptionGroupsOutput, _models.OptionGroup]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_OPTION_GROUPS, args, kwargs),
+                _models.DESCRIBE_OPTION_GROUPS,
+            ),
+            self.describe_option_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("option_groups_list",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5984,6 +9429,79 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_ORDERABLE_DB_INSTANCE_OPTIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_orderable_db_instance_options(
+        self,
+        request: _models.DescribeOrderableDBInstanceOptionsInput
+        | _models.DescribeOrderableDBInstanceOptionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeOrderableDBInstanceOptionsOutput,
+        _models.OrderableDBInstanceOption,
+    ]: ...
+
+    @_overload
+    def paginate_describe_orderable_db_instance_options(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeOrderableDBInstanceOptionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeOrderableDBInstanceOptionsOutput,
+        _models.OrderableDBInstanceOption,
+    ]:
+        """
+        Iterates the pages of the DescribeOrderableDBInstanceOptions operation.
+
+        Takes the same request as `describe_orderable_db_instance_options`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeOrderableDBInstanceOptionsOutput` pages.
+        """
+
+    def paginate_describe_orderable_db_instance_options(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeOrderableDBInstanceOptionsOutput,
+        _models.OrderableDBInstanceOption,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_ORDERABLE_DB_INSTANCE_OPTIONS, args, kwargs
+                ),
+                _models.DESCRIBE_ORDERABLE_DB_INSTANCE_OPTIONS,
+            ),
+            self.describe_orderable_db_instance_options,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("orderable_db_instance_options",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6038,6 +9556,79 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_pending_maintenance_actions(
+        self,
+        request: _models.DescribePendingMaintenanceActionsInput
+        | _models.DescribePendingMaintenanceActionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribePendingMaintenanceActionsOutput,
+        _models.ResourcePendingMaintenanceActions,
+    ]: ...
+
+    @_overload
+    def paginate_describe_pending_maintenance_actions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribePendingMaintenanceActionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribePendingMaintenanceActionsOutput,
+        _models.ResourcePendingMaintenanceActions,
+    ]:
+        """
+        Iterates the pages of the DescribePendingMaintenanceActions operation.
+
+        Takes the same request as `describe_pending_maintenance_actions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribePendingMaintenanceActionsOutput` pages.
+        """
+
+    def paginate_describe_pending_maintenance_actions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribePendingMaintenanceActionsOutput,
+        _models.ResourcePendingMaintenanceActions,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_PENDING_MAINTENANCE_ACTIONS, args, kwargs
+                ),
+                _models.DESCRIBE_PENDING_MAINTENANCE_ACTIONS,
+            ),
+            self.describe_pending_maintenance_actions,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("pending_maintenance_actions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_reserved_db_instances(
         self,
         request: _models.DescribeReservedDBInstancesInput
@@ -6078,6 +9669,76 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_RESERVED_DB_INSTANCES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_reserved_db_instances(
+        self,
+        request: _models.DescribeReservedDBInstancesInput
+        | _models.DescribeReservedDBInstancesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeReservedDBInstancesOutput, _models.ReservedDBInstance
+    ]: ...
+
+    @_overload
+    def paginate_describe_reserved_db_instances(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeReservedDBInstancesInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeReservedDBInstancesOutput, _models.ReservedDBInstance
+    ]:
+        """
+        Iterates the pages of the DescribeReservedDBInstances operation.
+
+        Takes the same request as `describe_reserved_db_instances`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeReservedDBInstancesOutput` pages.
+        """
+
+    def paginate_describe_reserved_db_instances(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeReservedDBInstancesOutput, _models.ReservedDBInstance
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_RESERVED_DB_INSTANCES, args, kwargs
+                ),
+                _models.DESCRIBE_RESERVED_DB_INSTANCES,
+            ),
+            self.describe_reserved_db_instances,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("reserved_db_instances",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6125,6 +9786,79 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_reserved_db_instances_offerings(
+        self,
+        request: _models.DescribeReservedDBInstancesOfferingsInput
+        | _models.DescribeReservedDBInstancesOfferingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeReservedDBInstancesOfferingsOutput,
+        _models.ReservedDBInstancesOffering,
+    ]: ...
+
+    @_overload
+    def paginate_describe_reserved_db_instances_offerings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeReservedDBInstancesOfferingsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeReservedDBInstancesOfferingsOutput,
+        _models.ReservedDBInstancesOffering,
+    ]:
+        """
+        Iterates the pages of the DescribeReservedDBInstancesOfferings operation.
+
+        Takes the same request as `describe_reserved_db_instances_offerings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeReservedDBInstancesOfferingsOutput` pages.
+        """
+
+    def paginate_describe_reserved_db_instances_offerings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeReservedDBInstancesOfferingsOutput,
+        _models.ReservedDBInstancesOffering,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_RESERVED_DB_INSTANCES_OFFERINGS, args, kwargs
+                ),
+                _models.DESCRIBE_RESERVED_DB_INSTANCES_OFFERINGS,
+            ),
+            self.describe_reserved_db_instances_offerings,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("reserved_db_instances_offerings",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_serverless_v2_platform_versions(
         self,
         request: _models.DescribeServerlessV2PlatformVersionsInput
@@ -6167,6 +9901,79 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_SERVERLESS_V2_PLATFORM_VERSIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_serverless_v2_platform_versions(
+        self,
+        request: _models.DescribeServerlessV2PlatformVersionsInput
+        | _models.DescribeServerlessV2PlatformVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeServerlessV2PlatformVersionsOutput,
+        _models.ServerlessV2PlatformVersionInfo,
+    ]: ...
+
+    @_overload
+    def paginate_describe_serverless_v2_platform_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeServerlessV2PlatformVersionsInputDict],
+    ) -> ItemPaginator[
+        _models.DescribeServerlessV2PlatformVersionsOutput,
+        _models.ServerlessV2PlatformVersionInfo,
+    ]:
+        """
+        Iterates the pages of the DescribeServerlessV2PlatformVersions operation.
+
+        Takes the same request as `describe_serverless_v2_platform_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeServerlessV2PlatformVersionsOutput` pages.
+        """
+
+    def paginate_describe_serverless_v2_platform_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.DescribeServerlessV2PlatformVersionsOutput,
+        _models.ServerlessV2PlatformVersionInfo,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_SERVERLESS_V2_PLATFORM_VERSIONS, args, kwargs
+                ),
+                _models.DESCRIBE_SERVERLESS_V2_PLATFORM_VERSIONS,
+            ),
+            self.describe_serverless_v2_platform_versions,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("serverless_v2_platform_versions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6224,6 +10031,68 @@ class RDSClient(Client[RDSConfig]):
         )
 
     @_overload
+    def paginate_describe_source_regions(
+        self,
+        request: _models.DescribeSourceRegionsInput
+        | _models.DescribeSourceRegionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeSourceRegionsOutput, _models.SourceRegion]: ...
+
+    @_overload
+    def paginate_describe_source_regions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeSourceRegionsInputDict],
+    ) -> ItemPaginator[_models.DescribeSourceRegionsOutput, _models.SourceRegion]:
+        """
+        Iterates the pages of the DescribeSourceRegions operation.
+
+        Takes the same request as `describe_source_regions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeSourceRegionsOutput` pages.
+        """
+
+    def paginate_describe_source_regions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeSourceRegionsOutput, _models.SourceRegion]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_SOURCE_REGIONS, args, kwargs),
+                _models.DESCRIBE_SOURCE_REGIONS,
+            ),
+            self.describe_source_regions,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("source_regions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_tenant_databases(
         self,
         request: _models.DescribeTenantDatabasesInput
@@ -6265,6 +10134,216 @@ class RDSClient(Client[RDSConfig]):
             _models.DESCRIBE_TENANT_DATABASES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_tenant_databases(
+        self,
+        request: _models.DescribeTenantDatabasesInput
+        | _models.DescribeTenantDatabasesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.DescribeTenantDatabasesOutput, _models.TenantDatabase
+    ]: ...
+
+    @_overload
+    def paginate_describe_tenant_databases(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeTenantDatabasesInputDict],
+    ) -> ItemPaginator[_models.DescribeTenantDatabasesOutput, _models.TenantDatabase]:
+        """
+        Iterates the pages of the DescribeTenantDatabases operation.
+
+        Takes the same request as `describe_tenant_databases`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeTenantDatabasesOutput` pages.
+        """
+
+    def paginate_describe_tenant_databases(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeTenantDatabasesOutput, _models.TenantDatabase]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TENANT_DATABASES, args, kwargs),
+                _models.DESCRIBE_TENANT_DATABASES,
+            ),
+            self.describe_tenant_databases,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tenant_databases",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_tenant_database_available(
+        self,
+        request: _models.DescribeTenantDatabasesInput
+        | _models.DescribeTenantDatabasesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeTenantDatabasesOutput | None: ...
+
+    @_overload
+    def wait_until_tenant_database_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeTenantDatabasesInputDict],
+    ) -> _models.DescribeTenantDatabasesOutput | None:
+        """
+        Polls `describe_tenant_databases` until the TenantDatabaseAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeTenantDatabasesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_tenant_database_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeTenantDatabasesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TENANT_DATABASES, args, kwargs),
+                _models.DESCRIBE_TENANT_DATABASES,
+            ),
+            _models.DESCRIBE_TENANT_DATABASES,
+            self.describe_tenant_databases,
+            "TenantDatabaseAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_tenant_database_deleted(
+        self,
+        request: _models.DescribeTenantDatabasesInput
+        | _models.DescribeTenantDatabasesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeTenantDatabasesOutput | None: ...
+
+    @_overload
+    def wait_until_tenant_database_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeTenantDatabasesInputDict],
+    ) -> _models.DescribeTenantDatabasesOutput | None:
+        """
+        Polls `describe_tenant_databases` until the TenantDatabaseDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 30.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeTenantDatabasesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_tenant_database_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeTenantDatabasesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TENANT_DATABASES, args, kwargs),
+                _models.DESCRIBE_TENANT_DATABASES,
+            ),
+            _models.DESCRIBE_TENANT_DATABASES,
+            self.describe_tenant_databases,
+            "TenantDatabaseDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -6418,6 +10497,67 @@ class RDSClient(Client[RDSConfig]):
             _models.DOWNLOAD_DB_LOG_FILE_PORTION,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_download_db_log_file_portion(
+        self,
+        request: _models.DownloadDBLogFilePortionInput
+        | _models.DownloadDBLogFilePortionInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.DownloadDBLogFilePortionOutput]: ...
+
+    @_overload
+    def paginate_download_db_log_file_portion(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DownloadDBLogFilePortionInputDict],
+    ) -> Paginator[_models.DownloadDBLogFilePortionOutput]:
+        """
+        Iterates the pages of the DownloadDBLogFilePortion operation.
+
+        Takes the same request as `download_db_log_file_portion`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DownloadDBLogFilePortionOutput` pages.
+        """
+
+    def paginate_download_db_log_file_portion(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.DownloadDBLogFilePortionOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.DOWNLOAD_DB_LOG_FILE_PORTION, args, kwargs),
+                _models.DOWNLOAD_DB_LOG_FILE_PORTION,
+            ),
+            self.download_db_log_file_portion,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -10025,13 +14165,7 @@ class RDSClient(Client[RDSConfig]):
 
     def _post_setup(self, config: RDSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -10039,3 +14173,18 @@ class RDSClient(Client[RDSConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: RDSConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "RDS"
+    _sdk_version = __version__

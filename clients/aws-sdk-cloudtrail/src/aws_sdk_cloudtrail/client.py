@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator, Paginator
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import CloudTrailConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -86,7 +86,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class CloudTrailClient(Client[CloudTrailConfig]):
+class CloudTrailClient(AwsClient[CloudTrailConfig]):
     """
     This is the CloudTrail API Reference. It provides descriptions of
     actions, data types, common parameters, and common errors for
@@ -114,8 +114,6 @@ class CloudTrailClient(Client[CloudTrailConfig]):
     for information about the data that is included with each Amazon Web
     Services API call listed in the log files.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def add_tags(
@@ -1445,6 +1443,66 @@ class CloudTrailClient(Client[CloudTrailConfig]):
         )
 
     @_overload
+    def paginate_get_query_results(
+        self,
+        request: _models.GetQueryResultsInput | _models.GetQueryResultsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.GetQueryResultsOutput]: ...
+
+    @_overload
+    def paginate_get_query_results(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetQueryResultsInputDict],
+    ) -> Paginator[_models.GetQueryResultsOutput]:
+        """
+        Iterates the pages of the GetQueryResults operation.
+
+        Takes the same request as `get_query_results`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetQueryResultsOutput` pages.
+        """
+
+    def paginate_get_query_results(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.GetQueryResultsOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.GET_QUERY_RESULTS, args, kwargs),
+                _models.GET_QUERY_RESULTS,
+            ),
+            self.get_query_results,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def get_resource_policy(
         self,
         request: _models.GetResourcePolicyInput | _models.GetResourcePolicyInputDict,
@@ -1621,6 +1679,66 @@ class CloudTrailClient(Client[CloudTrailConfig]):
         )
 
     @_overload
+    def paginate_list_channels(
+        self,
+        request: _models.ListChannelsInput | _models.ListChannelsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListChannelsOutput]: ...
+
+    @_overload
+    def paginate_list_channels(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListChannelsInputDict],
+    ) -> Paginator[_models.ListChannelsOutput]:
+        """
+        Iterates the pages of the ListChannels operation.
+
+        Takes the same request as `list_channels`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListChannelsOutput` pages.
+        """
+
+    def paginate_list_channels(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListChannelsOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_CHANNELS, args, kwargs),
+                _models.LIST_CHANNELS,
+            ),
+            self.list_channels,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_dashboards(
         self,
         request: _models.ListDashboardsInput | _models.ListDashboardsInputDict,
@@ -1720,6 +1838,67 @@ class CloudTrailClient(Client[CloudTrailConfig]):
         )
 
     @_overload
+    def paginate_list_event_data_stores(
+        self,
+        request: _models.ListEventDataStoresInput
+        | _models.ListEventDataStoresInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListEventDataStoresOutput]: ...
+
+    @_overload
+    def paginate_list_event_data_stores(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListEventDataStoresInputDict],
+    ) -> Paginator[_models.ListEventDataStoresOutput]:
+        """
+        Iterates the pages of the ListEventDataStores operation.
+
+        Takes the same request as `list_event_data_stores`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListEventDataStoresOutput` pages.
+        """
+
+    def paginate_list_event_data_stores(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListEventDataStoresOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_EVENT_DATA_STORES, args, kwargs),
+                _models.LIST_EVENT_DATA_STORES,
+            ),
+            self.list_event_data_stores,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_import_failures(
         self,
         request: _models.ListImportFailuresInput | _models.ListImportFailuresInputDict,
@@ -1765,6 +1944,69 @@ class CloudTrailClient(Client[CloudTrailConfig]):
             _models.LIST_IMPORT_FAILURES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_import_failures(
+        self,
+        request: _models.ListImportFailuresInput | _models.ListImportFailuresInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListImportFailuresOutput, _models.ImportFailureListItem
+    ]: ...
+
+    @_overload
+    def paginate_list_import_failures(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListImportFailuresInputDict],
+    ) -> ItemPaginator[_models.ListImportFailuresOutput, _models.ImportFailureListItem]:
+        """
+        Iterates the pages of the ListImportFailures operation.
+
+        Takes the same request as `list_import_failures`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListImportFailuresOutput` pages.
+        """
+
+    def paginate_list_import_failures(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListImportFailuresOutput, _models.ImportFailureListItem]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_IMPORT_FAILURES, args, kwargs),
+                _models.LIST_IMPORT_FAILURES,
+            ),
+            self.list_import_failures,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("failures",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1814,6 +2056,67 @@ class CloudTrailClient(Client[CloudTrailConfig]):
             _models.LIST_IMPORTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_imports(
+        self,
+        request: _models.ListImportsInput | _models.ListImportsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListImportsOutput, _models.ImportsListItem]: ...
+
+    @_overload
+    def paginate_list_imports(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListImportsInputDict],
+    ) -> ItemPaginator[_models.ListImportsOutput, _models.ImportsListItem]:
+        """
+        Iterates the pages of the ListImports operation.
+
+        Takes the same request as `list_imports`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListImportsOutput` pages.
+        """
+
+    def paginate_list_imports(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListImportsOutput, _models.ImportsListItem]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_IMPORTS, args, kwargs),
+                _models.LIST_IMPORTS,
+            ),
+            self.list_imports,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("imports",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1880,6 +2183,67 @@ class CloudTrailClient(Client[CloudTrailConfig]):
             _models.LIST_INSIGHTS_DATA,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_insights_data(
+        self,
+        request: _models.ListInsightsDataInput | _models.ListInsightsDataInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListInsightsDataOutput, _models.Event]: ...
+
+    @_overload
+    def paginate_list_insights_data(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInsightsDataInputDict],
+    ) -> ItemPaginator[_models.ListInsightsDataOutput, _models.Event]:
+        """
+        Iterates the pages of the ListInsightsData operation.
+
+        Takes the same request as `list_insights_data`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInsightsDataOutput` pages.
+        """
+
+    def paginate_list_insights_data(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListInsightsDataOutput, _models.Event]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INSIGHTS_DATA, args, kwargs),
+                _models.LIST_INSIGHTS_DATA,
+            ),
+            self.list_insights_data,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("events",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1964,6 +2328,67 @@ class CloudTrailClient(Client[CloudTrailConfig]):
         )
 
     @_overload
+    def paginate_list_insights_metric_data(
+        self,
+        request: _models.ListInsightsMetricDataInput
+        | _models.ListInsightsMetricDataInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListInsightsMetricDataOutput]: ...
+
+    @_overload
+    def paginate_list_insights_metric_data(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInsightsMetricDataInputDict],
+    ) -> Paginator[_models.ListInsightsMetricDataOutput]:
+        """
+        Iterates the pages of the ListInsightsMetricData operation.
+
+        Takes the same request as `list_insights_metric_data`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInsightsMetricDataOutput` pages.
+        """
+
+    def paginate_list_insights_metric_data(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListInsightsMetricDataOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_INSIGHTS_METRIC_DATA, args, kwargs),
+                _models.LIST_INSIGHTS_METRIC_DATA,
+            ),
+            self.list_insights_metric_data,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_public_keys(
         self,
         request: _models.ListPublicKeysInput | _models.ListPublicKeysInputDict,
@@ -2011,6 +2436,67 @@ class CloudTrailClient(Client[CloudTrailConfig]):
             _models.LIST_PUBLIC_KEYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_public_keys(
+        self,
+        request: _models.ListPublicKeysInput | _models.ListPublicKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListPublicKeysOutput, _models.PublicKey]: ...
+
+    @_overload
+    def paginate_list_public_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPublicKeysInputDict],
+    ) -> ItemPaginator[_models.ListPublicKeysOutput, _models.PublicKey]:
+        """
+        Iterates the pages of the ListPublicKeys operation.
+
+        Takes the same request as `list_public_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPublicKeysOutput` pages.
+        """
+
+    def paginate_list_public_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListPublicKeysOutput, _models.PublicKey]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PUBLIC_KEYS, args, kwargs),
+                _models.LIST_PUBLIC_KEYS,
+            ),
+            self.list_public_keys,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("public_key_list",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2067,6 +2553,66 @@ class CloudTrailClient(Client[CloudTrailConfig]):
         )
 
     @_overload
+    def paginate_list_queries(
+        self,
+        request: _models.ListQueriesInput | _models.ListQueriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListQueriesOutput]: ...
+
+    @_overload
+    def paginate_list_queries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListQueriesInputDict],
+    ) -> Paginator[_models.ListQueriesOutput]:
+        """
+        Iterates the pages of the ListQueries operation.
+
+        Takes the same request as `list_queries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListQueriesOutput` pages.
+        """
+
+    def paginate_list_queries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListQueriesOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_QUERIES, args, kwargs),
+                _models.LIST_QUERIES,
+            ),
+            self.list_queries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_tags(
         self,
         request: _models.ListTagsInput | _models.ListTagsInputDict,
@@ -2109,6 +2655,66 @@ class CloudTrailClient(Client[CloudTrailConfig]):
         )
 
     @_overload
+    def paginate_list_tags(
+        self,
+        request: _models.ListTagsInput | _models.ListTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListTagsOutput, _models.ResourceTag]: ...
+
+    @_overload
+    def paginate_list_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTagsInputDict],
+    ) -> ItemPaginator[_models.ListTagsOutput, _models.ResourceTag]:
+        """
+        Iterates the pages of the ListTags operation.
+
+        Takes the same request as `list_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTagsOutput` pages.
+        """
+
+    def paginate_list_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListTagsOutput, _models.ResourceTag]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TAGS, args, kwargs), _models.LIST_TAGS
+            ),
+            self.list_tags,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("resource_tag_list",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_trails(
         self,
         request: _models.ListTrailsInput | _models.ListTrailsInputDict,
@@ -2147,6 +2753,67 @@ class CloudTrailClient(Client[CloudTrailConfig]):
             _models.LIST_TRAILS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_trails(
+        self,
+        request: _models.ListTrailsInput | _models.ListTrailsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListTrailsOutput, _models.TrailInfo]: ...
+
+    @_overload
+    def paginate_list_trails(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTrailsInputDict],
+    ) -> ItemPaginator[_models.ListTrailsOutput, _models.TrailInfo]:
+        """
+        Iterates the pages of the ListTrails operation.
+
+        Takes the same request as `list_trails`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTrailsOutput` pages.
+        """
+
+    def paginate_list_trails(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListTrailsOutput, _models.TrailInfo]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TRAILS, args, kwargs),
+                _models.LIST_TRAILS,
+            ),
+            self.list_trails,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("trails",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2233,6 +2900,67 @@ class CloudTrailClient(Client[CloudTrailConfig]):
             _models.LOOKUP_EVENTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_lookup_events(
+        self,
+        request: _models.LookupEventsInput | _models.LookupEventsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.LookupEventsOutput, _models.Event]: ...
+
+    @_overload
+    def paginate_lookup_events(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.LookupEventsInputDict],
+    ) -> ItemPaginator[_models.LookupEventsOutput, _models.Event]:
+        """
+        Iterates the pages of the LookupEvents operation.
+
+        Takes the same request as `lookup_events`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `LookupEventsOutput` pages.
+        """
+
+    def paginate_lookup_events(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.LookupEventsOutput, _models.Event]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LOOKUP_EVENTS, args, kwargs),
+                _models.LOOKUP_EVENTS,
+            ),
+            self.lookup_events,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("events",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3373,13 +4101,7 @@ class CloudTrailClient(Client[CloudTrailConfig]):
 
     def _post_setup(self, config: CloudTrailConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -3387,3 +4109,18 @@ class CloudTrailClient(Client[CloudTrailConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: CloudTrailConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "CloudTrail"
+    _sdk_version = __version__

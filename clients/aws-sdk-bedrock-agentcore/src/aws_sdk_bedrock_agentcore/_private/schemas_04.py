@@ -23,7 +23,7 @@ _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
-_smithy = "smithy.api#http"
+_smithya = "smithy.api#http"
 _ty = "type"
 _sF = "smithy.api#timestampFormat"
 _dt = "date-time"
@@ -355,7 +355,7 @@ GET_DATASET_GENERATION: StaticOperationSchema = (
     n0,
     _GDG,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "GET", "uri": "/datasets/{datasetId}/generations/{generationId}"}
         )
     },
@@ -957,7 +957,7 @@ GET_RECOMMENDATION: StaticOperationSchema = (
     n0,
     _GRe,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "GET", "uri": "/recommendations/{recommendationId}"}
         )
     },

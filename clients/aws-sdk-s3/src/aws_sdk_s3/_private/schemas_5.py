@@ -223,6 +223,7 @@ _xabr = "x-amz-bucket-region"
 _xaapa = "x-amz-access-point-alias"
 _NF = "NotFound"
 _HB = "HeadBucket"
+_smithyw = "smithy.waiters#waitable"
 _HOI = "HeadObjectInput"
 _cHOR = "com.amazonaws.s3#HeadObjectRequest"
 _ASr = "ArchiveStatus"
@@ -657,7 +658,49 @@ HEAD_BUCKET: StaticOperationSchema = (
     23,
     n0,
     _HB,
-    {_smith: MappingProxyType({"method": "HEAD", "uri": "/", "code": 200})},
+    {
+        _smithyw: MappingProxyType(
+            {
+                "BucketExists": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType({"success": True}),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "NotFound"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                    }
+                ),
+                "BucketNotExists": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "NotFound"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                    }
+                ),
+            }
+        ),
+        _smith: MappingProxyType({"method": "HEAD", "uri": "/", "code": 200}),
+    },
     HEAD_BUCKET_INPUT,
     HEAD_BUCKET_OUTPUT,
     (lambda: NOT_FOUND,),
@@ -835,7 +878,49 @@ HEAD_OBJECT: StaticOperationSchema = (
     23,
     n0,
     _HO,
-    {_smith: MappingProxyType({"method": "HEAD", "uri": "/{Key+}", "code": 200})},
+    {
+        _smithyw: MappingProxyType(
+            {
+                "ObjectExists": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType({"success": True}),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "NotFound"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                    }
+                ),
+                "ObjectNotExists": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "NotFound"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                    }
+                ),
+            }
+        ),
+        _smith: MappingProxyType({"method": "HEAD", "uri": "/{Key+}", "code": 200}),
+    },
     HEAD_OBJECT_INPUT,
     HEAD_OBJECT_OUTPUT,
     (NOT_FOUND,),

@@ -513,6 +513,7 @@ _AKER = "AdditionalKeyExchangeRound"
 _aKER = "additionalKeyExchangeRound"
 _KEM = "KeyExchangeMethod"
 _kEM = "keyExchangeMethod"
+_AAKEL = "ActiveAdditionalKeyExchangesList"
 _AF = "AddressFamily"
 _ipv = "ipv4"
 _ipv_ = "ipv6"
@@ -1604,6 +1605,15 @@ ACTIVE_VPN_TUNNEL_ADDITIONAL_KEY_EXCHANGE: StaticSchema = (
         (lambda: schemas.INTEGER, {_aQN: _AKER, _sN: _aKER}),
         (lambda: schemas.INTEGER, {_aQN: _KEM, _sN: _kEM}),
     ),
+)
+
+ACTIVE_ADDITIONAL_KEY_EXCHANGES_LIST: StaticSchema = (
+    16,
+    n0,
+    _AAKEL,
+    0,
+    (_me,),
+    ((ACTIVE_VPN_TUNNEL_ADDITIONAL_KEY_EXCHANGE, {_sN: _i}),),
 )
 
 ADDRESS_FAMILY: StaticSchema = (

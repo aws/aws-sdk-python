@@ -65,6 +65,7 @@ _VSGMp = "VpcSecurityGroupMemberships"
 _OG = "OptionGroup"
 _CTr = "CreateTime"
 _SC = "ScalingConfiguration"
+_DBSGu = "DBSubnetGroup"
 _End = "Endpoint"
 _KMSKI = "KMSKeyId"
 _CSN = "CharacterSetName"
@@ -109,6 +110,7 @@ _AUd = "AdminUsername"
 _AUP = "AdminUserPassword"
 _DBCG = "DBClusterGroup"
 _DBCGSI = "DBClusterGroupSnapshotIdentifier"
+_DBSGDu = "DBSubnetGroupDescription"
 _DBI = "DBInstance"
 _DBPN = "DBProxyName"
 _DBSGI = "DBShardGroupIdentifier"
@@ -118,6 +120,7 @@ _MACUi = "MinACU"
 _cDBSG = "com.amazonaws.rds#DBShardGroup"
 _DBSGRI = "DBShardGroupResourceId"
 _DBSGAh = "DBShardGroupArn"
+_SIubn = "SubnetIds"
 _ECv = "EventCategories"
 _GC = "GlobalCluster"
 _DFa = "DataFilter"
@@ -145,7 +148,12 @@ _AMVUl = "AllowMajorVersionUpgrade"
 _RMUP = "RotateMasterUserPassword"
 _cDBCPGNM = "com.amazonaws.rds#DBClusterParameterGroupNameMessage"
 _cDBPGNM = "com.amazonaws.rds#DBParameterGroupNameMessage"
+_MDBSGIo = "ModifyDBSubnetGroupInput"
+_cMDBSGMo = "com.amazonaws.rds#ModifyDBSubnetGroupMessage"
+_MDBSGOo = "ModifyDBSubnetGroupOutput"
+_cMDBSGR = "com.amazonaws.rds#ModifyDBSubnetGroupResult"
 _SAIU = "SubnetAlreadyInUse"
+_MDBSGo = "ModifyDBSubnetGroup"
 _MESI = "ModifyEventSubscriptionInput"
 _cMESM = "com.amazonaws.rds#ModifyEventSubscriptionMessage"
 _MESO = "ModifyEventSubscriptionOutput"
@@ -302,6 +310,45 @@ _MCOem = "MemberClusterOverrides"
 _RDBCGFSO = "RestoreDBClusterGroupFromSnapshotOutput"
 _cRDBCGFSR = "com.amazonaws.rds#RestoreDBClusterGroupFromSnapshotResult"
 _RDBCGFS = "RestoreDBClusterGroupFromSnapshot"
+
+MODIFY_DB_SUBNET_GROUP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _MDBSGIo,
+    {_sSI: _cMDBSGMo, _sm: None},
+    (_DBSGNu, _DBSGDu, _SIubn),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.SUBNET_IDENTIFIER_LIST, {_sO: None, _smi: None}),
+    ),
+)
+
+MODIFY_DB_SUBNET_GROUP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _MDBSGOo,
+    {_sSI: _cMDBSGR, _smit: None},
+    (_DBSGu,),
+    ((lambda: schemas.DB_SUBNET_GROUP, 0),),
+)
+
+MODIFY_DB_SUBNET_GROUP: StaticOperationSchema = (
+    23,
+    n0,
+    _MDBSGo,
+    0,
+    MODIFY_DB_SUBNET_GROUP_INPUT,
+    MODIFY_DB_SUBNET_GROUP_OUTPUT,
+    (
+        lambda: schemas.DB_SUBNET_GROUP_DOES_NOT_COVER_ENOUGH_A_ZS,
+        lambda: schemas.DB_SUBNET_GROUP_NOT_FOUND_FAULT,
+        lambda: schemas.DB_SUBNET_QUOTA_EXCEEDED_FAULT,
+        lambda: schemas.INVALID_DB_SUBNET_GROUP_STATE_FAULT,
+        lambda: schemas.INVALID_SUBNET,
+        lambda: SUBNET_ALREADY_IN_USE,
+    ),
+)
 
 SUBNET_ALREADY_IN_USE: StaticSchema = (
     18,

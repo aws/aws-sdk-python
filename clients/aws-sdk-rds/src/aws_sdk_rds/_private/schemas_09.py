@@ -10,6 +10,8 @@ from . import schemas
 n0 = "com.amazonaws.rds"
 _m = "member"
 _sV = "smithy.api#enumValue"
+_l = "locked"
+_u = "unlocked"
 _DBCGI = "DBClusterGroupIdentifier"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
@@ -33,6 +35,7 @@ _RA = "RoleArn"
 _DBII = "DBInstanceIdentifier"
 _St = "Status"
 _TL = "TagList"
+_RN = "ResourceName"
 _D = "Description"
 _DBCRI = "DBCapacityReservationIdentifier"
 _DBIC = "DBInstanceClass"
@@ -64,7 +67,6 @@ _MEV = "MajorEngineVersion"
 _CTr = "CreateTime"
 _SC = "ScalingConfiguration"
 _av = "available"
-_DBSGu = "DBSubnetGroup"
 _End = "Endpoint"
 _CDBEVM = "CustomDBEngineVersionManifest"
 _DIFSBN = "DatabaseInstallationFilesS3BucketName"
@@ -166,7 +168,6 @@ _DASA = "DomainAuthSecretArn"
 _DDI = "DomainDnsIps"
 _ECOI = "EnableCustomerOwnedIp"
 _AMu = "AutomationMode"
-_DBSGDu = "DBSubnetGroupDescription"
 _DBI = "DBInstance"
 _UDPF = "UseDefaultProcessorFeatures"
 _DBPN = "DBProxyName"
@@ -185,8 +186,8 @@ _MACUi = "MinACU"
 _cDBSG = "com.amazonaws.rds#DBShardGroup"
 _DBSGRI = "DBShardGroupResourceId"
 _DBSGAh = "DBShardGroupArn"
-_SIubn = "SubnetIds"
 _TGN = "TargetGroupName"
+_Fil = "Filters"
 _CIe = "CertificateIdentifier"
 _Ce = "Certificate"
 _AN = "AttributeName"
@@ -204,7 +205,14 @@ _DBR = "DBRecommendation"
 _RIe = "RecommendationId"
 _RAes = "ResourceArn"
 _DBSAR = "DBSnapshotAttributesResult"
+_LTFRI = "ListTagsForResourceInput"
+_cLTFRM = "com.amazonaws.rds#ListTagsForResourceMessage"
+_LTFRO = "ListTagsForResourceOutput"
+_cTLM = "com.amazonaws.rds#TagListMessage"
+_LTFR = "ListTagsForResource"
 _APS = "AuditPolicyState"
+_LP = "LOCKED_POLICY"
+_UP_ = "UNLOCKED_POLICY"
 _MASI = "ModifyActivityStreamInput"
 _cMASR = "com.amazonaws.rds#ModifyActivityStreamRequest"
 _MASO = "ModifyActivityStreamOutput"
@@ -347,11 +355,64 @@ _cMDBSAM = "com.amazonaws.rds#ModifyDBSnapshotAttributeMessage"
 _MDBSAO = "ModifyDBSnapshotAttributeOutput"
 _cMDBSAR = "com.amazonaws.rds#ModifyDBSnapshotAttributeResult"
 _MDBSA = "ModifyDBSnapshotAttribute"
-_MDBSGIo = "ModifyDBSubnetGroupInput"
-_cMDBSGMo = "com.amazonaws.rds#ModifyDBSubnetGroupMessage"
-_MDBSGOo = "ModifyDBSubnetGroupOutput"
-_cMDBSGR = "com.amazonaws.rds#ModifyDBSubnetGroupResult"
-_MDBSGo = "ModifyDBSubnetGroup"
+
+LIST_TAGS_FOR_RESOURCE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LTFRI,
+    {_sSI: _cLTFRM, _sm: None},
+    (_RN, _Fil),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.FILTER_LIST, 0),
+    ),
+)
+
+LIST_TAGS_FOR_RESOURCE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LTFRO,
+    {_sSI: _cTLM, _smit: None},
+    (_TL,),
+    ((lambda: schemas.TAG_LIST, 0),),
+)
+
+LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
+    23,
+    n0,
+    _LTFR,
+    0,
+    LIST_TAGS_FOR_RESOURCE_INPUT,
+    LIST_TAGS_FOR_RESOURCE_OUTPUT,
+    (
+        lambda: schemas.BLUE_GREEN_DEPLOYMENT_NOT_FOUND_FAULT,
+        lambda: schemas.BRANCH_NOT_FOUND_FAULT,
+        lambda: schemas.DATA_GROUP_NOT_FOUND_FAULT,
+        lambda: schemas.DB_CAPACITY_RESERVATION_NOT_FOUND_FAULT,
+        lambda: schemas.DB_CLUSTER_GROUP_AUTOMATED_BACKUP_NOT_FOUND_FAULT,
+        lambda: schemas.DB_CLUSTER_GROUP_NOT_FOUND_FAULT,
+        lambda: schemas.DB_CLUSTER_GROUP_SNAPSHOT_NOT_FOUND_FAULT,
+        lambda: schemas.DB_CLUSTER_NOT_FOUND_FAULT,
+        lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT,
+        lambda: schemas.DB_PROXY_ENDPOINT_NOT_FOUND_FAULT,
+        lambda: schemas.DB_PROXY_NOT_FOUND_FAULT,
+        lambda: schemas.DB_PROXY_TARGET_GROUP_NOT_FOUND_FAULT,
+        lambda: schemas.DB_SHARD_GROUP_NOT_FOUND_FAULT,
+        lambda: schemas.DB_SNAPSHOT_NOT_FOUND_FAULT,
+        lambda: schemas.DB_SNAPSHOT_TENANT_DATABASE_NOT_FOUND_FAULT,
+        lambda: schemas.INTEGRATION_NOT_FOUND_FAULT,
+        lambda: schemas.TENANT_DATABASE_NOT_FOUND_FAULT,
+    ),
+)
+
+AUDIT_POLICY_STATE: StaticSchema = (
+    14,
+    n0,
+    _APS,
+    0,
+    (_LP, _UP_),
+    ((-1, {_sV: _l}), (-1, {_sV: _u})),
+)
 
 MODIFY_ACTIVITY_STREAM_INPUT: StaticSchema = (
     18,
@@ -359,7 +420,7 @@ MODIFY_ACTIVITY_STREAM_INPUT: StaticSchema = (
     _MASI,
     {_sSI: _cMASR, _sm: None},
     (_RAes, _APS),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.AUDIT_POLICY_STATE, 0)),
+    ((lambda: schemas.STRING, 0), (AUDIT_POLICY_STATE, 0)),
 )
 
 MODIFY_ACTIVITY_STREAM_OUTPUT: StaticSchema = (
@@ -1621,44 +1682,5 @@ MODIFY_DB_SNAPSHOT_ATTRIBUTE: StaticOperationSchema = (
         lambda: schemas.DB_SNAPSHOT_NOT_FOUND_FAULT,
         lambda: schemas.INVALID_DB_SNAPSHOT_STATE_FAULT,
         SHARED_SNAPSHOT_QUOTA_EXCEEDED_FAULT,
-    ),
-)
-
-MODIFY_DB_SUBNET_GROUP_INPUT: StaticSchema = (
-    18,
-    n0,
-    _MDBSGIo,
-    {_sSI: _cMDBSGMo, _sm: None},
-    (_DBSGNu, _DBSGDu, _SIubn),
-    (
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.SUBNET_IDENTIFIER_LIST, {_sO: None, _smi: None}),
-    ),
-)
-
-MODIFY_DB_SUBNET_GROUP_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _MDBSGOo,
-    {_sSI: _cMDBSGR, _smit: None},
-    (_DBSGu,),
-    ((lambda: schemas.DB_SUBNET_GROUP, 0),),
-)
-
-MODIFY_DB_SUBNET_GROUP: StaticOperationSchema = (
-    23,
-    n0,
-    _MDBSGo,
-    0,
-    MODIFY_DB_SUBNET_GROUP_INPUT,
-    MODIFY_DB_SUBNET_GROUP_OUTPUT,
-    (
-        lambda: schemas.DB_SUBNET_GROUP_DOES_NOT_COVER_ENOUGH_A_ZS,
-        lambda: schemas.DB_SUBNET_GROUP_NOT_FOUND_FAULT,
-        lambda: schemas.DB_SUBNET_QUOTA_EXCEEDED_FAULT,
-        lambda: schemas.INVALID_DB_SUBNET_GROUP_STATE_FAULT,
-        lambda: schemas.INVALID_SUBNET,
-        lambda: schemas.SUBNET_ALREADY_IN_USE,
     ),
 )

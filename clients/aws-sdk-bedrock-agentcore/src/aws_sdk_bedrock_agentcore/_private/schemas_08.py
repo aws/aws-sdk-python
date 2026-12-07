@@ -29,9 +29,9 @@ _sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
 _se = "server"
-_smithy = "smithy.api#http"
+_smithya = "smithy.api#http"
 _p = "payload"
-_smithyap = "smithy.api#default"
+_smithyapi = "smithy.api#default"
 _cTl = "clientToken"
 _GT = "GREATER_THAN"
 _LT = "LESS_THAN"
@@ -239,7 +239,7 @@ BATCH_CREATE_MEMORY_RECORDS: StaticOperationSchema = (
     n0,
     _BCMR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "code": 201,
                 "method": "POST",
@@ -353,7 +353,7 @@ BATCH_DELETE_MEMORY_RECORDS: StaticOperationSchema = (
     n0,
     _BDMR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/memories/{memoryId}/memoryRecords/batchDelete"}
         )
     },
@@ -422,7 +422,7 @@ BATCH_UPDATE_MEMORY_RECORDS: StaticOperationSchema = (
     n0,
     _BUMR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/memories/{memoryId}/memoryRecords/batchUpdate"}
         )
     },
@@ -569,7 +569,7 @@ CREATE_EVENT: StaticOperationSchema = (
     n0,
     _CEr,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 201, "method": "POST", "uri": "/memories/{memoryId}/events"}
         )
     },
@@ -642,7 +642,7 @@ DELETE_EVENT: StaticOperationSchema = (
     n0,
     _DE,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/memories/{memoryId}/actor/{actorId}/sessions/{sessionId}/events/{eventId}",
@@ -689,7 +689,7 @@ DELETE_MEMORY_RECORD: StaticOperationSchema = (
     n0,
     _DMR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/memories/{memoryId}/memoryRecords/{memoryRecordId}",
@@ -730,7 +730,7 @@ GET_EVENT: StaticOperationSchema = (
     n0,
     _GE,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/memories/{memoryId}/actor/{actorId}/sessions/{sessionId}/events/{eventId}",
@@ -777,7 +777,7 @@ GET_MEMORY_RECORD: StaticOperationSchema = (
     n0,
     _GMR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/memories/{memoryId}/memoryRecord/{memoryRecordId}",
@@ -876,7 +876,7 @@ INGEST_DATA: StaticOperationSchema = (
     n0,
     _IDn,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 202, "method": "POST", "uri": "/memories/{memoryId}/ingest"}
         )
     },
@@ -902,7 +902,7 @@ LIST_ACTORS_INPUT: StaticSchema = (
     (_mIe, _mR, _nT),
     (
         (lambda: schemas.MEMORY_ID, 9),
-        (lambda: schemas.MAX_RESULTS, {_smithyap: 100}),
+        (lambda: schemas.MAX_RESULTS, {_smithyapi: 100}),
         (PAGINATION_TOKEN, 0),
     ),
 )
@@ -921,7 +921,7 @@ LIST_ACTORS: StaticOperationSchema = (
     n0,
     _LA,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/memories/{memoryId}/actors"}
         )
     },
@@ -944,7 +944,7 @@ BRANCH_FILTER: StaticSchema = (
     _BF,
     0,
     (_n, _iPB),
-    ((BRANCH_NAME, 1), (2, {_smithyap: True})),
+    ((BRANCH_NAME, 1), (2, {_smithyapi: True})),
 )
 
 LEFT_EXPRESSION: StaticSchema = (
@@ -1004,9 +1004,9 @@ LIST_EVENTS_INPUT: StaticSchema = (
         (lambda: schemas.MEMORY_ID, 9),
         (lambda: schemas.SESSION_ID, 9),
         (lambda: schemas.ACTOR_ID, 9),
-        (2, {_smithyap: True}),
+        (2, {_smithyapi: True}),
         (FILTER_INPUT, 0),
-        (lambda: schemas.MAX_RESULTS, {_smithyap: 100}),
+        (lambda: schemas.MAX_RESULTS, {_smithyapi: 100}),
         (PAGINATION_TOKEN, 0),
     ),
 )
@@ -1025,7 +1025,7 @@ LIST_EVENTS: StaticOperationSchema = (
     n0,
     _LEi,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/memories/{memoryId}/actor/{actorId}/sessions/{sessionId}",
@@ -1073,7 +1073,7 @@ LIST_MEMORY_EXTRACTION_JOBS_INPUT: StaticSchema = (
     (_mIe, _mR, _fil, _nT),
     (
         (lambda: schemas.MEMORY_ID, 9),
-        (7, {_smithyap: 20}),
+        (7, {_smithyapi: 20}),
         (EXTRACTION_JOB_FILTER_INPUT, 0),
         (PAGINATION_TOKEN, 0),
     ),
@@ -1093,7 +1093,7 @@ LIST_MEMORY_EXTRACTION_JOBS: StaticOperationSchema = (
     n0,
     _LMEJ,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/memories/{memoryId}/extractionJobs"}
         )
     },
@@ -1212,7 +1212,7 @@ LIST_MEMORY_RECORDS_INPUT: StaticSchema = (
         (lambda: schemas.NAMESPACE, 0),
         (lambda: schemas.NAMESPACE, 0),
         (lambda: schemas.MEMORY_STRATEGY_ID, 0),
-        (lambda: schemas.MAX_RESULTS, {_smithyap: 100}),
+        (lambda: schemas.MAX_RESULTS, {_smithyapi: 100}),
         (PAGINATION_TOKEN, 0),
         (MEMORY_METADATA_FILTER_LIST, 0),
     ),
@@ -1232,7 +1232,7 @@ LIST_MEMORY_RECORDS: StaticOperationSchema = (
     n0,
     _LMR,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/memories/{memoryId}/memoryRecords"}
         )
     },

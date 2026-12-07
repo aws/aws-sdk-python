@@ -50,9 +50,8 @@ _inte = "integer"
 _pol = "policy"
 _eKA = "encryptionKeyArn"
 _ur = "url"
-_PEN = "PolicyEngineName"
+_smithyw = "smithy.waiters#waitable"
 _pIPC = "policyInformationProviderConfiguration"
-_PEA = "PolicyEngineArn"
 _RI = "ResourceId"
 _PIPCN = "PolicyInformationProviderCapabilityName"
 _Stri = "String"
@@ -213,10 +212,6 @@ _LPEO = "ListPolicyEnginesOutput"
 _cLPERo = "com.amazonaws.bedrockagentcorecontrol#ListPolicyEnginesResponse"
 _LPE = "ListPolicyEngines"
 
-POLICY_ENGINE_NAME: StaticSchema = (3, n0, _PEN, 0)
-
-POLICY_ENGINE_ARN: StaticSchema = (3, n0, _PEA, 0)
-
 RESOURCE_ID: StaticSchema = (3, n0, _RI, 0)
 
 POLICY_INFORMATION_PROVIDER_CAPABILITY_NAME: StaticSchema = (3, n0, _PIPCN, 0)
@@ -298,10 +293,10 @@ DELETE_POLICY_ENGINE_OUTPUT: StaticSchema = (
     (_pEI, _n, _cA, _uA, _pEA, _st, _eKA, _d, _sRta, _pIPC),
     (
         (RESOURCE_ID, 1),
-        (POLICY_ENGINE_NAME, 1),
+        (lambda: schemas.POLICY_ENGINE_NAME, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
-        (POLICY_ENGINE_ARN, 1),
+        (lambda: schemas.POLICY_ENGINE_ARN, 1),
         (POLICY_ENGINE_STATUS, 1),
         (lambda: schemas.KMS_KEY_ARN, 0),
         (lambda: schemas.DESCRIPTION, 0),
@@ -348,10 +343,10 @@ GET_POLICY_ENGINE_OUTPUT: StaticSchema = (
     (_pEI, _n, _cA, _uA, _pEA, _st, _eKA, _d, _sRta, _pIPC),
     (
         (RESOURCE_ID, 1),
-        (POLICY_ENGINE_NAME, 1),
+        (lambda: schemas.POLICY_ENGINE_NAME, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
-        (POLICY_ENGINE_ARN, 1),
+        (lambda: schemas.POLICY_ENGINE_ARN, 1),
         (POLICY_ENGINE_STATUS, 1),
         (lambda: schemas.KMS_KEY_ARN, 0),
         (lambda: schemas.DESCRIPTION, 0),
@@ -365,9 +360,135 @@ GET_POLICY_ENGINE: StaticOperationSchema = (
     n0,
     _GPE,
     {
+        _smithyw: MappingProxyType(
+            {
+                "PolicyEngineActive": MappingProxyType(
+                    {
+                        "documentation": "Wait until a PolicyEngine is active",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "CREATE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "UPDATE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 120,
+                    }
+                ),
+                "PolicyEngineDeleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until a PolicyEngine is deleted",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 2,
+                        "maxDelay": 120,
+                    }
+                ),
+            }
+        ),
         _smithya: MappingProxyType(
             {"method": "GET", "uri": "/policy-engines/{policyEngineId}", "code": 200}
-        )
+        ),
     },
     GET_POLICY_ENGINE_INPUT,
     GET_POLICY_ENGINE_OUTPUT,
@@ -397,10 +518,10 @@ GET_POLICY_ENGINE_SUMMARY_OUTPUT: StaticSchema = (
     (_pEI, _n, _cA, _uA, _pEA, _st, _eKA),
     (
         (RESOURCE_ID, 1),
-        (POLICY_ENGINE_NAME, 1),
+        (lambda: schemas.POLICY_ENGINE_NAME, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
-        (POLICY_ENGINE_ARN, 1),
+        (lambda: schemas.POLICY_ENGINE_ARN, 1),
         (POLICY_ENGINE_STATUS, 1),
         (lambda: schemas.KMS_KEY_ARN, 0),
     ),
@@ -518,10 +639,10 @@ POLICY_ENGINE_SUMMARY: StaticSchema = (
     (_pEI, _n, _cA, _uA, _pEA, _st, _eKA),
     (
         (RESOURCE_ID, 1),
-        (POLICY_ENGINE_NAME, 1),
+        (lambda: schemas.POLICY_ENGINE_NAME, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
-        (POLICY_ENGINE_ARN, 1),
+        (lambda: schemas.POLICY_ENGINE_ARN, 1),
         (POLICY_ENGINE_STATUS, 1),
         (lambda: schemas.KMS_KEY_ARN, 0),
     ),
@@ -599,10 +720,10 @@ UPDATE_POLICY_ENGINE_OUTPUT: StaticSchema = (
     (_pEI, _n, _cA, _uA, _pEA, _st, _eKA, _d, _sRta, _pIPC),
     (
         (RESOURCE_ID, 1),
-        (POLICY_ENGINE_NAME, 1),
+        (lambda: schemas.POLICY_ENGINE_NAME, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
-        (POLICY_ENGINE_ARN, 1),
+        (lambda: schemas.POLICY_ENGINE_ARN, 1),
         (POLICY_ENGINE_STATUS, 1),
         (lambda: schemas.KMS_KEY_ARN, 0),
         (lambda: schemas.DESCRIPTION, 0),
@@ -667,12 +788,89 @@ GET_POLICY_GENERATION: StaticOperationSchema = (
     n0,
     _GPG,
     {
+        _smithyw: MappingProxyType(
+            {
+                "PolicyGenerationCompleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until policy generation is completed",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "GENERATED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "GENERATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "GENERATE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 120,
+                    }
+                )
+            }
+        ),
         _smithya: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/policy-engines/{policyEngineId}/policy-generations/{policyGenerationId}",
             }
-        )
+        ),
     },
     GET_POLICY_GENERATION_INPUT,
     GET_POLICY_GENERATION_OUTPUT,
@@ -1272,13 +1470,139 @@ GET_POLICY: StaticOperationSchema = (
     n0,
     _GPe,
     {
+        _smithyw: MappingProxyType(
+            {
+                "PolicyActive": MappingProxyType(
+                    {
+                        "documentation": "Wait until a Policy is active",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "CREATE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "UPDATE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 120,
+                    }
+                ),
+                "PolicyDeleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until a Policy is deleted",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "status",
+                                                    "expected": "DELETE_FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 2,
+                        "maxDelay": 120,
+                    }
+                ),
+            }
+        ),
         _smithya: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/policy-engines/{policyEngineId}/policies/{policyId}",
                 "code": 200,
             }
-        )
+        ),
     },
     GET_POLICY_INPUT,
     GET_POLICY_OUTPUT,

@@ -689,160 +689,118 @@ Warnings()
 _params_0: ActivateOrganizationsAccessInputDict = {}
 _params_1: ActivateTypeInputDict = {}
 _params_2: AutoDeploymentDict = {}
-_params_3: BatchDescribeTypeConfigurationsInputDict = {
-    "type_configuration_identifiers": _
-}
-_params_4: CancelUpdateStackInputDict = {"stack_name": _}
-_params_5: ContinueUpdateRollbackInputDict = {"stack_name": _}
-_params_6: CreateChangeSetInputDict = {"stack_name": _, "change_set_name": _}
-_params_7: CreateGeneratedTemplateInputDict = {"generated_template_name": _}
-_params_8: CreateStackInputDict = {"stack_name": _}
-_params_9: CreateStackInstancesInputDict = {"stack_set_name": _, "regions": _}
-_params_10: CreateStackRefactorInputDict = {"stack_definitions": _}
-_params_11: CreateStackSetInputDict = {"stack_set_name": _}
+_params_3: BatchDescribeTypeConfigurationsInputDict = {}
+_params_4: CancelUpdateStackInputDict = {}
+_params_5: ContinueUpdateRollbackInputDict = {}
+_params_6: CreateChangeSetInputDict = {}
+_params_7: CreateGeneratedTemplateInputDict = {}
+_params_8: CreateStackInputDict = {}
+_params_9: CreateStackInstancesInputDict = {}
+_params_10: CreateStackRefactorInputDict = {}
+_params_11: CreateStackSetInputDict = {}
 _params_12: DeactivateOrganizationsAccessInputDict = {}
 _params_13: DeactivateTypeInputDict = {}
-_params_14: DeleteChangeSetInputDict = {"change_set_name": _}
-_params_15: DeleteGeneratedTemplateInputDict = {"generated_template_name": _}
-_params_16: DeleteStackInputDict = {"stack_name": _}
-_params_17: DeleteStackInstancesInputDict = {
-    "stack_set_name": _,
-    "regions": _,
-    "retain_stacks": _,
-}
-_params_18: DeleteStackSetInputDict = {"stack_set_name": _}
+_params_14: DeleteChangeSetInputDict = {}
+_params_15: DeleteGeneratedTemplateInputDict = {}
+_params_16: DeleteStackInputDict = {}
+_params_17: DeleteStackInstancesInputDict = {}
+_params_18: DeleteStackSetInputDict = {}
 _params_19: DeploymentConfigDict = {}
 _params_20: DeploymentTargetsDict = {}
 _params_21: DeregisterTypeInputDict = {}
 _params_22: DescribeAccountLimitsInputDict = {}
-_params_23: DescribeChangeSetHooksInputDict = {"change_set_name": _}
-_params_24: DescribeChangeSetInputDict = {"change_set_name": _}
+_params_23: DescribeChangeSetHooksInputDict = {}
+_params_24: DescribeChangeSetInputDict = {}
 _params_25: DescribeEventsInputDict = {}
-_params_26: DescribeGeneratedTemplateInputDict = {"generated_template_name": _}
+_params_26: DescribeGeneratedTemplateInputDict = {}
 _params_27: DescribeOrganizationsAccessInputDict = {}
 _params_28: DescribePublisherInputDict = {}
-_params_29: DescribeResourceScanInputDict = {"resource_scan_id": _}
-_params_30: DescribeStackDriftDetectionStatusInputDict = {"stack_drift_detection_id": _}
-_params_31: DescribeStackEventsInputDict = {"stack_name": _}
-_params_32: DescribeStackInstanceInputDict = {
-    "stack_set_name": _,
-    "stack_instance_account": _,
-    "stack_instance_region": _,
-}
-_params_33: DescribeStackRefactorInputDict = {"stack_refactor_id": _}
-_params_34: DescribeStackResourceDriftsInputDict = {"stack_name": _}
-_params_35: DescribeStackResourceInputDict = {"stack_name": _, "logical_resource_id": _}
+_params_29: DescribeResourceScanInputDict = {}
+_params_30: DescribeStackDriftDetectionStatusInputDict = {}
+_params_31: DescribeStackEventsInputDict = {}
+_params_32: DescribeStackInstanceInputDict = {}
+_params_33: DescribeStackRefactorInputDict = {}
+_params_34: DescribeStackResourceDriftsInputDict = {}
+_params_35: DescribeStackResourceInputDict = {}
 _params_36: DescribeStackResourcesInputDict = {}
-_params_37: DescribeStackSetInputDict = {"stack_set_name": _}
-_params_38: DescribeStackSetOperationInputDict = {
-    "stack_set_name": _,
-    "operation_id": _,
-}
+_params_37: DescribeStackSetInputDict = {}
+_params_38: DescribeStackSetOperationInputDict = {}
 _params_39: DescribeStacksInputDict = {}
 _params_40: DescribeTypeInputDict = {}
-_params_41: DescribeTypeRegistrationInputDict = {"registration_token": _}
-_params_42: DetectStackDriftInputDict = {"stack_name": _}
-_params_43: DetectStackResourceDriftInputDict = {
-    "stack_name": _,
-    "logical_resource_id": _,
-}
-_params_44: DetectStackSetDriftInputDict = {"stack_set_name": _}
+_params_41: DescribeTypeRegistrationInputDict = {}
+_params_42: DetectStackDriftInputDict = {}
+_params_43: DetectStackResourceDriftInputDict = {}
+_params_44: DetectStackSetDriftInputDict = {}
 _params_45: EstimateTemplateCostInputDict = {}
 _params_46: EventFilterDict = {}
-_params_47: ExecuteChangeSetInputDict = {"change_set_name": _}
-_params_48: ExecuteStackRefactorInputDict = {"stack_refactor_id": _}
-_params_49: GetGeneratedTemplateInputDict = {"generated_template_name": _}
+_params_47: ExecuteChangeSetInputDict = {}
+_params_48: ExecuteStackRefactorInputDict = {}
+_params_49: GetGeneratedTemplateInputDict = {}
 _params_50: GetHookResultInputDict = {}
-_params_51: GetStackPolicyInputDict = {"stack_name": _}
+_params_51: GetStackPolicyInputDict = {}
 _params_52: GetTemplateInputDict = {}
 _params_53: GetTemplateSummaryInputDict = {}
-_params_54: ImportStacksToStackSetInputDict = {"stack_set_name": _}
-_params_55: ListChangeSetsInputDict = {"stack_name": _}
+_params_54: ImportStacksToStackSetInputDict = {}
+_params_55: ListChangeSetsInputDict = {}
 _params_56: ListExportsInputDict = {}
 _params_57: ListGeneratedTemplatesInputDict = {}
 _params_58: ListHookResultsInputDict = {}
-_params_59: ListImportsInputDict = {"export_name": _}
-_params_60: ListResourceScanRelatedResourcesInputDict = {
-    "resource_scan_id": _,
-    "resources": _,
-}
-_params_61: ListResourceScanResourcesInputDict = {"resource_scan_id": _}
+_params_59: ListImportsInputDict = {}
+_params_60: ListResourceScanRelatedResourcesInputDict = {}
+_params_61: ListResourceScanResourcesInputDict = {}
 _params_62: ListResourceScansInputDict = {}
-_params_63: ListStackInstanceResourceDriftsInputDict = {
-    "stack_set_name": _,
-    "stack_instance_account": _,
-    "stack_instance_region": _,
-    "operation_id": _,
-}
-_params_64: ListStackInstancesInputDict = {"stack_set_name": _}
-_params_65: ListStackRefactorActionsInputDict = {"stack_refactor_id": _}
+_params_63: ListStackInstanceResourceDriftsInputDict = {}
+_params_64: ListStackInstancesInputDict = {}
+_params_65: ListStackRefactorActionsInputDict = {}
 _params_66: ListStackRefactorsInputDict = {}
-_params_67: ListStackResourcesInputDict = {"stack_name": _}
-_params_68: ListStackSetAutoDeploymentTargetsInputDict = {"stack_set_name": _}
-_params_69: ListStackSetOperationResultsInputDict = {
-    "stack_set_name": _,
-    "operation_id": _,
-}
-_params_70: ListStackSetOperationsInputDict = {"stack_set_name": _}
+_params_67: ListStackResourcesInputDict = {}
+_params_68: ListStackSetAutoDeploymentTargetsInputDict = {}
+_params_69: ListStackSetOperationResultsInputDict = {}
+_params_70: ListStackSetOperationsInputDict = {}
 _params_71: ListStackSetsInputDict = {}
 _params_72: ListStacksInputDict = {}
 _params_73: ListTypeRegistrationsInputDict = {}
 _params_74: ListTypesInputDict = {}
 _params_75: ListTypeVersionsInputDict = {}
-_params_76: LoggingConfigDict = {"log_role_arn": _, "log_group_name": _}
+_params_76: LoggingConfigDict = {}
 _params_77: ManagedExecutionDict = {}
 _params_78: OperationResultFilterDict = {}
 _params_79: ParameterDict = {}
 _params_80: PublishTypeInputDict = {}
-_params_81: RecordHandlerProgressInputDict = {"bearer_token": _, "operation_status": _}
+_params_81: RecordHandlerProgressInputDict = {}
 _params_82: RegisterPublisherInputDict = {}
-_params_83: RegisterTypeInputDict = {"type_name": _, "schema_handler_package": _}
-_params_84: RemoveAliasInputDict = {"alias_name": _}
-_params_85: ResourceDefinitionDict = {"resource_type": _, "resource_identifier": _}
-_params_86: ResourceLocationDict = {"stack_name": _, "logical_resource_id": _}
-_params_87: ResourceMappingDict = {"source": _, "destination": _}
-_params_88: ResourceToImportDict = {
-    "resource_type": _,
-    "logical_resource_id": _,
-    "resource_identifier": _,
-}
+_params_83: RegisterTypeInputDict = {}
+_params_84: RemoveAliasInputDict = {}
+_params_85: ResourceDefinitionDict = {}
+_params_86: ResourceLocationDict = {}
+_params_87: ResourceMappingDict = {}
+_params_88: ResourceToImportDict = {}
 _params_89: RollbackConfigurationDict = {}
-_params_90: RollbackStackInputDict = {"stack_name": _}
-_params_91: RollbackTriggerDict = {"arn": _, "type": _}
+_params_90: RollbackStackInputDict = {}
+_params_91: RollbackTriggerDict = {}
 _params_92: ScanFilterDict = {}
-_params_93: ScannedResourceIdentifierDict = {
-    "resource_type": _,
-    "resource_identifier": _,
-}
-_params_94: SetAliasInputDict = {"stack_name": _, "alias_name": _}
-_params_95: SetStackPolicyInputDict = {"stack_name": _}
-_params_96: SetTypeConfigurationInputDict = {"configuration": _}
+_params_93: ScannedResourceIdentifierDict = {}
+_params_94: SetAliasInputDict = {}
+_params_95: SetStackPolicyInputDict = {}
+_params_96: SetTypeConfigurationInputDict = {}
 _params_97: SetTypeDefaultVersionInputDict = {}
-_params_98: SignalResourceInputDict = {
-    "stack_name": _,
-    "logical_resource_id": _,
-    "unique_id": _,
-    "status": _,
-}
+_params_98: SignalResourceInputDict = {}
 _params_99: StackDefinitionDict = {}
 _params_100: StackInstanceFilterDict = {}
 _params_101: StackSetOperationPreferencesDict = {}
 _params_102: StartResourceScanInputDict = {}
-_params_103: StopStackSetOperationInputDict = {"stack_set_name": _, "operation_id": _}
-_params_104: TagDict = {"key": _, "value": _}
+_params_103: StopStackSetOperationInputDict = {}
+_params_104: TagDict = {}
 _params_105: TemplateConfigurationDict = {}
 _params_106: TemplateSummaryConfigDict = {}
 _params_107: TestTypeInputDict = {}
 _params_108: TypeConfigurationIdentifierDict = {}
 _params_109: TypeFiltersDict = {}
-_params_110: UpdateGeneratedTemplateInputDict = {"generated_template_name": _}
-_params_111: UpdateStackInputDict = {"stack_name": _}
-_params_112: UpdateStackInstancesInputDict = {"stack_set_name": _, "regions": _}
-_params_113: UpdateStackSetInputDict = {"stack_set_name": _}
-_params_114: UpdateTerminationProtectionInputDict = {
-    "enable_termination_protection": _,
-    "stack_name": _,
-}
+_params_110: UpdateGeneratedTemplateInputDict = {}
+_params_111: UpdateStackInputDict = {}
+_params_112: UpdateStackInstancesInputDict = {}
+_params_113: UpdateStackSetInputDict = {}
+_params_114: UpdateTerminationProtectionInputDict = {}
 _params_115: ValidateTemplateInputDict = {}
 
 
@@ -866,7 +824,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.activate_type(**_request(ActivateTypeInputDict))
     await client.activate_type(_request(ActivateTypeInput))
     await client.activate_type(_request(ActivateTypeInputDict))
-    await client.batch_describe_type_configurations(type_configuration_identifiers=_)
+    await client.batch_describe_type_configurations()
     await client.batch_describe_type_configurations(
         **_request(BatchDescribeTypeConfigurationsInputDict)
     )
@@ -876,35 +834,35 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.batch_describe_type_configurations(
         _request(BatchDescribeTypeConfigurationsInputDict)
     )
-    await client.cancel_update_stack(stack_name=_)
+    await client.cancel_update_stack()
     await client.cancel_update_stack(**_request(CancelUpdateStackInputDict))
     await client.cancel_update_stack(_request(CancelUpdateStackInput))
     await client.cancel_update_stack(_request(CancelUpdateStackInputDict))
-    await client.continue_update_rollback(stack_name=_)
+    await client.continue_update_rollback()
     await client.continue_update_rollback(**_request(ContinueUpdateRollbackInputDict))
     await client.continue_update_rollback(_request(ContinueUpdateRollbackInput))
     await client.continue_update_rollback(_request(ContinueUpdateRollbackInputDict))
-    await client.create_change_set(stack_name=_, change_set_name=_)
+    await client.create_change_set()
     await client.create_change_set(**_request(CreateChangeSetInputDict))
     await client.create_change_set(_request(CreateChangeSetInput))
     await client.create_change_set(_request(CreateChangeSetInputDict))
-    await client.create_generated_template(generated_template_name=_)
+    await client.create_generated_template()
     await client.create_generated_template(**_request(CreateGeneratedTemplateInputDict))
     await client.create_generated_template(_request(CreateGeneratedTemplateInput))
     await client.create_generated_template(_request(CreateGeneratedTemplateInputDict))
-    await client.create_stack(stack_name=_)
+    await client.create_stack()
     await client.create_stack(**_request(CreateStackInputDict))
     await client.create_stack(_request(CreateStackInput))
     await client.create_stack(_request(CreateStackInputDict))
-    await client.create_stack_instances(stack_set_name=_, regions=_)
+    await client.create_stack_instances()
     await client.create_stack_instances(**_request(CreateStackInstancesInputDict))
     await client.create_stack_instances(_request(CreateStackInstancesInput))
     await client.create_stack_instances(_request(CreateStackInstancesInputDict))
-    await client.create_stack_refactor(stack_definitions=_)
+    await client.create_stack_refactor()
     await client.create_stack_refactor(**_request(CreateStackRefactorInputDict))
     await client.create_stack_refactor(_request(CreateStackRefactorInput))
     await client.create_stack_refactor(_request(CreateStackRefactorInputDict))
-    await client.create_stack_set(stack_set_name=_)
+    await client.create_stack_set()
     await client.create_stack_set(**_request(CreateStackSetInputDict))
     await client.create_stack_set(_request(CreateStackSetInput))
     await client.create_stack_set(_request(CreateStackSetInputDict))
@@ -922,23 +880,23 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.deactivate_type(**_request(DeactivateTypeInputDict))
     await client.deactivate_type(_request(DeactivateTypeInput))
     await client.deactivate_type(_request(DeactivateTypeInputDict))
-    await client.delete_change_set(change_set_name=_)
+    await client.delete_change_set()
     await client.delete_change_set(**_request(DeleteChangeSetInputDict))
     await client.delete_change_set(_request(DeleteChangeSetInput))
     await client.delete_change_set(_request(DeleteChangeSetInputDict))
-    await client.delete_generated_template(generated_template_name=_)
+    await client.delete_generated_template()
     await client.delete_generated_template(**_request(DeleteGeneratedTemplateInputDict))
     await client.delete_generated_template(_request(DeleteGeneratedTemplateInput))
     await client.delete_generated_template(_request(DeleteGeneratedTemplateInputDict))
-    await client.delete_stack(stack_name=_)
+    await client.delete_stack()
     await client.delete_stack(**_request(DeleteStackInputDict))
     await client.delete_stack(_request(DeleteStackInput))
     await client.delete_stack(_request(DeleteStackInputDict))
-    await client.delete_stack_instances(stack_set_name=_, regions=_, retain_stacks=_)
+    await client.delete_stack_instances()
     await client.delete_stack_instances(**_request(DeleteStackInstancesInputDict))
     await client.delete_stack_instances(_request(DeleteStackInstancesInput))
     await client.delete_stack_instances(_request(DeleteStackInstancesInputDict))
-    await client.delete_stack_set(stack_set_name=_)
+    await client.delete_stack_set()
     await client.delete_stack_set(**_request(DeleteStackSetInputDict))
     await client.delete_stack_set(_request(DeleteStackSetInput))
     await client.delete_stack_set(_request(DeleteStackSetInputDict))
@@ -950,11 +908,11 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.describe_account_limits(**_request(DescribeAccountLimitsInputDict))
     await client.describe_account_limits(_request(DescribeAccountLimitsInput))
     await client.describe_account_limits(_request(DescribeAccountLimitsInputDict))
-    await client.describe_change_set(change_set_name=_)
+    await client.describe_change_set()
     await client.describe_change_set(**_request(DescribeChangeSetInputDict))
     await client.describe_change_set(_request(DescribeChangeSetInput))
     await client.describe_change_set(_request(DescribeChangeSetInputDict))
-    await client.describe_change_set_hooks(change_set_name=_)
+    await client.describe_change_set_hooks()
     await client.describe_change_set_hooks(**_request(DescribeChangeSetHooksInputDict))
     await client.describe_change_set_hooks(_request(DescribeChangeSetHooksInput))
     await client.describe_change_set_hooks(_request(DescribeChangeSetHooksInputDict))
@@ -962,7 +920,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.describe_events(**_request(DescribeEventsInputDict))
     await client.describe_events(_request(DescribeEventsInput))
     await client.describe_events(_request(DescribeEventsInputDict))
-    await client.describe_generated_template(generated_template_name=_)
+    await client.describe_generated_template()
     await client.describe_generated_template(
         **_request(DescribeGeneratedTemplateInputDict)
     )
@@ -984,11 +942,11 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.describe_publisher(**_request(DescribePublisherInputDict))
     await client.describe_publisher(_request(DescribePublisherInput))
     await client.describe_publisher(_request(DescribePublisherInputDict))
-    await client.describe_resource_scan(resource_scan_id=_)
+    await client.describe_resource_scan()
     await client.describe_resource_scan(**_request(DescribeResourceScanInputDict))
     await client.describe_resource_scan(_request(DescribeResourceScanInput))
     await client.describe_resource_scan(_request(DescribeResourceScanInputDict))
-    await client.describe_stack_drift_detection_status(stack_drift_detection_id=_)
+    await client.describe_stack_drift_detection_status()
     await client.describe_stack_drift_detection_status(
         **_request(DescribeStackDriftDetectionStatusInputDict)
     )
@@ -998,25 +956,23 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.describe_stack_drift_detection_status(
         _request(DescribeStackDriftDetectionStatusInputDict)
     )
-    await client.describe_stack_events(stack_name=_)
+    await client.describe_stack_events()
     await client.describe_stack_events(**_request(DescribeStackEventsInputDict))
     await client.describe_stack_events(_request(DescribeStackEventsInput))
     await client.describe_stack_events(_request(DescribeStackEventsInputDict))
-    await client.describe_stack_instance(
-        stack_set_name=_, stack_instance_account=_, stack_instance_region=_
-    )
+    await client.describe_stack_instance()
     await client.describe_stack_instance(**_request(DescribeStackInstanceInputDict))
     await client.describe_stack_instance(_request(DescribeStackInstanceInput))
     await client.describe_stack_instance(_request(DescribeStackInstanceInputDict))
-    await client.describe_stack_refactor(stack_refactor_id=_)
+    await client.describe_stack_refactor()
     await client.describe_stack_refactor(**_request(DescribeStackRefactorInputDict))
     await client.describe_stack_refactor(_request(DescribeStackRefactorInput))
     await client.describe_stack_refactor(_request(DescribeStackRefactorInputDict))
-    await client.describe_stack_resource(stack_name=_, logical_resource_id=_)
+    await client.describe_stack_resource()
     await client.describe_stack_resource(**_request(DescribeStackResourceInputDict))
     await client.describe_stack_resource(_request(DescribeStackResourceInput))
     await client.describe_stack_resource(_request(DescribeStackResourceInputDict))
-    await client.describe_stack_resource_drifts(stack_name=_)
+    await client.describe_stack_resource_drifts()
     await client.describe_stack_resource_drifts(
         **_request(DescribeStackResourceDriftsInputDict)
     )
@@ -1034,11 +990,11 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.describe_stacks(**_request(DescribeStacksInputDict))
     await client.describe_stacks(_request(DescribeStacksInput))
     await client.describe_stacks(_request(DescribeStacksInputDict))
-    await client.describe_stack_set(stack_set_name=_)
+    await client.describe_stack_set()
     await client.describe_stack_set(**_request(DescribeStackSetInputDict))
     await client.describe_stack_set(_request(DescribeStackSetInput))
     await client.describe_stack_set(_request(DescribeStackSetInputDict))
-    await client.describe_stack_set_operation(stack_set_name=_, operation_id=_)
+    await client.describe_stack_set_operation()
     await client.describe_stack_set_operation(
         **_request(DescribeStackSetOperationInputDict)
     )
@@ -1050,17 +1006,17 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.describe_type(**_request(DescribeTypeInputDict))
     await client.describe_type(_request(DescribeTypeInput))
     await client.describe_type(_request(DescribeTypeInputDict))
-    await client.describe_type_registration(registration_token=_)
+    await client.describe_type_registration()
     await client.describe_type_registration(
         **_request(DescribeTypeRegistrationInputDict)
     )
     await client.describe_type_registration(_request(DescribeTypeRegistrationInput))
     await client.describe_type_registration(_request(DescribeTypeRegistrationInputDict))
-    await client.detect_stack_drift(stack_name=_)
+    await client.detect_stack_drift()
     await client.detect_stack_drift(**_request(DetectStackDriftInputDict))
     await client.detect_stack_drift(_request(DetectStackDriftInput))
     await client.detect_stack_drift(_request(DetectStackDriftInputDict))
-    await client.detect_stack_resource_drift(stack_name=_, logical_resource_id=_)
+    await client.detect_stack_resource_drift()
     await client.detect_stack_resource_drift(
         **_request(DetectStackResourceDriftInputDict)
     )
@@ -1068,7 +1024,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.detect_stack_resource_drift(
         _request(DetectStackResourceDriftInputDict)
     )
-    await client.detect_stack_set_drift(stack_set_name=_)
+    await client.detect_stack_set_drift()
     await client.detect_stack_set_drift(**_request(DetectStackSetDriftInputDict))
     await client.detect_stack_set_drift(_request(DetectStackSetDriftInput))
     await client.detect_stack_set_drift(_request(DetectStackSetDriftInputDict))
@@ -1076,15 +1032,15 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.estimate_template_cost(**_request(EstimateTemplateCostInputDict))
     await client.estimate_template_cost(_request(EstimateTemplateCostInput))
     await client.estimate_template_cost(_request(EstimateTemplateCostInputDict))
-    await client.execute_change_set(change_set_name=_)
+    await client.execute_change_set()
     await client.execute_change_set(**_request(ExecuteChangeSetInputDict))
     await client.execute_change_set(_request(ExecuteChangeSetInput))
     await client.execute_change_set(_request(ExecuteChangeSetInputDict))
-    await client.execute_stack_refactor(stack_refactor_id=_)
+    await client.execute_stack_refactor()
     await client.execute_stack_refactor(**_request(ExecuteStackRefactorInputDict))
     await client.execute_stack_refactor(_request(ExecuteStackRefactorInput))
     await client.execute_stack_refactor(_request(ExecuteStackRefactorInputDict))
-    await client.get_generated_template(generated_template_name=_)
+    await client.get_generated_template()
     await client.get_generated_template(**_request(GetGeneratedTemplateInputDict))
     await client.get_generated_template(_request(GetGeneratedTemplateInput))
     await client.get_generated_template(_request(GetGeneratedTemplateInputDict))
@@ -1092,7 +1048,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.get_hook_result(**_request(GetHookResultInputDict))
     await client.get_hook_result(_request(GetHookResultInput))
     await client.get_hook_result(_request(GetHookResultInputDict))
-    await client.get_stack_policy(stack_name=_)
+    await client.get_stack_policy()
     await client.get_stack_policy(**_request(GetStackPolicyInputDict))
     await client.get_stack_policy(_request(GetStackPolicyInput))
     await client.get_stack_policy(_request(GetStackPolicyInputDict))
@@ -1104,11 +1060,11 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.get_template_summary(**_request(GetTemplateSummaryInputDict))
     await client.get_template_summary(_request(GetTemplateSummaryInput))
     await client.get_template_summary(_request(GetTemplateSummaryInputDict))
-    await client.import_stacks_to_stack_set(stack_set_name=_)
+    await client.import_stacks_to_stack_set()
     await client.import_stacks_to_stack_set(**_request(ImportStacksToStackSetInputDict))
     await client.import_stacks_to_stack_set(_request(ImportStacksToStackSetInput))
     await client.import_stacks_to_stack_set(_request(ImportStacksToStackSetInputDict))
-    await client.list_change_sets(stack_name=_)
+    await client.list_change_sets()
     await client.list_change_sets(**_request(ListChangeSetsInputDict))
     await client.list_change_sets(_request(ListChangeSetsInput))
     await client.list_change_sets(_request(ListChangeSetsInputDict))
@@ -1124,11 +1080,11 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.list_hook_results(**_request(ListHookResultsInputDict))
     await client.list_hook_results(_request(ListHookResultsInput))
     await client.list_hook_results(_request(ListHookResultsInputDict))
-    await client.list_imports(export_name=_)
+    await client.list_imports()
     await client.list_imports(**_request(ListImportsInputDict))
     await client.list_imports(_request(ListImportsInput))
     await client.list_imports(_request(ListImportsInputDict))
-    await client.list_resource_scan_related_resources(resource_scan_id=_, resources=_)
+    await client.list_resource_scan_related_resources()
     await client.list_resource_scan_related_resources(
         **_request(ListResourceScanRelatedResourcesInputDict)
     )
@@ -1138,7 +1094,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.list_resource_scan_related_resources(
         _request(ListResourceScanRelatedResourcesInputDict)
     )
-    await client.list_resource_scan_resources(resource_scan_id=_)
+    await client.list_resource_scan_resources()
     await client.list_resource_scan_resources(
         **_request(ListResourceScanResourcesInputDict)
     )
@@ -1150,12 +1106,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.list_resource_scans(**_request(ListResourceScansInputDict))
     await client.list_resource_scans(_request(ListResourceScansInput))
     await client.list_resource_scans(_request(ListResourceScansInputDict))
-    await client.list_stack_instance_resource_drifts(
-        stack_set_name=_,
-        stack_instance_account=_,
-        stack_instance_region=_,
-        operation_id=_,
-    )
+    await client.list_stack_instance_resource_drifts()
     await client.list_stack_instance_resource_drifts(
         **_request(ListStackInstanceResourceDriftsInputDict)
     )
@@ -1165,11 +1116,11 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.list_stack_instance_resource_drifts(
         _request(ListStackInstanceResourceDriftsInputDict)
     )
-    await client.list_stack_instances(stack_set_name=_)
+    await client.list_stack_instances()
     await client.list_stack_instances(**_request(ListStackInstancesInputDict))
     await client.list_stack_instances(_request(ListStackInstancesInput))
     await client.list_stack_instances(_request(ListStackInstancesInputDict))
-    await client.list_stack_refactor_actions(stack_refactor_id=_)
+    await client.list_stack_refactor_actions()
     await client.list_stack_refactor_actions(
         **_request(ListStackRefactorActionsInputDict)
     )
@@ -1181,7 +1132,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.list_stack_refactors(**_request(ListStackRefactorsInputDict))
     await client.list_stack_refactors(_request(ListStackRefactorsInput))
     await client.list_stack_refactors(_request(ListStackRefactorsInputDict))
-    await client.list_stack_resources(stack_name=_)
+    await client.list_stack_resources()
     await client.list_stack_resources(**_request(ListStackResourcesInputDict))
     await client.list_stack_resources(_request(ListStackResourcesInput))
     await client.list_stack_resources(_request(ListStackResourcesInputDict))
@@ -1189,7 +1140,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.list_stacks(**_request(ListStacksInputDict))
     await client.list_stacks(_request(ListStacksInput))
     await client.list_stacks(_request(ListStacksInputDict))
-    await client.list_stack_set_auto_deployment_targets(stack_set_name=_)
+    await client.list_stack_set_auto_deployment_targets()
     await client.list_stack_set_auto_deployment_targets(
         **_request(ListStackSetAutoDeploymentTargetsInputDict)
     )
@@ -1199,7 +1150,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.list_stack_set_auto_deployment_targets(
         _request(ListStackSetAutoDeploymentTargetsInputDict)
     )
-    await client.list_stack_set_operation_results(stack_set_name=_, operation_id=_)
+    await client.list_stack_set_operation_results()
     await client.list_stack_set_operation_results(
         **_request(ListStackSetOperationResultsInputDict)
     )
@@ -1209,7 +1160,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.list_stack_set_operation_results(
         _request(ListStackSetOperationResultsInputDict)
     )
-    await client.list_stack_set_operations(stack_set_name=_)
+    await client.list_stack_set_operations()
     await client.list_stack_set_operations(**_request(ListStackSetOperationsInputDict))
     await client.list_stack_set_operations(_request(ListStackSetOperationsInput))
     await client.list_stack_set_operations(_request(ListStackSetOperationsInputDict))
@@ -1233,7 +1184,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.publish_type(**_request(PublishTypeInputDict))
     await client.publish_type(_request(PublishTypeInput))
     await client.publish_type(_request(PublishTypeInputDict))
-    await client.record_handler_progress(bearer_token=_, operation_status=_)
+    await client.record_handler_progress()
     await client.record_handler_progress(**_request(RecordHandlerProgressInputDict))
     await client.record_handler_progress(_request(RecordHandlerProgressInput))
     await client.record_handler_progress(_request(RecordHandlerProgressInputDict))
@@ -1241,27 +1192,27 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.register_publisher(**_request(RegisterPublisherInputDict))
     await client.register_publisher(_request(RegisterPublisherInput))
     await client.register_publisher(_request(RegisterPublisherInputDict))
-    await client.register_type(type_name=_, schema_handler_package=_)
+    await client.register_type()
     await client.register_type(**_request(RegisterTypeInputDict))
     await client.register_type(_request(RegisterTypeInput))
     await client.register_type(_request(RegisterTypeInputDict))
-    await client.remove_alias(alias_name=_)
+    await client.remove_alias()
     await client.remove_alias(**_request(RemoveAliasInputDict))
     await client.remove_alias(_request(RemoveAliasInput))
     await client.remove_alias(_request(RemoveAliasInputDict))
-    await client.rollback_stack(stack_name=_)
+    await client.rollback_stack()
     await client.rollback_stack(**_request(RollbackStackInputDict))
     await client.rollback_stack(_request(RollbackStackInput))
     await client.rollback_stack(_request(RollbackStackInputDict))
-    await client.set_alias(stack_name=_, alias_name=_)
+    await client.set_alias()
     await client.set_alias(**_request(SetAliasInputDict))
     await client.set_alias(_request(SetAliasInput))
     await client.set_alias(_request(SetAliasInputDict))
-    await client.set_stack_policy(stack_name=_)
+    await client.set_stack_policy()
     await client.set_stack_policy(**_request(SetStackPolicyInputDict))
     await client.set_stack_policy(_request(SetStackPolicyInput))
     await client.set_stack_policy(_request(SetStackPolicyInputDict))
-    await client.set_type_configuration(configuration=_)
+    await client.set_type_configuration()
     await client.set_type_configuration(**_request(SetTypeConfigurationInputDict))
     await client.set_type_configuration(_request(SetTypeConfigurationInput))
     await client.set_type_configuration(_request(SetTypeConfigurationInputDict))
@@ -1269,9 +1220,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.set_type_default_version(**_request(SetTypeDefaultVersionInputDict))
     await client.set_type_default_version(_request(SetTypeDefaultVersionInput))
     await client.set_type_default_version(_request(SetTypeDefaultVersionInputDict))
-    await client.signal_resource(
-        stack_name=_, logical_resource_id=_, unique_id=_, status=_
-    )
+    await client.signal_resource()
     await client.signal_resource(**_request(SignalResourceInputDict))
     await client.signal_resource(_request(SignalResourceInput))
     await client.signal_resource(_request(SignalResourceInputDict))
@@ -1279,7 +1228,7 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.start_resource_scan(**_request(StartResourceScanInputDict))
     await client.start_resource_scan(_request(StartResourceScanInput))
     await client.start_resource_scan(_request(StartResourceScanInputDict))
-    await client.stop_stack_set_operation(stack_set_name=_, operation_id=_)
+    await client.stop_stack_set_operation()
     await client.stop_stack_set_operation(**_request(StopStackSetOperationInputDict))
     await client.stop_stack_set_operation(_request(StopStackSetOperationInput))
     await client.stop_stack_set_operation(_request(StopStackSetOperationInputDict))
@@ -1287,25 +1236,23 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.test_type(**_request(TestTypeInputDict))
     await client.test_type(_request(TestTypeInput))
     await client.test_type(_request(TestTypeInputDict))
-    await client.update_generated_template(generated_template_name=_)
+    await client.update_generated_template()
     await client.update_generated_template(**_request(UpdateGeneratedTemplateInputDict))
     await client.update_generated_template(_request(UpdateGeneratedTemplateInput))
     await client.update_generated_template(_request(UpdateGeneratedTemplateInputDict))
-    await client.update_stack(stack_name=_)
+    await client.update_stack()
     await client.update_stack(**_request(UpdateStackInputDict))
     await client.update_stack(_request(UpdateStackInput))
     await client.update_stack(_request(UpdateStackInputDict))
-    await client.update_stack_instances(stack_set_name=_, regions=_)
+    await client.update_stack_instances()
     await client.update_stack_instances(**_request(UpdateStackInstancesInputDict))
     await client.update_stack_instances(_request(UpdateStackInstancesInput))
     await client.update_stack_instances(_request(UpdateStackInstancesInputDict))
-    await client.update_stack_set(stack_set_name=_)
+    await client.update_stack_set()
     await client.update_stack_set(**_request(UpdateStackSetInputDict))
     await client.update_stack_set(_request(UpdateStackSetInput))
     await client.update_stack_set(_request(UpdateStackSetInputDict))
-    await client.update_termination_protection(
-        enable_termination_protection=_, stack_name=_
-    )
+    await client.update_termination_protection()
     await client.update_termination_protection(
         **_request(UpdateTerminationProtectionInputDict)
     )
@@ -1333,7 +1280,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.activate_type(**_request(ActivateTypeInputDict))
     client.activate_type(_request(ActivateTypeInput))
     client.activate_type(_request(ActivateTypeInputDict))
-    client.batch_describe_type_configurations(type_configuration_identifiers=_)
+    client.batch_describe_type_configurations()
     client.batch_describe_type_configurations(
         **_request(BatchDescribeTypeConfigurationsInputDict)
     )
@@ -1343,35 +1290,35 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.batch_describe_type_configurations(
         _request(BatchDescribeTypeConfigurationsInputDict)
     )
-    client.cancel_update_stack(stack_name=_)
+    client.cancel_update_stack()
     client.cancel_update_stack(**_request(CancelUpdateStackInputDict))
     client.cancel_update_stack(_request(CancelUpdateStackInput))
     client.cancel_update_stack(_request(CancelUpdateStackInputDict))
-    client.continue_update_rollback(stack_name=_)
+    client.continue_update_rollback()
     client.continue_update_rollback(**_request(ContinueUpdateRollbackInputDict))
     client.continue_update_rollback(_request(ContinueUpdateRollbackInput))
     client.continue_update_rollback(_request(ContinueUpdateRollbackInputDict))
-    client.create_change_set(stack_name=_, change_set_name=_)
+    client.create_change_set()
     client.create_change_set(**_request(CreateChangeSetInputDict))
     client.create_change_set(_request(CreateChangeSetInput))
     client.create_change_set(_request(CreateChangeSetInputDict))
-    client.create_generated_template(generated_template_name=_)
+    client.create_generated_template()
     client.create_generated_template(**_request(CreateGeneratedTemplateInputDict))
     client.create_generated_template(_request(CreateGeneratedTemplateInput))
     client.create_generated_template(_request(CreateGeneratedTemplateInputDict))
-    client.create_stack(stack_name=_)
+    client.create_stack()
     client.create_stack(**_request(CreateStackInputDict))
     client.create_stack(_request(CreateStackInput))
     client.create_stack(_request(CreateStackInputDict))
-    client.create_stack_instances(stack_set_name=_, regions=_)
+    client.create_stack_instances()
     client.create_stack_instances(**_request(CreateStackInstancesInputDict))
     client.create_stack_instances(_request(CreateStackInstancesInput))
     client.create_stack_instances(_request(CreateStackInstancesInputDict))
-    client.create_stack_refactor(stack_definitions=_)
+    client.create_stack_refactor()
     client.create_stack_refactor(**_request(CreateStackRefactorInputDict))
     client.create_stack_refactor(_request(CreateStackRefactorInput))
     client.create_stack_refactor(_request(CreateStackRefactorInputDict))
-    client.create_stack_set(stack_set_name=_)
+    client.create_stack_set()
     client.create_stack_set(**_request(CreateStackSetInputDict))
     client.create_stack_set(_request(CreateStackSetInput))
     client.create_stack_set(_request(CreateStackSetInputDict))
@@ -1387,23 +1334,23 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.deactivate_type(**_request(DeactivateTypeInputDict))
     client.deactivate_type(_request(DeactivateTypeInput))
     client.deactivate_type(_request(DeactivateTypeInputDict))
-    client.delete_change_set(change_set_name=_)
+    client.delete_change_set()
     client.delete_change_set(**_request(DeleteChangeSetInputDict))
     client.delete_change_set(_request(DeleteChangeSetInput))
     client.delete_change_set(_request(DeleteChangeSetInputDict))
-    client.delete_generated_template(generated_template_name=_)
+    client.delete_generated_template()
     client.delete_generated_template(**_request(DeleteGeneratedTemplateInputDict))
     client.delete_generated_template(_request(DeleteGeneratedTemplateInput))
     client.delete_generated_template(_request(DeleteGeneratedTemplateInputDict))
-    client.delete_stack(stack_name=_)
+    client.delete_stack()
     client.delete_stack(**_request(DeleteStackInputDict))
     client.delete_stack(_request(DeleteStackInput))
     client.delete_stack(_request(DeleteStackInputDict))
-    client.delete_stack_instances(stack_set_name=_, regions=_, retain_stacks=_)
+    client.delete_stack_instances()
     client.delete_stack_instances(**_request(DeleteStackInstancesInputDict))
     client.delete_stack_instances(_request(DeleteStackInstancesInput))
     client.delete_stack_instances(_request(DeleteStackInstancesInputDict))
-    client.delete_stack_set(stack_set_name=_)
+    client.delete_stack_set()
     client.delete_stack_set(**_request(DeleteStackSetInputDict))
     client.delete_stack_set(_request(DeleteStackSetInput))
     client.delete_stack_set(_request(DeleteStackSetInputDict))
@@ -1415,11 +1362,11 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.describe_account_limits(**_request(DescribeAccountLimitsInputDict))
     client.describe_account_limits(_request(DescribeAccountLimitsInput))
     client.describe_account_limits(_request(DescribeAccountLimitsInputDict))
-    client.describe_change_set(change_set_name=_)
+    client.describe_change_set()
     client.describe_change_set(**_request(DescribeChangeSetInputDict))
     client.describe_change_set(_request(DescribeChangeSetInput))
     client.describe_change_set(_request(DescribeChangeSetInputDict))
-    client.describe_change_set_hooks(change_set_name=_)
+    client.describe_change_set_hooks()
     client.describe_change_set_hooks(**_request(DescribeChangeSetHooksInputDict))
     client.describe_change_set_hooks(_request(DescribeChangeSetHooksInput))
     client.describe_change_set_hooks(_request(DescribeChangeSetHooksInputDict))
@@ -1427,7 +1374,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.describe_events(**_request(DescribeEventsInputDict))
     client.describe_events(_request(DescribeEventsInput))
     client.describe_events(_request(DescribeEventsInputDict))
-    client.describe_generated_template(generated_template_name=_)
+    client.describe_generated_template()
     client.describe_generated_template(**_request(DescribeGeneratedTemplateInputDict))
     client.describe_generated_template(_request(DescribeGeneratedTemplateInput))
     client.describe_generated_template(_request(DescribeGeneratedTemplateInputDict))
@@ -1441,11 +1388,11 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.describe_publisher(**_request(DescribePublisherInputDict))
     client.describe_publisher(_request(DescribePublisherInput))
     client.describe_publisher(_request(DescribePublisherInputDict))
-    client.describe_resource_scan(resource_scan_id=_)
+    client.describe_resource_scan()
     client.describe_resource_scan(**_request(DescribeResourceScanInputDict))
     client.describe_resource_scan(_request(DescribeResourceScanInput))
     client.describe_resource_scan(_request(DescribeResourceScanInputDict))
-    client.describe_stack_drift_detection_status(stack_drift_detection_id=_)
+    client.describe_stack_drift_detection_status()
     client.describe_stack_drift_detection_status(
         **_request(DescribeStackDriftDetectionStatusInputDict)
     )
@@ -1455,25 +1402,23 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.describe_stack_drift_detection_status(
         _request(DescribeStackDriftDetectionStatusInputDict)
     )
-    client.describe_stack_events(stack_name=_)
+    client.describe_stack_events()
     client.describe_stack_events(**_request(DescribeStackEventsInputDict))
     client.describe_stack_events(_request(DescribeStackEventsInput))
     client.describe_stack_events(_request(DescribeStackEventsInputDict))
-    client.describe_stack_instance(
-        stack_set_name=_, stack_instance_account=_, stack_instance_region=_
-    )
+    client.describe_stack_instance()
     client.describe_stack_instance(**_request(DescribeStackInstanceInputDict))
     client.describe_stack_instance(_request(DescribeStackInstanceInput))
     client.describe_stack_instance(_request(DescribeStackInstanceInputDict))
-    client.describe_stack_refactor(stack_refactor_id=_)
+    client.describe_stack_refactor()
     client.describe_stack_refactor(**_request(DescribeStackRefactorInputDict))
     client.describe_stack_refactor(_request(DescribeStackRefactorInput))
     client.describe_stack_refactor(_request(DescribeStackRefactorInputDict))
-    client.describe_stack_resource(stack_name=_, logical_resource_id=_)
+    client.describe_stack_resource()
     client.describe_stack_resource(**_request(DescribeStackResourceInputDict))
     client.describe_stack_resource(_request(DescribeStackResourceInput))
     client.describe_stack_resource(_request(DescribeStackResourceInputDict))
-    client.describe_stack_resource_drifts(stack_name=_)
+    client.describe_stack_resource_drifts()
     client.describe_stack_resource_drifts(
         **_request(DescribeStackResourceDriftsInputDict)
     )
@@ -1489,11 +1434,11 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.describe_stacks(**_request(DescribeStacksInputDict))
     client.describe_stacks(_request(DescribeStacksInput))
     client.describe_stacks(_request(DescribeStacksInputDict))
-    client.describe_stack_set(stack_set_name=_)
+    client.describe_stack_set()
     client.describe_stack_set(**_request(DescribeStackSetInputDict))
     client.describe_stack_set(_request(DescribeStackSetInput))
     client.describe_stack_set(_request(DescribeStackSetInputDict))
-    client.describe_stack_set_operation(stack_set_name=_, operation_id=_)
+    client.describe_stack_set_operation()
     client.describe_stack_set_operation(**_request(DescribeStackSetOperationInputDict))
     client.describe_stack_set_operation(_request(DescribeStackSetOperationInput))
     client.describe_stack_set_operation(_request(DescribeStackSetOperationInputDict))
@@ -1501,19 +1446,19 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.describe_type(**_request(DescribeTypeInputDict))
     client.describe_type(_request(DescribeTypeInput))
     client.describe_type(_request(DescribeTypeInputDict))
-    client.describe_type_registration(registration_token=_)
+    client.describe_type_registration()
     client.describe_type_registration(**_request(DescribeTypeRegistrationInputDict))
     client.describe_type_registration(_request(DescribeTypeRegistrationInput))
     client.describe_type_registration(_request(DescribeTypeRegistrationInputDict))
-    client.detect_stack_drift(stack_name=_)
+    client.detect_stack_drift()
     client.detect_stack_drift(**_request(DetectStackDriftInputDict))
     client.detect_stack_drift(_request(DetectStackDriftInput))
     client.detect_stack_drift(_request(DetectStackDriftInputDict))
-    client.detect_stack_resource_drift(stack_name=_, logical_resource_id=_)
+    client.detect_stack_resource_drift()
     client.detect_stack_resource_drift(**_request(DetectStackResourceDriftInputDict))
     client.detect_stack_resource_drift(_request(DetectStackResourceDriftInput))
     client.detect_stack_resource_drift(_request(DetectStackResourceDriftInputDict))
-    client.detect_stack_set_drift(stack_set_name=_)
+    client.detect_stack_set_drift()
     client.detect_stack_set_drift(**_request(DetectStackSetDriftInputDict))
     client.detect_stack_set_drift(_request(DetectStackSetDriftInput))
     client.detect_stack_set_drift(_request(DetectStackSetDriftInputDict))
@@ -1521,15 +1466,15 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.estimate_template_cost(**_request(EstimateTemplateCostInputDict))
     client.estimate_template_cost(_request(EstimateTemplateCostInput))
     client.estimate_template_cost(_request(EstimateTemplateCostInputDict))
-    client.execute_change_set(change_set_name=_)
+    client.execute_change_set()
     client.execute_change_set(**_request(ExecuteChangeSetInputDict))
     client.execute_change_set(_request(ExecuteChangeSetInput))
     client.execute_change_set(_request(ExecuteChangeSetInputDict))
-    client.execute_stack_refactor(stack_refactor_id=_)
+    client.execute_stack_refactor()
     client.execute_stack_refactor(**_request(ExecuteStackRefactorInputDict))
     client.execute_stack_refactor(_request(ExecuteStackRefactorInput))
     client.execute_stack_refactor(_request(ExecuteStackRefactorInputDict))
-    client.get_generated_template(generated_template_name=_)
+    client.get_generated_template()
     client.get_generated_template(**_request(GetGeneratedTemplateInputDict))
     client.get_generated_template(_request(GetGeneratedTemplateInput))
     client.get_generated_template(_request(GetGeneratedTemplateInputDict))
@@ -1537,7 +1482,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.get_hook_result(**_request(GetHookResultInputDict))
     client.get_hook_result(_request(GetHookResultInput))
     client.get_hook_result(_request(GetHookResultInputDict))
-    client.get_stack_policy(stack_name=_)
+    client.get_stack_policy()
     client.get_stack_policy(**_request(GetStackPolicyInputDict))
     client.get_stack_policy(_request(GetStackPolicyInput))
     client.get_stack_policy(_request(GetStackPolicyInputDict))
@@ -1549,11 +1494,11 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.get_template_summary(**_request(GetTemplateSummaryInputDict))
     client.get_template_summary(_request(GetTemplateSummaryInput))
     client.get_template_summary(_request(GetTemplateSummaryInputDict))
-    client.import_stacks_to_stack_set(stack_set_name=_)
+    client.import_stacks_to_stack_set()
     client.import_stacks_to_stack_set(**_request(ImportStacksToStackSetInputDict))
     client.import_stacks_to_stack_set(_request(ImportStacksToStackSetInput))
     client.import_stacks_to_stack_set(_request(ImportStacksToStackSetInputDict))
-    client.list_change_sets(stack_name=_)
+    client.list_change_sets()
     client.list_change_sets(**_request(ListChangeSetsInputDict))
     client.list_change_sets(_request(ListChangeSetsInput))
     client.list_change_sets(_request(ListChangeSetsInputDict))
@@ -1569,11 +1514,11 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.list_hook_results(**_request(ListHookResultsInputDict))
     client.list_hook_results(_request(ListHookResultsInput))
     client.list_hook_results(_request(ListHookResultsInputDict))
-    client.list_imports(export_name=_)
+    client.list_imports()
     client.list_imports(**_request(ListImportsInputDict))
     client.list_imports(_request(ListImportsInput))
     client.list_imports(_request(ListImportsInputDict))
-    client.list_resource_scan_related_resources(resource_scan_id=_, resources=_)
+    client.list_resource_scan_related_resources()
     client.list_resource_scan_related_resources(
         **_request(ListResourceScanRelatedResourcesInputDict)
     )
@@ -1583,7 +1528,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.list_resource_scan_related_resources(
         _request(ListResourceScanRelatedResourcesInputDict)
     )
-    client.list_resource_scan_resources(resource_scan_id=_)
+    client.list_resource_scan_resources()
     client.list_resource_scan_resources(**_request(ListResourceScanResourcesInputDict))
     client.list_resource_scan_resources(_request(ListResourceScanResourcesInput))
     client.list_resource_scan_resources(_request(ListResourceScanResourcesInputDict))
@@ -1591,12 +1536,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.list_resource_scans(**_request(ListResourceScansInputDict))
     client.list_resource_scans(_request(ListResourceScansInput))
     client.list_resource_scans(_request(ListResourceScansInputDict))
-    client.list_stack_instance_resource_drifts(
-        stack_set_name=_,
-        stack_instance_account=_,
-        stack_instance_region=_,
-        operation_id=_,
-    )
+    client.list_stack_instance_resource_drifts()
     client.list_stack_instance_resource_drifts(
         **_request(ListStackInstanceResourceDriftsInputDict)
     )
@@ -1606,11 +1546,11 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.list_stack_instance_resource_drifts(
         _request(ListStackInstanceResourceDriftsInputDict)
     )
-    client.list_stack_instances(stack_set_name=_)
+    client.list_stack_instances()
     client.list_stack_instances(**_request(ListStackInstancesInputDict))
     client.list_stack_instances(_request(ListStackInstancesInput))
     client.list_stack_instances(_request(ListStackInstancesInputDict))
-    client.list_stack_refactor_actions(stack_refactor_id=_)
+    client.list_stack_refactor_actions()
     client.list_stack_refactor_actions(**_request(ListStackRefactorActionsInputDict))
     client.list_stack_refactor_actions(_request(ListStackRefactorActionsInput))
     client.list_stack_refactor_actions(_request(ListStackRefactorActionsInputDict))
@@ -1618,7 +1558,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.list_stack_refactors(**_request(ListStackRefactorsInputDict))
     client.list_stack_refactors(_request(ListStackRefactorsInput))
     client.list_stack_refactors(_request(ListStackRefactorsInputDict))
-    client.list_stack_resources(stack_name=_)
+    client.list_stack_resources()
     client.list_stack_resources(**_request(ListStackResourcesInputDict))
     client.list_stack_resources(_request(ListStackResourcesInput))
     client.list_stack_resources(_request(ListStackResourcesInputDict))
@@ -1626,7 +1566,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.list_stacks(**_request(ListStacksInputDict))
     client.list_stacks(_request(ListStacksInput))
     client.list_stacks(_request(ListStacksInputDict))
-    client.list_stack_set_auto_deployment_targets(stack_set_name=_)
+    client.list_stack_set_auto_deployment_targets()
     client.list_stack_set_auto_deployment_targets(
         **_request(ListStackSetAutoDeploymentTargetsInputDict)
     )
@@ -1636,7 +1576,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.list_stack_set_auto_deployment_targets(
         _request(ListStackSetAutoDeploymentTargetsInputDict)
     )
-    client.list_stack_set_operation_results(stack_set_name=_, operation_id=_)
+    client.list_stack_set_operation_results()
     client.list_stack_set_operation_results(
         **_request(ListStackSetOperationResultsInputDict)
     )
@@ -1644,7 +1584,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.list_stack_set_operation_results(
         _request(ListStackSetOperationResultsInputDict)
     )
-    client.list_stack_set_operations(stack_set_name=_)
+    client.list_stack_set_operations()
     client.list_stack_set_operations(**_request(ListStackSetOperationsInputDict))
     client.list_stack_set_operations(_request(ListStackSetOperationsInput))
     client.list_stack_set_operations(_request(ListStackSetOperationsInputDict))
@@ -1668,7 +1608,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.publish_type(**_request(PublishTypeInputDict))
     client.publish_type(_request(PublishTypeInput))
     client.publish_type(_request(PublishTypeInputDict))
-    client.record_handler_progress(bearer_token=_, operation_status=_)
+    client.record_handler_progress()
     client.record_handler_progress(**_request(RecordHandlerProgressInputDict))
     client.record_handler_progress(_request(RecordHandlerProgressInput))
     client.record_handler_progress(_request(RecordHandlerProgressInputDict))
@@ -1676,27 +1616,27 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.register_publisher(**_request(RegisterPublisherInputDict))
     client.register_publisher(_request(RegisterPublisherInput))
     client.register_publisher(_request(RegisterPublisherInputDict))
-    client.register_type(type_name=_, schema_handler_package=_)
+    client.register_type()
     client.register_type(**_request(RegisterTypeInputDict))
     client.register_type(_request(RegisterTypeInput))
     client.register_type(_request(RegisterTypeInputDict))
-    client.remove_alias(alias_name=_)
+    client.remove_alias()
     client.remove_alias(**_request(RemoveAliasInputDict))
     client.remove_alias(_request(RemoveAliasInput))
     client.remove_alias(_request(RemoveAliasInputDict))
-    client.rollback_stack(stack_name=_)
+    client.rollback_stack()
     client.rollback_stack(**_request(RollbackStackInputDict))
     client.rollback_stack(_request(RollbackStackInput))
     client.rollback_stack(_request(RollbackStackInputDict))
-    client.set_alias(stack_name=_, alias_name=_)
+    client.set_alias()
     client.set_alias(**_request(SetAliasInputDict))
     client.set_alias(_request(SetAliasInput))
     client.set_alias(_request(SetAliasInputDict))
-    client.set_stack_policy(stack_name=_)
+    client.set_stack_policy()
     client.set_stack_policy(**_request(SetStackPolicyInputDict))
     client.set_stack_policy(_request(SetStackPolicyInput))
     client.set_stack_policy(_request(SetStackPolicyInputDict))
-    client.set_type_configuration(configuration=_)
+    client.set_type_configuration()
     client.set_type_configuration(**_request(SetTypeConfigurationInputDict))
     client.set_type_configuration(_request(SetTypeConfigurationInput))
     client.set_type_configuration(_request(SetTypeConfigurationInputDict))
@@ -1704,7 +1644,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.set_type_default_version(**_request(SetTypeDefaultVersionInputDict))
     client.set_type_default_version(_request(SetTypeDefaultVersionInput))
     client.set_type_default_version(_request(SetTypeDefaultVersionInputDict))
-    client.signal_resource(stack_name=_, logical_resource_id=_, unique_id=_, status=_)
+    client.signal_resource()
     client.signal_resource(**_request(SignalResourceInputDict))
     client.signal_resource(_request(SignalResourceInput))
     client.signal_resource(_request(SignalResourceInputDict))
@@ -1712,7 +1652,7 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.start_resource_scan(**_request(StartResourceScanInputDict))
     client.start_resource_scan(_request(StartResourceScanInput))
     client.start_resource_scan(_request(StartResourceScanInputDict))
-    client.stop_stack_set_operation(stack_set_name=_, operation_id=_)
+    client.stop_stack_set_operation()
     client.stop_stack_set_operation(**_request(StopStackSetOperationInputDict))
     client.stop_stack_set_operation(_request(StopStackSetOperationInput))
     client.stop_stack_set_operation(_request(StopStackSetOperationInputDict))
@@ -1720,23 +1660,23 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.test_type(**_request(TestTypeInputDict))
     client.test_type(_request(TestTypeInput))
     client.test_type(_request(TestTypeInputDict))
-    client.update_generated_template(generated_template_name=_)
+    client.update_generated_template()
     client.update_generated_template(**_request(UpdateGeneratedTemplateInputDict))
     client.update_generated_template(_request(UpdateGeneratedTemplateInput))
     client.update_generated_template(_request(UpdateGeneratedTemplateInputDict))
-    client.update_stack(stack_name=_)
+    client.update_stack()
     client.update_stack(**_request(UpdateStackInputDict))
     client.update_stack(_request(UpdateStackInput))
     client.update_stack(_request(UpdateStackInputDict))
-    client.update_stack_instances(stack_set_name=_, regions=_)
+    client.update_stack_instances()
     client.update_stack_instances(**_request(UpdateStackInstancesInputDict))
     client.update_stack_instances(_request(UpdateStackInstancesInput))
     client.update_stack_instances(_request(UpdateStackInstancesInputDict))
-    client.update_stack_set(stack_set_name=_)
+    client.update_stack_set()
     client.update_stack_set(**_request(UpdateStackSetInputDict))
     client.update_stack_set(_request(UpdateStackSetInput))
     client.update_stack_set(_request(UpdateStackSetInputDict))
-    client.update_termination_protection(enable_termination_protection=_, stack_name=_)
+    client.update_termination_protection()
     client.update_termination_protection(
         **_request(UpdateTerminationProtectionInputDict)
     )

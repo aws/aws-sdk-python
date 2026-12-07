@@ -28,7 +28,6 @@ _St = "State"
 _st = "state"
 _CT = "CreationTime"
 _cT = "creationTime"
-_SI = "SubnetIds"
 _OIw = "OwnerId"
 _oI = "ownerId"
 _C = "Code"
@@ -42,14 +41,10 @@ _tS = "tagSet"
 _ICB = "Ipv6CidrBlock"
 _iCB = "ipv6CidrBlock"
 _act = "active"
-_P = "Protocol"
-_pro = "protocol"
-_Po = "Port"
 _AZ = "AvailabilityZone"
 _aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
-_po = "port"
 _Des = "Description"
 _ipv = "ipv4"
 _ipv_ = "ipv6"
@@ -131,6 +126,8 @@ _bk = "bgp-keepalive"
 _PAee = "PeerAsn"
 _PLD = "PeerLivenessDetection"
 _BO = "BgpOptions"
+_pAee = "peerAsn"
+_pLD = "peerLivenessDetection"
 _bO = "bgpOptions"
 _Rout = "Routes"
 _ICBp = "Ipv4CidrBlock"
@@ -139,10 +136,6 @@ _sNI = "secondaryNetworkId"
 _ATdd = "AddressType"
 _aTdd = "addressType"
 _iCBp = "ipv4CidrBlock"
-_RDCA = "RdsDbClusterArn"
-_RDIA = "RdsDbInstanceArn"
-_RDPA = "RdsDbProxyArn"
-_REd = "RdsEndpoint"
 _VAGI = "VerifiedAccessGroupId"
 _ETn = "EndpointType"
 _ATtta = "AttachmentType"
@@ -153,13 +146,6 @@ _NIO = "NetworkInterfaceOptions"
 _PDo = "PolicyDocument"
 _ROd = "RdsOptions"
 _COi = "CidrOptions"
-_SISu = "SubnetIdSet"
-_sISu = "subnetIdSet"
-_VAERO = "VerifiedAccessEndpointRdsOptions"
-_rDIA = "rdsDbInstanceArn"
-_rDCA = "rdsDbClusterArn"
-_rDPA = "rdsDbProxyArn"
-_rEd = "rdsEndpoint"
 _VAESC = "VerifiedAccessEndpointStatusCode"
 _VAES = "VerifiedAccessEndpointStatus"
 _VAE = "VerifiedAccessEndpoint"
@@ -332,6 +318,9 @@ _IPARp = "Ipv6PeerAddressRange"
 _VENRSPBC = "VirtualEdgeNetworkRouteServerPeerBfdConfiguration"
 _dur = "duration"
 _mu = "multiplier"
+_VENRSPBO = "VirtualEdgeNetworkRouteServerPeerBgpOptions"
+_bCf = "bfdConfiguration"
+_VENRSPS = "VirtualEdgeNetworkRouteServerPeerState"
 _VENRSP = "VirtualEdgeNetworkRouteServerPeer"
 _CVENRSPO = "CreateVirtualEdgeNetworkRouteServerPeerOutput"
 _cCVENRSPRo = "com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerResult"
@@ -339,26 +328,6 @@ _vENRSP = "virtualEdgeNetworkRouteServerPeer"
 _CVENRSP = "CreateVirtualEdgeNetworkRouteServerPeer"
 
 SECONDARY_SUBNET_ID: StaticSchema = (3, n0, _SSIe, 0)
-
-VERIFIED_ACCESS_ENDPOINT_RDS_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _VAERO,
-    0,
-    (_P, _Po, _RDIA, _RDCA, _RDPA, _REd, _SI),
-    (
-        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_PROTOCOL, {_aQN: _P, _sN: _pro}),
-        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_PORT_NUMBER, {_aQN: _Po, _sN: _po}),
-        (lambda: schemas.STRING, {_aQN: _RDIA, _sN: _rDIA}),
-        (lambda: schemas.STRING, {_aQN: _RDCA, _sN: _rDCA}),
-        (lambda: schemas.STRING, {_aQN: _RDPA, _sN: _rDPA}),
-        (lambda: schemas.STRING, {_aQN: _REd, _sN: _rEd}),
-        (
-            lambda: schemas.VERIFIED_ACCESS_ENDPOINT_SUBNET_ID_LIST,
-            {_aQN: _SISu, _sN: _sISu},
-        ),
-    ),
-)
 
 VERIFIED_ACCESS_ENDPOINT_STATUS_CODE: StaticSchema = (
     14,
@@ -444,7 +413,7 @@ VERIFIED_ACCESS_ENDPOINT: StaticSchema = (
             lambda: schemas.VERIFIED_ACCESS_SSE_SPECIFICATION_RESPONSE,
             {_aQN: _SSs, _sN: _sSs},
         ),
-        (VERIFIED_ACCESS_ENDPOINT_RDS_OPTIONS, {_aQN: _ROd, _sN: _rOd}),
+        (lambda: schemas.VERIFIED_ACCESS_ENDPOINT_RDS_OPTIONS, {_aQN: _ROd, _sN: _rOd}),
         (
             lambda: schemas.VERIFIED_ACCESS_ENDPOINT_CIDR_OPTIONS,
             {_aQN: _COi, _sN: _cOi},
@@ -1287,5 +1256,40 @@ VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BFD_CONFIGURATION: StaticSchema = (
     (
         (lambda: schemas.BOXED_INTEGER, {_aQN: _Dur, _sN: _dur}),
         (lambda: schemas.BOXED_INTEGER, {_aQN: _Mu, _sN: _mu}),
+    ),
+)
+
+VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BGP_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _VENRSPBO,
+    0,
+    (_PAee, _PLD, _BCf),
+    (
+        (lambda: schemas.LONG, {_aQN: _PAee, _sN: _pAee}),
+        (
+            VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_LIVENESS_DETECTION,
+            {_aQN: _PLD, _sN: _pLD},
+        ),
+        (
+            VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BFD_CONFIGURATION,
+            {_aQN: _BCf, _sN: _bCf},
+        ),
+    ),
+)
+
+VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_STATE: StaticSchema = (
+    14,
+    n0,
+    _VENRSPS,
+    0,
+    (_cip, _cc_, _cf________________________, _dip_, _dc_, _df___),
+    (
+        (-1, {_sV: _cip_}),
+        (-1, {_sV: _cc__}),
+        (-1, {_sV: _cf_________________________}),
+        (-1, {_sV: _dip__}),
+        (-1, {_sV: _dc__}),
+        (-1, {_sV: _df____}),
     ),
 )

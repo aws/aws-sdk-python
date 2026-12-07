@@ -1318,80 +1318,33 @@ _params_0: AddDBClusterToDBClusterGroupInputDict = {
     "db_cluster_group_identifier": _,
     "db_cluster_identifier": _,
 }
-_params_1: AdditionalStorageVolumeDict = {"volume_name": _}
-_params_2: AddRoleToDBClusterInputDict = {"db_cluster_identifier": _, "role_arn": _}
-_params_3: AddRoleToDBInstanceInputDict = {
-    "db_instance_identifier": _,
-    "role_arn": _,
-    "feature_name": _,
-}
-_params_4: AddSourceIdentifierToSubscriptionInputDict = {
-    "subscription_name": _,
-    "source_identifier": _,
-}
-_params_5: AddTagsToResourceInputDict = {"resource_name": _, "tags": _}
-_params_6: ApplyPendingMaintenanceActionInputDict = {
-    "resource_identifier": _,
-    "apply_action": _,
-    "opt_in_type": _,
-}
-_params_7: AuthorizeDBSecurityGroupIngressInputDict = {"db_security_group_name": _}
-_params_8: BacktrackDBClusterInputDict = {"db_cluster_identifier": _, "backtrack_to": _}
+_params_1: AdditionalStorageVolumeDict = {}
+_params_2: AddRoleToDBClusterInputDict = {}
+_params_3: AddRoleToDBInstanceInputDict = {}
+_params_4: AddSourceIdentifierToSubscriptionInputDict = {}
+_params_5: AddTagsToResourceInputDict = {}
+_params_6: ApplyPendingMaintenanceActionInputDict = {}
+_params_7: AuthorizeDBSecurityGroupIngressInputDict = {}
+_params_8: BacktrackDBClusterInputDict = {}
 _params_9: BranchScalingConfigurationDict = {}
-_params_10: CancelDBCapacityReservationInputDict = {
-    "db_capacity_reservation_identifier": _
-}
-_params_11: CancelExportTaskInputDict = {"export_task_identifier": _}
+_params_10: CancelDBCapacityReservationInputDict = {}
+_params_11: CancelExportTaskInputDict = {}
 _params_12: CloudwatchLogsExportConfigurationDict = {}
 _params_13: ConnectionPoolConfigurationDict = {}
-_params_14: CopyDBClusterParameterGroupInputDict = {
-    "source_db_cluster_parameter_group_identifier": _,
-    "target_db_cluster_parameter_group_identifier": _,
-    "target_db_cluster_parameter_group_description": _,
-}
-_params_15: CopyDBClusterSnapshotInputDict = {
-    "source_db_cluster_snapshot_identifier": _,
-    "target_db_cluster_snapshot_identifier": _,
-}
-_params_16: CopyDBParameterGroupInputDict = {
-    "source_db_parameter_group_identifier": _,
-    "target_db_parameter_group_identifier": _,
-    "target_db_parameter_group_description": _,
-}
-_params_17: CopyDBSnapshotInputDict = {
-    "source_db_snapshot_identifier": _,
-    "target_db_snapshot_identifier": _,
-}
-_params_18: CopyOptionGroupInputDict = {
-    "source_option_group_identifier": _,
-    "target_option_group_identifier": _,
-    "target_option_group_description": _,
-}
-_params_19: CreateBlueGreenDeploymentInputDict = {
-    "blue_green_deployment_name": _,
-    "source": _,
-}
+_params_14: CopyDBClusterParameterGroupInputDict = {}
+_params_15: CopyDBClusterSnapshotInputDict = {}
+_params_16: CopyDBParameterGroupInputDict = {}
+_params_17: CopyDBSnapshotInputDict = {}
+_params_18: CopyOptionGroupInputDict = {}
+_params_19: CreateBlueGreenDeploymentInputDict = {}
 _params_20: CreateBranchInputDict = {
     "branch_name": _,
     "source_db_cluster_identifier": _,
 }
-_params_21: CreateCustomDBEngineVersionInputDict = {"engine": _, "engine_version": _}
-_params_22: CreateDataGroupInputDict = {
-    "db_cluster_identifier": _,
-    "data_group_name": _,
-}
-_params_23: CreateDBCapacityReservationInputDict = {
-    "db_capacity_reservation_name": _,
-    "db_instance_class": _,
-    "engine": _,
-    "capacity_per_availability_zone": _,
-    "availability_zones": _,
-}
-_params_24: CreateDBClusterEndpointInputDict = {
-    "db_cluster_identifier": _,
-    "db_cluster_endpoint_identifier": _,
-    "endpoint_type": _,
-}
+_params_21: CreateCustomDBEngineVersionInputDict = {}
+_params_22: CreateDataGroupInputDict = {}
+_params_23: CreateDBCapacityReservationInputDict = {}
+_params_24: CreateDBClusterEndpointInputDict = {}
 _params_25: CreateDBClusterGroupInputDict = {
     "db_cluster_group_identifier": _,
     "engine": _,
@@ -1400,85 +1353,31 @@ _params_26: CreateDBClusterGroupSnapshotInputDict = {
     "db_cluster_group_identifier": _,
     "db_cluster_group_snapshot_identifier": _,
 }
-_params_27: CreateDBClusterInputDict = {"db_cluster_identifier": _, "engine": _}
-_params_28: CreateDBClusterParameterGroupInputDict = {
-    "db_cluster_parameter_group_name": _,
-    "db_parameter_group_family": _,
-    "description": _,
-}
-_params_29: CreateDBClusterSnapshotInputDict = {
-    "db_cluster_snapshot_identifier": _,
-    "db_cluster_identifier": _,
-}
-_params_30: CreateDBInstanceInputDict = {
-    "db_instance_identifier": _,
-    "db_instance_class": _,
-    "engine": _,
-}
-_params_31: CreateDBInstanceReadReplicaInputDict = {"db_instance_identifier": _}
-_params_32: CreateDBParameterGroupInputDict = {
-    "db_parameter_group_name": _,
-    "db_parameter_group_family": _,
-    "description": _,
-}
-_params_33: CreateDBProxyEndpointInputDict = {
-    "db_proxy_name": _,
-    "db_proxy_endpoint_name": _,
-    "vpc_subnet_ids": _,
-}
-_params_34: CreateDBProxyInputDict = {
-    "db_proxy_name": _,
-    "engine_family": _,
-    "role_arn": _,
-    "vpc_subnet_ids": _,
-}
-_params_35: CreateDBSecurityGroupInputDict = {
-    "db_security_group_name": _,
-    "db_security_group_description": _,
-}
-_params_36: CreateDBShardGroupInputDict = {
-    "db_shard_group_identifier": _,
-    "db_cluster_identifier": _,
-    "max_acu": _,
-}
-_params_37: CreateDBSnapshotInputDict = {
-    "db_snapshot_identifier": _,
-    "db_instance_identifier": _,
-}
-_params_38: CreateDBSubnetGroupInputDict = {
-    "db_subnet_group_name": _,
-    "db_subnet_group_description": _,
-    "subnet_ids": _,
-}
-_params_39: CreateEventSubscriptionInputDict = {
-    "subscription_name": _,
-    "sns_topic_arn": _,
-}
-_params_40: CreateGlobalClusterInputDict = {"global_cluster_identifier": _}
-_params_41: CreateIntegrationInputDict = {
-    "source_arn": _,
-    "target_arn": _,
-    "integration_name": _,
-}
-_params_42: CreateOptionGroupInputDict = {
-    "option_group_name": _,
-    "engine_name": _,
-    "major_engine_version": _,
-    "option_group_description": _,
-}
-_params_43: CreateTenantDatabaseInputDict = {
-    "db_instance_identifier": _,
-    "tenant_db_name": _,
-    "master_username": _,
-}
+_params_27: CreateDBClusterInputDict = {}
+_params_28: CreateDBClusterParameterGroupInputDict = {}
+_params_29: CreateDBClusterSnapshotInputDict = {}
+_params_30: CreateDBInstanceInputDict = {}
+_params_31: CreateDBInstanceReadReplicaInputDict = {}
+_params_32: CreateDBParameterGroupInputDict = {}
+_params_33: CreateDBProxyEndpointInputDict = {}
+_params_34: CreateDBProxyInputDict = {}
+_params_35: CreateDBSecurityGroupInputDict = {}
+_params_36: CreateDBShardGroupInputDict = {}
+_params_37: CreateDBSnapshotInputDict = {}
+_params_38: CreateDBSubnetGroupInputDict = {}
+_params_39: CreateEventSubscriptionInputDict = {}
+_params_40: CreateGlobalClusterInputDict = {}
+_params_41: CreateIntegrationInputDict = {}
+_params_42: CreateOptionGroupInputDict = {}
+_params_43: CreateTenantDatabaseInputDict = {}
 _params_44: DataGroupRestoreConfigurationDict = {"data_group_identifier": _}
 _params_45: DBClusterAssociatedRoleDict = {"role_arn": _}
-_params_46: DeleteBlueGreenDeploymentInputDict = {"blue_green_deployment_identifier": _}
+_params_46: DeleteBlueGreenDeploymentInputDict = {}
 _params_47: DeleteBranchInputDict = {"branch_name": _, "db_cluster_identifier": _}
-_params_48: DeleteCustomDBEngineVersionInputDict = {"engine": _, "engine_version": _}
-_params_49: DeleteDataGroupInputDict = {"data_group_identifier": _}
-_params_50: DeleteDBClusterAutomatedBackupInputDict = {"db_cluster_resource_id": _}
-_params_51: DeleteDBClusterEndpointInputDict = {"db_cluster_endpoint_identifier": _}
+_params_48: DeleteCustomDBEngineVersionInputDict = {}
+_params_49: DeleteDataGroupInputDict = {}
+_params_50: DeleteDBClusterAutomatedBackupInputDict = {}
+_params_51: DeleteDBClusterEndpointInputDict = {}
 _params_52: DeleteDBClusterGroupAutomatedBackupInputDict = {
     "db_cluster_group_resource_id": _
 }
@@ -1486,29 +1385,24 @@ _params_53: DeleteDBClusterGroupInputDict = {"db_cluster_group_identifier": _}
 _params_54: DeleteDBClusterGroupSnapshotInputDict = {
     "db_cluster_group_snapshot_identifier": _
 }
-_params_55: DeleteDBClusterInputDict = {"db_cluster_identifier": _}
-_params_56: DeleteDBClusterParameterGroupInputDict = {
-    "db_cluster_parameter_group_name": _
-}
-_params_57: DeleteDBClusterSnapshotInputDict = {"db_cluster_snapshot_identifier": _}
+_params_55: DeleteDBClusterInputDict = {}
+_params_56: DeleteDBClusterParameterGroupInputDict = {}
+_params_57: DeleteDBClusterSnapshotInputDict = {}
 _params_58: DeleteDBInstanceAutomatedBackupInputDict = {}
-_params_59: DeleteDBInstanceInputDict = {"db_instance_identifier": _}
-_params_60: DeleteDBParameterGroupInputDict = {"db_parameter_group_name": _}
-_params_61: DeleteDBProxyEndpointInputDict = {"db_proxy_endpoint_name": _}
-_params_62: DeleteDBProxyInputDict = {"db_proxy_name": _}
-_params_63: DeleteDBSecurityGroupInputDict = {"db_security_group_name": _}
-_params_64: DeleteDBShardGroupInputDict = {"db_shard_group_identifier": _}
-_params_65: DeleteDBSnapshotInputDict = {"db_snapshot_identifier": _}
-_params_66: DeleteDBSubnetGroupInputDict = {"db_subnet_group_name": _}
-_params_67: DeleteEventSubscriptionInputDict = {"subscription_name": _}
-_params_68: DeleteGlobalClusterInputDict = {"global_cluster_identifier": _}
-_params_69: DeleteIntegrationInputDict = {"integration_identifier": _}
-_params_70: DeleteOptionGroupInputDict = {"option_group_name": _}
-_params_71: DeleteTenantDatabaseInputDict = {
-    "db_instance_identifier": _,
-    "tenant_db_name": _,
-}
-_params_72: DeregisterDBProxyTargetsInputDict = {"db_proxy_name": _}
+_params_59: DeleteDBInstanceInputDict = {}
+_params_60: DeleteDBParameterGroupInputDict = {}
+_params_61: DeleteDBProxyEndpointInputDict = {}
+_params_62: DeleteDBProxyInputDict = {}
+_params_63: DeleteDBSecurityGroupInputDict = {}
+_params_64: DeleteDBShardGroupInputDict = {}
+_params_65: DeleteDBSnapshotInputDict = {}
+_params_66: DeleteDBSubnetGroupInputDict = {}
+_params_67: DeleteEventSubscriptionInputDict = {}
+_params_68: DeleteGlobalClusterInputDict = {}
+_params_69: DeleteIntegrationInputDict = {}
+_params_70: DeleteOptionGroupInputDict = {}
+_params_71: DeleteTenantDatabaseInputDict = {}
+_params_72: DeregisterDBProxyTargetsInputDict = {}
 _params_73: DescribeAccountAttributesInputDict = {}
 _params_74: DescribeBlueGreenDeploymentsInputDict = {}
 _params_75: DescribeBranchesInputDict = {}
@@ -1517,180 +1411,117 @@ _params_77: DescribeDataGroupRestoreWindowsInputDict = {}
 _params_78: DescribeDataGroupsInputDict = {}
 _params_79: DescribeDBCapacityReservationsInputDict = {}
 _params_80: DescribeDBClusterAutomatedBackupsInputDict = {}
-_params_81: DescribeDBClusterBacktracksInputDict = {"db_cluster_identifier": _}
+_params_81: DescribeDBClusterBacktracksInputDict = {}
 _params_82: DescribeDBClusterEndpointsInputDict = {}
 _params_83: DescribeDBClusterGroupAutomatedBackupMembersInputDict = {}
 _params_84: DescribeDBClusterGroupAutomatedBackupsInputDict = {}
 _params_85: DescribeDBClusterGroupsInputDict = {}
 _params_86: DescribeDBClusterGroupSnapshotsInputDict = {}
 _params_87: DescribeDBClusterParameterGroupsInputDict = {}
-_params_88: DescribeDBClusterParametersInputDict = {
-    "db_cluster_parameter_group_name": _
-}
+_params_88: DescribeDBClusterParametersInputDict = {}
 _params_89: DescribeDBClustersInputDict = {}
-_params_90: DescribeDBClusterSnapshotAttributesInputDict = {
-    "db_cluster_snapshot_identifier": _
-}
+_params_90: DescribeDBClusterSnapshotAttributesInputDict = {}
 _params_91: DescribeDBClusterSnapshotDataGroupsInputDict = {}
 _params_92: DescribeDBClusterSnapshotsInputDict = {}
 _params_93: DescribeDBEngineVersionsInputDict = {}
 _params_94: DescribeDBInstanceAutomatedBackupsInputDict = {}
 _params_95: DescribeDBInstancesInputDict = {}
-_params_96: DescribeDBLogFilesInputDict = {"db_instance_identifier": _}
+_params_96: DescribeDBLogFilesInputDict = {}
 _params_97: DescribeDBMajorEngineVersionsInputDict = {}
 _params_98: DescribeDBParameterGroupsInputDict = {}
-_params_99: DescribeDBParametersInputDict = {"db_parameter_group_name": _}
+_params_99: DescribeDBParametersInputDict = {}
 _params_100: DescribeDBProxiesInputDict = {}
 _params_101: DescribeDBProxyEndpointsInputDict = {}
-_params_102: DescribeDBProxyTargetGroupsInputDict = {"db_proxy_name": _}
-_params_103: DescribeDBProxyTargetsInputDict = {"db_proxy_name": _}
+_params_102: DescribeDBProxyTargetGroupsInputDict = {}
+_params_103: DescribeDBProxyTargetsInputDict = {}
 _params_104: DescribeDBRecommendationsInputDict = {}
 _params_105: DescribeDBSecurityGroupsInputDict = {}
 _params_106: DescribeDBShardGroupsInputDict = {}
-_params_107: DescribeDBSnapshotAttributesInputDict = {"db_snapshot_identifier": _}
+_params_107: DescribeDBSnapshotAttributesInputDict = {}
 _params_108: DescribeDBSnapshotsInputDict = {}
 _params_109: DescribeDBSnapshotTenantDatabasesInputDict = {}
 _params_110: DescribeDBSubnetGroupsInputDict = {}
-_params_111: DescribeEngineDefaultClusterParametersInputDict = {
-    "db_parameter_group_family": _
-}
-_params_112: DescribeEngineDefaultParametersInputDict = {"db_parameter_group_family": _}
+_params_111: DescribeEngineDefaultClusterParametersInputDict = {}
+_params_112: DescribeEngineDefaultParametersInputDict = {}
 _params_113: DescribeEventCategoriesInputDict = {}
 _params_114: DescribeEventsInputDict = {}
 _params_115: DescribeEventSubscriptionsInputDict = {}
 _params_116: DescribeExportTasksInputDict = {}
 _params_117: DescribeGlobalClustersInputDict = {}
 _params_118: DescribeIntegrationsInputDict = {}
-_params_119: DescribeOptionGroupOptionsInputDict = {"engine_name": _}
+_params_119: DescribeOptionGroupOptionsInputDict = {}
 _params_120: DescribeOptionGroupsInputDict = {}
-_params_121: DescribeOrderableDBInstanceOptionsInputDict = {"engine": _}
+_params_121: DescribeOrderableDBInstanceOptionsInputDict = {}
 _params_122: DescribePendingMaintenanceActionsInputDict = {}
 _params_123: DescribeReservedDBInstancesInputDict = {}
 _params_124: DescribeReservedDBInstancesOfferingsInputDict = {}
 _params_125: DescribeServerlessV2PlatformVersionsInputDict = {}
 _params_126: DescribeSourceRegionsInputDict = {}
 _params_127: DescribeTenantDatabasesInputDict = {}
-_params_128: DescribeValidDBInstanceModificationsInputDict = {
-    "db_instance_identifier": _
-}
-_params_129: DisableHttpEndpointInputDict = {"resource_arn": _}
-_params_130: DownloadDBLogFilePortionInputDict = {
-    "db_instance_identifier": _,
-    "log_file_name": _,
-}
-_params_131: EnableHttpEndpointInputDict = {"resource_arn": _}
-_params_132: FailoverDBClusterInputDict = {"db_cluster_identifier": _}
-_params_133: FailoverGlobalClusterInputDict = {
-    "global_cluster_identifier": _,
-    "target_db_cluster_identifier": _,
-}
-_params_134: FilterDict = {"name": _, "values": _}
-_params_135: ListTagsForResourceInputDict = {"resource_name": _}
+_params_128: DescribeValidDBInstanceModificationsInputDict = {}
+_params_129: DisableHttpEndpointInputDict = {}
+_params_130: DownloadDBLogFilePortionInputDict = {}
+_params_131: EnableHttpEndpointInputDict = {}
+_params_132: FailoverDBClusterInputDict = {}
+_params_133: FailoverGlobalClusterInputDict = {}
+_params_134: FilterDict = {}
+_params_135: ListTagsForResourceInputDict = {}
 _params_136: MemberClusterOverrideDict = {"source_db_cluster_resource_id": _}
 _params_137: MemberClusterProvisioningConfigurationDict = {}
 _params_138: ModifyActivityStreamInputDict = {}
-_params_139: ModifyAdditionalStorageVolumeDict = {"volume_name": _}
+_params_139: ModifyAdditionalStorageVolumeDict = {}
 _params_140: ModifyCertificatesInputDict = {}
-_params_141: ModifyCurrentDBClusterCapacityInputDict = {"db_cluster_identifier": _}
-_params_142: ModifyCustomDBEngineVersionInputDict = {"engine": _, "engine_version": _}
-_params_143: ModifyDataGroupInputDict = {"data_group_identifier": _}
-_params_144: ModifyDBCapacityReservationInputDict = {
-    "db_capacity_reservation_identifier": _
-}
-_params_145: ModifyDBClusterEndpointInputDict = {"db_cluster_endpoint_identifier": _}
+_params_141: ModifyCurrentDBClusterCapacityInputDict = {}
+_params_142: ModifyCustomDBEngineVersionInputDict = {}
+_params_143: ModifyDataGroupInputDict = {}
+_params_144: ModifyDBCapacityReservationInputDict = {}
+_params_145: ModifyDBClusterEndpointInputDict = {}
 _params_146: ModifyDBClusterGroupInputDict = {"db_cluster_group_identifier": _}
-_params_147: ModifyDBClusterInputDict = {"db_cluster_identifier": _}
-_params_148: ModifyDBClusterParameterGroupInputDict = {
-    "db_cluster_parameter_group_name": _,
-    "parameters": _,
-}
-_params_149: ModifyDBClusterSnapshotAttributeInputDict = {
-    "db_cluster_snapshot_identifier": _,
-    "attribute_name": _,
-}
-_params_150: ModifyDBInstanceInputDict = {"db_instance_identifier": _}
-_params_151: ModifyDBParameterGroupInputDict = {
-    "db_parameter_group_name": _,
-    "parameters": _,
-}
-_params_152: ModifyDBProxyEndpointInputDict = {"db_proxy_endpoint_name": _}
-_params_153: ModifyDBProxyInputDict = {"db_proxy_name": _}
-_params_154: ModifyDBProxyTargetGroupInputDict = {
-    "target_group_name": _,
-    "db_proxy_name": _,
-}
-_params_155: ModifyDBRecommendationInputDict = {"recommendation_id": _}
-_params_156: ModifyDBShardGroupInputDict = {"db_shard_group_identifier": _}
-_params_157: ModifyDBSnapshotAttributeInputDict = {
-    "db_snapshot_identifier": _,
-    "attribute_name": _,
-}
-_params_158: ModifyDBSnapshotInputDict = {"db_snapshot_identifier": _}
-_params_159: ModifyDBSubnetGroupInputDict = {"db_subnet_group_name": _, "subnet_ids": _}
-_params_160: ModifyEventSubscriptionInputDict = {"subscription_name": _}
-_params_161: ModifyGlobalClusterInputDict = {"global_cluster_identifier": _}
-_params_162: ModifyIntegrationInputDict = {"integration_identifier": _}
-_params_163: ModifyOptionGroupInputDict = {"option_group_name": _}
-_params_164: ModifyTenantDatabaseInputDict = {
-    "db_instance_identifier": _,
-    "tenant_db_name": _,
-}
+_params_147: ModifyDBClusterInputDict = {}
+_params_148: ModifyDBClusterParameterGroupInputDict = {}
+_params_149: ModifyDBClusterSnapshotAttributeInputDict = {}
+_params_150: ModifyDBInstanceInputDict = {}
+_params_151: ModifyDBParameterGroupInputDict = {}
+_params_152: ModifyDBProxyEndpointInputDict = {}
+_params_153: ModifyDBProxyInputDict = {}
+_params_154: ModifyDBProxyTargetGroupInputDict = {}
+_params_155: ModifyDBRecommendationInputDict = {}
+_params_156: ModifyDBShardGroupInputDict = {}
+_params_157: ModifyDBSnapshotAttributeInputDict = {}
+_params_158: ModifyDBSnapshotInputDict = {}
+_params_159: ModifyDBSubnetGroupInputDict = {}
+_params_160: ModifyEventSubscriptionInputDict = {}
+_params_161: ModifyGlobalClusterInputDict = {}
+_params_162: ModifyIntegrationInputDict = {}
+_params_163: ModifyOptionGroupInputDict = {}
+_params_164: ModifyTenantDatabaseInputDict = {}
 _params_165: MoveDataGroupInputDict = {"data_group_identifier": _, "move_operation": _}
-_params_166: OptionConfigurationDict = {"option_name": _}
+_params_166: OptionConfigurationDict = {}
 _params_167: OptionSettingDict = {}
 _params_168: ParameterDict = {}
 _params_169: ProcessorFeatureDict = {}
-_params_170: PromoteReadReplicaDBClusterInputDict = {"db_cluster_identifier": _}
-_params_171: PromoteReadReplicaInputDict = {"db_instance_identifier": _}
-_params_172: PurchaseReservedDBInstancesOfferingInputDict = {
-    "reserved_db_instances_offering_id": _
-}
+_params_170: PromoteReadReplicaDBClusterInputDict = {}
+_params_171: PromoteReadReplicaInputDict = {}
+_params_172: PurchaseReservedDBInstancesOfferingInputDict = {}
 _params_173: RdsCustomClusterConfigurationDict = {}
-_params_174: RebootDBClusterInputDict = {"db_cluster_identifier": _}
-_params_175: RebootDBInstanceInputDict = {"db_instance_identifier": _}
-_params_176: RebootDBShardGroupInputDict = {"db_shard_group_identifier": _}
-_params_177: RecommendedActionUpdateDict = {"action_id": _, "status": _}
-_params_178: RegisterDBProxyTargetsInputDict = {"db_proxy_name": _}
+_params_174: RebootDBClusterInputDict = {}
+_params_175: RebootDBInstanceInputDict = {}
+_params_176: RebootDBShardGroupInputDict = {}
+_params_177: RecommendedActionUpdateDict = {}
+_params_178: RegisterDBProxyTargetsInputDict = {}
 _params_179: RemoveDBClusterFromDBClusterGroupInputDict = {
     "db_cluster_group_identifier": _,
     "db_cluster_identifier": _,
 }
-_params_180: RemoveFromGlobalClusterInputDict = {
-    "global_cluster_identifier": _,
-    "db_cluster_identifier": _,
-}
-_params_181: RemoveRoleFromDBClusterInputDict = {
-    "db_cluster_identifier": _,
-    "role_arn": _,
-}
-_params_182: RemoveRoleFromDBInstanceInputDict = {
-    "db_instance_identifier": _,
-    "role_arn": _,
-    "feature_name": _,
-}
-_params_183: RemoveSourceIdentifierFromSubscriptionInputDict = {
-    "subscription_name": _,
-    "source_identifier": _,
-}
-_params_184: RemoveTagsFromResourceInputDict = {"resource_name": _, "tag_keys": _}
-_params_185: ResetDBClusterParameterGroupInputDict = {
-    "db_cluster_parameter_group_name": _
-}
-_params_186: ResetDBParameterGroupInputDict = {"db_parameter_group_name": _}
-_params_187: RestoreDBClusterFromS3InputDict = {
-    "db_cluster_identifier": _,
-    "engine": _,
-    "master_username": _,
-    "source_engine": _,
-    "source_engine_version": _,
-    "s3_bucket_name": _,
-    "s3_ingestion_role_arn": _,
-}
-_params_188: RestoreDBClusterFromSnapshotInputDict = {
-    "db_cluster_identifier": _,
-    "snapshot_identifier": _,
-    "engine": _,
-}
+_params_180: RemoveFromGlobalClusterInputDict = {}
+_params_181: RemoveRoleFromDBClusterInputDict = {}
+_params_182: RemoveRoleFromDBInstanceInputDict = {}
+_params_183: RemoveSourceIdentifierFromSubscriptionInputDict = {}
+_params_184: RemoveTagsFromResourceInputDict = {}
+_params_185: ResetDBClusterParameterGroupInputDict = {}
+_params_186: ResetDBParameterGroupInputDict = {}
+_params_187: RestoreDBClusterFromS3InputDict = {}
+_params_188: RestoreDBClusterFromSnapshotInputDict = {}
 _params_189: RestoreDBClusterGroupFromSnapshotInputDict = {
     "db_cluster_group_identifier": _,
     "db_cluster_group_snapshot_identifier": _,
@@ -1698,56 +1529,27 @@ _params_189: RestoreDBClusterGroupFromSnapshotInputDict = {
 _params_190: RestoreDBClusterGroupToPointInTimeInputDict = {
     "db_cluster_group_identifier": _
 }
-_params_191: RestoreDBClusterToPointInTimeInputDict = {"db_cluster_identifier": _}
-_params_192: RestoreDBInstanceFromDBSnapshotInputDict = {"db_instance_identifier": _}
-_params_193: RestoreDBInstanceFromS3InputDict = {
-    "db_instance_identifier": _,
-    "db_instance_class": _,
-    "engine": _,
-    "source_engine": _,
-    "source_engine_version": _,
-    "s3_bucket_name": _,
-    "s3_ingestion_role_arn": _,
-}
-_params_194: RestoreDBInstanceToPointInTimeInputDict = {
-    "target_db_instance_identifier": _
-}
+_params_191: RestoreDBClusterToPointInTimeInputDict = {}
+_params_192: RestoreDBInstanceFromDBSnapshotInputDict = {}
+_params_193: RestoreDBInstanceFromS3InputDict = {}
+_params_194: RestoreDBInstanceToPointInTimeInputDict = {}
 _params_195: ResyncIntegrationInputDict = {"integration_identifier": _}
-_params_196: RevokeDBSecurityGroupIngressInputDict = {"db_security_group_name": _}
+_params_196: RevokeDBSecurityGroupIngressInputDict = {}
 _params_197: RoutingEndpointConfigurationDict = {}
 _params_198: ScalingConfigurationDict = {}
 _params_199: ServerlessV2ScalingConfigurationDict = {}
-_params_200: StartActivityStreamInputDict = {
-    "resource_arn": _,
-    "mode": _,
-    "kms_key_id": _,
-}
-_params_201: StartDBClusterInputDict = {"db_cluster_identifier": _}
-_params_202: StartDBInstanceAutomatedBackupsReplicationInputDict = {
-    "source_db_instance_arn": _
-}
-_params_203: StartDBInstanceInputDict = {"db_instance_identifier": _}
-_params_204: StartExportTaskInputDict = {
-    "export_task_identifier": _,
-    "source_arn": _,
-    "s3_bucket_name": _,
-    "iam_role_arn": _,
-    "kms_key_id": _,
-}
-_params_205: StopActivityStreamInputDict = {"resource_arn": _}
-_params_206: StopDBClusterInputDict = {"db_cluster_identifier": _}
-_params_207: StopDBInstanceAutomatedBackupsReplicationInputDict = {
-    "source_db_instance_arn": _
-}
-_params_208: StopDBInstanceInputDict = {"db_instance_identifier": _}
-_params_209: SwitchoverBlueGreenDeploymentInputDict = {
-    "blue_green_deployment_identifier": _
-}
-_params_210: SwitchoverGlobalClusterInputDict = {
-    "global_cluster_identifier": _,
-    "target_db_cluster_identifier": _,
-}
-_params_211: SwitchoverReadReplicaInputDict = {"db_instance_identifier": _}
+_params_200: StartActivityStreamInputDict = {}
+_params_201: StartDBClusterInputDict = {}
+_params_202: StartDBInstanceAutomatedBackupsReplicationInputDict = {}
+_params_203: StartDBInstanceInputDict = {}
+_params_204: StartExportTaskInputDict = {}
+_params_205: StopActivityStreamInputDict = {}
+_params_206: StopDBClusterInputDict = {}
+_params_207: StopDBInstanceAutomatedBackupsReplicationInputDict = {}
+_params_208: StopDBInstanceInputDict = {}
+_params_209: SwitchoverBlueGreenDeploymentInputDict = {}
+_params_210: SwitchoverGlobalClusterInputDict = {}
+_params_211: SwitchoverReadReplicaInputDict = {}
 _params_212: TagDict = {}
 _params_213: TagSpecificationDict = {}
 _params_214: TargetResourceConfigurationDict = {"source_arn": _}
@@ -1772,19 +1574,15 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.add_db_cluster_to_db_cluster_group(
         _request(AddDBClusterToDBClusterGroupInputDict)
     )
-    await client.add_role_to_db_cluster(db_cluster_identifier=_, role_arn=_)
+    await client.add_role_to_db_cluster()
     await client.add_role_to_db_cluster(**_request(AddRoleToDBClusterInputDict))
     await client.add_role_to_db_cluster(_request(AddRoleToDBClusterInput))
     await client.add_role_to_db_cluster(_request(AddRoleToDBClusterInputDict))
-    await client.add_role_to_db_instance(
-        db_instance_identifier=_, role_arn=_, feature_name=_
-    )
+    await client.add_role_to_db_instance()
     await client.add_role_to_db_instance(**_request(AddRoleToDBInstanceInputDict))
     await client.add_role_to_db_instance(_request(AddRoleToDBInstanceInput))
     await client.add_role_to_db_instance(_request(AddRoleToDBInstanceInputDict))
-    await client.add_source_identifier_to_subscription(
-        subscription_name=_, source_identifier=_
-    )
+    await client.add_source_identifier_to_subscription()
     await client.add_source_identifier_to_subscription(
         **_request(AddSourceIdentifierToSubscriptionInputDict)
     )
@@ -1794,13 +1592,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.add_source_identifier_to_subscription(
         _request(AddSourceIdentifierToSubscriptionInputDict)
     )
-    await client.add_tags_to_resource(resource_name=_, tags=_)
+    await client.add_tags_to_resource()
     await client.add_tags_to_resource(**_request(AddTagsToResourceInputDict))
     await client.add_tags_to_resource(_request(AddTagsToResourceInput))
     await client.add_tags_to_resource(_request(AddTagsToResourceInputDict))
-    await client.apply_pending_maintenance_action(
-        resource_identifier=_, apply_action=_, opt_in_type=_
-    )
+    await client.apply_pending_maintenance_action()
     await client.apply_pending_maintenance_action(
         **_request(ApplyPendingMaintenanceActionInputDict)
     )
@@ -1810,7 +1606,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.apply_pending_maintenance_action(
         _request(ApplyPendingMaintenanceActionInputDict)
     )
-    await client.authorize_db_security_group_ingress(db_security_group_name=_)
+    await client.authorize_db_security_group_ingress()
     await client.authorize_db_security_group_ingress(
         **_request(AuthorizeDBSecurityGroupIngressInputDict)
     )
@@ -1820,11 +1616,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.authorize_db_security_group_ingress(
         _request(AuthorizeDBSecurityGroupIngressInputDict)
     )
-    await client.backtrack_db_cluster(db_cluster_identifier=_, backtrack_to=_)
+    await client.backtrack_db_cluster()
     await client.backtrack_db_cluster(**_request(BacktrackDBClusterInputDict))
     await client.backtrack_db_cluster(_request(BacktrackDBClusterInput))
     await client.backtrack_db_cluster(_request(BacktrackDBClusterInputDict))
-    await client.cancel_db_capacity_reservation(db_capacity_reservation_identifier=_)
+    await client.cancel_db_capacity_reservation()
     await client.cancel_db_capacity_reservation(
         **_request(CancelDBCapacityReservationInputDict)
     )
@@ -1834,15 +1630,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.cancel_db_capacity_reservation(
         _request(CancelDBCapacityReservationInputDict)
     )
-    await client.cancel_export_task(export_task_identifier=_)
+    await client.cancel_export_task()
     await client.cancel_export_task(**_request(CancelExportTaskInputDict))
     await client.cancel_export_task(_request(CancelExportTaskInput))
     await client.cancel_export_task(_request(CancelExportTaskInputDict))
-    await client.copy_db_cluster_parameter_group(
-        source_db_cluster_parameter_group_identifier=_,
-        target_db_cluster_parameter_group_identifier=_,
-        target_db_cluster_parameter_group_description=_,
-    )
+    await client.copy_db_cluster_parameter_group()
     await client.copy_db_cluster_parameter_group(
         **_request(CopyDBClusterParameterGroupInputDict)
     )
@@ -1852,35 +1644,23 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.copy_db_cluster_parameter_group(
         _request(CopyDBClusterParameterGroupInputDict)
     )
-    await client.copy_db_cluster_snapshot(
-        source_db_cluster_snapshot_identifier=_, target_db_cluster_snapshot_identifier=_
-    )
+    await client.copy_db_cluster_snapshot()
     await client.copy_db_cluster_snapshot(**_request(CopyDBClusterSnapshotInputDict))
     await client.copy_db_cluster_snapshot(_request(CopyDBClusterSnapshotInput))
     await client.copy_db_cluster_snapshot(_request(CopyDBClusterSnapshotInputDict))
-    await client.copy_db_parameter_group(
-        source_db_parameter_group_identifier=_,
-        target_db_parameter_group_identifier=_,
-        target_db_parameter_group_description=_,
-    )
+    await client.copy_db_parameter_group()
     await client.copy_db_parameter_group(**_request(CopyDBParameterGroupInputDict))
     await client.copy_db_parameter_group(_request(CopyDBParameterGroupInput))
     await client.copy_db_parameter_group(_request(CopyDBParameterGroupInputDict))
-    await client.copy_db_snapshot(
-        source_db_snapshot_identifier=_, target_db_snapshot_identifier=_
-    )
+    await client.copy_db_snapshot()
     await client.copy_db_snapshot(**_request(CopyDBSnapshotInputDict))
     await client.copy_db_snapshot(_request(CopyDBSnapshotInput))
     await client.copy_db_snapshot(_request(CopyDBSnapshotInputDict))
-    await client.copy_option_group(
-        source_option_group_identifier=_,
-        target_option_group_identifier=_,
-        target_option_group_description=_,
-    )
+    await client.copy_option_group()
     await client.copy_option_group(**_request(CopyOptionGroupInputDict))
     await client.copy_option_group(_request(CopyOptionGroupInput))
     await client.copy_option_group(_request(CopyOptionGroupInputDict))
-    await client.create_blue_green_deployment(blue_green_deployment_name=_, source=_)
+    await client.create_blue_green_deployment()
     await client.create_blue_green_deployment(
         **_request(CreateBlueGreenDeploymentInputDict)
     )
@@ -1892,7 +1672,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.create_branch(**_request(CreateBranchInputDict))
     await client.create_branch(_request(CreateBranchInput))
     await client.create_branch(_request(CreateBranchInputDict))
-    await client.create_custom_db_engine_version(engine=_, engine_version=_)
+    await client.create_custom_db_engine_version()
     await client.create_custom_db_engine_version(
         **_request(CreateCustomDBEngineVersionInputDict)
     )
@@ -1902,17 +1682,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.create_custom_db_engine_version(
         _request(CreateCustomDBEngineVersionInputDict)
     )
-    await client.create_data_group(db_cluster_identifier=_, data_group_name=_)
+    await client.create_data_group()
     await client.create_data_group(**_request(CreateDataGroupInputDict))
     await client.create_data_group(_request(CreateDataGroupInput))
     await client.create_data_group(_request(CreateDataGroupInputDict))
-    await client.create_db_capacity_reservation(
-        db_capacity_reservation_name=_,
-        db_instance_class=_,
-        engine=_,
-        capacity_per_availability_zone=_,
-        availability_zones=_,
-    )
+    await client.create_db_capacity_reservation()
     await client.create_db_capacity_reservation(
         **_request(CreateDBCapacityReservationInputDict)
     )
@@ -1922,13 +1696,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.create_db_capacity_reservation(
         _request(CreateDBCapacityReservationInputDict)
     )
-    await client.create_db_cluster(db_cluster_identifier=_, engine=_)
+    await client.create_db_cluster()
     await client.create_db_cluster(**_request(CreateDBClusterInputDict))
     await client.create_db_cluster(_request(CreateDBClusterInput))
     await client.create_db_cluster(_request(CreateDBClusterInputDict))
-    await client.create_db_cluster_endpoint(
-        db_cluster_identifier=_, db_cluster_endpoint_identifier=_, endpoint_type=_
-    )
+    await client.create_db_cluster_endpoint()
     await client.create_db_cluster_endpoint(
         **_request(CreateDBClusterEndpointInputDict)
     )
@@ -1950,9 +1722,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.create_db_cluster_group_snapshot(
         _request(CreateDBClusterGroupSnapshotInputDict)
     )
-    await client.create_db_cluster_parameter_group(
-        db_cluster_parameter_group_name=_, db_parameter_group_family=_, description=_
-    )
+    await client.create_db_cluster_parameter_group()
     await client.create_db_cluster_parameter_group(
         **_request(CreateDBClusterParameterGroupInputDict)
     )
@@ -1962,21 +1732,17 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.create_db_cluster_parameter_group(
         _request(CreateDBClusterParameterGroupInputDict)
     )
-    await client.create_db_cluster_snapshot(
-        db_cluster_snapshot_identifier=_, db_cluster_identifier=_
-    )
+    await client.create_db_cluster_snapshot()
     await client.create_db_cluster_snapshot(
         **_request(CreateDBClusterSnapshotInputDict)
     )
     await client.create_db_cluster_snapshot(_request(CreateDBClusterSnapshotInput))
     await client.create_db_cluster_snapshot(_request(CreateDBClusterSnapshotInputDict))
-    await client.create_db_instance(
-        db_instance_identifier=_, db_instance_class=_, engine=_
-    )
+    await client.create_db_instance()
     await client.create_db_instance(**_request(CreateDBInstanceInputDict))
     await client.create_db_instance(_request(CreateDBInstanceInput))
     await client.create_db_instance(_request(CreateDBInstanceInputDict))
-    await client.create_db_instance_read_replica(db_instance_identifier=_)
+    await client.create_db_instance_read_replica()
     await client.create_db_instance_read_replica(
         **_request(CreateDBInstanceReadReplicaInputDict)
     )
@@ -1986,74 +1752,55 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.create_db_instance_read_replica(
         _request(CreateDBInstanceReadReplicaInputDict)
     )
-    await client.create_db_parameter_group(
-        db_parameter_group_name=_, db_parameter_group_family=_, description=_
-    )
+    await client.create_db_parameter_group()
     await client.create_db_parameter_group(**_request(CreateDBParameterGroupInputDict))
     await client.create_db_parameter_group(_request(CreateDBParameterGroupInput))
     await client.create_db_parameter_group(_request(CreateDBParameterGroupInputDict))
-    await client.create_db_proxy(
-        db_proxy_name=_, engine_family=_, role_arn=_, vpc_subnet_ids=_
-    )
+    await client.create_db_proxy()
     await client.create_db_proxy(**_request(CreateDBProxyInputDict))
     await client.create_db_proxy(_request(CreateDBProxyInput))
     await client.create_db_proxy(_request(CreateDBProxyInputDict))
-    await client.create_db_proxy_endpoint(
-        db_proxy_name=_, db_proxy_endpoint_name=_, vpc_subnet_ids=_
-    )
+    await client.create_db_proxy_endpoint()
     await client.create_db_proxy_endpoint(**_request(CreateDBProxyEndpointInputDict))
     await client.create_db_proxy_endpoint(_request(CreateDBProxyEndpointInput))
     await client.create_db_proxy_endpoint(_request(CreateDBProxyEndpointInputDict))
-    await client.create_db_security_group(
-        db_security_group_name=_, db_security_group_description=_
-    )
+    await client.create_db_security_group()
     await client.create_db_security_group(**_request(CreateDBSecurityGroupInputDict))
     await client.create_db_security_group(_request(CreateDBSecurityGroupInput))
     await client.create_db_security_group(_request(CreateDBSecurityGroupInputDict))
-    await client.create_db_shard_group(
-        db_shard_group_identifier=_, db_cluster_identifier=_, max_acu=_
-    )
+    await client.create_db_shard_group()
     await client.create_db_shard_group(**_request(CreateDBShardGroupInputDict))
     await client.create_db_shard_group(_request(CreateDBShardGroupInput))
     await client.create_db_shard_group(_request(CreateDBShardGroupInputDict))
-    await client.create_db_snapshot(db_snapshot_identifier=_, db_instance_identifier=_)
+    await client.create_db_snapshot()
     await client.create_db_snapshot(**_request(CreateDBSnapshotInputDict))
     await client.create_db_snapshot(_request(CreateDBSnapshotInput))
     await client.create_db_snapshot(_request(CreateDBSnapshotInputDict))
-    await client.create_db_subnet_group(
-        db_subnet_group_name=_, db_subnet_group_description=_, subnet_ids=_
-    )
+    await client.create_db_subnet_group()
     await client.create_db_subnet_group(**_request(CreateDBSubnetGroupInputDict))
     await client.create_db_subnet_group(_request(CreateDBSubnetGroupInput))
     await client.create_db_subnet_group(_request(CreateDBSubnetGroupInputDict))
-    await client.create_event_subscription(subscription_name=_, sns_topic_arn=_)
+    await client.create_event_subscription()
     await client.create_event_subscription(**_request(CreateEventSubscriptionInputDict))
     await client.create_event_subscription(_request(CreateEventSubscriptionInput))
     await client.create_event_subscription(_request(CreateEventSubscriptionInputDict))
-    await client.create_global_cluster(global_cluster_identifier=_)
+    await client.create_global_cluster()
     await client.create_global_cluster(**_request(CreateGlobalClusterInputDict))
     await client.create_global_cluster(_request(CreateGlobalClusterInput))
     await client.create_global_cluster(_request(CreateGlobalClusterInputDict))
-    await client.create_integration(source_arn=_, target_arn=_, integration_name=_)
+    await client.create_integration()
     await client.create_integration(**_request(CreateIntegrationInputDict))
     await client.create_integration(_request(CreateIntegrationInput))
     await client.create_integration(_request(CreateIntegrationInputDict))
-    await client.create_option_group(
-        option_group_name=_,
-        engine_name=_,
-        major_engine_version=_,
-        option_group_description=_,
-    )
+    await client.create_option_group()
     await client.create_option_group(**_request(CreateOptionGroupInputDict))
     await client.create_option_group(_request(CreateOptionGroupInput))
     await client.create_option_group(_request(CreateOptionGroupInputDict))
-    await client.create_tenant_database(
-        db_instance_identifier=_, tenant_db_name=_, master_username=_
-    )
+    await client.create_tenant_database()
     await client.create_tenant_database(**_request(CreateTenantDatabaseInputDict))
     await client.create_tenant_database(_request(CreateTenantDatabaseInput))
     await client.create_tenant_database(_request(CreateTenantDatabaseInputDict))
-    await client.delete_blue_green_deployment(blue_green_deployment_identifier=_)
+    await client.delete_blue_green_deployment()
     await client.delete_blue_green_deployment(
         **_request(DeleteBlueGreenDeploymentInputDict)
     )
@@ -2065,7 +1812,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.delete_branch(**_request(DeleteBranchInputDict))
     await client.delete_branch(_request(DeleteBranchInput))
     await client.delete_branch(_request(DeleteBranchInputDict))
-    await client.delete_custom_db_engine_version(engine=_, engine_version=_)
+    await client.delete_custom_db_engine_version()
     await client.delete_custom_db_engine_version(
         **_request(DeleteCustomDBEngineVersionInputDict)
     )
@@ -2075,15 +1822,15 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.delete_custom_db_engine_version(
         _request(DeleteCustomDBEngineVersionInputDict)
     )
-    await client.delete_data_group(data_group_identifier=_)
+    await client.delete_data_group()
     await client.delete_data_group(**_request(DeleteDataGroupInputDict))
     await client.delete_data_group(_request(DeleteDataGroupInput))
     await client.delete_data_group(_request(DeleteDataGroupInputDict))
-    await client.delete_db_cluster(db_cluster_identifier=_)
+    await client.delete_db_cluster()
     await client.delete_db_cluster(**_request(DeleteDBClusterInputDict))
     await client.delete_db_cluster(_request(DeleteDBClusterInput))
     await client.delete_db_cluster(_request(DeleteDBClusterInputDict))
-    await client.delete_db_cluster_automated_backup(db_cluster_resource_id=_)
+    await client.delete_db_cluster_automated_backup()
     await client.delete_db_cluster_automated_backup(
         **_request(DeleteDBClusterAutomatedBackupInputDict)
     )
@@ -2093,7 +1840,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.delete_db_cluster_automated_backup(
         _request(DeleteDBClusterAutomatedBackupInputDict)
     )
-    await client.delete_db_cluster_endpoint(db_cluster_endpoint_identifier=_)
+    await client.delete_db_cluster_endpoint()
     await client.delete_db_cluster_endpoint(
         **_request(DeleteDBClusterEndpointInputDict)
     )
@@ -2127,7 +1874,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.delete_db_cluster_group_snapshot(
         _request(DeleteDBClusterGroupSnapshotInputDict)
     )
-    await client.delete_db_cluster_parameter_group(db_cluster_parameter_group_name=_)
+    await client.delete_db_cluster_parameter_group()
     await client.delete_db_cluster_parameter_group(
         **_request(DeleteDBClusterParameterGroupInputDict)
     )
@@ -2137,13 +1884,13 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.delete_db_cluster_parameter_group(
         _request(DeleteDBClusterParameterGroupInputDict)
     )
-    await client.delete_db_cluster_snapshot(db_cluster_snapshot_identifier=_)
+    await client.delete_db_cluster_snapshot()
     await client.delete_db_cluster_snapshot(
         **_request(DeleteDBClusterSnapshotInputDict)
     )
     await client.delete_db_cluster_snapshot(_request(DeleteDBClusterSnapshotInput))
     await client.delete_db_cluster_snapshot(_request(DeleteDBClusterSnapshotInputDict))
-    await client.delete_db_instance(db_instance_identifier=_)
+    await client.delete_db_instance()
     await client.delete_db_instance(**_request(DeleteDBInstanceInputDict))
     await client.delete_db_instance(_request(DeleteDBInstanceInput))
     await client.delete_db_instance(_request(DeleteDBInstanceInputDict))
@@ -2157,55 +1904,55 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.delete_db_instance_automated_backup(
         _request(DeleteDBInstanceAutomatedBackupInputDict)
     )
-    await client.delete_db_parameter_group(db_parameter_group_name=_)
+    await client.delete_db_parameter_group()
     await client.delete_db_parameter_group(**_request(DeleteDBParameterGroupInputDict))
     await client.delete_db_parameter_group(_request(DeleteDBParameterGroupInput))
     await client.delete_db_parameter_group(_request(DeleteDBParameterGroupInputDict))
-    await client.delete_db_proxy(db_proxy_name=_)
+    await client.delete_db_proxy()
     await client.delete_db_proxy(**_request(DeleteDBProxyInputDict))
     await client.delete_db_proxy(_request(DeleteDBProxyInput))
     await client.delete_db_proxy(_request(DeleteDBProxyInputDict))
-    await client.delete_db_proxy_endpoint(db_proxy_endpoint_name=_)
+    await client.delete_db_proxy_endpoint()
     await client.delete_db_proxy_endpoint(**_request(DeleteDBProxyEndpointInputDict))
     await client.delete_db_proxy_endpoint(_request(DeleteDBProxyEndpointInput))
     await client.delete_db_proxy_endpoint(_request(DeleteDBProxyEndpointInputDict))
-    await client.delete_db_security_group(db_security_group_name=_)
+    await client.delete_db_security_group()
     await client.delete_db_security_group(**_request(DeleteDBSecurityGroupInputDict))
     await client.delete_db_security_group(_request(DeleteDBSecurityGroupInput))
     await client.delete_db_security_group(_request(DeleteDBSecurityGroupInputDict))
-    await client.delete_db_shard_group(db_shard_group_identifier=_)
+    await client.delete_db_shard_group()
     await client.delete_db_shard_group(**_request(DeleteDBShardGroupInputDict))
     await client.delete_db_shard_group(_request(DeleteDBShardGroupInput))
     await client.delete_db_shard_group(_request(DeleteDBShardGroupInputDict))
-    await client.delete_db_snapshot(db_snapshot_identifier=_)
+    await client.delete_db_snapshot()
     await client.delete_db_snapshot(**_request(DeleteDBSnapshotInputDict))
     await client.delete_db_snapshot(_request(DeleteDBSnapshotInput))
     await client.delete_db_snapshot(_request(DeleteDBSnapshotInputDict))
-    await client.delete_db_subnet_group(db_subnet_group_name=_)
+    await client.delete_db_subnet_group()
     await client.delete_db_subnet_group(**_request(DeleteDBSubnetGroupInputDict))
     await client.delete_db_subnet_group(_request(DeleteDBSubnetGroupInput))
     await client.delete_db_subnet_group(_request(DeleteDBSubnetGroupInputDict))
-    await client.delete_event_subscription(subscription_name=_)
+    await client.delete_event_subscription()
     await client.delete_event_subscription(**_request(DeleteEventSubscriptionInputDict))
     await client.delete_event_subscription(_request(DeleteEventSubscriptionInput))
     await client.delete_event_subscription(_request(DeleteEventSubscriptionInputDict))
-    await client.delete_global_cluster(global_cluster_identifier=_)
+    await client.delete_global_cluster()
     await client.delete_global_cluster(**_request(DeleteGlobalClusterInputDict))
     await client.delete_global_cluster(_request(DeleteGlobalClusterInput))
     await client.delete_global_cluster(_request(DeleteGlobalClusterInputDict))
-    await client.delete_integration(integration_identifier=_)
+    await client.delete_integration()
     await client.delete_integration(**_request(DeleteIntegrationInputDict))
     await client.delete_integration(_request(DeleteIntegrationInput))
     await client.delete_integration(_request(DeleteIntegrationInputDict))
-    await client.delete_option_group(option_group_name=_)
+    await client.delete_option_group()
     await client.delete_option_group(**_request(DeleteOptionGroupInputDict))
     await client.delete_option_group(_request(DeleteOptionGroupInput))
     await client.delete_option_group(_request(DeleteOptionGroupInputDict))
-    await client.delete_tenant_database(db_instance_identifier=_, tenant_db_name=_)
+    await client.delete_tenant_database()
     await client.delete_tenant_database(**_request(DeleteTenantDatabaseInputDict))
     await client.delete_tenant_database(_request(DeleteTenantDatabaseInput))
     await client.delete_tenant_database(_request(DeleteTenantDatabaseInputDict))
-    await client.deregister_db_proxy_targets(db_proxy_name=_)
+    await client.deregister_db_proxy_targets()
     await client.deregister_db_proxy_targets(
         **_request(DeregisterDBProxyTargetsInputDict)
     )
@@ -2273,7 +2020,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_db_cluster_automated_backups(
         _request(DescribeDBClusterAutomatedBackupsInputDict)
     )
-    await client.describe_db_cluster_backtracks(db_cluster_identifier=_)
+    await client.describe_db_cluster_backtracks()
     await client.describe_db_cluster_backtracks(
         **_request(DescribeDBClusterBacktracksInputDict)
     )
@@ -2339,7 +2086,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_db_cluster_parameter_groups(
         _request(DescribeDBClusterParameterGroupsInputDict)
     )
-    await client.describe_db_cluster_parameters(db_cluster_parameter_group_name=_)
+    await client.describe_db_cluster_parameters()
     await client.describe_db_cluster_parameters(
         **_request(DescribeDBClusterParametersInputDict)
     )
@@ -2353,9 +2100,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_db_clusters(**_request(DescribeDBClustersInputDict))
     await client.describe_db_clusters(_request(DescribeDBClustersInput))
     await client.describe_db_clusters(_request(DescribeDBClustersInputDict))
-    await client.describe_db_cluster_snapshot_attributes(
-        db_cluster_snapshot_identifier=_
-    )
+    await client.describe_db_cluster_snapshot_attributes()
     await client.describe_db_cluster_snapshot_attributes(
         **_request(DescribeDBClusterSnapshotAttributesInputDict)
     )
@@ -2407,7 +2152,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_db_instances(**_request(DescribeDBInstancesInputDict))
     await client.describe_db_instances(_request(DescribeDBInstancesInput))
     await client.describe_db_instances(_request(DescribeDBInstancesInputDict))
-    await client.describe_db_log_files(db_instance_identifier=_)
+    await client.describe_db_log_files()
     await client.describe_db_log_files(**_request(DescribeDBLogFilesInputDict))
     await client.describe_db_log_files(_request(DescribeDBLogFilesInput))
     await client.describe_db_log_files(_request(DescribeDBLogFilesInputDict))
@@ -2429,7 +2174,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_db_parameter_groups(
         _request(DescribeDBParameterGroupsInputDict)
     )
-    await client.describe_db_parameters(db_parameter_group_name=_)
+    await client.describe_db_parameters()
     await client.describe_db_parameters(**_request(DescribeDBParametersInputDict))
     await client.describe_db_parameters(_request(DescribeDBParametersInput))
     await client.describe_db_parameters(_request(DescribeDBParametersInputDict))
@@ -2445,7 +2190,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_db_proxy_endpoints(
         _request(DescribeDBProxyEndpointsInputDict)
     )
-    await client.describe_db_proxy_target_groups(db_proxy_name=_)
+    await client.describe_db_proxy_target_groups()
     await client.describe_db_proxy_target_groups(
         **_request(DescribeDBProxyTargetGroupsInputDict)
     )
@@ -2455,7 +2200,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_db_proxy_target_groups(
         _request(DescribeDBProxyTargetGroupsInputDict)
     )
-    await client.describe_db_proxy_targets(db_proxy_name=_)
+    await client.describe_db_proxy_targets()
     await client.describe_db_proxy_targets(**_request(DescribeDBProxyTargetsInputDict))
     await client.describe_db_proxy_targets(_request(DescribeDBProxyTargetsInput))
     await client.describe_db_proxy_targets(_request(DescribeDBProxyTargetsInputDict))
@@ -2479,7 +2224,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_db_shard_groups(**_request(DescribeDBShardGroupsInputDict))
     await client.describe_db_shard_groups(_request(DescribeDBShardGroupsInput))
     await client.describe_db_shard_groups(_request(DescribeDBShardGroupsInputDict))
-    await client.describe_db_snapshot_attributes(db_snapshot_identifier=_)
+    await client.describe_db_snapshot_attributes()
     await client.describe_db_snapshot_attributes(
         **_request(DescribeDBSnapshotAttributesInputDict)
     )
@@ -2507,7 +2252,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_db_subnet_groups(**_request(DescribeDBSubnetGroupsInputDict))
     await client.describe_db_subnet_groups(_request(DescribeDBSubnetGroupsInput))
     await client.describe_db_subnet_groups(_request(DescribeDBSubnetGroupsInputDict))
-    await client.describe_engine_default_cluster_parameters(db_parameter_group_family=_)
+    await client.describe_engine_default_cluster_parameters()
     await client.describe_engine_default_cluster_parameters(
         **_request(DescribeEngineDefaultClusterParametersInputDict)
     )
@@ -2517,7 +2262,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_engine_default_cluster_parameters(
         _request(DescribeEngineDefaultClusterParametersInputDict)
     )
-    await client.describe_engine_default_parameters(db_parameter_group_family=_)
+    await client.describe_engine_default_parameters()
     await client.describe_engine_default_parameters(
         **_request(DescribeEngineDefaultParametersInputDict)
     )
@@ -2555,7 +2300,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_integrations(**_request(DescribeIntegrationsInputDict))
     await client.describe_integrations(_request(DescribeIntegrationsInput))
     await client.describe_integrations(_request(DescribeIntegrationsInputDict))
-    await client.describe_option_group_options(engine_name=_)
+    await client.describe_option_group_options()
     await client.describe_option_group_options(
         **_request(DescribeOptionGroupOptionsInputDict)
     )
@@ -2569,7 +2314,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_option_groups(**_request(DescribeOptionGroupsInputDict))
     await client.describe_option_groups(_request(DescribeOptionGroupsInput))
     await client.describe_option_groups(_request(DescribeOptionGroupsInputDict))
-    await client.describe_orderable_db_instance_options(engine=_)
+    await client.describe_orderable_db_instance_options()
     await client.describe_orderable_db_instance_options(
         **_request(DescribeOrderableDBInstanceOptionsInputDict)
     )
@@ -2627,7 +2372,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_tenant_databases(**_request(DescribeTenantDatabasesInputDict))
     await client.describe_tenant_databases(_request(DescribeTenantDatabasesInput))
     await client.describe_tenant_databases(_request(DescribeTenantDatabasesInputDict))
-    await client.describe_valid_db_instance_modifications(db_instance_identifier=_)
+    await client.describe_valid_db_instance_modifications()
     await client.describe_valid_db_instance_modifications(
         **_request(DescribeValidDBInstanceModificationsInputDict)
     )
@@ -2637,11 +2382,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.describe_valid_db_instance_modifications(
         _request(DescribeValidDBInstanceModificationsInputDict)
     )
-    await client.disable_http_endpoint(resource_arn=_)
+    await client.disable_http_endpoint()
     await client.disable_http_endpoint(**_request(DisableHttpEndpointInputDict))
     await client.disable_http_endpoint(_request(DisableHttpEndpointInput))
     await client.disable_http_endpoint(_request(DisableHttpEndpointInputDict))
-    await client.download_db_log_file_portion(db_instance_identifier=_, log_file_name=_)
+    await client.download_db_log_file_portion()
     await client.download_db_log_file_portion(
         **_request(DownloadDBLogFilePortionInputDict)
     )
@@ -2649,21 +2394,19 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.download_db_log_file_portion(
         _request(DownloadDBLogFilePortionInputDict)
     )
-    await client.enable_http_endpoint(resource_arn=_)
+    await client.enable_http_endpoint()
     await client.enable_http_endpoint(**_request(EnableHttpEndpointInputDict))
     await client.enable_http_endpoint(_request(EnableHttpEndpointInput))
     await client.enable_http_endpoint(_request(EnableHttpEndpointInputDict))
-    await client.failover_db_cluster(db_cluster_identifier=_)
+    await client.failover_db_cluster()
     await client.failover_db_cluster(**_request(FailoverDBClusterInputDict))
     await client.failover_db_cluster(_request(FailoverDBClusterInput))
     await client.failover_db_cluster(_request(FailoverDBClusterInputDict))
-    await client.failover_global_cluster(
-        global_cluster_identifier=_, target_db_cluster_identifier=_
-    )
+    await client.failover_global_cluster()
     await client.failover_global_cluster(**_request(FailoverGlobalClusterInputDict))
     await client.failover_global_cluster(_request(FailoverGlobalClusterInput))
     await client.failover_global_cluster(_request(FailoverGlobalClusterInputDict))
-    await client.list_tags_for_resource(resource_name=_)
+    await client.list_tags_for_resource()
     await client.list_tags_for_resource(**_request(ListTagsForResourceInputDict))
     await client.list_tags_for_resource(_request(ListTagsForResourceInput))
     await client.list_tags_for_resource(_request(ListTagsForResourceInputDict))
@@ -2675,7 +2418,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.modify_certificates(**_request(ModifyCertificatesInputDict))
     await client.modify_certificates(_request(ModifyCertificatesInput))
     await client.modify_certificates(_request(ModifyCertificatesInputDict))
-    await client.modify_current_db_cluster_capacity(db_cluster_identifier=_)
+    await client.modify_current_db_cluster_capacity()
     await client.modify_current_db_cluster_capacity(
         **_request(ModifyCurrentDBClusterCapacityInputDict)
     )
@@ -2685,7 +2428,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.modify_current_db_cluster_capacity(
         _request(ModifyCurrentDBClusterCapacityInputDict)
     )
-    await client.modify_custom_db_engine_version(engine=_, engine_version=_)
+    await client.modify_custom_db_engine_version()
     await client.modify_custom_db_engine_version(
         **_request(ModifyCustomDBEngineVersionInputDict)
     )
@@ -2695,11 +2438,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.modify_custom_db_engine_version(
         _request(ModifyCustomDBEngineVersionInputDict)
     )
-    await client.modify_data_group(data_group_identifier=_)
+    await client.modify_data_group()
     await client.modify_data_group(**_request(ModifyDataGroupInputDict))
     await client.modify_data_group(_request(ModifyDataGroupInput))
     await client.modify_data_group(_request(ModifyDataGroupInputDict))
-    await client.modify_db_capacity_reservation(db_capacity_reservation_identifier=_)
+    await client.modify_db_capacity_reservation()
     await client.modify_db_capacity_reservation(
         **_request(ModifyDBCapacityReservationInputDict)
     )
@@ -2709,11 +2452,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.modify_db_capacity_reservation(
         _request(ModifyDBCapacityReservationInputDict)
     )
-    await client.modify_db_cluster(db_cluster_identifier=_)
+    await client.modify_db_cluster()
     await client.modify_db_cluster(**_request(ModifyDBClusterInputDict))
     await client.modify_db_cluster(_request(ModifyDBClusterInput))
     await client.modify_db_cluster(_request(ModifyDBClusterInputDict))
-    await client.modify_db_cluster_endpoint(db_cluster_endpoint_identifier=_)
+    await client.modify_db_cluster_endpoint()
     await client.modify_db_cluster_endpoint(
         **_request(ModifyDBClusterEndpointInputDict)
     )
@@ -2723,9 +2466,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.modify_db_cluster_group(**_request(ModifyDBClusterGroupInputDict))
     await client.modify_db_cluster_group(_request(ModifyDBClusterGroupInput))
     await client.modify_db_cluster_group(_request(ModifyDBClusterGroupInputDict))
-    await client.modify_db_cluster_parameter_group(
-        db_cluster_parameter_group_name=_, parameters=_
-    )
+    await client.modify_db_cluster_parameter_group()
     await client.modify_db_cluster_parameter_group(
         **_request(ModifyDBClusterParameterGroupInputDict)
     )
@@ -2735,9 +2476,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.modify_db_cluster_parameter_group(
         _request(ModifyDBClusterParameterGroupInputDict)
     )
-    await client.modify_db_cluster_snapshot_attribute(
-        db_cluster_snapshot_identifier=_, attribute_name=_
-    )
+    await client.modify_db_cluster_snapshot_attribute()
     await client.modify_db_cluster_snapshot_attribute(
         **_request(ModifyDBClusterSnapshotAttributeInputDict)
     )
@@ -2747,23 +2486,23 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.modify_db_cluster_snapshot_attribute(
         _request(ModifyDBClusterSnapshotAttributeInputDict)
     )
-    await client.modify_db_instance(db_instance_identifier=_)
+    await client.modify_db_instance()
     await client.modify_db_instance(**_request(ModifyDBInstanceInputDict))
     await client.modify_db_instance(_request(ModifyDBInstanceInput))
     await client.modify_db_instance(_request(ModifyDBInstanceInputDict))
-    await client.modify_db_parameter_group(db_parameter_group_name=_, parameters=_)
+    await client.modify_db_parameter_group()
     await client.modify_db_parameter_group(**_request(ModifyDBParameterGroupInputDict))
     await client.modify_db_parameter_group(_request(ModifyDBParameterGroupInput))
     await client.modify_db_parameter_group(_request(ModifyDBParameterGroupInputDict))
-    await client.modify_db_proxy(db_proxy_name=_)
+    await client.modify_db_proxy()
     await client.modify_db_proxy(**_request(ModifyDBProxyInputDict))
     await client.modify_db_proxy(_request(ModifyDBProxyInput))
     await client.modify_db_proxy(_request(ModifyDBProxyInputDict))
-    await client.modify_db_proxy_endpoint(db_proxy_endpoint_name=_)
+    await client.modify_db_proxy_endpoint()
     await client.modify_db_proxy_endpoint(**_request(ModifyDBProxyEndpointInputDict))
     await client.modify_db_proxy_endpoint(_request(ModifyDBProxyEndpointInput))
     await client.modify_db_proxy_endpoint(_request(ModifyDBProxyEndpointInputDict))
-    await client.modify_db_proxy_target_group(target_group_name=_, db_proxy_name=_)
+    await client.modify_db_proxy_target_group()
     await client.modify_db_proxy_target_group(
         **_request(ModifyDBProxyTargetGroupInputDict)
     )
@@ -2771,21 +2510,19 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.modify_db_proxy_target_group(
         _request(ModifyDBProxyTargetGroupInputDict)
     )
-    await client.modify_db_recommendation(recommendation_id=_)
+    await client.modify_db_recommendation()
     await client.modify_db_recommendation(**_request(ModifyDBRecommendationInputDict))
     await client.modify_db_recommendation(_request(ModifyDBRecommendationInput))
     await client.modify_db_recommendation(_request(ModifyDBRecommendationInputDict))
-    await client.modify_db_shard_group(db_shard_group_identifier=_)
+    await client.modify_db_shard_group()
     await client.modify_db_shard_group(**_request(ModifyDBShardGroupInputDict))
     await client.modify_db_shard_group(_request(ModifyDBShardGroupInput))
     await client.modify_db_shard_group(_request(ModifyDBShardGroupInputDict))
-    await client.modify_db_snapshot(db_snapshot_identifier=_)
+    await client.modify_db_snapshot()
     await client.modify_db_snapshot(**_request(ModifyDBSnapshotInputDict))
     await client.modify_db_snapshot(_request(ModifyDBSnapshotInput))
     await client.modify_db_snapshot(_request(ModifyDBSnapshotInputDict))
-    await client.modify_db_snapshot_attribute(
-        db_snapshot_identifier=_, attribute_name=_
-    )
+    await client.modify_db_snapshot_attribute()
     await client.modify_db_snapshot_attribute(
         **_request(ModifyDBSnapshotAttributeInputDict)
     )
@@ -2793,27 +2530,27 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.modify_db_snapshot_attribute(
         _request(ModifyDBSnapshotAttributeInputDict)
     )
-    await client.modify_db_subnet_group(db_subnet_group_name=_, subnet_ids=_)
+    await client.modify_db_subnet_group()
     await client.modify_db_subnet_group(**_request(ModifyDBSubnetGroupInputDict))
     await client.modify_db_subnet_group(_request(ModifyDBSubnetGroupInput))
     await client.modify_db_subnet_group(_request(ModifyDBSubnetGroupInputDict))
-    await client.modify_event_subscription(subscription_name=_)
+    await client.modify_event_subscription()
     await client.modify_event_subscription(**_request(ModifyEventSubscriptionInputDict))
     await client.modify_event_subscription(_request(ModifyEventSubscriptionInput))
     await client.modify_event_subscription(_request(ModifyEventSubscriptionInputDict))
-    await client.modify_global_cluster(global_cluster_identifier=_)
+    await client.modify_global_cluster()
     await client.modify_global_cluster(**_request(ModifyGlobalClusterInputDict))
     await client.modify_global_cluster(_request(ModifyGlobalClusterInput))
     await client.modify_global_cluster(_request(ModifyGlobalClusterInputDict))
-    await client.modify_integration(integration_identifier=_)
+    await client.modify_integration()
     await client.modify_integration(**_request(ModifyIntegrationInputDict))
     await client.modify_integration(_request(ModifyIntegrationInput))
     await client.modify_integration(_request(ModifyIntegrationInputDict))
-    await client.modify_option_group(option_group_name=_)
+    await client.modify_option_group()
     await client.modify_option_group(**_request(ModifyOptionGroupInputDict))
     await client.modify_option_group(_request(ModifyOptionGroupInput))
     await client.modify_option_group(_request(ModifyOptionGroupInputDict))
-    await client.modify_tenant_database(db_instance_identifier=_, tenant_db_name=_)
+    await client.modify_tenant_database()
     await client.modify_tenant_database(**_request(ModifyTenantDatabaseInputDict))
     await client.modify_tenant_database(_request(ModifyTenantDatabaseInput))
     await client.modify_tenant_database(_request(ModifyTenantDatabaseInputDict))
@@ -2821,11 +2558,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.move_data_group(**_request(MoveDataGroupInputDict))
     await client.move_data_group(_request(MoveDataGroupInput))
     await client.move_data_group(_request(MoveDataGroupInputDict))
-    await client.promote_read_replica(db_instance_identifier=_)
+    await client.promote_read_replica()
     await client.promote_read_replica(**_request(PromoteReadReplicaInputDict))
     await client.promote_read_replica(_request(PromoteReadReplicaInput))
     await client.promote_read_replica(_request(PromoteReadReplicaInputDict))
-    await client.promote_read_replica_db_cluster(db_cluster_identifier=_)
+    await client.promote_read_replica_db_cluster()
     await client.promote_read_replica_db_cluster(
         **_request(PromoteReadReplicaDBClusterInputDict)
     )
@@ -2835,9 +2572,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.promote_read_replica_db_cluster(
         _request(PromoteReadReplicaDBClusterInputDict)
     )
-    await client.purchase_reserved_db_instances_offering(
-        reserved_db_instances_offering_id=_
-    )
+    await client.purchase_reserved_db_instances_offering()
     await client.purchase_reserved_db_instances_offering(
         **_request(PurchaseReservedDBInstancesOfferingInputDict)
     )
@@ -2847,19 +2582,19 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.purchase_reserved_db_instances_offering(
         _request(PurchaseReservedDBInstancesOfferingInputDict)
     )
-    await client.reboot_db_cluster(db_cluster_identifier=_)
+    await client.reboot_db_cluster()
     await client.reboot_db_cluster(**_request(RebootDBClusterInputDict))
     await client.reboot_db_cluster(_request(RebootDBClusterInput))
     await client.reboot_db_cluster(_request(RebootDBClusterInputDict))
-    await client.reboot_db_instance(db_instance_identifier=_)
+    await client.reboot_db_instance()
     await client.reboot_db_instance(**_request(RebootDBInstanceInputDict))
     await client.reboot_db_instance(_request(RebootDBInstanceInput))
     await client.reboot_db_instance(_request(RebootDBInstanceInputDict))
-    await client.reboot_db_shard_group(db_shard_group_identifier=_)
+    await client.reboot_db_shard_group()
     await client.reboot_db_shard_group(**_request(RebootDBShardGroupInputDict))
     await client.reboot_db_shard_group(_request(RebootDBShardGroupInput))
     await client.reboot_db_shard_group(_request(RebootDBShardGroupInputDict))
-    await client.register_db_proxy_targets(db_proxy_name=_)
+    await client.register_db_proxy_targets()
     await client.register_db_proxy_targets(**_request(RegisterDBProxyTargetsInputDict))
     await client.register_db_proxy_targets(_request(RegisterDBProxyTargetsInput))
     await client.register_db_proxy_targets(_request(RegisterDBProxyTargetsInputDict))
@@ -2875,23 +2610,19 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.remove_db_cluster_from_db_cluster_group(
         _request(RemoveDBClusterFromDBClusterGroupInputDict)
     )
-    await client.remove_from_global_cluster(
-        global_cluster_identifier=_, db_cluster_identifier=_
-    )
+    await client.remove_from_global_cluster()
     await client.remove_from_global_cluster(
         **_request(RemoveFromGlobalClusterInputDict)
     )
     await client.remove_from_global_cluster(_request(RemoveFromGlobalClusterInput))
     await client.remove_from_global_cluster(_request(RemoveFromGlobalClusterInputDict))
-    await client.remove_role_from_db_cluster(db_cluster_identifier=_, role_arn=_)
+    await client.remove_role_from_db_cluster()
     await client.remove_role_from_db_cluster(
         **_request(RemoveRoleFromDBClusterInputDict)
     )
     await client.remove_role_from_db_cluster(_request(RemoveRoleFromDBClusterInput))
     await client.remove_role_from_db_cluster(_request(RemoveRoleFromDBClusterInputDict))
-    await client.remove_role_from_db_instance(
-        db_instance_identifier=_, role_arn=_, feature_name=_
-    )
+    await client.remove_role_from_db_instance()
     await client.remove_role_from_db_instance(
         **_request(RemoveRoleFromDBInstanceInputDict)
     )
@@ -2899,9 +2630,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.remove_role_from_db_instance(
         _request(RemoveRoleFromDBInstanceInputDict)
     )
-    await client.remove_source_identifier_from_subscription(
-        subscription_name=_, source_identifier=_
-    )
+    await client.remove_source_identifier_from_subscription()
     await client.remove_source_identifier_from_subscription(
         **_request(RemoveSourceIdentifierFromSubscriptionInputDict)
     )
@@ -2911,11 +2640,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.remove_source_identifier_from_subscription(
         _request(RemoveSourceIdentifierFromSubscriptionInputDict)
     )
-    await client.remove_tags_from_resource(resource_name=_, tag_keys=_)
+    await client.remove_tags_from_resource()
     await client.remove_tags_from_resource(**_request(RemoveTagsFromResourceInputDict))
     await client.remove_tags_from_resource(_request(RemoveTagsFromResourceInput))
     await client.remove_tags_from_resource(_request(RemoveTagsFromResourceInputDict))
-    await client.reset_db_cluster_parameter_group(db_cluster_parameter_group_name=_)
+    await client.reset_db_cluster_parameter_group()
     await client.reset_db_cluster_parameter_group(
         **_request(ResetDBClusterParameterGroupInputDict)
     )
@@ -2925,25 +2654,15 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.reset_db_cluster_parameter_group(
         _request(ResetDBClusterParameterGroupInputDict)
     )
-    await client.reset_db_parameter_group(db_parameter_group_name=_)
+    await client.reset_db_parameter_group()
     await client.reset_db_parameter_group(**_request(ResetDBParameterGroupInputDict))
     await client.reset_db_parameter_group(_request(ResetDBParameterGroupInput))
     await client.reset_db_parameter_group(_request(ResetDBParameterGroupInputDict))
-    await client.restore_db_cluster_from_s3(
-        db_cluster_identifier=_,
-        engine=_,
-        master_username=_,
-        source_engine=_,
-        source_engine_version=_,
-        s3_bucket_name=_,
-        s3_ingestion_role_arn=_,
-    )
+    await client.restore_db_cluster_from_s3()
     await client.restore_db_cluster_from_s3(**_request(RestoreDBClusterFromS3InputDict))
     await client.restore_db_cluster_from_s3(_request(RestoreDBClusterFromS3Input))
     await client.restore_db_cluster_from_s3(_request(RestoreDBClusterFromS3InputDict))
-    await client.restore_db_cluster_from_snapshot(
-        db_cluster_identifier=_, snapshot_identifier=_, engine=_
-    )
+    await client.restore_db_cluster_from_snapshot()
     await client.restore_db_cluster_from_snapshot(
         **_request(RestoreDBClusterFromSnapshotInputDict)
     )
@@ -2977,7 +2696,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.restore_db_cluster_group_to_point_in_time(
         _request(RestoreDBClusterGroupToPointInTimeInputDict)
     )
-    await client.restore_db_cluster_to_point_in_time(db_cluster_identifier=_)
+    await client.restore_db_cluster_to_point_in_time()
     await client.restore_db_cluster_to_point_in_time(
         **_request(RestoreDBClusterToPointInTimeInputDict)
     )
@@ -2987,7 +2706,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.restore_db_cluster_to_point_in_time(
         _request(RestoreDBClusterToPointInTimeInputDict)
     )
-    await client.restore_db_instance_from_db_snapshot(db_instance_identifier=_)
+    await client.restore_db_instance_from_db_snapshot()
     await client.restore_db_instance_from_db_snapshot(
         **_request(RestoreDBInstanceFromDBSnapshotInputDict)
     )
@@ -2997,21 +2716,13 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.restore_db_instance_from_db_snapshot(
         _request(RestoreDBInstanceFromDBSnapshotInputDict)
     )
-    await client.restore_db_instance_from_s3(
-        db_instance_identifier=_,
-        db_instance_class=_,
-        engine=_,
-        source_engine=_,
-        source_engine_version=_,
-        s3_bucket_name=_,
-        s3_ingestion_role_arn=_,
-    )
+    await client.restore_db_instance_from_s3()
     await client.restore_db_instance_from_s3(
         **_request(RestoreDBInstanceFromS3InputDict)
     )
     await client.restore_db_instance_from_s3(_request(RestoreDBInstanceFromS3Input))
     await client.restore_db_instance_from_s3(_request(RestoreDBInstanceFromS3InputDict))
-    await client.restore_db_instance_to_point_in_time(target_db_instance_identifier=_)
+    await client.restore_db_instance_to_point_in_time()
     await client.restore_db_instance_to_point_in_time(
         **_request(RestoreDBInstanceToPointInTimeInputDict)
     )
@@ -3025,7 +2736,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.resync_integration(**_request(ResyncIntegrationInputDict))
     await client.resync_integration(_request(ResyncIntegrationInput))
     await client.resync_integration(_request(ResyncIntegrationInputDict))
-    await client.revoke_db_security_group_ingress(db_security_group_name=_)
+    await client.revoke_db_security_group_ingress()
     await client.revoke_db_security_group_ingress(
         **_request(RevokeDBSecurityGroupIngressInputDict)
     )
@@ -3035,21 +2746,19 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.revoke_db_security_group_ingress(
         _request(RevokeDBSecurityGroupIngressInputDict)
     )
-    await client.start_activity_stream(resource_arn=_, mode=_, kms_key_id=_)
+    await client.start_activity_stream()
     await client.start_activity_stream(**_request(StartActivityStreamInputDict))
     await client.start_activity_stream(_request(StartActivityStreamInput))
     await client.start_activity_stream(_request(StartActivityStreamInputDict))
-    await client.start_db_cluster(db_cluster_identifier=_)
+    await client.start_db_cluster()
     await client.start_db_cluster(**_request(StartDBClusterInputDict))
     await client.start_db_cluster(_request(StartDBClusterInput))
     await client.start_db_cluster(_request(StartDBClusterInputDict))
-    await client.start_db_instance(db_instance_identifier=_)
+    await client.start_db_instance()
     await client.start_db_instance(**_request(StartDBInstanceInputDict))
     await client.start_db_instance(_request(StartDBInstanceInput))
     await client.start_db_instance(_request(StartDBInstanceInputDict))
-    await client.start_db_instance_automated_backups_replication(
-        source_db_instance_arn=_
-    )
+    await client.start_db_instance_automated_backups_replication()
     await client.start_db_instance_automated_backups_replication(
         **_request(StartDBInstanceAutomatedBackupsReplicationInputDict)
     )
@@ -3059,31 +2768,23 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.start_db_instance_automated_backups_replication(
         _request(StartDBInstanceAutomatedBackupsReplicationInputDict)
     )
-    await client.start_export_task(
-        export_task_identifier=_,
-        source_arn=_,
-        s3_bucket_name=_,
-        iam_role_arn=_,
-        kms_key_id=_,
-    )
+    await client.start_export_task()
     await client.start_export_task(**_request(StartExportTaskInputDict))
     await client.start_export_task(_request(StartExportTaskInput))
     await client.start_export_task(_request(StartExportTaskInputDict))
-    await client.stop_activity_stream(resource_arn=_)
+    await client.stop_activity_stream()
     await client.stop_activity_stream(**_request(StopActivityStreamInputDict))
     await client.stop_activity_stream(_request(StopActivityStreamInput))
     await client.stop_activity_stream(_request(StopActivityStreamInputDict))
-    await client.stop_db_cluster(db_cluster_identifier=_)
+    await client.stop_db_cluster()
     await client.stop_db_cluster(**_request(StopDBClusterInputDict))
     await client.stop_db_cluster(_request(StopDBClusterInput))
     await client.stop_db_cluster(_request(StopDBClusterInputDict))
-    await client.stop_db_instance(db_instance_identifier=_)
+    await client.stop_db_instance()
     await client.stop_db_instance(**_request(StopDBInstanceInputDict))
     await client.stop_db_instance(_request(StopDBInstanceInput))
     await client.stop_db_instance(_request(StopDBInstanceInputDict))
-    await client.stop_db_instance_automated_backups_replication(
-        source_db_instance_arn=_
-    )
+    await client.stop_db_instance_automated_backups_replication()
     await client.stop_db_instance_automated_backups_replication(
         **_request(StopDBInstanceAutomatedBackupsReplicationInputDict)
     )
@@ -3093,7 +2794,7 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.stop_db_instance_automated_backups_replication(
         _request(StopDBInstanceAutomatedBackupsReplicationInputDict)
     )
-    await client.switchover_blue_green_deployment(blue_green_deployment_identifier=_)
+    await client.switchover_blue_green_deployment()
     await client.switchover_blue_green_deployment(
         **_request(SwitchoverBlueGreenDeploymentInputDict)
     )
@@ -3103,13 +2804,11 @@ async def check_async_calls(client: AsyncRDSClient) -> None:
     await client.switchover_blue_green_deployment(
         _request(SwitchoverBlueGreenDeploymentInputDict)
     )
-    await client.switchover_global_cluster(
-        global_cluster_identifier=_, target_db_cluster_identifier=_
-    )
+    await client.switchover_global_cluster()
     await client.switchover_global_cluster(**_request(SwitchoverGlobalClusterInputDict))
     await client.switchover_global_cluster(_request(SwitchoverGlobalClusterInput))
     await client.switchover_global_cluster(_request(SwitchoverGlobalClusterInputDict))
-    await client.switchover_read_replica(db_instance_identifier=_)
+    await client.switchover_read_replica()
     await client.switchover_read_replica(**_request(SwitchoverReadReplicaInputDict))
     await client.switchover_read_replica(_request(SwitchoverReadReplicaInput))
     await client.switchover_read_replica(_request(SwitchoverReadReplicaInputDict))
@@ -3129,17 +2828,15 @@ def check_sync_calls(client: RDSClient) -> None:
     client.add_db_cluster_to_db_cluster_group(
         _request(AddDBClusterToDBClusterGroupInputDict)
     )
-    client.add_role_to_db_cluster(db_cluster_identifier=_, role_arn=_)
+    client.add_role_to_db_cluster()
     client.add_role_to_db_cluster(**_request(AddRoleToDBClusterInputDict))
     client.add_role_to_db_cluster(_request(AddRoleToDBClusterInput))
     client.add_role_to_db_cluster(_request(AddRoleToDBClusterInputDict))
-    client.add_role_to_db_instance(db_instance_identifier=_, role_arn=_, feature_name=_)
+    client.add_role_to_db_instance()
     client.add_role_to_db_instance(**_request(AddRoleToDBInstanceInputDict))
     client.add_role_to_db_instance(_request(AddRoleToDBInstanceInput))
     client.add_role_to_db_instance(_request(AddRoleToDBInstanceInputDict))
-    client.add_source_identifier_to_subscription(
-        subscription_name=_, source_identifier=_
-    )
+    client.add_source_identifier_to_subscription()
     client.add_source_identifier_to_subscription(
         **_request(AddSourceIdentifierToSubscriptionInputDict)
     )
@@ -3149,13 +2846,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.add_source_identifier_to_subscription(
         _request(AddSourceIdentifierToSubscriptionInputDict)
     )
-    client.add_tags_to_resource(resource_name=_, tags=_)
+    client.add_tags_to_resource()
     client.add_tags_to_resource(**_request(AddTagsToResourceInputDict))
     client.add_tags_to_resource(_request(AddTagsToResourceInput))
     client.add_tags_to_resource(_request(AddTagsToResourceInputDict))
-    client.apply_pending_maintenance_action(
-        resource_identifier=_, apply_action=_, opt_in_type=_
-    )
+    client.apply_pending_maintenance_action()
     client.apply_pending_maintenance_action(
         **_request(ApplyPendingMaintenanceActionInputDict)
     )
@@ -3165,7 +2860,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.apply_pending_maintenance_action(
         _request(ApplyPendingMaintenanceActionInputDict)
     )
-    client.authorize_db_security_group_ingress(db_security_group_name=_)
+    client.authorize_db_security_group_ingress()
     client.authorize_db_security_group_ingress(
         **_request(AuthorizeDBSecurityGroupIngressInputDict)
     )
@@ -3175,11 +2870,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.authorize_db_security_group_ingress(
         _request(AuthorizeDBSecurityGroupIngressInputDict)
     )
-    client.backtrack_db_cluster(db_cluster_identifier=_, backtrack_to=_)
+    client.backtrack_db_cluster()
     client.backtrack_db_cluster(**_request(BacktrackDBClusterInputDict))
     client.backtrack_db_cluster(_request(BacktrackDBClusterInput))
     client.backtrack_db_cluster(_request(BacktrackDBClusterInputDict))
-    client.cancel_db_capacity_reservation(db_capacity_reservation_identifier=_)
+    client.cancel_db_capacity_reservation()
     client.cancel_db_capacity_reservation(
         **_request(CancelDBCapacityReservationInputDict)
     )
@@ -3187,15 +2882,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.cancel_db_capacity_reservation(
         _request(CancelDBCapacityReservationInputDict)
     )
-    client.cancel_export_task(export_task_identifier=_)
+    client.cancel_export_task()
     client.cancel_export_task(**_request(CancelExportTaskInputDict))
     client.cancel_export_task(_request(CancelExportTaskInput))
     client.cancel_export_task(_request(CancelExportTaskInputDict))
-    client.copy_db_cluster_parameter_group(
-        source_db_cluster_parameter_group_identifier=_,
-        target_db_cluster_parameter_group_identifier=_,
-        target_db_cluster_parameter_group_description=_,
-    )
+    client.copy_db_cluster_parameter_group()
     client.copy_db_cluster_parameter_group(
         **_request(CopyDBClusterParameterGroupInputDict)
     )
@@ -3203,35 +2894,23 @@ def check_sync_calls(client: RDSClient) -> None:
     client.copy_db_cluster_parameter_group(
         _request(CopyDBClusterParameterGroupInputDict)
     )
-    client.copy_db_cluster_snapshot(
-        source_db_cluster_snapshot_identifier=_, target_db_cluster_snapshot_identifier=_
-    )
+    client.copy_db_cluster_snapshot()
     client.copy_db_cluster_snapshot(**_request(CopyDBClusterSnapshotInputDict))
     client.copy_db_cluster_snapshot(_request(CopyDBClusterSnapshotInput))
     client.copy_db_cluster_snapshot(_request(CopyDBClusterSnapshotInputDict))
-    client.copy_db_parameter_group(
-        source_db_parameter_group_identifier=_,
-        target_db_parameter_group_identifier=_,
-        target_db_parameter_group_description=_,
-    )
+    client.copy_db_parameter_group()
     client.copy_db_parameter_group(**_request(CopyDBParameterGroupInputDict))
     client.copy_db_parameter_group(_request(CopyDBParameterGroupInput))
     client.copy_db_parameter_group(_request(CopyDBParameterGroupInputDict))
-    client.copy_db_snapshot(
-        source_db_snapshot_identifier=_, target_db_snapshot_identifier=_
-    )
+    client.copy_db_snapshot()
     client.copy_db_snapshot(**_request(CopyDBSnapshotInputDict))
     client.copy_db_snapshot(_request(CopyDBSnapshotInput))
     client.copy_db_snapshot(_request(CopyDBSnapshotInputDict))
-    client.copy_option_group(
-        source_option_group_identifier=_,
-        target_option_group_identifier=_,
-        target_option_group_description=_,
-    )
+    client.copy_option_group()
     client.copy_option_group(**_request(CopyOptionGroupInputDict))
     client.copy_option_group(_request(CopyOptionGroupInput))
     client.copy_option_group(_request(CopyOptionGroupInputDict))
-    client.create_blue_green_deployment(blue_green_deployment_name=_, source=_)
+    client.create_blue_green_deployment()
     client.create_blue_green_deployment(**_request(CreateBlueGreenDeploymentInputDict))
     client.create_blue_green_deployment(_request(CreateBlueGreenDeploymentInput))
     client.create_blue_green_deployment(_request(CreateBlueGreenDeploymentInputDict))
@@ -3239,7 +2918,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.create_branch(**_request(CreateBranchInputDict))
     client.create_branch(_request(CreateBranchInput))
     client.create_branch(_request(CreateBranchInputDict))
-    client.create_custom_db_engine_version(engine=_, engine_version=_)
+    client.create_custom_db_engine_version()
     client.create_custom_db_engine_version(
         **_request(CreateCustomDBEngineVersionInputDict)
     )
@@ -3247,17 +2926,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.create_custom_db_engine_version(
         _request(CreateCustomDBEngineVersionInputDict)
     )
-    client.create_data_group(db_cluster_identifier=_, data_group_name=_)
+    client.create_data_group()
     client.create_data_group(**_request(CreateDataGroupInputDict))
     client.create_data_group(_request(CreateDataGroupInput))
     client.create_data_group(_request(CreateDataGroupInputDict))
-    client.create_db_capacity_reservation(
-        db_capacity_reservation_name=_,
-        db_instance_class=_,
-        engine=_,
-        capacity_per_availability_zone=_,
-        availability_zones=_,
-    )
+    client.create_db_capacity_reservation()
     client.create_db_capacity_reservation(
         **_request(CreateDBCapacityReservationInputDict)
     )
@@ -3265,13 +2938,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.create_db_capacity_reservation(
         _request(CreateDBCapacityReservationInputDict)
     )
-    client.create_db_cluster(db_cluster_identifier=_, engine=_)
+    client.create_db_cluster()
     client.create_db_cluster(**_request(CreateDBClusterInputDict))
     client.create_db_cluster(_request(CreateDBClusterInput))
     client.create_db_cluster(_request(CreateDBClusterInputDict))
-    client.create_db_cluster_endpoint(
-        db_cluster_identifier=_, db_cluster_endpoint_identifier=_, endpoint_type=_
-    )
+    client.create_db_cluster_endpoint()
     client.create_db_cluster_endpoint(**_request(CreateDBClusterEndpointInputDict))
     client.create_db_cluster_endpoint(_request(CreateDBClusterEndpointInput))
     client.create_db_cluster_endpoint(_request(CreateDBClusterEndpointInputDict))
@@ -3289,9 +2960,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.create_db_cluster_group_snapshot(
         _request(CreateDBClusterGroupSnapshotInputDict)
     )
-    client.create_db_cluster_parameter_group(
-        db_cluster_parameter_group_name=_, db_parameter_group_family=_, description=_
-    )
+    client.create_db_cluster_parameter_group()
     client.create_db_cluster_parameter_group(
         **_request(CreateDBClusterParameterGroupInputDict)
     )
@@ -3301,17 +2970,15 @@ def check_sync_calls(client: RDSClient) -> None:
     client.create_db_cluster_parameter_group(
         _request(CreateDBClusterParameterGroupInputDict)
     )
-    client.create_db_cluster_snapshot(
-        db_cluster_snapshot_identifier=_, db_cluster_identifier=_
-    )
+    client.create_db_cluster_snapshot()
     client.create_db_cluster_snapshot(**_request(CreateDBClusterSnapshotInputDict))
     client.create_db_cluster_snapshot(_request(CreateDBClusterSnapshotInput))
     client.create_db_cluster_snapshot(_request(CreateDBClusterSnapshotInputDict))
-    client.create_db_instance(db_instance_identifier=_, db_instance_class=_, engine=_)
+    client.create_db_instance()
     client.create_db_instance(**_request(CreateDBInstanceInputDict))
     client.create_db_instance(_request(CreateDBInstanceInput))
     client.create_db_instance(_request(CreateDBInstanceInputDict))
-    client.create_db_instance_read_replica(db_instance_identifier=_)
+    client.create_db_instance_read_replica()
     client.create_db_instance_read_replica(
         **_request(CreateDBInstanceReadReplicaInputDict)
     )
@@ -3319,74 +2986,55 @@ def check_sync_calls(client: RDSClient) -> None:
     client.create_db_instance_read_replica(
         _request(CreateDBInstanceReadReplicaInputDict)
     )
-    client.create_db_parameter_group(
-        db_parameter_group_name=_, db_parameter_group_family=_, description=_
-    )
+    client.create_db_parameter_group()
     client.create_db_parameter_group(**_request(CreateDBParameterGroupInputDict))
     client.create_db_parameter_group(_request(CreateDBParameterGroupInput))
     client.create_db_parameter_group(_request(CreateDBParameterGroupInputDict))
-    client.create_db_proxy(
-        db_proxy_name=_, engine_family=_, role_arn=_, vpc_subnet_ids=_
-    )
+    client.create_db_proxy()
     client.create_db_proxy(**_request(CreateDBProxyInputDict))
     client.create_db_proxy(_request(CreateDBProxyInput))
     client.create_db_proxy(_request(CreateDBProxyInputDict))
-    client.create_db_proxy_endpoint(
-        db_proxy_name=_, db_proxy_endpoint_name=_, vpc_subnet_ids=_
-    )
+    client.create_db_proxy_endpoint()
     client.create_db_proxy_endpoint(**_request(CreateDBProxyEndpointInputDict))
     client.create_db_proxy_endpoint(_request(CreateDBProxyEndpointInput))
     client.create_db_proxy_endpoint(_request(CreateDBProxyEndpointInputDict))
-    client.create_db_security_group(
-        db_security_group_name=_, db_security_group_description=_
-    )
+    client.create_db_security_group()
     client.create_db_security_group(**_request(CreateDBSecurityGroupInputDict))
     client.create_db_security_group(_request(CreateDBSecurityGroupInput))
     client.create_db_security_group(_request(CreateDBSecurityGroupInputDict))
-    client.create_db_shard_group(
-        db_shard_group_identifier=_, db_cluster_identifier=_, max_acu=_
-    )
+    client.create_db_shard_group()
     client.create_db_shard_group(**_request(CreateDBShardGroupInputDict))
     client.create_db_shard_group(_request(CreateDBShardGroupInput))
     client.create_db_shard_group(_request(CreateDBShardGroupInputDict))
-    client.create_db_snapshot(db_snapshot_identifier=_, db_instance_identifier=_)
+    client.create_db_snapshot()
     client.create_db_snapshot(**_request(CreateDBSnapshotInputDict))
     client.create_db_snapshot(_request(CreateDBSnapshotInput))
     client.create_db_snapshot(_request(CreateDBSnapshotInputDict))
-    client.create_db_subnet_group(
-        db_subnet_group_name=_, db_subnet_group_description=_, subnet_ids=_
-    )
+    client.create_db_subnet_group()
     client.create_db_subnet_group(**_request(CreateDBSubnetGroupInputDict))
     client.create_db_subnet_group(_request(CreateDBSubnetGroupInput))
     client.create_db_subnet_group(_request(CreateDBSubnetGroupInputDict))
-    client.create_event_subscription(subscription_name=_, sns_topic_arn=_)
+    client.create_event_subscription()
     client.create_event_subscription(**_request(CreateEventSubscriptionInputDict))
     client.create_event_subscription(_request(CreateEventSubscriptionInput))
     client.create_event_subscription(_request(CreateEventSubscriptionInputDict))
-    client.create_global_cluster(global_cluster_identifier=_)
+    client.create_global_cluster()
     client.create_global_cluster(**_request(CreateGlobalClusterInputDict))
     client.create_global_cluster(_request(CreateGlobalClusterInput))
     client.create_global_cluster(_request(CreateGlobalClusterInputDict))
-    client.create_integration(source_arn=_, target_arn=_, integration_name=_)
+    client.create_integration()
     client.create_integration(**_request(CreateIntegrationInputDict))
     client.create_integration(_request(CreateIntegrationInput))
     client.create_integration(_request(CreateIntegrationInputDict))
-    client.create_option_group(
-        option_group_name=_,
-        engine_name=_,
-        major_engine_version=_,
-        option_group_description=_,
-    )
+    client.create_option_group()
     client.create_option_group(**_request(CreateOptionGroupInputDict))
     client.create_option_group(_request(CreateOptionGroupInput))
     client.create_option_group(_request(CreateOptionGroupInputDict))
-    client.create_tenant_database(
-        db_instance_identifier=_, tenant_db_name=_, master_username=_
-    )
+    client.create_tenant_database()
     client.create_tenant_database(**_request(CreateTenantDatabaseInputDict))
     client.create_tenant_database(_request(CreateTenantDatabaseInput))
     client.create_tenant_database(_request(CreateTenantDatabaseInputDict))
-    client.delete_blue_green_deployment(blue_green_deployment_identifier=_)
+    client.delete_blue_green_deployment()
     client.delete_blue_green_deployment(**_request(DeleteBlueGreenDeploymentInputDict))
     client.delete_blue_green_deployment(_request(DeleteBlueGreenDeploymentInput))
     client.delete_blue_green_deployment(_request(DeleteBlueGreenDeploymentInputDict))
@@ -3394,7 +3042,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.delete_branch(**_request(DeleteBranchInputDict))
     client.delete_branch(_request(DeleteBranchInput))
     client.delete_branch(_request(DeleteBranchInputDict))
-    client.delete_custom_db_engine_version(engine=_, engine_version=_)
+    client.delete_custom_db_engine_version()
     client.delete_custom_db_engine_version(
         **_request(DeleteCustomDBEngineVersionInputDict)
     )
@@ -3402,15 +3050,15 @@ def check_sync_calls(client: RDSClient) -> None:
     client.delete_custom_db_engine_version(
         _request(DeleteCustomDBEngineVersionInputDict)
     )
-    client.delete_data_group(data_group_identifier=_)
+    client.delete_data_group()
     client.delete_data_group(**_request(DeleteDataGroupInputDict))
     client.delete_data_group(_request(DeleteDataGroupInput))
     client.delete_data_group(_request(DeleteDataGroupInputDict))
-    client.delete_db_cluster(db_cluster_identifier=_)
+    client.delete_db_cluster()
     client.delete_db_cluster(**_request(DeleteDBClusterInputDict))
     client.delete_db_cluster(_request(DeleteDBClusterInput))
     client.delete_db_cluster(_request(DeleteDBClusterInputDict))
-    client.delete_db_cluster_automated_backup(db_cluster_resource_id=_)
+    client.delete_db_cluster_automated_backup()
     client.delete_db_cluster_automated_backup(
         **_request(DeleteDBClusterAutomatedBackupInputDict)
     )
@@ -3420,7 +3068,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.delete_db_cluster_automated_backup(
         _request(DeleteDBClusterAutomatedBackupInputDict)
     )
-    client.delete_db_cluster_endpoint(db_cluster_endpoint_identifier=_)
+    client.delete_db_cluster_endpoint()
     client.delete_db_cluster_endpoint(**_request(DeleteDBClusterEndpointInputDict))
     client.delete_db_cluster_endpoint(_request(DeleteDBClusterEndpointInput))
     client.delete_db_cluster_endpoint(_request(DeleteDBClusterEndpointInputDict))
@@ -3446,7 +3094,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.delete_db_cluster_group_snapshot(
         _request(DeleteDBClusterGroupSnapshotInputDict)
     )
-    client.delete_db_cluster_parameter_group(db_cluster_parameter_group_name=_)
+    client.delete_db_cluster_parameter_group()
     client.delete_db_cluster_parameter_group(
         **_request(DeleteDBClusterParameterGroupInputDict)
     )
@@ -3456,11 +3104,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.delete_db_cluster_parameter_group(
         _request(DeleteDBClusterParameterGroupInputDict)
     )
-    client.delete_db_cluster_snapshot(db_cluster_snapshot_identifier=_)
+    client.delete_db_cluster_snapshot()
     client.delete_db_cluster_snapshot(**_request(DeleteDBClusterSnapshotInputDict))
     client.delete_db_cluster_snapshot(_request(DeleteDBClusterSnapshotInput))
     client.delete_db_cluster_snapshot(_request(DeleteDBClusterSnapshotInputDict))
-    client.delete_db_instance(db_instance_identifier=_)
+    client.delete_db_instance()
     client.delete_db_instance(**_request(DeleteDBInstanceInputDict))
     client.delete_db_instance(_request(DeleteDBInstanceInput))
     client.delete_db_instance(_request(DeleteDBInstanceInputDict))
@@ -3474,55 +3122,55 @@ def check_sync_calls(client: RDSClient) -> None:
     client.delete_db_instance_automated_backup(
         _request(DeleteDBInstanceAutomatedBackupInputDict)
     )
-    client.delete_db_parameter_group(db_parameter_group_name=_)
+    client.delete_db_parameter_group()
     client.delete_db_parameter_group(**_request(DeleteDBParameterGroupInputDict))
     client.delete_db_parameter_group(_request(DeleteDBParameterGroupInput))
     client.delete_db_parameter_group(_request(DeleteDBParameterGroupInputDict))
-    client.delete_db_proxy(db_proxy_name=_)
+    client.delete_db_proxy()
     client.delete_db_proxy(**_request(DeleteDBProxyInputDict))
     client.delete_db_proxy(_request(DeleteDBProxyInput))
     client.delete_db_proxy(_request(DeleteDBProxyInputDict))
-    client.delete_db_proxy_endpoint(db_proxy_endpoint_name=_)
+    client.delete_db_proxy_endpoint()
     client.delete_db_proxy_endpoint(**_request(DeleteDBProxyEndpointInputDict))
     client.delete_db_proxy_endpoint(_request(DeleteDBProxyEndpointInput))
     client.delete_db_proxy_endpoint(_request(DeleteDBProxyEndpointInputDict))
-    client.delete_db_security_group(db_security_group_name=_)
+    client.delete_db_security_group()
     client.delete_db_security_group(**_request(DeleteDBSecurityGroupInputDict))
     client.delete_db_security_group(_request(DeleteDBSecurityGroupInput))
     client.delete_db_security_group(_request(DeleteDBSecurityGroupInputDict))
-    client.delete_db_shard_group(db_shard_group_identifier=_)
+    client.delete_db_shard_group()
     client.delete_db_shard_group(**_request(DeleteDBShardGroupInputDict))
     client.delete_db_shard_group(_request(DeleteDBShardGroupInput))
     client.delete_db_shard_group(_request(DeleteDBShardGroupInputDict))
-    client.delete_db_snapshot(db_snapshot_identifier=_)
+    client.delete_db_snapshot()
     client.delete_db_snapshot(**_request(DeleteDBSnapshotInputDict))
     client.delete_db_snapshot(_request(DeleteDBSnapshotInput))
     client.delete_db_snapshot(_request(DeleteDBSnapshotInputDict))
-    client.delete_db_subnet_group(db_subnet_group_name=_)
+    client.delete_db_subnet_group()
     client.delete_db_subnet_group(**_request(DeleteDBSubnetGroupInputDict))
     client.delete_db_subnet_group(_request(DeleteDBSubnetGroupInput))
     client.delete_db_subnet_group(_request(DeleteDBSubnetGroupInputDict))
-    client.delete_event_subscription(subscription_name=_)
+    client.delete_event_subscription()
     client.delete_event_subscription(**_request(DeleteEventSubscriptionInputDict))
     client.delete_event_subscription(_request(DeleteEventSubscriptionInput))
     client.delete_event_subscription(_request(DeleteEventSubscriptionInputDict))
-    client.delete_global_cluster(global_cluster_identifier=_)
+    client.delete_global_cluster()
     client.delete_global_cluster(**_request(DeleteGlobalClusterInputDict))
     client.delete_global_cluster(_request(DeleteGlobalClusterInput))
     client.delete_global_cluster(_request(DeleteGlobalClusterInputDict))
-    client.delete_integration(integration_identifier=_)
+    client.delete_integration()
     client.delete_integration(**_request(DeleteIntegrationInputDict))
     client.delete_integration(_request(DeleteIntegrationInput))
     client.delete_integration(_request(DeleteIntegrationInputDict))
-    client.delete_option_group(option_group_name=_)
+    client.delete_option_group()
     client.delete_option_group(**_request(DeleteOptionGroupInputDict))
     client.delete_option_group(_request(DeleteOptionGroupInput))
     client.delete_option_group(_request(DeleteOptionGroupInputDict))
-    client.delete_tenant_database(db_instance_identifier=_, tenant_db_name=_)
+    client.delete_tenant_database()
     client.delete_tenant_database(**_request(DeleteTenantDatabaseInputDict))
     client.delete_tenant_database(_request(DeleteTenantDatabaseInput))
     client.delete_tenant_database(_request(DeleteTenantDatabaseInputDict))
-    client.deregister_db_proxy_targets(db_proxy_name=_)
+    client.deregister_db_proxy_targets()
     client.deregister_db_proxy_targets(**_request(DeregisterDBProxyTargetsInputDict))
     client.deregister_db_proxy_targets(_request(DeregisterDBProxyTargetsInput))
     client.deregister_db_proxy_targets(_request(DeregisterDBProxyTargetsInputDict))
@@ -3580,7 +3228,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_db_cluster_automated_backups(
         _request(DescribeDBClusterAutomatedBackupsInputDict)
     )
-    client.describe_db_cluster_backtracks(db_cluster_identifier=_)
+    client.describe_db_cluster_backtracks()
     client.describe_db_cluster_backtracks(
         **_request(DescribeDBClusterBacktracksInputDict)
     )
@@ -3638,7 +3286,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_db_cluster_parameter_groups(
         _request(DescribeDBClusterParameterGroupsInputDict)
     )
-    client.describe_db_cluster_parameters(db_cluster_parameter_group_name=_)
+    client.describe_db_cluster_parameters()
     client.describe_db_cluster_parameters(
         **_request(DescribeDBClusterParametersInputDict)
     )
@@ -3650,7 +3298,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_db_clusters(**_request(DescribeDBClustersInputDict))
     client.describe_db_clusters(_request(DescribeDBClustersInput))
     client.describe_db_clusters(_request(DescribeDBClustersInputDict))
-    client.describe_db_cluster_snapshot_attributes(db_cluster_snapshot_identifier=_)
+    client.describe_db_cluster_snapshot_attributes()
     client.describe_db_cluster_snapshot_attributes(
         **_request(DescribeDBClusterSnapshotAttributesInputDict)
     )
@@ -3694,7 +3342,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_db_instances(**_request(DescribeDBInstancesInputDict))
     client.describe_db_instances(_request(DescribeDBInstancesInput))
     client.describe_db_instances(_request(DescribeDBInstancesInputDict))
-    client.describe_db_log_files(db_instance_identifier=_)
+    client.describe_db_log_files()
     client.describe_db_log_files(**_request(DescribeDBLogFilesInputDict))
     client.describe_db_log_files(_request(DescribeDBLogFilesInput))
     client.describe_db_log_files(_request(DescribeDBLogFilesInputDict))
@@ -3712,7 +3360,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_db_parameter_groups(**_request(DescribeDBParameterGroupsInputDict))
     client.describe_db_parameter_groups(_request(DescribeDBParameterGroupsInput))
     client.describe_db_parameter_groups(_request(DescribeDBParameterGroupsInputDict))
-    client.describe_db_parameters(db_parameter_group_name=_)
+    client.describe_db_parameters()
     client.describe_db_parameters(**_request(DescribeDBParametersInputDict))
     client.describe_db_parameters(_request(DescribeDBParametersInput))
     client.describe_db_parameters(_request(DescribeDBParametersInputDict))
@@ -3724,7 +3372,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_db_proxy_endpoints(**_request(DescribeDBProxyEndpointsInputDict))
     client.describe_db_proxy_endpoints(_request(DescribeDBProxyEndpointsInput))
     client.describe_db_proxy_endpoints(_request(DescribeDBProxyEndpointsInputDict))
-    client.describe_db_proxy_target_groups(db_proxy_name=_)
+    client.describe_db_proxy_target_groups()
     client.describe_db_proxy_target_groups(
         **_request(DescribeDBProxyTargetGroupsInputDict)
     )
@@ -3732,7 +3380,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_db_proxy_target_groups(
         _request(DescribeDBProxyTargetGroupsInputDict)
     )
-    client.describe_db_proxy_targets(db_proxy_name=_)
+    client.describe_db_proxy_targets()
     client.describe_db_proxy_targets(**_request(DescribeDBProxyTargetsInputDict))
     client.describe_db_proxy_targets(_request(DescribeDBProxyTargetsInput))
     client.describe_db_proxy_targets(_request(DescribeDBProxyTargetsInputDict))
@@ -3748,7 +3396,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_db_shard_groups(**_request(DescribeDBShardGroupsInputDict))
     client.describe_db_shard_groups(_request(DescribeDBShardGroupsInput))
     client.describe_db_shard_groups(_request(DescribeDBShardGroupsInputDict))
-    client.describe_db_snapshot_attributes(db_snapshot_identifier=_)
+    client.describe_db_snapshot_attributes()
     client.describe_db_snapshot_attributes(
         **_request(DescribeDBSnapshotAttributesInputDict)
     )
@@ -3774,7 +3422,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_db_subnet_groups(**_request(DescribeDBSubnetGroupsInputDict))
     client.describe_db_subnet_groups(_request(DescribeDBSubnetGroupsInput))
     client.describe_db_subnet_groups(_request(DescribeDBSubnetGroupsInputDict))
-    client.describe_engine_default_cluster_parameters(db_parameter_group_family=_)
+    client.describe_engine_default_cluster_parameters()
     client.describe_engine_default_cluster_parameters(
         **_request(DescribeEngineDefaultClusterParametersInputDict)
     )
@@ -3784,7 +3432,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_engine_default_cluster_parameters(
         _request(DescribeEngineDefaultClusterParametersInputDict)
     )
-    client.describe_engine_default_parameters(db_parameter_group_family=_)
+    client.describe_engine_default_parameters()
     client.describe_engine_default_parameters(
         **_request(DescribeEngineDefaultParametersInputDict)
     )
@@ -3818,7 +3466,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_integrations(**_request(DescribeIntegrationsInputDict))
     client.describe_integrations(_request(DescribeIntegrationsInput))
     client.describe_integrations(_request(DescribeIntegrationsInputDict))
-    client.describe_option_group_options(engine_name=_)
+    client.describe_option_group_options()
     client.describe_option_group_options(
         **_request(DescribeOptionGroupOptionsInputDict)
     )
@@ -3828,7 +3476,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_option_groups(**_request(DescribeOptionGroupsInputDict))
     client.describe_option_groups(_request(DescribeOptionGroupsInput))
     client.describe_option_groups(_request(DescribeOptionGroupsInputDict))
-    client.describe_orderable_db_instance_options(engine=_)
+    client.describe_orderable_db_instance_options()
     client.describe_orderable_db_instance_options(
         **_request(DescribeOrderableDBInstanceOptionsInputDict)
     )
@@ -3884,7 +3532,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_tenant_databases(**_request(DescribeTenantDatabasesInputDict))
     client.describe_tenant_databases(_request(DescribeTenantDatabasesInput))
     client.describe_tenant_databases(_request(DescribeTenantDatabasesInputDict))
-    client.describe_valid_db_instance_modifications(db_instance_identifier=_)
+    client.describe_valid_db_instance_modifications()
     client.describe_valid_db_instance_modifications(
         **_request(DescribeValidDBInstanceModificationsInputDict)
     )
@@ -3894,29 +3542,27 @@ def check_sync_calls(client: RDSClient) -> None:
     client.describe_valid_db_instance_modifications(
         _request(DescribeValidDBInstanceModificationsInputDict)
     )
-    client.disable_http_endpoint(resource_arn=_)
+    client.disable_http_endpoint()
     client.disable_http_endpoint(**_request(DisableHttpEndpointInputDict))
     client.disable_http_endpoint(_request(DisableHttpEndpointInput))
     client.disable_http_endpoint(_request(DisableHttpEndpointInputDict))
-    client.download_db_log_file_portion(db_instance_identifier=_, log_file_name=_)
+    client.download_db_log_file_portion()
     client.download_db_log_file_portion(**_request(DownloadDBLogFilePortionInputDict))
     client.download_db_log_file_portion(_request(DownloadDBLogFilePortionInput))
     client.download_db_log_file_portion(_request(DownloadDBLogFilePortionInputDict))
-    client.enable_http_endpoint(resource_arn=_)
+    client.enable_http_endpoint()
     client.enable_http_endpoint(**_request(EnableHttpEndpointInputDict))
     client.enable_http_endpoint(_request(EnableHttpEndpointInput))
     client.enable_http_endpoint(_request(EnableHttpEndpointInputDict))
-    client.failover_db_cluster(db_cluster_identifier=_)
+    client.failover_db_cluster()
     client.failover_db_cluster(**_request(FailoverDBClusterInputDict))
     client.failover_db_cluster(_request(FailoverDBClusterInput))
     client.failover_db_cluster(_request(FailoverDBClusterInputDict))
-    client.failover_global_cluster(
-        global_cluster_identifier=_, target_db_cluster_identifier=_
-    )
+    client.failover_global_cluster()
     client.failover_global_cluster(**_request(FailoverGlobalClusterInputDict))
     client.failover_global_cluster(_request(FailoverGlobalClusterInput))
     client.failover_global_cluster(_request(FailoverGlobalClusterInputDict))
-    client.list_tags_for_resource(resource_name=_)
+    client.list_tags_for_resource()
     client.list_tags_for_resource(**_request(ListTagsForResourceInputDict))
     client.list_tags_for_resource(_request(ListTagsForResourceInput))
     client.list_tags_for_resource(_request(ListTagsForResourceInputDict))
@@ -3928,7 +3574,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.modify_certificates(**_request(ModifyCertificatesInputDict))
     client.modify_certificates(_request(ModifyCertificatesInput))
     client.modify_certificates(_request(ModifyCertificatesInputDict))
-    client.modify_current_db_cluster_capacity(db_cluster_identifier=_)
+    client.modify_current_db_cluster_capacity()
     client.modify_current_db_cluster_capacity(
         **_request(ModifyCurrentDBClusterCapacityInputDict)
     )
@@ -3938,7 +3584,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.modify_current_db_cluster_capacity(
         _request(ModifyCurrentDBClusterCapacityInputDict)
     )
-    client.modify_custom_db_engine_version(engine=_, engine_version=_)
+    client.modify_custom_db_engine_version()
     client.modify_custom_db_engine_version(
         **_request(ModifyCustomDBEngineVersionInputDict)
     )
@@ -3946,11 +3592,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.modify_custom_db_engine_version(
         _request(ModifyCustomDBEngineVersionInputDict)
     )
-    client.modify_data_group(data_group_identifier=_)
+    client.modify_data_group()
     client.modify_data_group(**_request(ModifyDataGroupInputDict))
     client.modify_data_group(_request(ModifyDataGroupInput))
     client.modify_data_group(_request(ModifyDataGroupInputDict))
-    client.modify_db_capacity_reservation(db_capacity_reservation_identifier=_)
+    client.modify_db_capacity_reservation()
     client.modify_db_capacity_reservation(
         **_request(ModifyDBCapacityReservationInputDict)
     )
@@ -3958,11 +3604,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.modify_db_capacity_reservation(
         _request(ModifyDBCapacityReservationInputDict)
     )
-    client.modify_db_cluster(db_cluster_identifier=_)
+    client.modify_db_cluster()
     client.modify_db_cluster(**_request(ModifyDBClusterInputDict))
     client.modify_db_cluster(_request(ModifyDBClusterInput))
     client.modify_db_cluster(_request(ModifyDBClusterInputDict))
-    client.modify_db_cluster_endpoint(db_cluster_endpoint_identifier=_)
+    client.modify_db_cluster_endpoint()
     client.modify_db_cluster_endpoint(**_request(ModifyDBClusterEndpointInputDict))
     client.modify_db_cluster_endpoint(_request(ModifyDBClusterEndpointInput))
     client.modify_db_cluster_endpoint(_request(ModifyDBClusterEndpointInputDict))
@@ -3970,9 +3616,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.modify_db_cluster_group(**_request(ModifyDBClusterGroupInputDict))
     client.modify_db_cluster_group(_request(ModifyDBClusterGroupInput))
     client.modify_db_cluster_group(_request(ModifyDBClusterGroupInputDict))
-    client.modify_db_cluster_parameter_group(
-        db_cluster_parameter_group_name=_, parameters=_
-    )
+    client.modify_db_cluster_parameter_group()
     client.modify_db_cluster_parameter_group(
         **_request(ModifyDBClusterParameterGroupInputDict)
     )
@@ -3982,9 +3626,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.modify_db_cluster_parameter_group(
         _request(ModifyDBClusterParameterGroupInputDict)
     )
-    client.modify_db_cluster_snapshot_attribute(
-        db_cluster_snapshot_identifier=_, attribute_name=_
-    )
+    client.modify_db_cluster_snapshot_attribute()
     client.modify_db_cluster_snapshot_attribute(
         **_request(ModifyDBClusterSnapshotAttributeInputDict)
     )
@@ -3994,63 +3636,63 @@ def check_sync_calls(client: RDSClient) -> None:
     client.modify_db_cluster_snapshot_attribute(
         _request(ModifyDBClusterSnapshotAttributeInputDict)
     )
-    client.modify_db_instance(db_instance_identifier=_)
+    client.modify_db_instance()
     client.modify_db_instance(**_request(ModifyDBInstanceInputDict))
     client.modify_db_instance(_request(ModifyDBInstanceInput))
     client.modify_db_instance(_request(ModifyDBInstanceInputDict))
-    client.modify_db_parameter_group(db_parameter_group_name=_, parameters=_)
+    client.modify_db_parameter_group()
     client.modify_db_parameter_group(**_request(ModifyDBParameterGroupInputDict))
     client.modify_db_parameter_group(_request(ModifyDBParameterGroupInput))
     client.modify_db_parameter_group(_request(ModifyDBParameterGroupInputDict))
-    client.modify_db_proxy(db_proxy_name=_)
+    client.modify_db_proxy()
     client.modify_db_proxy(**_request(ModifyDBProxyInputDict))
     client.modify_db_proxy(_request(ModifyDBProxyInput))
     client.modify_db_proxy(_request(ModifyDBProxyInputDict))
-    client.modify_db_proxy_endpoint(db_proxy_endpoint_name=_)
+    client.modify_db_proxy_endpoint()
     client.modify_db_proxy_endpoint(**_request(ModifyDBProxyEndpointInputDict))
     client.modify_db_proxy_endpoint(_request(ModifyDBProxyEndpointInput))
     client.modify_db_proxy_endpoint(_request(ModifyDBProxyEndpointInputDict))
-    client.modify_db_proxy_target_group(target_group_name=_, db_proxy_name=_)
+    client.modify_db_proxy_target_group()
     client.modify_db_proxy_target_group(**_request(ModifyDBProxyTargetGroupInputDict))
     client.modify_db_proxy_target_group(_request(ModifyDBProxyTargetGroupInput))
     client.modify_db_proxy_target_group(_request(ModifyDBProxyTargetGroupInputDict))
-    client.modify_db_recommendation(recommendation_id=_)
+    client.modify_db_recommendation()
     client.modify_db_recommendation(**_request(ModifyDBRecommendationInputDict))
     client.modify_db_recommendation(_request(ModifyDBRecommendationInput))
     client.modify_db_recommendation(_request(ModifyDBRecommendationInputDict))
-    client.modify_db_shard_group(db_shard_group_identifier=_)
+    client.modify_db_shard_group()
     client.modify_db_shard_group(**_request(ModifyDBShardGroupInputDict))
     client.modify_db_shard_group(_request(ModifyDBShardGroupInput))
     client.modify_db_shard_group(_request(ModifyDBShardGroupInputDict))
-    client.modify_db_snapshot(db_snapshot_identifier=_)
+    client.modify_db_snapshot()
     client.modify_db_snapshot(**_request(ModifyDBSnapshotInputDict))
     client.modify_db_snapshot(_request(ModifyDBSnapshotInput))
     client.modify_db_snapshot(_request(ModifyDBSnapshotInputDict))
-    client.modify_db_snapshot_attribute(db_snapshot_identifier=_, attribute_name=_)
+    client.modify_db_snapshot_attribute()
     client.modify_db_snapshot_attribute(**_request(ModifyDBSnapshotAttributeInputDict))
     client.modify_db_snapshot_attribute(_request(ModifyDBSnapshotAttributeInput))
     client.modify_db_snapshot_attribute(_request(ModifyDBSnapshotAttributeInputDict))
-    client.modify_db_subnet_group(db_subnet_group_name=_, subnet_ids=_)
+    client.modify_db_subnet_group()
     client.modify_db_subnet_group(**_request(ModifyDBSubnetGroupInputDict))
     client.modify_db_subnet_group(_request(ModifyDBSubnetGroupInput))
     client.modify_db_subnet_group(_request(ModifyDBSubnetGroupInputDict))
-    client.modify_event_subscription(subscription_name=_)
+    client.modify_event_subscription()
     client.modify_event_subscription(**_request(ModifyEventSubscriptionInputDict))
     client.modify_event_subscription(_request(ModifyEventSubscriptionInput))
     client.modify_event_subscription(_request(ModifyEventSubscriptionInputDict))
-    client.modify_global_cluster(global_cluster_identifier=_)
+    client.modify_global_cluster()
     client.modify_global_cluster(**_request(ModifyGlobalClusterInputDict))
     client.modify_global_cluster(_request(ModifyGlobalClusterInput))
     client.modify_global_cluster(_request(ModifyGlobalClusterInputDict))
-    client.modify_integration(integration_identifier=_)
+    client.modify_integration()
     client.modify_integration(**_request(ModifyIntegrationInputDict))
     client.modify_integration(_request(ModifyIntegrationInput))
     client.modify_integration(_request(ModifyIntegrationInputDict))
-    client.modify_option_group(option_group_name=_)
+    client.modify_option_group()
     client.modify_option_group(**_request(ModifyOptionGroupInputDict))
     client.modify_option_group(_request(ModifyOptionGroupInput))
     client.modify_option_group(_request(ModifyOptionGroupInputDict))
-    client.modify_tenant_database(db_instance_identifier=_, tenant_db_name=_)
+    client.modify_tenant_database()
     client.modify_tenant_database(**_request(ModifyTenantDatabaseInputDict))
     client.modify_tenant_database(_request(ModifyTenantDatabaseInput))
     client.modify_tenant_database(_request(ModifyTenantDatabaseInputDict))
@@ -4058,11 +3700,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.move_data_group(**_request(MoveDataGroupInputDict))
     client.move_data_group(_request(MoveDataGroupInput))
     client.move_data_group(_request(MoveDataGroupInputDict))
-    client.promote_read_replica(db_instance_identifier=_)
+    client.promote_read_replica()
     client.promote_read_replica(**_request(PromoteReadReplicaInputDict))
     client.promote_read_replica(_request(PromoteReadReplicaInput))
     client.promote_read_replica(_request(PromoteReadReplicaInputDict))
-    client.promote_read_replica_db_cluster(db_cluster_identifier=_)
+    client.promote_read_replica_db_cluster()
     client.promote_read_replica_db_cluster(
         **_request(PromoteReadReplicaDBClusterInputDict)
     )
@@ -4070,7 +3712,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.promote_read_replica_db_cluster(
         _request(PromoteReadReplicaDBClusterInputDict)
     )
-    client.purchase_reserved_db_instances_offering(reserved_db_instances_offering_id=_)
+    client.purchase_reserved_db_instances_offering()
     client.purchase_reserved_db_instances_offering(
         **_request(PurchaseReservedDBInstancesOfferingInputDict)
     )
@@ -4080,19 +3722,19 @@ def check_sync_calls(client: RDSClient) -> None:
     client.purchase_reserved_db_instances_offering(
         _request(PurchaseReservedDBInstancesOfferingInputDict)
     )
-    client.reboot_db_cluster(db_cluster_identifier=_)
+    client.reboot_db_cluster()
     client.reboot_db_cluster(**_request(RebootDBClusterInputDict))
     client.reboot_db_cluster(_request(RebootDBClusterInput))
     client.reboot_db_cluster(_request(RebootDBClusterInputDict))
-    client.reboot_db_instance(db_instance_identifier=_)
+    client.reboot_db_instance()
     client.reboot_db_instance(**_request(RebootDBInstanceInputDict))
     client.reboot_db_instance(_request(RebootDBInstanceInput))
     client.reboot_db_instance(_request(RebootDBInstanceInputDict))
-    client.reboot_db_shard_group(db_shard_group_identifier=_)
+    client.reboot_db_shard_group()
     client.reboot_db_shard_group(**_request(RebootDBShardGroupInputDict))
     client.reboot_db_shard_group(_request(RebootDBShardGroupInput))
     client.reboot_db_shard_group(_request(RebootDBShardGroupInputDict))
-    client.register_db_proxy_targets(db_proxy_name=_)
+    client.register_db_proxy_targets()
     client.register_db_proxy_targets(**_request(RegisterDBProxyTargetsInputDict))
     client.register_db_proxy_targets(_request(RegisterDBProxyTargetsInput))
     client.register_db_proxy_targets(_request(RegisterDBProxyTargetsInputDict))
@@ -4108,25 +3750,19 @@ def check_sync_calls(client: RDSClient) -> None:
     client.remove_db_cluster_from_db_cluster_group(
         _request(RemoveDBClusterFromDBClusterGroupInputDict)
     )
-    client.remove_from_global_cluster(
-        global_cluster_identifier=_, db_cluster_identifier=_
-    )
+    client.remove_from_global_cluster()
     client.remove_from_global_cluster(**_request(RemoveFromGlobalClusterInputDict))
     client.remove_from_global_cluster(_request(RemoveFromGlobalClusterInput))
     client.remove_from_global_cluster(_request(RemoveFromGlobalClusterInputDict))
-    client.remove_role_from_db_cluster(db_cluster_identifier=_, role_arn=_)
+    client.remove_role_from_db_cluster()
     client.remove_role_from_db_cluster(**_request(RemoveRoleFromDBClusterInputDict))
     client.remove_role_from_db_cluster(_request(RemoveRoleFromDBClusterInput))
     client.remove_role_from_db_cluster(_request(RemoveRoleFromDBClusterInputDict))
-    client.remove_role_from_db_instance(
-        db_instance_identifier=_, role_arn=_, feature_name=_
-    )
+    client.remove_role_from_db_instance()
     client.remove_role_from_db_instance(**_request(RemoveRoleFromDBInstanceInputDict))
     client.remove_role_from_db_instance(_request(RemoveRoleFromDBInstanceInput))
     client.remove_role_from_db_instance(_request(RemoveRoleFromDBInstanceInputDict))
-    client.remove_source_identifier_from_subscription(
-        subscription_name=_, source_identifier=_
-    )
+    client.remove_source_identifier_from_subscription()
     client.remove_source_identifier_from_subscription(
         **_request(RemoveSourceIdentifierFromSubscriptionInputDict)
     )
@@ -4136,11 +3772,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.remove_source_identifier_from_subscription(
         _request(RemoveSourceIdentifierFromSubscriptionInputDict)
     )
-    client.remove_tags_from_resource(resource_name=_, tag_keys=_)
+    client.remove_tags_from_resource()
     client.remove_tags_from_resource(**_request(RemoveTagsFromResourceInputDict))
     client.remove_tags_from_resource(_request(RemoveTagsFromResourceInput))
     client.remove_tags_from_resource(_request(RemoveTagsFromResourceInputDict))
-    client.reset_db_cluster_parameter_group(db_cluster_parameter_group_name=_)
+    client.reset_db_cluster_parameter_group()
     client.reset_db_cluster_parameter_group(
         **_request(ResetDBClusterParameterGroupInputDict)
     )
@@ -4148,25 +3784,15 @@ def check_sync_calls(client: RDSClient) -> None:
     client.reset_db_cluster_parameter_group(
         _request(ResetDBClusterParameterGroupInputDict)
     )
-    client.reset_db_parameter_group(db_parameter_group_name=_)
+    client.reset_db_parameter_group()
     client.reset_db_parameter_group(**_request(ResetDBParameterGroupInputDict))
     client.reset_db_parameter_group(_request(ResetDBParameterGroupInput))
     client.reset_db_parameter_group(_request(ResetDBParameterGroupInputDict))
-    client.restore_db_cluster_from_s3(
-        db_cluster_identifier=_,
-        engine=_,
-        master_username=_,
-        source_engine=_,
-        source_engine_version=_,
-        s3_bucket_name=_,
-        s3_ingestion_role_arn=_,
-    )
+    client.restore_db_cluster_from_s3()
     client.restore_db_cluster_from_s3(**_request(RestoreDBClusterFromS3InputDict))
     client.restore_db_cluster_from_s3(_request(RestoreDBClusterFromS3Input))
     client.restore_db_cluster_from_s3(_request(RestoreDBClusterFromS3InputDict))
-    client.restore_db_cluster_from_snapshot(
-        db_cluster_identifier=_, snapshot_identifier=_, engine=_
-    )
+    client.restore_db_cluster_from_snapshot()
     client.restore_db_cluster_from_snapshot(
         **_request(RestoreDBClusterFromSnapshotInputDict)
     )
@@ -4196,7 +3822,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.restore_db_cluster_group_to_point_in_time(
         _request(RestoreDBClusterGroupToPointInTimeInputDict)
     )
-    client.restore_db_cluster_to_point_in_time(db_cluster_identifier=_)
+    client.restore_db_cluster_to_point_in_time()
     client.restore_db_cluster_to_point_in_time(
         **_request(RestoreDBClusterToPointInTimeInputDict)
     )
@@ -4206,7 +3832,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.restore_db_cluster_to_point_in_time(
         _request(RestoreDBClusterToPointInTimeInputDict)
     )
-    client.restore_db_instance_from_db_snapshot(db_instance_identifier=_)
+    client.restore_db_instance_from_db_snapshot()
     client.restore_db_instance_from_db_snapshot(
         **_request(RestoreDBInstanceFromDBSnapshotInputDict)
     )
@@ -4216,19 +3842,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.restore_db_instance_from_db_snapshot(
         _request(RestoreDBInstanceFromDBSnapshotInputDict)
     )
-    client.restore_db_instance_from_s3(
-        db_instance_identifier=_,
-        db_instance_class=_,
-        engine=_,
-        source_engine=_,
-        source_engine_version=_,
-        s3_bucket_name=_,
-        s3_ingestion_role_arn=_,
-    )
+    client.restore_db_instance_from_s3()
     client.restore_db_instance_from_s3(**_request(RestoreDBInstanceFromS3InputDict))
     client.restore_db_instance_from_s3(_request(RestoreDBInstanceFromS3Input))
     client.restore_db_instance_from_s3(_request(RestoreDBInstanceFromS3InputDict))
-    client.restore_db_instance_to_point_in_time(target_db_instance_identifier=_)
+    client.restore_db_instance_to_point_in_time()
     client.restore_db_instance_to_point_in_time(
         **_request(RestoreDBInstanceToPointInTimeInputDict)
     )
@@ -4242,7 +3860,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.resync_integration(**_request(ResyncIntegrationInputDict))
     client.resync_integration(_request(ResyncIntegrationInput))
     client.resync_integration(_request(ResyncIntegrationInputDict))
-    client.revoke_db_security_group_ingress(db_security_group_name=_)
+    client.revoke_db_security_group_ingress()
     client.revoke_db_security_group_ingress(
         **_request(RevokeDBSecurityGroupIngressInputDict)
     )
@@ -4250,19 +3868,19 @@ def check_sync_calls(client: RDSClient) -> None:
     client.revoke_db_security_group_ingress(
         _request(RevokeDBSecurityGroupIngressInputDict)
     )
-    client.start_activity_stream(resource_arn=_, mode=_, kms_key_id=_)
+    client.start_activity_stream()
     client.start_activity_stream(**_request(StartActivityStreamInputDict))
     client.start_activity_stream(_request(StartActivityStreamInput))
     client.start_activity_stream(_request(StartActivityStreamInputDict))
-    client.start_db_cluster(db_cluster_identifier=_)
+    client.start_db_cluster()
     client.start_db_cluster(**_request(StartDBClusterInputDict))
     client.start_db_cluster(_request(StartDBClusterInput))
     client.start_db_cluster(_request(StartDBClusterInputDict))
-    client.start_db_instance(db_instance_identifier=_)
+    client.start_db_instance()
     client.start_db_instance(**_request(StartDBInstanceInputDict))
     client.start_db_instance(_request(StartDBInstanceInput))
     client.start_db_instance(_request(StartDBInstanceInputDict))
-    client.start_db_instance_automated_backups_replication(source_db_instance_arn=_)
+    client.start_db_instance_automated_backups_replication()
     client.start_db_instance_automated_backups_replication(
         **_request(StartDBInstanceAutomatedBackupsReplicationInputDict)
     )
@@ -4272,29 +3890,23 @@ def check_sync_calls(client: RDSClient) -> None:
     client.start_db_instance_automated_backups_replication(
         _request(StartDBInstanceAutomatedBackupsReplicationInputDict)
     )
-    client.start_export_task(
-        export_task_identifier=_,
-        source_arn=_,
-        s3_bucket_name=_,
-        iam_role_arn=_,
-        kms_key_id=_,
-    )
+    client.start_export_task()
     client.start_export_task(**_request(StartExportTaskInputDict))
     client.start_export_task(_request(StartExportTaskInput))
     client.start_export_task(_request(StartExportTaskInputDict))
-    client.stop_activity_stream(resource_arn=_)
+    client.stop_activity_stream()
     client.stop_activity_stream(**_request(StopActivityStreamInputDict))
     client.stop_activity_stream(_request(StopActivityStreamInput))
     client.stop_activity_stream(_request(StopActivityStreamInputDict))
-    client.stop_db_cluster(db_cluster_identifier=_)
+    client.stop_db_cluster()
     client.stop_db_cluster(**_request(StopDBClusterInputDict))
     client.stop_db_cluster(_request(StopDBClusterInput))
     client.stop_db_cluster(_request(StopDBClusterInputDict))
-    client.stop_db_instance(db_instance_identifier=_)
+    client.stop_db_instance()
     client.stop_db_instance(**_request(StopDBInstanceInputDict))
     client.stop_db_instance(_request(StopDBInstanceInput))
     client.stop_db_instance(_request(StopDBInstanceInputDict))
-    client.stop_db_instance_automated_backups_replication(source_db_instance_arn=_)
+    client.stop_db_instance_automated_backups_replication()
     client.stop_db_instance_automated_backups_replication(
         **_request(StopDBInstanceAutomatedBackupsReplicationInputDict)
     )
@@ -4304,7 +3916,7 @@ def check_sync_calls(client: RDSClient) -> None:
     client.stop_db_instance_automated_backups_replication(
         _request(StopDBInstanceAutomatedBackupsReplicationInputDict)
     )
-    client.switchover_blue_green_deployment(blue_green_deployment_identifier=_)
+    client.switchover_blue_green_deployment()
     client.switchover_blue_green_deployment(
         **_request(SwitchoverBlueGreenDeploymentInputDict)
     )
@@ -4314,13 +3926,11 @@ def check_sync_calls(client: RDSClient) -> None:
     client.switchover_blue_green_deployment(
         _request(SwitchoverBlueGreenDeploymentInputDict)
     )
-    client.switchover_global_cluster(
-        global_cluster_identifier=_, target_db_cluster_identifier=_
-    )
+    client.switchover_global_cluster()
     client.switchover_global_cluster(**_request(SwitchoverGlobalClusterInputDict))
     client.switchover_global_cluster(_request(SwitchoverGlobalClusterInput))
     client.switchover_global_cluster(_request(SwitchoverGlobalClusterInputDict))
-    client.switchover_read_replica(db_instance_identifier=_)
+    client.switchover_read_replica()
     client.switchover_read_replica(**_request(SwitchoverReadReplicaInputDict))
     client.switchover_read_replica(_request(SwitchoverReadReplicaInput))
     client.switchover_read_replica(_request(SwitchoverReadReplicaInputDict))

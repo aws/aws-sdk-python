@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -1221,13 +1221,13 @@ class PcxFlexCostAllocationPolicyDocument(_SerdeShape):
 class PcxFlexCostAllocationPolicyDocumentDict(TypedDict, total=False):
     """Dictionary form of `PcxFlexCostAllocationPolicyDocument`."""
 
-    reporting_granularity: Required[Sequence[str]]
+    reporting_granularity: Sequence[str] | None
     """
     The resource granularity level at which networking costs are allocated.
     This parameter is required. Specify exactly one value. Valid values are
     `eni`, `ec2`, `subnet`, `vpc`, `account`, `peering-id`, and `cidr`.
     """
-    dimensions: Required[Sequence[str]]
+    dimensions: Sequence[str] | None
     """
     The cost dimensions to report. This parameter is required. The only
     valid value is `data-transfer`.
@@ -2432,7 +2432,7 @@ class ProvisionByoipCidrInput(_SerdeShape):
 class ProvisionByoipCidrInputDict(TypedDict, total=False):
     """Dictionary form of `ProvisionByoipCidrInput`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """
     The public IPv4 or IPv6 address range, in CIDR notation. The most
     specific IPv4 prefix that you can specify is /24. The most specific IPv6
@@ -2552,13 +2552,13 @@ class ProvisionIpamByoasnInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """An IPAM ID."""
-    asn: Required[str]
+    asn: str | None
     """A public 2-byte or 4-byte ASN."""
-    asn_authorization_context: Required[
-        AsnAuthorizationContext | AsnAuthorizationContextDict
-    ]
+    asn_authorization_context: (
+        AsnAuthorizationContext | AsnAuthorizationContextDict | None
+    )
     """An ASN authorization context."""
 
 @dataclass(kw_only=True)
@@ -2638,7 +2638,7 @@ class ProvisionIpamPoolCidrInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the IPAM pool to which you want to assign a CIDR."""
     cidr: str | None
     """
@@ -2736,11 +2736,11 @@ class ProvisionPublicIpv4PoolCidrInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the IPAM pool you would like to use to allocate this CIDR."""
-    pool_id: Required[str]
+    pool_id: str | None
     """The ID of the public IPv4 pool you would like to use for this CIDR."""
-    netmask_length: Required[int]
+    netmask_length: int | None
     """
     The netmask length of the CIDR you would like to allocate to the public
     IPv4 pool. The least specific netmask length you can define is 24.
@@ -2907,9 +2907,9 @@ class PurchaseCapacityBlockExtensionInput(_SerdeShape):
 class PurchaseCapacityBlockExtensionInputDict(TypedDict, total=False):
     """Dictionary form of `PurchaseCapacityBlockExtensionInput`."""
 
-    capacity_block_extension_offering_id: Required[str]
+    capacity_block_extension_offering_id: str | None
     """The ID of the Capacity Block extension offering to purchase."""
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity reservation to be extended."""
     dry_run: bool | None
     """
@@ -2963,9 +2963,9 @@ class PurchaseCapacityBlockInputDict(TypedDict, total=False):
     """
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the Capacity Block during launch."""
-    capacity_block_offering_id: Required[str]
+    capacity_block_offering_id: str | None
     """The ID of the Capacity Block offering."""
-    instance_platform: Required[str]
+    instance_platform: str | None
     """The type of operating system for which to reserve capacity."""
 
 @dataclass(kw_only=True)
@@ -3041,7 +3041,7 @@ class PurchaseHostReservationInputDict(TypedDict, total=False):
     `totalHourlyPrice` amounts are specified. At this time, the only
     supported currency is `USD`.
     """
-    host_id_set: Required[Sequence[str]]
+    host_id_set: Sequence[str] | None
     """
     The IDs of the Dedicated Hosts with which the reservation will be
     associated.
@@ -3056,7 +3056,7 @@ class PurchaseHostReservationInputDict(TypedDict, total=False):
     the only supported currency is `USD`. For example, to indicate a limit
     price of USD 100, specify 100.00.
     """
-    offering_id: Required[str]
+    offering_id: str | None
     """The ID of the offering."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the Dedicated Host Reservation during purchase."""
@@ -3106,9 +3106,9 @@ class PurchaseRequest(_SerdeShape):
 class PurchaseRequestDict(TypedDict, total=False):
     """Dictionary form of `PurchaseRequest`."""
 
-    instance_count: Required[int]
+    instance_count: int | None
     """The number of instances."""
-    purchase_token: Required[str]
+    purchase_token: str | None
     """The purchase token."""
 
 @dataclass(kw_only=True)
@@ -3141,9 +3141,9 @@ class PurchaseReservedInstancesOfferingInput(_SerdeShape):
 class PurchaseReservedInstancesOfferingInputDict(TypedDict, total=False):
     """Dictionary form of `PurchaseReservedInstancesOfferingInput`."""
 
-    instance_count: Required[int]
+    instance_count: int | None
     """The number of Reserved Instances to purchase."""
-    reserved_instances_offering_id: Required[str]
+    reserved_instances_offering_id: str | None
     """The ID of the Reserved Instance offering to purchase."""
     purchase_time: datetime | None
     """
@@ -3224,7 +3224,7 @@ class PurchaseScheduledInstancesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    purchase_requests: Required[Sequence[PurchaseRequest | PurchaseRequestDict]]
+    purchase_requests: Sequence[PurchaseRequest | PurchaseRequestDict] | None
     """The purchase requests."""
 
 @dataclass(kw_only=True)
@@ -3258,7 +3258,7 @@ class RebootInstancesInput(_SerdeShape):
 class RebootInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `RebootInstancesInput`."""
 
-    instance_ids: Required[Sequence[str]]
+    instance_ids: Sequence[str] | None
     """The instance IDs."""
     dry_run: bool | None
     """
@@ -3660,7 +3660,7 @@ class RegisterImageInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    name: Required[str]
+    name: str | None
     """
     A name for your AMI.
 
@@ -3764,9 +3764,11 @@ class RegisterInstanceEventNotificationAttributesInputDict(TypedDict, total=Fals
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_tag_attribute: Required[
-        RegisterInstanceTagAttributeRequest | RegisterInstanceTagAttributeRequestDict
-    ]
+    instance_tag_attribute: (
+        RegisterInstanceTagAttributeRequest
+        | RegisterInstanceTagAttributeRequestDict
+        | None
+    )
     """Information about the tag keys to register."""
 
 @dataclass(kw_only=True)
@@ -3841,11 +3843,11 @@ class RegisterTransitGatewayMulticastGroupMembersInput(_SerdeShape):
 class RegisterTransitGatewayMulticastGroupMembersInputDict(TypedDict, total=False):
     """Dictionary form of `RegisterTransitGatewayMulticastGroupMembersInput`."""
 
-    transit_gateway_multicast_domain_id: Required[str]
+    transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
     group_ip_address: str | None
     """The IP address assigned to the transit gateway multicast group."""
-    network_interface_ids: Required[Sequence[str]]
+    network_interface_ids: Sequence[str] | None
     """
     The group members' network interface IDs to register with the transit
     gateway multicast group.
@@ -3907,11 +3909,11 @@ class RegisterTransitGatewayMulticastGroupSourcesInput(_SerdeShape):
 class RegisterTransitGatewayMulticastGroupSourcesInputDict(TypedDict, total=False):
     """Dictionary form of `RegisterTransitGatewayMulticastGroupSourcesInput`."""
 
-    transit_gateway_multicast_domain_id: Required[str]
+    transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
     group_ip_address: str | None
     """The IP address assigned to the transit gateway multicast group."""
-    network_interface_ids: Required[Sequence[str]]
+    network_interface_ids: Sequence[str] | None
     """
     The group sources' network interface IDs to register with the transit
     gateway multicast group.
@@ -3967,7 +3969,7 @@ class RejectCapacityReservationBillingOwnershipInputDict(TypedDict, total=False)
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation for which to reject the request."""
 
 @dataclass(kw_only=True)
@@ -4001,7 +4003,7 @@ class RejectTransitGatewayClientVpnAttachmentInput(_SerdeShape):
 class RejectTransitGatewayClientVpnAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `RejectTransitGatewayClientVpnAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the Transit Gateway attachment."""
     dry_run: bool | None
     """
@@ -4105,7 +4107,7 @@ class RejectTransitGatewayPeeringAttachmentInput(_SerdeShape):
 class RejectTransitGatewayPeeringAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `RejectTransitGatewayPeeringAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the transit gateway peering attachment."""
     dry_run: bool | None
     """
@@ -4146,7 +4148,7 @@ class RejectTransitGatewaySseConnectAttachmentInput(_SerdeShape):
 class RejectTransitGatewaySseConnectAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `RejectTransitGatewaySseConnectAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the SSE Connect attachment to reject."""
     dry_run: bool | None
     """
@@ -4187,7 +4189,7 @@ class RejectTransitGatewayVpcAttachmentInput(_SerdeShape):
 class RejectTransitGatewayVpcAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `RejectTransitGatewayVpcAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
     dry_run: bool | None
     """
@@ -4250,9 +4252,9 @@ class RejectVpcEndpointConnectionsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    service_id: Required[str]
+    service_id: str | None
     """The ID of the service."""
-    vpc_endpoint_ids: Required[Sequence[str]]
+    vpc_endpoint_ids: Sequence[str] | None
     """
     The IDs of the VPC endpoints.
 
@@ -4306,7 +4308,7 @@ class RejectVpcPeeringConnectionInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_peering_connection_id: Required[str]
+    vpc_peering_connection_id: str | None
     """The ID of the VPC peering connection."""
 
 @dataclass(kw_only=True)
@@ -4392,7 +4394,7 @@ class ReleaseHostsInput(_SerdeShape):
 class ReleaseHostsInputDict(TypedDict, total=False):
     """Dictionary form of `ReleaseHostsInput`."""
 
-    host_ids: Required[Sequence[str]]
+    host_ids: Sequence[str] | None
     """The IDs of the Dedicated Hosts to release."""
 
 @dataclass(kw_only=True)
@@ -4445,14 +4447,14 @@ class ReleaseIpamPoolAllocationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """
     The ID of the IPAM pool which contains the allocation you want to
     release.
     """
-    cidr: Required[str]
+    cidr: str | None
     """The CIDR of the allocation you want to release."""
-    ipam_pool_allocation_id: Required[str]
+    ipam_pool_allocation_id: str | None
     """The ID of the allocation."""
 
 @dataclass(kw_only=True)
@@ -4581,7 +4583,7 @@ class RemovePrefixListEntry(_SerdeShape):
 class RemovePrefixListEntryDict(TypedDict, total=False):
     """Dictionary form of `RemovePrefixListEntry`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """The CIDR block."""
 
 @dataclass(kw_only=True)
@@ -4596,11 +4598,11 @@ class ReplaceIamInstanceProfileAssociationInput(_SerdeShape):
 class ReplaceIamInstanceProfileAssociationInputDict(TypedDict, total=False):
     """Dictionary form of `ReplaceIamInstanceProfileAssociationInput`."""
 
-    iam_instance_profile: Required[
-        IamInstanceProfileSpecification | IamInstanceProfileSpecificationDict
-    ]
+    iam_instance_profile: (
+        IamInstanceProfileSpecification | IamInstanceProfileSpecificationDict | None
+    )
     """The IAM instance profile."""
-    association_id: Required[str]
+    association_id: str | None
     """The ID of the existing IAM instance profile association."""
 
 @dataclass(kw_only=True)
@@ -4694,7 +4696,7 @@ class ReplaceImageInstanceTypeSpecificationInput(_SerdeShape):
 class ReplaceImageInstanceTypeSpecificationInputDict(TypedDict, total=False):
     """Dictionary form of `ReplaceImageInstanceTypeSpecificationInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     instance_type_specification: (
         InstanceTypeSpecificationRequest | InstanceTypeSpecificationRequestDict | None
@@ -4758,12 +4760,12 @@ class ReplaceNetworkAclAssociationInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    association_id: Required[str]
+    association_id: str | None
     """
     The ID of the current association between the original network ACL and
     the subnet.
     """
-    network_acl_id: Required[str]
+    network_acl_id: str | None
     """The ID of the new network ACL to associate with the subnet."""
 
 @dataclass(kw_only=True)
@@ -4845,11 +4847,11 @@ class ReplaceNetworkAclEntryInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_acl_id: Required[str]
+    network_acl_id: str | None
     """The ID of the ACL."""
-    rule_number: Required[int]
+    rule_number: int | None
     """The rule number of the entry to replace."""
-    protocol: Required[str]
+    protocol: str | None
     """
     The protocol number. A value of \"-1\" means all protocols. If you
     specify \"-1\" or a protocol number other than \"6\" (TCP), \"17\"
@@ -4860,9 +4862,9 @@ class ReplaceNetworkAclEntryInputDict(TypedDict, total=False):
     specify protocol \"58\" (ICMPv6) and specify an IPv6 CIDR block, you
     must specify an ICMP type and code.
     """
-    rule_action: Required[str]
+    rule_action: str | None
     """Indicates whether to allow or deny the traffic that matches the rule."""
-    egress: Required[bool]
+    egress: bool | None
     """
     Indicates whether to replace the egress rule.
 
@@ -5049,7 +5051,7 @@ class ReplaceRouteInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the route table."""
     destination_cidr_block: str | None
     """
@@ -5112,9 +5114,9 @@ class ReplaceRouteTableAssociationInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    association_id: Required[str]
+    association_id: str | None
     """The association ID."""
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the new route table to associate with the subnet."""
 
 @dataclass(kw_only=True)
@@ -5159,12 +5161,12 @@ class ReplaceTransitGatewayRouteInput(_SerdeShape):
 class ReplaceTransitGatewayRouteInputDict(TypedDict, total=False):
     """Dictionary form of `ReplaceTransitGatewayRouteInput`."""
 
-    destination_cidr_block: Required[str]
+    destination_cidr_block: str | None
     """
     The CIDR range used for the destination match. Routing decisions are
     based on the most specific match.
     """
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the route table."""
     transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
@@ -5213,9 +5215,9 @@ class ReplaceVpnTunnelInput(_SerdeShape):
 class ReplaceVpnTunnelInputDict(TypedDict, total=False):
     """Dictionary form of `ReplaceVpnTunnelInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the Site-to-Site VPN connection."""
-    vpn_tunnel_outside_ip_address: Required[str]
+    vpn_tunnel_outside_ip_address: str | None
     """The external IP address of the VPN tunnel."""
     apply_pending_maintenance: bool | None
     """Trigger pending tunnel endpoint maintenance."""
@@ -5316,15 +5318,15 @@ class ReportInstanceStatusInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instances: Required[Sequence[str]]
+    instances: Sequence[str] | None
     """The instances."""
-    status: Required[str]
+    status: str | None
     """The status of all instances listed."""
     start_time: datetime | None
     """The time at which the reported instance health state began."""
     end_time: datetime | None
     """The time at which the reported instance health state ended."""
-    reason_codes: Required[Sequence[str]]
+    reason_codes: Sequence[str] | None
     """
     The reason codes that describe the health state of your instance.
 
@@ -6143,9 +6145,9 @@ class RequestSpotFleetInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    spot_fleet_request_config: Required[
-        SpotFleetRequestConfigData | SpotFleetRequestConfigDataDict
-    ]
+    spot_fleet_request_config: (
+        SpotFleetRequestConfigData | SpotFleetRequestConfigDataDict | None
+    )
     """The configuration for the Spot Fleet request."""
 
 @dataclass(kw_only=True)
@@ -7200,9 +7202,9 @@ class ResetAddressAttributeInput(_SerdeShape):
 class ResetAddressAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `ResetAddressAttributeInput`."""
 
-    allocation_id: Required[str]
+    allocation_id: str | None
     """[EC2-VPC] The allocation ID."""
-    attribute: Required[str]
+    attribute: str | None
     """The attribute of the IP address."""
     dry_run: bool | None
     """
@@ -7292,7 +7294,7 @@ class ResetFpgaImageAttributeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    fpga_image_id: Required[str]
+    fpga_image_id: str | None
     """The ID of the AFI."""
     attribute: str | None
     """The attribute."""
@@ -7336,12 +7338,12 @@ class ResetImageAttributeInput(_SerdeShape):
 class ResetImageAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `ResetImageAttributeInput`."""
 
-    attribute: Required[str]
+    attribute: str | None
     """
     The attribute to reset (currently you can only reset the launch
     permission attribute).
     """
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     dry_run: bool | None
     """
@@ -7398,9 +7400,9 @@ class ResetInstanceAttributeInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
-    attribute: Required[str]
+    attribute: str | None
     """
     The attribute to reset.
 
@@ -7447,7 +7449,7 @@ class ResetNetworkInterfaceAttributeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     source_dest_check: str | None
     """The source/destination checking attribute. Resets the value to `true`."""
@@ -7486,12 +7488,12 @@ class ResetSnapshotAttributeInput(_SerdeShape):
 class ResetSnapshotAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `ResetSnapshotAttributeInput`."""
 
-    attribute: Required[str]
+    attribute: str | None
     """
     The attribute to reset. Currently, only the attribute for permission to
     create volumes can be reset.
     """
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the snapshot."""
     dry_run: bool | None
     """

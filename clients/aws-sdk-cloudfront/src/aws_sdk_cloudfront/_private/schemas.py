@@ -110,6 +110,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CACHE_POLICY_SUMMARY_LIST",
         "CACHE_POLICY_LIST",
         "CACHE_TAG_CONFIG",
+        "CANNOT_CHANGE_IMMUTABLE_PUBLIC_KEY_FIELDS",
         "CANNOT_DELETE_ENTITY_WHILE_IN_USE",
         "NO_SUCH_CACHE_POLICY",
         "NO_SUCH_FIELD_LEVEL_ENCRYPTION_CONFIG",
@@ -129,10 +130,8 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "TRUST_STORE",
         "NO_SUCH_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY",
         "RESOURCE_IN_USE",
-        "NO_SUCH_RESOURCE",
     ),
     (
-        "CANNOT_CHANGE_IMMUTABLE_PUBLIC_KEY_FIELDS",
         "CANNOT_UPDATE_ENTITY_WHILE_IN_USE",
         "CERTIFICATE",
         "CERTIFICATE_SOURCE",
@@ -878,6 +877,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "LIST_KEY_GROUPS",
     ),
     (
+        "NO_SUCH_RESOURCE",
         "KEY_GROUP_SUMMARY",
         "KEY_GROUP_SUMMARY_LIST",
         "KEY_GROUP_LIST",

@@ -28,7 +28,6 @@ _C = "Code"
 _co = "code"
 _Me = "Message"
 _mes = "message"
-_TGRTI = "TransitGatewayRouteTableId"
 _TGVA = "TransitGatewayVpcAttachment"
 _VI = "VpcId"
 _tGVA = "transitGatewayVpcAttachment"
@@ -43,8 +42,6 @@ _vPCI = "vpcPeeringConnectionId"
 _ICB = "Ipv6CidrBlock"
 _Ci = "Cidr"
 _ci = "cidr"
-_TGRT = "TransitGatewayRouteTable"
-_tGRT = "transitGatewayRouteTable"
 _Asn = "Asn"
 _asn = "asn"
 _SMt = "StatusMessage"
@@ -127,11 +124,6 @@ _VCI = "VpnConcentratorId"
 _VCIp = "VpnConnectionId"
 _RCe = "ReturnCode"
 _rC = "returnCode"
-_DTGRTI = "DeleteTransitGatewayRouteTableInput"
-_cDTGRTR = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableRequest"
-_DTGRTO = "DeleteTransitGatewayRouteTableOutput"
-_cDTGRTRo = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableResult"
-_DTGRT = "DeleteTransitGatewayRouteTable"
 _DTGRTAI = "DeleteTransitGatewayRouteTableAnnouncementInput"
 _cDTGRTAR = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableAnnouncementRequest"
 _DTGRTAO = "DeleteTransitGatewayRouteTableAnnouncementOutput"
@@ -339,6 +331,7 @@ _DIENAO = "DeregisterInstanceEventNotificationAttributesOutput"
 _cDIENARo = "com.amazonaws.ec2#DeregisterInstanceEventNotificationAttributesResult"
 _iTA = "instanceTagAttribute"
 _DIENA = "DeregisterInstanceEventNotificationAttributes"
+_TGNIIL = "TransitGatewayNetworkInterfaceIdList"
 _DTGMGMI = "DeregisterTransitGatewayMulticastGroupMembersInput"
 _cDTGMGMR = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupMembersRequest"
 _GIA = "GroupIpAddress"
@@ -351,37 +344,13 @@ _cDTGMGMRo = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupMembersRes
 _DMGM = "DeregisteredMulticastGroupMembers"
 _dMGM = "deregisteredMulticastGroupMembers"
 _DTGMGM = "DeregisterTransitGatewayMulticastGroupMembers"
-
-DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DTGRTI,
-    {_sSI: _cDTGRTR, _sm: None},
-    (_TGRTI, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DTGRTO,
-    {_sSI: _cDTGRTRo, _smit: None},
-    (_TGRT,),
-    ((lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE, {_aQN: _TGRT, _sN: _tGRT}),),
-)
-
-DELETE_TRANSIT_GATEWAY_ROUTE_TABLE: StaticOperationSchema = (
-    23,
-    n0,
-    _DTGRT,
-    0,
-    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_INPUT,
-    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_OUTPUT,
-    (),
-)
+_DTGMGSI = "DeregisterTransitGatewayMulticastGroupSourcesInput"
+_cDTGMGSR = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupSourcesRequest"
+_DTGMGSO = "DeregisterTransitGatewayMulticastGroupSourcesOutput"
+_cDTGMGSRo = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupSourcesResult"
+_DMGS = "DeregisteredMulticastGroupSources"
+_dMGS = "deregisteredMulticastGroupSources"
+_DTGMGS = "DeregisterTransitGatewayMulticastGroupSources"
 
 DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_INPUT: StaticSchema = (
     18,
@@ -1546,6 +1515,15 @@ INSTANCE_TAG_NOTIFICATION_ATTRIBUTE: StaticSchema = (
     ),
 )
 
+TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _TGNIIL,
+    0,
+    (_me,),
+    ((lambda: schemas.NETWORK_INTERFACE_ID, {_sN: _i}),),
+)
+
 DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS_INPUT: StaticSchema = (
     18,
     n0,
@@ -1555,7 +1533,7 @@ DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS_INPUT: StaticSchema = (
     (
         (lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN_ID, 0),
         (lambda: schemas.STRING, 0),
-        (lambda: schemas.TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST, 0),
+        (TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -1595,4 +1573,42 @@ TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_MEMBERS: StaticSchema = (
         (lambda: schemas.VALUE_STRING_LIST, {_aQN: _DNIIe, _sN: _dNII}),
         (lambda: schemas.STRING, {_aQN: _GIA, _sN: _gIA}),
     ),
+)
+
+DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGMGSI,
+    {_sSI: _cDTGMGSR, _sm: None},
+    (_TGMDI, _GIA, _NIIe, _DR),
+    (
+        (lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN_ID, 0),
+        (lambda: schemas.STRING, 0),
+        (TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGMGSO,
+    {_sSI: _cDTGMGSRo, _smit: None},
+    (_DMGS,),
+    (
+        (
+            lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_SOURCES,
+            {_aQN: _DMGS, _sN: _dMGS},
+        ),
+    ),
+)
+
+DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES: StaticOperationSchema = (
+    23,
+    n0,
+    _DTGMGS,
+    0,
+    DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_INPUT,
+    DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_OUTPUT,
+    (),
 )

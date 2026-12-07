@@ -28,7 +28,7 @@ _sT = "smithy.api#idempotencyToken"
 _sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
-_smithy = "smithy.api#http"
+_smithya = "smithy.api#http"
 _cTl = "clientToken"
 _ty = "type"
 _sF = "smithy.api#timestampFormat"
@@ -317,7 +317,7 @@ LIST_AB_TESTS: StaticOperationSchema = (
     23,
     n0,
     _LABT,
-    {_smithy: MappingProxyType({"method": "GET", "uri": "/ab-tests"})},
+    {_smithya: MappingProxyType({"method": "GET", "uri": "/ab-tests"})},
     LIST_AB_TESTS_INPUT,
     LIST_AB_TESTS_OUTPUT,
     (
@@ -357,7 +357,7 @@ LIST_AGENT_INSIGHTS: StaticOperationSchema = (
     23,
     n0,
     _LAI,
-    {_smithy: MappingProxyType({"method": "GET", "uri": "/agentinsights"})},
+    {_smithya: MappingProxyType({"method": "GET", "uri": "/agentinsights"})},
     LIST_AGENT_INSIGHTS_INPUT,
     LIST_AGENT_INSIGHTS_OUTPUT,
     (
@@ -391,7 +391,7 @@ LIST_BATCH_EVALUATIONS: StaticOperationSchema = (
     n0,
     _LBE,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "GET", "uri": "/evaluations/batch-evaluate"}
         )
     },
@@ -460,7 +460,7 @@ LIST_DATASET_GENERATIONS: StaticOperationSchema = (
     n0,
     _LDG,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "GET", "uri": "/datasets/{datasetId}/generations"}
         )
     },
@@ -529,7 +529,7 @@ LIST_RECOMMENDATIONS: StaticOperationSchema = (
     23,
     n0,
     _LR,
-    {_smithy: MappingProxyType({"method": "GET", "uri": "/recommendations"})},
+    {_smithya: MappingProxyType({"method": "GET", "uri": "/recommendations"})},
     LIST_RECOMMENDATIONS_INPUT,
     LIST_RECOMMENDATIONS_OUTPUT,
     (
@@ -703,7 +703,7 @@ START_BATCH_EVALUATION: StaticOperationSchema = (
     n0,
     _SBE,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/evaluations/batch-evaluate", "code": 202}
         )
     },
@@ -816,7 +816,7 @@ START_DATASET_GENERATION: StaticOperationSchema = (
     n0,
     _SDG,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/datasets/{datasetId}/generations", "code": 202}
         )
     },
@@ -875,7 +875,7 @@ START_RECOMMENDATION: StaticOperationSchema = (
     n0,
     _SRt,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/recommendations", "code": 202}
         )
     },
@@ -919,7 +919,7 @@ STOP_BATCH_EVALUATION: StaticOperationSchema = (
     n0,
     _SBEt,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/evaluations/batch-evaluate/{batchEvaluationId}/stop",
@@ -979,7 +979,7 @@ UPDATE_AB_TEST: StaticOperationSchema = (
     n0,
     _UABT,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "PUT", "uri": "/ab-tests/{abTestId}", "code": 202}
         )
     },
@@ -1028,7 +1028,7 @@ UPDATE_AGENT_INSIGHT: StaticOperationSchema = (
     n0,
     _UAI,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "PUT", "uri": "/agentinsights/{agentInsightId}", "code": 200}
         )
     },
@@ -1069,7 +1069,7 @@ GET_RESOURCE_API_KEY: StaticOperationSchema = (
     23,
     n0,
     _GRAK,
-    {_smithy: MappingProxyType({"uri": "/identities/api-key", "method": "POST"})},
+    {_smithya: MappingProxyType({"uri": "/identities/api-key", "method": "POST"})},
     GET_RESOURCE_API_KEY_INPUT,
     GET_RESOURCE_API_KEY_OUTPUT,
     (

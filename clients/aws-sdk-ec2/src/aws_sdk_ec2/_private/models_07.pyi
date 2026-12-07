@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -206,7 +206,7 @@ class GetIpamPrefixListResolverRulesInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_prefix_list_resolver_id: Required[str]
+    ipam_prefix_list_resolver_id: str | None
     """
     The ID of the IPAM prefix list resolver whose rules you want to
     retrieve.
@@ -283,12 +283,12 @@ class GetIpamPrefixListResolverVersionEntriesInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_prefix_list_resolver_id: Required[str]
+    ipam_prefix_list_resolver_id: str | None
     """
     The ID of the IPAM prefix list resolver whose version entries you want
     to retrieve.
     """
-    ipam_prefix_list_resolver_version: Required[int]
+    ipam_prefix_list_resolver_version: int | None
     """
     The version number of the resolver for which to retrieve CIDR entries.
     If not specified, the latest version is used.
@@ -365,7 +365,7 @@ class GetIpamPrefixListResolverVersionsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_prefix_list_resolver_id: Required[str]
+    ipam_prefix_list_resolver_id: str | None
     """
     The ID of the IPAM prefix list resolver whose versions you want to
     retrieve.
@@ -470,7 +470,7 @@ class GetIpamResourceCidrsInputDict(TypedDict, total=False):
     """
     next_token: str | None
     """The token for the next page of results."""
-    ipam_scope_id: Required[str]
+    ipam_scope_id: str | None
     """The ID of the scope that the resource is in."""
     ipam_pool_id: str | None
     """The ID of the IPAM pool that the resource is in."""
@@ -536,7 +536,7 @@ class GetIpamRouteOriginAuthorizationsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association."""
     cidr: str | None
     """Filter results to a specific CIDR prefix."""
@@ -601,7 +601,7 @@ class GetIpamRouteProtectionFindingsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """The ID of the IPAM to retrieve route protection findings for."""
     filters: Sequence[Filter | FilterDict] | None
     """One or more filters to apply to the results."""
@@ -675,7 +675,7 @@ class GetIpamRoutingPolicyRegistrationDeltasInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association."""
     delta_id: str | None
     """Filter results to a specific delta ID."""
@@ -749,7 +749,7 @@ class GetIpamRoutingPolicyRegistrationsInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association."""
     cidr: str | None
     """Filter results to a specific CIDR prefix."""
@@ -802,7 +802,7 @@ class GetLaunchTemplateDataInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
 
 @dataclass(kw_only=True)
@@ -851,7 +851,7 @@ class GetManagedPrefixListAssociationsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    prefix_list_id: Required[str]
+    prefix_list_id: str | None
     """The ID of the prefix list."""
     max_results: int | None
     """
@@ -918,7 +918,7 @@ class GetManagedPrefixListEntriesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    prefix_list_id: Required[str]
+    prefix_list_id: str | None
     """The ID of the prefix list."""
     target_version: int | None
     """
@@ -1012,7 +1012,7 @@ class GetNetworkingFlexCostAllocationPolicyVersionsInput(_SerdeShape):
 class GetNetworkingFlexCostAllocationPolicyVersionsInputDict(TypedDict, total=False):
     """Dictionary form of `GetNetworkingFlexCostAllocationPolicyVersionsInput`."""
 
-    fca_policy_id: Required[str]
+    fca_policy_id: str | None
     """The ID of the flex cost allocation policy. This parameter is required."""
     versions_to_include: Sequence[int] | None
     """The policy versions to include in the results."""
@@ -1069,7 +1069,7 @@ class GetNetworkInsightsAccessScopeAnalysisFindingsInput(_SerdeShape):
 class GetNetworkInsightsAccessScopeAnalysisFindingsInputDict(TypedDict, total=False):
     """Dictionary form of `GetNetworkInsightsAccessScopeAnalysisFindingsInput`."""
 
-    network_insights_access_scope_analysis_id: Required[str]
+    network_insights_access_scope_analysis_id: str | None
     """The ID of the Network Access Scope analysis."""
     max_results: int | None
     """
@@ -1130,7 +1130,7 @@ class GetNetworkInsightsAccessScopeContentInput(_SerdeShape):
 class GetNetworkInsightsAccessScopeContentInputDict(TypedDict, total=False):
     """Dictionary form of `GetNetworkInsightsAccessScopeContentInput`."""
 
-    network_insights_access_scope_id: Required[str]
+    network_insights_access_scope_id: str | None
     """The ID of the Network Access Scope."""
     dry_run: bool | None
     """
@@ -1173,7 +1173,7 @@ class GetPasswordDataInput(_SerdeShape):
 class GetPasswordDataInputDict(TypedDict, total=False):
     """Dictionary form of `GetPasswordDataInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the Windows instance."""
     dry_run: bool | None
     """
@@ -1233,7 +1233,7 @@ class GetReservedInstancesExchangeQuoteInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    reserved_instance_ids: Required[Sequence[str]]
+    reserved_instance_ids: Sequence[str] | None
     """The IDs of the Convertible Reserved Instances to exchange."""
     target_configurations: (
         Sequence[TargetConfigurationRequest | TargetConfigurationRequestDict] | None
@@ -1293,7 +1293,7 @@ class GetRouteServerAssociationsInput(_SerdeShape):
 class GetRouteServerAssociationsInputDict(TypedDict, total=False):
     """Dictionary form of `GetRouteServerAssociationsInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The ID of the route server for which to get association information."""
     dry_run: bool | None
     """
@@ -1336,7 +1336,7 @@ class GetRouteServerPropagationsInput(_SerdeShape):
 class GetRouteServerPropagationsInputDict(TypedDict, total=False):
     """Dictionary form of `GetRouteServerPropagationsInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The ID of the route server for which to get propagation information."""
     route_table_id: str | None
     """The ID of the route table for which to get propagation information."""
@@ -1388,7 +1388,7 @@ class GetRouteServerRoutingDatabaseInput(_SerdeShape):
 class GetRouteServerRoutingDatabaseInputDict(TypedDict, total=False):
     """Dictionary form of `GetRouteServerRoutingDatabaseInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The ID of the route server for which to get the routing database."""
     next_token: str | None
     """The token for the next page of results."""
@@ -1472,7 +1472,7 @@ class GetSecurityGroupsForVpcInput(_SerdeShape):
 class GetSecurityGroupsForVpcInputDict(TypedDict, total=False):
     """Dictionary form of `GetSecurityGroupsForVpcInput`."""
 
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The VPC ID where the security group can be used."""
     next_token: str | None
     """
@@ -1728,7 +1728,7 @@ class GetSpotPlacementScoresInputDict(TypedDict, total=False):
     If you specify `InstanceTypes`, you can't specify
     `InstanceRequirementsWithMetadata`.
     """
-    target_capacity: Required[int]
+    target_capacity: int | None
     """The target capacity."""
     target_capacity_unit_type: str | None
     """The unit for the target capacity."""
@@ -1887,7 +1887,7 @@ class GetSubnetCidrReservationsInputDict(TypedDict, total=False):
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
     """
-    subnet_id: Required[str]
+    subnet_id: str | None
     """The ID of the subnet."""
     dry_run: bool | None
     """
@@ -1946,7 +1946,7 @@ class GetTransitGatewayAttachmentNatConfigurationInput(_SerdeShape):
 class GetTransitGatewayAttachmentNatConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `GetTransitGatewayAttachmentNatConfigurationInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the transit gateway attachment."""
     dry_run: bool | None
     """
@@ -2014,7 +2014,7 @@ class GetTransitGatewayAttachmentPropagationsInput(_SerdeShape):
 class GetTransitGatewayAttachmentPropagationsInputDict(TypedDict, total=False):
     """Dictionary form of `GetTransitGatewayAttachmentPropagationsInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -2087,7 +2087,7 @@ class GetTransitGatewayMeteringPolicyEntriesInput(_SerdeShape):
 class GetTransitGatewayMeteringPolicyEntriesInputDict(TypedDict, total=False):
     """Dictionary form of `GetTransitGatewayMeteringPolicyEntriesInput`."""
 
-    transit_gateway_metering_policy_id: Required[str]
+    transit_gateway_metering_policy_id: str | None
     """The ID of the transit gateway metering policy to retrieve entries for."""
     filters: Sequence[Filter | FilterDict] | None
     """One or more filters to apply when retrieving metering policy entries."""
@@ -2172,7 +2172,7 @@ class GetTransitGatewayMulticastDomainAssociationsInput(_SerdeShape):
 class GetTransitGatewayMulticastDomainAssociationsInputDict(TypedDict, total=False):
     """Dictionary form of `GetTransitGatewayMulticastDomainAssociationsInput`."""
 
-    transit_gateway_multicast_domain_id: Required[str]
+    transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -2257,7 +2257,7 @@ class GetTransitGatewayPolicyTableAssociationsInput(_SerdeShape):
 class GetTransitGatewayPolicyTableAssociationsInputDict(TypedDict, total=False):
     """Dictionary form of `GetTransitGatewayPolicyTableAssociationsInput`."""
 
-    transit_gateway_policy_table_id: Required[str]
+    transit_gateway_policy_table_id: str | None
     """The ID of the transit gateway policy table."""
     filters: Sequence[Filter | FilterDict] | None
     """The filters associated with the transit gateway policy table."""
@@ -2345,7 +2345,7 @@ class GetTransitGatewayPolicyTableEntriesInput(_SerdeShape):
 class GetTransitGatewayPolicyTableEntriesInputDict(TypedDict, total=False):
     """Dictionary form of `GetTransitGatewayPolicyTableEntriesInput`."""
 
-    transit_gateway_policy_table_id: Required[str]
+    transit_gateway_policy_table_id: str | None
     """The ID of the transit gateway policy table."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -2458,7 +2458,7 @@ class GetTransitGatewayPrefixListReferencesInput(_SerdeShape):
 class GetTransitGatewayPrefixListReferencesInputDict(TypedDict, total=False):
     """Dictionary form of `GetTransitGatewayPrefixListReferencesInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -2555,7 +2555,7 @@ class GetTransitGatewayRouteTableAssociationsInput(_SerdeShape):
 class GetTransitGatewayRouteTableAssociationsInputDict(TypedDict, total=False):
     """Dictionary form of `GetTransitGatewayRouteTableAssociationsInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -2639,7 +2639,7 @@ class GetTransitGatewayRouteTablePropagationsInput(_SerdeShape):
 class GetTransitGatewayRouteTablePropagationsInputDict(TypedDict, total=False):
     """Dictionary form of `GetTransitGatewayRouteTablePropagationsInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -2706,7 +2706,7 @@ class GetVerifiedAccessEndpointPolicyInput(_SerdeShape):
 class GetVerifiedAccessEndpointPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `GetVerifiedAccessEndpointPolicyInput`."""
 
-    verified_access_endpoint_id: Required[str]
+    verified_access_endpoint_id: str | None
     """The ID of the Verified Access endpoint."""
     dry_run: bool | None
     """
@@ -2757,7 +2757,7 @@ class GetVerifiedAccessEndpointTargetsInput(_SerdeShape):
 class GetVerifiedAccessEndpointTargetsInputDict(TypedDict, total=False):
     """Dictionary form of `GetVerifiedAccessEndpointTargetsInput`."""
 
-    verified_access_endpoint_id: Required[str]
+    verified_access_endpoint_id: str | None
     """The ID of the network CIDR endpoint."""
     max_results: int | None
     """
@@ -2811,7 +2811,7 @@ class GetVerifiedAccessGroupPolicyInput(_SerdeShape):
 class GetVerifiedAccessGroupPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `GetVerifiedAccessGroupPolicyInput`."""
 
-    verified_access_group_id: Required[str]
+    verified_access_group_id: str | None
     """The ID of the Verified Access group."""
     dry_run: bool | None
     """
@@ -2872,7 +2872,7 @@ class GetVpcResourcesBlockingEncryptionEnforcementInput(_SerdeShape):
 class GetVpcResourcesBlockingEncryptionEnforcementInputDict(TypedDict, total=False):
     """Dictionary form of `GetVpcResourcesBlockingEncryptionEnforcementInput`."""
 
-    vpc_id: Required[str]
+    vpc_id: str | None
     """
     The ID of the VPC to check for resources blocking encryption
     enforcement.
@@ -2953,12 +2953,12 @@ class GetVpnConnectionDeviceSampleConfigurationInput(_SerdeShape):
 class GetVpnConnectionDeviceSampleConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `GetVpnConnectionDeviceSampleConfigurationInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """
     The `VpnConnectionId` specifies the Site-to-Site VPN connection used for
     the sample configuration.
     """
-    vpn_connection_device_type_id: Required[str]
+    vpn_connection_device_type_id: str | None
     """Device identifier provided by the `GetVpnConnectionDeviceTypes` API."""
     internet_key_exchange_version: str | None
     """
@@ -3099,9 +3099,9 @@ class GetVpnTunnelReplacementStatusInput(_SerdeShape):
 class GetVpnTunnelReplacementStatusInputDict(TypedDict, total=False):
     """Dictionary form of `GetVpnTunnelReplacementStatusInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the Site-to-Site VPN connection."""
-    vpn_tunnel_outside_ip_address: Required[str]
+    vpn_tunnel_outside_ip_address: str | None
     """The external IP address of the VPN tunnel."""
     dry_run: bool | None
     """
@@ -4829,12 +4829,12 @@ class ImportClientVpnClientCertificateRevocationListInput(_SerdeShape):
 class ImportClientVpnClientCertificateRevocationListInputDict(TypedDict, total=False):
     """Dictionary form of `ImportClientVpnClientCertificateRevocationListInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """
     The ID of the Client VPN endpoint to which the client certificate
     revocation list applies.
     """
-    certificate_revocation_list: Required[str]
+    certificate_revocation_list: str | None
     """
     The client certificate revocation list file. For more information, see
     [Generate a Client Certificate Revocation
@@ -5286,7 +5286,7 @@ class ImportInstanceInputDict(TypedDict, total=False):
     """The launch specification."""
     disk_images: Sequence[DiskImage | DiskImageDict] | None
     """The disk image."""
-    platform: Required[str]
+    platform: str | None
     """The instance operating system."""
 
 @dataclass(kw_only=True)
@@ -5447,9 +5447,9 @@ class ImportKeyPairInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    key_name: Required[str]
+    key_name: str | None
     """A unique name for the key pair."""
-    public_key_material: Required[bytes]
+    public_key_material: bytes | None
     """The public key."""
 
 @dataclass(kw_only=True)
@@ -5709,11 +5709,11 @@ class ImportVolumeInputDict(TypedDict, total=False):
     Either `AvailabilityZone` or `AvailabilityZoneId` must be specified, but
     not both.
     """
-    image: Required[DiskImageDetail | DiskImageDetailDict]
+    image: DiskImageDetail | DiskImageDetailDict | None
     """The disk image."""
     description: str | None
     """A description of the volume."""
-    volume: Required[VolumeDetail | VolumeDetailDict]
+    volume: VolumeDetail | VolumeDetailDict | None
     """The volume size."""
 
 @dataclass(kw_only=True)
@@ -6317,7 +6317,7 @@ class InstanceCreditSpecificationRequest(_SerdeShape):
 class InstanceCreditSpecificationRequestDict(TypedDict, total=False):
     """Dictionary form of `InstanceCreditSpecificationRequest`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
     cpu_credits: str | None
     """
@@ -6550,13 +6550,13 @@ class InstanceFlexCostAllocationPolicyDocument(_SerdeShape):
 class InstanceFlexCostAllocationPolicyDocumentDict(TypedDict, total=False):
     """Dictionary form of `InstanceFlexCostAllocationPolicyDocument`."""
 
-    reporting_granularity: Required[Sequence[str]]
+    reporting_granularity: Sequence[str] | None
     """
     The resource granularity level at which networking costs are allocated.
     This parameter is required. Specify exactly one value. Valid values are
     `eni`, `ec2`, `subnet`, `vpc`, `account`, and `cidr`.
     """
-    dimensions: Required[Sequence[str]]
+    dimensions: Sequence[str] | None
     """
     The cost dimensions to report. This parameter is required. The only
     valid value is `data-transfer`.
@@ -8861,9 +8861,9 @@ class InstanceRequirementsRequest(_SerdeShape):
 class InstanceRequirementsRequestDict(TypedDict, total=False):
     """Dictionary form of `InstanceRequirementsRequest`."""
 
-    v_cpu_count: Required[VCpuCountRangeRequest | VCpuCountRangeRequestDict]
+    v_cpu_count: VCpuCountRangeRequest | VCpuCountRangeRequestDict | None
     """The minimum and maximum number of vCPUs."""
-    memory_mi_b: Required[MemoryMiBRequest | MemoryMiBRequestDict]
+    memory_mi_b: MemoryMiBRequest | MemoryMiBRequestDict | None
     """The minimum and maximum amount of memory, in MiB."""
     cpu_manufacturers: Sequence[str] | None
     """
@@ -9415,7 +9415,7 @@ class InstanceSecondaryInterfacePrivateIpAddressRequest(_SerdeShape):
 class InstanceSecondaryInterfacePrivateIpAddressRequestDict(TypedDict, total=False):
     """Dictionary form of `InstanceSecondaryInterfacePrivateIpAddressRequest`."""
 
-    private_ip_address: Required[str]
+    private_ip_address: str | None
     """The private IPv4 address."""
 
 @dataclass(kw_only=True)
@@ -9571,7 +9571,7 @@ class InstanceSpecification(_SerdeShape):
 class InstanceSpecificationDict(TypedDict, total=False):
     """Dictionary form of `InstanceSpecification`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The instance to specify which volumes should be snapshotted."""
     exclude_boot_volume: bool | None
     """Excludes the root volume from being snapshotted."""

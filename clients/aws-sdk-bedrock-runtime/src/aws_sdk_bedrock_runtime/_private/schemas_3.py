@@ -129,6 +129,7 @@ _MEE = "ModelErrorException"
 _oSC = "originalStatusCode"
 _rN = "resourceName"
 _MNRE = "ModelNotReadyException"
+_smithyap = "smithy.api#retryable"
 _MTE = "ModelTimeoutException"
 _Co = "Converse"
 _GSPM = "GuardrailStreamProcessingMode"
@@ -168,7 +169,7 @@ _CSME = "ConverseStreamMetadataEvent"
 _MSEE = "ModelStreamErrorException"
 _oM = "originalMessage"
 _CSO = "ConverseStreamOutput"
-_smithyap = "smithy.api#streaming"
+_smithyapi = "smithy.api#streaming"
 _mS = "messageStart"
 _cBS = "contentBlockStart"
 _cBD = "contentBlockDelta"
@@ -429,7 +430,7 @@ MODEL_NOT_READY_EXCEPTION: StaticSchema = (
     18,
     n0,
     _MNRE,
-    {_s: _c, _sE: 429},
+    {_s: _c, _sE: 429, _smithyap: None},
     (_m,),
     ((lambda: schemas.NON_BLANK_STRING, 0),),
 )
@@ -732,7 +733,7 @@ CONVERSE_STREAM_OUTPUT: StaticSchema = (
     19,
     n0,
     _CSO,
-    {_smithyap: None},
+    {_smithyapi: None},
     (_mS, _cBS, _cBD, _cBSo, _mSe, _meta, _iSE, _mSEE, _vE, _tE, _sUE),
     (
         (MESSAGE_START_EVENT, 0),
@@ -841,7 +842,7 @@ INVOKE_MODEL_WITH_BIDIRECTIONAL_STREAM_INPUT: StaticSchema = (
     19,
     n0,
     _IMWBSI,
-    {_smithyap: None},
+    {_smithyapi: None},
     (_chu,),
     ((BIDIRECTIONAL_INPUT_PAYLOAD_PART, 0),),
 )
@@ -907,7 +908,7 @@ INVOKE_MODEL_WITH_BIDIRECTIONAL_STREAM_OUTPUT: StaticSchema = (
     19,
     n0,
     _IMWBSO,
-    {_smithyap: None},
+    {_smithyapi: None},
     (_chu, _iSE, _mSEE, _vE, _tE, _mTE, _sUE),
     (
         (BIDIRECTIONAL_OUTPUT_PAYLOAD_PART, 0),
@@ -991,7 +992,7 @@ RESPONSE_STREAM: StaticSchema = (
     19,
     n0,
     _RS,
-    {_smithyap: None},
+    {_smithyapi: None},
     (_chu, _iSE, _mSEE, _vE, _tE, _mTE, _sUE),
     (
         (PAYLOAD_PART, 0),

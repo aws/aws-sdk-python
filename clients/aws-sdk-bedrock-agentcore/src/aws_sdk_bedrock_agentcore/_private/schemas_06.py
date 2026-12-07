@@ -24,12 +24,12 @@ _sH = "smithy.api#httpHeader"
 _sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
 _sP = "smithy.api#httpPayload"
-_smithy = "smithy.api#http"
+_smithya = "smithy.api#http"
 _XATI = "X-Amzn-Trace-Id"
 _tP = "traceParent"
 _t = "traceparent"
-_smithya = "smithy.api#streaming"
-_smithyap = "smithy.api#default"
+_smithyap = "smithy.api#streaming"
+_smithyapi = "smithy.api#default"
 _com = "command"
 _std = "stdout"
 _stde = "stderr"
@@ -350,7 +350,7 @@ GET_RESOURCE_OAUTH2_TOKEN: StaticOperationSchema = (
     23,
     n0,
     _GROT,
-    {_smithy: MappingProxyType({"uri": "/identities/oauth2/token", "method": "POST"})},
+    {_smithya: MappingProxyType({"uri": "/identities/oauth2/token", "method": "POST"})},
     GET_RESOURCE_OAUTH2_TOKEN_INPUT,
     GET_RESOURCE_OAUTH2_TOKEN_OUTPUT,
     (
@@ -405,7 +405,7 @@ COINBASE_CDP_TOKEN_REQUEST_INPUT: StaticSchema = (
         (PAYMENT_HTTP_METHOD_TYPE, 1),
         (PAYMENT_REQUEST_HOST_TYPE, 0),
         (PAYMENT_REQUEST_PATH_TYPE, 1),
-        (2, {_smithyap: False}),
+        (2, {_smithyapi: False}),
         (COINBASE_CDP_PAYMENT_REQUEST_BODY_TYPE, 0),
     ),
 )
@@ -428,7 +428,7 @@ STRIPE_PRIVY_TOKEN_REQUEST_INPUT: StaticSchema = (
         (STRIPE_PRIVY_REQUEST_HOST_TYPE, 0),
         (STRIPE_PRIVY_REQUEST_PATH_TYPE, 1),
         (STRIPE_PRIVY_REQUEST_BODY_TYPE, 1),
-        (2, {_smithyap: False}),
+        (2, {_smithyapi: False}),
     ),
 )
 
@@ -474,7 +474,11 @@ GET_RESOURCE_PAYMENT_TOKEN: StaticOperationSchema = (
     23,
     n0,
     _GRPT,
-    {_smithy: MappingProxyType({"uri": "/identities/payment/token", "method": "POST"})},
+    {
+        _smithya: MappingProxyType(
+            {"uri": "/identities/payment/token", "method": "POST"}
+        )
+    },
     GET_RESOURCE_PAYMENT_TOKEN_INPUT,
     GET_RESOURCE_PAYMENT_TOKEN_OUTPUT,
     (
@@ -600,7 +604,7 @@ GET_WORKLOAD_ACCESS_TOKEN: StaticOperationSchema = (
     n0,
     _GWAT,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"uri": "/identities/GetWorkloadAccessToken", "method": "POST"}
         )
     },
@@ -639,7 +643,7 @@ GET_WORKLOAD_ACCESS_TOKEN_FOR_JWT: StaticOperationSchema = (
     n0,
     _GWATFJWT,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"uri": "/identities/GetWorkloadAccessTokenForJWT", "method": "POST"}
         )
     },
@@ -678,7 +682,7 @@ GET_WORKLOAD_ACCESS_TOKEN_FOR_USER_ID: StaticOperationSchema = (
     n0,
     _GWATFUI,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"uri": "/identities/GetWorkloadAccessTokenForUserId", "method": "POST"}
         )
     },
@@ -806,7 +810,7 @@ INVOKE_CODE_INTERPRETER: StaticOperationSchema = (
     n0,
     _ICI,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/code-interpreters/{codeInterpreterIdentifier}/tools/invoke",
@@ -912,7 +916,7 @@ CODE_INTERPRETER_STREAM_OUTPUT: StaticSchema = (
     19,
     n0,
     _CISO,
-    {_smithya: None},
+    {_smithyap: None},
     (_resu, _aDE, _cE, _iSE, _rNFE, _sQEE, _tE, _vE),
     (
         (CODE_INTERPRETER_RESULT, 0),

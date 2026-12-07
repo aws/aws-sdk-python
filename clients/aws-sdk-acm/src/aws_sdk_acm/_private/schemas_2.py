@@ -68,6 +68,7 @@ _cDADVRo = "com.amazonaws.acm#DescribeAcmeDomainValidationRequest"
 _DADVOe = "DescribeAcmeDomainValidationOutput"
 _cDADVRom = "com.amazonaws.acm#DescribeAcmeDomainValidationResponse"
 _DADVe = "DescribeAcmeDomainValidation"
+_smithyw = "smithy.waiters#waitable"
 _DAEIe = "DescribeAcmeEndpointInput"
 _cDAERo = "com.amazonaws.acm#DescribeAcmeEndpointRequest"
 _DAEOe = "DescribeAcmeEndpointOutput"
@@ -349,7 +350,105 @@ DESCRIBE_ACME_DOMAIN_VALIDATION: StaticOperationSchema = (
     23,
     n0,
     _DADVe,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
+    {
+        _sCP: MappingProxyType(
+            {"ServiceType": MappingProxyType({"value": "ACM-ACME"})}
+        ),
+        _smithyw: MappingProxyType(
+            {
+                "AcmeDomainValidationValidated": MappingProxyType(
+                    {
+                        "documentation": "Wait until an ACME domain validation reaches a terminal validation state.",
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeDomainValidation.Status",
+                                                    "expected": "VALID",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeDomainValidation.Status",
+                                                    "expected": "INVALID",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeDomainValidation.Status",
+                                                    "expected": "VALIDATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                    }
+                ),
+                "AcmeDomainValidationDeleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until an ACME domain validation has been deleted.",
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeDomainValidation.Status",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                    }
+                ),
+            }
+        ),
+    },
     DESCRIBE_ACME_DOMAIN_VALIDATION_INPUT,
     DESCRIBE_ACME_DOMAIN_VALIDATION_OUTPUT,
     (
@@ -383,7 +482,105 @@ DESCRIBE_ACME_ENDPOINT: StaticOperationSchema = (
     23,
     n0,
     _DAEe,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM-ACME"})})},
+    {
+        _sCP: MappingProxyType(
+            {"ServiceType": MappingProxyType({"value": "ACM-ACME"})}
+        ),
+        _smithyw: MappingProxyType(
+            {
+                "AcmeEndpointActive": MappingProxyType(
+                    {
+                        "documentation": "Wait until an ACME endpoint has finished provisioning and is ACTIVE.",
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeEndpoint.Status",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeEndpoint.Status",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeEndpoint.Status",
+                                                    "expected": "CREATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                    }
+                ),
+                "AcmeEndpointDeleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until an ACME endpoint has been deleted.",
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "AcmeEndpoint.Status",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                    }
+                ),
+            }
+        ),
+    },
     DESCRIBE_ACME_ENDPOINT_INPUT,
     DESCRIBE_ACME_ENDPOINT_OUTPUT,
     (
@@ -451,7 +648,76 @@ DESCRIBE_CERTIFICATE: StaticOperationSchema = (
     23,
     n0,
     _DCe,
-    {_sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})})},
+    {
+        _sCP: MappingProxyType({"ServiceType": MappingProxyType({"value": "ACM"})}),
+        _smithyw: MappingProxyType(
+            {
+                "CertificateValidated": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Certificate.DomainValidationOptions[].ValidationStatus",
+                                                    "expected": "SUCCESS",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Certificate.DomainValidationOptions[].ValidationStatus",
+                                                    "expected": "PENDING_VALIDATION",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Certificate.Status",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 60,
+                    }
+                )
+            }
+        ),
+    },
     DESCRIBE_CERTIFICATE_INPUT,
     DESCRIBE_CERTIFICATE_OUTPUT,
     (

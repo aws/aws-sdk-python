@@ -117,6 +117,7 @@ _GSST = "GetSpeechSynthesisTask"
 _GVI = "GetVoiceInput"
 _GVO = "GetVoiceOutput"
 _GV = "GetVoice"
+_smithyw = "smithy.waiters#waitable"
 _ILE = "InvalidLexiconException"
 _ISBE = "InvalidS3BucketException"
 _ISKE = "InvalidS3KeyException"
@@ -525,9 +526,53 @@ GET_VOICE: StaticOperationSchema = (
     n0,
     _GV,
     {
+        _smithyw: MappingProxyType(
+            {
+                "VoiceActive": MappingProxyType(
+                    {
+                        "documentation": "Wait until a custom voice is active and can be used for speech synthesis.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Voice.Status",
+                                                    "expected": "active",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Voice.Status",
+                                                    "expected": "failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 15,
+                    }
+                )
+            }
+        ),
         _smithyap: MappingProxyType(
             {"method": "GET", "uri": "/v1/voices/{VoiceId}", "code": 200}
-        )
+        ),
     },
     GET_VOICE_INPUT,
     GET_VOICE_OUTPUT,

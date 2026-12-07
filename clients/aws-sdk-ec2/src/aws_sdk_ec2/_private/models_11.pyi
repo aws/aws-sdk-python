@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -565,7 +565,7 @@ class RestoreAddressToClassicInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    public_ip: Required[str]
+    public_ip: str | None
     """The Elastic IP address."""
 
 @dataclass(kw_only=True)
@@ -601,7 +601,7 @@ class RestoreImageFromRecycleBinInput(_SerdeShape):
 class RestoreImageFromRecycleBinInputDict(TypedDict, total=False):
     """Dictionary form of `RestoreImageFromRecycleBinInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI to restore."""
     dry_run: bool | None
     """
@@ -653,11 +653,11 @@ class RestoreManagedPrefixListVersionInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    prefix_list_id: Required[str]
+    prefix_list_id: str | None
     """The ID of the prefix list."""
-    previous_version: Required[int]
+    previous_version: int | None
     """The version to restore."""
-    current_version: Required[int]
+    current_version: int | None
     """The current version number for the prefix list."""
 
 @dataclass(kw_only=True)
@@ -691,7 +691,7 @@ class RestoreSnapshotFromRecycleBinInput(_SerdeShape):
 class RestoreSnapshotFromRecycleBinInputDict(TypedDict, total=False):
     """Dictionary form of `RestoreSnapshotFromRecycleBinInput`."""
 
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the snapshot to restore."""
     dry_run: bool | None
     """
@@ -772,7 +772,7 @@ class RestoreSnapshotTierInput(_SerdeShape):
 class RestoreSnapshotTierInputDict(TypedDict, total=False):
     """Dictionary form of `RestoreSnapshotTierInput`."""
 
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the snapshot to restore."""
     temporary_restore_days: int | None
     """
@@ -840,7 +840,7 @@ class RestoreVolumeFromRecycleBinInput(_SerdeShape):
 class RestoreVolumeFromRecycleBinInputDict(TypedDict, total=False):
     """Dictionary form of `RestoreVolumeFromRecycleBinInput`."""
 
-    volume_id: Required[str]
+    volume_id: str | None
     """The ID of the volume to restore."""
     dry_run: bool | None
     """
@@ -899,12 +899,12 @@ class RevokeClientVpnIngressInput(_SerdeShape):
 class RevokeClientVpnIngressInputDict(TypedDict, total=False):
     """Dictionary form of `RevokeClientVpnIngressInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """
     The ID of the Client VPN endpoint with which the authorization rule is
     associated.
     """
-    target_network_cidr: Required[str]
+    target_network_cidr: str | None
     """
     The IPv4 address range, in CIDR notation, of the network for which
     access is being removed.
@@ -1027,7 +1027,7 @@ class RevokeSecurityGroupEgressInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    group_id: Required[str]
+    group_id: str | None
     """The ID of the security group."""
     source_security_group_name: str | None
     """
@@ -1474,7 +1474,7 @@ class RouteServerBgpOptionsRequest(_SerdeShape):
 class RouteServerBgpOptionsRequestDict(TypedDict, total=False):
     """Dictionary form of `RouteServerBgpOptionsRequest`."""
 
-    peer_asn: Required[int]
+    peer_asn: int | None
     """
     The Border Gateway Protocol (BGP) Autonomous System Number (ASN) for the
     appliance. Valid values are from 1 to 4294967295. We recommend using a
@@ -2230,7 +2230,7 @@ class RunInstancesInputDict(TypedDict, total=False):
         unless you choose an AMI that is configured to allow users another way
         to log in.
     """
-    max_count: Required[int]
+    max_count: int | None
     """
     The maximum number of instances to launch. If you specify a value that
     is more capacity than Amazon EC2 can launch in the target Availability
@@ -2242,7 +2242,7 @@ class RunInstancesInputDict(TypedDict, total=False):
     instance type
     quotas](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html).
     """
-    min_count: Required[int]
+    min_count: int | None
     """
     The minimum number of instances to launch. If you specify a value that
     is more capacity than Amazon EC2 can provide in the target Availability
@@ -2572,7 +2572,7 @@ class RunInstancesMonitoringEnabledDict(TypedDict, total=False):
     The IDs of the metric categories to associate with the instance. To
     specify metric categories, you must also enable detailed monitoring.
     """
-    enabled: Required[bool]
+    enabled: bool | None
     """
     Indicates whether detailed monitoring is enabled. Otherwise, basic
     monitoring is enabled.
@@ -2664,15 +2664,16 @@ class RunScheduledInstancesInputDict(TypedDict, total=False):
 
     Default: 1
     """
-    launch_specification: Required[
+    launch_specification: (
         ScheduledInstancesLaunchSpecification
         | ScheduledInstancesLaunchSpecificationDict
-    ]
+        | None
+    )
     """
     The launch specification. You must match the instance type, Availability
     Zone, network, and platform of the schedule that you purchased.
     """
-    scheduled_instance_id: Required[str]
+    scheduled_instance_id: str | None
     """The Scheduled Instance ID."""
 
 @dataclass(kw_only=True)
@@ -3612,7 +3613,7 @@ class ScheduledInstancesLaunchSpecificationDict(TypedDict, total=False):
         | None
     )
     """The IAM instance profile."""
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the Amazon Machine Image (AMI)."""
     instance_type: str | None
     """The instance type."""
@@ -3850,7 +3851,7 @@ class SearchLocalGatewayRoutesInput(_SerdeShape):
 class SearchLocalGatewayRoutesInputDict(TypedDict, total=False):
     """Dictionary form of `SearchLocalGatewayRoutesInput`."""
 
-    local_gateway_route_table_id: Required[str]
+    local_gateway_route_table_id: str | None
     """The ID of the local gateway route table."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -3963,7 +3964,7 @@ class SearchTransitGatewayMulticastGroupsInput(_SerdeShape):
 class SearchTransitGatewayMulticastGroupsInputDict(TypedDict, total=False):
     """Dictionary form of `SearchTransitGatewayMulticastGroupsInput`."""
 
-    transit_gateway_multicast_domain_id: Required[str]
+    transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -4084,9 +4085,9 @@ class SearchTransitGatewayRoutesInput(_SerdeShape):
 class SearchTransitGatewayRoutesInputDict(TypedDict, total=False):
     """Dictionary form of `SearchTransitGatewayRoutesInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
-    filters: Required[Sequence[Filter | FilterDict]]
+    filters: Sequence[Filter | FilterDict] | None
     """
     One or more filters. The possible values are:
 
@@ -5085,7 +5086,7 @@ class SecurityGroupRuleUpdate(_SerdeShape):
 class SecurityGroupRuleUpdateDict(TypedDict, total=False):
     """Dictionary form of `SecurityGroupRuleUpdate`."""
 
-    security_group_rule_id: Required[str]
+    security_group_rule_id: str | None
     """The ID of the security group rule."""
     security_group_rule: SecurityGroupRuleRequest | SecurityGroupRuleRequestDict | None
     """Information about the security group rule."""
@@ -5139,7 +5140,7 @@ class SendDiagnosticInterruptInput(_SerdeShape):
 class SendDiagnosticInterruptInputDict(TypedDict, total=False):
     """Dictionary form of `SendDiagnosticInterruptInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
     dry_run: bool | None
     """
@@ -5402,9 +5403,9 @@ class SlotDateTimeRangeRequest(_SerdeShape):
 class SlotDateTimeRangeRequestDict(TypedDict, total=False):
     """Dictionary form of `SlotDateTimeRangeRequest`."""
 
-    earliest_time: Required[datetime]
+    earliest_time: datetime | None
     """The earliest date and time, in UTC, for the Scheduled Instance to start."""
-    latest_time: Required[datetime]
+    latest_time: datetime | None
     """
     The latest date and time, in UTC, for the Scheduled Instance to start.
     This value must be later than or equal to the earliest date and at most
@@ -6573,7 +6574,7 @@ class SpotFleetRequestConfigDataDict(TypedDict, total=False):
     The number of On-Demand units fulfilled by this request compared to the
     set target On-Demand capacity.
     """
-    iam_fleet_role: Required[str]
+    iam_fleet_role: str | None
     """
     The Amazon Resource Name (ARN) of an Identity and Access Management
     (IAM) role that grants the Spot Fleet the permission to request, launch,
@@ -6620,7 +6621,7 @@ class SpotFleetRequestConfigDataDict(TypedDict, total=False):
         If you specify a maximum price, your instances will be interrupted more
         frequently than if you do not specify this parameter.
     """
-    target_capacity: Required[int]
+    target_capacity: int | None
     """
     The number of units to request for the Spot Fleet. You can choose to set
     the target capacity in terms of instances or a performance
@@ -7792,14 +7793,14 @@ class StartDeclarativePoliciesReportInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    s3_bucket: Required[str]
+    s3_bucket: str | None
     """
     The name of the S3 bucket where the report will be saved. The bucket
     must be in the same Region where the report generation request is made.
     """
     s3_prefix: str | None
     """The prefix for your S3 object."""
-    target_id: Required[str]
+    target_id: str | None
     """
     The root ID, organizational unit ID, or account ID.
 
@@ -7847,7 +7848,7 @@ class StartInstancesInput(_SerdeShape):
 class StartInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `StartInstancesInput`."""
 
-    instance_ids: Required[Sequence[str]]
+    instance_ids: Sequence[str] | None
     """The IDs of the instances."""
     additional_info: str | None
     """Reserved."""
@@ -7900,7 +7901,7 @@ class StartNetworkInsightsAccessScopeAnalysisInput(_SerdeShape):
 class StartNetworkInsightsAccessScopeAnalysisInputDict(TypedDict, total=False):
     """Dictionary form of `StartNetworkInsightsAccessScopeAnalysisInput`."""
 
-    network_insights_access_scope_id: Required[str]
+    network_insights_access_scope_id: str | None
     """The ID of the Network Access Scope."""
     dry_run: bool | None
     """
@@ -7975,7 +7976,7 @@ class StartNetworkInsightsAnalysisInput(_SerdeShape):
 class StartNetworkInsightsAnalysisInputDict(TypedDict, total=False):
     """Dictionary form of `StartNetworkInsightsAnalysisInput`."""
 
-    network_insights_path_id: Required[str]
+    network_insights_path_id: str | None
     """The ID of the path."""
     additional_accounts: Sequence[str] | None
     """The member accounts that contain resources that the path can traverse."""
@@ -8048,7 +8049,7 @@ class StartVpcEndpointServicePrivateDnsVerificationInputDict(TypedDict, total=Fa
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    service_id: Required[str]
+    service_id: str | None
     """The ID of the endpoint service."""
 
 @dataclass(kw_only=True)
@@ -8207,7 +8208,7 @@ class StopInstancesInput(_SerdeShape):
 class StopInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `StopInstancesInput`."""
 
-    instance_ids: Required[Sequence[str]]
+    instance_ids: Sequence[str] | None
     """The IDs of the instances."""
     hibernate: bool | None
     """
@@ -8921,7 +8922,7 @@ class TargetCapacitySpecificationRequest(_SerdeShape):
 class TargetCapacitySpecificationRequestDict(TypedDict, total=False):
     """Dictionary form of `TargetCapacitySpecificationRequest`."""
 
-    total_target_capacity: Required[int]
+    total_target_capacity: int | None
     """
     The number of units to request, filled using the default target capacity
     type.
@@ -8980,5 +8981,5 @@ class TargetConfigurationRequestDict(TypedDict, total=False):
     be applied to. This parameter is reserved and cannot be specified in a
     request
     """
-    offering_id: Required[str]
+    offering_id: str | None
     """The Convertible Reserved Instance offering ID."""

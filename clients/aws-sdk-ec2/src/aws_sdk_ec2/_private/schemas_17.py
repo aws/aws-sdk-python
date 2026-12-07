@@ -86,7 +86,6 @@ _TP = "ToPort"
 _tP = "toPort"
 _SMta = "StateMessage"
 _sMta = "stateMessage"
-_pre = "prefix"
 _RTes = "ReservationType"
 _rTe = "reservationType"
 _Ty = "Type"
@@ -109,8 +108,6 @@ _pAee = "peerAsn"
 _BSg = "BgpStatus"
 _bSg = "bgpStatus"
 _ing = "ingress"
-_SCRT = "SubnetCidrReservationType"
-_expl = "explicit"
 _CSCRI = "CreateSubnetCidrReservationInput"
 _cCSCRR = "com.amazonaws.ec2#CreateSubnetCidrReservationRequest"
 _SCRIu = "SubnetCidrReservationId"
@@ -322,16 +319,11 @@ _CTGMPE = "CreateTransitGatewayMeteringPolicyEntry"
 _AASAVu = "AutoAcceptSharedAssociationsValue"
 _ISVg = "Igmpv2SupportValue"
 _SSSV = "StaticSourcesSupportValue"
+_CTGMDRO = "CreateTransitGatewayMulticastDomainRequestOptions"
+_ISg = "Igmpv2Support"
+_SSSt = "StaticSourcesSupport"
+_AASAu = "AutoAcceptSharedAssociations"
 _TMFRIWR = "TrafficMirrorFilterRuleIdWithResolver"
-
-SUBNET_CIDR_RESERVATION_TYPE: StaticSchema = (
-    14,
-    n0,
-    _SCRT,
-    0,
-    (_pre, _expl),
-    ((-1, {_sV: _pre}), (-1, {_sV: _expl})),
-)
 
 CREATE_SUBNET_CIDR_RESERVATION_INPUT: StaticSchema = (
     18,
@@ -342,7 +334,7 @@ CREATE_SUBNET_CIDR_RESERVATION_INPUT: StaticSchema = (
     (
         (lambda: schemas.SUBNET_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (SUBNET_CIDR_RESERVATION_TYPE, {_sO: None, _smi: None}),
+        (lambda: schemas.SUBNET_CIDR_RESERVATION_TYPE, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
@@ -380,7 +372,7 @@ SUBNET_CIDR_RESERVATION: StaticSchema = (
         (SUBNET_CIDR_RESERVATION_ID, {_aQN: _SCRIu, _sN: _sCRIu}),
         (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
         (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
-        (SUBNET_CIDR_RESERVATION_TYPE, {_aQN: _RTes, _sN: _rTe}),
+        (lambda: schemas.SUBNET_CIDR_RESERVATION_TYPE, {_aQN: _RTes, _sN: _rTe}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
         (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
@@ -1330,6 +1322,19 @@ STATIC_SOURCES_SUPPORT_VALUE: StaticSchema = (
     0,
     (_e, _disa),
     ((-1, {_sV: _e}), (-1, {_sV: _disa})),
+)
+
+CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_REQUEST_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _CTGMDRO,
+    0,
+    (_ISg, _SSSt, _AASAu),
+    (
+        (IGMPV2_SUPPORT_VALUE, 0),
+        (STATIC_SOURCES_SUPPORT_VALUE, 0),
+        (AUTO_ACCEPT_SHARED_ASSOCIATIONS_VALUE, 0),
+    ),
 )
 
 TRAFFIC_MIRROR_FILTER_RULE_ID_WITH_RESOLVER: StaticSchema = (3, n0, _TMFRIWR, 0)

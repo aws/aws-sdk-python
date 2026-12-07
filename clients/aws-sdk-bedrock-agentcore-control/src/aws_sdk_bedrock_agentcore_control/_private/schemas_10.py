@@ -43,6 +43,7 @@ _a = "arn"
 _ac = "action"
 _ty = "type"
 _CUSTOM = "CUSTOM"
+_smithyap = "smithy.api#retryable"
 _con = "configuration"
 _FAILED = "FAILED"
 _mI = "modelId"
@@ -70,7 +71,6 @@ _tA = "topicArn"
 _pDBN = "payloadDeliveryBucketName"
 _mCes = "messageCount"
 _iST = "idleSessionTimeout"
-_TBTIo = "TokenBasedTriggerInput"
 _tC = "tokenCount"
 _TCI = "TriggerConditionInput"
 _mBT = "messageBasedTrigger"
@@ -211,6 +211,7 @@ _GMI = "GetMemoryInput"
 _vie = "view"
 _GMO = "GetMemoryOutput"
 _GM = "GetMemory"
+_smithyw = "smithy.waiters#waitable"
 _LMI = "ListMemoriesInput"
 _MSemo = "MemorySummary"
 _MSLem = "MemorySummaryList"
@@ -228,15 +229,6 @@ _CRCI = "CustomReflectionConfigurationInput"
 _MRC = "ModifyReflectionConfiguration"
 _MICI = "ModifyInvocationConfigurationInput"
 
-TOKEN_BASED_TRIGGER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _TBTIo,
-    0,
-    (_tC,),
-    ((7, {_smi: 5000}),),
-)
-
 TRIGGER_CONDITION_INPUT: StaticSchema = (
     19,
     n0,
@@ -245,7 +237,7 @@ TRIGGER_CONDITION_INPUT: StaticSchema = (
     (_mBT, _tBT, _tBTi),
     (
         (lambda: schemas.MESSAGE_BASED_TRIGGER_INPUT, 0),
-        (TOKEN_BASED_TRIGGER_INPUT, 0),
+        (lambda: schemas.TOKEN_BASED_TRIGGER_INPUT, 0),
         (lambda: schemas.TIME_BASED_TRIGGER_INPUT, 0),
     ),
 )
@@ -1013,9 +1005,23 @@ MEMORY: StaticSchema = (
     ),
 )
 
-SERVICE_EXCEPTION: StaticSchema = (18, n0, _SEe, {_s: _se, _sE: 500}, (_m,), ((3, 0),))
+SERVICE_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _SEe,
+    {_s: _se, _sE: 500, _smithyap: None},
+    (_m,),
+    ((3, 0),),
+)
 
-THROTTLED_EXCEPTION: StaticSchema = (18, n0, _TEh, {_s: _c, _sE: 429}, (_m,), ((3, 0),))
+THROTTLED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _TEh,
+    {_s: _c, _sE: 429, _smithyap: None},
+    (_m,),
+    ((3, 0),),
+)
 
 DELETE_MEMORY_INPUT: StaticSchema = (
     18,
@@ -1088,9 +1094,67 @@ GET_MEMORY: StaticOperationSchema = (
     n0,
     _GM,
     {
+        _smithyw: MappingProxyType(
+            {
+                "MemoryCreated": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "memory.status",
+                                                    "expected": "CREATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "memory.status",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "memory.status",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        )
+                    }
+                )
+            }
+        ),
         _smithya: MappingProxyType(
             {"method": "GET", "uri": "/memories/{memoryId}/details"}
-        )
+        ),
     },
     GET_MEMORY_INPUT,
     GET_MEMORY_OUTPUT,

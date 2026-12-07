@@ -43,11 +43,11 @@ _dRr = "dryRun"
 _RN = "RuleNumber"
 _Di = "Direction"
 _DPLI = "DestinationPrefixListId"
-_NII = "NetworkInterfaceId"
-_nII = "networkInterfaceId"
 _PLI = "PrefixListId"
 _TGr = "TransitGateway"
 _tG = "transitGateway"
+_TGRT = "TransitGatewayRouteTable"
+_tGRT = "transitGatewayRouteTable"
 _TGPT = "TransitGatewayPolicyTable"
 _tGPT = "transitGatewayPolicyTable"
 _TGPTE = "TransitGatewayPolicyTableEntry"
@@ -129,10 +129,6 @@ _TGNFA = "TransitGatewayNetworkFunctionAttachment"
 _tGNFA = "transitGatewayNetworkFunctionAttachment"
 _TGPLR = "TransitGatewayPrefixListReference"
 _tGPLR = "transitGatewayPrefixListReference"
-_DNII = "DeleteNetworkInterfaceInput"
-_cDNIR = "com.amazonaws.ec2#DeleteNetworkInterfaceRequest"
-_DNIO = "DeleteNetworkInterfaceOutput"
-_DNI = "DeleteNetworkInterface"
 _DNIPIe = "DeleteNetworkInterfacePermissionInput"
 _cDNIPRom = "com.amazonaws.ec2#DeleteNetworkInterfacePermissionRequest"
 _DNIPOe = "DeleteNetworkInterfacePermissionOutput"
@@ -336,40 +332,11 @@ _cDTGRR = "com.amazonaws.ec2#DeleteTransitGatewayRouteRequest"
 _DTGRO = "DeleteTransitGatewayRouteOutput"
 _cDTGRRo = "com.amazonaws.ec2#DeleteTransitGatewayRouteResult"
 _DTGR = "DeleteTransitGatewayRoute"
-
-DELETE_NETWORK_INTERFACE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DNII,
-    {_sSI: _cDNIR, _sm: None},
-    (_DR, _NII),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (
-            lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
-        ),
-    ),
-)
-
-DELETE_NETWORK_INTERFACE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DNIO,
-    {_sSI: _sU, _smit: None},
-)
-
-DELETE_NETWORK_INTERFACE: StaticOperationSchema = (
-    23,
-    n0,
-    _DNI,
-    0,
-    DELETE_NETWORK_INTERFACE_INPUT,
-    DELETE_NETWORK_INTERFACE_OUTPUT,
-    (),
-)
-
-NETWORK_INTERFACE_PERMISSION_ID: StaticSchema = (3, n0, _NIPIe, 0)
+_DTGRTI = "DeleteTransitGatewayRouteTableInput"
+_cDTGRTR = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableRequest"
+_DTGRTO = "DeleteTransitGatewayRouteTableOutput"
+_cDTGRTRo = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableResult"
+_DTGRT = "DeleteTransitGatewayRouteTable"
 
 DELETE_NETWORK_INTERFACE_PERMISSION_INPUT: StaticSchema = (
     18,
@@ -378,7 +345,7 @@ DELETE_NETWORK_INTERFACE_PERMISSION_INPUT: StaticSchema = (
     {_sSI: _cDNIPRom, _sm: None},
     (_NIPIe, _Fo, _DR),
     (
-        (NETWORK_INTERFACE_PERMISSION_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.NETWORK_INTERFACE_PERMISSION_ID, {_sO: None, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1640,5 +1607,36 @@ DELETE_TRANSIT_GATEWAY_ROUTE: StaticOperationSchema = (
     0,
     DELETE_TRANSIT_GATEWAY_ROUTE_INPUT,
     DELETE_TRANSIT_GATEWAY_ROUTE_OUTPUT,
+    (),
+)
+
+DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGRTI,
+    {_sSI: _cDTGRTR, _sm: None},
+    (_TGRTI, _DR),
+    (
+        (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTGRTO,
+    {_sSI: _cDTGRTRo, _smit: None},
+    (_TGRT,),
+    ((lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE, {_aQN: _TGRT, _sN: _tGRT}),),
+)
+
+DELETE_TRANSIT_GATEWAY_ROUTE_TABLE: StaticOperationSchema = (
+    23,
+    n0,
+    _DTGRT,
+    0,
+    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_INPUT,
+    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_OUTPUT,
     (),
 )

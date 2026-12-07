@@ -23,7 +23,10 @@ _smi = "smithy.api#required"
 _TSa = "TagSpecifications"
 _DR = "DryRun"
 _smit = "smithy.api#output"
+_TGAI = "TransitGatewayAttachmentId"
 _TGI = "TransitGatewayId"
+_tGAI = "transitGatewayAttachmentId"
+_tGI = "transitGatewayId"
 _St = "State"
 _st = "state"
 _SI = "SubnetIds"
@@ -153,8 +156,6 @@ _dN = "dnsName"
 _i_________________________________________________________________________ = "ipsec_1"
 _ips = "ipsec.1"
 _ty = "type"
-_df___ = "delete_failed"
-_df____ = "delete-failed"
 _VEC = "VpcEncryptionControl"
 _ITnst = "InstanceTenancy"
 _iTns = "instanceTenancy"
@@ -204,23 +205,15 @@ _ASA = "AmazonSideAsn"
 _aSA = "amazonSideAsn"
 _RSE = "RouteServerEndpoint"
 _rSE = "routeServerEndpoint"
-_PAee = "PeerAsn"
-_PLD = "PeerLivenessDetection"
 _BO = "BgpOptions"
-_pAee = "peerAsn"
-_pLD = "peerLivenessDetection"
 _bO = "bgpOptions"
 _NLBA = "NetworkLoadBalancerArn"
 _PRee = "PeerRegion"
 _PDo = "PolicyDocument"
 _SISu = "SubnetIdSet"
 _sISu = "subnetIdSet"
-_BCf = "BfdConfiguration"
 _IPAR = "Ipv4PeerAddressRange"
 _IPARp = "Ipv6PeerAddressRange"
-_VENRSPBO = "VirtualEdgeNetworkRouteServerPeerBgpOptions"
-_bCf = "bfdConfiguration"
-_VENRSPS = "VirtualEdgeNetworkRouteServerPeerState"
 _VENRSPI = "VirtualEdgeNetworkRouteServerPeerId"
 _VENRSP = "VirtualEdgeNetworkRouteServerPeer"
 _vENRSPI = "virtualEdgeNetworkRouteServerPeerId"
@@ -447,45 +440,12 @@ _VCT = "VpnConcentratorType"
 _CVCI = "CreateVpnConcentratorInput"
 _cCVCR = "com.amazonaws.ec2#CreateVpnConcentratorRequest"
 _VCp = "VpnConcentrator"
+_VCI = "VpnConcentratorId"
+_vCI = "vpnConcentratorId"
 _CVCO = "CreateVpnConcentratorOutput"
 _cCVCRo = "com.amazonaws.ec2#CreateVpnConcentratorResult"
 _vCp = "vpnConcentrator"
 _CVC = "CreateVpnConcentrator"
-
-VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BGP_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _VENRSPBO,
-    0,
-    (_PAee, _PLD, _BCf),
-    (
-        (lambda: schemas.LONG, {_aQN: _PAee, _sN: _pAee}),
-        (
-            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_LIVENESS_DETECTION,
-            {_aQN: _PLD, _sN: _pLD},
-        ),
-        (
-            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BFD_CONFIGURATION,
-            {_aQN: _BCf, _sN: _bCf},
-        ),
-    ),
-)
-
-VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_STATE: StaticSchema = (
-    14,
-    n0,
-    _VENRSPS,
-    0,
-    (_cip, _cc_, _cf________________________, _dip_, _dc_, _df___),
-    (
-        (-1, {_sV: _cip_}),
-        (-1, {_sV: _cc__}),
-        (-1, {_sV: _cf_________________________}),
-        (-1, {_sV: _dip__}),
-        (-1, {_sV: _dc__}),
-        (-1, {_sV: _df____}),
-    ),
-)
 
 VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ID: StaticSchema = (3, n0, _VENRSPI, 0)
 
@@ -520,8 +480,14 @@ VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER: StaticSchema = (
         (lambda: schemas.LONG, {_aQN: _ASA, _sN: _aSA}),
         (lambda: schemas.STRING, {_aQN: _IPAR, _sN: _iPAR}),
         (lambda: schemas.STRING, {_aQN: _IPARp, _sN: _iPARp}),
-        (VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BGP_OPTIONS, {_aQN: _BO, _sN: _bO}),
-        (VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_STATE, {_aQN: _St, _sN: _st}),
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BGP_OPTIONS,
+            {_aQN: _BO, _sN: _bO},
+        ),
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_STATE,
+            {_aQN: _St, _sN: _st},
+        ),
         (lambda: schemas.STRING, {_aQN: _SRt, _sN: _sRt}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
         (
@@ -1569,7 +1535,7 @@ CREATE_VPN_CONCENTRATOR_OUTPUT: StaticSchema = (
     _CVCO,
     {_sSI: _cCVCRo, _smit: None},
     (_VCp,),
-    ((lambda: schemas.VPN_CONCENTRATOR, {_aQN: _VCp, _sN: _vCp}),),
+    ((lambda: VPN_CONCENTRATOR, {_aQN: _VCp, _sN: _vCp}),),
 )
 
 CREATE_VPN_CONCENTRATOR: StaticOperationSchema = (
@@ -1580,4 +1546,20 @@ CREATE_VPN_CONCENTRATOR: StaticOperationSchema = (
     CREATE_VPN_CONCENTRATOR_INPUT,
     CREATE_VPN_CONCENTRATOR_OUTPUT,
     (),
+)
+
+VPN_CONCENTRATOR: StaticSchema = (
+    18,
+    n0,
+    _VCp,
+    0,
+    (_VCI, _St, _TGI, _TGAI, _Ty, _Tag),
+    (
+        (lambda: schemas.STRING, {_aQN: _VCI, _sN: _vCI}),
+        (lambda: schemas.STRING, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _TGI, _sN: _tGI}),
+        (lambda: schemas.STRING, {_aQN: _TGAI, _sN: _tGAI}),
+        (lambda: schemas.STRING, {_aQN: _Ty, _sN: _ty}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
 )

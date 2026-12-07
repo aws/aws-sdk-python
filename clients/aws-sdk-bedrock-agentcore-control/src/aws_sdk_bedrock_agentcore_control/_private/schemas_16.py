@@ -221,7 +221,7 @@ _ABACC = "AmazonBedrockAgentCoreControl"
 _aw = "aws.auth#sigv4"
 _aws = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
-_smithyap = "smithy.api#cors"
+_smithyapi = "smithy.api#cors"
 
 API_KEY_CREDENTIAL_PROVIDER_ARN: StaticSchema = (3, n0, _AKCPA, 0)
 
@@ -1338,7 +1338,7 @@ AMAZON_BEDROCK_AGENT_CORE_CONTROL: StaticSchema = (
             }
         ),
         _aJ: None,
-        _smithyap: MappingProxyType(
+        _smithyapi: MappingProxyType(
             {
                 "additionalAllowedHeaders": (
                     "*",

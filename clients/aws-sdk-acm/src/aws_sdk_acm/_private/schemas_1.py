@@ -241,11 +241,12 @@ _CADVO = "CreateAcmeDomainValidationOutput"
 _cCADVRo = "com.amazonaws.acm#CreateAcmeDomainValidationResponse"
 _ISE = "InternalServerException"
 _se = "server"
+_smithy = "smithy.api#retryable"
 _SQEE = "ServiceQuotaExceededException"
 _CADV = "CreateAcmeDomainValidation"
 _CAEI = "CreateAcmeEndpointInput"
 _cCAER = "com.amazonaws.acm#CreateAcmeEndpointRequest"
-_smithy = "smithy.api#default"
+_smithya = "smithy.api#default"
 _CAEO = "CreateAcmeEndpointOutput"
 _cCAERo = "com.amazonaws.acm#CreateAcmeEndpointResponse"
 _CAE = "CreateAcmeEndpoint"
@@ -1042,7 +1043,7 @@ INTERNAL_SERVER_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ISE,
-    {_s: _se},
+    {_s: _se, _smithy: None},
     (_me,),
     ((lambda: schemas.STRING, 0),),
 )
@@ -1065,7 +1066,7 @@ CREATE_ACME_ENDPOINT_INPUT: StaticSchema = (
     (
         (3, 2),
         (lambda: schemas.ACME_AUTHORIZATION_BEHAVIOR, 1),
-        (lambda: schemas.ACME_CONTACT, {_smithy: _REQUIRED}),
+        (lambda: schemas.ACME_CONTACT, {_smithya: _REQUIRED}),
         (lambda: schemas.CERTIFICATE_AUTHORITY, 1),
         (lambda: schemas.TAG_LIST, 0),
         (lambda: schemas.TAG_LIST, 0),

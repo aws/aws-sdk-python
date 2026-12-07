@@ -139,7 +139,6 @@ _ITK = "InstanceTagKeys"
 _ITKn = "InstanceTagKey"
 _ITA = "InstanceTagAttribute"
 _iTA = "instanceTagAttribute"
-_TGNIIL = "TransitGatewayNetworkInterfaceIdList"
 _GIA = "GroupIpAddress"
 _gIA = "groupIpAddress"
 _CBEOI = "CapacityBlockExtensionOfferingId"
@@ -376,15 +375,6 @@ _cRRTAR = "com.amazonaws.ec2#ReplaceRouteTableAssociationRequest"
 _RRTAO = "ReplaceRouteTableAssociationOutput"
 _cRRTARo = "com.amazonaws.ec2#ReplaceRouteTableAssociationResult"
 _RRTA = "ReplaceRouteTableAssociation"
-
-TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _TGNIIL,
-    0,
-    (_me,),
-    ((lambda: schemas.NETWORK_INTERFACE_ID, {_sN: _i}),),
-)
 
 PURCHASE_CAPACITY_BLOCK_EXTENSION_INPUT: StaticSchema = (
     18,
@@ -723,7 +713,10 @@ REGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS_INPUT: StaticSchema = (
     (
         (lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
-        (TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST, {_sO: None, _smi: None}),
+        (
+            lambda: schemas.TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST,
+            {_sO: None, _smi: None},
+        ),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -774,7 +767,10 @@ REGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_INPUT: StaticSchema = (
     (
         (lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
-        (TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST, {_sO: None, _smi: None}),
+        (
+            lambda: schemas.TRANSIT_GATEWAY_NETWORK_INTERFACE_ID_LIST,
+            {_sO: None, _smi: None},
+        ),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )

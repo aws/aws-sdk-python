@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import Plugin, SSOConfig
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class SSOClient(Client[SSOConfig]):
+class SSOClient(AwsClient[SSOConfig]):
     """
     AWS IAM Identity Center (successor to AWS Single Sign-On) Portal is a
     web service that makes it easy for you to assign user access to IAM
@@ -56,8 +56,6 @@ class SSOClient(Client[SSOConfig]):
         about the AWS SDKs, including how to download and install them, see
         [Tools for Amazon Web Services](http://aws.amazon.com/tools/).
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def get_role_credentials(
@@ -143,6 +141,67 @@ class SSOClient(Client[SSOConfig]):
         )
 
     @_overload
+    def paginate_list_account_roles(
+        self,
+        request: _models.ListAccountRolesInput | _models.ListAccountRolesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListAccountRolesOutput, _models.RoleInfo]: ...
+
+    @_overload
+    def paginate_list_account_roles(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAccountRolesInputDict],
+    ) -> ItemPaginator[_models.ListAccountRolesOutput, _models.RoleInfo]:
+        """
+        Iterates the pages of the ListAccountRoles operation.
+
+        Takes the same request as `list_account_roles`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAccountRolesOutput` pages.
+        """
+
+    def paginate_list_account_roles(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListAccountRolesOutput, _models.RoleInfo]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACCOUNT_ROLES, args, kwargs),
+                _models.LIST_ACCOUNT_ROLES,
+            ),
+            self.list_account_roles,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("role_list",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_accounts(
         self,
         request: _models.ListAccountsInput | _models.ListAccountsInputDict,
@@ -186,6 +245,67 @@ class SSOClient(Client[SSOConfig]):
             _models.LIST_ACCOUNTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_accounts(
+        self,
+        request: _models.ListAccountsInput | _models.ListAccountsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListAccountsOutput, _models.AccountInfo]: ...
+
+    @_overload
+    def paginate_list_accounts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAccountsInputDict],
+    ) -> ItemPaginator[_models.ListAccountsOutput, _models.AccountInfo]:
+        """
+        Iterates the pages of the ListAccounts operation.
+
+        Takes the same request as `list_accounts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAccountsOutput` pages.
+        """
+
+    def paginate_list_accounts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListAccountsOutput, _models.AccountInfo]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACCOUNTS, args, kwargs),
+                _models.LIST_ACCOUNTS,
+            ),
+            self.list_accounts,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("account_list",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -250,13 +370,7 @@ class SSOClient(Client[SSOConfig]):
 
     def _post_setup(self, config: SSOConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -264,3 +378,18 @@ class SSOClient(Client[SSOConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: SSOConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "SSO"
+    _sdk_version = __version__

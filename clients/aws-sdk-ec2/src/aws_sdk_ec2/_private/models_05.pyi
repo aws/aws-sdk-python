@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -1799,7 +1799,7 @@ class DescribeVirtualEdgeNetworkGatewayRouteTableFibInput(_SerdeShape):
 class DescribeVirtualEdgeNetworkGatewayRouteTableFibInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeVirtualEdgeNetworkGatewayRouteTableFibInput`."""
 
-    virtual_edge_network_gateway_route_table_id: Required[str]
+    virtual_edge_network_gateway_route_table_id: str | None
     """The ID of the virtual edge network gateway route table."""
     dry_run: bool | None
     """
@@ -1949,7 +1949,7 @@ class DescribeVirtualEdgeNetworkGatewayRouteTableRibInput(_SerdeShape):
 class DescribeVirtualEdgeNetworkGatewayRouteTableRibInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeVirtualEdgeNetworkGatewayRouteTableRibInput`."""
 
-    virtual_edge_network_gateway_route_table_id: Required[str]
+    virtual_edge_network_gateway_route_table_id: str | None
     """The ID of the virtual edge network gateway route table."""
     dry_run: bool | None
     """
@@ -2468,9 +2468,9 @@ class DescribeVolumeAttributeInput(_SerdeShape):
 class DescribeVolumeAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeVolumeAttributeInput`."""
 
-    attribute: Required[str]
+    attribute: str | None
     """The attribute of the volume. This parameter is required."""
-    volume_id: Required[str]
+    volume_id: str | None
     """The ID of the volume."""
     dry_run: bool | None
     """
@@ -3057,9 +3057,9 @@ class DescribeVpcAttributeInput(_SerdeShape):
 class DescribeVpcAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeVpcAttributeInput`."""
 
-    attribute: Required[str]
+    attribute: str | None
     """The VPC attribute."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
     dry_run: bool | None
     """
@@ -3931,7 +3931,7 @@ class DescribeVpcEndpointServicePermissionsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    service_id: Required[str]
+    service_id: str | None
     """The ID of the service."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -4976,9 +4976,9 @@ class DetachClassicLinkVpcInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance to unlink from the VPC."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC to which the instance is linked."""
 
 @dataclass(kw_only=True)
@@ -5017,9 +5017,9 @@ class DetachImageWatermarkInput(_SerdeShape):
 class DetachImageWatermarkInputDict(TypedDict, total=False):
     """Dictionary form of `DetachImageWatermarkInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
-    watermark_key: Required[str]
+    watermark_key: str | None
     """
     The watermark key to remove, in `accountId:watermarkName` format (for
     example, `123456789012:approvedAmi`).
@@ -5072,9 +5072,9 @@ class DetachInternetGatewayInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    internet_gateway_id: Required[str]
+    internet_gateway_id: str | None
     """The ID of the internet gateway."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
 
 @dataclass(kw_only=True)
@@ -5132,7 +5132,7 @@ class DetachNetworkInterfaceInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    attachment_id: Required[str]
+    attachment_id: str | None
     """The ID of the attachment."""
     force: bool | None
     """
@@ -5193,9 +5193,9 @@ class DetachVerifiedAccessTrustProviderInput(_SerdeShape):
 class DetachVerifiedAccessTrustProviderInputDict(TypedDict, total=False):
     """Dictionary form of `DetachVerifiedAccessTrustProviderInput`."""
 
-    verified_access_instance_id: Required[str]
+    verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
-    verified_access_trust_provider_id: Required[str]
+    verified_access_trust_provider_id: str | None
     """The ID of the Verified Access trust provider."""
     client_token: str | None
     """
@@ -5280,7 +5280,7 @@ class DetachVolumeInputDict(TypedDict, total=False):
     The ID of the instance. If you are detaching a Multi-Attach enabled
     volume, you must specify an instance ID.
     """
-    volume_id: Required[str]
+    volume_id: str | None
     """The ID of the volume."""
     dry_run: bool | None
     """
@@ -5397,9 +5397,9 @@ class DetachVpnGatewayInput(_SerdeShape):
 class DetachVpnGatewayInputDict(TypedDict, total=False):
     """Dictionary form of `DetachVpnGatewayInput`."""
 
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
-    vpn_gateway_id: Required[str]
+    vpn_gateway_id: str | None
     """The ID of the virtual private gateway."""
     dry_run: bool | None
     """
@@ -5579,7 +5579,7 @@ class DisableAddressTransferInput(_SerdeShape):
 class DisableAddressTransferInputDict(TypedDict, total=False):
     """Dictionary form of `DisableAddressTransferInput`."""
 
-    allocation_id: Required[str]
+    allocation_id: str | None
     """The allocation ID of an Elastic IP address."""
     dry_run: bool | None
     """
@@ -5899,7 +5899,7 @@ class DisableFastLaunchInput(_SerdeShape):
 class DisableFastLaunchInputDict(TypedDict, total=False):
     """Dictionary form of `DisableFastLaunchInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """Specify the ID of the image for which to disable Windows fast launch."""
     force: bool | None
     """
@@ -6024,7 +6024,7 @@ class DisableFastSnapshotRestoresInputDict(TypedDict, total=False):
     Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
     the request, but not both.
     """
-    source_snapshot_ids: Required[Sequence[str]]
+    source_snapshot_ids: Sequence[str] | None
     """The IDs of one or more snapshots. For example, `snap-1234567890abcdef0`."""
     dry_run: bool | None
     """
@@ -6179,7 +6179,7 @@ class DisableImageDeprecationInput(_SerdeShape):
 class DisableImageDeprecationInputDict(TypedDict, total=False):
     """Dictionary form of `DisableImageDeprecationInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     dry_run: bool | None
     """
@@ -6220,7 +6220,7 @@ class DisableImageDeregistrationProtectionInput(_SerdeShape):
 class DisableImageDeregistrationProtectionInputDict(TypedDict, total=False):
     """Dictionary form of `DisableImageDeregistrationProtectionInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     dry_run: bool | None
     """
@@ -6261,7 +6261,7 @@ class DisableImageInput(_SerdeShape):
 class DisableImageInputDict(TypedDict, total=False):
     """Dictionary form of `DisableImageInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     dry_run: bool | None
     """
@@ -6305,7 +6305,7 @@ class DisableInstanceSqlHaStandbyDetectionsInput(_SerdeShape):
 class DisableInstanceSqlHaStandbyDetectionsInputDict(TypedDict, total=False):
     """Dictionary form of `DisableInstanceSqlHaStandbyDetectionsInput`."""
 
-    instance_ids: Required[Sequence[str]]
+    instance_ids: Sequence[str] | None
     """
     The IDs of the instances to disable from SQL Server High Availability
     standby detection monitoring.
@@ -6362,7 +6362,7 @@ class DisableIpamOrganizationAdminAccountInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    delegated_admin_account_id: Required[str]
+    delegated_admin_account_id: str | None
     """
     The Organizations member account ID that you want to disable as IPAM
     account.
@@ -6418,7 +6418,7 @@ class DisableIpamPolicyInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_policy_id: Required[str]
+    ipam_policy_id: str | None
     """The ID of the IPAM policy to disable."""
     organization_target_id: str | None
     """
@@ -6466,9 +6466,9 @@ class DisableRouteServerPropagationInput(_SerdeShape):
 class DisableRouteServerPropagationInputDict(TypedDict, total=False):
     """Dictionary form of `DisableRouteServerPropagationInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The ID of the route server for which to disable propagation."""
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the route table for which to disable route server propagation."""
     dry_run: bool | None
     """
@@ -6591,7 +6591,7 @@ class DisableTransitGatewayRouteTablePropagationInput(_SerdeShape):
 class DisableTransitGatewayRouteTablePropagationInputDict(TypedDict, total=False):
     """Dictionary form of `DisableTransitGatewayRouteTablePropagationInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the propagation route table."""
     transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
@@ -6641,9 +6641,9 @@ class DisableVgwRoutePropagationInput(_SerdeShape):
 class DisableVgwRoutePropagationInputDict(TypedDict, total=False):
     """Dictionary form of `DisableVgwRoutePropagationInput`."""
 
-    gateway_id: Required[str]
+    gateway_id: str | None
     """The ID of the virtual private gateway."""
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the route table."""
     dry_run: bool | None
     """
@@ -6716,7 +6716,7 @@ class DisableVpcClassicLinkInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
 
 @dataclass(kw_only=True)
@@ -6815,7 +6815,7 @@ class DisassociateApplicationStatusCheckInput(_SerdeShape):
 class DisassociateApplicationStatusCheckInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateApplicationStatusCheckInput`."""
 
-    application_status_check_id: Required[str]
+    application_status_check_id: str | None
     """The ID of the application status check to disassociate."""
     target_tag_associations: (
         Sequence[CustomTagKeyValueRequestPair | CustomTagKeyValueRequestPairDict] | None
@@ -6894,9 +6894,9 @@ class DisassociateCapacityReservationBillingOwnerInputDict(TypedDict, total=Fals
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation."""
-    unused_reservation_billing_owner_id: Required[str]
+    unused_reservation_billing_owner_id: str | None
     """The ID of the consumer account to which the request was sent."""
 
 @dataclass(kw_only=True)
@@ -6938,12 +6938,12 @@ class DisassociateClientVpnTargetNetworkInput(_SerdeShape):
 class DisassociateClientVpnTargetNetworkInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateClientVpnTargetNetworkInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """
     The ID of the Client VPN endpoint from which to disassociate the target
     network.
     """
-    association_id: Required[str]
+    association_id: str | None
     """The ID of the target network association."""
     dry_run: bool | None
     """
@@ -6988,9 +6988,9 @@ class DisassociateEnclaveCertificateIamRoleInput(_SerdeShape):
 class DisassociateEnclaveCertificateIamRoleInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateEnclaveCertificateIamRoleInput`."""
 
-    certificate_arn: Required[str]
+    certificate_arn: str | None
     """The ARN of the ACM certificate from which to disassociate the IAM role."""
-    role_arn: Required[str]
+    role_arn: str | None
     """The ARN of the IAM role to disassociate."""
     dry_run: bool | None
     """
@@ -7024,7 +7024,7 @@ class DisassociateIamInstanceProfileInput(_SerdeShape):
 class DisassociateIamInstanceProfileInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateIamInstanceProfileInput`."""
 
-    association_id: Required[str]
+    association_id: str | None
     """The ID of the IAM instance profile association."""
 
 @dataclass(kw_only=True)
@@ -7067,12 +7067,13 @@ class DisassociateInstanceEventWindowInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_event_window_id: Required[str]
+    instance_event_window_id: str | None
     """The ID of the event window."""
-    association_target: Required[
+    association_target: (
         InstanceEventWindowDisassociationRequest
         | InstanceEventWindowDisassociationRequestDict
-    ]
+        | None
+    )
     """One or more targets to disassociate from the specified event window."""
 
 @dataclass(kw_only=True)
@@ -7115,9 +7116,9 @@ class DisassociateIpamByoasnInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    asn: Required[str]
+    asn: str | None
     """A public 2-byte or 4-byte ASN."""
-    cidr: Required[str]
+    cidr: str | None
     """A BYOIP CIDR."""
 
 @dataclass(kw_only=True)
@@ -7158,7 +7159,7 @@ class DisassociateIpamResourceDiscoveryInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_resource_discovery_association_id: Required[str]
+    ipam_resource_discovery_association_id: str | None
     """A resource discovery association ID."""
 
 @dataclass(kw_only=True)
@@ -7199,7 +7200,7 @@ class DisassociateKmsKeyIdInputDict(TypedDict, total=False):
 
     snapshot_id: str | None
     """The ID of the Amazon EBS snapshot."""
-    kms_key_id: Required[str]
+    kms_key_id: str | None
     """
     The ID, alias, or ARN of the associated KMS key to remove from the
     snapshot.
@@ -7254,9 +7255,9 @@ class DisassociateNatGatewayAddressInput(_SerdeShape):
 class DisassociateNatGatewayAddressInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateNatGatewayAddressInput`."""
 
-    nat_gateway_id: Required[str]
+    nat_gateway_id: str | None
     """The ID of the NAT gateway."""
-    association_ids: Required[Sequence[str]]
+    association_ids: Sequence[str] | None
     """
     The association IDs of EIPs that have been associated with the NAT
     gateway.
@@ -7314,7 +7315,7 @@ class DisassociateNetworkingFlexCostAllocationPolicyInput(_SerdeShape):
 class DisassociateNetworkingFlexCostAllocationPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateNetworkingFlexCostAllocationPolicyInput`."""
 
-    fca_policy_association_ids: Required[Sequence[str]]
+    fca_policy_association_ids: Sequence[str] | None
     """
     The IDs of the policy associations to remove. You can specify up to 100
     association IDs. This parameter is required.
@@ -7367,9 +7368,9 @@ class DisassociateRouteServerInput(_SerdeShape):
 class DisassociateRouteServerInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateRouteServerInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The ID of the route server to disassociate."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC to disassociate from the route server."""
     dry_run: bool | None
     """
@@ -7420,7 +7421,7 @@ class DisassociateRouteTableInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    association_id: Required[str]
+    association_id: str | None
     """
     The association ID representing the current association between the
     route table and subnet or gateway.
@@ -7457,9 +7458,9 @@ class DisassociateSecurityGroupVpcInput(_SerdeShape):
 class DisassociateSecurityGroupVpcInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateSecurityGroupVpcInput`."""
 
-    group_id: Required[str]
+    group_id: str | None
     """A security group ID."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """A VPC ID."""
     dry_run: bool | None
     """
@@ -7493,7 +7494,7 @@ class DisassociateSubnetCidrBlockInput(_SerdeShape):
 class DisassociateSubnetCidrBlockInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateSubnetCidrBlockInput`."""
 
-    association_id: Required[str]
+    association_id: str | None
     """The association ID for the CIDR block."""
 
 @dataclass(kw_only=True)
@@ -7533,11 +7534,11 @@ class DisassociateTransitGatewayMulticastDomainInput(_SerdeShape):
 class DisassociateTransitGatewayMulticastDomainInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateTransitGatewayMulticastDomainInput`."""
 
-    transit_gateway_multicast_domain_id: Required[str]
+    transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
-    subnet_ids: Required[Sequence[str]]
+    subnet_ids: Sequence[str] | None
     """The IDs of the subnets;"""
     dry_run: bool | None
     """
@@ -7583,9 +7584,9 @@ class DisassociateTransitGatewayPolicyTableInput(_SerdeShape):
 class DisassociateTransitGatewayPolicyTableInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateTransitGatewayPolicyTableInput`."""
 
-    transit_gateway_policy_table_id: Required[str]
+    transit_gateway_policy_table_id: str | None
     """The ID of the disassociated policy table."""
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """
     The ID of the transit gateway attachment to disassociate from the policy
     table.
@@ -7631,9 +7632,9 @@ class DisassociateTransitGatewayRouteTableInput(_SerdeShape):
 class DisassociateTransitGatewayRouteTableInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateTransitGatewayRouteTableInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
     dry_run: bool | None
     """
@@ -7682,7 +7683,7 @@ class DisassociateTrunkInterfaceInput(_SerdeShape):
 class DisassociateTrunkInterfaceInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateTrunkInterfaceInput`."""
 
-    association_id: Required[str]
+    association_id: str | None
     """The ID of the association"""
     client_token: str | None
     """
@@ -7730,7 +7731,7 @@ class DisassociateVpcCidrBlockInput(_SerdeShape):
 class DisassociateVpcCidrBlockInputDict(TypedDict, total=False):
     """Dictionary form of `DisassociateVpcCidrBlockInput`."""
 
-    association_id: Required[str]
+    association_id: str | None
     """The association ID for the CIDR block."""
 
 @dataclass(kw_only=True)
@@ -7822,11 +7823,11 @@ class DiskImageDetail(_SerdeShape):
 class DiskImageDetailDict(TypedDict, total=False):
     """Dictionary form of `DiskImageDetail`."""
 
-    format: Required[str]
+    format: str | None
     """The disk image format."""
-    bytes_: Required[int]
+    bytes_: int | None
     """The size of the disk image, in GiB."""
-    import_manifest_url: Required[str]
+    import_manifest_url: str | None
     """
     A presigned URL for the import manifest stored in Amazon S3 and
     presented here as an Amazon S3 presigned URL. For information about
@@ -8957,7 +8958,7 @@ class ElasticGpuSpecification(_SerdeShape):
 class ElasticGpuSpecificationDict(TypedDict, total=False):
     """Dictionary form of `ElasticGpuSpecification`."""
 
-    type: Required[str]
+    type: str | None
     """The type of Elastic Graphics accelerator."""
 
 @dataclass(kw_only=True)
@@ -9009,7 +9010,7 @@ class ElasticInferenceAccelerator(_SerdeShape):
 class ElasticInferenceAcceleratorDict(TypedDict, total=False):
     """Dictionary form of `ElasticInferenceAccelerator`."""
 
-    type: Required[str]
+    type: str | None
     """
     The type of elastic inference accelerator. The possible values are
     `eia1.medium`, `eia1.large`, `eia1.xlarge`, `eia2.medium`, `eia2.large`,
@@ -9066,9 +9067,9 @@ class EnableAddressTransferInput(_SerdeShape):
 class EnableAddressTransferInputDict(TypedDict, total=False):
     """Dictionary form of `EnableAddressTransferInput`."""
 
-    allocation_id: Required[str]
+    allocation_id: str | None
     """The allocation ID of an Elastic IP address."""
-    transfer_account_id: Required[str]
+    transfer_account_id: str | None
     """
     The ID of the account that you want to transfer the Elastic IP address
     to.

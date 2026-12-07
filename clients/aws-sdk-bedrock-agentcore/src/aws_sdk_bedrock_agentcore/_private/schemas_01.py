@@ -38,7 +38,7 @@ _sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
 _se = "server"
-_smithy = "smithy.api#http"
+_smithya = "smithy.api#http"
 _XATI = "X-Amzn-Trace-Id"
 _tP = "traceParent"
 _t = "traceparent"
@@ -573,7 +573,7 @@ SAVE_BROWSER_SESSION_PROFILE: StaticOperationSchema = (
     n0,
     _SBSP,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/browser-profiles/{profileIdentifier}/save",
@@ -652,7 +652,7 @@ GET_BROWSER_SESSION: StaticOperationSchema = (
     n0,
     _GBS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/browsers/{browserIdentifier}/sessions/get",
@@ -974,7 +974,7 @@ INVOKE_BROWSER: StaticOperationSchema = (
     n0,
     _IB,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/browsers/{browserIdentifier}/sessions/invoke",
@@ -1121,7 +1121,7 @@ LIST_BROWSER_SESSIONS: StaticOperationSchema = (
     n0,
     _LBS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/browsers/{browserIdentifier}/sessions/list",

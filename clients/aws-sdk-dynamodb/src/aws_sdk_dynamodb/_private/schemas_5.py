@@ -42,7 +42,7 @@ _PE = "ProjectionExpression"
 _M = "Message"
 _BSBi = "BilledSizeBytes"
 _CT = "ClientToken"
-_smi = "smithy.api#default"
+_smit = "smithy.api#default"
 _FC = "FailureCode"
 _FM = "FailureMessage"
 _SB = "S3Bucket"
@@ -52,9 +52,9 @@ _SSA = "S3SseAlgorithm"
 _SSKKI = "S3SseKmsKeyId"
 _ST = "StartTime"
 _ET = "EndTime"
-_smit = "smithy.api#input"
+_smith = "smithy.api#input"
 _sP = "smithy.rules#contextParam"
-_smith = "smithy.api#output"
+_smithy = "smithy.api#output"
 _Co = "Code"
 _CO = "ComparisonOperator"
 _NULL = "NULL"
@@ -101,6 +101,7 @@ _Cr = "Create"
 _Del = "Delete"
 _RUe = "ReplicaUpdates"
 _GTGSISU = "GlobalTableGlobalSecondaryIndexSettingsUpdate"
+_GTGSISUL = "GlobalTableGlobalSecondaryIndexSettingsUpdateList"
 _RGSISU = "ReplicaGlobalSecondaryIndexSettingsUpdate"
 _PRCASSU = "ProvisionedReadCapacityAutoScalingSettingsUpdate"
 _RGSISUL = "ReplicaGlobalSecondaryIndexSettingsUpdateList"
@@ -239,6 +240,15 @@ KEY_EXPRESSION: StaticSchema = (3, n0, _KE, 0)
 
 UPDATE_EXPRESSION: StaticSchema = (3, n0, _UE, 0)
 
+GLOBAL_TABLE_GLOBAL_SECONDARY_INDEX_SETTINGS_UPDATE_LIST: StaticSchema = (
+    16,
+    n0,
+    _GTGSISUL,
+    0,
+    (_m,),
+    ((lambda: schemas.GLOBAL_TABLE_GLOBAL_SECONDARY_INDEX_SETTINGS_UPDATE, 0),),
+)
+
 REPLICA_GLOBAL_SECONDARY_INDEX_SETTINGS_UPDATE: StaticSchema = (
     18,
     n0,
@@ -289,7 +299,7 @@ UPDATE_GLOBAL_TABLE_SETTINGS_INPUT: StaticSchema = (
     18,
     n0,
     _UGTSI,
-    {_smit: None},
+    {_smith: None},
     (_GTN, _GTBM, _GTPWCU, _GTPWCASSU, _GTGSISU, _RSU),
     (
         (
@@ -299,7 +309,7 @@ UPDATE_GLOBAL_TABLE_SETTINGS_INPUT: StaticSchema = (
         (lambda: schemas.BILLING_MODE, 0),
         (lambda: schemas.POSITIVE_LONG_OBJECT, 0),
         (lambda: schemas.AUTO_SCALING_SETTINGS_UPDATE, 0),
-        (lambda: schemas.GLOBAL_TABLE_GLOBAL_SECONDARY_INDEX_SETTINGS_UPDATE_LIST, 0),
+        (GLOBAL_TABLE_GLOBAL_SECONDARY_INDEX_SETTINGS_UPDATE_LIST, 0),
         (REPLICA_SETTINGS_UPDATE_LIST, 0),
     ),
 )
@@ -308,7 +318,7 @@ UPDATE_GLOBAL_TABLE_SETTINGS_OUTPUT: StaticSchema = (
     18,
     n0,
     _UGTSO,
-    {_smith: None},
+    {_smithy: None},
     (_GTN, _RSep),
     (
         (lambda: schemas.TABLE_NAME, 0),
@@ -347,7 +357,7 @@ UPDATE_KINESIS_STREAMING_DESTINATION_INPUT: StaticSchema = (
     18,
     n0,
     _UKSDI,
-    {_smit: None},
+    {_smith: None},
     (_TN, _SA, _UKSC),
     (
         (
@@ -363,7 +373,7 @@ UPDATE_KINESIS_STREAMING_DESTINATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _UKSDO,
-    {_smith: None},
+    {_smithy: None},
     (_TN, _SA, _DS, _UKSC),
     (
         (lambda: schemas.TABLE_NAME, 0),
@@ -510,7 +520,7 @@ UPDATE_TABLE_INPUT: StaticSchema = (
     18,
     n0,
     _UTI,
-    {_smit: None},
+    {_smith: None},
     (
         _ADt,
         _TN,
@@ -558,7 +568,7 @@ UPDATE_TABLE_OUTPUT: StaticSchema = (
     18,
     n0,
     _UTO,
-    {_smith: None},
+    {_smithy: None},
     (_TDa,),
     ((lambda: schemas.TABLE_DESCRIPTION, 0),),
 )
@@ -647,7 +657,7 @@ UPDATE_TABLE_REPLICA_AUTO_SCALING_INPUT: StaticSchema = (
     18,
     n0,
     _UTRASI,
-    {_smit: None},
+    {_smith: None},
     (_GSIUl, _TN, _PWCASU, _RUe),
     (
         (GLOBAL_SECONDARY_INDEX_AUTO_SCALING_UPDATE_LIST, 0),
@@ -664,7 +674,7 @@ UPDATE_TABLE_REPLICA_AUTO_SCALING_OUTPUT: StaticSchema = (
     18,
     n0,
     _UTRASO,
-    {_smith: None},
+    {_smithy: None},
     (_TASD,),
     ((lambda: schemas.TABLE_AUTO_SCALING_DESCRIPTION, 0),),
 )
@@ -699,7 +709,7 @@ UPDATE_TIME_TO_LIVE_INPUT: StaticSchema = (
     18,
     n0,
     _UTTLI,
-    {_smit: None},
+    {_smith: None},
     (_TN, _TTLSi),
     (
         (
@@ -714,7 +724,7 @@ UPDATE_TIME_TO_LIVE_OUTPUT: StaticSchema = (
     18,
     n0,
     _UTTLO,
-    {_smith: None},
+    {_smithy: None},
     (_TTLSi,),
     ((TIME_TO_LIVE_SPECIFICATION, 0),),
 )
@@ -902,7 +912,7 @@ EXECUTE_STATEMENT_INPUT: StaticSchema = (
     18,
     n0,
     _ESI,
-    {_smit: None},
+    {_smith: None},
     (_Stat, _Pa, _CR, _NT, _RCC, _Li, _RVOCCF),
     (
         (lambda: schemas.PARTI_QL_STATEMENT, 1),
@@ -919,7 +929,7 @@ EXECUTE_STATEMENT_OUTPUT: StaticSchema = (
     18,
     n0,
     _ESO,
-    {_smith: None},
+    {_smithy: None},
     (_Ite, _NT, _CC, _LEK),
     (
         (lambda: ITEM_LIST, 0),
@@ -982,7 +992,7 @@ GET_ITEM_INPUT: StaticSchema = (
     18,
     n0,
     _GII,
-    {_smit: None},
+    {_smith: None},
     (_TN, _K, _ATG, _CR, _RCC, _PE, _EAN),
     (
         (
@@ -1002,7 +1012,7 @@ GET_ITEM_OUTPUT: StaticSchema = (
     18,
     n0,
     _GIO,
-    {_smith: None},
+    {_smithy: None},
     (_It, _CC),
     ((ATTRIBUTE_MAP, 0), (lambda: schemas.CONSUMED_CAPACITY, 0)),
 )
@@ -1070,7 +1080,7 @@ SEARCH_RESULT_ITEM: StaticSchema = (
     _SRI,
     0,
     (_It, _Sc),
-    ((ATTRIBUTE_MAP, 0), (lambda: schemas.SCORE_NUMBER, {_smi: 0})),
+    ((ATTRIBUTE_MAP, 0), (lambda: schemas.SCORE_NUMBER, {_smit: 0})),
 )
 
 BATCH_GET_RESPONSE_MAP: StaticSchema = (

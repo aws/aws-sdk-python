@@ -3,7 +3,7 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 
@@ -535,9 +535,9 @@ class DescribeFleetHistoryInputDict(TypedDict, total=False):
     The token returned from a previous paginated request. Pagination
     continues from the end of the items returned by the previous request.
     """
-    fleet_id: Required[str]
+    fleet_id: str | None
     """The ID of the EC2 Fleet."""
-    start_time: Required[datetime]
+    start_time: datetime | None
     """
     The start date and time for the events, in UTC format (for example,
     *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z).
@@ -632,7 +632,7 @@ class DescribeFleetInstancesInputDict(TypedDict, total=False):
     The token returned from a previous paginated request. Pagination
     continues from the end of the items returned by the previous request.
     """
-    fleet_id: Required[str]
+    fleet_id: str | None
     """The ID of the EC2 Fleet."""
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -972,9 +972,9 @@ class DescribeFpgaImageAttributeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    fpga_image_id: Required[str]
+    fpga_image_id: str | None
     """The ID of the AFI."""
-    attribute: Required[str]
+    attribute: str | None
     """The AFI attribute."""
 
 @dataclass(kw_only=True)
@@ -1548,7 +1548,7 @@ class DescribeIdentityIdFormatInputDict(TypedDict, total=False):
     `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
     `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
     """
-    principal_arn: Required[str]
+    principal_arn: str | None
     """
     The ARN of the principal, which can be an IAM role, IAM user, or the
     root user.
@@ -1642,7 +1642,7 @@ class DescribeImageAttributeInput(_SerdeShape):
 class DescribeImageAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeImageAttributeInput`."""
 
-    attribute: Required[str]
+    attribute: str | None
     """
     The AMI attribute.
 
@@ -1650,7 +1650,7 @@ class DescribeImageAttributeInputDict(TypedDict, total=False):
     attribute returns the `Client.AuthFailure` error. To get information
     about the block device mappings for an AMI, describe the image instead.
     """
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     dry_run: bool | None
     """
@@ -1781,7 +1781,7 @@ class DescribeImageReferencesInput(_SerdeShape):
 class DescribeImageReferencesInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeImageReferencesInput`."""
 
-    image_ids: Required[Sequence[str]]
+    image_ids: Sequence[str] | None
     """The IDs of the images to check for resource references."""
     include_all_resource_types: bool | None
     """
@@ -2813,9 +2813,9 @@ class DescribeInstanceAttributeInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
-    attribute: Required[str]
+    attribute: str | None
     """
     The instance attribute.
 
@@ -9320,7 +9320,7 @@ class DescribeNetworkInterfaceAttributeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     attribute: str | None
     """The attribute of the network interface. This parameter is required."""
@@ -11542,9 +11542,9 @@ class DescribeScheduledInstanceAvailabilityInputDict(TypedDict, total=False):
 
     - `platform` - The platform (`Linux/UNIX` or `Windows`).
     """
-    first_slot_start_time_range: Required[
-        SlotDateTimeRangeRequest | SlotDateTimeRangeRequestDict
-    ]
+    first_slot_start_time_range: (
+        SlotDateTimeRangeRequest | SlotDateTimeRangeRequestDict | None
+    )
     """The time period for the first schedule to start."""
     max_results: int | None
     """
@@ -11567,9 +11567,11 @@ class DescribeScheduledInstanceAvailabilityInputDict(TypedDict, total=False):
     """
     next_token: str | None
     """The token for the next set of results."""
-    recurrence: Required[
-        ScheduledInstanceRecurrenceRequest | ScheduledInstanceRecurrenceRequestDict
-    ]
+    recurrence: (
+        ScheduledInstanceRecurrenceRequest
+        | ScheduledInstanceRecurrenceRequestDict
+        | None
+    )
     """The schedule recurrence."""
 
 @dataclass(kw_only=True)
@@ -12559,7 +12561,7 @@ class DescribeSecurityGroupReferencesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    group_id: Required[Sequence[str]]
+    group_id: Sequence[str] | None
     """The IDs of the security groups in your account."""
 
 @dataclass(kw_only=True)
@@ -13159,9 +13161,9 @@ class DescribeSnapshotAttributeInput(_SerdeShape):
 class DescribeSnapshotAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeSnapshotAttributeInput`."""
 
-    attribute: Required[str]
+    attribute: str | None
     """The snapshot attribute you would like to view."""
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the EBS snapshot."""
     dry_run: bool | None
     """
@@ -13557,7 +13559,7 @@ class DescribeSpotFleetInstancesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    spot_fleet_request_id: Required[str]
+    spot_fleet_request_id: str | None
     """The ID of the Spot Fleet request."""
     next_token: str | None
     """
@@ -13639,11 +13641,11 @@ class DescribeSpotFleetRequestHistoryInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    spot_fleet_request_id: Required[str]
+    spot_fleet_request_id: str | None
     """The ID of the Spot Fleet request."""
     event_type: str | None
     """The type of events to describe. By default, all events are described."""
-    start_time: Required[datetime]
+    start_time: datetime | None
     """
     The starting date and time for the events, in UTC format (for example,
     *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z).
@@ -14307,7 +14309,7 @@ class DescribeStaleSecurityGroupsInputDict(TypedDict, total=False):
     The token returned from a previous paginated request. Pagination
     continues from the end of the items returned by the previous request.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
 
 @dataclass(kw_only=True)

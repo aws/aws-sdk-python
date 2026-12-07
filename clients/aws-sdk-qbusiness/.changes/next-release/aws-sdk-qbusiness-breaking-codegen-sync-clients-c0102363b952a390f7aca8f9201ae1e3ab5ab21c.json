@@ -1,0 +1,4 @@
+{
+  "type": "breaking",
+  "description": "Codegen sync for [smithy-python d185e3b...c010236](https://github.com/smithy-lang/smithy-python/compare/d185e3b5b5ef2e24661a6256be721101631bdcb2...c0102363b952a390f7aca8f9201ae1e3ab5ab21c): `QBusinessClient` and `AsyncQBusinessClient` now extend `AwsClient` and `AsyncAwsClient` from `smithy_aws_core`, which apply the request features that every AWS client shares. The `aws_sdk_qbusiness.user_agent` and `aws_sdk_qbusiness.aio.user_agent` modules are removed. The `user_agent_extra` and `sdk_ua_app_id` config options work as before."
+}

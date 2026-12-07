@@ -32,8 +32,9 @@ _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
 _sP = "smithy.api#httpPayload"
 _se = "server"
+_smithy = "smithy.api#retryable"
 _re = "reason"
-_smithy = "smithy.api#http"
+_smithya = "smithy.api#http"
 _rUI = "runtimeUserId"
 _XABARUI = "X-Amzn-Bedrock-AgentCore-Runtime-User-Id"
 _XATI = "X-Amzn-Trace-Id"
@@ -42,8 +43,8 @@ _t = "traceparent"
 _tS = "traceState"
 _tr = "tracestate"
 _b = "baggage"
-_smithya = "smithy.api#streaming"
-_smithyap = "smithy.api#default"
+_smithyap = "smithy.api#streaming"
+_smithyapi = "smithy.api#default"
 _iSE = "internalServerException"
 _vE = "validationException"
 _rCE = "runtimeClientError"
@@ -525,7 +526,7 @@ O_AUTH_CREDENTIAL_PROVIDER: StaticSchema = (
         (O_AUTH_CREDENTIAL_PROVIDER_ARN, 1),
         (O_AUTH_SCOPES, 1),
         (O_AUTH_CUSTOM_PARAMETERS, 0),
-        (O_AUTH_GRANT_TYPE, {_smithyap: _CC_}),
+        (O_AUTH_GRANT_TYPE, {_smithyapi: _CC_}),
         (O_AUTH_DEFAULT_RETURN_URL, 0),
     ),
 )
@@ -711,7 +712,7 @@ INVOKE_HARNESS: StaticOperationSchema = (
     n0,
     _IH,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"code": 200, "method": "POST", "uri": "/harnesses/invoke"}
         )
     },
@@ -970,7 +971,7 @@ INVOKE_HARNESS_STREAM_OUTPUT: StaticSchema = (
     19,
     n0,
     _IHSO,
-    {_smithya: None},
+    {_smithyap: None},
     (_mSe, _cBS, _cBD, _cBSo, _mSes, _met, _iSE, _vE, _rCE, _hE),
     (
         (HARNESS_MESSAGE_START_EVENT, 0),
@@ -1059,7 +1060,7 @@ INVOKE_WEB_SEARCH: StaticOperationSchema = (
     n0,
     _IWS,
     {
-        _smithy: MappingProxyType(
+        _smithya: MappingProxyType(
             {"method": "POST", "uri": "/web-search/{webSearchId}/invoke", "code": 200}
         )
     },
@@ -1097,7 +1098,7 @@ SERVICE_UNAVAILABLE_EXCEPTION: StaticSchema = (
     18,
     n0,
     _SUE,
-    {_sm: _se, _sE: 503},
+    {_sm: _se, _sE: 503, _smithy: None},
     (_mes, _rAS),
     ((3, 1), (7, 0)),
 )

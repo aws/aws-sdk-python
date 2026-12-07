@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
@@ -311,7 +311,7 @@ class CreateNetworkInsightsPathInputDict(TypedDict, total=False):
     """The IP address of the source."""
     destination_ip: str | None
     """The IP address of the destination."""
-    source: Required[str]
+    source: str | None
     """
     The ID or ARN of the source. If the resource is in another account, you
     must specify an ARN.
@@ -321,7 +321,7 @@ class CreateNetworkInsightsPathInputDict(TypedDict, total=False):
     The ID or ARN of the destination. If the resource is in another account,
     you must specify an ARN.
     """
-    protocol: Required[str]
+    protocol: str | None
     """The protocol."""
     destination_port: int | None
     """The destination port."""
@@ -602,7 +602,7 @@ class CreateNetworkInterfaceInputDict(TypedDict, total=False):
     """A connection tracking specification for the network interface."""
     operator: OperatorRequest | OperatorRequestDict | None
     """Reserved for internal use."""
-    subnet_id: Required[str]
+    subnet_id: str | None
     """The ID of the subnet to associate with the network interface."""
     description: str | None
     """A description for the network interface."""
@@ -709,13 +709,13 @@ class CreateNetworkInterfacePermissionInput(_SerdeShape):
 class CreateNetworkInterfacePermissionInputDict(TypedDict, total=False):
     """Dictionary form of `CreateNetworkInterfacePermissionInput`."""
 
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     aws_account_id: str | None
     """The Amazon Web Services account ID."""
     aws_service: str | None
     """The Amazon Web Services service. Currently not supported."""
-    permission: Required[str]
+    permission: str | None
     """The type of permission to grant."""
     dry_run: bool | None
     """
@@ -1066,7 +1066,7 @@ class CreateReplaceRootVolumeTaskInput(_SerdeShape):
 class CreateReplaceRootVolumeTaskInputDict(TypedDict, total=False):
     """Dictionary form of `CreateReplaceRootVolumeTaskInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance for which to replace the root volume."""
     snapshot_id: str | None
     """
@@ -1199,23 +1199,23 @@ class CreateReservedInstancesListingInput(_SerdeShape):
 class CreateReservedInstancesListingInputDict(TypedDict, total=False):
     """Dictionary form of `CreateReservedInstancesListingInput`."""
 
-    reserved_instances_id: Required[str]
+    reserved_instances_id: str | None
     """The ID of the active Standard Reserved Instance."""
-    instance_count: Required[int]
+    instance_count: int | None
     """
     The number of instances that are a part of a Reserved Instance account
     to be listed in the Reserved Instance Marketplace. This number should be
     less than or equal to the instance count associated with the Reserved
     Instance ID specified in this call.
     """
-    price_schedules: Required[
-        Sequence[PriceScheduleSpecification | PriceScheduleSpecificationDict]
-    ]
+    price_schedules: (
+        Sequence[PriceScheduleSpecification | PriceScheduleSpecificationDict] | None
+    )
     """
     A list specifying the price of the Standard Reserved Instance for each
     month remaining in the Reserved Instance term.
     """
-    client_token: Required[str]
+    client_token: str | None
     """
     Unique, case-sensitive identifier you provide to ensure idempotency of
     your listings. This helps avoid duplicate listings. For more
@@ -1272,9 +1272,9 @@ class CreateRestoreImageTaskInput(_SerdeShape):
 class CreateRestoreImageTaskInputDict(TypedDict, total=False):
     """Dictionary form of `CreateRestoreImageTaskInput`."""
 
-    bucket: Required[str]
+    bucket: str | None
     """The name of the Amazon S3 bucket that contains the stored AMI object."""
-    object_key: Required[str]
+    object_key: str | None
     """The name of the stored AMI object in the bucket."""
     name: str | None
     """
@@ -1412,7 +1412,7 @@ class CreateRouteInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the route table for the route."""
     destination_cidr_block: str | None
     """
@@ -1486,9 +1486,9 @@ class CreateRouteServerEndpointInput(_SerdeShape):
 class CreateRouteServerEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `CreateRouteServerEndpointInput`."""
 
-    route_server_id: Required[str]
+    route_server_id: str | None
     """The ID of the route server for which to create an endpoint."""
-    subnet_id: Required[str]
+    subnet_id: str | None
     """The ID of the subnet in which to create the route server endpoint."""
     client_token: str | None
     """
@@ -1575,7 +1575,7 @@ class CreateRouteServerInput(_SerdeShape):
 class CreateRouteServerInputDict(TypedDict, total=False):
     """Dictionary form of `CreateRouteServerInput`."""
 
-    amazon_side_asn: Required[int]
+    amazon_side_asn: int | None
     """
     The private Autonomous System Number (ASN) for the Amazon side of the
     BGP session. Valid values are from 1 to 4294967295. We recommend using a
@@ -1663,13 +1663,11 @@ class CreateRouteServerPeerInput(_SerdeShape):
 class CreateRouteServerPeerInputDict(TypedDict, total=False):
     """Dictionary form of `CreateRouteServerPeerInput`."""
 
-    route_server_endpoint_id: Required[str]
+    route_server_endpoint_id: str | None
     """The ID of the route server endpoint for which to create a peer."""
-    peer_address: Required[str]
+    peer_address: str | None
     """The IPv4 address of the peer device."""
-    bgp_options: Required[
-        RouteServerBgpOptionsRequest | RouteServerBgpOptionsRequestDict
-    ]
+    bgp_options: RouteServerBgpOptionsRequest | RouteServerBgpOptionsRequestDict | None
     """
     The BGP options for the peer, including ASN (Autonomous System Number)
     and BFD (Bidrectional Forwarding Detection) settings.
@@ -1742,7 +1740,7 @@ class CreateRouteTableInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
 
 @dataclass(kw_only=True)
@@ -1808,9 +1806,9 @@ class CreateSecondaryNetworkAclAssociationInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    secondary_network_acl_id: Required[str]
+    secondary_network_acl_id: str | None
     """The ID of the secondary network ACL."""
-    secondary_subnet_id: Required[str]
+    secondary_subnet_id: str | None
     """The ID of the secondary subnet."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the secondary network ACL association."""
@@ -1860,11 +1858,12 @@ class CreateSecondaryNetworkAclEntriesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    entries: Required[
+    entries: (
         Sequence[SecondaryNetworkAclEntryRequest | SecondaryNetworkAclEntryRequestDict]
-    ]
+        | None
+    )
     """The entries to create."""
-    secondary_network_acl_id: Required[str]
+    secondary_network_acl_id: str | None
     """The ID of the secondary network ACL."""
 
 @dataclass(kw_only=True)
@@ -1930,7 +1929,7 @@ class CreateSecondaryNetworkAclInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    secondary_network_id: Required[str]
+    secondary_network_id: str | None
     """
     The ID of the secondary network in which to create the secondary network
     ACL.
@@ -2043,7 +2042,7 @@ class CreateSecondaryNetworkInputDict(TypedDict, total=False):
     (1,048,576 IP addresses). Required for `rdma` secondary networks, and
     not supported for `virtual-edge` secondary networks.
     """
-    network_type: Required[str]
+    network_type: str | None
     """
     The type of secondary network. To create a virtual edge network, specify
     `virtual-edge`.
@@ -2189,7 +2188,7 @@ class CreateSecondarySubnetInputDict(TypedDict, total=False):
     The IPv4 CIDR block for the secondary subnet. The allowed size for the
     CIDR block is between /28 netmask and /12 netmask.
     """
-    secondary_network_id: Required[str]
+    secondary_network_id: str | None
     """The ID of the secondary network in which to create the secondary subnet."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the secondary subnet."""
@@ -2255,7 +2254,7 @@ class CreateSecurityGroupInput(_SerdeShape):
 class CreateSecurityGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateSecurityGroupInput`."""
 
-    description: Required[str]
+    description: str | None
     """
     A description for the security group.
 
@@ -2263,7 +2262,7 @@ class CreateSecurityGroupInputDict(TypedDict, total=False):
 
     Valid characters: a-z, A-Z, 0-9, spaces, and ._-:/()#,@[]+=&;{}!$*
     """
-    group_name: Required[str]
+    group_name: str | None
     """
     The name of the security group. Names are case-insensitive and must be
     unique within the VPC.
@@ -2373,7 +2372,7 @@ class CreateSnapshotInputDict(TypedDict, total=False):
     Outpost](https://docs.aws.amazon.com/ebs/latest/userguide/snapshots-outposts.html#create-snapshot)
     in the *Amazon EBS User Guide*.
     """
-    volume_id: Required[str]
+    volume_id: str | None
     """The ID of the Amazon EBS volume."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the snapshot during creation."""
@@ -2591,7 +2590,7 @@ class CreateSnapshotsInputDict(TypedDict, total=False):
 
     description: str | None
     """A description propagated to every snapshot specified by the instance."""
-    instance_specification: Required[InstanceSpecification | InstanceSpecificationDict]
+    instance_specification: InstanceSpecification | InstanceSpecificationDict | None
     """
     The instance to specify which volumes should be included in the
     snapshots.
@@ -2684,7 +2683,7 @@ class CreateSpotDatafeedSubscriptionInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    bucket: Required[str]
+    bucket: str | None
     """
     The name of the Amazon S3 bucket in which to store the Spot Instance
     data feed. For more information about bucket names, see [Bucket naming
@@ -2737,9 +2736,9 @@ class CreateStoreImageTaskInput(_SerdeShape):
 class CreateStoreImageTaskInputDict(TypedDict, total=False):
     """Dictionary form of `CreateStoreImageTaskInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
-    bucket: Required[str]
+    bucket: str | None
     """
     The name of the Amazon S3 bucket in which the AMI object will be stored.
     The bucket must be in the Region in which the request is being made. The
@@ -2807,11 +2806,11 @@ class CreateSubnetCidrReservationInput(_SerdeShape):
 class CreateSubnetCidrReservationInputDict(TypedDict, total=False):
     """Dictionary form of `CreateSubnetCidrReservationInput`."""
 
-    subnet_id: Required[str]
+    subnet_id: str | None
     """The ID of the subnet."""
-    cidr: Required[str]
+    cidr: str | None
     """The IPv4 or IPV6 CIDR range to reserve."""
-    reservation_type: Required[str]
+    reservation_type: str | None
     """
     The type of reservation. The reservation type determines how the
     reserved IP addresses are assigned to resources.
@@ -2953,7 +2952,7 @@ class CreateSubnetInputDict(TypedDict, total=False):
     The Amazon Resource Name (ARN) of the Outpost. If you specify an Outpost
     ARN, you must also specify the Availability Zone of the Outpost subnet.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
     ipv6_native: bool | None
     """Indicates whether to create an IPv6 only subnet."""
@@ -3022,14 +3021,14 @@ class CreateTagsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    resources: Required[Sequence[str]]
+    resources: Sequence[str] | None
     """
     The IDs of the resources, separated by spaces.
 
     Constraints: Up to 1000 resource IDs. We recommend breaking up this
     request into smaller batches.
     """
-    tags: Required[Sequence[Tag | TagDict]]
+    tags: Sequence[Tag | TagDict] | None
     """
     The tags. The `value` parameter is required, but if you don't want the
     tag to have a value, specify the parameter with no value, and we set the
@@ -3170,17 +3169,17 @@ class CreateTrafficMirrorFilterRuleInput(_SerdeShape):
 class CreateTrafficMirrorFilterRuleInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTrafficMirrorFilterRuleInput`."""
 
-    traffic_mirror_filter_id: Required[str]
+    traffic_mirror_filter_id: str | None
     """The ID of the filter that this rule is associated with."""
-    traffic_direction: Required[str]
+    traffic_direction: str | None
     """The type of traffic."""
-    rule_number: Required[int]
+    rule_number: int | None
     """
     The number of the Traffic Mirror rule. This number must be unique for
     each Traffic Mirror rule in a given direction. The rules are processed
     in ascending order by rule number.
     """
-    rule_action: Required[str]
+    rule_action: str | None
     """The action to take on the filtered traffic."""
     destination_port_range: (
         TrafficMirrorPortRangeRequest | TrafficMirrorPortRangeRequestDict | None
@@ -3198,9 +3197,9 @@ class CreateTrafficMirrorFilterRuleInputDict(TypedDict, total=False):
     Numbers](https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml)
     on the Internet Assigned Numbers Authority (IANA) website.
     """
-    destination_cidr_block: Required[str]
+    destination_cidr_block: str | None
     """The destination CIDR block to assign to the Traffic Mirror rule."""
-    source_cidr_block: Required[str]
+    source_cidr_block: str | None
     """The source CIDR block to assign to the Traffic Mirror rule."""
     description: str | None
     """The description of the Traffic Mirror rule."""
@@ -3308,11 +3307,11 @@ class CreateTrafficMirrorSessionInput(_SerdeShape):
 class CreateTrafficMirrorSessionInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTrafficMirrorSessionInput`."""
 
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the source network interface."""
-    traffic_mirror_target_id: Required[str]
+    traffic_mirror_target_id: str | None
     """The ID of the Traffic Mirror target."""
-    traffic_mirror_filter_id: Required[str]
+    traffic_mirror_filter_id: str | None
     """The ID of the Traffic Mirror filter."""
     packet_length: int | None
     """
@@ -3331,7 +3330,7 @@ class CreateTrafficMirrorSessionInputDict(TypedDict, total=False):
     Setting a `PacketLength` greater than 8500 will result in an error
     response.
     """
-    session_number: Required[int]
+    session_number: int | None
     """
     The session number determines the order in which sessions are evaluated
     when an interface is used by multiple sessions. The first session with a
@@ -3496,15 +3495,16 @@ class CreateTransitGatewayConnectInput(_SerdeShape):
 class CreateTransitGatewayConnectInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayConnectInput`."""
 
-    transport_transit_gateway_attachment_id: Required[str]
+    transport_transit_gateway_attachment_id: str | None
     """
     The ID of the transit gateway attachment. You can specify a VPC
     attachment or Amazon Web Services Direct Connect attachment.
     """
-    options: Required[
+    options: (
         CreateTransitGatewayConnectRequestOptions
         | CreateTransitGatewayConnectRequestOptionsDict
-    ]
+        | None
+    )
     """The Connect attachment options."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the Connect attachment."""
@@ -3571,7 +3571,7 @@ class CreateTransitGatewayConnectPeerInput(_SerdeShape):
 class CreateTransitGatewayConnectPeerInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayConnectPeerInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the Connect attachment."""
     transit_gateway_address: str | None
     """
@@ -3580,7 +3580,7 @@ class CreateTransitGatewayConnectPeerInputDict(TypedDict, total=False):
     block. If not specified, Amazon automatically assigns the first
     available IP address from the transit gateway CIDR block.
     """
-    peer_address: Required[str]
+    peer_address: str | None
     """
     The peer IP address (GRE outer IP address) on the appliance side of the
     Connect peer.
@@ -3591,7 +3591,7 @@ class CreateTransitGatewayConnectPeerInputDict(TypedDict, total=False):
         | None
     )
     """The BGP options for the Connect peer."""
-    inside_cidr_blocks: Required[Sequence[str]]
+    inside_cidr_blocks: Sequence[str] | None
     """
     The range of inside IP addresses that are used for BGP peering. You must
     specify a size /29 IPv4 CIDR block from the `169.254.0.0/16` range. The
@@ -3633,7 +3633,7 @@ class CreateTransitGatewayConnectRequestOptions(_SerdeShape):
 class CreateTransitGatewayConnectRequestOptionsDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayConnectRequestOptions`."""
 
-    protocol: Required[str]
+    protocol: str | None
     """The tunnel protocol."""
 
 @dataclass(kw_only=True)
@@ -3729,9 +3729,9 @@ class CreateTransitGatewayMeteringPolicyEntryInput(_SerdeShape):
 class CreateTransitGatewayMeteringPolicyEntryInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayMeteringPolicyEntryInput`."""
 
-    transit_gateway_metering_policy_id: Required[str]
+    transit_gateway_metering_policy_id: str | None
     """The ID of the transit gateway metering policy to add the entry to."""
-    policy_rule_number: Required[int]
+    policy_rule_number: int | None
     """
     The rule number for the metering policy entry. Rules are processed in
     order from lowest to highest number.
@@ -3767,7 +3767,7 @@ class CreateTransitGatewayMeteringPolicyEntryInputDict(TypedDict, total=False):
     """The destination port range for traffic matching."""
     protocol: str | None
     """The protocol for traffic matching (1, 6, 17, etc.)."""
-    metered_account: Required[str]
+    metered_account: str | None
     """
     The Amazon Web Services account ID to which the metered traffic should
     be attributed.
@@ -3817,7 +3817,7 @@ class CreateTransitGatewayMeteringPolicyInput(_SerdeShape):
 class CreateTransitGatewayMeteringPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayMeteringPolicyInput`."""
 
-    transit_gateway_id: Required[str]
+    transit_gateway_id: str | None
     """The ID of the transit gateway for which to create the metering policy."""
     middlebox_attachment_ids: Sequence[str] | None
     """The IDs of the middlebox attachments to include in the metering policy."""
@@ -3866,7 +3866,7 @@ class CreateTransitGatewayMulticastDomainInput(_SerdeShape):
 class CreateTransitGatewayMulticastDomainInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayMulticastDomainInput`."""
 
-    transit_gateway_id: Required[str]
+    transit_gateway_id: str | None
     """The ID of the transit gateway."""
     options: (
         CreateTransitGatewayMulticastDomainRequestOptions
@@ -3980,12 +3980,12 @@ class CreateTransitGatewayNetworkFunctionAttachmentInput(_SerdeShape):
 class CreateTransitGatewayNetworkFunctionAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayNetworkFunctionAttachmentInput`."""
 
-    transit_gateway_id: Required[str]
+    transit_gateway_id: str | None
     """
     The ID of the transit gateway. The transit gateway must be in the
     `available` state.
     """
-    service_name: Required[str]
+    service_name: str | None
     """The name of the Gateway Load Balancer endpoint service."""
     availability_zones: Sequence[str] | None
     """
@@ -4077,19 +4077,19 @@ class CreateTransitGatewayPeeringAttachmentInput(_SerdeShape):
 class CreateTransitGatewayPeeringAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayPeeringAttachmentInput`."""
 
-    transit_gateway_id: Required[str]
+    transit_gateway_id: str | None
     """The ID of the transit gateway."""
-    peer_transit_gateway_id: Required[str]
+    peer_transit_gateway_id: str | None
     """
     The ID of the peer transit gateway with which to create the peering
     attachment.
     """
-    peer_account_id: Required[str]
+    peer_account_id: str | None
     """
     The ID of the Amazon Web Services account that owns the peer transit
     gateway.
     """
-    peer_region: Required[str]
+    peer_region: str | None
     """The Region where the peer transit gateway is located."""
     options: (
         CreateTransitGatewayPeeringAttachmentRequestOptions
@@ -4210,9 +4210,9 @@ class CreateTransitGatewayPolicyTableEntryInput(_SerdeShape):
 class CreateTransitGatewayPolicyTableEntryInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayPolicyTableEntryInput`."""
 
-    transit_gateway_policy_table_id: Required[str]
+    transit_gateway_policy_table_id: str | None
     """The ID of the transit gateway policy table."""
-    policy_rule_number: Required[str]
+    policy_rule_number: str | None
     """
     The rule number for the policy table entry. Lower rule numbers are
     evaluated first and take precedence.
@@ -4221,7 +4221,7 @@ class CreateTransitGatewayPolicyTableEntryInputDict(TypedDict, total=False):
         TransitGatewayRequestPolicyRule | TransitGatewayRequestPolicyRuleDict | None
     )
     """The matching criteria for the policy table entry."""
-    target_route_table_id: Required[str]
+    target_route_table_id: str | None
     """
     The ID of the transit gateway route table to use for traffic matching
     this rule.
@@ -4270,7 +4270,7 @@ class CreateTransitGatewayPolicyTableInput(_SerdeShape):
 class CreateTransitGatewayPolicyTableInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayPolicyTableInput`."""
 
-    transit_gateway_id: Required[str]
+    transit_gateway_id: str | None
     """The ID of the transit gateway used for the policy table."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """
@@ -4322,9 +4322,9 @@ class CreateTransitGatewayPrefixListReferenceInput(_SerdeShape):
 class CreateTransitGatewayPrefixListReferenceInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayPrefixListReferenceInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
-    prefix_list_id: Required[str]
+    prefix_list_id: str | None
     """The ID of the prefix list that is used for destination matches."""
     transit_gateway_attachment_id: str | None
     """The ID of the attachment to which traffic is routed."""
@@ -4380,12 +4380,12 @@ class CreateTransitGatewayRouteInput(_SerdeShape):
 class CreateTransitGatewayRouteInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayRouteInput`."""
 
-    destination_cidr_block: Required[str]
+    destination_cidr_block: str | None
     """
     The CIDR range used for destination matches. Routing decisions are based
     on the most specific match.
     """
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
     transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
@@ -4437,9 +4437,9 @@ class CreateTransitGatewayRouteTableAnnouncementInput(_SerdeShape):
 class CreateTransitGatewayRouteTableAnnouncementInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayRouteTableAnnouncementInput`."""
 
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the transit gateway route table."""
-    peering_attachment_id: Required[str]
+    peering_attachment_id: str | None
     """The ID of the peering attachment."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """
@@ -4492,7 +4492,7 @@ class CreateTransitGatewayRouteTableInput(_SerdeShape):
 class CreateTransitGatewayRouteTableInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayRouteTableInput`."""
 
-    transit_gateway_id: Required[str]
+    transit_gateway_id: str | None
     """The ID of the transit gateway."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the transit gateway route table."""
@@ -4548,11 +4548,11 @@ class CreateTransitGatewayVpcAttachmentInput(_SerdeShape):
 class CreateTransitGatewayVpcAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `CreateTransitGatewayVpcAttachmentInput`."""
 
-    transit_gateway_id: Required[str]
+    transit_gateway_id: str | None
     """The ID of the transit gateway."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
-    subnet_ids: Required[Sequence[str]]
+    subnet_ids: Sequence[str] | None
     """
     The IDs of one or more subnets. You can specify only one subnet per
     Availability Zone. You must specify at least one subnet, but we
@@ -4799,11 +4799,11 @@ class CreateVerifiedAccessEndpointInput(_SerdeShape):
 class CreateVerifiedAccessEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `CreateVerifiedAccessEndpointInput`."""
 
-    verified_access_group_id: Required[str]
+    verified_access_group_id: str | None
     """The ID of the Verified Access group to associate the endpoint with."""
-    endpoint_type: Required[str]
+    endpoint_type: str | None
     """The type of Verified Access endpoint to create."""
-    attachment_type: Required[str]
+    attachment_type: str | None
     """The type of attachment."""
     domain_certificate_arn: str | None
     """
@@ -5039,7 +5039,7 @@ class CreateVerifiedAccessGroupInput(_SerdeShape):
 class CreateVerifiedAccessGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateVerifiedAccessGroupInput`."""
 
-    verified_access_instance_id: Required[str]
+    verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
     description: str | None
     """A description for the Verified Access group."""
@@ -5282,7 +5282,7 @@ class CreateVerifiedAccessTrustProviderInput(_SerdeShape):
 class CreateVerifiedAccessTrustProviderInputDict(TypedDict, total=False):
     """Dictionary form of `CreateVerifiedAccessTrustProviderInput`."""
 
-    trust_provider_type: Required[str]
+    trust_provider_type: str | None
     """The type of trust provider."""
     user_trust_provider_type: str | None
     """
@@ -5312,7 +5312,7 @@ class CreateVerifiedAccessTrustProviderInputDict(TypedDict, total=False):
     The options for a device-based trust provider. This parameter is
     required when the provider type is `device`.
     """
-    policy_reference_name: Required[str]
+    policy_reference_name: str | None
     """The identifier to be used when working with policy rules."""
     description: str | None
     """A description for the Verified Access trust provider."""
@@ -5476,7 +5476,7 @@ class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict(
 ):
     """Dictionary form of `CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput`."""
 
-    virtual_edge_network_gateway_id: Required[str]
+    virtual_edge_network_gateway_id: str | None
     """The ID of the virtual edge network gateway."""
     dry_run: bool | None
     """
@@ -5596,7 +5596,7 @@ class CreateVirtualEdgeNetworkGatewayInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    secondary_network_id: Required[str]
+    secondary_network_id: str | None
     """
     The ID of the secondary network in which to create the virtual edge
     network gateway.
@@ -5642,7 +5642,7 @@ class CreateVirtualEdgeNetworkGatewayRoutesInput(_SerdeShape):
 class CreateVirtualEdgeNetworkGatewayRoutesInputDict(TypedDict, total=False):
     """Dictionary form of `CreateVirtualEdgeNetworkGatewayRoutesInput`."""
 
-    virtual_edge_network_gateway_route_table_id: Required[str]
+    virtual_edge_network_gateway_route_table_id: str | None
     """The ID of the virtual edge network gateway route table."""
     dry_run: bool | None
     """
@@ -5651,12 +5651,13 @@ class CreateVirtualEdgeNetworkGatewayRoutesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    routes: Required[
+    routes: (
         Sequence[
             VirtualEdgeNetworkGatewayRouteRequest
             | VirtualEdgeNetworkGatewayRouteRequestDict
         ]
-    ]
+        | None
+    )
     """The routes to create."""
 
 @dataclass(kw_only=True)
@@ -5736,7 +5737,7 @@ class CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict(
 
     This field is autopopulated if not provided.
     """
-    virtual_edge_network_gateway_route_table_id: Required[str]
+    virtual_edge_network_gateway_route_table_id: str | None
     """The ID of the virtual edge network gateway route table."""
     dry_run: bool | None
     """
@@ -5745,7 +5746,7 @@ class CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict(
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    secondary_subnet_id: Required[str]
+    secondary_subnet_id: str | None
     """The ID of the secondary subnet."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """
@@ -5820,7 +5821,7 @@ class CreateVirtualEdgeNetworkGatewayRouteTableInputDict(TypedDict, total=False)
 
     This field is autopopulated if not provided.
     """
-    virtual_edge_network_gateway_id: Required[str]
+    virtual_edge_network_gateway_id: str | None
     """
     The ID of the virtual edge network gateway in which to create the route
     table.
@@ -5936,16 +5937,17 @@ class CreateVirtualEdgeNetworkRouteServerPeerInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    amazon_side_asn: Required[int]
+    amazon_side_asn: int | None
     """
     The autonomous system number (ASN) for the Amazon side of the BGP
     session. The ASN must be a private ASN in the range 64512-65534 or
     4200000000-4294967294.
     """
-    bgp_options: Required[
+    bgp_options: (
         VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest
         | VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict
-    ]
+        | None
+    )
     """The BGP options for the route server peer."""
     dry_run: bool | None
     """
@@ -5978,7 +5980,7 @@ class CreateVirtualEdgeNetworkRouteServerPeerInputDict(TypedDict, total=False):
     endpoint. Route server peers on different endpoints can use the same
     range, which is the expected configuration for a redundant pair.
     """
-    secondary_subnet_id: Required[str]
+    secondary_subnet_id: str | None
     """The ID of the secondary subnet in which to create the route server peer."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the route server peer."""
@@ -6722,7 +6724,7 @@ class CreateVpcBlockPublicAccessExclusionInputDict(TypedDict, total=False):
     """A subnet ID."""
     vpc_id: str | None
     """A VPC ID."""
-    internet_gateway_exclusion_mode: Required[str]
+    internet_gateway_exclusion_mode: str | None
     """
     The exclusion mode for internet gateway traffic.
 
@@ -6786,7 +6788,7 @@ class CreateVpcEncryptionControlInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """
     The ID of the VPC for which to create the encryption control
     configuration.
@@ -6851,9 +6853,9 @@ class CreateVpcEndpointConnectionNotificationInputDict(TypedDict, total=False):
     """The ID of the endpoint service."""
     vpc_endpoint_id: str | None
     """The ID of the endpoint."""
-    connection_notification_arn: Required[str]
+    connection_notification_arn: str | None
     """The ARN of the SNS topic for the notifications."""
-    connection_events: Required[Sequence[str]]
+    connection_events: Sequence[str] | None
     """
     The endpoint events for which to receive notifications. Valid values are
     `Accept`, `Connect`, `Delete`, and `Reject`.
@@ -7017,7 +7019,7 @@ class CreateVpcEndpointInputDict(TypedDict, total=False):
 
     Default: Gateway
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
     service_name: str | None
     """The name of the endpoint service."""
@@ -7523,7 +7525,7 @@ class CreateVpcPeeringConnectionInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """
     The ID of the requester VPC. You must specify this parameter in the
     request.
@@ -7575,7 +7577,7 @@ class CreateVpnConcentratorInput(_SerdeShape):
 class CreateVpnConcentratorInputDict(TypedDict, total=False):
     """Dictionary form of `CreateVpnConcentratorInput`."""
 
-    type: Required[str]
+    type: str | None
     """The type of VPN concentrator to create."""
     transit_gateway_id: str | None
     """The ID of the transit gateway to attach the VPN concentrator to."""
@@ -7644,9 +7646,9 @@ class CreateVpnConnectionInput(_SerdeShape):
 class CreateVpnConnectionInputDict(TypedDict, total=False):
     """Dictionary form of `CreateVpnConnectionInput`."""
 
-    customer_gateway_id: Required[str]
+    customer_gateway_id: str | None
     """The ID of the customer gateway."""
-    type: Required[str]
+    type: str | None
     """The type of VPN connection (`ipsec.1`)."""
     vpn_gateway_id: str | None
     """
@@ -7706,9 +7708,9 @@ class CreateVpnConnectionRouteInput(_SerdeShape):
 class CreateVpnConnectionRouteInputDict(TypedDict, total=False):
     """Dictionary form of `CreateVpnConnectionRouteInput`."""
 
-    destination_cidr_block: Required[str]
+    destination_cidr_block: str | None
     """The CIDR block associated with the local subnet of the customer network."""
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the VPN connection."""
 
 @dataclass(kw_only=True)
@@ -7755,7 +7757,7 @@ class CreateVpnGatewayInputDict(TypedDict, total=False):
 
     availability_zone: str | None
     """The Availability Zone for the virtual private gateway."""
-    type: Required[str]
+    type: str | None
     """The type of VPN connection this virtual private gateway supports."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the virtual private gateway."""
@@ -7847,7 +7849,7 @@ class CreditSpecificationRequest(_SerdeShape):
 class CreditSpecificationRequestDict(TypedDict, total=False):
     """Dictionary form of `CreditSpecificationRequest`."""
 
-    cpu_credits: Required[str]
+    cpu_credits: str | None
     """
     The credit option for CPU usage of a T instance.
 
@@ -8138,7 +8140,7 @@ class DeleteApplicationStatusCheckInput(_SerdeShape):
 class DeleteApplicationStatusCheckInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteApplicationStatusCheckInput`."""
 
-    application_status_check_id: Required[str]
+    application_status_check_id: str | None
     """The ID of the application status check to delete."""
     client_token: str | None
     """
@@ -8189,7 +8191,7 @@ class DeleteCapacityManagerDataExportInput(_SerdeShape):
 class DeleteCapacityManagerDataExportInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteCapacityManagerDataExportInput`."""
 
-    capacity_manager_data_export_id: Required[str]
+    capacity_manager_data_export_id: str | None
     """The unique identifier of the data export configuration to delete."""
     dry_run: bool | None
     """
@@ -8230,7 +8232,7 @@ class DeleteCarrierGatewayInput(_SerdeShape):
 class DeleteCarrierGatewayInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteCarrierGatewayInput`."""
 
-    carrier_gateway_id: Required[str]
+    carrier_gateway_id: str | None
     """The ID of the carrier gateway."""
     dry_run: bool | None
     """
@@ -8271,7 +8273,7 @@ class DeleteClientVpnEndpointAuthorizationPolicyInput(_SerdeShape):
 class DeleteClientVpnEndpointAuthorizationPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteClientVpnEndpointAuthorizationPolicyInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
     dry_run: bool | None
     """
@@ -8315,7 +8317,7 @@ class DeleteClientVpnEndpointInput(_SerdeShape):
 class DeleteClientVpnEndpointInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteClientVpnEndpointInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN to be deleted."""
     dry_run: bool | None
     """
@@ -8360,11 +8362,11 @@ class DeleteClientVpnRouteInput(_SerdeShape):
 class DeleteClientVpnRouteInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteClientVpnRouteInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint from which the route is to be deleted."""
     target_vpc_subnet_id: str | None
     """The ID of the target subnet used by the route."""
-    destination_cidr_block: Required[str]
+    destination_cidr_block: str | None
     """The IPv4 address range, in CIDR notation, of the route to be deleted."""
     dry_run: bool | None
     """
@@ -8407,9 +8409,9 @@ class DeleteCoipCidrInput(_SerdeShape):
 class DeleteCoipCidrInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteCoipCidrInput`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """A customer-owned IP address range that you want to delete."""
-    coip_pool_id: Required[str]
+    coip_pool_id: str | None
     """The ID of the customer-owned address pool."""
     dry_run: bool | None
     """
@@ -8450,7 +8452,7 @@ class DeleteCoipPoolInput(_SerdeShape):
 class DeleteCoipPoolInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteCoipPoolInput`."""
 
-    coip_pool_id: Required[str]
+    coip_pool_id: str | None
     """The ID of the CoIP pool that you want to delete."""
     dry_run: bool | None
     """
@@ -8491,7 +8493,7 @@ class DeleteCustomerGatewayInput(_SerdeShape):
 class DeleteCustomerGatewayInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteCustomerGatewayInput`."""
 
-    customer_gateway_id: Required[str]
+    customer_gateway_id: str | None
     """The ID of the customer gateway."""
     dry_run: bool | None
     """
@@ -8530,7 +8532,7 @@ class DeleteDhcpOptionsInput(_SerdeShape):
 class DeleteDhcpOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteDhcpOptionsInput`."""
 
-    dhcp_options_id: Required[str]
+    dhcp_options_id: str | None
     """The ID of the DHCP options set."""
     dry_run: bool | None
     """
@@ -8576,7 +8578,7 @@ class DeleteEgressOnlyInternetGatewayInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    egress_only_internet_gateway_id: Required[str]
+    egress_only_internet_gateway_id: str | None
     """The ID of the egress-only internet gateway."""
 
 @dataclass(kw_only=True)
@@ -8658,14 +8660,14 @@ class DeleteFleetsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    fleet_ids: Required[Sequence[str]]
+    fleet_ids: Sequence[str] | None
     """
     The IDs of the EC2 Fleets.
 
     Constraints: In a single request, you can specify up to 25 `instant`
     fleet IDs and up to 100 `maintain` or `request` fleet IDs.
     """
-    terminate_instances: Required[bool]
+    terminate_instances: bool | None
     """
     Indicates whether to terminate the associated instances when the EC2
     Fleet is deleted. The default is to terminate the instances.
@@ -8733,7 +8735,7 @@ class DeleteFlowLogsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    flow_log_ids: Required[Sequence[str]]
+    flow_log_ids: Sequence[str] | None
     """
     One or more flow log IDs.
 
@@ -8778,7 +8780,7 @@ class DeleteFpgaImageInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    fpga_image_id: Required[str]
+    fpga_image_id: str | None
     """The ID of the AFI."""
 
 @dataclass(kw_only=True)
@@ -8812,7 +8814,7 @@ class DeleteImageUsageReportInput(_SerdeShape):
 class DeleteImageUsageReportInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteImageUsageReportInput`."""
 
-    report_id: Required[str]
+    report_id: str | None
     """The ID of the report to delete."""
     dry_run: bool | None
     """
@@ -8860,7 +8862,7 @@ class DeleteInstanceConnectEndpointInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_connect_endpoint_id: Required[str]
+    instance_connect_endpoint_id: str | None
     """The ID of the EC2 Instance Connect Endpoint to delete."""
 
 @dataclass(kw_only=True)
@@ -8911,7 +8913,7 @@ class DeleteInstanceEventWindowInputDict(TypedDict, total=False):
     Specify `true` to force delete the event window. Use the force delete
     parameter if the event window is currently associated with targets.
     """
-    instance_event_window_id: Required[str]
+    instance_event_window_id: str | None
     """The ID of the event window."""
 
 @dataclass(kw_only=True)
@@ -8952,7 +8954,7 @@ class DeleteInternetGatewayInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    internet_gateway_id: Required[str]
+    internet_gateway_id: str | None
     """The ID of the internet gateway."""
 
 @dataclass(kw_only=True)
@@ -8994,7 +8996,7 @@ class DeleteIpamExternalResourceVerificationTokenInputDict(TypedDict, total=Fals
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_external_resource_verification_token_id: Required[str]
+    ipam_external_resource_verification_token_id: str | None
     """The token ID."""
 
 @dataclass(kw_only=True)
@@ -9064,7 +9066,7 @@ class DeleteIpamInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """The ID of the IPAM to delete."""
     cascade: bool | None
     """
@@ -9115,7 +9117,7 @@ class DeleteIpamInternetRegistryAssociationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association to delete."""
 
 @dataclass(kw_only=True)
@@ -9170,7 +9172,7 @@ class DeleteIpamPolicyInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_policy_id: Required[str]
+    ipam_policy_id: str | None
     """The ID of the IPAM policy to delete."""
 
 @dataclass(kw_only=True)
@@ -9232,7 +9234,7 @@ class DeleteIpamPoolInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the pool to delete."""
     cascade: bool | None
     """
@@ -9283,7 +9285,7 @@ class DeleteIpamPrefixListResolverInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_prefix_list_resolver_id: Required[str]
+    ipam_prefix_list_resolver_id: str | None
     """The ID of the IPAM prefix list resolver to delete."""
 
 @dataclass(kw_only=True)
@@ -9324,7 +9326,7 @@ class DeleteIpamPrefixListResolverTargetInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_prefix_list_resolver_target_id: Required[str]
+    ipam_prefix_list_resolver_target_id: str | None
     """The ID of the IPAM prefix list resolver target to delete."""
 
 @dataclass(kw_only=True)
@@ -9365,7 +9367,7 @@ class DeleteIpamResourceDiscoveryInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_resource_discovery_id: Required[str]
+    ipam_resource_discovery_id: str | None
     """The IPAM resource discovery ID."""
 
 @dataclass(kw_only=True)
@@ -9425,9 +9427,9 @@ class DeleteIpamRoutingPolicyRegistrationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association."""
-    cidr: Required[str]
+    cidr: str | None
     """
     The IP address prefix in CIDR notation identifying the routing policy
     registration to delete.
@@ -9490,7 +9492,7 @@ class DeleteIpamScopeInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_scope_id: Required[str]
+    ipam_scope_id: str | None
     """The ID of the scope to delete."""
 
 @dataclass(kw_only=True)
@@ -9674,7 +9676,7 @@ class DeleteLaunchTemplateVersionsInputDict(TypedDict, total=False):
     You must specify either the launch template ID or the launch template
     name, but not both.
     """
-    versions: Required[Sequence[str]]
+    versions: Sequence[str] | None
     """
     The version numbers of one or more launch template versions to delete.
     You can specify up to 200 launch template version numbers.
@@ -9763,7 +9765,7 @@ class DeleteLocalGatewayRouteInputDict(TypedDict, total=False):
     The CIDR range for the route. This must match the CIDR for the route
     exactly.
     """
-    local_gateway_route_table_id: Required[str]
+    local_gateway_route_table_id: str | None
     """The ID of the local gateway route table."""
     dry_run: bool | None
     """
@@ -9810,7 +9812,7 @@ class DeleteLocalGatewayRouteTableInput(_SerdeShape):
 class DeleteLocalGatewayRouteTableInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteLocalGatewayRouteTableInput`."""
 
-    local_gateway_route_table_id: Required[str]
+    local_gateway_route_table_id: str | None
     """The ID of the local gateway route table."""
     dry_run: bool | None
     """
@@ -9860,7 +9862,7 @@ class DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict(
 ):
     """Dictionary form of `DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput`."""
 
-    local_gateway_route_table_virtual_interface_group_association_id: Required[str]
+    local_gateway_route_table_virtual_interface_group_association_id: str | None
     """
     The ID of the local gateway route table virtual interface group
     association.
@@ -9910,7 +9912,7 @@ class DeleteLocalGatewayRouteTableVpcAssociationInput(_SerdeShape):
 class DeleteLocalGatewayRouteTableVpcAssociationInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteLocalGatewayRouteTableVpcAssociationInput`."""
 
-    local_gateway_route_table_vpc_association_id: Required[str]
+    local_gateway_route_table_vpc_association_id: str | None
     """The ID of the association."""
     dry_run: bool | None
     """
@@ -9956,7 +9958,7 @@ class DeleteLocalGatewayVirtualInterfaceGroupInput(_SerdeShape):
 class DeleteLocalGatewayVirtualInterfaceGroupInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteLocalGatewayVirtualInterfaceGroupInput`."""
 
-    local_gateway_virtual_interface_group_id: Required[str]
+    local_gateway_virtual_interface_group_id: str | None
     """The ID of the local gateway virtual interface group to delete."""
     dry_run: bool | None
     """
@@ -9999,7 +10001,7 @@ class DeleteLocalGatewayVirtualInterfaceInput(_SerdeShape):
 class DeleteLocalGatewayVirtualInterfaceInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteLocalGatewayVirtualInterfaceInput`."""
 
-    local_gateway_virtual_interface_id: Required[str]
+    local_gateway_virtual_interface_id: str | None
     """The ID of the local virtual interface to delete."""
     dry_run: bool | None
     """
