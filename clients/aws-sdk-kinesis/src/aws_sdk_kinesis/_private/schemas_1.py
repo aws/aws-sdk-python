@@ -117,6 +117,7 @@ _DAS = "DescribeAccountSettings"
 _DCIe = "DescribeChannelInput"
 _DCOe = "DescribeChannelOutput"
 _DCe = "DescribeChannel"
+_smith = "smithy.waiters#waitable"
 _DLI = "DescribeLimitsInput"
 _ODSCO = "OnDemandStreamCountObject"
 _ODSCLO = "OnDemandStreamCountLimitObject"
@@ -694,7 +695,102 @@ DESCRIBE_CHANNEL: StaticOperationSchema = (
     23,
     n0,
     _DCe,
-    {_sCP: MappingProxyType({"OperationType": MappingProxyType({"value": "control"})})},
+    {
+        _sCP: MappingProxyType(
+            {"OperationType": MappingProxyType({"value": "control"})}
+        ),
+        _smith: MappingProxyType(
+            {
+                "ChannelActive": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ChannelDescription.ChannelStatus",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ChannelDescription.ChannelStatus",
+                                                    "expected": "CREATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ChannelDescription.ChannelStatus",
+                                                    "expected": "UPDATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ChannelDescription.ChannelStatus",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ChannelDescription.ChannelStatus",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 10,
+                    }
+                )
+            }
+        ),
+    },
     DESCRIBE_CHANNEL_INPUT,
     DESCRIBE_CHANNEL_OUTPUT,
     (
@@ -817,7 +913,53 @@ DESCRIBE_STREAM: StaticOperationSchema = (
     23,
     n0,
     _DSe,
-    {_sCP: MappingProxyType({"OperationType": MappingProxyType({"value": "control"})})},
+    {
+        _sCP: MappingProxyType(
+            {"OperationType": MappingProxyType({"value": "control"})}
+        ),
+        _smith: MappingProxyType(
+            {
+                "StreamExists": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "StreamDescription.StreamStatus",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 10,
+                    }
+                ),
+                "StreamNotExists": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 10,
+                    }
+                ),
+            }
+        ),
+    },
     DESCRIBE_STREAM_INPUT,
     DESCRIBE_STREAM_OUTPUT,
     (

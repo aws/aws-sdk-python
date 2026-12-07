@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator, AsyncPaginator
+from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncIAMConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -45,6 +46,9 @@ if TYPE_CHECKING:
         CreateServiceSpecificCredentialOutput,
         CreateUserOutput,
         CreateVirtualMFADeviceOutput,
+        CreateWorkloadIdentityProviderOutboundSignerOutput,
+        CreateWorkloadIdentityProviderOutput,
+        CreateWorkloadIdentityTemplateOutput,
         DeactivateMFADeviceOutput,
         DeleteAccessKeyOutput,
         DeleteAccountAliasOutput,
@@ -69,16 +73,25 @@ if TYPE_CHECKING:
         DeleteUserPermissionsBoundaryOutput,
         DeleteUserPolicyOutput,
         DeleteVirtualMFADeviceOutput,
+        DeleteWorkloadIdentityProviderOutboundSignerOutput,
+        DeleteWorkloadIdentityProviderOutput,
+        DeleteWorkloadIdentityProviderResourcePolicyOutput,
+        DeleteWorkloadIdentityTemplateAttestationPolicyOutput,
+        DeleteWorkloadIdentityTemplateOutput,
         DetachGroupPolicyOutput,
         DetachRolePolicyOutput,
         DetachUserPolicyOutput,
+        DisableOrganizationLevelResourcesOutput,
         DisableOrganizationsRootCredentialsManagementOutput,
         DisableOrganizationsRootSessionsOutput,
         DisableOutboundWebIdentityFederationOutput,
+        DisableWorkloadIdentityProviderOutboundSignerOutput,
         EnableMFADeviceOutput,
+        EnableOrganizationLevelResourcesOutput,
         EnableOrganizationsRootCredentialsManagementOutput,
         EnableOrganizationsRootSessionsOutput,
         EnableOutboundWebIdentityFederationOutput,
+        EnableWorkloadIdentityProviderOutboundSignerOutput,
         GenerateCredentialReportOutput,
         GenerateOrganizationsAccessReportOutput,
         GenerateServiceLastAccessedDetailsOutput,
@@ -113,6 +126,11 @@ if TYPE_CHECKING:
         GetServiceLinkedRoleDeletionStatusOutput,
         GetUserOutput,
         GetUserPolicyOutput,
+        GetWorkloadIdentityProviderDeletionStatusOutput,
+        GetWorkloadIdentityProviderOutput,
+        GetWorkloadIdentityProviderResourcePolicyOutput,
+        GetWorkloadIdentityTemplateAttestationPolicyOutput,
+        GetWorkloadIdentityTemplateOutput,
         ListAccessKeysOutput,
         ListAccountAliasesOutput,
         ListAttachedGroupPoliciesOutput,
@@ -149,12 +167,19 @@ if TYPE_CHECKING:
         ListUserTagsOutput,
         ListUsersOutput,
         ListVirtualMFADevicesOutput,
+        ListWorkloadIdentityProviderOutboundSignersOutput,
+        ListWorkloadIdentityProviderTagsOutput,
+        ListWorkloadIdentityProvidersOutput,
+        ListWorkloadIdentityTemplateTagsOutput,
+        ListWorkloadIdentityTemplatesOutput,
         PutAccountPropertiesOutput,
         PutGroupPolicyOutput,
         PutRolePermissionsBoundaryOutput,
         PutRolePolicyOutput,
         PutUserPermissionsBoundaryOutput,
         PutUserPolicyOutput,
+        PutWorkloadIdentityProviderResourcePolicyOutput,
+        PutWorkloadIdentityTemplateAttestationPolicyOutput,
         RejectDelegationRequestOutput,
         RemoveClientIDFromOpenIDConnectProviderOutput,
         RemoveRoleFromInstanceProfileOutput,
@@ -174,6 +199,8 @@ if TYPE_CHECKING:
         TagSAMLProviderOutput,
         TagServerCertificateOutput,
         TagUserOutput,
+        TagWorkloadIdentityProviderOutput,
+        TagWorkloadIdentityTemplateOutput,
         UntagInstanceProfileOutput,
         UntagMFADeviceOutput,
         UntagOpenIDConnectProviderOutput,
@@ -182,12 +209,15 @@ if TYPE_CHECKING:
         UntagSAMLProviderOutput,
         UntagServerCertificateOutput,
         UntagUserOutput,
+        UntagWorkloadIdentityProviderOutput,
+        UntagWorkloadIdentityTemplateOutput,
         UpdateAccessKeyOutput,
         UpdateAccountPasswordPolicyOutput,
         UpdateAssumeRolePolicyOutput,
         UpdateDelegationRequestOutput,
         UpdateGroupOutput,
         UpdateLoginProfileOutput,
+        UpdateOpenIDConnectProviderOutput,
         UpdateOpenIDConnectProviderThumbprintOutput,
         UpdateRoleDescriptionOutput,
         UpdateRoleOutput,
@@ -197,6 +227,7 @@ if TYPE_CHECKING:
         UpdateServiceSpecificCredentialOutput,
         UpdateSigningCertificateOutput,
         UpdateUserOutput,
+        UpdateWorkloadIdentityProviderOutboundSignerOutput,
         UploadSSHPublicKeyOutput,
         UploadServerCertificateOutput,
         UploadSigningCertificateOutput,
@@ -206,7 +237,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
+class AsyncIAMClient(AsyncAwsClient[AsyncIAMConfig]):
     """
     Identity and Access Management (IAM) is a web service for securely
     controlling access to Amazon Web Services services. With IAM, you can
@@ -272,8 +303,6 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
       This set of topics walk you through the process of signing a request
       using an access key ID and secret access key.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def accept_delegation_request(
@@ -1182,8 +1211,19 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         - A list of thumbprints of one or more server certificates that the IdP
           uses
 
-        You get all of this information from the OIDC IdP you want to use to
-        access Amazon Web Services.
+        - A trusted identity propagation context provider that defines how the
+          subject is derived and how keys from the provider's token are mapped
+          into trusted context keys. Specifying a context provider enables
+          trusted identity propagation for the provider. For more information,
+          see
+          [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
+
+        - The ARN of an IAM Identity Center instance to associate with the OIDC
+          provider. If you specify an IAM Identity Center instance, you must
+          also specify a context provider.
+
+        You get the URL, client IDs, and thumbprints from the OIDC IdP you want
+        to use to access Amazon Web Services.
 
         Note:
             Amazon Web Services secures communication with OIDC identity providers
@@ -1197,6 +1237,19 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             this operation creates. Therefore, it is best to limit access to the
             [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html)
             operation to highly privileged users.
+
+        To control who can configure trusted identity propagation on an OIDC
+        provider, use the
+        [iam:EnableIdentityPropagation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation),
+        [iam:EnableIdentityCenterAssociation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation),
+        [iam:RequestIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers),
+        [iam:ResourceIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers),
+        [iam:RequestIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn),
+        and
+        [iam:ResourceIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn)
+        condition keys in IAM policies. The `Request` keys contain the values in
+        the request. The `Resource` keys contain the values stored on the
+        provider.
 
         Args:
             plugins:
@@ -1425,6 +1478,19 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         and [About SAML 2.0-based
         federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html)
         in the *IAM User Guide*.
+
+        To control who can configure trusted identity propagation on a SAML
+        provider, use the
+        [iam:EnableIdentityPropagation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation),
+        [iam:EnableIdentityCenterAssociation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation),
+        [iam:RequestIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers),
+        [iam:ResourceIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers),
+        [iam:RequestIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn),
+        and
+        [iam:ResourceIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn)
+        condition keys in IAM policies. The `Request` keys contain the values in
+        the request. The `Resource` keys contain the values stored on the
+        provider.
 
         Args:
             plugins:
@@ -1677,6 +1743,247 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         return await self._invoke(
             self._select_input(_models.CREATE_VIRTUAL_MFA_DEVICE, args, kwargs),
             _models.CREATE_VIRTUAL_MFA_DEVICE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_workload_identity_provider(
+        self,
+        request: _models.CreateWorkloadIdentityProviderInput
+        | _models.CreateWorkloadIdentityProviderInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateWorkloadIdentityProviderOutput: ...
+
+    @_overload
+    async def create_workload_identity_provider(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateWorkloadIdentityProviderInputDict],
+    ) -> CreateWorkloadIdentityProviderOutput:
+        """
+        Creates a workload identity provider in your account or in your
+        organization, according to `ResourceScope`. A provider is the issuer and
+        the trust boundary for every workload identifier minted under it.
+
+        The provider's name must be unique within the collection it is created
+        in. A name conflict returns `EntityAlreadyExistsException`.
+
+        IAM creates one JSON Web Token (JWT) outbound signer for each supported
+        signing algorithm along with the provider.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateWorkloadIdentityProviderOutput`.
+        """
+
+    async def create_workload_identity_provider(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateWorkloadIdentityProviderOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_WORKLOAD_IDENTITY_PROVIDER, args, kwargs),
+            _models.CREATE_WORKLOAD_IDENTITY_PROVIDER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_workload_identity_provider_outbound_signer(
+        self,
+        request: _models.CreateWorkloadIdentityProviderOutboundSignerInput
+        | _models.CreateWorkloadIdentityProviderOutboundSignerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateWorkloadIdentityProviderOutboundSignerOutput: ...
+
+    @_overload
+    async def create_workload_identity_provider_outbound_signer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.CreateWorkloadIdentityProviderOutboundSignerInputDict
+        ],
+    ) -> CreateWorkloadIdentityProviderOutboundSignerOutput:
+        """
+        Attaches an Amazon Web Services Private CA certificate authority to a
+        workload identity provider as an X.509 outbound signer, in a slot that
+        is empty. An outbound signer is the signing authority a provider uses to
+        issue credentials of one format. It belongs to its provider and has no
+        ARN of its own. IAM groups X.509 signers into slots by key algorithm.
+
+        For an organization-scoped provider, only the organization's management
+        account or a delegated administrator can call this operation.
+
+        The new signer starts in `IN_TRANSITION` and begins signing after
+        `SigningDelayInHours`. Until then, the provider issues no X.509
+        credentials from it. To see the new signer and its `StartSigningTime`,
+        call
+        [GetWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html)
+        or
+        [ListWorkloadIdentityProviderOutboundSigners](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html).
+
+        If the slot for the certificate authority's key algorithm already holds
+        any signer, the request fails with `EntityAlreadyExistsException`. That
+        includes a signer that is disabled, `VALIDATING` or `INACTIVE`. To
+        replace the authority in a slot, use
+        [UpdateWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html).
+        To free the slot, use
+        [DeleteWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html).
+
+        The certificate authority must meet all of the following requirements,
+        and a certificate authority that fails any of them returns
+        `InvalidInputException`:
+
+        - It is in the US East (N. Virginia) Amazon Web Services Region,
+          `us-east-1`.
+
+        - Its status is `ACTIVE`.
+
+        - Its type is `ROOT` or `SUBORDINATE`. A subordinate certificate
+          authority must chain up to a root certificate authority, which is the
+          certificate IAM publishes as the trust anchor.
+
+        - Its key algorithm is one of `EC_prime256v1`, `EC_secp384r1`,
+          `EC_secp521r1`, `RSA_2048`, `RSA_3072` or `RSA_4096`. ML-DSA and SM2
+          keys are not supported.
+
+        - It is a service-affiliated certificate authority created for use with
+          IAM Workload Identity, with a `UsageMode` of `SERVICE_AFFILIATED` and
+          a service affiliation code of `IAM_WORKLOAD_IDENTITY`.
+
+        IAM chooses the signature algorithm from the certificate authority's
+        key algorithm rather than from the certificate authority's configured
+        signing algorithm:
+
+        - `EC_prime256v1` signs with `ECDSA_SHA_256`.
+
+        - `EC_secp384r1` signs with `ECDSA_SHA_384`.
+
+        - `EC_secp521r1` signs with `ECDSA_SHA_512`.
+
+        - `RSA_2048` signs with `RSASSA_PKCS1_V1_5_SHA_256`.
+
+        - `RSA_3072` and `RSA_4096` sign with `RSASSA_PKCS1_V1_5_SHA_384`.
+
+        Note:
+            IAM calls Amazon Web Services Private CA with your credentials, so you
+            need the `acm-pca` permissions on the certificate authority. If the
+            certificate authority is in another account, that certificate
+            authority's resource policy must grant them too.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateWorkloadIdentityProviderOutboundSignerOutput`.
+        """
+
+    async def create_workload_identity_provider_outbound_signer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateWorkloadIdentityProviderOutboundSignerOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER, args, kwargs
+            ),
+            _models.CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def create_workload_identity_template(
+        self,
+        request: _models.CreateWorkloadIdentityTemplateInput
+        | _models.CreateWorkloadIdentityTemplateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateWorkloadIdentityTemplateOutput: ...
+
+    @_overload
+    async def create_workload_identity_template(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateWorkloadIdentityTemplateInputDict],
+    ) -> CreateWorkloadIdentityTemplateOutput:
+        """
+        Creates a workload identity template under a workload identity provider.
+
+        The operation accepts two mutually exclusive modes, and the member you
+        supply decides which one you are in. `TemplateDefinition` puts the
+        request in template definition mode, and `PathPattern` puts it in direct
+        authoring mode.
+
+        Use template definition mode when a service-owned definition already
+        covers the workload you are onboarding. IAM then renders the pattern and
+        the attestation policy for you, so there is less to get wrong. Use
+        direct authoring mode when no definition covers your case, or when you
+        need a pattern or an attestation policy that the available definitions
+        do not offer.
+
+        - **Template definition mode** -- You name a service-owned definition
+          through `TemplateDefinition` and supply only the values that
+          definition leaves open.
+          [WorkloadIdentityTemplateDefinitionType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html)
+          carries which values a given definition leaves open and the name it
+          gives each one. IAM renders `PathPattern` and `AttestationPolicy` from
+          the definition, so you author neither. In this mode, `Tags` is the
+          only other request parameter you can supply.
+
+        - **Direct authoring mode** -- You must supply `Name`,
+          `WorkloadIdentityProviderArn` and `PathPattern` yourself, and you can
+          supply `Description`, `PathPrefix`, `AttestationPolicy` and `Tags`.
+
+        Because the two modes make different members mandatory, no member of
+        this request is unconditionally required, and every parameter below
+        therefore reads `Required: No`. The per-mode rules are what govern.
+        `TemplateDefinition` is required in template definition mode and
+        forbidden in direct authoring mode. `Name`,
+        `WorkloadIdentityProviderArn` and `PathPattern` are required in direct
+        authoring mode and forbidden in template definition mode, where IAM
+        renders all three from the definition.
+
+        `AttestationPolicy` is optional on this operation. A policy supplied
+        here is equivalent to one supplied later by
+        [PutWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html),
+        and a template created without one admits nothing until a policy is set.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateWorkloadIdentityTemplateOutput`.
+        """
+
+    async def create_workload_identity_template(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateWorkloadIdentityTemplateOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_WORKLOAD_IDENTITY_TEMPLATE, args, kwargs),
+            _models.CREATE_WORKLOAD_IDENTITY_TEMPLATE,
             [],
             plugins,
         )
@@ -2089,14 +2396,13 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
     ) -> DeleteOpenIDConnectProviderOutput:
         """
         Deletes an OpenID Connect identity provider (IdP) resource object in
-        IAM.
+        IAM. Deleting the provider also deletes its trusted identity propagation
+        context provider and removes any IAM Identity Center instance
+        association.
 
         Deleting an IAM OIDC provider resource does not update any roles that
         reference the provider as a principal in their trust policies. Any
         attempt to assume a role that references a deleted provider fails.
-
-        This operation is idempotent; it does not fail or return an error if you
-        call the operation for a provider that does not exist.
 
         Args:
             plugins:
@@ -2945,6 +3251,291 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def delete_workload_identity_provider(
+        self,
+        request: _models.DeleteWorkloadIdentityProviderInput
+        | _models.DeleteWorkloadIdentityProviderInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteWorkloadIdentityProviderOutput: ...
+
+    @_overload
+    async def delete_workload_identity_provider(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteWorkloadIdentityProviderInputDict],
+    ) -> DeleteWorkloadIdentityProviderOutput:
+        """
+        Deletes a workload identity provider.
+
+        The provider must be empty first. A workload identity template that
+        still references it causes `DeleteConflictException`. Delete every X.509
+        outbound signer on the provider before you delete the provider itself. A
+        provider that does not exist returns `NoSuchEntityException` rather than
+        success, so a mis-addressed ARN cannot read as a completed delete.
+
+        The response carries a `DeletionTaskId`, a unique token that expires 24
+        hours after the call. Pass it to
+        [GetWorkloadIdentityProviderDeletionStatus](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html)
+        to read the status of the deletion.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteWorkloadIdentityProviderOutput`.
+        """
+
+    async def delete_workload_identity_provider(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteWorkloadIdentityProviderOutput:
+        return await self._invoke(
+            self._select_input(_models.DELETE_WORKLOAD_IDENTITY_PROVIDER, args, kwargs),
+            _models.DELETE_WORKLOAD_IDENTITY_PROVIDER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_workload_identity_provider_outbound_signer(
+        self,
+        request: _models.DeleteWorkloadIdentityProviderOutboundSignerInput
+        | _models.DeleteWorkloadIdentityProviderOutboundSignerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteWorkloadIdentityProviderOutboundSignerOutput: ...
+
+    @_overload
+    async def delete_workload_identity_provider_outbound_signer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DeleteWorkloadIdentityProviderOutboundSignerInputDict
+        ],
+    ) -> DeleteWorkloadIdentityProviderOutboundSignerOutput:
+        """
+        Permanently removes one X.509 outbound signer entry from a workload
+        identity provider. The provider stops signing with that entry's
+        certificate authority, and IAM stops publishing the entry's trust
+        material. The certificate authority itself is not deleted.
+
+        For an organization-scoped provider, only the organization's management
+        account or a delegated administrator can call this operation.
+
+        Warning:
+            Credentials issued by a deleted signer can no longer be verified. To
+            stop signing while keeping existing credentials verifiable, use
+            [DisableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html)
+            and wait until the signer is `INACTIVE` before you delete it.
+
+        You can delete a `VALIDATING` or an `INACTIVE` entry. IAM rejects an
+        `ACTIVE` or an `IN_TRANSITION` entry with `InvalidInputException`, so
+        disable the signer first.
+
+        You identify the entry by its certificate authority, through the
+        identifier and the account. IAM removes only that entry, even if the
+        slot holds others. After you delete the last entry in a slot,
+        [CreateWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html)
+        can fill the slot again.
+
+        IAM releases the association in Amazon Web Services Private CA using
+        your credentials. If Amazon Web Services Private CA refuses to release
+        the association, IAM removes nothing. If Amazon Web Services Private CA
+        reports that the association is already gone, the deletion goes ahead.
+        In neither case is the certificate authority or its certificate deleted.
+        The certificate authority remains in Amazon Web Services Private CA in
+        your account, and deleting it there is a separate action that you take
+        yourself.
+
+        Delete every X.509 outbound signer on a provider before you delete the
+        provider itself.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteWorkloadIdentityProviderOutboundSignerOutput`.
+        """
+
+    async def delete_workload_identity_provider_outbound_signer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteWorkloadIdentityProviderOutboundSignerOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER, args, kwargs
+            ),
+            _models.DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_workload_identity_provider_resource_policy(
+        self,
+        request: _models.DeleteWorkloadIdentityProviderResourcePolicyInput
+        | _models.DeleteWorkloadIdentityProviderResourcePolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteWorkloadIdentityProviderResourcePolicyOutput: ...
+
+    @_overload
+    async def delete_workload_identity_provider_resource_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DeleteWorkloadIdentityProviderResourcePolicyInputDict
+        ],
+    ) -> DeleteWorkloadIdentityProviderResourcePolicyOutput:
+        """
+        Removes the resource policy from a workload identity provider and leaves
+        the provider in place.
+
+        Warning:
+            Removing the policy while member accounts hold records bound to this
+            provider leaves those members unable to delete their own records,
+            because
+            [DeleteWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html)
+            requires `iam:DisassociateWorkloadIdentityTemplate` permission on the
+            provider.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteWorkloadIdentityProviderResourcePolicyOutput`.
+        """
+
+    async def delete_workload_identity_provider_resource_policy(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteWorkloadIdentityProviderResourcePolicyOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY, args, kwargs
+            ),
+            _models.DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_workload_identity_template(
+        self,
+        request: _models.DeleteWorkloadIdentityTemplateInput
+        | _models.DeleteWorkloadIdentityTemplateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteWorkloadIdentityTemplateOutput: ...
+
+    @_overload
+    async def delete_workload_identity_template(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteWorkloadIdentityTemplateInputDict],
+    ) -> DeleteWorkloadIdentityTemplateOutput:
+        """
+        Deletes a workload identity template, addressed by its own ARN. A
+        template that does not exist returns `NoSuchEntityException` rather than
+        success, so a mis-addressed ARN cannot read as a completed delete.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteWorkloadIdentityTemplateOutput`.
+        """
+
+    async def delete_workload_identity_template(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteWorkloadIdentityTemplateOutput:
+        return await self._invoke(
+            self._select_input(_models.DELETE_WORKLOAD_IDENTITY_TEMPLATE, args, kwargs),
+            _models.DELETE_WORKLOAD_IDENTITY_TEMPLATE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_workload_identity_template_attestation_policy(
+        self,
+        request: _models.DeleteWorkloadIdentityTemplateAttestationPolicyInput
+        | _models.DeleteWorkloadIdentityTemplateAttestationPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteWorkloadIdentityTemplateAttestationPolicyOutput: ...
+
+    @_overload
+    async def delete_workload_identity_template_attestation_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DeleteWorkloadIdentityTemplateAttestationPolicyInputDict
+        ],
+    ) -> DeleteWorkloadIdentityTemplateAttestationPolicyOutput:
+        """
+        Removes a workload identity template's attestation policy and leaves
+        the template itself in place. The template admits nothing until a policy
+        is set again.
+
+        A template that holds no policy returns `NoSuchEntityException` rather
+        than success.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteWorkloadIdentityTemplateAttestationPolicyOutput`.
+        """
+
+    async def delete_workload_identity_template_attestation_policy(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteWorkloadIdentityTemplateAttestationPolicyOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY,
+                args,
+                kwargs,
+            ),
+            _models.DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def detach_group_policy(
         self,
         request: _models.DetachGroupPolicyInput | _models.DetachGroupPolicyInputDict,
@@ -3084,6 +3675,72 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         return await self._invoke(
             self._select_input(_models.DETACH_USER_POLICY, args, kwargs),
             _models.DETACH_USER_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def disable_organization_level_resources(
+        self,
+        request: _models.DisableOrganizationLevelResourcesInput
+        | _models.DisableOrganizationLevelResourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DisableOrganizationLevelResourcesOutput: ...
+
+    @_overload
+    async def disable_organization_level_resources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DisableOrganizationLevelResourcesInputDict],
+    ) -> DisableOrganizationLevelResourcesOutput:
+        """
+        Disables your organization's ability to create organization-level
+        resources. An organization-level resource is an IAM resource that your
+        organization owns instead of an individual Amazon Web Services account
+        owning it. After you disable this capability, your organization returns
+        to its default state and cannot create organization-level resources
+        until the management account enables the capability again.
+
+        The organization-level resources that this capability governs include
+        workload identity providers and workload identity templates that you
+        create with a `ResourceScope` of `ORGANIZATION`.
+
+        Delete your organization's organization-level resources before you call
+        this operation. If any organization-level resource still exists, IAM
+        rejects the request with `OrganizationLevelResourcesExistException`. To
+        delete an organization-scoped workload identity provider or workload
+        identity template, see
+        [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html)
+        and
+        [DeleteWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html).
+
+        This operation acts on the organization that the calling account belongs
+        to. Only the management account of that organization can call this
+        operation. A delegated administrator for IAM cannot call it.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DisableOrganizationLevelResourcesOutput`.
+        """
+
+    async def disable_organization_level_resources(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DisableOrganizationLevelResourcesOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DISABLE_ORGANIZATION_LEVEL_RESOURCES, args, kwargs
+            ),
+            _models.DISABLE_ORGANIZATION_LEVEL_RESOURCES,
             [],
             plugins,
         )
@@ -3233,6 +3890,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def disable_workload_identity_provider_outbound_signer(
+        self,
+        request: _models.DisableWorkloadIdentityProviderOutboundSignerInput
+        | _models.DisableWorkloadIdentityProviderOutboundSignerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DisableWorkloadIdentityProviderOutboundSignerOutput: ...
+
+    @_overload
+    async def disable_workload_identity_provider_outbound_signer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.DisableWorkloadIdentityProviderOutboundSignerInputDict
+        ],
+    ) -> DisableWorkloadIdentityProviderOutboundSignerOutput:
+        """
+        Immediately stops a workload identity provider from issuing X.509
+        credentials.
+
+        For an organization-scoped provider, only the organization's management
+        account or a delegated administrator can call this operation.
+
+        - **It stops every X.509 signer that is signing or waiting to sign** --
+          That includes both halves of a rotation in progress, across all slots.
+          A signing entry gets an `EndSigningTime` of now, and an entry still in
+          `IN_TRANSITION` stops before it ever signs.
+
+        - **It keeps trust material published for 12 hours** -- Every stopped
+          entry gets a `DiscoveryExpirationTime` of now plus 12 hours, so
+          credentials it already issued keep verifying. Stopped entries become
+          `VALIDATING`, then `INACTIVE` after 12 hours.
+
+        - **It removes nothing** -- IAM keeps the certificate authority
+          associations and the signer configuration, so
+          [EnableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html)
+          can resume signing.
+
+        - **It is idempotent** -- Calling it again while a signer is still
+          `VALIDATING` succeeds and changes nothing.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DisableWorkloadIdentityProviderOutboundSignerOutput`.
+        """
+
+    async def disable_workload_identity_provider_outbound_signer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DisableWorkloadIdentityProviderOutboundSignerOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER, args, kwargs
+            ),
+            _models.DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def enable_mfa_device(
         self,
         request: _models.EnableMFADeviceInput | _models.EnableMFADeviceInputDict,
@@ -3271,6 +3996,84 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         return await self._invoke(
             self._select_input(_models.ENABLE_MFA_DEVICE, args, kwargs),
             _models.ENABLE_MFA_DEVICE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def enable_organization_level_resources(
+        self,
+        request: _models.EnableOrganizationLevelResourcesInput
+        | _models.EnableOrganizationLevelResourcesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> EnableOrganizationLevelResourcesOutput: ...
+
+    @_overload
+    async def enable_organization_level_resources(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.EnableOrganizationLevelResourcesInputDict],
+    ) -> EnableOrganizationLevelResourcesOutput:
+        """
+        Enables your organization to create organization-level resources. An
+        organization-level resource is an IAM resource that your organization
+        owns instead of an individual Amazon Web Services account owning it.
+
+        Creating organization-level resources is an opt-in capability. Your
+        organization cannot create organization-level resources until the
+        management account enables the capability by calling this operation.
+
+        The organization-level resources that this capability governs include
+        workload identity providers and workload identity templates that you
+        create with a `ResourceScope` of `ORGANIZATION`. For more information,
+        see
+        [CreateWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html)
+        and
+        [CreateWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html).
+
+        This operation acts on the organization that the calling account belongs
+        to. Only the management account of that organization can call this
+        operation. A delegated administrator for IAM cannot call it.
+
+        Before you call this operation, your organization must be configured
+        with the following settings:
+
+        - You must manage your Amazon Web Services accounts in
+          [Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
+
+        - Your organization must have All features enabled. For more
+          information, see [Available feature
+          sets](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set)
+          in the *Organizations User Guide*.
+
+        - Enable trusted access for Identity and Access Management in
+          Organizations. For details, see [IAM and
+          Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html)
+          in the *Organizations User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `EnableOrganizationLevelResourcesOutput`.
+        """
+
+    async def enable_organization_level_resources(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> EnableOrganizationLevelResourcesOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.ENABLE_ORGANIZATION_LEVEL_RESOURCES, args, kwargs
+            ),
+            _models.ENABLE_ORGANIZATION_LEVEL_RESOURCES,
             [],
             plugins,
         )
@@ -3440,6 +4243,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
                 _models.ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION, args, kwargs
             ),
             _models.ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def enable_workload_identity_provider_outbound_signer(
+        self,
+        request: _models.EnableWorkloadIdentityProviderOutboundSignerInput
+        | _models.EnableWorkloadIdentityProviderOutboundSignerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> EnableWorkloadIdentityProviderOutboundSignerOutput: ...
+
+    @_overload
+    async def enable_workload_identity_provider_outbound_signer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.EnableWorkloadIdentityProviderOutboundSignerInputDict
+        ],
+    ) -> EnableWorkloadIdentityProviderOutboundSignerOutput:
+        """
+        Resumes X.509 signing that was stopped with
+        [DisableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html).
+
+        For an organization-scoped provider, only the organization's management
+        account or a delegated administrator can call this operation.
+
+        In each slot, IAM resumes the entry that stopped signing most recently,
+        even if that entry has already become `INACTIVE`. Each resumed entry
+        returns to `IN_TRANSITION` and IAM clears its end and expiration times.
+        The entry starts signing after `SigningDelayInHours`, so its trust
+        material reaches verifiers again first. Other entries keep retiring on
+        their own schedule.
+
+        Two rules govern which entries IAM can resume. IAM never resumes an
+        entry that a cancelled rotation stopped before it ever signed, and it
+        does resume an entry that you disabled during its `IN_TRANSITION`
+        period.
+
+        Warning:
+            IAM does not recheck the certificate authority when it resumes a signer.
+            Confirm that the certificate authority is still active in Amazon Web
+            Services Private CA before you enable the signer. Otherwise, credentials
+            issued after signing resumes fail.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `EnableWorkloadIdentityProviderOutboundSignerOutput`.
+        """
+
+    async def enable_workload_identity_provider_outbound_signer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> EnableWorkloadIdentityProviderOutboundSignerOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER, args, kwargs
+            ),
+            _models.ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER,
             [],
             plugins,
         )
@@ -3878,6 +4749,69 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_get_account_authorization_details(
+        self,
+        request: _models.GetAccountAuthorizationDetailsInput
+        | _models.GetAccountAuthorizationDetailsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.GetAccountAuthorizationDetailsOutput]: ...
+
+    @_overload
+    def paginate_get_account_authorization_details(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetAccountAuthorizationDetailsInputDict],
+    ) -> AsyncPaginator[_models.GetAccountAuthorizationDetailsOutput]:
+        """
+        Iterates the pages of the GetAccountAuthorizationDetails operation.
+
+        Takes the same request as `get_account_authorization_details`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetAccountAuthorizationDetailsOutput` pages.
+        """
+
+    def paginate_get_account_authorization_details(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.GetAccountAuthorizationDetailsOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.GET_ACCOUNT_AUTHORIZATION_DETAILS, args, kwargs
+                ),
+                _models.GET_ACCOUNT_AUTHORIZATION_DETAILS,
+            ),
+            self.get_account_authorization_details,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_account_password_policy(
         self,
         request: _models.GetAccountPasswordPolicyInput
@@ -4287,6 +5221,66 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_get_group(
+        self,
+        request: _models.GetGroupInput | _models.GetGroupInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.GetGroupOutput, _models.User]: ...
+
+    @_overload
+    def paginate_get_group(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetGroupInputDict],
+    ) -> AsyncItemPaginator[_models.GetGroupOutput, _models.User]:
+        """
+        Iterates the pages of the GetGroup operation.
+
+        Takes the same request as `get_group`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetGroupOutput` pages.
+        """
+
+    def paginate_get_group(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.GetGroupOutput, _models.User]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.GET_GROUP, args, kwargs), _models.GET_GROUP
+            ),
+            self.get_group,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("users",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def get_group_policy(
         self,
         request: _models.GetGroupPolicyInput | _models.GetGroupPolicyInputDict,
@@ -4451,6 +5445,78 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.GET_INSTANCE_PROFILE,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_instance_profile_exists(
+        self,
+        request: _models.GetInstanceProfileInput | _models.GetInstanceProfileInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetInstanceProfileOutput | None: ...
+
+    @_overload
+    async def wait_until_instance_profile_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetInstanceProfileInputDict],
+    ) -> _models.GetInstanceProfileOutput | None:
+        """
+        Polls `get_instance_profile` until the InstanceProfileExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetInstanceProfileOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_instance_profile_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetInstanceProfileOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_INSTANCE_PROFILE, args, kwargs),
+                _models.GET_INSTANCE_PROFILE,
+            ),
+            _models.GET_INSTANCE_PROFILE,
+            self.get_instance_profile,
+            "InstanceProfileExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -4767,6 +5833,77 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def wait_until_policy_exists(
+        self,
+        request: _models.GetPolicyInput | _models.GetPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetPolicyOutput | None: ...
+
+    @_overload
+    async def wait_until_policy_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetPolicyInputDict],
+    ) -> _models.GetPolicyOutput | None:
+        """
+        Polls `get_policy` until the PolicyExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetPolicyOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_policy_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetPolicyOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_POLICY, args, kwargs), _models.GET_POLICY
+            ),
+            _models.GET_POLICY,
+            self.get_policy,
+            "PolicyExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def get_policy_version(
         self,
         request: _models.GetPolicyVersionInput | _models.GetPolicyVersionInputDict,
@@ -4890,6 +6027,77 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.GET_ROLE,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_role_exists(
+        self,
+        request: _models.GetRoleInput | _models.GetRoleInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetRoleOutput | None: ...
+
+    @_overload
+    async def wait_until_role_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetRoleInputDict],
+    ) -> _models.GetRoleOutput | None:
+        """
+        Polls `get_role` until the RoleExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetRoleOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_role_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetRoleOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_ROLE, args, kwargs), _models.GET_ROLE
+            ),
+            _models.GET_ROLE,
+            self.get_role,
+            "RoleExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -5409,6 +6617,77 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def wait_until_user_exists(
+        self,
+        request: _models.GetUserInput | _models.GetUserInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetUserOutput | None: ...
+
+    @_overload
+    async def wait_until_user_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetUserInputDict],
+    ) -> _models.GetUserOutput | None:
+        """
+        Polls `get_user` until the UserExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetUserOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_user_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetUserOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_USER, args, kwargs), _models.GET_USER
+            ),
+            _models.GET_USER,
+            self.get_user,
+            "UserExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def get_user_policy(
         self,
         request: _models.GetUserPolicyInput | _models.GetUserPolicyInputDict,
@@ -5466,6 +6745,241 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         return await self._invoke(
             self._select_input(_models.GET_USER_POLICY, args, kwargs),
             _models.GET_USER_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def get_workload_identity_provider(
+        self,
+        request: _models.GetWorkloadIdentityProviderInput
+        | _models.GetWorkloadIdentityProviderInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetWorkloadIdentityProviderOutput: ...
+
+    @_overload
+    async def get_workload_identity_provider(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetWorkloadIdentityProviderInputDict],
+    ) -> GetWorkloadIdentityProviderOutput:
+        """
+        Retrieves a workload identity provider by ARN, including its tags and
+        its outbound signers.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetWorkloadIdentityProviderOutput`.
+        """
+
+    async def get_workload_identity_provider(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetWorkloadIdentityProviderOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_WORKLOAD_IDENTITY_PROVIDER, args, kwargs),
+            _models.GET_WORKLOAD_IDENTITY_PROVIDER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def get_workload_identity_provider_deletion_status(
+        self,
+        request: _models.GetWorkloadIdentityProviderDeletionStatusInput
+        | _models.GetWorkloadIdentityProviderDeletionStatusInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetWorkloadIdentityProviderDeletionStatusOutput: ...
+
+    @_overload
+    async def get_workload_identity_provider_deletion_status(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetWorkloadIdentityProviderDeletionStatusInputDict],
+    ) -> GetWorkloadIdentityProviderDeletionStatusOutput:
+        """
+        Reads the status of the deletion whose identifier
+        [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html)
+        returned. Only the account that sent the delete can read it, and only
+        until the identifier expires.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetWorkloadIdentityProviderDeletionStatusOutput`.
+        """
+
+    async def get_workload_identity_provider_deletion_status(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetWorkloadIdentityProviderDeletionStatusOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS, args, kwargs
+            ),
+            _models.GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def get_workload_identity_provider_resource_policy(
+        self,
+        request: _models.GetWorkloadIdentityProviderResourcePolicyInput
+        | _models.GetWorkloadIdentityProviderResourcePolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetWorkloadIdentityProviderResourcePolicyOutput: ...
+
+    @_overload
+    async def get_workload_identity_provider_resource_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetWorkloadIdentityProviderResourcePolicyInputDict],
+    ) -> GetWorkloadIdentityProviderResourcePolicyOutput:
+        """
+        Reads the resource policy on a workload identity provider.
+
+        `NoSuchEntityException` covers both a provider that does not exist and a
+        provider that has no resource policy.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetWorkloadIdentityProviderResourcePolicyOutput`.
+        """
+
+    async def get_workload_identity_provider_resource_policy(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetWorkloadIdentityProviderResourcePolicyOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY, args, kwargs
+            ),
+            _models.GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def get_workload_identity_template(
+        self,
+        request: _models.GetWorkloadIdentityTemplateInput
+        | _models.GetWorkloadIdentityTemplateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetWorkloadIdentityTemplateOutput: ...
+
+    @_overload
+    async def get_workload_identity_template(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetWorkloadIdentityTemplateInputDict],
+    ) -> GetWorkloadIdentityTemplateOutput:
+        """
+        Retrieves a workload identity template, including its tags, addressed by
+        its own ARN rather than by any name.
+
+        The attestation policy is deliberately not returned here. It is read
+        through
+        [GetWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html),
+        so a principal that is granted the template read does not thereby learn
+        what the template will attest.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetWorkloadIdentityTemplateOutput`.
+        """
+
+    async def get_workload_identity_template(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetWorkloadIdentityTemplateOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_WORKLOAD_IDENTITY_TEMPLATE, args, kwargs),
+            _models.GET_WORKLOAD_IDENTITY_TEMPLATE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def get_workload_identity_template_attestation_policy(
+        self,
+        request: _models.GetWorkloadIdentityTemplateAttestationPolicyInput
+        | _models.GetWorkloadIdentityTemplateAttestationPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetWorkloadIdentityTemplateAttestationPolicyOutput: ...
+
+    @_overload
+    async def get_workload_identity_template_attestation_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.GetWorkloadIdentityTemplateAttestationPolicyInputDict
+        ],
+    ) -> GetWorkloadIdentityTemplateAttestationPolicyOutput:
+        """
+        Retrieves a workload identity template's attestation policy.
+
+        `NoSuchEntityException` covers both a template that does not exist and a
+        template that holds no policy.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetWorkloadIdentityTemplateAttestationPolicyOutput`.
+        """
+
+    async def get_workload_identity_template_attestation_policy(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetWorkloadIdentityTemplateAttestationPolicyOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY, args, kwargs
+            ),
+            _models.GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY,
             [],
             plugins,
         )
@@ -5531,6 +7045,69 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_access_keys(
+        self,
+        request: _models.ListAccessKeysInput | _models.ListAccessKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAccessKeysOutput, _models.AccessKeyMetadata
+    ]: ...
+
+    @_overload
+    def paginate_list_access_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAccessKeysInputDict],
+    ) -> AsyncItemPaginator[_models.ListAccessKeysOutput, _models.AccessKeyMetadata]:
+        """
+        Iterates the pages of the ListAccessKeys operation.
+
+        Takes the same request as `list_access_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAccessKeysOutput` pages.
+        """
+
+    def paginate_list_access_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListAccessKeysOutput, _models.AccessKeyMetadata]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACCESS_KEYS, args, kwargs),
+                _models.LIST_ACCESS_KEYS,
+            ),
+            self.list_access_keys,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("access_key_metadata",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_account_aliases(
         self,
         request: _models.ListAccountAliasesInput | _models.ListAccountAliasesInputDict,
@@ -5574,6 +7151,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_ACCOUNT_ALIASES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_account_aliases(
+        self,
+        request: _models.ListAccountAliasesInput | _models.ListAccountAliasesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListAccountAliasesOutput, str]: ...
+
+    @_overload
+    def paginate_list_account_aliases(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAccountAliasesInputDict],
+    ) -> AsyncItemPaginator[_models.ListAccountAliasesOutput, str]:
+        """
+        Iterates the pages of the ListAccountAliases operation.
+
+        Takes the same request as `list_account_aliases`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAccountAliasesOutput` pages.
+        """
+
+    def paginate_list_account_aliases(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListAccountAliasesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ACCOUNT_ALIASES, args, kwargs),
+                _models.LIST_ACCOUNT_ALIASES,
+            ),
+            self.list_account_aliases,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("account_aliases",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5632,6 +7270,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_attached_group_policies(
+        self,
+        request: _models.ListAttachedGroupPoliciesInput
+        | _models.ListAttachedGroupPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedGroupPoliciesOutput, _models.AttachedPolicy
+    ]: ...
+
+    @_overload
+    def paginate_list_attached_group_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAttachedGroupPoliciesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedGroupPoliciesOutput, _models.AttachedPolicy
+    ]:
+        """
+        Iterates the pages of the ListAttachedGroupPolicies operation.
+
+        Takes the same request as `list_attached_group_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAttachedGroupPoliciesOutput` pages.
+        """
+
+    def paginate_list_attached_group_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedGroupPoliciesOutput, _models.AttachedPolicy
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ATTACHED_GROUP_POLICIES, args, kwargs),
+                _models.LIST_ATTACHED_GROUP_POLICIES,
+            ),
+            self.list_attached_group_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("attached_policies",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_attached_role_policies(
         self,
         request: _models.ListAttachedRolePoliciesInput
@@ -5687,6 +7393,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_attached_role_policies(
+        self,
+        request: _models.ListAttachedRolePoliciesInput
+        | _models.ListAttachedRolePoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedRolePoliciesOutput, _models.AttachedPolicy
+    ]: ...
+
+    @_overload
+    def paginate_list_attached_role_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAttachedRolePoliciesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedRolePoliciesOutput, _models.AttachedPolicy
+    ]:
+        """
+        Iterates the pages of the ListAttachedRolePolicies operation.
+
+        Takes the same request as `list_attached_role_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAttachedRolePoliciesOutput` pages.
+        """
+
+    def paginate_list_attached_role_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedRolePoliciesOutput, _models.AttachedPolicy
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ATTACHED_ROLE_POLICIES, args, kwargs),
+                _models.LIST_ATTACHED_ROLE_POLICIES,
+            ),
+            self.list_attached_role_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("attached_policies",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_attached_user_policies(
         self,
         request: _models.ListAttachedUserPoliciesInput
@@ -5739,6 +7513,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_ATTACHED_USER_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_attached_user_policies(
+        self,
+        request: _models.ListAttachedUserPoliciesInput
+        | _models.ListAttachedUserPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedUserPoliciesOutput, _models.AttachedPolicy
+    ]: ...
+
+    @_overload
+    def paginate_list_attached_user_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAttachedUserPoliciesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedUserPoliciesOutput, _models.AttachedPolicy
+    ]:
+        """
+        Iterates the pages of the ListAttachedUserPolicies operation.
+
+        Takes the same request as `list_attached_user_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAttachedUserPoliciesOutput` pages.
+        """
+
+    def paginate_list_attached_user_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAttachedUserPoliciesOutput, _models.AttachedPolicy
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ATTACHED_USER_POLICIES, args, kwargs),
+                _models.LIST_ATTACHED_USER_POLICIES,
+            ),
+            self.list_attached_user_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("attached_policies",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5842,6 +7684,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_entities_for_policy(
+        self,
+        request: _models.ListEntitiesForPolicyInput
+        | _models.ListEntitiesForPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.ListEntitiesForPolicyOutput]: ...
+
+    @_overload
+    def paginate_list_entities_for_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListEntitiesForPolicyInputDict],
+    ) -> AsyncPaginator[_models.ListEntitiesForPolicyOutput]:
+        """
+        Iterates the pages of the ListEntitiesForPolicy operation.
+
+        Takes the same request as `list_entities_for_policy`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListEntitiesForPolicyOutput` pages.
+        """
+
+    def paginate_list_entities_for_policy(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.ListEntitiesForPolicyOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ENTITIES_FOR_POLICY, args, kwargs),
+                _models.LIST_ENTITIES_FOR_POLICY,
+            ),
+            self.list_entities_for_policy,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_group_policies(
         self,
         request: _models.ListGroupPoliciesInput | _models.ListGroupPoliciesInputDict,
@@ -5895,6 +7798,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_group_policies(
+        self,
+        request: _models.ListGroupPoliciesInput | _models.ListGroupPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListGroupPoliciesOutput, str]: ...
+
+    @_overload
+    def paginate_list_group_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGroupPoliciesInputDict],
+    ) -> AsyncItemPaginator[_models.ListGroupPoliciesOutput, str]:
+        """
+        Iterates the pages of the ListGroupPolicies operation.
+
+        Takes the same request as `list_group_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGroupPoliciesOutput` pages.
+        """
+
+    def paginate_list_group_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGroupPoliciesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GROUP_POLICIES, args, kwargs),
+                _models.LIST_GROUP_POLICIES,
+            ),
+            self.list_group_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("policy_names",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_groups(
         self,
         request: _models.ListGroupsInput | _models.ListGroupsInputDict,
@@ -5939,6 +7903,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_groups(
+        self,
+        request: _models.ListGroupsInput | _models.ListGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListGroupsOutput, _models.Group]: ...
+
+    @_overload
+    def paginate_list_groups(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGroupsInputDict],
+    ) -> AsyncItemPaginator[_models.ListGroupsOutput, _models.Group]:
+        """
+        Iterates the pages of the ListGroups operation.
+
+        Takes the same request as `list_groups`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGroupsOutput` pages.
+        """
+
+    def paginate_list_groups(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGroupsOutput, _models.Group]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GROUPS, args, kwargs),
+                _models.LIST_GROUPS,
+            ),
+            self.list_groups,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("groups",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_groups_for_user(
         self,
         request: _models.ListGroupsForUserInput | _models.ListGroupsForUserInputDict,
@@ -5980,6 +8005,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_GROUPS_FOR_USER,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_groups_for_user(
+        self,
+        request: _models.ListGroupsForUserInput | _models.ListGroupsForUserInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListGroupsForUserOutput, _models.Group]: ...
+
+    @_overload
+    def paginate_list_groups_for_user(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGroupsForUserInputDict],
+    ) -> AsyncItemPaginator[_models.ListGroupsForUserOutput, _models.Group]:
+        """
+        Iterates the pages of the ListGroupsForUser operation.
+
+        Takes the same request as `list_groups_for_user`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGroupsForUserOutput` pages.
+        """
+
+    def paginate_list_groups_for_user(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGroupsForUserOutput, _models.Group]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GROUPS_FOR_USER, args, kwargs),
+                _models.LIST_GROUPS_FOR_USER,
+            ),
+            self.list_groups_for_user,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("groups",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6039,6 +8125,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_instance_profiles(
+        self,
+        request: _models.ListInstanceProfilesInput
+        | _models.ListInstanceProfilesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesOutput, _models.InstanceProfile
+    ]: ...
+
+    @_overload
+    def paginate_list_instance_profiles(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInstanceProfilesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesOutput, _models.InstanceProfile
+    ]:
+        """
+        Iterates the pages of the ListInstanceProfiles operation.
+
+        Takes the same request as `list_instance_profiles`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInstanceProfilesOutput` pages.
+        """
+
+    def paginate_list_instance_profiles(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesOutput, _models.InstanceProfile
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INSTANCE_PROFILES, args, kwargs),
+                _models.LIST_INSTANCE_PROFILES,
+            ),
+            self.list_instance_profiles,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("instance_profiles",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_instance_profiles_for_role(
         self,
         request: _models.ListInstanceProfilesForRoleInput
@@ -6088,6 +8242,76 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_instance_profiles_for_role(
+        self,
+        request: _models.ListInstanceProfilesForRoleInput
+        | _models.ListInstanceProfilesForRoleInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesForRoleOutput, _models.InstanceProfile
+    ]: ...
+
+    @_overload
+    def paginate_list_instance_profiles_for_role(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInstanceProfilesForRoleInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesForRoleOutput, _models.InstanceProfile
+    ]:
+        """
+        Iterates the pages of the ListInstanceProfilesForRole operation.
+
+        Takes the same request as `list_instance_profiles_for_role`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInstanceProfilesForRoleOutput` pages.
+        """
+
+    def paginate_list_instance_profiles_for_role(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListInstanceProfilesForRoleOutput, _models.InstanceProfile
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_INSTANCE_PROFILES_FOR_ROLE, args, kwargs
+                ),
+                _models.LIST_INSTANCE_PROFILES_FOR_ROLE,
+            ),
+            self.list_instance_profiles_for_role,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("instance_profiles",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_instance_profile_tags(
         self,
         request: _models.ListInstanceProfileTagsInput
@@ -6131,6 +8355,68 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_INSTANCE_PROFILE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_instance_profile_tags(
+        self,
+        request: _models.ListInstanceProfileTagsInput
+        | _models.ListInstanceProfileTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListInstanceProfileTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_instance_profile_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInstanceProfileTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListInstanceProfileTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListInstanceProfileTags operation.
+
+        Takes the same request as `list_instance_profile_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInstanceProfileTagsOutput` pages.
+        """
+
+    def paginate_list_instance_profile_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListInstanceProfileTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INSTANCE_PROFILE_TAGS, args, kwargs),
+                _models.LIST_INSTANCE_PROFILE_TAGS,
+            ),
+            self.list_instance_profile_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6182,6 +8468,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_mfa_devices(
+        self,
+        request: _models.ListMFADevicesInput | _models.ListMFADevicesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListMFADevicesOutput, _models.MFADevice]: ...
+
+    @_overload
+    def paginate_list_mfa_devices(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListMFADevicesInputDict],
+    ) -> AsyncItemPaginator[_models.ListMFADevicesOutput, _models.MFADevice]:
+        """
+        Iterates the pages of the ListMFADevices operation.
+
+        Takes the same request as `list_mfa_devices`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListMFADevicesOutput` pages.
+        """
+
+    def paginate_list_mfa_devices(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListMFADevicesOutput, _models.MFADevice]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MFA_DEVICES, args, kwargs),
+                _models.LIST_MFA_DEVICES,
+            ),
+            self.list_mfa_devices,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("mfa_devices",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_mfa_device_tags(
         self,
         request: _models.ListMFADeviceTagsInput | _models.ListMFADeviceTagsInputDict,
@@ -6224,6 +8571,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_MFA_DEVICE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_mfa_device_tags(
+        self,
+        request: _models.ListMFADeviceTagsInput | _models.ListMFADeviceTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListMFADeviceTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_mfa_device_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListMFADeviceTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListMFADeviceTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListMFADeviceTags operation.
+
+        Takes the same request as `list_mfa_device_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListMFADeviceTagsOutput` pages.
+        """
+
+    def paginate_list_mfa_device_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListMFADeviceTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MFA_DEVICE_TAGS, args, kwargs),
+                _models.LIST_MFA_DEVICE_TAGS,
+            ),
+            self.list_mfa_device_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6325,6 +8733,72 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_OPEN_ID_CONNECT_PROVIDER_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_open_id_connect_provider_tags(
+        self,
+        request: _models.ListOpenIDConnectProviderTagsInput
+        | _models.ListOpenIDConnectProviderTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListOpenIDConnectProviderTagsOutput, _models.Tag
+    ]: ...
+
+    @_overload
+    def paginate_list_open_id_connect_provider_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListOpenIDConnectProviderTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListOpenIDConnectProviderTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListOpenIDConnectProviderTags operation.
+
+        Takes the same request as `list_open_id_connect_provider_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListOpenIDConnectProviderTagsOutput` pages.
+        """
+
+    def paginate_list_open_id_connect_provider_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListOpenIDConnectProviderTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_OPEN_ID_CONNECT_PROVIDER_TAGS, args, kwargs
+                ),
+                _models.LIST_OPEN_ID_CONNECT_PROVIDER_TAGS,
+            ),
+            self.list_open_id_connect_provider_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6434,6 +8908,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_policies(
+        self,
+        request: _models.ListPoliciesInput | _models.ListPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListPoliciesOutput, _models.Policy]: ...
+
+    @_overload
+    def paginate_list_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPoliciesInputDict],
+    ) -> AsyncItemPaginator[_models.ListPoliciesOutput, _models.Policy]:
+        """
+        Iterates the pages of the ListPolicies operation.
+
+        Takes the same request as `list_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPoliciesOutput` pages.
+        """
+
+    def paginate_list_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPoliciesOutput, _models.Policy]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICIES, args, kwargs),
+                _models.LIST_POLICIES,
+            ),
+            self.list_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("policies",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6567,6 +9102,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_policy_tags(
+        self,
+        request: _models.ListPolicyTagsInput | _models.ListPolicyTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListPolicyTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_policy_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicyTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListPolicyTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListPolicyTags operation.
+
+        Takes the same request as `list_policy_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicyTagsOutput` pages.
+        """
+
+    def paginate_list_policy_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPolicyTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICY_TAGS, args, kwargs),
+                _models.LIST_POLICY_TAGS,
+            ),
+            self.list_policy_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_policy_versions(
         self,
         request: _models.ListPolicyVersionsInput | _models.ListPolicyVersionsInputDict,
@@ -6612,6 +9208,69 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_POLICY_VERSIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_policy_versions(
+        self,
+        request: _models.ListPolicyVersionsInput | _models.ListPolicyVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyVersionsOutput, _models.PolicyVersion
+    ]: ...
+
+    @_overload
+    def paginate_list_policy_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicyVersionsInputDict],
+    ) -> AsyncItemPaginator[_models.ListPolicyVersionsOutput, _models.PolicyVersion]:
+        """
+        Iterates the pages of the ListPolicyVersions operation.
+
+        Takes the same request as `list_policy_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicyVersionsOutput` pages.
+        """
+
+    def paginate_list_policy_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPolicyVersionsOutput, _models.PolicyVersion]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICY_VERSIONS, args, kwargs),
+                _models.LIST_POLICY_VERSIONS,
+            ),
+            self.list_policy_versions,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("versions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6665,6 +9324,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_ROLE_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_role_policies(
+        self,
+        request: _models.ListRolePoliciesInput | _models.ListRolePoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListRolePoliciesOutput, str]: ...
+
+    @_overload
+    def paginate_list_role_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRolePoliciesInputDict],
+    ) -> AsyncItemPaginator[_models.ListRolePoliciesOutput, str]:
+        """
+        Iterates the pages of the ListRolePolicies operation.
+
+        Takes the same request as `list_role_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRolePoliciesOutput` pages.
+        """
+
+    def paginate_list_role_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListRolePoliciesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ROLE_POLICIES, args, kwargs),
+                _models.LIST_ROLE_POLICIES,
+            ),
+            self.list_role_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("policy_names",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6731,6 +9451,66 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_roles(
+        self,
+        request: _models.ListRolesInput | _models.ListRolesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListRolesOutput, _models.Role]: ...
+
+    @_overload
+    def paginate_list_roles(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRolesInputDict],
+    ) -> AsyncItemPaginator[_models.ListRolesOutput, _models.Role]:
+        """
+        Iterates the pages of the ListRoles operation.
+
+        Takes the same request as `list_roles`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRolesOutput` pages.
+        """
+
+    def paginate_list_roles(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListRolesOutput, _models.Role]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ROLES, args, kwargs), _models.LIST_ROLES
+            ),
+            self.list_roles,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("roles",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_role_tags(
         self,
         request: _models.ListRoleTagsInput | _models.ListRoleTagsInputDict,
@@ -6773,6 +9553,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_ROLE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_role_tags(
+        self,
+        request: _models.ListRoleTagsInput | _models.ListRoleTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListRoleTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_role_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRoleTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListRoleTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListRoleTags operation.
+
+        Takes the same request as `list_role_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRoleTagsOutput` pages.
+        """
+
+    def paginate_list_role_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListRoleTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ROLE_TAGS, args, kwargs),
+                _models.LIST_ROLE_TAGS,
+            ),
+            self.list_role_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6875,6 +9716,68 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_saml_provider_tags(
+        self,
+        request: _models.ListSAMLProviderTagsInput
+        | _models.ListSAMLProviderTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListSAMLProviderTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_saml_provider_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSAMLProviderTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListSAMLProviderTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListSAMLProviderTags operation.
+
+        Takes the same request as `list_saml_provider_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSAMLProviderTagsOutput` pages.
+        """
+
+    def paginate_list_saml_provider_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListSAMLProviderTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SAML_PROVIDER_TAGS, args, kwargs),
+                _models.LIST_SAML_PROVIDER_TAGS,
+            ),
+            self.list_saml_provider_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_server_certificates(
         self,
         request: _models.ListServerCertificatesInput
@@ -6935,6 +9838,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_server_certificates(
+        self,
+        request: _models.ListServerCertificatesInput
+        | _models.ListServerCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListServerCertificatesOutput, _models.ServerCertificateMetadata
+    ]: ...
+
+    @_overload
+    def paginate_list_server_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListServerCertificatesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListServerCertificatesOutput, _models.ServerCertificateMetadata
+    ]:
+        """
+        Iterates the pages of the ListServerCertificates operation.
+
+        Takes the same request as `list_server_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListServerCertificatesOutput` pages.
+        """
+
+    def paginate_list_server_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListServerCertificatesOutput, _models.ServerCertificateMetadata
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SERVER_CERTIFICATES, args, kwargs),
+                _models.LIST_SERVER_CERTIFICATES,
+            ),
+            self.list_server_certificates,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("server_certificate_metadata_list",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_server_certificate_tags(
         self,
         request: _models.ListServerCertificateTagsInput
@@ -6986,6 +9957,68 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_SERVER_CERTIFICATE_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_server_certificate_tags(
+        self,
+        request: _models.ListServerCertificateTagsInput
+        | _models.ListServerCertificateTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListServerCertificateTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_server_certificate_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListServerCertificateTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListServerCertificateTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListServerCertificateTags operation.
+
+        Takes the same request as `list_server_certificate_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListServerCertificateTagsOutput` pages.
+        """
+
+    def paginate_list_server_certificate_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListServerCertificateTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SERVER_CERTIFICATE_TAGS, args, kwargs),
+                _models.LIST_SERVER_CERTIFICATE_TAGS,
+            ),
+            self.list_server_certificate_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7107,6 +10140,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_signing_certificates(
+        self,
+        request: _models.ListSigningCertificatesInput
+        | _models.ListSigningCertificatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListSigningCertificatesOutput, _models.SigningCertificate
+    ]: ...
+
+    @_overload
+    def paginate_list_signing_certificates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSigningCertificatesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListSigningCertificatesOutput, _models.SigningCertificate
+    ]:
+        """
+        Iterates the pages of the ListSigningCertificates operation.
+
+        Takes the same request as `list_signing_certificates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSigningCertificatesOutput` pages.
+        """
+
+    def paginate_list_signing_certificates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListSigningCertificatesOutput, _models.SigningCertificate
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SIGNING_CERTIFICATES, args, kwargs),
+                _models.LIST_SIGNING_CERTIFICATES,
+            ),
+            self.list_signing_certificates,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("certificates",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_ssh_public_keys(
         self,
         request: _models.ListSSHPublicKeysInput | _models.ListSSHPublicKeysInputDict,
@@ -7156,6 +10257,73 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_SSH_PUBLIC_KEYS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_ssh_public_keys(
+        self,
+        request: _models.ListSSHPublicKeysInput | _models.ListSSHPublicKeysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListSSHPublicKeysOutput, _models.SSHPublicKeyMetadata
+    ]: ...
+
+    @_overload
+    def paginate_list_ssh_public_keys(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSSHPublicKeysInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListSSHPublicKeysOutput, _models.SSHPublicKeyMetadata
+    ]:
+        """
+        Iterates the pages of the ListSSHPublicKeys operation.
+
+        Takes the same request as `list_ssh_public_keys`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSSHPublicKeysOutput` pages.
+        """
+
+    def paginate_list_ssh_public_keys(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListSSHPublicKeysOutput, _models.SSHPublicKeyMetadata
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SSH_PUBLIC_KEYS, args, kwargs),
+                _models.LIST_SSH_PUBLIC_KEYS,
+            ),
+            self.list_ssh_public_keys,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("ssh_public_keys",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7209,6 +10377,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_USER_POLICIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_user_policies(
+        self,
+        request: _models.ListUserPoliciesInput | _models.ListUserPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListUserPoliciesOutput, str]: ...
+
+    @_overload
+    def paginate_list_user_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListUserPoliciesInputDict],
+    ) -> AsyncItemPaginator[_models.ListUserPoliciesOutput, str]:
+        """
+        Iterates the pages of the ListUserPolicies operation.
+
+        Takes the same request as `list_user_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListUserPoliciesOutput` pages.
+        """
+
+    def paginate_list_user_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListUserPoliciesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_USER_POLICIES, args, kwargs),
+                _models.LIST_USER_POLICIES,
+            ),
+            self.list_user_policies,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("policy_names",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7272,6 +10501,66 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_list_users(
+        self,
+        request: _models.ListUsersInput | _models.ListUsersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListUsersOutput, _models.User]: ...
+
+    @_overload
+    def paginate_list_users(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListUsersInputDict],
+    ) -> AsyncItemPaginator[_models.ListUsersOutput, _models.User]:
+        """
+        Iterates the pages of the ListUsers operation.
+
+        Takes the same request as `list_users`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListUsersOutput` pages.
+        """
+
+    def paginate_list_users(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListUsersOutput, _models.User]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_USERS, args, kwargs), _models.LIST_USERS
+            ),
+            self.list_users,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("users",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_user_tags(
         self,
         request: _models.ListUserTagsInput | _models.ListUserTagsInputDict,
@@ -7314,6 +10603,67 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_USER_TAGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_user_tags(
+        self,
+        request: _models.ListUserTagsInput | _models.ListUserTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListUserTagsOutput, _models.Tag]: ...
+
+    @_overload
+    def paginate_list_user_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListUserTagsInputDict],
+    ) -> AsyncItemPaginator[_models.ListUserTagsOutput, _models.Tag]:
+        """
+        Iterates the pages of the ListUserTags operation.
+
+        Takes the same request as `list_user_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListUserTagsOutput` pages.
+        """
+
+    def paginate_list_user_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListUserTagsOutput, _models.Tag]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_USER_TAGS, args, kwargs),
+                _models.LIST_USER_TAGS,
+            ),
+            self.list_user_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7369,6 +10719,710 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.LIST_VIRTUAL_MFA_DEVICES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_virtual_mfa_devices(
+        self,
+        request: _models.ListVirtualMFADevicesInput
+        | _models.ListVirtualMFADevicesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListVirtualMFADevicesOutput, _models.VirtualMFADevice
+    ]: ...
+
+    @_overload
+    def paginate_list_virtual_mfa_devices(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListVirtualMFADevicesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListVirtualMFADevicesOutput, _models.VirtualMFADevice
+    ]:
+        """
+        Iterates the pages of the ListVirtualMFADevices operation.
+
+        Takes the same request as `list_virtual_mfa_devices`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListVirtualMFADevicesOutput` pages.
+        """
+
+    def paginate_list_virtual_mfa_devices(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListVirtualMFADevicesOutput, _models.VirtualMFADevice
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_VIRTUAL_MFA_DEVICES, args, kwargs),
+                _models.LIST_VIRTUAL_MFA_DEVICES,
+            ),
+            self.list_virtual_mfa_devices,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("virtual_mfa_devices",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    async def list_workload_identity_provider_outbound_signers(
+        self,
+        request: _models.ListWorkloadIdentityProviderOutboundSignersInput
+        | _models.ListWorkloadIdentityProviderOutboundSignersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListWorkloadIdentityProviderOutboundSignersOutput: ...
+
+    @_overload
+    async def list_workload_identity_provider_outbound_signers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityProviderOutboundSignersInputDict],
+    ) -> ListWorkloadIdentityProviderOutboundSignersOutput:
+        """
+        Lists every outbound signer of a workload identity provider: X.509 and
+        JWT, in every status, including retired (`INACTIVE`) entries.
+
+        For an organization-scoped provider, any account in the organization can
+        call this operation.
+
+        [GetWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html)
+        also returns the provider's signers, but at most ten per credential
+        format and without retired entries. Use this operation to see every
+        entry, for example to find retired entries to delete.
+
+        - **One flat list** -- `SignerType` on each entry tells you its format
+          and which member of `Configuration` is set.
+
+        - **Consistent order, not chronological** -- Signers are returned in the
+          same order on every call, but that order is not by signing time, so a
+          signer recorded later can appear before one recorded earlier. Sort on
+          `StartSigningTime` if you need time order.
+
+        - **Consistent paging** -- Signers created or deleted between calls do
+          not shift the page boundary, so each entry appears at most once.
+
+        - **Markers are tied to the request** -- A marker only works with the
+          same provider ARN, spelled exactly as in the request that returned it.
+
+        A provider with no signers returns an empty list with `IsTruncated` set
+        to `false`. You can paginate the results using the `MaxItems` and
+        `Marker` parameters. If `IsTruncated` is `true`, pass the returned
+        `Marker` in the next request to retrieve the next page, and repeat until
+        `IsTruncated` is `false`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListWorkloadIdentityProviderOutboundSignersOutput`.
+        """
+
+    async def list_workload_identity_provider_outbound_signers(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListWorkloadIdentityProviderOutboundSignersOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS, args, kwargs
+            ),
+            _models.LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_workload_identity_provider_outbound_signers(
+        self,
+        request: _models.ListWorkloadIdentityProviderOutboundSignersInput
+        | _models.ListWorkloadIdentityProviderOutboundSignersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderOutboundSignersOutput,
+        _models.WorkloadIdentityOutboundSignerSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_provider_outbound_signers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityProviderOutboundSignersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderOutboundSignersOutput,
+        _models.WorkloadIdentityOutboundSignerSummary,
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityProviderOutboundSigners operation.
+
+        Takes the same request as `list_workload_identity_provider_outbound_signers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityProviderOutboundSignersOutput` pages.
+        """
+
+    def paginate_list_workload_identity_provider_outbound_signers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderOutboundSignersOutput,
+        _models.WorkloadIdentityOutboundSignerSummary,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS,
+                    args,
+                    kwargs,
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS,
+            ),
+            self.list_workload_identity_provider_outbound_signers,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("outbound_signers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    async def list_workload_identity_providers(
+        self,
+        request: _models.ListWorkloadIdentityProvidersInput
+        | _models.ListWorkloadIdentityProvidersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListWorkloadIdentityProvidersOutput: ...
+
+    @_overload
+    async def list_workload_identity_providers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityProvidersInputDict],
+    ) -> ListWorkloadIdentityProvidersOutput:
+        """
+        Lists the workload identity providers in one collection. If there are
+        none, the operation returns an empty list.
+
+        `ResourceScope` selects the collection and defaults to `ACCOUNT`,
+        matching the create default, so you list an organization's providers by
+        passing `ORGANIZATION`.
+
+        You can paginate the results using the `MaxItems` and `Marker`
+        parameters.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListWorkloadIdentityProvidersOutput`.
+        """
+
+    async def list_workload_identity_providers(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListWorkloadIdentityProvidersOutput:
+        return await self._invoke(
+            self._select_input(_models.LIST_WORKLOAD_IDENTITY_PROVIDERS, args, kwargs),
+            _models.LIST_WORKLOAD_IDENTITY_PROVIDERS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_workload_identity_providers(
+        self,
+        request: _models.ListWorkloadIdentityProvidersInput
+        | _models.ListWorkloadIdentityProvidersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProvidersOutput,
+        _models.WorkloadIdentityProviderListEntry,
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_providers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityProvidersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProvidersOutput,
+        _models.WorkloadIdentityProviderListEntry,
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityProviders operation.
+
+        Takes the same request as `list_workload_identity_providers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityProvidersOutput` pages.
+        """
+
+    def paginate_list_workload_identity_providers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProvidersOutput,
+        _models.WorkloadIdentityProviderListEntry,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_PROVIDERS, args, kwargs
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_PROVIDERS,
+            ),
+            self.list_workload_identity_providers,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("workload_identity_providers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    async def list_workload_identity_provider_tags(
+        self,
+        request: _models.ListWorkloadIdentityProviderTagsInput
+        | _models.ListWorkloadIdentityProviderTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListWorkloadIdentityProviderTagsOutput: ...
+
+    @_overload
+    async def list_workload_identity_provider_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityProviderTagsInputDict],
+    ) -> ListWorkloadIdentityProviderTagsOutput:
+        """
+        Lists the tags that are attached to the specified workload identity
+        provider. If no tags are attached to the specified resource, the
+        response contains an empty list. For more information about tagging, see
+        [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+        in the *IAM User Guide*.
+
+        You can paginate the results using the `MaxItems` and `Marker`
+        parameters. If `IsTruncated` is `true`, pass the returned `Marker` in
+        the next request to retrieve the next page.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListWorkloadIdentityProviderTagsOutput`.
+        """
+
+    async def list_workload_identity_provider_tags(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListWorkloadIdentityProviderTagsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS, args, kwargs
+            ),
+            _models.LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_workload_identity_provider_tags(
+        self,
+        request: _models.ListWorkloadIdentityProviderTagsInput
+        | _models.ListWorkloadIdentityProviderTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderTagsOutput, _models.Tag
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_provider_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityProviderTagsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderTagsOutput, _models.Tag
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityProviderTags operation.
+
+        Takes the same request as `list_workload_identity_provider_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityProviderTagsOutput` pages.
+        """
+
+    def paginate_list_workload_identity_provider_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityProviderTagsOutput, _models.Tag
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS, args, kwargs
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS,
+            ),
+            self.list_workload_identity_provider_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    async def list_workload_identity_templates(
+        self,
+        request: _models.ListWorkloadIdentityTemplatesInput
+        | _models.ListWorkloadIdentityTemplatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListWorkloadIdentityTemplatesOutput: ...
+
+    @_overload
+    async def list_workload_identity_templates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityTemplatesInputDict],
+    ) -> ListWorkloadIdentityTemplatesOutput:
+        """
+        Lists the workload identity templates under a workload identity
+        provider. If there are none, the operation returns an empty list.
+
+        You can paginate the results using the `MaxItems` and `Marker`
+        parameters.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListWorkloadIdentityTemplatesOutput`.
+        """
+
+    async def list_workload_identity_templates(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListWorkloadIdentityTemplatesOutput:
+        return await self._invoke(
+            self._select_input(_models.LIST_WORKLOAD_IDENTITY_TEMPLATES, args, kwargs),
+            _models.LIST_WORKLOAD_IDENTITY_TEMPLATES,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_workload_identity_templates(
+        self,
+        request: _models.ListWorkloadIdentityTemplatesInput
+        | _models.ListWorkloadIdentityTemplatesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplatesOutput,
+        _models.WorkloadIdentityTemplateSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_templates(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityTemplatesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplatesOutput,
+        _models.WorkloadIdentityTemplateSummary,
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityTemplates operation.
+
+        Takes the same request as `list_workload_identity_templates`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityTemplatesOutput` pages.
+        """
+
+    def paginate_list_workload_identity_templates(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplatesOutput,
+        _models.WorkloadIdentityTemplateSummary,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_TEMPLATES, args, kwargs
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_TEMPLATES,
+            ),
+            self.list_workload_identity_templates,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("workload_identity_templates",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    async def list_workload_identity_template_tags(
+        self,
+        request: _models.ListWorkloadIdentityTemplateTagsInput
+        | _models.ListWorkloadIdentityTemplateTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListWorkloadIdentityTemplateTagsOutput: ...
+
+    @_overload
+    async def list_workload_identity_template_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityTemplateTagsInputDict],
+    ) -> ListWorkloadIdentityTemplateTagsOutput:
+        """
+        Lists the tags that are attached to the specified workload identity
+        template. If no tags are attached to the specified resource, the
+        response contains an empty list. For more information about tagging, see
+        [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+        in the *IAM User Guide*.
+
+        You can paginate the results using the `MaxItems` and `Marker`
+        parameters. If `IsTruncated` is `true`, pass the returned `Marker` in
+        the next request to retrieve the next page.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListWorkloadIdentityTemplateTagsOutput`.
+        """
+
+    async def list_workload_identity_template_tags(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListWorkloadIdentityTemplateTagsOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS, args, kwargs
+            ),
+            _models.LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def paginate_list_workload_identity_template_tags(
+        self,
+        request: _models.ListWorkloadIdentityTemplateTagsInput
+        | _models.ListWorkloadIdentityTemplateTagsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplateTagsOutput, _models.Tag
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identity_template_tags(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentityTemplateTagsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplateTagsOutput, _models.Tag
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentityTemplateTags operation.
+
+        Takes the same request as `list_workload_identity_template_tags`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentityTemplateTagsOutput` pages.
+        """
+
+    def paginate_list_workload_identity_template_tags(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentityTemplateTagsOutput, _models.Tag
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS, args, kwargs
+                ),
+                _models.LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS,
+            ),
+            self.list_workload_identity_template_tags,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("tags",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7728,6 +11782,105 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         return await self._invoke(
             self._select_input(_models.PUT_USER_POLICY, args, kwargs),
             _models.PUT_USER_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def put_workload_identity_provider_resource_policy(
+        self,
+        request: _models.PutWorkloadIdentityProviderResourcePolicyInput
+        | _models.PutWorkloadIdentityProviderResourcePolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutWorkloadIdentityProviderResourcePolicyOutput: ...
+
+    @_overload
+    async def put_workload_identity_provider_resource_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutWorkloadIdentityProviderResourcePolicyInputDict],
+    ) -> PutWorkloadIdentityProviderResourcePolicyOutput:
+        """
+        Attaches a resource policy to a workload identity provider, or replaces
+        the one attached. A provider carries at most one resource policy, and
+        the policy is a property of the provider rather than a resource of its
+        own.
+
+        A member account binding to an organization-scoped provider needs a
+        matching `Allow` here for `iam:AssociateWorkloadIdentityTemplate` or
+        `iam:DisassociateWorkloadIdentityTemplate`, in addition to its own
+        identity policy.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutWorkloadIdentityProviderResourcePolicyOutput`.
+        """
+
+    async def put_workload_identity_provider_resource_policy(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutWorkloadIdentityProviderResourcePolicyOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY, args, kwargs
+            ),
+            _models.PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def put_workload_identity_template_attestation_policy(
+        self,
+        request: _models.PutWorkloadIdentityTemplateAttestationPolicyInput
+        | _models.PutWorkloadIdentityTemplateAttestationPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutWorkloadIdentityTemplateAttestationPolicyOutput: ...
+
+    @_overload
+    async def put_workload_identity_template_attestation_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.PutWorkloadIdentityTemplateAttestationPolicyInputDict
+        ],
+    ) -> PutWorkloadIdentityTemplateAttestationPolicyOutput:
+        """
+        Sets a workload identity template's attestation policy. The operation
+        is an upsert, so any previous policy is superseded.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutWorkloadIdentityTemplateAttestationPolicyOutput`.
+        """
+
+    async def put_workload_identity_template_attestation_policy(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutWorkloadIdentityTemplateAttestationPolicyOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY, args, kwargs
+            ),
+            _models.PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY,
             [],
             plugins,
         )
@@ -8278,6 +12431,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    def paginate_simulate_custom_policy(
+        self,
+        request: _models.SimulateCustomPolicyInput
+        | _models.SimulateCustomPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.SimulateCustomPolicyOutput, _models.EvaluationResult
+    ]: ...
+
+    @_overload
+    def paginate_simulate_custom_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SimulateCustomPolicyInputDict],
+    ) -> AsyncItemPaginator[
+        _models.SimulateCustomPolicyOutput, _models.EvaluationResult
+    ]:
+        """
+        Iterates the pages of the SimulateCustomPolicy operation.
+
+        Takes the same request as `simulate_custom_policy`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SimulateCustomPolicyOutput` pages.
+        """
+
+    def paginate_simulate_custom_policy(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.SimulateCustomPolicyOutput, _models.EvaluationResult
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.SIMULATE_CUSTOM_POLICY, args, kwargs),
+                _models.SIMULATE_CUSTOM_POLICY,
+            ),
+            self.simulate_custom_policy,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("evaluation_results",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def simulate_principal_policy(
         self,
         request: _models.SimulatePrincipalPolicyInput
@@ -8371,6 +12592,74 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
             _models.SIMULATE_PRINCIPAL_POLICY,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_simulate_principal_policy(
+        self,
+        request: _models.SimulatePrincipalPolicyInput
+        | _models.SimulatePrincipalPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.SimulatePrincipalPolicyOutput, _models.EvaluationResult
+    ]: ...
+
+    @_overload
+    def paginate_simulate_principal_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.SimulatePrincipalPolicyInputDict],
+    ) -> AsyncItemPaginator[
+        _models.SimulatePrincipalPolicyOutput, _models.EvaluationResult
+    ]:
+        """
+        Iterates the pages of the SimulatePrincipalPolicy operation.
+
+        Takes the same request as `simulate_principal_policy`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `SimulatePrincipalPolicyOutput` pages.
+        """
+
+    def paginate_simulate_principal_policy(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.SimulatePrincipalPolicyOutput, _models.EvaluationResult
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.SIMULATE_PRINCIPAL_POLICY, args, kwargs),
+                _models.SIMULATE_PRINCIPAL_POLICY,
+            ),
+            self.simulate_principal_policy,
+            plugins,
+            input_token="marker",
+            output_token=("marker",),
+            items=("evaluation_results",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -8984,6 +13273,106 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def tag_workload_identity_provider(
+        self,
+        request: _models.TagWorkloadIdentityProviderInput
+        | _models.TagWorkloadIdentityProviderInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> TagWorkloadIdentityProviderOutput: ...
+
+    @_overload
+    async def tag_workload_identity_provider(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.TagWorkloadIdentityProviderInputDict],
+    ) -> TagWorkloadIdentityProviderOutput:
+        """
+        Adds tags to the specified workload identity provider. A supplied key
+        replaces the value of an existing tag with that key, and tags with other
+        keys are unchanged. Tag keys are case sensitive. A request that would
+        leave the provider with two tag keys that differ only in case is
+        rejected with `InvalidInputException`, whether both keys are in the
+        request or one is already attached. For more information about tagging,
+        see [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+        in the *IAM User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `TagWorkloadIdentityProviderOutput`.
+        """
+
+    async def tag_workload_identity_provider(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> TagWorkloadIdentityProviderOutput:
+        return await self._invoke(
+            self._select_input(_models.TAG_WORKLOAD_IDENTITY_PROVIDER, args, kwargs),
+            _models.TAG_WORKLOAD_IDENTITY_PROVIDER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def tag_workload_identity_template(
+        self,
+        request: _models.TagWorkloadIdentityTemplateInput
+        | _models.TagWorkloadIdentityTemplateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> TagWorkloadIdentityTemplateOutput: ...
+
+    @_overload
+    async def tag_workload_identity_template(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.TagWorkloadIdentityTemplateInputDict],
+    ) -> TagWorkloadIdentityTemplateOutput:
+        """
+        Adds tags to the specified workload identity template. A supplied key
+        replaces the value of an existing tag with that key, and tags with other
+        keys are unchanged. Tag keys are case sensitive. A request that would
+        leave the template with two tag keys that differ only in case is
+        rejected with `InvalidInputException`, whether both keys are in the
+        request or one is already attached. For more information about tagging,
+        see [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+        in the *IAM User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `TagWorkloadIdentityTemplateOutput`.
+        """
+
+    async def tag_workload_identity_template(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> TagWorkloadIdentityTemplateOutput:
+        return await self._invoke(
+            self._select_input(_models.TAG_WORKLOAD_IDENTITY_TEMPLATE, args, kwargs),
+            _models.TAG_WORKLOAD_IDENTITY_TEMPLATE,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def untag_instance_profile(
         self,
         request: _models.UntagInstanceProfileInput
@@ -9354,6 +13743,98 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def untag_workload_identity_provider(
+        self,
+        request: _models.UntagWorkloadIdentityProviderInput
+        | _models.UntagWorkloadIdentityProviderInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UntagWorkloadIdentityProviderOutput: ...
+
+    @_overload
+    async def untag_workload_identity_provider(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UntagWorkloadIdentityProviderInputDict],
+    ) -> UntagWorkloadIdentityProviderOutput:
+        """
+        Removes the specified tag keys from the workload identity provider. In a
+        valid request, IAM ignores keys that are not attached to the resource.
+        For more information about tagging, see [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+        in the *IAM User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UntagWorkloadIdentityProviderOutput`.
+        """
+
+    async def untag_workload_identity_provider(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UntagWorkloadIdentityProviderOutput:
+        return await self._invoke(
+            self._select_input(_models.UNTAG_WORKLOAD_IDENTITY_PROVIDER, args, kwargs),
+            _models.UNTAG_WORKLOAD_IDENTITY_PROVIDER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def untag_workload_identity_template(
+        self,
+        request: _models.UntagWorkloadIdentityTemplateInput
+        | _models.UntagWorkloadIdentityTemplateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UntagWorkloadIdentityTemplateOutput: ...
+
+    @_overload
+    async def untag_workload_identity_template(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UntagWorkloadIdentityTemplateInputDict],
+    ) -> UntagWorkloadIdentityTemplateOutput:
+        """
+        Removes the specified tag keys from the workload identity template. In a
+        valid request, IAM ignores keys that are not attached to the resource.
+        For more information about tagging, see [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+        in the *IAM User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UntagWorkloadIdentityTemplateOutput`.
+        """
+
+    async def untag_workload_identity_template(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UntagWorkloadIdentityTemplateOutput:
+        return await self._invoke(
+            self._select_input(_models.UNTAG_WORKLOAD_IDENTITY_TEMPLATE, args, kwargs),
+            _models.UNTAG_WORKLOAD_IDENTITY_TEMPLATE,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def update_access_key(
         self,
         request: _models.UpdateAccessKeyInput | _models.UpdateAccessKeyInputDict,
@@ -9669,6 +14150,83 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def update_open_id_connect_provider(
+        self,
+        request: _models.UpdateOpenIDConnectProviderInput
+        | _models.UpdateOpenIDConnectProviderInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UpdateOpenIDConnectProviderOutput: ...
+
+    @_overload
+    async def update_open_id_connect_provider(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UpdateOpenIDConnectProviderInputDict],
+    ) -> UpdateOpenIDConnectProviderOutput:
+        """
+        Updates the configuration of an existing IAM OpenID Connect (OIDC)
+        identity provider resource object. Use this operation to set, change, or
+        remove the trusted identity propagation context provider, and to
+        associate or disassociate an IAM Identity Center instance with the
+        provider.
+
+        Note:
+            This operation does not update the OIDC provider's server certificate
+            thumbprints. Thumbprints are managed only by the
+            [UpdateOpenIDConnectProviderThumbprint](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProviderThumbprint.html)
+            operation. To change a provider's thumbprints, call that operation
+            instead.
+
+        To remove a configuration rather than replace it, use the
+        `RemoveContextProvider` and `RemoveIdentityCenterInstance` parameters.
+        For each configuration, provide either the new value or the
+        corresponding `Remove` flag in a single request, but not both. For
+        example, specifying both `ContextProvider` and `RemoveContextProvider`
+        in the same request is not allowed.
+
+        A single request can change either the context provider or the IAM
+        Identity Center association, but not both. To change both, make separate
+        `UpdateOpenIDConnectProvider` requests. To remove the context provider,
+        first remove the IAM Identity Center association in a separate request.
+
+        To control who can configure trusted identity propagation on an OIDC
+        provider, use the
+        [iam:EnableIdentityPropagation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation),
+        [iam:EnableIdentityCenterAssociation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation),
+        [iam:ResourceIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers),
+        [iam:RequestIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn),
+        and
+        [iam:ResourceIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn)
+        condition keys in IAM policies. The `Request` keys contain the values in
+        the request. The `Resource` keys contain the values stored on the
+        provider.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UpdateOpenIDConnectProviderOutput`.
+        """
+
+    async def update_open_id_connect_provider(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UpdateOpenIDConnectProviderOutput:
+        return await self._invoke(
+            self._select_input(_models.UPDATE_OPEN_ID_CONNECT_PROVIDER, args, kwargs),
+            _models.UPDATE_OPEN_ID_CONNECT_PROVIDER,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def update_open_id_connect_provider_thumbprint(
         self,
         request: _models.UpdateOpenIDConnectProviderThumbprintInput
@@ -9848,6 +14406,34 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         Updates the metadata document, SAML encryption settings, and private
         keys for an existing SAML provider. To rotate private keys, add your new
         private key and then remove the old key in a separate request.
+
+        You can also use this operation to set, change, or remove the trusted
+        identity propagation context provider, and to associate or disassociate
+        an IAM Identity Center instance with the provider. To remove a
+        configuration rather than replace it, use the `RemoveContextProvider`
+        and `RemoveIdentityCenterInstance` parameters. For each configuration,
+        provide either the new value or the corresponding `Remove` flag in a
+        single request, but not both.
+
+        A single request can change either the context provider or the provider
+        metadata, but not both. Provider metadata includes the SAML metadata
+        document, assertion encryption mode, private keys, and IAM Identity
+        Center association. To change both, make separate `UpdateSAMLProvider`
+        requests. To remove the context provider, first remove the IAM Identity
+        Center association in a separate request.
+
+        To control who can configure trusted identity propagation on a SAML
+        provider, use the
+        [iam:EnableIdentityPropagation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation),
+        [iam:EnableIdentityCenterAssociation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation),
+        [iam:RequestIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers),
+        [iam:ResourceIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers),
+        [iam:RequestIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn),
+        and
+        [iam:ResourceIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn)
+        condition keys in IAM policies. The `Request` keys contain the values in
+        the request. The `Resource` keys contain the values stored on the
+        provider.
 
         Args:
             plugins:
@@ -10144,6 +14730,95 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
         )
 
     @_overload
+    async def update_workload_identity_provider_outbound_signer(
+        self,
+        request: _models.UpdateWorkloadIdentityProviderOutboundSignerInput
+        | _models.UpdateWorkloadIdentityProviderOutboundSignerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UpdateWorkloadIdentityProviderOutboundSignerOutput: ...
+
+    @_overload
+    async def update_workload_identity_provider_outbound_signer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[
+            _models.UpdateWorkloadIdentityProviderOutboundSignerInputDict
+        ],
+    ) -> UpdateWorkloadIdentityProviderOutboundSignerOutput:
+        """
+        Rotates the X.509 outbound signer in a slot to a different Amazon Web
+        Services Private CA certificate authority with the same key algorithm.
+        You can also use it to cancel or re-time a rotation that is already in
+        progress.
+
+        For an organization-scoped provider, only the organization's management
+        account or a delegated administrator can call this operation.
+
+        The certificate authority you specify determines what happens:
+
+        - **A new authority** -- IAM adds a new entry that starts signing after
+          `SigningDelayInHours`. The current signer keeps signing until that
+          moment and then stops, so there is no gap and no overlap in signing.
+          The current signer stays `VALIDATING` for 12 hours after it stops,
+          then becomes `INACTIVE`.
+
+        - **The authority that is currently signing** -- If a rotation is
+          pending, IAM cancels it and signing continues without interruption. If
+          no rotation is pending, the request makes no change.
+
+        - **The authority that is being rotated in** -- This changes the
+          rotation's timing. Its start time moves to now plus
+          `SigningDelayInHours`, and the current signer stops at that same
+          moment. IAM adds no entry. You can shorten the delay, and IAM does not
+          check that the delay leaves verifiers enough time to obtain the new
+          trust material.
+
+        - **An authority whose entry in the slot has stopped signing** -- An
+          entry that is disabled, `VALIDATING` or `INACTIVE` attaches again as
+          the incoming signer, following the rotation process above.
+
+        A slot holds at most five entries. When a rotation would exceed that,
+        IAM first deletes the oldest `INACTIVE` entries in the slot, calling
+        [DeleteWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html)
+        on your behalf. Those deletions are permanent even if the rotation then
+        fails. If there are not enough `INACTIVE` entries, the request fails
+        with `LimitExceededException`.
+
+        This operation only rotates within a slot. The certificate authority
+        must therefore use the same key algorithm as the slot's signer, and it
+        must meet the certificate authority requirements listed under
+        [CreateWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html).
+        To start using a different key algorithm, use
+        `CreateWorkloadIdentityProviderOutboundSigner` to fill that slot.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UpdateWorkloadIdentityProviderOutboundSignerOutput`.
+        """
+
+    async def update_workload_identity_provider_outbound_signer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UpdateWorkloadIdentityProviderOutboundSignerOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER, args, kwargs
+            ),
+            _models.UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def upload_server_certificate(
         self,
         request: _models.UploadServerCertificateInput
@@ -10343,13 +15018,7 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
 
     async def _post_setup(self, config: AsyncIAMConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -10357,3 +15026,18 @@ class AsyncIAMClient(AsyncClient[AsyncIAMConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncIAMConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "IAM"
+    _sdk_version = __version__

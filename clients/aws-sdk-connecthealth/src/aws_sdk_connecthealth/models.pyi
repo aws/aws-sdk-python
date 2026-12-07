@@ -8,7 +8,7 @@ from typing import Required, Self, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.exceptions import ModeledError
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
@@ -34,12 +34,12 @@ class AccessDeniedException(ServiceError, _SerdeShape):
     to the API.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -170,12 +170,12 @@ class ConflictException(ServiceError, _SerdeShape):
     assumptions about initial state changing.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -657,7 +657,86 @@ class EncounterContext(_SerdeShape):
     """Context information about the clinical encounter"""
 
     unstructured_context: str | None = ...
-    """Unstructured context information in markdown format"""
+    """
+    Unstructured context information in markdown format. The service uses
+    this field for two purposes:
+
+    - Clinical documentation: You can include background not spoken aloud
+      during the visit, such as the reason for the visit, active problems,
+      current medications, and allergies. After the session, the service
+      uses this context together with the transcript to generate the
+      clinical documentation.
+
+    - Real-time periodontal charting: You can include a periodontal exam
+      setup block, described below, to specify which teeth are missing and
+      the charting order. The block can share this field with other context.
+
+    Real-time extraction is in preview release for Amazon Connect Health and
+    is subject to change. To request access to this feature, contact your
+    AWS account team.
+
+    If the session includes a periodontal exam, you can include a
+    periodontal exam setup block in this field. The block tells the service
+    which teeth are missing and the order in which the clinician charts the
+    mouth. With that information, the service charts dictated values that
+    don't name a tooth at the correct position. The block is optional.
+    Without it, the service assumes that all 32 teeth are present and charts
+    them in the `quadrant_by_quadrant` order.
+
+    The block starts with a line that contains only `[PERIO_EXAM_SETUP v1]`
+    and ends with a line that contains only `[/PERIO_EXAM_SETUP]`. These two
+    lines must appear exactly as shown. Keys and values are not case
+    sensitive, and every key is optional.
+
+    Each line between the two marker lines contains one of the following
+    keys, followed by a colon and a value:
+
+    - `numbering`: The tooth numbering system, for example
+      `numbering: universal`. The only valid value is `universal`, which is
+      the default.
+
+    - `route`: The order in which the clinician charts the mouth, for
+      example `route: quadrant_by_quadrant`. The default is
+      `quadrant_by_quadrant`. For the valid values, see the next list.
+
+    - `missing_teeth`: A comma-separated list of the teeth that are missing,
+      by tooth number from 1 to 32, for example `missing_teeth: 1,16,17,32`.
+      These teeth appear in the periodontal chart with `missing` set to
+      `true`, and the service skips them when it charts dictated values. By
+      default, no teeth are missing.
+
+    The `route` key accepts the following values, in which you can separate
+    words with underscores, hyphens, or spaces:
+
+    - `quadrant_by_quadrant`: One quadrant at a time, in the order teeth 1
+      to 8, 9 to 16, 17 to 24, and 25 to 32. In each quadrant, the buccal
+      surfaces in ascending tooth order, then the lingual surfaces in
+      descending order.
+
+    - `arch_buccal_then_lingual`: The upper arch (teeth 1 to 16), then the
+      lower arch (teeth 17 to 32). In each arch, the buccal surfaces in
+      ascending tooth order, then the lingual surfaces in descending order.
+
+    - `reverse_start_upper_left`: The upper arch, then the lower arch. In
+      each arch, the buccal surfaces in descending tooth order, then the
+      lingual surfaces in ascending order.
+
+    - `all_buccal_then_all_lingual`: The buccal surfaces of all teeth from 1
+      to 32, then the lingual surfaces from 32 to 1.
+
+    - `sextant_serpentine`: One sextant at a time, in the order teeth 1 to
+      5, 6 to 11, 12 to 16, 17 to 21, 22 to 27, and 28 to 32. In each
+      sextant, the buccal surfaces, then the lingual surfaces, with the
+      direction reversed from one sextant to the next.
+
+    The block, including the marker lines, can contain up to 1,024
+    characters. The service ignores a longer block. If this field contains
+    more than one block, the service uses only the first. If the service
+    can't read the block, for example because it contains a value that
+    isn't valid, it charts the session as if the block were absent and adds
+    a review item with the reason `SESSION_ISSUE` to the first periodontal
+    chart event.
+    """
     medical_coding_context: MedicalCodingContext | None = ...
     """Structured patient and encounter context for medical code generation."""
 
@@ -1025,12 +1104,12 @@ class InsightsType(UnknownEnumMixin, StrEnum):
 class InternalServerException(ServiceError, _SerdeShape):
     """This error is thrown when a transient error causes our API to fail."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class JobStatus(UnknownEnumMixin, StrEnum):
@@ -2055,12 +2134,12 @@ class ProviderRole(UnknownEnumMixin, StrEnum):
 class ResourceNotFoundException(ServiceError, _SerdeShape):
     """This error is thrown when the requested resource is not found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2080,12 +2159,12 @@ class S3SourceDict(TypedDict, total=False):
 class ServiceQuotaExceededException(ServiceError, _SerdeShape):
     """The request exceeds a service quota."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class Sex(UnknownEnumMixin, StrEnum):
@@ -2497,12 +2576,12 @@ class TemplateSectionInstruction(_SerdeShape):
 class ThrottlingException(ServiceError, _SerdeShape):
     """This error is thrown when the client exceeds the allowed request rate."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2559,12 +2638,12 @@ class UserContextDict(TypedDict, total=False):
 class ValidationException(ServiceError, _SerdeShape):
     """This error is thrown when the client supplies invalid input to the API."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)

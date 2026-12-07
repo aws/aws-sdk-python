@@ -10,6 +10,7 @@ from . import schemas
 n0 = "com.amazonaws.cloudfront"
 _m = "member"
 _sN = "smithy.api#xmlName"
+_sV = "smithy.api#enumValue"
 _Q = "Quantity"
 _smi = "smithy.api#required"
 _I = "Items"
@@ -61,11 +62,15 @@ _SCUI = "S3CanonicalUserId"
 _CFS = "ConnectionFunctionSummary"
 _Stag = "Stage"
 _CTr = "CreatedTime"
+_VF = "ViewerFallback"
+_DI = "DistributionId"
 _RE = "RoutingEndpoint"
 _ID = "IsDefault"
 _CDP = "ContinuousDeploymentPolicy"
+_Do = "Domain"
 _VTH = "ValidationTokenHost"
-_DIi = "DistributionId"
+_In = "Inactive"
+_in = "inactive"
 _PK = "PublicKey"
 _MS = "MonitoringSubscription"
 _OACC = "OriginAccessControlConfig"
@@ -78,11 +83,28 @@ _RHPC = "ResponseHeadersPolicyConfig"
 _RHP = "ResponseHeadersPolicy"
 _SDC = "StreamingDistributionConfig"
 _SD = "StreamingDistribution"
+_Fa = "Failed"
+_fai = "failed"
 _TSr = "TrustStore"
 _VO = "VpcOrigin"
 _AIc = "AccountId"
 _RA = "ResourceArn"
 _Ide = "Identifier"
+_smithyw = "smithy.waiters#waitable"
+_MCS = "ManagedCertificateStatus"
+_PVe = "PendingValidation"
+_pv = "pending-validation"
+_Is = "Issued"
+_is = "issued"
+_Ex = "Expired"
+_ex = "expired"
+_VTO = "ValidationTimedOut"
+_vto = "validation-timed-out"
+_Rev = "Revoked"
+_rev = "revoked"
+_VTD = "ValidationTokenDetail"
+_RTe = "RedirectTo"
+_RF = "RedirectFrom"
 _VTDL = "ValidationTokenDetailList"
 _MCD = "ManagedCertificateDetails"
 _CAe = "CertificateArn"
@@ -226,11 +248,36 @@ _DLi = "DistributionList"
 _LDO = "ListDistributionsOutput"
 _cLDRo = "com.amazonaws.cloudfront#ListDistributionsResult"
 _LD = "ListDistributions"
-_LDBAILII = "ListDistributionsByAnycastIpListIdInput"
-_cLDBAILIR = "com.amazonaws.cloudfront#ListDistributionsByAnycastIpListIdRequest"
-_LDBAILIO = "ListDistributionsByAnycastIpListIdOutput"
-_cLDBAILIRo = "com.amazonaws.cloudfront#ListDistributionsByAnycastIpListIdResult"
-_LDBAILI = "ListDistributionsByAnycastIpListId"
+
+MANAGED_CERTIFICATE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _MCS,
+    0,
+    (_PVe, _Is, _In, _Ex, _VTO, _Rev, _Fa),
+    (
+        (-1, {_sV: _pv}),
+        (-1, {_sV: _is}),
+        (-1, {_sV: _in}),
+        (-1, {_sV: _ex}),
+        (-1, {_sV: _vto}),
+        (-1, {_sV: _rev}),
+        (-1, {_sV: _fai}),
+    ),
+)
+
+VALIDATION_TOKEN_DETAIL: StaticSchema = (
+    18,
+    n0,
+    _VTD,
+    0,
+    (_Do, _RTe, _RF),
+    (
+        (lambda: schemas.STRING, 1),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
 
 VALIDATION_TOKEN_DETAIL_LIST: StaticSchema = (
     16,
@@ -238,7 +285,7 @@ VALIDATION_TOKEN_DETAIL_LIST: StaticSchema = (
     _VTDL,
     0,
     (_m,),
-    ((lambda: schemas.VALIDATION_TOKEN_DETAIL, 0),),
+    ((VALIDATION_TOKEN_DETAIL, 0),),
 )
 
 MANAGED_CERTIFICATE_DETAILS: StaticSchema = (
@@ -249,7 +296,7 @@ MANAGED_CERTIFICATE_DETAILS: StaticSchema = (
     (_CAe, _CSe, _VTH, _VTDa),
     (
         (lambda: schemas.STRING, 0),
-        (lambda: schemas.MANAGED_CERTIFICATE_STATUS, 0),
+        (MANAGED_CERTIFICATE_STATUS, 0),
         (lambda: schemas.VALIDATION_TOKEN_HOST, 0),
         (VALIDATION_TOKEN_DETAIL_LIST, 0),
     ),
@@ -260,7 +307,7 @@ GET_MONITORING_SUBSCRIPTION_INPUT: StaticSchema = (
     n0,
     _GMSI,
     {_sSI: _cGMSR, _smit: None},
-    (_DIi,),
+    (_DI,),
     ((lambda: schemas.STRING, 9),),
 )
 
@@ -691,13 +738,42 @@ GET_STREAMING_DISTRIBUTION: StaticOperationSchema = (
     n0,
     _GSD,
     {
+        _smithyw: MappingProxyType(
+            {
+                "StreamingDistributionDeployed": MappingProxyType(
+                    {
+                        "documentation": "Wait until a streaming distribution is deployed.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "StreamingDistribution.Status",
+                                                    "expected": "Deployed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 60,
+                        "maxDelay": 1500,
+                    }
+                )
+            }
+        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/2020-05-31/streaming-distribution/{Id}",
                 "code": 200,
             }
-        )
+        ),
     },
     GET_STREAMING_DISTRIBUTION_INPUT,
     GET_STREAMING_DISTRIBUTION_OUTPUT,
@@ -980,9 +1056,9 @@ LIST_CONFLICTING_ALIASES_INPUT: StaticSchema = (
     n0,
     _LCAI,
     {_sSI: _cLCAR, _smit: None},
-    (_DIi, _Al, _Ma, _MI),
+    (_DI, _Al, _Ma, _MI),
     (
-        (DISTRIBUTION_ID_STRING, {_sQ: _DIi, _smi: None}),
+        (DISTRIBUTION_ID_STRING, {_sQ: _DI, _smi: None}),
         (lambda: schemas.ALIAS_STRING, {_sQ: _Al, _smi: None}),
         (lambda: schemas.STRING, {_sQ: _Ma}),
         (LIST_CONFLICTING_ALIASES_MAX_ITEMS_INTEGER, {_sQ: _MI}),
@@ -1017,7 +1093,7 @@ CONFLICTING_ALIAS: StaticSchema = (
     n0,
     _CAo,
     0,
-    (_Al, _DIi, _AIc),
+    (_Al, _DI, _AIc),
     (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 0),
@@ -1151,7 +1227,7 @@ CONNECTION_GROUP_SUMMARY: StaticSchema = (
     n0,
     _CGS,
     0,
-    (_Id, _N, _Ar, _RE, _CTr, _LMT, _ET, _AILI, _E, _St, _ID),
+    (_Id, _N, _Ar, _RE, _CTr, _LMT, _ET, _AILI, _E, _St, _ID, _VF),
     (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.STRING, 1),
@@ -1164,6 +1240,7 @@ CONNECTION_GROUP_SUMMARY: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VIEWER_FALLBACK, 0),
     ),
 )
 
@@ -1365,50 +1442,5 @@ DISTRIBUTION_LIST: StaticSchema = (
         (lambda: schemas.BOOLEAN, 1),
         (lambda: schemas.INTEGER, 1),
         (DISTRIBUTION_SUMMARY_LIST, 0),
-    ),
-)
-
-LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LDBAILII,
-    {_sSI: _cLDBAILIR, _smit: None},
-    (_Ma, _MI, _AILI),
-    (
-        (lambda: schemas.STRING, {_sQ: _Ma}),
-        (lambda: schemas.INTEGER, {_sQ: _MI}),
-        (lambda: schemas.STRING, 9),
-    ),
-)
-
-LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LDBAILIO,
-    {_sSI: _cLDBAILIRo, _smith: None},
-    (_DLi,),
-    ((DISTRIBUTION_LIST, 16),),
-)
-
-LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID: StaticOperationSchema = (
-    23,
-    n0,
-    _LDBAILI,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2020-05-31/distributionsByAnycastIpListId/{AnycastIpListId}",
-                "code": 200,
-            }
-        )
-    },
-    LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID_INPUT,
-    LIST_DISTRIBUTIONS_BY_ANYCAST_IP_LIST_ID_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED,
-        lambda: schemas.ENTITY_NOT_FOUND,
-        lambda: schemas.INVALID_ARGUMENT,
-        lambda: schemas.UNSUPPORTED_OPERATION,
     ),
 )

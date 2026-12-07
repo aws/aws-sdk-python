@@ -56,11 +56,20 @@ from ._private.models_0 import (
     AgentTracesConfigDict as AgentTracesConfigDict,
     Amount as Amount,
     AmountDict as AmountDict,
+    AmountMode as AmountMode,
+    AuthorizePaymentIntentInput as AuthorizePaymentIntentInput,
+    AuthorizePaymentIntentInputDict as AuthorizePaymentIntentInputDict,
+    AuthorizePaymentIntentOutput as AuthorizePaymentIntentOutput,
     AutomationStream as AutomationStream,
     AutomationStreamStatus as AutomationStreamStatus,
     AutomationStreamUpdate as AutomationStreamUpdate,
     AutomationStreamUpdateDict as AutomationStreamUpdateDict,
     AvailableLimits as AvailableLimits,
+    AwsBillingPaymentOptions as AwsBillingPaymentOptions,
+    AwsBillingPaymentOptionsDict as AwsBillingPaymentOptionsDict,
+    AwsBillingX402PaymentInput as AwsBillingX402PaymentInput,
+    AwsBillingX402PaymentInputDict as AwsBillingX402PaymentInputDict,
+    AwsBillingX402PaymentOutput as AwsBillingX402PaymentOutput,
     BasicAuth as BasicAuth,
     BasicAuthDict as BasicAuthDict,
     BatchCreateMemoryRecordsInput as BatchCreateMemoryRecordsInput,
@@ -125,7 +134,17 @@ from ._private.models_0 import (
     BrowserSessionStatus as BrowserSessionStatus,
     BrowserSessionStream as BrowserSessionStream,
     BrowserSessionSummary as BrowserSessionSummary,
+    BuyerApprovalStatus as BuyerApprovalStatus,
+    CancelPaymentIntentInput as CancelPaymentIntentInput,
+    CancelPaymentIntentInputDict as CancelPaymentIntentInputDict,
+    CancelPaymentIntentOutput as CancelPaymentIntentOutput,
     CapacityProviderSessionStatus as CapacityProviderSessionStatus,
+    Capture as Capture,
+    CapturePaymentIntentInput as CapturePaymentIntentInput,
+    CapturePaymentIntentInputDict as CapturePaymentIntentInputDict,
+    CapturePaymentIntentOutput as CapturePaymentIntentOutput,
+    CaptureStatus as CaptureStatus,
+    CaptureStrategy as CaptureStrategy,
     Certificate as Certificate,
     CertificateDict as CertificateDict,
     CertificateLocationSecretsManager as CertificateLocationSecretsManager,
@@ -205,12 +224,18 @@ from ._private.models_0 import (
     CreateABTestInput as CreateABTestInput,
     CreateABTestInputDict as CreateABTestInputDict,
     CreateABTestOutput as CreateABTestOutput,
+    CreateBuyerApprovalUrlInput as CreateBuyerApprovalUrlInput,
+    CreateBuyerApprovalUrlInputDict as CreateBuyerApprovalUrlInputDict,
+    CreateBuyerApprovalUrlOutput as CreateBuyerApprovalUrlOutput,
     CreateEventInput as CreateEventInput,
     CreateEventInputDict as CreateEventInputDict,
     CreateEventOutput as CreateEventOutput,
     CreatePaymentInstrumentInput as CreatePaymentInstrumentInput,
     CreatePaymentInstrumentInputDict as CreatePaymentInstrumentInputDict,
     CreatePaymentInstrumentOutput as CreatePaymentInstrumentOutput,
+    CreatePaymentIntentInput as CreatePaymentIntentInput,
+    CreatePaymentIntentInputDict as CreatePaymentIntentInputDict,
+    CreatePaymentIntentOutput as CreatePaymentIntentOutput,
     CreatePaymentSessionInput as CreatePaymentSessionInput,
     CreatePaymentSessionInputDict as CreatePaymentSessionInputDict,
     CreatePaymentSessionOutput as CreatePaymentSessionOutput,
@@ -269,6 +294,8 @@ from ._private.models_0 import (
     DescriptorType as DescriptorType,
     DomainFilter as DomainFilter,
     DomainFilterDict as DomainFilterDict,
+    DpopJwk as DpopJwk,
+    DpopJwkDict as DpopJwkDict,
     DuplicateIdException as DuplicateIdException,
     EfsConfiguration as EfsConfiguration,
     EfsConfigurationDict as EfsConfigurationDict,
@@ -435,6 +462,9 @@ from ._private.models_0 import (
     GetPaymentInstrumentInput as GetPaymentInstrumentInput,
     GetPaymentInstrumentInputDict as GetPaymentInstrumentInputDict,
     GetPaymentInstrumentOutput as GetPaymentInstrumentOutput,
+    GetPaymentIntentInput as GetPaymentIntentInput,
+    GetPaymentIntentInputDict as GetPaymentIntentInputDict,
+    GetPaymentIntentOutput as GetPaymentIntentOutput,
     GetPaymentSessionInput as GetPaymentSessionInput,
     GetPaymentSessionInputDict as GetPaymentSessionInputDict,
     GetPaymentSessionOutput as GetPaymentSessionOutput,
@@ -511,6 +541,9 @@ from ._private.models_0 import (
     HarnessContentBlockStartUnknown as HarnessContentBlockStartUnknown,
     HarnessContentBlockStart as HarnessContentBlockStart,
     _HarnessContentBlockStartDeserializer as _HarnessContentBlockStartDeserializer,
+)
+
+from ._private.models_1 import (
     HarnessContentBlockStartEvent as HarnessContentBlockStartEvent,
     HarnessContentBlockStopEvent as HarnessContentBlockStopEvent,
     HarnessConversationRole as HarnessConversationRole,
@@ -571,9 +604,6 @@ from ._private.models_0 import (
     HarnessReasoningTextBlockDict as HarnessReasoningTextBlockDict,
     HarnessRemoteMcpConfig as HarnessRemoteMcpConfig,
     HarnessRemoteMcpConfigDict as HarnessRemoteMcpConfigDict,
-)
-
-from ._private.models_1 import (
     HarnessRemoteMcpOutboundAuthAwsIam as HarnessRemoteMcpOutboundAuthAwsIam,
     HarnessRemoteMcpOutboundAuthNone as HarnessRemoteMcpOutboundAuthNone,
     HarnessRemoteMcpOutboundAuthUnknown as HarnessRemoteMcpOutboundAuthUnknown,
@@ -664,6 +694,9 @@ from ._private.models_1 import (
     IngestPayloadTypeConversationalDict as IngestPayloadTypeConversationalDict,
     IngestPayloadTypeJsonDict as IngestPayloadTypeJsonDict,
     IngestPayloadTypeDict as IngestPayloadTypeDict,
+    InitiatePaymentIntentInput as InitiatePaymentIntentInput,
+    InitiatePaymentIntentInputDict as InitiatePaymentIntentInputDict,
+    InitiatePaymentIntentOutput as InitiatePaymentIntentOutput,
     InlineGroundTruth as InlineGroundTruth,
     InlineGroundTruthDict as InlineGroundTruthDict,
     InlineMemoryContent as InlineMemoryContent,
@@ -724,6 +757,8 @@ from ._private.models_1 import (
     InvokeWebSearchInput as InvokeWebSearchInput,
     InvokeWebSearchInputDict as InvokeWebSearchInputDict,
     InvokeWebSearchOutput as InvokeWebSearchOutput,
+    JwkEllipticCurve as JwkEllipticCurve,
+    JwkKeyType as JwkKeyType,
     KeyPressArguments as KeyPressArguments,
     KeyPressArgumentsDict as KeyPressArgumentsDict,
     KeyPressResult as KeyPressResult,
@@ -861,6 +896,8 @@ from ._private.models_1 import (
     MemoryRecordSummary as MemoryRecordSummary,
     MemoryRecordUpdateInput as MemoryRecordUpdateInput,
     MemoryRecordUpdateInputDict as MemoryRecordUpdateInputDict,
+    Merchant as Merchant,
+    MerchantDict as MerchantDict,
     MessageMetadata as MessageMetadata,
     MetadataValueStringValue as MetadataValueStringValue,
     MetadataValueUnknown as MetadataValueUnknown,
@@ -916,11 +953,13 @@ from ._private.models_1 import (
     PaymentHttpMethodType as PaymentHttpMethodType,
     PaymentInputCryptoX402 as PaymentInputCryptoX402,
     PaymentInputMpp as PaymentInputMpp,
+    PaymentInputAwsBillingX402 as PaymentInputAwsBillingX402,
     PaymentInputUnknown as PaymentInputUnknown,
     PaymentInput as PaymentInput,
     _PaymentInputDeserializer as _PaymentInputDeserializer,
     PaymentInputCryptoX402Dict as PaymentInputCryptoX402Dict,
     PaymentInputMppDict as PaymentInputMppDict,
+    PaymentInputAwsBillingX402Dict as PaymentInputAwsBillingX402Dict,
     PaymentInputDict as PaymentInputDict,
     PaymentInstrument as PaymentInstrument,
     PaymentInstrumentDetailsEmbeddedCryptoWallet as PaymentInstrumentDetailsEmbeddedCryptoWallet,
@@ -932,8 +971,20 @@ from ._private.models_1 import (
     PaymentInstrumentStatus as PaymentInstrumentStatus,
     PaymentInstrumentSummary as PaymentInstrumentSummary,
     PaymentInstrumentType as PaymentInstrumentType,
+    PaymentIntent as PaymentIntent,
+    PaymentIntentAmount as PaymentIntentAmount,
+    PaymentIntentAmountDict as PaymentIntentAmountDict,
+    PaymentIntentAmountBreakdown as PaymentIntentAmountBreakdown,
+    PaymentIntentAmountBreakdownDict as PaymentIntentAmountBreakdownDict,
+    PaymentIntentCheckoutDetails as PaymentIntentCheckoutDetails,
+    PaymentIntentCheckoutDetailsDict as PaymentIntentCheckoutDetailsDict,
+    PaymentIntentCurrency as PaymentIntentCurrency,
+    PaymentIntentStatus as PaymentIntentStatus,
+    PaymentLineItem as PaymentLineItem,
+    PaymentLineItemDict as PaymentLineItemDict,
     PaymentOutputCryptoX402 as PaymentOutputCryptoX402,
     PaymentOutputMpp as PaymentOutputMpp,
+    PaymentOutputAwsBillingX402 as PaymentOutputAwsBillingX402,
     PaymentOutputUnknown as PaymentOutputUnknown,
     PaymentOutput as PaymentOutput,
     _PaymentOutputDeserializer as _PaymentOutputDeserializer,
@@ -943,18 +994,28 @@ from ._private.models_1 import (
     PaymentStatus as PaymentStatus,
     PaymentTokenRequestInputCoinbaseCdpTokenRequest as PaymentTokenRequestInputCoinbaseCdpTokenRequest,
     PaymentTokenRequestInputStripePrivyTokenRequest as PaymentTokenRequestInputStripePrivyTokenRequest,
+    PaymentTokenRequestInputStripeTokenRequest as PaymentTokenRequestInputStripeTokenRequest,
+    PaymentTokenRequestInputPayPalTokenRequest as PaymentTokenRequestInputPayPalTokenRequest,
     PaymentTokenRequestInputUnknown as PaymentTokenRequestInputUnknown,
     PaymentTokenRequestInput as PaymentTokenRequestInput,
     _PaymentTokenRequestInputDeserializer as _PaymentTokenRequestInputDeserializer,
     PaymentTokenRequestInputCoinbaseCdpTokenRequestDict as PaymentTokenRequestInputCoinbaseCdpTokenRequestDict,
     PaymentTokenRequestInputStripePrivyTokenRequestDict as PaymentTokenRequestInputStripePrivyTokenRequestDict,
+    PaymentTokenRequestInputStripeTokenRequestDict as PaymentTokenRequestInputStripeTokenRequestDict,
+    PaymentTokenRequestInputPayPalTokenRequestDict as PaymentTokenRequestInputPayPalTokenRequestDict,
     PaymentTokenRequestInputDict as PaymentTokenRequestInputDict,
     PaymentTokenResponseOutputCoinbaseCdpTokenResponse as PaymentTokenResponseOutputCoinbaseCdpTokenResponse,
     PaymentTokenResponseOutputStripePrivyTokenResponse as PaymentTokenResponseOutputStripePrivyTokenResponse,
+    PaymentTokenResponseOutputStripeTokenResponse as PaymentTokenResponseOutputStripeTokenResponse,
+    PaymentTokenResponseOutputPayPalTokenResponse as PaymentTokenResponseOutputPayPalTokenResponse,
     PaymentTokenResponseOutputUnknown as PaymentTokenResponseOutputUnknown,
     PaymentTokenResponseOutput as PaymentTokenResponseOutput,
     _PaymentTokenResponseOutputDeserializer as _PaymentTokenResponseOutputDeserializer,
     PaymentType as PaymentType,
+    PayPalEnvironmentType as PayPalEnvironmentType,
+    PayPalTokenRequestInput as PayPalTokenRequestInput,
+    PayPalTokenRequestInputDict as PayPalTokenRequestInputDict,
+    PayPalTokenResponseOutput as PayPalTokenResponseOutput,
     PerVariantOnlineEvaluationConfig as PerVariantOnlineEvaluationConfig,
     PerVariantOnlineEvaluationConfigDict as PerVariantOnlineEvaluationConfigDict,
     ProcessPaymentInput as ProcessPaymentInput,
@@ -1079,6 +1140,9 @@ from ._private.models_1 import (
     SessionTraceIdsDict as SessionTraceIdsDict,
     SkillDefinition as SkillDefinition,
     SkillMdDefinition as SkillMdDefinition,
+)
+
+from ._private.models_2 import (
     SpanContext as SpanContext,
     SpanContextDict as SpanContextDict,
     StartBatchEvaluationInput as StartBatchEvaluationInput,
@@ -1120,6 +1184,9 @@ from ._private.models_1 import (
     StripePrivyTokenRequestInput as StripePrivyTokenRequestInput,
     StripePrivyTokenRequestInputDict as StripePrivyTokenRequestInputDict,
     StripePrivyTokenResponseOutput as StripePrivyTokenResponseOutput,
+    StripeTokenRequestInput as StripeTokenRequestInput,
+    StripeTokenRequestInputDict as StripeTokenRequestInputDict,
+    StripeTokenResponseOutput as StripeTokenResponseOutput,
     SubscriptionRequiredException as SubscriptionRequiredException,
     SystemPromptConfigText as SystemPromptConfigText,
     SystemPromptConfigConfigurationBundle as SystemPromptConfigConfigurationBundle,
@@ -1143,9 +1210,6 @@ from ._private.models_1 import (
     TokenUsage as TokenUsage,
     ToolArguments as ToolArguments,
     ToolArgumentsDict as ToolArgumentsDict,
-)
-
-from ._private.models_2 import (
     ToolDescriptionConfigText as ToolDescriptionConfigText,
     ToolDescriptionConfigUnknown as ToolDescriptionConfigUnknown,
     ToolDescriptionConfig as ToolDescriptionConfig,
@@ -1230,6 +1294,8 @@ from ._private.models_2 import (
     WebSearchFilters as WebSearchFilters,
     WebSearchFiltersDict as WebSearchFiltersDict,
     WebSearchResult as WebSearchResult,
+    WebSearchUserLocation as WebSearchUserLocation,
+    WebSearchUserLocationDict as WebSearchUserLocationDict,
     Unit as Unit,
     UnitDict as UnitDict,
 )
@@ -1248,6 +1314,9 @@ class ServiceError(ModeledError):
     synthetic, implicit, and shared exception types.
     """
 
+AUTHORIZE_PAYMENT_INTENT: APIOperation[
+    AuthorizePaymentIntentInput, AuthorizePaymentIntentOutput
+]
 BATCH_CREATE_MEMORY_RECORDS: APIOperation[
     BatchCreateMemoryRecordsInput, BatchCreateMemoryRecordsOutput
 ]
@@ -1257,14 +1326,22 @@ BATCH_DELETE_MEMORY_RECORDS: APIOperation[
 BATCH_UPDATE_MEMORY_RECORDS: APIOperation[
     BatchUpdateMemoryRecordsInput, BatchUpdateMemoryRecordsOutput
 ]
+CANCEL_PAYMENT_INTENT: APIOperation[CancelPaymentIntentInput, CancelPaymentIntentOutput]
+CAPTURE_PAYMENT_INTENT: APIOperation[
+    CapturePaymentIntentInput, CapturePaymentIntentOutput
+]
 COMPLETE_RESOURCE_TOKEN_AUTH: APIOperation[
     CompleteResourceTokenAuthInput, CompleteResourceTokenAuthOutput
 ]
 CREATE_AB_TEST: APIOperation[CreateABTestInput, CreateABTestOutput]
+CREATE_BUYER_APPROVAL_URL: APIOperation[
+    CreateBuyerApprovalUrlInput, CreateBuyerApprovalUrlOutput
+]
 CREATE_EVENT: APIOperation[CreateEventInput, CreateEventOutput]
 CREATE_PAYMENT_INSTRUMENT: APIOperation[
     CreatePaymentInstrumentInput, CreatePaymentInstrumentOutput
 ]
+CREATE_PAYMENT_INTENT: APIOperation[CreatePaymentIntentInput, CreatePaymentIntentOutput]
 CREATE_PAYMENT_SESSION: APIOperation[
     CreatePaymentSessionInput, CreatePaymentSessionOutput
 ]
@@ -1309,6 +1386,7 @@ GET_PAYMENT_INSTRUMENT: APIOperation[
 GET_PAYMENT_INSTRUMENT_BALANCE: APIOperation[
     GetPaymentInstrumentBalanceInput, GetPaymentInstrumentBalanceOutput
 ]
+GET_PAYMENT_INTENT: APIOperation[GetPaymentIntentInput, GetPaymentIntentOutput]
 GET_PAYMENT_SESSION: APIOperation[GetPaymentSessionInput, GetPaymentSessionOutput]
 GET_RECOMMENDATION: APIOperation[GetRecommendationInput, GetRecommendationOutput]
 GET_RESOURCE_API_KEY: APIOperation[GetResourceApiKeyInput, GetResourceApiKeyOutput]
@@ -1328,6 +1406,9 @@ GET_WORKLOAD_ACCESS_TOKEN_FOR_USER_ID: APIOperation[
     GetWorkloadAccessTokenForUserIdInput, GetWorkloadAccessTokenForUserIdOutput
 ]
 INGEST_DATA: APIOperation[IngestDataInput, IngestDataOutput]
+INITIATE_PAYMENT_INTENT: APIOperation[
+    InitiatePaymentIntentInput, InitiatePaymentIntentOutput
+]
 INVOKE_AGENT_RUNTIME: APIOperation[InvokeAgentRuntimeInput, InvokeAgentRuntimeOutput]
 INVOKE_AGENT_RUNTIME_COMMAND: APIOperation[
     InvokeAgentRuntimeCommandInput, InvokeAgentRuntimeCommandOutput

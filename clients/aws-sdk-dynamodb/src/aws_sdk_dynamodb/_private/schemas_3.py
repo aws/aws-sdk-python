@@ -36,7 +36,7 @@ _CANCELLING = "CANCELLING"
 _CANCELLED = "CANCELLED"
 _FAILED = "FAILED"
 _CT = "ClientToken"
-_smi = "smithy.api#default"
+_smit = "smithy.api#default"
 _FC = "FailureCode"
 _FM = "FailureMessage"
 _ICT = "InputCompressionType"
@@ -49,9 +49,9 @@ _IFn = "InputFormat"
 _ST = "StartTime"
 _ET = "EndTime"
 _PIC = "ProcessedItemCount"
-_smit = "smithy.api#input"
+_smith = "smithy.api#input"
 _sP = "smithy.rules#contextParam"
-_smith = "smithy.api#output"
+_smithy = "smithy.api#output"
 _CWLGA = "CloudWatchLogGroupArn"
 _CIM = "ContributorInsightsMode"
 _CIRL = "ContributorInsightsRuleList"
@@ -67,6 +67,7 @@ _GTD = "GlobalTableDescription"
 _SSESp = "SSESpecification"
 _SA = "StreamArn"
 _Repl = "Replicas"
+_smithyw = "smithy.waiters#waitable"
 _DCII = "DescribeContributorInsightsInput"
 _ED = "ExceptionDescription"
 _EN = "ExceptionName"
@@ -179,7 +180,6 @@ _DIE = "DuplicateItemException"
 _EKSDI = "EnableKinesisStreamingDestinationInput"
 _EKSDO = "EnableKinesisStreamingDestinationOutput"
 _EKSD = "EnableKinesisStreamingDestination"
-_PQLNT = "PartiQLNextToken"
 _EDx = "ExportDescription"
 _DEOe = "DescribeExportOutput"
 _DEe = "DescribeExport"
@@ -188,7 +188,7 @@ DESCRIBE_CONTRIBUTOR_INSIGHTS_INPUT: StaticSchema = (
     18,
     n0,
     _DCII,
-    {_smit: None},
+    {_smith: None},
     (_TN, _IN),
     (
         (
@@ -203,7 +203,7 @@ DESCRIBE_CONTRIBUTOR_INSIGHTS_OUTPUT: StaticSchema = (
     18,
     n0,
     _DCIO,
-    {_smith: None},
+    {_smithy: None},
     (_TN, _IN, _CIRL, _CIS, _LUDT, _FE, _CIM),
     (
         (lambda: schemas.TABLE_NAME, 0),
@@ -220,7 +220,51 @@ DESCRIBE_CONTRIBUTOR_INSIGHTS: StaticOperationSchema = (
     23,
     n0,
     _DCI,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "ContributorInsightsEnabled": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ContributorInsightsStatus",
+                                                    "expected": "ENABLED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ContributorInsightsStatus",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 20,
+                    }
+                )
+            }
+        )
+    },
     DESCRIBE_CONTRIBUTOR_INSIGHTS_INPUT,
     DESCRIBE_CONTRIBUTOR_INSIGHTS_OUTPUT,
     (
@@ -244,13 +288,13 @@ FAILURE_EXCEPTION: StaticSchema = (
 
 LAST_UPDATE_DATE_TIME: StaticSchema = (4, n0, _LUDT, 0)
 
-DESCRIBE_ENDPOINTS_INPUT: StaticSchema = (18, n0, _DEI, {_sSI: _cDER, _smit: None})
+DESCRIBE_ENDPOINTS_INPUT: StaticSchema = (18, n0, _DEI, {_sSI: _cDER, _smith: None})
 
 DESCRIBE_ENDPOINTS_OUTPUT: StaticSchema = (
     18,
     n0,
     _DEO,
-    {_sSI: _cDERo, _smith: None},
+    {_sSI: _cDERo, _smithy: None},
     (_End,),
     ((lambda: ENDPOINTS, 1),),
 )
@@ -265,7 +309,7 @@ DESCRIBE_ENDPOINTS: StaticOperationSchema = (
     (),
 )
 
-LONG: StaticSchema = (8, n0, _L, {_smi: 0})
+LONG: StaticSchema = (8, n0, _L, {_smit: 0})
 
 ENDPOINT: StaticSchema = (
     18,
@@ -273,7 +317,7 @@ ENDPOINT: StaticSchema = (
     _En,
     0,
     (_A, _CPIM),
-    ((lambda: schemas.STRING, 1), (LONG, {_smi: 0, _s: None})),
+    ((lambda: schemas.STRING, 1), (LONG, {_smit: 0, _s: None})),
 )
 
 ENDPOINTS: StaticSchema = (16, n0, _End, 0, (_m,), ((ENDPOINT, 0),))
@@ -284,7 +328,7 @@ DESCRIBE_EXPORT_INPUT: StaticSchema = (
     18,
     n0,
     _DEIe,
-    {_smit: None},
+    {_smith: None},
     (_EA,),
     ((EXPORT_ARN, {_sP: MappingProxyType({"name": "ResourceArn"}), _s: None}),),
 )
@@ -293,7 +337,7 @@ DESCRIBE_EXPORT_OUTPUT: StaticSchema = (
     18,
     n0,
     _DEOe,
-    {_smith: None},
+    {_smithy: None},
     (_EDx,),
     ((lambda: schemas.EXPORT_DESCRIPTION, 0),),
 )
@@ -302,7 +346,51 @@ DESCRIBE_EXPORT: StaticOperationSchema = (
     23,
     n0,
     _DEe,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "ExportCompleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ExportDescription.ExportStatus",
+                                                    "expected": "COMPLETED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ExportDescription.ExportStatus",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 20,
+                    }
+                )
+            }
+        )
+    },
     DESCRIBE_EXPORT_INPUT,
     DESCRIBE_EXPORT_OUTPUT,
     (
@@ -382,7 +470,7 @@ DESCRIBE_GLOBAL_TABLE_INPUT: StaticSchema = (
     18,
     n0,
     _DGTI,
-    {_smit: None},
+    {_smith: None},
     (_GTN,),
     (
         (
@@ -396,7 +484,7 @@ DESCRIBE_GLOBAL_TABLE_OUTPUT: StaticSchema = (
     18,
     n0,
     _DGTO,
-    {_smith: None},
+    {_smithy: None},
     (_GTD,),
     ((lambda: schemas.GLOBAL_TABLE_DESCRIPTION, 0),),
 )
@@ -419,7 +507,7 @@ DESCRIBE_GLOBAL_TABLE_SETTINGS_INPUT: StaticSchema = (
     18,
     n0,
     _DGTSI,
-    {_smit: None},
+    {_smith: None},
     (_GTN,),
     (
         (
@@ -433,7 +521,7 @@ DESCRIBE_GLOBAL_TABLE_SETTINGS_OUTPUT: StaticSchema = (
     18,
     n0,
     _DGTSO,
-    {_smith: None},
+    {_smithy: None},
     (_GTN, _RSep),
     ((lambda: schemas.TABLE_NAME, 0), (lambda: REPLICA_SETTINGS_DESCRIPTION_LIST, 0)),
 )
@@ -511,7 +599,7 @@ DESCRIBE_IMPORT_INPUT: StaticSchema = (
     18,
     n0,
     _DII,
-    {_smit: None},
+    {_smith: None},
     (_IAm,),
     ((IMPORT_ARN, {_sP: MappingProxyType({"name": "ResourceArn"}), _s: None}),),
 )
@@ -520,7 +608,7 @@ DESCRIBE_IMPORT_OUTPUT: StaticSchema = (
     18,
     n0,
     _DIO,
-    {_smith: None},
+    {_smithy: None},
     (_ITD,),
     ((lambda: IMPORT_TABLE_DESCRIPTION, 1),),
 )
@@ -529,7 +617,67 @@ DESCRIBE_IMPORT: StaticOperationSchema = (
     23,
     n0,
     _DIe,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "ImportCompleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ImportTableDescription.ImportStatus",
+                                                    "expected": "COMPLETED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ImportTableDescription.ImportStatus",
+                                                    "expected": "FAILED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ImportTableDescription.ImportStatus",
+                                                    "expected": "CANCELLED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 20,
+                    }
+                )
+            }
+        )
+    },
     DESCRIBE_IMPORT_INPUT,
     DESCRIBE_IMPORT_OUTPUT,
     (lambda: IMPORT_NOT_FOUND_EXCEPTION,),
@@ -537,9 +685,9 @@ DESCRIBE_IMPORT: StaticOperationSchema = (
 
 IMPORT_END_TIME: StaticSchema = (4, n0, _IET, 0)
 
-ERROR_COUNT: StaticSchema = (8, n0, _EC, {_smi: 0})
+ERROR_COUNT: StaticSchema = (8, n0, _EC, {_smit: 0})
 
-IMPORTED_ITEM_COUNT: StaticSchema = (8, n0, _IIC, {_smi: 0})
+IMPORTED_ITEM_COUNT: StaticSchema = (8, n0, _IIC, {_smit: 0})
 
 IMPORT_STATUS: StaticSchema = (
     14,
@@ -574,7 +722,7 @@ INPUT_FORMAT_OPTIONS: StaticSchema = (
     ((lambda: schemas.CSV_OPTIONS, 0),),
 )
 
-PROCESSED_ITEM_COUNT: StaticSchema = (8, n0, _PIC, {_smi: 0})
+PROCESSED_ITEM_COUNT: StaticSchema = (8, n0, _PIC, {_smit: 0})
 
 S3_BUCKET_SOURCE: StaticSchema = (
     18,
@@ -643,7 +791,7 @@ IMPORT_TABLE_DESCRIPTION: StaticSchema = (
         (lambda: schemas.TABLE_ID, 0),
         (lambda: schemas.CLIENT_TOKEN, 0),
         (S3_BUCKET_SOURCE, 0),
-        (ERROR_COUNT, {_smi: 0}),
+        (ERROR_COUNT, {_smit: 0}),
         (lambda: schemas.CLOUD_WATCH_LOG_GROUP_ARN, 0),
         (INPUT_FORMAT, 0),
         (INPUT_FORMAT_OPTIONS, 0),
@@ -652,8 +800,8 @@ IMPORT_TABLE_DESCRIPTION: StaticSchema = (
         (IMPORT_START_TIME, 0),
         (IMPORT_END_TIME, 0),
         (lambda: schemas.LONG_OBJECT, 0),
-        (PROCESSED_ITEM_COUNT, {_smi: 0}),
-        (IMPORTED_ITEM_COUNT, {_smi: 0}),
+        (PROCESSED_ITEM_COUNT, {_smit: 0}),
+        (IMPORTED_ITEM_COUNT, {_smit: 0}),
         (lambda: schemas.FAILURE_CODE, 0),
         (lambda: schemas.FAILURE_MESSAGE, 0),
     ),
@@ -672,7 +820,7 @@ DESCRIBE_KINESIS_STREAMING_DESTINATION_INPUT: StaticSchema = (
     18,
     n0,
     _DKSDI,
-    {_smit: None},
+    {_smith: None},
     (_TN,),
     (
         (
@@ -686,7 +834,7 @@ DESCRIBE_KINESIS_STREAMING_DESTINATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _DKSDO,
-    {_smith: None},
+    {_smithy: None},
     (_TN, _KDSDi),
     ((lambda: schemas.TABLE_NAME, 0), (lambda: KINESIS_DATA_STREAM_DESTINATIONS, 0)),
 )
@@ -695,7 +843,51 @@ DESCRIBE_KINESIS_STREAMING_DESTINATION: StaticOperationSchema = (
     23,
     n0,
     _DKSD,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "KinesisStreamingDestinationActive": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "KinesisDataStreamDestinations[].DestinationStatus",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(KinesisDataStreamDestinations) > `0`  && length(KinesisDataStreamDestinations[?DestinationStatus == 'DISABLED' || DestinationStatus == 'ENABLE_FAILED']) ==  length(KinesisDataStreamDestinations)",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 20,
+                    }
+                )
+            }
+        )
+    },
     DESCRIBE_KINESIS_STREAMING_DESTINATION_INPUT,
     DESCRIBE_KINESIS_STREAMING_DESTINATION_OUTPUT,
     (
@@ -728,13 +920,13 @@ KINESIS_DATA_STREAM_DESTINATIONS: StaticSchema = (
     ((KINESIS_DATA_STREAM_DESTINATION, 0),),
 )
 
-DESCRIBE_LIMITS_INPUT: StaticSchema = (18, n0, _DLI, {_smit: None})
+DESCRIBE_LIMITS_INPUT: StaticSchema = (18, n0, _DLI, {_smith: None})
 
 DESCRIBE_LIMITS_OUTPUT: StaticSchema = (
     18,
     n0,
     _DLO,
-    {_smith: None},
+    {_smithy: None},
     (_AMRCU, _AMWCU, _TMRCU, _TMWCU),
     (
         (lambda: schemas.POSITIVE_LONG_OBJECT, 0),
@@ -758,7 +950,7 @@ DESCRIBE_TABLE_INPUT: StaticSchema = (
     18,
     n0,
     _DTIe,
-    {_smit: None},
+    {_smith: None},
     (_TN,),
     (
         (
@@ -772,7 +964,7 @@ DESCRIBE_TABLE_OUTPUT: StaticSchema = (
     18,
     n0,
     _DTOe,
-    {_smith: None},
+    {_smithy: None},
     (_T,),
     ((lambda: schemas.TABLE_DESCRIPTION, 0),),
 )
@@ -781,7 +973,58 @@ DESCRIBE_TABLE: StaticOperationSchema = (
     23,
     n0,
     _DTe,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "TableExists": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Table.TableStatus",
+                                                    "expected": "ACTIVE",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 20,
+                    }
+                ),
+                "TableNotExists": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ResourceNotFoundException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 20,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_TABLE_INPUT,
     DESCRIBE_TABLE_OUTPUT,
     (
@@ -795,7 +1038,7 @@ DESCRIBE_TABLE_REPLICA_AUTO_SCALING_INPUT: StaticSchema = (
     18,
     n0,
     _DTRASI,
-    {_smit: None},
+    {_smith: None},
     (_TN,),
     (
         (
@@ -809,7 +1052,7 @@ DESCRIBE_TABLE_REPLICA_AUTO_SCALING_OUTPUT: StaticSchema = (
     18,
     n0,
     _DTRASO,
-    {_smith: None},
+    {_smithy: None},
     (_TASD,),
     ((lambda: TABLE_AUTO_SCALING_DESCRIPTION, 0),),
 )
@@ -891,7 +1134,7 @@ DESCRIBE_TIME_TO_LIVE_INPUT: StaticSchema = (
     18,
     n0,
     _DTTLI,
-    {_smit: None},
+    {_smith: None},
     (_TN,),
     (
         (
@@ -905,7 +1148,7 @@ DESCRIBE_TIME_TO_LIVE_OUTPUT: StaticSchema = (
     18,
     n0,
     _DTTLO,
-    {_smith: None},
+    {_smithy: None},
     (_TTLD,),
     ((lambda: schemas.TIME_TO_LIVE_DESCRIPTION, 0),),
 )
@@ -937,7 +1180,7 @@ DISABLE_KINESIS_STREAMING_DESTINATION_INPUT: StaticSchema = (
     18,
     n0,
     _DKSDIi,
-    {_sSI: _cKSDI, _smit: None},
+    {_sSI: _cKSDI, _smith: None},
     (_TN, _SA, _EKSC),
     (
         (
@@ -953,7 +1196,7 @@ DISABLE_KINESIS_STREAMING_DESTINATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _DKSDOi,
-    {_sSI: _cKSDO, _smith: None},
+    {_sSI: _cKSDO, _smithy: None},
     (_TN, _SA, _DS, _EKSC),
     (
         (lambda: schemas.TABLE_NAME, 0),
@@ -1003,7 +1246,7 @@ ENABLE_KINESIS_STREAMING_DESTINATION_INPUT: StaticSchema = (
     18,
     n0,
     _EKSDI,
-    {_sSI: _cKSDI, _smit: None},
+    {_sSI: _cKSDI, _smith: None},
     (_TN, _SA, _EKSC),
     (
         (
@@ -1019,7 +1262,7 @@ ENABLE_KINESIS_STREAMING_DESTINATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _EKSDO,
-    {_sSI: _cKSDO, _smith: None},
+    {_sSI: _cKSDO, _smithy: None},
     (_TN, _SA, _DS, _EKSC),
     (
         (lambda: schemas.TABLE_NAME, 0),
@@ -1044,5 +1287,3 @@ ENABLE_KINESIS_STREAMING_DESTINATION: StaticOperationSchema = (
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
     ),
 )
-
-PARTI_QL_NEXT_TOKEN: StaticSchema = (3, n0, _PQLNT, 0)

@@ -8,7 +8,7 @@ from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.documents import Document
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -33,8 +33,6 @@ from ..models import (
     CapacityProviderConfiguration,
     CapacityProviderVolumeConfiguration,
     CapacityProviderVolumeConfigurationDict,
-    CapacityReservationSpecification,
-    CapacityReservationSpecificationDict,
     CategoricalScaleDefinition,
     CategoricalScaleDefinitionDict,
     Certificate,
@@ -54,6 +52,7 @@ from ..models import (
     ContainerConfigurationDict,
     ContentConfiguration,
     ContentConfigurationDict,
+    CpuConfiguration,
     CredentialProviderConfiguration,
     CredentialsProviderConfiguration,
     CustomDescriptor,
@@ -61,6 +60,11 @@ from ..models import (
     CustomExtractionConfiguration,
     CustomTransformConfiguration,
     DataSourceConfig,
+    LaunchTemplateSource,
+    LaunchTemplateSourceDict,
+    LifecycleConfiguration,
+    LifecycleConfigurationDict,
+    LimitEntry,
     LlmAsAJudgeEvaluatorConfig,
     LlmAsAJudgeEvaluatorConfigDict,
     LlmExtractionConfig,
@@ -94,10 +98,9 @@ from ..models import (
     PaymentProviderConfigurationOutput,
     PermissionsConfiguration,
     PolicyDefinition,
+    PolicyInformationProviderConfiguration,
     PrivateEndpoint,
     ProtocolConfiguration,
-    RateConfig,
-    RateConfigDict,
     RecordExpirySpecification,
     RecordExpirySpecificationDict,
     RecordingConfig,
@@ -106,6 +109,8 @@ from ..models import (
     RequestHeaderConfiguration,
     Resource,
     ResourceConfiguration,
+    ResponseStreamingConfiguration,
+    ResponseStreamingConfigurationDict,
     RootVolumeConfiguration,
     RootVolumeConfigurationDict,
     Rule,
@@ -138,6 +143,309 @@ from ..models import (
     WorkloadIdentityDetails,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class DeletePaymentCredentialProviderOutput(_SerdeShape):
+    """Dataclass for DeletePaymentCredentialProviderOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeletePaymentManagerInput(_SerdeShape):
+    """Dataclass for DeletePaymentManagerInput structure."""
+
+    payment_manager_id: str | None = ...
+    """The unique identifier of the payment manager to delete."""
+    client_token: str | None = ...
+    """
+    A unique, case-sensitive identifier to ensure that the API request
+    completes no more than one time. If you don't specify this field, a
+    value is randomly generated for you. If this token matches a previous
+    request, the service ignores the request, but doesn't return an error.
+    For more information, see [Ensuring
+    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+
+class DeletePaymentManagerInputDict(TypedDict, total=False):
+    """Dictionary form of `DeletePaymentManagerInput`."""
+
+    payment_manager_id: Required[str]
+    """The unique identifier of the payment manager to delete."""
+    client_token: str | None
+    """
+    A unique, case-sensitive identifier to ensure that the API request
+    completes no more than one time. If you don't specify this field, a
+    value is randomly generated for you. If this token matches a previous
+    request, the service ignores the request, but doesn't return an error.
+    For more information, see [Ensuring
+    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+
+@dataclass(kw_only=True)
+class DeletePaymentManagerOutput(_SerdeShape):
+    """Dataclass for DeletePaymentManagerOutput structure."""
+
+    status: str
+    """
+    The current status of the payment manager, set to `DELETING` when
+    deletion is initiated. Possible values include `CREATING`, `READY`,
+    `UPDATING`, `DELETING`, `CREATE_FAILED`, `UPDATE_FAILED`, and
+    `DELETE_FAILED`.
+    """
+    payment_manager_id: str | None = ...
+    """The unique identifier of the deleted payment manager."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeletePolicyEngineInput(_SerdeShape):
+    """Dataclass for DeletePolicyEngineInput structure."""
+
+    policy_engine_id: str | None = ...
+    """
+    The unique identifier of the policy engine to be deleted. This must be a
+    valid policy engine ID that exists within the account.
+    """
+
+class DeletePolicyEngineInputDict(TypedDict, total=False):
+    """Dictionary form of `DeletePolicyEngineInput`."""
+
+    policy_engine_id: Required[str]
+    """
+    The unique identifier of the policy engine to be deleted. This must be a
+    valid policy engine ID that exists within the account.
+    """
+
+@dataclass(kw_only=True)
+class DeletePolicyEngineOutput(_SerdeShape):
+    """Dataclass for DeletePolicyEngineOutput structure."""
+
+    policy_engine_id: str
+    """
+    The unique identifier of the policy engine being deleted. This confirms
+    which policy engine the deletion operation targets.
+    """
+    name: str
+    """The customer-assigned name of the deleted policy engine."""
+    created_at: datetime
+    """The timestamp when the deleted policy engine was originally created."""
+    updated_at: datetime
+    """
+    The timestamp when the deleted policy engine was last modified before
+    deletion. This tracks the final state of the policy engine before it was
+    removed from the system.
+    """
+    policy_engine_arn: str
+    """
+    The Amazon Resource Name (ARN) of the deleted policy engine. This
+    globally unique identifier confirms which policy engine resource was
+    successfully removed.
+    """
+    status: str
+    """
+    The status of the policy engine deletion operation. This provides status
+    about any issues that occurred during the deletion process.
+    """
+    encryption_key_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy
+    engine data.
+    """
+    description: str | None = ...
+    """The human-readable description of the deleted policy engine."""
+    status_reasons: list[str]
+    """
+    Additional information about the deletion status. This provides details
+    about the deletion process or any issues that may have occurred.
+    """
+    policy_information_provider_configuration: (
+        dict[str, PolicyInformationProviderConfiguration] | None
+    ) = ...
+    """
+    The guardrail providers that were registered on the deleted policy
+    engine, keyed by provider ID.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeletePolicyInput(_SerdeShape):
+    """Dataclass for DeletePolicyInput structure."""
+
+    policy_engine_id: str | None = ...
+    """
+    The identifier of the policy engine that manages the policy to be
+    deleted. This ensures the policy is deleted from the correct policy
+    engine context.
+    """
+    policy_id: str | None = ...
+    """
+    The unique identifier of the policy to be deleted. This must be a valid
+    policy ID that exists within the specified policy engine.
+    """
+
+class DeletePolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `DeletePolicyInput`."""
+
+    policy_engine_id: Required[str]
+    """
+    The identifier of the policy engine that manages the policy to be
+    deleted. This ensures the policy is deleted from the correct policy
+    engine context.
+    """
+    policy_id: Required[str]
+    """
+    The unique identifier of the policy to be deleted. This must be a valid
+    policy ID that exists within the specified policy engine.
+    """
+
+@dataclass(kw_only=True)
+class DeletePolicyOutput(_SerdeShape):
+    """Dataclass for DeletePolicyOutput structure."""
+
+    policy_id: str
+    """
+    The unique identifier of the policy being deleted. This confirms which
+    policy the deletion operation targets.
+    """
+    name: str
+    """
+    The customer-assigned name of the deleted policy. This confirms which
+    policy was successfully removed from the system and matches the name
+    that was originally assigned during policy creation.
+    """
+    policy_engine_id: str
+    """
+    The identifier of the policy engine from which the policy was deleted.
+    This confirms the policy engine context for the deletion operation.
+    """
+    created_at: datetime
+    """The timestamp when the deleted policy was originally created."""
+    updated_at: datetime
+    """
+    The timestamp when the deleted policy was last modified before deletion.
+    This tracks the final state of the policy before it was removed from the
+    system.
+    """
+    policy_arn: str
+    """
+    The Amazon Resource Name (ARN) of the deleted policy. This globally
+    unique identifier confirms which policy resource was successfully
+    removed.
+    """
+    status: str
+    """
+    The status of the policy deletion operation. This provides information
+    about any issues that occurred during the deletion process.
+    """
+    enforcement_mode: str = ...
+    """The enforcement mode of the deleted policy."""
+    definition: PolicyDefinition
+    """
+    Represents the definition structure for policies within the AgentCore
+    Policy system. This structure encapsulates different policy formats and
+    languages that can be used to define access control rules.
+    """
+    description: str | None = ...
+    """The human-readable description of the deleted policy."""
+    status_reasons: list[str]
+    """
+    Additional information about the deletion status. This provides details
+    about the deletion process or any issues that may have occurred.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteRegistryInput(_SerdeShape):
+    """Dataclass for DeleteRegistryInput structure."""
+
+    registry_id: str | None = ...
+    """
+    The identifier of the registry to delete. You can specify either the
+    Amazon Resource Name (ARN) or the ID of the registry.
+    """
+
+class DeleteRegistryInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteRegistryInput`."""
+
+    registry_id: Required[str]
+    """
+    The identifier of the registry to delete. You can specify either the
+    Amazon Resource Name (ARN) or the ID of the registry.
+    """
+
+@dataclass(kw_only=True)
+class DeleteRegistryOutput(_SerdeShape):
+    """Dataclass for DeleteRegistryOutput structure."""
+
+    status: str
+    """
+    The current status of the registry, set to `DELETING` when deletion is
+    initiated. For a list of all possible registry statuses, see the
+    `RegistryStatus` data type.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteRegistryRecordInput(_SerdeShape):
+    """Dataclass for DeleteRegistryRecordInput structure."""
+
+    registry_id: str | None = ...
+    """
+    The identifier of the registry containing the record. You can specify
+    either the Amazon Resource Name (ARN) or the ID of the registry.
+    """
+    record_id: str | None = ...
+    """
+    The identifier of the registry record to delete. You can specify either
+    the Amazon Resource Name (ARN) or the ID of the record.
+    """
+
+class DeleteRegistryRecordInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteRegistryRecordInput`."""
+
+    registry_id: Required[str]
+    """
+    The identifier of the registry containing the record. You can specify
+    either the Amazon Resource Name (ARN) or the ID of the registry.
+    """
+    record_id: Required[str]
+    """
+    The identifier of the registry record to delete. You can specify either
+    the Amazon Resource Name (ARN) or the ID of the record.
+    """
 
 @dataclass(kw_only=True)
 class DeleteRegistryRecordOutput(_SerdeShape):
@@ -642,12 +950,12 @@ class EfsConfigurationDict(TypedDict, total=False):
 class EncryptionFailure(ServiceError, _SerdeShape):
     """Exception thrown when encryption of a secret fails."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class EndpointIpAddressType(UnknownEnumMixin, StrEnum):
@@ -2221,6 +2529,28 @@ class GatewayInterceptorConfiguration(_SerdeShape):
     The configuration for the input of the interceptor. This field specifies
     how the input to the interceptor is constructed
     """
+    response_interception_mode: str | None = ...
+    """
+    Specifies how the interceptor processes streamed target responses. You
+    can set this field only on an interceptor that includes the `RESPONSE`
+    interception point. Valid values include:
+
+    - `BUFFERED` - The gateway collects the complete target response and
+      then invokes the interceptor once. This is the default.
+
+    - `STREAM` - The gateway sends a streamed target response to the
+      interceptor in batches of events and returns each processed batch to
+      the client as soon as it's ready. Non-streamed responses still use
+      `BUFFERED` processing. If you specify `STREAM`, you must also specify
+      `responseStreamingConfiguration`, and the input configuration can't
+      exclude the response body.
+    """
+    response_streaming_configuration: ResponseStreamingConfiguration | None = ...
+    """
+    Specifies the batching settings for a streamed response. Specify this
+    field only when `responseInterceptionMode` is `STREAM`. You must specify
+    it for `STREAM`.
+    """
 
 class GatewayInterceptorConfigurationDict(TypedDict, total=False):
     """Dictionary form of `GatewayInterceptorConfiguration`."""
@@ -2241,6 +2571,30 @@ class GatewayInterceptorConfigurationDict(TypedDict, total=False):
     """
     The configuration for the input of the interceptor. This field specifies
     how the input to the interceptor is constructed
+    """
+    response_interception_mode: str | None
+    """
+    Specifies how the interceptor processes streamed target responses. You
+    can set this field only on an interceptor that includes the `RESPONSE`
+    interception point. Valid values include:
+
+    - `BUFFERED` - The gateway collects the complete target response and
+      then invokes the interceptor once. This is the default.
+
+    - `STREAM` - The gateway sends a streamed target response to the
+      interceptor in batches of events and returns each processed batch to
+      the client as soon as it's ready. Non-streamed responses still use
+      `BUFFERED` processing. If you specify `STREAM`, you must also specify
+      `responseStreamingConfiguration`, and the input configuration can't
+      exclude the response body.
+    """
+    response_streaming_configuration: (
+        ResponseStreamingConfiguration | ResponseStreamingConfigurationDict | None
+    )
+    """
+    Specifies the batching settings for a streamed response. Specify this
+    field only when `responseInterceptionMode` is `STREAM`. You must specify
+    it for `STREAM`.
     """
 
 @dataclass(kw_only=True)
@@ -2452,6 +2806,13 @@ class GatewaySummary(_SerdeShape):
     """The type of authorizer used by the gateway."""
     protocol_type: str = ...
     """The protocol type used by the gateway."""
+    workload_identity_template_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the IAM workload identity template for
+    the gateway. The template defines the workload identity format of the
+    gateway and grants permission for the gateway to render the workload
+    identity.
+    """
 
 @dataclass(kw_only=True)
 class GatewayTarget(_SerdeShape):
@@ -2632,6 +2993,12 @@ class GetAgentRuntimeEndpointOutput(_SerdeShape):
     """The name of the AgentCore Runtime endpoint."""
     id: str
     """The unique identifier of the AgentCore Runtime endpoint."""
+    quarantine_status: str | None = ...
+    """
+    The quarantine status of the AgentCore Runtime endpoint. This field is
+    present only when the endpoint is quarantined or its quarantine is being
+    applied. Use GetAgentRuntime for the runtime's quarantine status.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -2689,6 +3056,13 @@ class GetAgentRuntimeOutput(_SerdeShape):
     """The description of the AgentCore Runtime."""
     workload_identity_details: WorkloadIdentityDetails | None = ...
     """The workload identity details for the AgentCore Runtime."""
+    workload_identity_template_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the workload identity template that
+    the AgentCore Runtime uses, if any. A runtime that uses a template
+    doesn't have an AgentCore Identity workload identity, so
+    `workloadIdentityDetails` isn't returned for it.
+    """
     agent_runtime_artifact: AgentRuntimeArtifact | None = ...
     """The artifact of the AgentCore Runtime."""
     protocol_configuration: ProtocolConfiguration | None = ...
@@ -2723,6 +3097,14 @@ class GetAgentRuntimeOutput(_SerdeShape):
     """
     resource_configurations: list[ResourceConfiguration] | None = ...
     """The resource configurations for the AgentCore Runtime."""
+    cpu_configurations: list[CpuConfiguration] | None = ...
+    """The CPU configurations for the AgentCore Runtime."""
+    quarantine_status: str | None = ...
+    """
+    The quarantine status of the AgentCore Runtime. This field is present
+    only when the runtime is quarantined or its quarantine is being applied
+    or lifted. A quarantined AgentCore Runtime can't be invoked.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -3471,6 +3853,13 @@ class GetGatewayOutput(_SerdeShape):
     The public domain names that the gateway advertises in its OAuth
     discovery URLs instead of the inbound Host header.
     """
+    workload_identity_template_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the IAM workload identity template for
+    the gateway. The template defines the workload identity format of the
+    gateway and grants permission for the gateway to render the workload
+    identity.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -4165,6 +4554,16 @@ class GetPolicyEngineOutput(_SerdeShape):
     """
     Additional information about the policy engine status. This provides
     details about any failures or the current state of the policy engine.
+    """
+    policy_information_provider_configuration: (
+        dict[str, PolicyInformationProviderConfiguration] | None
+    ) = ...
+    """
+    The guardrail providers registered on the policy engine, keyed by
+    provider ID, including the built-in `BedrockGuardrails` provider. For
+    each provider, the entry shows the credential provider, the URL through
+    which the policy engine calls the provider, the provider settings, and
+    the checks that the provider offers.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -7555,12 +7954,12 @@ class InternalServerException(ServiceError, _SerdeShape):
     processing of request
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7699,394 +8098,3 @@ class LambdaInterceptorConfigurationDict(TypedDict, total=False):
 
     arn: Required[str]
     """The arn of the lambda function to be invoked for the interceptor."""
-
-@dataclass(kw_only=True)
-class LambdaTransformConfiguration(_SerdeShape):
-    """
-    The Lambda configuration for custom transformations. This structure
-    defines the Lambda function that the gateway invokes to transform data.
-    """
-
-    arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the Lambda function. This function is
-    invoked by the gateway to transform data.
-    """
-
-class LambdaTransformConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `LambdaTransformConfiguration`."""
-
-    arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the Lambda function. This function is
-    invoked by the gateway to transform data.
-    """
-
-@dataclass(kw_only=True)
-class LaunchParameters(_SerdeShape):
-    """
-    The parameters for launching Amazon EC2 instances in a capacity
-    provider.
-    """
-
-    operating_system: str
-    """The operating system and CPU architecture for the instances."""
-    instance_requirements: InstanceRequirements
-    """The requirements that determine which instance types can be launched."""
-    ephemeral_volumes: list[EphemeralBlockDeviceMapping] | None = ...
-    """
-    The block device mappings for instance store (ephemeral) volumes. You
-    can specify up to five mappings.
-    """
-    monitoring: str | None = ...
-    """The monitoring level for the instances."""
-    license_specifications: list[LicenseSpecification] | None = ...
-    """
-    The license configurations to associate with the instances. You can
-    specify up to five configurations.
-    """
-    capacity_reservation_specification: CapacityReservationSpecification | None = ...
-    """The Capacity Reservation targeting option for the instances."""
-    ssh_key_name: str | None = ...
-    """
-    The name of the SSH key pair to configure on the instances for SSH
-    connectivity.
-    """
-    instance_profile_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the IAM instance profile to associate
-    with launched instances. If provided, this overrides the default
-    instance profile.
-    """
-    propagated_tags: dict[str, str] | None = ...
-    """
-    The tags to propagate to all Amazon EC2 resources (instances, volumes,
-    and network interfaces) that the capacity provider creates.
-    """
-
-class LaunchParametersDict(TypedDict, total=False):
-    """Dictionary form of `LaunchParameters`."""
-
-    operating_system: Required[str]
-    """The operating system and CPU architecture for the instances."""
-    instance_requirements: Required[InstanceRequirements | InstanceRequirementsDict]
-    """The requirements that determine which instance types can be launched."""
-    ephemeral_volumes: (
-        Sequence[EphemeralBlockDeviceMapping | EphemeralBlockDeviceMappingDict] | None
-    )
-    """
-    The block device mappings for instance store (ephemeral) volumes. You
-    can specify up to five mappings.
-    """
-    monitoring: str | None
-    """The monitoring level for the instances."""
-    license_specifications: (
-        Sequence[LicenseSpecification | LicenseSpecificationDict] | None
-    )
-    """
-    The license configurations to associate with the instances. You can
-    specify up to five configurations.
-    """
-    capacity_reservation_specification: (
-        CapacityReservationSpecification | CapacityReservationSpecificationDict | None
-    )
-    """The Capacity Reservation targeting option for the instances."""
-    ssh_key_name: str | None
-    """
-    The name of the SSH key pair to configure on the instances for SSH
-    connectivity.
-    """
-    instance_profile_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the IAM instance profile to associate
-    with launched instances. If provided, this overrides the default
-    instance profile.
-    """
-    propagated_tags: Mapping[str, str] | None
-    """
-    The tags to propagate to all Amazon EC2 resources (instances, volumes,
-    and network interfaces) that the capacity provider creates.
-    """
-
-@dataclass
-class LaunchTemplateSourceLaunchParameters(_SerdeShape):
-    """The parameters that AgentCore uses to create the launch template."""
-
-    value: LaunchParameters
-
-@dataclass
-class LaunchTemplateSourceUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-LaunchTemplateSource = Union[
-    LaunchTemplateSourceLaunchParameters | LaunchTemplateSourceUnknown
-]
-"""
-The source of the launch template configuration for a capacity provider.
-The `launchParameters` member specifies the operating system, instance
-requirements, and other settings used to launch instances.
-"""
-
-class _LaunchTemplateSourceDeserializer:
-    def deserialize(self, deserializer: ShapeDeserializer) -> LaunchTemplateSource: ...
-
-class LaunchTemplateSourceLaunchParametersDict(TypedDict):
-    launch_parameters: LaunchParameters | LaunchParametersDict
-    """The parameters that AgentCore uses to create the launch template."""
-
-LaunchTemplateSourceDict = Union[LaunchTemplateSourceLaunchParametersDict]
-"""
-Dictionary form of `LaunchTemplateSource`, setting exactly one
-variant.
-"""
-
-@dataclass(kw_only=True)
-class LicenseSpecification(_SerdeShape):
-    """A license configuration to associate with the instances."""
-
-    license_configuration_arn: str
-    """The Amazon Resource Name (ARN) of the license configuration."""
-
-class LicenseSpecificationDict(TypedDict, total=False):
-    """Dictionary form of `LicenseSpecification`."""
-
-    license_configuration_arn: Required[str]
-    """The Amazon Resource Name (ARN) of the license configuration."""
-
-@dataclass(kw_only=True)
-class LifecycleConfiguration(_SerdeShape):
-    """
-    LifecycleConfiguration lets you manage the lifecycle of runtime sessions
-    and resources in AgentCore Runtime. This configuration helps optimize
-    resource utilization by automatically cleaning up idle sessions and
-    preventing long-running instances from consuming resources indefinitely.
-    """
-
-    idle_runtime_session_timeout: int | None = ...
-    """
-    Timeout in seconds for idle runtime sessions. When a session remains
-    idle for this duration, it will be automatically terminated. Default:
-    900 seconds (15 minutes).
-    """
-    max_lifetime: int | None = ...
-    """
-    Maximum lifetime for the instance in seconds. Once reached, instances
-    will be automatically terminated and replaced. Default: 28800 seconds (8
-    hours).
-    """
-
-class LifecycleConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `LifecycleConfiguration`."""
-
-    idle_runtime_session_timeout: int | None
-    """
-    Timeout in seconds for idle runtime sessions. When a session remains
-    idle for this duration, it will be automatically terminated. Default:
-    900 seconds (15 minutes).
-    """
-    max_lifetime: int | None
-    """
-    Maximum lifetime for the instance in seconds. Once reached, instances
-    will be automatically terminated and replaced. Default: 28800 seconds (8
-    hours).
-    """
-
-@dataclass(kw_only=True)
-class LifecycleHook(_SerdeShape):
-    """
-    A lifecycle hook, which defines the action that AgentCore Runtime runs
-    at a point in the runtime's lifecycle.
-    """
-
-    action: LifecycleHookAction
-    """
-    The action that AgentCore Runtime runs for the hook. Specify exactly one
-    action.
-    """
-
-class LifecycleHookDict(TypedDict, total=False):
-    """Dictionary form of `LifecycleHook`."""
-
-    action: Required[LifecycleHookAction | LifecycleHookActionDict]
-    """
-    The action that AgentCore Runtime runs for the hook. Specify exactly one
-    action.
-    """
-
-@dataclass
-class LifecycleHookActionHttpPost(_SerdeShape):
-    """
-    Sends an HTTP `POST` request to your agent's container on the specified
-    port and path to run the hook. The hook succeeds if your container
-    returns a `2xx` response. The hook fails if your container returns any
-    other response or doesn't respond before the hook times out.
-    """
-
-    value: HttpPostLifecycleHookAction
-
-@dataclass
-class LifecycleHookActionUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-LifecycleHookAction = Union[LifecycleHookActionHttpPost | LifecycleHookActionUnknown]
-"""
-The action that a lifecycle hook runs. Specify exactly one member.
-Currently, `httpPost` is the only supported action.
-"""
-
-class _LifecycleHookActionDeserializer:
-    def deserialize(self, deserializer: ShapeDeserializer) -> LifecycleHookAction: ...
-
-class LifecycleHookActionHttpPostDict(TypedDict):
-    http_post: HttpPostLifecycleHookAction | HttpPostLifecycleHookActionDict
-    """
-    Sends an HTTP `POST` request to your agent's container on the specified
-    port and path to run the hook. The hook succeeds if your container
-    returns a `2xx` response. The hook fails if your container returns any
-    other response or doesn't respond before the hook times out.
-    """
-
-LifecycleHookActionDict = Union[LifecycleHookActionHttpPostDict]
-"""Dictionary form of `LifecycleHookAction`, setting exactly one variant."""
-
-@dataclass(kw_only=True)
-class LimitEntry(_SerdeShape):
-    """
-    A single rule entry within a rate limit that maps dimension values to
-    rate configurations. Each entry defines the rate limits for a specific
-    combination of dimension values.
-    """
-
-    dimensions: dict[str, str]
-    """
-    A map of dimension names to dimension values for this rule entry. Keys
-    must match the parent rate limit's dimension keys. Values may use `*`
-    as a wildcard, but only in trailing positions based on the dimension
-    keys ordering.
-    """
-    requests: list[RateConfig] | None = ...
-    """
-    The request rate limit configuration. Specifies the maximum number of
-    requests allowed per time period.
-    """
-    tokens: list[RateConfig] | None = ...
-    """
-    The token rate limit configuration. Specifies the maximum number of
-    tokens allowed per time period.
-    """
-    connections: list[RateConfig] | None = ...
-    """
-    The connection rate limit configuration. Specifies the maximum number of
-    concurrent connections allowed.
-    """
-
-class LimitEntryDict(TypedDict, total=False):
-    """Dictionary form of `LimitEntry`."""
-
-    dimensions: Required[Mapping[str, str]]
-    """
-    A map of dimension names to dimension values for this rule entry. Keys
-    must match the parent rate limit's dimension keys. Values may use `*`
-    as a wildcard, but only in trailing positions based on the dimension
-    keys ordering.
-    """
-    requests: Sequence[RateConfig | RateConfigDict] | None
-    """
-    The request rate limit configuration. Specifies the maximum number of
-    requests allowed per time period.
-    """
-    tokens: Sequence[RateConfig | RateConfigDict] | None
-    """
-    The token rate limit configuration. Specifies the maximum number of
-    tokens allowed per time period.
-    """
-    connections: Sequence[RateConfig | RateConfigDict] | None
-    """
-    The connection rate limit configuration. Specifies the maximum number of
-    concurrent connections allowed.
-    """
-
-@dataclass(kw_only=True)
-class LinkedinOauth2ProviderConfigInput(_SerdeShape):
-    """
-    Configuration settings for connecting to LinkedIn services using OAuth2
-    authentication. This includes the client credentials required to
-    authenticate with LinkedIn's OAuth2 authorization server.
-    """
-
-    client_id: str
-    """
-    The client ID for the LinkedIn OAuth2 provider. This identifier is
-    assigned by LinkedIn when you register your application.
-    """
-    client_secret: str = ...
-    """
-    The client secret for the LinkedIn OAuth2 provider. This secret is
-    assigned by LinkedIn and used along with the client ID to authenticate
-    your application.
-    """
-    client_secret_config: SecretReference | None = ...
-    """
-    A reference to the Amazon Web Services Secrets Manager secret that
-    stores the client secret. This includes the secret ID and the JSON key
-    used to extract the client secret value from the secret. Required when
-    `clientSecretSource` is set to `EXTERNAL`.
-    """
-    client_secret_source: str | None = ...
-    """
-    The source type of the client secret. Use `MANAGED` if the secret is
-    managed by the service, or `EXTERNAL` if you manage the secret yourself
-    in Amazon Web Services Secrets Manager.
-    """
-
-class LinkedinOauth2ProviderConfigInputDict(TypedDict, total=False):
-    """Dictionary form of `LinkedinOauth2ProviderConfigInput`."""
-
-    client_id: Required[str]
-    """
-    The client ID for the LinkedIn OAuth2 provider. This identifier is
-    assigned by LinkedIn when you register your application.
-    """
-    client_secret: str | None
-    """
-    The client secret for the LinkedIn OAuth2 provider. This secret is
-    assigned by LinkedIn and used along with the client ID to authenticate
-    your application.
-    """
-    client_secret_config: SecretReference | SecretReferenceDict | None
-    """
-    A reference to the Amazon Web Services Secrets Manager secret that
-    stores the client secret. This includes the secret ID and the JSON key
-    used to extract the client secret value from the secret. Required when
-    `clientSecretSource` is set to `EXTERNAL`.
-    """
-    client_secret_source: str | None
-    """
-    The source type of the client secret. Use `MANAGED` if the secret is
-    managed by the service, or `EXTERNAL` if you manage the secret yourself
-    in Amazon Web Services Secrets Manager.
-    """
-
-@dataclass(kw_only=True)
-class LinkedinOauth2ProviderConfigOutput(_SerdeShape):
-    """
-    The configuration details returned for a LinkedIn OAuth2 provider,
-    including the client ID and OAuth2 discovery information.
-    """
-
-    oauth_discovery: Oauth2Discovery
-    """Contains the discovery information for an OAuth2 provider."""
-    client_id: str | None = ...
-    """The client ID for the LinkedIn OAuth2 provider."""

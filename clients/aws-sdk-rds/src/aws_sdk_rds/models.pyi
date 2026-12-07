@@ -12,6 +12,9 @@ from ._private.models_0 import (
     ActivityStreamMode as ActivityStreamMode,
     ActivityStreamPolicyStatus as ActivityStreamPolicyStatus,
     ActivityStreamStatus as ActivityStreamStatus,
+    AddDBClusterToDBClusterGroupInput as AddDBClusterToDBClusterGroupInput,
+    AddDBClusterToDBClusterGroupInputDict as AddDBClusterToDBClusterGroupInputDict,
+    AddDBClusterToDBClusterGroupOutput as AddDBClusterToDBClusterGroupOutput,
     AdditionalStorageVolume as AdditionalStorageVolume,
     AdditionalStorageVolumeDict as AdditionalStorageVolumeDict,
     AdditionalStorageVolumeOutput as AdditionalStorageVolumeOutput,
@@ -52,6 +55,13 @@ from ._private.models_0 import (
     BlueGreenDeploymentAlreadyExistsFault as BlueGreenDeploymentAlreadyExistsFault,
     BlueGreenDeploymentNotFoundFault as BlueGreenDeploymentNotFoundFault,
     BlueGreenDeploymentTask as BlueGreenDeploymentTask,
+    Branch as Branch,
+    BranchAlreadyExistsFault as BranchAlreadyExistsFault,
+    BranchNotFoundFault as BranchNotFoundFault,
+    BranchQuotaExceededFault as BranchQuotaExceededFault,
+    BranchScalingConfiguration as BranchScalingConfiguration,
+    BranchScalingConfigurationDict as BranchScalingConfigurationDict,
+    BranchStatus as BranchStatus,
     CancelDBCapacityReservationInput as CancelDBCapacityReservationInput,
     CancelDBCapacityReservationInputDict as CancelDBCapacityReservationInputDict,
     CancelDBCapacityReservationOutput as CancelDBCapacityReservationOutput,
@@ -89,16 +99,28 @@ from ._private.models_0 import (
     CreateBlueGreenDeploymentInput as CreateBlueGreenDeploymentInput,
     CreateBlueGreenDeploymentInputDict as CreateBlueGreenDeploymentInputDict,
     CreateBlueGreenDeploymentOutput as CreateBlueGreenDeploymentOutput,
+    CreateBranchInput as CreateBranchInput,
+    CreateBranchInputDict as CreateBranchInputDict,
+    CreateBranchOutput as CreateBranchOutput,
     CreateCustomDBEngineVersionFault as CreateCustomDBEngineVersionFault,
     CreateCustomDBEngineVersionInput as CreateCustomDBEngineVersionInput,
     CreateCustomDBEngineVersionInputDict as CreateCustomDBEngineVersionInputDict,
     CreateCustomDBEngineVersionOutput as CreateCustomDBEngineVersionOutput,
+    CreateDataGroupInput as CreateDataGroupInput,
+    CreateDataGroupInputDict as CreateDataGroupInputDict,
+    CreateDataGroupOutput as CreateDataGroupOutput,
     CreateDBCapacityReservationInput as CreateDBCapacityReservationInput,
     CreateDBCapacityReservationInputDict as CreateDBCapacityReservationInputDict,
     CreateDBCapacityReservationOutput as CreateDBCapacityReservationOutput,
     CreateDBClusterEndpointInput as CreateDBClusterEndpointInput,
     CreateDBClusterEndpointInputDict as CreateDBClusterEndpointInputDict,
     CreateDBClusterEndpointOutput as CreateDBClusterEndpointOutput,
+    CreateDBClusterGroupInput as CreateDBClusterGroupInput,
+    CreateDBClusterGroupInputDict as CreateDBClusterGroupInputDict,
+    CreateDBClusterGroupOutput as CreateDBClusterGroupOutput,
+    CreateDBClusterGroupSnapshotInput as CreateDBClusterGroupSnapshotInput,
+    CreateDBClusterGroupSnapshotInputDict as CreateDBClusterGroupSnapshotInputDict,
+    CreateDBClusterGroupSnapshotOutput as CreateDBClusterGroupSnapshotOutput,
     CreateDBClusterInput as CreateDBClusterInput,
     CreateDBClusterInputDict as CreateDBClusterInputDict,
     CreateDBClusterOutput as CreateDBClusterOutput,
@@ -157,6 +179,18 @@ from ._private.models_0 import (
     CustomDBEngineVersionQuotaExceededFault as CustomDBEngineVersionQuotaExceededFault,
     CustomEngineVersionStatus as CustomEngineVersionStatus,
     DatabaseInsightsMode as DatabaseInsightsMode,
+    DataGroup as DataGroup,
+    DataGroupEndpointAlreadyExistsFault as DataGroupEndpointAlreadyExistsFault,
+    DataGroupEndpointNameRequiredFault as DataGroupEndpointNameRequiredFault,
+    DataGroupEndpointQuotaExceededFault as DataGroupEndpointQuotaExceededFault,
+    DataGroupNameInUseFault as DataGroupNameInUseFault,
+    DataGroupNotFoundFault as DataGroupNotFoundFault,
+    DataGroupQuotaExceededFault as DataGroupQuotaExceededFault,
+    DataGroupRestoreConfiguration as DataGroupRestoreConfiguration,
+    DataGroupRestoreConfigurationDict as DataGroupRestoreConfigurationDict,
+    DataGroupRestoreWindow as DataGroupRestoreWindow,
+    DataGroupRestoreWindowNotFoundFault as DataGroupRestoreWindowNotFoundFault,
+    DataGroupStatus as DataGroupStatus,
     DBCapacityReservation as DBCapacityReservation,
     DBCapacityReservationAlreadyExistsFault as DBCapacityReservationAlreadyExistsFault,
     DBCapacityReservationCommitmentInfo as DBCapacityReservationCommitmentInfo,
@@ -176,6 +210,26 @@ from ._private.models_0 import (
     DBClusterEndpointAlreadyExistsFault as DBClusterEndpointAlreadyExistsFault,
     DBClusterEndpointNotFoundFault as DBClusterEndpointNotFoundFault,
     DBClusterEndpointQuotaExceededFault as DBClusterEndpointQuotaExceededFault,
+    DBClusterGroup as DBClusterGroup,
+    DBClusterGroupAlreadyExistsFault as DBClusterGroupAlreadyExistsFault,
+    DBClusterGroupAutomatedBackup as DBClusterGroupAutomatedBackup,
+    DBClusterGroupAutomatedBackupMember as DBClusterGroupAutomatedBackupMember,
+    DBClusterGroupAutomatedBackupNotFoundFault as DBClusterGroupAutomatedBackupNotFoundFault,
+    DBClusterGroupAutomatedBackupStatus as DBClusterGroupAutomatedBackupStatus,
+    DBClusterGroupEngine as DBClusterGroupEngine,
+    DBClusterGroupMember as DBClusterGroupMember,
+    DBClusterGroupMemberQuotaExceededFault as DBClusterGroupMemberQuotaExceededFault,
+    DBClusterGroupMemberSnapshot as DBClusterGroupMemberSnapshot,
+    DBClusterGroupNotFoundFault as DBClusterGroupNotFoundFault,
+    DBClusterGroupPendingModifiedValues as DBClusterGroupPendingModifiedValues,
+    DBClusterGroupQuotaExceededFault as DBClusterGroupQuotaExceededFault,
+    DBClusterGroupSnapshot as DBClusterGroupSnapshot,
+    DBClusterGroupSnapshotAlreadyExistsFault as DBClusterGroupSnapshotAlreadyExistsFault,
+    DBClusterGroupSnapshotNotFoundFault as DBClusterGroupSnapshotNotFoundFault,
+    DBClusterGroupSnapshotQuotaExceededFault as DBClusterGroupSnapshotQuotaExceededFault,
+    DBClusterGroupSnapshotStatus as DBClusterGroupSnapshotStatus,
+    DBClusterGroupSnapshotType as DBClusterGroupSnapshotType,
+    DBClusterGroupStatus as DBClusterGroupStatus,
     DBClusterMember as DBClusterMember,
     DBClusterNotFoundFault as DBClusterNotFoundFault,
     DBClusterOptionGroupStatus as DBClusterOptionGroupStatus,
@@ -190,6 +244,8 @@ from ._private.models_0 import (
     DBClusterSnapshotAlreadyExistsFault as DBClusterSnapshotAlreadyExistsFault,
     DBClusterSnapshotAttribute as DBClusterSnapshotAttribute,
     DBClusterSnapshotAttributesResult as DBClusterSnapshotAttributesResult,
+    DBClusterSnapshotDataGroup as DBClusterSnapshotDataGroup,
+    DBClusterSnapshotDataGroupNotFoundFault as DBClusterSnapshotDataGroupNotFoundFault,
     DBClusterSnapshotNotFoundFault as DBClusterSnapshotNotFoundFault,
     DBClusterStatusInfo as DBClusterStatusInfo,
     DBEngineVersion as DBEngineVersion,
@@ -248,6 +304,9 @@ from ._private.models_0 import (
     DBSnapshotTenantDatabaseNotFoundFault as DBSnapshotTenantDatabaseNotFoundFault,
     DBSubnetGroup as DBSubnetGroup,
     DBSubnetGroupAlreadyExistsFault as DBSubnetGroupAlreadyExistsFault,
+)
+
+from ._private.models_1 import (
     DBSubnetGroupDoesNotCoverEnoughAZs as DBSubnetGroupDoesNotCoverEnoughAZs,
     DBSubnetGroupNotAllowedFault as DBSubnetGroupNotAllowedFault,
     DBSubnetGroupNotFoundFault as DBSubnetGroupNotFoundFault,
@@ -258,15 +317,30 @@ from ._private.models_0 import (
     DeleteBlueGreenDeploymentInput as DeleteBlueGreenDeploymentInput,
     DeleteBlueGreenDeploymentInputDict as DeleteBlueGreenDeploymentInputDict,
     DeleteBlueGreenDeploymentOutput as DeleteBlueGreenDeploymentOutput,
+    DeleteBranchInput as DeleteBranchInput,
+    DeleteBranchInputDict as DeleteBranchInputDict,
+    DeleteBranchOutput as DeleteBranchOutput,
     DeleteCustomDBEngineVersionInput as DeleteCustomDBEngineVersionInput,
     DeleteCustomDBEngineVersionInputDict as DeleteCustomDBEngineVersionInputDict,
     DeleteCustomDBEngineVersionOutput as DeleteCustomDBEngineVersionOutput,
+    DeleteDataGroupInput as DeleteDataGroupInput,
+    DeleteDataGroupInputDict as DeleteDataGroupInputDict,
+    DeleteDataGroupOutput as DeleteDataGroupOutput,
     DeleteDBClusterAutomatedBackupInput as DeleteDBClusterAutomatedBackupInput,
     DeleteDBClusterAutomatedBackupInputDict as DeleteDBClusterAutomatedBackupInputDict,
     DeleteDBClusterAutomatedBackupOutput as DeleteDBClusterAutomatedBackupOutput,
     DeleteDBClusterEndpointInput as DeleteDBClusterEndpointInput,
     DeleteDBClusterEndpointInputDict as DeleteDBClusterEndpointInputDict,
     DeleteDBClusterEndpointOutput as DeleteDBClusterEndpointOutput,
+    DeleteDBClusterGroupAutomatedBackupInput as DeleteDBClusterGroupAutomatedBackupInput,
+    DeleteDBClusterGroupAutomatedBackupInputDict as DeleteDBClusterGroupAutomatedBackupInputDict,
+    DeleteDBClusterGroupAutomatedBackupOutput as DeleteDBClusterGroupAutomatedBackupOutput,
+    DeleteDBClusterGroupInput as DeleteDBClusterGroupInput,
+    DeleteDBClusterGroupInputDict as DeleteDBClusterGroupInputDict,
+    DeleteDBClusterGroupOutput as DeleteDBClusterGroupOutput,
+    DeleteDBClusterGroupSnapshotInput as DeleteDBClusterGroupSnapshotInput,
+    DeleteDBClusterGroupSnapshotInputDict as DeleteDBClusterGroupSnapshotInputDict,
+    DeleteDBClusterGroupSnapshotOutput as DeleteDBClusterGroupSnapshotOutput,
     DeleteDBClusterInput as DeleteDBClusterInput,
     DeleteDBClusterInputDict as DeleteDBClusterInputDict,
     DeleteDBClusterOutput as DeleteDBClusterOutput,
@@ -318,9 +392,6 @@ from ._private.models_0 import (
     DeleteTenantDatabaseInput as DeleteTenantDatabaseInput,
     DeleteTenantDatabaseInputDict as DeleteTenantDatabaseInputDict,
     DeleteTenantDatabaseOutput as DeleteTenantDatabaseOutput,
-)
-
-from ._private.models_1 import (
     DeregisterDBProxyTargetsInput as DeregisterDBProxyTargetsInput,
     DeregisterDBProxyTargetsInputDict as DeregisterDBProxyTargetsInputDict,
     DeregisterDBProxyTargetsOutput as DeregisterDBProxyTargetsOutput,
@@ -330,9 +401,18 @@ from ._private.models_1 import (
     DescribeBlueGreenDeploymentsInput as DescribeBlueGreenDeploymentsInput,
     DescribeBlueGreenDeploymentsInputDict as DescribeBlueGreenDeploymentsInputDict,
     DescribeBlueGreenDeploymentsOutput as DescribeBlueGreenDeploymentsOutput,
+    DescribeBranchesInput as DescribeBranchesInput,
+    DescribeBranchesInputDict as DescribeBranchesInputDict,
+    DescribeBranchesOutput as DescribeBranchesOutput,
     DescribeCertificatesInput as DescribeCertificatesInput,
     DescribeCertificatesInputDict as DescribeCertificatesInputDict,
     DescribeCertificatesOutput as DescribeCertificatesOutput,
+    DescribeDataGroupRestoreWindowsInput as DescribeDataGroupRestoreWindowsInput,
+    DescribeDataGroupRestoreWindowsInputDict as DescribeDataGroupRestoreWindowsInputDict,
+    DescribeDataGroupRestoreWindowsOutput as DescribeDataGroupRestoreWindowsOutput,
+    DescribeDataGroupsInput as DescribeDataGroupsInput,
+    DescribeDataGroupsInputDict as DescribeDataGroupsInputDict,
+    DescribeDataGroupsOutput as DescribeDataGroupsOutput,
     DescribeDBCapacityReservationsInput as DescribeDBCapacityReservationsInput,
     DescribeDBCapacityReservationsInputDict as DescribeDBCapacityReservationsInputDict,
     DescribeDBCapacityReservationsOutput as DescribeDBCapacityReservationsOutput,
@@ -345,6 +425,18 @@ from ._private.models_1 import (
     DescribeDBClusterEndpointsInput as DescribeDBClusterEndpointsInput,
     DescribeDBClusterEndpointsInputDict as DescribeDBClusterEndpointsInputDict,
     DescribeDBClusterEndpointsOutput as DescribeDBClusterEndpointsOutput,
+    DescribeDBClusterGroupAutomatedBackupMembersInput as DescribeDBClusterGroupAutomatedBackupMembersInput,
+    DescribeDBClusterGroupAutomatedBackupMembersInputDict as DescribeDBClusterGroupAutomatedBackupMembersInputDict,
+    DescribeDBClusterGroupAutomatedBackupMembersOutput as DescribeDBClusterGroupAutomatedBackupMembersOutput,
+    DescribeDBClusterGroupAutomatedBackupsInput as DescribeDBClusterGroupAutomatedBackupsInput,
+    DescribeDBClusterGroupAutomatedBackupsInputDict as DescribeDBClusterGroupAutomatedBackupsInputDict,
+    DescribeDBClusterGroupAutomatedBackupsOutput as DescribeDBClusterGroupAutomatedBackupsOutput,
+    DescribeDBClusterGroupsInput as DescribeDBClusterGroupsInput,
+    DescribeDBClusterGroupsInputDict as DescribeDBClusterGroupsInputDict,
+    DescribeDBClusterGroupSnapshotsInput as DescribeDBClusterGroupSnapshotsInput,
+    DescribeDBClusterGroupSnapshotsInputDict as DescribeDBClusterGroupSnapshotsInputDict,
+    DescribeDBClusterGroupSnapshotsOutput as DescribeDBClusterGroupSnapshotsOutput,
+    DescribeDBClusterGroupsOutput as DescribeDBClusterGroupsOutput,
     DescribeDBClusterParameterGroupsInput as DescribeDBClusterParameterGroupsInput,
     DescribeDBClusterParameterGroupsInputDict as DescribeDBClusterParameterGroupsInputDict,
     DescribeDBClusterParameterGroupsOutput as DescribeDBClusterParameterGroupsOutput,
@@ -356,6 +448,9 @@ from ._private.models_1 import (
     DescribeDBClusterSnapshotAttributesInput as DescribeDBClusterSnapshotAttributesInput,
     DescribeDBClusterSnapshotAttributesInputDict as DescribeDBClusterSnapshotAttributesInputDict,
     DescribeDBClusterSnapshotAttributesOutput as DescribeDBClusterSnapshotAttributesOutput,
+    DescribeDBClusterSnapshotDataGroupsInput as DescribeDBClusterSnapshotDataGroupsInput,
+    DescribeDBClusterSnapshotDataGroupsInputDict as DescribeDBClusterSnapshotDataGroupsInputDict,
+    DescribeDBClusterSnapshotDataGroupsOutput as DescribeDBClusterSnapshotDataGroupsOutput,
     DescribeDBClusterSnapshotsInput as DescribeDBClusterSnapshotsInput,
     DescribeDBClusterSnapshotsInputDict as DescribeDBClusterSnapshotsInputDict,
     DescribeDBClusterSnapshotsOutput as DescribeDBClusterSnapshotsOutput,
@@ -518,6 +613,7 @@ from ._private.models_1 import (
     IamRoleNotFoundFault as IamRoleNotFoundFault,
     InstanceQuotaExceededFault as InstanceQuotaExceededFault,
     InsufficientAvailableIPsInSubnetFault as InsufficientAvailableIPsInSubnetFault,
+    InsufficientCapacityFault as InsufficientCapacityFault,
     InsufficientDBClusterCapacityFault as InsufficientDBClusterCapacityFault,
     InsufficientDBInstanceCapacityFault as InsufficientDBInstanceCapacityFault,
     InsufficientStorageClusterCapacityFault as InsufficientStorageClusterCapacityFault,
@@ -527,13 +623,20 @@ from ._private.models_1 import (
     IntegrationError as IntegrationError,
     IntegrationNotFoundFault as IntegrationNotFoundFault,
     IntegrationQuotaExceededFault as IntegrationQuotaExceededFault,
+    IntegrationStatistics as IntegrationStatistics,
     IntegrationStatus as IntegrationStatus,
     InvalidBlueGreenDeploymentStateFault as InvalidBlueGreenDeploymentStateFault,
+    InvalidBranchSourceFault as InvalidBranchSourceFault,
+    InvalidBranchStateFault as InvalidBranchStateFault,
     InvalidCustomDBEngineVersionStateFault as InvalidCustomDBEngineVersionStateFault,
+    InvalidDataGroupStateFault as InvalidDataGroupStateFault,
     InvalidDBCapacityReservationStateFault as InvalidDBCapacityReservationStateFault,
     InvalidDBClusterAutomatedBackupStateFault as InvalidDBClusterAutomatedBackupStateFault,
     InvalidDBClusterCapacityFault as InvalidDBClusterCapacityFault,
     InvalidDBClusterEndpointStateFault as InvalidDBClusterEndpointStateFault,
+    InvalidDBClusterGroupAutomatedBackupStateFault as InvalidDBClusterGroupAutomatedBackupStateFault,
+    InvalidDBClusterGroupSnapshotStateFault as InvalidDBClusterGroupSnapshotStateFault,
+    InvalidDBClusterGroupStateFault as InvalidDBClusterGroupStateFault,
     InvalidDBClusterSnapshotStateFault as InvalidDBClusterSnapshotStateFault,
     InvalidDBClusterStateFault as InvalidDBClusterStateFault,
     InvalidDBInstanceAutomatedBackupStateFault as InvalidDBInstanceAutomatedBackupStateFault,
@@ -543,6 +646,9 @@ from ._private.models_1 import (
     InvalidDBProxyStateFault as InvalidDBProxyStateFault,
     InvalidDBSecurityGroupStateFault as InvalidDBSecurityGroupStateFault,
     InvalidDBShardGroupStateFault as InvalidDBShardGroupStateFault,
+)
+
+from ._private.models_2 import (
     InvalidDBSnapshotStateFault as InvalidDBSnapshotStateFault,
     InvalidDBSubnetGroupFault as InvalidDBSubnetGroupFault,
     InvalidDBSubnetGroupStateFault as InvalidDBSubnetGroupStateFault,
@@ -572,6 +678,11 @@ from ._private.models_1 import (
     MasterUserAuthenticationType as MasterUserAuthenticationType,
     MasterUserSecret as MasterUserSecret,
     MaxDBShardGroupLimitReached as MaxDBShardGroupLimitReached,
+    MemberClusterOverride as MemberClusterOverride,
+    MemberClusterOverrideDict as MemberClusterOverrideDict,
+    MemberClusterProvisioningConfiguration as MemberClusterProvisioningConfiguration,
+    MemberClusterProvisioningConfigurationDict as MemberClusterProvisioningConfigurationDict,
+    MembershipInterval as MembershipInterval,
     Metric as Metric,
     MetricQuery as MetricQuery,
     MetricReference as MetricReference,
@@ -590,12 +701,18 @@ from ._private.models_1 import (
     ModifyCustomDBEngineVersionInput as ModifyCustomDBEngineVersionInput,
     ModifyCustomDBEngineVersionInputDict as ModifyCustomDBEngineVersionInputDict,
     ModifyCustomDBEngineVersionOutput as ModifyCustomDBEngineVersionOutput,
+    ModifyDataGroupInput as ModifyDataGroupInput,
+    ModifyDataGroupInputDict as ModifyDataGroupInputDict,
+    ModifyDataGroupOutput as ModifyDataGroupOutput,
     ModifyDBCapacityReservationInput as ModifyDBCapacityReservationInput,
     ModifyDBCapacityReservationInputDict as ModifyDBCapacityReservationInputDict,
     ModifyDBCapacityReservationOutput as ModifyDBCapacityReservationOutput,
     ModifyDBClusterEndpointInput as ModifyDBClusterEndpointInput,
     ModifyDBClusterEndpointInputDict as ModifyDBClusterEndpointInputDict,
     ModifyDBClusterEndpointOutput as ModifyDBClusterEndpointOutput,
+    ModifyDBClusterGroupInput as ModifyDBClusterGroupInput,
+    ModifyDBClusterGroupInputDict as ModifyDBClusterGroupInputDict,
+    ModifyDBClusterGroupOutput as ModifyDBClusterGroupOutput,
     ModifyDBClusterInput as ModifyDBClusterInput,
     ModifyDBClusterInputDict as ModifyDBClusterInputDict,
     ModifyDBClusterOutput as ModifyDBClusterOutput,
@@ -650,11 +767,12 @@ from ._private.models_1 import (
     ModifyTenantDatabaseInput as ModifyTenantDatabaseInput,
     ModifyTenantDatabaseInputDict as ModifyTenantDatabaseInputDict,
     ModifyTenantDatabaseOutput as ModifyTenantDatabaseOutput,
+    MoveDataGroupInput as MoveDataGroupInput,
+    MoveDataGroupInputDict as MoveDataGroupInputDict,
+    MoveDataGroupOperation as MoveDataGroupOperation,
+    MoveDataGroupOutput as MoveDataGroupOutput,
     NetworkTypeNotSupported as NetworkTypeNotSupported,
     Option as Option,
-)
-
-from ._private.models_2 import (
     OptionConfiguration as OptionConfiguration,
     OptionConfigurationDict as OptionConfigurationDict,
     OptionGroup as OptionGroup,
@@ -678,6 +796,7 @@ from ._private.models_2 import (
     PerformanceInsightsMetricQuery as PerformanceInsightsMetricQuery,
     PerformanceIssueDetails as PerformanceIssueDetails,
     PointInTimeRestoreNotEnabledFault as PointInTimeRestoreNotEnabledFault,
+    PrimaryEndpoint as PrimaryEndpoint,
     ProcessorFeature as ProcessorFeature,
     ProcessorFeatureDict as ProcessorFeatureDict,
     PromoteReadReplicaDBClusterInput as PromoteReadReplicaDBClusterInput,
@@ -711,6 +830,9 @@ from ._private.models_2 import (
     RegisterDBProxyTargetsInput as RegisterDBProxyTargetsInput,
     RegisterDBProxyTargetsInputDict as RegisterDBProxyTargetsInputDict,
     RegisterDBProxyTargetsOutput as RegisterDBProxyTargetsOutput,
+    RemoveDBClusterFromDBClusterGroupInput as RemoveDBClusterFromDBClusterGroupInput,
+    RemoveDBClusterFromDBClusterGroupInputDict as RemoveDBClusterFromDBClusterGroupInputDict,
+    RemoveDBClusterFromDBClusterGroupOutput as RemoveDBClusterFromDBClusterGroupOutput,
     RemoveFromGlobalClusterInput as RemoveFromGlobalClusterInput,
     RemoveFromGlobalClusterInputDict as RemoveFromGlobalClusterInputDict,
     RemoveFromGlobalClusterOutput as RemoveFromGlobalClusterOutput,
@@ -747,6 +869,12 @@ from ._private.models_2 import (
     RestoreDBClusterFromSnapshotInput as RestoreDBClusterFromSnapshotInput,
     RestoreDBClusterFromSnapshotInputDict as RestoreDBClusterFromSnapshotInputDict,
     RestoreDBClusterFromSnapshotOutput as RestoreDBClusterFromSnapshotOutput,
+    RestoreDBClusterGroupFromSnapshotInput as RestoreDBClusterGroupFromSnapshotInput,
+    RestoreDBClusterGroupFromSnapshotInputDict as RestoreDBClusterGroupFromSnapshotInputDict,
+    RestoreDBClusterGroupFromSnapshotOutput as RestoreDBClusterGroupFromSnapshotOutput,
+    RestoreDBClusterGroupToPointInTimeInput as RestoreDBClusterGroupToPointInTimeInput,
+    RestoreDBClusterGroupToPointInTimeInputDict as RestoreDBClusterGroupToPointInTimeInputDict,
+    RestoreDBClusterGroupToPointInTimeOutput as RestoreDBClusterGroupToPointInTimeOutput,
     RestoreDBClusterToPointInTimeInput as RestoreDBClusterToPointInTimeInput,
     RestoreDBClusterToPointInTimeInputDict as RestoreDBClusterToPointInTimeInputDict,
     RestoreDBClusterToPointInTimeOutput as RestoreDBClusterToPointInTimeOutput,
@@ -760,9 +888,16 @@ from ._private.models_2 import (
     RestoreDBInstanceToPointInTimeInputDict as RestoreDBInstanceToPointInTimeInputDict,
     RestoreDBInstanceToPointInTimeOutput as RestoreDBInstanceToPointInTimeOutput,
     RestoreWindow as RestoreWindow,
+    ResyncIntegrationInput as ResyncIntegrationInput,
+    ResyncIntegrationInputDict as ResyncIntegrationInputDict,
+    ResyncIntegrationOutput as ResyncIntegrationOutput,
     RevokeDBSecurityGroupIngressInput as RevokeDBSecurityGroupIngressInput,
     RevokeDBSecurityGroupIngressInputDict as RevokeDBSecurityGroupIngressInputDict,
     RevokeDBSecurityGroupIngressOutput as RevokeDBSecurityGroupIngressOutput,
+    RoutingEndpointConfiguration as RoutingEndpointConfiguration,
+    RoutingEndpointConfigurationDict as RoutingEndpointConfigurationDict,
+    RoutingEndpointConfigurationInfo as RoutingEndpointConfigurationInfo,
+    RoutingEndpointStatus as RoutingEndpointStatus,
     ScalarReferenceDetails as ScalarReferenceDetails,
     ScalingConfiguration as ScalingConfiguration,
     ScalingConfigurationDict as ScalingConfigurationDict,
@@ -844,6 +979,9 @@ from ._private.models_2 import (
     TenantDatabase as TenantDatabase,
     TenantDatabaseAlreadyExistsFault as TenantDatabaseAlreadyExistsFault,
     TenantDatabaseNotFoundFault as TenantDatabaseNotFoundFault,
+)
+
+from ._private.models_3 import (
     TenantDatabasePendingModifiedValues as TenantDatabasePendingModifiedValues,
     TenantDatabaseQuotaExceededFault as TenantDatabaseQuotaExceededFault,
     Timezone as Timezone,
@@ -876,6 +1014,9 @@ class ServiceError(ModeledError):
     synthetic, implicit, and shared exception types.
     """
 
+ADD_DB_CLUSTER_TO_DB_CLUSTER_GROUP: APIOperation[
+    AddDBClusterToDBClusterGroupInput, AddDBClusterToDBClusterGroupOutput
+]
 ADD_ROLE_TO_DB_CLUSTER: APIOperation[AddRoleToDBClusterInput, AddRoleToDBClusterOutput]
 ADD_ROLE_TO_DB_INSTANCE: APIOperation[
     AddRoleToDBInstanceInput, AddRoleToDBInstanceOutput
@@ -909,15 +1050,23 @@ COPY_OPTION_GROUP: APIOperation[CopyOptionGroupInput, CopyOptionGroupOutput]
 CREATE_BLUE_GREEN_DEPLOYMENT: APIOperation[
     CreateBlueGreenDeploymentInput, CreateBlueGreenDeploymentOutput
 ]
+CREATE_BRANCH: APIOperation[CreateBranchInput, CreateBranchOutput]
 CREATE_CUSTOM_DB_ENGINE_VERSION: APIOperation[
     CreateCustomDBEngineVersionInput, CreateCustomDBEngineVersionOutput
 ]
+CREATE_DATA_GROUP: APIOperation[CreateDataGroupInput, CreateDataGroupOutput]
 CREATE_DB_CAPACITY_RESERVATION: APIOperation[
     CreateDBCapacityReservationInput, CreateDBCapacityReservationOutput
 ]
 CREATE_DB_CLUSTER: APIOperation[CreateDBClusterInput, CreateDBClusterOutput]
 CREATE_DB_CLUSTER_ENDPOINT: APIOperation[
     CreateDBClusterEndpointInput, CreateDBClusterEndpointOutput
+]
+CREATE_DB_CLUSTER_GROUP: APIOperation[
+    CreateDBClusterGroupInput, CreateDBClusterGroupOutput
+]
+CREATE_DB_CLUSTER_GROUP_SNAPSHOT: APIOperation[
+    CreateDBClusterGroupSnapshotInput, CreateDBClusterGroupSnapshotOutput
 ]
 CREATE_DB_CLUSTER_PARAMETER_GROUP: APIOperation[
     CreateDBClusterParameterGroupInput, CreateDBClusterParameterGroupOutput
@@ -956,15 +1105,26 @@ CREATE_TENANT_DATABASE: APIOperation[
 DELETE_BLUE_GREEN_DEPLOYMENT: APIOperation[
     DeleteBlueGreenDeploymentInput, DeleteBlueGreenDeploymentOutput
 ]
+DELETE_BRANCH: APIOperation[DeleteBranchInput, DeleteBranchOutput]
 DELETE_CUSTOM_DB_ENGINE_VERSION: APIOperation[
     DeleteCustomDBEngineVersionInput, DeleteCustomDBEngineVersionOutput
 ]
+DELETE_DATA_GROUP: APIOperation[DeleteDataGroupInput, DeleteDataGroupOutput]
 DELETE_DB_CLUSTER: APIOperation[DeleteDBClusterInput, DeleteDBClusterOutput]
 DELETE_DB_CLUSTER_AUTOMATED_BACKUP: APIOperation[
     DeleteDBClusterAutomatedBackupInput, DeleteDBClusterAutomatedBackupOutput
 ]
 DELETE_DB_CLUSTER_ENDPOINT: APIOperation[
     DeleteDBClusterEndpointInput, DeleteDBClusterEndpointOutput
+]
+DELETE_DB_CLUSTER_GROUP: APIOperation[
+    DeleteDBClusterGroupInput, DeleteDBClusterGroupOutput
+]
+DELETE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP: APIOperation[
+    DeleteDBClusterGroupAutomatedBackupInput, DeleteDBClusterGroupAutomatedBackupOutput
+]
+DELETE_DB_CLUSTER_GROUP_SNAPSHOT: APIOperation[
+    DeleteDBClusterGroupSnapshotInput, DeleteDBClusterGroupSnapshotOutput
 ]
 DELETE_DB_CLUSTER_PARAMETER_GROUP: APIOperation[
     DeleteDBClusterParameterGroupInput, DeleteDBClusterParameterGroupOutput
@@ -1009,9 +1169,14 @@ DESCRIBE_ACCOUNT_ATTRIBUTES: APIOperation[
 DESCRIBE_BLUE_GREEN_DEPLOYMENTS: APIOperation[
     DescribeBlueGreenDeploymentsInput, DescribeBlueGreenDeploymentsOutput
 ]
+DESCRIBE_BRANCHES: APIOperation[DescribeBranchesInput, DescribeBranchesOutput]
 DESCRIBE_CERTIFICATES: APIOperation[
     DescribeCertificatesInput, DescribeCertificatesOutput
 ]
+DESCRIBE_DATA_GROUP_RESTORE_WINDOWS: APIOperation[
+    DescribeDataGroupRestoreWindowsInput, DescribeDataGroupRestoreWindowsOutput
+]
+DESCRIBE_DATA_GROUPS: APIOperation[DescribeDataGroupsInput, DescribeDataGroupsOutput]
 DESCRIBE_DB_CAPACITY_RESERVATIONS: APIOperation[
     DescribeDBCapacityReservationsInput, DescribeDBCapacityReservationsOutput
 ]
@@ -1024,6 +1189,20 @@ DESCRIBE_DB_CLUSTER_BACKTRACKS: APIOperation[
 DESCRIBE_DB_CLUSTER_ENDPOINTS: APIOperation[
     DescribeDBClusterEndpointsInput, DescribeDBClusterEndpointsOutput
 ]
+DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_MEMBERS: APIOperation[
+    DescribeDBClusterGroupAutomatedBackupMembersInput,
+    DescribeDBClusterGroupAutomatedBackupMembersOutput,
+]
+DESCRIBE_DB_CLUSTER_GROUP_AUTOMATED_BACKUPS: APIOperation[
+    DescribeDBClusterGroupAutomatedBackupsInput,
+    DescribeDBClusterGroupAutomatedBackupsOutput,
+]
+DESCRIBE_DB_CLUSTER_GROUPS: APIOperation[
+    DescribeDBClusterGroupsInput, DescribeDBClusterGroupsOutput
+]
+DESCRIBE_DB_CLUSTER_GROUP_SNAPSHOTS: APIOperation[
+    DescribeDBClusterGroupSnapshotsInput, DescribeDBClusterGroupSnapshotsOutput
+]
 DESCRIBE_DB_CLUSTER_PARAMETER_GROUPS: APIOperation[
     DescribeDBClusterParameterGroupsInput, DescribeDBClusterParameterGroupsOutput
 ]
@@ -1033,6 +1212,9 @@ DESCRIBE_DB_CLUSTER_PARAMETERS: APIOperation[
 DESCRIBE_DB_CLUSTERS: APIOperation[DescribeDBClustersInput, DescribeDBClustersOutput]
 DESCRIBE_DB_CLUSTER_SNAPSHOT_ATTRIBUTES: APIOperation[
     DescribeDBClusterSnapshotAttributesInput, DescribeDBClusterSnapshotAttributesOutput
+]
+DESCRIBE_DB_CLUSTER_SNAPSHOT_DATA_GROUPS: APIOperation[
+    DescribeDBClusterSnapshotDataGroupsInput, DescribeDBClusterSnapshotDataGroupsOutput
 ]
 DESCRIBE_DB_CLUSTER_SNAPSHOTS: APIOperation[
     DescribeDBClusterSnapshotsInput, DescribeDBClusterSnapshotsOutput
@@ -1159,12 +1341,16 @@ MODIFY_CURRENT_DB_CLUSTER_CAPACITY: APIOperation[
 MODIFY_CUSTOM_DB_ENGINE_VERSION: APIOperation[
     ModifyCustomDBEngineVersionInput, ModifyCustomDBEngineVersionOutput
 ]
+MODIFY_DATA_GROUP: APIOperation[ModifyDataGroupInput, ModifyDataGroupOutput]
 MODIFY_DB_CAPACITY_RESERVATION: APIOperation[
     ModifyDBCapacityReservationInput, ModifyDBCapacityReservationOutput
 ]
 MODIFY_DB_CLUSTER: APIOperation[ModifyDBClusterInput, ModifyDBClusterOutput]
 MODIFY_DB_CLUSTER_ENDPOINT: APIOperation[
     ModifyDBClusterEndpointInput, ModifyDBClusterEndpointOutput
+]
+MODIFY_DB_CLUSTER_GROUP: APIOperation[
+    ModifyDBClusterGroupInput, ModifyDBClusterGroupOutput
 ]
 MODIFY_DB_CLUSTER_PARAMETER_GROUP: APIOperation[
     ModifyDBClusterParameterGroupInput, ModifyDBClusterParameterGroupOutput
@@ -1203,6 +1389,7 @@ MODIFY_OPTION_GROUP: APIOperation[ModifyOptionGroupInput, ModifyOptionGroupOutpu
 MODIFY_TENANT_DATABASE: APIOperation[
     ModifyTenantDatabaseInput, ModifyTenantDatabaseOutput
 ]
+MOVE_DATA_GROUP: APIOperation[MoveDataGroupInput, MoveDataGroupOutput]
 PROMOTE_READ_REPLICA: APIOperation[PromoteReadReplicaInput, PromoteReadReplicaOutput]
 PROMOTE_READ_REPLICA_DB_CLUSTER: APIOperation[
     PromoteReadReplicaDBClusterInput, PromoteReadReplicaDBClusterOutput
@@ -1215,6 +1402,9 @@ REBOOT_DB_INSTANCE: APIOperation[RebootDBInstanceInput, RebootDBInstanceOutput]
 REBOOT_DB_SHARD_GROUP: APIOperation[RebootDBShardGroupInput, RebootDBShardGroupOutput]
 REGISTER_DB_PROXY_TARGETS: APIOperation[
     RegisterDBProxyTargetsInput, RegisterDBProxyTargetsOutput
+]
+REMOVE_DB_CLUSTER_FROM_DB_CLUSTER_GROUP: APIOperation[
+    RemoveDBClusterFromDBClusterGroupInput, RemoveDBClusterFromDBClusterGroupOutput
 ]
 REMOVE_FROM_GLOBAL_CLUSTER: APIOperation[
     RemoveFromGlobalClusterInput, RemoveFromGlobalClusterOutput
@@ -1244,6 +1434,12 @@ RESTORE_DB_CLUSTER_FROM_S3: APIOperation[
 RESTORE_DB_CLUSTER_FROM_SNAPSHOT: APIOperation[
     RestoreDBClusterFromSnapshotInput, RestoreDBClusterFromSnapshotOutput
 ]
+RESTORE_DB_CLUSTER_GROUP_FROM_SNAPSHOT: APIOperation[
+    RestoreDBClusterGroupFromSnapshotInput, RestoreDBClusterGroupFromSnapshotOutput
+]
+RESTORE_DB_CLUSTER_GROUP_TO_POINT_IN_TIME: APIOperation[
+    RestoreDBClusterGroupToPointInTimeInput, RestoreDBClusterGroupToPointInTimeOutput
+]
 RESTORE_DB_CLUSTER_TO_POINT_IN_TIME: APIOperation[
     RestoreDBClusterToPointInTimeInput, RestoreDBClusterToPointInTimeOutput
 ]
@@ -1256,6 +1452,7 @@ RESTORE_DB_INSTANCE_FROM_S3: APIOperation[
 RESTORE_DB_INSTANCE_TO_POINT_IN_TIME: APIOperation[
     RestoreDBInstanceToPointInTimeInput, RestoreDBInstanceToPointInTimeOutput
 ]
+RESYNC_INTEGRATION: APIOperation[ResyncIntegrationInput, ResyncIntegrationOutput]
 REVOKE_DB_SECURITY_GROUP_INGRESS: APIOperation[
     RevokeDBSecurityGroupIngressInput, RevokeDBSecurityGroupIngressOutput
 ]

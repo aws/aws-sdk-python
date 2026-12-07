@@ -20,9 +20,7 @@ _Q = "Quantity"
 _smi = "smithy.api#required"
 _I = "Items"
 _E = "Enabled"
-_ATS = "ActiveTrustedSigners"
 _A = "Aliases"
-_St = "Status"
 _Id = "Id"
 _N = "Name"
 _LMT = "LastModifiedTime"
@@ -49,17 +47,19 @@ _HC = "HeadersConfig"
 _CC = "CookiesConfig"
 _QSC = "QueryStringsConfig"
 _Comm = "Comment"
+_Di = "Disabled"
 _CR = "CallerReference"
 _Pre = "Prefix"
-_DN = "DomainName"
 _PC = "PriceClass"
 _L = "Location"
 _Lo = "Logging"
 _ARN = "ARN"
 _sP = "smithy.api#httpPayload"
 _Va = "Value"
-_DIi = "DistributionId"
+_DI = "DistributionId"
 _PK = "PublicKey"
+_RMSS = "RealtimeMetricsSubscriptionStatus"
+_RMSC = "RealtimeMetricsSubscriptionConfig"
 _MS = "MonitoringSubscription"
 _CMSI = "CreateMonitoringSubscriptionInput"
 _cCMSR = "com.amazonaws.cloudfront#CreateMonitoringSubscriptionRequest"
@@ -218,7 +218,7 @@ _TMRHIRHP = "TooManyRemoveHeadersInResponseHeadersPolicy"
 _TMRHP = "TooManyResponseHeadersPolicies"
 _CRHP = "CreateResponseHeadersPolicy"
 _SLC = "StreamingLoggingConfig"
-_SO = "S3Origin"
+_SOr = "S3Origin"
 _SDC = "StreamingDistributionConfig"
 _CSDI = "CreateStreamingDistributionInput"
 _cCSDR = "com.amazonaws.cloudfront#CreateStreamingDistributionRequest"
@@ -226,16 +226,44 @@ _SD = "StreamingDistribution"
 _CSDO = "CreateStreamingDistributionOutput"
 _cCSDRo = "com.amazonaws.cloudfront#CreateStreamingDistributionResult"
 _CSD = "CreateStreamingDistribution"
+_NSOAC = "NoSuchOriginAccessControl"
+
+REALTIME_METRICS_SUBSCRIPTION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _RMSS,
+    0,
+    (_E, _Di),
+    ((-1, {_sV: _E}), (-1, {_sV: _Di})),
+)
+
+REALTIME_METRICS_SUBSCRIPTION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RMSC,
+    0,
+    (_RMSS,),
+    ((REALTIME_METRICS_SUBSCRIPTION_STATUS, 1),),
+)
+
+MONITORING_SUBSCRIPTION: StaticSchema = (
+    18,
+    n0,
+    _MS,
+    0,
+    (_RMSC,),
+    ((REALTIME_METRICS_SUBSCRIPTION_CONFIG, 0),),
+)
 
 CREATE_MONITORING_SUBSCRIPTION_INPUT: StaticSchema = (
     18,
     n0,
     _CMSI,
     {_sSI: _cCMSR, _smit: None},
-    (_DIi, _MS),
+    (_DI, _MS),
     (
         (lambda: schemas.STRING, 9),
-        (lambda: schemas.MONITORING_SUBSCRIPTION, {_sN: _MS, _smi: None, _sP: None}),
+        (MONITORING_SUBSCRIPTION, {_sN: _MS, _smi: None, _sP: None}),
     ),
 )
 
@@ -245,7 +273,7 @@ CREATE_MONITORING_SUBSCRIPTION_OUTPUT: StaticSchema = (
     _CMSO,
     {_sSI: _cCMSRo, _smith: None},
     (_MS,),
-    ((lambda: schemas.MONITORING_SUBSCRIPTION, 16),),
+    ((MONITORING_SUBSCRIPTION, 16),),
 )
 
 CREATE_MONITORING_SUBSCRIPTION: StaticOperationSchema = (
@@ -1115,7 +1143,7 @@ STREAMING_DISTRIBUTION_CONFIG: StaticSchema = (
     n0,
     _SDC,
     0,
-    (_CR, _SO, _A, _Comm, _Lo, _TS, _PC, _E),
+    (_CR, _SOr, _A, _Comm, _Lo, _TS, _PC, _E),
     (
         (lambda: schemas.STRING, 1),
         (lambda: schemas.S3_ORIGIN, 1),
@@ -1144,7 +1172,7 @@ CREATE_STREAMING_DISTRIBUTION_OUTPUT: StaticSchema = (
     {_sSI: _cCSDRo, _smith: None},
     (_SD, _L, _ET),
     (
-        (lambda: STREAMING_DISTRIBUTION, 16),
+        (lambda: schemas.STREAMING_DISTRIBUTION, 16),
         (lambda: schemas.STRING, {_sH: _L}),
         (lambda: schemas.STRING, {_sH: _ET}),
     ),
@@ -1178,19 +1206,11 @@ CREATE_STREAMING_DISTRIBUTION: StaticOperationSchema = (
     ),
 )
 
-STREAMING_DISTRIBUTION: StaticSchema = (
+NO_SUCH_ORIGIN_ACCESS_CONTROL: StaticSchema = (
     18,
     n0,
-    _SD,
-    0,
-    (_Id, _ARN, _St, _LMT, _DN, _ATS, _SDC),
-    (
-        (lambda: schemas.STRING, 1),
-        (lambda: schemas.STRING, 1),
-        (lambda: schemas.STRING, 1),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.STRING, 1),
-        (lambda: schemas.ACTIVE_TRUSTED_SIGNERS, 1),
-        (STREAMING_DISTRIBUTION_CONFIG, 1),
-    ),
+    _NSOAC,
+    {_sm: _c, _sE: 404},
+    (_Me,),
+    ((lambda: schemas.STRING, 0),),
 )

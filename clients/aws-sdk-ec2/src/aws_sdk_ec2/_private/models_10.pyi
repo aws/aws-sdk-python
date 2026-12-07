@@ -4,15 +4,24 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    AdditionalDetail,
     AddressAttribute,
+    AlternatePathHint,
+    AnalysisAclRule,
+    AnalysisComponent,
+    AnalysisPacketHeader,
+    AnalysisRouteTableRoute,
+    AnalysisSecurityGroupRule,
+    AnalysisTransitGatewayPolicyTableEntry,
     AsnAuthorizationContext,
     AsnAuthorizationContextDict,
+    AttachmentEnaSrdSpecification,
     BlockDeviceMapping,
     BlockDeviceMappingDict,
     Byoasn,
@@ -20,28 +29,25 @@ from ..models import (
     CapacityBlock,
     CapacityBlockExtension,
     CapacityReservation,
-    CapacityReservationSpecification,
-    CapacityReservationSpecificationDict,
+    CapacityReservationOptions,
+    CapacityReservationOptionsRequest,
+    CapacityReservationOptionsRequestDict,
     CidrAuthorizationContext,
     CidrAuthorizationContextDict,
-    ClientVpnAuthorizationRuleStatus,
-    CpuOptionsRequest,
-    CpuOptionsRequestDict,
-    CreditSpecification,
+    ConnectionTrackingConfiguration,
     CreditSpecificationRequest,
     CreditSpecificationRequestDict,
     ElasticGpuSpecification,
     ElasticGpuSpecificationDict,
-    ElasticGpuSpecificationResponse,
-    ElasticInferenceAccelerator,
-    ElasticInferenceAcceleratorDict,
-    EnclaveOptionsRequest,
-    EnclaveOptionsRequestDict,
+    Explanation,
+    FilterPortRange,
+    FirewallStatefulRule,
+    FirewallStatelessRule,
     FleetCapacityReservationTargetRequest,
     FleetCapacityReservationTargetRequestDict,
+    FlexCostAllocationCidrRangeSpecifications,
+    FlexCostAllocationCidrRangeSpecificationsDict,
     GroupIdentifier,
-    HibernationOptionsRequest,
-    HibernationOptionsRequestDict,
     IamInstanceProfileAssociation,
     IamInstanceProfileSpecification,
     IamInstanceProfileSpecificationDict,
@@ -52,97 +58,61 @@ from ..models import (
     ImageCriterionRequestDict,
     Instance,
     InstanceCount,
-    InstanceIpv6Address,
-    InstanceIpv6AddressDict,
-    InstanceMaintenanceOptionsRequest,
-    InstanceMaintenanceOptionsRequestDict,
-    InstanceMarketOptionsRequest,
-    InstanceMarketOptionsRequestDict,
-    InstanceMetadataOptionsRequest,
-    InstanceMetadataOptionsRequestDict,
     InstanceNetworkInterfaceSpecification,
     InstanceNetworkInterfaceSpecificationDict,
-    InstanceNetworkPerformanceOptionsRequest,
-    InstanceNetworkPerformanceOptionsRequestDict,
-    InstanceRequirements,
     InstanceRequirementsRequest,
     InstanceRequirementsRequestDict,
-    InstanceSecondaryInterfaceSpecificationRequest,
-    InstanceSecondaryInterfaceSpecificationRequestDict,
     InstanceTagNotificationAttribute,
     InstanceTypeSpecificationRequest,
     InstanceTypeSpecificationRequestDict,
-    IpPermission,
-    IpPermissionDict,
     IpamCidrAuthorizationContext,
     IpamCidrAuthorizationContextDict,
     IpamPoolCidr,
-    LaunchTemplateBlockDeviceMapping,
+    Ipv4PrefixSpecification,
+    Ipv6PrefixSpecification,
     LaunchTemplateBlockDeviceMappingRequest,
     LaunchTemplateBlockDeviceMappingRequestDict,
     LaunchTemplateCapacityReservationSpecificationRequest,
     LaunchTemplateCapacityReservationSpecificationRequestDict,
-    LaunchTemplateCapacityReservationSpecificationResponse,
-    LaunchTemplateCpuOptions,
     LaunchTemplateCpuOptionsRequest,
     LaunchTemplateCpuOptionsRequestDict,
     LaunchTemplateElasticInferenceAccelerator,
     LaunchTemplateElasticInferenceAcceleratorDict,
-    LaunchTemplateElasticInferenceAcceleratorResponse,
-    LaunchTemplateEnclaveOptions,
     LaunchTemplateEnclaveOptionsRequest,
     LaunchTemplateEnclaveOptionsRequestDict,
-    LaunchTemplateHibernationOptions,
     LaunchTemplateHibernationOptionsRequest,
     LaunchTemplateHibernationOptionsRequestDict,
-    LaunchTemplateIamInstanceProfileSpecification,
     LaunchTemplateIamInstanceProfileSpecificationRequest,
     LaunchTemplateIamInstanceProfileSpecificationRequestDict,
-    LaunchTemplateInstanceMaintenanceOptions,
     LaunchTemplateInstanceMaintenanceOptionsRequest,
     LaunchTemplateInstanceMaintenanceOptionsRequestDict,
-    LaunchTemplateInstanceMarketOptions,
     LaunchTemplateInstanceMarketOptionsRequest,
     LaunchTemplateInstanceMarketOptionsRequestDict,
-    LaunchTemplateInstanceMetadataOptions,
     LaunchTemplateInstanceMetadataOptionsRequest,
     LaunchTemplateInstanceMetadataOptionsRequestDict,
-    LaunchTemplateInstanceNetworkInterfaceSpecification,
     LaunchTemplateInstanceNetworkInterfaceSpecificationRequest,
     LaunchTemplateInstanceNetworkInterfaceSpecificationRequestDict,
-    LaunchTemplateInstanceSecondaryInterfaceSpecification,
     LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest,
     LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestDict,
-    LaunchTemplateLicenseConfiguration,
     LaunchTemplateLicenseConfigurationRequest,
     LaunchTemplateLicenseConfigurationRequestDict,
-    LaunchTemplateNetworkPerformanceOptions,
     LaunchTemplateNetworkPerformanceOptionsRequest,
     LaunchTemplateNetworkPerformanceOptionsRequestDict,
-    LaunchTemplatePlacement,
     LaunchTemplatePlacementRequest,
     LaunchTemplatePlacementRequestDict,
-    LaunchTemplatePrivateDnsNameOptions,
     LaunchTemplatePrivateDnsNameOptionsRequest,
     LaunchTemplatePrivateDnsNameOptionsRequestDict,
-    LaunchTemplateSpecification,
-    LaunchTemplateSpecificationDict,
-    LaunchTemplateTagSpecification,
     LaunchTemplateTagSpecificationRequest,
     LaunchTemplateTagSpecificationRequestDict,
-    LaunchTemplatesMonitoring,
     LaunchTemplatesMonitoringRequest,
     LaunchTemplatesMonitoringRequestDict,
-    LicenseConfigurationRequest,
-    LicenseConfigurationRequestDict,
-    ManagedPrefixList,
-    OperatorRequest,
-    OperatorRequestDict,
-    OperatorResponse,
-    Placement,
-    PlacementDict,
-    ScheduledInstancesLaunchSpecification,
-    ScheduledInstancesLaunchSpecificationDict,
+    ResourceStatement,
+    ResourceStatementRequest,
+    ResourceStatementRequestDict,
+    RouteTableAssociationState,
+    RunInstancesMonitoringEnabled,
+    RunInstancesMonitoringEnabledDict,
+    ScheduledInstance,
     SpotFleetRequestConfigData,
     SpotFleetRequestConfigDataDict,
     SpotInstanceRequest,
@@ -151,16 +121,1856 @@ from ..models import (
     Tag,
     TagSpecification,
     TagSpecificationDict,
+    TransitGatewayAttachment,
     TransitGatewayClientVpnAttachment,
     TransitGatewayMulticastDomainAssociations,
     TransitGatewayMulticastRegisteredGroupMembers,
     TransitGatewayMulticastRegisteredGroupSources,
     TransitGatewayPeeringAttachment,
     TransitGatewayRoute,
+    TransitGatewayRouteTableRoute,
     TransitGatewayVpcAttachment,
     UnsuccessfulItem,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class NetworkInsightsAnalysis(_SerdeShape):
+    """Describes a network insights analysis."""
+
+    network_insights_analysis_id: str | None = ...
+    """The ID of the network insights analysis."""
+    network_insights_analysis_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the network insights analysis."""
+    network_insights_path_id: str | None = ...
+    """The ID of the path."""
+    additional_accounts: list[str] | None = ...
+    """The member accounts that contain resources that the path can traverse."""
+    filter_in_arns: list[str] | None = ...
+    """
+    The Amazon Resource Names (ARN) of the resources that the path must
+    traverse.
+    """
+    filter_out_arns: list[str] | None = ...
+    """
+    The Amazon Resource Names (ARN) of the resources that the path must
+    ignore.
+    """
+    start_date: datetime | None = ...
+    """The time the analysis started."""
+    status: str | None = ...
+    """The status of the network insights analysis."""
+    status_message: str | None = ...
+    """The status message, if the status is `failed`."""
+    warning_message: str | None = ...
+    """The warning message."""
+    network_path_found: bool | None = ...
+    """Indicates whether the destination is reachable from the source."""
+    forward_path_components: list[PathComponent] | None = ...
+    """The components in the path from source to destination."""
+    return_path_components: list[PathComponent] | None = ...
+    """The components in the path from destination to source."""
+    explanations: list[Explanation] | None = ...
+    """
+    The explanations. For more information, see [Reachability Analyzer
+    explanation
+    codes](https://docs.aws.amazon.com/vpc/latest/reachability/explanation-codes.html).
+    """
+    alternate_path_hints: list[AlternatePathHint] | None = ...
+    """Potential intermediate components."""
+    suggested_accounts: list[str] | None = ...
+    """Potential intermediate accounts."""
+    tags: list[Tag] | None = ...
+    """The tags."""
+
+@dataclass(kw_only=True)
+class NetworkInsightsPath(_SerdeShape):
+    """Describes a path."""
+
+    network_insights_path_id: str | None = ...
+    """The ID of the path."""
+    network_insights_path_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the path."""
+    created_date: datetime | None = ...
+    """The time stamp when the path was created."""
+    source: str | None = ...
+    """The ID of the source."""
+    destination: str | None = ...
+    """The ID of the destination."""
+    source_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the source."""
+    destination_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the destination."""
+    source_ip: str | None = ...
+    """The IP address of the source."""
+    destination_ip: str | None = ...
+    """The IP address of the destination."""
+    protocol: str | None = ...
+    """The protocol."""
+    destination_port: int | None = ...
+    """The destination port."""
+    tags: list[Tag] | None = ...
+    """The tags associated with the path."""
+    filter_at_source: PathFilter | None = ...
+    """
+    Scopes the analysis to network paths that match specific filters at the
+    source.
+    """
+    filter_at_destination: PathFilter | None = ...
+    """
+    Scopes the analysis to network paths that match specific filters at the
+    destination.
+    """
+
+@dataclass(kw_only=True)
+class NetworkInterface(_SerdeShape):
+    """Describes a network interface."""
+
+    association: NetworkInterfaceAssociation | None = ...
+    """
+    The association information for an Elastic IP address (IPv4) associated
+    with the network interface.
+    """
+    attachment: NetworkInterfaceAttachment | None = ...
+    """The network interface attachment."""
+    availability_zone: str | None = ...
+    """The Availability Zone."""
+    connection_tracking_configuration: ConnectionTrackingConfiguration | None = ...
+    """
+    A security group connection tracking configuration that enables you to
+    set the timeout for connection tracking on an Elastic network interface.
+    For more information, see [Connection tracking
+    timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts)
+    in the *Amazon EC2 User Guide*.
+    """
+    description: str | None = ...
+    """A description."""
+    groups: list[GroupIdentifier] | None = ...
+    """Any security groups for the network interface."""
+    interface_type: str | None = ...
+    """The type of network interface."""
+    ipv6_addresses: list[NetworkInterfaceIpv6Address] | None = ...
+    """The IPv6 addresses associated with the network interface."""
+    mac_address: str | None = ...
+    """The MAC address."""
+    network_interface_id: str | None = ...
+    """The ID of the network interface."""
+    outpost_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the Outpost."""
+    owner_id: str | None = ...
+    """
+    The Amazon Web Services account ID of the owner of the network
+    interface.
+    """
+    private_dns_name: str | None = ...
+    """
+    The private hostname. For more information, see [EC2 instance hostnames,
+    DNS names, and
+    domains](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html)
+    in the *Amazon EC2 User Guide*.
+    """
+    public_dns_name: str | None = ...
+    """
+    A public hostname. For more information, see [EC2 instance hostnames,
+    DNS names, and
+    domains](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html)
+    in the *Amazon EC2 User Guide*.
+    """
+    public_ip_dns_name_options: PublicIpDnsNameOptions | None = ...
+    """
+    Public hostname type options. For more information, see [EC2 instance
+    hostnames, DNS names, and
+    domains](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html)
+    in the *Amazon EC2 User Guide*.
+    """
+    private_ip_address: str | None = ...
+    """The IPv4 address of the network interface within the subnet."""
+    private_ip_addresses: list[NetworkInterfacePrivateIpAddress] | None = ...
+    """The private IPv4 addresses associated with the network interface."""
+    ipv4_prefixes: list[Ipv4PrefixSpecification] | None = ...
+    """The IPv4 prefixes that are assigned to the network interface."""
+    ipv6_prefixes: list[Ipv6PrefixSpecification] | None = ...
+    """The IPv6 prefixes that are assigned to the network interface."""
+    requester_id: str | None = ...
+    """
+    The alias or Amazon Web Services account ID of the principal or service
+    that created the network interface.
+    """
+    requester_managed: bool | None = ...
+    """
+    Indicates whether the network interface is being managed by Amazon Web
+    Services.
+    """
+    source_dest_check: bool | None = ...
+    """Indicates whether source/destination checking is enabled."""
+    status: str | None = ...
+    """The status of the network interface."""
+    subnet_id: str | None = ...
+    """The ID of the subnet."""
+    tag_set: list[Tag] | None = ...
+    """Any tags assigned to the network interface."""
+    vpc_id: str | None = ...
+    """The ID of the VPC."""
+    deny_all_igw_traffic: bool | None = ...
+    """
+    Indicates whether a network interface with an IPv6 address is
+    unreachable from the public internet. If the value is `true`, inbound
+    traffic from the internet is dropped and you cannot assign an elastic IP
+    address to the network interface. The network interface is reachable
+    from peered VPCs and resources connected through a transit gateway,
+    including on-premises networks.
+    """
+    ipv6_native: bool | None = ...
+    """Indicates whether this is an IPv6 only network interface."""
+    ipv6_address: str | None = ...
+    """The IPv6 globally unique address associated with the network interface."""
+    operator: OperatorResponse | None = ...
+    """The service provider that manages the network interface."""
+    associated_subnets: list[str] | None = ...
+    """The subnets associated with this network interface."""
+    availability_zone_id: str | None = ...
+    """The ID of the Availability Zone."""
+
+@dataclass(kw_only=True)
+class NetworkInterfaceAssociation(_SerdeShape):
+    """
+    Describes association information for an Elastic IP address (IPv4 only),
+    or a Carrier IP address (for a network interface which resides in a
+    subnet in a Wavelength Zone).
+    """
+
+    allocation_id: str | None = ...
+    """The allocation ID."""
+    association_id: str | None = ...
+    """The association ID."""
+    ip_owner_id: str | None = ...
+    """The ID of the Elastic IP address owner."""
+    public_dns_name: str | None = ...
+    """The public DNS name."""
+    public_ip: str | None = ...
+    """The address of the Elastic IP address bound to the network interface."""
+    customer_owned_ip: str | None = ...
+    """The customer-owned IP address associated with the network interface."""
+    carrier_ip: str | None = ...
+    """
+    The carrier IP address associated with the network interface.
+
+    This option is only available when the network interface is in a subnet
+    which is associated with a Wavelength Zone.
+    """
+
+@dataclass(kw_only=True)
+class NetworkInterfaceAttachment(_SerdeShape):
+    """Describes a network interface attachment."""
+
+    attach_time: datetime | None = ...
+    """The timestamp indicating when the attachment initiated."""
+    attachment_id: str | None = ...
+    """The ID of the network interface attachment."""
+    delete_on_termination: bool | None = ...
+    """
+    Indicates whether the network interface is deleted when the instance is
+    terminated.
+    """
+    device_index: int | None = ...
+    """The device index of the network interface attachment on the instance."""
+    network_card_index: int | None = ...
+    """The index of the network card."""
+    instance_id: str | None = ...
+    """The ID of the instance."""
+    instance_owner_id: str | None = ...
+    """The Amazon Web Services account ID of the owner of the instance."""
+    status: str | None = ...
+    """The attachment state."""
+    ena_srd_specification: AttachmentEnaSrdSpecification | None = ...
+    """
+    Configures ENA Express for the network interface that this action
+    attaches to the instance.
+    """
+    ena_queue_count: int | None = ...
+    """The number of ENA queues created with the instance."""
+
+@dataclass(kw_only=True)
+class NetworkInterfaceAttachmentChanges(_SerdeShape):
+    """Describes an attachment change."""
+
+    default_ena_queue_count: bool | None = ...
+    """The default number of the ENA queues."""
+    ena_queue_count: int | None = ...
+    """The number of ENA queues to be created with the instance."""
+    attachment_id: str | None = ...
+    """The ID of the network interface attachment."""
+    delete_on_termination: bool | None = ...
+    """
+    Indicates whether the network interface is deleted when the instance is
+    terminated.
+    """
+
+class NetworkInterfaceAttachmentChangesDict(TypedDict, total=False):
+    """Dictionary form of `NetworkInterfaceAttachmentChanges`."""
+
+    default_ena_queue_count: bool | None
+    """The default number of the ENA queues."""
+    ena_queue_count: int | None
+    """The number of ENA queues to be created with the instance."""
+    attachment_id: str | None
+    """The ID of the network interface attachment."""
+    delete_on_termination: bool | None
+    """
+    Indicates whether the network interface is deleted when the instance is
+    terminated.
+    """
+
+class NetworkInterfaceAttribute(UnknownEnumMixin, StrEnum):
+    DESCRIPTION = "description"
+    GROUP_SET = "groupSet"
+    SOURCE_DEST_CHECK = "sourceDestCheck"
+    ATTACHMENT = "attachment"
+    ASSOCIATE_PUBLIC_IP_ADDRESS = "associatePublicIpAddress"
+
+@dataclass(kw_only=True)
+class NetworkInterfaceCount(_SerdeShape):
+    """The minimum and maximum number of network interfaces."""
+
+    min: int | None = ...
+    """
+    The minimum number of network interfaces. If this parameter is not
+    specified, there is no minimum limit.
+    """
+    max: int | None = ...
+    """
+    The maximum number of network interfaces. If this parameter is not
+    specified, there is no maximum limit.
+    """
+
+class NetworkInterfaceCountDict(TypedDict, total=False):
+    """Dictionary form of `NetworkInterfaceCount`."""
+
+    min: int | None
+    """
+    The minimum number of network interfaces. If this parameter is not
+    specified, there is no minimum limit.
+    """
+    max: int | None
+    """
+    The maximum number of network interfaces. If this parameter is not
+    specified, there is no maximum limit.
+    """
+
+@dataclass(kw_only=True)
+class NetworkInterfaceCountRequest(_SerdeShape):
+    """The minimum and maximum number of network interfaces."""
+
+    min: int | None = ...
+    """
+    The minimum number of network interfaces. To specify no minimum limit,
+    omit this parameter.
+    """
+    max: int | None = ...
+    """
+    The maximum number of network interfaces. To specify no maximum limit,
+    omit this parameter.
+    """
+
+class NetworkInterfaceCountRequestDict(TypedDict, total=False):
+    """Dictionary form of `NetworkInterfaceCountRequest`."""
+
+    min: int | None
+    """
+    The minimum number of network interfaces. To specify no minimum limit,
+    omit this parameter.
+    """
+    max: int | None
+    """
+    The maximum number of network interfaces. To specify no maximum limit,
+    omit this parameter.
+    """
+
+class NetworkInterfaceCreationType(UnknownEnumMixin, StrEnum):
+    EFA = "efa"
+    EFA_ONLY = "efa-only"
+    BRANCH = "branch"
+    TRUNK = "trunk"
+
+@dataclass(kw_only=True)
+class NetworkInterfaceIpv6Address(_SerdeShape):
+    """Describes an IPv6 address associated with a network interface."""
+
+    ipv6_address: str | None = ...
+    """The IPv6 address."""
+    public_ipv6_dns_name: str | None = ...
+    """
+    An IPv6-enabled public hostname for a network interface. Requests from
+    within the VPC or from the internet resolve to the IPv6 GUA of the
+    network interface. For more information, see [EC2 instance hostnames,
+    DNS names, and
+    domains](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html)
+    in the *Amazon EC2 User Guide*.
+    """
+    is_primary_ipv6: bool | None = ...
+    """
+    Determines if an IPv6 address associated with a network interface is the
+    primary IPv6 address. When you enable an IPv6 GUA address to be a
+    primary IPv6, the first IPv6 GUA will be made the primary IPv6 address
+    until the instance is terminated or the network interface is detached.
+    For more information, see
+    [ModifyNetworkInterfaceAttribute](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyNetworkInterfaceAttribute.html).
+    """
+
+@dataclass(kw_only=True)
+class NetworkInterfacePermission(_SerdeShape):
+    """Describes a permission for a network interface."""
+
+    network_interface_permission_id: str | None = ...
+    """The ID of the network interface permission."""
+    network_interface_id: str | None = ...
+    """The ID of the network interface."""
+    aws_account_id: str | None = ...
+    """The Amazon Web Services account ID."""
+    aws_service: str | None = ...
+    """The Amazon Web Services service."""
+    permission: str | None = ...
+    """The type of permission."""
+    permission_state: NetworkInterfacePermissionState | None = ...
+    """Information about the state of the permission."""
+
+@dataclass(kw_only=True)
+class NetworkInterfacePermissionState(_SerdeShape):
+    """Describes the state of a network interface permission."""
+
+    state: str | None = ...
+    """The state of the permission."""
+    status_message: str | None = ...
+    """A status message, if applicable."""
+
+class NetworkInterfacePermissionStateCode(UnknownEnumMixin, StrEnum):
+    PENDING = "pending"
+    GRANTED = "granted"
+    REVOKING = "revoking"
+    REVOKED = "revoked"
+
+@dataclass(kw_only=True)
+class NetworkInterfacePrivateIpAddress(_SerdeShape):
+    """Describes the private IPv4 address of a network interface."""
+
+    association: NetworkInterfaceAssociation | None = ...
+    """
+    The association information for an Elastic IP address (IPv4) associated
+    with the network interface.
+    """
+    primary: bool | None = ...
+    """
+    Indicates whether this IPv4 address is the primary private IPv4 address
+    of the network interface.
+    """
+    private_dns_name: str | None = ...
+    """The private DNS name."""
+    private_ip_address: str | None = ...
+    """The private IPv4 address."""
+
+class NetworkInterfaceStatus(UnknownEnumMixin, StrEnum):
+    AVAILABLE = "available"
+    ASSOCIATED = "associated"
+    ATTACHING = "attaching"
+    IN_USE = "in-use"
+    DETACHING = "detaching"
+
+class NetworkInterfaceType(UnknownEnumMixin, StrEnum):
+    INTERFACE = "interface"
+    NAT_GATEWAY = "natGateway"
+    EFA = "efa"
+    EFA_ONLY = "efa-only"
+    TRUNK = "trunk"
+    LOAD_BALANCER = "load_balancer"
+    NETWORK_LOAD_BALANCER = "network_load_balancer"
+    VPC_ENDPOINT = "vpc_endpoint"
+    BRANCH = "branch"
+    TRANSIT_GATEWAY = "transit_gateway"
+    LAMBDA_ = "lambda"
+    QUICKSIGHT = "quicksight"
+    GLOBAL_ACCELERATOR_MANAGED = "global_accelerator_managed"
+    API_GATEWAY_MANAGED = "api_gateway_managed"
+    GATEWAY_LOAD_BALANCER = "gateway_load_balancer"
+    GATEWAY_LOAD_BALANCER_ENDPOINT = "gateway_load_balancer_endpoint"
+    IOT_RULES_MANAGED = "iot_rules_managed"
+    AWS_CODESTAR_CONNECTIONS_MANAGED = "aws_codestar_connections_managed"
+
+class NetworkProtocolEnum(UnknownEnumMixin, StrEnum):
+    HTTP = "http"
+    HTTPS = "https"
+
+@dataclass(kw_only=True)
+class NeuronDeviceCoreInfo(_SerdeShape):
+    """Describes the cores available to the neuron accelerator."""
+
+    count: int | None = ...
+    """The number of cores available to the neuron accelerator."""
+    version: int | None = ...
+    """The version of the neuron accelerator."""
+
+@dataclass(kw_only=True)
+class NeuronDeviceInfo(_SerdeShape):
+    """Describes the neuron accelerators for the instance type."""
+
+    count: int | None = ...
+    """The number of neuron accelerators for the instance type."""
+    name: str | None = ...
+    """The name of the neuron accelerator."""
+    core_info: NeuronDeviceCoreInfo | None = ...
+    """Describes the cores available to each neuron accelerator."""
+    memory_info: NeuronDeviceMemoryInfo | None = ...
+    """Describes the memory available to each neuron accelerator."""
+
+@dataclass(kw_only=True)
+class NeuronDeviceMemoryInfo(_SerdeShape):
+    """Describes the memory available to the neuron accelerator."""
+
+    size_in_mi_b: int | None = ...
+    """The size of the memory available to the neuron accelerator, in MiB."""
+
+@dataclass(kw_only=True)
+class NeuronInfo(_SerdeShape):
+    """Describes the neuron accelerators for the instance type."""
+
+    neuron_devices: list[NeuronDeviceInfo] | None = ...
+    """Describes the neuron accelerators for the instance type."""
+    total_neuron_device_memory_in_mi_b: int | None = ...
+    """
+    The total size of the memory for the neuron accelerators for the
+    instance type, in MiB.
+    """
+
+@dataclass(kw_only=True)
+class NewDhcpConfiguration(_SerdeShape):
+    """Describes a DHCP configuration option."""
+
+    key: str | None = ...
+    """The name of a DHCP option."""
+    values: list[str] | None = ...
+    """The values for the DHCP option."""
+
+class NewDhcpConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `NewDhcpConfiguration`."""
+
+    key: str | None
+    """The name of a DHCP option."""
+    values: Sequence[str] | None
+    """The values for the DHCP option."""
+
+class NitroEnclavesSupport(UnknownEnumMixin, StrEnum):
+    UNSUPPORTED = "unsupported"
+    SUPPORTED = "supported"
+
+@dataclass(kw_only=True)
+class NitroTpmInfo(_SerdeShape):
+    """Describes the supported NitroTPM versions for the instance type."""
+
+    supported_versions: list[str] | None = ...
+    """Indicates the supported NitroTPM versions."""
+
+class NitroTpmSupport(UnknownEnumMixin, StrEnum):
+    UNSUPPORTED = "unsupported"
+    SUPPORTED = "supported"
+
+class OfferingClassType(UnknownEnumMixin, StrEnum):
+    STANDARD = "standard"
+    CONVERTIBLE = "convertible"
+
+class OfferingTypeValues(UnknownEnumMixin, StrEnum):
+    HEAVY_UTILIZATION = "Heavy Utilization"
+    MEDIUM_UTILIZATION = "Medium Utilization"
+    LIGHT_UTILIZATION = "Light Utilization"
+    NO_UPFRONT = "No Upfront"
+    PARTIAL_UPFRONT = "Partial Upfront"
+    ALL_UPFRONT = "All Upfront"
+
+@dataclass(kw_only=True)
+class OidcOptions(_SerdeShape):
+    """
+    Describes the options for an OpenID Connect-compatible user-identity
+    trust provider.
+    """
+
+    issuer: str | None = ...
+    """The OIDC issuer."""
+    authorization_endpoint: str | None = ...
+    """The OIDC authorization endpoint."""
+    token_endpoint: str | None = ...
+    """The OIDC token endpoint."""
+    user_info_endpoint: str | None = ...
+    """The OIDC user info endpoint."""
+    client_id: str | None = ...
+    """The client identifier."""
+    client_secret: str | None = ...
+    """The client secret."""
+    scope: str | None = ...
+    """The OpenID Connect (OIDC) scope specified."""
+
+class OnDemandAllocationStrategy(UnknownEnumMixin, StrEnum):
+    LOWEST_PRICE = "lowestPrice"
+    PRIORITIZED = "prioritized"
+
+@dataclass(kw_only=True)
+class OnDemandOptions(_SerdeShape):
+    """Describes the configuration of On-Demand Instances in an EC2 Fleet."""
+
+    allocation_strategy: str | None = ...
+    """
+    The strategy that determines the order of the launch template overrides
+    to use in fulfilling On-Demand capacity.
+
+    `lowest-price` - EC2 Fleet uses price to determine the order, launching
+    the lowest price first.
+
+    `prioritized` - EC2 Fleet uses the priority that you assigned to each
+    launch template override, launching the highest priority first.
+
+    Default: `lowest-price`
+    """
+    capacity_reservation_options: CapacityReservationOptions | None = ...
+    """
+    The strategy for using unused Capacity Reservations for fulfilling
+    On-Demand capacity.
+
+    Supported only for fleets of type `instant`.
+    """
+    single_instance_type: bool | None = ...
+    """
+    Indicates that the fleet uses a single instance type to launch all
+    On-Demand Instances in the fleet.
+
+    Supported only for fleets of type `instant`.
+    """
+    single_availability_zone: bool | None = ...
+    """
+    Indicates that the fleet launches all On-Demand Instances into a single
+    Availability Zone.
+
+    Supported only for fleets of type `instant`.
+    """
+    min_target_capacity: int | None = ...
+    """
+    The minimum target capacity for On-Demand Instances in the fleet. If
+    this minimum capacity isn't reached, no instances are launched.
+
+    Constraints: Maximum value of `1000`. Supported only for fleets of type
+    `instant`.
+
+    At least one of the following must be specified:
+    `SingleAvailabilityZone` | `SingleInstanceType`
+    """
+    max_total_price: str | None = ...
+    """
+    The maximum amount per hour for On-Demand Instances that you're willing
+    to pay.
+
+    Note:
+        If your fleet includes T instances that are configured as `unlimited`,
+        and if their average CPU usage exceeds the baseline utilization, you
+        will incur a charge for surplus credits. The `maxTotalPrice` does not
+        account for surplus credits, and, if you use surplus credits, your final
+        cost might be higher than what you specified for `maxTotalPrice`. For
+        more information, see [Surplus credits can incur
+        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        in the *Amazon EC2 User Guide*.
+    """
+
+@dataclass(kw_only=True)
+class OnDemandOptionsRequest(_SerdeShape):
+    """Describes the configuration of On-Demand Instances in an EC2 Fleet."""
+
+    allocation_strategy: str | None = ...
+    """
+    The strategy that determines the order of the launch template overrides
+    to use in fulfilling On-Demand capacity.
+
+    `lowest-price` - EC2 Fleet uses price to determine the order, launching
+    the lowest price first.
+
+    `prioritized` - EC2 Fleet uses the priority that you assigned to each
+    launch template override, launching the highest priority first.
+
+    Default: `lowest-price`
+    """
+    capacity_reservation_options: CapacityReservationOptionsRequest | None = ...
+    """
+    The strategy for using unused Capacity Reservations for fulfilling
+    On-Demand capacity.
+
+    Supported only for fleets of type `instant`.
+    """
+    single_instance_type: bool | None = ...
+    """
+    Indicates that the fleet uses a single instance type to launch all
+    On-Demand Instances in the fleet.
+
+    Supported only for fleets of type `instant`.
+    """
+    single_availability_zone: bool | None = ...
+    """
+    Indicates that the fleet launches all On-Demand Instances into a single
+    Availability Zone.
+
+    Supported only for fleets of type `instant`.
+    """
+    min_target_capacity: int | None = ...
+    """
+    The minimum target capacity for On-Demand Instances in the fleet. If
+    this minimum capacity isn't reached, no instances are launched.
+
+    Constraints: Maximum value of `1000`. Supported only for fleets of type
+    `instant`.
+
+    At least one of the following must be specified:
+    `SingleAvailabilityZone` | `SingleInstanceType`
+    """
+    max_total_price: str | None = ...
+    """
+    The maximum amount per hour for On-Demand Instances that you're willing
+    to pay.
+
+    Note:
+        If your fleet includes T instances that are configured as `unlimited`,
+        and if their average CPU usage exceeds the baseline utilization, you
+        will incur a charge for surplus credits. The `MaxTotalPrice` does not
+        account for surplus credits, and, if you use surplus credits, your final
+        cost might be higher than what you specified for `MaxTotalPrice`. For
+        more information, see [Surplus credits can incur
+        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        in the *Amazon EC2 User Guide*.
+    """
+
+class OnDemandOptionsRequestDict(TypedDict, total=False):
+    """Dictionary form of `OnDemandOptionsRequest`."""
+
+    allocation_strategy: str | None
+    """
+    The strategy that determines the order of the launch template overrides
+    to use in fulfilling On-Demand capacity.
+
+    `lowest-price` - EC2 Fleet uses price to determine the order, launching
+    the lowest price first.
+
+    `prioritized` - EC2 Fleet uses the priority that you assigned to each
+    launch template override, launching the highest priority first.
+
+    Default: `lowest-price`
+    """
+    capacity_reservation_options: (
+        CapacityReservationOptionsRequest | CapacityReservationOptionsRequestDict | None
+    )
+    """
+    The strategy for using unused Capacity Reservations for fulfilling
+    On-Demand capacity.
+
+    Supported only for fleets of type `instant`.
+    """
+    single_instance_type: bool | None
+    """
+    Indicates that the fleet uses a single instance type to launch all
+    On-Demand Instances in the fleet.
+
+    Supported only for fleets of type `instant`.
+    """
+    single_availability_zone: bool | None
+    """
+    Indicates that the fleet launches all On-Demand Instances into a single
+    Availability Zone.
+
+    Supported only for fleets of type `instant`.
+    """
+    min_target_capacity: int | None
+    """
+    The minimum target capacity for On-Demand Instances in the fleet. If
+    this minimum capacity isn't reached, no instances are launched.
+
+    Constraints: Maximum value of `1000`. Supported only for fleets of type
+    `instant`.
+
+    At least one of the following must be specified:
+    `SingleAvailabilityZone` | `SingleInstanceType`
+    """
+    max_total_price: str | None
+    """
+    The maximum amount per hour for On-Demand Instances that you're willing
+    to pay.
+
+    Note:
+        If your fleet includes T instances that are configured as `unlimited`,
+        and if their average CPU usage exceeds the baseline utilization, you
+        will incur a charge for surplus credits. The `MaxTotalPrice` does not
+        account for surplus credits, and, if you use surplus credits, your final
+        cost might be higher than what you specified for `MaxTotalPrice`. For
+        more information, see [Surplus credits can incur
+        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        in the *Amazon EC2 User Guide*.
+    """
+
+class OperationType(UnknownEnumMixin, StrEnum):
+    ADD = "add"
+    REMOVE = "remove"
+
+@dataclass(kw_only=True)
+class OperatorRequest(_SerdeShape):
+    """The service provider that manages the resource."""
+
+    principal: str | None = ...
+    """The service provider that manages the resource."""
+
+class OperatorRequestDict(TypedDict, total=False):
+    """Dictionary form of `OperatorRequest`."""
+
+    principal: str | None
+    """The service provider that manages the resource."""
+
+@dataclass(kw_only=True)
+class OperatorResponse(_SerdeShape):
+    """
+    Describes whether the resource is managed by a service provider and, if
+    so, describes the service provider that manages it.
+    """
+
+    managed: bool | None = ...
+    """If `true`, the resource is managed by a service provider."""
+    principal: str | None = ...
+    """
+    If `managed` is `true`, then the principal is returned. The principal is
+    the service provider that manages the resource.
+    """
+    hidden_by_default: bool | None = ...
+    """
+    If `true`, the resource is hidden by default based on the managed
+    resource visibility settings for the account.
+    """
+
+@dataclass(kw_only=True)
+class OutpostLag(_SerdeShape):
+    """Describes an Outpost link aggregation group (LAG)."""
+
+    outpost_arn: str | None = ...
+    """The Amazon Resource Number (ARN) of the Outpost LAG."""
+    owner_id: str | None = ...
+    """The ID of the Outpost LAG owner."""
+    state: str | None = ...
+    """The current state of the Outpost LAG."""
+    outpost_lag_id: str | None = ...
+    """The ID of the Outpost LAG."""
+    local_gateway_virtual_interface_ids: list[str] | None = ...
+    """
+    The IDs of the local gateway virtual interfaces associated with the
+    Outpost LAG.
+    """
+    service_link_virtual_interface_ids: list[str] | None = ...
+    """The service link virtual interface IDs associated with the Outpost LAG."""
+    tags: list[Tag] | None = ...
+    """The tags associated with the Outpost LAG."""
+
+class OutputFormat(UnknownEnumMixin, StrEnum):
+    CSV = "csv"
+    PARQUET = "parquet"
+
+@dataclass(kw_only=True)
+class PacketHeaderStatement(_SerdeShape):
+    """Describes a packet header statement."""
+
+    source_addresses: list[str] | None = ...
+    """The source addresses."""
+    destination_addresses: list[str] | None = ...
+    """The destination addresses."""
+    source_ports: list[str] | None = ...
+    """The source ports."""
+    destination_ports: list[str] | None = ...
+    """The destination ports."""
+    source_prefix_lists: list[str] | None = ...
+    """The source prefix lists."""
+    destination_prefix_lists: list[str] | None = ...
+    """The destination prefix lists."""
+    protocols: list[str] | None = ...
+    """The protocols."""
+
+@dataclass(kw_only=True)
+class PacketHeaderStatementRequest(_SerdeShape):
+    """Describes a packet header statement."""
+
+    source_addresses: list[str] | None = ...
+    """The source addresses."""
+    destination_addresses: list[str] | None = ...
+    """The destination addresses."""
+    source_ports: list[str] | None = ...
+    """The source ports."""
+    destination_ports: list[str] | None = ...
+    """The destination ports."""
+    source_prefix_lists: list[str] | None = ...
+    """The source prefix lists."""
+    destination_prefix_lists: list[str] | None = ...
+    """The destination prefix lists."""
+    protocols: list[str] | None = ...
+    """The protocols."""
+
+class PacketHeaderStatementRequestDict(TypedDict, total=False):
+    """Dictionary form of `PacketHeaderStatementRequest`."""
+
+    source_addresses: Sequence[str] | None
+    """The source addresses."""
+    destination_addresses: Sequence[str] | None
+    """The destination addresses."""
+    source_ports: Sequence[str] | None
+    """The source ports."""
+    destination_ports: Sequence[str] | None
+    """The destination ports."""
+    source_prefix_lists: Sequence[str] | None
+    """The source prefix lists."""
+    destination_prefix_lists: Sequence[str] | None
+    """The destination prefix lists."""
+    protocols: Sequence[str] | None
+    """The protocols."""
+
+class PartitionLoadFrequency(UnknownEnumMixin, StrEnum):
+    NONE = "none"
+    DAILY = "daily"
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+
+@dataclass(kw_only=True)
+class PathComponent(_SerdeShape):
+    """Describes a path component."""
+
+    sequence_number: int | None = ...
+    """The sequence number."""
+    acl_rule: AnalysisAclRule | None = ...
+    """The network ACL rule."""
+    attached_to: AnalysisComponent | None = ...
+    """The resource to which the path component is attached."""
+    component: AnalysisComponent | None = ...
+    """The component."""
+    destination_vpc: AnalysisComponent | None = ...
+    """The destination VPC."""
+    outbound_header: AnalysisPacketHeader | None = ...
+    """The outbound header."""
+    inbound_header: AnalysisPacketHeader | None = ...
+    """The inbound header."""
+    route_table_route: AnalysisRouteTableRoute | None = ...
+    """The route table route."""
+    security_group_rule: AnalysisSecurityGroupRule | None = ...
+    """The security group rule."""
+    source_vpc: AnalysisComponent | None = ...
+    """The source VPC."""
+    subnet: AnalysisComponent | None = ...
+    """The subnet."""
+    vpc: AnalysisComponent | None = ...
+    """The component VPC."""
+    additional_details: list[AdditionalDetail] | None = ...
+    """The additional details."""
+    transit_gateway: AnalysisComponent | None = ...
+    """The transit gateway."""
+    transit_gateway_route_table_route: TransitGatewayRouteTableRoute | None = ...
+    """The route in a transit gateway route table."""
+    transit_gateway_policy_table_entry: (
+        AnalysisTransitGatewayPolicyTableEntry | None
+    ) = ...
+    """The entry in a transit gateway policy table."""
+    explanations: list[Explanation] | None = ...
+    """The explanation codes."""
+    elastic_load_balancer_listener: AnalysisComponent | None = ...
+    """The load balancer listener."""
+    firewall_stateless_rule: FirewallStatelessRule | None = ...
+    """The Network Firewall stateless rule."""
+    firewall_stateful_rule: FirewallStatefulRule | None = ...
+    """The Network Firewall stateful rule."""
+    service_name: str | None = ...
+    """The name of the VPC endpoint service."""
+
+@dataclass(kw_only=True)
+class PathFilter(_SerdeShape):
+    """
+    Describes a set of filters for a path analysis. Use path filters to
+    scope the analysis when there can be multiple resulting paths.
+    """
+
+    source_address: str | None = ...
+    """The source IPv4 address."""
+    source_port_range: FilterPortRange | None = ...
+    """The source port range."""
+    destination_address: str | None = ...
+    """The destination IPv4 address."""
+    destination_port_range: FilterPortRange | None = ...
+    """The destination port range."""
+
+@dataclass(kw_only=True)
+class PathRequestFilter(_SerdeShape):
+    """
+    Describes a set of filters for a path analysis. Use path filters to
+    scope the analysis when there can be multiple resulting paths.
+    """
+
+    source_address: str | None = ...
+    """The source IPv4 address."""
+    source_port_range: RequestFilterPortRange | None = ...
+    """The source port range."""
+    destination_address: str | None = ...
+    """The destination IPv4 address."""
+    destination_port_range: RequestFilterPortRange | None = ...
+    """The destination port range."""
+
+class PathRequestFilterDict(TypedDict, total=False):
+    """Dictionary form of `PathRequestFilter`."""
+
+    source_address: str | None
+    """The source IPv4 address."""
+    source_port_range: RequestFilterPortRange | RequestFilterPortRangeDict | None
+    """The source port range."""
+    destination_address: str | None
+    """The destination IPv4 address."""
+    destination_port_range: RequestFilterPortRange | RequestFilterPortRangeDict | None
+    """The destination port range."""
+
+@dataclass(kw_only=True)
+class PathStatement(_SerdeShape):
+    """Describes a path statement."""
+
+    packet_header_statement: PacketHeaderStatement | None = ...
+    """The packet header statement."""
+    resource_statement: ResourceStatement | None = ...
+    """The resource statement."""
+
+@dataclass(kw_only=True)
+class PathStatementRequest(_SerdeShape):
+    """Describes a path statement."""
+
+    packet_header_statement: PacketHeaderStatementRequest | None = ...
+    """The packet header statement."""
+    resource_statement: ResourceStatementRequest | None = ...
+    """The resource statement."""
+
+class PathStatementRequestDict(TypedDict, total=False):
+    """Dictionary form of `PathStatementRequest`."""
+
+    packet_header_statement: (
+        PacketHeaderStatementRequest | PacketHeaderStatementRequestDict | None
+    )
+    """The packet header statement."""
+    resource_statement: ResourceStatementRequest | ResourceStatementRequestDict | None
+    """The resource statement."""
+
+class PayerResponsibility(UnknownEnumMixin, StrEnum):
+    SERVICE_OWNER = "ServiceOwner"
+
+@dataclass(kw_only=True)
+class PayerResponsibilityEntry(_SerdeShape):
+    """Describes a payer responsibility setting for a VPC endpoint."""
+
+    scope: str | None = ...
+    """The scope of usage/charges."""
+    payer_responsibility_type: str | None = ...
+    """The Amazon Web Services account to which the usage is charged."""
+
+class PayerResponsibilityScope(UnknownEnumMixin, StrEnum):
+    VPC_ENDPOINT_CHARGES = "vpc-endpoint-charges"
+    RESOURCE_GATEWAY_CHARGES = "resource-gateway-charges"
+
+class PayerResponsibilityType(UnknownEnumMixin, StrEnum):
+    VPC_ENDPOINT_ACCOUNT = "vpc-endpoint-account"
+    RESOURCE_GATEWAY_ACCOUNT = "resource-gateway-account"
+    VPC_ENDPOINT_SERVICE_ACCOUNT = "vpc-endpoint-service-account"
+
+class PaymentOption(UnknownEnumMixin, StrEnum):
+    ALL_UPFRONT = "AllUpfront"
+    PARTIAL_UPFRONT = "PartialUpfront"
+    NO_UPFRONT = "NoUpfront"
+
+@dataclass(kw_only=True)
+class PciId(_SerdeShape):
+    """
+    Describes the data that identifies an Amazon FPGA image (AFI) on the PCI
+    bus.
+    """
+
+    device_id: str | None = ...
+    """The ID of the device."""
+    vendor_id: str | None = ...
+    """The ID of the vendor."""
+    subsystem_id: str | None = ...
+    """The ID of the subsystem."""
+    subsystem_vendor_id: str | None = ...
+    """The ID of the vendor for the subsystem."""
+
+@dataclass(kw_only=True)
+class PcxFlexCostAllocationPolicyDocument(_SerdeShape):
+    """
+    Describes the cost allocation policy document for Amazon VPC peering
+    connections.
+    """
+
+    reporting_granularity: list[str] | None = ...
+    """
+    The resource granularity level at which networking costs are allocated.
+    This parameter is required. Specify exactly one value. Valid values are
+    `eni`, `ec2`, `subnet`, `vpc`, `account`, `peering-id`, and `cidr`.
+    """
+    dimensions: list[str] | None = ...
+    """
+    The cost dimensions to report. This parameter is required. The only
+    valid value is `data-transfer`.
+    """
+    cidr_range_specifications: FlexCostAllocationCidrRangeSpecifications | None = ...
+    """
+    The CIDR range mappings to use for cost allocation. Specify this value
+    when `ReportingGranularity` is `cidr`, and omit it otherwise.
+    """
+
+class PcxFlexCostAllocationPolicyDocumentDict(TypedDict, total=False):
+    """Dictionary form of `PcxFlexCostAllocationPolicyDocument`."""
+
+    reporting_granularity: Sequence[str] | None
+    """
+    The resource granularity level at which networking costs are allocated.
+    This parameter is required. Specify exactly one value. Valid values are
+    `eni`, `ec2`, `subnet`, `vpc`, `account`, `peering-id`, and `cidr`.
+    """
+    dimensions: Sequence[str] | None
+    """
+    The cost dimensions to report. This parameter is required. The only
+    valid value is `data-transfer`.
+    """
+    cidr_range_specifications: (
+        FlexCostAllocationCidrRangeSpecifications
+        | FlexCostAllocationCidrRangeSpecificationsDict
+        | None
+    )
+    """
+    The CIDR range mappings to use for cost allocation. Specify this value
+    when `ReportingGranularity` is `cidr`, and omit it otherwise.
+    """
+
+@dataclass(kw_only=True)
+class PeeringAttachmentStatus(_SerdeShape):
+    """The status of the transit gateway peering attachment."""
+
+    code: str | None = ...
+    """The status code."""
+    message: str | None = ...
+    """The status message, if applicable."""
+
+@dataclass(kw_only=True)
+class PeeringConnectionOptions(_SerdeShape):
+    """Describes the VPC peering connection options."""
+
+    allow_dns_resolution_from_remote_vpc: bool | None = ...
+    """
+    If true, the public DNS hostnames of instances in the specified VPC
+    resolve to private IP addresses when queried from instances in the peer
+    VPC.
+    """
+    allow_egress_from_local_classic_link_to_remote_vpc: bool | None = ...
+    """Deprecated."""
+    allow_egress_from_local_vpc_to_remote_classic_link: bool | None = ...
+    """Deprecated."""
+    allow_multipath_resilience: bool | None = ...
+    """
+    Indicates whether this side of the VPC peering connection allows
+    multipath resilience.
+    """
+    multipath_resilience_mode: str | None = ...
+    """
+    The multipath resilience mode for this side of the VPC peering
+    connection. This value is present only when this side allows multipath
+    resilience.
+    """
+
+@dataclass(kw_only=True)
+class PeeringConnectionOptionsRequest(_SerdeShape):
+    """The VPC peering connection options."""
+
+    allow_dns_resolution_from_remote_vpc: bool | None = ...
+    """
+    If true, enables a local VPC to resolve public DNS hostnames to private
+    IP addresses when queried from instances in the peer VPC.
+    """
+    allow_egress_from_local_classic_link_to_remote_vpc: bool | None = ...
+    """Deprecated."""
+    allow_egress_from_local_vpc_to_remote_classic_link: bool | None = ...
+    """Deprecated."""
+    allow_multipath_resilience: bool | None = ...
+    """
+    Specifies whether you allow multipath resilience for this side of the
+    VPC peering connection. Multipath resilience is supported only for
+    inter-Region VPC peering connections between supported Regions. It takes
+    effect only when both the requester and the accepter allow it. If you
+    don't specify this parameter, the current setting doesn't change.
+    """
+    multipath_resilience_mode: str | None = ...
+    """
+    The multipath resilience mode. You can specify this parameter only if
+    `AllowMultipathResilience` is `true`.
+
+    The following value is valid:
+
+    - `always-on` -- Replicates traffic across multiple network paths while
+      multipath resilience is in effect.
+
+    If `AllowMultipathResilience` is `true` and you don't specify a mode,
+    the default is `always-on`.
+    """
+
+class PeeringConnectionOptionsRequestDict(TypedDict, total=False):
+    """Dictionary form of `PeeringConnectionOptionsRequest`."""
+
+    allow_dns_resolution_from_remote_vpc: bool | None
+    """
+    If true, enables a local VPC to resolve public DNS hostnames to private
+    IP addresses when queried from instances in the peer VPC.
+    """
+    allow_egress_from_local_classic_link_to_remote_vpc: bool | None
+    """Deprecated."""
+    allow_egress_from_local_vpc_to_remote_classic_link: bool | None
+    """Deprecated."""
+    allow_multipath_resilience: bool | None
+    """
+    Specifies whether you allow multipath resilience for this side of the
+    VPC peering connection. Multipath resilience is supported only for
+    inter-Region VPC peering connections between supported Regions. It takes
+    effect only when both the requester and the accepter allow it. If you
+    don't specify this parameter, the current setting doesn't change.
+    """
+    multipath_resilience_mode: str | None
+    """
+    The multipath resilience mode. You can specify this parameter only if
+    `AllowMultipathResilience` is `true`.
+
+    The following value is valid:
+
+    - `always-on` -- Replicates traffic across multiple network paths while
+      multipath resilience is in effect.
+
+    If `AllowMultipathResilience` is `true` and you don't specify a mode,
+    the default is `always-on`.
+    """
+
+@dataclass(kw_only=True)
+class PeeringTgwInfo(_SerdeShape):
+    """Information about the transit gateway in the peering attachment."""
+
+    transit_gateway_id: str | None = ...
+    """The ID of the transit gateway."""
+    core_network_id: str | None = ...
+    """The ID of the core network where the transit gateway peer is located."""
+    owner_id: str | None = ...
+    """The ID of the Amazon Web Services account that owns the transit gateway."""
+    region: str | None = ...
+    """The Region of the transit gateway."""
+
+@dataclass(kw_only=True)
+class PerformanceFactorReference(_SerdeShape):
+    """
+    Specify an instance family to use as the baseline reference for CPU
+    performance. All instance types that match your specified attributes
+    will be compared against the CPU performance of the referenced instance
+    family, regardless of CPU manufacturer or architecture.
+
+    Note:
+        Currently, only one instance family can be specified in the list.
+    """
+
+    instance_family: str | None = ...
+    """
+    The instance family to use as a baseline reference.
+
+    Note:
+        Ensure that you specify the correct value for the instance family. The
+        instance family is everything before the period (`.`) in the instance
+        type name. For example, in the instance type `c6i.large`, the instance
+        family is `c6i`, not `c6`. For more information, see [Amazon EC2
+        instance type naming
+        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        in *Amazon EC2 Instance Types*.
+
+    The following instance families are *not supported* for performance
+    protection:
+
+    - `c1`
+
+    - `g3` | `g3s`
+
+    - `hpc7g`
+
+    - `m1` | `m2`
+
+    - `mac1` | `mac2` | `mac2-m1ultra` | `mac2-m2` | `mac2-m2pro`
+
+    - `p3dn` | `p4d` | `p5`
+
+    - `t1`
+
+    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` |
+      `u-9tb1` | `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
+
+    If you enable performance protection by specifying a supported instance
+    family, the returned instance types will exclude the above unsupported
+    instance families.
+
+    If you specify an unsupported instance family as a value for baseline
+    performance, the API returns an empty response for
+    [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements)
+    and an exception for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet),
+    [RequestSpotFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet),
+    [ModifyFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyFleet),
+    and
+    [ModifySpotFleetRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySpotFleetRequest).
+    """
+
+class PerformanceFactorReferenceDict(TypedDict, total=False):
+    """Dictionary form of `PerformanceFactorReference`."""
+
+    instance_family: str | None
+    """
+    The instance family to use as a baseline reference.
+
+    Note:
+        Ensure that you specify the correct value for the instance family. The
+        instance family is everything before the period (`.`) in the instance
+        type name. For example, in the instance type `c6i.large`, the instance
+        family is `c6i`, not `c6`. For more information, see [Amazon EC2
+        instance type naming
+        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        in *Amazon EC2 Instance Types*.
+
+    The following instance families are *not supported* for performance
+    protection:
+
+    - `c1`
+
+    - `g3` | `g3s`
+
+    - `hpc7g`
+
+    - `m1` | `m2`
+
+    - `mac1` | `mac2` | `mac2-m1ultra` | `mac2-m2` | `mac2-m2pro`
+
+    - `p3dn` | `p4d` | `p5`
+
+    - `t1`
+
+    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` |
+      `u-9tb1` | `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
+
+    If you enable performance protection by specifying a supported instance
+    family, the returned instance types will exclude the above unsupported
+    instance families.
+
+    If you specify an unsupported instance family as a value for baseline
+    performance, the API returns an empty response for
+    [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements)
+    and an exception for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet),
+    [RequestSpotFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet),
+    [ModifyFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyFleet),
+    and
+    [ModifySpotFleetRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySpotFleetRequest).
+    """
+
+@dataclass(kw_only=True)
+class PerformanceFactorReferenceRequest(_SerdeShape):
+    """
+    Specify an instance family to use as the baseline reference for CPU
+    performance. All instance types that match your specified attributes
+    will be compared against the CPU performance of the referenced instance
+    family, regardless of CPU manufacturer or architecture.
+
+    Note:
+        Currently, only one instance family can be specified in the list.
+    """
+
+    instance_family: str | None = ...
+    """
+    The instance family to use as a baseline reference.
+
+    Note:
+        Ensure that you specify the correct value for the instance family. The
+        instance family is everything before the period (`.`) in the instance
+        type name. For example, in the instance type `c6i.large`, the instance
+        family is `c6i`, not `c6`. For more information, see [Amazon EC2
+        instance type naming
+        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        in *Amazon EC2 Instance Types*.
+
+    The following instance families are *not supported* for performance
+    protection:
+
+    - `c1`
+
+    - `g3` | `g3s`
+
+    - `hpc7g`
+
+    - `m1` | `m2`
+
+    - `mac1` | `mac2` | `mac2-m1ultra` | `mac2-m2` | `mac2-m2pro`
+
+    - `p3dn` | `p4d` | `p5`
+
+    - `t1`
+
+    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` |
+      `u-9tb1` | `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
+
+    If you enable performance protection by specifying a supported instance
+    family, the returned instance types will exclude the above unsupported
+    instance families.
+
+    If you specify an unsupported instance family as a value for baseline
+    performance, the API returns an empty response for
+    [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements)
+    and an exception for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet),
+    [RequestSpotFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet),
+    [ModifyFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyFleet),
+    and
+    [ModifySpotFleetRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySpotFleetRequest).
+    """
+
+class PerformanceFactorReferenceRequestDict(TypedDict, total=False):
+    """Dictionary form of `PerformanceFactorReferenceRequest`."""
+
+    instance_family: str | None
+    """
+    The instance family to use as a baseline reference.
+
+    Note:
+        Ensure that you specify the correct value for the instance family. The
+        instance family is everything before the period (`.`) in the instance
+        type name. For example, in the instance type `c6i.large`, the instance
+        family is `c6i`, not `c6`. For more information, see [Amazon EC2
+        instance type naming
+        conventions](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html)
+        in *Amazon EC2 Instance Types*.
+
+    The following instance families are *not supported* for performance
+    protection:
+
+    - `c1`
+
+    - `g3` | `g3s`
+
+    - `hpc7g`
+
+    - `m1` | `m2`
+
+    - `mac1` | `mac2` | `mac2-m1ultra` | `mac2-m2` | `mac2-m2pro`
+
+    - `p3dn` | `p4d` | `p5`
+
+    - `t1`
+
+    - `u-12tb1` | `u-18tb1` | `u-24tb1` | `u-3tb1` | `u-6tb1` |
+      `u-9tb1` | `u7i-12tb` | `u7in-16tb` | `u7in-24tb` | `u7in-32tb`
+
+    If you enable performance protection by specifying a supported instance
+    family, the returned instance types will exclude the above unsupported
+    instance families.
+
+    If you specify an unsupported instance family as a value for baseline
+    performance, the API returns an empty response for
+    [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements)
+    and an exception for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet),
+    [RequestSpotFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet),
+    [ModifyFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyFleet),
+    and
+    [ModifySpotFleetRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySpotFleetRequest).
+    """
+
+@dataclass(kw_only=True)
+class PerformanceStatusSummary(_SerdeShape):
+    """
+    Provides a summary of the performance status check results for an
+    instance.
+    """
+
+    status: str | None = ...
+    """The current status."""
+    impaired_since: datetime | None = ...
+    """The date and time when the performance status became impaired."""
+    remediation: str | None = ...
+    """
+    The recommended action to remediate the impaired instance, if one is
+    available. This value is returned only when the instance is impaired.
+    """
+
+class PeriodType(UnknownEnumMixin, StrEnum):
+    FIVE_MINUTES = "five-minutes"
+    FIFTEEN_MINUTES = "fifteen-minutes"
+    ONE_HOUR = "one-hour"
+    THREE_HOURS = "three-hours"
+    ONE_DAY = "one-day"
+    ONE_WEEK = "one-week"
+
+class PermissionGroup(UnknownEnumMixin, StrEnum):
+    ALL = "all"
+
+class PermissionType(UnknownEnumMixin, StrEnum):
+    VPC_ENDPOINT = "vpc-endpoint"
+    TRANSIT_GATEWAY_ATTACHMENT = "transit-gateway-attachment"
+
+@dataclass(kw_only=True)
+class Phase1DHGroupNumbersListValue(_SerdeShape):
+    """The Diffie-Hellmann group number for phase 1 IKE negotiations."""
+
+    value: int | None = ...
+    """The Diffie-Hellmann group number."""
+
+@dataclass(kw_only=True)
+class Phase1DHGroupNumbersRequestListValue(_SerdeShape):
+    """
+    Specifies a Diffie-Hellman group number for the VPN tunnel for phase 1
+    IKE negotiations.
+    """
+
+    value: int | None = ...
+    """The Diffie-Hellmann group number."""
+
+class Phase1DHGroupNumbersRequestListValueDict(TypedDict, total=False):
+    """Dictionary form of `Phase1DHGroupNumbersRequestListValue`."""
+
+    value: int | None
+    """The Diffie-Hellmann group number."""
+
+@dataclass(kw_only=True)
+class Phase1EncryptionAlgorithmsListValue(_SerdeShape):
+    """The encryption algorithm for phase 1 IKE negotiations."""
+
+    value: str | None = ...
+    """The value for the encryption algorithm."""
+
+@dataclass(kw_only=True)
+class Phase1EncryptionAlgorithmsRequestListValue(_SerdeShape):
+    """
+    Specifies the encryption algorithm for the VPN tunnel for phase 1 IKE
+    negotiations.
+    """
+
+    value: str | None = ...
+    """The value for the encryption algorithm."""
+
+class Phase1EncryptionAlgorithmsRequestListValueDict(TypedDict, total=False):
+    """Dictionary form of `Phase1EncryptionAlgorithmsRequestListValue`."""
+
+    value: str | None
+    """The value for the encryption algorithm."""
+
+@dataclass(kw_only=True)
+class Phase1IntegrityAlgorithmsListValue(_SerdeShape):
+    """The integrity algorithm for phase 1 IKE negotiations."""
+
+    value: str | None = ...
+    """The value for the integrity algorithm."""
+
+@dataclass(kw_only=True)
+class Phase1IntegrityAlgorithmsRequestListValue(_SerdeShape):
+    """
+    Specifies the integrity algorithm for the VPN tunnel for phase 1 IKE
+    negotiations.
+    """
+
+    value: str | None = ...
+    """The value for the integrity algorithm."""
+
+class Phase1IntegrityAlgorithmsRequestListValueDict(TypedDict, total=False):
+    """Dictionary form of `Phase1IntegrityAlgorithmsRequestListValue`."""
+
+    value: str | None
+    """The value for the integrity algorithm."""
+
+@dataclass(kw_only=True)
+class Phase2DHGroupNumbersListValue(_SerdeShape):
+    """The Diffie-Hellmann group number for phase 2 IKE negotiations."""
+
+    value: int | None = ...
+    """The Diffie-Hellmann group number."""
+
+@dataclass(kw_only=True)
+class Phase2DHGroupNumbersRequestListValue(_SerdeShape):
+    """
+    Specifies a Diffie-Hellman group number for the VPN tunnel for phase 2
+    IKE negotiations.
+    """
+
+    value: int | None = ...
+    """The Diffie-Hellmann group number."""
+
+class Phase2DHGroupNumbersRequestListValueDict(TypedDict, total=False):
+    """Dictionary form of `Phase2DHGroupNumbersRequestListValue`."""
+
+    value: int | None
+    """The Diffie-Hellmann group number."""
+
+@dataclass(kw_only=True)
+class Phase2EncryptionAlgorithmsListValue(_SerdeShape):
+    """The encryption algorithm for phase 2 IKE negotiations."""
+
+    value: str | None = ...
+    """The encryption algorithm."""
+
+@dataclass(kw_only=True)
+class Phase2EncryptionAlgorithmsRequestListValue(_SerdeShape):
+    """
+    Specifies the encryption algorithm for the VPN tunnel for phase 2 IKE
+    negotiations.
+    """
+
+    value: str | None = ...
+    """The encryption algorithm."""
+
+class Phase2EncryptionAlgorithmsRequestListValueDict(TypedDict, total=False):
+    """Dictionary form of `Phase2EncryptionAlgorithmsRequestListValue`."""
+
+    value: str | None
+    """The encryption algorithm."""
+
+@dataclass(kw_only=True)
+class Phase2IntegrityAlgorithmsListValue(_SerdeShape):
+    """The integrity algorithm for phase 2 IKE negotiations."""
+
+    value: str | None = ...
+    """The integrity algorithm."""
+
+@dataclass(kw_only=True)
+class Phase2IntegrityAlgorithmsRequestListValue(_SerdeShape):
+    """
+    Specifies the integrity algorithm for the VPN tunnel for phase 2 IKE
+    negotiations.
+    """
+
+    value: str | None = ...
+    """The integrity algorithm."""
+
+class Phase2IntegrityAlgorithmsRequestListValueDict(TypedDict, total=False):
+    """Dictionary form of `Phase2IntegrityAlgorithmsRequestListValue`."""
+
+    value: str | None
+    """The integrity algorithm."""
+
+class PhcSupport(UnknownEnumMixin, StrEnum):
+    UNSUPPORTED = "unsupported"
+    SUPPORTED = "supported"
+
+@dataclass(kw_only=True)
+class Placement(_SerdeShape):
+    """Describes the placement of an instance."""
+
+    availability_zone_id: str | None = ...
+    """
+    The ID of the Availability Zone of the instance.
+
+    On input, you can specify `AvailabilityZone` or `AvailabilityZoneId`,
+    but not both. If you specify neither one, Amazon EC2 automatically
+    selects an Availability Zone for you.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    """
+    affinity: str | None = ...
+    """
+    The affinity setting for the instance on the Dedicated Host.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet)
+    or
+    [ImportInstance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ImportInstance.html).
+    """
+    group_name: str | None = ...
+    """
+    The name of the placement group that the instance is in.
+
+    On input, you can specify `GroupId` or `GroupName`, but not both.
+    """
+    partition_number: int | None = ...
+    """
+    The number of the partition that the instance is in. Valid only if the
+    placement group strategy is set to `partition`.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    """
+    host_id: str | None = ...
+    """
+    The ID of the Dedicated Host on which the instance resides.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet)
+    or
+    [ImportInstance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ImportInstance.html).
+    """
+    tenancy: str | None = ...
+    """
+    The tenancy of the instance. An instance with a tenancy of `dedicated`
+    runs on single-tenant hardware.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    The `host` tenancy is not supported for
+    [ImportInstance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ImportInstance.html)
+    or for T3 instances that are configured for the `unlimited` CPU credit
+    option.
+    """
+    spread_domain: str | None = ...
+    """Reserved for future use."""
+    host_resource_group_arn: str | None = ...
+    """
+    The ARN of the host resource group in which to launch the instances.
+
+    On input, if you specify this parameter, either omit the **Tenancy**
+    parameter or set it to `host`.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    """
+    group_id: str | None = ...
+    """
+    The ID of the placement group that the instance is in.
+
+    On input, you can specify `GroupId` or `GroupName`, but not both.
+    """
+    availability_zone: str | None = ...
+    """
+    The Availability Zone of the instance.
+
+    On input, you can specify `AvailabilityZone` or `AvailabilityZoneId`,
+    but not both. If you specify neither one, Amazon EC2 automatically
+    selects an Availability Zone for you.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    """
+
+class PlacementDict(TypedDict, total=False):
+    """Dictionary form of `Placement`."""
+
+    availability_zone_id: str | None
+    """
+    The ID of the Availability Zone of the instance.
+
+    On input, you can specify `AvailabilityZone` or `AvailabilityZoneId`,
+    but not both. If you specify neither one, Amazon EC2 automatically
+    selects an Availability Zone for you.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    """
+    affinity: str | None
+    """
+    The affinity setting for the instance on the Dedicated Host.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet)
+    or
+    [ImportInstance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ImportInstance.html).
+    """
+    group_name: str | None
+    """
+    The name of the placement group that the instance is in.
+
+    On input, you can specify `GroupId` or `GroupName`, but not both.
+    """
+    partition_number: int | None
+    """
+    The number of the partition that the instance is in. Valid only if the
+    placement group strategy is set to `partition`.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    """
+    host_id: str | None
+    """
+    The ID of the Dedicated Host on which the instance resides.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet)
+    or
+    [ImportInstance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ImportInstance.html).
+    """
+    tenancy: str | None
+    """
+    The tenancy of the instance. An instance with a tenancy of `dedicated`
+    runs on single-tenant hardware.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    The `host` tenancy is not supported for
+    [ImportInstance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ImportInstance.html)
+    or for T3 instances that are configured for the `unlimited` CPU credit
+    option.
+    """
+    spread_domain: str | None
+    """Reserved for future use."""
+    host_resource_group_arn: str | None
+    """
+    The ARN of the host resource group in which to launch the instances.
+
+    On input, if you specify this parameter, either omit the **Tenancy**
+    parameter or set it to `host`.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    """
+    group_id: str | None
+    """
+    The ID of the placement group that the instance is in.
+
+    On input, you can specify `GroupId` or `GroupName`, but not both.
+    """
+    availability_zone: str | None
+    """
+    The Availability Zone of the instance.
+
+    On input, you can specify `AvailabilityZone` or `AvailabilityZoneId`,
+    but not both. If you specify neither one, Amazon EC2 automatically
+    selects an Availability Zone for you.
+
+    This parameter is not supported for
+    [CreateFleet](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet).
+    """
+
+@dataclass(kw_only=True)
+class PlacementGroup(_SerdeShape):
+    """Describes a placement group."""
+
+    group_name: str | None = ...
+    """The name of the placement group."""
+    state: str | None = ...
+    """The state of the placement group."""
+    strategy: str | None = ...
+    """The placement strategy."""
+    partition_count: int | None = ...
+    """
+    The number of partitions. Valid only if **strategy** is set to
+    `partition`.
+    """
+    group_id: str | None = ...
+    """The ID of the placement group."""
+    tags: list[Tag] | None = ...
+    """Any tags applied to the placement group."""
+    group_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the placement group."""
+    spread_level: str | None = ...
+    """
+    The spread level for the placement group. *Only* Outpost placement
+    groups can be spread across hosts.
+    """
+    linked_group_id: str | None = ...
+    """Reserved for future use."""
+    operator: OperatorResponse | None = ...
+    """The service provider that manages the Placement Group."""
+    parent_group_id: str | None = ...
+    """The ID of the parent placement group."""
+
+@dataclass(kw_only=True)
+class PlacementGroupInfo(_SerdeShape):
+    """Describes the placement group support of the instance type."""
+
+    supported_strategies: list[str] | None = ...
+    """The supported placement group types."""
 
 class PlacementGroupState(UnknownEnumMixin, StrEnum):
     PENDING = "pending"
@@ -622,7 +2432,7 @@ class ProvisionByoipCidrInput(_SerdeShape):
 class ProvisionByoipCidrInputDict(TypedDict, total=False):
     """Dictionary form of `ProvisionByoipCidrInput`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """
     The public IPv4 or IPv6 address range, in CIDR notation. The most
     specific IPv4 prefix that you can specify is /24. The most specific IPv6
@@ -742,13 +2552,13 @@ class ProvisionIpamByoasnInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """An IPAM ID."""
-    asn: Required[str]
+    asn: str | None
     """A public 2-byte or 4-byte ASN."""
-    asn_authorization_context: Required[
-        AsnAuthorizationContext | AsnAuthorizationContextDict
-    ]
+    asn_authorization_context: (
+        AsnAuthorizationContext | AsnAuthorizationContextDict | None
+    )
     """An ASN authorization context."""
 
 @dataclass(kw_only=True)
@@ -828,7 +2638,7 @@ class ProvisionIpamPoolCidrInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the IPAM pool to which you want to assign a CIDR."""
     cidr: str | None
     """
@@ -926,11 +2736,11 @@ class ProvisionPublicIpv4PoolCidrInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """The ID of the IPAM pool you would like to use to allocate this CIDR."""
-    pool_id: Required[str]
+    pool_id: str | None
     """The ID of the public IPv4 pool you would like to use for this CIDR."""
-    netmask_length: Required[int]
+    netmask_length: int | None
     """
     The netmask length of the CIDR you would like to allocate to the public
     IPv4 pool. The least specific netmask length you can define is 24.
@@ -1097,9 +2907,9 @@ class PurchaseCapacityBlockExtensionInput(_SerdeShape):
 class PurchaseCapacityBlockExtensionInputDict(TypedDict, total=False):
     """Dictionary form of `PurchaseCapacityBlockExtensionInput`."""
 
-    capacity_block_extension_offering_id: Required[str]
+    capacity_block_extension_offering_id: str | None
     """The ID of the Capacity Block extension offering to purchase."""
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity reservation to be extended."""
     dry_run: bool | None
     """
@@ -1153,9 +2963,9 @@ class PurchaseCapacityBlockInputDict(TypedDict, total=False):
     """
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the Capacity Block during launch."""
-    capacity_block_offering_id: Required[str]
+    capacity_block_offering_id: str | None
     """The ID of the Capacity Block offering."""
-    instance_platform: Required[str]
+    instance_platform: str | None
     """The type of operating system for which to reserve capacity."""
 
 @dataclass(kw_only=True)
@@ -1231,7 +3041,7 @@ class PurchaseHostReservationInputDict(TypedDict, total=False):
     `totalHourlyPrice` amounts are specified. At this time, the only
     supported currency is `USD`.
     """
-    host_id_set: Required[Sequence[str]]
+    host_id_set: Sequence[str] | None
     """
     The IDs of the Dedicated Hosts with which the reservation will be
     associated.
@@ -1246,7 +3056,7 @@ class PurchaseHostReservationInputDict(TypedDict, total=False):
     the only supported currency is `USD`. For example, to indicate a limit
     price of USD 100, specify 100.00.
     """
-    offering_id: Required[str]
+    offering_id: str | None
     """The ID of the offering."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the Dedicated Host Reservation during purchase."""
@@ -1296,9 +3106,9 @@ class PurchaseRequest(_SerdeShape):
 class PurchaseRequestDict(TypedDict, total=False):
     """Dictionary form of `PurchaseRequest`."""
 
-    instance_count: Required[int]
+    instance_count: int | None
     """The number of instances."""
-    purchase_token: Required[str]
+    purchase_token: str | None
     """The purchase token."""
 
 @dataclass(kw_only=True)
@@ -1331,9 +3141,9 @@ class PurchaseReservedInstancesOfferingInput(_SerdeShape):
 class PurchaseReservedInstancesOfferingInputDict(TypedDict, total=False):
     """Dictionary form of `PurchaseReservedInstancesOfferingInput`."""
 
-    instance_count: Required[int]
+    instance_count: int | None
     """The number of Reserved Instances to purchase."""
-    reserved_instances_offering_id: Required[str]
+    reserved_instances_offering_id: str | None
     """The ID of the Reserved Instance offering to purchase."""
     purchase_time: datetime | None
     """
@@ -1414,7 +3224,7 @@ class PurchaseScheduledInstancesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    purchase_requests: Required[Sequence[PurchaseRequest | PurchaseRequestDict]]
+    purchase_requests: Sequence[PurchaseRequest | PurchaseRequestDict] | None
     """The purchase requests."""
 
 @dataclass(kw_only=True)
@@ -1448,7 +3258,7 @@ class RebootInstancesInput(_SerdeShape):
 class RebootInstancesInputDict(TypedDict, total=False):
     """Dictionary form of `RebootInstancesInput`."""
 
-    instance_ids: Required[Sequence[str]]
+    instance_ids: Sequence[str] | None
     """The instance IDs."""
     dry_run: bool | None
     """
@@ -1850,7 +3660,7 @@ class RegisterImageInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    name: Required[str]
+    name: str | None
     """
     A name for your AMI.
 
@@ -1954,9 +3764,11 @@ class RegisterInstanceEventNotificationAttributesInputDict(TypedDict, total=Fals
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_tag_attribute: Required[
-        RegisterInstanceTagAttributeRequest | RegisterInstanceTagAttributeRequestDict
-    ]
+    instance_tag_attribute: (
+        RegisterInstanceTagAttributeRequest
+        | RegisterInstanceTagAttributeRequestDict
+        | None
+    )
     """Information about the tag keys to register."""
 
 @dataclass(kw_only=True)
@@ -2031,11 +3843,11 @@ class RegisterTransitGatewayMulticastGroupMembersInput(_SerdeShape):
 class RegisterTransitGatewayMulticastGroupMembersInputDict(TypedDict, total=False):
     """Dictionary form of `RegisterTransitGatewayMulticastGroupMembersInput`."""
 
-    transit_gateway_multicast_domain_id: Required[str]
+    transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
     group_ip_address: str | None
     """The IP address assigned to the transit gateway multicast group."""
-    network_interface_ids: Required[Sequence[str]]
+    network_interface_ids: Sequence[str] | None
     """
     The group members' network interface IDs to register with the transit
     gateway multicast group.
@@ -2097,11 +3909,11 @@ class RegisterTransitGatewayMulticastGroupSourcesInput(_SerdeShape):
 class RegisterTransitGatewayMulticastGroupSourcesInputDict(TypedDict, total=False):
     """Dictionary form of `RegisterTransitGatewayMulticastGroupSourcesInput`."""
 
-    transit_gateway_multicast_domain_id: Required[str]
+    transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
     group_ip_address: str | None
     """The IP address assigned to the transit gateway multicast group."""
-    network_interface_ids: Required[Sequence[str]]
+    network_interface_ids: Sequence[str] | None
     """
     The group sources' network interface IDs to register with the transit
     gateway multicast group.
@@ -2157,7 +3969,7 @@ class RejectCapacityReservationBillingOwnershipInputDict(TypedDict, total=False)
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation for which to reject the request."""
 
 @dataclass(kw_only=True)
@@ -2191,7 +4003,7 @@ class RejectTransitGatewayClientVpnAttachmentInput(_SerdeShape):
 class RejectTransitGatewayClientVpnAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `RejectTransitGatewayClientVpnAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the Transit Gateway attachment."""
     dry_run: bool | None
     """
@@ -2295,7 +4107,7 @@ class RejectTransitGatewayPeeringAttachmentInput(_SerdeShape):
 class RejectTransitGatewayPeeringAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `RejectTransitGatewayPeeringAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the transit gateway peering attachment."""
     dry_run: bool | None
     """
@@ -2311,6 +4123,47 @@ class RejectTransitGatewayPeeringAttachmentOutput(_SerdeShape):
 
     transit_gateway_peering_attachment: TransitGatewayPeeringAttachment | None = ...
     """The transit gateway peering attachment."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class RejectTransitGatewaySseConnectAttachmentInput(_SerdeShape):
+    """Dataclass for RejectTransitGatewaySseConnectAttachmentInput structure."""
+
+    transit_gateway_attachment_id: str | None = ...
+    """The ID of the SSE Connect attachment to reject."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class RejectTransitGatewaySseConnectAttachmentInputDict(TypedDict, total=False):
+    """Dictionary form of `RejectTransitGatewaySseConnectAttachmentInput`."""
+
+    transit_gateway_attachment_id: str | None
+    """The ID of the SSE Connect attachment to reject."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class RejectTransitGatewaySseConnectAttachmentOutput(_SerdeShape):
+    """Dataclass for RejectTransitGatewaySseConnectAttachmentOutput structure."""
+
+    transit_gateway_attachment: TransitGatewayAttachment | None = ...
+    """The SSE Connect attachment that you rejected, including its state."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -2336,7 +4189,7 @@ class RejectTransitGatewayVpcAttachmentInput(_SerdeShape):
 class RejectTransitGatewayVpcAttachmentInputDict(TypedDict, total=False):
     """Dictionary form of `RejectTransitGatewayVpcAttachmentInput`."""
 
-    transit_gateway_attachment_id: Required[str]
+    transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
     dry_run: bool | None
     """
@@ -2399,9 +4252,9 @@ class RejectVpcEndpointConnectionsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    service_id: Required[str]
+    service_id: str | None
     """The ID of the service."""
-    vpc_endpoint_ids: Required[Sequence[str]]
+    vpc_endpoint_ids: Sequence[str] | None
     """
     The IDs of the VPC endpoints.
 
@@ -2455,7 +4308,7 @@ class RejectVpcPeeringConnectionInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_peering_connection_id: Required[str]
+    vpc_peering_connection_id: str | None
     """The ID of the VPC peering connection."""
 
 @dataclass(kw_only=True)
@@ -2541,7 +4394,7 @@ class ReleaseHostsInput(_SerdeShape):
 class ReleaseHostsInputDict(TypedDict, total=False):
     """Dictionary form of `ReleaseHostsInput`."""
 
-    host_ids: Required[Sequence[str]]
+    host_ids: Sequence[str] | None
     """The IDs of the Dedicated Hosts to release."""
 
 @dataclass(kw_only=True)
@@ -2594,14 +4447,14 @@ class ReleaseIpamPoolAllocationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_pool_id: Required[str]
+    ipam_pool_id: str | None
     """
     The ID of the IPAM pool which contains the allocation you want to
     release.
     """
-    cidr: Required[str]
+    cidr: str | None
     """The CIDR of the allocation you want to release."""
-    ipam_pool_allocation_id: Required[str]
+    ipam_pool_allocation_id: str | None
     """The ID of the allocation."""
 
 @dataclass(kw_only=True)
@@ -2730,7 +4583,7 @@ class RemovePrefixListEntry(_SerdeShape):
 class RemovePrefixListEntryDict(TypedDict, total=False):
     """Dictionary form of `RemovePrefixListEntry`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """The CIDR block."""
 
 @dataclass(kw_only=True)
@@ -2745,11 +4598,11 @@ class ReplaceIamInstanceProfileAssociationInput(_SerdeShape):
 class ReplaceIamInstanceProfileAssociationInputDict(TypedDict, total=False):
     """Dictionary form of `ReplaceIamInstanceProfileAssociationInput`."""
 
-    iam_instance_profile: Required[
-        IamInstanceProfileSpecification | IamInstanceProfileSpecificationDict
-    ]
+    iam_instance_profile: (
+        IamInstanceProfileSpecification | IamInstanceProfileSpecificationDict | None
+    )
     """The IAM instance profile."""
-    association_id: Required[str]
+    association_id: str | None
     """The ID of the existing IAM instance profile association."""
 
 @dataclass(kw_only=True)
@@ -2843,7 +4696,7 @@ class ReplaceImageInstanceTypeSpecificationInput(_SerdeShape):
 class ReplaceImageInstanceTypeSpecificationInputDict(TypedDict, total=False):
     """Dictionary form of `ReplaceImageInstanceTypeSpecificationInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     instance_type_specification: (
         InstanceTypeSpecificationRequest | InstanceTypeSpecificationRequestDict | None
@@ -2907,12 +4760,12 @@ class ReplaceNetworkAclAssociationInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    association_id: Required[str]
+    association_id: str | None
     """
     The ID of the current association between the original network ACL and
     the subnet.
     """
-    network_acl_id: Required[str]
+    network_acl_id: str | None
     """The ID of the new network ACL to associate with the subnet."""
 
 @dataclass(kw_only=True)
@@ -2994,11 +4847,11 @@ class ReplaceNetworkAclEntryInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_acl_id: Required[str]
+    network_acl_id: str | None
     """The ID of the ACL."""
-    rule_number: Required[int]
+    rule_number: int | None
     """The rule number of the entry to replace."""
-    protocol: Required[str]
+    protocol: str | None
     """
     The protocol number. A value of \"-1\" means all protocols. If you
     specify \"-1\" or a protocol number other than \"6\" (TCP), \"17\"
@@ -3009,9 +4862,9 @@ class ReplaceNetworkAclEntryInputDict(TypedDict, total=False):
     specify protocol \"58\" (ICMPv6) and specify an IPv6 CIDR block, you
     must specify an ICMP type and code.
     """
-    rule_action: Required[str]
+    rule_action: str | None
     """Indicates whether to allow or deny the traffic that matches the rule."""
-    egress: Required[bool]
+    egress: bool | None
     """
     Indicates whether to replace the egress rule.
 
@@ -3198,7 +5051,7 @@ class ReplaceRouteInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the route table."""
     destination_cidr_block: str | None
     """
@@ -3261,9 +5114,9 @@ class ReplaceRouteTableAssociationInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    association_id: Required[str]
+    association_id: str | None
     """The association ID."""
-    route_table_id: Required[str]
+    route_table_id: str | None
     """The ID of the new route table to associate with the subnet."""
 
 @dataclass(kw_only=True)
@@ -3308,12 +5161,12 @@ class ReplaceTransitGatewayRouteInput(_SerdeShape):
 class ReplaceTransitGatewayRouteInputDict(TypedDict, total=False):
     """Dictionary form of `ReplaceTransitGatewayRouteInput`."""
 
-    destination_cidr_block: Required[str]
+    destination_cidr_block: str | None
     """
     The CIDR range used for the destination match. Routing decisions are
     based on the most specific match.
     """
-    transit_gateway_route_table_id: Required[str]
+    transit_gateway_route_table_id: str | None
     """The ID of the route table."""
     transit_gateway_attachment_id: str | None
     """The ID of the attachment."""
@@ -3362,9 +5215,9 @@ class ReplaceVpnTunnelInput(_SerdeShape):
 class ReplaceVpnTunnelInputDict(TypedDict, total=False):
     """Dictionary form of `ReplaceVpnTunnelInput`."""
 
-    vpn_connection_id: Required[str]
+    vpn_connection_id: str | None
     """The ID of the Site-to-Site VPN connection."""
-    vpn_tunnel_outside_ip_address: Required[str]
+    vpn_tunnel_outside_ip_address: str | None
     """The external IP address of the VPN tunnel."""
     apply_pending_maintenance: bool | None
     """Trigger pending tunnel endpoint maintenance."""
@@ -3389,6 +5242,12 @@ class ReplaceVpnTunnelOutput(_SerdeShape):
     to investigate a call. Members of the metadata are individually
     optional.
     """
+
+class ReplicationDataState(UnknownEnumMixin, StrEnum):
+    IN_SYNC = "in-sync"
+    OUT_OF_SYNC = "out-of-sync"
+    CATCHING_UP = "catching-up"
+    INSUFFICIENT_DATA = "insufficient-data"
 
 class ReportInstanceReasonCodes(UnknownEnumMixin, StrEnum):
     INSTANCE_STUCK_IN_STATE = "instance-stuck-in-state"
@@ -3459,15 +5318,15 @@ class ReportInstanceStatusInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instances: Required[Sequence[str]]
+    instances: Sequence[str] | None
     """The instances."""
-    status: Required[str]
+    status: str | None
     """The status of all instances listed."""
     start_time: datetime | None
     """The time at which the reported instance health state began."""
     end_time: datetime | None
     """The time at which the reported instance health state ended."""
-    reason_codes: Required[Sequence[str]]
+    reason_codes: Sequence[str] | None
     """
     The reason codes that describe the health state of your instance.
 
@@ -4286,9 +6145,9 @@ class RequestSpotFleetInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    spot_fleet_request_config: Required[
-        SpotFleetRequestConfigData | SpotFleetRequestConfigDataDict
-    ]
+    spot_fleet_request_config: (
+        SpotFleetRequestConfigData | SpotFleetRequestConfigDataDict | None
+    )
     """The configuration for the Spot Fleet request."""
 
 @dataclass(kw_only=True)
@@ -5343,9 +7202,9 @@ class ResetAddressAttributeInput(_SerdeShape):
 class ResetAddressAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `ResetAddressAttributeInput`."""
 
-    allocation_id: Required[str]
+    allocation_id: str | None
     """[EC2-VPC] The allocation ID."""
-    attribute: Required[str]
+    attribute: str | None
     """The attribute of the IP address."""
     dry_run: bool | None
     """
@@ -5435,7 +7294,7 @@ class ResetFpgaImageAttributeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    fpga_image_id: Required[str]
+    fpga_image_id: str | None
     """The ID of the AFI."""
     attribute: str | None
     """The attribute."""
@@ -5479,12 +7338,12 @@ class ResetImageAttributeInput(_SerdeShape):
 class ResetImageAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `ResetImageAttributeInput`."""
 
-    attribute: Required[str]
+    attribute: str | None
     """
     The attribute to reset (currently you can only reset the launch
     permission attribute).
     """
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the AMI."""
     dry_run: bool | None
     """
@@ -5541,9 +7400,9 @@ class ResetInstanceAttributeInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
-    attribute: Required[str]
+    attribute: str | None
     """
     The attribute to reset.
 
@@ -5590,7 +7449,7 @@ class ResetNetworkInterfaceAttributeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     source_dest_check: str | None
     """The source/destination checking attribute. Resets the value to `true`."""
@@ -5629,12 +7488,12 @@ class ResetSnapshotAttributeInput(_SerdeShape):
 class ResetSnapshotAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `ResetSnapshotAttributeInput`."""
 
-    attribute: Required[str]
+    attribute: str | None
     """
     The attribute to reset. Currently, only the attribute for permission to
     create volumes can be reset.
     """
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the snapshot."""
     dry_run: bool | None
     """
@@ -5655,3397 +7514,3 @@ class ResetSnapshotAttributeOutput(_SerdeShape):
     to investigate a call. Members of the metadata are individually
     optional.
     """
-
-@dataclass(kw_only=True)
-class ResourceStatement(_SerdeShape):
-    """Describes a resource statement."""
-
-    resources: list[str] | None = ...
-    """The resources."""
-    resource_types: list[str] | None = ...
-    """The resource types."""
-
-@dataclass(kw_only=True)
-class ResourceStatementRequest(_SerdeShape):
-    """Describes a resource statement."""
-
-    resources: list[str] | None = ...
-    """The resources."""
-    resource_types: list[str] | None = ...
-    """The resource types."""
-
-class ResourceStatementRequestDict(TypedDict, total=False):
-    """Dictionary form of `ResourceStatementRequest`."""
-
-    resources: Sequence[str] | None
-    """The resources."""
-    resource_types: Sequence[str] | None
-    """The resource types."""
-
-class ResourceType(UnknownEnumMixin, StrEnum):
-    CAPACITY_RESERVATION = "capacity-reservation"
-    CLIENT_VPN_ENDPOINT = "client-vpn-endpoint"
-    CUSTOMER_GATEWAY = "customer-gateway"
-    CARRIER_GATEWAY = "carrier-gateway"
-    COIP_POOL = "coip-pool"
-    DECLARATIVE_POLICIES_REPORT = "declarative-policies-report"
-    DEDICATED_HOST = "dedicated-host"
-    DHCP_OPTIONS = "dhcp-options"
-    EGRESS_ONLY_INTERNET_GATEWAY = "egress-only-internet-gateway"
-    ELASTIC_IP = "elastic-ip"
-    ELASTIC_GPU = "elastic-gpu"
-    EXPORT_IMAGE_TASK = "export-image-task"
-    EXPORT_INSTANCE_TASK = "export-instance-task"
-    FCA_POLICY = "fca-policy"
-    FLEET = "fleet"
-    FPGA_IMAGE = "fpga-image"
-    HOST_RESERVATION = "host-reservation"
-    IMAGE = "image"
-    IMAGE_USAGE_REPORT = "image-usage-report"
-    IMPORT_IMAGE_TASK = "import-image-task"
-    IMPORT_SNAPSHOT_TASK = "import-snapshot-task"
-    INSTANCE = "instance"
-    INSTANCE_EVENT_WINDOW = "instance-event-window"
-    INTERNET_GATEWAY = "internet-gateway"
-    IPAM = "ipam"
-    IPAM_POOL = "ipam-pool"
-    IPAM_SCOPE = "ipam-scope"
-    IPV4POOL_EC2 = "ipv4pool-ec2"
-    IPV6POOL_EC2 = "ipv6pool-ec2"
-    KEY_PAIR = "key-pair"
-    LAUNCH_TEMPLATE = "launch-template"
-    LOCAL_GATEWAY = "local-gateway"
-    LOCAL_GATEWAY_ROUTE_TABLE = "local-gateway-route-table"
-    LOCAL_GATEWAY_VIRTUAL_INTERFACE = "local-gateway-virtual-interface"
-    LOCAL_GATEWAY_VIRTUAL_INTERFACE_GROUP = "local-gateway-virtual-interface-group"
-    LOCAL_GATEWAY_ROUTE_TABLE_VPC_ASSOCIATION = (
-        "local-gateway-route-table-vpc-association"
-    )
-    LOCAL_GATEWAY_ROUTE_TABLE_VIRTUAL_INTERFACE_GROUP_ASSOCIATION = (
-        "local-gateway-route-table-virtual-interface-group-association"
-    )
-    NATGATEWAY = "natgateway"
-    NETWORK_ACL = "network-acl"
-    NETWORK_INTERFACE = "network-interface"
-    NETWORK_INSIGHTS_ANALYSIS = "network-insights-analysis"
-    NETWORK_INSIGHTS_PATH = "network-insights-path"
-    NETWORK_INSIGHTS_ACCESS_SCOPE = "network-insights-access-scope"
-    NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSIS = "network-insights-access-scope-analysis"
-    OUTPOST_LAG = "outpost-lag"
-    PLACEMENT_GROUP = "placement-group"
-    PREFIX_LIST = "prefix-list"
-    REPLACE_ROOT_VOLUME_TASK = "replace-root-volume-task"
-    RESERVED_INSTANCES = "reserved-instances"
-    ROUTE_TABLE = "route-table"
-    SECURITY_GROUP = "security-group"
-    SECURITY_GROUP_RULE = "security-group-rule"
-    SERVICE_LINK_VIRTUAL_INTERFACE = "service-link-virtual-interface"
-    SNAPSHOT = "snapshot"
-    SPOT_FLEET_REQUEST = "spot-fleet-request"
-    SPOT_INSTANCES_REQUEST = "spot-instances-request"
-    SUBNET = "subnet"
-    SUBNET_CIDR_RESERVATION = "subnet-cidr-reservation"
-    TRAFFIC_MIRROR_FILTER = "traffic-mirror-filter"
-    TRAFFIC_MIRROR_SESSION = "traffic-mirror-session"
-    TRAFFIC_MIRROR_TARGET = "traffic-mirror-target"
-    TRANSIT_GATEWAY = "transit-gateway"
-    TRANSIT_GATEWAY_ATTACHMENT = "transit-gateway-attachment"
-    TRANSIT_GATEWAY_CONNECT_PEER = "transit-gateway-connect-peer"
-    TRANSIT_GATEWAY_MULTICAST_DOMAIN = "transit-gateway-multicast-domain"
-    TRANSIT_GATEWAY_POLICY_TABLE = "transit-gateway-policy-table"
-    TRANSIT_GATEWAY_METERING_POLICY = "transit-gateway-metering-policy"
-    TRANSIT_GATEWAY_ROUTE_TABLE = "transit-gateway-route-table"
-    TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT = (
-        "transit-gateway-route-table-announcement"
-    )
-    VOLUME = "volume"
-    VPC = "vpc"
-    VPC_ENDPOINT = "vpc-endpoint"
-    VPC_ENDPOINT_CONNECTION = "vpc-endpoint-connection"
-    VPC_ENDPOINT_SERVICE = "vpc-endpoint-service"
-    VPC_ENDPOINT_SERVICE_PERMISSION = "vpc-endpoint-service-permission"
-    VPC_PEERING_CONNECTION = "vpc-peering-connection"
-    VPN_CONNECTION = "vpn-connection"
-    VPN_GATEWAY = "vpn-gateway"
-    VPC_FLOW_LOG = "vpc-flow-log"
-    CAPACITY_RESERVATION_FLEET = "capacity-reservation-fleet"
-    TRAFFIC_MIRROR_FILTER_RULE = "traffic-mirror-filter-rule"
-    VPC_ENDPOINT_CONNECTION_DEVICE_TYPE = "vpc-endpoint-connection-device-type"
-    VERIFIED_ACCESS_INSTANCE = "verified-access-instance"
-    VERIFIED_ACCESS_GROUP = "verified-access-group"
-    VERIFIED_ACCESS_ENDPOINT = "verified-access-endpoint"
-    VERIFIED_ACCESS_POLICY = "verified-access-policy"
-    VERIFIED_ACCESS_TRUST_PROVIDER = "verified-access-trust-provider"
-    VPN_CONNECTION_DEVICE_TYPE = "vpn-connection-device-type"
-    VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION = "vpc-block-public-access-exclusion"
-    VPC_ENCRYPTION_CONTROL = "vpc-encryption-control"
-    ROUTE_SERVER = "route-server"
-    ROUTE_SERVER_ENDPOINT = "route-server-endpoint"
-    ROUTE_SERVER_PEER = "route-server-peer"
-    IPAM_RESOURCE_DISCOVERY = "ipam-resource-discovery"
-    IPAM_RESOURCE_DISCOVERY_ASSOCIATION = "ipam-resource-discovery-association"
-    INSTANCE_CONNECT_ENDPOINT = "instance-connect-endpoint"
-    VERIFIED_ACCESS_ENDPOINT_TARGET = "verified-access-endpoint-target"
-    IPAM_EXTERNAL_RESOURCE_VERIFICATION_TOKEN = (
-        "ipam-external-resource-verification-token"
-    )
-    CAPACITY_BLOCK = "capacity-block"
-    MAC_MODIFICATION_TASK = "mac-modification-task"
-    IPAM_PREFIX_LIST_RESOLVER = "ipam-prefix-list-resolver"
-    IPAM_POLICY = "ipam-policy"
-    IPAM_PREFIX_LIST_RESOLVER_TARGET = "ipam-prefix-list-resolver-target"
-    IPAM_INTERNET_REGISTRY_ASSOCIATION = "ipam-internet-registry-association"
-    SECONDARY_INTERFACE = "secondary-interface"
-    SECONDARY_NETWORK = "secondary-network"
-    SECONDARY_SUBNET = "secondary-subnet"
-    CAPACITY_MANAGER_DATA_EXPORT = "capacity-manager-data-export"
-    VPN_CONCENTRATOR = "vpn-concentrator"
-    IPAM_POOL_ALLOCATION = "ipam-pool-allocation"
-    CAPACITY_RESERVATION_CANCELLATION_QUOTE = "capacity-reservation-cancellation-quote"
-    APPLICATION_STATUS_CHECK = "application-status-check"
-    CAPACITY_RESERVATION_MODIFICATION_QUOTE = "capacity-reservation-modification-quote"
-    METRIC_CATEGORY = "metric-category"
-
-@dataclass(kw_only=True)
-class ResourceTypeOption(_SerdeShape):
-    """The options that affect the scope of the response."""
-
-    option_name: str | None = ...
-    """
-    The name of the option.
-
-    - For `ec2:Instance`:
-
-      Specify `state-name` - The current state of the EC2 instance.
-
-    - For `ec2:LaunchTemplate`:
-
-      Specify `version-depth` - The number of launch template versions to
-      check, starting from the most recent version.
-    """
-    option_values: list[str] | None = ...
-    """
-    A value for the specified option.
-
-    - For `state-name`:
-
-      - Valid values: `pending` | `running` | `shutting-down` |
-        `terminated` | `stopping` | `stopped`
-
-      - Default: All states
-
-    - For `version-depth`:
-
-      - Valid values: Integers between `1` and `10000`
-
-      - Default: `10`
-    """
-
-class ResourceTypeOptionDict(TypedDict, total=False):
-    """Dictionary form of `ResourceTypeOption`."""
-
-    option_name: str | None
-    """
-    The name of the option.
-
-    - For `ec2:Instance`:
-
-      Specify `state-name` - The current state of the EC2 instance.
-
-    - For `ec2:LaunchTemplate`:
-
-      Specify `version-depth` - The number of launch template versions to
-      check, starting from the most recent version.
-    """
-    option_values: Sequence[str] | None
-    """
-    A value for the specified option.
-
-    - For `state-name`:
-
-      - Valid values: `pending` | `running` | `shutting-down` |
-        `terminated` | `stopping` | `stopped`
-
-      - Default: All states
-
-    - For `version-depth`:
-
-      - Valid values: Integers between `1` and `10000`
-
-      - Default: `10`
-    """
-
-@dataclass(kw_only=True)
-class ResourceTypeRequest(_SerdeShape):
-    """
-    A resource type to check for image references. Associated options can
-    also be specified if the resource type is an EC2 instance or launch
-    template.
-    """
-
-    resource_type: str | None = ...
-    """The resource type."""
-    resource_type_options: list[ResourceTypeOption] | None = ...
-    """
-    The options that affect the scope of the response. Valid only when
-    `ResourceType` is `ec2:Instance` or `ec2:LaunchTemplate`.
-    """
-
-class ResourceTypeRequestDict(TypedDict, total=False):
-    """Dictionary form of `ResourceTypeRequest`."""
-
-    resource_type: str | None
-    """The resource type."""
-    resource_type_options: Sequence[ResourceTypeOption | ResourceTypeOptionDict] | None
-    """
-    The options that affect the scope of the response. Valid only when
-    `ResourceType` is `ec2:Instance` or `ec2:LaunchTemplate`.
-    """
-
-@dataclass(kw_only=True)
-class ResponseError(_SerdeShape):
-    """
-    Describes the error that's returned when you cannot delete a launch
-    template version.
-    """
-
-    code: str | None = ...
-    """The error code."""
-    message: str | None = ...
-    """The error message, if applicable."""
-
-@dataclass(kw_only=True)
-class ResponseLaunchTemplateData(_SerdeShape):
-    """The information for a launch template."""
-
-    kernel_id: str | None = ...
-    """The ID of the kernel, if applicable."""
-    ebs_optimized: bool | None = ...
-    """Indicates whether the instance is optimized for Amazon EBS I/O."""
-    iam_instance_profile: LaunchTemplateIamInstanceProfileSpecification | None = ...
-    """The IAM instance profile."""
-    block_device_mappings: list[LaunchTemplateBlockDeviceMapping] | None = ...
-    """The block device mappings."""
-    network_interfaces: (
-        list[LaunchTemplateInstanceNetworkInterfaceSpecification] | None
-    ) = ...
-    """The network interfaces."""
-    image_id: str | None = ...
-    """
-    The ID of the AMI or a Systems Manager parameter. The Systems Manager
-    parameter will resolve to the ID of the AMI at instance launch.
-
-    The value depends on what you specified in the request. The possible
-    values are:
-
-    - If an AMI ID was specified in the request, then this is the AMI ID.
-
-    - If a Systems Manager parameter was specified in the request, and
-      `ResolveAlias` was configured as `true`, then this is the AMI ID that
-      the parameter is mapped to in the Parameter Store.
-
-    - If a Systems Manager parameter was specified in the request, and
-      `ResolveAlias` was configured as `false`, then this is the parameter
-      value.
-
-    For more information, see [Use a Systems Manager parameter instead of an
-    AMI
-    ID](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-launch-template.html#use-an-ssm-parameter-instead-of-an-ami-id)
-    in the *Amazon EC2 User Guide*.
-    """
-    instance_type: str | None = ...
-    """The instance type."""
-    key_name: str | None = ...
-    """The name of the key pair."""
-    monitoring: LaunchTemplatesMonitoring | None = ...
-    """The monitoring for the instance."""
-    placement: LaunchTemplatePlacement | None = ...
-    """The placement of the instance."""
-    ram_disk_id: str | None = ...
-    """The ID of the RAM disk, if applicable."""
-    disable_api_termination: bool | None = ...
-    """
-    If set to `true`, indicates that the instance cannot be terminated using
-    the Amazon EC2 console, command line tool, or API.
-    """
-    instance_initiated_shutdown_behavior: str | None = ...
-    """
-    Indicates whether an instance stops or terminates when you initiate
-    shutdown from the instance (using the operating system command for
-    system shutdown).
-    """
-    user_data: str | None = ...
-    """The user data for the instance."""
-    tag_specifications: list[LaunchTemplateTagSpecification] | None = ...
-    """
-    The tags that are applied to the resources that are created during
-    instance launch.
-    """
-    elastic_gpu_specifications: list[ElasticGpuSpecificationResponse] | None = ...
-    """
-    Deprecated.
-
-    Note:
-        Amazon Elastic Graphics reached end of life on January 8, 2024.
-    """
-    elastic_inference_accelerators: (
-        list[LaunchTemplateElasticInferenceAcceleratorResponse] | None
-    ) = ...
-    """
-    Note:
-        Amazon Elastic Inference is no longer available.
-
-    An elastic inference accelerator to associate with the instance. Elastic
-    inference accelerators are a resource you can attach to your Amazon EC2
-    instances to accelerate your Deep Learning (DL) inference workloads.
-
-    You cannot specify accelerators from different generations in the same
-    request.
-    """
-    security_group_ids: list[str] | None = ...
-    """The security group IDs."""
-    security_groups: list[str] | None = ...
-    """The security group names."""
-    instance_market_options: LaunchTemplateInstanceMarketOptions | None = ...
-    """The market (purchasing) option for the instances."""
-    credit_specification: CreditSpecification | None = ...
-    """The credit option for CPU usage of the instance."""
-    cpu_options: LaunchTemplateCpuOptions | None = ...
-    """
-    The CPU options for the instance. For more information, see [CPU options
-    for Amazon EC2
-    instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    capacity_reservation_specification: (
-        LaunchTemplateCapacityReservationSpecificationResponse | None
-    ) = ...
-    """Information about the Capacity Reservation targeting option."""
-    license_specifications: list[LaunchTemplateLicenseConfiguration] | None = ...
-    """The license configurations."""
-    hibernation_options: LaunchTemplateHibernationOptions | None = ...
-    """
-    Indicates whether an instance is configured for hibernation. For more
-    information, see [Hibernate your Amazon EC2
-    instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    metadata_options: LaunchTemplateInstanceMetadataOptions | None = ...
-    """
-    The metadata options for the instance. For more information, see
-    [Configure the Instance Metadata Service
-    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    enclave_options: LaunchTemplateEnclaveOptions | None = ...
-    """
-    Indicates whether the instance is enabled for Amazon Web Services Nitro
-    Enclaves.
-    """
-    instance_requirements: InstanceRequirements | None = ...
-    """
-    The attributes for the instance types. When you specify instance
-    attributes, Amazon EC2 will identify instance types with these
-    attributes.
-
-    If you specify `InstanceRequirements`, you can't specify
-    `InstanceTypes`.
-    """
-    private_dns_name_options: LaunchTemplatePrivateDnsNameOptions | None = ...
-    """The options for the instance hostname."""
-    maintenance_options: LaunchTemplateInstanceMaintenanceOptions | None = ...
-    """The maintenance options for your instance."""
-    disable_api_stop: bool | None = ...
-    """
-    Indicates whether the instance is enabled for stop protection. For more
-    information, see [Enable stop protection for your EC2
-    instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    operator: OperatorResponse | None = ...
-    """The entity that manages the launch template."""
-    network_performance_options: LaunchTemplateNetworkPerformanceOptions | None = ...
-    """
-    Contains the launch template settings for network performance options
-    for your instance.
-    """
-    secondary_interfaces: (
-        list[LaunchTemplateInstanceSecondaryInterfaceSpecification] | None
-    ) = ...
-    """The secondary interfaces associated with the launch template."""
-
-@dataclass(kw_only=True)
-class RestoreAddressToClassicInput(_SerdeShape):
-    """Dataclass for RestoreAddressToClassicInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    public_ip: str | None = ...
-    """The Elastic IP address."""
-
-class RestoreAddressToClassicInputDict(TypedDict, total=False):
-    """Dictionary form of `RestoreAddressToClassicInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    public_ip: Required[str]
-    """The Elastic IP address."""
-
-@dataclass(kw_only=True)
-class RestoreAddressToClassicOutput(_SerdeShape):
-    """Dataclass for RestoreAddressToClassicOutput structure."""
-
-    public_ip: str | None = ...
-    """The Elastic IP address."""
-    status: str | None = ...
-    """The move status for the IP address."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RestoreImageFromRecycleBinInput(_SerdeShape):
-    """Dataclass for RestoreImageFromRecycleBinInput structure."""
-
-    image_id: str | None = ...
-    """The ID of the AMI to restore."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class RestoreImageFromRecycleBinInputDict(TypedDict, total=False):
-    """Dictionary form of `RestoreImageFromRecycleBinInput`."""
-
-    image_id: Required[str]
-    """The ID of the AMI to restore."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class RestoreImageFromRecycleBinOutput(_SerdeShape):
-    """Dataclass for RestoreImageFromRecycleBinOutput structure."""
-
-    return_: bool | None = ...
-    """Returns `true` if the request succeeds; otherwise, it returns an error."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RestoreManagedPrefixListVersionInput(_SerdeShape):
-    """Dataclass for RestoreManagedPrefixListVersionInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    prefix_list_id: str | None = ...
-    """The ID of the prefix list."""
-    previous_version: int | None = ...
-    """The version to restore."""
-    current_version: int | None = ...
-    """The current version number for the prefix list."""
-
-class RestoreManagedPrefixListVersionInputDict(TypedDict, total=False):
-    """Dictionary form of `RestoreManagedPrefixListVersionInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    prefix_list_id: Required[str]
-    """The ID of the prefix list."""
-    previous_version: Required[int]
-    """The version to restore."""
-    current_version: Required[int]
-    """The current version number for the prefix list."""
-
-@dataclass(kw_only=True)
-class RestoreManagedPrefixListVersionOutput(_SerdeShape):
-    """Dataclass for RestoreManagedPrefixListVersionOutput structure."""
-
-    prefix_list: ManagedPrefixList | None = ...
-    """Information about the prefix list."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RestoreSnapshotFromRecycleBinInput(_SerdeShape):
-    """Dataclass for RestoreSnapshotFromRecycleBinInput structure."""
-
-    snapshot_id: str | None = ...
-    """The ID of the snapshot to restore."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class RestoreSnapshotFromRecycleBinInputDict(TypedDict, total=False):
-    """Dictionary form of `RestoreSnapshotFromRecycleBinInput`."""
-
-    snapshot_id: Required[str]
-    """The ID of the snapshot to restore."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class RestoreSnapshotFromRecycleBinOutput(_SerdeShape):
-    """Dataclass for RestoreSnapshotFromRecycleBinOutput structure."""
-
-    snapshot_id: str | None = ...
-    """The ID of the snapshot."""
-    outpost_arn: str | None = ...
-    """
-    The ARN of the Outpost on which the snapshot is stored. For more
-    information, see [Amazon EBS local snapshots on
-    Outposts](https://docs.aws.amazon.com/ebs/latest/userguide/snapshots-outposts.html)
-    in the *Amazon EBS User Guide*.
-    """
-    description: str | None = ...
-    """The description for the snapshot."""
-    encrypted: bool | None = ...
-    """Indicates whether the snapshot is encrypted."""
-    owner_id: str | None = ...
-    """The ID of the Amazon Web Services account that owns the EBS snapshot."""
-    progress: str | None = ...
-    """The progress of the snapshot, as a percentage."""
-    start_time: datetime | None = ...
-    """The time stamp when the snapshot was initiated."""
-    state: str | None = ...
-    """The state of the snapshot."""
-    volume_id: str | None = ...
-    """The ID of the volume that was used to create the snapshot."""
-    volume_size: int | None = ...
-    """The size of the volume, in GiB."""
-    sse_type: str | None = ...
-    """Reserved for future use."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RestoreSnapshotTierInput(_SerdeShape):
-    """Dataclass for RestoreSnapshotTierInput structure."""
-
-    snapshot_id: str | None = ...
-    """The ID of the snapshot to restore."""
-    temporary_restore_days: int | None = ...
-    """
-    Specifies the number of days for which to temporarily restore an
-    archived snapshot. Required for temporary restores only. The snapshot
-    will be automatically re-archived after this period.
-
-    To temporarily restore an archived snapshot, specify the number of days
-    and omit the **PermanentRestore** parameter or set it to `false`.
-    """
-    permanent_restore: bool | None = ...
-    """
-    Indicates whether to permanently restore an archived snapshot. To
-    permanently restore an archived snapshot, specify `true` and omit the
-    **RestoreSnapshotTierRequest$TemporaryRestoreDays** parameter.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class RestoreSnapshotTierInputDict(TypedDict, total=False):
-    """Dictionary form of `RestoreSnapshotTierInput`."""
-
-    snapshot_id: Required[str]
-    """The ID of the snapshot to restore."""
-    temporary_restore_days: int | None
-    """
-    Specifies the number of days for which to temporarily restore an
-    archived snapshot. Required for temporary restores only. The snapshot
-    will be automatically re-archived after this period.
-
-    To temporarily restore an archived snapshot, specify the number of days
-    and omit the **PermanentRestore** parameter or set it to `false`.
-    """
-    permanent_restore: bool | None
-    """
-    Indicates whether to permanently restore an archived snapshot. To
-    permanently restore an archived snapshot, specify `true` and omit the
-    **RestoreSnapshotTierRequest$TemporaryRestoreDays** parameter.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class RestoreSnapshotTierOutput(_SerdeShape):
-    """Dataclass for RestoreSnapshotTierOutput structure."""
-
-    snapshot_id: str | None = ...
-    """The ID of the snapshot."""
-    restore_start_time: datetime | None = ...
-    """The date and time when the snapshot restore process started."""
-    restore_duration: int | None = ...
-    """
-    For temporary restores only. The number of days for which the archived
-    snapshot is temporarily restored.
-    """
-    is_permanent_restore: bool | None = ...
-    """
-    Indicates whether the snapshot is permanently restored. `true` indicates
-    a permanent restore. `false` indicates a temporary restore.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RestoreVolumeFromRecycleBinInput(_SerdeShape):
-    """Dataclass for RestoreVolumeFromRecycleBinInput structure."""
-
-    volume_id: str | None = ...
-    """The ID of the volume to restore."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class RestoreVolumeFromRecycleBinInputDict(TypedDict, total=False):
-    """Dictionary form of `RestoreVolumeFromRecycleBinInput`."""
-
-    volume_id: Required[str]
-    """The ID of the volume to restore."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class RestoreVolumeFromRecycleBinOutput(_SerdeShape):
-    """Dataclass for RestoreVolumeFromRecycleBinOutput structure."""
-
-    return_: bool | None = ...
-    """Returns `true` if the request succeeds; otherwise, it returns an error."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RevokeClientVpnIngressInput(_SerdeShape):
-    """Dataclass for RevokeClientVpnIngressInput structure."""
-
-    client_vpn_endpoint_id: str | None = ...
-    """
-    The ID of the Client VPN endpoint with which the authorization rule is
-    associated.
-    """
-    target_network_cidr: str | None = ...
-    """
-    The IPv4 address range, in CIDR notation, of the network for which
-    access is being removed.
-    """
-    access_group_id: str | None = ...
-    """The ID of the Active Directory group for which to revoke access."""
-    revoke_all_groups: bool | None = ...
-    """
-    Indicates whether access should be revoked for all groups for a single
-    `TargetNetworkCidr` that earlier authorized ingress for all groups using
-    `AuthorizeAllGroups`. This does not impact other authorization rules
-    that allowed ingress to the same `TargetNetworkCidr` with a specific
-    `AccessGroupId`.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class RevokeClientVpnIngressInputDict(TypedDict, total=False):
-    """Dictionary form of `RevokeClientVpnIngressInput`."""
-
-    client_vpn_endpoint_id: Required[str]
-    """
-    The ID of the Client VPN endpoint with which the authorization rule is
-    associated.
-    """
-    target_network_cidr: Required[str]
-    """
-    The IPv4 address range, in CIDR notation, of the network for which
-    access is being removed.
-    """
-    access_group_id: str | None
-    """The ID of the Active Directory group for which to revoke access."""
-    revoke_all_groups: bool | None
-    """
-    Indicates whether access should be revoked for all groups for a single
-    `TargetNetworkCidr` that earlier authorized ingress for all groups using
-    `AuthorizeAllGroups`. This does not impact other authorization rules
-    that allowed ingress to the same `TargetNetworkCidr` with a specific
-    `AccessGroupId`.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class RevokeClientVpnIngressOutput(_SerdeShape):
-    """Dataclass for RevokeClientVpnIngressOutput structure."""
-
-    status: ClientVpnAuthorizationRuleStatus | None = ...
-    """The current state of the authorization rule."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RevokedSecurityGroupRule(_SerdeShape):
-    """
-    A security group rule removed with
-    [RevokeSecurityGroupEgress](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RevokeSecurityGroupEgress.html)
-    or
-    [RevokeSecurityGroupIngress](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RevokeSecurityGroupIngress.html).
-    """
-
-    security_group_rule_id: str | None = ...
-    """A security group rule ID."""
-    group_id: str | None = ...
-    """A security group ID."""
-    is_egress: bool | None = ...
-    """Defines if a security group rule is an outbound rule."""
-    ip_protocol: str | None = ...
-    """The security group rule's protocol."""
-    from_port: int | None = ...
-    """The 'from' port number of the security group rule."""
-    to_port: int | None = ...
-    """The 'to' port number of the security group rule."""
-    cidr_ipv4: str | None = ...
-    """The IPv4 CIDR of the traffic source."""
-    cidr_ipv6: str | None = ...
-    """The IPv6 CIDR of the traffic source."""
-    prefix_list_id: str | None = ...
-    """The ID of a prefix list that's the traffic source."""
-    referenced_group_id: str | None = ...
-    """The ID of a referenced security group."""
-    description: str | None = ...
-    """A description of the revoked security group rule."""
-
-@dataclass(kw_only=True)
-class RevokeSecurityGroupEgressInput(_SerdeShape):
-    """Dataclass for RevokeSecurityGroupEgressInput structure."""
-
-    security_group_rule_ids: list[str] | None = ...
-    """The IDs of the security group rules."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    group_id: str | None = ...
-    """The ID of the security group."""
-    source_security_group_name: str | None = ...
-    """
-    Not supported. Use a set of IP permissions to specify a destination
-    security group.
-    """
-    source_security_group_owner_id: str | None = ...
-    """
-    Not supported. Use a set of IP permissions to specify a destination
-    security group.
-    """
-    ip_protocol: str | None = ...
-    """
-    Not supported. Use a set of IP permissions to specify the protocol name
-    or number.
-    """
-    from_port: int | None = ...
-    """Not supported. Use a set of IP permissions to specify the port."""
-    to_port: int | None = ...
-    """Not supported. Use a set of IP permissions to specify the port."""
-    cidr_ip: str | None = ...
-    """Not supported. Use a set of IP permissions to specify the CIDR."""
-    ip_permissions: list[IpPermission] | None = ...
-    """
-    The sets of IP permissions. You can't specify a destination security
-    group and a CIDR IP address range in the same set of permissions.
-    """
-
-class RevokeSecurityGroupEgressInputDict(TypedDict, total=False):
-    """Dictionary form of `RevokeSecurityGroupEgressInput`."""
-
-    security_group_rule_ids: Sequence[str] | None
-    """The IDs of the security group rules."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    group_id: Required[str]
-    """The ID of the security group."""
-    source_security_group_name: str | None
-    """
-    Not supported. Use a set of IP permissions to specify a destination
-    security group.
-    """
-    source_security_group_owner_id: str | None
-    """
-    Not supported. Use a set of IP permissions to specify a destination
-    security group.
-    """
-    ip_protocol: str | None
-    """
-    Not supported. Use a set of IP permissions to specify the protocol name
-    or number.
-    """
-    from_port: int | None
-    """Not supported. Use a set of IP permissions to specify the port."""
-    to_port: int | None
-    """Not supported. Use a set of IP permissions to specify the port."""
-    cidr_ip: str | None
-    """Not supported. Use a set of IP permissions to specify the CIDR."""
-    ip_permissions: Sequence[IpPermission | IpPermissionDict] | None
-    """
-    The sets of IP permissions. You can't specify a destination security
-    group and a CIDR IP address range in the same set of permissions.
-    """
-
-@dataclass(kw_only=True)
-class RevokeSecurityGroupEgressOutput(_SerdeShape):
-    """Dataclass for RevokeSecurityGroupEgressOutput structure."""
-
-    return_: bool | None = ...
-    """Returns `true` if the request succeeds; otherwise, returns an error."""
-    unknown_ip_permissions: list[IpPermission] | None = ...
-    """
-    The outbound rules that were unknown to the service. In some cases,
-    `unknownIpPermissionSet` might be in a different format from the request
-    parameter.
-    """
-    revoked_security_group_rules: list[RevokedSecurityGroupRule] | None = ...
-    """Details about the revoked security group rules."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RevokeSecurityGroupIngressInput(_SerdeShape):
-    """Dataclass for RevokeSecurityGroupIngressInput structure."""
-
-    cidr_ip: str | None = ...
-    """
-    The CIDR IP address range. You can't specify this parameter when
-    specifying a source security group.
-    """
-    from_port: int | None = ...
-    """
-    If the protocol is TCP or UDP, this is the start of the port range. If
-    the protocol is ICMP, this is the ICMP type or -1 (all ICMP types).
-    """
-    group_id: str | None = ...
-    """The ID of the security group."""
-    group_name: str | None = ...
-    """
-    [Default VPC] The name of the security group. You must specify either
-    the security group ID or the security group name in the request. For
-    security groups in a nondefault VPC, you must specify the security group
-    ID.
-    """
-    ip_permissions: list[IpPermission] | None = ...
-    """
-    The sets of IP permissions. You can't specify a source security group
-    and a CIDR IP address range in the same set of permissions.
-    """
-    ip_protocol: str | None = ...
-    """
-    The IP protocol name (`tcp`, `udp`, `icmp`) or number (see [Protocol
-    Numbers](http://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml)).
-    Use `-1` to specify all.
-    """
-    source_security_group_name: str | None = ...
-    """
-    [Default VPC] The name of the source security group. You can't
-    specify this parameter in combination with the following parameters: the
-    CIDR IP address range, the start of the port range, the IP protocol, and
-    the end of the port range. The source security group must be in the same
-    VPC. To revoke a specific rule for an IP protocol and port range, use a
-    set of IP permissions instead.
-    """
-    source_security_group_owner_id: str | None = ...
-    """Not supported."""
-    to_port: int | None = ...
-    """
-    If the protocol is TCP or UDP, this is the end of the port range. If the
-    protocol is ICMP, this is the ICMP code or -1 (all ICMP codes).
-    """
-    security_group_rule_ids: list[str] | None = ...
-    """The IDs of the security group rules."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class RevokeSecurityGroupIngressInputDict(TypedDict, total=False):
-    """Dictionary form of `RevokeSecurityGroupIngressInput`."""
-
-    cidr_ip: str | None
-    """
-    The CIDR IP address range. You can't specify this parameter when
-    specifying a source security group.
-    """
-    from_port: int | None
-    """
-    If the protocol is TCP or UDP, this is the start of the port range. If
-    the protocol is ICMP, this is the ICMP type or -1 (all ICMP types).
-    """
-    group_id: str | None
-    """The ID of the security group."""
-    group_name: str | None
-    """
-    [Default VPC] The name of the security group. You must specify either
-    the security group ID or the security group name in the request. For
-    security groups in a nondefault VPC, you must specify the security group
-    ID.
-    """
-    ip_permissions: Sequence[IpPermission | IpPermissionDict] | None
-    """
-    The sets of IP permissions. You can't specify a source security group
-    and a CIDR IP address range in the same set of permissions.
-    """
-    ip_protocol: str | None
-    """
-    The IP protocol name (`tcp`, `udp`, `icmp`) or number (see [Protocol
-    Numbers](http://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml)).
-    Use `-1` to specify all.
-    """
-    source_security_group_name: str | None
-    """
-    [Default VPC] The name of the source security group. You can't
-    specify this parameter in combination with the following parameters: the
-    CIDR IP address range, the start of the port range, the IP protocol, and
-    the end of the port range. The source security group must be in the same
-    VPC. To revoke a specific rule for an IP protocol and port range, use a
-    set of IP permissions instead.
-    """
-    source_security_group_owner_id: str | None
-    """Not supported."""
-    to_port: int | None
-    """
-    If the protocol is TCP or UDP, this is the end of the port range. If the
-    protocol is ICMP, this is the ICMP code or -1 (all ICMP codes).
-    """
-    security_group_rule_ids: Sequence[str] | None
-    """The IDs of the security group rules."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class RevokeSecurityGroupIngressOutput(_SerdeShape):
-    """Dataclass for RevokeSecurityGroupIngressOutput structure."""
-
-    return_: bool | None = ...
-    """Returns `true` if the request succeeds; otherwise, returns an error."""
-    unknown_ip_permissions: list[IpPermission] | None = ...
-    """
-    The inbound rules that were unknown to the service. In some cases,
-    `unknownIpPermissionSet` might be in a different format from the request
-    parameter.
-    """
-    revoked_security_group_rules: list[RevokedSecurityGroupRule] | None = ...
-    """Details about the revoked security group rules."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-class RIProductDescription(UnknownEnumMixin, StrEnum):
-    LINUX_UNIX = "Linux/UNIX"
-    LINUX_UNIX_AMAZON_VPC_ = "Linux/UNIX (Amazon VPC)"
-    WINDOWS = "Windows"
-    WINDOWS_AMAZON_VPC_ = "Windows (Amazon VPC)"
-
-class Rir(UnknownEnumMixin, StrEnum):
-    """The Regional Internet Registry (RIR)."""
-
-    RIPE = "ripe"
-    APNIC = "apnic"
-    ARIN = "arin"
-    LACNIC = "lacnic"
-    NICBR = "nicbr"
-
-class RootDeviceType(UnknownEnumMixin, StrEnum):
-    EBS = "ebs"
-    INSTANCE_STORE = "instance-store"
-
-@dataclass(kw_only=True)
-class Route(_SerdeShape):
-    """Describes a route in a route table."""
-
-    destination_cidr_block: str | None = ...
-    """The IPv4 CIDR block used for the destination match."""
-    destination_ipv6_cidr_block: str | None = ...
-    """The IPv6 CIDR block used for the destination match."""
-    destination_prefix_list_id: str | None = ...
-    """The prefix of the Amazon Web Services service."""
-    egress_only_internet_gateway_id: str | None = ...
-    """The ID of the egress-only internet gateway."""
-    gateway_id: str | None = ...
-    """The ID of a gateway attached to your VPC."""
-    instance_id: str | None = ...
-    """The ID of a NAT instance in your VPC."""
-    instance_owner_id: str | None = ...
-    """The ID of Amazon Web Services account that owns the instance."""
-    nat_gateway_id: str | None = ...
-    """The ID of a NAT gateway."""
-    transit_gateway_id: str | None = ...
-    """The ID of a transit gateway."""
-    local_gateway_id: str | None = ...
-    """The ID of the local gateway."""
-    carrier_gateway_id: str | None = ...
-    """The ID of the carrier gateway."""
-    network_interface_id: str | None = ...
-    """The ID of the network interface."""
-    origin: str | None = ...
-    """
-    Describes how the route was created.
-
-    - `CreateRouteTable` - The route was automatically created when the
-      route table was created.
-
-    - `CreateRoute` - The route was manually added to the route table.
-
-    - `EnableVgwRoutePropagation` - The route was propagated by route
-      propagation.
-
-    - `Advertisement` - The route was created dynamically by Amazon VPC
-      Route Server.
-    """
-    state: str | None = ...
-    """
-    The state of the route. The `blackhole` state indicates that the
-    route's target isn't available (for example, the specified gateway
-    isn't attached to the VPC, or the specified NAT instance has been
-    terminated).
-    """
-    vpc_peering_connection_id: str | None = ...
-    """The ID of a VPC peering connection."""
-    core_network_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the core network."""
-    odb_network_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the ODB network."""
-    ip_address: str | None = ...
-    """
-    The next hop IP address for routes propagated by VPC Route Server into
-    VPC route tables.
-    """
-
-class RouteOrigin(UnknownEnumMixin, StrEnum):
-    CREATE_ROUTE_TABLE = "CreateRouteTable"
-    CREATE_ROUTE = "CreateRoute"
-    ENABLE_VGW_ROUTE_PROPAGATION = "EnableVgwRoutePropagation"
-    ADVERTISEMENT = "Advertisement"
-
-@dataclass(kw_only=True)
-class RouteServer(_SerdeShape):
-    """
-    Describes a route server and its configuration.
-
-    Amazon VPC Route Server simplifies routing for traffic between workloads
-    that are deployed within a VPC and its internet gateways. With this
-    feature, VPC Route Server dynamically updates VPC and internet gateway
-    route tables with your preferred IPv4 or IPv6 routes to achieve routing
-    fault tolerance for those workloads. This enables you to automatically
-    reroute traffic within a VPC, which increases the manageability of VPC
-    routing and interoperability with third-party workloads.
-
-    Route server supports the follow route table types:
-
-    - VPC route tables not associated with subnets
-
-    - Subnet route tables
-
-    - Internet gateway route tables
-
-    Route server does not support route tables associated with virtual
-    private gateways. To propagate routes into a transit gateway route
-    table, use [Transit Gateway
-    Connect](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-connect.html).
-    """
-
-    route_server_id: str | None = ...
-    """The unique identifier of the route server."""
-    amazon_side_asn: int | None = ...
-    """
-    The Border Gateway Protocol (BGP) Autonomous System Number (ASN) for the
-    appliance. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
-    (32-bit ASN) range.
-    """
-    state: str | None = ...
-    """The current state of the route server."""
-    tags: list[Tag] | None = ...
-    """Any tags assigned to the route server."""
-    persist_routes_state: str | None = ...
-    """The current state of route persistence for the route server."""
-    persist_routes_duration: int | None = ...
-    """
-    The number of minutes a route server will wait after BGP is
-    re-established to unpersist the routes in the FIB and RIB. Value must be
-    in the range of 1-5. The default value is 1. Only valid if
-    `persistRoutesState` is 'enabled'.
-
-    If you set the duration to 1 minute, then when your network appliance
-    re-establishes BGP with route server, it has 1 minute to relearn it's
-    adjacent network and advertise those routes to route server before route
-    server resumes normal functionality. In most cases, 1 minute is probably
-    sufficient. If, however, you have concerns that your BGP network may not
-    be capable of fully re-establishing and re-learning everything in 1
-    minute, you can increase the duration up to 5 minutes.
-    """
-    sns_notifications_enabled: bool | None = ...
-    """
-    Indicates whether SNS notifications are enabled for the route server.
-    Enabling SNS notifications persists BGP status changes to an SNS topic
-    provisioned by Amazon Web Services.
-    """
-    sns_topic_arn: str | None = ...
-    """The ARN of the SNS topic where notifications are published."""
-
-@dataclass(kw_only=True)
-class RouteServerAssociation(_SerdeShape):
-    """
-    Describes the association between a route server and a VPC.
-
-    A route server association is the connection established between a route
-    server and a VPC.
-    """
-
-    route_server_id: str | None = ...
-    """The ID of the associated route server."""
-    vpc_id: str | None = ...
-    """The ID of the associated VPC."""
-    state: str | None = ...
-    """The current state of the association."""
-
-class RouteServerAssociationState(UnknownEnumMixin, StrEnum):
-    ASSOCIATING = "associating"
-    ASSOCIATED = "associated"
-    DISASSOCIATING = "disassociating"
-
-class RouteServerBfdState(UnknownEnumMixin, StrEnum):
-    UP = "up"
-    DOWN = "down"
-
-@dataclass(kw_only=True)
-class RouteServerBfdStatus(_SerdeShape):
-    """
-    The current status of Bidirectional Forwarding Detection (BFD) for a BGP
-    session.
-    """
-
-    status: str | None = ...
-    """The operational status of the BFD session."""
-
-@dataclass(kw_only=True)
-class RouteServerBgpOptions(_SerdeShape):
-    """The BGP configuration options for a route server peer."""
-
-    peer_asn: int | None = ...
-    """
-    The Border Gateway Protocol (BGP) Autonomous System Number (ASN) for the
-    appliance. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
-    (32-bit ASN) range.
-    """
-    peer_liveness_detection: str | None = ...
-    """
-    The liveness detection protocol used for the BGP peer.
-
-    The requested liveness detection protocol for the BGP peer.
-
-    - `bgp-keepalive`: The standard BGP keep alive mechanism
-      ([RFC4271](https://www.rfc-editor.org/rfc/rfc4271#page-21)) that is
-      stable but may take longer to fail-over in cases of network impact or
-      router failure.
-
-    - `bfd`: An additional Bidirectional Forwarding Detection (BFD) protocol
-      ([RFC5880](https://www.rfc-editor.org/rfc/rfc5880)) that enables fast
-      failover by using more sensitive liveness detection.
-
-    Defaults to `bgp-keepalive`.
-    """
-
-@dataclass(kw_only=True)
-class RouteServerBgpOptionsRequest(_SerdeShape):
-    """The BGP configuration options requested for a route server peer."""
-
-    peer_asn: int | None = ...
-    """
-    The Border Gateway Protocol (BGP) Autonomous System Number (ASN) for the
-    appliance. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
-    (32-bit ASN) range.
-    """
-    peer_liveness_detection: str | None = ...
-    """
-    The requested liveness detection protocol for the BGP peer.
-
-    - `bgp-keepalive`: The standard BGP keep alive mechanism
-      ([RFC4271](https://www.rfc-editor.org/rfc/rfc4271#page-21)) that is
-      stable but may take longer to fail-over in cases of network impact or
-      router failure.
-
-    - `bfd`: An additional Bidirectional Forwarding Detection (BFD) protocol
-      ([RFC5880](https://www.rfc-editor.org/rfc/rfc5880)) that enables fast
-      failover by using more sensitive liveness detection.
-
-    Defaults to `bgp-keepalive`.
-    """
-
-class RouteServerBgpOptionsRequestDict(TypedDict, total=False):
-    """Dictionary form of `RouteServerBgpOptionsRequest`."""
-
-    peer_asn: Required[int]
-    """
-    The Border Gateway Protocol (BGP) Autonomous System Number (ASN) for the
-    appliance. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
-    (32-bit ASN) range.
-    """
-    peer_liveness_detection: str | None
-    """
-    The requested liveness detection protocol for the BGP peer.
-
-    - `bgp-keepalive`: The standard BGP keep alive mechanism
-      ([RFC4271](https://www.rfc-editor.org/rfc/rfc4271#page-21)) that is
-      stable but may take longer to fail-over in cases of network impact or
-      router failure.
-
-    - `bfd`: An additional Bidirectional Forwarding Detection (BFD) protocol
-      ([RFC5880](https://www.rfc-editor.org/rfc/rfc5880)) that enables fast
-      failover by using more sensitive liveness detection.
-
-    Defaults to `bgp-keepalive`.
-    """
-
-class RouteServerBgpState(UnknownEnumMixin, StrEnum):
-    UP = "up"
-    DOWN = "down"
-
-@dataclass(kw_only=True)
-class RouteServerBgpStatus(_SerdeShape):
-    """The current status of a BGP session."""
-
-    status: str | None = ...
-    """
-    The operational status of the BGP session. The status enables you to
-    monitor session liveness if you lack monitoring on your
-    router/appliance.
-    """
-
-@dataclass(kw_only=True)
-class RouteServerEndpoint(_SerdeShape):
-    """
-    Describes a route server endpoint and its properties.
-
-    A route server endpoint is an Amazon Web Services-managed component
-    inside a subnet that facilitates [BGP (Border Gateway
-    Protocol)](https://en.wikipedia.org/wiki/Border_Gateway_Protocol)
-    connections between your route server and your BGP peers.
-    """
-
-    route_server_id: str | None = ...
-    """The ID of the route server associated with this endpoint."""
-    route_server_endpoint_id: str | None = ...
-    """The unique identifier of the route server endpoint."""
-    vpc_id: str | None = ...
-    """The ID of the VPC containing the endpoint."""
-    subnet_id: str | None = ...
-    """The ID of the subnet to place the route server endpoint into."""
-    eni_id: str | None = ...
-    """The ID of the Elastic network interface for the endpoint."""
-    eni_address: str | None = ...
-    """The IP address of the Elastic network interface for the endpoint."""
-    state: str | None = ...
-    """The current state of the route server endpoint."""
-    failure_reason: str | None = ...
-    """The reason for any failure in endpoint creation or operation."""
-    tags: list[Tag] | None = ...
-    """Any tags assigned to the route server endpoint."""
-
-class RouteServerEndpointState(UnknownEnumMixin, StrEnum):
-    PENDING = "pending"
-    AVAILABLE = "available"
-    DELETING = "deleting"
-    DELETED = "deleted"
-    FAILING = "failing"
-    FAILED = "failed"
-    DELETE_FAILED = "delete-failed"
-
-@dataclass(kw_only=True)
-class RouteServerPeer(_SerdeShape):
-    """
-    Describes a BGP peer configuration for a route server endpoint.
-
-    A route server peer is a session between a route server endpoint and the
-    device deployed in Amazon Web Services (such as a firewall appliance or
-    other network security function running on an EC2 instance). The device
-    must meet these requirements:
-
-    - Have an elastic network interface in the VPC
-
-    - Support BGP (Border Gateway Protocol)
-
-    - Can initiate BGP sessions
-    """
-
-    route_server_peer_id: str | None = ...
-    """The unique identifier of the route server peer."""
-    route_server_endpoint_id: str | None = ...
-    """The ID of the route server endpoint associated with this peer."""
-    route_server_id: str | None = ...
-    """The ID of the route server associated with this peer."""
-    vpc_id: str | None = ...
-    """The ID of the VPC containing the route server peer."""
-    subnet_id: str | None = ...
-    """The ID of the subnet containing the route server peer."""
-    state: str | None = ...
-    """The current state of the route server peer."""
-    failure_reason: str | None = ...
-    """The reason for any failure in peer creation or operation."""
-    endpoint_eni_id: str | None = ...
-    """The ID of the Elastic network interface for the route server endpoint."""
-    endpoint_eni_address: str | None = ...
-    """
-    The IP address of the Elastic network interface for the route server
-    endpoint.
-    """
-    peer_address: str | None = ...
-    """The IPv4 address of the peer device."""
-    bgp_options: RouteServerBgpOptions | None = ...
-    """
-    The BGP configuration options for this peer, including ASN (Autonomous
-    System Number) and BFD (Bidrectional Forwarding Detection) settings.
-    """
-    bgp_status: RouteServerBgpStatus | None = ...
-    """The current status of the BGP session with this peer."""
-    bfd_status: RouteServerBfdStatus | None = ...
-    """The current status of the BFD session with this peer."""
-    tags: list[Tag] | None = ...
-    """Any tags assigned to the route server peer."""
-
-class RouteServerPeerLivenessMode(UnknownEnumMixin, StrEnum):
-    BFD = "bfd"
-    BGP_KEEPALIVE = "bgp-keepalive"
-
-class RouteServerPeerState(UnknownEnumMixin, StrEnum):
-    PENDING = "pending"
-    AVAILABLE = "available"
-    DELETING = "deleting"
-    DELETED = "deleted"
-    FAILING = "failing"
-    FAILED = "failed"
-
-class RouteServerPersistRoutesAction(UnknownEnumMixin, StrEnum):
-    ENABLE = "enable"
-    DISABLE = "disable"
-    RESET = "reset"
-
-class RouteServerPersistRoutesState(UnknownEnumMixin, StrEnum):
-    ENABLING = "enabling"
-    ENABLED = "enabled"
-    RESETTING = "resetting"
-    DISABLING = "disabling"
-    DISABLED = "disabled"
-    MODIFYING = "modifying"
-
-@dataclass(kw_only=True)
-class RouteServerPropagation(_SerdeShape):
-    """
-    Describes the route propagation configuration between a route server and
-    a route table.
-
-    When enabled, route server propagation installs the routes in the FIB on
-    the route table you've specified. Route server supports IPv4 and IPv6
-    route propagation.
-    """
-
-    route_server_id: str | None = ...
-    """The ID of the route server configured for route propagation."""
-    route_table_id: str | None = ...
-    """The ID of the route table configured for route server propagation."""
-    state: str | None = ...
-    """The current state of route propagation."""
-
-class RouteServerPropagationState(UnknownEnumMixin, StrEnum):
-    PENDING = "pending"
-    AVAILABLE = "available"
-    DELETING = "deleting"
-
-@dataclass(kw_only=True)
-class RouteServerRoute(_SerdeShape):
-    """Describes a route in the route server's routing database."""
-
-    route_server_endpoint_id: str | None = ...
-    """The ID of the route server endpoint that received this route."""
-    route_server_peer_id: str | None = ...
-    """The ID of the route server peer that advertised this route."""
-    route_installation_details: list[RouteServerRouteInstallationDetail] | None = ...
-    """Details about the installation status of this route in route tables."""
-    route_status: str | None = ...
-    """
-    The current status of the route in the routing database. Values are
-    `in-rib` or `in-fib` depending on if the routes are in the RIB or the
-    FIB database.
-
-    The [Routing Information Base
-    (RIB)](https://en.wikipedia.org/wiki/Routing_table) serves as a database
-    that stores all the routing information and network topology data
-    collected by a router or routing system, such as routes learned from BGP
-    peers. The RIB is constantly updated as new routing information is
-    received or existing routes change. This ensures that the route server
-    always has the most current view of the network topology and can make
-    optimal routing decisions.
-
-    The [Forwarding Information Base
-    (FIB)](https://en.wikipedia.org/wiki/Forwarding_information_base) serves
-    as a forwarding table for what route server has determined are the
-    best-path routes in the RIB after evaluating all available routing
-    information and policies. The FIB routes are installed on the route
-    tables. The FIB is recomputed whenever there are changes to the RIB.
-    """
-    prefix: str | None = ...
-    """The destination CIDR block of the route."""
-    as_paths: list[str] | None = ...
-    """The AS path attributes of the BGP route."""
-    med: int | None = ...
-    """The Multi-Exit Discriminator (MED) value of the BGP route."""
-    next_hop_ip: str | None = ...
-    """The IP address for the next hop."""
-
-@dataclass(kw_only=True)
-class RouteServerRouteInstallationDetail(_SerdeShape):
-    """Describes the installation status of a route in a route table."""
-
-    route_table_id: str | None = ...
-    """The ID of the route table where the route is being installed."""
-    route_installation_status: str | None = ...
-    """The current installation status of the route in the route table."""
-    route_installation_status_reason: str | None = ...
-    """The reason for the current installation status of the route."""
-
-class RouteServerRouteInstallationStatus(UnknownEnumMixin, StrEnum):
-    INSTALLED = "installed"
-    REJECTED = "rejected"
-
-class RouteServerRouteStatus(UnknownEnumMixin, StrEnum):
-    IN_RIB = "in-rib"
-    IN_FIB = "in-fib"
-
-class RouteServerState(UnknownEnumMixin, StrEnum):
-    PENDING = "pending"
-    AVAILABLE = "available"
-    MODIFYING = "modifying"
-    DELETING = "deleting"
-    DELETED = "deleted"
-
-class RouteState(UnknownEnumMixin, StrEnum):
-    ACTIVE = "active"
-    BLACKHOLE = "blackhole"
-    FILTERED = "filtered"
-
-@dataclass(kw_only=True)
-class RouteTable(_SerdeShape):
-    """Describes a route table."""
-
-    associations: list[RouteTableAssociation] | None = ...
-    """The associations between the route table and your subnets or gateways."""
-    propagating_vgws: list[PropagatingVgw] | None = ...
-    """Any virtual private gateway (VGW) propagating routes."""
-    route_table_id: str | None = ...
-    """The ID of the route table."""
-    routes: list[Route] | None = ...
-    """The routes in the route table."""
-    tags: list[Tag] | None = ...
-    """Any tags assigned to the route table."""
-    vpc_id: str | None = ...
-    """The ID of the VPC."""
-    owner_id: str | None = ...
-    """The ID of the Amazon Web Services account that owns the route table."""
-
-@dataclass(kw_only=True)
-class RouteTableAssociation(_SerdeShape):
-    """Describes an association between a route table and a subnet or gateway."""
-
-    main: bool | None = ...
-    """Indicates whether this is the main route table."""
-    route_table_association_id: str | None = ...
-    """The ID of the association."""
-    route_table_id: str | None = ...
-    """The ID of the route table."""
-    subnet_id: str | None = ...
-    """
-    The ID of the subnet. A subnet ID is not returned for an implicit
-    association.
-    """
-    gateway_id: str | None = ...
-    """The ID of the internet gateway or virtual private gateway."""
-    public_ipv4_pool: str | None = ...
-    """
-    The ID of a public IPv4 pool. A public IPv4 pool is a pool of IPv4
-    addresses that you've brought to Amazon Web Services with BYOIP.
-    """
-    association_state: RouteTableAssociationState | None = ...
-    """The state of the association."""
-
-@dataclass(kw_only=True)
-class RouteTableAssociationState(_SerdeShape):
-    """
-    Describes the state of an association between a route table and a subnet
-    or gateway.
-    """
-
-    state: str | None = ...
-    """The state of the association."""
-    status_message: str | None = ...
-    """The status message, if applicable."""
-
-class RouteTableAssociationStateCode(UnknownEnumMixin, StrEnum):
-    ASSOCIATING = "associating"
-    ASSOCIATED = "associated"
-    DISASSOCIATING = "disassociating"
-    DISASSOCIATED = "disassociated"
-    FAILED = "failed"
-
-class RuleAction(UnknownEnumMixin, StrEnum):
-    ALLOW = "allow"
-    DENY = "deny"
-
-@dataclass(kw_only=True)
-class RuleGroupRuleOptionsPair(_SerdeShape):
-    """Describes the rule options for a stateful rule group."""
-
-    rule_group_arn: str | None = ...
-    """The ARN of the rule group."""
-    rule_options: list[RuleOption] | None = ...
-    """The rule options."""
-
-@dataclass(kw_only=True)
-class RuleGroupTypePair(_SerdeShape):
-    """Describes the type of a stateful rule group."""
-
-    rule_group_arn: str | None = ...
-    """The ARN of the rule group."""
-    rule_group_type: str | None = ...
-    """
-    The rule group type. The possible values are `Domain List` and
-    `Suricata`.
-    """
-
-@dataclass(kw_only=True)
-class RuleOption(_SerdeShape):
-    """Describes additional settings for a stateful rule."""
-
-    keyword: str | None = ...
-    """The Suricata keyword."""
-    settings: list[str] | None = ...
-    """The settings for the keyword."""
-
-@dataclass(kw_only=True)
-class RunInstancesInput(_SerdeShape):
-    """Dataclass for RunInstancesInput structure."""
-
-    block_device_mappings: list[BlockDeviceMapping] | None = ...
-    """
-    The block device mapping, which defines the EBS volumes and instance
-    store volumes to attach to the instance at launch. For more information,
-    see [Block device
-    mappings](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    image_id: str | None = ...
-    """
-    The ID of the AMI. An AMI ID is required to launch an instance and must
-    be specified here or in a launch template.
-    """
-    instance_type: str | None = ...
-    """
-    The instance type. For more information, see [Amazon EC2 Instance Types
-    Guide](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html).
-    """
-    ipv6_address_count: int | None = ...
-    """
-    The number of IPv6 addresses to associate with the primary network
-    interface. Amazon EC2 chooses the IPv6 addresses from the range of your
-    subnet. You cannot specify this option and the option to assign specific
-    IPv6 addresses in the same request. You can specify this option if
-    you've specified a minimum number of instances to launch.
-
-    You cannot specify this option and the network interfaces option in the
-    same request.
-    """
-    ipv6_addresses: list[InstanceIpv6Address] | None = ...
-    """
-    The IPv6 addresses from the range of the subnet to associate with the
-    primary network interface. You cannot specify this option and the option
-    to assign a number of IPv6 addresses in the same request. You cannot
-    specify this option if you've specified a minimum number of instances
-    to launch.
-
-    You cannot specify this option and the network interfaces option in the
-    same request.
-    """
-    kernel_id: str | None = ...
-    """
-    The ID of the kernel.
-
-    Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see
-        [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
-        in the *Amazon EC2 User Guide*.
-    """
-    key_name: str | None = ...
-    """
-    The name of the key pair. For more information, see [Create a key pair
-    for your EC2
-    instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html).
-
-    Warning:
-        If you do not specify a key pair, you can't connect to the instance
-        unless you choose an AMI that is configured to allow users another way
-        to log in.
-    """
-    max_count: int | None = ...
-    """
-    The maximum number of instances to launch. If you specify a value that
-    is more capacity than Amazon EC2 can launch in the target Availability
-    Zone, Amazon EC2 launches the largest possible number of instances above
-    the specified minimum count.
-
-    Constraints: Between 1 and the quota for the specified instance type for
-    your account for this Region. For more information, see [Amazon EC2
-    instance type
-    quotas](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html).
-    """
-    min_count: int | None = ...
-    """
-    The minimum number of instances to launch. If you specify a value that
-    is more capacity than Amazon EC2 can provide in the target Availability
-    Zone, Amazon EC2 does not launch any instances.
-
-    Constraints: Between 1 and the quota for the specified instance type for
-    your account for this Region. For more information, see [Amazon EC2
-    instance type
-    quotas](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html).
-    """
-    monitoring: RunInstancesMonitoringEnabled | None = ...
-    """Specifies whether detailed monitoring is enabled for the instance."""
-    placement: Placement | None = ...
-    """The placement for the instance."""
-    ramdisk_id: str | None = ...
-    """
-    The ID of the RAM disk to select. Some kernels require additional
-    drivers at launch. Check the kernel requirements for information about
-    whether you need to specify a RAM disk. To find kernel requirements, go
-    to the Amazon Web Services Resource Center and search for the kernel ID.
-
-    Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see
-        [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
-        in the *Amazon EC2 User Guide*.
-    """
-    security_group_ids: list[str] | None = ...
-    """
-    The IDs of the security groups.
-
-    If you specify a network interface, you must specify any security groups
-    as part of the network interface instead of using this parameter.
-    """
-    security_groups: list[str] | None = ...
-    """
-    [Default VPC] The names of the security groups.
-
-    If you specify a network interface, you must specify any security groups
-    as part of the network interface instead of using this parameter.
-
-    Default: Amazon EC2 uses the default security group.
-    """
-    subnet_id: str | None = ...
-    """
-    The ID of the subnet to launch the instance into.
-
-    If you specify a network interface, you must specify any subnets as part
-    of the network interface instead of using this parameter.
-    """
-    user_data: str | None = ...
-    """
-    The user data to make available to the instance. User data must be
-    base64-encoded. Depending on the tool or SDK that you're using, the
-    base64-encoding might be performed for you. For more information, see
-    [Run commands at launch using instance user
-    data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html).
-    """
-    elastic_gpu_specification: list[ElasticGpuSpecification] | None = ...
-    """
-    An elastic GPU to associate with the instance.
-
-    Note:
-        Amazon Elastic Graphics reached end of life on January 8, 2024.
-    """
-    elastic_inference_accelerators: list[ElasticInferenceAccelerator] | None = ...
-    """
-    An elastic inference accelerator to associate with the instance.
-
-    Note:
-        Amazon Elastic Inference is no longer available.
-    """
-    tag_specifications: list[TagSpecification] | None = ...
-    """
-    The tags to apply to the resources that are created during instance
-    launch.
-
-    You can specify tags for the following resources only:
-
-    - Instances
-
-    - Volumes
-
-    - Spot Instance requests
-
-    - Network interfaces
-
-    To tag a resource after it has been created, see
-    [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
-    """
-    launch_template: LaunchTemplateSpecification | None = ...
-    """
-    The launch template. Any additional parameters that you specify for the
-    new instance overwrite the corresponding parameters included in the
-    launch template.
-    """
-    instance_market_options: InstanceMarketOptionsRequest | None = ...
-    """
-    The market (purchasing) option for the instances.
-
-    For RunInstances, persistent Spot Instance requests are only supported
-    when **InstanceInterruptionBehavior** is set to either `hibernate` or
-    `stop`.
-    """
-    credit_specification: CreditSpecificationRequest | None = ...
-    """
-    The credit option for CPU usage of the burstable performance instance.
-    Valid values are `standard` and `unlimited`. To change this attribute
-    after launch, use
-    [ModifyInstanceCreditSpecification](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyInstanceCreditSpecification.html).
-    For more information, see [Burstable performance
-    instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html)
-    in the *Amazon EC2 User Guide*.
-
-    Default: `standard` (T2 instances) or `unlimited` (T3/T3a/T4g instances)
-
-    For T3 instances with `host` tenancy, only `standard` is supported.
-    """
-    cpu_options: CpuOptionsRequest | None = ...
-    """
-    The CPU options for the instance. For more information, see [Optimize
-    CPU
-    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    capacity_reservation_specification: CapacityReservationSpecification | None = ...
-    """
-    Information about the Capacity Reservation targeting option. If you do
-    not specify this parameter, the instance's Capacity Reservation
-    preference defaults to `open`, which enables it to run in any open
-    Capacity Reservation that has matching attributes (instance type,
-    platform, Availability Zone, and tenancy).
-    """
-    hibernation_options: HibernationOptionsRequest | None = ...
-    """
-    Indicates whether an instance is enabled for hibernation. This parameter
-    is valid only if the instance meets the [hibernation
-    prerequisites](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html).
-    For more information, see [Hibernate your Amazon EC2
-    instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html)
-    in the *Amazon EC2 User Guide*.
-
-    You can't enable hibernation and Amazon Web Services Nitro Enclaves on
-    the same instance.
-    """
-    license_specifications: list[LicenseConfigurationRequest] | None = ...
-    """The license configurations."""
-    metadata_options: InstanceMetadataOptionsRequest | None = ...
-    """
-    The metadata options for the instance. For more information, see
-    [Configure the Instance Metadata Service
-    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html).
-    """
-    enclave_options: EnclaveOptionsRequest | None = ...
-    """
-    Indicates whether the instance is enabled for Amazon Web Services Nitro
-    Enclaves. For more information, see [Amazon Web Services Nitro Enclaves
-    User Guide](https://docs.aws.amazon.com/enclaves/latest/user/).
-
-    You can't enable Amazon Web Services Nitro Enclaves and hibernation on
-    the same instance.
-    """
-    private_dns_name_options: PrivateDnsNameOptionsRequest | None = ...
-    """
-    The options for the instance hostname. The default values are inherited
-    from the subnet. Applies only if creating a network interface, not
-    attaching an existing one.
-    """
-    maintenance_options: InstanceMaintenanceOptionsRequest | None = ...
-    """The maintenance and recovery options for the instance."""
-    disable_api_stop: bool | None = ...
-    """
-    Indicates whether an instance is enabled for stop protection. For more
-    information, see [Enable stop protection for your EC2
-    instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html).
-    """
-    enable_primary_ipv6: bool | None = ...
-    """
-    If you're launching an instance into a dual-stack or IPv6-only subnet,
-    you can enable assigning a primary IPv6 address. A primary IPv6 address
-    is an IPv6 GUA address associated with an ENI that you have enabled to
-    use a primary IPv6 address. Use this option if an instance relies on its
-    IPv6 address not changing. When you launch the instance, Amazon Web
-    Services will automatically assign an IPv6 address associated with the
-    ENI attached to your instance to be the primary IPv6 address. Once you
-    enable an IPv6 GUA address to be a primary IPv6, you cannot disable it.
-    When you enable an IPv6 GUA address to be a primary IPv6, the first IPv6
-    GUA will be made the primary IPv6 address until the instance is
-    terminated or the network interface is detached. If you have multiple
-    IPv6 addresses associated with an ENI attached to your instance and you
-    enable a primary IPv6 address, the first IPv6 GUA address associated
-    with the ENI becomes the primary IPv6 address.
-    """
-    network_performance_options: InstanceNetworkPerformanceOptionsRequest | None = ...
-    """Contains settings for the network performance options for the instance."""
-    operator: OperatorRequest | None = ...
-    """Reserved for internal use."""
-    secondary_interfaces: (
-        list[InstanceSecondaryInterfaceSpecificationRequest] | None
-    ) = ...
-    """The secondary interfaces to associate with the instance."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    disable_api_termination: bool | None = ...
-    """
-    Indicates whether termination protection is enabled for the instance.
-    The default is `false`, which means that you can terminate the instance
-    using the Amazon EC2 console, command line tools, or API. You can enable
-    termination protection when you launch an instance, while the instance
-    is running, or while the instance is stopped.
-    """
-    instance_initiated_shutdown_behavior: str | None = ...
-    """
-    Indicates whether an instance stops or terminates when you initiate
-    shutdown from the instance (using the operating system command for
-    system shutdown).
-
-    Default: `stop`
-    """
-    private_ip_address: str | None = ...
-    """
-    The primary IPv4 address. You must specify a value from the IPv4 address
-    range of the subnet.
-
-    Only one private IP address can be designated as primary. You can't
-    specify this option if you've specified the option to designate a
-    private IP address as the primary IP address in a network interface
-    specification. You cannot specify this option if you're launching more
-    than one instance in the request.
-
-    You cannot specify this option and the network interfaces option in the
-    same request.
-    """
-    client_token: str | None = ...
-    """
-    Unique, case-sensitive identifier you provide to ensure the idempotency
-    of the request. If you do not specify a client token, a randomly
-    generated token is used for the request to ensure idempotency.
-
-    For more information, see [Ensuring idempotency in Amazon EC2 API
-    requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    Constraints: Maximum 64 ASCII characters
-
-    This field is autopopulated if not provided.
-    """
-    additional_info: str | None = ...
-    """Reserved."""
-    network_interfaces: list[InstanceNetworkInterfaceSpecification] | None = ...
-    """The network interfaces to associate with the instance."""
-    iam_instance_profile: IamInstanceProfileSpecification | None = ...
-    """The name or Amazon Resource Name (ARN) of an IAM instance profile."""
-    ebs_optimized: bool | None = ...
-    """
-    Indicates whether the instance is optimized for Amazon EBS I/O. This
-    optimization provides dedicated throughput to Amazon EBS and an
-    optimized configuration stack to provide optimal Amazon EBS I/O
-    performance. This optimization isn't available with all instance types.
-    Additional usage charges apply when using an EBS-optimized instance.
-
-    Default: `false`
-    """
-
-class RunInstancesInputDict(TypedDict, total=False):
-    """Dictionary form of `RunInstancesInput`."""
-
-    block_device_mappings: Sequence[BlockDeviceMapping | BlockDeviceMappingDict] | None
-    """
-    The block device mapping, which defines the EBS volumes and instance
-    store volumes to attach to the instance at launch. For more information,
-    see [Block device
-    mappings](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    image_id: str | None
-    """
-    The ID of the AMI. An AMI ID is required to launch an instance and must
-    be specified here or in a launch template.
-    """
-    instance_type: str | None
-    """
-    The instance type. For more information, see [Amazon EC2 Instance Types
-    Guide](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html).
-    """
-    ipv6_address_count: int | None
-    """
-    The number of IPv6 addresses to associate with the primary network
-    interface. Amazon EC2 chooses the IPv6 addresses from the range of your
-    subnet. You cannot specify this option and the option to assign specific
-    IPv6 addresses in the same request. You can specify this option if
-    you've specified a minimum number of instances to launch.
-
-    You cannot specify this option and the network interfaces option in the
-    same request.
-    """
-    ipv6_addresses: Sequence[InstanceIpv6Address | InstanceIpv6AddressDict] | None
-    """
-    The IPv6 addresses from the range of the subnet to associate with the
-    primary network interface. You cannot specify this option and the option
-    to assign a number of IPv6 addresses in the same request. You cannot
-    specify this option if you've specified a minimum number of instances
-    to launch.
-
-    You cannot specify this option and the network interfaces option in the
-    same request.
-    """
-    kernel_id: str | None
-    """
-    The ID of the kernel.
-
-    Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see
-        [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
-        in the *Amazon EC2 User Guide*.
-    """
-    key_name: str | None
-    """
-    The name of the key pair. For more information, see [Create a key pair
-    for your EC2
-    instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html).
-
-    Warning:
-        If you do not specify a key pair, you can't connect to the instance
-        unless you choose an AMI that is configured to allow users another way
-        to log in.
-    """
-    max_count: Required[int]
-    """
-    The maximum number of instances to launch. If you specify a value that
-    is more capacity than Amazon EC2 can launch in the target Availability
-    Zone, Amazon EC2 launches the largest possible number of instances above
-    the specified minimum count.
-
-    Constraints: Between 1 and the quota for the specified instance type for
-    your account for this Region. For more information, see [Amazon EC2
-    instance type
-    quotas](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html).
-    """
-    min_count: Required[int]
-    """
-    The minimum number of instances to launch. If you specify a value that
-    is more capacity than Amazon EC2 can provide in the target Availability
-    Zone, Amazon EC2 does not launch any instances.
-
-    Constraints: Between 1 and the quota for the specified instance type for
-    your account for this Region. For more information, see [Amazon EC2
-    instance type
-    quotas](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html).
-    """
-    monitoring: RunInstancesMonitoringEnabled | RunInstancesMonitoringEnabledDict | None
-    """Specifies whether detailed monitoring is enabled for the instance."""
-    placement: Placement | PlacementDict | None
-    """The placement for the instance."""
-    ramdisk_id: str | None
-    """
-    The ID of the RAM disk to select. Some kernels require additional
-    drivers at launch. Check the kernel requirements for information about
-    whether you need to specify a RAM disk. To find kernel requirements, go
-    to the Amazon Web Services Resource Center and search for the kernel ID.
-
-    Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see
-        [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
-        in the *Amazon EC2 User Guide*.
-    """
-    security_group_ids: Sequence[str] | None
-    """
-    The IDs of the security groups.
-
-    If you specify a network interface, you must specify any security groups
-    as part of the network interface instead of using this parameter.
-    """
-    security_groups: Sequence[str] | None
-    """
-    [Default VPC] The names of the security groups.
-
-    If you specify a network interface, you must specify any security groups
-    as part of the network interface instead of using this parameter.
-
-    Default: Amazon EC2 uses the default security group.
-    """
-    subnet_id: str | None
-    """
-    The ID of the subnet to launch the instance into.
-
-    If you specify a network interface, you must specify any subnets as part
-    of the network interface instead of using this parameter.
-    """
-    user_data: str | None
-    """
-    The user data to make available to the instance. User data must be
-    base64-encoded. Depending on the tool or SDK that you're using, the
-    base64-encoding might be performed for you. For more information, see
-    [Run commands at launch using instance user
-    data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html).
-    """
-    elastic_gpu_specification: (
-        Sequence[ElasticGpuSpecification | ElasticGpuSpecificationDict] | None
-    )
-    """
-    An elastic GPU to associate with the instance.
-
-    Note:
-        Amazon Elastic Graphics reached end of life on January 8, 2024.
-    """
-    elastic_inference_accelerators: (
-        Sequence[ElasticInferenceAccelerator | ElasticInferenceAcceleratorDict] | None
-    )
-    """
-    An elastic inference accelerator to associate with the instance.
-
-    Note:
-        Amazon Elastic Inference is no longer available.
-    """
-    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
-    """
-    The tags to apply to the resources that are created during instance
-    launch.
-
-    You can specify tags for the following resources only:
-
-    - Instances
-
-    - Volumes
-
-    - Spot Instance requests
-
-    - Network interfaces
-
-    To tag a resource after it has been created, see
-    [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
-    """
-    launch_template: (
-        LaunchTemplateSpecification | LaunchTemplateSpecificationDict | None
-    )
-    """
-    The launch template. Any additional parameters that you specify for the
-    new instance overwrite the corresponding parameters included in the
-    launch template.
-    """
-    instance_market_options: (
-        InstanceMarketOptionsRequest | InstanceMarketOptionsRequestDict | None
-    )
-    """
-    The market (purchasing) option for the instances.
-
-    For RunInstances, persistent Spot Instance requests are only supported
-    when **InstanceInterruptionBehavior** is set to either `hibernate` or
-    `stop`.
-    """
-    credit_specification: (
-        CreditSpecificationRequest | CreditSpecificationRequestDict | None
-    )
-    """
-    The credit option for CPU usage of the burstable performance instance.
-    Valid values are `standard` and `unlimited`. To change this attribute
-    after launch, use
-    [ModifyInstanceCreditSpecification](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyInstanceCreditSpecification.html).
-    For more information, see [Burstable performance
-    instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html)
-    in the *Amazon EC2 User Guide*.
-
-    Default: `standard` (T2 instances) or `unlimited` (T3/T3a/T4g instances)
-
-    For T3 instances with `host` tenancy, only `standard` is supported.
-    """
-    cpu_options: CpuOptionsRequest | CpuOptionsRequestDict | None
-    """
-    The CPU options for the instance. For more information, see [Optimize
-    CPU
-    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    capacity_reservation_specification: (
-        CapacityReservationSpecification | CapacityReservationSpecificationDict | None
-    )
-    """
-    Information about the Capacity Reservation targeting option. If you do
-    not specify this parameter, the instance's Capacity Reservation
-    preference defaults to `open`, which enables it to run in any open
-    Capacity Reservation that has matching attributes (instance type,
-    platform, Availability Zone, and tenancy).
-    """
-    hibernation_options: (
-        HibernationOptionsRequest | HibernationOptionsRequestDict | None
-    )
-    """
-    Indicates whether an instance is enabled for hibernation. This parameter
-    is valid only if the instance meets the [hibernation
-    prerequisites](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html).
-    For more information, see [Hibernate your Amazon EC2
-    instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html)
-    in the *Amazon EC2 User Guide*.
-
-    You can't enable hibernation and Amazon Web Services Nitro Enclaves on
-    the same instance.
-    """
-    license_specifications: (
-        Sequence[LicenseConfigurationRequest | LicenseConfigurationRequestDict] | None
-    )
-    """The license configurations."""
-    metadata_options: (
-        InstanceMetadataOptionsRequest | InstanceMetadataOptionsRequestDict | None
-    )
-    """
-    The metadata options for the instance. For more information, see
-    [Configure the Instance Metadata Service
-    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html).
-    """
-    enclave_options: EnclaveOptionsRequest | EnclaveOptionsRequestDict | None
-    """
-    Indicates whether the instance is enabled for Amazon Web Services Nitro
-    Enclaves. For more information, see [Amazon Web Services Nitro Enclaves
-    User Guide](https://docs.aws.amazon.com/enclaves/latest/user/).
-
-    You can't enable Amazon Web Services Nitro Enclaves and hibernation on
-    the same instance.
-    """
-    private_dns_name_options: (
-        PrivateDnsNameOptionsRequest | PrivateDnsNameOptionsRequestDict | None
-    )
-    """
-    The options for the instance hostname. The default values are inherited
-    from the subnet. Applies only if creating a network interface, not
-    attaching an existing one.
-    """
-    maintenance_options: (
-        InstanceMaintenanceOptionsRequest | InstanceMaintenanceOptionsRequestDict | None
-    )
-    """The maintenance and recovery options for the instance."""
-    disable_api_stop: bool | None
-    """
-    Indicates whether an instance is enabled for stop protection. For more
-    information, see [Enable stop protection for your EC2
-    instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html).
-    """
-    enable_primary_ipv6: bool | None
-    """
-    If you're launching an instance into a dual-stack or IPv6-only subnet,
-    you can enable assigning a primary IPv6 address. A primary IPv6 address
-    is an IPv6 GUA address associated with an ENI that you have enabled to
-    use a primary IPv6 address. Use this option if an instance relies on its
-    IPv6 address not changing. When you launch the instance, Amazon Web
-    Services will automatically assign an IPv6 address associated with the
-    ENI attached to your instance to be the primary IPv6 address. Once you
-    enable an IPv6 GUA address to be a primary IPv6, you cannot disable it.
-    When you enable an IPv6 GUA address to be a primary IPv6, the first IPv6
-    GUA will be made the primary IPv6 address until the instance is
-    terminated or the network interface is detached. If you have multiple
-    IPv6 addresses associated with an ENI attached to your instance and you
-    enable a primary IPv6 address, the first IPv6 GUA address associated
-    with the ENI becomes the primary IPv6 address.
-    """
-    network_performance_options: (
-        InstanceNetworkPerformanceOptionsRequest
-        | InstanceNetworkPerformanceOptionsRequestDict
-        | None
-    )
-    """Contains settings for the network performance options for the instance."""
-    operator: OperatorRequest | OperatorRequestDict | None
-    """Reserved for internal use."""
-    secondary_interfaces: (
-        Sequence[
-            InstanceSecondaryInterfaceSpecificationRequest
-            | InstanceSecondaryInterfaceSpecificationRequestDict
-        ]
-        | None
-    )
-    """The secondary interfaces to associate with the instance."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    disable_api_termination: bool | None
-    """
-    Indicates whether termination protection is enabled for the instance.
-    The default is `false`, which means that you can terminate the instance
-    using the Amazon EC2 console, command line tools, or API. You can enable
-    termination protection when you launch an instance, while the instance
-    is running, or while the instance is stopped.
-    """
-    instance_initiated_shutdown_behavior: str | None
-    """
-    Indicates whether an instance stops or terminates when you initiate
-    shutdown from the instance (using the operating system command for
-    system shutdown).
-
-    Default: `stop`
-    """
-    private_ip_address: str | None
-    """
-    The primary IPv4 address. You must specify a value from the IPv4 address
-    range of the subnet.
-
-    Only one private IP address can be designated as primary. You can't
-    specify this option if you've specified the option to designate a
-    private IP address as the primary IP address in a network interface
-    specification. You cannot specify this option if you're launching more
-    than one instance in the request.
-
-    You cannot specify this option and the network interfaces option in the
-    same request.
-    """
-    client_token: str | None
-    """
-    Unique, case-sensitive identifier you provide to ensure the idempotency
-    of the request. If you do not specify a client token, a randomly
-    generated token is used for the request to ensure idempotency.
-
-    For more information, see [Ensuring idempotency in Amazon EC2 API
-    requests](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    Constraints: Maximum 64 ASCII characters
-
-    This field is autopopulated if not provided.
-    """
-    additional_info: str | None
-    """Reserved."""
-    network_interfaces: (
-        Sequence[
-            InstanceNetworkInterfaceSpecification
-            | InstanceNetworkInterfaceSpecificationDict
-        ]
-        | None
-    )
-    """The network interfaces to associate with the instance."""
-    iam_instance_profile: (
-        IamInstanceProfileSpecification | IamInstanceProfileSpecificationDict | None
-    )
-    """The name or Amazon Resource Name (ARN) of an IAM instance profile."""
-    ebs_optimized: bool | None
-    """
-    Indicates whether the instance is optimized for Amazon EBS I/O. This
-    optimization provides dedicated throughput to Amazon EBS and an
-    optimized configuration stack to provide optimal Amazon EBS I/O
-    performance. This optimization isn't available with all instance types.
-    Additional usage charges apply when using an EBS-optimized instance.
-
-    Default: `false`
-    """
-
-@dataclass(kw_only=True)
-class RunInstancesMonitoringEnabled(_SerdeShape):
-    """Describes the monitoring of an instance."""
-
-    metric_category_ids: list[str] | None = ...
-    """
-    The IDs of the metric categories to associate with the instance. To
-    specify metric categories, you must also enable detailed monitoring.
-    """
-    enabled: bool | None = ...
-    """
-    Indicates whether detailed monitoring is enabled. Otherwise, basic
-    monitoring is enabled.
-    """
-
-class RunInstancesMonitoringEnabledDict(TypedDict, total=False):
-    """Dictionary form of `RunInstancesMonitoringEnabled`."""
-
-    metric_category_ids: Sequence[str] | None
-    """
-    The IDs of the metric categories to associate with the instance. To
-    specify metric categories, you must also enable detailed monitoring.
-    """
-    enabled: Required[bool]
-    """
-    Indicates whether detailed monitoring is enabled. Otherwise, basic
-    monitoring is enabled.
-    """
-
-@dataclass(kw_only=True)
-class RunInstancesOutput(_SerdeShape):
-    """
-    Describes a launch request for one or more instances, and includes
-    owner, requester, and security group information that applies to all
-    instances in the launch request.
-    """
-
-    reservation_id: str | None = ...
-    """The ID of the reservation."""
-    owner_id: str | None = ...
-    """The ID of the Amazon Web Services account that owns the reservation."""
-    requester_id: str | None = ...
-    """
-    The ID of the requester that launched the instances on your behalf (for
-    example, Amazon Web Services Management Console or Auto Scaling).
-    """
-    groups: list[GroupIdentifier] | None = ...
-    """Not supported."""
-    instances: list[Instance] | None = ...
-    """The instances."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RunScheduledInstancesInput(_SerdeShape):
-    """Contains the parameters for RunScheduledInstances."""
-
-    client_token: str | None = ...
-    """
-    Unique, case-sensitive identifier that ensures the idempotency of the
-    request. For more information, see [Ensuring
-    Idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_count: int | None = ...
-    """
-    The number of instances.
-
-    Default: 1
-    """
-    launch_specification: ScheduledInstancesLaunchSpecification | None = ...
-    """
-    The launch specification. You must match the instance type, Availability
-    Zone, network, and platform of the schedule that you purchased.
-    """
-    scheduled_instance_id: str | None = ...
-    """The Scheduled Instance ID."""
-
-class RunScheduledInstancesInputDict(TypedDict, total=False):
-    """Dictionary form of `RunScheduledInstancesInput`."""
-
-    client_token: str | None
-    """
-    Unique, case-sensitive identifier that ensures the idempotency of the
-    request. For more information, see [Ensuring
-    Idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_count: int | None
-    """
-    The number of instances.
-
-    Default: 1
-    """
-    launch_specification: Required[
-        ScheduledInstancesLaunchSpecification
-        | ScheduledInstancesLaunchSpecificationDict
-    ]
-    """
-    The launch specification. You must match the instance type, Availability
-    Zone, network, and platform of the schedule that you purchased.
-    """
-    scheduled_instance_id: Required[str]
-    """The Scheduled Instance ID."""
-
-@dataclass(kw_only=True)
-class RunScheduledInstancesOutput(_SerdeShape):
-    """Contains the output of RunScheduledInstances."""
-
-    instance_id_set: list[str] | None = ...
-    """The IDs of the newly launched instances."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class S3ObjectTag(_SerdeShape):
-    """
-    The tags to apply to the AMI object that will be stored in the Amazon S3
-    bucket. For more information, see [Categorizing your storage using
-    tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html)
-    in the *Amazon Simple Storage Service User Guide*.
-    """
-
-    key: str | None = ...
-    """
-    The key of the tag.
-
-    Constraints: Tag keys are case-sensitive and can be up to 128 Unicode
-    characters in length. May not begin with `aws`:.
-    """
-    value: str | None = ...
-    """
-    The value of the tag.
-
-    Constraints: Tag values are case-sensitive and can be up to 256 Unicode
-    characters in length.
-    """
-
-class S3ObjectTagDict(TypedDict, total=False):
-    """Dictionary form of `S3ObjectTag`."""
-
-    key: str | None
-    """
-    The key of the tag.
-
-    Constraints: Tag keys are case-sensitive and can be up to 128 Unicode
-    characters in length. May not begin with `aws`:.
-    """
-    value: str | None
-    """
-    The value of the tag.
-
-    Constraints: Tag values are case-sensitive and can be up to 256 Unicode
-    characters in length.
-    """
-
-@dataclass(kw_only=True)
-class S3Storage(_SerdeShape):
-    """
-    Describes the storage parameters for Amazon S3 and Amazon S3 buckets for
-    an instance store-backed AMI.
-    """
-
-    aws_access_key_id: str | None = ...
-    """
-    The access key ID of the owner of the bucket. Before you specify a value
-    for your access key ID, review and follow the guidance in [Best
-    Practices for Amazon Web Services
-    accounts](https://docs.aws.amazon.com/accounts/latest/reference/best-practices.html)
-    in the *Account ManagementReference Guide*.
-    """
-    bucket: str | None = ...
-    """
-    The bucket in which to store the AMI. You can specify a bucket that you
-    already own or a new bucket that Amazon EC2 creates on your behalf. If
-    you specify a bucket that belongs to someone else, Amazon EC2 returns an
-    error.
-    """
-    prefix: str | None = ...
-    """The beginning of the file name of the AMI."""
-    upload_policy: bytes | None = ...
-    """
-    An Amazon S3 upload policy that gives Amazon EC2 permission to upload
-    items into Amazon S3 on your behalf.
-    """
-    upload_policy_signature: str | None = ...
-    """The signature of the JSON document."""
-
-class S3StorageDict(TypedDict, total=False):
-    """Dictionary form of `S3Storage`."""
-
-    aws_access_key_id: str | None
-    """
-    The access key ID of the owner of the bucket. Before you specify a value
-    for your access key ID, review and follow the guidance in [Best
-    Practices for Amazon Web Services
-    accounts](https://docs.aws.amazon.com/accounts/latest/reference/best-practices.html)
-    in the *Account ManagementReference Guide*.
-    """
-    bucket: str | None
-    """
-    The bucket in which to store the AMI. You can specify a bucket that you
-    already own or a new bucket that Amazon EC2 creates on your behalf. If
-    you specify a bucket that belongs to someone else, Amazon EC2 returns an
-    error.
-    """
-    prefix: str | None
-    """The beginning of the file name of the AMI."""
-    upload_policy: bytes | None
-    """
-    An Amazon S3 upload policy that gives Amazon EC2 permission to upload
-    items into Amazon S3 on your behalf.
-    """
-    upload_policy_signature: str | None
-    """The signature of the JSON document."""
-
-@dataclass(kw_only=True)
-class ScanResultCondition(_SerdeShape):
-    """
-    The Amazon Inspector scan-result criteria that an AMI must meet to be
-    allowed. The criteria can limit the highest finding severity. They can
-    also limit, for each severity, the days since Amazon Inspector reported
-    a fix as available.
-
-    The severity limit applies to all findings, whether or not a fix is
-    available. The day limits for each severity apply only to findings that
-    have a fix available. A scanned AMI that has no fix-available finding of
-    a given severity meets that severity's day limit. AMIs that Amazon
-    Inspector has not scanned are not allowed when you specify this
-    condition.
-    """
-
-    max_days_since_last_finding_scan: int | None = ...
-    """
-    The maximum number of days that have elapsed since Amazon Inspector last
-    scanned the AMI. For example, a value of `7` allows AMIs that were
-    scanned within the last 7 days. AMIs that Amazon Inspector has not
-    scanned are not allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    maximum_severity_label: str | None = ...
-    """
-    The maximum severity that an AMI's Amazon Inspector findings can have
-    for the AMI to be allowed. Findings count whether or not a fix is
-    available. For example, a value of `medium` allows AMIs whose highest
-    severity is `informational`, `low`, or `medium`.
-
-    The valid values are the following Amazon Inspector severity levels,
-    which correspond to CVSS score ranges:
-
-    - `informational` - CVSS score of 0.
-
-    - `low` - CVSS score of 0.1 to 3.9.
-
-    - `medium` - CVSS score of 4.0 to 6.9.
-
-    - `high` - CVSS score of 7.0 to 8.9.
-
-    - `critical` - CVSS score of 9.0 to 10.0.
-
-    For more information, see [Software package vulnerability
-    severity](https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-severity.html#findings-understanding-package-score)
-    in the *Amazon Inspector User Guide*.
-
-    A scanned AMI that has no findings meets this limit.
-
-    AMIs that Amazon Inspector has not scanned are not allowed when you
-    specify this condition.
-    """
-    max_days_since_informational_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for an `informational` severity finding on the AMI. For
-    example, a value of `7` does not allow an AMI if Amazon Inspector
-    reported such a fix more than 7 days ago.
-
-    A scanned AMI that has no `informational` severity finding with a fix
-    available meets this limit. AMIs that Amazon Inspector has not scanned
-    are not allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_low_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `low` severity finding on the AMI. For example, a value
-    of `7` does not allow an AMI if Amazon Inspector reported such a fix
-    more than 7 days ago.
-
-    A scanned AMI that has no `low` severity finding with a fix available
-    meets this limit. AMIs that Amazon Inspector has not scanned are not
-    allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_medium_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `medium` severity finding on the AMI. For example, a
-    value of `7` does not allow an AMI if Amazon Inspector reported such a
-    fix more than 7 days ago.
-
-    A scanned AMI that has no `medium` severity finding with a fix available
-    meets this limit. AMIs that Amazon Inspector has not scanned are not
-    allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_high_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `high` severity finding on the AMI. For example, a value
-    of `7` does not allow an AMI if Amazon Inspector reported such a fix
-    more than 7 days ago.
-
-    A scanned AMI that has no `high` severity finding with a fix available
-    meets this limit. AMIs that Amazon Inspector has not scanned are not
-    allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_critical_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `critical` severity finding on the AMI. For example, a
-    value of `7` does not allow an AMI if Amazon Inspector reported such a
-    fix more than 7 days ago.
-
-    A scanned AMI that has no `critical` severity finding with a fix
-    available meets this limit. AMIs that Amazon Inspector has not scanned
-    are not allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-
-@dataclass(kw_only=True)
-class ScanResultConditionRequest(_SerdeShape):
-    """
-    The Amazon Inspector scan-result criteria that an AMI must meet to be
-    allowed. The criteria can limit the highest finding severity. They can
-    also limit, for each severity, the days since Amazon Inspector reported
-    a fix as available.
-
-    The severity limit applies to all findings, whether or not a fix is
-    available. The day limits for each severity apply only to findings that
-    have a fix available. A scanned AMI that has no fix-available finding of
-    a given severity meets that severity's day limit. AMIs that Amazon
-    Inspector has not scanned are not allowed when you specify this
-    condition.
-    """
-
-    max_days_since_last_finding_scan: int | None = ...
-    """
-    The maximum number of days that have elapsed since Amazon Inspector last
-    scanned the AMI. For example, a value of `7` allows AMIs that were
-    scanned within the last 7 days. AMIs that Amazon Inspector has not
-    scanned are not allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    maximum_severity_label: str | None = ...
-    """
-    The maximum severity that an AMI's Amazon Inspector findings can have
-    for the AMI to be allowed. Findings count whether or not a fix is
-    available. For example, a value of `medium` allows AMIs whose highest
-    severity is `informational`, `low`, or `medium`.
-
-    The valid values are the following Amazon Inspector severity levels,
-    which correspond to CVSS score ranges:
-
-    - `informational` - CVSS score of 0.
-
-    - `low` - CVSS score of 0.1 to 3.9.
-
-    - `medium` - CVSS score of 4.0 to 6.9.
-
-    - `high` - CVSS score of 7.0 to 8.9.
-
-    - `critical` - CVSS score of 9.0 to 10.0.
-
-    For more information, see [Software package vulnerability
-    severity](https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-severity.html#findings-understanding-package-score)
-    in the *Amazon Inspector User Guide*.
-
-    A scanned AMI that has no findings meets this limit.
-
-    AMIs that Amazon Inspector has not scanned are not allowed when you
-    specify this condition.
-    """
-    max_days_since_informational_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for an `informational` severity finding on the AMI. For
-    example, a value of `7` does not allow an AMI if Amazon Inspector
-    reported such a fix more than 7 days ago.
-
-    A scanned AMI that has no `informational` severity finding with a fix
-    available meets this limit. AMIs that Amazon Inspector has not scanned
-    are not allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_low_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `low` severity finding on the AMI. For example, a value
-    of `7` does not allow an AMI if Amazon Inspector reported such a fix
-    more than 7 days ago.
-
-    A scanned AMI that has no `low` severity finding with a fix available
-    meets this limit. AMIs that Amazon Inspector has not scanned are not
-    allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_medium_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `medium` severity finding on the AMI. For example, a
-    value of `7` does not allow an AMI if Amazon Inspector reported such a
-    fix more than 7 days ago.
-
-    A scanned AMI that has no `medium` severity finding with a fix available
-    meets this limit. AMIs that Amazon Inspector has not scanned are not
-    allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_high_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `high` severity finding on the AMI. For example, a value
-    of `7` does not allow an AMI if Amazon Inspector reported such a fix
-    more than 7 days ago.
-
-    A scanned AMI that has no `high` severity finding with a fix available
-    meets this limit. AMIs that Amazon Inspector has not scanned are not
-    allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_critical_fix_available: int | None = ...
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `critical` severity finding on the AMI. For example, a
-    value of `7` does not allow an AMI if Amazon Inspector reported such a
-    fix more than 7 days ago.
-
-    A scanned AMI that has no `critical` severity finding with a fix
-    available meets this limit. AMIs that Amazon Inspector has not scanned
-    are not allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-
-class ScanResultConditionRequestDict(TypedDict, total=False):
-    """Dictionary form of `ScanResultConditionRequest`."""
-
-    max_days_since_last_finding_scan: int | None
-    """
-    The maximum number of days that have elapsed since Amazon Inspector last
-    scanned the AMI. For example, a value of `7` allows AMIs that were
-    scanned within the last 7 days. AMIs that Amazon Inspector has not
-    scanned are not allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    maximum_severity_label: str | None
-    """
-    The maximum severity that an AMI's Amazon Inspector findings can have
-    for the AMI to be allowed. Findings count whether or not a fix is
-    available. For example, a value of `medium` allows AMIs whose highest
-    severity is `informational`, `low`, or `medium`.
-
-    The valid values are the following Amazon Inspector severity levels,
-    which correspond to CVSS score ranges:
-
-    - `informational` - CVSS score of 0.
-
-    - `low` - CVSS score of 0.1 to 3.9.
-
-    - `medium` - CVSS score of 4.0 to 6.9.
-
-    - `high` - CVSS score of 7.0 to 8.9.
-
-    - `critical` - CVSS score of 9.0 to 10.0.
-
-    For more information, see [Software package vulnerability
-    severity](https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-severity.html#findings-understanding-package-score)
-    in the *Amazon Inspector User Guide*.
-
-    A scanned AMI that has no findings meets this limit.
-
-    AMIs that Amazon Inspector has not scanned are not allowed when you
-    specify this condition.
-    """
-    max_days_since_informational_fix_available: int | None
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for an `informational` severity finding on the AMI. For
-    example, a value of `7` does not allow an AMI if Amazon Inspector
-    reported such a fix more than 7 days ago.
-
-    A scanned AMI that has no `informational` severity finding with a fix
-    available meets this limit. AMIs that Amazon Inspector has not scanned
-    are not allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_low_fix_available: int | None
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `low` severity finding on the AMI. For example, a value
-    of `7` does not allow an AMI if Amazon Inspector reported such a fix
-    more than 7 days ago.
-
-    A scanned AMI that has no `low` severity finding with a fix available
-    meets this limit. AMIs that Amazon Inspector has not scanned are not
-    allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_medium_fix_available: int | None
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `medium` severity finding on the AMI. For example, a
-    value of `7` does not allow an AMI if Amazon Inspector reported such a
-    fix more than 7 days ago.
-
-    A scanned AMI that has no `medium` severity finding with a fix available
-    meets this limit. AMIs that Amazon Inspector has not scanned are not
-    allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_high_fix_available: int | None
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `high` severity finding on the AMI. For example, a value
-    of `7` does not allow an AMI if Amazon Inspector reported such a fix
-    more than 7 days ago.
-
-    A scanned AMI that has no `high` severity finding with a fix available
-    meets this limit. AMIs that Amazon Inspector has not scanned are not
-    allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-    max_days_since_critical_fix_available: int | None
-    """
-    The maximum number of days since Amazon Inspector reported a fix as
-    available for a `critical` severity finding on the AMI. For example, a
-    value of `7` does not allow an AMI if Amazon Inspector reported such a
-    fix more than 7 days ago.
-
-    A scanned AMI that has no `critical` severity finding with a fix
-    available meets this limit. AMIs that Amazon Inspector has not scanned
-    are not allowed.
-
-    Constraints: Minimum value of 0. Maximum value of 2147483647.
-    """
-
-@dataclass(kw_only=True)
-class ScanResults(_SerdeShape):
-    """
-    The Amazon Inspector scan results for an AMI. This information is
-    present only for AMIs that Amazon Inspector has scanned.
-
-    When you share an AMI with other accounts, organizations, or
-    organizational units (OUs), or make it public, its scan results are
-    available to the accounts that can use the AMI.
-
-    The fix-available dates are specific to the AMI. Each date reflects when
-    a fix became available for a finding on that AMI, not when the vendor
-    released the fix. As a result, a date can be later than the vendor's
-    release date, and AMIs with the same vulnerability can have different
-    dates.
-    """
-
-    highest_finding_severity_label: str | None = ...
-    """
-    The highest severity among the AMI's Amazon Inspector findings, whether
-    or not a fix is available.
-
-    The valid values are the following Amazon Inspector severity levels,
-    which correspond to CVSS score ranges:
-
-    - `informational` - CVSS score of 0.
-
-    - `low` - CVSS score of 0.1 to 3.9.
-
-    - `medium` - CVSS score of 4.0 to 6.9.
-
-    - `high` - CVSS score of 7.0 to 8.9.
-
-    - `critical` - CVSS score of 9.0 to 10.0.
-
-    For more information, see [Software package vulnerability
-    severity](https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-severity.html#findings-understanding-package-score)
-    in the *Amazon Inspector User Guide*.
-
-    This value is present only if the AMI has at least one finding.
-    """
-    finding_scan_date: datetime | None = ...
-    """
-    The date and time, in the ISO 8601 format in the UTC time zone
-    (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of
-    the AMI.
-    """
-    informational_fix_available_since: datetime | None = ...
-    """
-    The earliest date and time, in the ISO 8601 format in the UTC time zone
-    (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as
-    available for an `informational` severity finding on the AMI. This value
-    is present only if the AMI has at least one `informational` severity
-    finding with a fix available. Amazon Inspector recomputes this value on
-    each scan.
-    """
-    low_fix_available_since: datetime | None = ...
-    """
-    The earliest date and time, in the ISO 8601 format in the UTC time zone
-    (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as
-    available for a `low` severity finding on the AMI. This value is present
-    only if the AMI has at least one `low` severity finding with a fix
-    available. Amazon Inspector recomputes this value on each scan.
-    """
-    medium_fix_available_since: datetime | None = ...
-    """
-    The earliest date and time, in the ISO 8601 format in the UTC time zone
-    (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as
-    available for a `medium` severity finding on the AMI. This value is
-    present only if the AMI has at least one `medium` severity finding with
-    a fix available. Amazon Inspector recomputes this value on each scan.
-    """
-    high_fix_available_since: datetime | None = ...
-    """
-    The earliest date and time, in the ISO 8601 format in the UTC time zone
-    (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as
-    available for a `high` severity finding on the AMI. This value is
-    present only if the AMI has at least one `high` severity finding with a
-    fix available. Amazon Inspector recomputes this value on each scan.
-    """
-    critical_fix_available_since: datetime | None = ...
-    """
-    The earliest date and time, in the ISO 8601 format in the UTC time zone
-    (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as
-    available for a `critical` severity finding on the AMI. This value is
-    present only if the AMI has at least one `critical` severity finding
-    with a fix available. Amazon Inspector recomputes this value on each
-    scan.
-    """
-
-class Schedule(UnknownEnumMixin, StrEnum):
-    HOURLY = "hourly"
-
-@dataclass(kw_only=True)
-class ScheduledInstance(_SerdeShape):
-    """Describes a Scheduled Instance."""
-
-    availability_zone: str | None = ...
-    """The Availability Zone."""
-    create_date: datetime | None = ...
-    """The date when the Scheduled Instance was purchased."""
-    hourly_price: str | None = ...
-    """The hourly price for a single instance."""
-    instance_count: int | None = ...
-    """The number of instances."""
-    instance_type: str | None = ...
-    """The instance type."""
-    network_platform: str | None = ...
-    """The network platform."""
-    next_slot_start_time: datetime | None = ...
-    """The time for the next schedule to start."""
-    platform: str | None = ...
-    """The platform (`Linux/UNIX` or `Windows`)."""
-    previous_slot_end_time: datetime | None = ...
-    """The time that the previous schedule ended or will end."""
-    recurrence: ScheduledInstanceRecurrence | None = ...
-    """The schedule recurrence."""
-    scheduled_instance_id: str | None = ...
-    """The Scheduled Instance ID."""
-    slot_duration_in_hours: int | None = ...
-    """The number of hours in the schedule."""
-    term_end_date: datetime | None = ...
-    """The end date for the Scheduled Instance."""
-    term_start_date: datetime | None = ...
-    """The start date for the Scheduled Instance."""
-    total_scheduled_instance_hours: int | None = ...
-    """The total number of hours for a single instance for the entire term."""
-
-@dataclass(kw_only=True)
-class ScheduledInstanceAvailability(_SerdeShape):
-    """Describes a schedule that is available for your Scheduled Instances."""
-
-    availability_zone: str | None = ...
-    """The Availability Zone."""
-    available_instance_count: int | None = ...
-    """The number of available instances."""
-    first_slot_start_time: datetime | None = ...
-    """The time period for the first schedule to start."""
-    hourly_price: str | None = ...
-    """The hourly price for a single instance."""
-    instance_type: str | None = ...
-    """
-    The instance type. You can specify one of the C3, C4, M4, or R3 instance
-    types.
-    """
-    max_term_duration_in_days: int | None = ...
-    """The maximum term. The only possible value is 365 days."""
-    min_term_duration_in_days: int | None = ...
-    """The minimum term. The only possible value is 365 days."""
-    network_platform: str | None = ...
-    """The network platform."""
-    platform: str | None = ...
-    """The platform (`Linux/UNIX` or `Windows`)."""
-    purchase_token: str | None = ...
-    """The purchase token. This token expires in two hours."""
-    recurrence: ScheduledInstanceRecurrence | None = ...
-    """The schedule recurrence."""
-    slot_duration_in_hours: int | None = ...
-    """The number of hours in the schedule."""
-    total_scheduled_instance_hours: int | None = ...
-    """The total number of hours for a single instance for the entire term."""
-
-@dataclass(kw_only=True)
-class ScheduledInstanceRecurrence(_SerdeShape):
-    """Describes the recurring schedule for a Scheduled Instance."""
-
-    frequency: str | None = ...
-    """The frequency (`Daily`, `Weekly`, or `Monthly`)."""
-    interval: int | None = ...
-    """
-    The interval quantity. The interval unit depends on the value of
-    `frequency`. For example, every 2 weeks or every 2 months.
-    """
-    occurrence_day_set: list[int] | None = ...
-    """
-    The days. For a monthly schedule, this is one or more days of the month
-    (1-31). For a weekly schedule, this is one or more days of the week
-    (1-7, where 1 is Sunday).
-    """
-    occurrence_relative_to_end: bool | None = ...
-    """
-    Indicates whether the occurrence is relative to the end of the specified
-    week or month.
-    """
-    occurrence_unit: str | None = ...
-    """The unit for `occurrenceDaySet` (`DayOfWeek` or `DayOfMonth`)."""
-
-@dataclass(kw_only=True)
-class ScheduledInstanceRecurrenceRequest(_SerdeShape):
-    """Describes the recurring schedule for a Scheduled Instance."""
-
-    frequency: str | None = ...
-    """The frequency (`Daily`, `Weekly`, or `Monthly`)."""
-    interval: int | None = ...
-    """
-    The interval quantity. The interval unit depends on the value of
-    `Frequency`. For example, every 2 weeks or every 2 months.
-    """
-    occurrence_days: list[int] | None = ...
-    """
-    The days. For a monthly schedule, this is one or more days of the month
-    (1-31). For a weekly schedule, this is one or more days of the week
-    (1-7, where 1 is Sunday). You can't specify this value with a daily
-    schedule. If the occurrence is relative to the end of the month, you can
-    specify only a single day.
-    """
-    occurrence_relative_to_end: bool | None = ...
-    """
-    Indicates whether the occurrence is relative to the end of the specified
-    week or month. You can't specify this value with a daily schedule.
-    """
-    occurrence_unit: str | None = ...
-    """
-    The unit for `OccurrenceDays` (`DayOfWeek` or `DayOfMonth`). This value
-    is required for a monthly schedule. You can't specify `DayOfWeek` with
-    a weekly schedule. You can't specify this value with a daily schedule.
-    """
-
-class ScheduledInstanceRecurrenceRequestDict(TypedDict, total=False):
-    """Dictionary form of `ScheduledInstanceRecurrenceRequest`."""
-
-    frequency: str | None
-    """The frequency (`Daily`, `Weekly`, or `Monthly`)."""
-    interval: int | None
-    """
-    The interval quantity. The interval unit depends on the value of
-    `Frequency`. For example, every 2 weeks or every 2 months.
-    """
-    occurrence_days: Sequence[int] | None
-    """
-    The days. For a monthly schedule, this is one or more days of the month
-    (1-31). For a weekly schedule, this is one or more days of the week
-    (1-7, where 1 is Sunday). You can't specify this value with a daily
-    schedule. If the occurrence is relative to the end of the month, you can
-    specify only a single day.
-    """
-    occurrence_relative_to_end: bool | None
-    """
-    Indicates whether the occurrence is relative to the end of the specified
-    week or month. You can't specify this value with a daily schedule.
-    """
-    occurrence_unit: str | None
-    """
-    The unit for `OccurrenceDays` (`DayOfWeek` or `DayOfMonth`). This value
-    is required for a monthly schedule. You can't specify `DayOfWeek` with
-    a weekly schedule. You can't specify this value with a daily schedule.
-    """
-
-@dataclass(kw_only=True)
-class ScheduledInstancesBlockDeviceMapping(_SerdeShape):
-    """Describes a block device mapping for a Scheduled Instance."""
-
-    device_name: str | None = ...
-    """The device name (for example, `/dev/sdh` or `xvdh`)."""
-    ebs: ScheduledInstancesEbs | None = ...
-    """
-    Parameters used to set up EBS volumes automatically when the instance is
-    launched.
-    """
-    no_device: str | None = ...
-    """
-    To omit the device from the block device mapping, specify an empty
-    string.
-    """
-    virtual_name: str | None = ...
-    """
-    The virtual device name (`ephemeral`N). Instance store volumes are
-    numbered starting from 0. An instance type with two available instance
-    store volumes can specify mappings for `ephemeral0` and `ephemeral1`.
-    The number of available instance store volumes depends on the instance
-    type. After you connect to the instance, you must mount the volume.
-
-    Constraints: For M3 instances, you must specify instance store volumes
-    in the block device mapping for the instance. When you launch an M3
-    instance, we ignore any instance store volumes specified in the block
-    device mapping for the AMI.
-    """
-
-class ScheduledInstancesBlockDeviceMappingDict(TypedDict, total=False):
-    """Dictionary form of `ScheduledInstancesBlockDeviceMapping`."""
-
-    device_name: str | None
-    """The device name (for example, `/dev/sdh` or `xvdh`)."""
-    ebs: ScheduledInstancesEbs | ScheduledInstancesEbsDict | None
-    """
-    Parameters used to set up EBS volumes automatically when the instance is
-    launched.
-    """
-    no_device: str | None
-    """
-    To omit the device from the block device mapping, specify an empty
-    string.
-    """
-    virtual_name: str | None
-    """
-    The virtual device name (`ephemeral`N). Instance store volumes are
-    numbered starting from 0. An instance type with two available instance
-    store volumes can specify mappings for `ephemeral0` and `ephemeral1`.
-    The number of available instance store volumes depends on the instance
-    type. After you connect to the instance, you must mount the volume.
-
-    Constraints: For M3 instances, you must specify instance store volumes
-    in the block device mapping for the instance. When you launch an M3
-    instance, we ignore any instance store volumes specified in the block
-    device mapping for the AMI.
-    """
-
-@dataclass(kw_only=True)
-class ScheduledInstancesEbs(_SerdeShape):
-    """Describes an EBS volume for a Scheduled Instance."""
-
-    delete_on_termination: bool | None = ...
-    """Indicates whether the volume is deleted on instance termination."""
-    encrypted: bool | None = ...
-    """
-    Indicates whether the volume is encrypted. You can attached encrypted
-    volumes only to instances that support them.
-    """
-    iops: int | None = ...
-    """
-    The number of I/O operations per second (IOPS) to provision for a `gp3`,
-    `io1`, or `io2` volume.
-    """
-    snapshot_id: str | None = ...
-    """The ID of the snapshot."""
-    volume_size: int | None = ...
-    """
-    The size of the volume, in GiB.
-
-    Default: If you're creating the volume from a snapshot and don't
-    specify a volume size, the default is the snapshot size.
-    """
-    volume_type: str | None = ...
-    """
-    The volume type.
-
-    Default: `gp2`
-    """
-
-class ScheduledInstancesEbsDict(TypedDict, total=False):
-    """Dictionary form of `ScheduledInstancesEbs`."""
-
-    delete_on_termination: bool | None
-    """Indicates whether the volume is deleted on instance termination."""
-    encrypted: bool | None
-    """
-    Indicates whether the volume is encrypted. You can attached encrypted
-    volumes only to instances that support them.
-    """
-    iops: int | None
-    """
-    The number of I/O operations per second (IOPS) to provision for a `gp3`,
-    `io1`, or `io2` volume.
-    """
-    snapshot_id: str | None
-    """The ID of the snapshot."""
-    volume_size: int | None
-    """
-    The size of the volume, in GiB.
-
-    Default: If you're creating the volume from a snapshot and don't
-    specify a volume size, the default is the snapshot size.
-    """
-    volume_type: str | None
-    """
-    The volume type.
-
-    Default: `gp2`
-    """
-
-@dataclass(kw_only=True)
-class ScheduledInstancesIamInstanceProfile(_SerdeShape):
-    """Describes an IAM instance profile for a Scheduled Instance."""
-
-    arn: str | None = ...
-    """The Amazon Resource Name (ARN)."""
-    name: str | None = ...
-    """The name."""
-
-class ScheduledInstancesIamInstanceProfileDict(TypedDict, total=False):
-    """Dictionary form of `ScheduledInstancesIamInstanceProfile`."""
-
-    arn: str | None
-    """The Amazon Resource Name (ARN)."""
-    name: str | None
-    """The name."""

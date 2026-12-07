@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncSigninConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -42,13 +42,11 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncSigninClient(AsyncClient[AsyncSigninConfig]):
+class AsyncSigninClient(AsyncAwsClient[AsyncSigninConfig]):
     """
     AWS Sign-In manages authentication for AWS services. It implements OAuth
     2.0, providing secure token exchange and refresh capabilities.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def batch_revoke_sessions(
@@ -579,6 +577,79 @@ class AsyncSigninClient(AsyncClient[AsyncSigninConfig]):
         )
 
     @_overload
+    def paginate_list_resource_permission_statements(
+        self,
+        request: _models.ListResourcePermissionStatementsInput
+        | _models.ListResourcePermissionStatementsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListResourcePermissionStatementsOutput,
+        _models.PermissionStatementSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_resource_permission_statements(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListResourcePermissionStatementsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListResourcePermissionStatementsOutput,
+        _models.PermissionStatementSummary,
+    ]:
+        """
+        Iterates the pages of the ListResourcePermissionStatements operation.
+
+        Takes the same request as `list_resource_permission_statements`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListResourcePermissionStatementsOutput` pages.
+        """
+
+    def paginate_list_resource_permission_statements(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListResourcePermissionStatementsOutput,
+        _models.PermissionStatementSummary,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_RESOURCE_PERMISSION_STATEMENTS, args, kwargs
+                ),
+                _models.LIST_RESOURCE_PERMISSION_STATEMENTS,
+            ),
+            self.list_resource_permission_statements,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("permission_statements",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_sessions(
         self,
         request: _models.ListSessionsInput | _models.ListSessionsInputDict,
@@ -621,6 +692,67 @@ class AsyncSigninClient(AsyncClient[AsyncSigninConfig]):
             _models.LIST_SESSIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_sessions(
+        self,
+        request: _models.ListSessionsInput | _models.ListSessionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListSessionsOutput, _models.Session]: ...
+
+    @_overload
+    def paginate_list_sessions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSessionsInputDict],
+    ) -> AsyncItemPaginator[_models.ListSessionsOutput, _models.Session]:
+        """
+        Iterates the pages of the ListSessions operation.
+
+        Takes the same request as `list_sessions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSessionsOutput` pages.
+        """
+
+    def paginate_list_sessions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListSessionsOutput, _models.Session]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SESSIONS, args, kwargs),
+                _models.LIST_SESSIONS,
+            ),
+            self.list_sessions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -758,13 +890,7 @@ class AsyncSigninClient(AsyncClient[AsyncSigninConfig]):
 
     async def _post_setup(self, config: AsyncSigninConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -772,3 +898,18 @@ class AsyncSigninClient(AsyncClient[AsyncSigninConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncSigninConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "Signin"
+    _sdk_version = __version__

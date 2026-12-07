@@ -102,6 +102,12 @@ if TYPE_CHECKING:
         CreateUserOutput,
         CreateVirtualMFADeviceInput,
         CreateVirtualMFADeviceOutput,
+        CreateWorkloadIdentityProviderInput,
+        CreateWorkloadIdentityProviderOutboundSignerInput,
+        CreateWorkloadIdentityProviderOutboundSignerOutput,
+        CreateWorkloadIdentityProviderOutput,
+        CreateWorkloadIdentityTemplateInput,
+        CreateWorkloadIdentityTemplateOutput,
         DeactivateMFADeviceInput,
         DeactivateMFADeviceOutput,
         DeleteAccessKeyInput,
@@ -150,26 +156,44 @@ if TYPE_CHECKING:
         DeleteUserPolicyOutput,
         DeleteVirtualMFADeviceInput,
         DeleteVirtualMFADeviceOutput,
+        DeleteWorkloadIdentityProviderInput,
+        DeleteWorkloadIdentityProviderOutboundSignerInput,
+        DeleteWorkloadIdentityProviderOutboundSignerOutput,
+        DeleteWorkloadIdentityProviderOutput,
+        DeleteWorkloadIdentityProviderResourcePolicyInput,
+        DeleteWorkloadIdentityProviderResourcePolicyOutput,
+        DeleteWorkloadIdentityTemplateAttestationPolicyInput,
+        DeleteWorkloadIdentityTemplateAttestationPolicyOutput,
+        DeleteWorkloadIdentityTemplateInput,
+        DeleteWorkloadIdentityTemplateOutput,
         DetachGroupPolicyInput,
         DetachGroupPolicyOutput,
         DetachRolePolicyInput,
         DetachRolePolicyOutput,
         DetachUserPolicyInput,
         DetachUserPolicyOutput,
+        DisableOrganizationLevelResourcesInput,
+        DisableOrganizationLevelResourcesOutput,
         DisableOrganizationsRootCredentialsManagementInput,
         DisableOrganizationsRootCredentialsManagementOutput,
         DisableOrganizationsRootSessionsInput,
         DisableOrganizationsRootSessionsOutput,
         DisableOutboundWebIdentityFederationInput,
         DisableOutboundWebIdentityFederationOutput,
+        DisableWorkloadIdentityProviderOutboundSignerInput,
+        DisableWorkloadIdentityProviderOutboundSignerOutput,
         EnableMFADeviceInput,
         EnableMFADeviceOutput,
+        EnableOrganizationLevelResourcesInput,
+        EnableOrganizationLevelResourcesOutput,
         EnableOrganizationsRootCredentialsManagementInput,
         EnableOrganizationsRootCredentialsManagementOutput,
         EnableOrganizationsRootSessionsInput,
         EnableOrganizationsRootSessionsOutput,
         EnableOutboundWebIdentityFederationInput,
         EnableOutboundWebIdentityFederationOutput,
+        EnableWorkloadIdentityProviderOutboundSignerInput,
+        EnableWorkloadIdentityProviderOutboundSignerOutput,
         GenerateCredentialReportInput,
         GenerateCredentialReportOutput,
         GenerateOrganizationsAccessReportInput,
@@ -238,6 +262,16 @@ if TYPE_CHECKING:
         GetUserOutput,
         GetUserPolicyInput,
         GetUserPolicyOutput,
+        GetWorkloadIdentityProviderDeletionStatusInput,
+        GetWorkloadIdentityProviderDeletionStatusOutput,
+        GetWorkloadIdentityProviderInput,
+        GetWorkloadIdentityProviderOutput,
+        GetWorkloadIdentityProviderResourcePolicyInput,
+        GetWorkloadIdentityProviderResourcePolicyOutput,
+        GetWorkloadIdentityTemplateAttestationPolicyInput,
+        GetWorkloadIdentityTemplateAttestationPolicyOutput,
+        GetWorkloadIdentityTemplateInput,
+        GetWorkloadIdentityTemplateOutput,
         ListAccessKeysInput,
         ListAccessKeysOutput,
         ListAccountAliasesInput,
@@ -310,6 +344,16 @@ if TYPE_CHECKING:
         ListUsersOutput,
         ListVirtualMFADevicesInput,
         ListVirtualMFADevicesOutput,
+        ListWorkloadIdentityProviderOutboundSignersInput,
+        ListWorkloadIdentityProviderOutboundSignersOutput,
+        ListWorkloadIdentityProviderTagsInput,
+        ListWorkloadIdentityProviderTagsOutput,
+        ListWorkloadIdentityProvidersInput,
+        ListWorkloadIdentityProvidersOutput,
+        ListWorkloadIdentityTemplateTagsInput,
+        ListWorkloadIdentityTemplateTagsOutput,
+        ListWorkloadIdentityTemplatesInput,
+        ListWorkloadIdentityTemplatesOutput,
         PutAccountPropertiesInput,
         PutAccountPropertiesOutput,
         PutGroupPolicyInput,
@@ -322,6 +366,10 @@ if TYPE_CHECKING:
         PutUserPermissionsBoundaryOutput,
         PutUserPolicyInput,
         PutUserPolicyOutput,
+        PutWorkloadIdentityProviderResourcePolicyInput,
+        PutWorkloadIdentityProviderResourcePolicyOutput,
+        PutWorkloadIdentityTemplateAttestationPolicyInput,
+        PutWorkloadIdentityTemplateAttestationPolicyOutput,
         RejectDelegationRequestInput,
         RejectDelegationRequestOutput,
         RemoveClientIDFromOpenIDConnectProviderInput,
@@ -360,6 +408,10 @@ if TYPE_CHECKING:
         TagServerCertificateOutput,
         TagUserInput,
         TagUserOutput,
+        TagWorkloadIdentityProviderInput,
+        TagWorkloadIdentityProviderOutput,
+        TagWorkloadIdentityTemplateInput,
+        TagWorkloadIdentityTemplateOutput,
         UntagInstanceProfileInput,
         UntagInstanceProfileOutput,
         UntagMFADeviceInput,
@@ -376,6 +428,10 @@ if TYPE_CHECKING:
         UntagServerCertificateOutput,
         UntagUserInput,
         UntagUserOutput,
+        UntagWorkloadIdentityProviderInput,
+        UntagWorkloadIdentityProviderOutput,
+        UntagWorkloadIdentityTemplateInput,
+        UntagWorkloadIdentityTemplateOutput,
         UpdateAccessKeyInput,
         UpdateAccessKeyOutput,
         UpdateAccountPasswordPolicyInput,
@@ -388,6 +444,8 @@ if TYPE_CHECKING:
         UpdateGroupOutput,
         UpdateLoginProfileInput,
         UpdateLoginProfileOutput,
+        UpdateOpenIDConnectProviderInput,
+        UpdateOpenIDConnectProviderOutput,
         UpdateOpenIDConnectProviderThumbprintInput,
         UpdateOpenIDConnectProviderThumbprintOutput,
         UpdateRoleDescriptionInput,
@@ -406,6 +464,8 @@ if TYPE_CHECKING:
         UpdateSigningCertificateOutput,
         UpdateUserInput,
         UpdateUserOutput,
+        UpdateWorkloadIdentityProviderOutboundSignerInput,
+        UpdateWorkloadIdentityProviderOutboundSignerOutput,
         UploadSSHPublicKeyInput,
         UploadSSHPublicKeyOutput,
         UploadServerCertificateInput,
@@ -467,6 +527,24 @@ if TYPE_CHECKING:
         Interceptor[
             CreateVirtualMFADeviceInput, CreateVirtualMFADeviceOutput, Any, Any
         ],
+        Interceptor[
+            CreateWorkloadIdentityProviderInput,
+            CreateWorkloadIdentityProviderOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            CreateWorkloadIdentityProviderOutboundSignerInput,
+            CreateWorkloadIdentityProviderOutboundSignerOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            CreateWorkloadIdentityTemplateInput,
+            CreateWorkloadIdentityTemplateOutput,
+            Any,
+            Any,
+        ],
         Interceptor[DeactivateMFADeviceInput, DeactivateMFADeviceOutput, Any, Any],
         Interceptor[DeleteAccessKeyInput, DeleteAccessKeyOutput, Any, Any],
         Interceptor[DeleteAccountAliasInput, DeleteAccountAliasOutput, Any, Any],
@@ -524,9 +602,45 @@ if TYPE_CHECKING:
         Interceptor[
             DeleteVirtualMFADeviceInput, DeleteVirtualMFADeviceOutput, Any, Any
         ],
+        Interceptor[
+            DeleteWorkloadIdentityProviderInput,
+            DeleteWorkloadIdentityProviderOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DeleteWorkloadIdentityProviderOutboundSignerInput,
+            DeleteWorkloadIdentityProviderOutboundSignerOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DeleteWorkloadIdentityProviderResourcePolicyInput,
+            DeleteWorkloadIdentityProviderResourcePolicyOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DeleteWorkloadIdentityTemplateInput,
+            DeleteWorkloadIdentityTemplateOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DeleteWorkloadIdentityTemplateAttestationPolicyInput,
+            DeleteWorkloadIdentityTemplateAttestationPolicyOutput,
+            Any,
+            Any,
+        ],
         Interceptor[DetachGroupPolicyInput, DetachGroupPolicyOutput, Any, Any],
         Interceptor[DetachRolePolicyInput, DetachRolePolicyOutput, Any, Any],
         Interceptor[DetachUserPolicyInput, DetachUserPolicyOutput, Any, Any],
+        Interceptor[
+            DisableOrganizationLevelResourcesInput,
+            DisableOrganizationLevelResourcesOutput,
+            Any,
+            Any,
+        ],
         Interceptor[
             DisableOrganizationsRootCredentialsManagementInput,
             DisableOrganizationsRootCredentialsManagementOutput,
@@ -545,7 +659,19 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[
+            DisableWorkloadIdentityProviderOutboundSignerInput,
+            DisableWorkloadIdentityProviderOutboundSignerOutput,
+            Any,
+            Any,
+        ],
         Interceptor[EnableMFADeviceInput, EnableMFADeviceOutput, Any, Any],
+        Interceptor[
+            EnableOrganizationLevelResourcesInput,
+            EnableOrganizationLevelResourcesOutput,
+            Any,
+            Any,
+        ],
         Interceptor[
             EnableOrganizationsRootCredentialsManagementInput,
             EnableOrganizationsRootCredentialsManagementOutput,
@@ -561,6 +687,12 @@ if TYPE_CHECKING:
         Interceptor[
             EnableOutboundWebIdentityFederationInput,
             EnableOutboundWebIdentityFederationOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            EnableWorkloadIdentityProviderOutboundSignerInput,
+            EnableWorkloadIdentityProviderOutboundSignerOutput,
             Any,
             Any,
         ],
@@ -658,6 +790,36 @@ if TYPE_CHECKING:
         Interceptor[GetSSHPublicKeyInput, GetSSHPublicKeyOutput, Any, Any],
         Interceptor[GetUserInput, GetUserOutput, Any, Any],
         Interceptor[GetUserPolicyInput, GetUserPolicyOutput, Any, Any],
+        Interceptor[
+            GetWorkloadIdentityProviderInput,
+            GetWorkloadIdentityProviderOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            GetWorkloadIdentityProviderDeletionStatusInput,
+            GetWorkloadIdentityProviderDeletionStatusOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            GetWorkloadIdentityProviderResourcePolicyInput,
+            GetWorkloadIdentityProviderResourcePolicyOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            GetWorkloadIdentityTemplateInput,
+            GetWorkloadIdentityTemplateOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            GetWorkloadIdentityTemplateAttestationPolicyInput,
+            GetWorkloadIdentityTemplateAttestationPolicyOutput,
+            Any,
+            Any,
+        ],
         Interceptor[ListAccessKeysInput, ListAccessKeysOutput, Any, Any],
         Interceptor[ListAccountAliasesInput, ListAccountAliasesOutput, Any, Any],
         Interceptor[
@@ -734,6 +896,36 @@ if TYPE_CHECKING:
         Interceptor[ListUsersInput, ListUsersOutput, Any, Any],
         Interceptor[ListUserTagsInput, ListUserTagsOutput, Any, Any],
         Interceptor[ListVirtualMFADevicesInput, ListVirtualMFADevicesOutput, Any, Any],
+        Interceptor[
+            ListWorkloadIdentityProviderOutboundSignersInput,
+            ListWorkloadIdentityProviderOutboundSignersOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            ListWorkloadIdentityProvidersInput,
+            ListWorkloadIdentityProvidersOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            ListWorkloadIdentityProviderTagsInput,
+            ListWorkloadIdentityProviderTagsOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            ListWorkloadIdentityTemplatesInput,
+            ListWorkloadIdentityTemplatesOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            ListWorkloadIdentityTemplateTagsInput,
+            ListWorkloadIdentityTemplateTagsOutput,
+            Any,
+            Any,
+        ],
         Interceptor[PutAccountPropertiesInput, PutAccountPropertiesOutput, Any, Any],
         Interceptor[PutGroupPolicyInput, PutGroupPolicyOutput, Any, Any],
         Interceptor[
@@ -744,6 +936,18 @@ if TYPE_CHECKING:
             PutUserPermissionsBoundaryInput, PutUserPermissionsBoundaryOutput, Any, Any
         ],
         Interceptor[PutUserPolicyInput, PutUserPolicyOutput, Any, Any],
+        Interceptor[
+            PutWorkloadIdentityProviderResourcePolicyInput,
+            PutWorkloadIdentityProviderResourcePolicyOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            PutWorkloadIdentityTemplateAttestationPolicyInput,
+            PutWorkloadIdentityTemplateAttestationPolicyOutput,
+            Any,
+            Any,
+        ],
         Interceptor[
             RejectDelegationRequestInput, RejectDelegationRequestOutput, Any, Any
         ],
@@ -791,6 +995,18 @@ if TYPE_CHECKING:
         Interceptor[TagSAMLProviderInput, TagSAMLProviderOutput, Any, Any],
         Interceptor[TagServerCertificateInput, TagServerCertificateOutput, Any, Any],
         Interceptor[TagUserInput, TagUserOutput, Any, Any],
+        Interceptor[
+            TagWorkloadIdentityProviderInput,
+            TagWorkloadIdentityProviderOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            TagWorkloadIdentityTemplateInput,
+            TagWorkloadIdentityTemplateOutput,
+            Any,
+            Any,
+        ],
         Interceptor[UntagInstanceProfileInput, UntagInstanceProfileOutput, Any, Any],
         Interceptor[UntagMFADeviceInput, UntagMFADeviceOutput, Any, Any],
         Interceptor[
@@ -803,6 +1019,18 @@ if TYPE_CHECKING:
             UntagServerCertificateInput, UntagServerCertificateOutput, Any, Any
         ],
         Interceptor[UntagUserInput, UntagUserOutput, Any, Any],
+        Interceptor[
+            UntagWorkloadIdentityProviderInput,
+            UntagWorkloadIdentityProviderOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            UntagWorkloadIdentityTemplateInput,
+            UntagWorkloadIdentityTemplateOutput,
+            Any,
+            Any,
+        ],
         Interceptor[UpdateAccessKeyInput, UpdateAccessKeyOutput, Any, Any],
         Interceptor[
             UpdateAccountPasswordPolicyInput,
@@ -818,6 +1046,12 @@ if TYPE_CHECKING:
         ],
         Interceptor[UpdateGroupInput, UpdateGroupOutput, Any, Any],
         Interceptor[UpdateLoginProfileInput, UpdateLoginProfileOutput, Any, Any],
+        Interceptor[
+            UpdateOpenIDConnectProviderInput,
+            UpdateOpenIDConnectProviderOutput,
+            Any,
+            Any,
+        ],
         Interceptor[
             UpdateOpenIDConnectProviderThumbprintInput,
             UpdateOpenIDConnectProviderThumbprintOutput,
@@ -841,6 +1075,12 @@ if TYPE_CHECKING:
         ],
         Interceptor[UpdateSSHPublicKeyInput, UpdateSSHPublicKeyOutput, Any, Any],
         Interceptor[UpdateUserInput, UpdateUserOutput, Any, Any],
+        Interceptor[
+            UpdateWorkloadIdentityProviderOutboundSignerInput,
+            UpdateWorkloadIdentityProviderOutboundSignerOutput,
+            Any,
+            Any,
+        ],
         Interceptor[
             UploadServerCertificateInput, UploadServerCertificateOutput, Any, Any
         ],
@@ -936,15 +1176,6 @@ class AsyncIAMConfig(AsyncAwsConfig):
     aws_session_token: str | None = None
     """The session token used with temporary AWS credentials."""
 
-    user_agent_extra: str | None = None
-    """Additional suffix to be added to the User-Agent header."""
-
-    sdk_ua_app_id: str | None = None
-    """
-    A unique and opaque application ID that is appended to the User-Agent
-    header.
-    """
-
     _FIELDS: ClassVar[dict[str, FieldSpec]] = {
         "use_dualstack_endpoint": FieldSpec(
             default=None, resolver=resolve_use_dualstack_endpoint_program
@@ -957,8 +1188,6 @@ class AsyncIAMConfig(AsyncAwsConfig):
         "aws_access_key_id": FieldSpec(default=None),
         "aws_secret_access_key": FieldSpec(default=None),
         "aws_session_token": FieldSpec(default=None),
-        "user_agent_extra": FieldSpec(default=None),
-        "sdk_ua_app_id": FieldSpec(default=None),
         **AsyncAwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
             default=None, resolver=EndpointUriResolver("iam").program

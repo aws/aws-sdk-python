@@ -4,87 +4,57 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
-    AccountVpcEncryptionControl,
-    AddIpamOperatingRegion,
-    AddIpamOperatingRegionDict,
-    AddressAttribute,
-    ApplicationStatusCheckResponseObject,
-    AttributeBooleanValue,
-    AttributeBooleanValueDict,
-    AttributeValue,
-    AttributeValueDict,
+    AthenaIntegration,
+    AthenaIntegrationDict,
     BlockDeviceMapping,
-    CapacityManagerDimension,
-    CapacityReservationAdjustmentDetails,
-    CapacityReservationSpecification,
-    CapacityReservationSpecificationDict,
     CapacityReservationTarget,
     CapacityReservationTargetDict,
     CapacityReservationTargetResponse,
     ClassicLoadBalancersConfig,
     ClassicLoadBalancersConfigDict,
-    ClientConnectOptions,
-    ClientConnectOptionsDict,
-    ClientLoginBannerOptions,
-    ClientLoginBannerOptionsDict,
-    ClientRouteEnforcementOptions,
-    ClientRouteEnforcementOptionsDict,
-    ConnectionLogOptions,
-    ConnectionLogOptionsDict,
     ConnectionTrackingSpecification,
     ConnectionTrackingSpecificationRequest,
     ConnectionTrackingSpecificationRequestDict,
-    DevicePostureOptions,
-    DevicePostureOptionsDict,
-    DnsServersOptionsModifyStructure,
-    DnsServersOptionsModifyStructureDict,
+    DiskInfo,
+    EbsInfo,
     EnaSrdSpecificationRequest,
     EnaSrdSpecificationRequestDict,
-    EnclaveOptionsRequest,
-    EnclaveOptionsRequestDict,
-    FleetLaunchTemplateConfigRequest,
-    FleetLaunchTemplateConfigRequestDict,
     FleetLaunchTemplateOverrides,
     FleetLaunchTemplateSpecification,
     FleetLaunchTemplateSpecificationDict,
-    FpgaImageAttribute,
+    FpgaInfo,
+    GpuInfo,
     GroupIdentifier,
-    HealthCheckPathRequestObject,
-    HealthCheckPathRequestObjectDict,
     IamInstanceProfileSpecification,
     ImageRecycleBinInfo,
-    InstanceBlockDeviceMappingSpecification,
-    InstanceBlockDeviceMappingSpecificationDict,
-    InstanceCreditSpecificationRequest,
-    InstanceCreditSpecificationRequestDict,
-    InstanceEventWindow,
-    InstanceEventWindowTimeRangeRequest,
-    InstanceEventWindowTimeRangeRequestDict,
-    InstanceFamilyCreditSpecification,
+    InferenceAcceleratorInfo,
     InstanceIpv6Address,
     InstanceIpv6AddressRequest,
     InstanceIpv6AddressRequestDict,
-    InstanceMetadataOptionsResponse,
     InstanceNetworkInterfaceSpecification,
     InstanceRequirements,
     InstanceRequirementsDict,
-    InstanceStatusEvent,
-    IpamOperatingRegion,
-    IpamOrganizationalUnitExclusion,
+    MemoryInfo,
+    MultiAvailabilityZoneVolumeConfiguration,
+    MultiAvailabilityZoneVolumeConfigurationRequest,
+    MultiAvailabilityZoneVolumeConfigurationRequestDict,
+    NetworkInfo,
+    NeuronInfo,
+    NitroTpmInfo,
     OperatorResponse,
+    PlacementGroupInfo,
     PoolCidrBlock,
     PrefixListId,
     PrefixListIdDict,
     PrivateIpAddressSpecification,
     PrivateIpAddressSpecificationDict,
-    RemoveIpamOperatingRegion,
-    RemoveIpamOperatingRegionDict,
+    ProcessorInfo,
     RequestIpamResourceTag,
     RequestIpamResourceTagDict,
     ResponseLaunchTemplateData,
@@ -92,27 +62,2948 @@ from ..models import (
     SecondaryInterfacePrivateIpAddressSpecification,
     SecondaryInterfacePrivateIpAddressSpecificationRequest,
     SecondaryInterfacePrivateIpAddressSpecificationRequestDict,
-    SecureBlobAttributeValue,
-    SecureBlobAttributeValueDict,
     SnapshotRecycleBinInfo,
     SpotPlacement,
     StateReason,
-    SuccessfulInstanceCreditSpecificationItem,
     Tag,
     TagDict,
-    TargetCapacitySpecificationRequest,
-    TargetCapacitySpecificationRequestDict,
     TargetGroupsConfig,
     TargetGroupsConfigDict,
-    TransitGatewayConfigurationInputStructure,
-    TransitGatewayConfigurationInputStructureDict,
-    UnsuccessfulInstanceCreditSpecificationItem,
-    UnsuccessfulItem,
     UserIdGroupPair,
     UserIdGroupPairDict,
+    VCpuInfo,
     VolumeRecycleBinInfo,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class InstanceStorageInfo(_SerdeShape):
+    """
+    Describes the instance store features that are supported by the instance
+    type.
+    """
+
+    total_size_in_gb: int | None = ...
+    """The total size of the disks, in GB."""
+    disks: list[DiskInfo] | None = ...
+    """Describes the disks that are available for the instance type."""
+    nvme_support: str | None = ...
+    """Indicates whether non-volatile memory express (NVMe) is supported."""
+    encryption_support: str | None = ...
+    """Indicates whether data is encrypted at rest."""
+
+@dataclass(kw_only=True)
+class InstanceTagNotificationAttribute(_SerdeShape):
+    """Describes the registered tag keys for the current Region."""
+
+    instance_tag_keys: list[str] | None = ...
+    """The registered tag keys."""
+    include_all_tags_of_instance: bool | None = ...
+    """
+    Indicates wheter all tag keys in the current Region are registered to
+    appear in scheduled event notifications. `true` indicates that all tag
+    keys in the current Region are registered.
+    """
+
+@dataclass(kw_only=True)
+class InstanceTopology(_SerdeShape):
+    """Information about the instance topology."""
+
+    instance_id: str | None = ...
+    """The instance ID."""
+    instance_type: str | None = ...
+    """The instance type."""
+    group_name: str | None = ...
+    """The name of the placement group that the instance is in."""
+    network_nodes: list[str] | None = ...
+    """
+    The network nodes. The nodes are hashed based on your account. Instances
+    from different accounts running under the same server will return a
+    different hashed list of strings.
+
+    The value is `null` or empty if:
+
+    - The instance type is not supported.
+
+    - The instance is in a state other than `running`.
+    """
+    availability_zone: str | None = ...
+    """The name of the Availability Zone or Local Zone that the instance is in."""
+    zone_id: str | None = ...
+    """The ID of the Availability Zone or Local Zone that the instance is in."""
+    capacity_block_id: str | None = ...
+    """
+    The ID of the Capacity Block. This parameter is only supported for
+    UltraServer instances and identifies instances within the UltraServer
+    domain.
+    """
+
+class InstanceType(UnknownEnumMixin, StrEnum):
+    A1_MEDIUM = "a1.medium"
+    A1_LARGE = "a1.large"
+    A1_XLARGE = "a1.xlarge"
+    A1_2XLARGE = "a1.2xlarge"
+    A1_4XLARGE = "a1.4xlarge"
+    A1_METAL = "a1.metal"
+    C1_MEDIUM = "c1.medium"
+    C1_XLARGE = "c1.xlarge"
+    C3_LARGE = "c3.large"
+    C3_XLARGE = "c3.xlarge"
+    C3_2XLARGE = "c3.2xlarge"
+    C3_4XLARGE = "c3.4xlarge"
+    C3_8XLARGE = "c3.8xlarge"
+    C4_LARGE = "c4.large"
+    C4_XLARGE = "c4.xlarge"
+    C4_2XLARGE = "c4.2xlarge"
+    C4_4XLARGE = "c4.4xlarge"
+    C4_8XLARGE = "c4.8xlarge"
+    C5_LARGE = "c5.large"
+    C5_XLARGE = "c5.xlarge"
+    C5_2XLARGE = "c5.2xlarge"
+    C5_4XLARGE = "c5.4xlarge"
+    C5_9XLARGE = "c5.9xlarge"
+    C5_12XLARGE = "c5.12xlarge"
+    C5_18XLARGE = "c5.18xlarge"
+    C5_24XLARGE = "c5.24xlarge"
+    C5_METAL = "c5.metal"
+    C5A_LARGE = "c5a.large"
+    C5A_XLARGE = "c5a.xlarge"
+    C5A_2XLARGE = "c5a.2xlarge"
+    C5A_4XLARGE = "c5a.4xlarge"
+    C5A_8XLARGE = "c5a.8xlarge"
+    C5A_12XLARGE = "c5a.12xlarge"
+    C5A_16XLARGE = "c5a.16xlarge"
+    C5A_24XLARGE = "c5a.24xlarge"
+    C5AD_LARGE = "c5ad.large"
+    C5AD_XLARGE = "c5ad.xlarge"
+    C5AD_2XLARGE = "c5ad.2xlarge"
+    C5AD_4XLARGE = "c5ad.4xlarge"
+    C5AD_8XLARGE = "c5ad.8xlarge"
+    C5AD_12XLARGE = "c5ad.12xlarge"
+    C5AD_16XLARGE = "c5ad.16xlarge"
+    C5AD_24XLARGE = "c5ad.24xlarge"
+    C5D_LARGE = "c5d.large"
+    C5D_XLARGE = "c5d.xlarge"
+    C5D_2XLARGE = "c5d.2xlarge"
+    C5D_4XLARGE = "c5d.4xlarge"
+    C5D_9XLARGE = "c5d.9xlarge"
+    C5D_12XLARGE = "c5d.12xlarge"
+    C5D_18XLARGE = "c5d.18xlarge"
+    C5D_24XLARGE = "c5d.24xlarge"
+    C5D_METAL = "c5d.metal"
+    C5N_LARGE = "c5n.large"
+    C5N_XLARGE = "c5n.xlarge"
+    C5N_2XLARGE = "c5n.2xlarge"
+    C5N_4XLARGE = "c5n.4xlarge"
+    C5N_9XLARGE = "c5n.9xlarge"
+    C5N_18XLARGE = "c5n.18xlarge"
+    C5N_METAL = "c5n.metal"
+    C6G_MEDIUM = "c6g.medium"
+    C6G_LARGE = "c6g.large"
+    C6G_XLARGE = "c6g.xlarge"
+    C6G_2XLARGE = "c6g.2xlarge"
+    C6G_4XLARGE = "c6g.4xlarge"
+    C6G_8XLARGE = "c6g.8xlarge"
+    C6G_12XLARGE = "c6g.12xlarge"
+    C6G_16XLARGE = "c6g.16xlarge"
+    C6G_METAL = "c6g.metal"
+    C6GD_MEDIUM = "c6gd.medium"
+    C6GD_LARGE = "c6gd.large"
+    C6GD_XLARGE = "c6gd.xlarge"
+    C6GD_2XLARGE = "c6gd.2xlarge"
+    C6GD_4XLARGE = "c6gd.4xlarge"
+    C6GD_8XLARGE = "c6gd.8xlarge"
+    C6GD_12XLARGE = "c6gd.12xlarge"
+    C6GD_16XLARGE = "c6gd.16xlarge"
+    C6GD_METAL = "c6gd.metal"
+    C6GN_MEDIUM = "c6gn.medium"
+    C6GN_LARGE = "c6gn.large"
+    C6GN_XLARGE = "c6gn.xlarge"
+    C6GN_2XLARGE = "c6gn.2xlarge"
+    C6GN_4XLARGE = "c6gn.4xlarge"
+    C6GN_8XLARGE = "c6gn.8xlarge"
+    C6GN_12XLARGE = "c6gn.12xlarge"
+    C6GN_16XLARGE = "c6gn.16xlarge"
+    C6I_LARGE = "c6i.large"
+    C6I_XLARGE = "c6i.xlarge"
+    C6I_2XLARGE = "c6i.2xlarge"
+    C6I_4XLARGE = "c6i.4xlarge"
+    C6I_8XLARGE = "c6i.8xlarge"
+    C6I_12XLARGE = "c6i.12xlarge"
+    C6I_16XLARGE = "c6i.16xlarge"
+    C6I_24XLARGE = "c6i.24xlarge"
+    C6I_32XLARGE = "c6i.32xlarge"
+    C6I_METAL = "c6i.metal"
+    CC1_4XLARGE = "cc1.4xlarge"
+    CC2_8XLARGE = "cc2.8xlarge"
+    CG1_4XLARGE = "cg1.4xlarge"
+    CR1_8XLARGE = "cr1.8xlarge"
+    D2_XLARGE = "d2.xlarge"
+    D2_2XLARGE = "d2.2xlarge"
+    D2_4XLARGE = "d2.4xlarge"
+    D2_8XLARGE = "d2.8xlarge"
+    D3_XLARGE = "d3.xlarge"
+    D3_2XLARGE = "d3.2xlarge"
+    D3_4XLARGE = "d3.4xlarge"
+    D3_8XLARGE = "d3.8xlarge"
+    D3EN_XLARGE = "d3en.xlarge"
+    D3EN_2XLARGE = "d3en.2xlarge"
+    D3EN_4XLARGE = "d3en.4xlarge"
+    D3EN_6XLARGE = "d3en.6xlarge"
+    D3EN_8XLARGE = "d3en.8xlarge"
+    D3EN_12XLARGE = "d3en.12xlarge"
+    DL1_24XLARGE = "dl1.24xlarge"
+    F1_2XLARGE = "f1.2xlarge"
+    F1_4XLARGE = "f1.4xlarge"
+    F1_16XLARGE = "f1.16xlarge"
+    G2_2XLARGE = "g2.2xlarge"
+    G2_8XLARGE = "g2.8xlarge"
+    G3_4XLARGE = "g3.4xlarge"
+    G3_8XLARGE = "g3.8xlarge"
+    G3_16XLARGE = "g3.16xlarge"
+    G3S_XLARGE = "g3s.xlarge"
+    G4AD_XLARGE = "g4ad.xlarge"
+    G4AD_2XLARGE = "g4ad.2xlarge"
+    G4AD_4XLARGE = "g4ad.4xlarge"
+    G4AD_8XLARGE = "g4ad.8xlarge"
+    G4AD_16XLARGE = "g4ad.16xlarge"
+    G4DN_XLARGE = "g4dn.xlarge"
+    G4DN_2XLARGE = "g4dn.2xlarge"
+    G4DN_4XLARGE = "g4dn.4xlarge"
+    G4DN_8XLARGE = "g4dn.8xlarge"
+    G4DN_12XLARGE = "g4dn.12xlarge"
+    G4DN_16XLARGE = "g4dn.16xlarge"
+    G4DN_METAL = "g4dn.metal"
+    G5_XLARGE = "g5.xlarge"
+    G5_2XLARGE = "g5.2xlarge"
+    G5_4XLARGE = "g5.4xlarge"
+    G5_8XLARGE = "g5.8xlarge"
+    G5_12XLARGE = "g5.12xlarge"
+    G5_16XLARGE = "g5.16xlarge"
+    G5_24XLARGE = "g5.24xlarge"
+    G5_48XLARGE = "g5.48xlarge"
+    G5G_XLARGE = "g5g.xlarge"
+    G5G_2XLARGE = "g5g.2xlarge"
+    G5G_4XLARGE = "g5g.4xlarge"
+    G5G_8XLARGE = "g5g.8xlarge"
+    G5G_16XLARGE = "g5g.16xlarge"
+    G5G_METAL = "g5g.metal"
+    HI1_4XLARGE = "hi1.4xlarge"
+    HPC6A_48XLARGE = "hpc6a.48xlarge"
+    HS1_8XLARGE = "hs1.8xlarge"
+    H1_2XLARGE = "h1.2xlarge"
+    H1_4XLARGE = "h1.4xlarge"
+    H1_8XLARGE = "h1.8xlarge"
+    H1_16XLARGE = "h1.16xlarge"
+    I2_XLARGE = "i2.xlarge"
+    I2_2XLARGE = "i2.2xlarge"
+    I2_4XLARGE = "i2.4xlarge"
+    I2_8XLARGE = "i2.8xlarge"
+    I3_LARGE = "i3.large"
+    I3_XLARGE = "i3.xlarge"
+    I3_2XLARGE = "i3.2xlarge"
+    I3_4XLARGE = "i3.4xlarge"
+    I3_8XLARGE = "i3.8xlarge"
+    I3_16XLARGE = "i3.16xlarge"
+    I3_METAL = "i3.metal"
+    I3EN_LARGE = "i3en.large"
+    I3EN_XLARGE = "i3en.xlarge"
+    I3EN_2XLARGE = "i3en.2xlarge"
+    I3EN_3XLARGE = "i3en.3xlarge"
+    I3EN_6XLARGE = "i3en.6xlarge"
+    I3EN_12XLARGE = "i3en.12xlarge"
+    I3EN_24XLARGE = "i3en.24xlarge"
+    I3EN_METAL = "i3en.metal"
+    IM4GN_LARGE = "im4gn.large"
+    IM4GN_XLARGE = "im4gn.xlarge"
+    IM4GN_2XLARGE = "im4gn.2xlarge"
+    IM4GN_4XLARGE = "im4gn.4xlarge"
+    IM4GN_8XLARGE = "im4gn.8xlarge"
+    IM4GN_16XLARGE = "im4gn.16xlarge"
+    INF1_XLARGE = "inf1.xlarge"
+    INF1_2XLARGE = "inf1.2xlarge"
+    INF1_6XLARGE = "inf1.6xlarge"
+    INF1_24XLARGE = "inf1.24xlarge"
+    IS4GEN_MEDIUM = "is4gen.medium"
+    IS4GEN_LARGE = "is4gen.large"
+    IS4GEN_XLARGE = "is4gen.xlarge"
+    IS4GEN_2XLARGE = "is4gen.2xlarge"
+    IS4GEN_4XLARGE = "is4gen.4xlarge"
+    IS4GEN_8XLARGE = "is4gen.8xlarge"
+    M1_SMALL = "m1.small"
+    M1_MEDIUM = "m1.medium"
+    M1_LARGE = "m1.large"
+    M1_XLARGE = "m1.xlarge"
+    M2_XLARGE = "m2.xlarge"
+    M2_2XLARGE = "m2.2xlarge"
+    M2_4XLARGE = "m2.4xlarge"
+    M3_MEDIUM = "m3.medium"
+    M3_LARGE = "m3.large"
+    M3_XLARGE = "m3.xlarge"
+    M3_2XLARGE = "m3.2xlarge"
+    M4_LARGE = "m4.large"
+    M4_XLARGE = "m4.xlarge"
+    M4_2XLARGE = "m4.2xlarge"
+    M4_4XLARGE = "m4.4xlarge"
+    M4_10XLARGE = "m4.10xlarge"
+    M4_16XLARGE = "m4.16xlarge"
+    M5_LARGE = "m5.large"
+    M5_XLARGE = "m5.xlarge"
+    M5_2XLARGE = "m5.2xlarge"
+    M5_4XLARGE = "m5.4xlarge"
+    M5_8XLARGE = "m5.8xlarge"
+    M5_12XLARGE = "m5.12xlarge"
+    M5_16XLARGE = "m5.16xlarge"
+    M5_24XLARGE = "m5.24xlarge"
+    M5_METAL = "m5.metal"
+    M5A_LARGE = "m5a.large"
+    M5A_XLARGE = "m5a.xlarge"
+    M5A_2XLARGE = "m5a.2xlarge"
+    M5A_4XLARGE = "m5a.4xlarge"
+    M5A_8XLARGE = "m5a.8xlarge"
+    M5A_12XLARGE = "m5a.12xlarge"
+    M5A_16XLARGE = "m5a.16xlarge"
+    M5A_24XLARGE = "m5a.24xlarge"
+    M5AD_LARGE = "m5ad.large"
+    M5AD_XLARGE = "m5ad.xlarge"
+    M5AD_2XLARGE = "m5ad.2xlarge"
+    M5AD_4XLARGE = "m5ad.4xlarge"
+    M5AD_8XLARGE = "m5ad.8xlarge"
+    M5AD_12XLARGE = "m5ad.12xlarge"
+    M5AD_16XLARGE = "m5ad.16xlarge"
+    M5AD_24XLARGE = "m5ad.24xlarge"
+    M5D_LARGE = "m5d.large"
+    M5D_XLARGE = "m5d.xlarge"
+    M5D_2XLARGE = "m5d.2xlarge"
+    M5D_4XLARGE = "m5d.4xlarge"
+    M5D_8XLARGE = "m5d.8xlarge"
+    M5D_12XLARGE = "m5d.12xlarge"
+    M5D_16XLARGE = "m5d.16xlarge"
+    M5D_24XLARGE = "m5d.24xlarge"
+    M5D_METAL = "m5d.metal"
+    M5DN_LARGE = "m5dn.large"
+    M5DN_XLARGE = "m5dn.xlarge"
+    M5DN_2XLARGE = "m5dn.2xlarge"
+    M5DN_4XLARGE = "m5dn.4xlarge"
+    M5DN_8XLARGE = "m5dn.8xlarge"
+    M5DN_12XLARGE = "m5dn.12xlarge"
+    M5DN_16XLARGE = "m5dn.16xlarge"
+    M5DN_24XLARGE = "m5dn.24xlarge"
+    M5DN_METAL = "m5dn.metal"
+    M5N_LARGE = "m5n.large"
+    M5N_XLARGE = "m5n.xlarge"
+    M5N_2XLARGE = "m5n.2xlarge"
+    M5N_4XLARGE = "m5n.4xlarge"
+    M5N_8XLARGE = "m5n.8xlarge"
+    M5N_12XLARGE = "m5n.12xlarge"
+    M5N_16XLARGE = "m5n.16xlarge"
+    M5N_24XLARGE = "m5n.24xlarge"
+    M5N_METAL = "m5n.metal"
+    M5ZN_LARGE = "m5zn.large"
+    M5ZN_XLARGE = "m5zn.xlarge"
+    M5ZN_2XLARGE = "m5zn.2xlarge"
+    M5ZN_3XLARGE = "m5zn.3xlarge"
+    M5ZN_6XLARGE = "m5zn.6xlarge"
+    M5ZN_12XLARGE = "m5zn.12xlarge"
+    M5ZN_METAL = "m5zn.metal"
+    M6A_LARGE = "m6a.large"
+    M6A_XLARGE = "m6a.xlarge"
+    M6A_2XLARGE = "m6a.2xlarge"
+    M6A_4XLARGE = "m6a.4xlarge"
+    M6A_8XLARGE = "m6a.8xlarge"
+    M6A_12XLARGE = "m6a.12xlarge"
+    M6A_16XLARGE = "m6a.16xlarge"
+    M6A_24XLARGE = "m6a.24xlarge"
+    M6A_32XLARGE = "m6a.32xlarge"
+    M6A_48XLARGE = "m6a.48xlarge"
+    M6G_METAL = "m6g.metal"
+    M6G_MEDIUM = "m6g.medium"
+    M6G_LARGE = "m6g.large"
+    M6G_XLARGE = "m6g.xlarge"
+    M6G_2XLARGE = "m6g.2xlarge"
+    M6G_4XLARGE = "m6g.4xlarge"
+    M6G_8XLARGE = "m6g.8xlarge"
+    M6G_12XLARGE = "m6g.12xlarge"
+    M6G_16XLARGE = "m6g.16xlarge"
+    M6GD_METAL = "m6gd.metal"
+    M6GD_MEDIUM = "m6gd.medium"
+    M6GD_LARGE = "m6gd.large"
+    M6GD_XLARGE = "m6gd.xlarge"
+    M6GD_2XLARGE = "m6gd.2xlarge"
+    M6GD_4XLARGE = "m6gd.4xlarge"
+    M6GD_8XLARGE = "m6gd.8xlarge"
+    M6GD_12XLARGE = "m6gd.12xlarge"
+    M6GD_16XLARGE = "m6gd.16xlarge"
+    M6I_LARGE = "m6i.large"
+    M6I_XLARGE = "m6i.xlarge"
+    M6I_2XLARGE = "m6i.2xlarge"
+    M6I_4XLARGE = "m6i.4xlarge"
+    M6I_8XLARGE = "m6i.8xlarge"
+    M6I_12XLARGE = "m6i.12xlarge"
+    M6I_16XLARGE = "m6i.16xlarge"
+    M6I_24XLARGE = "m6i.24xlarge"
+    M6I_32XLARGE = "m6i.32xlarge"
+    M6I_METAL = "m6i.metal"
+    MAC1_METAL = "mac1.metal"
+    P2_XLARGE = "p2.xlarge"
+    P2_8XLARGE = "p2.8xlarge"
+    P2_16XLARGE = "p2.16xlarge"
+    P3_2XLARGE = "p3.2xlarge"
+    P3_8XLARGE = "p3.8xlarge"
+    P3_16XLARGE = "p3.16xlarge"
+    P3DN_24XLARGE = "p3dn.24xlarge"
+    P4D_24XLARGE = "p4d.24xlarge"
+    R3_LARGE = "r3.large"
+    R3_XLARGE = "r3.xlarge"
+    R3_2XLARGE = "r3.2xlarge"
+    R3_4XLARGE = "r3.4xlarge"
+    R3_8XLARGE = "r3.8xlarge"
+    R4_LARGE = "r4.large"
+    R4_XLARGE = "r4.xlarge"
+    R4_2XLARGE = "r4.2xlarge"
+    R4_4XLARGE = "r4.4xlarge"
+    R4_8XLARGE = "r4.8xlarge"
+    R4_16XLARGE = "r4.16xlarge"
+    R5_LARGE = "r5.large"
+    R5_XLARGE = "r5.xlarge"
+    R5_2XLARGE = "r5.2xlarge"
+    R5_4XLARGE = "r5.4xlarge"
+    R5_8XLARGE = "r5.8xlarge"
+    R5_12XLARGE = "r5.12xlarge"
+    R5_16XLARGE = "r5.16xlarge"
+    R5_24XLARGE = "r5.24xlarge"
+    R5_METAL = "r5.metal"
+    R5A_LARGE = "r5a.large"
+    R5A_XLARGE = "r5a.xlarge"
+    R5A_2XLARGE = "r5a.2xlarge"
+    R5A_4XLARGE = "r5a.4xlarge"
+    R5A_8XLARGE = "r5a.8xlarge"
+    R5A_12XLARGE = "r5a.12xlarge"
+    R5A_16XLARGE = "r5a.16xlarge"
+    R5A_24XLARGE = "r5a.24xlarge"
+    R5AD_LARGE = "r5ad.large"
+    R5AD_XLARGE = "r5ad.xlarge"
+    R5AD_2XLARGE = "r5ad.2xlarge"
+    R5AD_4XLARGE = "r5ad.4xlarge"
+    R5AD_8XLARGE = "r5ad.8xlarge"
+    R5AD_12XLARGE = "r5ad.12xlarge"
+    R5AD_16XLARGE = "r5ad.16xlarge"
+    R5AD_24XLARGE = "r5ad.24xlarge"
+    R5B_LARGE = "r5b.large"
+    R5B_XLARGE = "r5b.xlarge"
+    R5B_2XLARGE = "r5b.2xlarge"
+    R5B_4XLARGE = "r5b.4xlarge"
+    R5B_8XLARGE = "r5b.8xlarge"
+    R5B_12XLARGE = "r5b.12xlarge"
+    R5B_16XLARGE = "r5b.16xlarge"
+    R5B_24XLARGE = "r5b.24xlarge"
+    R5B_METAL = "r5b.metal"
+    R5D_LARGE = "r5d.large"
+    R5D_XLARGE = "r5d.xlarge"
+    R5D_2XLARGE = "r5d.2xlarge"
+    R5D_4XLARGE = "r5d.4xlarge"
+    R5D_8XLARGE = "r5d.8xlarge"
+    R5D_12XLARGE = "r5d.12xlarge"
+    R5D_16XLARGE = "r5d.16xlarge"
+    R5D_24XLARGE = "r5d.24xlarge"
+    R5D_METAL = "r5d.metal"
+    R5DN_LARGE = "r5dn.large"
+    R5DN_XLARGE = "r5dn.xlarge"
+    R5DN_2XLARGE = "r5dn.2xlarge"
+    R5DN_4XLARGE = "r5dn.4xlarge"
+    R5DN_8XLARGE = "r5dn.8xlarge"
+    R5DN_12XLARGE = "r5dn.12xlarge"
+    R5DN_16XLARGE = "r5dn.16xlarge"
+    R5DN_24XLARGE = "r5dn.24xlarge"
+    R5DN_METAL = "r5dn.metal"
+    R5N_LARGE = "r5n.large"
+    R5N_XLARGE = "r5n.xlarge"
+    R5N_2XLARGE = "r5n.2xlarge"
+    R5N_4XLARGE = "r5n.4xlarge"
+    R5N_8XLARGE = "r5n.8xlarge"
+    R5N_12XLARGE = "r5n.12xlarge"
+    R5N_16XLARGE = "r5n.16xlarge"
+    R5N_24XLARGE = "r5n.24xlarge"
+    R5N_METAL = "r5n.metal"
+    R6G_MEDIUM = "r6g.medium"
+    R6G_LARGE = "r6g.large"
+    R6G_XLARGE = "r6g.xlarge"
+    R6G_2XLARGE = "r6g.2xlarge"
+    R6G_4XLARGE = "r6g.4xlarge"
+    R6G_8XLARGE = "r6g.8xlarge"
+    R6G_12XLARGE = "r6g.12xlarge"
+    R6G_16XLARGE = "r6g.16xlarge"
+    R6G_METAL = "r6g.metal"
+    R6GD_MEDIUM = "r6gd.medium"
+    R6GD_LARGE = "r6gd.large"
+    R6GD_XLARGE = "r6gd.xlarge"
+    R6GD_2XLARGE = "r6gd.2xlarge"
+    R6GD_4XLARGE = "r6gd.4xlarge"
+    R6GD_8XLARGE = "r6gd.8xlarge"
+    R6GD_12XLARGE = "r6gd.12xlarge"
+    R6GD_16XLARGE = "r6gd.16xlarge"
+    R6GD_METAL = "r6gd.metal"
+    R6I_LARGE = "r6i.large"
+    R6I_XLARGE = "r6i.xlarge"
+    R6I_2XLARGE = "r6i.2xlarge"
+    R6I_4XLARGE = "r6i.4xlarge"
+    R6I_8XLARGE = "r6i.8xlarge"
+    R6I_12XLARGE = "r6i.12xlarge"
+    R6I_16XLARGE = "r6i.16xlarge"
+    R6I_24XLARGE = "r6i.24xlarge"
+    R6I_32XLARGE = "r6i.32xlarge"
+    R6I_METAL = "r6i.metal"
+    T1_MICRO = "t1.micro"
+    T2_NANO = "t2.nano"
+    T2_MICRO = "t2.micro"
+    T2_SMALL = "t2.small"
+    T2_MEDIUM = "t2.medium"
+    T2_LARGE = "t2.large"
+    T2_XLARGE = "t2.xlarge"
+    T2_2XLARGE = "t2.2xlarge"
+    T3_NANO = "t3.nano"
+    T3_MICRO = "t3.micro"
+    T3_SMALL = "t3.small"
+    T3_MEDIUM = "t3.medium"
+    T3_LARGE = "t3.large"
+    T3_XLARGE = "t3.xlarge"
+    T3_2XLARGE = "t3.2xlarge"
+    T3A_NANO = "t3a.nano"
+    T3A_MICRO = "t3a.micro"
+    T3A_SMALL = "t3a.small"
+    T3A_MEDIUM = "t3a.medium"
+    T3A_LARGE = "t3a.large"
+    T3A_XLARGE = "t3a.xlarge"
+    T3A_2XLARGE = "t3a.2xlarge"
+    T4G_NANO = "t4g.nano"
+    T4G_MICRO = "t4g.micro"
+    T4G_SMALL = "t4g.small"
+    T4G_MEDIUM = "t4g.medium"
+    T4G_LARGE = "t4g.large"
+    T4G_XLARGE = "t4g.xlarge"
+    T4G_2XLARGE = "t4g.2xlarge"
+    U_6TB1_56XLARGE = "u-6tb1.56xlarge"
+    U_6TB1_112XLARGE = "u-6tb1.112xlarge"
+    U_9TB1_112XLARGE = "u-9tb1.112xlarge"
+    U_12TB1_112XLARGE = "u-12tb1.112xlarge"
+    U_6TB1_METAL = "u-6tb1.metal"
+    U_9TB1_METAL = "u-9tb1.metal"
+    U_12TB1_METAL = "u-12tb1.metal"
+    U_18TB1_METAL = "u-18tb1.metal"
+    U_24TB1_METAL = "u-24tb1.metal"
+    VT1_3XLARGE = "vt1.3xlarge"
+    VT1_6XLARGE = "vt1.6xlarge"
+    VT1_24XLARGE = "vt1.24xlarge"
+    X1_16XLARGE = "x1.16xlarge"
+    X1_32XLARGE = "x1.32xlarge"
+    X1E_XLARGE = "x1e.xlarge"
+    X1E_2XLARGE = "x1e.2xlarge"
+    X1E_4XLARGE = "x1e.4xlarge"
+    X1E_8XLARGE = "x1e.8xlarge"
+    X1E_16XLARGE = "x1e.16xlarge"
+    X1E_32XLARGE = "x1e.32xlarge"
+    X2IEZN_2XLARGE = "x2iezn.2xlarge"
+    X2IEZN_4XLARGE = "x2iezn.4xlarge"
+    X2IEZN_6XLARGE = "x2iezn.6xlarge"
+    X2IEZN_8XLARGE = "x2iezn.8xlarge"
+    X2IEZN_12XLARGE = "x2iezn.12xlarge"
+    X2IEZN_METAL = "x2iezn.metal"
+    X2GD_MEDIUM = "x2gd.medium"
+    X2GD_LARGE = "x2gd.large"
+    X2GD_XLARGE = "x2gd.xlarge"
+    X2GD_2XLARGE = "x2gd.2xlarge"
+    X2GD_4XLARGE = "x2gd.4xlarge"
+    X2GD_8XLARGE = "x2gd.8xlarge"
+    X2GD_12XLARGE = "x2gd.12xlarge"
+    X2GD_16XLARGE = "x2gd.16xlarge"
+    X2GD_METAL = "x2gd.metal"
+    Z1D_LARGE = "z1d.large"
+    Z1D_XLARGE = "z1d.xlarge"
+    Z1D_2XLARGE = "z1d.2xlarge"
+    Z1D_3XLARGE = "z1d.3xlarge"
+    Z1D_6XLARGE = "z1d.6xlarge"
+    Z1D_12XLARGE = "z1d.12xlarge"
+    Z1D_METAL = "z1d.metal"
+    X2IDN_16XLARGE = "x2idn.16xlarge"
+    X2IDN_24XLARGE = "x2idn.24xlarge"
+    X2IDN_32XLARGE = "x2idn.32xlarge"
+    X2IEDN_XLARGE = "x2iedn.xlarge"
+    X2IEDN_2XLARGE = "x2iedn.2xlarge"
+    X2IEDN_4XLARGE = "x2iedn.4xlarge"
+    X2IEDN_8XLARGE = "x2iedn.8xlarge"
+    X2IEDN_16XLARGE = "x2iedn.16xlarge"
+    X2IEDN_24XLARGE = "x2iedn.24xlarge"
+    X2IEDN_32XLARGE = "x2iedn.32xlarge"
+    C6A_LARGE = "c6a.large"
+    C6A_XLARGE = "c6a.xlarge"
+    C6A_2XLARGE = "c6a.2xlarge"
+    C6A_4XLARGE = "c6a.4xlarge"
+    C6A_8XLARGE = "c6a.8xlarge"
+    C6A_12XLARGE = "c6a.12xlarge"
+    C6A_16XLARGE = "c6a.16xlarge"
+    C6A_24XLARGE = "c6a.24xlarge"
+    C6A_32XLARGE = "c6a.32xlarge"
+    C6A_48XLARGE = "c6a.48xlarge"
+    C6A_METAL = "c6a.metal"
+    M6A_METAL = "m6a.metal"
+    I4I_LARGE = "i4i.large"
+    I4I_XLARGE = "i4i.xlarge"
+    I4I_2XLARGE = "i4i.2xlarge"
+    I4I_4XLARGE = "i4i.4xlarge"
+    I4I_8XLARGE = "i4i.8xlarge"
+    I4I_16XLARGE = "i4i.16xlarge"
+    I4I_32XLARGE = "i4i.32xlarge"
+    I4I_METAL = "i4i.metal"
+    X2IDN_METAL = "x2idn.metal"
+    X2IEDN_METAL = "x2iedn.metal"
+    C7G_MEDIUM = "c7g.medium"
+    C7G_LARGE = "c7g.large"
+    C7G_XLARGE = "c7g.xlarge"
+    C7G_2XLARGE = "c7g.2xlarge"
+    C7G_4XLARGE = "c7g.4xlarge"
+    C7G_8XLARGE = "c7g.8xlarge"
+    C7G_12XLARGE = "c7g.12xlarge"
+    C7G_16XLARGE = "c7g.16xlarge"
+    MAC2_METAL = "mac2.metal"
+    C6ID_LARGE = "c6id.large"
+    C6ID_XLARGE = "c6id.xlarge"
+    C6ID_2XLARGE = "c6id.2xlarge"
+    C6ID_4XLARGE = "c6id.4xlarge"
+    C6ID_8XLARGE = "c6id.8xlarge"
+    C6ID_12XLARGE = "c6id.12xlarge"
+    C6ID_16XLARGE = "c6id.16xlarge"
+    C6ID_24XLARGE = "c6id.24xlarge"
+    C6ID_32XLARGE = "c6id.32xlarge"
+    C6ID_METAL = "c6id.metal"
+    M6ID_LARGE = "m6id.large"
+    M6ID_XLARGE = "m6id.xlarge"
+    M6ID_2XLARGE = "m6id.2xlarge"
+    M6ID_4XLARGE = "m6id.4xlarge"
+    M6ID_8XLARGE = "m6id.8xlarge"
+    M6ID_12XLARGE = "m6id.12xlarge"
+    M6ID_16XLARGE = "m6id.16xlarge"
+    M6ID_24XLARGE = "m6id.24xlarge"
+    M6ID_32XLARGE = "m6id.32xlarge"
+    M6ID_METAL = "m6id.metal"
+    R6ID_LARGE = "r6id.large"
+    R6ID_XLARGE = "r6id.xlarge"
+    R6ID_2XLARGE = "r6id.2xlarge"
+    R6ID_4XLARGE = "r6id.4xlarge"
+    R6ID_8XLARGE = "r6id.8xlarge"
+    R6ID_12XLARGE = "r6id.12xlarge"
+    R6ID_16XLARGE = "r6id.16xlarge"
+    R6ID_24XLARGE = "r6id.24xlarge"
+    R6ID_32XLARGE = "r6id.32xlarge"
+    R6ID_METAL = "r6id.metal"
+    R6A_LARGE = "r6a.large"
+    R6A_XLARGE = "r6a.xlarge"
+    R6A_2XLARGE = "r6a.2xlarge"
+    R6A_4XLARGE = "r6a.4xlarge"
+    R6A_8XLARGE = "r6a.8xlarge"
+    R6A_12XLARGE = "r6a.12xlarge"
+    R6A_16XLARGE = "r6a.16xlarge"
+    R6A_24XLARGE = "r6a.24xlarge"
+    R6A_32XLARGE = "r6a.32xlarge"
+    R6A_48XLARGE = "r6a.48xlarge"
+    R6A_METAL = "r6a.metal"
+    P4DE_24XLARGE = "p4de.24xlarge"
+    U_3TB1_56XLARGE = "u-3tb1.56xlarge"
+    U_18TB1_112XLARGE = "u-18tb1.112xlarge"
+    U_24TB1_112XLARGE = "u-24tb1.112xlarge"
+    TRN1_2XLARGE = "trn1.2xlarge"
+    TRN1_32XLARGE = "trn1.32xlarge"
+    HPC6ID_32XLARGE = "hpc6id.32xlarge"
+    C6IN_LARGE = "c6in.large"
+    C6IN_XLARGE = "c6in.xlarge"
+    C6IN_2XLARGE = "c6in.2xlarge"
+    C6IN_4XLARGE = "c6in.4xlarge"
+    C6IN_8XLARGE = "c6in.8xlarge"
+    C6IN_12XLARGE = "c6in.12xlarge"
+    C6IN_16XLARGE = "c6in.16xlarge"
+    C6IN_24XLARGE = "c6in.24xlarge"
+    C6IN_32XLARGE = "c6in.32xlarge"
+    M6IN_LARGE = "m6in.large"
+    M6IN_XLARGE = "m6in.xlarge"
+    M6IN_2XLARGE = "m6in.2xlarge"
+    M6IN_4XLARGE = "m6in.4xlarge"
+    M6IN_8XLARGE = "m6in.8xlarge"
+    M6IN_12XLARGE = "m6in.12xlarge"
+    M6IN_16XLARGE = "m6in.16xlarge"
+    M6IN_24XLARGE = "m6in.24xlarge"
+    M6IN_32XLARGE = "m6in.32xlarge"
+    M6IDN_LARGE = "m6idn.large"
+    M6IDN_XLARGE = "m6idn.xlarge"
+    M6IDN_2XLARGE = "m6idn.2xlarge"
+    M6IDN_4XLARGE = "m6idn.4xlarge"
+    M6IDN_8XLARGE = "m6idn.8xlarge"
+    M6IDN_12XLARGE = "m6idn.12xlarge"
+    M6IDN_16XLARGE = "m6idn.16xlarge"
+    M6IDN_24XLARGE = "m6idn.24xlarge"
+    M6IDN_32XLARGE = "m6idn.32xlarge"
+    R6IN_LARGE = "r6in.large"
+    R6IN_XLARGE = "r6in.xlarge"
+    R6IN_2XLARGE = "r6in.2xlarge"
+    R6IN_4XLARGE = "r6in.4xlarge"
+    R6IN_8XLARGE = "r6in.8xlarge"
+    R6IN_12XLARGE = "r6in.12xlarge"
+    R6IN_16XLARGE = "r6in.16xlarge"
+    R6IN_24XLARGE = "r6in.24xlarge"
+    R6IN_32XLARGE = "r6in.32xlarge"
+    R6IDN_LARGE = "r6idn.large"
+    R6IDN_XLARGE = "r6idn.xlarge"
+    R6IDN_2XLARGE = "r6idn.2xlarge"
+    R6IDN_4XLARGE = "r6idn.4xlarge"
+    R6IDN_8XLARGE = "r6idn.8xlarge"
+    R6IDN_12XLARGE = "r6idn.12xlarge"
+    R6IDN_16XLARGE = "r6idn.16xlarge"
+    R6IDN_24XLARGE = "r6idn.24xlarge"
+    R6IDN_32XLARGE = "r6idn.32xlarge"
+    C7G_METAL = "c7g.metal"
+    M7G_MEDIUM = "m7g.medium"
+    M7G_LARGE = "m7g.large"
+    M7G_XLARGE = "m7g.xlarge"
+    M7G_2XLARGE = "m7g.2xlarge"
+    M7G_4XLARGE = "m7g.4xlarge"
+    M7G_8XLARGE = "m7g.8xlarge"
+    M7G_12XLARGE = "m7g.12xlarge"
+    M7G_16XLARGE = "m7g.16xlarge"
+    M7G_METAL = "m7g.metal"
+    R7G_MEDIUM = "r7g.medium"
+    R7G_LARGE = "r7g.large"
+    R7G_XLARGE = "r7g.xlarge"
+    R7G_2XLARGE = "r7g.2xlarge"
+    R7G_4XLARGE = "r7g.4xlarge"
+    R7G_8XLARGE = "r7g.8xlarge"
+    R7G_12XLARGE = "r7g.12xlarge"
+    R7G_16XLARGE = "r7g.16xlarge"
+    R7G_METAL = "r7g.metal"
+    C6IN_METAL = "c6in.metal"
+    M6IN_METAL = "m6in.metal"
+    M6IDN_METAL = "m6idn.metal"
+    R6IN_METAL = "r6in.metal"
+    R6IDN_METAL = "r6idn.metal"
+    INF2_XLARGE = "inf2.xlarge"
+    INF2_8XLARGE = "inf2.8xlarge"
+    INF2_24XLARGE = "inf2.24xlarge"
+    INF2_48XLARGE = "inf2.48xlarge"
+    TRN1N_32XLARGE = "trn1n.32xlarge"
+    I4G_LARGE = "i4g.large"
+    I4G_XLARGE = "i4g.xlarge"
+    I4G_2XLARGE = "i4g.2xlarge"
+    I4G_4XLARGE = "i4g.4xlarge"
+    I4G_8XLARGE = "i4g.8xlarge"
+    I4G_16XLARGE = "i4g.16xlarge"
+    HPC7G_4XLARGE = "hpc7g.4xlarge"
+    HPC7G_8XLARGE = "hpc7g.8xlarge"
+    HPC7G_16XLARGE = "hpc7g.16xlarge"
+    C7GN_MEDIUM = "c7gn.medium"
+    C7GN_LARGE = "c7gn.large"
+    C7GN_XLARGE = "c7gn.xlarge"
+    C7GN_2XLARGE = "c7gn.2xlarge"
+    C7GN_4XLARGE = "c7gn.4xlarge"
+    C7GN_8XLARGE = "c7gn.8xlarge"
+    C7GN_12XLARGE = "c7gn.12xlarge"
+    C7GN_16XLARGE = "c7gn.16xlarge"
+    P5_48XLARGE = "p5.48xlarge"
+    M7I_LARGE = "m7i.large"
+    M7I_XLARGE = "m7i.xlarge"
+    M7I_2XLARGE = "m7i.2xlarge"
+    M7I_4XLARGE = "m7i.4xlarge"
+    M7I_8XLARGE = "m7i.8xlarge"
+    M7I_12XLARGE = "m7i.12xlarge"
+    M7I_16XLARGE = "m7i.16xlarge"
+    M7I_24XLARGE = "m7i.24xlarge"
+    M7I_48XLARGE = "m7i.48xlarge"
+    M7I_FLEX_LARGE = "m7i-flex.large"
+    M7I_FLEX_XLARGE = "m7i-flex.xlarge"
+    M7I_FLEX_2XLARGE = "m7i-flex.2xlarge"
+    M7I_FLEX_4XLARGE = "m7i-flex.4xlarge"
+    M7I_FLEX_8XLARGE = "m7i-flex.8xlarge"
+    M7A_MEDIUM = "m7a.medium"
+    M7A_LARGE = "m7a.large"
+    M7A_XLARGE = "m7a.xlarge"
+    M7A_2XLARGE = "m7a.2xlarge"
+    M7A_4XLARGE = "m7a.4xlarge"
+    M7A_8XLARGE = "m7a.8xlarge"
+    M7A_12XLARGE = "m7a.12xlarge"
+    M7A_16XLARGE = "m7a.16xlarge"
+    M7A_24XLARGE = "m7a.24xlarge"
+    M7A_32XLARGE = "m7a.32xlarge"
+    M7A_48XLARGE = "m7a.48xlarge"
+    M7A_METAL_48XL = "m7a.metal-48xl"
+    HPC7A_12XLARGE = "hpc7a.12xlarge"
+    HPC7A_24XLARGE = "hpc7a.24xlarge"
+    HPC7A_48XLARGE = "hpc7a.48xlarge"
+    HPC7A_96XLARGE = "hpc7a.96xlarge"
+    C7GD_MEDIUM = "c7gd.medium"
+    C7GD_LARGE = "c7gd.large"
+    C7GD_XLARGE = "c7gd.xlarge"
+    C7GD_2XLARGE = "c7gd.2xlarge"
+    C7GD_4XLARGE = "c7gd.4xlarge"
+    C7GD_8XLARGE = "c7gd.8xlarge"
+    C7GD_12XLARGE = "c7gd.12xlarge"
+    C7GD_16XLARGE = "c7gd.16xlarge"
+    M7GD_MEDIUM = "m7gd.medium"
+    M7GD_LARGE = "m7gd.large"
+    M7GD_XLARGE = "m7gd.xlarge"
+    M7GD_2XLARGE = "m7gd.2xlarge"
+    M7GD_4XLARGE = "m7gd.4xlarge"
+    M7GD_8XLARGE = "m7gd.8xlarge"
+    M7GD_12XLARGE = "m7gd.12xlarge"
+    M7GD_16XLARGE = "m7gd.16xlarge"
+    R7GD_MEDIUM = "r7gd.medium"
+    R7GD_LARGE = "r7gd.large"
+    R7GD_XLARGE = "r7gd.xlarge"
+    R7GD_2XLARGE = "r7gd.2xlarge"
+    R7GD_4XLARGE = "r7gd.4xlarge"
+    R7GD_8XLARGE = "r7gd.8xlarge"
+    R7GD_12XLARGE = "r7gd.12xlarge"
+    R7GD_16XLARGE = "r7gd.16xlarge"
+    R7A_MEDIUM = "r7a.medium"
+    R7A_LARGE = "r7a.large"
+    R7A_XLARGE = "r7a.xlarge"
+    R7A_2XLARGE = "r7a.2xlarge"
+    R7A_4XLARGE = "r7a.4xlarge"
+    R7A_8XLARGE = "r7a.8xlarge"
+    R7A_12XLARGE = "r7a.12xlarge"
+    R7A_16XLARGE = "r7a.16xlarge"
+    R7A_24XLARGE = "r7a.24xlarge"
+    R7A_32XLARGE = "r7a.32xlarge"
+    R7A_48XLARGE = "r7a.48xlarge"
+    C7I_LARGE = "c7i.large"
+    C7I_XLARGE = "c7i.xlarge"
+    C7I_2XLARGE = "c7i.2xlarge"
+    C7I_4XLARGE = "c7i.4xlarge"
+    C7I_8XLARGE = "c7i.8xlarge"
+    C7I_12XLARGE = "c7i.12xlarge"
+    C7I_16XLARGE = "c7i.16xlarge"
+    C7I_24XLARGE = "c7i.24xlarge"
+    C7I_48XLARGE = "c7i.48xlarge"
+    MAC2_M2PRO_METAL = "mac2-m2pro.metal"
+    R7IZ_LARGE = "r7iz.large"
+    R7IZ_XLARGE = "r7iz.xlarge"
+    R7IZ_2XLARGE = "r7iz.2xlarge"
+    R7IZ_4XLARGE = "r7iz.4xlarge"
+    R7IZ_8XLARGE = "r7iz.8xlarge"
+    R7IZ_12XLARGE = "r7iz.12xlarge"
+    R7IZ_16XLARGE = "r7iz.16xlarge"
+    R7IZ_32XLARGE = "r7iz.32xlarge"
+    C7A_MEDIUM = "c7a.medium"
+    C7A_LARGE = "c7a.large"
+    C7A_XLARGE = "c7a.xlarge"
+    C7A_2XLARGE = "c7a.2xlarge"
+    C7A_4XLARGE = "c7a.4xlarge"
+    C7A_8XLARGE = "c7a.8xlarge"
+    C7A_12XLARGE = "c7a.12xlarge"
+    C7A_16XLARGE = "c7a.16xlarge"
+    C7A_24XLARGE = "c7a.24xlarge"
+    C7A_32XLARGE = "c7a.32xlarge"
+    C7A_48XLARGE = "c7a.48xlarge"
+    C7A_METAL_48XL = "c7a.metal-48xl"
+    R7A_METAL_48XL = "r7a.metal-48xl"
+    R7I_LARGE = "r7i.large"
+    R7I_XLARGE = "r7i.xlarge"
+    R7I_2XLARGE = "r7i.2xlarge"
+    R7I_4XLARGE = "r7i.4xlarge"
+    R7I_8XLARGE = "r7i.8xlarge"
+    R7I_12XLARGE = "r7i.12xlarge"
+    R7I_16XLARGE = "r7i.16xlarge"
+    R7I_24XLARGE = "r7i.24xlarge"
+    R7I_48XLARGE = "r7i.48xlarge"
+    DL2Q_24XLARGE = "dl2q.24xlarge"
+    MAC2_M2_METAL = "mac2-m2.metal"
+    I4I_12XLARGE = "i4i.12xlarge"
+    I4I_24XLARGE = "i4i.24xlarge"
+    C7I_METAL_24XL = "c7i.metal-24xl"
+    C7I_METAL_48XL = "c7i.metal-48xl"
+    M7I_METAL_24XL = "m7i.metal-24xl"
+    M7I_METAL_48XL = "m7i.metal-48xl"
+    R7I_METAL_24XL = "r7i.metal-24xl"
+    R7I_METAL_48XL = "r7i.metal-48xl"
+    R7IZ_METAL_16XL = "r7iz.metal-16xl"
+    R7IZ_METAL_32XL = "r7iz.metal-32xl"
+    C7GD_METAL = "c7gd.metal"
+    M7GD_METAL = "m7gd.metal"
+    R7GD_METAL = "r7gd.metal"
+    G6_XLARGE = "g6.xlarge"
+    G6_2XLARGE = "g6.2xlarge"
+    G6_4XLARGE = "g6.4xlarge"
+    G6_8XLARGE = "g6.8xlarge"
+    G6_12XLARGE = "g6.12xlarge"
+    G6_16XLARGE = "g6.16xlarge"
+    G6_24XLARGE = "g6.24xlarge"
+    G6_48XLARGE = "g6.48xlarge"
+    GR6_4XLARGE = "gr6.4xlarge"
+    GR6_8XLARGE = "gr6.8xlarge"
+    C7I_FLEX_LARGE = "c7i-flex.large"
+    C7I_FLEX_XLARGE = "c7i-flex.xlarge"
+    C7I_FLEX_2XLARGE = "c7i-flex.2xlarge"
+    C7I_FLEX_4XLARGE = "c7i-flex.4xlarge"
+    C7I_FLEX_8XLARGE = "c7i-flex.8xlarge"
+    U7I_12TB_224XLARGE = "u7i-12tb.224xlarge"
+    U7IN_16TB_224XLARGE = "u7in-16tb.224xlarge"
+    U7IN_24TB_224XLARGE = "u7in-24tb.224xlarge"
+    U7IN_32TB_224XLARGE = "u7in-32tb.224xlarge"
+    U7IB_12TB_224XLARGE = "u7ib-12tb.224xlarge"
+    C7GN_METAL = "c7gn.metal"
+    R8G_MEDIUM = "r8g.medium"
+    R8G_LARGE = "r8g.large"
+    R8G_XLARGE = "r8g.xlarge"
+    R8G_2XLARGE = "r8g.2xlarge"
+    R8G_4XLARGE = "r8g.4xlarge"
+    R8G_8XLARGE = "r8g.8xlarge"
+    R8G_12XLARGE = "r8g.12xlarge"
+    R8G_16XLARGE = "r8g.16xlarge"
+    R8G_24XLARGE = "r8g.24xlarge"
+    R8G_48XLARGE = "r8g.48xlarge"
+    R8G_METAL_24XL = "r8g.metal-24xl"
+    R8G_METAL_48XL = "r8g.metal-48xl"
+    MAC2_M1ULTRA_METAL = "mac2-m1ultra.metal"
+    G6E_XLARGE = "g6e.xlarge"
+    G6E_2XLARGE = "g6e.2xlarge"
+    G6E_4XLARGE = "g6e.4xlarge"
+    G6E_8XLARGE = "g6e.8xlarge"
+    G6E_12XLARGE = "g6e.12xlarge"
+    G6E_16XLARGE = "g6e.16xlarge"
+    G6E_24XLARGE = "g6e.24xlarge"
+    G6E_48XLARGE = "g6e.48xlarge"
+    C8G_MEDIUM = "c8g.medium"
+    C8G_LARGE = "c8g.large"
+    C8G_XLARGE = "c8g.xlarge"
+    C8G_2XLARGE = "c8g.2xlarge"
+    C8G_4XLARGE = "c8g.4xlarge"
+    C8G_8XLARGE = "c8g.8xlarge"
+    C8G_12XLARGE = "c8g.12xlarge"
+    C8G_16XLARGE = "c8g.16xlarge"
+    C8G_24XLARGE = "c8g.24xlarge"
+    C8G_48XLARGE = "c8g.48xlarge"
+    C8G_METAL_24XL = "c8g.metal-24xl"
+    C8G_METAL_48XL = "c8g.metal-48xl"
+    M8G_MEDIUM = "m8g.medium"
+    M8G_LARGE = "m8g.large"
+    M8G_XLARGE = "m8g.xlarge"
+    M8G_2XLARGE = "m8g.2xlarge"
+    M8G_4XLARGE = "m8g.4xlarge"
+    M8G_8XLARGE = "m8g.8xlarge"
+    M8G_12XLARGE = "m8g.12xlarge"
+    M8G_16XLARGE = "m8g.16xlarge"
+    M8G_24XLARGE = "m8g.24xlarge"
+    M8G_48XLARGE = "m8g.48xlarge"
+    M8G_METAL_24XL = "m8g.metal-24xl"
+    M8G_METAL_48XL = "m8g.metal-48xl"
+    X8G_MEDIUM = "x8g.medium"
+    X8G_LARGE = "x8g.large"
+    X8G_XLARGE = "x8g.xlarge"
+    X8G_2XLARGE = "x8g.2xlarge"
+    X8G_4XLARGE = "x8g.4xlarge"
+    X8G_8XLARGE = "x8g.8xlarge"
+    X8G_12XLARGE = "x8g.12xlarge"
+    X8G_16XLARGE = "x8g.16xlarge"
+    X8G_24XLARGE = "x8g.24xlarge"
+    X8G_48XLARGE = "x8g.48xlarge"
+    X8G_METAL_24XL = "x8g.metal-24xl"
+    X8G_METAL_48XL = "x8g.metal-48xl"
+    I7IE_LARGE = "i7ie.large"
+    I7IE_XLARGE = "i7ie.xlarge"
+    I7IE_2XLARGE = "i7ie.2xlarge"
+    I7IE_3XLARGE = "i7ie.3xlarge"
+    I7IE_6XLARGE = "i7ie.6xlarge"
+    I7IE_12XLARGE = "i7ie.12xlarge"
+    I7IE_18XLARGE = "i7ie.18xlarge"
+    I7IE_24XLARGE = "i7ie.24xlarge"
+    I7IE_48XLARGE = "i7ie.48xlarge"
+    I8G_LARGE = "i8g.large"
+    I8G_XLARGE = "i8g.xlarge"
+    I8G_2XLARGE = "i8g.2xlarge"
+    I8G_4XLARGE = "i8g.4xlarge"
+    I8G_8XLARGE = "i8g.8xlarge"
+    I8G_12XLARGE = "i8g.12xlarge"
+    I8G_16XLARGE = "i8g.16xlarge"
+    I8G_24XLARGE = "i8g.24xlarge"
+    I8G_METAL_24XL = "i8g.metal-24xl"
+    U7I_6TB_112XLARGE = "u7i-6tb.112xlarge"
+    U7I_8TB_112XLARGE = "u7i-8tb.112xlarge"
+    U7INH_32TB_480XLARGE = "u7inh-32tb.480xlarge"
+    P5E_48XLARGE = "p5e.48xlarge"
+    P5EN_48XLARGE = "p5en.48xlarge"
+    F2_12XLARGE = "f2.12xlarge"
+    F2_48XLARGE = "f2.48xlarge"
+    TRN2_48XLARGE = "trn2.48xlarge"
+    C7I_FLEX_12XLARGE = "c7i-flex.12xlarge"
+    C7I_FLEX_16XLARGE = "c7i-flex.16xlarge"
+    M7I_FLEX_12XLARGE = "m7i-flex.12xlarge"
+    M7I_FLEX_16XLARGE = "m7i-flex.16xlarge"
+    I7IE_METAL_24XL = "i7ie.metal-24xl"
+    I7IE_METAL_48XL = "i7ie.metal-48xl"
+    I8G_48XLARGE = "i8g.48xlarge"
+    C8GD_MEDIUM = "c8gd.medium"
+    C8GD_LARGE = "c8gd.large"
+    C8GD_XLARGE = "c8gd.xlarge"
+    C8GD_2XLARGE = "c8gd.2xlarge"
+    C8GD_4XLARGE = "c8gd.4xlarge"
+    C8GD_8XLARGE = "c8gd.8xlarge"
+    C8GD_12XLARGE = "c8gd.12xlarge"
+    C8GD_16XLARGE = "c8gd.16xlarge"
+    C8GD_24XLARGE = "c8gd.24xlarge"
+    C8GD_48XLARGE = "c8gd.48xlarge"
+    C8GD_METAL_24XL = "c8gd.metal-24xl"
+    C8GD_METAL_48XL = "c8gd.metal-48xl"
+    I7I_LARGE = "i7i.large"
+    I7I_XLARGE = "i7i.xlarge"
+    I7I_2XLARGE = "i7i.2xlarge"
+    I7I_4XLARGE = "i7i.4xlarge"
+    I7I_8XLARGE = "i7i.8xlarge"
+    I7I_12XLARGE = "i7i.12xlarge"
+    I7I_16XLARGE = "i7i.16xlarge"
+    I7I_24XLARGE = "i7i.24xlarge"
+    I7I_48XLARGE = "i7i.48xlarge"
+    I7I_METAL_24XL = "i7i.metal-24xl"
+    I7I_METAL_48XL = "i7i.metal-48xl"
+    P6_B200_48XLARGE = "p6-b200.48xlarge"
+    M8GD_MEDIUM = "m8gd.medium"
+    M8GD_LARGE = "m8gd.large"
+    M8GD_XLARGE = "m8gd.xlarge"
+    M8GD_2XLARGE = "m8gd.2xlarge"
+    M8GD_4XLARGE = "m8gd.4xlarge"
+    M8GD_8XLARGE = "m8gd.8xlarge"
+    M8GD_12XLARGE = "m8gd.12xlarge"
+    M8GD_16XLARGE = "m8gd.16xlarge"
+    M8GD_24XLARGE = "m8gd.24xlarge"
+    M8GD_48XLARGE = "m8gd.48xlarge"
+    M8GD_METAL_24XL = "m8gd.metal-24xl"
+    M8GD_METAL_48XL = "m8gd.metal-48xl"
+    R8GD_MEDIUM = "r8gd.medium"
+    R8GD_LARGE = "r8gd.large"
+    R8GD_XLARGE = "r8gd.xlarge"
+    R8GD_2XLARGE = "r8gd.2xlarge"
+    R8GD_4XLARGE = "r8gd.4xlarge"
+    R8GD_8XLARGE = "r8gd.8xlarge"
+    R8GD_12XLARGE = "r8gd.12xlarge"
+    R8GD_16XLARGE = "r8gd.16xlarge"
+    R8GD_24XLARGE = "r8gd.24xlarge"
+    R8GD_48XLARGE = "r8gd.48xlarge"
+    R8GD_METAL_24XL = "r8gd.metal-24xl"
+    R8GD_METAL_48XL = "r8gd.metal-48xl"
+    C8GN_MEDIUM = "c8gn.medium"
+    C8GN_LARGE = "c8gn.large"
+    C8GN_XLARGE = "c8gn.xlarge"
+    C8GN_2XLARGE = "c8gn.2xlarge"
+    C8GN_4XLARGE = "c8gn.4xlarge"
+    C8GN_8XLARGE = "c8gn.8xlarge"
+    C8GN_12XLARGE = "c8gn.12xlarge"
+    C8GN_16XLARGE = "c8gn.16xlarge"
+    C8GN_24XLARGE = "c8gn.24xlarge"
+    C8GN_48XLARGE = "c8gn.48xlarge"
+    C8GN_METAL_24XL = "c8gn.metal-24xl"
+    C8GN_METAL_48XL = "c8gn.metal-48xl"
+    F2_6XLARGE = "f2.6xlarge"
+    P6E_GB200_36XLARGE = "p6e-gb200.36xlarge"
+    G6F_LARGE = "g6f.large"
+    G6F_XLARGE = "g6f.xlarge"
+    G6F_2XLARGE = "g6f.2xlarge"
+    G6F_4XLARGE = "g6f.4xlarge"
+    GR6F_4XLARGE = "gr6f.4xlarge"
+    P5_4XLARGE = "p5.4xlarge"
+    R8I_LARGE = "r8i.large"
+    R8I_XLARGE = "r8i.xlarge"
+    R8I_2XLARGE = "r8i.2xlarge"
+    R8I_4XLARGE = "r8i.4xlarge"
+    R8I_8XLARGE = "r8i.8xlarge"
+    R8I_12XLARGE = "r8i.12xlarge"
+    R8I_16XLARGE = "r8i.16xlarge"
+    R8I_24XLARGE = "r8i.24xlarge"
+    R8I_32XLARGE = "r8i.32xlarge"
+    R8I_48XLARGE = "r8i.48xlarge"
+    R8I_96XLARGE = "r8i.96xlarge"
+    R8I_METAL_48XL = "r8i.metal-48xl"
+    R8I_METAL_96XL = "r8i.metal-96xl"
+    R8I_FLEX_LARGE = "r8i-flex.large"
+    R8I_FLEX_XLARGE = "r8i-flex.xlarge"
+    R8I_FLEX_2XLARGE = "r8i-flex.2xlarge"
+    R8I_FLEX_4XLARGE = "r8i-flex.4xlarge"
+    R8I_FLEX_8XLARGE = "r8i-flex.8xlarge"
+    R8I_FLEX_12XLARGE = "r8i-flex.12xlarge"
+    R8I_FLEX_16XLARGE = "r8i-flex.16xlarge"
+    M8I_LARGE = "m8i.large"
+    M8I_XLARGE = "m8i.xlarge"
+    M8I_2XLARGE = "m8i.2xlarge"
+    M8I_4XLARGE = "m8i.4xlarge"
+    M8I_8XLARGE = "m8i.8xlarge"
+    M8I_12XLARGE = "m8i.12xlarge"
+    M8I_16XLARGE = "m8i.16xlarge"
+    M8I_24XLARGE = "m8i.24xlarge"
+    M8I_32XLARGE = "m8i.32xlarge"
+    M8I_48XLARGE = "m8i.48xlarge"
+    M8I_96XLARGE = "m8i.96xlarge"
+    M8I_METAL_48XL = "m8i.metal-48xl"
+    M8I_METAL_96XL = "m8i.metal-96xl"
+    M8I_FLEX_LARGE = "m8i-flex.large"
+    M8I_FLEX_XLARGE = "m8i-flex.xlarge"
+    M8I_FLEX_2XLARGE = "m8i-flex.2xlarge"
+    M8I_FLEX_4XLARGE = "m8i-flex.4xlarge"
+    M8I_FLEX_8XLARGE = "m8i-flex.8xlarge"
+    M8I_FLEX_12XLARGE = "m8i-flex.12xlarge"
+    M8I_FLEX_16XLARGE = "m8i-flex.16xlarge"
+    I8GE_LARGE = "i8ge.large"
+    I8GE_XLARGE = "i8ge.xlarge"
+    I8GE_2XLARGE = "i8ge.2xlarge"
+    I8GE_3XLARGE = "i8ge.3xlarge"
+    I8GE_6XLARGE = "i8ge.6xlarge"
+    I8GE_12XLARGE = "i8ge.12xlarge"
+    I8GE_18XLARGE = "i8ge.18xlarge"
+    I8GE_24XLARGE = "i8ge.24xlarge"
+    I8GE_48XLARGE = "i8ge.48xlarge"
+    I8GE_METAL_24XL = "i8ge.metal-24xl"
+    I8GE_METAL_48XL = "i8ge.metal-48xl"
+    MAC_M4_METAL = "mac-m4.metal"
+    MAC_M4PRO_METAL = "mac-m4pro.metal"
+    R8GN_MEDIUM = "r8gn.medium"
+    R8GN_LARGE = "r8gn.large"
+    R8GN_XLARGE = "r8gn.xlarge"
+    R8GN_2XLARGE = "r8gn.2xlarge"
+    R8GN_4XLARGE = "r8gn.4xlarge"
+    R8GN_8XLARGE = "r8gn.8xlarge"
+    R8GN_12XLARGE = "r8gn.12xlarge"
+    R8GN_16XLARGE = "r8gn.16xlarge"
+    R8GN_24XLARGE = "r8gn.24xlarge"
+    R8GN_48XLARGE = "r8gn.48xlarge"
+    R8GN_METAL_24XL = "r8gn.metal-24xl"
+    R8GN_METAL_48XL = "r8gn.metal-48xl"
+    C8I_LARGE = "c8i.large"
+    C8I_XLARGE = "c8i.xlarge"
+    C8I_2XLARGE = "c8i.2xlarge"
+    C8I_4XLARGE = "c8i.4xlarge"
+    C8I_8XLARGE = "c8i.8xlarge"
+    C8I_12XLARGE = "c8i.12xlarge"
+    C8I_16XLARGE = "c8i.16xlarge"
+    C8I_24XLARGE = "c8i.24xlarge"
+    C8I_32XLARGE = "c8i.32xlarge"
+    C8I_48XLARGE = "c8i.48xlarge"
+    C8I_96XLARGE = "c8i.96xlarge"
+    C8I_METAL_48XL = "c8i.metal-48xl"
+    C8I_METAL_96XL = "c8i.metal-96xl"
+    C8I_FLEX_LARGE = "c8i-flex.large"
+    C8I_FLEX_XLARGE = "c8i-flex.xlarge"
+    C8I_FLEX_2XLARGE = "c8i-flex.2xlarge"
+    C8I_FLEX_4XLARGE = "c8i-flex.4xlarge"
+    C8I_FLEX_8XLARGE = "c8i-flex.8xlarge"
+    C8I_FLEX_12XLARGE = "c8i-flex.12xlarge"
+    C8I_FLEX_16XLARGE = "c8i-flex.16xlarge"
+    R8GB_MEDIUM = "r8gb.medium"
+    R8GB_LARGE = "r8gb.large"
+    R8GB_XLARGE = "r8gb.xlarge"
+    R8GB_2XLARGE = "r8gb.2xlarge"
+    R8GB_4XLARGE = "r8gb.4xlarge"
+    R8GB_8XLARGE = "r8gb.8xlarge"
+    R8GB_12XLARGE = "r8gb.12xlarge"
+    R8GB_16XLARGE = "r8gb.16xlarge"
+    R8GB_24XLARGE = "r8gb.24xlarge"
+    R8GB_METAL_24XL = "r8gb.metal-24xl"
+    M8A_MEDIUM = "m8a.medium"
+    M8A_LARGE = "m8a.large"
+    M8A_XLARGE = "m8a.xlarge"
+    M8A_2XLARGE = "m8a.2xlarge"
+    M8A_4XLARGE = "m8a.4xlarge"
+    M8A_8XLARGE = "m8a.8xlarge"
+    M8A_12XLARGE = "m8a.12xlarge"
+    M8A_16XLARGE = "m8a.16xlarge"
+    M8A_24XLARGE = "m8a.24xlarge"
+    M8A_48XLARGE = "m8a.48xlarge"
+    M8A_METAL_24XL = "m8a.metal-24xl"
+    M8A_METAL_48XL = "m8a.metal-48xl"
+    TRN2_3XLARGE = "trn2.3xlarge"
+    R8A_MEDIUM = "r8a.medium"
+    R8A_LARGE = "r8a.large"
+    R8A_XLARGE = "r8a.xlarge"
+    R8A_2XLARGE = "r8a.2xlarge"
+    R8A_4XLARGE = "r8a.4xlarge"
+    R8A_8XLARGE = "r8a.8xlarge"
+    R8A_12XLARGE = "r8a.12xlarge"
+    R8A_16XLARGE = "r8a.16xlarge"
+    R8A_24XLARGE = "r8a.24xlarge"
+    R8A_48XLARGE = "r8a.48xlarge"
+    R8A_METAL_24XL = "r8a.metal-24xl"
+    R8A_METAL_48XL = "r8a.metal-48xl"
+    P6_B300_48XLARGE = "p6-b300.48xlarge"
+    C8A_MEDIUM = "c8a.medium"
+    C8A_LARGE = "c8a.large"
+    C8A_XLARGE = "c8a.xlarge"
+    C8A_2XLARGE = "c8a.2xlarge"
+    C8A_4XLARGE = "c8a.4xlarge"
+    C8A_8XLARGE = "c8a.8xlarge"
+    C8A_12XLARGE = "c8a.12xlarge"
+    C8A_16XLARGE = "c8a.16xlarge"
+    C8A_24XLARGE = "c8a.24xlarge"
+    C8A_48XLARGE = "c8a.48xlarge"
+    C8A_METAL_24XL = "c8a.metal-24xl"
+    C8A_METAL_48XL = "c8a.metal-48xl"
+    C8GB_12XLARGE = "c8gb.12xlarge"
+    C8GB_16XLARGE = "c8gb.16xlarge"
+    C8GB_24XLARGE = "c8gb.24xlarge"
+    C8GB_2XLARGE = "c8gb.2xlarge"
+    C8GB_4XLARGE = "c8gb.4xlarge"
+    C8GB_8XLARGE = "c8gb.8xlarge"
+    C8GB_LARGE = "c8gb.large"
+    C8GB_MEDIUM = "c8gb.medium"
+    C8GB_METAL_24XL = "c8gb.metal-24xl"
+    C8GB_XLARGE = "c8gb.xlarge"
+    C8GB_48XLARGE = "c8gb.48xlarge"
+    C8GB_METAL_48XL = "c8gb.metal-48xl"
+    M8GB_12XLARGE = "m8gb.12xlarge"
+    M8GB_16XLARGE = "m8gb.16xlarge"
+    M8GB_24XLARGE = "m8gb.24xlarge"
+    M8GB_2XLARGE = "m8gb.2xlarge"
+    M8GB_4XLARGE = "m8gb.4xlarge"
+    M8GB_8XLARGE = "m8gb.8xlarge"
+    M8GB_LARGE = "m8gb.large"
+    M8GB_MEDIUM = "m8gb.medium"
+    M8GB_XLARGE = "m8gb.xlarge"
+    M8GB_48XLARGE = "m8gb.48xlarge"
+    M8GB_METAL_24XL = "m8gb.metal-24xl"
+    M8GB_METAL_48XL = "m8gb.metal-48xl"
+    M8GN_12XLARGE = "m8gn.12xlarge"
+    M8GN_16XLARGE = "m8gn.16xlarge"
+    M8GN_24XLARGE = "m8gn.24xlarge"
+    M8GN_2XLARGE = "m8gn.2xlarge"
+    M8GN_48XLARGE = "m8gn.48xlarge"
+    M8GN_4XLARGE = "m8gn.4xlarge"
+    M8GN_8XLARGE = "m8gn.8xlarge"
+    M8GN_LARGE = "m8gn.large"
+    M8GN_MEDIUM = "m8gn.medium"
+    M8GN_XLARGE = "m8gn.xlarge"
+    M8GN_METAL_24XL = "m8gn.metal-24xl"
+    M8GN_METAL_48XL = "m8gn.metal-48xl"
+    X8AEDZ_12XLARGE = "x8aedz.12xlarge"
+    X8AEDZ_24XLARGE = "x8aedz.24xlarge"
+    X8AEDZ_3XLARGE = "x8aedz.3xlarge"
+    X8AEDZ_6XLARGE = "x8aedz.6xlarge"
+    X8AEDZ_LARGE = "x8aedz.large"
+    X8AEDZ_METAL_12XL = "x8aedz.metal-12xl"
+    X8AEDZ_METAL_24XL = "x8aedz.metal-24xl"
+    X8AEDZ_XLARGE = "x8aedz.xlarge"
+    M8AZN_MEDIUM = "m8azn.medium"
+    M8AZN_LARGE = "m8azn.large"
+    M8AZN_XLARGE = "m8azn.xlarge"
+    M8AZN_3XLARGE = "m8azn.3xlarge"
+    M8AZN_6XLARGE = "m8azn.6xlarge"
+    M8AZN_12XLARGE = "m8azn.12xlarge"
+    M8AZN_24XLARGE = "m8azn.24xlarge"
+    M8AZN_METAL_12XL = "m8azn.metal-12xl"
+    M8AZN_METAL_24XL = "m8azn.metal-24xl"
+    X8I_LARGE = "x8i.large"
+    X8I_XLARGE = "x8i.xlarge"
+    X8I_2XLARGE = "x8i.2xlarge"
+    X8I_4XLARGE = "x8i.4xlarge"
+    X8I_8XLARGE = "x8i.8xlarge"
+    X8I_12XLARGE = "x8i.12xlarge"
+    X8I_16XLARGE = "x8i.16xlarge"
+    X8I_24XLARGE = "x8i.24xlarge"
+    X8I_32XLARGE = "x8i.32xlarge"
+    X8I_48XLARGE = "x8i.48xlarge"
+    X8I_64XLARGE = "x8i.64xlarge"
+    X8I_96XLARGE = "x8i.96xlarge"
+    X8I_METAL_48XL = "x8i.metal-48xl"
+    X8I_METAL_96XL = "x8i.metal-96xl"
+    MAC_M4MAX_METAL = "mac-m4max.metal"
+    G7E_2XLARGE = "g7e.2xlarge"
+    G7E_4XLARGE = "g7e.4xlarge"
+    G7E_8XLARGE = "g7e.8xlarge"
+    G7E_12XLARGE = "g7e.12xlarge"
+    G7E_24XLARGE = "g7e.24xlarge"
+    G7E_48XLARGE = "g7e.48xlarge"
+    R8ID_LARGE = "r8id.large"
+    R8ID_XLARGE = "r8id.xlarge"
+    R8ID_2XLARGE = "r8id.2xlarge"
+    R8ID_4XLARGE = "r8id.4xlarge"
+    R8ID_8XLARGE = "r8id.8xlarge"
+    R8ID_12XLARGE = "r8id.12xlarge"
+    R8ID_16XLARGE = "r8id.16xlarge"
+    R8ID_24XLARGE = "r8id.24xlarge"
+    R8ID_32XLARGE = "r8id.32xlarge"
+    R8ID_48XLARGE = "r8id.48xlarge"
+    R8ID_96XLARGE = "r8id.96xlarge"
+    R8ID_METAL_48XL = "r8id.metal-48xl"
+    R8ID_METAL_96XL = "r8id.metal-96xl"
+    C8ID_LARGE = "c8id.large"
+    C8ID_XLARGE = "c8id.xlarge"
+    C8ID_2XLARGE = "c8id.2xlarge"
+    C8ID_4XLARGE = "c8id.4xlarge"
+    C8ID_8XLARGE = "c8id.8xlarge"
+    C8ID_12XLARGE = "c8id.12xlarge"
+    C8ID_16XLARGE = "c8id.16xlarge"
+    C8ID_24XLARGE = "c8id.24xlarge"
+    C8ID_32XLARGE = "c8id.32xlarge"
+    C8ID_48XLARGE = "c8id.48xlarge"
+    C8ID_96XLARGE = "c8id.96xlarge"
+    C8ID_METAL_48XL = "c8id.metal-48xl"
+    C8ID_METAL_96XL = "c8id.metal-96xl"
+    M8ID_LARGE = "m8id.large"
+    M8ID_XLARGE = "m8id.xlarge"
+    M8ID_2XLARGE = "m8id.2xlarge"
+    M8ID_4XLARGE = "m8id.4xlarge"
+    M8ID_8XLARGE = "m8id.8xlarge"
+    M8ID_12XLARGE = "m8id.12xlarge"
+    M8ID_16XLARGE = "m8id.16xlarge"
+    M8ID_24XLARGE = "m8id.24xlarge"
+    M8ID_32XLARGE = "m8id.32xlarge"
+    M8ID_48XLARGE = "m8id.48xlarge"
+    M8ID_96XLARGE = "m8id.96xlarge"
+    M8ID_METAL_48XL = "m8id.metal-48xl"
+    M8ID_METAL_96XL = "m8id.metal-96xl"
+    HPC8A_96XLARGE = "hpc8a.96xlarge"
+    C8IN_LARGE = "c8in.large"
+    C8IN_XLARGE = "c8in.xlarge"
+    C8IN_2XLARGE = "c8in.2xlarge"
+    C8IN_4XLARGE = "c8in.4xlarge"
+    C8IN_8XLARGE = "c8in.8xlarge"
+    C8IN_12XLARGE = "c8in.12xlarge"
+    C8IN_16XLARGE = "c8in.16xlarge"
+    C8IN_24XLARGE = "c8in.24xlarge"
+    C8IN_32XLARGE = "c8in.32xlarge"
+    C8IN_48XLARGE = "c8in.48xlarge"
+    C8IN_96XLARGE = "c8in.96xlarge"
+    C8IN_METAL_48XL = "c8in.metal-48xl"
+    C8IN_METAL_96XL = "c8in.metal-96xl"
+    C8IB_LARGE = "c8ib.large"
+    C8IB_XLARGE = "c8ib.xlarge"
+    C8IB_2XLARGE = "c8ib.2xlarge"
+    C8IB_4XLARGE = "c8ib.4xlarge"
+    C8IB_8XLARGE = "c8ib.8xlarge"
+    C8IB_12XLARGE = "c8ib.12xlarge"
+    C8IB_16XLARGE = "c8ib.16xlarge"
+    C8IB_24XLARGE = "c8ib.24xlarge"
+    C8IB_32XLARGE = "c8ib.32xlarge"
+    C8IB_48XLARGE = "c8ib.48xlarge"
+    C8IB_96XLARGE = "c8ib.96xlarge"
+    C8IB_METAL_48XL = "c8ib.metal-48xl"
+    C8IB_METAL_96XL = "c8ib.metal-96xl"
+    R8IN_LARGE = "r8in.large"
+    R8IN_XLARGE = "r8in.xlarge"
+    R8IN_2XLARGE = "r8in.2xlarge"
+    R8IN_4XLARGE = "r8in.4xlarge"
+    R8IN_8XLARGE = "r8in.8xlarge"
+    R8IN_12XLARGE = "r8in.12xlarge"
+    R8IN_16XLARGE = "r8in.16xlarge"
+    R8IN_24XLARGE = "r8in.24xlarge"
+    R8IN_32XLARGE = "r8in.32xlarge"
+    R8IN_48XLARGE = "r8in.48xlarge"
+    R8IN_96XLARGE = "r8in.96xlarge"
+    R8IB_LARGE = "r8ib.large"
+    R8IB_XLARGE = "r8ib.xlarge"
+    R8IB_2XLARGE = "r8ib.2xlarge"
+    R8IB_4XLARGE = "r8ib.4xlarge"
+    R8IB_8XLARGE = "r8ib.8xlarge"
+    R8IB_12XLARGE = "r8ib.12xlarge"
+    R8IB_16XLARGE = "r8ib.16xlarge"
+    R8IB_24XLARGE = "r8ib.24xlarge"
+    R8IB_32XLARGE = "r8ib.32xlarge"
+    R8IB_48XLARGE = "r8ib.48xlarge"
+    R8IB_96XLARGE = "r8ib.96xlarge"
+    M8IN_LARGE = "m8in.large"
+    M8IN_XLARGE = "m8in.xlarge"
+    M8IN_2XLARGE = "m8in.2xlarge"
+    M8IN_4XLARGE = "m8in.4xlarge"
+    M8IN_8XLARGE = "m8in.8xlarge"
+    M8IN_12XLARGE = "m8in.12xlarge"
+    M8IN_16XLARGE = "m8in.16xlarge"
+    M8IN_24XLARGE = "m8in.24xlarge"
+    M8IN_32XLARGE = "m8in.32xlarge"
+    M8IN_48XLARGE = "m8in.48xlarge"
+    M8IN_96XLARGE = "m8in.96xlarge"
+    M8IB_LARGE = "m8ib.large"
+    M8IB_XLARGE = "m8ib.xlarge"
+    M8IB_2XLARGE = "m8ib.2xlarge"
+    M8IB_4XLARGE = "m8ib.4xlarge"
+    M8IB_8XLARGE = "m8ib.8xlarge"
+    M8IB_12XLARGE = "m8ib.12xlarge"
+    M8IB_16XLARGE = "m8ib.16xlarge"
+    M8IB_24XLARGE = "m8ib.24xlarge"
+    M8IB_32XLARGE = "m8ib.32xlarge"
+    M8IB_48XLARGE = "m8ib.48xlarge"
+    M8IB_96XLARGE = "m8ib.96xlarge"
+    M8INE_LARGE = "m8ine.large"
+    M8INE_XLARGE = "m8ine.xlarge"
+    M8INE_2XLARGE = "m8ine.2xlarge"
+    M8INE_4XLARGE = "m8ine.4xlarge"
+    M8INE_8XLARGE = "m8ine.8xlarge"
+    M8INE_12XLARGE = "m8ine.12xlarge"
+    C8INE_LARGE = "c8ine.large"
+    C8INE_XLARGE = "c8ine.xlarge"
+    C8INE_2XLARGE = "c8ine.2xlarge"
+    C8INE_4XLARGE = "c8ine.4xlarge"
+    C8INE_8XLARGE = "c8ine.8xlarge"
+    C8INE_12XLARGE = "c8ine.12xlarge"
+    M8IDN_LARGE = "m8idn.large"
+    M8IDN_XLARGE = "m8idn.xlarge"
+    M8IDN_2XLARGE = "m8idn.2xlarge"
+    M8IDN_4XLARGE = "m8idn.4xlarge"
+    M8IDN_8XLARGE = "m8idn.8xlarge"
+    M8IDN_12XLARGE = "m8idn.12xlarge"
+    M8IDN_16XLARGE = "m8idn.16xlarge"
+    M8IDN_24XLARGE = "m8idn.24xlarge"
+    M8IDN_32XLARGE = "m8idn.32xlarge"
+    M8IDN_48XLARGE = "m8idn.48xlarge"
+    M8IDN_96XLARGE = "m8idn.96xlarge"
+    R8IDN_LARGE = "r8idn.large"
+    R8IDN_XLARGE = "r8idn.xlarge"
+    R8IDN_2XLARGE = "r8idn.2xlarge"
+    R8IDN_4XLARGE = "r8idn.4xlarge"
+    R8IDN_8XLARGE = "r8idn.8xlarge"
+    R8IDN_12XLARGE = "r8idn.12xlarge"
+    R8IDN_16XLARGE = "r8idn.16xlarge"
+    R8IDN_24XLARGE = "r8idn.24xlarge"
+    R8IDN_32XLARGE = "r8idn.32xlarge"
+    R8IDN_48XLARGE = "r8idn.48xlarge"
+    R8IDN_96XLARGE = "r8idn.96xlarge"
+    M8IDB_LARGE = "m8idb.large"
+    M8IDB_XLARGE = "m8idb.xlarge"
+    M8IDB_2XLARGE = "m8idb.2xlarge"
+    M8IDB_4XLARGE = "m8idb.4xlarge"
+    M8IDB_8XLARGE = "m8idb.8xlarge"
+    M8IDB_12XLARGE = "m8idb.12xlarge"
+    M8IDB_16XLARGE = "m8idb.16xlarge"
+    M8IDB_24XLARGE = "m8idb.24xlarge"
+    M8IDB_32XLARGE = "m8idb.32xlarge"
+    M8IDB_48XLARGE = "m8idb.48xlarge"
+    M8IDB_96XLARGE = "m8idb.96xlarge"
+    R8IDB_LARGE = "r8idb.large"
+    R8IDB_XLARGE = "r8idb.xlarge"
+    R8IDB_2XLARGE = "r8idb.2xlarge"
+    R8IDB_4XLARGE = "r8idb.4xlarge"
+    R8IDB_8XLARGE = "r8idb.8xlarge"
+    R8IDB_12XLARGE = "r8idb.12xlarge"
+    R8IDB_16XLARGE = "r8idb.16xlarge"
+    R8IDB_24XLARGE = "r8idb.24xlarge"
+    R8IDB_32XLARGE = "r8idb.32xlarge"
+    R8IDB_48XLARGE = "r8idb.48xlarge"
+    R8IDB_96XLARGE = "r8idb.96xlarge"
+    MAC_M3ULTRA_METAL = "mac-m3ultra.metal"
+    M9G_LARGE = "m9g.large"
+    M9G_XLARGE = "m9g.xlarge"
+    M9G_2XLARGE = "m9g.2xlarge"
+    M9G_4XLARGE = "m9g.4xlarge"
+    M9G_8XLARGE = "m9g.8xlarge"
+    M9G_12XLARGE = "m9g.12xlarge"
+    M9G_16XLARGE = "m9g.16xlarge"
+    M9G_24XLARGE = "m9g.24xlarge"
+    M9G_48XLARGE = "m9g.48xlarge"
+    M9G_METAL_24XL = "m9g.metal-24xl"
+    M9G_METAL_48XL = "m9g.metal-48xl"
+    M9GD_LARGE = "m9gd.large"
+    M9GD_XLARGE = "m9gd.xlarge"
+    M9GD_2XLARGE = "m9gd.2xlarge"
+    M9GD_4XLARGE = "m9gd.4xlarge"
+    M9GD_8XLARGE = "m9gd.8xlarge"
+    M9GD_12XLARGE = "m9gd.12xlarge"
+    M9GD_16XLARGE = "m9gd.16xlarge"
+    M9GD_24XLARGE = "m9gd.24xlarge"
+    M9GD_48XLARGE = "m9gd.48xlarge"
+    M9GD_METAL_24XL = "m9gd.metal-24xl"
+    M9GD_METAL_48XL = "m9gd.metal-48xl"
+    R8IN_METAL_48XL = "r8in.metal-48xl"
+    R8IN_METAL_96XL = "r8in.metal-96xl"
+    R8IB_METAL_48XL = "r8ib.metal-48xl"
+    R8IB_METAL_96XL = "r8ib.metal-96xl"
+    R8IDN_METAL_48XL = "r8idn.metal-48xl"
+    R8IDN_METAL_96XL = "r8idn.metal-96xl"
+    R8IDB_METAL_48XL = "r8idb.metal-48xl"
+    R8IDB_METAL_96XL = "r8idb.metal-96xl"
+    M8IN_METAL_48XL = "m8in.metal-48xl"
+    M8IN_METAL_96XL = "m8in.metal-96xl"
+    M8IB_METAL_48XL = "m8ib.metal-48xl"
+    M8IB_METAL_96XL = "m8ib.metal-96xl"
+    M8IDN_METAL_48XL = "m8idn.metal-48xl"
+    M8IDN_METAL_96XL = "m8idn.metal-96xl"
+    M8IDB_METAL_48XL = "m8idb.metal-48xl"
+    M8IDB_METAL_96XL = "m8idb.metal-96xl"
+    G7_2XLARGE = "g7.2xlarge"
+    G7_4XLARGE = "g7.4xlarge"
+    G7_8XLARGE = "g7.8xlarge"
+    G7_12XLARGE = "g7.12xlarge"
+    G7_24XLARGE = "g7.24xlarge"
+    G7_48XLARGE = "g7.48xlarge"
+    C9G_MEDIUM = "c9g.medium"
+    C9G_LARGE = "c9g.large"
+    C9G_XLARGE = "c9g.xlarge"
+    C9G_2XLARGE = "c9g.2xlarge"
+    C9G_4XLARGE = "c9g.4xlarge"
+    C9G_8XLARGE = "c9g.8xlarge"
+    C9G_12XLARGE = "c9g.12xlarge"
+    C9G_16XLARGE = "c9g.16xlarge"
+    C9G_24XLARGE = "c9g.24xlarge"
+    C9G_48XLARGE = "c9g.48xlarge"
+    C9G_METAL_48XL = "c9g.metal-48xl"
+    C9GD_MEDIUM = "c9gd.medium"
+    C9GD_LARGE = "c9gd.large"
+    C9GD_XLARGE = "c9gd.xlarge"
+    C9GD_2XLARGE = "c9gd.2xlarge"
+    C9GD_4XLARGE = "c9gd.4xlarge"
+    C9GD_8XLARGE = "c9gd.8xlarge"
+    C9GD_12XLARGE = "c9gd.12xlarge"
+    C9GD_16XLARGE = "c9gd.16xlarge"
+    C9GD_24XLARGE = "c9gd.24xlarge"
+    C9GD_48XLARGE = "c9gd.48xlarge"
+    C9GD_METAL_48XL = "c9gd.metal-48xl"
+    R9G_MEDIUM = "r9g.medium"
+    R9G_LARGE = "r9g.large"
+    R9G_XLARGE = "r9g.xlarge"
+    R9G_2XLARGE = "r9g.2xlarge"
+    R9G_4XLARGE = "r9g.4xlarge"
+    R9G_8XLARGE = "r9g.8xlarge"
+    R9G_12XLARGE = "r9g.12xlarge"
+    R9G_16XLARGE = "r9g.16xlarge"
+    R9G_24XLARGE = "r9g.24xlarge"
+    R9G_48XLARGE = "r9g.48xlarge"
+    R9G_METAL_48XL = "r9g.metal-48xl"
+    R9GD_MEDIUM = "r9gd.medium"
+    R9GD_LARGE = "r9gd.large"
+    R9GD_XLARGE = "r9gd.xlarge"
+    R9GD_2XLARGE = "r9gd.2xlarge"
+    R9GD_4XLARGE = "r9gd.4xlarge"
+    R9GD_8XLARGE = "r9gd.8xlarge"
+    R9GD_12XLARGE = "r9gd.12xlarge"
+    R9GD_16XLARGE = "r9gd.16xlarge"
+    R9GD_24XLARGE = "r9gd.24xlarge"
+    R9GD_48XLARGE = "r9gd.48xlarge"
+    R9GD_METAL_48XL = "r9gd.metal-48xl"
+    M9G_MEDIUM = "m9g.medium"
+    T8I_NANO = "t8i.nano"
+    T8I_MICRO = "t8i.micro"
+    T8I_SMALL = "t8i.small"
+    T8I_MEDIUM = "t8i.medium"
+    I8G_METAL_48XL = "i8g.metal-48xl"
+    R8GB_48XLARGE = "r8gb.48xlarge"
+    R8GB_METAL_48XL = "r8gb.metal-48xl"
+    M9GD_MEDIUM = "m9gd.medium"
+    TRN2U_48XLARGE = "trn2u.48xlarge"
+
+class InstanceTypeHypervisor(UnknownEnumMixin, StrEnum):
+    NITRO = "nitro"
+    XEN = "xen"
+
+@dataclass(kw_only=True)
+class InstanceTypeInfo(_SerdeShape):
+    """Describes the instance type."""
+
+    instance_type: str | None = ...
+    """
+    The instance type. For more information, see [Instance
+    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+    in the *Amazon EC2 User Guide*.
+    """
+    current_generation: bool | None = ...
+    """Indicates whether the instance type is current generation."""
+    free_tier_eligible: bool | None = ...
+    """Indicates whether the instance type is eligible for the free tier."""
+    supported_usage_classes: list[str] | None = ...
+    """
+    Indicates whether the instance type is offered for spot, On-Demand, or
+    Capacity Blocks.
+    """
+    supported_root_device_types: list[str] | None = ...
+    """The supported root device types."""
+    supported_virtualization_types: list[str] | None = ...
+    """The supported virtualization types."""
+    bare_metal: bool | None = ...
+    """Indicates whether the instance is a bare metal instance type."""
+    hypervisor: str | None = ...
+    """The hypervisor for the instance type."""
+    processor_info: ProcessorInfo | None = ...
+    """Describes the processor."""
+    v_cpu_info: VCpuInfo | None = ...
+    """Describes the vCPU configurations for the instance type."""
+    memory_info: MemoryInfo | None = ...
+    """Describes the memory for the instance type."""
+    instance_storage_supported: bool | None = ...
+    """Indicates whether instance storage is supported."""
+    instance_storage_info: InstanceStorageInfo | None = ...
+    """Describes the instance storage for the instance type."""
+    ebs_info: EbsInfo | None = ...
+    """Describes the Amazon EBS settings for the instance type."""
+    network_info: NetworkInfo | None = ...
+    """Describes the network settings for the instance type."""
+    gpu_info: GpuInfo | None = ...
+    """Describes the GPU accelerator settings for the instance type."""
+    fpga_info: FpgaInfo | None = ...
+    """Describes the FPGA accelerator settings for the instance type."""
+    placement_group_info: PlacementGroupInfo | None = ...
+    """Describes the placement group settings for the instance type."""
+    inference_accelerator_info: InferenceAcceleratorInfo | None = ...
+    """Describes the Inference accelerator settings for the instance type."""
+    hibernation_supported: bool | None = ...
+    """Indicates whether On-Demand hibernation is supported."""
+    burstable_performance_supported: bool | None = ...
+    """
+    Indicates whether the instance type is a burstable performance T
+    instance type. For more information, see [Burstable performance
+    instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html).
+    """
+    dedicated_hosts_supported: bool | None = ...
+    """Indicates whether Dedicated Hosts are supported on the instance type."""
+    auto_recovery_supported: bool | None = ...
+    """Indicates whether Amazon CloudWatch action based recovery is supported."""
+    supported_boot_modes: list[str] | None = ...
+    """
+    The supported boot modes. For more information, see [Boot
+    modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
+    in the *Amazon EC2 User Guide*.
+    """
+    nitro_enclaves_support: str | None = ...
+    """Indicates whether Nitro Enclaves is supported."""
+    nitro_tpm_support: str | None = ...
+    """Indicates whether NitroTPM is supported."""
+    nitro_tpm_info: NitroTpmInfo | None = ...
+    """Describes the supported NitroTPM versions for the instance type."""
+    media_accelerator_info: MediaAcceleratorInfo | None = ...
+    """Describes the media accelerator settings for the instance type."""
+    neuron_info: NeuronInfo | None = ...
+    """Describes the Neuron accelerator settings for the instance type."""
+    phc_support: str | None = ...
+    """
+    Indicates whether a local Precision Time Protocol (PTP) hardware clock
+    (PHC) is supported.
+    """
+    reboot_migration_support: str | None = ...
+    """
+    Indicates whether reboot migration during a user-initiated reboot is
+    supported for instances that have a scheduled `system-reboot` event. For
+    more information, see [Enable or disable reboot
+    migration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/schedevents_actions_reboot.html#reboot-migration)
+    in the *Amazon EC2 User Guide*.
+    """
+    supported_in_region: bool | None = ...
+    """Indicates whether the instance type is supported in the current Region."""
+
+@dataclass(kw_only=True)
+class InstanceTypeInfoFromInstanceRequirements(_SerdeShape):
+    """The list of instance types with the specified instance attributes."""
+
+    instance_type: str | None = ...
+    """The matching instance type."""
+
+@dataclass(kw_only=True)
+class InstanceTypeItem(_SerdeShape):
+    """
+    An instance type name or wildcard pattern in an instance type
+    specification.
+    """
+
+    instance_type: str | None = ...
+    """
+    The instance type or wildcard pattern (for example, `t3.*` or
+    `m5.large`).
+    """
+
+@dataclass(kw_only=True)
+class InstanceTypeOffering(_SerdeShape):
+    """The instance types offered."""
+
+    instance_type: str | None = ...
+    """
+    The instance type. For more information, see [Instance
+    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+    in the *Amazon EC2 User Guide*.
+    """
+    location_type: str | None = ...
+    """The location type."""
+    location: str | None = ...
+    """
+    The identifier for the location. This depends on the location type. For
+    example, if the location type is `region`, the location is the Region
+    code (for example, `us-east-2`.)
+    """
+
+@dataclass(kw_only=True)
+class InstanceTypeSpecification(_SerdeShape):
+    """
+    Describes the instance type compatibility rules for an AMI, including
+    lists of supported and unsupported instance type patterns.
+    """
+
+    supported_instance_types: list[InstanceTypeItem] | None = ...
+    """The instance types that the AMI supports."""
+    unsupported_instance_types: list[InstanceTypeItem] | None = ...
+    """The instance types that the AMI does not support."""
+
+@dataclass(kw_only=True)
+class InstanceTypeSpecificationRequest(_SerdeShape):
+    """
+    The instance type specification for an AMI, which contains lists of
+    supported and unsupported instance types that define which instance
+    types are compatible with the AMI.
+    """
+
+    supported_instance_types: list[str] | None = ...
+    """
+    The instance types that the AMI supports. You can specify instance type
+    names or use wildcard patterns (for example, `t3.*`).
+
+    Constraints: Maximum 100 entries. Each entry must be 1-24 characters and
+    match the pattern `^[A-Za-z0-9_.*-]+$`. Consecutive wildcard characters
+    (`**`) are not allowed. Entries must be unique within each list and
+    across both lists; duplicate entries cause the request to fail.
+    """
+    unsupported_instance_types: list[str] | None = ...
+    """
+    The instance types that the AMI does not support. You can specify
+    instance type names or use wildcard patterns (for example, `t3.*`).
+
+    Constraints: Maximum 100 entries. Each entry must be 1-24 characters and
+    match the pattern `^[A-Za-z0-9_.*-]+$`. Consecutive wildcard characters
+    (`**`) are not allowed. Entries must be unique within each list and
+    across both lists; duplicate entries cause the request to fail.
+    """
+
+class InstanceTypeSpecificationRequestDict(TypedDict, total=False):
+    """Dictionary form of `InstanceTypeSpecificationRequest`."""
+
+    supported_instance_types: Sequence[str] | None
+    """
+    The instance types that the AMI supports. You can specify instance type
+    names or use wildcard patterns (for example, `t3.*`).
+
+    Constraints: Maximum 100 entries. Each entry must be 1-24 characters and
+    match the pattern `^[A-Za-z0-9_.*-]+$`. Consecutive wildcard characters
+    (`**`) are not allowed. Entries must be unique within each list and
+    across both lists; duplicate entries cause the request to fail.
+    """
+    unsupported_instance_types: Sequence[str] | None
+    """
+    The instance types that the AMI does not support. You can specify
+    instance type names or use wildcard patterns (for example, `t3.*`).
+
+    Constraints: Maximum 100 entries. Each entry must be 1-24 characters and
+    match the pattern `^[A-Za-z0-9_.*-]+$`. Consecutive wildcard characters
+    (`**`) are not allowed. Entries must be unique within each list and
+    across both lists; duplicate entries cause the request to fail.
+    """
+
+@dataclass(kw_only=True)
+class InstanceUsage(_SerdeShape):
+    """Information about the Capacity Reservation usage."""
+
+    account_id: str | None = ...
+    """
+    The ID of the Amazon Web Services account that is making use of the
+    Capacity Reservation.
+    """
+    used_instance_count: int | None = ...
+    """
+    The number of instances the Amazon Web Services account currently has in
+    the Capacity Reservation.
+    """
+
+@dataclass(kw_only=True)
+class IntegrateServices(_SerdeShape):
+    """Describes service integrations with VPC Flow logs."""
+
+    athena_integrations: list[AthenaIntegration] | None = ...
+    """Information about the integration with Amazon Athena."""
+
+class IntegrateServicesDict(TypedDict, total=False):
+    """Dictionary form of `IntegrateServices`."""
+
+    athena_integrations: Sequence[AthenaIntegration | AthenaIntegrationDict] | None
+    """Information about the integration with Amazon Athena."""
+
+class InterfacePermissionType(UnknownEnumMixin, StrEnum):
+    INSTANCE_ATTACH = "INSTANCE-ATTACH"
+    EIP_ASSOCIATE = "EIP-ASSOCIATE"
+
+class InterfaceProtocolType(UnknownEnumMixin, StrEnum):
+    VLAN = "VLAN"
+    GRE = "GRE"
+
+@dataclass(kw_only=True)
+class InternetGateway(_SerdeShape):
+    """Describes an internet gateway."""
+
+    attachments: list[InternetGatewayAttachment] | None = ...
+    """Any VPCs attached to the internet gateway."""
+    internet_gateway_id: str | None = ...
+    """The ID of the internet gateway."""
+    owner_id: str | None = ...
+    """
+    The ID of the Amazon Web Services account that owns the internet
+    gateway.
+    """
+    tags: list[Tag] | None = ...
+    """Any tags assigned to the internet gateway."""
+
+@dataclass(kw_only=True)
+class InternetGatewayAttachment(_SerdeShape):
+    """
+    Describes the attachment of a VPC to an internet gateway or an
+    egress-only internet gateway.
+    """
+
+    state: str | None = ...
+    """
+    The current state of the attachment. For an internet gateway, the state
+    is `available` when attached to a VPC; otherwise, this value is not
+    returned.
+    """
+    vpc_id: str | None = ...
+    """The ID of the VPC."""
+
+class InternetGatewayBlockMode(UnknownEnumMixin, StrEnum):
+    OFF = "off"
+    BLOCK_BIDIRECTIONAL = "block-bidirectional"
+    BLOCK_INGRESS = "block-ingress"
+
+class InternetGatewayExclusionMode(UnknownEnumMixin, StrEnum):
+    ALLOW_BIDIRECTIONAL = "allow-bidirectional"
+    ALLOW_EGRESS = "allow-egress"
+
+@dataclass(kw_only=True)
+class InterruptibleCapacityAllocation(_SerdeShape):
+    """
+    Represents the allocation of capacity from a source reservation to an
+    interruptible reservation, tracking current and target instance counts
+    for allocation management.
+    """
+
+    instance_count: int | None = ...
+    """
+    The current number of instances allocated to the interruptible
+    reservation.
+    """
+    target_instance_count: int | None = ...
+    """
+    After your modify request, the requested number of instances allocated
+    to interruptible reservation.
+    """
+    status: str | None = ...
+    """
+    The current status of the allocation (updating during reclamation,
+    active when complete).
+    """
+    interruptible_capacity_reservation_id: str | None = ...
+    """
+    The ID of the interruptible Capacity Reservation created from the
+    allocation.
+    """
+    interruption_type: str | None = ...
+    """
+    The type of interruption policy applied to the interruptible
+    reservation.
+    """
+    zero_size_preference: str | None = ...
+    """
+    Specifies how Amazon EC2 handles the interruptible Capacity Reservation
+    when you reduce its allocation to zero instances. A value of `retain`
+    keeps the interruptible Capacity Reservation active at zero capacity so
+    that you can allocate instances to it again later. A value of `default`
+    cancels the interruptible Capacity Reservation and returns the capacity
+    to your source Capacity Reservation.
+    """
+
+class InterruptibleCapacityReservationAllocationStatus(UnknownEnumMixin, StrEnum):
+    PENDING = "pending"
+    ACTIVE = "active"
+    UPDATING = "updating"
+    CANCELING = "canceling"
+    CANCELED = "canceled"
+    FAILED = "failed"
+
+@dataclass(kw_only=True)
+class InterruptionInfo(_SerdeShape):
+    """
+    Contains information about how and when instances in an interruptible
+    reservation can be terminated when capacity is reclaimed.
+    """
+
+    source_capacity_reservation_id: str | None = ...
+    """
+    The ID of the source Capacity Reservation from which the interruptible
+    reservation was created.
+    """
+    interruption_type: str | None = ...
+    """
+    The interruption type that determines how instances are terminated when
+    capacity is reclaimed.
+    """
+
+class InterruptionType(UnknownEnumMixin, StrEnum):
+    ADHOC = "adhoc"
+
+class IpAddressType(UnknownEnumMixin, StrEnum):
+    IPV4 = "ipv4"
+    DUALSTACK = "dualstack"
+    IPV6 = "ipv6"
+
+@dataclass(kw_only=True)
+class Ipam(_SerdeShape):
+    """
+    IPAM is a VPC feature that you can use to automate your IP address
+    management workflows including assigning, tracking, troubleshooting, and
+    auditing IP addresses across Amazon Web Services Regions and accounts
+    throughout your Amazon Web Services Organization. For more information,
+    see [What is
+    IPAM?](https://docs.aws.amazon.com/vpc/latest/ipam/what-is-it-ipam.html)
+    in the *Amazon VPC IPAM User Guide*.
+    """
+
+    owner_id: str | None = ...
+    """The Amazon Web Services account ID of the owner of the IPAM."""
+    ipam_id: str | None = ...
+    """The ID of the IPAM."""
+    ipam_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the IPAM."""
+    ipam_region: str | None = ...
+    """The Amazon Web Services Region of the IPAM."""
+    public_default_scope_id: str | None = ...
+    """The ID of the IPAM's default public scope."""
+    private_default_scope_id: str | None = ...
+    """The ID of the IPAM's default private scope."""
+    scope_count: int | None = ...
+    """
+    The number of scopes in the IPAM. The scope quota is 5. For more
+    information on quotas, see [Quotas in
+    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/quotas-ipam.html) in
+    the *Amazon VPC IPAM User Guide*.
+    """
+    description: str | None = ...
+    """The description for the IPAM."""
+    operating_regions: list[IpamOperatingRegion] | None = ...
+    """
+    The operating Regions for an IPAM. Operating Regions are Amazon Web
+    Services Regions where the IPAM is allowed to manage IP address CIDRs.
+    IPAM only discovers and monitors resources in the Amazon Web Services
+    Regions you select as operating Regions.
+
+    For more information about operating Regions, see [Create an
+    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/create-ipam.html) in
+    the *Amazon VPC IPAM User Guide*.
+    """
+    state: str | None = ...
+    """The state of the IPAM."""
+    tags: list[Tag] | None = ...
+    """
+    The key/value combination of a tag assigned to the resource. Use the tag
+    key in the filter name and the tag value as the filter value. For
+    example, to find all resources that have a tag with the key `Owner` and
+    the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA`
+    for the filter value.
+    """
+    default_resource_discovery_id: str | None = ...
+    """The IPAM's default resource discovery ID."""
+    default_resource_discovery_association_id: str | None = ...
+    """The IPAM's default resource discovery association ID."""
+    resource_discovery_association_count: int | None = ...
+    """The IPAM's resource discovery association count."""
+    state_message: str | None = ...
+    """The state message."""
+    tier: str | None = ...
+    """
+    IPAM is offered in a Free Tier and an Advanced Tier. For more
+    information about the features available in each tier and the costs
+    associated with the tiers, see [Amazon VPC pricing > IPAM
+    tab](http://aws.amazon.com/vpc/pricing/).
+    """
+    enable_private_gua: bool | None = ...
+    """
+    Enable this option to use your own GUA ranges as private IPv6 addresses.
+    This option is disabled by default.
+    """
+    metered_account: str | None = ...
+    """
+    A metered account is an Amazon Web Services account that is charged for
+    active IP addresses managed in IPAM. For more information, see [Enable
+    cost
+    distribution](https://docs.aws.amazon.com/vpc/latest/ipam/ipam-enable-cost-distro.html)
+    in the *Amazon VPC IPAM User Guide*.
+
+    Possible values:
+
+    - `ipam-owner` (default): The Amazon Web Services account which owns the
+      IPAM is charged for all active IP addresses managed in IPAM.
+
+    - `resource-owner`: The Amazon Web Services account that owns the IP
+      address is charged for the active IP address.
+    """
+
+@dataclass(kw_only=True)
+class IpamAddressHistoryRecord(_SerdeShape):
+    """
+    The historical record of a CIDR within an IPAM scope. For more
+    information, see [View the history of IP
+    addresses](https://docs.aws.amazon.com/vpc/latest/ipam/view-history-cidr-ipam.html)
+    in the *Amazon VPC IPAM User Guide*.
+    """
+
+    resource_owner_id: str | None = ...
+    """The ID of the resource owner."""
+    resource_region: str | None = ...
+    """The Amazon Web Services Region of the resource."""
+    resource_type: str | None = ...
+    """The type of the resource."""
+    resource_id: str | None = ...
+    """The ID of the resource."""
+    resource_cidr: str | None = ...
+    """The CIDR of the resource."""
+    resource_name: str | None = ...
+    """The name of the resource."""
+    resource_compliance_status: str | None = ...
+    """
+    The compliance status of a resource. For more information on compliance
+    statuses, see [Monitor CIDR usage by
+    resource](https://docs.aws.amazon.com/vpc/latest/ipam/monitor-cidr-compliance-ipam.html)
+    in the *Amazon VPC IPAM User Guide*.
+    """
+    resource_overlap_status: str | None = ...
+    """
+    The overlap status of an IPAM resource. The overlap status tells you if
+    the CIDR for a resource overlaps with another CIDR in the scope. For
+    more information on overlap statuses, see [Monitor CIDR usage by
+    resource](https://docs.aws.amazon.com/vpc/latest/ipam/monitor-cidr-compliance-ipam.html)
+    in the *Amazon VPC IPAM User Guide*.
+    """
+    vpc_id: str | None = ...
+    """The VPC ID of the resource."""
+    sampled_start_time: datetime | None = ...
+    """
+    Sampled start time of the resource-to-CIDR association within the IPAM
+    scope. Changes are picked up in periodic snapshots, so the start time
+    may have occurred before this specific time.
+    """
+    sampled_end_time: datetime | None = ...
+    """
+    Sampled end time of the resource-to-CIDR association within the IPAM
+    scope. Changes are picked up in periodic snapshots, so the end time may
+    have occurred before this specific time.
+    """
+
+class IpamAddressHistoryResourceType(UnknownEnumMixin, StrEnum):
+    EIP = "eip"
+    VPC = "vpc"
+    SUBNET = "subnet"
+    NETWORK_INTERFACE = "network-interface"
+    INSTANCE = "instance"
+
+class IpamAssociatedResourceDiscoveryStatus(UnknownEnumMixin, StrEnum):
+    ACTIVE = "active"
+    NOT_FOUND = "not-found"
+
+class IpamByoipAdvertisementType(UnknownEnumMixin, StrEnum):
+    """The advertisement type of a BYOIP route."""
+
+    REGIONAL = "regional"
+    GLOBAL_ = "global"
+
+class IpamByoipCidrState(UnknownEnumMixin, StrEnum):
+    """The state of a BYOIP CIDR."""
+
+    ADVERTISED = "advertised"
+    DEPROVISIONED = "deprovisioned"
+    FAILED_DEPROVISION = "failed-deprovision"
+    FAILED_PROVISION = "failed-provision"
+    PENDING_ADVERTISING = "pending-advertising"
+    PENDING_DEPROVISION = "pending-deprovision"
+    PENDING_PROVISION = "pending-provision"
+    PENDING_WITHDRAWAL = "pending-withdrawal"
+    PROVISIONED = "provisioned"
+    PROVISIONED_NOT_PUBLICLY_ADVERTISABLE = "provisioned-not-publicly-advertisable"
+
+@dataclass(kw_only=True)
+class IpamCidrAuthorizationContext(_SerdeShape):
+    """
+    A signed document that proves that you are authorized to bring the
+    specified IP address range to Amazon using BYOIP.
+    """
+
+    message: str | None = ...
+    """The plain-text authorization message for the prefix and account."""
+    signature: str | None = ...
+    """The signed authorization message for the prefix and account."""
+
+class IpamCidrAuthorizationContextDict(TypedDict, total=False):
+    """Dictionary form of `IpamCidrAuthorizationContext`."""
+
+    message: str | None
+    """The plain-text authorization message for the prefix and account."""
+    signature: str | None
+    """The signed authorization message for the prefix and account."""
+
+class IpamComplianceStatus(UnknownEnumMixin, StrEnum):
+    COMPLIANT = "compliant"
+    NONCOMPLIANT = "noncompliant"
+    UNMANAGED = "unmanaged"
+    IGNORED = "ignored"
+
+@dataclass(kw_only=True)
+class IpamDiscoveredAccount(_SerdeShape):
+    """
+    An IPAM discovered account. A discovered account is an Amazon Web
+    Services account that is monitored under a resource discovery. If you
+    have integrated IPAM with Amazon Web Services Organizations, all
+    accounts in the organization are discovered accounts.
+    """
+
+    account_id: str | None = ...
+    """The account ID."""
+    discovery_region: str | None = ...
+    """
+    The Amazon Web Services Region that the account information is returned
+    from. An account can be discovered in multiple regions and will have a
+    separate discovered account for each Region.
+    """
+    failure_reason: IpamDiscoveryFailureReason | None = ...
+    """The resource discovery failure reason."""
+    last_attempted_discovery_time: datetime | None = ...
+    """The last attempted resource discovery time."""
+    last_successful_discovery_time: datetime | None = ...
+    """The last successful resource discovery time."""
+    organizational_unit_id: str | None = ...
+    """The ID of an Organizational Unit in Amazon Web Services Organizations."""
+
+@dataclass(kw_only=True)
+class IpamDiscoveredPublicAddress(_SerdeShape):
+    """A public IP Address discovered by IPAM."""
+
+    ipam_resource_discovery_id: str | None = ...
+    """The resource discovery ID."""
+    address_region: str | None = ...
+    """The Region of the resource the IP address is assigned to."""
+    address: str | None = ...
+    """The IP address."""
+    address_owner_id: str | None = ...
+    """The ID of the owner of the resource the IP address is assigned to."""
+    address_allocation_id: str | None = ...
+    """The allocation ID of the resource the IP address is assigned to."""
+    association_status: str | None = ...
+    """The association status."""
+    address_type: str | None = ...
+    """The IP address type."""
+    service: str | None = ...
+    """The Amazon Web Services service associated with the IP address."""
+    service_resource: str | None = ...
+    """The resource ARN or ID."""
+    vpc_id: str | None = ...
+    """The ID of the VPC that the resource with the assigned IP address is in."""
+    subnet_id: str | None = ...
+    """
+    The ID of the subnet that the resource with the assigned IP address is
+    in.
+    """
+    public_ipv4_pool_id: str | None = ...
+    """
+    The ID of the public IPv4 pool that the resource with the assigned IP
+    address is from.
+    """
+    network_interface_id: str | None = ...
+    """The network interface ID of the resource with the assigned IP address."""
+    network_interface_description: str | None = ...
+    """The description of the network interface that IP address is assigned to."""
+    instance_id: str | None = ...
+    """The instance ID of the instance the assigned IP address is assigned to."""
+    tags: IpamPublicAddressTags | None = ...
+    """Tags associated with the IP address."""
+    network_border_group: str | None = ...
+    """
+    The Availability Zone (AZ) or Local Zone (LZ) network border group that
+    the resource that the IP address is assigned to is in. Defaults to an AZ
+    network border group. For more information on available Local Zones, see
+    [Local Zone
+    availability](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)
+    in the *Amazon EC2 User Guide*.
+    """
+    security_groups: list[IpamPublicAddressSecurityGroup] | None = ...
+    """
+    Security groups associated with the resource that the IP address is
+    assigned to.
+    """
+    sample_time: datetime | None = ...
+    """The last successful resource discovery time."""
+
+@dataclass(kw_only=True)
+class IpamDiscoveredResourceCidr(_SerdeShape):
+    """
+    An IPAM discovered resource CIDR. A discovered resource is a resource
+    CIDR monitored under a resource discovery. The following resources can
+    be discovered: VPCs, Public IPv4 pools, VPC subnets, and Elastic IP
+    addresses. The discovered resource CIDR is the IP address range in CIDR
+    notation that is associated with the resource.
+    """
+
+    ipam_resource_discovery_id: str | None = ...
+    """The resource discovery ID."""
+    resource_region: str | None = ...
+    """The resource Region."""
+    resource_id: str | None = ...
+    """The resource ID."""
+    resource_owner_id: str | None = ...
+    """The resource owner ID."""
+    resource_cidr: str | None = ...
+    """The resource CIDR."""
+    ip_source: str | None = ...
+    """
+    The source that allocated the IP address space. `byoip` or `amazon`
+    indicates public IP address space allocated by Amazon or space that you
+    have allocated with Bring your own IP (BYOIP). `none` indicates private
+    space.
+    """
+    resource_type: str | None = ...
+    """The resource type."""
+    resource_tags: list[IpamResourceTag] | None = ...
+    """The resource tags."""
+    ip_usage: float | None = ...
+    """
+    The percentage of IP address space in use. To convert the decimal to a
+    percentage, multiply the decimal by 100. Note the following:
+
+    - For resources that are VPCs, this is the percentage of IP address
+      space in the VPC that's taken up by subnet CIDRs.
+
+    - For resources that are subnets, if the subnet has an IPv4 CIDR
+      provisioned to it, this is the percentage of IPv4 address space in the
+      subnet that's in use. If the subnet has an IPv6 CIDR provisioned to
+      it, the percentage of IPv6 address space in use is not represented.
+      The percentage of IPv6 address space in use cannot currently be
+      calculated.
+
+    - For resources that are public IPv4 pools, this is the percentage of IP
+      address space in the pool that's been allocated to Elastic IP
+      addresses (EIPs).
+    """
+    vpc_id: str | None = ...
+    """The VPC ID."""
+    subnet_id: str | None = ...
+    """The subnet ID."""
+    network_interface_attachment_status: str | None = ...
+    """
+    For elastic network interfaces, this is the status of whether or not the
+    elastic network interface is attached.
+    """
+    sample_time: datetime | None = ...
+    """The last successful resource discovery time."""
+    availability_zone_id: str | None = ...
+    """The Availability Zone ID."""
+
+@dataclass(kw_only=True)
+class IpamDiscoveredRoute(_SerdeShape):
+    """
+    Contains information about a BGP route discovered by IPAM resource
+    discovery.
+    """
+
+    ipam_resource_discovery_id: str | None = ...
+    """The ID of the IPAM resource discovery that discovered the route."""
+    resource_region: str | None = ...
+    """The Amazon Web Services Region where the route was discovered."""
+    resource_owner_id: str | None = ...
+    """The ID of the resource owner."""
+    cidr: str | None = ...
+    """The IP address prefix of the discovered route in CIDR notation."""
+    asn: str | None = ...
+    """The Autonomous System Number (ASN) that originates the route."""
+    state: str | None = ...
+    """
+    The state of the BYOIP CIDR. Possible values:
+
+    - `advertised` - The CIDR is being advertised.
+
+    - `deprovisioned` - The CIDR has been deprovisioned.
+
+    - `failed-deprovision` - Deprovisioning failed.
+
+    - `failed-provision` - Provisioning failed.
+
+    - `pending-deprovision` - Deprovisioning is in progress.
+
+    - `pending-provision` - Provisioning is in progress.
+
+    - `provisioned` - The CIDR is provisioned.
+
+    - `provisioned-not-publicly-advertisable` - The CIDR is provisioned but
+      not publicly advertisable.
+    """
+    advertisement_type: str | None = ...
+    """
+    The advertisement type of the route. Possible values:
+
+    - `regional` - The IP address is advertised from a single location
+      (regional services such as Amazon EC2).
+
+    - `global` - The IP address is advertised from multiple global locations
+      simultaneously (global services such as Amazon CloudFront).
+    """
+    network_border_group: str | None = ...
+    """The network border group for the route."""
+    pool_id: str | None = ...
+    """The ID of the BYOIP pool associated with the route."""
+    ipam_pool_id: str | None = ...
+    """The ID of the IPAM pool associated with the route."""
+    sample_time: datetime | None = ...
+    """The time when the route was last sampled."""
+
+class IpamDiscoveryFailureCode(UnknownEnumMixin, StrEnum):
+    ASSUME_ROLE_FAILURE = "assume-role-failure"
+    THROTTLING_FAILURE = "throttling-failure"
+    UNAUTHORIZED_FAILURE = "unauthorized-failure"
+
+@dataclass(kw_only=True)
+class IpamDiscoveryFailureReason(_SerdeShape):
+    """The discovery failure reason."""
+
+    code: str | None = ...
+    """
+    The discovery failure code.
+
+    - `assume-role-failure` - IPAM could not assume the Amazon Web Services
+      IAM service-linked role. This could be because of any of the
+      following:
+
+      - SLR has not been created yet and IPAM is still creating it.
+
+      - You have opted-out of the IPAM home Region.
+
+      - Account you are using as your IPAM account has been suspended.
+
+    - `throttling-failure` - IPAM account is already using the allotted
+      transactions per second and IPAM is receiving a throttling error when
+      assuming the Amazon Web Services IAM SLR.
+
+    - `unauthorized-failure` - Amazon Web Services account making the
+      request is not authorized. For more information, see
+      [AuthFailure](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html)
+      in the *Amazon Elastic Compute Cloud API Reference*.
+    """
+    message: str | None = ...
+    """The discovery failure message."""
+
+@dataclass(kw_only=True)
+class IpamExternalResourceVerificationToken(_SerdeShape):
+    """
+    A verification token is an Amazon Web Services-generated random value
+    that you can use to prove ownership of an external resource. For
+    example, you can use a verification token to validate that you control a
+    public IP address range when you bring an IP address range to Amazon Web
+    Services (BYOIP).
+    """
+
+    ipam_external_resource_verification_token_id: str | None = ...
+    """The ID of the token."""
+    ipam_external_resource_verification_token_arn: str | None = ...
+    """Token ARN."""
+    ipam_id: str | None = ...
+    """The ID of the IPAM that created the token."""
+    ipam_arn: str | None = ...
+    """ARN of the IPAM that created the token."""
+    ipam_region: str | None = ...
+    """Region of the IPAM that created the token."""
+    token_value: str | None = ...
+    """Token value."""
+    token_name: str | None = ...
+    """Token name."""
+    not_after: datetime | None = ...
+    """Token expiration."""
+    status: str | None = ...
+    """Token status."""
+    tags: list[Tag] | None = ...
+    """Token tags."""
+    state: str | None = ...
+    """Token state."""
+
+class IpamExternalResourceVerificationTokenState(UnknownEnumMixin, StrEnum):
+    CREATE_IN_PROGRESS = "create-in-progress"
+    CREATE_COMPLETE = "create-complete"
+    CREATE_FAILED = "create-failed"
+    DELETE_IN_PROGRESS = "delete-in-progress"
+    DELETE_COMPLETE = "delete-complete"
+    DELETE_FAILED = "delete-failed"
+
+@dataclass(kw_only=True)
+class IpamInternetRegistryAssociation(_SerdeShape):
+    """
+    Contains information about an association between an IPAM and a Regional
+    Internet Registry (RIR) for delegated RPKI management.
+    """
+
+    owner_id: str | None = ...
+    """
+    The ID of the Amazon Web Services account that owns the internet
+    registry association.
+    """
+    ipam_internet_registry_association_id: str | None = ...
+    """The ID of the internet registry association."""
+    ipam_internet_registry_association_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the internet registry association."""
+    ipam_id: str | None = ...
+    """The ID of the associated IPAM."""
+    ipam_region: str | None = ...
+    """The Amazon Web Services Region of the IPAM."""
+    rir: str | None = ...
+    """
+    The internet registry. Possible values:
+
+    - `ripe` - RIPE NCC (Europe, the Middle East, and Central Asia).
+
+    - `apnic` - APNIC (Asia Pacific).
+
+    - `arin` - ARIN (North America).
+
+    - `lacnic` - LACNIC (Latin America and the Caribbean).
+
+    - `nicbr` - NIC.br (Brazil).
+    """
+    organization_handle: str | None = ...
+    """The organization handle at the internet registry."""
+    description: str | None = ...
+    """The description of the internet registry association."""
+    state: str | None = ...
+    """
+    The state of the internet registry association. Valid values:
+    `pending-enable` | `create-in-progress` | `create-failed` |
+    `enable-in-progress` | `enable-complete` | `enable-failed` |
+    `disable-in-progress` | `disable-complete` | `disable-failed` |
+    `delete-in-progress` | `delete-complete` | `delete-failed`.
+    """
+    state_message: str | None = ...
+    """
+    A message describing the current state of the internet registry
+    association, including additional details such as the reason for a
+    failure.
+    """
+    child_request_xml: str | None = ...
+    """
+    The XML content for the child request to be submitted to the internet
+    registry to complete the BPKI setup.
+    """
+    tags: list[Tag] | None = ...
+    """The tags assigned to the internet registry association."""
+
+@dataclass(kw_only=True)
+class IpamInternetRegistryAssociationAsn(_SerdeShape):
+    """
+    Contains information about an Autonomous System Number (ASN) registered
+    at an internet registry and associated with an IPAM.
+    """
+
+    asn: str | None = ...
+    """The Autonomous System Number."""
+    last_observed_at: datetime | None = ...
+    """The time when the ASN was last observed at the internet registry."""
+
+@dataclass(kw_only=True)
+class IpamInternetRegistryAssociationCidr(_SerdeShape):
+    """
+    Contains information about an IP address CIDR registered at an internet
+    registry and associated with an IPAM.
+    """
+
+    cidr: str | None = ...
+    """The IP address prefix in CIDR notation."""
+    last_observed_at: datetime | None = ...
+    """The time when the CIDR was last observed at the internet registry."""
+
+class IpamInternetRegistryAssociationState(UnknownEnumMixin, StrEnum):
+    """The state of an IPAM internet registry association."""
+
+    PENDING_ENABLE = "pending-enable"
+    CREATE_IN_PROGRESS = "create-in-progress"
+    CREATE_FAILED = "create-failed"
+    ENABLE_IN_PROGRESS = "enable-in-progress"
+    ENABLE_COMPLETE = "enable-complete"
+    ENABLE_FAILED = "enable-failed"
+    DISABLE_IN_PROGRESS = "disable-in-progress"
+    DISABLE_COMPLETE = "disable-complete"
+    DISABLE_FAILED = "disable-failed"
+    DELETE_IN_PROGRESS = "delete-in-progress"
+    DELETE_COMPLETE = "delete-complete"
+    DELETE_FAILED = "delete-failed"
+
+class IpamManagementState(UnknownEnumMixin, StrEnum):
+    MANAGED = "managed"
+    UNMANAGED = "unmanaged"
+    IGNORED = "ignored"
+
+class IpamMeteredAccount(UnknownEnumMixin, StrEnum):
+    IPAM_OWNER = "ipam-owner"
+    RESOURCE_OWNER = "resource-owner"
+
+class IpamNetworkInterfaceAttachmentStatus(UnknownEnumMixin, StrEnum):
+    AVAILABLE = "available"
+    IN_USE = "in-use"
+
+@dataclass(kw_only=True)
+class IpamOperatingRegion(_SerdeShape):
+    """
+    The operating Regions for an IPAM. Operating Regions are Amazon Web
+    Services Regions where the IPAM is allowed to manage IP address CIDRs.
+    IPAM only discovers and monitors resources in the Amazon Web Services
+    Regions you select as operating Regions.
+
+    For more information about operating Regions, see [Create an
+    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/create-ipam.html) in
+    the *Amazon VPC IPAM User Guide*.
+    """
+
+    region_name: str | None = ...
+    """The name of the operating Region."""
+
+@dataclass(kw_only=True)
+class IpamOrganizationalUnitExclusion(_SerdeShape):
+    """
+    If your IPAM is integrated with Amazon Web Services Organizations and
+    you add an organizational unit (OU) exclusion, IPAM will not manage the
+    IP addresses in accounts in that OU exclusion.
+    """
+
+    organizations_entity_path: str | None = ...
+    """
+    An Amazon Web Services Organizations entity path. For more information
+    on the entity path, see [Understand the Amazon Web Services
+    Organizations entity
+    path](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed-view-data-orgs.html#access_policies_access-advisor-viewing-orgs-entity-path)
+    in the *Amazon Web Services Identity and Access Management User Guide*.
+    """
+
+class IpamOverlapStatus(UnknownEnumMixin, StrEnum):
+    OVERLAPPING = "overlapping"
+    NONOVERLAPPING = "nonoverlapping"
+    IGNORED = "ignored"
+
+@dataclass(kw_only=True)
+class IpamPolicy(_SerdeShape):
+    """
+    Information about an IPAM policy.
+
+    An IPAM policy is a set of rules that define how public IPv4 addresses
+    from IPAM pools are allocated to Amazon Web Services resources. Each
+    rule maps an Amazon Web Services service to IPAM pools that the service
+    will use to get IP addresses. A single policy can have multiple rules
+    and be applied to multiple Amazon Web Services Regions. If the IPAM pool
+    run out of addresses then the services fallback to Amazon-provided IP
+    addresses. A policy can be applied to an individual Amazon Web Services
+    account or an entity within Amazon Web Services Organizations.
+    """
+
+    owner_id: str | None = ...
+    """The account ID that owns the IPAM policy."""
+    ipam_policy_id: str | None = ...
+    """The ID of the IPAM policy."""
+    ipam_policy_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the IPAM policy."""
+    ipam_policy_region: str | None = ...
+    """The Region of the IPAM policy."""
+    state: str | None = ...
+    """The state of the IPAM policy."""
+    state_message: str | None = ...
+    """A message about the state of the IPAM policy."""
+    tags: list[Tag] | None = ...
+    """The tags assigned to the IPAM policy."""
+    ipam_id: str | None = ...
+    """The ID of the IPAM this policy belongs to."""
+
+@dataclass(kw_only=True)
+class IpamPolicyAllocationRule(_SerdeShape):
+    """
+    Information about an IPAM policy allocation rule.
+
+    Allocation rules are optional configurations within an IPAM policy that
+    map Amazon Web Services resource types to specific IPAM pools. If no
+    rules are defined, the resource types default to using Amazon-provided
+    IP addresses.
+    """
+
+    source_ipam_pool_id: str | None = ...
+    """
+    The ID of the source IPAM pool for the allocation rule.
+
+    An IPAM pool is a collection of IP addresses in IPAM that can be
+    allocated to Amazon Web Services resources.
+    """
+
+@dataclass(kw_only=True)
+class IpamPolicyAllocationRuleRequest(_SerdeShape):
+    """
+    Information about a requested IPAM policy allocation rule.
+
+    Allocation rules are optional configurations within an IPAM policy that
+    map Amazon Web Services resource types to specific IPAM pools. If no
+    rules are defined, the resource types default to using Amazon-provided
+    IP addresses.
+    """
+
+    source_ipam_pool_id: str | None = ...
+    """
+    The ID of the source IPAM pool for the requested allocation rule.
+
+    An IPAM pool is a collection of IP addresses in IPAM that can be
+    allocated to Amazon Web Services resources.
+    """
+
+class IpamPolicyAllocationRuleRequestDict(TypedDict, total=False):
+    """Dictionary form of `IpamPolicyAllocationRuleRequest`."""
+
+    source_ipam_pool_id: str | None
+    """
+    The ID of the source IPAM pool for the requested allocation rule.
+
+    An IPAM pool is a collection of IP addresses in IPAM that can be
+    allocated to Amazon Web Services resources.
+    """
+
+@dataclass(kw_only=True)
+class IpamPolicyDocument(_SerdeShape):
+    """Information about an IPAM policy."""
+
+    ipam_policy_id: str | None = ...
+    """The ID of the IPAM policy."""
+    locale: str | None = ...
+    """The locale of the IPAM policy document."""
+    resource_type: str | None = ...
+    """
+    The resource type of the IPAM policy document.
+
+    The Amazon Web Services service or resource type that can use IP
+    addresses through IPAM policies. Supported services and resource types
+    include:
+
+    - Elastic IP addresses
+
+    - Application Load Balancers
+
+    - Amazon RDS
+
+    - NAT gateways in regional availability mode
+
+    - Lambda Network Connector
+
+    - Automated Internet Firewall
+    """
+    allocation_rules: list[IpamPolicyAllocationRule] | None = ...
+    """
+    The allocation rules in the IPAM policy document.
+
+    Allocation rules are optional configurations within an IPAM policy that
+    map Amazon Web Services resource types to specific IPAM pools. If no
+    rules are defined, the resource types default to using Amazon-provided
+    IP addresses.
+    """
+
+class IpamPolicyManagedBy(UnknownEnumMixin, StrEnum):
+    ACCOUNT = "account"
+    DELEGATED_ADMINISTRATOR_FOR_IPAM = "delegated-administrator-for-ipam"
+
+@dataclass(kw_only=True)
+class IpamPolicyOrganizationTarget(_SerdeShape):
+    """The Amazon Web Services Organizations target for an IPAM policy."""
+
+    organization_target_id: str | None = ...
+    """
+    The ID of the Amazon Web Services Organizations target.
+
+    A target can be an individual Amazon Web Services account or an entity
+    within an Amazon Web Services Organization to which an IPAM policy can
+    be applied.
+    """
+
+class IpamPolicyResourceType(UnknownEnumMixin, StrEnum):
+    ALB = "alb"
+    EIP = "eip"
+    RDS = "rds"
+    RNAT = "rnat"
+    LAMBDA_NETWORK_CONNECTOR = "lambda-network-connector"
+    IGW_FIREWALL = "igw-firewall"
+
+class IpamPolicyState(UnknownEnumMixin, StrEnum):
+    CREATE_IN_PROGRESS = "create-in-progress"
+    CREATE_COMPLETE = "create-complete"
+    CREATE_FAILED = "create-failed"
+    MODIFY_IN_PROGRESS = "modify-in-progress"
+    MODIFY_COMPLETE = "modify-complete"
+    MODIFY_FAILED = "modify-failed"
+    DELETE_IN_PROGRESS = "delete-in-progress"
+    DELETE_COMPLETE = "delete-complete"
+    DELETE_FAILED = "delete-failed"
+    ISOLATE_IN_PROGRESS = "isolate-in-progress"
+    ISOLATE_COMPLETE = "isolate-complete"
+    RESTORE_IN_PROGRESS = "restore-in-progress"
+
+@dataclass(kw_only=True)
+class IpamPool(_SerdeShape):
+    """
+    In IPAM, a pool is a collection of contiguous IP addresses CIDRs. Pools
+    enable you to organize your IP addresses according to your routing and
+    security needs. For example, if you have separate routing and security
+    needs for development and production applications, you can create a pool
+    for each.
+    """
+
+    owner_id: str | None = ...
+    """The Amazon Web Services account ID of the owner of the IPAM pool."""
+    ipam_pool_id: str | None = ...
+    """The ID of the IPAM pool."""
+    source_ipam_pool_id: str | None = ...
+    """
+    The ID of the source IPAM pool. You can use this option to create an
+    IPAM pool within an existing source pool.
+    """
+    ipam_pool_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the IPAM pool."""
+    ipam_scope_arn: str | None = ...
+    """The ARN of the scope of the IPAM pool."""
+    ipam_scope_type: str | None = ...
+    """
+    In IPAM, a scope is the highest-level container within IPAM. An IPAM
+    contains two default scopes. Each scope represents the IP space for a
+    single network. The private scope is intended for all private IP address
+    space. The public scope is intended for all public IP address space.
+    Scopes enable you to reuse IP addresses across multiple unconnected
+    networks without causing IP address overlap or conflict.
+    """
+    ipam_arn: str | None = ...
+    """The ARN of the IPAM."""
+    ipam_region: str | None = ...
+    """The Amazon Web Services Region of the IPAM pool."""
+    locale: str | None = ...
+    """
+    The locale of the IPAM pool.
+
+    The locale for the pool should be one of the following:
+
+    - An Amazon Web Services Region where you want this IPAM pool to be
+      available for allocations.
+
+    - The network border group for an Amazon Web Services Local Zone where
+      you want this IPAM pool to be available for allocations ([supported
+      Local
+      Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)).
+      This option is only available for IPAM IPv4 pools in the public scope.
+
+    If you choose an Amazon Web Services Region for locale that has not been
+    configured as an operating Region for the IPAM, you'll get an error.
+    """
+    pool_depth: int | None = ...
+    """
+    The depth of pools in your IPAM pool. The pool depth quota is 10. For
+    more information, see [Quotas in
+    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/quotas-ipam.html) in
+    the *Amazon VPC IPAM User Guide*.
+    """
+    state: str | None = ...
+    """The state of the IPAM pool."""
+    state_message: str | None = ...
+    """The state message."""
+    description: str | None = ...
+    """The description of the IPAM pool."""
+    auto_import: bool | None = ...
+    """
+    If selected, IPAM will continuously look for resources within the CIDR
+    range of this pool and automatically import them as allocations into
+    your IPAM. The CIDRs that will be allocated for these resources must not
+    already be allocated to other resources in order for the import to
+    succeed. IPAM will import a CIDR regardless of its compliance with the
+    pool's allocation rules, so a resource might be imported and
+    subsequently marked as noncompliant. If IPAM discovers multiple CIDRs
+    that overlap, IPAM will import the largest CIDR only. If IPAM discovers
+    multiple CIDRs with matching CIDRs, IPAM will randomly import one of
+    them only.
+
+    A locale must be set on the pool for this feature to work.
+    """
+    publicly_advertisable: bool | None = ...
+    """
+    Determines if a pool is publicly advertisable. This option is not
+    available for pools with AddressFamily set to `ipv4`.
+    """
+    address_family: str | None = ...
+    """The address family of the pool."""
+    allocation_min_netmask_length: int | None = ...
+    """
+    The minimum netmask length required for CIDR allocations in this IPAM
+    pool to be compliant. The minimum netmask length must be less than the
+    maximum netmask length. Possible netmask lengths for IPv4 addresses are
+    0 - 32. Possible netmask lengths for IPv6 addresses are 0 - 128.
+    """
+    allocation_max_netmask_length: int | None = ...
+    """
+    The maximum netmask length possible for CIDR allocations in this IPAM
+    pool to be compliant. The maximum netmask length must be greater than
+    the minimum netmask length. Possible netmask lengths for IPv4 addresses
+    are 0 - 32. Possible netmask lengths for IPv6 addresses are 0 - 128.
+    """
+    allocation_default_netmask_length: int | None = ...
+    """
+    The default netmask length for allocations added to this pool. If, for
+    example, the CIDR assigned to this pool is 10.0.0.0/8 and you enter 16
+    here, new allocations will default to 10.0.0.0/16.
+    """
+    allocation_resource_tags: list[IpamResourceTag] | None = ...
+    """
+    Tags that are required for resources that use CIDRs from this IPAM pool.
+    Resources that do not have these tags will not be allowed to allocate
+    space from the pool. If the resources have their tags changed after they
+    have allocated space or if the allocation tagging requirements are
+    changed on the pool, the resource may be marked as noncompliant.
+    """
+    tags: list[Tag] | None = ...
+    """
+    The key/value combination of a tag assigned to the resource. Use the tag
+    key in the filter name and the tag value as the filter value. For
+    example, to find all resources that have a tag with the key `Owner` and
+    the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA`
+    for the filter value.
+    """
+    aws_service: str | None = ...
+    """
+    Limits which service in Amazon Web Services that the pool can be used
+    in. \"ec2\", for example, allows users to use space for Elastic IP
+    addresses and VPCs.
+    """
+    public_ip_source: str | None = ...
+    """
+    The IP address source for pools in the public scope. Only used for
+    provisioning IP address CIDRs to pools in the public scope. Default is
+    `BYOIP`. For more information, see [Create IPv6
+    pools](https://docs.aws.amazon.com/vpc/latest/ipam/intro-create-ipv6-pools.html)
+    in the *Amazon VPC IPAM User Guide*. By default, you can add only one
+    Amazon-provided IPv6 CIDR block to a top-level IPv6 pool. For
+    information on increasing the default limit, see [Quotas for your
+    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/quotas-ipam.html) in
+    the *Amazon VPC IPAM User Guide*.
+    """
+    source_resource: IpamPoolSourceResource | None = ...
+    """The resource used to provision CIDRs to a resource planning pool."""
+
+@dataclass(kw_only=True)
+class IpamPoolAllocation(_SerdeShape):
+    """
+    In IPAM, an allocation is a CIDR assignment from an IPAM pool to another
+    IPAM pool or to a resource.
+    """
+
+    cidr: str | None = ...
+    """
+    The CIDR for the allocation. A CIDR is a representation of an IP address
+    and its associated network mask (or netmask) and refers to a range of IP
+    addresses. An IPv4 CIDR example is `10.24.34.0/23`. An IPv6 CIDR example
+    is `2001:DB8::/32`.
+    """
+    ipam_pool_allocation_id: str | None = ...
+    """The ID of an allocation."""
+    description: str | None = ...
+    """A description of the pool allocation."""
+    resource_id: str | None = ...
+    """The ID of the resource."""
+    resource_type: str | None = ...
+    """The type of the resource."""
+    resource_region: str | None = ...
+    """The Amazon Web Services Region of the resource."""
+    resource_owner: str | None = ...
+    """The owner of the resource."""
+    tags: list[Tag] | None = ...
+    """The tags for the IPAM pool allocation."""
+
+class IpamPoolAllocationResourceType(UnknownEnumMixin, StrEnum):
+    IPAM_POOL = "ipam-pool"
+    VPC = "vpc"
+    EC2_PUBLIC_IPV4_POOL = "ec2-public-ipv4-pool"
+    CUSTOM = "custom"
+    SUBNET = "subnet"
+    EIP = "eip"
+    ANYCAST_IP_LIST = "anycast-ip-list"
+    VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT = (
+        "virtual-edge-network-gateway-allowed-advertisement"
+    )
+
+class IpamPoolAwsService(UnknownEnumMixin, StrEnum):
+    EC2 = "ec2"
+    GLOBAL_SERVICES = "global-services"
+    VIRTUAL_EDGE_NETWORK = "virtual-edge-network"
+
+@dataclass(kw_only=True)
+class IpamPoolCidr(_SerdeShape):
+    """A CIDR provisioned to an IPAM pool."""
+
+    cidr: str | None = ...
+    """
+    The CIDR provisioned to the IPAM pool. A CIDR is a representation of an
+    IP address and its associated network mask (or netmask) and refers to a
+    range of IP addresses. An IPv4 CIDR example is `10.24.34.0/23`. An IPv6
+    CIDR example is `2001:DB8::/32`.
+    """
+    state: str | None = ...
+    """The state of the CIDR."""
+    failure_reason: IpamPoolCidrFailureReason | None = ...
+    """Details related to why an IPAM pool CIDR failed to be provisioned."""
+    ipam_pool_cidr_id: str | None = ...
+    """The IPAM pool CIDR ID."""
+    netmask_length: int | None = ...
+    """
+    The netmask length of the CIDR you'd like to provision to a pool. Can
+    be used for provisioning Amazon-provided IPv6 CIDRs to top-level pools
+    and for provisioning CIDRs to pools with source pools. Cannot be used to
+    provision BYOIP CIDRs to top-level pools. \"NetmaskLength\" or \"Cidr\"
+    is required.
+    """
+
+class IpamPoolCidrFailureCode(UnknownEnumMixin, StrEnum):
+    CIDR_NOT_AVAILABLE = "cidr-not-available"
+    LIMIT_EXCEEDED = "limit-exceeded"
+
+@dataclass(kw_only=True)
+class IpamPoolCidrFailureReason(_SerdeShape):
+    """Details related to why an IPAM pool CIDR failed to be provisioned."""
+
+    code: str | None = ...
+    """An error code related to why an IPAM pool CIDR failed to be provisioned."""
+    message: str | None = ...
+    """A message related to why an IPAM pool CIDR failed to be provisioned."""
+
+class IpamPoolCidrState(UnknownEnumMixin, StrEnum):
+    PENDING_PROVISION = "pending-provision"
+    PROVISIONED = "provisioned"
+    FAILED_PROVISION = "failed-provision"
+    PENDING_DEPROVISION = "pending-deprovision"
+    DEPROVISIONED = "deprovisioned"
+    FAILED_DEPROVISION = "failed-deprovision"
+    PENDING_IMPORT = "pending-import"
+    FAILED_IMPORT = "failed-import"
+
+class IpamPoolPublicIpSource(UnknownEnumMixin, StrEnum):
+    AMAZON = "amazon"
+    BYOIP = "byoip"
+
+@dataclass(kw_only=True)
+class IpamPoolSourceResource(_SerdeShape):
+    """The resource used to provision CIDRs to a resource planning pool."""
+
+    resource_id: str | None = ...
+    """The source resource ID."""
+    resource_type: str | None = ...
+    """The source resource type."""
+    resource_region: str | None = ...
+    """The source resource Region."""
+    resource_owner: str | None = ...
+    """The source resource owner."""
+
+@dataclass(kw_only=True)
+class IpamPoolSourceResourceRequest(_SerdeShape):
+    """The resource used to provision CIDRs to a resource planning pool."""
+
+    resource_id: str | None = ...
+    """The source resource ID."""
+    resource_type: str | None = ...
+    """The source resource type."""
+    resource_region: str | None = ...
+    """The source resource Region."""
+    resource_owner: str | None = ...
+    """The source resource owner."""
+
+class IpamPoolSourceResourceRequestDict(TypedDict, total=False):
+    """Dictionary form of `IpamPoolSourceResourceRequest`."""
+
+    resource_id: str | None
+    """The source resource ID."""
+    resource_type: str | None
+    """The source resource type."""
+    resource_region: str | None
+    """The source resource Region."""
+    resource_owner: str | None
+    """The source resource owner."""
 
 class IpamPoolSourceResourceType(UnknownEnumMixin, StrEnum):
     VPC = "vpc"
@@ -445,7 +3336,7 @@ class IpamPrefixListResolverRuleConditionRequest(_SerdeShape):
 class IpamPrefixListResolverRuleConditionRequestDict(TypedDict, total=False):
     """Dictionary form of `IpamPrefixListResolverRuleConditionRequest`."""
 
-    operation: Required[str]
+    operation: str | None
     """The operation to perform when evaluating this condition."""
     ipam_pool_id: str | None
     """
@@ -576,7 +3467,7 @@ class IpamPrefixListResolverRuleRequest(_SerdeShape):
 class IpamPrefixListResolverRuleRequestDict(TypedDict, total=False):
     """Dictionary form of `IpamPrefixListResolverRuleRequest`."""
 
-    rule_type: Required[str]
+    rule_type: str | None
     """
     The type of CIDR selection rule. Valid values include `include` for
     selecting CIDRs that match the conditions, and `exclude` for excluding
@@ -1295,6 +4186,7 @@ class IpamRoutingPolicyRegistrationState(UnknownEnumMixin, StrEnum):
     UPDATE_COMPLETE = "update-complete"
     DELETE_IN_PROGRESS = "delete-in-progress"
     DELETE_COMPLETE = "delete-complete"
+    DISABLE_COMPLETE = "disable-complete"
 
 class IpamRpkiStatus(UnknownEnumMixin, StrEnum):
     """The RPKI validation status of a BGP route."""
@@ -2266,6 +5158,13 @@ class LaunchTemplateEbsBlockDevice(_SerdeShape):
     The index of the EBS card. Some instance types support multiple EBS
     cards. The default EBS card index is 0.
     """
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfiguration | None
+    ) = ...
+    """
+    The Multi-Availability Zone configuration of the volume. Returned only
+    for Multi-Availability Zone volumes.
+    """
 
 @dataclass(kw_only=True)
 class LaunchTemplateEbsBlockDeviceRequest(_SerdeShape):
@@ -2282,26 +5181,31 @@ class LaunchTemplateEbsBlockDeviceRequest(_SerdeShape):
     """Indicates whether the EBS volume is deleted on instance termination."""
     iops: int | None = ...
     """
-    The number of I/O operations per second (IOPS). For `gp3`, `io1`, and
-    `io2` volumes, this represents the number of IOPS that are provisioned
-    for the volume. For `gp2` volumes, this represents the baseline
-    performance of the volume and the rate at which the volume accumulates
-    I/O credits for bursting.
+    The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    that are provisioned for the volume. For `gp2` volumes, this represents
+    the baseline performance of the volume and the rate at which the volume
+    accumulates I/O credits for bursting.
 
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
 
+    - `gp3a`: 1,000 - 80,000 IOPS
+
     - `io1`: 100 - 64,000 IOPS
 
     - `io2`: 100 - 256,000 IOPS
 
-    For `io2` volumes, you can achieve up to 256,000 IOPS on [instances
-    built on the Nitro
+    - `io2a`: 100 - 256,000 IOPS
+
+    For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
+    [instances built on the Nitro
     System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html).
     On other instances, you can achieve performance up to 32,000 IOPS.
 
-    This parameter is supported for `io1`, `io2`, and `gp3` volumes only.
+    This parameter is supported for `io1`, `io2`, `io2a`, `gp3`, and `gp3a`
+    volumes only.
     """
     kms_key_id: str | None = ...
     """
@@ -2320,9 +5224,13 @@ class LaunchTemplateEbsBlockDeviceRequest(_SerdeShape):
 
     - `gp3`: 1 - 65,536 GiB
 
+    - `gp3a`: 1 - 65,536 GiB
+
     - `io1`: 4 - 16,384 GiB
 
     - `io2`: 4 - 65,536 GiB
+
+    - `io2a`: 4 - 65,536 GiB
 
     - `st1` and `sc1`: 125 - 16,384 GiB
 
@@ -2336,8 +5244,8 @@ class LaunchTemplateEbsBlockDeviceRequest(_SerdeShape):
     """
     throughput: int | None = ...
     """
-    The throughput to provision for a `gp3` volume, with a maximum of 2,000
-    MiB/s.
+    The throughput to provision for a `gp3` or `gp3a` volume, with a maximum
+    of 2,000 MiB/s.
 
     Valid Range: Minimum value of 125. Maximum value of 2,000.
     """
@@ -2375,6 +5283,14 @@ class LaunchTemplateEbsBlockDeviceRequest(_SerdeShape):
     The index of the EBS card. Some instance types support multiple EBS
     cards. The default EBS card index is 0.
     """
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfigurationRequest | None
+    ) = ...
+    """
+    The Multi-Availability Zone configuration for the volume. To create a
+    Multi-Availability Zone volume, specify the configuration type and the
+    standby Availability Zone.
+    """
 
 class LaunchTemplateEbsBlockDeviceRequestDict(TypedDict, total=False):
     """Dictionary form of `LaunchTemplateEbsBlockDeviceRequest`."""
@@ -2390,26 +5306,31 @@ class LaunchTemplateEbsBlockDeviceRequestDict(TypedDict, total=False):
     """Indicates whether the EBS volume is deleted on instance termination."""
     iops: int | None
     """
-    The number of I/O operations per second (IOPS). For `gp3`, `io1`, and
-    `io2` volumes, this represents the number of IOPS that are provisioned
-    for the volume. For `gp2` volumes, this represents the baseline
-    performance of the volume and the rate at which the volume accumulates
-    I/O credits for bursting.
+    The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    that are provisioned for the volume. For `gp2` volumes, this represents
+    the baseline performance of the volume and the rate at which the volume
+    accumulates I/O credits for bursting.
 
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
 
+    - `gp3a`: 1,000 - 80,000 IOPS
+
     - `io1`: 100 - 64,000 IOPS
 
     - `io2`: 100 - 256,000 IOPS
 
-    For `io2` volumes, you can achieve up to 256,000 IOPS on [instances
-    built on the Nitro
+    - `io2a`: 100 - 256,000 IOPS
+
+    For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
+    [instances built on the Nitro
     System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html).
     On other instances, you can achieve performance up to 32,000 IOPS.
 
-    This parameter is supported for `io1`, `io2`, and `gp3` volumes only.
+    This parameter is supported for `io1`, `io2`, `io2a`, `gp3`, and `gp3a`
+    volumes only.
     """
     kms_key_id: str | None
     """
@@ -2428,9 +5349,13 @@ class LaunchTemplateEbsBlockDeviceRequestDict(TypedDict, total=False):
 
     - `gp3`: 1 - 65,536 GiB
 
+    - `gp3a`: 1 - 65,536 GiB
+
     - `io1`: 4 - 16,384 GiB
 
     - `io2`: 4 - 65,536 GiB
+
+    - `io2a`: 4 - 65,536 GiB
 
     - `st1` and `sc1`: 125 - 16,384 GiB
 
@@ -2444,8 +5369,8 @@ class LaunchTemplateEbsBlockDeviceRequestDict(TypedDict, total=False):
     """
     throughput: int | None
     """
-    The throughput to provision for a `gp3` volume, with a maximum of 2,000
-    MiB/s.
+    The throughput to provision for a `gp3` or `gp3a` volume, with a maximum
+    of 2,000 MiB/s.
 
     Valid Range: Minimum value of 125. Maximum value of 2,000.
     """
@@ -2483,6 +5408,16 @@ class LaunchTemplateEbsBlockDeviceRequestDict(TypedDict, total=False):
     The index of the EBS card. Some instance types support multiple EBS
     cards. The default EBS card index is 0.
     """
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfigurationRequest
+        | MultiAvailabilityZoneVolumeConfigurationRequestDict
+        | None
+    )
+    """
+    The Multi-Availability Zone configuration for the volume. To create a
+    Multi-Availability Zone volume, specify the configuration type and the
+    standby Availability Zone.
+    """
 
 @dataclass(kw_only=True)
 class LaunchTemplateElasticInferenceAccelerator(_SerdeShape):
@@ -2504,7 +5439,7 @@ class LaunchTemplateElasticInferenceAccelerator(_SerdeShape):
 class LaunchTemplateElasticInferenceAcceleratorDict(TypedDict, total=False):
     """Dictionary form of `LaunchTemplateElasticInferenceAccelerator`."""
 
-    type: Required[str]
+    type: str | None
     """
     The type of elastic inference accelerator. The possible values are
     eia1.medium, eia1.large, and eia1.xlarge.
@@ -3364,6 +6299,29 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecification(_SerdeShape):
     """The type of secondary interface."""
     network_card_index: int | None = ...
     """The index of the network card."""
+    ipv6_addresses: list[LaunchTemplateSecondaryInterfaceIpv6Address] | None = ...
+    """
+    The IPv6 addresses to assign to the secondary interface. This value is
+    returned only for secondary interfaces in `virtual-edge` secondary
+    networks.
+    """
+    ipv6_address_count: int | None = ...
+    """
+    The number of IPv6 addresses to assign to the secondary interface. This
+    value is returned only for secondary interfaces in `virtual-edge`
+    secondary networks.
+    """
+    ena_queue_count: int | None = ...
+    """
+    The number of ENA queues to create for the secondary interface. This
+    value is returned only for secondary interfaces in `virtual-edge`
+    secondary networks.
+    """
+    vlan_mode: str | None = ...
+    """
+    The VLAN mode of the secondary interface. This value is returned only
+    for secondary interfaces in `virtual-edge` secondary networks.
+    """
 
 @dataclass(kw_only=True)
 class LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest(_SerdeShape):
@@ -3396,6 +6354,33 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest(_SerdeShape):
     """The type of secondary interface."""
     network_card_index: int | None = ...
     """The index of the network card."""
+    ipv6_addresses: (
+        list[LaunchTemplateSecondaryInterfaceIpv6AddressRequest] | None
+    ) = ...
+    """
+    The IPv6 addresses to assign to the secondary interface. When you launch
+    an instance from the launch template, the same rules apply as for
+    `Ipv6Addresses` in InstanceSecondaryInterfaceSpecificationRequest.
+    """
+    ipv6_address_count: int | None = ...
+    """
+    The number of IPv6 addresses to assign to the secondary interface. When
+    you launch an instance from the launch template, the same rules apply as
+    for `Ipv6AddressCount` in
+    InstanceSecondaryInterfaceSpecificationRequest.
+    """
+    ena_queue_count: int | None = ...
+    """
+    The number of ENA queues to create for the secondary interface. When you
+    launch an instance from the launch template, the same rules apply as for
+    `EnaQueueCount` in InstanceSecondaryInterfaceSpecificationRequest.
+    """
+    vlan_mode: str | None = ...
+    """
+    The VLAN mode of the secondary interface. When you launch an instance
+    from the launch template, the same rules apply as for `VlanMode` in
+    InstanceSecondaryInterfaceSpecificationRequest.
+    """
 
 class LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestDict(
     TypedDict, total=False
@@ -3430,6 +6415,37 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestDict(
     """The type of secondary interface."""
     network_card_index: int | None
     """The index of the network card."""
+    ipv6_addresses: (
+        Sequence[
+            LaunchTemplateSecondaryInterfaceIpv6AddressRequest
+            | LaunchTemplateSecondaryInterfaceIpv6AddressRequestDict
+        ]
+        | None
+    )
+    """
+    The IPv6 addresses to assign to the secondary interface. When you launch
+    an instance from the launch template, the same rules apply as for
+    `Ipv6Addresses` in InstanceSecondaryInterfaceSpecificationRequest.
+    """
+    ipv6_address_count: int | None
+    """
+    The number of IPv6 addresses to assign to the secondary interface. When
+    you launch an instance from the launch template, the same rules apply as
+    for `Ipv6AddressCount` in
+    InstanceSecondaryInterfaceSpecificationRequest.
+    """
+    ena_queue_count: int | None
+    """
+    The number of ENA queues to create for the secondary interface. When you
+    launch an instance from the launch template, the same rules apply as for
+    `EnaQueueCount` in InstanceSecondaryInterfaceSpecificationRequest.
+    """
+    vlan_mode: str | None
+    """
+    The VLAN mode of the secondary interface. When you launch an instance
+    from the launch template, the same rules apply as for `VlanMode` in
+    InstanceSecondaryInterfaceSpecificationRequest.
+    """
 
 @dataclass(kw_only=True)
 class LaunchTemplateLicenseConfiguration(_SerdeShape):
@@ -3881,6 +6897,32 @@ class LaunchTemplatePrivateDnsNameOptionsRequestDict(TypedDict, total=False):
     Indicates whether to respond to DNS queries for instance hostnames with
     DNS AAAA records.
     """
+
+@dataclass(kw_only=True)
+class LaunchTemplateSecondaryInterfaceIpv6Address(_SerdeShape):
+    """
+    Describes an IPv6 address assigned to a secondary interface in a launch
+    template.
+    """
+
+    ipv6_address: str | None = ...
+    """The IPv6 address."""
+
+@dataclass(kw_only=True)
+class LaunchTemplateSecondaryInterfaceIpv6AddressRequest(_SerdeShape):
+    """
+    Describes an IPv6 address to assign to a secondary interface in a launch
+    template.
+    """
+
+    ipv6_address: str | None = ...
+    """The IPv6 address."""
+
+class LaunchTemplateSecondaryInterfaceIpv6AddressRequestDict(TypedDict, total=False):
+    """Dictionary form of `LaunchTemplateSecondaryInterfaceIpv6AddressRequest`."""
+
+    ipv6_address: str | None
+    """The IPv6 address."""
 
 @dataclass(kw_only=True)
 class LaunchTemplatesMonitoring(_SerdeShape):
@@ -4898,7 +7940,7 @@ class LockSnapshotInput(_SerdeShape):
 class LockSnapshotInputDict(TypedDict, total=False):
     """Dictionary form of `LockSnapshotInput`."""
 
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the snapshot to lock."""
     dry_run: bool | None
     """
@@ -4907,7 +7949,7 @@ class LockSnapshotInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    lock_mode: Required[str]
+    lock_mode: str | None
     """
     The mode in which to lock the snapshot. Specify one of the following:
 
@@ -5350,3589 +8392,4 @@ class MemoryGiBPerVCpuRequestDict(TypedDict, total=False):
     """
     The maximum amount of memory per vCPU, in GiB. To specify no maximum
     limit, omit this parameter.
-    """
-
-@dataclass(kw_only=True)
-class MemoryInfo(_SerdeShape):
-    """Describes the memory for the instance type."""
-
-    size_in_mi_b: int | None = ...
-    """The size of the memory, in MiB."""
-
-@dataclass(kw_only=True)
-class MemoryMiB(_SerdeShape):
-    """The minimum and maximum amount of memory, in MiB."""
-
-    min: int | None = ...
-    """
-    The minimum amount of memory, in MiB. If this parameter is not
-    specified, there is no minimum limit.
-    """
-    max: int | None = ...
-    """
-    The maximum amount of memory, in MiB. If this parameter is not
-    specified, there is no maximum limit.
-    """
-
-class MemoryMiBDict(TypedDict, total=False):
-    """Dictionary form of `MemoryMiB`."""
-
-    min: int | None
-    """
-    The minimum amount of memory, in MiB. If this parameter is not
-    specified, there is no minimum limit.
-    """
-    max: int | None
-    """
-    The maximum amount of memory, in MiB. If this parameter is not
-    specified, there is no maximum limit.
-    """
-
-@dataclass(kw_only=True)
-class MemoryMiBRequest(_SerdeShape):
-    """The minimum and maximum amount of memory, in MiB."""
-
-    min: int | None = ...
-    """
-    The minimum amount of memory, in MiB. To specify no minimum limit,
-    specify `0`.
-    """
-    max: int | None = ...
-    """
-    The maximum amount of memory, in MiB. To specify no maximum limit, omit
-    this parameter.
-    """
-
-class MemoryMiBRequestDict(TypedDict, total=False):
-    """Dictionary form of `MemoryMiBRequest`."""
-
-    min: Required[int]
-    """
-    The minimum amount of memory, in MiB. To specify no minimum limit,
-    specify `0`.
-    """
-    max: int | None
-    """
-    The maximum amount of memory, in MiB. To specify no maximum limit, omit
-    this parameter.
-    """
-
-class MetadataDefaultHttpTokensState(UnknownEnumMixin, StrEnum):
-    OPTIONAL = "optional"
-    REQUIRED = "required"
-    NO_PREFERENCE = "no-preference"
-
-class Metric(UnknownEnumMixin, StrEnum):
-    RESERVATION_TOTAL_CAPACITY_HRS_VCPU = "reservation-total-capacity-hrs-vcpu"
-    RESERVATION_TOTAL_CAPACITY_HRS_INST = "reservation-total-capacity-hrs-inst"
-    RESERVATION_MAX_SIZE_VCPU = "reservation-max-size-vcpu"
-    RESERVATION_MAX_SIZE_INST = "reservation-max-size-inst"
-    RESERVATION_MIN_SIZE_VCPU = "reservation-min-size-vcpu"
-    RESERVATION_MIN_SIZE_INST = "reservation-min-size-inst"
-    RESERVATION_UNUSED_TOTAL_CAPACITY_HRS_VCPU = (
-        "reservation-unused-total-capacity-hrs-vcpu"
-    )
-    RESERVATION_UNUSED_TOTAL_CAPACITY_HRS_INST = (
-        "reservation-unused-total-capacity-hrs-inst"
-    )
-    RESERVATION_UNUSED_TOTAL_ESTIMATED_COST = "reservation-unused-total-estimated-cost"
-    RESERVATION_MAX_UNUSED_SIZE_VCPU = "reservation-max-unused-size-vcpu"
-    RESERVATION_MAX_UNUSED_SIZE_INST = "reservation-max-unused-size-inst"
-    RESERVATION_MIN_UNUSED_SIZE_VCPU = "reservation-min-unused-size-vcpu"
-    RESERVATION_MIN_UNUSED_SIZE_INST = "reservation-min-unused-size-inst"
-    RESERVATION_MAX_UTILIZATION = "reservation-max-utilization"
-    RESERVATION_MIN_UTILIZATION = "reservation-min-utilization"
-    RESERVATION_AVG_UTILIZATION_VCPU = "reservation-avg-utilization-vcpu"
-    RESERVATION_AVG_UTILIZATION_INST = "reservation-avg-utilization-inst"
-    RESERVATION_TOTAL_COUNT = "reservation-total-count"
-    RESERVATION_TOTAL_ESTIMATED_COST = "reservation-total-estimated-cost"
-    RESERVATION_AVG_FUTURE_SIZE_VCPU = "reservation-avg-future-size-vcpu"
-    RESERVATION_AVG_FUTURE_SIZE_INST = "reservation-avg-future-size-inst"
-    RESERVATION_MIN_FUTURE_SIZE_VCPU = "reservation-min-future-size-vcpu"
-    RESERVATION_MIN_FUTURE_SIZE_INST = "reservation-min-future-size-inst"
-    RESERVATION_MAX_FUTURE_SIZE_VCPU = "reservation-max-future-size-vcpu"
-    RESERVATION_MAX_FUTURE_SIZE_INST = "reservation-max-future-size-inst"
-    RESERVATION_AVG_COMMITTED_SIZE_VCPU = "reservation-avg-committed-size-vcpu"
-    RESERVATION_AVG_COMMITTED_SIZE_INST = "reservation-avg-committed-size-inst"
-    RESERVATION_MAX_COMMITTED_SIZE_VCPU = "reservation-max-committed-size-vcpu"
-    RESERVATION_MAX_COMMITTED_SIZE_INST = "reservation-max-committed-size-inst"
-    RESERVATION_MIN_COMMITTED_SIZE_VCPU = "reservation-min-committed-size-vcpu"
-    RESERVATION_MIN_COMMITTED_SIZE_INST = "reservation-min-committed-size-inst"
-    RESERVED_TOTAL_USAGE_HRS_VCPU = "reserved-total-usage-hrs-vcpu"
-    RESERVED_TOTAL_USAGE_HRS_INST = "reserved-total-usage-hrs-inst"
-    RESERVED_TOTAL_ESTIMATED_COST = "reserved-total-estimated-cost"
-    UNRESERVED_TOTAL_USAGE_HRS_VCPU = "unreserved-total-usage-hrs-vcpu"
-    UNRESERVED_TOTAL_USAGE_HRS_INST = "unreserved-total-usage-hrs-inst"
-    UNRESERVED_TOTAL_ESTIMATED_COST = "unreserved-total-estimated-cost"
-    SPOT_TOTAL_USAGE_HRS_VCPU = "spot-total-usage-hrs-vcpu"
-    SPOT_TOTAL_USAGE_HRS_INST = "spot-total-usage-hrs-inst"
-    SPOT_TOTAL_ESTIMATED_COST = "spot-total-estimated-cost"
-    SPOT_AVG_RUN_TIME_BEFORE_INTERRUPTION_INST = (
-        "spot-avg-run-time-before-interruption-inst"
-    )
-    SPOT_MAX_RUN_TIME_BEFORE_INTERRUPTION_INST = (
-        "spot-max-run-time-before-interruption-inst"
-    )
-    SPOT_MIN_RUN_TIME_BEFORE_INTERRUPTION_INST = (
-        "spot-min-run-time-before-interruption-inst"
-    )
-    SPOT_TOTAL_INTERRUPTIONS_INST = "spot-total-interruptions-inst"
-    SPOT_TOTAL_INTERRUPTIONS_VCPU = "spot-total-interruptions-vcpu"
-    SPOT_TOTAL_COUNT_INST = "spot-total-count-inst"
-    SPOT_TOTAL_COUNT_VCPU = "spot-total-count-vcpu"
-    SPOT_INTERRUPTION_RATE_INST = "spot-interruption-rate-inst"
-    SPOT_INTERRUPTION_RATE_VCPU = "spot-interruption-rate-vcpu"
-    CAPACITY_TOTAL_REQUESTED_VCPU = "capacity-total-requested-vcpu"
-    CAPACITY_TOTAL_FULFILLED_VCPU = "capacity-total-fulfilled-vcpu"
-    SPOT_CAPACITY_TOTAL_REQUESTED_VCPU = "spot-capacity-total-requested-vcpu"
-    SPOT_CAPACITY_TOTAL_FULFILLED_VCPU = "spot-capacity-total-fulfilled-vcpu"
-    CAPACITY_REQUEST_FULFILLMENT_RATE = "capacity-request-fulfillment-rate"
-    AVG_INST_AZ_COUNT_PER_REQUESTED_VCPU = "avg-inst-az-count-per-requested-vcpu"
-    INST_AZ_FULFILLMENT_RATE = "inst-az-fulfillment-rate"
-    SPOT_CAPACITY_REQUEST_FULFILLMENT_RATE = "spot-capacity-request-fulfillment-rate"
-    SPOT_AVG_INST_AZ_COUNT_PER_REQUESTED_VCPU = (
-        "spot-avg-inst-az-count-per-requested-vcpu"
-    )
-    SPOT_INST_AZ_FULFILLMENT_RATE = "spot-inst-az-fulfillment-rate"
-
-@dataclass(kw_only=True)
-class MetricCategory(_SerdeShape):
-    """
-    Describes a metric category. A metric category is a set of additional
-    metrics that you can associate with an instance that has detailed
-    monitoring enabled.
-    """
-
-    metric_category_id: str | None = ...
-    """The ID of the metric category."""
-    metrics: list[str] | None = ...
-    """The names of the metrics in the metric category."""
-    tags: list[Tag] | None = ...
-    """Any tags assigned to the metric category."""
-
-@dataclass(kw_only=True)
-class MetricDataResult(_SerdeShape):
-    """
-    Contains a single data point from a capacity metrics query, including
-    the dimension values, timestamp, and metric values for that specific
-    combination.
-    """
-
-    dimension: CapacityManagerDimension | None = ...
-    """
-    The dimension values that identify this specific data point, such as
-    account ID, region, and instance family.
-    """
-    timestamp: datetime | None = ...
-    """
-    The timestamp for this data point, indicating when the capacity usage
-    occurred.
-    """
-    metric_values: list[MetricValue] | None = ...
-    """
-    The metric values and statistics for this data point, containing the
-    actual capacity usage numbers.
-    """
-
-@dataclass(kw_only=True)
-class MetricPoint(_SerdeShape):
-    """
-    Indicates whether the network was healthy or degraded at a particular
-    point. The value is aggregated from the `startDate` to the `endDate`.
-    Currently only `five_minutes` is supported.
-    """
-
-    start_date: datetime | None = ...
-    """
-    The start date for the metric point. The starting date for the metric
-    point. The starting time must be formatted as `yyyy-mm-ddThh:mm:ss`. For
-    example, `2022-06-10T12:00:00.000Z`.
-    """
-    end_date: datetime | None = ...
-    """
-    The end date for the metric point. The ending time must be formatted as
-    `yyyy-mm-ddThh:mm:ss`. For example, `2022-06-12T12:00:00.000Z`.
-    """
-    value: float | None = ...
-    status: str | None = ...
-    """The status of the metric point."""
-
-class MetricType(UnknownEnumMixin, StrEnum):
-    AGGREGATE_LATENCY = "aggregate-latency"
-
-@dataclass(kw_only=True)
-class MetricValue(_SerdeShape):
-    """
-    Represents a single metric value with its associated statistic, such as
-    the sum or average of unused capacity hours.
-    """
-
-    metric: str | None = ...
-    """The name of the metric."""
-    value: float | None = ...
-    """
-    The numerical value of the metric for the specified statistic and time
-    period.
-    """
-
-@dataclass(kw_only=True)
-class ModificationQuoteCurrentConfiguration(_SerdeShape):
-    """
-    Describes the configuration that a Capacity Reservation has at the time
-    a modification quote is generated.
-    """
-
-    instance_count: int | None = ...
-    """The number of instances in the Capacity Reservation."""
-    reservation_state: str | None = ...
-    """The current state of the Capacity Reservation."""
-    start_date: datetime | None = ...
-    """
-    The start date that the Capacity Reservation has before the quoted
-    modification is applied.
-    """
-    original_start_date: datetime | None = ...
-    """
-    The start date that the Capacity Reservation was originally requested
-    with. This value does not change when you push out the start date.
-    """
-
-@dataclass(kw_only=True)
-class ModificationReservationUpdate(_SerdeShape):
-    """
-    Describes the changes that a Capacity Reservation modification quote
-    will apply to a Capacity Reservation.
-    """
-
-    new_commitment_end_date: datetime | None = ...
-    """
-    The date and time at which the commitment duration will expire after the
-    modification, in the ISO8601 format in the UTC time zone
-    (`YYYY-MM-DDThh:mm:ss.sssZ`).
-    """
-    new_start_date: datetime | None = ...
-    """
-    The start date that the Capacity Reservation will have after the
-    modification, in the ISO8601 format in the UTC time zone
-    (`YYYY-MM-DDThh:mm:ss.sssZ`).
-    """
-    new_commitment_duration: int | None = ...
-    """
-    The commitment duration, in seconds, that the Capacity Reservation will
-    have after the modification.
-    """
-
-@dataclass(kw_only=True)
-class ModificationTerms(_SerdeShape):
-    """Describes the terms of a Capacity Reservation modification quote."""
-
-    reservation_update: ModificationReservationUpdate | None = ...
-    """
-    The changes that will be applied to the Capacity Reservation if you
-    accept the modification terms.
-    """
-
-@dataclass(kw_only=True)
-class ModifyAccountVpcEncryptionControlInput(_SerdeShape):
-    """Dataclass for ModifyAccountVpcEncryptionControlInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    mode: str | None = ...
-    """The encryption mode for the account encryption control configuration."""
-    internet_gateway: str | None = ...
-    """
-    Specifies whether to exclude internet gateway resource from
-    account-level encryption enforcement.
-    """
-    egress_only_internet_gateway: str | None = ...
-    """
-    Specifies whether to exclude egress-only internet gateway resource from
-    account-level encryption enforcement.
-    """
-    nat_gateway: str | None = ...
-    """
-    Specifies whether to exclude NAT gateway resource from account-level
-    encryption enforcement.
-    """
-    virtual_private_gateway: str | None = ...
-    """
-    Specifies whether to exclude virtual private gateway resource from
-    account-level encryption enforcement.
-    """
-    vpc_peering: str | None = ...
-    """
-    Specifies whether to exclude VPC peering connection resource from
-    account-level encryption enforcement.
-    """
-    lambda_: str | None = ...
-    """
-    Specifies whether to exclude Lambda service from account-level
-    encryption enforcement.
-    """
-    vpc_lattice: str | None = ...
-    """
-    Specifies whether to exclude VPC Lattice service from account-level
-    encryption enforcement.
-    """
-    elastic_file_system: str | None = ...
-    """
-    Specifies whether to exclude Elastic File System service from
-    account-level encryption enforcement.
-    """
-    global_accelerator: str | None = ...
-    """
-    Specifies whether to exclude Amazon Web Services Global Accelerator from
-    account-level encryption enforcement.
-    """
-    api_gateway_v2: str | None = ...
-    """
-    Specifies whether to exclude Amazon API Gateway V2 from account-level
-    encryption enforcement.
-    """
-
-class ModifyAccountVpcEncryptionControlInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyAccountVpcEncryptionControlInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    mode: str | None
-    """The encryption mode for the account encryption control configuration."""
-    internet_gateway: str | None
-    """
-    Specifies whether to exclude internet gateway resource from
-    account-level encryption enforcement.
-    """
-    egress_only_internet_gateway: str | None
-    """
-    Specifies whether to exclude egress-only internet gateway resource from
-    account-level encryption enforcement.
-    """
-    nat_gateway: str | None
-    """
-    Specifies whether to exclude NAT gateway resource from account-level
-    encryption enforcement.
-    """
-    virtual_private_gateway: str | None
-    """
-    Specifies whether to exclude virtual private gateway resource from
-    account-level encryption enforcement.
-    """
-    vpc_peering: str | None
-    """
-    Specifies whether to exclude VPC peering connection resource from
-    account-level encryption enforcement.
-    """
-    lambda_: str | None
-    """
-    Specifies whether to exclude Lambda service from account-level
-    encryption enforcement.
-    """
-    vpc_lattice: str | None
-    """
-    Specifies whether to exclude VPC Lattice service from account-level
-    encryption enforcement.
-    """
-    elastic_file_system: str | None
-    """
-    Specifies whether to exclude Elastic File System service from
-    account-level encryption enforcement.
-    """
-    global_accelerator: str | None
-    """
-    Specifies whether to exclude Amazon Web Services Global Accelerator from
-    account-level encryption enforcement.
-    """
-    api_gateway_v2: str | None
-    """
-    Specifies whether to exclude Amazon API Gateway V2 from account-level
-    encryption enforcement.
-    """
-
-@dataclass(kw_only=True)
-class ModifyAccountVpcEncryptionControlOutput(_SerdeShape):
-    """Dataclass for ModifyAccountVpcEncryptionControlOutput structure."""
-
-    account_vpc_encryption_control: AccountVpcEncryptionControl | None = ...
-    """
-    Information about the account-level VPC Encryption Control
-    configuration.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyAddressAttributeInput(_SerdeShape):
-    """Dataclass for ModifyAddressAttributeInput structure."""
-
-    allocation_id: str | None = ...
-    """[EC2-VPC] The allocation ID."""
-    domain_name: str | None = ...
-    """The domain name to modify for the IP address."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyAddressAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyAddressAttributeInput`."""
-
-    allocation_id: Required[str]
-    """[EC2-VPC] The allocation ID."""
-    domain_name: str | None
-    """The domain name to modify for the IP address."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyAddressAttributeOutput(_SerdeShape):
-    """Dataclass for ModifyAddressAttributeOutput structure."""
-
-    address: AddressAttribute | None = ...
-    """Information about the Elastic IP address."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyApplicationStatusCheckInput(_SerdeShape):
-    """Dataclass for ModifyApplicationStatusCheckInput structure."""
-
-    application_status_check_id: str | None = ...
-    """The ID of the application status check to modify."""
-    aggregation: str | None = ...
-    """
-    The aggregation setting for the application status check. When set to
-    `included`, the result of this check contributes to the instance-level
-    application status reported by `DescribeApplicationStatus`. When set to
-    `excluded`, the check runs independently and does not affect the
-    instance-level status. Valid values: `included` | `excluded`.
-    """
-    health_check_paths: list[HealthCheckPathRequestObject] | None = ...
-    """The health check paths to use for the application status check."""
-    protocol: str | None = ...
-    """
-    The protocol to use for the health check. Valid values: `http` |
-    `https`.
-    """
-    port: int | None = ...
-    """The port to use for the health check. Valid values: 1 to 65535."""
-    path: str | None = ...
-    """
-    The URL path to use for the health check HTTP request (for example,
-    `/health` or `/status`).
-    """
-    device_index: int | None = ...
-    """
-    The index of the network device to use for the health check. The value
-    must be greater than or equal to 0.
-    """
-    ip_version: str | None = ...
-    """
-    The IP version to use for the health check. Valid values: `ipv4` and
-    `ipv6`.
-    """
-    ip_scope: str | None = ...
-    """The IP scope to use for the health check. Valid value: `private`."""
-    interval: int | None = ...
-    """The interval, in seconds, between health checks. Valid value: 60."""
-    timeout: int | None = ...
-    """
-    The amount of time, in seconds, to wait for a health check response
-    before considering it failed. Valid values: 1 to 30. The value must be
-    less than `Interval`.
-    """
-    failure_threshold: int | None = ...
-    """
-    The number of consecutive failed health checks before the application
-    status is considered impaired. The value must be greater than 0.
-    """
-    success_threshold: int | None = ...
-    """
-    The number of consecutive successful health checks before the
-    application status is considered healthy. The value must be greater than
-    0.
-    """
-    status_code_matcher: str | None = ...
-    """
-    The HTTP status codes that indicate a successful health check response.
-    Specify a comma-separated list of individual status codes or ranges, for
-    example, `200,202,300-399`. For a range, the first value must be less
-    than the second value. Maximum length: 64 characters.
-    """
-    initialization_grace_period_seconds: int | None = ...
-    """
-    The number of seconds to wait before starting health checks after an
-    instance is launched. Valid values: 1 to 600.
-    """
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive identifier that you provide to ensure that the
-    operation completes no more than one time. If you retry a request with
-    the same token, the service ignores the request but does not return an
-    error. For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyApplicationStatusCheckInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyApplicationStatusCheckInput`."""
-
-    application_status_check_id: Required[str]
-    """The ID of the application status check to modify."""
-    aggregation: str | None
-    """
-    The aggregation setting for the application status check. When set to
-    `included`, the result of this check contributes to the instance-level
-    application status reported by `DescribeApplicationStatus`. When set to
-    `excluded`, the check runs independently and does not affect the
-    instance-level status. Valid values: `included` | `excluded`.
-    """
-    health_check_paths: (
-        Sequence[HealthCheckPathRequestObject | HealthCheckPathRequestObjectDict] | None
-    )
-    """The health check paths to use for the application status check."""
-    protocol: str | None
-    """
-    The protocol to use for the health check. Valid values: `http` |
-    `https`.
-    """
-    port: int | None
-    """The port to use for the health check. Valid values: 1 to 65535."""
-    path: str | None
-    """
-    The URL path to use for the health check HTTP request (for example,
-    `/health` or `/status`).
-    """
-    device_index: int | None
-    """
-    The index of the network device to use for the health check. The value
-    must be greater than or equal to 0.
-    """
-    ip_version: str | None
-    """
-    The IP version to use for the health check. Valid values: `ipv4` and
-    `ipv6`.
-    """
-    ip_scope: str | None
-    """The IP scope to use for the health check. Valid value: `private`."""
-    interval: int | None
-    """The interval, in seconds, between health checks. Valid value: 60."""
-    timeout: int | None
-    """
-    The amount of time, in seconds, to wait for a health check response
-    before considering it failed. Valid values: 1 to 30. The value must be
-    less than `Interval`.
-    """
-    failure_threshold: int | None
-    """
-    The number of consecutive failed health checks before the application
-    status is considered impaired. The value must be greater than 0.
-    """
-    success_threshold: int | None
-    """
-    The number of consecutive successful health checks before the
-    application status is considered healthy. The value must be greater than
-    0.
-    """
-    status_code_matcher: str | None
-    """
-    The HTTP status codes that indicate a successful health check response.
-    Specify a comma-separated list of individual status codes or ranges, for
-    example, `200,202,300-399`. For a range, the first value must be less
-    than the second value. Maximum length: 64 characters.
-    """
-    initialization_grace_period_seconds: int | None
-    """
-    The number of seconds to wait before starting health checks after an
-    instance is launched. Valid values: 1 to 600.
-    """
-    client_token: str | None
-    """
-    A unique, case-sensitive identifier that you provide to ensure that the
-    operation completes no more than one time. If you retry a request with
-    the same token, the service ignores the request but does not return an
-    error. For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyApplicationStatusCheckOutput(_SerdeShape):
-    """Dataclass for ModifyApplicationStatusCheckOutput structure."""
-
-    application_status_check: ApplicationStatusCheckResponseObject | None = ...
-    """Information about the modified application status check."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyAvailabilityZoneGroupInput(_SerdeShape):
-    """Dataclass for ModifyAvailabilityZoneGroupInput structure."""
-
-    group_name: str | None = ...
-    """
-    The name of the Availability Zone group, Local Zone group, or Wavelength
-    Zone group.
-    """
-    opt_in_status: str | None = ...
-    """
-    Indicates whether to opt in to the zone group. The only valid value is
-    `opted-in`. You must contact Amazon Web Services Support to opt out of a
-    Local Zone or Wavelength Zone group.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyAvailabilityZoneGroupInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyAvailabilityZoneGroupInput`."""
-
-    group_name: Required[str]
-    """
-    The name of the Availability Zone group, Local Zone group, or Wavelength
-    Zone group.
-    """
-    opt_in_status: Required[str]
-    """
-    Indicates whether to opt in to the zone group. The only valid value is
-    `opted-in`. You must contact Amazon Web Services Support to opt out of a
-    Local Zone or Wavelength Zone group.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyAvailabilityZoneGroupOutput(_SerdeShape):
-    """Dataclass for ModifyAvailabilityZoneGroupOutput structure."""
-
-    return_: bool | None = ...
-    """Is `true` if the request succeeds, and an error otherwise."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-class ModifyAvailabilityZoneOptInStatus(UnknownEnumMixin, StrEnum):
-    OPTED_IN = "opted-in"
-    NOT_OPTED_IN = "not-opted-in"
-
-@dataclass(kw_only=True)
-class ModifyCapacityReservationFleetInput(_SerdeShape):
-    """Dataclass for ModifyCapacityReservationFleetInput structure."""
-
-    capacity_reservation_fleet_id: str | None = ...
-    """The ID of the Capacity Reservation Fleet to modify."""
-    total_target_capacity: int | None = ...
-    """
-    The total number of capacity units to be reserved by the Capacity
-    Reservation Fleet. This value, together with the instance type weights
-    that you assign to each instance type used by the Fleet determine the
-    number of instances for which the Fleet reserves capacity. Both values
-    are based on units that make sense for your workload. For more
-    information, see [Total target
-    capacity](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity)
-    in the *Amazon EC2 User Guide*.
-    """
-    end_date: datetime | None = ...
-    """
-    The date and time at which the Capacity Reservation Fleet expires. When
-    the Capacity Reservation Fleet expires, its state changes to `expired`
-    and all of the Capacity Reservations in the Fleet expire.
-
-    The Capacity Reservation Fleet expires within an hour after the
-    specified time. For example, if you specify `5/31/2019`, `13:30:55`, the
-    Capacity Reservation Fleet is guaranteed to expire between `13:30:55`
-    and `14:30:55` on `5/31/2019`.
-
-    You can't specify **EndDate** and **RemoveEndDate** in the same
-    request.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    remove_end_date: bool | None = ...
-    """
-    Indicates whether to remove the end date from the Capacity Reservation
-    Fleet. If you remove the end date, the Capacity Reservation Fleet does
-    not expire and it remains active until you explicitly cancel it using
-    the **CancelCapacityReservationFleet** action.
-
-    You can't specify **RemoveEndDate** and **EndDate** in the same
-    request.
-    """
-
-class ModifyCapacityReservationFleetInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyCapacityReservationFleetInput`."""
-
-    capacity_reservation_fleet_id: Required[str]
-    """The ID of the Capacity Reservation Fleet to modify."""
-    total_target_capacity: int | None
-    """
-    The total number of capacity units to be reserved by the Capacity
-    Reservation Fleet. This value, together with the instance type weights
-    that you assign to each instance type used by the Fleet determine the
-    number of instances for which the Fleet reserves capacity. Both values
-    are based on units that make sense for your workload. For more
-    information, see [Total target
-    capacity](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity)
-    in the *Amazon EC2 User Guide*.
-    """
-    end_date: datetime | None
-    """
-    The date and time at which the Capacity Reservation Fleet expires. When
-    the Capacity Reservation Fleet expires, its state changes to `expired`
-    and all of the Capacity Reservations in the Fleet expire.
-
-    The Capacity Reservation Fleet expires within an hour after the
-    specified time. For example, if you specify `5/31/2019`, `13:30:55`, the
-    Capacity Reservation Fleet is guaranteed to expire between `13:30:55`
-    and `14:30:55` on `5/31/2019`.
-
-    You can't specify **EndDate** and **RemoveEndDate** in the same
-    request.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    remove_end_date: bool | None
-    """
-    Indicates whether to remove the end date from the Capacity Reservation
-    Fleet. If you remove the end date, the Capacity Reservation Fleet does
-    not expire and it remains active until you explicitly cancel it using
-    the **CancelCapacityReservationFleet** action.
-
-    You can't specify **RemoveEndDate** and **EndDate** in the same
-    request.
-    """
-
-@dataclass(kw_only=True)
-class ModifyCapacityReservationFleetOutput(_SerdeShape):
-    """Dataclass for ModifyCapacityReservationFleetOutput structure."""
-
-    return_: bool | None = ...
-    """Returns `true` if the request succeeds; otherwise, it returns an error."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyCapacityReservationInput(_SerdeShape):
-    """Dataclass for ModifyCapacityReservationInput structure."""
-
-    capacity_reservation_id: str | None = ...
-    """The ID of the Capacity Reservation."""
-    instance_count: int | None = ...
-    """
-    The number of instances for which to reserve capacity. The number of
-    instances can't be increased or decreased by more than `1000` in a
-    single request.
-    """
-    end_date: datetime | None = ...
-    """
-    The date and time at which the Capacity Reservation expires. When a
-    Capacity Reservation expires, the reserved capacity is released and you
-    can no longer launch instances into it. The Capacity Reservation's
-    state changes to `expired` when it reaches its end date and time.
-
-    The Capacity Reservation is cancelled within an hour from the specified
-    time. For example, if you specify 5/31/2019, 13:30:55, the Capacity
-    Reservation is guaranteed to end between 13:30:55 and 14:30:55 on
-    5/31/2019.
-
-    You must provide an `EndDate` value if `EndDateType` is `limited`. Omit
-    `EndDate` if `EndDateType` is `unlimited`.
-    """
-    end_date_type: str | None = ...
-    """
-    Indicates the way in which the Capacity Reservation ends. A Capacity
-    Reservation can have one of the following end types:
-
-    - `unlimited` - The Capacity Reservation remains active until you
-      explicitly cancel it. Do not provide an `EndDate` value if
-      `EndDateType` is `unlimited`.
-
-    - `limited` - The Capacity Reservation expires automatically at a
-      specified date and time. You must provide an `EndDate` value if
-      `EndDateType` is `limited`.
-    """
-    accept: bool | None = ...
-    """
-    Reserved. Capacity Reservations you have created are accepted by
-    default.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    additional_info: str | None = ...
-    """Reserved for future use."""
-    instance_match_criteria: str | None = ...
-    """
-    The matching criteria (instance eligibility) that you want to use in the
-    modified Capacity Reservation. If you change the instance eligibility of
-    an existing Capacity Reservation from `targeted` to `open`, any running
-    instances that match the attributes of the Capacity Reservation, have
-    the `CapacityReservationPreference` set to `open`, and are not yet
-    running in the Capacity Reservation, will automatically use the modified
-    Capacity Reservation.
-
-    To modify the instance eligibility, the Capacity Reservation must be
-    completely idle (zero usage).
-    """
-    accept_modification_terms: bool | None = ...
-    """
-    Indicates that you accept the modification terms of the quote identified
-    by `QuoteId`. To apply a quoted modification, set this parameter to
-    `true`.
-    """
-    start_date: datetime | None = ...
-    """
-    The new start date for the Capacity Reservation, in the ISO8601 format
-    in the UTC time zone (`YYYY-MM-DDThh:mm:ss.sssZ`). Applies to
-    future-dated Capacity Reservations only. Requires a quote from
-    `CreateCapacityReservationDateChangeQuote`; pass the quote ID in
-    `QuoteId` with `AcceptModificationTerms` set to `true`.
-    """
-    quote_id: str | None = ...
-    """
-    The ID of the quote that describes the modification you want to apply.
-    Generate a quote by using `CreateCapacityReservationDateChangeQuote`.
-    The quote must be in the `active` state, and each quote can be used only
-    once.
-    """
-
-class ModifyCapacityReservationInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyCapacityReservationInput`."""
-
-    capacity_reservation_id: Required[str]
-    """The ID of the Capacity Reservation."""
-    instance_count: int | None
-    """
-    The number of instances for which to reserve capacity. The number of
-    instances can't be increased or decreased by more than `1000` in a
-    single request.
-    """
-    end_date: datetime | None
-    """
-    The date and time at which the Capacity Reservation expires. When a
-    Capacity Reservation expires, the reserved capacity is released and you
-    can no longer launch instances into it. The Capacity Reservation's
-    state changes to `expired` when it reaches its end date and time.
-
-    The Capacity Reservation is cancelled within an hour from the specified
-    time. For example, if you specify 5/31/2019, 13:30:55, the Capacity
-    Reservation is guaranteed to end between 13:30:55 and 14:30:55 on
-    5/31/2019.
-
-    You must provide an `EndDate` value if `EndDateType` is `limited`. Omit
-    `EndDate` if `EndDateType` is `unlimited`.
-    """
-    end_date_type: str | None
-    """
-    Indicates the way in which the Capacity Reservation ends. A Capacity
-    Reservation can have one of the following end types:
-
-    - `unlimited` - The Capacity Reservation remains active until you
-      explicitly cancel it. Do not provide an `EndDate` value if
-      `EndDateType` is `unlimited`.
-
-    - `limited` - The Capacity Reservation expires automatically at a
-      specified date and time. You must provide an `EndDate` value if
-      `EndDateType` is `limited`.
-    """
-    accept: bool | None
-    """
-    Reserved. Capacity Reservations you have created are accepted by
-    default.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    additional_info: str | None
-    """Reserved for future use."""
-    instance_match_criteria: str | None
-    """
-    The matching criteria (instance eligibility) that you want to use in the
-    modified Capacity Reservation. If you change the instance eligibility of
-    an existing Capacity Reservation from `targeted` to `open`, any running
-    instances that match the attributes of the Capacity Reservation, have
-    the `CapacityReservationPreference` set to `open`, and are not yet
-    running in the Capacity Reservation, will automatically use the modified
-    Capacity Reservation.
-
-    To modify the instance eligibility, the Capacity Reservation must be
-    completely idle (zero usage).
-    """
-    accept_modification_terms: bool | None
-    """
-    Indicates that you accept the modification terms of the quote identified
-    by `QuoteId`. To apply a quoted modification, set this parameter to
-    `true`.
-    """
-    start_date: datetime | None
-    """
-    The new start date for the Capacity Reservation, in the ISO8601 format
-    in the UTC time zone (`YYYY-MM-DDThh:mm:ss.sssZ`). Applies to
-    future-dated Capacity Reservations only. Requires a quote from
-    `CreateCapacityReservationDateChangeQuote`; pass the quote ID in
-    `QuoteId` with `AcceptModificationTerms` set to `true`.
-    """
-    quote_id: str | None
-    """
-    The ID of the quote that describes the modification you want to apply.
-    Generate a quote by using `CreateCapacityReservationDateChangeQuote`.
-    The quote must be in the `active` state, and each quote can be used only
-    once.
-    """
-
-@dataclass(kw_only=True)
-class ModifyCapacityReservationOutput(_SerdeShape):
-    """Dataclass for ModifyCapacityReservationOutput structure."""
-
-    return_: bool | None = ...
-    """Returns `true` if the request succeeds; otherwise, it returns an error."""
-    adjustment_status: str | None = ...
-    """
-    The status of the requested modification. For a description of each
-    possible value, see the `adjustmentStatus` field of the
-    `CapacityReservation` data type.
-    """
-    adjustment_details: CapacityReservationAdjustmentDetails | None = ...
-    """
-    The configuration that the Capacity Reservation will have after the
-    adjustment is applied.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyClientVpnEndpointAuthorizationPolicyInput(_SerdeShape):
-    """Dataclass for ModifyClientVpnEndpointAuthorizationPolicyInput structure."""
-
-    client_vpn_endpoint_id: str | None = ...
-    """The ID of the Client VPN endpoint."""
-    policy_document: str | None = ...
-    """
-    The authorization policy document, written in the Cedar policy language.
-    This parameter is required when you create the authorization policy for
-    a Client VPN endpoint that does not already have one.
-    """
-    description: str | None = ...
-    """A brief description of the authorization policy."""
-    shadow_mode: str | None = ...
-    """
-    Specifies whether the authorization policy is evaluated in shadow mode.
-    Possible values include:
-
-    - `enabled` - The authorization policy is evaluated and the results are
-      logged, but access is not enforced.
-
-    - `disabled` - The authorization policy is enforced.
-
-    The default value is `disabled`.
-    """
-    client_token: str | None = ...
-    """
-    Unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyClientVpnEndpointAuthorizationPolicyInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyClientVpnEndpointAuthorizationPolicyInput`."""
-
-    client_vpn_endpoint_id: Required[str]
-    """The ID of the Client VPN endpoint."""
-    policy_document: str | None
-    """
-    The authorization policy document, written in the Cedar policy language.
-    This parameter is required when you create the authorization policy for
-    a Client VPN endpoint that does not already have one.
-    """
-    description: str | None
-    """A brief description of the authorization policy."""
-    shadow_mode: str | None
-    """
-    Specifies whether the authorization policy is evaluated in shadow mode.
-    Possible values include:
-
-    - `enabled` - The authorization policy is evaluated and the results are
-      logged, but access is not enforced.
-
-    - `disabled` - The authorization policy is enforced.
-
-    The default value is `disabled`.
-    """
-    client_token: str | None
-    """
-    Unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyClientVpnEndpointAuthorizationPolicyOutput(_SerdeShape):
-    """
-    Dataclass for ModifyClientVpnEndpointAuthorizationPolicyOutput
-    structure.
-    """
-
-    status: str | None = ...
-    """The current state of the authorization policy."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyClientVpnEndpointInput(_SerdeShape):
-    """Dataclass for ModifyClientVpnEndpointInput structure."""
-
-    client_vpn_endpoint_id: str | None = ...
-    """The ID of the Client VPN endpoint to modify."""
-    server_certificate_arn: str | None = ...
-    """
-    The ARN of the server certificate to be used. The server certificate
-    must be provisioned in Certificate Manager (ACM).
-    """
-    connection_log_options: ConnectionLogOptions | None = ...
-    """
-    Information about the client connection logging options.
-
-    If you enable client connection logging, data about client connections
-    is sent to a Cloudwatch Logs log stream. The following information is
-    logged:
-
-    - Client connection requests
-
-    - Client connection results (successful and unsuccessful)
-
-    - Reasons for unsuccessful client connection requests
-
-    - Client connection termination time
-    """
-    dns_servers: DnsServersOptionsModifyStructure | None = ...
-    """
-    Information about the DNS servers to be used by Client VPN connections.
-    A Client VPN endpoint can have up to two DNS servers.
-    """
-    vpn_port: int | None = ...
-    """
-    The port number to assign to the Client VPN endpoint for TCP and UDP
-    traffic.
-
-    Valid Values: `443` | `1194`
-
-    Default Value: `443`
-    """
-    description: str | None = ...
-    """A brief description of the Client VPN endpoint."""
-    split_tunnel: bool | None = ...
-    """
-    Indicates whether the VPN is split-tunnel.
-
-    For information about split-tunnel VPN endpoints, see [Split-tunnel
-    Client VPN
-    endpoint](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/split-tunnel-vpn.html)
-    in the *Client VPN Administrator Guide*.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    security_group_ids: list[str] | None = ...
-    """The IDs of one or more security groups to apply to the target network."""
-    vpc_id: str | None = ...
-    """The ID of the VPC to associate with the Client VPN endpoint."""
-    self_service_portal: str | None = ...
-    """
-    Specify whether to enable the self-service portal for the Client VPN
-    endpoint.
-    """
-    client_connect_options: ClientConnectOptions | None = ...
-    """
-    The options for managing connection authorization for new client
-    connections.
-    """
-    session_timeout_hours: int | None = ...
-    """
-    The maximum VPN session duration time in hours.
-
-    Valid values: `8 | 10 | 12 | 24`
-
-    Default value: `24`
-    """
-    client_login_banner_options: ClientLoginBannerOptions | None = ...
-    """
-    Options for enabling a customizable text banner that will be displayed
-    on Amazon Web Services provided clients when a VPN session is
-    established.
-    """
-    client_route_enforcement_options: ClientRouteEnforcementOptions | None = ...
-    """
-    Client route enforcement is a feature of the Client VPN service that
-    helps enforce administrator defined routes on devices connected through
-    the VPN. T his feature helps improve your security posture by ensuring
-    that network traffic originating from a connected client is not
-    inadvertently sent outside the VPN tunnel.
-
-    Client route enforcement works by monitoring the route table of a
-    connected device for routing policy changes to the VPN connection. If
-    the feature detects any VPN routing policy modifications, it will
-    automatically force an update to the route table, reverting it back to
-    the expected route configurations.
-    """
-    disconnect_on_session_timeout: bool | None = ...
-    """
-    Indicates whether the client VPN session is disconnected after the
-    maximum timeout specified in `sessionTimeoutHours` is reached. If
-    `true`, users are prompted to reconnect client VPN. If `false`, client
-    VPN attempts to reconnect automatically. The default value is `true`.
-    """
-    transit_gateway_configuration: (
-        TransitGatewayConfigurationInputStructure | None
-    ) = ...
-    """
-    The Transit Gateway configuration for the Client VPN endpoint. This
-    option is currently not supported.
-    """
-    device_posture_options: DevicePostureOptions | None = ...
-    """
-    The device posture options for the Client VPN endpoint. Specifying this
-    parameter replaces the entire device posture configuration for the
-    endpoint. To disable device posture and remove all device trust
-    providers, specify `false` for `Enabled`.
-    """
-
-class ModifyClientVpnEndpointInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyClientVpnEndpointInput`."""
-
-    client_vpn_endpoint_id: Required[str]
-    """The ID of the Client VPN endpoint to modify."""
-    server_certificate_arn: str | None
-    """
-    The ARN of the server certificate to be used. The server certificate
-    must be provisioned in Certificate Manager (ACM).
-    """
-    connection_log_options: ConnectionLogOptions | ConnectionLogOptionsDict | None
-    """
-    Information about the client connection logging options.
-
-    If you enable client connection logging, data about client connections
-    is sent to a Cloudwatch Logs log stream. The following information is
-    logged:
-
-    - Client connection requests
-
-    - Client connection results (successful and unsuccessful)
-
-    - Reasons for unsuccessful client connection requests
-
-    - Client connection termination time
-    """
-    dns_servers: (
-        DnsServersOptionsModifyStructure | DnsServersOptionsModifyStructureDict | None
-    )
-    """
-    Information about the DNS servers to be used by Client VPN connections.
-    A Client VPN endpoint can have up to two DNS servers.
-    """
-    vpn_port: int | None
-    """
-    The port number to assign to the Client VPN endpoint for TCP and UDP
-    traffic.
-
-    Valid Values: `443` | `1194`
-
-    Default Value: `443`
-    """
-    description: str | None
-    """A brief description of the Client VPN endpoint."""
-    split_tunnel: bool | None
-    """
-    Indicates whether the VPN is split-tunnel.
-
-    For information about split-tunnel VPN endpoints, see [Split-tunnel
-    Client VPN
-    endpoint](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/split-tunnel-vpn.html)
-    in the *Client VPN Administrator Guide*.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    security_group_ids: Sequence[str] | None
-    """The IDs of one or more security groups to apply to the target network."""
-    vpc_id: str | None
-    """The ID of the VPC to associate with the Client VPN endpoint."""
-    self_service_portal: str | None
-    """
-    Specify whether to enable the self-service portal for the Client VPN
-    endpoint.
-    """
-    client_connect_options: ClientConnectOptions | ClientConnectOptionsDict | None
-    """
-    The options for managing connection authorization for new client
-    connections.
-    """
-    session_timeout_hours: int | None
-    """
-    The maximum VPN session duration time in hours.
-
-    Valid values: `8 | 10 | 12 | 24`
-
-    Default value: `24`
-    """
-    client_login_banner_options: (
-        ClientLoginBannerOptions | ClientLoginBannerOptionsDict | None
-    )
-    """
-    Options for enabling a customizable text banner that will be displayed
-    on Amazon Web Services provided clients when a VPN session is
-    established.
-    """
-    client_route_enforcement_options: (
-        ClientRouteEnforcementOptions | ClientRouteEnforcementOptionsDict | None
-    )
-    """
-    Client route enforcement is a feature of the Client VPN service that
-    helps enforce administrator defined routes on devices connected through
-    the VPN. T his feature helps improve your security posture by ensuring
-    that network traffic originating from a connected client is not
-    inadvertently sent outside the VPN tunnel.
-
-    Client route enforcement works by monitoring the route table of a
-    connected device for routing policy changes to the VPN connection. If
-    the feature detects any VPN routing policy modifications, it will
-    automatically force an update to the route table, reverting it back to
-    the expected route configurations.
-    """
-    disconnect_on_session_timeout: bool | None
-    """
-    Indicates whether the client VPN session is disconnected after the
-    maximum timeout specified in `sessionTimeoutHours` is reached. If
-    `true`, users are prompted to reconnect client VPN. If `false`, client
-    VPN attempts to reconnect automatically. The default value is `true`.
-    """
-    transit_gateway_configuration: (
-        TransitGatewayConfigurationInputStructure
-        | TransitGatewayConfigurationInputStructureDict
-        | None
-    )
-    """
-    The Transit Gateway configuration for the Client VPN endpoint. This
-    option is currently not supported.
-    """
-    device_posture_options: DevicePostureOptions | DevicePostureOptionsDict | None
-    """
-    The device posture options for the Client VPN endpoint. Specifying this
-    parameter replaces the entire device posture configuration for the
-    endpoint. To disable device posture and remove all device trust
-    providers, specify `false` for `Enabled`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyClientVpnEndpointOutput(_SerdeShape):
-    """Dataclass for ModifyClientVpnEndpointOutput structure."""
-
-    return_: bool | None = ...
-    """Returns `true` if the request succeeds; otherwise, it returns an error."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyDefaultCreditSpecificationInput(_SerdeShape):
-    """Dataclass for ModifyDefaultCreditSpecificationInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_family: str | None = ...
-    """The instance family."""
-    cpu_credits: str | None = ...
-    """
-    The credit option for CPU usage of the instance family.
-
-    Valid Values: `standard` | `unlimited`
-    """
-
-class ModifyDefaultCreditSpecificationInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyDefaultCreditSpecificationInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_family: Required[str]
-    """The instance family."""
-    cpu_credits: Required[str]
-    """
-    The credit option for CPU usage of the instance family.
-
-    Valid Values: `standard` | `unlimited`
-    """
-
-@dataclass(kw_only=True)
-class ModifyDefaultCreditSpecificationOutput(_SerdeShape):
-    """Dataclass for ModifyDefaultCreditSpecificationOutput structure."""
-
-    instance_family_credit_specification: InstanceFamilyCreditSpecification | None = ...
-    """The default credit option for CPU usage of the instance family."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyEbsDefaultKmsKeyIdInput(_SerdeShape):
-    """Dataclass for ModifyEbsDefaultKmsKeyIdInput structure."""
-
-    kms_key_id: str | None = ...
-    """
-    The identifier of the KMS key to use for Amazon EBS encryption. If this
-    parameter is not specified, your KMS key for Amazon EBS is used. If
-    `KmsKeyId` is specified, the encrypted state must be `true`.
-
-    You can specify the KMS key using any of the following:
-
-    - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
-    - Key alias. For example, alias/ExampleAlias.
-
-    - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
-    - Alias ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
-
-    Amazon Web Services authenticates the KMS key asynchronously. Therefore,
-    if you specify an ID, alias, or ARN that is not valid, the action can
-    appear to complete, but eventually fails.
-
-    Amazon EBS does not support asymmetric KMS keys.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyEbsDefaultKmsKeyIdInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyEbsDefaultKmsKeyIdInput`."""
-
-    kms_key_id: Required[str]
-    """
-    The identifier of the KMS key to use for Amazon EBS encryption. If this
-    parameter is not specified, your KMS key for Amazon EBS is used. If
-    `KmsKeyId` is specified, the encrypted state must be `true`.
-
-    You can specify the KMS key using any of the following:
-
-    - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
-    - Key alias. For example, alias/ExampleAlias.
-
-    - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
-    - Alias ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
-
-    Amazon Web Services authenticates the KMS key asynchronously. Therefore,
-    if you specify an ID, alias, or ARN that is not valid, the action can
-    appear to complete, but eventually fails.
-
-    Amazon EBS does not support asymmetric KMS keys.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyEbsDefaultKmsKeyIdOutput(_SerdeShape):
-    """Dataclass for ModifyEbsDefaultKmsKeyIdOutput structure."""
-
-    kms_key_id: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the default KMS key for encryption by
-    default.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyFleetInput(_SerdeShape):
-    """Dataclass for ModifyFleetInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    excess_capacity_termination_policy: str | None = ...
-    """
-    Indicates whether running instances should be terminated if the total
-    target capacity of the EC2 Fleet is decreased below the current size of
-    the EC2 Fleet.
-
-    Supported only for fleets of type `maintain`.
-    """
-    launch_template_configs: list[FleetLaunchTemplateConfigRequest] | None = ...
-    """The launch template and overrides."""
-    fleet_id: str | None = ...
-    """The ID of the EC2 Fleet."""
-    target_capacity_specification: TargetCapacitySpecificationRequest | None = ...
-    """The size of the EC2 Fleet."""
-    context: str | None = ...
-    """Reserved."""
-
-class ModifyFleetInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyFleetInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    excess_capacity_termination_policy: str | None
-    """
-    Indicates whether running instances should be terminated if the total
-    target capacity of the EC2 Fleet is decreased below the current size of
-    the EC2 Fleet.
-
-    Supported only for fleets of type `maintain`.
-    """
-    launch_template_configs: (
-        Sequence[
-            FleetLaunchTemplateConfigRequest | FleetLaunchTemplateConfigRequestDict
-        ]
-        | None
-    )
-    """The launch template and overrides."""
-    fleet_id: Required[str]
-    """The ID of the EC2 Fleet."""
-    target_capacity_specification: (
-        TargetCapacitySpecificationRequest
-        | TargetCapacitySpecificationRequestDict
-        | None
-    )
-    """The size of the EC2 Fleet."""
-    context: str | None
-    """Reserved."""
-
-@dataclass(kw_only=True)
-class ModifyFleetOutput(_SerdeShape):
-    """Dataclass for ModifyFleetOutput structure."""
-
-    return_: bool | None = ...
-    """
-    If the request succeeds, the response returns `true`. If the request
-    fails, no response is returned, and instead an error message is
-    returned.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyFpgaImageAttributeInput(_SerdeShape):
-    """Dataclass for ModifyFpgaImageAttributeInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    fpga_image_id: str | None = ...
-    """The ID of the AFI."""
-    attribute: str | None = ...
-    """The name of the attribute."""
-    operation_type: str | None = ...
-    """The operation type."""
-    user_ids: list[str] | None = ...
-    """
-    The Amazon Web Services account IDs. This parameter is valid only when
-    modifying the `loadPermission` attribute.
-    """
-    user_groups: list[str] | None = ...
-    """
-    The user groups. This parameter is valid only when modifying the
-    `loadPermission` attribute.
-    """
-    product_codes: list[str] | None = ...
-    """
-    The product codes. After you add a product code to an AFI, it can't be
-    removed. This parameter is valid only when modifying the `productCodes`
-    attribute.
-    """
-    load_permission: LoadPermissionModifications | None = ...
-    """The load permission for the AFI."""
-    description: str | None = ...
-    """A description for the AFI."""
-    name: str | None = ...
-    """A name for the AFI."""
-
-class ModifyFpgaImageAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyFpgaImageAttributeInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    fpga_image_id: Required[str]
-    """The ID of the AFI."""
-    attribute: str | None
-    """The name of the attribute."""
-    operation_type: str | None
-    """The operation type."""
-    user_ids: Sequence[str] | None
-    """
-    The Amazon Web Services account IDs. This parameter is valid only when
-    modifying the `loadPermission` attribute.
-    """
-    user_groups: Sequence[str] | None
-    """
-    The user groups. This parameter is valid only when modifying the
-    `loadPermission` attribute.
-    """
-    product_codes: Sequence[str] | None
-    """
-    The product codes. After you add a product code to an AFI, it can't be
-    removed. This parameter is valid only when modifying the `productCodes`
-    attribute.
-    """
-    load_permission: (
-        LoadPermissionModifications | LoadPermissionModificationsDict | None
-    )
-    """The load permission for the AFI."""
-    description: str | None
-    """A description for the AFI."""
-    name: str | None
-    """A name for the AFI."""
-
-@dataclass(kw_only=True)
-class ModifyFpgaImageAttributeOutput(_SerdeShape):
-    """Dataclass for ModifyFpgaImageAttributeOutput structure."""
-
-    fpga_image_attribute: FpgaImageAttribute | None = ...
-    """Information about the attribute."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyHostsInput(_SerdeShape):
-    """Dataclass for ModifyHostsInput structure."""
-
-    host_recovery: str | None = ...
-    """
-    Indicates whether to enable or disable host recovery for the Dedicated
-    Host. For more information, see [Host
-    recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-recovery.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    instance_type: str | None = ...
-    """
-    Specifies the instance type to be supported by the Dedicated Host.
-    Specify this parameter to modify a Dedicated Host to support only a
-    specific instance type.
-
-    If you want to modify a Dedicated Host to support multiple instance
-    types in its current instance family, omit this parameter and specify
-    **InstanceFamily** instead. You cannot specify **InstanceType** and
-    **InstanceFamily** in the same request.
-    """
-    instance_family: str | None = ...
-    """
-    Specifies the instance family to be supported by the Dedicated Host.
-    Specify this parameter to modify a Dedicated Host to support multiple
-    instance types within its current instance family.
-
-    If you want to modify a Dedicated Host to support a specific instance
-    type only, omit this parameter and specify **InstanceType** instead. You
-    cannot specify **InstanceFamily** and **InstanceType** in the same
-    request.
-    """
-    host_maintenance: str | None = ...
-    """
-    Indicates whether to enable or disable host maintenance for the
-    Dedicated Host. For more information, see [Host
-    maintenance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-maintenance.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    host_ids: list[str] | None = ...
-    """The IDs of the Dedicated Hosts to modify."""
-    auto_placement: str | None = ...
-    """Specify whether to enable or disable auto-placement."""
-
-class ModifyHostsInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyHostsInput`."""
-
-    host_recovery: str | None
-    """
-    Indicates whether to enable or disable host recovery for the Dedicated
-    Host. For more information, see [Host
-    recovery](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-recovery.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    instance_type: str | None
-    """
-    Specifies the instance type to be supported by the Dedicated Host.
-    Specify this parameter to modify a Dedicated Host to support only a
-    specific instance type.
-
-    If you want to modify a Dedicated Host to support multiple instance
-    types in its current instance family, omit this parameter and specify
-    **InstanceFamily** instead. You cannot specify **InstanceType** and
-    **InstanceFamily** in the same request.
-    """
-    instance_family: str | None
-    """
-    Specifies the instance family to be supported by the Dedicated Host.
-    Specify this parameter to modify a Dedicated Host to support multiple
-    instance types within its current instance family.
-
-    If you want to modify a Dedicated Host to support a specific instance
-    type only, omit this parameter and specify **InstanceType** instead. You
-    cannot specify **InstanceFamily** and **InstanceType** in the same
-    request.
-    """
-    host_maintenance: str | None
-    """
-    Indicates whether to enable or disable host maintenance for the
-    Dedicated Host. For more information, see [Host
-    maintenance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-maintenance.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    host_ids: Required[Sequence[str]]
-    """The IDs of the Dedicated Hosts to modify."""
-    auto_placement: str | None
-    """Specify whether to enable or disable auto-placement."""
-
-@dataclass(kw_only=True)
-class ModifyHostsOutput(_SerdeShape):
-    """Dataclass for ModifyHostsOutput structure."""
-
-    successful: list[str] | None = ...
-    """The IDs of the Dedicated Hosts that were successfully modified."""
-    unsuccessful: list[UnsuccessfulItem] | None = ...
-    """
-    The IDs of the Dedicated Hosts that could not be modified. Check whether
-    the setting you requested can be used.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyIdentityIdFormatInput(_SerdeShape):
-    """Dataclass for ModifyIdentityIdFormatInput structure."""
-
-    resource: str | None = ...
-    """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `route-table` |
-    `route-table-association` | `security-group` | `subnet` |
-    `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
-    | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
-    `vpn-gateway`.
-
-    Alternatively, use the `all-current` option to include all resource
-    types that are currently within their opt-in period for longer IDs.
-    """
-    use_long_ids: bool | None = ...
-    """Indicates whether the resource should use longer IDs (17-character IDs)"""
-    principal_arn: str | None = ...
-    """
-    The ARN of the principal, which can be an IAM user, IAM role, or the
-    root user. Specify `all` to modify the ID format for all IAM users, IAM
-    roles, and the root user of the account.
-    """
-
-class ModifyIdentityIdFormatInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyIdentityIdFormatInput`."""
-
-    resource: Required[str]
-    """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `route-table` |
-    `route-table-association` | `security-group` | `subnet` |
-    `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
-    | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
-    `vpn-gateway`.
-
-    Alternatively, use the `all-current` option to include all resource
-    types that are currently within their opt-in period for longer IDs.
-    """
-    use_long_ids: Required[bool]
-    """Indicates whether the resource should use longer IDs (17-character IDs)"""
-    principal_arn: Required[str]
-    """
-    The ARN of the principal, which can be an IAM user, IAM role, or the
-    root user. Specify `all` to modify the ID format for all IAM users, IAM
-    roles, and the root user of the account.
-    """
-
-@dataclass(kw_only=True)
-class ModifyIdentityIdFormatOutput(_SerdeShape):
-    """Dataclass for ModifyIdentityIdFormatOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyIdFormatInput(_SerdeShape):
-    """Dataclass for ModifyIdFormatInput structure."""
-
-    resource: str | None = ...
-    """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `route-table` |
-    `route-table-association` | `security-group` | `subnet` |
-    `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
-    | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
-    `vpn-gateway`.
-
-    Alternatively, use the `all-current` option to include all resource
-    types that are currently within their opt-in period for longer IDs.
-    """
-    use_long_ids: bool | None = ...
-    """Indicate whether the resource should use longer IDs (17-character IDs)."""
-
-class ModifyIdFormatInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyIdFormatInput`."""
-
-    resource: Required[str]
-    """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `route-table` |
-    `route-table-association` | `security-group` | `subnet` |
-    `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
-    | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
-    `vpn-gateway`.
-
-    Alternatively, use the `all-current` option to include all resource
-    types that are currently within their opt-in period for longer IDs.
-    """
-    use_long_ids: Required[bool]
-    """Indicate whether the resource should use longer IDs (17-character IDs)."""
-
-@dataclass(kw_only=True)
-class ModifyIdFormatOutput(_SerdeShape):
-    """Dataclass for ModifyIdFormatOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyImageAttributeInput(_SerdeShape):
-    """Contains the parameters for ModifyImageAttribute."""
-
-    attribute: str | None = ...
-    """
-    The name of the attribute to modify.
-
-    Valid values: `description` | `imdsSupport` | `launchPermission`
-    """
-    description: AttributeValue | None = ...
-    """A new description for the AMI."""
-    image_id: str | None = ...
-    """The ID of the AMI."""
-    launch_permission: LaunchPermissionModifications | None = ...
-    """A new launch permission for the AMI."""
-    operation_type: str | None = ...
-    """
-    The operation type. This parameter can be used only when the `Attribute`
-    parameter is `launchPermission`.
-    """
-    product_codes: list[str] | None = ...
-    """Not supported."""
-    user_groups: list[str] | None = ...
-    """
-    The user groups. This parameter can be used only when the `Attribute`
-    parameter is `launchPermission`.
-    """
-    user_ids: list[str] | None = ...
-    """
-    The Amazon Web Services account IDs. This parameter can be used only
-    when the `Attribute` parameter is `launchPermission`.
-    """
-    value: str | None = ...
-    """
-    The value of the attribute being modified. This parameter can be used
-    only when the `Attribute` parameter is `description` or `imdsSupport`.
-    """
-    organization_arns: list[str] | None = ...
-    """
-    The Amazon Resource Name (ARN) of an organization. This parameter can be
-    used only when the `Attribute` parameter is `launchPermission`.
-    """
-    organizational_unit_arns: list[str] | None = ...
-    """
-    The Amazon Resource Name (ARN) of an organizational unit (OU). This
-    parameter can be used only when the `Attribute` parameter is
-    `launchPermission`.
-    """
-    imds_support: AttributeValue | None = ...
-    """
-    Set to `v2.0` to indicate that IMDSv2 is specified in the AMI. Instances
-    launched from this AMI will have `HttpTokens` automatically set to
-    `required` so that, by default, the instance requires that IMDSv2 is
-    used when requesting instance metadata. In addition,
-    `HttpPutResponseHopLimit` is set to `2`. For more information, see
-    [Configure the
-    AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html#configure-IMDS-new-instances-ami-configuration)
-    in the *Amazon EC2 User Guide*.
-
-    Warning:
-        Do not use this parameter unless your AMI software supports IMDSv2.
-        After you set the value to `v2.0`, you can't undo it. The only way to
-        "reset" your AMI is to create a new AMI from the underlying snapshot.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyImageAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyImageAttributeInput`."""
-
-    attribute: str | None
-    """
-    The name of the attribute to modify.
-
-    Valid values: `description` | `imdsSupport` | `launchPermission`
-    """
-    description: AttributeValue | AttributeValueDict | None
-    """A new description for the AMI."""
-    image_id: Required[str]
-    """The ID of the AMI."""
-    launch_permission: (
-        LaunchPermissionModifications | LaunchPermissionModificationsDict | None
-    )
-    """A new launch permission for the AMI."""
-    operation_type: str | None
-    """
-    The operation type. This parameter can be used only when the `Attribute`
-    parameter is `launchPermission`.
-    """
-    product_codes: Sequence[str] | None
-    """Not supported."""
-    user_groups: Sequence[str] | None
-    """
-    The user groups. This parameter can be used only when the `Attribute`
-    parameter is `launchPermission`.
-    """
-    user_ids: Sequence[str] | None
-    """
-    The Amazon Web Services account IDs. This parameter can be used only
-    when the `Attribute` parameter is `launchPermission`.
-    """
-    value: str | None
-    """
-    The value of the attribute being modified. This parameter can be used
-    only when the `Attribute` parameter is `description` or `imdsSupport`.
-    """
-    organization_arns: Sequence[str] | None
-    """
-    The Amazon Resource Name (ARN) of an organization. This parameter can be
-    used only when the `Attribute` parameter is `launchPermission`.
-    """
-    organizational_unit_arns: Sequence[str] | None
-    """
-    The Amazon Resource Name (ARN) of an organizational unit (OU). This
-    parameter can be used only when the `Attribute` parameter is
-    `launchPermission`.
-    """
-    imds_support: AttributeValue | AttributeValueDict | None
-    """
-    Set to `v2.0` to indicate that IMDSv2 is specified in the AMI. Instances
-    launched from this AMI will have `HttpTokens` automatically set to
-    `required` so that, by default, the instance requires that IMDSv2 is
-    used when requesting instance metadata. In addition,
-    `HttpPutResponseHopLimit` is set to `2`. For more information, see
-    [Configure the
-    AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html#configure-IMDS-new-instances-ami-configuration)
-    in the *Amazon EC2 User Guide*.
-
-    Warning:
-        Do not use this parameter unless your AMI software supports IMDSv2.
-        After you set the value to `v2.0`, you can't undo it. The only way to
-        "reset" your AMI is to create a new AMI from the underlying snapshot.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyImageAttributeOutput(_SerdeShape):
-    """Dataclass for ModifyImageAttributeOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceAttributeInput(_SerdeShape):
-    """Dataclass for ModifyInstanceAttributeInput structure."""
-
-    source_dest_check: AttributeBooleanValue | None = ...
-    """
-    Enable or disable source/destination checks, which ensure that the
-    instance is either the source or the destination of any traffic that it
-    receives. If the value is `true`, source/destination checks are enabled;
-    otherwise, they are disabled. The default value is `true`. You must
-    disable source/destination checks if the instance runs services such as
-    network address translation, routing, or firewalls.
-    """
-    enclave_options: EnclaveOptionsRequest | None = ...
-    """
-    Enables or disables the instance for Amazon Web Services Nitro Enclaves.
-    For more information, see the [Amazon Web Services Nitro Enclaves User
-    Guide](https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html).
-    """
-    disable_api_stop: AttributeBooleanValue | None = ...
-    """
-    Indicates whether an instance is enabled for stop protection. For more
-    information, see [Enable stop protection for your
-    instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html).
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_id: str | None = ...
-    """The ID of the instance."""
-    attribute: str | None = ...
-    """
-    The name of the attribute to modify.
-
-    Note:
-        When changing the instance type: If the original instance type is
-        configured for configurable bandwidth, and the desired instance type
-        doesn't support configurable bandwidth, first set the existing
-        bandwidth configuration to `default` using the
-        ModifyInstanceNetworkPerformanceOptions operation.
-    Warning:
-        You can modify the following attributes only: `disableApiTermination` |
-        `instanceType` | `kernel` | `ramdisk` |
-        `instanceInitiatedShutdownBehavior` | `blockDeviceMapping` |
-        `userData` | `sourceDestCheck` | `groupSet` | `ebsOptimized` |
-        `sriovNetSupport` | `enaSupport` | `nvmeSupport` | `disableApiStop`
-        | `enclaveOptions`
-    """
-    value: str | None = ...
-    """
-    A new value for the attribute. Use only with the `kernel`, `ramdisk`,
-    `userData`, `disableApiTermination`, or
-    `instanceInitiatedShutdownBehavior` attribute.
-    """
-    block_device_mappings: list[InstanceBlockDeviceMappingSpecification] | None = ...
-    """
-    Modifies the `DeleteOnTermination` attribute for volumes that are
-    currently attached. The volume must be owned by the caller. If no value
-    is specified for `DeleteOnTermination`, the default is `true` and the
-    volume is deleted when the instance is terminated. You can't modify the
-    `DeleteOnTermination` attribute for volumes that are attached to Amazon
-    Web Services-managed resources.
-
-    To add instance store volumes to an Amazon EBS-backed instance, you must
-    add them when you launch the instance. For more information, see [Update
-    the block device mapping when launching an
-    instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html#Using_OverridingAMIBDM)
-    in the *Amazon EC2 User Guide*.
-    """
-    disable_api_termination: AttributeBooleanValue | None = ...
-    """
-    Enable or disable termination protection for the instance. If the value
-    is `true`, you can't terminate the instance using the Amazon EC2
-    console, command line interface, or API. You can't enable termination
-    protection for Spot Instances.
-    """
-    instance_type: AttributeValue | None = ...
-    """
-    Changes the instance type to the specified value. For more information,
-    see [Instance
-    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-    in the *Amazon EC2 User Guide*. If the instance type is not valid, the
-    error returned is `InvalidInstanceAttributeValue`.
-    """
-    kernel: AttributeValue | None = ...
-    """
-    Changes the instance's kernel to the specified value. We recommend that
-    you use PV-GRUB instead of kernels and RAM disks. For more information,
-    see
-    [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html).
-    """
-    ramdisk: AttributeValue | None = ...
-    """
-    Changes the instance's RAM disk to the specified value. We recommend
-    that you use PV-GRUB instead of kernels and RAM disks. For more
-    information, see
-    [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html).
-    """
-    user_data: SecureBlobAttributeValue | None = ...
-    """
-    Changes the instance's user data to the specified value. User data must
-    be base64-encoded. Depending on the tool or SDK that you're using, the
-    base64-encoding might be performed for you. For more information, see
-    [Work with instance user
-    data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-add-user-data.html).
-    """
-    instance_initiated_shutdown_behavior: AttributeValue | None = ...
-    """
-    Specifies whether an instance stops or terminates when you initiate
-    shutdown from the instance (using the operating system command for
-    system shutdown).
-    """
-    groups: list[str] | None = ...
-    """
-    Replaces the security groups of the instance with the specified security
-    groups. You must specify the ID of at least one security group, even if
-    it's just the default security group for the VPC.
-    """
-    ebs_optimized: AttributeBooleanValue | None = ...
-    """
-    Specifies whether the instance is optimized for Amazon EBS I/O. This
-    optimization provides dedicated throughput to Amazon EBS and an
-    optimized configuration stack to provide optimal EBS I/O performance.
-    This optimization isn't available with all instance types. Additional
-    usage charges apply when using an EBS Optimized instance.
-    """
-    sriov_net_support: AttributeValue | None = ...
-    """
-    Set to `simple` to enable enhanced networking with the Intel 82599
-    Virtual Function interface for the instance.
-
-    There is no way to disable enhanced networking with the Intel 82599
-    Virtual Function interface at this time.
-
-    This option is supported only for HVM instances. Specifying this option
-    with a PV instance can make it unreachable.
-    """
-    ena_support: AttributeBooleanValue | None = ...
-    """
-    Set to `true` to enable enhanced networking with ENA for the instance.
-
-    This option is supported only for HVM instances. Specifying this option
-    with a PV instance can make it unreachable.
-    """
-
-class ModifyInstanceAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceAttributeInput`."""
-
-    source_dest_check: AttributeBooleanValue | AttributeBooleanValueDict | None
-    """
-    Enable or disable source/destination checks, which ensure that the
-    instance is either the source or the destination of any traffic that it
-    receives. If the value is `true`, source/destination checks are enabled;
-    otherwise, they are disabled. The default value is `true`. You must
-    disable source/destination checks if the instance runs services such as
-    network address translation, routing, or firewalls.
-    """
-    enclave_options: EnclaveOptionsRequest | EnclaveOptionsRequestDict | None
-    """
-    Enables or disables the instance for Amazon Web Services Nitro Enclaves.
-    For more information, see the [Amazon Web Services Nitro Enclaves User
-    Guide](https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html).
-    """
-    disable_api_stop: AttributeBooleanValue | AttributeBooleanValueDict | None
-    """
-    Indicates whether an instance is enabled for stop protection. For more
-    information, see [Enable stop protection for your
-    instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-stop-protection.html).
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_id: Required[str]
-    """The ID of the instance."""
-    attribute: str | None
-    """
-    The name of the attribute to modify.
-
-    Note:
-        When changing the instance type: If the original instance type is
-        configured for configurable bandwidth, and the desired instance type
-        doesn't support configurable bandwidth, first set the existing
-        bandwidth configuration to `default` using the
-        ModifyInstanceNetworkPerformanceOptions operation.
-    Warning:
-        You can modify the following attributes only: `disableApiTermination` |
-        `instanceType` | `kernel` | `ramdisk` |
-        `instanceInitiatedShutdownBehavior` | `blockDeviceMapping` |
-        `userData` | `sourceDestCheck` | `groupSet` | `ebsOptimized` |
-        `sriovNetSupport` | `enaSupport` | `nvmeSupport` | `disableApiStop`
-        | `enclaveOptions`
-    """
-    value: str | None
-    """
-    A new value for the attribute. Use only with the `kernel`, `ramdisk`,
-    `userData`, `disableApiTermination`, or
-    `instanceInitiatedShutdownBehavior` attribute.
-    """
-    block_device_mappings: (
-        Sequence[
-            InstanceBlockDeviceMappingSpecification
-            | InstanceBlockDeviceMappingSpecificationDict
-        ]
-        | None
-    )
-    """
-    Modifies the `DeleteOnTermination` attribute for volumes that are
-    currently attached. The volume must be owned by the caller. If no value
-    is specified for `DeleteOnTermination`, the default is `true` and the
-    volume is deleted when the instance is terminated. You can't modify the
-    `DeleteOnTermination` attribute for volumes that are attached to Amazon
-    Web Services-managed resources.
-
-    To add instance store volumes to an Amazon EBS-backed instance, you must
-    add them when you launch the instance. For more information, see [Update
-    the block device mapping when launching an
-    instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html#Using_OverridingAMIBDM)
-    in the *Amazon EC2 User Guide*.
-    """
-    disable_api_termination: AttributeBooleanValue | AttributeBooleanValueDict | None
-    """
-    Enable or disable termination protection for the instance. If the value
-    is `true`, you can't terminate the instance using the Amazon EC2
-    console, command line interface, or API. You can't enable termination
-    protection for Spot Instances.
-    """
-    instance_type: AttributeValue | AttributeValueDict | None
-    """
-    Changes the instance type to the specified value. For more information,
-    see [Instance
-    types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
-    in the *Amazon EC2 User Guide*. If the instance type is not valid, the
-    error returned is `InvalidInstanceAttributeValue`.
-    """
-    kernel: AttributeValue | AttributeValueDict | None
-    """
-    Changes the instance's kernel to the specified value. We recommend that
-    you use PV-GRUB instead of kernels and RAM disks. For more information,
-    see
-    [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html).
-    """
-    ramdisk: AttributeValue | AttributeValueDict | None
-    """
-    Changes the instance's RAM disk to the specified value. We recommend
-    that you use PV-GRUB instead of kernels and RAM disks. For more
-    information, see
-    [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedKernels.html).
-    """
-    user_data: SecureBlobAttributeValue | SecureBlobAttributeValueDict | None
-    """
-    Changes the instance's user data to the specified value. User data must
-    be base64-encoded. Depending on the tool or SDK that you're using, the
-    base64-encoding might be performed for you. For more information, see
-    [Work with instance user
-    data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-add-user-data.html).
-    """
-    instance_initiated_shutdown_behavior: AttributeValue | AttributeValueDict | None
-    """
-    Specifies whether an instance stops or terminates when you initiate
-    shutdown from the instance (using the operating system command for
-    system shutdown).
-    """
-    groups: Sequence[str] | None
-    """
-    Replaces the security groups of the instance with the specified security
-    groups. You must specify the ID of at least one security group, even if
-    it's just the default security group for the VPC.
-    """
-    ebs_optimized: AttributeBooleanValue | AttributeBooleanValueDict | None
-    """
-    Specifies whether the instance is optimized for Amazon EBS I/O. This
-    optimization provides dedicated throughput to Amazon EBS and an
-    optimized configuration stack to provide optimal EBS I/O performance.
-    This optimization isn't available with all instance types. Additional
-    usage charges apply when using an EBS Optimized instance.
-    """
-    sriov_net_support: AttributeValue | AttributeValueDict | None
-    """
-    Set to `simple` to enable enhanced networking with the Intel 82599
-    Virtual Function interface for the instance.
-
-    There is no way to disable enhanced networking with the Intel 82599
-    Virtual Function interface at this time.
-
-    This option is supported only for HVM instances. Specifying this option
-    with a PV instance can make it unreachable.
-    """
-    ena_support: AttributeBooleanValue | AttributeBooleanValueDict | None
-    """
-    Set to `true` to enable enhanced networking with ENA for the instance.
-
-    This option is supported only for HVM instances. Specifying this option
-    with a PV instance can make it unreachable.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceAttributeOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceAttributeOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceCapacityReservationAttributesInput(_SerdeShape):
-    """
-    Dataclass for ModifyInstanceCapacityReservationAttributesInput
-    structure.
-    """
-
-    instance_id: str | None = ...
-    """The ID of the instance to be modified."""
-    capacity_reservation_specification: CapacityReservationSpecification | None = ...
-    """Information about the Capacity Reservation targeting option."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyInstanceCapacityReservationAttributesInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceCapacityReservationAttributesInput`."""
-
-    instance_id: Required[str]
-    """The ID of the instance to be modified."""
-    capacity_reservation_specification: Required[
-        CapacityReservationSpecification | CapacityReservationSpecificationDict
-    ]
-    """Information about the Capacity Reservation targeting option."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceCapacityReservationAttributesOutput(_SerdeShape):
-    """
-    Dataclass for ModifyInstanceCapacityReservationAttributesOutput
-    structure.
-    """
-
-    return_: bool | None = ...
-    """Returns `true` if the request succeeds; otherwise, it returns an error."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceConnectEndpointInput(_SerdeShape):
-    """Dataclass for ModifyInstanceConnectEndpointInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_connect_endpoint_id: str | None = ...
-    """The ID of the EC2 Instance Connect Endpoint to modify."""
-    ip_address_type: str | None = ...
-    """
-    The new IP address type for the EC2 Instance Connect Endpoint.
-
-    Note:
-        `PreserveClientIp` is only supported on IPv4 EC2 Instance Connect
-        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType` must
-        be `ipv4`.
-    """
-    security_group_ids: list[str] | None = ...
-    """
-    Changes the security groups for the EC2 Instance Connect Endpoint. The
-    new set of groups you specify replaces the current set. You must specify
-    at least one group, even if it's just the default security group in the
-    VPC. You must specify the ID of the security group, not the name.
-    """
-    preserve_client_ip: bool | None = ...
-    """
-    Indicates whether the client IP address is preserved as the source when
-    you connect to a resource. The following are the possible values.
-
-    - `true` - Use the IP address of the client. Your instance must have an
-      IPv4 address.
-
-    - `false` - Use the IP address of the network interface.
-    """
-
-class ModifyInstanceConnectEndpointInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceConnectEndpointInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_connect_endpoint_id: Required[str]
-    """The ID of the EC2 Instance Connect Endpoint to modify."""
-    ip_address_type: str | None
-    """
-    The new IP address type for the EC2 Instance Connect Endpoint.
-
-    Note:
-        `PreserveClientIp` is only supported on IPv4 EC2 Instance Connect
-        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType` must
-        be `ipv4`.
-    """
-    security_group_ids: Sequence[str] | None
-    """
-    Changes the security groups for the EC2 Instance Connect Endpoint. The
-    new set of groups you specify replaces the current set. You must specify
-    at least one group, even if it's just the default security group in the
-    VPC. You must specify the ID of the security group, not the name.
-    """
-    preserve_client_ip: bool | None
-    """
-    Indicates whether the client IP address is preserved as the source when
-    you connect to a resource. The following are the possible values.
-
-    - `true` - Use the IP address of the client. Your instance must have an
-      IPv4 address.
-
-    - `false` - Use the IP address of the network interface.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceConnectEndpointOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceConnectEndpointOutput structure."""
-
-    return_: bool | None = ...
-    """Is `true` if the request succeeds and an error otherwise."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceCpuOptionsInput(_SerdeShape):
-    """Dataclass for ModifyInstanceCpuOptionsInput structure."""
-
-    instance_id: str | None = ...
-    """The ID of the instance to update."""
-    core_count: int | None = ...
-    """The number of CPU cores to activate for the specified instance."""
-    threads_per_core: int | None = ...
-    """The number of threads to run for each CPU core."""
-    nested_virtualization: str | None = ...
-    """
-    Indicates whether to enable or disable nested virtualization for the
-    instance. When nested virtualization is enabled, Virtual Secure Mode
-    (VSM) is automatically disabled for the instance.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyInstanceCpuOptionsInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceCpuOptionsInput`."""
-
-    instance_id: Required[str]
-    """The ID of the instance to update."""
-    core_count: int | None
-    """The number of CPU cores to activate for the specified instance."""
-    threads_per_core: int | None
-    """The number of threads to run for each CPU core."""
-    nested_virtualization: str | None
-    """
-    Indicates whether to enable or disable nested virtualization for the
-    instance. When nested virtualization is enabled, Virtual Secure Mode
-    (VSM) is automatically disabled for the instance.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceCpuOptionsOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceCpuOptionsOutput structure."""
-
-    instance_id: str | None = ...
-    """The ID of the instance that was updated."""
-    core_count: int | None = ...
-    """
-    The number of CPU cores that are running for the specified instance
-    after the update.
-    """
-    threads_per_core: int | None = ...
-    """
-    The number of threads that are running per CPU core for the specified
-    instance after the update.
-    """
-    nested_virtualization: str | None = ...
-    """Indicates whether nested virtualization has been enabled or disabled."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceCreditSpecificationInput(_SerdeShape):
-    """Dataclass for ModifyInstanceCreditSpecificationInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    client_token: str | None = ...
-    """
-    A unique, case-sensitive token that you provide to ensure idempotency of
-    your modification request. For more information, see [Ensuring
-    Idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-    """
-    instance_credit_specifications: (
-        list[InstanceCreditSpecificationRequest] | None
-    ) = ...
-    """Information about the credit option for CPU usage."""
-
-class ModifyInstanceCreditSpecificationInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceCreditSpecificationInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    client_token: str | None
-    """
-    A unique, case-sensitive token that you provide to ensure idempotency of
-    your modification request. For more information, see [Ensuring
-    Idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
-    """
-    instance_credit_specifications: Required[
-        Sequence[
-            InstanceCreditSpecificationRequest | InstanceCreditSpecificationRequestDict
-        ]
-    ]
-    """Information about the credit option for CPU usage."""
-
-@dataclass(kw_only=True)
-class ModifyInstanceCreditSpecificationOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceCreditSpecificationOutput structure."""
-
-    successful_instance_credit_specifications: (
-        list[SuccessfulInstanceCreditSpecificationItem] | None
-    ) = ...
-    """
-    Information about the instances whose credit option for CPU usage was
-    successfully modified.
-    """
-    unsuccessful_instance_credit_specifications: (
-        list[UnsuccessfulInstanceCreditSpecificationItem] | None
-    ) = ...
-    """
-    Information about the instances whose credit option for CPU usage was
-    not modified.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceEventStartTimeInput(_SerdeShape):
-    """Dataclass for ModifyInstanceEventStartTimeInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_id: str | None = ...
-    """The ID of the instance with the scheduled event."""
-    instance_event_id: str | None = ...
-    """The ID of the event whose date and time you are modifying."""
-    not_before: datetime | None = ...
-    """The new date and time when the event will take place."""
-
-class ModifyInstanceEventStartTimeInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceEventStartTimeInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_id: Required[str]
-    """The ID of the instance with the scheduled event."""
-    instance_event_id: Required[str]
-    """The ID of the event whose date and time you are modifying."""
-    not_before: Required[datetime]
-    """The new date and time when the event will take place."""
-
-@dataclass(kw_only=True)
-class ModifyInstanceEventStartTimeOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceEventStartTimeOutput structure."""
-
-    event: InstanceStatusEvent | None = ...
-    """Information about the event."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceEventWindowInput(_SerdeShape):
-    """Dataclass for ModifyInstanceEventWindowInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    name: str | None = ...
-    """The name of the event window."""
-    instance_event_window_id: str | None = ...
-    """The ID of the event window."""
-    time_ranges: list[InstanceEventWindowTimeRangeRequest] | None = ...
-    """The time ranges of the event window."""
-    cron_expression: str | None = ...
-    """
-    The cron expression of the event window, for example,
-    `* 0-4,20-23 * * 1,5`.
-
-    Constraints:
-
-    - Only hour and day of the week values are supported.
-
-    - For day of the week values, you can specify either integers `0`
-      through `6`, or alternative single values `SUN` through `SAT`.
-
-    - The minute, month, and year must be specified by `*`.
-
-    - The hour value must be one or a multiple range, for example, `0-4` or
-      `0-4,20-23`.
-
-    - Each hour range must be >= 2 hours, for example, `0-2` or `20-23`.
-
-    - The event window must be >= 4 hours. The combined total time ranges
-      in the event window must be >= 4 hours.
-
-    For more information about cron expressions, see
-    [cron](https://en.wikipedia.org/wiki/Cron) on the *Wikipedia website*.
-    """
-
-class ModifyInstanceEventWindowInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceEventWindowInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    name: str | None
-    """The name of the event window."""
-    instance_event_window_id: Required[str]
-    """The ID of the event window."""
-    time_ranges: (
-        Sequence[
-            InstanceEventWindowTimeRangeRequest
-            | InstanceEventWindowTimeRangeRequestDict
-        ]
-        | None
-    )
-    """The time ranges of the event window."""
-    cron_expression: str | None
-    """
-    The cron expression of the event window, for example,
-    `* 0-4,20-23 * * 1,5`.
-
-    Constraints:
-
-    - Only hour and day of the week values are supported.
-
-    - For day of the week values, you can specify either integers `0`
-      through `6`, or alternative single values `SUN` through `SAT`.
-
-    - The minute, month, and year must be specified by `*`.
-
-    - The hour value must be one or a multiple range, for example, `0-4` or
-      `0-4,20-23`.
-
-    - Each hour range must be >= 2 hours, for example, `0-2` or `20-23`.
-
-    - The event window must be >= 4 hours. The combined total time ranges
-      in the event window must be >= 4 hours.
-
-    For more information about cron expressions, see
-    [cron](https://en.wikipedia.org/wiki/Cron) on the *Wikipedia website*.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceEventWindowOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceEventWindowOutput structure."""
-
-    instance_event_window: InstanceEventWindow | None = ...
-    """Information about the event window."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceMaintenanceOptionsInput(_SerdeShape):
-    """Dataclass for ModifyInstanceMaintenanceOptionsInput structure."""
-
-    instance_id: str | None = ...
-    """The ID of the instance."""
-    auto_recovery: str | None = ...
-    """
-    Disables the automatic recovery behavior of your instance or sets it to
-    default.
-    """
-    reboot_migration: str | None = ...
-    """
-    Specifies whether to attempt reboot migration during a user-initiated
-    reboot of an instance that has a scheduled `system-reboot` event:
-
-    - `default` - Amazon EC2 attempts to migrate the instance to new
-      hardware (reboot migration). If successful, the `system-reboot` event
-      is cleared. If unsuccessful, an in-place reboot occurs and the event
-      remains scheduled.
-
-    - `disabled` - Amazon EC2 keeps the instance on the same hardware
-      (in-place reboot). The `system-reboot` event remains scheduled.
-
-    This setting only applies to supported instances that have a scheduled
-    reboot event. For more information, see [Enable or disable reboot
-    migration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/schedevents_actions_reboot.html#reboot-migration)
-    in the *Amazon EC2 User Guide*.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyInstanceMaintenanceOptionsInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceMaintenanceOptionsInput`."""
-
-    instance_id: Required[str]
-    """The ID of the instance."""
-    auto_recovery: str | None
-    """
-    Disables the automatic recovery behavior of your instance or sets it to
-    default.
-    """
-    reboot_migration: str | None
-    """
-    Specifies whether to attempt reboot migration during a user-initiated
-    reboot of an instance that has a scheduled `system-reboot` event:
-
-    - `default` - Amazon EC2 attempts to migrate the instance to new
-      hardware (reboot migration). If successful, the `system-reboot` event
-      is cleared. If unsuccessful, an in-place reboot occurs and the event
-      remains scheduled.
-
-    - `disabled` - Amazon EC2 keeps the instance on the same hardware
-      (in-place reboot). The `system-reboot` event remains scheduled.
-
-    This setting only applies to supported instances that have a scheduled
-    reboot event. For more information, see [Enable or disable reboot
-    migration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/schedevents_actions_reboot.html#reboot-migration)
-    in the *Amazon EC2 User Guide*.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceMaintenanceOptionsOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceMaintenanceOptionsOutput structure."""
-
-    instance_id: str | None = ...
-    """The ID of the instance."""
-    auto_recovery: str | None = ...
-    """
-    Provides information on the current automatic recovery behavior of your
-    instance.
-    """
-    reboot_migration: str | None = ...
-    """
-    Specifies whether to attempt reboot migration during a user-initiated
-    reboot of an instance that has a scheduled `system-reboot` event:
-
-    - `default` - Amazon EC2 attempts to migrate the instance to new
-      hardware (reboot migration). If successful, the `system-reboot` event
-      is cleared. If unsuccessful, an in-place reboot occurs and the event
-      remains scheduled.
-
-    - `disabled` - Amazon EC2 keeps the instance on the same hardware
-      (in-place reboot). The `system-reboot` event remains scheduled.
-
-    This setting only applies to supported instances that have a scheduled
-    reboot event. For more information, see [Enable or disable reboot
-    migration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/schedevents_actions_reboot.html#reboot-migration)
-    in the *Amazon EC2 User Guide*.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceMetadataDefaultsInput(_SerdeShape):
-    """Dataclass for ModifyInstanceMetadataDefaultsInput structure."""
-
-    http_tokens: str | None = ...
-    """
-    Indicates whether IMDSv2 is required.
-
-    - `optional` -- IMDSv2 is optional, which means that you can use either
-      IMDSv2 or IMDSv1.
-
-    - `required` -- IMDSv2 is required, which means that IMDSv1 is disabled,
-      and you must use IMDSv2.
-    """
-    http_put_response_hop_limit: int | None = ...
-    """
-    The maximum number of hops that the metadata token can travel. To
-    indicate no preference, specify `-1`.
-
-    Possible values: Integers from `1` to `64`, and `-1` to indicate no
-    preference
-    """
-    http_endpoint: str | None = ...
-    """
-    Enables or disables the IMDS endpoint on an instance. When disabled, the
-    instance metadata can't be accessed.
-    """
-    instance_metadata_tags: str | None = ...
-    """
-    Enables or disables access to an instance's tags from the instance
-    metadata. For more information, see [View tags for your EC2 instances
-    using instance
-    metadata](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/work-with-tags-in-IMDS.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    http_tokens_enforced: str | None = ...
-    """
-    Specifies whether to enforce the requirement of IMDSv2 on an instance at
-    the time of launch. When enforcement is enabled, the instance can't
-    launch unless IMDSv2 (`HttpTokens`) is set to `required`. For more
-    information, see [Enforce IMDSv2 at the account
-    level](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html#enforce-imdsv2-at-the-account-level)
-    in the *Amazon EC2 User Guide*.
-    """
-
-class ModifyInstanceMetadataDefaultsInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceMetadataDefaultsInput`."""
-
-    http_tokens: str | None
-    """
-    Indicates whether IMDSv2 is required.
-
-    - `optional` -- IMDSv2 is optional, which means that you can use either
-      IMDSv2 or IMDSv1.
-
-    - `required` -- IMDSv2 is required, which means that IMDSv1 is disabled,
-      and you must use IMDSv2.
-    """
-    http_put_response_hop_limit: int | None
-    """
-    The maximum number of hops that the metadata token can travel. To
-    indicate no preference, specify `-1`.
-
-    Possible values: Integers from `1` to `64`, and `-1` to indicate no
-    preference
-    """
-    http_endpoint: str | None
-    """
-    Enables or disables the IMDS endpoint on an instance. When disabled, the
-    instance metadata can't be accessed.
-    """
-    instance_metadata_tags: str | None
-    """
-    Enables or disables access to an instance's tags from the instance
-    metadata. For more information, see [View tags for your EC2 instances
-    using instance
-    metadata](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/work-with-tags-in-IMDS.html)
-    in the *Amazon EC2 User Guide*.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    http_tokens_enforced: str | None
-    """
-    Specifies whether to enforce the requirement of IMDSv2 on an instance at
-    the time of launch. When enforcement is enabled, the instance can't
-    launch unless IMDSv2 (`HttpTokens`) is set to `required`. For more
-    information, see [Enforce IMDSv2 at the account
-    level](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html#enforce-imdsv2-at-the-account-level)
-    in the *Amazon EC2 User Guide*.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceMetadataDefaultsOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceMetadataDefaultsOutput structure."""
-
-    return_: bool | None = ...
-    """
-    If the request succeeds, the response returns `true`. If the request
-    fails, no response is returned, and instead an error message is
-    returned.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceMetadataOptionsInput(_SerdeShape):
-    """Dataclass for ModifyInstanceMetadataOptionsInput structure."""
-
-    instance_id: str | None = ...
-    """The ID of the instance."""
-    http_tokens: str | None = ...
-    """
-    Indicates whether IMDSv2 is required.
-
-    - `optional` - IMDSv2 is optional. You can choose whether to send a
-      session token in your instance metadata retrieval requests. If you
-      retrieve IAM role credentials without a session token, you receive the
-      IMDSv1 role credentials. If you retrieve IAM role credentials using a
-      valid session token, you receive the IMDSv2 role credentials.
-
-    - `required` - IMDSv2 is required. You must send a session token in your
-      instance metadata retrieval requests. With this option, retrieving the
-      IAM role credentials always returns IMDSv2 credentials; IMDSv1
-      credentials are not available.
-
-    Default:
-
-    - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
-      your instance is `v2.0` and the account level default is set to
-      `no-preference`, the default is `required`.
-
-    - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
-      your instance is `v2.0`, but the account level default is set to
-      `V1 or V2`, the default is `optional`.
-
-    The default value can also be affected by other combinations of
-    parameters. For more information, see [Order of precedence for instance
-    metadata
-    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html#instance-metadata-options-order-of-precedence)
-    in the *Amazon EC2 User Guide*.
-    """
-    http_put_response_hop_limit: int | None = ...
-    """
-    The desired HTTP PUT response hop limit for instance metadata requests.
-    The larger the number, the further instance metadata requests can
-    travel. If no parameter is specified, the existing state is maintained.
-
-    Possible values: Integers from 1 to 64
-    """
-    http_endpoint: str | None = ...
-    """
-    Enables or disables the HTTP metadata endpoint on your instances. If
-    this parameter is not specified, the existing state is maintained.
-
-    If you specify a value of `disabled`, you cannot access your instance
-    metadata.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    http_protocol_ipv6: str | None = ...
-    """
-    Enables or disables the IPv6 endpoint for the instance metadata service.
-    Applies only if you enabled the HTTP metadata endpoint.
-    """
-    instance_metadata_tags: str | None = ...
-    """
-    Set to `enabled` to allow access to instance tags from the instance
-    metadata. Set to `disabled` to turn off access to instance tags from the
-    instance metadata. For more information, see [View tags for your EC2
-    instances using instance
-    metadata](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/work-with-tags-in-IMDS.html).
-    """
-
-class ModifyInstanceMetadataOptionsInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceMetadataOptionsInput`."""
-
-    instance_id: Required[str]
-    """The ID of the instance."""
-    http_tokens: str | None
-    """
-    Indicates whether IMDSv2 is required.
-
-    - `optional` - IMDSv2 is optional. You can choose whether to send a
-      session token in your instance metadata retrieval requests. If you
-      retrieve IAM role credentials without a session token, you receive the
-      IMDSv1 role credentials. If you retrieve IAM role credentials using a
-      valid session token, you receive the IMDSv2 role credentials.
-
-    - `required` - IMDSv2 is required. You must send a session token in your
-      instance metadata retrieval requests. With this option, retrieving the
-      IAM role credentials always returns IMDSv2 credentials; IMDSv1
-      credentials are not available.
-
-    Default:
-
-    - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
-      your instance is `v2.0` and the account level default is set to
-      `no-preference`, the default is `required`.
-
-    - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
-      your instance is `v2.0`, but the account level default is set to
-      `V1 or V2`, the default is `optional`.
-
-    The default value can also be affected by other combinations of
-    parameters. For more information, see [Order of precedence for instance
-    metadata
-    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html#instance-metadata-options-order-of-precedence)
-    in the *Amazon EC2 User Guide*.
-    """
-    http_put_response_hop_limit: int | None
-    """
-    The desired HTTP PUT response hop limit for instance metadata requests.
-    The larger the number, the further instance metadata requests can
-    travel. If no parameter is specified, the existing state is maintained.
-
-    Possible values: Integers from 1 to 64
-    """
-    http_endpoint: str | None
-    """
-    Enables or disables the HTTP metadata endpoint on your instances. If
-    this parameter is not specified, the existing state is maintained.
-
-    If you specify a value of `disabled`, you cannot access your instance
-    metadata.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    http_protocol_ipv6: str | None
-    """
-    Enables or disables the IPv6 endpoint for the instance metadata service.
-    Applies only if you enabled the HTTP metadata endpoint.
-    """
-    instance_metadata_tags: str | None
-    """
-    Set to `enabled` to allow access to instance tags from the instance
-    metadata. Set to `disabled` to turn off access to instance tags from the
-    instance metadata. For more information, see [View tags for your EC2
-    instances using instance
-    metadata](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/work-with-tags-in-IMDS.html).
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceMetadataOptionsOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceMetadataOptionsOutput structure."""
-
-    instance_id: str | None = ...
-    """The ID of the instance."""
-    instance_metadata_options: InstanceMetadataOptionsResponse | None = ...
-    """The metadata options for the instance."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceNetworkPerformanceOptionsInput(_SerdeShape):
-    """Dataclass for ModifyInstanceNetworkPerformanceOptionsInput structure."""
-
-    instance_id: str | None = ...
-    """The ID of the instance to update."""
-    bandwidth_weighting: str | None = ...
-    """
-    Specify the bandwidth weighting option to boost the associated type of
-    baseline bandwidth, as follows:
-
-    default
-
-    :   This option uses the standard bandwidth configuration for your
-        instance type.
-
-    vpc-1
-
-    :   This option boosts your networking baseline bandwidth and reduces
-        your EBS baseline bandwidth.
-
-    ebs-1
-
-    :   This option boosts your EBS baseline bandwidth and reduces your
-        networking baseline bandwidth.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ModifyInstanceNetworkPerformanceOptionsInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstanceNetworkPerformanceOptionsInput`."""
-
-    instance_id: Required[str]
-    """The ID of the instance to update."""
-    bandwidth_weighting: Required[str]
-    """
-    Specify the bandwidth weighting option to boost the associated type of
-    baseline bandwidth, as follows:
-
-    default
-
-    :   This option uses the standard bandwidth configuration for your
-        instance type.
-
-    vpc-1
-
-    :   This option boosts your networking baseline bandwidth and reduces
-        your EBS baseline bandwidth.
-
-    ebs-1
-
-    :   This option boosts your EBS baseline bandwidth and reduces your
-        networking baseline bandwidth.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstanceNetworkPerformanceOptionsOutput(_SerdeShape):
-    """Dataclass for ModifyInstanceNetworkPerformanceOptionsOutput structure."""
-
-    instance_id: str | None = ...
-    """The instance ID that was updated."""
-    bandwidth_weighting: str | None = ...
-    """
-    Contains the updated configuration for bandwidth weighting on the
-    specified instance.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyInstancePlacementInput(_SerdeShape):
-    """Dataclass for ModifyInstancePlacementInput structure."""
-
-    group_name: str | None = ...
-    """
-    The name of the placement group in which to place the instance. For
-    spread placement groups, the instance must have a tenancy of `default`.
-    For cluster and partition placement groups, the instance must have a
-    tenancy of `default` or `dedicated`.
-
-    To remove an instance from a placement group, specify an empty string
-    (\"\").
-    """
-    partition_number: int | None = ...
-    """
-    The number of the partition in which to place the instance. Valid only
-    if the placement group strategy is set to `partition`.
-    """
-    host_resource_group_arn: str | None = ...
-    """
-    The ARN of the host resource group in which to place the instance. The
-    instance must have a tenancy of `host` to specify this parameter.
-    """
-    group_id: str | None = ...
-    """
-    The Group Id of a placement group. You must specify the Placement Group
-    **Group Id** to launch an instance in a shared placement group.
-    """
-    instance_id: str | None = ...
-    """The ID of the instance that you are modifying."""
-    tenancy: str | None = ...
-    """
-    The tenancy for the instance.
-
-    Note:
-        For T3 instances, you must launch the instance on a Dedicated Host to
-        use a tenancy of `host`. You can't change the tenancy from `host` to
-        `dedicated` or `default`. Attempting to make one of these unsupported
-        tenancy changes results in an `InvalidRequest` error code.
-    """
-    affinity: str | None = ...
-    """
-    The affinity setting for the instance. For more information, see [Host
-    affinity](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-dedicated-hosts-work.html#dedicated-hosts-affinity)
-    in the *Amazon EC2 User Guide*.
-    """
-    host_id: str | None = ...
-    """The ID of the Dedicated Host with which to associate the instance."""
-
-class ModifyInstancePlacementInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyInstancePlacementInput`."""
-
-    group_name: str | None
-    """
-    The name of the placement group in which to place the instance. For
-    spread placement groups, the instance must have a tenancy of `default`.
-    For cluster and partition placement groups, the instance must have a
-    tenancy of `default` or `dedicated`.
-
-    To remove an instance from a placement group, specify an empty string
-    (\"\").
-    """
-    partition_number: int | None
-    """
-    The number of the partition in which to place the instance. Valid only
-    if the placement group strategy is set to `partition`.
-    """
-    host_resource_group_arn: str | None
-    """
-    The ARN of the host resource group in which to place the instance. The
-    instance must have a tenancy of `host` to specify this parameter.
-    """
-    group_id: str | None
-    """
-    The Group Id of a placement group. You must specify the Placement Group
-    **Group Id** to launch an instance in a shared placement group.
-    """
-    instance_id: Required[str]
-    """The ID of the instance that you are modifying."""
-    tenancy: str | None
-    """
-    The tenancy for the instance.
-
-    Note:
-        For T3 instances, you must launch the instance on a Dedicated Host to
-        use a tenancy of `host`. You can't change the tenancy from `host` to
-        `dedicated` or `default`. Attempting to make one of these unsupported
-        tenancy changes results in an `InvalidRequest` error code.
-    """
-    affinity: str | None
-    """
-    The affinity setting for the instance. For more information, see [Host
-    affinity](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-dedicated-hosts-work.html#dedicated-hosts-affinity)
-    in the *Amazon EC2 User Guide*.
-    """
-    host_id: str | None
-    """The ID of the Dedicated Host with which to associate the instance."""
-
-@dataclass(kw_only=True)
-class ModifyInstancePlacementOutput(_SerdeShape):
-    """Dataclass for ModifyInstancePlacementOutput structure."""
-
-    return_: bool | None = ...
-    """Is `true` if the request succeeds, and an error otherwise."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ModifyIpamInput(_SerdeShape):
-    """Dataclass for ModifyIpamInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_id: str | None = ...
-    """The ID of the IPAM you want to modify."""
-    description: str | None = ...
-    """The description of the IPAM you want to modify."""
-    add_operating_regions: list[AddIpamOperatingRegion] | None = ...
-    """
-    Choose the operating Regions for the IPAM. Operating Regions are Amazon
-    Web Services Regions where the IPAM is allowed to manage IP address
-    CIDRs. IPAM only discovers and monitors resources in the Amazon Web
-    Services Regions you select as operating Regions.
-
-    For more information about operating Regions, see [Create an
-    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/create-ipam.html) in
-    the *Amazon VPC IPAM User Guide*.
-    """
-    remove_operating_regions: list[RemoveIpamOperatingRegion] | None = ...
-    """The operating Regions to remove."""
-    tier: str | None = ...
-    """
-    IPAM is offered in a Free Tier and an Advanced Tier. For more
-    information about the features available in each tier and the costs
-    associated with the tiers, see [Amazon VPC pricing > IPAM
-    tab](http://aws.amazon.com/vpc/pricing/).
-    """
-    enable_private_gua: bool | None = ...
-    """
-    Enable this option to use your own GUA ranges as private IPv6 addresses.
-    This option is disabled by default.
-    """
-    metered_account: str | None = ...
-    """
-    A metered account is an Amazon Web Services account that is charged for
-    active IP addresses managed in IPAM. For more information, see [Enable
-    cost
-    distribution](https://docs.aws.amazon.com/vpc/latest/ipam/ipam-enable-cost-distro.html)
-    in the *Amazon VPC IPAM User Guide*.
-
-    Possible values:
-
-    - `ipam-owner` (default): The Amazon Web Services account which owns the
-      IPAM is charged for all active IP addresses managed in IPAM.
-
-    - `resource-owner`: The Amazon Web Services account that owns the IP
-      address is charged for the active IP address.
-    """
-
-class ModifyIpamInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyIpamInput`."""
-
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_id: Required[str]
-    """The ID of the IPAM you want to modify."""
-    description: str | None
-    """The description of the IPAM you want to modify."""
-    add_operating_regions: (
-        Sequence[AddIpamOperatingRegion | AddIpamOperatingRegionDict] | None
-    )
-    """
-    Choose the operating Regions for the IPAM. Operating Regions are Amazon
-    Web Services Regions where the IPAM is allowed to manage IP address
-    CIDRs. IPAM only discovers and monitors resources in the Amazon Web
-    Services Regions you select as operating Regions.
-
-    For more information about operating Regions, see [Create an
-    IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/create-ipam.html) in
-    the *Amazon VPC IPAM User Guide*.
-    """
-    remove_operating_regions: (
-        Sequence[RemoveIpamOperatingRegion | RemoveIpamOperatingRegionDict] | None
-    )
-    """The operating Regions to remove."""
-    tier: str | None
-    """
-    IPAM is offered in a Free Tier and an Advanced Tier. For more
-    information about the features available in each tier and the costs
-    associated with the tiers, see [Amazon VPC pricing > IPAM
-    tab](http://aws.amazon.com/vpc/pricing/).
-    """
-    enable_private_gua: bool | None
-    """
-    Enable this option to use your own GUA ranges as private IPv6 addresses.
-    This option is disabled by default.
-    """
-    metered_account: str | None
-    """
-    A metered account is an Amazon Web Services account that is charged for
-    active IP addresses managed in IPAM. For more information, see [Enable
-    cost
-    distribution](https://docs.aws.amazon.com/vpc/latest/ipam/ipam-enable-cost-distro.html)
-    in the *Amazon VPC IPAM User Guide*.
-
-    Possible values:
-
-    - `ipam-owner` (default): The Amazon Web Services account which owns the
-      IPAM is charged for all active IP addresses managed in IPAM.
-
-    - `resource-owner`: The Amazon Web Services account that owns the IP
-      address is charged for the active IP address.
     """

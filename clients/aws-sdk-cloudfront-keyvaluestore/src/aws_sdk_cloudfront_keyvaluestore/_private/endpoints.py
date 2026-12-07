@@ -16,55 +16,69 @@ BDD = EndpointBdd(
     ),
     functions=("aws.parseArn", "aws.partition", "booleanEquals", "isSet", "parseURL", "stringEquals"),
     conditions=(
-        ((2, "booleanEquals", (0, "UseFIPS"), True), None),  # 0: booleanEquals(UseFIPS, true)
-        ((2, "isSet", (0, "KvsARN")), None),  # 1: isSet(KvsARN)
-        ((2, "aws.parseArn", (0, "KvsARN")), "parsedArn"),  # 2: parsedArn = aws.parseArn(KvsARN)
-        ((2, "stringEquals", (1, (0, "parsedArn"), "service"), "cloudfront"), None),  # 3: stringEquals(parsedArn#service, "cloudfront")
-        ((2, "stringEquals", (1, (0, "parsedArn"), "region"), ""), None),  # 4: stringEquals(parsedArn#region, "")
-        ((1, (0, "parsedArn"), "resourceId[0]"), "arnType"),  # 5: arnType = parsedArn#resourceId[0]
-        ((2, "stringEquals", (0, "arnType"), ""), None),  # 6: stringEquals(arnType, "")
-        ((2, "stringEquals", (0, "arnType"), "key-value-store"), None),  # 7: stringEquals(arnType, "key-value-store")
-        ((2, "stringEquals", (1, (0, "parsedArn"), "partition"), "aws"), None),  # 8: stringEquals(parsedArn#partition, "aws")
-        ((2, "isSet", (0, "Region")), None),  # 9: isSet(Region)
-        ((2, "aws.partition", (0, "Region")), "partitionResult"),  # 10: partitionResult = aws.partition(Region)
-        ((2, "stringEquals", (1, (0, "parsedArn"), "partition"), (1, (0, "partitionResult"), "name")), None),  # 11: stringEquals(parsedArn#partition, partitionResult#name)
-        ((2, "isSet", (0, "Endpoint")), None),  # 12: isSet(Endpoint)
-        ((2, "parseURL", (0, "Endpoint")), "url"),  # 13: url = parseURL(Endpoint)
+        ((2, "isSet", (0, "KvsARN")), None),  # 0: isSet(KvsARN)
+        ((2, "aws.parseArn", (0, "KvsARN")), "parsedArn"),  # 1: parsedArn = aws.parseArn(KvsARN)
+        ((2, "stringEquals", (1, (0, "parsedArn"), "service"), "cloudfront"), None),  # 2: stringEquals(parsedArn#service, "cloudfront")
+        ((2, "stringEquals", (1, (0, "parsedArn"), "region"), ""), None),  # 3: stringEquals(parsedArn#region, "")
+        ((1, (0, "parsedArn"), "resourceId[0]"), "arnType"),  # 4: arnType = parsedArn#resourceId[0]
+        ((2, "stringEquals", (0, "arnType"), ""), None),  # 5: stringEquals(arnType, "")
+        ((2, "stringEquals", (0, "arnType"), "key-value-store"), None),  # 6: stringEquals(arnType, "key-value-store")
+        ((2, "stringEquals", (1, (0, "parsedArn"), "partition"), "aws"), None),  # 7: stringEquals(parsedArn#partition, "aws")
+        ((2, "stringEquals", (1, (0, "parsedArn"), "partition"), "aws-eusc"), None),  # 8: stringEquals(parsedArn#partition, "aws-eusc")
+        ((2, "booleanEquals", (0, "UseFIPS"), True), None),  # 9: booleanEquals(UseFIPS, true)
+        ((2, "isSet", (0, "Region")), None),  # 10: isSet(Region)
+        ((2, "aws.partition", (0, "Region")), "partitionResult"),  # 11: partitionResult = aws.partition(Region)
+        ((2, "stringEquals", (1, (0, "parsedArn"), "partition"), (1, (0, "partitionResult"), "name")), None),  # 12: stringEquals(parsedArn#partition, partitionResult#name)
+        ((2, "isSet", (0, "Endpoint")), None),  # 13: isSet(Endpoint)
+        ((2, "parseURL", (0, "Endpoint")), "url"),  # 14: url = parseURL(Endpoint)
     ),
     results=(
         None,  # 0: no match
         (6, "{url#scheme}://{parsedArn#accountId}.{url#authority}{url#path}", (4, ("authSchemes",), (3, (4, ("name", "signingName", "signingRegionSet"), "sigv4a", "cloudfront-keyvaluestore", (3, "*")))), ()),  # 1
         (5, "Provided endpoint is not a valid URL"),  # 2
-        (6, "https://{parsedArn#accountId}.cloudfront-kvs.global.api.aws", (4, ("authSchemes",), (3, (4, ("name", "signingName", "signingRegionSet"), "sigv4a", "cloudfront-keyvaluestore", (3, "*")))), ()),  # 3
-        (5, "Client was configured for partition `{partitionResult#name}` but Kvs ARN has `{parsedArn#partition}`"),  # 4
-        (5, "CloudFront-KeyValueStore is not supported in partition `{parsedArn#partition}`"),  # 5
-        (5, "ARN resource type is invalid. Expected `key-value-store`, found: `{arnType}`"),  # 6
-        (5, "No resource type found in the KVS ARN. Resource type must be `key-value-store`."),  # 7
-        (5, "Provided ARN must be a global resource ARN. Found: `{parsedArn#region}`"),  # 8
-        (5, "Provided ARN is not a valid CloudFront Service ARN. Found: `{parsedArn#service}`"),  # 9
-        (5, "KVS ARN must be a valid ARN"),  # 10
-        (5, "KVS ARN must be provided to use this service"),  # 11
-        (5, "Invalid Configuration: FIPS is not supported with CloudFront-KeyValueStore."),  # 12
+        (5, "Invalid Configuration: FIPS and custom endpoint are not supported"),  # 3
+        (6, "https://{parsedArn#accountId}.cloudfront-kvs.global.api.aws", (4, ("authSchemes",), (3, (4, ("name", "signingName", "signingRegionSet"), "sigv4a", "cloudfront-keyvaluestore", (3, "*")))), ()),  # 4
+        (5, "Client was configured for partition `{partitionResult#name}` but Kvs ARN has `{parsedArn#partition}`"),  # 5
+        (5, "A valid partition could not be determined"),  # 6
+        (6, "https://{parsedArn#accountId}.cloudfront-kvs.global.api.amazonwebservices.eu", (4, ("authSchemes",), (3, (4, ("name", "signingName", "signingRegionSet"), "sigv4a", "cloudfront-keyvaluestore", (3, "*")))), ()),  # 7
+        (5, "Invalid Configuration: FIPS is not supported with CloudFront-KeyValueStore."),  # 8
+        (5, "CloudFront-KeyValueStore is not supported in partition `{parsedArn#partition}`"),  # 9
+        (5, "ARN resource type is invalid. Expected `key-value-store`, found: `{arnType}`"),  # 10
+        (5, "No resource type found in the KVS ARN. Resource type must be `key-value-store`."),  # 11
+        (5, "Provided ARN must be a global resource ARN. Found: `{parsedArn#region}`"),  # 12
+        (5, "Provided ARN is not a valid CloudFront Service ARN. Found: `{parsedArn#service}`"),  # 13
+        (5, "KVS ARN must be a valid ARN"),  # 14
+        (5, "KVS ARN must be provided to use this service"),  # 15
     ),
     root=2,
     # (condition, high, low); 1 and -1 are terminals, a negative reference is a
     # complement edge, and 100_000_000 + k is result k.
     nodes=(
         -1, 1, -1,
-        0, 100_000_012, 3,
-        1, 4, 100_000_011,
-        2, 5, 100_000_010,
-        3, 6, 100_000_009,
-        4, 7, 100_000_008,
-        5, 8, 100_000_007,
-        6, 100_000_007, 9,
-        7, 10, 100_000_006,
-        8, 11, 100_000_005,
-        9, 12, 14,
-        10, 13, 14,
-        11, 14, 100_000_004,
-        12, 15, 100_000_003,
-        13, 100_000_001, 100_000_002,
+        0, 3, 100_000_015,
+        1, 4, 100_000_014,
+        2, 5, 100_000_013,
+        3, 6, 100_000_012,
+        4, 7, 100_000_011,
+        5, 100_000_011, 8,
+        6, 9, 100_000_010,
+        7, 16, 10,
+        8, 11, 100_000_009,
+        9, 100_000_008, 12,
+        10, 13, 15,
+        11, 14, 100_000_006,
+        12, 15, 100_000_005,
+        13, 21, 100_000_007,
+        9, 22, 17,
+        10, 18, 20,
+        11, 19, 100_000_006,
+        12, 20, 100_000_005,
+        13, 21, 100_000_004,
+        14, 100_000_001, 100_000_002,
+        10, 23, 25,
+        11, 24, 100_000_006,
+        12, 25, 100_000_005,
+        13, 100_000_003, 100_000_004,
     ),
 )
 # fmt: on

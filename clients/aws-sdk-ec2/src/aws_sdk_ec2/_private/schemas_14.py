@@ -12,9 +12,7 @@ _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
 _su = "subnet"
-_tg_ = "transit_gateway"
 _vp = "vpc"
-_ve = "vpc_endpoint"
 _TS = "TagSpecification"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -79,6 +77,8 @@ _iI = "instanceId"
 _NGI = "NatGatewayId"
 _nGI = "natGatewayId"
 _SGI = "SecurityGroupId"
+_PLI = "PrefixListId"
+_pLI = "prefixListId"
 _SPR = "SourcePortRange"
 _sPR = "sourcePortRange"
 _DPR = "DestinationPortRange"
@@ -96,7 +96,6 @@ _so = "source"
 _SAou = "SourceAddress"
 _DAe = "DestinationAddress"
 _DPe = "DestinationPort"
-_la = "lambda"
 _acc = "account"
 _Des = "Description"
 _AIs = "AssociationId"
@@ -107,6 +106,7 @@ _COI = "CustomerOwnedIp"
 _cOI = "customerOwnedIp"
 _CI = "CarrierIp"
 _cI = "carrierIp"
+_AF = "AddressFamily"
 _prov = "provisioned"
 _desc = "description"
 _def = "default"
@@ -134,6 +134,7 @@ _NGAa = "NatGatewayAddresses"
 _NGASa = "NatGatewayAddressSet"
 _nGAS = "natGatewayAddressSet"
 _sU = "smithy.api#Unit"
+_rip = "restore-in-progress"
 _ID = "IsDefault"
 _ACCOUNT = "ACCOUNT"
 _VPC_ = "VPC"
@@ -174,6 +175,8 @@ _FP = "FromPort"
 _fP = "fromPort"
 _TP = "ToPort"
 _tP = "toPort"
+_SMta = "StateMessage"
+_sMta = "stateMessage"
 _MODIFYING = "MODIFYING"
 _compl = "completed"
 _iu = "in_use"
@@ -185,17 +188,40 @@ _PRIVATE = "PRIVATE"
 _reque = "requested"
 _Ty = "Type"
 _ty = "type"
+_df___ = "delete_failed"
+_df____ = "delete-failed"
+_Ve = "Version"
+_ver = "version"
 _REGIONAL = "REGIONAL"
 _regi = "regional"
+_cip = "create_in_progress"
+_cip_ = "create-in-progress"
+_cc_ = "create_complete"
+_cc__ = "create-complete"
+_cf________________________ = "create_failed"
+_cf_________________________ = "create-failed"
+_dip_ = "delete_in_progress"
+_dip__ = "delete-in-progress"
+_dc_ = "delete_complete"
+_dc__ = "delete-complete"
 _CAr = "CreatedAt"
 _cAr = "createdAt"
+_mip__ = "modify_in_progress"
+_mip___ = "modify-in-progress"
+_mc__ = "modify_complete"
+_mc___ = "modify-complete"
+_mf__________________________ = "modify_failed"
+_mf___________________________ = "modify-failed"
+_rip_ = "restore_in_progress"
 _ec__ = "ec2"
+_aF = "addressFamily"
 _eni = "eni"
+_IPLRTI = "IpamPrefixListResolverTargetId"
+_iPLRTI = "ipamPrefixListResolverTargetId"
 _MCI = "MetricCategoryId"
 _TET = "TcpEstablishedTimeout"
 _UST = "UdpStreamTimeout"
 _UTd = "UdpTimeout"
-_IApv = "Ipv6Address"
 _ITnte = "InterfaceType"
 _CTSo = "ConnectionTrackingSpecification"
 _tET = "tcpEstablishedTimeout"
@@ -204,13 +230,23 @@ _uST = "udpStreamTimeout"
 _eSUE = "enaSrdUdpEnabled"
 _eSE = "enaSrdEnabled"
 _eSUS = "enaSrdUdpSpecification"
-_iApv = "ipv6Address"
-_IPIs = "IsPrimaryIpv6"
-_iPIs = "isPrimaryIpv6"
-_iPpvr = "ipv6Prefix"
 _eSS = "enaSrdSpecification"
 _eQC = "enaQueueCount"
+_PLN = "PrefixListName"
 _Ent = "Entries"
+_ME = "MaxEntries"
+_PLS = "PrefixListState"
+_rc_ = "restore_complete"
+_rc__ = "restore-complete"
+_rf____________ = "restore_failed"
+_rf_____________ = "restore-failed"
+_MPL = "ManagedPrefixList"
+_PLA = "PrefixListArn"
+_pLA = "prefixListArn"
+_pLN = "prefixListName"
+_mE = "maxEntries"
+_IPLRSE = "IpamPrefixListResolverSyncEnabled"
+_iPLRSE = "ipamPrefixListResolverSyncEnabled"
 _MCMN = "MetricCategoryMetricName"
 _MCMNL = "MetricCategoryMetricNameList"
 _CMCI = "CreateMetricCategoryInput"
@@ -230,7 +266,7 @@ _ZONAL = "ZONAL"
 _zo = "zonal"
 _AZA = "AvailabilityZoneAddress"
 _AZAv = "AvailabilityZoneAddresses"
-_CTo = "ConnectivityType"
+_CTon = "ConnectivityType"
 _PUBLIC = "PUBLIC"
 _CNGI = "CreateNatGatewayInput"
 _cCNGR = "com.amazonaws.ec2#CreateNatGatewayRequest"
@@ -270,14 +306,14 @@ _Prov = "Provisioned"
 _RTeq = "RequestTime"
 _rTeq = "requestTime"
 _Requ = "Requested"
-_NGS = "NatGatewayState"
+_NGSa = "NatGatewayState"
 _AVAILABLE = "AVAILABLE"
 _DELETING = "DELETING"
 _DELETED = "DELETED"
 _DTel = "DeleteTime"
 _dTe = "deleteTime"
 _pB = "provisionedBandwidth"
-_cTo = "connectivityType"
+_cTon = "connectivityType"
 _aMv = "availabilityMode"
 _ASI = "AutoScalingIps"
 _aSI = "autoScalingIps"
@@ -435,28 +471,68 @@ _iOIn = "instanceOwnerId"
 _CTC = "ConnectionTrackingConfiguration"
 _GIro = "GroupIdentifier"
 _GIL = "GroupIdentifierList"
-_NIT = "NetworkInterfaceType"
-_inter = "interface"
-_lb = "load_balancer"
-_nlb = "network_load_balancer"
-_qu = "quicksight"
-_gam = "global_accelerator_managed"
-_agm = "api_gateway_managed"
-_glb = "gateway_load_balancer"
-_glbe = "gateway_load_balancer_endpoint"
-_irm = "iot_rules_managed"
-_accm = "aws_codestar_connections_managed"
-_NIIA = "NetworkInterfaceIpv6Address"
-_PIDN = "PublicIpv6DnsName"
-_pIDN = "publicIpv6DnsName"
-_NIIAL = "NetworkInterfaceIpv6AddressesList"
-_IPSpvre = "Ipv6PrefixSpecification"
-_IPLpvre = "Ipv6PrefixesList"
 _NISe = "NetworkInterfaceStatus"
 _CNIO = "CreateNetworkInterfaceOutput"
 _cCNIRo = "com.amazonaws.ec2#CreateNetworkInterfaceResult"
 _CNIr = "CreateNetworkInterface"
 _FCAPVN = "FlexCostAllocationPolicyVersionNumber"
+
+PREFIX_LIST_STATE: StaticSchema = (
+    14,
+    n0,
+    _PLS,
+    0,
+    (
+        _cip,
+        _cc_,
+        _cf________________________,
+        _mip__,
+        _mc__,
+        _mf__________________________,
+        _rip_,
+        _rc_,
+        _rf____________,
+        _dip_,
+        _dc_,
+        _df___,
+    ),
+    (
+        (-1, {_sV: _cip_}),
+        (-1, {_sV: _cc__}),
+        (-1, {_sV: _cf_________________________}),
+        (-1, {_sV: _mip___}),
+        (-1, {_sV: _mc___}),
+        (-1, {_sV: _mf___________________________}),
+        (-1, {_sV: _rip}),
+        (-1, {_sV: _rc__}),
+        (-1, {_sV: _rf_____________}),
+        (-1, {_sV: _dip__}),
+        (-1, {_sV: _dc__}),
+        (-1, {_sV: _df____}),
+    ),
+)
+
+MANAGED_PREFIX_LIST: StaticSchema = (
+    18,
+    n0,
+    _MPL,
+    0,
+    (_PLI, _AF, _St, _SMta, _PLA, _PLN, _ME, _Ve, _Tag, _OIw, _IPLRTI, _IPLRSE),
+    (
+        (lambda: schemas.PREFIX_LIST_RESOURCE_ID, {_aQN: _PLI, _sN: _pLI}),
+        (lambda: schemas.STRING, {_aQN: _AF, _sN: _aF}),
+        (PREFIX_LIST_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _SMta, _sN: _sMta}),
+        (lambda: schemas.RESOURCE_ARN, {_aQN: _PLA, _sN: _pLA}),
+        (lambda: schemas.STRING, {_aQN: _PLN, _sN: _pLN}),
+        (lambda: schemas.INTEGER, {_aQN: _ME, _sN: _mE}),
+        (lambda: schemas.LONG, {_aQN: _Ve, _sN: _ver}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.STRING, {_aQN: _IPLRTI, _sN: _iPLRTI}),
+        (lambda: schemas.BOOLEAN, {_aQN: _IPLRSE, _sN: _iPLRSE}),
+    ),
+)
 
 METRIC_CATEGORY_METRIC_NAME: StaticSchema = (3, n0, _MCMN, 0)
 
@@ -549,7 +625,7 @@ AVAILABILITY_ZONE_ADDRESSES: StaticSchema = (
 CONNECTIVITY_TYPE: StaticSchema = (
     14,
     n0,
-    _CTo,
+    _CTon,
     0,
     (_PRIVATE, _PUBLIC),
     ((-1, {_sV: _priv}), (-1, {_sV: _pu})),
@@ -560,7 +636,7 @@ CREATE_NAT_GATEWAY_INPUT: StaticSchema = (
     n0,
     _CNGI,
     {_sSI: _cCNGR, _sm: None},
-    (_AMv, _AI, _CTl, _DR, _SIu, _VI, _AZAv, _TSa, _CTo, _PIAr, _SAI, _SPIA, _SPIAC),
+    (_AMv, _AI, _CTl, _DR, _SIu, _VI, _AZAv, _TSa, _CTon, _PIAr, _SAI, _SPIA, _SPIAC),
     (
         (AVAILABILITY_MODE, 0),
         (lambda: schemas.ALLOCATION_ID, 0),
@@ -696,7 +772,7 @@ PROVISIONED_BANDWIDTH: StaticSchema = (
 NAT_GATEWAY_STATE: StaticSchema = (
     14,
     n0,
-    _NGS,
+    _NGSa,
     0,
     (_PENDING, _FAILED, _AVAILABLE, _DELETING, _DELETED),
     (
@@ -725,7 +801,7 @@ NAT_GATEWAY: StaticSchema = (
         _SIu,
         _VI,
         _Tag,
-        _CTo,
+        _CTon,
         _AMv,
         _ASI,
         _APZ,
@@ -744,7 +820,7 @@ NAT_GATEWAY: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _SIu, _sN: _sI}),
         (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (CONNECTIVITY_TYPE, {_aQN: _CTo, _sN: _cTo}),
+        (CONNECTIVITY_TYPE, {_aQN: _CTon, _sN: _cTon}),
         (AVAILABILITY_MODE, {_aQN: _AMv, _sN: _aMv}),
         (AUTO_SCALING_IPS_STATE, {_aQN: _ASI, _sN: _aSI}),
         (AUTO_PROVISION_ZONES_STATE, {_aQN: _APZ, _sN: _aPZ}),
@@ -1456,93 +1532,6 @@ GROUP_IDENTIFIER_LIST: StaticSchema = (
     0,
     (_me,),
     ((GROUP_IDENTIFIER, {_sN: _i}),),
-)
-
-NETWORK_INTERFACE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _NIT,
-    0,
-    (
-        _inter,
-        _nG,
-        _efa,
-        _eo,
-        _tru,
-        _lb,
-        _nlb,
-        _ve,
-        _br,
-        _tg_,
-        _la,
-        _qu,
-        _gam,
-        _agm,
-        _glb,
-        _glbe,
-        _irm,
-        _accm,
-    ),
-    (
-        (-1, {_sV: _inter}),
-        (-1, {_sV: _nG}),
-        (-1, {_sV: _efa}),
-        (-1, {_sV: _eo_}),
-        (-1, {_sV: _tru}),
-        (-1, {_sV: _lb}),
-        (-1, {_sV: _nlb}),
-        (-1, {_sV: _ve}),
-        (-1, {_sV: _br}),
-        (-1, {_sV: _tg_}),
-        (-1, {_sV: _la}),
-        (-1, {_sV: _qu}),
-        (-1, {_sV: _gam}),
-        (-1, {_sV: _agm}),
-        (-1, {_sV: _glb}),
-        (-1, {_sV: _glbe}),
-        (-1, {_sV: _irm}),
-        (-1, {_sV: _accm}),
-    ),
-)
-
-NETWORK_INTERFACE_IPV6_ADDRESS: StaticSchema = (
-    18,
-    n0,
-    _NIIA,
-    0,
-    (_IApv, _PIDN, _IPIs),
-    (
-        (lambda: schemas.STRING, {_aQN: _IApv, _sN: _iApv}),
-        (lambda: schemas.STRING, {_aQN: _PIDN, _sN: _pIDN}),
-        (lambda: schemas.BOOLEAN, {_aQN: _IPIs, _sN: _iPIs}),
-    ),
-)
-
-NETWORK_INTERFACE_IPV6_ADDRESSES_LIST: StaticSchema = (
-    16,
-    n0,
-    _NIIAL,
-    0,
-    (_me,),
-    ((NETWORK_INTERFACE_IPV6_ADDRESS, {_sN: _i}),),
-)
-
-IPV6_PREFIX_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _IPSpvre,
-    0,
-    (_IPpv,),
-    ((lambda: schemas.STRING, {_aQN: _IPpv, _sN: _iPpvr}),),
-)
-
-IPV6_PREFIXES_LIST: StaticSchema = (
-    16,
-    n0,
-    _IPLpvre,
-    0,
-    (_me,),
-    ((IPV6_PREFIX_SPECIFICATION, {_sN: _i}),),
 )
 
 NETWORK_INTERFACE_STATUS: StaticSchema = (

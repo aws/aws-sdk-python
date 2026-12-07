@@ -18,6 +18,7 @@ from smithy_aws_core.config.filesystem import FileSystem
 from smithy_aws_core.config.resolvers import (
     EndpointUriResolver,
     resolve_bool_program,
+    resolve_disable_host_prefix_injection_program,
     resolve_request_checksum_calculation_program,
     resolve_response_checksum_validation_program,
     resolve_use_dualstack_endpoint_program,
@@ -126,6 +127,8 @@ if TYPE_CHECKING:
         GetBucketAnalyticsConfigurationOutput,
         GetBucketCorsInput,
         GetBucketCorsOutput,
+        GetBucketDefaultStorageClassInput,
+        GetBucketDefaultStorageClassOutput,
         GetBucketEncryptionInput,
         GetBucketEncryptionOutput,
         GetBucketIntelligentTieringConfigurationInput,
@@ -180,6 +183,8 @@ if TYPE_CHECKING:
         GetObjectTaggingOutput,
         GetObjectTorrentInput,
         GetObjectTorrentOutput,
+        GetPartInput,
+        GetPartOutput,
         GetPublicAccessBlockInput,
         GetPublicAccessBlockOutput,
         HeadBucketInput,
@@ -220,6 +225,8 @@ if TYPE_CHECKING:
         PutBucketAnalyticsConfigurationOutput,
         PutBucketCorsInput,
         PutBucketCorsOutput,
+        PutBucketDefaultStorageClassInput,
+        PutBucketDefaultStorageClassOutput,
         PutBucketEncryptionInput,
         PutBucketEncryptionOutput,
         PutBucketIntelligentTieringConfigurationInput,
@@ -385,6 +392,12 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[GetBucketCorsInput, GetBucketCorsOutput, Any, Any],
+        Interceptor[
+            GetBucketDefaultStorageClassInput,
+            GetBucketDefaultStorageClassOutput,
+            Any,
+            Any,
+        ],
         Interceptor[GetBucketEncryptionInput, GetBucketEncryptionOutput, Any, Any],
         Interceptor[
             GetBucketIntelligentTieringConfigurationInput,
@@ -453,6 +466,7 @@ if TYPE_CHECKING:
         Interceptor[GetObjectRetentionInput, GetObjectRetentionOutput, Any, Any],
         Interceptor[GetObjectTaggingInput, GetObjectTaggingOutput, Any, Any],
         Interceptor[GetObjectTorrentInput, GetObjectTorrentOutput, Any, Any],
+        Interceptor[GetPartInput, GetPartOutput, Any, Any],
         Interceptor[GetPublicAccessBlockInput, GetPublicAccessBlockOutput, Any, Any],
         Interceptor[HeadBucketInput, HeadBucketOutput, Any, Any],
         Interceptor[HeadObjectInput, HeadObjectOutput, Any, Any],
@@ -503,6 +517,12 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[PutBucketCorsInput, PutBucketCorsOutput, Any, Any],
+        Interceptor[
+            PutBucketDefaultStorageClassInput,
+            PutBucketDefaultStorageClassOutput,
+            Any,
+            Any,
+        ],
         Interceptor[PutBucketEncryptionInput, PutBucketEncryptionOutput, Any, Any],
         Interceptor[
             PutBucketIntelligentTieringConfigurationInput,
@@ -728,15 +748,6 @@ class S3Config(AwsConfig):
     aws_session_token: str | None = None
     """The session token used with temporary AWS credentials."""
 
-    user_agent_extra: str | None = None
-    """Additional suffix to be added to the User-Agent header."""
-
-    sdk_ua_app_id: str | None = None
-    """
-    A unique and opaque application ID that is appended to the User-Agent
-    header.
-    """
-
     request_checksum_calculation: RequestChecksumCalculation | None = None
     """
     When to calculate checksums of request payloads: ``when_supported``
@@ -783,8 +794,6 @@ class S3Config(AwsConfig):
         "aws_access_key_id": FieldSpec(default=None),
         "aws_secret_access_key": FieldSpec(default=None),
         "aws_session_token": FieldSpec(default=None),
-        "user_agent_extra": FieldSpec(default=None),
-        "sdk_ua_app_id": FieldSpec(default=None),
         "request_checksum_calculation": FieldSpec(
             default="when_supported",
             resolver=resolve_request_checksum_calculation_program,
@@ -795,7 +804,9 @@ class S3Config(AwsConfig):
             resolver=resolve_response_checksum_validation_program,
             validator=validate_response_checksum_validation,
         ),
-        "disable_host_prefix_injection": FieldSpec(default=None),
+        "disable_host_prefix_injection": FieldSpec(
+            default=None, resolver=resolve_disable_host_prefix_injection_program
+        ),
         **AwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
             default=None, resolver=EndpointUriResolver("s3").program

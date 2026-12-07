@@ -8,10 +8,13 @@ from typing import Required, TypedDict, Union
 
 from smithy_core.aio.interfaces import StreamingBlob
 from smithy_core.deserializers import ShapeDeserializer
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    JSONInput,
+    JSONInputDict,
+    LambdaFunctionConfiguration,
     LifecycleRule,
     LifecycleRuleDict,
     LocationInfo,
@@ -29,8 +32,6 @@ from ..models import (
     Metrics,
     MetricsConfiguration,
     MetricsDict,
-    NotificationConfigurationFilter,
-    NotificationConfigurationFilterDict,
     ObjectIdentifier,
     ObjectIdentifierDict,
     ObjectLockConfiguration,
@@ -386,12 +387,12 @@ class AccessDenied(ServiceError, _SerdeShape):
     description of this API operation.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -628,24 +629,24 @@ class AnnotationLimitExceeded(ServiceError, _SerdeShape):
     object.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class AnnotationNameTooLong(ServiceError, _SerdeShape):
     """The annotation name exceeds 512 bytes."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -868,12 +869,12 @@ class BucketAlreadyExists(ServiceError, _SerdeShape):
     again.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -887,12 +888,12 @@ class BucketAlreadyOwnedByYou(ServiceError, _SerdeShape):
     (ACLs).
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class BucketCannedACL(UnknownEnumMixin, StrEnum):
@@ -900,6 +901,10 @@ class BucketCannedACL(UnknownEnumMixin, StrEnum):
     PUBLIC_READ = "public-read"
     PUBLIC_READ_WRITE = "public-read-write"
     AUTHENTICATED_READ = "authenticated-read"
+
+class BucketDefaultStorageClass(UnknownEnumMixin, StrEnum):
+    STANDARD = "STANDARD"
+    INTELLIGENT_TIERING = "INTELLIGENT_TIERING"
 
 @dataclass(kw_only=True)
 class BucketInfo(_SerdeShape):
@@ -2675,10 +2680,17 @@ class CopyObjectInput(_SerdeShape):
     """
     storage_class: str | None = ...
     """
-    If the `x-amz-storage-class` header is not used, the copied object will
-    be stored in the `STANDARD` Storage Class by default. The `STANDARD`
-    storage class provides high durability and high availability. Depending
-    on performance needs, you can specify a different Storage Class.
+    If you don't specify a storage class, the copied object is stored in
+    the destination bucket's default storage class, which is `STANDARD`
+    unless you set a different default. The copy uses the destination
+    bucket's default storage class and does not inherit the storage class
+    of the source object. For more information, see [Setting the default
+    storage class for a
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html)
+    in the *Amazon S3 User Guide*. A storage class that you specify on the
+    request takes precedence over the bucket default. The `STANDARD` storage
+    class provides high durability and high availability. Depending on
+    performance needs, you can specify a different Storage Class.
 
     Note:
         - **Directory buckets** - Directory buckets only support
@@ -3512,10 +3524,17 @@ class CopyObjectInputDict(TypedDict, total=False):
     """
     storage_class: str | None
     """
-    If the `x-amz-storage-class` header is not used, the copied object will
-    be stored in the `STANDARD` Storage Class by default. The `STANDARD`
-    storage class provides high durability and high availability. Depending
-    on performance needs, you can specify a different Storage Class.
+    If you don't specify a storage class, the copied object is stored in
+    the destination bucket's default storage class, which is `STANDARD`
+    unless you set a different default. The copy uses the destination
+    bucket's default storage class and does not inherit the storage class
+    of the source object. For more information, see [Setting the default
+    storage class for a
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html)
+    in the *Amazon S3 User Guide*. A storage class that you specify on the
+    request takes precedence over the bucket default. The `STANDARD` storage
+    class provides high durability and high availability. Depending on
+    performance needs, you can specify a different Storage Class.
 
     Note:
         - **Directory buckets** - Directory buckets only support
@@ -5156,10 +5175,16 @@ class CreateMultipartUploadInput(_SerdeShape):
     """
     storage_class: str | None = ...
     """
-    By default, Amazon S3 uses the STANDARD Storage Class to store newly
-    created objects. The STANDARD storage class provides high durability and
-    high availability. Depending on performance needs, you can specify a
-    different Storage Class. For more information, see [Storage
+    If you don't specify a storage class, Amazon S3 uses the bucket's
+    default storage class, which is `STANDARD` unless you set a different
+    default. For more information, see [Setting the default storage class
+    for a
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html)
+    in the *Amazon S3 User Guide*. A storage class that you specify on the
+    request takes precedence over the bucket default. The STANDARD storage
+    class provides high durability and high availability. Depending on
+    performance needs, you can specify a different Storage Class. For more
+    information, see [Storage
     Classes](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html)
     in the *Amazon S3 User Guide*.
 
@@ -5758,10 +5783,16 @@ class CreateMultipartUploadInputDict(TypedDict, total=False):
     """
     storage_class: str | None
     """
-    By default, Amazon S3 uses the STANDARD Storage Class to store newly
-    created objects. The STANDARD storage class provides high durability and
-    high availability. Depending on performance needs, you can specify a
-    different Storage Class. For more information, see [Storage
+    If you don't specify a storage class, Amazon S3 uses the bucket's
+    default storage class, which is `STANDARD` unless you set a different
+    default. For more information, see [Setting the default storage class
+    for a
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html)
+    in the *Amazon S3 User Guide*. A storage class that you specify on the
+    request takes precedence over the bucket default. The STANDARD storage
+    class provides high durability and high availability. Depending on
+    performance needs, you can specify a different Storage Class. For more
+    information, see [Storage
     Classes](https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html)
     in the *Amazon S3 User Guide*.
 
@@ -6588,6 +6619,33 @@ class DefaultRetentionDict(TypedDict, total=False):
     The default event hold duration to be applied to new objects placed in
     the specified bucket. When configured, new objects will automatically
     have an event hold enabled with this duration.
+    """
+
+@dataclass(kw_only=True)
+class DefaultStorageClassConfiguration(_SerdeShape):
+    """
+    The configuration that specifies the default storage class of the
+    general purpose bucket. Amazon S3 applies the default storage class to
+    new objects that you write to the bucket without the
+    `x-amz-storage-class` request header. For more information, see [Setting
+    the default storage class for a
+    bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html)
+    in the *Amazon S3 User Guide*.
+    """
+
+    default_storage_class: str
+    """
+    The default storage class of the general purpose bucket. Valid values
+    are `STANDARD` and `INTELLIGENT_TIERING`.
+    """
+
+class DefaultStorageClassConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `DefaultStorageClassConfiguration`."""
+
+    default_storage_class: Required[str]
+    """
+    The default storage class of the general purpose bucket. Valid values
+    are `STANDARD` and `INTELLIGENT_TIERING`.
     """
 
 @dataclass(kw_only=True)
@@ -8695,12 +8753,12 @@ class EncryptionTypeMismatch(ServiceError, _SerdeShape):
     parameters in the request or while creating the session.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -9625,6 +9683,10 @@ class Event(UnknownEnumMixin, StrEnum):
     S3_OBJECT_ANNOTATION_PUT = "s3:ObjectAnnotation:Put"
     S3_OBJECT_ANNOTATION_DELETE = "s3:ObjectAnnotation:Delete"
     S3_OBJECT_RETENTION_PUT = "s3:ObjectRetention:Put"
+    S3_MULTIPART_UPLOAD_ = "s3:MultipartUpload:*"
+    S3_MULTIPART_UPLOAD_PART_UPLOADED = "s3:MultipartUpload:PartUploaded"
+    S3_MULTIPART_UPLOAD_PART_COPIED = "s3:MultipartUpload:PartCopied"
+    S3_MULTIPART_UPLOAD_ABORTED = "s3:MultipartUpload:Aborted"
 
 @dataclass(kw_only=True)
 class EventBridgeConfiguration(_SerdeShape):
@@ -10048,6 +10110,46 @@ class GetBucketCorsOutput(_SerdeShape):
     """
     A set of origins and methods (cross-origin access that you want to
     allow). You can add up to 100 rules to the configuration.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetBucketDefaultStorageClassInput(_SerdeShape):
+    """Dataclass for GetBucketDefaultStorageClassInput structure."""
+
+    bucket: str | None = ...
+    """The name of the general purpose bucket."""
+    expected_bucket_owner: str | None = ...
+    """
+    The Amazon Web Services account ID of the general purpose bucket's
+    owner.
+    """
+
+class GetBucketDefaultStorageClassInputDict(TypedDict, total=False):
+    """Dictionary form of `GetBucketDefaultStorageClassInput`."""
+
+    bucket: Required[str]
+    """The name of the general purpose bucket."""
+    expected_bucket_owner: str | None
+    """
+    The Amazon Web Services account ID of the general purpose bucket's
+    owner.
+    """
+
+@dataclass(kw_only=True)
+class GetBucketDefaultStorageClassOutput(_SerdeShape):
+    """Dataclass for GetBucketDefaultStorageClassOutput structure."""
+
+    default_storage_class_configuration: DefaultStorageClassConfiguration | None = ...
+    """
+    The configuration that specifies the default storage class of the
+    general purpose bucket.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -13213,6 +13315,247 @@ class GetObjectTorrentOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class GetPartInput(_SerdeShape):
+    """Dataclass for GetPartInput structure."""
+
+    bucket: str | None = ...
+    """The name of the bucket containing the part to retrieve."""
+    key: str | None = ...
+    """Object key for which the multipart upload was initiated."""
+    range: str | None = ...
+    """
+    Downloads the specified byte range of a part. For more information about
+    the HTTP Range header, see
+    <https://www.rfc-editor.org/rfc/rfc9110.html#name-range>.
+
+    Note:
+        Amazon S3 doesn't support retrieving multiple ranges of data per
+        `GetPart` request.
+    """
+    request_payer: str | None = ...
+    """
+    Confirms that the requester knows that they will be charged for the
+    request. Bucket owners need not specify this parameter in their
+    requests. If either the source or destination S3 bucket has Requester
+    Pays enabled, the requester will pay for the corresponding charges. For
+    information about downloading objects from Requester Pays buckets, see
+    [Downloading Objects in Requester Pays
+    Buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html)
+    in the *Amazon S3 User Guide*.
+
+    Note:
+        This functionality is not supported for directory buckets.
+    """
+    upload_id: str | None = ...
+    """
+    Upload ID identifying the multipart upload to retrieve the specified
+    part from.
+    """
+    part_number: int | None = ...
+    """
+    Part number of the part to retrieve. This is a positive integer between
+    1 and 10,000.
+    """
+    expected_bucket_owner: str | None = ...
+    """
+    The account ID of the expected bucket owner. If the account ID that you
+    provide does not match the actual owner of the bucket, the request fails
+    with the HTTP status code `403 Forbidden` (access denied).
+    """
+    checksum_mode: str | None = ...
+    """To retrieve the checksum, this mode must be enabled."""
+
+class GetPartInputDict(TypedDict, total=False):
+    """Dictionary form of `GetPartInput`."""
+
+    bucket: Required[str]
+    """The name of the bucket containing the part to retrieve."""
+    key: Required[str]
+    """Object key for which the multipart upload was initiated."""
+    range: str | None
+    """
+    Downloads the specified byte range of a part. For more information about
+    the HTTP Range header, see
+    <https://www.rfc-editor.org/rfc/rfc9110.html#name-range>.
+
+    Note:
+        Amazon S3 doesn't support retrieving multiple ranges of data per
+        `GetPart` request.
+    """
+    request_payer: str | None
+    """
+    Confirms that the requester knows that they will be charged for the
+    request. Bucket owners need not specify this parameter in their
+    requests. If either the source or destination S3 bucket has Requester
+    Pays enabled, the requester will pay for the corresponding charges. For
+    information about downloading objects from Requester Pays buckets, see
+    [Downloading Objects in Requester Pays
+    Buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html)
+    in the *Amazon S3 User Guide*.
+
+    Note:
+        This functionality is not supported for directory buckets.
+    """
+    upload_id: Required[str]
+    """
+    Upload ID identifying the multipart upload to retrieve the specified
+    part from.
+    """
+    part_number: Required[int]
+    """
+    Part number of the part to retrieve. This is a positive integer between
+    1 and 10,000.
+    """
+    expected_bucket_owner: str | None
+    """
+    The account ID of the expected bucket owner. If the account ID that you
+    provide does not match the actual owner of the bucket, the request fails
+    with the HTTP status code `403 Forbidden` (access denied).
+    """
+    checksum_mode: str | None
+    """To retrieve the checksum, this mode must be enabled."""
+
+@dataclass(kw_only=True)
+class GetPartOutput(_SerdeShape):
+    """Dataclass for GetPartOutput structure."""
+
+    body: StreamingBlob = ...
+    """Part data."""
+    accept_ranges: str | None = ...
+    """Indicates that a range of bytes was specified in the request."""
+    content_length: int | None = ...
+    """The size of the retrieved part in bytes."""
+    e_tag: str | None = ...
+    """The entity tag of the part."""
+    multipart_upload_status: str | None = ...
+    """
+    The status of the multipart upload. Possible values are:
+
+    - `IN_PROGRESS` - `CompleteMultipartUpload` has not been called. The
+      part data exists, and can be overwritten by a subsequent `UploadPart`
+      call with the same part number.
+
+    - `COMPLETED` - `CompleteMultipartUpload` has been called. The part data
+      is immutable, and the full object exists.
+    """
+    checksum_crc32: str | None = ...
+    """
+    The Base64 encoded, 32-bit `CRC32` checksum of the part. This checksum
+    is only present if the checksum was uploaded with the object. For more
+    information, see [Checking object
+    integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
+    in the *Amazon S3 User Guide*.
+    """
+    checksum_crc32_c: str | None = ...
+    """
+    The Base64 encoded, 32-bit `CRC32C` checksum of the part. This checksum
+    is only present if the checksum was uploaded with the object. For more
+    information, see [Checking object
+    integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
+    in the *Amazon S3 User Guide*.
+    """
+    checksum_crc64_nvme: str | None = ...
+    """
+    The Base64 encoded, 64-bit `CRC64NVME` checksum of the part. For more
+    information, see [Checking object integrity in the Amazon S3 User
+    Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html).
+    """
+    checksum_sha1: str | None = ...
+    """
+    The Base64 encoded, 160-bit `SHA1` digest of the part. This checksum is
+    only present if the checksum was uploaded with the object. For more
+    information, see [Checking object
+    integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
+    in the *Amazon S3 User Guide*.
+    """
+    checksum_sha256: str | None = ...
+    """
+    The Base64 encoded, 256-bit `SHA256` digest of the part. This checksum
+    is only present if the checksum was uploaded with the object. For more
+    information, see [Checking object
+    integrity](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html)
+    in the *Amazon S3 User Guide*.
+    """
+    checksum_sha512: str | None = ...
+    """
+    The Base64 encoded, 512-bit `SHA512` digest of the part. For more
+    information, see [Checking object integrity in the Amazon S3 User
+    Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html).
+    """
+    checksum_md5: str | None = ...
+    """
+    The Base64 encoded, 128-bit `MD5` digest of the part. For more
+    information, see [Checking object integrity in the Amazon S3 User
+    Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html).
+    """
+    checksum_xxhash64: str | None = ...
+    """
+    The Base64 encoded, 64-bit `XXHASH64` checksum of the part. For more
+    information, see [Checking object integrity in the Amazon S3 User
+    Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html).
+    """
+    checksum_xxhash3: str | None = ...
+    """
+    The Base64 encoded, 64-bit `XXHASH3` checksum of the part. For more
+    information, see [Checking object integrity in the Amazon S3 User
+    Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html).
+    """
+    checksum_xxhash128: str | None = ...
+    """
+    The Base64 encoded, 128-bit `XXHASH128` checksum of the part. For more
+    information, see [Checking object integrity in the Amazon S3 User
+    Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html).
+    """
+    version_id: str | None = ...
+    """Version ID of the object."""
+    content_range: str | None = ...
+    """The portion of the part that was returned in the response."""
+    server_side_encryption: str | None = ...
+    """
+    The server-side encryption algorithm used when storing this multipart
+    upload in Amazon S3.
+    """
+    ssekms_key_id: str | None = ...
+    """
+    If present, indicates the ID of the KMS key that was used for object
+    encryption.
+    """
+    bucket_key_enabled: bool | None = ...
+    """
+    Indicates whether the multipart upload uses an S3 Bucket Key for
+    server-side encryption with Key Management Service (KMS) keys (SSE-KMS).
+    """
+    storage_class: str | None = ...
+    """
+    Provides storage class information about where this part is stored.
+
+    For in-progress multipart uploads, this header can return any of the
+    valid values listed for this header.
+
+    Note:
+        For completed multipart uploads, `GetPart` doesn't support the
+        `GLACIER`, `DEEP_ARCHIVE`, or `INTELLIGENT_TIERING` storage classes.
+    """
+    request_charged: str | None = ...
+    """
+    If present, indicates that the requester was successfully charged for
+    the request. For more information, see [Using Requester Pays buckets for
+    storage transfers and
+    usage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html)
+    in the *Amazon Simple Storage Service user guide*.
+
+    Note:
+        This functionality is not supported for directory buckets.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class GetPublicAccessBlockInput(_SerdeShape):
     """Dataclass for GetPublicAccessBlockInput structure."""
 
@@ -14336,12 +14679,12 @@ class IdempotencyParameterMismatch(ServiceError, _SerdeShape):
         performing any further actions.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14574,18 +14917,19 @@ class IntelligentTieringStatus(UnknownEnumMixin, StrEnum):
 class InvalidAnnotationName(ServiceError, _SerdeShape):
     """The annotation name you provided is invalid."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidObjectState(ServiceError, _SerdeShape):
     """
-    Object is archived and inaccessible until restored.
+    Object is archived and inaccessible until restored. Use `GetObject` to
+    retrieve once restored.
 
     If the object you are retrieving is stored in the S3 Glacier Flexible
     Retrieval storage class, the S3 Glacier Deep Archive storage class, the
@@ -14601,24 +14945,24 @@ class InvalidObjectState(ServiceError, _SerdeShape):
 
     storage_class: str | None = ...
     access_tier: str | None = ...
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class InvalidPrefix(ServiceError, _SerdeShape):
     """The annotation prefix you provided is invalid."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14628,12 +14972,12 @@ class InvalidRequest(ServiceError, _SerdeShape):
     description of this API operation.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -14643,12 +14987,12 @@ class InvalidWriteOffset(ServiceError, _SerdeShape):
     object size.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -15067,178 +15411,3 @@ class JournalTableConfigurationResult(_SerdeShape):
     """The Amazon Resource Name (ARN) for the journal table."""
     record_expiration: RecordExpiration
     """The journal table record expiration settings for the journal table."""
-
-@dataclass(kw_only=True)
-class JournalTableConfigurationUpdates(_SerdeShape):
-    """The specified updates to the S3 Metadata journal table configuration."""
-
-    record_expiration: RecordExpiration
-    """The journal table record expiration settings for the journal table."""
-
-class JournalTableConfigurationUpdatesDict(TypedDict, total=False):
-    """Dictionary form of `JournalTableConfigurationUpdates`."""
-
-    record_expiration: Required[RecordExpiration | RecordExpirationDict]
-    """The journal table record expiration settings for the journal table."""
-
-@dataclass(kw_only=True)
-class JSONInput(_SerdeShape):
-    """Specifies JSON as object's input serialization format."""
-
-    type: str | None = ...
-    """The type of JSON. Valid values: Document, Lines."""
-
-class JSONInputDict(TypedDict, total=False):
-    """Dictionary form of `JSONInput`."""
-
-    type: str | None
-    """The type of JSON. Valid values: Document, Lines."""
-
-@dataclass(kw_only=True)
-class JSONOutput(_SerdeShape):
-    """Specifies JSON as request's output serialization format."""
-
-    record_delimiter: str | None = ...
-    """
-    The value used to separate individual records in the output. If no value
-    is specified, Amazon S3 uses a newline character ('\\n').
-    """
-
-class JSONOutputDict(TypedDict, total=False):
-    """Dictionary form of `JSONOutput`."""
-
-    record_delimiter: str | None
-    """
-    The value used to separate individual records in the output. If no value
-    is specified, Amazon S3 uses a newline character ('\\n').
-    """
-
-class JSONType(UnknownEnumMixin, StrEnum):
-    DOCUMENT = "DOCUMENT"
-    LINES = "LINES"
-
-@dataclass(kw_only=True)
-class LambdaFunctionConfiguration(_SerdeShape):
-    """A container for specifying the configuration for Lambda notifications."""
-
-    id: str | None = ...
-    """
-    An optional unique identifier for configurations in a notification
-    configuration. If you don't provide one, Amazon S3 will assign an ID.
-    """
-    lambda_function_arn: str
-    """
-    The Amazon Resource Name (ARN) of the Lambda function that Amazon S3
-    invokes when the specified event type occurs.
-    """
-    events: list[str]
-    """
-    The Amazon S3 bucket event for which to invoke the Lambda function. For
-    more information, see [Supported Event
-    Types](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html)
-    in the *Amazon S3 User Guide*.
-    """
-    filter: NotificationConfigurationFilter | None = ...
-    """
-    Specifies object key name filtering rules. For information about key
-    name filtering, see [Configuring event notifications using object key
-    name
-    filtering](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-filtering.html)
-    in the *Amazon S3 User Guide*.
-    """
-
-class LambdaFunctionConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `LambdaFunctionConfiguration`."""
-
-    id: str | None
-    """
-    An optional unique identifier for configurations in a notification
-    configuration. If you don't provide one, Amazon S3 will assign an ID.
-    """
-    lambda_function_arn: Required[str]
-    """
-    The Amazon Resource Name (ARN) of the Lambda function that Amazon S3
-    invokes when the specified event type occurs.
-    """
-    events: Required[Sequence[str]]
-    """
-    The Amazon S3 bucket event for which to invoke the Lambda function. For
-    more information, see [Supported Event
-    Types](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html)
-    in the *Amazon S3 User Guide*.
-    """
-    filter: NotificationConfigurationFilter | NotificationConfigurationFilterDict | None
-    """
-    Specifies object key name filtering rules. For information about key
-    name filtering, see [Configuring event notifications using object key
-    name
-    filtering](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-filtering.html)
-    in the *Amazon S3 User Guide*.
-    """
-
-@dataclass(kw_only=True)
-class LifecycleExpiration(_SerdeShape):
-    """
-    Container for the expiration for the lifecycle of the object.
-
-    For more information see, [Managing your storage
-    lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
-    in the *Amazon S3 User Guide*.
-    """
-
-    date: datetime | None = ...
-    """
-    Indicates at what date the object is to be moved or deleted. The date
-    value must conform to the ISO 8601 format. The time is always midnight
-    UTC.
-
-    Note:
-        This parameter applies to general purpose buckets only. It is not
-        supported for directory bucket lifecycle configurations.
-    """
-    days: int | None = ...
-    """
-    Indicates the lifetime, in days, of the objects that are subject to the
-    rule. The value must be a non-zero positive integer.
-    """
-    expired_object_delete_marker: bool | None = ...
-    """
-    Indicates whether Amazon S3 will remove a delete marker with no
-    noncurrent versions. If set to true, the delete marker will be expired;
-    if set to false the policy takes no action. This cannot be specified
-    with Days or Date in a Lifecycle Expiration Policy.
-
-    Note:
-        This parameter applies to general purpose buckets only. It is not
-        supported for directory bucket lifecycle configurations.
-    """
-
-class LifecycleExpirationDict(TypedDict, total=False):
-    """Dictionary form of `LifecycleExpiration`."""
-
-    date: datetime | None
-    """
-    Indicates at what date the object is to be moved or deleted. The date
-    value must conform to the ISO 8601 format. The time is always midnight
-    UTC.
-
-    Note:
-        This parameter applies to general purpose buckets only. It is not
-        supported for directory bucket lifecycle configurations.
-    """
-    days: int | None
-    """
-    Indicates the lifetime, in days, of the objects that are subject to the
-    rule. The value must be a non-zero positive integer.
-    """
-    expired_object_delete_marker: bool | None
-    """
-    Indicates whether Amazon S3 will remove a delete marker with no
-    noncurrent versions. If set to true, the delete marker will be expired;
-    if set to false the policy takes no action. This cannot be specified
-    with Days or Date in a Lifecycle Expiration Policy.
-
-    Note:
-        This parameter applies to general purpose buckets only. It is not
-        supported for directory bucket lifecycle configurations.
-    """

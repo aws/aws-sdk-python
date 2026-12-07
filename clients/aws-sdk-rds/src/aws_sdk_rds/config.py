@@ -47,6 +47,8 @@ from .auth import HTTPAuthSchemeResolver
 if TYPE_CHECKING:
     from smithy_core.interceptors import Interceptor
     from .models import (
+        AddDBClusterToDBClusterGroupInput,
+        AddDBClusterToDBClusterGroupOutput,
         AddRoleToDBClusterInput,
         AddRoleToDBClusterOutput,
         AddRoleToDBInstanceInput,
@@ -77,12 +79,18 @@ if TYPE_CHECKING:
         CopyOptionGroupOutput,
         CreateBlueGreenDeploymentInput,
         CreateBlueGreenDeploymentOutput,
+        CreateBranchInput,
+        CreateBranchOutput,
         CreateCustomDBEngineVersionInput,
         CreateCustomDBEngineVersionOutput,
         CreateDBCapacityReservationInput,
         CreateDBCapacityReservationOutput,
         CreateDBClusterEndpointInput,
         CreateDBClusterEndpointOutput,
+        CreateDBClusterGroupInput,
+        CreateDBClusterGroupOutput,
+        CreateDBClusterGroupSnapshotInput,
+        CreateDBClusterGroupSnapshotOutput,
         CreateDBClusterInput,
         CreateDBClusterOutput,
         CreateDBClusterParameterGroupInput,
@@ -107,6 +115,8 @@ if TYPE_CHECKING:
         CreateDBSnapshotOutput,
         CreateDBSubnetGroupInput,
         CreateDBSubnetGroupOutput,
+        CreateDataGroupInput,
+        CreateDataGroupOutput,
         CreateEventSubscriptionInput,
         CreateEventSubscriptionOutput,
         CreateGlobalClusterInput,
@@ -119,12 +129,20 @@ if TYPE_CHECKING:
         CreateTenantDatabaseOutput,
         DeleteBlueGreenDeploymentInput,
         DeleteBlueGreenDeploymentOutput,
+        DeleteBranchInput,
+        DeleteBranchOutput,
         DeleteCustomDBEngineVersionInput,
         DeleteCustomDBEngineVersionOutput,
         DeleteDBClusterAutomatedBackupInput,
         DeleteDBClusterAutomatedBackupOutput,
         DeleteDBClusterEndpointInput,
         DeleteDBClusterEndpointOutput,
+        DeleteDBClusterGroupAutomatedBackupInput,
+        DeleteDBClusterGroupAutomatedBackupOutput,
+        DeleteDBClusterGroupInput,
+        DeleteDBClusterGroupOutput,
+        DeleteDBClusterGroupSnapshotInput,
+        DeleteDBClusterGroupSnapshotOutput,
         DeleteDBClusterInput,
         DeleteDBClusterOutput,
         DeleteDBClusterParameterGroupInput,
@@ -149,6 +167,8 @@ if TYPE_CHECKING:
         DeleteDBSnapshotOutput,
         DeleteDBSubnetGroupInput,
         DeleteDBSubnetGroupOutput,
+        DeleteDataGroupInput,
+        DeleteDataGroupOutput,
         DeleteEventSubscriptionInput,
         DeleteEventSubscriptionOutput,
         DeleteGlobalClusterInput,
@@ -165,6 +185,8 @@ if TYPE_CHECKING:
         DescribeAccountAttributesOutput,
         DescribeBlueGreenDeploymentsInput,
         DescribeBlueGreenDeploymentsOutput,
+        DescribeBranchesInput,
+        DescribeBranchesOutput,
         DescribeCertificatesInput,
         DescribeCertificatesOutput,
         DescribeDBCapacityReservationsInput,
@@ -175,12 +197,22 @@ if TYPE_CHECKING:
         DescribeDBClusterBacktracksOutput,
         DescribeDBClusterEndpointsInput,
         DescribeDBClusterEndpointsOutput,
+        DescribeDBClusterGroupAutomatedBackupMembersInput,
+        DescribeDBClusterGroupAutomatedBackupMembersOutput,
+        DescribeDBClusterGroupAutomatedBackupsInput,
+        DescribeDBClusterGroupAutomatedBackupsOutput,
+        DescribeDBClusterGroupSnapshotsInput,
+        DescribeDBClusterGroupSnapshotsOutput,
+        DescribeDBClusterGroupsInput,
+        DescribeDBClusterGroupsOutput,
         DescribeDBClusterParameterGroupsInput,
         DescribeDBClusterParameterGroupsOutput,
         DescribeDBClusterParametersInput,
         DescribeDBClusterParametersOutput,
         DescribeDBClusterSnapshotAttributesInput,
         DescribeDBClusterSnapshotAttributesOutput,
+        DescribeDBClusterSnapshotDataGroupsInput,
+        DescribeDBClusterSnapshotDataGroupsOutput,
         DescribeDBClusterSnapshotsInput,
         DescribeDBClusterSnapshotsOutput,
         DescribeDBClustersInput,
@@ -221,6 +253,10 @@ if TYPE_CHECKING:
         DescribeDBSnapshotsOutput,
         DescribeDBSubnetGroupsInput,
         DescribeDBSubnetGroupsOutput,
+        DescribeDataGroupRestoreWindowsInput,
+        DescribeDataGroupRestoreWindowsOutput,
+        DescribeDataGroupsInput,
+        DescribeDataGroupsOutput,
         DescribeEngineDefaultClusterParametersInput,
         DescribeEngineDefaultClusterParametersOutput,
         DescribeEngineDefaultParametersInput,
@@ -281,6 +317,8 @@ if TYPE_CHECKING:
         ModifyDBCapacityReservationOutput,
         ModifyDBClusterEndpointInput,
         ModifyDBClusterEndpointOutput,
+        ModifyDBClusterGroupInput,
+        ModifyDBClusterGroupOutput,
         ModifyDBClusterInput,
         ModifyDBClusterOutput,
         ModifyDBClusterParameterGroupInput,
@@ -307,6 +345,8 @@ if TYPE_CHECKING:
         ModifyDBSnapshotOutput,
         ModifyDBSubnetGroupInput,
         ModifyDBSubnetGroupOutput,
+        ModifyDataGroupInput,
+        ModifyDataGroupOutput,
         ModifyEventSubscriptionInput,
         ModifyEventSubscriptionOutput,
         ModifyGlobalClusterInput,
@@ -317,6 +357,8 @@ if TYPE_CHECKING:
         ModifyOptionGroupOutput,
         ModifyTenantDatabaseInput,
         ModifyTenantDatabaseOutput,
+        MoveDataGroupInput,
+        MoveDataGroupOutput,
         PromoteReadReplicaDBClusterInput,
         PromoteReadReplicaDBClusterOutput,
         PromoteReadReplicaInput,
@@ -331,6 +373,8 @@ if TYPE_CHECKING:
         RebootDBShardGroupOutput,
         RegisterDBProxyTargetsInput,
         RegisterDBProxyTargetsOutput,
+        RemoveDBClusterFromDBClusterGroupInput,
+        RemoveDBClusterFromDBClusterGroupOutput,
         RemoveFromGlobalClusterInput,
         RemoveFromGlobalClusterOutput,
         RemoveRoleFromDBClusterInput,
@@ -349,6 +393,10 @@ if TYPE_CHECKING:
         RestoreDBClusterFromS3Output,
         RestoreDBClusterFromSnapshotInput,
         RestoreDBClusterFromSnapshotOutput,
+        RestoreDBClusterGroupFromSnapshotInput,
+        RestoreDBClusterGroupFromSnapshotOutput,
+        RestoreDBClusterGroupToPointInTimeInput,
+        RestoreDBClusterGroupToPointInTimeOutput,
         RestoreDBClusterToPointInTimeInput,
         RestoreDBClusterToPointInTimeOutput,
         RestoreDBInstanceFromDBSnapshotInput,
@@ -357,6 +405,8 @@ if TYPE_CHECKING:
         RestoreDBInstanceFromS3Output,
         RestoreDBInstanceToPointInTimeInput,
         RestoreDBInstanceToPointInTimeOutput,
+        ResyncIntegrationInput,
+        ResyncIntegrationOutput,
         RevokeDBSecurityGroupIngressInput,
         RevokeDBSecurityGroupIngressOutput,
         StartActivityStreamInput,
@@ -386,6 +436,12 @@ if TYPE_CHECKING:
     )
 
     _ServiceInterceptor = Union[
+        Interceptor[
+            AddDBClusterToDBClusterGroupInput,
+            AddDBClusterToDBClusterGroupOutput,
+            Any,
+            Any,
+        ],
         Interceptor[AddRoleToDBClusterInput, AddRoleToDBClusterOutput, Any, Any],
         Interceptor[AddRoleToDBInstanceInput, AddRoleToDBInstanceOutput, Any, Any],
         Interceptor[
@@ -428,12 +484,14 @@ if TYPE_CHECKING:
         Interceptor[
             CreateBlueGreenDeploymentInput, CreateBlueGreenDeploymentOutput, Any, Any
         ],
+        Interceptor[CreateBranchInput, CreateBranchOutput, Any, Any],
         Interceptor[
             CreateCustomDBEngineVersionInput,
             CreateCustomDBEngineVersionOutput,
             Any,
             Any,
         ],
+        Interceptor[CreateDataGroupInput, CreateDataGroupOutput, Any, Any],
         Interceptor[
             CreateDBCapacityReservationInput,
             CreateDBCapacityReservationOutput,
@@ -443,6 +501,13 @@ if TYPE_CHECKING:
         Interceptor[CreateDBClusterInput, CreateDBClusterOutput, Any, Any],
         Interceptor[
             CreateDBClusterEndpointInput, CreateDBClusterEndpointOutput, Any, Any
+        ],
+        Interceptor[CreateDBClusterGroupInput, CreateDBClusterGroupOutput, Any, Any],
+        Interceptor[
+            CreateDBClusterGroupSnapshotInput,
+            CreateDBClusterGroupSnapshotOutput,
+            Any,
+            Any,
         ],
         Interceptor[
             CreateDBClusterParameterGroupInput,
@@ -479,12 +544,14 @@ if TYPE_CHECKING:
         Interceptor[
             DeleteBlueGreenDeploymentInput, DeleteBlueGreenDeploymentOutput, Any, Any
         ],
+        Interceptor[DeleteBranchInput, DeleteBranchOutput, Any, Any],
         Interceptor[
             DeleteCustomDBEngineVersionInput,
             DeleteCustomDBEngineVersionOutput,
             Any,
             Any,
         ],
+        Interceptor[DeleteDataGroupInput, DeleteDataGroupOutput, Any, Any],
         Interceptor[DeleteDBClusterInput, DeleteDBClusterOutput, Any, Any],
         Interceptor[
             DeleteDBClusterAutomatedBackupInput,
@@ -494,6 +561,19 @@ if TYPE_CHECKING:
         ],
         Interceptor[
             DeleteDBClusterEndpointInput, DeleteDBClusterEndpointOutput, Any, Any
+        ],
+        Interceptor[DeleteDBClusterGroupInput, DeleteDBClusterGroupOutput, Any, Any],
+        Interceptor[
+            DeleteDBClusterGroupAutomatedBackupInput,
+            DeleteDBClusterGroupAutomatedBackupOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DeleteDBClusterGroupSnapshotInput,
+            DeleteDBClusterGroupSnapshotOutput,
+            Any,
+            Any,
         ],
         Interceptor[
             DeleteDBClusterParameterGroupInput,
@@ -539,7 +619,15 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[DescribeBranchesInput, DescribeBranchesOutput, Any, Any],
         Interceptor[DescribeCertificatesInput, DescribeCertificatesOutput, Any, Any],
+        Interceptor[
+            DescribeDataGroupRestoreWindowsInput,
+            DescribeDataGroupRestoreWindowsOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[DescribeDataGroupsInput, DescribeDataGroupsOutput, Any, Any],
         Interceptor[
             DescribeDBCapacityReservationsInput,
             DescribeDBCapacityReservationsOutput,
@@ -562,6 +650,27 @@ if TYPE_CHECKING:
             DescribeDBClusterEndpointsInput, DescribeDBClusterEndpointsOutput, Any, Any
         ],
         Interceptor[
+            DescribeDBClusterGroupAutomatedBackupMembersInput,
+            DescribeDBClusterGroupAutomatedBackupMembersOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DescribeDBClusterGroupAutomatedBackupsInput,
+            DescribeDBClusterGroupAutomatedBackupsOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DescribeDBClusterGroupsInput, DescribeDBClusterGroupsOutput, Any, Any
+        ],
+        Interceptor[
+            DescribeDBClusterGroupSnapshotsInput,
+            DescribeDBClusterGroupSnapshotsOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
             DescribeDBClusterParameterGroupsInput,
             DescribeDBClusterParameterGroupsOutput,
             Any,
@@ -577,6 +686,12 @@ if TYPE_CHECKING:
         Interceptor[
             DescribeDBClusterSnapshotAttributesInput,
             DescribeDBClusterSnapshotAttributesOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DescribeDBClusterSnapshotDataGroupsInput,
+            DescribeDBClusterSnapshotDataGroupsOutput,
             Any,
             Any,
         ],
@@ -730,6 +845,7 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[ModifyDataGroupInput, ModifyDataGroupOutput, Any, Any],
         Interceptor[
             ModifyDBCapacityReservationInput,
             ModifyDBCapacityReservationOutput,
@@ -740,6 +856,7 @@ if TYPE_CHECKING:
         Interceptor[
             ModifyDBClusterEndpointInput, ModifyDBClusterEndpointOutput, Any, Any
         ],
+        Interceptor[ModifyDBClusterGroupInput, ModifyDBClusterGroupOutput, Any, Any],
         Interceptor[
             ModifyDBClusterParameterGroupInput,
             ModifyDBClusterParameterGroupOutput,
@@ -777,6 +894,7 @@ if TYPE_CHECKING:
         Interceptor[ModifyIntegrationInput, ModifyIntegrationOutput, Any, Any],
         Interceptor[ModifyOptionGroupInput, ModifyOptionGroupOutput, Any, Any],
         Interceptor[ModifyTenantDatabaseInput, ModifyTenantDatabaseOutput, Any, Any],
+        Interceptor[MoveDataGroupInput, MoveDataGroupOutput, Any, Any],
         Interceptor[PromoteReadReplicaInput, PromoteReadReplicaOutput, Any, Any],
         Interceptor[
             PromoteReadReplicaDBClusterInput,
@@ -795,6 +913,12 @@ if TYPE_CHECKING:
         Interceptor[RebootDBShardGroupInput, RebootDBShardGroupOutput, Any, Any],
         Interceptor[
             RegisterDBProxyTargetsInput, RegisterDBProxyTargetsOutput, Any, Any
+        ],
+        Interceptor[
+            RemoveDBClusterFromDBClusterGroupInput,
+            RemoveDBClusterFromDBClusterGroupOutput,
+            Any,
+            Any,
         ],
         Interceptor[
             RemoveFromGlobalClusterInput, RemoveFromGlobalClusterOutput, Any, Any
@@ -831,6 +955,18 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[
+            RestoreDBClusterGroupFromSnapshotInput,
+            RestoreDBClusterGroupFromSnapshotOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            RestoreDBClusterGroupToPointInTimeInput,
+            RestoreDBClusterGroupToPointInTimeOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
             RestoreDBClusterToPointInTimeInput,
             RestoreDBClusterToPointInTimeOutput,
             Any,
@@ -851,6 +987,7 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[ResyncIntegrationInput, ResyncIntegrationOutput, Any, Any],
         Interceptor[
             RevokeDBSecurityGroupIngressInput,
             RevokeDBSecurityGroupIngressOutput,
@@ -974,15 +1111,6 @@ class RDSConfig(AwsConfig):
     aws_session_token: str | None = None
     """The session token used with temporary AWS credentials."""
 
-    user_agent_extra: str | None = None
-    """Additional suffix to be added to the User-Agent header."""
-
-    sdk_ua_app_id: str | None = None
-    """
-    A unique and opaque application ID that is appended to the User-Agent
-    header.
-    """
-
     _FIELDS: ClassVar[dict[str, FieldSpec]] = {
         "use_dualstack_endpoint": FieldSpec(
             default=None, resolver=resolve_use_dualstack_endpoint_program
@@ -995,8 +1123,6 @@ class RDSConfig(AwsConfig):
         "aws_access_key_id": FieldSpec(default=None),
         "aws_secret_access_key": FieldSpec(default=None),
         "aws_session_token": FieldSpec(default=None),
-        "user_agent_extra": FieldSpec(default=None),
-        "sdk_ua_app_id": FieldSpec(default=None),
         **AwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
             default=None, resolver=EndpointUriResolver("rds").program

@@ -5,16 +5,18 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator
+from smithy_core.aio.waiters import wait_async
+from smithy_core.documents import Document
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncBedrockAgentCoreControlConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -202,15 +204,13 @@ logger = logging.getLogger(__name__)
 
 
 class AsyncBedrockAgentCoreControlClient(
-    AsyncClient[AsyncBedrockAgentCoreControlConfig]
+    AsyncAwsClient[AsyncBedrockAgentCoreControlConfig]
 ):
     """
     Welcome to the Amazon Bedrock AgentCore Control plane API reference.
     Control plane actions configure, create, modify, and monitor Amazon Web
     Services resources.
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def add_dataset_examples(
@@ -3719,6 +3719,77 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    async def wait_until_memory_created(
+        self,
+        request: _models.GetMemoryInput | _models.GetMemoryInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetMemoryOutput | None: ...
+
+    @_overload
+    async def wait_until_memory_created(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetMemoryInputDict],
+    ) -> _models.GetMemoryOutput | None:
+        """
+        Polls `get_memory` until the MemoryCreated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 2.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetMemoryOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_memory_created(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetMemoryOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_MEMORY, args, kwargs), _models.GET_MEMORY
+            ),
+            _models.GET_MEMORY,
+            self.get_memory,
+            "MemoryCreated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def get_oauth2_credential_provider(
         self,
         request: _models.GetOauth2CredentialProviderInput
@@ -3973,6 +4044,152 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    async def wait_until_policy_active(
+        self,
+        request: _models.GetPolicyInput | _models.GetPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetPolicyOutput | None: ...
+
+    @_overload
+    async def wait_until_policy_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetPolicyInputDict],
+    ) -> _models.GetPolicyOutput | None:
+        """
+        Wait until a Policy is active
+
+        Polls `get_policy` until the PolicyActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetPolicyOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_policy_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetPolicyOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_POLICY, args, kwargs), _models.GET_POLICY
+            ),
+            _models.GET_POLICY,
+            self.get_policy,
+            "PolicyActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_policy_deleted(
+        self,
+        request: _models.GetPolicyInput | _models.GetPolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetPolicyOutput | None: ...
+
+    @_overload
+    async def wait_until_policy_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetPolicyInputDict],
+    ) -> _models.GetPolicyOutput | None:
+        """
+        Wait until a Policy is deleted
+
+        Polls `get_policy` until the PolicyDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 2.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetPolicyOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_policy_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetPolicyOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_POLICY, args, kwargs), _models.GET_POLICY
+            ),
+            _models.GET_POLICY,
+            self.get_policy,
+            "PolicyDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def get_policy_engine(
         self,
         request: _models.GetPolicyEngineInput | _models.GetPolicyEngineInputDict,
@@ -4014,6 +4231,154 @@ class AsyncBedrockAgentCoreControlClient(
             _models.GET_POLICY_ENGINE,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_policy_engine_active(
+        self,
+        request: _models.GetPolicyEngineInput | _models.GetPolicyEngineInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetPolicyEngineOutput | None: ...
+
+    @_overload
+    async def wait_until_policy_engine_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetPolicyEngineInputDict],
+    ) -> _models.GetPolicyEngineOutput | None:
+        """
+        Wait until a PolicyEngine is active
+
+        Polls `get_policy_engine` until the PolicyEngineActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetPolicyEngineOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_policy_engine_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetPolicyEngineOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_POLICY_ENGINE, args, kwargs),
+                _models.GET_POLICY_ENGINE,
+            ),
+            _models.GET_POLICY_ENGINE,
+            self.get_policy_engine,
+            "PolicyEngineActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_policy_engine_deleted(
+        self,
+        request: _models.GetPolicyEngineInput | _models.GetPolicyEngineInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetPolicyEngineOutput | None: ...
+
+    @_overload
+    async def wait_until_policy_engine_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetPolicyEngineInputDict],
+    ) -> _models.GetPolicyEngineOutput | None:
+        """
+        Wait until a PolicyEngine is deleted
+
+        Polls `get_policy_engine` until the PolicyEngineDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 2.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetPolicyEngineOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_policy_engine_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetPolicyEngineOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_POLICY_ENGINE, args, kwargs),
+                _models.GET_POLICY_ENGINE,
+            ),
+            _models.GET_POLICY_ENGINE,
+            self.get_policy_engine,
+            "PolicyEngineDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -4107,6 +4472,81 @@ class AsyncBedrockAgentCoreControlClient(
             _models.GET_POLICY_GENERATION,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_policy_generation_completed(
+        self,
+        request: _models.GetPolicyGenerationInput
+        | _models.GetPolicyGenerationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetPolicyGenerationOutput | None: ...
+
+    @_overload
+    async def wait_until_policy_generation_completed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetPolicyGenerationInputDict],
+    ) -> _models.GetPolicyGenerationOutput | None:
+        """
+        Wait until policy generation is completed
+
+        Polls `get_policy_generation` until the PolicyGenerationCompleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 5.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `GetPolicyGenerationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_policy_generation_completed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetPolicyGenerationOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_POLICY_GENERATION, args, kwargs),
+                _models.GET_POLICY_GENERATION,
+            ),
+            _models.GET_POLICY_GENERATION,
+            self.get_policy_generation,
+            "PolicyGenerationCompleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -4458,6 +4898,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_agent_insight_stores(
+        self,
+        request: _models.ListAgentInsightStoresInput
+        | _models.ListAgentInsightStoresInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAgentInsightStoresOutput, _models.AgentInsightStoreSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_agent_insight_stores(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAgentInsightStoresInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAgentInsightStoresOutput, _models.AgentInsightStoreSummary
+    ]:
+        """
+        Iterates the pages of the ListAgentInsightStores operation.
+
+        Takes the same request as `list_agent_insight_stores`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAgentInsightStoresOutput` pages.
+        """
+
+    def paginate_list_agent_insight_stores(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAgentInsightStoresOutput, _models.AgentInsightStoreSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_AGENT_INSIGHT_STORES, args, kwargs),
+                _models.LIST_AGENT_INSIGHT_STORES,
+            ),
+            self.list_agent_insight_stores,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("agent_insight_stores",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_agent_runtime_endpoints(
         self,
         request: _models.ListAgentRuntimeEndpointsInput
@@ -4497,6 +5005,74 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_AGENT_RUNTIME_ENDPOINTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_agent_runtime_endpoints(
+        self,
+        request: _models.ListAgentRuntimeEndpointsInput
+        | _models.ListAgentRuntimeEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAgentRuntimeEndpointsOutput, _models.AgentRuntimeEndpoint
+    ]: ...
+
+    @_overload
+    def paginate_list_agent_runtime_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAgentRuntimeEndpointsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAgentRuntimeEndpointsOutput, _models.AgentRuntimeEndpoint
+    ]:
+        """
+        Iterates the pages of the ListAgentRuntimeEndpoints operation.
+
+        Takes the same request as `list_agent_runtime_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAgentRuntimeEndpointsOutput` pages.
+        """
+
+    def paginate_list_agent_runtime_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAgentRuntimeEndpointsOutput, _models.AgentRuntimeEndpoint
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_AGENT_RUNTIME_ENDPOINTS, args, kwargs),
+                _models.LIST_AGENT_RUNTIME_ENDPOINTS,
+            ),
+            self.list_agent_runtime_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("runtime_endpoints",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4541,6 +5117,67 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_agent_runtimes(
+        self,
+        request: _models.ListAgentRuntimesInput | _models.ListAgentRuntimesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListAgentRuntimesOutput, _models.AgentRuntime]: ...
+
+    @_overload
+    def paginate_list_agent_runtimes(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAgentRuntimesInputDict],
+    ) -> AsyncItemPaginator[_models.ListAgentRuntimesOutput, _models.AgentRuntime]:
+        """
+        Iterates the pages of the ListAgentRuntimes operation.
+
+        Takes the same request as `list_agent_runtimes`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAgentRuntimesOutput` pages.
+        """
+
+    def paginate_list_agent_runtimes(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListAgentRuntimesOutput, _models.AgentRuntime]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_AGENT_RUNTIMES, args, kwargs),
+                _models.LIST_AGENT_RUNTIMES,
+            ),
+            self.list_agent_runtimes,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("agent_runtimes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_agent_runtime_versions(
         self,
         request: _models.ListAgentRuntimeVersionsInput
@@ -4580,6 +5217,74 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_AGENT_RUNTIME_VERSIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_agent_runtime_versions(
+        self,
+        request: _models.ListAgentRuntimeVersionsInput
+        | _models.ListAgentRuntimeVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAgentRuntimeVersionsOutput, _models.AgentRuntime
+    ]: ...
+
+    @_overload
+    def paginate_list_agent_runtime_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAgentRuntimeVersionsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAgentRuntimeVersionsOutput, _models.AgentRuntime
+    ]:
+        """
+        Iterates the pages of the ListAgentRuntimeVersions operation.
+
+        Takes the same request as `list_agent_runtime_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAgentRuntimeVersionsOutput` pages.
+        """
+
+    def paginate_list_agent_runtime_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAgentRuntimeVersionsOutput, _models.AgentRuntime
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_AGENT_RUNTIME_VERSIONS, args, kwargs),
+                _models.LIST_AGENT_RUNTIME_VERSIONS,
+            ),
+            self.list_agent_runtime_versions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("agent_runtimes",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4630,6 +5335,81 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_agent_runtime_versions_by_capacity_provider(
+        self,
+        request: _models.ListAgentRuntimeVersionsByCapacityProviderInput
+        | _models.ListAgentRuntimeVersionsByCapacityProviderInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListAgentRuntimeVersionsByCapacityProviderOutput,
+        _models.AgentRuntimeVersionSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_agent_runtime_versions_by_capacity_provider(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListAgentRuntimeVersionsByCapacityProviderInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListAgentRuntimeVersionsByCapacityProviderOutput,
+        _models.AgentRuntimeVersionSummary,
+    ]:
+        """
+        Iterates the pages of the ListAgentRuntimeVersionsByCapacityProvider operation.
+
+        Takes the same request as `list_agent_runtime_versions_by_capacity_provider`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListAgentRuntimeVersionsByCapacityProviderOutput` pages.
+        """
+
+    def paginate_list_agent_runtime_versions_by_capacity_provider(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListAgentRuntimeVersionsByCapacityProviderOutput,
+        _models.AgentRuntimeVersionSummary,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_AGENT_RUNTIME_VERSIONS_BY_CAPACITY_PROVIDER,
+                    args,
+                    kwargs,
+                ),
+                _models.LIST_AGENT_RUNTIME_VERSIONS_BY_CAPACITY_PROVIDER,
+            ),
+            self.list_agent_runtime_versions_by_capacity_provider,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("agent_runtimes",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_api_key_credential_providers(
         self,
         request: _models.ListApiKeyCredentialProvidersInput
@@ -4669,6 +5449,79 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_API_KEY_CREDENTIAL_PROVIDERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_api_key_credential_providers(
+        self,
+        request: _models.ListApiKeyCredentialProvidersInput
+        | _models.ListApiKeyCredentialProvidersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListApiKeyCredentialProvidersOutput,
+        _models.ApiKeyCredentialProviderItem,
+    ]: ...
+
+    @_overload
+    def paginate_list_api_key_credential_providers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListApiKeyCredentialProvidersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListApiKeyCredentialProvidersOutput,
+        _models.ApiKeyCredentialProviderItem,
+    ]:
+        """
+        Iterates the pages of the ListApiKeyCredentialProviders operation.
+
+        Takes the same request as `list_api_key_credential_providers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListApiKeyCredentialProvidersOutput` pages.
+        """
+
+    def paginate_list_api_key_credential_providers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListApiKeyCredentialProvidersOutput,
+        _models.ApiKeyCredentialProviderItem,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_API_KEY_CREDENTIAL_PROVIDERS, args, kwargs
+                ),
+                _models.LIST_API_KEY_CREDENTIAL_PROVIDERS,
+            ),
+            self.list_api_key_credential_providers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("credential_providers",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4714,6 +5567,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_browser_profiles(
+        self,
+        request: _models.ListBrowserProfilesInput
+        | _models.ListBrowserProfilesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListBrowserProfilesOutput, _models.BrowserProfileSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_browser_profiles(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListBrowserProfilesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListBrowserProfilesOutput, _models.BrowserProfileSummary
+    ]:
+        """
+        Iterates the pages of the ListBrowserProfiles operation.
+
+        Takes the same request as `list_browser_profiles`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListBrowserProfilesOutput` pages.
+        """
+
+    def paginate_list_browser_profiles(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListBrowserProfilesOutput, _models.BrowserProfileSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_BROWSER_PROFILES, args, kwargs),
+                _models.LIST_BROWSER_PROFILES,
+            ),
+            self.list_browser_profiles,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("profile_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_browsers(
         self,
         request: _models.ListBrowsersInput | _models.ListBrowsersInputDict,
@@ -4752,6 +5673,67 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_BROWSERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_browsers(
+        self,
+        request: _models.ListBrowsersInput | _models.ListBrowsersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListBrowsersOutput, _models.BrowserSummary]: ...
+
+    @_overload
+    def paginate_list_browsers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListBrowsersInputDict],
+    ) -> AsyncItemPaginator[_models.ListBrowsersOutput, _models.BrowserSummary]:
+        """
+        Iterates the pages of the ListBrowsers operation.
+
+        Takes the same request as `list_browsers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListBrowsersOutput` pages.
+        """
+
+    def paginate_list_browsers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListBrowsersOutput, _models.BrowserSummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_BROWSERS, args, kwargs),
+                _models.LIST_BROWSERS,
+            ),
+            self.list_browsers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("browser_summaries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4800,6 +5782,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_capacity_providers(
+        self,
+        request: _models.ListCapacityProvidersInput
+        | _models.ListCapacityProvidersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListCapacityProvidersOutput, _models.CapacityProviderSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_capacity_providers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCapacityProvidersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListCapacityProvidersOutput, _models.CapacityProviderSummary
+    ]:
+        """
+        Iterates the pages of the ListCapacityProviders operation.
+
+        Takes the same request as `list_capacity_providers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCapacityProvidersOutput` pages.
+        """
+
+    def paginate_list_capacity_providers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListCapacityProvidersOutput, _models.CapacityProviderSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CAPACITY_PROVIDERS, args, kwargs),
+                _models.LIST_CAPACITY_PROVIDERS,
+            ),
+            self.list_capacity_providers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("capacity_providers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_code_interpreters(
         self,
         request: _models.ListCodeInterpretersInput
@@ -4842,6 +5892,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_code_interpreters(
+        self,
+        request: _models.ListCodeInterpretersInput
+        | _models.ListCodeInterpretersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListCodeInterpretersOutput, _models.CodeInterpreterSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_code_interpreters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCodeInterpretersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListCodeInterpretersOutput, _models.CodeInterpreterSummary
+    ]:
+        """
+        Iterates the pages of the ListCodeInterpreters operation.
+
+        Takes the same request as `list_code_interpreters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCodeInterpretersOutput` pages.
+        """
+
+    def paginate_list_code_interpreters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListCodeInterpretersOutput, _models.CodeInterpreterSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CODE_INTERPRETERS, args, kwargs),
+                _models.LIST_CODE_INTERPRETERS,
+            ),
+            self.list_code_interpreters,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("code_interpreter_summaries",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_configuration_bundles(
         self,
         request: _models.ListConfigurationBundlesInput
@@ -4881,6 +5999,74 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_CONFIGURATION_BUNDLES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_configuration_bundles(
+        self,
+        request: _models.ListConfigurationBundlesInput
+        | _models.ListConfigurationBundlesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListConfigurationBundlesOutput, _models.ConfigurationBundleSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_configuration_bundles(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListConfigurationBundlesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListConfigurationBundlesOutput, _models.ConfigurationBundleSummary
+    ]:
+        """
+        Iterates the pages of the ListConfigurationBundles operation.
+
+        Takes the same request as `list_configuration_bundles`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListConfigurationBundlesOutput` pages.
+        """
+
+    def paginate_list_configuration_bundles(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListConfigurationBundlesOutput, _models.ConfigurationBundleSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CONFIGURATION_BUNDLES, args, kwargs),
+                _models.LIST_CONFIGURATION_BUNDLES,
+            ),
+            self.list_configuration_bundles,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("bundles",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4929,6 +6115,79 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_configuration_bundle_versions(
+        self,
+        request: _models.ListConfigurationBundleVersionsInput
+        | _models.ListConfigurationBundleVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListConfigurationBundleVersionsOutput,
+        _models.ConfigurationBundleVersionSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_configuration_bundle_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListConfigurationBundleVersionsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListConfigurationBundleVersionsOutput,
+        _models.ConfigurationBundleVersionSummary,
+    ]:
+        """
+        Iterates the pages of the ListConfigurationBundleVersions operation.
+
+        Takes the same request as `list_configuration_bundle_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListConfigurationBundleVersionsOutput` pages.
+        """
+
+    def paginate_list_configuration_bundle_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListConfigurationBundleVersionsOutput,
+        _models.ConfigurationBundleVersionSummary,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_CONFIGURATION_BUNDLE_VERSIONS, args, kwargs
+                ),
+                _models.LIST_CONFIGURATION_BUNDLE_VERSIONS,
+            ),
+            self.list_configuration_bundle_versions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("versions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_consent_portals(
         self,
         request: _models.ListConsentPortalsInput | _models.ListConsentPortalsInputDict,
@@ -4967,6 +6226,73 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_CONSENT_PORTALS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_consent_portals(
+        self,
+        request: _models.ListConsentPortalsInput | _models.ListConsentPortalsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListConsentPortalsOutput, _models.ConsentPortalSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_consent_portals(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListConsentPortalsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListConsentPortalsOutput, _models.ConsentPortalSummary
+    ]:
+        """
+        Iterates the pages of the ListConsentPortals operation.
+
+        Takes the same request as `list_consent_portals`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListConsentPortalsOutput` pages.
+        """
+
+    def paginate_list_consent_portals(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListConsentPortalsOutput, _models.ConsentPortalSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CONSENT_PORTALS, args, kwargs),
+                _models.LIST_CONSENT_PORTALS,
+            ),
+            self.list_consent_portals,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("consent_portals",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5017,6 +6343,68 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_dataset_examples(
+        self,
+        request: _models.ListDatasetExamplesInput
+        | _models.ListDatasetExamplesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListDatasetExamplesOutput, Document]: ...
+
+    @_overload
+    def paginate_list_dataset_examples(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDatasetExamplesInputDict],
+    ) -> AsyncItemPaginator[_models.ListDatasetExamplesOutput, Document]:
+        """
+        Iterates the pages of the ListDatasetExamples operation.
+
+        Takes the same request as `list_dataset_examples`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDatasetExamplesOutput` pages.
+        """
+
+    def paginate_list_dataset_examples(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListDatasetExamplesOutput, Document]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DATASET_EXAMPLES, args, kwargs),
+                _models.LIST_DATASET_EXAMPLES,
+            ),
+            self.list_dataset_examples,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("examples",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_datasets(
         self,
         request: _models.ListDatasetsInput | _models.ListDatasetsInputDict,
@@ -5055,6 +6443,67 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_DATASETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_datasets(
+        self,
+        request: _models.ListDatasetsInput | _models.ListDatasetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListDatasetsOutput, _models.DatasetSummary]: ...
+
+    @_overload
+    def paginate_list_datasets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDatasetsInputDict],
+    ) -> AsyncItemPaginator[_models.ListDatasetsOutput, _models.DatasetSummary]:
+        """
+        Iterates the pages of the ListDatasets operation.
+
+        Takes the same request as `list_datasets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDatasetsOutput` pages.
+        """
+
+    def paginate_list_datasets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListDatasetsOutput, _models.DatasetSummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DATASETS, args, kwargs),
+                _models.LIST_DATASETS,
+            ),
+            self.list_datasets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("datasets",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5101,6 +6550,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_dataset_versions(
+        self,
+        request: _models.ListDatasetVersionsInput
+        | _models.ListDatasetVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListDatasetVersionsOutput, _models.DatasetVersionSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_dataset_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDatasetVersionsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListDatasetVersionsOutput, _models.DatasetVersionSummary
+    ]:
+        """
+        Iterates the pages of the ListDatasetVersions operation.
+
+        Takes the same request as `list_dataset_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDatasetVersionsOutput` pages.
+        """
+
+    def paginate_list_dataset_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListDatasetVersionsOutput, _models.DatasetVersionSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DATASET_VERSIONS, args, kwargs),
+                _models.LIST_DATASET_VERSIONS,
+            ),
+            self.list_dataset_versions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("versions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_evaluators(
         self,
         request: _models.ListEvaluatorsInput | _models.ListEvaluatorsInputDict,
@@ -5140,6 +6657,67 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_EVALUATORS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_evaluators(
+        self,
+        request: _models.ListEvaluatorsInput | _models.ListEvaluatorsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListEvaluatorsOutput, _models.EvaluatorSummary]: ...
+
+    @_overload
+    def paginate_list_evaluators(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListEvaluatorsInputDict],
+    ) -> AsyncItemPaginator[_models.ListEvaluatorsOutput, _models.EvaluatorSummary]:
+        """
+        Iterates the pages of the ListEvaluators operation.
+
+        Takes the same request as `list_evaluators`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListEvaluatorsOutput` pages.
+        """
+
+    def paginate_list_evaluators(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListEvaluatorsOutput, _models.EvaluatorSummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_EVALUATORS, args, kwargs),
+                _models.LIST_EVALUATORS,
+            ),
+            self.list_evaluators,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("evaluators",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5186,6 +6764,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_gateway_rate_limits(
+        self,
+        request: _models.ListGatewayRateLimitsInput
+        | _models.ListGatewayRateLimitsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayRateLimitsOutput, _models.GatewayRateLimitDetail
+    ]: ...
+
+    @_overload
+    def paginate_list_gateway_rate_limits(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGatewayRateLimitsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayRateLimitsOutput, _models.GatewayRateLimitDetail
+    ]:
+        """
+        Iterates the pages of the ListGatewayRateLimits operation.
+
+        Takes the same request as `list_gateway_rate_limits`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGatewayRateLimitsOutput` pages.
+        """
+
+    def paginate_list_gateway_rate_limits(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayRateLimitsOutput, _models.GatewayRateLimitDetail
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GATEWAY_RATE_LIMITS, args, kwargs),
+                _models.LIST_GATEWAY_RATE_LIMITS,
+            ),
+            self.list_gateway_rate_limits,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("rate_limits",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_gateway_rules(
         self,
         request: _models.ListGatewayRulesInput | _models.ListGatewayRulesInputDict,
@@ -5224,6 +6870,69 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_GATEWAY_RULES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_gateway_rules(
+        self,
+        request: _models.ListGatewayRulesInput | _models.ListGatewayRulesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayRulesOutput, _models.GatewayRuleDetail
+    ]: ...
+
+    @_overload
+    def paginate_list_gateway_rules(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGatewayRulesInputDict],
+    ) -> AsyncItemPaginator[_models.ListGatewayRulesOutput, _models.GatewayRuleDetail]:
+        """
+        Iterates the pages of the ListGatewayRules operation.
+
+        Takes the same request as `list_gateway_rules`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGatewayRulesOutput` pages.
+        """
+
+    def paginate_list_gateway_rules(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGatewayRulesOutput, _models.GatewayRuleDetail]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GATEWAY_RULES, args, kwargs),
+                _models.LIST_GATEWAY_RULES,
+            ),
+            self.list_gateway_rules,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("gateway_rules",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5268,6 +6977,67 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_gateways(
+        self,
+        request: _models.ListGatewaysInput | _models.ListGatewaysInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListGatewaysOutput, _models.GatewaySummary]: ...
+
+    @_overload
+    def paginate_list_gateways(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGatewaysInputDict],
+    ) -> AsyncItemPaginator[_models.ListGatewaysOutput, _models.GatewaySummary]:
+        """
+        Iterates the pages of the ListGateways operation.
+
+        Takes the same request as `list_gateways`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGatewaysOutput` pages.
+        """
+
+    def paginate_list_gateways(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGatewaysOutput, _models.GatewaySummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GATEWAYS, args, kwargs),
+                _models.LIST_GATEWAYS,
+            ),
+            self.list_gateways,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_gateway_targets(
         self,
         request: _models.ListGatewayTargetsInput | _models.ListGatewayTargetsInputDict,
@@ -5306,6 +7076,69 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_GATEWAY_TARGETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_gateway_targets(
+        self,
+        request: _models.ListGatewayTargetsInput | _models.ListGatewayTargetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListGatewayTargetsOutput, _models.TargetSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_gateway_targets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListGatewayTargetsInputDict],
+    ) -> AsyncItemPaginator[_models.ListGatewayTargetsOutput, _models.TargetSummary]:
+        """
+        Iterates the pages of the ListGatewayTargets operation.
+
+        Takes the same request as `list_gateway_targets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListGatewayTargetsOutput` pages.
+        """
+
+    def paginate_list_gateway_targets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListGatewayTargetsOutput, _models.TargetSummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_GATEWAY_TARGETS, args, kwargs),
+                _models.LIST_GATEWAY_TARGETS,
+            ),
+            self.list_gateway_targets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5351,6 +7184,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_harness_endpoints(
+        self,
+        request: _models.ListHarnessEndpointsInput
+        | _models.ListHarnessEndpointsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListHarnessEndpointsOutput, _models.HarnessEndpoint
+    ]: ...
+
+    @_overload
+    def paginate_list_harness_endpoints(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListHarnessEndpointsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListHarnessEndpointsOutput, _models.HarnessEndpoint
+    ]:
+        """
+        Iterates the pages of the ListHarnessEndpoints operation.
+
+        Takes the same request as `list_harness_endpoints`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListHarnessEndpointsOutput` pages.
+        """
+
+    def paginate_list_harness_endpoints(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListHarnessEndpointsOutput, _models.HarnessEndpoint
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_HARNESS_ENDPOINTS, args, kwargs),
+                _models.LIST_HARNESS_ENDPOINTS,
+            ),
+            self.list_harness_endpoints,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("endpoints",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_harnesses(
         self,
         request: _models.ListHarnessesInput | _models.ListHarnessesInputDict,
@@ -5389,6 +7290,67 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_HARNESSES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_harnesses(
+        self,
+        request: _models.ListHarnessesInput | _models.ListHarnessesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListHarnessesOutput, _models.HarnessSummary]: ...
+
+    @_overload
+    def paginate_list_harnesses(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListHarnessesInputDict],
+    ) -> AsyncItemPaginator[_models.ListHarnessesOutput, _models.HarnessSummary]:
+        """
+        Iterates the pages of the ListHarnesses operation.
+
+        Takes the same request as `list_harnesses`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListHarnessesOutput` pages.
+        """
+
+    def paginate_list_harnesses(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListHarnessesOutput, _models.HarnessSummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_HARNESSES, args, kwargs),
+                _models.LIST_HARNESSES,
+            ),
+            self.list_harnesses,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("harnesses",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5434,6 +7396,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_harness_versions(
+        self,
+        request: _models.ListHarnessVersionsInput
+        | _models.ListHarnessVersionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListHarnessVersionsOutput, _models.HarnessVersionSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_harness_versions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListHarnessVersionsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListHarnessVersionsOutput, _models.HarnessVersionSummary
+    ]:
+        """
+        Iterates the pages of the ListHarnessVersions operation.
+
+        Takes the same request as `list_harness_versions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListHarnessVersionsOutput` pages.
+        """
+
+    def paginate_list_harness_versions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListHarnessVersionsOutput, _models.HarnessVersionSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_HARNESS_VERSIONS, args, kwargs),
+                _models.LIST_HARNESS_VERSIONS,
+            ),
+            self.list_harness_versions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("harness_versions",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_memories(
         self,
         request: _models.ListMemoriesInput | _models.ListMemoriesInputDict,
@@ -5476,6 +7506,67 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_memories(
+        self,
+        request: _models.ListMemoriesInput | _models.ListMemoriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListMemoriesOutput, _models.MemorySummary]: ...
+
+    @_overload
+    def paginate_list_memories(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListMemoriesInputDict],
+    ) -> AsyncItemPaginator[_models.ListMemoriesOutput, _models.MemorySummary]:
+        """
+        Iterates the pages of the ListMemories operation.
+
+        Takes the same request as `list_memories`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListMemoriesOutput` pages.
+        """
+
+    def paginate_list_memories(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListMemoriesOutput, _models.MemorySummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MEMORIES, args, kwargs),
+                _models.LIST_MEMORIES,
+            ),
+            self.list_memories,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("memories",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_oauth2_credential_providers(
         self,
         request: _models.ListOauth2CredentialProvidersInput
@@ -5515,6 +7606,79 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_OAUTH2_CREDENTIAL_PROVIDERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_oauth2_credential_providers(
+        self,
+        request: _models.ListOauth2CredentialProvidersInput
+        | _models.ListOauth2CredentialProvidersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListOauth2CredentialProvidersOutput,
+        _models.Oauth2CredentialProviderItem,
+    ]: ...
+
+    @_overload
+    def paginate_list_oauth2_credential_providers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListOauth2CredentialProvidersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListOauth2CredentialProvidersOutput,
+        _models.Oauth2CredentialProviderItem,
+    ]:
+        """
+        Iterates the pages of the ListOauth2CredentialProviders operation.
+
+        Takes the same request as `list_oauth2_credential_providers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListOauth2CredentialProvidersOutput` pages.
+        """
+
+    def paginate_list_oauth2_credential_providers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListOauth2CredentialProvidersOutput,
+        _models.Oauth2CredentialProviderItem,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_OAUTH2_CREDENTIAL_PROVIDERS, args, kwargs
+                ),
+                _models.LIST_OAUTH2_CREDENTIAL_PROVIDERS,
+            ),
+            self.list_oauth2_credential_providers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("credential_providers",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5561,6 +7725,76 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_online_evaluation_configs(
+        self,
+        request: _models.ListOnlineEvaluationConfigsInput
+        | _models.ListOnlineEvaluationConfigsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListOnlineEvaluationConfigsOutput, _models.OnlineEvaluationConfigSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_online_evaluation_configs(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListOnlineEvaluationConfigsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListOnlineEvaluationConfigsOutput, _models.OnlineEvaluationConfigSummary
+    ]:
+        """
+        Iterates the pages of the ListOnlineEvaluationConfigs operation.
+
+        Takes the same request as `list_online_evaluation_configs`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListOnlineEvaluationConfigsOutput` pages.
+        """
+
+    def paginate_list_online_evaluation_configs(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListOnlineEvaluationConfigsOutput, _models.OnlineEvaluationConfigSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_ONLINE_EVALUATION_CONFIGS, args, kwargs
+                ),
+                _models.LIST_ONLINE_EVALUATION_CONFIGS,
+            ),
+            self.list_online_evaluation_configs,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("online_evaluation_configs",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_payment_connectors(
         self,
         request: _models.ListPaymentConnectorsInput
@@ -5600,6 +7834,74 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_PAYMENT_CONNECTORS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_payment_connectors(
+        self,
+        request: _models.ListPaymentConnectorsInput
+        | _models.ListPaymentConnectorsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPaymentConnectorsOutput, _models.PaymentConnectorSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_payment_connectors(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPaymentConnectorsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListPaymentConnectorsOutput, _models.PaymentConnectorSummary
+    ]:
+        """
+        Iterates the pages of the ListPaymentConnectors operation.
+
+        Takes the same request as `list_payment_connectors`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPaymentConnectorsOutput` pages.
+        """
+
+    def paginate_list_payment_connectors(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListPaymentConnectorsOutput, _models.PaymentConnectorSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PAYMENT_CONNECTORS, args, kwargs),
+                _models.LIST_PAYMENT_CONNECTORS,
+            ),
+            self.list_payment_connectors,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("payment_connectors",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5645,6 +7947,79 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_payment_credential_providers(
+        self,
+        request: _models.ListPaymentCredentialProvidersInput
+        | _models.ListPaymentCredentialProvidersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPaymentCredentialProvidersOutput,
+        _models.PaymentCredentialProviderItem,
+    ]: ...
+
+    @_overload
+    def paginate_list_payment_credential_providers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPaymentCredentialProvidersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListPaymentCredentialProvidersOutput,
+        _models.PaymentCredentialProviderItem,
+    ]:
+        """
+        Iterates the pages of the ListPaymentCredentialProviders operation.
+
+        Takes the same request as `list_payment_credential_providers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPaymentCredentialProvidersOutput` pages.
+        """
+
+    def paginate_list_payment_credential_providers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListPaymentCredentialProvidersOutput,
+        _models.PaymentCredentialProviderItem,
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_PAYMENT_CREDENTIAL_PROVIDERS, args, kwargs
+                ),
+                _models.LIST_PAYMENT_CREDENTIAL_PROVIDERS,
+            ),
+            self.list_payment_credential_providers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("credential_providers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_payment_managers(
         self,
         request: _models.ListPaymentManagersInput
@@ -5684,6 +8059,74 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_PAYMENT_MANAGERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_payment_managers(
+        self,
+        request: _models.ListPaymentManagersInput
+        | _models.ListPaymentManagersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPaymentManagersOutput, _models.PaymentManagerSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_payment_managers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPaymentManagersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListPaymentManagersOutput, _models.PaymentManagerSummary
+    ]:
+        """
+        Iterates the pages of the ListPaymentManagers operation.
+
+        Takes the same request as `list_payment_managers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPaymentManagersOutput` pages.
+        """
+
+    def paginate_list_payment_managers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListPaymentManagersOutput, _models.PaymentManagerSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PAYMENT_MANAGERS, args, kwargs),
+                _models.LIST_PAYMENT_MANAGERS,
+            ),
+            self.list_payment_managers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("payment_managers",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5731,6 +8174,67 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_policies(
+        self,
+        request: _models.ListPoliciesInput | _models.ListPoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListPoliciesOutput, _models.Policy]: ...
+
+    @_overload
+    def paginate_list_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPoliciesInputDict],
+    ) -> AsyncItemPaginator[_models.ListPoliciesOutput, _models.Policy]:
+        """
+        Iterates the pages of the ListPolicies operation.
+
+        Takes the same request as `list_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPoliciesOutput` pages.
+        """
+
+    def paginate_list_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPoliciesOutput, _models.Policy]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICIES, args, kwargs),
+                _models.LIST_POLICIES,
+            ),
+            self.list_policies,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("policies",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_policy_engines(
         self,
         request: _models.ListPolicyEnginesInput | _models.ListPolicyEnginesInputDict,
@@ -5772,6 +8276,67 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_POLICY_ENGINES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_policy_engines(
+        self,
+        request: _models.ListPolicyEnginesInput | _models.ListPolicyEnginesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListPolicyEnginesOutput, _models.PolicyEngine]: ...
+
+    @_overload
+    def paginate_list_policy_engines(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicyEnginesInputDict],
+    ) -> AsyncItemPaginator[_models.ListPolicyEnginesOutput, _models.PolicyEngine]:
+        """
+        Iterates the pages of the ListPolicyEngines operation.
+
+        Takes the same request as `list_policy_engines`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicyEnginesOutput` pages.
+        """
+
+    def paginate_list_policy_engines(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPolicyEnginesOutput, _models.PolicyEngine]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICY_ENGINES, args, kwargs),
+                _models.LIST_POLICY_ENGINES,
+            ),
+            self.list_policy_engines,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("policy_engines",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5823,6 +8388,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_policy_engine_summaries(
+        self,
+        request: _models.ListPolicyEngineSummariesInput
+        | _models.ListPolicyEngineSummariesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyEngineSummariesOutput, _models.PolicyEngineSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_policy_engine_summaries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicyEngineSummariesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyEngineSummariesOutput, _models.PolicyEngineSummary
+    ]:
+        """
+        Iterates the pages of the ListPolicyEngineSummaries operation.
+
+        Takes the same request as `list_policy_engine_summaries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicyEngineSummariesOutput` pages.
+        """
+
+    def paginate_list_policy_engine_summaries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyEngineSummariesOutput, _models.PolicyEngineSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICY_ENGINE_SUMMARIES, args, kwargs),
+                _models.LIST_POLICY_ENGINE_SUMMARIES,
+            ),
+            self.list_policy_engine_summaries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("policy_engines",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_policy_generation_assets(
         self,
         request: _models.ListPolicyGenerationAssetsInput
@@ -5869,6 +8502,74 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_policy_generation_assets(
+        self,
+        request: _models.ListPolicyGenerationAssetsInput
+        | _models.ListPolicyGenerationAssetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyGenerationAssetsOutput, _models.PolicyGenerationAsset
+    ]: ...
+
+    @_overload
+    def paginate_list_policy_generation_assets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicyGenerationAssetsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyGenerationAssetsOutput, _models.PolicyGenerationAsset
+    ]:
+        """
+        Iterates the pages of the ListPolicyGenerationAssets operation.
+
+        Takes the same request as `list_policy_generation_assets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicyGenerationAssetsOutput` pages.
+        """
+
+    def paginate_list_policy_generation_assets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyGenerationAssetsOutput, _models.PolicyGenerationAsset
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICY_GENERATION_ASSETS, args, kwargs),
+                _models.LIST_POLICY_GENERATION_ASSETS,
+            ),
+            self.list_policy_generation_assets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("policy_generation_assets",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_policy_generations(
         self,
         request: _models.ListPolicyGenerationsInput
@@ -5910,6 +8611,74 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_POLICY_GENERATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_policy_generations(
+        self,
+        request: _models.ListPolicyGenerationsInput
+        | _models.ListPolicyGenerationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyGenerationsOutput, _models.PolicyGeneration
+    ]: ...
+
+    @_overload
+    def paginate_list_policy_generations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicyGenerationsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyGenerationsOutput, _models.PolicyGeneration
+    ]:
+        """
+        Iterates the pages of the ListPolicyGenerations operation.
+
+        Takes the same request as `list_policy_generations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicyGenerationsOutput` pages.
+        """
+
+    def paginate_list_policy_generations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyGenerationsOutput, _models.PolicyGeneration
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICY_GENERATIONS, args, kwargs),
+                _models.LIST_POLICY_GENERATIONS,
+            ),
+            self.list_policy_generations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("policy_generations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -5961,6 +8730,76 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_policy_generation_summaries(
+        self,
+        request: _models.ListPolicyGenerationSummariesInput
+        | _models.ListPolicyGenerationSummariesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyGenerationSummariesOutput, _models.PolicyGenerationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_policy_generation_summaries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicyGenerationSummariesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyGenerationSummariesOutput, _models.PolicyGenerationSummary
+    ]:
+        """
+        Iterates the pages of the ListPolicyGenerationSummaries operation.
+
+        Takes the same request as `list_policy_generation_summaries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicyGenerationSummariesOutput` pages.
+        """
+
+    def paginate_list_policy_generation_summaries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicyGenerationSummariesOutput, _models.PolicyGenerationSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_POLICY_GENERATION_SUMMARIES, args, kwargs
+                ),
+                _models.LIST_POLICY_GENERATION_SUMMARIES,
+            ),
+            self.list_policy_generation_summaries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("policy_generations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_policy_summaries(
         self,
         request: _models.ListPolicySummariesInput
@@ -6009,6 +8848,70 @@ class AsyncBedrockAgentCoreControlClient(
         )
 
     @_overload
+    def paginate_list_policy_summaries(
+        self,
+        request: _models.ListPolicySummariesInput
+        | _models.ListPolicySummariesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPolicySummariesOutput, _models.PolicySummary
+    ]: ...
+
+    @_overload
+    def paginate_list_policy_summaries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPolicySummariesInputDict],
+    ) -> AsyncItemPaginator[_models.ListPolicySummariesOutput, _models.PolicySummary]:
+        """
+        Iterates the pages of the ListPolicySummaries operation.
+
+        Takes the same request as `list_policy_summaries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPolicySummariesOutput` pages.
+        """
+
+    def paginate_list_policy_summaries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPolicySummariesOutput, _models.PolicySummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_POLICY_SUMMARIES, args, kwargs),
+                _models.LIST_POLICY_SUMMARIES,
+            ),
+            self.list_policy_summaries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("policies",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_registries(
         self,
         request: _models.ListRegistriesInput | _models.ListRegistriesInputDict,
@@ -6049,6 +8952,67 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_REGISTRIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_registries(
+        self,
+        request: _models.ListRegistriesInput | _models.ListRegistriesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListRegistriesOutput, _models.RegistrySummary]: ...
+
+    @_overload
+    def paginate_list_registries(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRegistriesInputDict],
+    ) -> AsyncItemPaginator[_models.ListRegistriesOutput, _models.RegistrySummary]:
+        """
+        Iterates the pages of the ListRegistries operation.
+
+        Takes the same request as `list_registries`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRegistriesOutput` pages.
+        """
+
+    def paginate_list_registries(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListRegistriesOutput, _models.RegistrySummary]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_REGISTRIES, args, kwargs),
+                _models.LIST_REGISTRIES,
+            ),
+            self.list_registries,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("registries",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6093,6 +9057,74 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_REGISTRY_RECORDS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_registry_records(
+        self,
+        request: _models.ListRegistryRecordsInput
+        | _models.ListRegistryRecordsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListRegistryRecordsOutput, _models.RegistryRecordSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_registry_records(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListRegistryRecordsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListRegistryRecordsOutput, _models.RegistryRecordSummary
+    ]:
+        """
+        Iterates the pages of the ListRegistryRecords operation.
+
+        Takes the same request as `list_registry_records`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListRegistryRecordsOutput` pages.
+        """
+
+    def paginate_list_registry_records(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListRegistryRecordsOutput, _models.RegistryRecordSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_REGISTRY_RECORDS, args, kwargs),
+                _models.LIST_REGISTRY_RECORDS,
+            ),
+            self.list_registry_records,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("registry_records",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -6181,6 +9213,74 @@ class AsyncBedrockAgentCoreControlClient(
             _models.LIST_WORKLOAD_IDENTITIES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_workload_identities(
+        self,
+        request: _models.ListWorkloadIdentitiesInput
+        | _models.ListWorkloadIdentitiesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentitiesOutput, _models.WorkloadIdentityType
+    ]: ...
+
+    @_overload
+    def paginate_list_workload_identities(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListWorkloadIdentitiesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentitiesOutput, _models.WorkloadIdentityType
+    ]:
+        """
+        Iterates the pages of the ListWorkloadIdentities operation.
+
+        Takes the same request as `list_workload_identities`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListWorkloadIdentitiesOutput` pages.
+        """
+
+    def paginate_list_workload_identities(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListWorkloadIdentitiesOutput, _models.WorkloadIdentityType
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_WORKLOAD_IDENTITIES, args, kwargs),
+                _models.LIST_WORKLOAD_IDENTITIES,
+            ),
+            self.list_workload_identities,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("workload_identities",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -7862,13 +10962,7 @@ class AsyncBedrockAgentCoreControlClient(
 
     async def _post_setup(self, config: AsyncBedrockAgentCoreControlConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -7876,3 +10970,18 @@ class AsyncBedrockAgentCoreControlClient(
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncBedrockAgentCoreControlConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "Bedrock_AgentCore_Control"
+    _sdk_version = __version__

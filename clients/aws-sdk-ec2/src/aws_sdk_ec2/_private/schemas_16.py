@@ -11,11 +11,8 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
-_ni = "network_interface"
-_ni_ = "network-interface"
 _su = "subnet"
 _vo = "volume"
-_Ta = "Tag"
 _Ke = "Key"
 _Va = "Value"
 _TS = "TagSpecification"
@@ -28,55 +25,58 @@ _TSa = "TagSpecifications"
 _DR = "DryRun"
 _p = "pending"
 _smit = "smithy.api#output"
+_av = "available"
 _St = "State"
 _st = "state"
 _as = "associating"
 _ass = "associated"
 _di = "disassociating"
 _dis = "disassociated"
-_SIu = "SubnetId"
-_sI = "subnetId"
-_RIe = "ResourceId"
+_As = "Associations"
 _OIw = "OwnerId"
 _oI = "ownerId"
-_e = "enable"
-_disa = "disable"
+_C = "Code"
+_co = "code"
+_Me = "Message"
+_mes = "message"
 _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
 _VI = "VpcId"
+_vI = "vpcId"
 _er = "error"
 _dRr = "dryRun"
 _CB = "CidrBlock"
 _cB = "cidrBlock"
 _ICB = "Ipv6CidrBlock"
-_Ci = "Cidr"
-_ci = "cidr"
+_iCB = "ipv6CidrBlock"
+_PR = "PortRange"
+_F = "From"
+_fr = "from"
+_To = "To"
+_to = "to"
 _egr = "egress"
+_pR = "portRange"
 _P = "Protocol"
 _pro = "protocol"
-_RA = "RuleAction"
-_rA = "ruleAction"
 _RN = "RuleNumber"
 _rN = "ruleNumber"
+_Di = "Direction"
+_dir = "direction"
 _AZ = "AvailabilityZone"
 _aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
 _II = "InstanceId"
-_NII = "NetworkInterfaceId"
-_nII = "networkInterfaceId"
-_SPR = "SourcePortRange"
-_sPR = "sourcePortRange"
-_DPR = "DestinationPortRange"
-_dPR = "destinationPortRange"
+_RTo = "RouteTable"
 _Sub = "Subnet"
-_Res = "Resources"
 _Des = "Description"
 _stan = "standard"
 _AIs = "AssociationId"
 _aIs = "associationId"
+_ipv = "ipv4"
+_ipv_ = "ipv6"
 _SMt = "StatusMessage"
 _sMt = "statusMessage"
 _desc = "description"
@@ -86,9 +86,10 @@ _cTl = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _af = "association_failed"
 _af_ = "association-failed"
-_sU = "smithy.api#Unit"
 _KKI = "KmsKeyId"
 _SIn = "SnapshotId"
+_RTIo = "RouteTableId"
+_rTIo = "routeTableId"
 _GIr = "GroupId"
 _df_ = "disassociation_failed"
 _df__ = "disassociation-failed"
@@ -101,10 +102,6 @@ _IIm = "ImageId"
 _VIo = "VolumeId"
 _vIo = "volumeId"
 _GN = "GroupName"
-_FP = "FromPort"
-_fP = "fromPort"
-_TP = "ToPort"
-_tP = "toPort"
 _SMta = "StateMessage"
 _Bu = "Bucket"
 _buc = "bucket"
@@ -121,19 +118,25 @@ _enc = "encrypted"
 _kKI = "kmsKeyId"
 _CDM = "CompletionDurationMinutes"
 _sIn = "snapshotId"
+_iu = "in_use"
+_iu_ = "in-use"
 _oAu = "outpostArn"
 _STs = "SseType"
 _sTs = "sseType"
-_RTes = "ReservationType"
-_rTe = "reservationType"
 _Ty = "Type"
-_DCB = "DestinationCidrBlock"
 _ty = "type"
 _IN = "Ipv6Native"
+_ICBAS = "Ipv6CidrBlockAssociationSet"
+_iCBAS = "ipv6CidrBlockAssociationSet"
 _df___ = "delete_failed"
 _df____ = "delete-failed"
 _VSol = "VolumeSize"
 _vSo = "volumeSize"
+_SLE = "SnapshotLocationEnum"
+_REGIONAL = "REGIONAL"
+_regi = "regional"
+_LOCAL = "LOCAL"
+_lo = "local"
 _cip = "create_in_progress"
 _cip_ = "create-in-progress"
 _cc_ = "create_complete"
@@ -144,17 +147,45 @@ _dip_ = "delete_in_progress"
 _dip__ = "delete-in-progress"
 _dc_ = "delete_complete"
 _dc__ = "delete-complete"
+_uip = "update_in_progress"
+_uip_ = "update-in-progress"
+_uc = "update_complete"
+_uc_ = "update-complete"
+_uf = "update_failed"
+_uf_ = "update-failed"
 _SSIe = "SecondarySubnetId"
+_acce = "access"
+_VM = "VlanMode"
 _sSIe = "secondarySubnetId"
-_dCB = "destinationCidrBlock"
+_vM = "vlanMode"
 _SRt = "StateReason"
 _sRt = "stateReason"
-_nlb = "network_load_balancer"
-_glbe = "gateway_load_balancer_endpoint"
+_Ent = "Entries"
+_Entr = "Entry"
+_ITC = "IcmpTypeCode"
+_all = "allow"
+_deny = "deny"
+_iTC = "icmpTypeCode"
+_ASsso = "AssociationSet"
+_aSss = "associationSet"
 _OK = "ObjectKey"
+_RL = "RouteList"
+_PVro = "PropagatingVgws"
+_PVS = "PropagatingVgwSet"
+_pVS = "propagatingVgwSet"
+_Rout = "Routes"
+_RSout = "RouteSet"
+_rSou = "routeSet"
 _SNT = "SecondaryNetworkType"
 _rdma = "rdma"
+_ve__ = "virtual_edge"
+_ve___ = "virtual-edge"
+_SNVM = "SecondaryNetworkVlanMode"
+_CSNI = "CreateSecondaryNetworkInput"
+_cCSNR = "com.amazonaws.ec2#CreateSecondaryNetworkRequest"
 _ICBp = "Ipv4CidrBlock"
+_NTe = "NetworkType"
+_DNV = "DefaultNativeVlan"
 _SNCAI = "SecondaryNetworkCidrAssociationId"
 _SNCBAS = "SecondaryNetworkCidrBlockAssociationState"
 _SNICBA = "SecondaryNetworkIpv4CidrBlockAssociation"
@@ -168,17 +199,74 @@ _sNA = "secondaryNetworkArn"
 _ICBAp = "Ipv4CidrBlockAssociations"
 _ICBASp = "Ipv4CidrBlockAssociationSet"
 _iCBASp = "ipv4CidrBlockAssociationSet"
+_dNV = "defaultNativeVlan"
+_CSNO = "CreateSecondaryNetworkOutput"
+_cCSNRo = "com.amazonaws.ec2#CreateSecondaryNetworkResult"
+_sNec = "secondaryNetwork"
+_CSN = "CreateSecondaryNetwork"
+_SNAAT = "SecondaryNetworkAclAddressType"
+_CSNAI = "CreateSecondaryNetworkAclInput"
+_cCSNAR = "com.amazonaws.ec2#CreateSecondaryNetworkAclRequest"
+_ATdd = "AddressType"
+_SNAI = "SecondaryNetworkAclId"
+_SNAS = "SecondaryNetworkAclState"
+_SNAe = "SecondaryNetworkAcl"
+_sNAI = "secondaryNetworkAclId"
+_SNAA = "SecondaryNetworkAclArn"
+_sNAA = "secondaryNetworkAclArn"
+_aTdd = "addressType"
+_CSNAO = "CreateSecondaryNetworkAclOutput"
+_cCSNARo = "com.amazonaws.ec2#CreateSecondaryNetworkAclResult"
+_sNAe = "secondaryNetworkAcl"
+_CSNA = "CreateSecondaryNetworkAcl"
+_CSNAAI = "CreateSecondaryNetworkAclAssociationInput"
+_cCSNAAR = "com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationRequest"
+_SNAAI = "SecondaryNetworkAclAssociationId"
+_SNAAS = "SecondaryNetworkAclAssociationState"
+_SNAAe = "SecondaryNetworkAclAssociation"
+_sNAAI = "secondaryNetworkAclAssociationId"
+_SNAAA = "SecondaryNetworkAclAssociationArn"
+_sNAAA = "secondaryNetworkAclAssociationArn"
+_CSNAAO = "CreateSecondaryNetworkAclAssociationOutput"
+_cCSNAARo = "com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationResult"
+_sNAAe = "secondaryNetworkAclAssociation"
+_CSNAA = "CreateSecondaryNetworkAclAssociation"
+_SNAEA = "SecondaryNetworkAclEntryAction"
+_SNAED = "SecondaryNetworkAclEntryDirection"
+_ing = "ingress"
+_SNAEITCR = "SecondaryNetworkAclEntryIcmpTypeCodeRequest"
+_SNAEPRR = "SecondaryNetworkAclEntryPortRangeRequest"
+_SNAER = "SecondaryNetworkAclEntryRequest"
+_Acti = "Action"
+_SNAERL = "SecondaryNetworkAclEntryRequestList"
+_CSNAEI = "CreateSecondaryNetworkAclEntriesInput"
+_cCSNAER = "com.amazonaws.ec2#CreateSecondaryNetworkAclEntriesRequest"
+_SNAEITC = "SecondaryNetworkAclEntryIcmpTypeCode"
+_SNAEPR = "SecondaryNetworkAclEntryPortRange"
+_SNAE = "SecondaryNetworkAclEntry"
+_iCBp = "ipv4CidrBlock"
+_acti = "action"
+_SNAEL = "SecondaryNetworkAclEntryList"
+_CSNAEO = "CreateSecondaryNetworkAclEntriesOutput"
+_cCSNAERo = "com.amazonaws.ec2#CreateSecondaryNetworkAclEntriesResult"
+_SNAEe = "SecondaryNetworkAclEntries"
+_SNAES = "SecondaryNetworkAclEntrySet"
+_sNAES = "secondaryNetworkAclEntrySet"
+_CSNAE = "CreateSecondaryNetworkAclEntries"
 _CSSI = "CreateSecondarySubnetInput"
 _cCSSR = "com.amazonaws.ec2#CreateSecondarySubnetRequest"
 _SSCAI = "SecondarySubnetCidrAssociationId"
 _SSCBAS = "SecondarySubnetCidrBlockAssociationState"
 _SSICBA = "SecondarySubnetIpv4CidrBlockAssociation"
 _SSICBAL = "SecondarySubnetIpv4CidrBlockAssociationList"
+_SSICBAe = "SecondarySubnetIpv6CidrBlockAssociation"
+_SSICBALe = "SecondarySubnetIpv6CidrBlockAssociationList"
 _SSS = "SecondarySubnetState"
 _SSe = "SecondarySubnet"
 _SSA = "SecondarySubnetArn"
 _sSA = "secondarySubnetArn"
 _sNT = "secondaryNetworkType"
+_ICBApv = "Ipv6CidrBlockAssociations"
 _CSSO = "CreateSecondarySubnetOutput"
 _cCSSRo = "com.amazonaws.ec2#CreateSecondarySubnetResult"
 _sSe = "secondarySubnet"
@@ -240,6 +328,7 @@ _sSn = "snapshotSet"
 _CSrea = "CreateSnapshots"
 _CSDSI = "CreateSpotDatafeedSubscriptionInput"
 _cCSDSR = "com.amazonaws.ec2#CreateSpotDatafeedSubscriptionRequest"
+_SISF = "SpotInstanceStateFault"
 _DSS = "DatafeedSubscriptionState"
 _Ina = "Inactive"
 _SDS = "SpotDatafeedSubscription"
@@ -263,107 +352,100 @@ _cCSRomama = "com.amazonaws.ec2#CreateSubnetRequest"
 _CSOrea = "CreateSubnetOutput"
 _cCSRomamaz = "com.amazonaws.ec2#CreateSubnetResult"
 _CSreat = "CreateSubnet"
-_SCRT = "SubnetCidrReservationType"
-_expl = "explicit"
-_CSCRI = "CreateSubnetCidrReservationInput"
-_cCSCRR = "com.amazonaws.ec2#CreateSubnetCidrReservationRequest"
-_SCRIu = "SubnetCidrReservationId"
-_SCRu = "SubnetCidrReservation"
-_sCRIu = "subnetCidrReservationId"
-_CSCRO = "CreateSubnetCidrReservationOutput"
-_cCSCRRo = "com.amazonaws.ec2#CreateSubnetCidrReservationResult"
-_sCRu = "subnetCidrReservation"
-_CSCR = "CreateSubnetCidrReservation"
-_TRI = "TaggableResourceId"
-_RILes = "ResourceIdList"
-_CTIr = "CreateTagsInput"
-_cCTR = "com.amazonaws.ec2#CreateTagsRequest"
-_CTO = "CreateTagsOutput"
-_CTre = "CreateTags"
-_CTMFI = "CreateTrafficMirrorFilterInput"
-_cCTMFR = "com.amazonaws.ec2#CreateTrafficMirrorFilterRequest"
-_TMPR = "TrafficMirrorPortRange"
-_TMRA = "TrafficMirrorRuleAction"
-_acce = "accept"
-_reje = "reject"
-_TDr = "TrafficDirection"
-_ing = "ingress"
-_TMFR = "TrafficMirrorFilterRule"
-_TMFRI = "TrafficMirrorFilterRuleId"
-_tMFRI = "trafficMirrorFilterRuleId"
-_TMFI = "TrafficMirrorFilterId"
-_tMFI = "trafficMirrorFilterId"
-_tD = "trafficDirection"
-_SCB = "SourceCidrBlock"
-_sCB = "sourceCidrBlock"
-_TMFRL = "TrafficMirrorFilterRuleList"
-_TMNS = "TrafficMirrorNetworkService"
-_ad_ = "amazon_dns"
-_ad__ = "amazon-dns"
-_TMNSL = "TrafficMirrorNetworkServiceList"
-_TMF = "TrafficMirrorFilter"
-_IFR = "IngressFilterRules"
-_IFRS = "IngressFilterRuleSet"
-_iFRS = "ingressFilterRuleSet"
-_EFR = "EgressFilterRules"
-_EFRS = "EgressFilterRuleSet"
-_eFRS = "egressFilterRuleSet"
-_NSe = "NetworkServices"
-_NSS = "NetworkServiceSet"
-_nSS = "networkServiceSet"
-_CTMFO = "CreateTrafficMirrorFilterOutput"
-_cCTMFRo = "com.amazonaws.ec2#CreateTrafficMirrorFilterResult"
-_tMF = "trafficMirrorFilter"
-_CTMF = "CreateTrafficMirrorFilter"
-_TMPRR = "TrafficMirrorPortRangeRequest"
-_CTMFRI = "CreateTrafficMirrorFilterRuleInput"
-_cCTMFRR = "com.amazonaws.ec2#CreateTrafficMirrorFilterRuleRequest"
-_CTMFRO = "CreateTrafficMirrorFilterRuleOutput"
-_cCTMFRRo = "com.amazonaws.ec2#CreateTrafficMirrorFilterRuleResult"
-_tMFR = "trafficMirrorFilterRule"
-_CTMFR = "CreateTrafficMirrorFilterRule"
-_TMTI = "TrafficMirrorTargetId"
-_CTMSI = "CreateTrafficMirrorSessionInput"
-_cCTMSR = "com.amazonaws.ec2#CreateTrafficMirrorSessionRequest"
-_PLa = "PacketLength"
-_SNes = "SessionNumber"
-_VNI = "VirtualNetworkId"
-_TMS = "TrafficMirrorSession"
-_TMSI = "TrafficMirrorSessionId"
-_tMSI = "trafficMirrorSessionId"
-_tMTI = "trafficMirrorTargetId"
-_pLa = "packetLength"
-_sNes = "sessionNumber"
-_vNI = "virtualNetworkId"
-_CTMSO = "CreateTrafficMirrorSessionOutput"
-_cCTMSRo = "com.amazonaws.ec2#CreateTrafficMirrorSessionResult"
-_tMS = "trafficMirrorSession"
-_CTMS = "CreateTrafficMirrorSession"
-_CTMTI = "CreateTrafficMirrorTargetInput"
-_cCTMTR = "com.amazonaws.ec2#CreateTrafficMirrorTargetRequest"
-_NLBA = "NetworkLoadBalancerArn"
-_GLBEI = "GatewayLoadBalancerEndpointId"
-_TMTT = "TrafficMirrorTargetType"
-_nlb_ = "network-load-balancer"
-_glbe_ = "gateway-load-balancer-endpoint"
-_TMT = "TrafficMirrorTarget"
-_nLBA = "networkLoadBalancerArn"
-_gLBEI = "gatewayLoadBalancerEndpointId"
-_CTMTO = "CreateTrafficMirrorTargetOutput"
-_cCTMTRo = "com.amazonaws.ec2#CreateTrafficMirrorTargetResult"
-_tMT = "trafficMirrorTarget"
-_CTMT = "CreateTrafficMirrorTarget"
-_AASAV = "AutoAcceptSharedAttachmentsValue"
-_DRTAV = "DefaultRouteTableAssociationValue"
-_TMFRIWR = "TrafficMirrorFilterRuleIdWithResolver"
+_SISe = "SecondaryInterfaceStatus"
+
+SNAPSHOT_LOCATION_ENUM: StaticSchema = (
+    14,
+    n0,
+    _SLE,
+    0,
+    (_REGIONAL, _LOCAL),
+    ((-1, {_sV: _regi}), (-1, {_sV: _lo})),
+)
+
+ROUTE_LIST: StaticSchema = (
+    16,
+    n0,
+    _RL,
+    0,
+    (_me,),
+    ((lambda: schemas.ROUTE, {_sN: _i}),),
+)
+
+ROUTE_TABLE: StaticSchema = (
+    18,
+    n0,
+    _RTo,
+    0,
+    (_As, _PVro, _RTIo, _Rout, _Tag, _VI, _OIw),
+    (
+        (lambda: schemas.ROUTE_TABLE_ASSOCIATION_LIST, {_aQN: _ASsso, _sN: _aSss}),
+        (lambda: schemas.PROPAGATING_VGW_LIST, {_aQN: _PVS, _sN: _pVS}),
+        (lambda: schemas.STRING, {_aQN: _RTIo, _sN: _rTIo}),
+        (ROUTE_LIST, {_aQN: _RSout, _sN: _rSou}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+    ),
+)
 
 SECONDARY_NETWORK_TYPE: StaticSchema = (
     14,
     n0,
     _SNT,
     0,
-    (_rdma,),
-    ((-1, {_sV: _rdma}),),
+    (_rdma, _ve__),
+    ((-1, {_sV: _rdma}), (-1, {_sV: _ve___})),
+)
+
+SECONDARY_NETWORK_VLAN_MODE: StaticSchema = (
+    14,
+    n0,
+    _SNVM,
+    0,
+    (_acce,),
+    ((-1, {_sV: _acce}),),
+)
+
+CREATE_SECONDARY_NETWORK_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CSNI,
+    {_sSI: _cCSNR, _sm: None},
+    (_CTl, _DR, _ICBp, _NTe, _VM, _TSa, _AZ, _AZI, _DNV),
+    (
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.STRING, 0),
+        (SECONDARY_NETWORK_TYPE, {_sO: None, _smi: None}),
+        (SECONDARY_NETWORK_VLAN_MODE, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.AVAILABILITY_ZONE_NAME, 0),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
+        (lambda: schemas.BOXED_INTEGER, 0),
+    ),
+)
+
+CREATE_SECONDARY_NETWORK_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CSNO,
+    {_sSI: _cCSNRo, _smit: None},
+    (_SNec, _CTl),
+    (
+        (lambda: SECONDARY_NETWORK, {_aQN: _SNec, _sN: _sNec}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_SECONDARY_NETWORK: StaticOperationSchema = (
+    23,
+    n0,
+    _CSN,
+    0,
+    CREATE_SECONDARY_NETWORK_INPUT,
+    CREATE_SECONDARY_NETWORK_OUTPUT,
+    (),
 )
 
 SECONDARY_NETWORK_CIDR_ASSOCIATION_ID: StaticSchema = (3, n0, _SNCAI, 0)
@@ -430,12 +512,13 @@ SECONDARY_NETWORK: StaticSchema = (
     n0,
     _SNec,
     0,
-    (_SNI, _SNA, _OIw, _Ty, _St, _SRt, _ICBAp, _Tag),
+    (_SNI, _SNA, _OIw, _Ty, _VM, _St, _SRt, _ICBAp, _Tag, _AZ, _AZI, _DNV),
     (
         (SECONDARY_NETWORK_ID, {_aQN: _SNI, _sN: _sNI}),
         (lambda: schemas.STRING, {_aQN: _SNA, _sN: _sNA}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
         (SECONDARY_NETWORK_TYPE, {_aQN: _Ty, _sN: _ty}),
+        (SECONDARY_NETWORK_VLAN_MODE, {_aQN: _VM, _sN: _vM}),
         (SECONDARY_NETWORK_STATE, {_aQN: _St, _sN: _st}),
         (lambda: schemas.STRING, {_aQN: _SRt, _sN: _sRt}),
         (
@@ -443,7 +526,323 @@ SECONDARY_NETWORK: StaticSchema = (
             {_aQN: _ICBASp, _sN: _iCBASp},
         ),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _DNV, _sN: _dNV}),
     ),
+)
+
+SECONDARY_NETWORK_ACL_ADDRESS_TYPE: StaticSchema = (
+    14,
+    n0,
+    _SNAAT,
+    0,
+    (_ipv, _ipv_),
+    ((-1, {_sV: _ipv}), (-1, {_sV: _ipv_})),
+)
+
+CREATE_SECONDARY_NETWORK_ACL_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CSNAI,
+    {_sSI: _cCSNAR, _sm: None},
+    (_ATdd, _CTl, _DR, _SNI, _TSa),
+    (
+        (SECONDARY_NETWORK_ACL_ADDRESS_TYPE, 0),
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.BOOLEAN, 0),
+        (SECONDARY_NETWORK_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+    ),
+)
+
+CREATE_SECONDARY_NETWORK_ACL_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CSNAO,
+    {_sSI: _cCSNARo, _smit: None},
+    (_SNAe, _CTl),
+    (
+        (lambda: SECONDARY_NETWORK_ACL, {_aQN: _SNAe, _sN: _sNAe}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_SECONDARY_NETWORK_ACL: StaticOperationSchema = (
+    23,
+    n0,
+    _CSNA,
+    0,
+    CREATE_SECONDARY_NETWORK_ACL_INPUT,
+    CREATE_SECONDARY_NETWORK_ACL_OUTPUT,
+    (),
+)
+
+SECONDARY_NETWORK_ACL_ID: StaticSchema = (3, n0, _SNAI, 0)
+
+SECONDARY_NETWORK_ACL_STATE: StaticSchema = (
+    14,
+    n0,
+    _SNAS,
+    0,
+    (_cip, _cc_, _cf________________________, _uip, _uc, _uf, _dip_, _dc_, _df___),
+    (
+        (-1, {_sV: _cip_}),
+        (-1, {_sV: _cc__}),
+        (-1, {_sV: _cf_________________________}),
+        (-1, {_sV: _uip_}),
+        (-1, {_sV: _uc_}),
+        (-1, {_sV: _uf_}),
+        (-1, {_sV: _dip__}),
+        (-1, {_sV: _dc__}),
+        (-1, {_sV: _df____}),
+    ),
+)
+
+SECONDARY_NETWORK_ACL: StaticSchema = (
+    18,
+    n0,
+    _SNAe,
+    0,
+    (_SNAI, _SNAA, _SNI, _OIw, _AZI, _AZ, _ATdd, _St, _SRt, _Tag),
+    (
+        (SECONDARY_NETWORK_ACL_ID, {_aQN: _SNAI, _sN: _sNAI}),
+        (lambda: schemas.STRING, {_aQN: _SNAA, _sN: _sNAA}),
+        (SECONDARY_NETWORK_ID, {_aQN: _SNI, _sN: _sNI}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
+        (SECONDARY_NETWORK_ACL_ADDRESS_TYPE, {_aQN: _ATdd, _sN: _aTdd}),
+        (SECONDARY_NETWORK_ACL_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _SRt, _sN: _sRt}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
+)
+
+CREATE_SECONDARY_NETWORK_ACL_ASSOCIATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CSNAAI,
+    {_sSI: _cCSNAAR, _sm: None},
+    (_CTl, _DR, _SNAI, _SSIe, _TSa),
+    (
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.BOOLEAN, 0),
+        (SECONDARY_NETWORK_ACL_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.SECONDARY_SUBNET_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+    ),
+)
+
+CREATE_SECONDARY_NETWORK_ACL_ASSOCIATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CSNAAO,
+    {_sSI: _cCSNAARo, _smit: None},
+    (_SNAAe, _CTl),
+    (
+        (lambda: SECONDARY_NETWORK_ACL_ASSOCIATION, {_aQN: _SNAAe, _sN: _sNAAe}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+CREATE_SECONDARY_NETWORK_ACL_ASSOCIATION: StaticOperationSchema = (
+    23,
+    n0,
+    _CSNAA,
+    0,
+    CREATE_SECONDARY_NETWORK_ACL_ASSOCIATION_INPUT,
+    CREATE_SECONDARY_NETWORK_ACL_ASSOCIATION_OUTPUT,
+    (),
+)
+
+SECONDARY_NETWORK_ACL_ASSOCIATION_ID: StaticSchema = (3, n0, _SNAAI, 0)
+
+SECONDARY_NETWORK_ACL_ASSOCIATION_STATE: StaticSchema = (
+    14,
+    n0,
+    _SNAAS,
+    0,
+    (_cip, _cc_, _cf________________________, _uip, _uc, _uf, _dip_, _dc_, _df___),
+    (
+        (-1, {_sV: _cip_}),
+        (-1, {_sV: _cc__}),
+        (-1, {_sV: _cf_________________________}),
+        (-1, {_sV: _uip_}),
+        (-1, {_sV: _uc_}),
+        (-1, {_sV: _uf_}),
+        (-1, {_sV: _dip__}),
+        (-1, {_sV: _dc__}),
+        (-1, {_sV: _df____}),
+    ),
+)
+
+SECONDARY_NETWORK_ACL_ASSOCIATION: StaticSchema = (
+    18,
+    n0,
+    _SNAAe,
+    0,
+    (_SNAAI, _SNAAA, _SNAI, _SSIe, _OIw, _AZI, _AZ, _St, _SRt, _Tag),
+    (
+        (SECONDARY_NETWORK_ACL_ASSOCIATION_ID, {_aQN: _SNAAI, _sN: _sNAAI}),
+        (lambda: schemas.STRING, {_aQN: _SNAAA, _sN: _sNAAA}),
+        (SECONDARY_NETWORK_ACL_ID, {_aQN: _SNAI, _sN: _sNAI}),
+        (lambda: schemas.SECONDARY_SUBNET_ID, {_aQN: _SSIe, _sN: _sSIe}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
+        (SECONDARY_NETWORK_ACL_ASSOCIATION_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _SRt, _sN: _sRt}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY_ACTION: StaticSchema = (
+    14,
+    n0,
+    _SNAEA,
+    0,
+    (_all, _deny),
+    ((-1, {_sV: _all}), (-1, {_sV: _deny})),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY_DIRECTION: StaticSchema = (
+    14,
+    n0,
+    _SNAED,
+    0,
+    (_ing, _egr),
+    ((-1, {_sV: _ing}), (-1, {_sV: _egr})),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY_ICMP_TYPE_CODE_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _SNAEITCR,
+    0,
+    (_C, _Ty),
+    ((lambda: schemas.BOXED_INTEGER, 0), (lambda: schemas.BOXED_INTEGER, 0)),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY_PORT_RANGE_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _SNAEPRR,
+    0,
+    (_F, _To),
+    ((lambda: schemas.BOXED_INTEGER, 0), (lambda: schemas.BOXED_INTEGER, 0)),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _SNAER,
+    0,
+    (_Acti, _Di, _ITC, _ICBp, _ICB, _PR, _P, _RN),
+    (
+        (SECONDARY_NETWORK_ACL_ENTRY_ACTION, 0),
+        (SECONDARY_NETWORK_ACL_ENTRY_DIRECTION, 0),
+        (SECONDARY_NETWORK_ACL_ENTRY_ICMP_TYPE_CODE_REQUEST, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (SECONDARY_NETWORK_ACL_ENTRY_PORT_RANGE_REQUEST, 0),
+        (lambda: schemas.BOXED_INTEGER, 0),
+        (lambda: schemas.BOXED_INTEGER, 0),
+    ),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY_REQUEST_LIST: StaticSchema = (
+    16,
+    n0,
+    _SNAERL,
+    0,
+    (_me,),
+    ((SECONDARY_NETWORK_ACL_ENTRY_REQUEST, {_sN: _i}),),
+)
+
+CREATE_SECONDARY_NETWORK_ACL_ENTRIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CSNAEI,
+    {_sSI: _cCSNAER, _sm: None},
+    (_DR, _Ent, _SNAI),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (SECONDARY_NETWORK_ACL_ENTRY_REQUEST_LIST, {_sN: _Entr, _sO: None, _smi: None}),
+        (SECONDARY_NETWORK_ACL_ID, {_sO: None, _smi: None}),
+    ),
+)
+
+CREATE_SECONDARY_NETWORK_ACL_ENTRIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CSNAEO,
+    {_sSI: _cCSNAERo, _smit: None},
+    (_SNAEe,),
+    ((lambda: SECONDARY_NETWORK_ACL_ENTRY_LIST, {_aQN: _SNAES, _sN: _sNAES}),),
+)
+
+CREATE_SECONDARY_NETWORK_ACL_ENTRIES: StaticOperationSchema = (
+    23,
+    n0,
+    _CSNAE,
+    0,
+    CREATE_SECONDARY_NETWORK_ACL_ENTRIES_INPUT,
+    CREATE_SECONDARY_NETWORK_ACL_ENTRIES_OUTPUT,
+    (),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY_ICMP_TYPE_CODE: StaticSchema = (
+    18,
+    n0,
+    _SNAEITC,
+    0,
+    (_C, _Ty),
+    (
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _C, _sN: _co}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _Ty, _sN: _ty}),
+    ),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY_PORT_RANGE: StaticSchema = (
+    18,
+    n0,
+    _SNAEPR,
+    0,
+    (_F, _To),
+    (
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _F, _sN: _fr}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _To, _sN: _to}),
+    ),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY: StaticSchema = (
+    18,
+    n0,
+    _SNAE,
+    0,
+    (_SNAI, _RN, _P, _PR, _ITC, _ICBp, _ICB, _Di, _Acti, _OIw),
+    (
+        (SECONDARY_NETWORK_ACL_ID, {_aQN: _SNAI, _sN: _sNAI}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _RN, _sN: _rN}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _P, _sN: _pro}),
+        (SECONDARY_NETWORK_ACL_ENTRY_PORT_RANGE, {_aQN: _PR, _sN: _pR}),
+        (SECONDARY_NETWORK_ACL_ENTRY_ICMP_TYPE_CODE, {_aQN: _ITC, _sN: _iTC}),
+        (lambda: schemas.STRING, {_aQN: _ICBp, _sN: _iCBp}),
+        (lambda: schemas.STRING, {_aQN: _ICB, _sN: _iCB}),
+        (SECONDARY_NETWORK_ACL_ENTRY_DIRECTION, {_aQN: _Di, _sN: _dir}),
+        (SECONDARY_NETWORK_ACL_ENTRY_ACTION, {_aQN: _Acti, _sN: _acti}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+    ),
+)
+
+SECONDARY_NETWORK_ACL_ENTRY_LIST: StaticSchema = (
+    16,
+    n0,
+    _SNAEL,
+    0,
+    (_me,),
+    ((SECONDARY_NETWORK_ACL_ENTRY, {_sN: _i}),),
 )
 
 CREATE_SECONDARY_SUBNET_INPUT: StaticSchema = (
@@ -451,15 +850,16 @@ CREATE_SECONDARY_SUBNET_INPUT: StaticSchema = (
     n0,
     _CSSI,
     {_sSI: _cCSSR, _sm: None},
-    (_CTl, _AZ, _AZI, _DR, _ICBp, _SNI, _TSa),
+    (_CTl, _AZ, _AZI, _DR, _ICBp, _SNI, _TSa, _ICB),
     (
         (lambda: schemas.STRING, 2),
         (lambda: schemas.AVAILABILITY_ZONE_NAME, 0),
         (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
         (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
         (SECONDARY_NETWORK_ID, {_sO: None, _smi: None}),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.STRING, 0),
     ),
 )
 
@@ -526,6 +926,29 @@ SECONDARY_SUBNET_IPV4_CIDR_BLOCK_ASSOCIATION_LIST: StaticSchema = (
     ((SECONDARY_SUBNET_IPV4_CIDR_BLOCK_ASSOCIATION, {_sN: _i}),),
 )
 
+SECONDARY_SUBNET_IPV6_CIDR_BLOCK_ASSOCIATION: StaticSchema = (
+    18,
+    n0,
+    _SSICBAe,
+    0,
+    (_AIs, _ICB, _St, _SRt),
+    (
+        (SECONDARY_SUBNET_CIDR_ASSOCIATION_ID, {_aQN: _AIs, _sN: _aIs}),
+        (lambda: schemas.STRING, {_aQN: _ICB, _sN: _iCB}),
+        (SECONDARY_SUBNET_CIDR_BLOCK_ASSOCIATION_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _SRt, _sN: _sRt}),
+    ),
+)
+
+SECONDARY_SUBNET_IPV6_CIDR_BLOCK_ASSOCIATION_LIST: StaticSchema = (
+    16,
+    n0,
+    _SSICBALe,
+    0,
+    (_me,),
+    ((SECONDARY_SUBNET_IPV6_CIDR_BLOCK_ASSOCIATION, {_sN: _i}),),
+)
+
 SECONDARY_SUBNET_STATE: StaticSchema = (
     14,
     n0,
@@ -547,7 +970,7 @@ SECONDARY_SUBNET: StaticSchema = (
     n0,
     _SSe,
     0,
-    (_SSIe, _SSA, _SNI, _SNT, _OIw, _AZI, _AZ, _ICBAp, _St, _SRt, _Tag),
+    (_SSIe, _SSA, _SNI, _SNT, _OIw, _AZI, _AZ, _ICBAp, _St, _SRt, _Tag, _ICBApv),
     (
         (lambda: schemas.SECONDARY_SUBNET_ID, {_aQN: _SSIe, _sN: _sSIe}),
         (lambda: schemas.STRING, {_aQN: _SSA, _sN: _sSA}),
@@ -563,6 +986,10 @@ SECONDARY_SUBNET: StaticSchema = (
         (SECONDARY_SUBNET_STATE, {_aQN: _St, _sN: _st}),
         (lambda: schemas.STRING, {_aQN: _SRt, _sN: _sRt}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (
+            SECONDARY_SUBNET_IPV6_CIDR_BLOCK_ASSOCIATION_LIST,
+            {_aQN: _ICBAS, _sN: _iCBAS},
+        ),
     ),
 )
 
@@ -615,7 +1042,7 @@ CREATE_SNAPSHOT_INPUT: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.VOLUME_ID, {_sO: None, _smi: None}),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.SNAPSHOT_LOCATION_ENUM, 0),
+        (SNAPSHOT_LOCATION_ENUM, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
     ),
 )
@@ -775,7 +1202,7 @@ CREATE_SNAPSHOTS_INPUT: StaticSchema = (
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
         (lambda: schemas.BOOLEAN, 0),
         (COPY_TAGS_FROM_SOURCE, 0),
-        (lambda: schemas.SNAPSHOT_LOCATION_ENUM, 0),
+        (SNAPSHOT_LOCATION_ENUM, 0),
     ),
 )
 
@@ -855,6 +1282,18 @@ CREATE_SPOT_DATAFEED_SUBSCRIPTION: StaticOperationSchema = (
     (),
 )
 
+SPOT_INSTANCE_STATE_FAULT: StaticSchema = (
+    18,
+    n0,
+    _SISF,
+    0,
+    (_C, _Me),
+    (
+        (lambda: schemas.STRING, {_aQN: _C, _sN: _co}),
+        (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
+    ),
+)
+
 DATAFEED_SUBSCRIPTION_STATE: StaticSchema = (
     14,
     n0,
@@ -872,7 +1311,7 @@ SPOT_DATAFEED_SUBSCRIPTION: StaticSchema = (
     (_Bu, _Fa, _OIw, _Pre, _St),
     (
         (lambda: schemas.STRING, {_aQN: _Bu, _sN: _buc}),
-        (lambda: schemas.SPOT_INSTANCE_STATE_FAULT, {_aQN: _Fa, _sN: _fau}),
+        (SPOT_INSTANCE_STATE_FAULT, {_aQN: _Fa, _sN: _fau}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
         (lambda: schemas.STRING, {_aQN: _Pre, _sN: _pre}),
         (DATAFEED_SUBSCRIPTION_STATE, {_aQN: _St, _sN: _st}),
@@ -972,440 +1411,11 @@ CREATE_SUBNET: StaticOperationSchema = (
     (),
 )
 
-SUBNET_CIDR_RESERVATION_TYPE: StaticSchema = (
+SECONDARY_INTERFACE_STATUS: StaticSchema = (
     14,
     n0,
-    _SCRT,
+    _SISe,
     0,
-    (_pre, _expl),
-    ((-1, {_sV: _pre}), (-1, {_sV: _expl})),
+    (_av, _iu),
+    ((-1, {_sV: _av}), (-1, {_sV: _iu_})),
 )
-
-CREATE_SUBNET_CIDR_RESERVATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CSCRI,
-    {_sSI: _cCSCRR, _sm: None},
-    (_SIu, _Ci, _RTes, _Des, _DR, _TSa),
-    (
-        (lambda: schemas.SUBNET_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (SUBNET_CIDR_RESERVATION_TYPE, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-    ),
-)
-
-CREATE_SUBNET_CIDR_RESERVATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CSCRO,
-    {_sSI: _cCSCRRo, _smit: None},
-    (_SCRu,),
-    ((lambda: SUBNET_CIDR_RESERVATION, {_aQN: _SCRu, _sN: _sCRu}),),
-)
-
-CREATE_SUBNET_CIDR_RESERVATION: StaticOperationSchema = (
-    23,
-    n0,
-    _CSCR,
-    0,
-    CREATE_SUBNET_CIDR_RESERVATION_INPUT,
-    CREATE_SUBNET_CIDR_RESERVATION_OUTPUT,
-    (),
-)
-
-SUBNET_CIDR_RESERVATION_ID: StaticSchema = (3, n0, _SCRIu, 0)
-
-SUBNET_CIDR_RESERVATION: StaticSchema = (
-    18,
-    n0,
-    _SCRu,
-    0,
-    (_SCRIu, _SIu, _Ci, _RTes, _OIw, _Des, _Tag),
-    (
-        (SUBNET_CIDR_RESERVATION_ID, {_aQN: _SCRIu, _sN: _sCRIu}),
-        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
-        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
-        (SUBNET_CIDR_RESERVATION_TYPE, {_aQN: _RTes, _sN: _rTe}),
-        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-TAGGABLE_RESOURCE_ID: StaticSchema = (3, n0, _TRI, 0)
-
-RESOURCE_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _RILes,
-    0,
-    (_me,),
-    ((TAGGABLE_RESOURCE_ID, 0),),
-)
-
-CREATE_TAGS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTIr,
-    {_sSI: _cCTR, _sm: None},
-    (_DR, _Res, _Tag),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (RESOURCE_ID_LIST, {_sN: _RIe, _sO: None, _smi: None}),
-        (lambda: schemas.TAG_LIST, {_sN: _Ta, _sO: None, _smi: None}),
-    ),
-)
-
-CREATE_TAGS_OUTPUT: StaticSchema = (18, n0, _CTO, {_sSI: _sU, _smit: None})
-
-CREATE_TAGS: StaticOperationSchema = (
-    23,
-    n0,
-    _CTre,
-    0,
-    CREATE_TAGS_INPUT,
-    CREATE_TAGS_OUTPUT,
-    (),
-)
-
-CREATE_TRAFFIC_MIRROR_FILTER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTMFI,
-    {_sSI: _cCTMFR, _sm: None},
-    (_Des, _TSa, _DR, _CTl),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 2),
-    ),
-)
-
-CREATE_TRAFFIC_MIRROR_FILTER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTMFO,
-    {_sSI: _cCTMFRo, _smit: None},
-    (_TMF, _CTl),
-    (
-        (lambda: TRAFFIC_MIRROR_FILTER, {_aQN: _TMF, _sN: _tMF}),
-        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
-    ),
-)
-
-CREATE_TRAFFIC_MIRROR_FILTER: StaticOperationSchema = (
-    23,
-    n0,
-    _CTMF,
-    0,
-    CREATE_TRAFFIC_MIRROR_FILTER_INPUT,
-    CREATE_TRAFFIC_MIRROR_FILTER_OUTPUT,
-    (),
-)
-
-TRAFFIC_MIRROR_PORT_RANGE: StaticSchema = (
-    18,
-    n0,
-    _TMPR,
-    0,
-    (_FP, _TP),
-    (
-        (lambda: schemas.INTEGER, {_aQN: _FP, _sN: _fP}),
-        (lambda: schemas.INTEGER, {_aQN: _TP, _sN: _tP}),
-    ),
-)
-
-TRAFFIC_MIRROR_RULE_ACTION: StaticSchema = (
-    14,
-    n0,
-    _TMRA,
-    0,
-    (_acce, _reje),
-    ((-1, {_sV: _acce}), (-1, {_sV: _reje})),
-)
-
-TRAFFIC_DIRECTION: StaticSchema = (
-    14,
-    n0,
-    _TDr,
-    0,
-    (_ing, _egr),
-    ((-1, {_sV: _ing}), (-1, {_sV: _egr})),
-)
-
-TRAFFIC_MIRROR_FILTER_RULE: StaticSchema = (
-    18,
-    n0,
-    _TMFR,
-    0,
-    (_TMFRI, _TMFI, _TDr, _RN, _RA, _P, _DPR, _SPR, _DCB, _SCB, _Des, _Tag),
-    (
-        (lambda: schemas.STRING, {_aQN: _TMFRI, _sN: _tMFRI}),
-        (lambda: schemas.STRING, {_aQN: _TMFI, _sN: _tMFI}),
-        (TRAFFIC_DIRECTION, {_aQN: _TDr, _sN: _tD}),
-        (lambda: schemas.INTEGER, {_aQN: _RN, _sN: _rN}),
-        (TRAFFIC_MIRROR_RULE_ACTION, {_aQN: _RA, _sN: _rA}),
-        (lambda: schemas.INTEGER, {_aQN: _P, _sN: _pro}),
-        (TRAFFIC_MIRROR_PORT_RANGE, {_aQN: _DPR, _sN: _dPR}),
-        (TRAFFIC_MIRROR_PORT_RANGE, {_aQN: _SPR, _sN: _sPR}),
-        (lambda: schemas.STRING, {_aQN: _DCB, _sN: _dCB}),
-        (lambda: schemas.STRING, {_aQN: _SCB, _sN: _sCB}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-TRAFFIC_MIRROR_FILTER_RULE_LIST: StaticSchema = (
-    16,
-    n0,
-    _TMFRL,
-    0,
-    (_me,),
-    ((TRAFFIC_MIRROR_FILTER_RULE, {_sN: _i}),),
-)
-
-TRAFFIC_MIRROR_NETWORK_SERVICE: StaticSchema = (
-    14,
-    n0,
-    _TMNS,
-    0,
-    (_ad_,),
-    ((-1, {_sV: _ad__}),),
-)
-
-TRAFFIC_MIRROR_NETWORK_SERVICE_LIST: StaticSchema = (
-    16,
-    n0,
-    _TMNSL,
-    0,
-    (_me,),
-    ((TRAFFIC_MIRROR_NETWORK_SERVICE, {_sN: _i}),),
-)
-
-TRAFFIC_MIRROR_FILTER: StaticSchema = (
-    18,
-    n0,
-    _TMF,
-    0,
-    (_TMFI, _IFR, _EFR, _NSe, _Des, _Tag),
-    (
-        (lambda: schemas.STRING, {_aQN: _TMFI, _sN: _tMFI}),
-        (TRAFFIC_MIRROR_FILTER_RULE_LIST, {_aQN: _IFRS, _sN: _iFRS}),
-        (TRAFFIC_MIRROR_FILTER_RULE_LIST, {_aQN: _EFRS, _sN: _eFRS}),
-        (TRAFFIC_MIRROR_NETWORK_SERVICE_LIST, {_aQN: _NSS, _sN: _nSS}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-TRAFFIC_MIRROR_PORT_RANGE_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _TMPRR,
-    0,
-    (_FP, _TP),
-    ((lambda: schemas.INTEGER, 0), (lambda: schemas.INTEGER, 0)),
-)
-
-TRAFFIC_MIRROR_FILTER_ID: StaticSchema = (3, n0, _TMFI, 0)
-
-CREATE_TRAFFIC_MIRROR_FILTER_RULE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTMFRI,
-    {_sSI: _cCTMFRR, _sm: None},
-    (_TMFI, _TDr, _RN, _RA, _DPR, _SPR, _P, _DCB, _SCB, _Des, _DR, _CTl, _TSa),
-    (
-        (TRAFFIC_MIRROR_FILTER_ID, {_sO: None, _smi: None}),
-        (TRAFFIC_DIRECTION, {_sO: None, _smi: None}),
-        (lambda: schemas.INTEGER, {_sO: None, _smi: None}),
-        (TRAFFIC_MIRROR_RULE_ACTION, {_sO: None, _smi: None}),
-        (TRAFFIC_MIRROR_PORT_RANGE_REQUEST, 0),
-        (TRAFFIC_MIRROR_PORT_RANGE_REQUEST, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 2),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-    ),
-)
-
-CREATE_TRAFFIC_MIRROR_FILTER_RULE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTMFRO,
-    {_sSI: _cCTMFRRo, _smit: None},
-    (_TMFR, _CTl),
-    (
-        (TRAFFIC_MIRROR_FILTER_RULE, {_aQN: _TMFR, _sN: _tMFR}),
-        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
-    ),
-)
-
-CREATE_TRAFFIC_MIRROR_FILTER_RULE: StaticOperationSchema = (
-    23,
-    n0,
-    _CTMFR,
-    0,
-    CREATE_TRAFFIC_MIRROR_FILTER_RULE_INPUT,
-    CREATE_TRAFFIC_MIRROR_FILTER_RULE_OUTPUT,
-    (),
-)
-
-TRAFFIC_MIRROR_TARGET_ID: StaticSchema = (3, n0, _TMTI, 0)
-
-CREATE_TRAFFIC_MIRROR_SESSION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTMSI,
-    {_sSI: _cCTMSR, _sm: None},
-    (_NII, _TMTI, _TMFI, _PLa, _SNes, _VNI, _Des, _TSa, _DR, _CTl),
-    (
-        (lambda: schemas.NETWORK_INTERFACE_ID, {_sO: None, _smi: None}),
-        (TRAFFIC_MIRROR_TARGET_ID, {_sO: None, _smi: None}),
-        (TRAFFIC_MIRROR_FILTER_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.INTEGER, {_sO: None, _smi: None}),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 2),
-    ),
-)
-
-CREATE_TRAFFIC_MIRROR_SESSION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTMSO,
-    {_sSI: _cCTMSRo, _smit: None},
-    (_TMS, _CTl),
-    (
-        (lambda: TRAFFIC_MIRROR_SESSION, {_aQN: _TMS, _sN: _tMS}),
-        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
-    ),
-)
-
-CREATE_TRAFFIC_MIRROR_SESSION: StaticOperationSchema = (
-    23,
-    n0,
-    _CTMS,
-    0,
-    CREATE_TRAFFIC_MIRROR_SESSION_INPUT,
-    CREATE_TRAFFIC_MIRROR_SESSION_OUTPUT,
-    (),
-)
-
-TRAFFIC_MIRROR_SESSION: StaticSchema = (
-    18,
-    n0,
-    _TMS,
-    0,
-    (_TMSI, _TMTI, _TMFI, _NII, _OIw, _PLa, _SNes, _VNI, _Des, _Tag),
-    (
-        (lambda: schemas.STRING, {_aQN: _TMSI, _sN: _tMSI}),
-        (lambda: schemas.STRING, {_aQN: _TMTI, _sN: _tMTI}),
-        (lambda: schemas.STRING, {_aQN: _TMFI, _sN: _tMFI}),
-        (lambda: schemas.STRING, {_aQN: _NII, _sN: _nII}),
-        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-        (lambda: schemas.INTEGER, {_aQN: _PLa, _sN: _pLa}),
-        (lambda: schemas.INTEGER, {_aQN: _SNes, _sN: _sNes}),
-        (lambda: schemas.INTEGER, {_aQN: _VNI, _sN: _vNI}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-CREATE_TRAFFIC_MIRROR_TARGET_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTMTI,
-    {_sSI: _cCTMTR, _sm: None},
-    (_NII, _NLBA, _Des, _TSa, _DR, _CTl, _GLBEI),
-    (
-        (lambda: schemas.NETWORK_INTERFACE_ID, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.STRING, 2),
-        (lambda: schemas.VPC_ENDPOINT_ID, 0),
-    ),
-)
-
-CREATE_TRAFFIC_MIRROR_TARGET_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTMTO,
-    {_sSI: _cCTMTRo, _smit: None},
-    (_TMT, _CTl),
-    (
-        (lambda: TRAFFIC_MIRROR_TARGET, {_aQN: _TMT, _sN: _tMT}),
-        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
-    ),
-)
-
-CREATE_TRAFFIC_MIRROR_TARGET: StaticOperationSchema = (
-    23,
-    n0,
-    _CTMT,
-    0,
-    CREATE_TRAFFIC_MIRROR_TARGET_INPUT,
-    CREATE_TRAFFIC_MIRROR_TARGET_OUTPUT,
-    (),
-)
-
-TRAFFIC_MIRROR_TARGET_TYPE: StaticSchema = (
-    14,
-    n0,
-    _TMTT,
-    0,
-    (_ni, _nlb, _glbe),
-    ((-1, {_sV: _ni_}), (-1, {_sV: _nlb_}), (-1, {_sV: _glbe_})),
-)
-
-TRAFFIC_MIRROR_TARGET: StaticSchema = (
-    18,
-    n0,
-    _TMT,
-    0,
-    (_TMTI, _NII, _NLBA, _Ty, _Des, _OIw, _Tag, _GLBEI),
-    (
-        (lambda: schemas.STRING, {_aQN: _TMTI, _sN: _tMTI}),
-        (lambda: schemas.STRING, {_aQN: _NII, _sN: _nII}),
-        (lambda: schemas.STRING, {_aQN: _NLBA, _sN: _nLBA}),
-        (TRAFFIC_MIRROR_TARGET_TYPE, {_aQN: _Ty, _sN: _ty}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.STRING, {_aQN: _GLBEI, _sN: _gLBEI}),
-    ),
-)
-
-AUTO_ACCEPT_SHARED_ATTACHMENTS_VALUE: StaticSchema = (
-    14,
-    n0,
-    _AASAV,
-    0,
-    (_e, _disa),
-    ((-1, {_sV: _e}), (-1, {_sV: _disa})),
-)
-
-DEFAULT_ROUTE_TABLE_ASSOCIATION_VALUE: StaticSchema = (
-    14,
-    n0,
-    _DRTAV,
-    0,
-    (_e, _disa),
-    ((-1, {_sV: _e}), (-1, {_sV: _disa})),
-)
-
-TRAFFIC_MIRROR_FILTER_RULE_ID_WITH_RESOLVER: StaticSchema = (3, n0, _TMFRIWR, 0)
-
-TRAFFIC_MIRROR_SESSION_ID: StaticSchema = (3, n0, _TMSI, 0)

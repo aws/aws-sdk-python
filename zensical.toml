@@ -58,6 +58,8 @@ nav = [
     { "Signin" = "clients/signin/index.md" },
     { "SNS" = "clients/sns/index.md" },
     { "SQS" = "clients/sqs/index.md" },
+    { "SSO" = "clients/sso/index.md" },
+    { "SSO OIDC" = "clients/sso-oidc/index.md" },
     { "STS" = "clients/sts/index.md" },
     { "Transcribe Streaming" = "clients/transcribe-streaming/index.md" },
   ] },

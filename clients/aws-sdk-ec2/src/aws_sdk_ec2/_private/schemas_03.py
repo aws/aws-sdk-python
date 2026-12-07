@@ -22,6 +22,7 @@ _sO = "smithy.api#clientOptional"
 _smi = "smithy.api#required"
 _TSa = "TagSpecifications"
 _DR = "DryRun"
+_d = "disabled"
 _AI = "AllocationId"
 _smit = "smithy.api#output"
 _CRI = "CapacityReservationId"
@@ -48,6 +49,7 @@ _As = "Associations"
 _asso = "associations"
 _OIw = "OwnerId"
 _oI = "ownerId"
+_en = "enabled"
 _fai = "failing"
 _C = "Code"
 _co = "code"
@@ -57,6 +59,12 @@ _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
+_TGRTI = "TransitGatewayRouteTableId"
+_TGPTI = "TransitGatewayPolicyTableId"
+_ena = "enabling"
+_disab = "disabling"
+_Ass = "Association"
+_assoc = "association"
 _VI = "VpcId"
 _vI = "vpcId"
 _dRr = "dryRun"
@@ -69,7 +77,9 @@ _ar = "arn"
 _N = "Name"
 _nam = "name"
 _AZ = "AvailabilityZone"
+_aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
+_aZI = "availabilityZoneId"
 _GI = "GatewayId"
 _II = "InstanceId"
 _iI = "instanceId"
@@ -78,18 +88,19 @@ _nGI = "natGatewayId"
 _MB = "ManagedBy"
 _acc = "account"
 _mB = "managedBy"
+_Pri = "Principal"
 _AIs = "AssociationId"
 _aIs = "associationId"
 _PIAr = "PrivateIpAddress"
 _PIP = "PublicIpv4Pool"
-_ipv = "ipv4"
-_ipv_ = "ipv6"
+_Rea = "Reason"
+_rea = "reason"
 _Asn = "Asn"
 _AAs = "AsnAssociation"
 _SMt = "StatusMessage"
 _sMt = "statusMessage"
+_Af = "Affinity"
 _CTl = "ClientToken"
-_cTl = "clientToken"
 _NL = "NetmaskLength"
 _sT = "smithy.api#idempotencyToken"
 _AIl = "AllocationIds"
@@ -99,7 +110,31 @@ _DISASSOCIATING = "DISASSOCIATING"
 _NGAa = "NatGatewayAddresses"
 _NGASa = "NatGatewayAddressSet"
 _nGAS = "natGatewayAddressSet"
+_ASCI = "ApplicationStatusCheckId"
+_CKVPRS = "CustomKeyValuePairRequestSet"
+_AASCI = "AssociateApplicationStatusCheckInput"
+_cAASCR = "com.amazonaws.ec2#AssociateApplicationStatusCheckRequest"
+_TTA = "TargetTagAssociations"
+_TTAa = "TargetTagAssociation"
 _IIn = "InstanceIds"
+_SARO = "SuccessfulAssociationResponseObject"
+_aSCI = "applicationStatusCheckId"
+_ATs = "AssociationType"
+_aTs = "associationType"
+_AVs = "AssociationValue"
+_aVs = "associationValue"
+_SARS = "SuccessfulAssociationResponseSet"
+_UARO = "UnsuccessfulAssociationResponseObject"
+_UARS = "UnsuccessfulAssociationResponseSet"
+_AASCO = "AssociateApplicationStatusCheckOutput"
+_cAASCRo = "com.amazonaws.ec2#AssociateApplicationStatusCheckResult"
+_SR = "SuccessfulResults"
+_SRS = "SuccessfulResultSet"
+_sRS = "successfulResultSet"
+_UR = "UnsuccessfulResults"
+_URS = "UnsuccessfulResultSet"
+_uRS = "unsuccessfulResultSet"
+_AASC = "AssociateApplicationStatusCheck"
 _ACRBOIs = "AssociateCapacityReservationBillingOwnerInput"
 _cACRBORom = "com.amazonaws.ec2#AssociateCapacityReservationBillingOwnerRequest"
 _URBOI = "UnusedReservationBillingOwnerId"
@@ -287,7 +322,7 @@ _FCAAM = "FlexCostAllocationAssociationMode"
 _DIRECT = "DIRECT"
 _dire = "direct"
 _SCOPE = "SCOPE"
-_sc = "scope"
+_sco = "scope"
 _FCAPAI = "FlexCostAllocationPolicyAssociationId"
 _FCAPAD = "FlexCostAllocationPolicyAssociationDescription"
 _FPAI = "FcaPolicyAssociationId"
@@ -368,39 +403,46 @@ _cATGMDR = "com.amazonaws.ec2#AssociateTransitGatewayMulticastDomainRequest"
 _ATGMDO = "AssociateTransitGatewayMulticastDomainOutput"
 _cATGMDRo = "com.amazonaws.ec2#AssociateTransitGatewayMulticastDomainResult"
 _ATGMD = "AssociateTransitGatewayMulticastDomain"
-_TGPTI = "TransitGatewayPolicyTableId"
 _ATGPTI = "AssociateTransitGatewayPolicyTableInput"
 _cATGPTR = "com.amazonaws.ec2#AssociateTransitGatewayPolicyTableRequest"
 _ATGPTO = "AssociateTransitGatewayPolicyTableOutput"
 _cATGPTRo = "com.amazonaws.ec2#AssociateTransitGatewayPolicyTableResult"
-_Ass = "Association"
-_assoc = "association"
 _ATGPT = "AssociateTransitGatewayPolicyTable"
-_TGRTI = "TransitGatewayRouteTableId"
 _ATGRTI = "AssociateTransitGatewayRouteTableInput"
 _cATGRTR = "com.amazonaws.ec2#AssociateTransitGatewayRouteTableRequest"
 _ATGRTO = "AssociateTransitGatewayRouteTableOutput"
 _cATGRTRo = "com.amazonaws.ec2#AssociateTransitGatewayRouteTableResult"
 _ATGRT = "AssociateTransitGatewayRouteTable"
-_ATII = "AssociateTrunkInterfaceInput"
-_cATIR = "com.amazonaws.ec2#AssociateTrunkInterfaceRequest"
-_BII = "BranchInterfaceId"
-_TII = "TrunkInterfaceId"
-_VIl = "VlanId"
-_GK = "GreKey"
-_ATIO = "AssociateTrunkInterfaceOutput"
-_cATIRo = "com.amazonaws.ec2#AssociateTrunkInterfaceResult"
-_IAn = "InterfaceAssociation"
-_iAn = "interfaceAssociation"
-_ATIs = "AssociateTrunkInterface"
+_gIr = "groupId"
+_smith = "smithy.api#sensitive"
+_GN = "GroupName"
+_gN = "groupName"
+_pre = "prefix"
+_Ten = "Tenancy"
+_ten = "tenancy"
 _CPIo = "CoipPoolId"
 _HT = "HostnameType"
 _in_ = "ip_name"
 _in__ = "ip-name"
 _rn_ = "resource_name"
 _rn__ = "resource-name"
-_IAT = "IpAddressType"
-_du = "dualstack"
+_SUD = "SensitiveUserData"
+_PGI = "PlacementGroupId"
+_Pl = "Placement"
+_aff = "affinity"
+_PNa = "PartitionNumber"
+_pN = "partitionNumber"
+_HIo = "HostId"
+_hI = "hostId"
+_SDp = "SpreadDomain"
+_sDp = "spreadDomain"
+_HRGA = "HostResourceGroupArn"
+_hRGA = "hostResourceGroupArn"
+_ORper = "OperatorRequest"
+_SCRT = "SubnetCidrReservationType"
+_expl = "explicit"
+_FSRSC = "FastSnapshotRestoreStateCode"
+_opt = "optimizing"
 _pCr = "productCodes"
 _IIPAI = "IamInstanceProfileAssociationId"
 _BDML = "BlockDeviceMappingList"
@@ -414,6 +456,97 @@ _SISL = "SnapshotIdStringList"
 _FCAPAIL = "FlexCostAllocationPolicyAssociationIdList"
 _SAN = "SnapshotAttributeName"
 _cVP = "createVolumePermission"
+
+CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
+    16,
+    n0,
+    _CKVPRS,
+    0,
+    (_me,),
+    ((lambda: schemas.CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
+)
+
+ASSOCIATE_APPLICATION_STATUS_CHECK_INPUT: StaticSchema = (
+    18,
+    n0,
+    _AASCI,
+    {_sSI: _cAASCR, _sm: None},
+    (_ASCI, _TTA, _IIn, _CTl, _DR),
+    (
+        (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_sO: None, _smi: None}),
+        (CUSTOM_KEY_VALUE_PAIR_REQUEST_SET, {_sN: _TTAa}),
+        (lambda: schemas.INSTANCE_ID_LIST, {_sN: _II}),
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+ASSOCIATE_APPLICATION_STATUS_CHECK_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _AASCO,
+    {_sSI: _cAASCRo, _smit: None},
+    (_SR, _UR),
+    (
+        (lambda: SUCCESSFUL_ASSOCIATION_RESPONSE_SET, {_aQN: _SRS, _sN: _sRS}),
+        (lambda: UNSUCCESSFUL_ASSOCIATION_RESPONSE_SET, {_aQN: _URS, _sN: _uRS}),
+    ),
+)
+
+ASSOCIATE_APPLICATION_STATUS_CHECK: StaticOperationSchema = (
+    23,
+    n0,
+    _AASC,
+    0,
+    ASSOCIATE_APPLICATION_STATUS_CHECK_INPUT,
+    ASSOCIATE_APPLICATION_STATUS_CHECK_OUTPUT,
+    (),
+)
+
+SUCCESSFUL_ASSOCIATION_RESPONSE_OBJECT: StaticSchema = (
+    18,
+    n0,
+    _SARO,
+    0,
+    (_ASCI, _ATs, _AVs),
+    (
+        (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_aQN: _ASCI, _sN: _aSCI}),
+        (lambda: schemas.STRING, {_aQN: _ATs, _sN: _aTs}),
+        (lambda: schemas.STRING, {_aQN: _AVs, _sN: _aVs}),
+    ),
+)
+
+SUCCESSFUL_ASSOCIATION_RESPONSE_SET: StaticSchema = (
+    16,
+    n0,
+    _SARS,
+    0,
+    (_me,),
+    ((SUCCESSFUL_ASSOCIATION_RESPONSE_OBJECT, {_sN: _i}),),
+)
+
+UNSUCCESSFUL_ASSOCIATION_RESPONSE_OBJECT: StaticSchema = (
+    18,
+    n0,
+    _UARO,
+    0,
+    (_ASCI, _ATs, _AVs, _Rea),
+    (
+        (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_aQN: _ASCI, _sN: _aSCI}),
+        (lambda: schemas.STRING, {_aQN: _ATs, _sN: _aTs}),
+        (lambda: schemas.STRING, {_aQN: _AVs, _sN: _aVs}),
+        (lambda: schemas.STRING, {_aQN: _Rea, _sN: _rea}),
+    ),
+)
+
+UNSUCCESSFUL_ASSOCIATION_RESPONSE_SET: StaticSchema = (
+    16,
+    n0,
+    _UARS,
+    0,
+    (_me,),
+    ((UNSUCCESSFUL_ASSOCIATION_RESPONSE_OBJECT, {_sN: _i}),),
+)
 
 ASSOCIATE_CAPACITY_RESERVATION_BILLING_OWNER_INPUT: StaticSchema = (
     18,
@@ -1082,7 +1215,7 @@ FLEX_COST_ALLOCATION_ASSOCIATION_MODE: StaticSchema = (
     _FCAAM,
     0,
     (_DIRECT, _SCOPE),
-    ((-1, {_sV: _dire}), (-1, {_sV: _sc})),
+    ((-1, {_sV: _dire}), (-1, {_sV: _sco})),
 )
 
 FLEX_COST_ALLOCATION_POLICY_ASSOCIATION_ID: StaticSchema = (3, n0, _FCAPAI, 0)
@@ -1484,44 +1617,6 @@ ASSOCIATE_TRANSIT_GATEWAY_ROUTE_TABLE: StaticOperationSchema = (
     (),
 )
 
-ASSOCIATE_TRUNK_INTERFACE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _ATII,
-    {_sSI: _cATIR, _sm: None},
-    (_BII, _TII, _VIl, _GK, _CTl, _DR),
-    (
-        (lambda: schemas.NETWORK_INTERFACE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.NETWORK_INTERFACE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.STRING, 2),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-ASSOCIATE_TRUNK_INTERFACE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _ATIO,
-    {_sSI: _cATIRo, _smit: None},
-    (_IAn, _CTl),
-    (
-        (lambda: schemas.TRUNK_INTERFACE_ASSOCIATION, {_aQN: _IAn, _sN: _iAn}),
-        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
-    ),
-)
-
-ASSOCIATE_TRUNK_INTERFACE: StaticOperationSchema = (
-    23,
-    n0,
-    _ATIs,
-    0,
-    ASSOCIATE_TRUNK_INTERFACE_INPUT,
-    ASSOCIATE_TRUNK_INTERFACE_OUTPUT,
-    (),
-)
-
 COIP_POOL_ID: StaticSchema = (3, n0, _CPIo, 0)
 
 HOSTNAME_TYPE: StaticSchema = (
@@ -1533,13 +1628,61 @@ HOSTNAME_TYPE: StaticSchema = (
     ((-1, {_sV: _in__}), (-1, {_sV: _rn__})),
 )
 
-IP_ADDRESS_TYPE: StaticSchema = (
+SENSITIVE_USER_DATA: StaticSchema = (3, n0, _SUD, 4)
+
+PLACEMENT_GROUP_ID: StaticSchema = (3, n0, _PGI, 0)
+
+PLACEMENT: StaticSchema = (
+    18,
+    n0,
+    _Pl,
+    0,
+    (_AZI, _Af, _GN, _PNa, _HIo, _Ten, _SDp, _HRGA, _GIr, _AZ),
+    (
+        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.STRING, {_aQN: _Af, _sN: _aff}),
+        (lambda: schemas.PLACEMENT_GROUP_NAME, {_aQN: _GN, _sN: _gN}),
+        (lambda: schemas.INTEGER, {_aQN: _PNa, _sN: _pN}),
+        (lambda: schemas.STRING, {_aQN: _HIo, _sN: _hI}),
+        (lambda: schemas.TENANCY, {_aQN: _Ten, _sN: _ten}),
+        (lambda: schemas.STRING, {_aQN: _SDp, _sN: _sDp}),
+        (lambda: schemas.STRING, {_aQN: _HRGA, _sN: _hRGA}),
+        (PLACEMENT_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
+        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+    ),
+)
+
+OPERATOR_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _ORper,
+    0,
+    (_Pri,),
+    ((lambda: schemas.STRING, 0),),
+)
+
+SUBNET_CIDR_RESERVATION_TYPE: StaticSchema = (
     14,
     n0,
-    _IAT,
+    _SCRT,
     0,
-    (_ipv, _du, _ipv_),
-    ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_})),
+    (_pre, _expl),
+    ((-1, {_sV: _pre}), (-1, {_sV: _expl})),
+)
+
+FAST_SNAPSHOT_RESTORE_STATE_CODE: StaticSchema = (
+    14,
+    n0,
+    _FSRSC,
+    0,
+    (_ena, _opt, _en, _disab, _d),
+    (
+        (-1, {_sV: _ena}),
+        (-1, {_sV: _opt}),
+        (-1, {_sV: _en}),
+        (-1, {_sV: _disab}),
+        (-1, {_sV: _d}),
+    ),
 )
 
 IAM_INSTANCE_PROFILE_ASSOCIATION_ID: StaticSchema = (3, n0, _IIPAI, 0)

@@ -102,7 +102,7 @@ _STSI = "SubscribeToShardInput"
 _STSE = "SubscribeToShardEvent"
 _CSN = "ContinuationSequenceNumber"
 _STSES = "SubscribeToShardEventStream"
-_smith = "smithy.api#streaming"
+_smithy = "smithy.api#streaming"
 _STSO = "SubscribeToShardOutput"
 _ES = "EventStream"
 _STSu = "SubscribeToShard"
@@ -537,7 +537,7 @@ SUBSCRIBE_TO_SHARD_EVENT_STREAM: StaticSchema = (
     19,
     n0,
     _STSES,
-    {_smith: None},
+    {_smithy: None},
     (_STSE, _RNFE, _RIUE, _KMSDE, _KMSISE, _KMSADE, _KMSNFE, _KMSOIR, _KMSTE, _IFE),
     (
         (SUBSCRIBE_TO_SHARD_EVENT, 0),

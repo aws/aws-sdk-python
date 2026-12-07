@@ -1,0 +1,4 @@
+{
+  "type": "feature",
+  "description": "The `disable_host_prefix_injection` config option can now also be set with the `AWS_DISABLE_HOST_PREFIX_INJECTION` environment variable or the `disable_host_prefix_injection` key in the shared AWS config file."
+}

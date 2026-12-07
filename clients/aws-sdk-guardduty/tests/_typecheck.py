@@ -1315,94 +1315,49 @@ Volume()
 VolumeDetail()
 VolumeMount()
 VpcConfig()
-_params_0: AcceptAdministratorInvitationInputDict = {
-    "detector_id": _,
-    "administrator_id": _,
-    "invitation_id": _,
-}
-_params_1: AcceptInvitationInputDict = {
-    "detector_id": _,
-    "master_id": _,
-    "invitation_id": _,
-}
-_params_2: AccountDetailDict = {"account_id": _, "email": _}
-_params_3: ArchiveFindingsInputDict = {"detector_id": _, "finding_ids": _}
+_params_0: AcceptAdministratorInvitationInputDict = {"detector_id": _}
+_params_1: AcceptInvitationInputDict = {"detector_id": _}
+_params_2: AccountDetailDict = {}
+_params_3: ArchiveFindingsInputDict = {"detector_id": _}
 _params_4: ConditionDict = {}
 _params_5: ContinuousScanDetailsDict = {"end_time": _}
 _params_6: CoverageFilterConditionDict = {}
 _params_7: CoverageFilterCriteriaDict = {}
 _params_8: CoverageFilterCriterionDict = {}
 _params_9: CoverageSortCriteriaDict = {}
-_params_10: CreateCustomDetectionRuleAssociationInputDict = {"rule_id": _, "mode": _}
-_params_11: CreateCustomDetectionRuleOrgConfigurationInputDict = {
-    "rule_id": _,
-    "mode": _,
-}
-_params_12: CreateDetectorInputDict = {"enable": _}
-_params_13: CreateFilterInputDict = {"detector_id": _, "name": _, "finding_criteria": _}
-_params_14: CreateInvestigationInputDict = {"detector_id": _, "trigger_prompt": _}
-_params_15: CreateIPSetInputDict = {
-    "detector_id": _,
-    "name": _,
-    "format": _,
-    "location": _,
-    "activate": _,
-}
-_params_16: CreateMalwareProtectionPlanInputDict = {"role": _, "protected_resource": _}
-_params_17: CreateMembersInputDict = {"detector_id": _, "account_details": _}
+_params_10: CreateCustomDetectionRuleAssociationInputDict = {}
+_params_11: CreateCustomDetectionRuleOrgConfigurationInputDict = {}
+_params_12: CreateDetectorInputDict = {}
+_params_13: CreateFilterInputDict = {"detector_id": _}
+_params_14: CreateInvestigationInputDict = {"detector_id": _}
+_params_15: CreateIPSetInputDict = {"detector_id": _}
+_params_16: CreateMalwareProtectionPlanInputDict = {}
+_params_17: CreateMembersInputDict = {"detector_id": _}
 _params_18: CreateProtectedResourceDict = {}
-_params_19: CreatePublishingDestinationInputDict = {
-    "detector_id": _,
-    "destination_type": _,
-    "destination_properties": _,
-}
+_params_19: CreatePublishingDestinationInputDict = {"detector_id": _}
 _params_20: CreateS3BucketResourceDict = {}
 _params_21: CreateSampleFindingsInputDict = {"detector_id": _}
-_params_22: CreateThreatEntitySetInputDict = {
-    "detector_id": _,
-    "name": _,
-    "format": _,
-    "location": _,
-    "activate": _,
-}
-_params_23: CreateThreatIntelSetInputDict = {
-    "detector_id": _,
-    "name": _,
-    "format": _,
-    "location": _,
-    "activate": _,
-}
-_params_24: CreateTrustedEntitySetInputDict = {
-    "detector_id": _,
-    "name": _,
-    "format": _,
-    "location": _,
-    "activate": _,
-}
+_params_22: CreateThreatEntitySetInputDict = {"detector_id": _}
+_params_23: CreateThreatIntelSetInputDict = {"detector_id": _}
+_params_24: CreateTrustedEntitySetInputDict = {"detector_id": _}
 _params_25: DataSourceConfigurationsDict = {}
-_params_26: DeclineInvitationsInputDict = {"account_ids": _}
+_params_26: DeclineInvitationsInputDict = {}
 _params_27: DeleteCustomDetectionRuleAssociationInputDict = {
     "rule_id": _,
     "association_id": _,
 }
-_params_28: DeleteCustomDetectionRuleOrgConfigurationInputDict = {
-    "rule_id": _,
-    "mode": _,
-}
+_params_28: DeleteCustomDetectionRuleOrgConfigurationInputDict = {"rule_id": _}
 _params_29: DeleteDetectorInputDict = {"detector_id": _}
 _params_30: DeleteFilterInputDict = {"detector_id": _, "filter_name": _}
-_params_31: DeleteInvitationsInputDict = {"account_ids": _}
-_params_32: DeleteIPSetInputDict = {"detector_id": _, "ip_set_id": _}
-_params_33: DeleteMalwareProtectionPlanInputDict = {"malware_protection_plan_id": _}
-_params_34: DeleteMembersInputDict = {"detector_id": _, "account_ids": _}
+_params_31: DeleteInvitationsInputDict = {}
+_params_32: DeleteIPSetInputDict = {"detector_id": _}
+_params_33: DeleteMalwareProtectionPlanInputDict = {}
+_params_34: DeleteMembersInputDict = {"detector_id": _}
 _params_35: DeletePublishingDestinationInputDict = {
     "detector_id": _,
     "destination_id": _,
 }
-_params_36: DeleteThreatEntitySetInputDict = {
-    "detector_id": _,
-    "threat_entity_set_id": _,
-}
+_params_36: DeleteThreatEntitySetInputDict = {"detector_id": _}
 _params_37: DeleteThreatIntelSetInputDict = {"detector_id": _, "threat_intel_set_id": _}
 _params_38: DeleteTrustedEntitySetInputDict = {
     "detector_id": _,
@@ -1415,59 +1370,55 @@ _params_41: DescribePublishingDestinationInputDict = {
     "destination_id": _,
 }
 _params_42: DestinationPropertiesDict = {}
-_params_43: DetectionRuleFilterDict = {"name": _, "values": _}
+_params_43: DetectionRuleFilterDict = {}
 _params_44: DetectorAdditionalConfigurationDict = {}
 _params_45: DetectorFeatureConfigurationDict = {}
-_params_46: DisableOrganizationAdminAccountInputDict = {"admin_account_id": _}
+_params_46: DisableOrganizationAdminAccountInputDict = {}
 _params_47: DisassociateFromAdministratorAccountInputDict = {"detector_id": _}
 _params_48: DisassociateFromMasterAccountInputDict = {"detector_id": _}
-_params_49: DisassociateMembersInputDict = {"detector_id": _, "account_ids": _}
-_params_50: EnableOrganizationAdminAccountInputDict = {"admin_account_id": _}
+_params_49: DisassociateMembersInputDict = {"detector_id": _}
+_params_50: EnableOrganizationAdminAccountInputDict = {}
 _params_51: FilterConditionDict = {}
 _params_52: FilterCriteriaDict = {}
 _params_53: FilterCriterionDict = {}
 _params_54: FindingCriteriaDict = {}
 _params_55: GetAdministratorAccountInputDict = {"detector_id": _}
-_params_56: GetCoverageStatisticsInputDict = {"detector_id": _, "statistics_type": _}
+_params_56: GetCoverageStatisticsInputDict = {"detector_id": _}
 _params_57: GetCustomDetectionRuleAssociationInputDict = {
     "rule_id": _,
     "association_id": _,
 }
 _params_58: GetCustomDetectionRuleInputDict = {"rule_id": _}
-_params_59: GetCustomDetectionRuleOrgConfigurationInputDict = {"rule_id": _, "mode": _}
+_params_59: GetCustomDetectionRuleOrgConfigurationInputDict = {"rule_id": _}
 _params_60: GetDetectorInputDict = {"detector_id": _}
 _params_61: GetFilterInputDict = {"detector_id": _, "filter_name": _}
-_params_62: GetFindingsInputDict = {"detector_id": _, "finding_ids": _}
+_params_62: GetFindingsInputDict = {"detector_id": _}
 _params_63: GetFindingsStatisticsInputDict = {"detector_id": _}
 _params_64: GetInvestigationInputDict = {"detector_id": _, "investigation_id": _}
 _params_65: GetInvitationsCountInputDict = {}
-_params_66: GetIPSetInputDict = {"detector_id": _, "ip_set_id": _}
-_params_67: GetMalwareProtectionPlanInputDict = {"malware_protection_plan_id": _}
-_params_68: GetMalwareScanInputDict = {"scan_id": _}
+_params_66: GetIPSetInputDict = {"detector_id": _}
+_params_67: GetMalwareProtectionPlanInputDict = {}
+_params_68: GetMalwareScanInputDict = {}
 _params_69: GetMalwareScanSettingsInputDict = {"detector_id": _}
 _params_70: GetMasterAccountInputDict = {"detector_id": _}
-_params_71: GetMemberDetectorsInputDict = {"detector_id": _, "account_ids": _}
-_params_72: GetMembersInputDict = {"detector_id": _, "account_ids": _}
+_params_71: GetMemberDetectorsInputDict = {"detector_id": _}
+_params_72: GetMembersInputDict = {"detector_id": _}
 _params_73: GetOrganizationStatisticsInputDict = {}
 _params_74: GetRemainingFreeTrialDaysInputDict = {"detector_id": _, "account_ids": _}
-_params_75: GetThreatEntitySetInputDict = {"detector_id": _, "threat_entity_set_id": _}
+_params_75: GetThreatEntitySetInputDict = {"detector_id": _}
 _params_76: GetThreatIntelSetInputDict = {"detector_id": _, "threat_intel_set_id": _}
 _params_77: GetTrustedEntitySetInputDict = {
     "detector_id": _,
     "trusted_entity_set_id": _,
 }
-_params_78: GetUsageStatisticsInputDict = {
-    "detector_id": _,
-    "usage_statistic_type": _,
-    "usage_criteria": _,
-}
-_params_79: IncrementalScanDetailsDict = {"baseline_resource_arn": _}
+_params_78: GetUsageStatisticsInputDict = {"detector_id": _}
+_params_79: IncrementalScanDetailsDict = {}
 _params_80: InvestigationFilterConditionDict = {}
 _params_81: InvestigationFilterCriteriaDict = {}
 _params_82: InvestigationSortCriteriaDict = {}
-_params_83: InviteMembersInputDict = {"detector_id": _, "account_ids": _}
-_params_84: KubernetesAuditLogsConfigurationDict = {"enable": _}
-_params_85: KubernetesConfigurationDict = {"audit_logs": _}
+_params_83: InviteMembersInputDict = {"detector_id": _}
+_params_84: KubernetesAuditLogsConfigurationDict = {}
+_params_85: KubernetesConfigurationDict = {}
 _params_86: ListCoverageInputDict = {"detector_id": _}
 _params_87: ListCustomDetectionRuleAssociationsInputDict = {}
 _params_88: ListCustomDetectionRuleOrgConfigurationsInputDict = {}
@@ -1475,10 +1426,7 @@ _params_89: ListCustomDetectionRulesInputDict = {}
 _params_90: ListDetectorsInputDict = {}
 _params_91: ListFiltersInputDict = {"detector_id": _}
 _params_92: ListFindingsInputDict = {"detector_id": _}
-_params_93: ListInvestigationRecordsInputDict = {
-    "detector_id": _,
-    "investigation_id": _,
-}
+_params_93: ListInvestigationRecordsInputDict = {"detector_id": _}
 _params_94: ListInvestigationsInputDict = {"detector_id": _}
 _params_95: ListInvitationsInputDict = {}
 _params_96: ListIPSetsInputDict = {"detector_id": _}
@@ -1502,47 +1450,39 @@ _params_113: OrganizationAdditionalConfigurationDict = {}
 _params_114: OrganizationDataSourceConfigurationsDict = {}
 _params_115: OrganizationEbsVolumesDict = {}
 _params_116: OrganizationFeatureConfigurationDict = {}
-_params_117: OrganizationKubernetesAuditLogsConfigurationDict = {"auto_enable": _}
-_params_118: OrganizationKubernetesConfigurationDict = {"audit_logs": _}
+_params_117: OrganizationKubernetesAuditLogsConfigurationDict = {}
+_params_118: OrganizationKubernetesConfigurationDict = {}
 _params_119: OrganizationMalwareProtectionConfigurationDict = {}
-_params_120: OrganizationS3LogsConfigurationDict = {"auto_enable": _}
+_params_120: OrganizationS3LogsConfigurationDict = {}
 _params_121: OrganizationScanEc2InstanceWithFindingsDict = {}
-_params_122: RecoveryPointDict = {"backup_vault_name": _}
-_params_123: S3LogsConfigurationDict = {"enable": _}
+_params_122: RecoveryPointDict = {}
+_params_123: S3LogsConfigurationDict = {}
 _params_124: S3ObjectForSendObjectMalwareScanDict = {}
-_params_125: ScanConditionDict = {"map_equals": _}
-_params_126: ScanConditionPairDict = {"key": _}
+_params_125: ScanConditionDict = {}
+_params_126: ScanConditionPairDict = {}
 _params_127: ScanEc2InstanceWithFindingsDict = {}
 _params_128: ScanResourceCriteriaDict = {}
 _params_129: SendObjectMalwareScanInputDict = {}
 _params_130: SortCriteriaDict = {}
-_params_131: StartMalwareScanConfigurationDict = {"role": _}
-_params_132: StartMalwareScanInputDict = {"resource_arn": _}
-_params_133: StartMonitoringMembersInputDict = {"detector_id": _, "account_ids": _}
-_params_134: StopMonitoringMembersInputDict = {"detector_id": _, "account_ids": _}
-_params_135: TagResourceInputDict = {"resource_arn": _, "tags": _}
-_params_136: UnarchiveFindingsInputDict = {"detector_id": _, "finding_ids": _}
-_params_137: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_131: StartMalwareScanConfigurationDict = {}
+_params_132: StartMalwareScanInputDict = {}
+_params_133: StartMonitoringMembersInputDict = {"detector_id": _}
+_params_134: StopMonitoringMembersInputDict = {"detector_id": _}
+_params_135: TagResourceInputDict = {"tags": _}
+_params_136: UnarchiveFindingsInputDict = {"detector_id": _}
+_params_137: UntagResourceInputDict = {"resource_arn": _}
 _params_138: UpdateCustomDetectionRuleAssociationInputDict = {
     "rule_id": _,
     "association_id": _,
-    "mode": _,
 }
-_params_139: UpdateCustomDetectionRuleOrgConfigurationInputDict = {
-    "rule_id": _,
-    "mode": _,
-}
+_params_139: UpdateCustomDetectionRuleOrgConfigurationInputDict = {"rule_id": _}
 _params_140: UpdateDetectorInputDict = {"detector_id": _}
 _params_141: UpdateFilterInputDict = {"detector_id": _, "filter_name": _}
-_params_142: UpdateFindingsFeedbackInputDict = {
-    "detector_id": _,
-    "finding_ids": _,
-    "feedback": _,
-}
-_params_143: UpdateIPSetInputDict = {"detector_id": _, "ip_set_id": _}
+_params_142: UpdateFindingsFeedbackInputDict = {"detector_id": _}
+_params_143: UpdateIPSetInputDict = {"detector_id": _}
 _params_144: UpdateMalwareProtectionPlanInputDict = {"malware_protection_plan_id": _}
 _params_145: UpdateMalwareScanSettingsInputDict = {"detector_id": _}
-_params_146: UpdateMemberDetectorsInputDict = {"detector_id": _, "account_ids": _}
+_params_146: UpdateMemberDetectorsInputDict = {"detector_id": _}
 _params_147: UpdateOrganizationConfigurationInputDict = {"detector_id": _}
 _params_148: UpdateProtectedResourceDict = {}
 _params_149: UpdatePublishingDestinationInputDict = {
@@ -1550,10 +1490,7 @@ _params_149: UpdatePublishingDestinationInputDict = {
     "destination_id": _,
 }
 _params_150: UpdateS3BucketResourceDict = {}
-_params_151: UpdateThreatEntitySetInputDict = {
-    "detector_id": _,
-    "threat_entity_set_id": _,
-}
+_params_151: UpdateThreatEntitySetInputDict = {"detector_id": _}
 _params_152: UpdateThreatIntelSetInputDict = {
     "detector_id": _,
     "threat_intel_set_id": _,
@@ -1571,9 +1508,7 @@ def _request[T](form: type[T]) -> T:
 
 async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     pass
-    await client.accept_administrator_invitation(
-        detector_id=_, administrator_id=_, invitation_id=_
-    )
+    await client.accept_administrator_invitation(detector_id=_)
     await client.accept_administrator_invitation(
         **_request(AcceptAdministratorInvitationInputDict)
     )
@@ -1583,15 +1518,15 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.accept_administrator_invitation(
         _request(AcceptAdministratorInvitationInputDict)
     )
-    await client.accept_invitation(detector_id=_, master_id=_, invitation_id=_)
+    await client.accept_invitation(detector_id=_)
     await client.accept_invitation(**_request(AcceptInvitationInputDict))
     await client.accept_invitation(_request(AcceptInvitationInput))
     await client.accept_invitation(_request(AcceptInvitationInputDict))
-    await client.archive_findings(detector_id=_, finding_ids=_)
+    await client.archive_findings(detector_id=_)
     await client.archive_findings(**_request(ArchiveFindingsInputDict))
     await client.archive_findings(_request(ArchiveFindingsInput))
     await client.archive_findings(_request(ArchiveFindingsInputDict))
-    await client.create_custom_detection_rule_association(rule_id=_, mode=_)
+    await client.create_custom_detection_rule_association()
     await client.create_custom_detection_rule_association(
         **_request(CreateCustomDetectionRuleAssociationInputDict)
     )
@@ -1601,7 +1536,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.create_custom_detection_rule_association(
         _request(CreateCustomDetectionRuleAssociationInputDict)
     )
-    await client.create_custom_detection_rule_org_configuration(rule_id=_, mode=_)
+    await client.create_custom_detection_rule_org_configuration()
     await client.create_custom_detection_rule_org_configuration(
         **_request(CreateCustomDetectionRuleOrgConfigurationInputDict)
     )
@@ -1611,23 +1546,23 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.create_custom_detection_rule_org_configuration(
         _request(CreateCustomDetectionRuleOrgConfigurationInputDict)
     )
-    await client.create_detector(enable=_)
+    await client.create_detector()
     await client.create_detector(**_request(CreateDetectorInputDict))
     await client.create_detector(_request(CreateDetectorInput))
     await client.create_detector(_request(CreateDetectorInputDict))
-    await client.create_filter(detector_id=_, name=_, finding_criteria=_)
+    await client.create_filter(detector_id=_)
     await client.create_filter(**_request(CreateFilterInputDict))
     await client.create_filter(_request(CreateFilterInput))
     await client.create_filter(_request(CreateFilterInputDict))
-    await client.create_investigation(detector_id=_, trigger_prompt=_)
+    await client.create_investigation(detector_id=_)
     await client.create_investigation(**_request(CreateInvestigationInputDict))
     await client.create_investigation(_request(CreateInvestigationInput))
     await client.create_investigation(_request(CreateInvestigationInputDict))
-    await client.create_ip_set(detector_id=_, name=_, format=_, location=_, activate=_)
+    await client.create_ip_set(detector_id=_)
     await client.create_ip_set(**_request(CreateIPSetInputDict))
     await client.create_ip_set(_request(CreateIPSetInput))
     await client.create_ip_set(_request(CreateIPSetInputDict))
-    await client.create_malware_protection_plan(role=_, protected_resource=_)
+    await client.create_malware_protection_plan()
     await client.create_malware_protection_plan(
         **_request(CreateMalwareProtectionPlanInputDict)
     )
@@ -1637,13 +1572,11 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.create_malware_protection_plan(
         _request(CreateMalwareProtectionPlanInputDict)
     )
-    await client.create_members(detector_id=_, account_details=_)
+    await client.create_members(detector_id=_)
     await client.create_members(**_request(CreateMembersInputDict))
     await client.create_members(_request(CreateMembersInput))
     await client.create_members(_request(CreateMembersInputDict))
-    await client.create_publishing_destination(
-        detector_id=_, destination_type=_, destination_properties=_
-    )
+    await client.create_publishing_destination(detector_id=_)
     await client.create_publishing_destination(
         **_request(CreatePublishingDestinationInputDict)
     )
@@ -1657,25 +1590,19 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.create_sample_findings(**_request(CreateSampleFindingsInputDict))
     await client.create_sample_findings(_request(CreateSampleFindingsInput))
     await client.create_sample_findings(_request(CreateSampleFindingsInputDict))
-    await client.create_threat_entity_set(
-        detector_id=_, name=_, format=_, location=_, activate=_
-    )
+    await client.create_threat_entity_set(detector_id=_)
     await client.create_threat_entity_set(**_request(CreateThreatEntitySetInputDict))
     await client.create_threat_entity_set(_request(CreateThreatEntitySetInput))
     await client.create_threat_entity_set(_request(CreateThreatEntitySetInputDict))
-    await client.create_threat_intel_set(
-        detector_id=_, name=_, format=_, location=_, activate=_
-    )
+    await client.create_threat_intel_set(detector_id=_)
     await client.create_threat_intel_set(**_request(CreateThreatIntelSetInputDict))
     await client.create_threat_intel_set(_request(CreateThreatIntelSetInput))
     await client.create_threat_intel_set(_request(CreateThreatIntelSetInputDict))
-    await client.create_trusted_entity_set(
-        detector_id=_, name=_, format=_, location=_, activate=_
-    )
+    await client.create_trusted_entity_set(detector_id=_)
     await client.create_trusted_entity_set(**_request(CreateTrustedEntitySetInputDict))
     await client.create_trusted_entity_set(_request(CreateTrustedEntitySetInput))
     await client.create_trusted_entity_set(_request(CreateTrustedEntitySetInputDict))
-    await client.decline_invitations(account_ids=_)
+    await client.decline_invitations()
     await client.decline_invitations(**_request(DeclineInvitationsInputDict))
     await client.decline_invitations(_request(DeclineInvitationsInput))
     await client.decline_invitations(_request(DeclineInvitationsInputDict))
@@ -1689,7 +1616,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.delete_custom_detection_rule_association(
         _request(DeleteCustomDetectionRuleAssociationInputDict)
     )
-    await client.delete_custom_detection_rule_org_configuration(rule_id=_, mode=_)
+    await client.delete_custom_detection_rule_org_configuration(rule_id=_)
     await client.delete_custom_detection_rule_org_configuration(
         **_request(DeleteCustomDetectionRuleOrgConfigurationInputDict)
     )
@@ -1707,15 +1634,15 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.delete_filter(**_request(DeleteFilterInputDict))
     await client.delete_filter(_request(DeleteFilterInput))
     await client.delete_filter(_request(DeleteFilterInputDict))
-    await client.delete_invitations(account_ids=_)
+    await client.delete_invitations()
     await client.delete_invitations(**_request(DeleteInvitationsInputDict))
     await client.delete_invitations(_request(DeleteInvitationsInput))
     await client.delete_invitations(_request(DeleteInvitationsInputDict))
-    await client.delete_ip_set(detector_id=_, ip_set_id=_)
+    await client.delete_ip_set(detector_id=_)
     await client.delete_ip_set(**_request(DeleteIPSetInputDict))
     await client.delete_ip_set(_request(DeleteIPSetInput))
     await client.delete_ip_set(_request(DeleteIPSetInputDict))
-    await client.delete_malware_protection_plan(malware_protection_plan_id=_)
+    await client.delete_malware_protection_plan()
     await client.delete_malware_protection_plan(
         **_request(DeleteMalwareProtectionPlanInputDict)
     )
@@ -1725,7 +1652,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.delete_malware_protection_plan(
         _request(DeleteMalwareProtectionPlanInputDict)
     )
-    await client.delete_members(detector_id=_, account_ids=_)
+    await client.delete_members(detector_id=_)
     await client.delete_members(**_request(DeleteMembersInputDict))
     await client.delete_members(_request(DeleteMembersInput))
     await client.delete_members(_request(DeleteMembersInputDict))
@@ -1739,7 +1666,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.delete_publishing_destination(
         _request(DeletePublishingDestinationInputDict)
     )
-    await client.delete_threat_entity_set(detector_id=_, threat_entity_set_id=_)
+    await client.delete_threat_entity_set(detector_id=_)
     await client.delete_threat_entity_set(**_request(DeleteThreatEntitySetInputDict))
     await client.delete_threat_entity_set(_request(DeleteThreatEntitySetInput))
     await client.delete_threat_entity_set(_request(DeleteThreatEntitySetInputDict))
@@ -1775,7 +1702,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.describe_publishing_destination(
         _request(DescribePublishingDestinationInputDict)
     )
-    await client.disable_organization_admin_account(admin_account_id=_)
+    await client.disable_organization_admin_account()
     await client.disable_organization_admin_account(
         **_request(DisableOrganizationAdminAccountInputDict)
     )
@@ -1805,11 +1732,11 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.disassociate_from_master_account(
         _request(DisassociateFromMasterAccountInputDict)
     )
-    await client.disassociate_members(detector_id=_, account_ids=_)
+    await client.disassociate_members(detector_id=_)
     await client.disassociate_members(**_request(DisassociateMembersInputDict))
     await client.disassociate_members(_request(DisassociateMembersInput))
     await client.disassociate_members(_request(DisassociateMembersInputDict))
-    await client.enable_organization_admin_account(admin_account_id=_)
+    await client.enable_organization_admin_account()
     await client.enable_organization_admin_account(
         **_request(EnableOrganizationAdminAccountInputDict)
     )
@@ -1823,7 +1750,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.get_administrator_account(**_request(GetAdministratorAccountInputDict))
     await client.get_administrator_account(_request(GetAdministratorAccountInput))
     await client.get_administrator_account(_request(GetAdministratorAccountInputDict))
-    await client.get_coverage_statistics(detector_id=_, statistics_type=_)
+    await client.get_coverage_statistics(detector_id=_)
     await client.get_coverage_statistics(**_request(GetCoverageStatisticsInputDict))
     await client.get_coverage_statistics(_request(GetCoverageStatisticsInput))
     await client.get_coverage_statistics(_request(GetCoverageStatisticsInputDict))
@@ -1841,7 +1768,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.get_custom_detection_rule_association(
         _request(GetCustomDetectionRuleAssociationInputDict)
     )
-    await client.get_custom_detection_rule_org_configuration(rule_id=_, mode=_)
+    await client.get_custom_detection_rule_org_configuration(rule_id=_)
     await client.get_custom_detection_rule_org_configuration(
         **_request(GetCustomDetectionRuleOrgConfigurationInputDict)
     )
@@ -1859,7 +1786,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.get_filter(**_request(GetFilterInputDict))
     await client.get_filter(_request(GetFilterInput))
     await client.get_filter(_request(GetFilterInputDict))
-    await client.get_findings(detector_id=_, finding_ids=_)
+    await client.get_findings(detector_id=_)
     await client.get_findings(**_request(GetFindingsInputDict))
     await client.get_findings(_request(GetFindingsInput))
     await client.get_findings(_request(GetFindingsInputDict))
@@ -1875,11 +1802,11 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.get_invitations_count(**_request(GetInvitationsCountInputDict))
     await client.get_invitations_count(_request(GetInvitationsCountInput))
     await client.get_invitations_count(_request(GetInvitationsCountInputDict))
-    await client.get_ip_set(detector_id=_, ip_set_id=_)
+    await client.get_ip_set(detector_id=_)
     await client.get_ip_set(**_request(GetIPSetInputDict))
     await client.get_ip_set(_request(GetIPSetInput))
     await client.get_ip_set(_request(GetIPSetInputDict))
-    await client.get_malware_protection_plan(malware_protection_plan_id=_)
+    await client.get_malware_protection_plan()
     await client.get_malware_protection_plan(
         **_request(GetMalwareProtectionPlanInputDict)
     )
@@ -1887,7 +1814,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.get_malware_protection_plan(
         _request(GetMalwareProtectionPlanInputDict)
     )
-    await client.get_malware_scan(scan_id=_)
+    await client.get_malware_scan()
     await client.get_malware_scan(**_request(GetMalwareScanInputDict))
     await client.get_malware_scan(_request(GetMalwareScanInput))
     await client.get_malware_scan(_request(GetMalwareScanInputDict))
@@ -1899,11 +1826,11 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.get_master_account(**_request(GetMasterAccountInputDict))
     await client.get_master_account(_request(GetMasterAccountInput))
     await client.get_master_account(_request(GetMasterAccountInputDict))
-    await client.get_member_detectors(detector_id=_, account_ids=_)
+    await client.get_member_detectors(detector_id=_)
     await client.get_member_detectors(**_request(GetMemberDetectorsInputDict))
     await client.get_member_detectors(_request(GetMemberDetectorsInput))
     await client.get_member_detectors(_request(GetMemberDetectorsInputDict))
-    await client.get_members(detector_id=_, account_ids=_)
+    await client.get_members(detector_id=_)
     await client.get_members(**_request(GetMembersInputDict))
     await client.get_members(_request(GetMembersInput))
     await client.get_members(_request(GetMembersInputDict))
@@ -1923,7 +1850,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.get_remaining_free_trial_days(
         _request(GetRemainingFreeTrialDaysInputDict)
     )
-    await client.get_threat_entity_set(detector_id=_, threat_entity_set_id=_)
+    await client.get_threat_entity_set(detector_id=_)
     await client.get_threat_entity_set(**_request(GetThreatEntitySetInputDict))
     await client.get_threat_entity_set(_request(GetThreatEntitySetInput))
     await client.get_threat_entity_set(_request(GetThreatEntitySetInputDict))
@@ -1935,13 +1862,11 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.get_trusted_entity_set(**_request(GetTrustedEntitySetInputDict))
     await client.get_trusted_entity_set(_request(GetTrustedEntitySetInput))
     await client.get_trusted_entity_set(_request(GetTrustedEntitySetInputDict))
-    await client.get_usage_statistics(
-        detector_id=_, usage_statistic_type=_, usage_criteria=_
-    )
+    await client.get_usage_statistics(detector_id=_)
     await client.get_usage_statistics(**_request(GetUsageStatisticsInputDict))
     await client.get_usage_statistics(_request(GetUsageStatisticsInput))
     await client.get_usage_statistics(_request(GetUsageStatisticsInputDict))
-    await client.invite_members(detector_id=_, account_ids=_)
+    await client.invite_members(detector_id=_)
     await client.invite_members(**_request(InviteMembersInputDict))
     await client.invite_members(_request(InviteMembersInput))
     await client.invite_members(_request(InviteMembersInputDict))
@@ -1989,7 +1914,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.list_findings(**_request(ListFindingsInputDict))
     await client.list_findings(_request(ListFindingsInput))
     await client.list_findings(_request(ListFindingsInputDict))
-    await client.list_investigation_records(detector_id=_, investigation_id=_)
+    await client.list_investigation_records(detector_id=_)
     await client.list_investigation_records(
         **_request(ListInvestigationRecordsInputDict)
     )
@@ -2063,33 +1988,31 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.send_object_malware_scan(**_request(SendObjectMalwareScanInputDict))
     await client.send_object_malware_scan(_request(SendObjectMalwareScanInput))
     await client.send_object_malware_scan(_request(SendObjectMalwareScanInputDict))
-    await client.start_malware_scan(resource_arn=_)
+    await client.start_malware_scan()
     await client.start_malware_scan(**_request(StartMalwareScanInputDict))
     await client.start_malware_scan(_request(StartMalwareScanInput))
     await client.start_malware_scan(_request(StartMalwareScanInputDict))
-    await client.start_monitoring_members(detector_id=_, account_ids=_)
+    await client.start_monitoring_members(detector_id=_)
     await client.start_monitoring_members(**_request(StartMonitoringMembersInputDict))
     await client.start_monitoring_members(_request(StartMonitoringMembersInput))
     await client.start_monitoring_members(_request(StartMonitoringMembersInputDict))
-    await client.stop_monitoring_members(detector_id=_, account_ids=_)
+    await client.stop_monitoring_members(detector_id=_)
     await client.stop_monitoring_members(**_request(StopMonitoringMembersInputDict))
     await client.stop_monitoring_members(_request(StopMonitoringMembersInput))
     await client.stop_monitoring_members(_request(StopMonitoringMembersInputDict))
-    await client.tag_resource(resource_arn=_, tags=_)
+    await client.tag_resource(tags=_)
     await client.tag_resource(**_request(TagResourceInputDict))
     await client.tag_resource(_request(TagResourceInput))
     await client.tag_resource(_request(TagResourceInputDict))
-    await client.unarchive_findings(detector_id=_, finding_ids=_)
+    await client.unarchive_findings(detector_id=_)
     await client.unarchive_findings(**_request(UnarchiveFindingsInputDict))
     await client.unarchive_findings(_request(UnarchiveFindingsInput))
     await client.unarchive_findings(_request(UnarchiveFindingsInputDict))
-    await client.untag_resource(resource_arn=_, tag_keys=_)
+    await client.untag_resource(resource_arn=_)
     await client.untag_resource(**_request(UntagResourceInputDict))
     await client.untag_resource(_request(UntagResourceInput))
     await client.untag_resource(_request(UntagResourceInputDict))
-    await client.update_custom_detection_rule_association(
-        rule_id=_, association_id=_, mode=_
-    )
+    await client.update_custom_detection_rule_association(rule_id=_, association_id=_)
     await client.update_custom_detection_rule_association(
         **_request(UpdateCustomDetectionRuleAssociationInputDict)
     )
@@ -2099,7 +2022,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.update_custom_detection_rule_association(
         _request(UpdateCustomDetectionRuleAssociationInputDict)
     )
-    await client.update_custom_detection_rule_org_configuration(rule_id=_, mode=_)
+    await client.update_custom_detection_rule_org_configuration(rule_id=_)
     await client.update_custom_detection_rule_org_configuration(
         **_request(UpdateCustomDetectionRuleOrgConfigurationInputDict)
     )
@@ -2117,11 +2040,11 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.update_filter(**_request(UpdateFilterInputDict))
     await client.update_filter(_request(UpdateFilterInput))
     await client.update_filter(_request(UpdateFilterInputDict))
-    await client.update_findings_feedback(detector_id=_, finding_ids=_, feedback=_)
+    await client.update_findings_feedback(detector_id=_)
     await client.update_findings_feedback(**_request(UpdateFindingsFeedbackInputDict))
     await client.update_findings_feedback(_request(UpdateFindingsFeedbackInput))
     await client.update_findings_feedback(_request(UpdateFindingsFeedbackInputDict))
-    await client.update_ip_set(detector_id=_, ip_set_id=_)
+    await client.update_ip_set(detector_id=_)
     await client.update_ip_set(**_request(UpdateIPSetInputDict))
     await client.update_ip_set(_request(UpdateIPSetInput))
     await client.update_ip_set(_request(UpdateIPSetInputDict))
@@ -2143,7 +2066,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.update_malware_scan_settings(
         _request(UpdateMalwareScanSettingsInputDict)
     )
-    await client.update_member_detectors(detector_id=_, account_ids=_)
+    await client.update_member_detectors(detector_id=_)
     await client.update_member_detectors(**_request(UpdateMemberDetectorsInputDict))
     await client.update_member_detectors(_request(UpdateMemberDetectorsInput))
     await client.update_member_detectors(_request(UpdateMemberDetectorsInputDict))
@@ -2167,7 +2090,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
     await client.update_publishing_destination(
         _request(UpdatePublishingDestinationInputDict)
     )
-    await client.update_threat_entity_set(detector_id=_, threat_entity_set_id=_)
+    await client.update_threat_entity_set(detector_id=_)
     await client.update_threat_entity_set(**_request(UpdateThreatEntitySetInputDict))
     await client.update_threat_entity_set(_request(UpdateThreatEntitySetInput))
     await client.update_threat_entity_set(_request(UpdateThreatEntitySetInputDict))
@@ -2183,9 +2106,7 @@ async def check_async_calls(client: AsyncGuardDutyClient) -> None:
 
 def check_sync_calls(client: GuardDutyClient) -> None:
     pass
-    client.accept_administrator_invitation(
-        detector_id=_, administrator_id=_, invitation_id=_
-    )
+    client.accept_administrator_invitation(detector_id=_)
     client.accept_administrator_invitation(
         **_request(AcceptAdministratorInvitationInputDict)
     )
@@ -2193,15 +2114,15 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.accept_administrator_invitation(
         _request(AcceptAdministratorInvitationInputDict)
     )
-    client.accept_invitation(detector_id=_, master_id=_, invitation_id=_)
+    client.accept_invitation(detector_id=_)
     client.accept_invitation(**_request(AcceptInvitationInputDict))
     client.accept_invitation(_request(AcceptInvitationInput))
     client.accept_invitation(_request(AcceptInvitationInputDict))
-    client.archive_findings(detector_id=_, finding_ids=_)
+    client.archive_findings(detector_id=_)
     client.archive_findings(**_request(ArchiveFindingsInputDict))
     client.archive_findings(_request(ArchiveFindingsInput))
     client.archive_findings(_request(ArchiveFindingsInputDict))
-    client.create_custom_detection_rule_association(rule_id=_, mode=_)
+    client.create_custom_detection_rule_association()
     client.create_custom_detection_rule_association(
         **_request(CreateCustomDetectionRuleAssociationInputDict)
     )
@@ -2211,7 +2132,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.create_custom_detection_rule_association(
         _request(CreateCustomDetectionRuleAssociationInputDict)
     )
-    client.create_custom_detection_rule_org_configuration(rule_id=_, mode=_)
+    client.create_custom_detection_rule_org_configuration()
     client.create_custom_detection_rule_org_configuration(
         **_request(CreateCustomDetectionRuleOrgConfigurationInputDict)
     )
@@ -2221,23 +2142,23 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.create_custom_detection_rule_org_configuration(
         _request(CreateCustomDetectionRuleOrgConfigurationInputDict)
     )
-    client.create_detector(enable=_)
+    client.create_detector()
     client.create_detector(**_request(CreateDetectorInputDict))
     client.create_detector(_request(CreateDetectorInput))
     client.create_detector(_request(CreateDetectorInputDict))
-    client.create_filter(detector_id=_, name=_, finding_criteria=_)
+    client.create_filter(detector_id=_)
     client.create_filter(**_request(CreateFilterInputDict))
     client.create_filter(_request(CreateFilterInput))
     client.create_filter(_request(CreateFilterInputDict))
-    client.create_investigation(detector_id=_, trigger_prompt=_)
+    client.create_investigation(detector_id=_)
     client.create_investigation(**_request(CreateInvestigationInputDict))
     client.create_investigation(_request(CreateInvestigationInput))
     client.create_investigation(_request(CreateInvestigationInputDict))
-    client.create_ip_set(detector_id=_, name=_, format=_, location=_, activate=_)
+    client.create_ip_set(detector_id=_)
     client.create_ip_set(**_request(CreateIPSetInputDict))
     client.create_ip_set(_request(CreateIPSetInput))
     client.create_ip_set(_request(CreateIPSetInputDict))
-    client.create_malware_protection_plan(role=_, protected_resource=_)
+    client.create_malware_protection_plan()
     client.create_malware_protection_plan(
         **_request(CreateMalwareProtectionPlanInputDict)
     )
@@ -2245,13 +2166,11 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.create_malware_protection_plan(
         _request(CreateMalwareProtectionPlanInputDict)
     )
-    client.create_members(detector_id=_, account_details=_)
+    client.create_members(detector_id=_)
     client.create_members(**_request(CreateMembersInputDict))
     client.create_members(_request(CreateMembersInput))
     client.create_members(_request(CreateMembersInputDict))
-    client.create_publishing_destination(
-        detector_id=_, destination_type=_, destination_properties=_
-    )
+    client.create_publishing_destination(detector_id=_)
     client.create_publishing_destination(
         **_request(CreatePublishingDestinationInputDict)
     )
@@ -2261,25 +2180,19 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.create_sample_findings(**_request(CreateSampleFindingsInputDict))
     client.create_sample_findings(_request(CreateSampleFindingsInput))
     client.create_sample_findings(_request(CreateSampleFindingsInputDict))
-    client.create_threat_entity_set(
-        detector_id=_, name=_, format=_, location=_, activate=_
-    )
+    client.create_threat_entity_set(detector_id=_)
     client.create_threat_entity_set(**_request(CreateThreatEntitySetInputDict))
     client.create_threat_entity_set(_request(CreateThreatEntitySetInput))
     client.create_threat_entity_set(_request(CreateThreatEntitySetInputDict))
-    client.create_threat_intel_set(
-        detector_id=_, name=_, format=_, location=_, activate=_
-    )
+    client.create_threat_intel_set(detector_id=_)
     client.create_threat_intel_set(**_request(CreateThreatIntelSetInputDict))
     client.create_threat_intel_set(_request(CreateThreatIntelSetInput))
     client.create_threat_intel_set(_request(CreateThreatIntelSetInputDict))
-    client.create_trusted_entity_set(
-        detector_id=_, name=_, format=_, location=_, activate=_
-    )
+    client.create_trusted_entity_set(detector_id=_)
     client.create_trusted_entity_set(**_request(CreateTrustedEntitySetInputDict))
     client.create_trusted_entity_set(_request(CreateTrustedEntitySetInput))
     client.create_trusted_entity_set(_request(CreateTrustedEntitySetInputDict))
-    client.decline_invitations(account_ids=_)
+    client.decline_invitations()
     client.decline_invitations(**_request(DeclineInvitationsInputDict))
     client.decline_invitations(_request(DeclineInvitationsInput))
     client.decline_invitations(_request(DeclineInvitationsInputDict))
@@ -2293,7 +2206,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.delete_custom_detection_rule_association(
         _request(DeleteCustomDetectionRuleAssociationInputDict)
     )
-    client.delete_custom_detection_rule_org_configuration(rule_id=_, mode=_)
+    client.delete_custom_detection_rule_org_configuration(rule_id=_)
     client.delete_custom_detection_rule_org_configuration(
         **_request(DeleteCustomDetectionRuleOrgConfigurationInputDict)
     )
@@ -2311,15 +2224,15 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.delete_filter(**_request(DeleteFilterInputDict))
     client.delete_filter(_request(DeleteFilterInput))
     client.delete_filter(_request(DeleteFilterInputDict))
-    client.delete_invitations(account_ids=_)
+    client.delete_invitations()
     client.delete_invitations(**_request(DeleteInvitationsInputDict))
     client.delete_invitations(_request(DeleteInvitationsInput))
     client.delete_invitations(_request(DeleteInvitationsInputDict))
-    client.delete_ip_set(detector_id=_, ip_set_id=_)
+    client.delete_ip_set(detector_id=_)
     client.delete_ip_set(**_request(DeleteIPSetInputDict))
     client.delete_ip_set(_request(DeleteIPSetInput))
     client.delete_ip_set(_request(DeleteIPSetInputDict))
-    client.delete_malware_protection_plan(malware_protection_plan_id=_)
+    client.delete_malware_protection_plan()
     client.delete_malware_protection_plan(
         **_request(DeleteMalwareProtectionPlanInputDict)
     )
@@ -2327,7 +2240,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.delete_malware_protection_plan(
         _request(DeleteMalwareProtectionPlanInputDict)
     )
-    client.delete_members(detector_id=_, account_ids=_)
+    client.delete_members(detector_id=_)
     client.delete_members(**_request(DeleteMembersInputDict))
     client.delete_members(_request(DeleteMembersInput))
     client.delete_members(_request(DeleteMembersInputDict))
@@ -2337,7 +2250,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     )
     client.delete_publishing_destination(_request(DeletePublishingDestinationInput))
     client.delete_publishing_destination(_request(DeletePublishingDestinationInputDict))
-    client.delete_threat_entity_set(detector_id=_, threat_entity_set_id=_)
+    client.delete_threat_entity_set(detector_id=_)
     client.delete_threat_entity_set(**_request(DeleteThreatEntitySetInputDict))
     client.delete_threat_entity_set(_request(DeleteThreatEntitySetInput))
     client.delete_threat_entity_set(_request(DeleteThreatEntitySetInputDict))
@@ -2371,7 +2284,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.describe_publishing_destination(
         _request(DescribePublishingDestinationInputDict)
     )
-    client.disable_organization_admin_account(admin_account_id=_)
+    client.disable_organization_admin_account()
     client.disable_organization_admin_account(
         **_request(DisableOrganizationAdminAccountInputDict)
     )
@@ -2401,11 +2314,11 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.disassociate_from_master_account(
         _request(DisassociateFromMasterAccountInputDict)
     )
-    client.disassociate_members(detector_id=_, account_ids=_)
+    client.disassociate_members(detector_id=_)
     client.disassociate_members(**_request(DisassociateMembersInputDict))
     client.disassociate_members(_request(DisassociateMembersInput))
     client.disassociate_members(_request(DisassociateMembersInputDict))
-    client.enable_organization_admin_account(admin_account_id=_)
+    client.enable_organization_admin_account()
     client.enable_organization_admin_account(
         **_request(EnableOrganizationAdminAccountInputDict)
     )
@@ -2419,7 +2332,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.get_administrator_account(**_request(GetAdministratorAccountInputDict))
     client.get_administrator_account(_request(GetAdministratorAccountInput))
     client.get_administrator_account(_request(GetAdministratorAccountInputDict))
-    client.get_coverage_statistics(detector_id=_, statistics_type=_)
+    client.get_coverage_statistics(detector_id=_)
     client.get_coverage_statistics(**_request(GetCoverageStatisticsInputDict))
     client.get_coverage_statistics(_request(GetCoverageStatisticsInput))
     client.get_coverage_statistics(_request(GetCoverageStatisticsInputDict))
@@ -2437,7 +2350,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.get_custom_detection_rule_association(
         _request(GetCustomDetectionRuleAssociationInputDict)
     )
-    client.get_custom_detection_rule_org_configuration(rule_id=_, mode=_)
+    client.get_custom_detection_rule_org_configuration(rule_id=_)
     client.get_custom_detection_rule_org_configuration(
         **_request(GetCustomDetectionRuleOrgConfigurationInputDict)
     )
@@ -2455,7 +2368,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.get_filter(**_request(GetFilterInputDict))
     client.get_filter(_request(GetFilterInput))
     client.get_filter(_request(GetFilterInputDict))
-    client.get_findings(detector_id=_, finding_ids=_)
+    client.get_findings(detector_id=_)
     client.get_findings(**_request(GetFindingsInputDict))
     client.get_findings(_request(GetFindingsInput))
     client.get_findings(_request(GetFindingsInputDict))
@@ -2471,15 +2384,15 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.get_invitations_count(**_request(GetInvitationsCountInputDict))
     client.get_invitations_count(_request(GetInvitationsCountInput))
     client.get_invitations_count(_request(GetInvitationsCountInputDict))
-    client.get_ip_set(detector_id=_, ip_set_id=_)
+    client.get_ip_set(detector_id=_)
     client.get_ip_set(**_request(GetIPSetInputDict))
     client.get_ip_set(_request(GetIPSetInput))
     client.get_ip_set(_request(GetIPSetInputDict))
-    client.get_malware_protection_plan(malware_protection_plan_id=_)
+    client.get_malware_protection_plan()
     client.get_malware_protection_plan(**_request(GetMalwareProtectionPlanInputDict))
     client.get_malware_protection_plan(_request(GetMalwareProtectionPlanInput))
     client.get_malware_protection_plan(_request(GetMalwareProtectionPlanInputDict))
-    client.get_malware_scan(scan_id=_)
+    client.get_malware_scan()
     client.get_malware_scan(**_request(GetMalwareScanInputDict))
     client.get_malware_scan(_request(GetMalwareScanInput))
     client.get_malware_scan(_request(GetMalwareScanInputDict))
@@ -2491,11 +2404,11 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.get_master_account(**_request(GetMasterAccountInputDict))
     client.get_master_account(_request(GetMasterAccountInput))
     client.get_master_account(_request(GetMasterAccountInputDict))
-    client.get_member_detectors(detector_id=_, account_ids=_)
+    client.get_member_detectors(detector_id=_)
     client.get_member_detectors(**_request(GetMemberDetectorsInputDict))
     client.get_member_detectors(_request(GetMemberDetectorsInput))
     client.get_member_detectors(_request(GetMemberDetectorsInputDict))
-    client.get_members(detector_id=_, account_ids=_)
+    client.get_members(detector_id=_)
     client.get_members(**_request(GetMembersInputDict))
     client.get_members(_request(GetMembersInput))
     client.get_members(_request(GetMembersInputDict))
@@ -2507,7 +2420,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.get_remaining_free_trial_days(**_request(GetRemainingFreeTrialDaysInputDict))
     client.get_remaining_free_trial_days(_request(GetRemainingFreeTrialDaysInput))
     client.get_remaining_free_trial_days(_request(GetRemainingFreeTrialDaysInputDict))
-    client.get_threat_entity_set(detector_id=_, threat_entity_set_id=_)
+    client.get_threat_entity_set(detector_id=_)
     client.get_threat_entity_set(**_request(GetThreatEntitySetInputDict))
     client.get_threat_entity_set(_request(GetThreatEntitySetInput))
     client.get_threat_entity_set(_request(GetThreatEntitySetInputDict))
@@ -2519,11 +2432,11 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.get_trusted_entity_set(**_request(GetTrustedEntitySetInputDict))
     client.get_trusted_entity_set(_request(GetTrustedEntitySetInput))
     client.get_trusted_entity_set(_request(GetTrustedEntitySetInputDict))
-    client.get_usage_statistics(detector_id=_, usage_statistic_type=_, usage_criteria=_)
+    client.get_usage_statistics(detector_id=_)
     client.get_usage_statistics(**_request(GetUsageStatisticsInputDict))
     client.get_usage_statistics(_request(GetUsageStatisticsInput))
     client.get_usage_statistics(_request(GetUsageStatisticsInputDict))
-    client.invite_members(detector_id=_, account_ids=_)
+    client.invite_members(detector_id=_)
     client.invite_members(**_request(InviteMembersInputDict))
     client.invite_members(_request(InviteMembersInput))
     client.invite_members(_request(InviteMembersInputDict))
@@ -2567,7 +2480,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.list_findings(**_request(ListFindingsInputDict))
     client.list_findings(_request(ListFindingsInput))
     client.list_findings(_request(ListFindingsInputDict))
-    client.list_investigation_records(detector_id=_, investigation_id=_)
+    client.list_investigation_records(detector_id=_)
     client.list_investigation_records(**_request(ListInvestigationRecordsInputDict))
     client.list_investigation_records(_request(ListInvestigationRecordsInput))
     client.list_investigation_records(_request(ListInvestigationRecordsInputDict))
@@ -2631,31 +2544,31 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.send_object_malware_scan(**_request(SendObjectMalwareScanInputDict))
     client.send_object_malware_scan(_request(SendObjectMalwareScanInput))
     client.send_object_malware_scan(_request(SendObjectMalwareScanInputDict))
-    client.start_malware_scan(resource_arn=_)
+    client.start_malware_scan()
     client.start_malware_scan(**_request(StartMalwareScanInputDict))
     client.start_malware_scan(_request(StartMalwareScanInput))
     client.start_malware_scan(_request(StartMalwareScanInputDict))
-    client.start_monitoring_members(detector_id=_, account_ids=_)
+    client.start_monitoring_members(detector_id=_)
     client.start_monitoring_members(**_request(StartMonitoringMembersInputDict))
     client.start_monitoring_members(_request(StartMonitoringMembersInput))
     client.start_monitoring_members(_request(StartMonitoringMembersInputDict))
-    client.stop_monitoring_members(detector_id=_, account_ids=_)
+    client.stop_monitoring_members(detector_id=_)
     client.stop_monitoring_members(**_request(StopMonitoringMembersInputDict))
     client.stop_monitoring_members(_request(StopMonitoringMembersInput))
     client.stop_monitoring_members(_request(StopMonitoringMembersInputDict))
-    client.tag_resource(resource_arn=_, tags=_)
+    client.tag_resource(tags=_)
     client.tag_resource(**_request(TagResourceInputDict))
     client.tag_resource(_request(TagResourceInput))
     client.tag_resource(_request(TagResourceInputDict))
-    client.unarchive_findings(detector_id=_, finding_ids=_)
+    client.unarchive_findings(detector_id=_)
     client.unarchive_findings(**_request(UnarchiveFindingsInputDict))
     client.unarchive_findings(_request(UnarchiveFindingsInput))
     client.unarchive_findings(_request(UnarchiveFindingsInputDict))
-    client.untag_resource(resource_arn=_, tag_keys=_)
+    client.untag_resource(resource_arn=_)
     client.untag_resource(**_request(UntagResourceInputDict))
     client.untag_resource(_request(UntagResourceInput))
     client.untag_resource(_request(UntagResourceInputDict))
-    client.update_custom_detection_rule_association(rule_id=_, association_id=_, mode=_)
+    client.update_custom_detection_rule_association(rule_id=_, association_id=_)
     client.update_custom_detection_rule_association(
         **_request(UpdateCustomDetectionRuleAssociationInputDict)
     )
@@ -2665,7 +2578,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.update_custom_detection_rule_association(
         _request(UpdateCustomDetectionRuleAssociationInputDict)
     )
-    client.update_custom_detection_rule_org_configuration(rule_id=_, mode=_)
+    client.update_custom_detection_rule_org_configuration(rule_id=_)
     client.update_custom_detection_rule_org_configuration(
         **_request(UpdateCustomDetectionRuleOrgConfigurationInputDict)
     )
@@ -2683,11 +2596,11 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.update_filter(**_request(UpdateFilterInputDict))
     client.update_filter(_request(UpdateFilterInput))
     client.update_filter(_request(UpdateFilterInputDict))
-    client.update_findings_feedback(detector_id=_, finding_ids=_, feedback=_)
+    client.update_findings_feedback(detector_id=_)
     client.update_findings_feedback(**_request(UpdateFindingsFeedbackInputDict))
     client.update_findings_feedback(_request(UpdateFindingsFeedbackInput))
     client.update_findings_feedback(_request(UpdateFindingsFeedbackInputDict))
-    client.update_ip_set(detector_id=_, ip_set_id=_)
+    client.update_ip_set(detector_id=_)
     client.update_ip_set(**_request(UpdateIPSetInputDict))
     client.update_ip_set(_request(UpdateIPSetInput))
     client.update_ip_set(_request(UpdateIPSetInputDict))
@@ -2703,7 +2616,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     client.update_malware_scan_settings(**_request(UpdateMalwareScanSettingsInputDict))
     client.update_malware_scan_settings(_request(UpdateMalwareScanSettingsInput))
     client.update_malware_scan_settings(_request(UpdateMalwareScanSettingsInputDict))
-    client.update_member_detectors(detector_id=_, account_ids=_)
+    client.update_member_detectors(detector_id=_)
     client.update_member_detectors(**_request(UpdateMemberDetectorsInputDict))
     client.update_member_detectors(_request(UpdateMemberDetectorsInput))
     client.update_member_detectors(_request(UpdateMemberDetectorsInputDict))
@@ -2723,7 +2636,7 @@ def check_sync_calls(client: GuardDutyClient) -> None:
     )
     client.update_publishing_destination(_request(UpdatePublishingDestinationInput))
     client.update_publishing_destination(_request(UpdatePublishingDestinationInputDict))
-    client.update_threat_entity_set(detector_id=_, threat_entity_set_id=_)
+    client.update_threat_entity_set(detector_id=_)
     client.update_threat_entity_set(**_request(UpdateThreatEntitySetInputDict))
     client.update_threat_entity_set(_request(UpdateThreatEntitySetInput))
     client.update_threat_entity_set(_request(UpdateThreatEntitySetInputDict))

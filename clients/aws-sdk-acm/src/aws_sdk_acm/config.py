@@ -63,6 +63,10 @@ if TYPE_CHECKING:
         DeleteAcmeExternalAccountBindingOutput,
         DeleteCertificateInput,
         DeleteCertificateOutput,
+        DeleteMemberCertificateAuthorityInput,
+        DeleteMemberCertificateAuthorityOutput,
+        DeleteMemberCertificateInput,
+        DeleteMemberCertificateOutput,
         DescribeAcmeAccountInput,
         DescribeAcmeAccountOutput,
         DescribeAcmeDomainValidationInput,
@@ -81,6 +85,10 @@ if TYPE_CHECKING:
         GetAcmeExternalAccountBindingCredentialsOutput,
         GetCertificateInput,
         GetCertificateOutput,
+        GetInventoryConfigurationInput,
+        GetInventoryConfigurationOutput,
+        GetInventoryInsightsInput,
+        GetInventoryInsightsOutput,
         ImportCertificateInput,
         ImportCertificateOutput,
         ListAcmeAccountsInput,
@@ -95,28 +103,46 @@ if TYPE_CHECKING:
         ListCertificateDomainValidationsOutput,
         ListCertificatesInput,
         ListCertificatesOutput,
+        ListInventoryFindingsInput,
+        ListInventoryFindingsOutput,
+        ListInventoryRelatedResourcesInput,
+        ListInventoryRelatedResourcesOutput,
+        ListInventoryUsagesInput,
+        ListInventoryUsagesOutput,
         ListTagsForCertificateInput,
         ListTagsForCertificateOutput,
         ListTagsForResourceInput,
         ListTagsForResourceOutput,
         PutAccountConfigurationInput,
         PutAccountConfigurationOutput,
+        PutInventoryConfigurationInput,
+        PutInventoryConfigurationOutput,
         RemoveTagsFromCertificateInput,
         RemoveTagsFromCertificateOutput,
         RenewCertificateInput,
         RenewCertificateOutput,
+        RenewMemberCertificateInput,
+        RenewMemberCertificateOutput,
         RequestCertificateInput,
         RequestCertificateOutput,
         ResendValidationEmailInput,
         ResendValidationEmailOutput,
+        RestoreMemberCertificateAuthorityInput,
+        RestoreMemberCertificateAuthorityOutput,
         RevokeAcmeAccountInput,
         RevokeAcmeAccountOutput,
         RevokeAcmeExternalAccountBindingInput,
         RevokeAcmeExternalAccountBindingOutput,
         RevokeCertificateInput,
         RevokeCertificateOutput,
+        RevokeMemberCertificateInput,
+        RevokeMemberCertificateOutput,
+        RevokeMemberIssuedCertificateInput,
+        RevokeMemberIssuedCertificateOutput,
         SearchCertificatesInput,
         SearchCertificatesOutput,
+        SearchInventoryInput,
+        SearchInventoryOutput,
         TagResourceInput,
         TagResourceOutput,
         UntagResourceInput,
@@ -127,6 +153,10 @@ if TYPE_CHECKING:
         UpdateAcmeEndpointOutput,
         UpdateCertificateOptionsInput,
         UpdateCertificateOptionsOutput,
+        UpdateMemberCertificateAuthorityInput,
+        UpdateMemberCertificateAuthorityOutput,
+        UpdateMemberCertificateOptionsInput,
+        UpdateMemberCertificateOptionsOutput,
     )
 
     _ServiceInterceptor = Union[
@@ -152,6 +182,15 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[DeleteCertificateInput, DeleteCertificateOutput, Any, Any],
+        Interceptor[
+            DeleteMemberCertificateInput, DeleteMemberCertificateOutput, Any, Any
+        ],
+        Interceptor[
+            DeleteMemberCertificateAuthorityInput,
+            DeleteMemberCertificateAuthorityOutput,
+            Any,
+            Any,
+        ],
         Interceptor[DescribeAcmeAccountInput, DescribeAcmeAccountOutput, Any, Any],
         Interceptor[
             DescribeAcmeDomainValidationInput,
@@ -178,6 +217,10 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[GetCertificateInput, GetCertificateOutput, Any, Any],
+        Interceptor[
+            GetInventoryConfigurationInput, GetInventoryConfigurationOutput, Any, Any
+        ],
+        Interceptor[GetInventoryInsightsInput, GetInventoryInsightsOutput, Any, Any],
         Interceptor[ImportCertificateInput, ImportCertificateOutput, Any, Any],
         Interceptor[ListAcmeAccountsInput, ListAcmeAccountsOutput, Any, Any],
         Interceptor[
@@ -197,6 +240,14 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[ListCertificatesInput, ListCertificatesOutput, Any, Any],
+        Interceptor[ListInventoryFindingsInput, ListInventoryFindingsOutput, Any, Any],
+        Interceptor[
+            ListInventoryRelatedResourcesInput,
+            ListInventoryRelatedResourcesOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[ListInventoryUsagesInput, ListInventoryUsagesOutput, Any, Any],
         Interceptor[
             ListTagsForCertificateInput, ListTagsForCertificateOutput, Any, Any
         ],
@@ -205,11 +256,23 @@ if TYPE_CHECKING:
             PutAccountConfigurationInput, PutAccountConfigurationOutput, Any, Any
         ],
         Interceptor[
+            PutInventoryConfigurationInput, PutInventoryConfigurationOutput, Any, Any
+        ],
+        Interceptor[
             RemoveTagsFromCertificateInput, RemoveTagsFromCertificateOutput, Any, Any
         ],
         Interceptor[RenewCertificateInput, RenewCertificateOutput, Any, Any],
+        Interceptor[
+            RenewMemberCertificateInput, RenewMemberCertificateOutput, Any, Any
+        ],
         Interceptor[RequestCertificateInput, RequestCertificateOutput, Any, Any],
         Interceptor[ResendValidationEmailInput, ResendValidationEmailOutput, Any, Any],
+        Interceptor[
+            RestoreMemberCertificateAuthorityInput,
+            RestoreMemberCertificateAuthorityOutput,
+            Any,
+            Any,
+        ],
         Interceptor[RevokeAcmeAccountInput, RevokeAcmeAccountOutput, Any, Any],
         Interceptor[
             RevokeAcmeExternalAccountBindingInput,
@@ -218,7 +281,17 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[RevokeCertificateInput, RevokeCertificateOutput, Any, Any],
+        Interceptor[
+            RevokeMemberCertificateInput, RevokeMemberCertificateOutput, Any, Any
+        ],
+        Interceptor[
+            RevokeMemberIssuedCertificateInput,
+            RevokeMemberIssuedCertificateOutput,
+            Any,
+            Any,
+        ],
         Interceptor[SearchCertificatesInput, SearchCertificatesOutput, Any, Any],
+        Interceptor[SearchInventoryInput, SearchInventoryOutput, Any, Any],
         Interceptor[TagResourceInput, TagResourceOutput, Any, Any],
         Interceptor[UntagResourceInput, UntagResourceOutput, Any, Any],
         Interceptor[
@@ -227,6 +300,18 @@ if TYPE_CHECKING:
         Interceptor[UpdateAcmeEndpointInput, UpdateAcmeEndpointOutput, Any, Any],
         Interceptor[
             UpdateCertificateOptionsInput, UpdateCertificateOptionsOutput, Any, Any
+        ],
+        Interceptor[
+            UpdateMemberCertificateAuthorityInput,
+            UpdateMemberCertificateAuthorityOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            UpdateMemberCertificateOptionsInput,
+            UpdateMemberCertificateOptionsOutput,
+            Any,
+            Any,
         ],
     ]
 else:
@@ -284,7 +369,10 @@ class ACMConfig(AwsConfig):
     """
 
     service_type: str | None = None
-    """The service type: ACM or ACM-ACME. Injected via @staticContextParams."""
+    """
+    The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via
+    @staticContextParams.
+    """
 
     use_fips_endpoint: bool | None = None
     """Use FIPS endpoints."""
@@ -312,15 +400,6 @@ class ACMConfig(AwsConfig):
     aws_session_token: str | None = None
     """The session token used with temporary AWS credentials."""
 
-    user_agent_extra: str | None = None
-    """Additional suffix to be added to the User-Agent header."""
-
-    sdk_ua_app_id: str | None = None
-    """
-    A unique and opaque application ID that is appended to the User-Agent
-    header.
-    """
-
     _FIELDS: ClassVar[dict[str, FieldSpec]] = {
         "service_type": FieldSpec(default=None),
         "use_fips_endpoint": FieldSpec(
@@ -334,8 +413,6 @@ class ACMConfig(AwsConfig):
         "aws_access_key_id": FieldSpec(default=None),
         "aws_secret_access_key": FieldSpec(default=None),
         "aws_session_token": FieldSpec(default=None),
-        "user_agent_extra": FieldSpec(default=None),
-        "sdk_ua_app_id": FieldSpec(default=None),
         **AwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
             default=None, resolver=EndpointUriResolver("acm").program

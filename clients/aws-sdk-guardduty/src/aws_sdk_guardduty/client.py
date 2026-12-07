@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.client import AwsClient
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.client import Client
+from smithy_core.pagination import ItemPaginator, Paginator
 from smithy_http.interfaces import HTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from . import models as _models
+from . import __version__, models as _models
 from .config import GuardDutyConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -129,7 +129,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class GuardDutyClient(Client[GuardDutyConfig]):
+class GuardDutyClient(AwsClient[GuardDutyConfig]):
     """
     Amazon GuardDuty is a continuous security monitoring service that
     analyzes and processes the following foundational data sources - VPC
@@ -160,8 +160,6 @@ class GuardDutyClient(Client[GuardDutyConfig]):
     Guide](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)*
     .
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     def accept_administrator_invitation(
@@ -1569,6 +1567,68 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_describe_malware_scans(
+        self,
+        request: _models.DescribeMalwareScansInput
+        | _models.DescribeMalwareScansInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.DescribeMalwareScansOutput, _models.Scan]: ...
+
+    @_overload
+    def paginate_describe_malware_scans(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeMalwareScansInputDict],
+    ) -> ItemPaginator[_models.DescribeMalwareScansOutput, _models.Scan]:
+        """
+        Iterates the pages of the DescribeMalwareScans operation.
+
+        Takes the same request as `describe_malware_scans`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeMalwareScansOutput` pages.
+        """
+
+    def paginate_describe_malware_scans(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.DescribeMalwareScansOutput, _models.Scan]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_MALWARE_SCANS, args, kwargs),
+                _models.DESCRIBE_MALWARE_SCANS,
+            ),
+            self.describe_malware_scans,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("scans",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def describe_organization_configuration(
         self,
         request: _models.DescribeOrganizationConfigurationInput
@@ -1616,6 +1676,69 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.DESCRIBE_ORGANIZATION_CONFIGURATION,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_describe_organization_configuration(
+        self,
+        request: _models.DescribeOrganizationConfigurationInput
+        | _models.DescribeOrganizationConfigurationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.DescribeOrganizationConfigurationOutput]: ...
+
+    @_overload
+    def paginate_describe_organization_configuration(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.DescribeOrganizationConfigurationInputDict],
+    ) -> Paginator[_models.DescribeOrganizationConfigurationOutput]:
+        """
+        Iterates the pages of the DescribeOrganizationConfiguration operation.
+
+        Takes the same request as `describe_organization_configuration`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `DescribeOrganizationConfigurationOutput` pages.
+        """
+
+    def paginate_describe_organization_configuration(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.DescribeOrganizationConfigurationOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_ORGANIZATION_CONFIGURATION, args, kwargs
+                ),
+                _models.DESCRIBE_ORGANIZATION_CONFIGURATION,
+            ),
+            self.describe_organization_configuration,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3030,6 +3153,66 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_get_usage_statistics(
+        self,
+        request: _models.GetUsageStatisticsInput | _models.GetUsageStatisticsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.GetUsageStatisticsOutput]: ...
+
+    @_overload
+    def paginate_get_usage_statistics(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.GetUsageStatisticsInputDict],
+    ) -> Paginator[_models.GetUsageStatisticsOutput]:
+        """
+        Iterates the pages of the GetUsageStatistics operation.
+
+        Takes the same request as `get_usage_statistics`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `GetUsageStatisticsOutput` pages.
+        """
+
+    def paginate_get_usage_statistics(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.GetUsageStatisticsOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.GET_USAGE_STATISTICS, args, kwargs),
+                _models.GET_USAGE_STATISTICS,
+            ),
+            self.get_usage_statistics,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def invite_members(
         self,
         request: _models.InviteMembersInput | _models.InviteMembersInputDict,
@@ -3160,6 +3343,67 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_list_coverage(
+        self,
+        request: _models.ListCoverageInput | _models.ListCoverageInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListCoverageOutput, _models.CoverageResource]: ...
+
+    @_overload
+    def paginate_list_coverage(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCoverageInputDict],
+    ) -> ItemPaginator[_models.ListCoverageOutput, _models.CoverageResource]:
+        """
+        Iterates the pages of the ListCoverage operation.
+
+        Takes the same request as `list_coverage`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCoverageOutput` pages.
+        """
+
+    def paginate_list_coverage(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListCoverageOutput, _models.CoverageResource]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_COVERAGE, args, kwargs),
+                _models.LIST_COVERAGE,
+            ),
+            self.list_coverage,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("resources",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_custom_detection_rule_associations(
         self,
         request: _models.ListCustomDetectionRuleAssociationsInput
@@ -3202,6 +3446,76 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_CUSTOM_DETECTION_RULE_ASSOCIATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_custom_detection_rule_associations(
+        self,
+        request: _models.ListCustomDetectionRuleAssociationsInput
+        | _models.ListCustomDetectionRuleAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListCustomDetectionRuleAssociationsOutput, _models.AssociationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_custom_detection_rule_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCustomDetectionRuleAssociationsInputDict],
+    ) -> ItemPaginator[
+        _models.ListCustomDetectionRuleAssociationsOutput, _models.AssociationSummary
+    ]:
+        """
+        Iterates the pages of the ListCustomDetectionRuleAssociations operation.
+
+        Takes the same request as `list_custom_detection_rule_associations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCustomDetectionRuleAssociationsOutput` pages.
+        """
+
+    def paginate_list_custom_detection_rule_associations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListCustomDetectionRuleAssociationsOutput, _models.AssociationSummary
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_CUSTOM_DETECTION_RULE_ASSOCIATIONS, args, kwargs
+                ),
+                _models.LIST_CUSTOM_DETECTION_RULE_ASSOCIATIONS,
+            ),
+            self.list_custom_detection_rule_associations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("rule_associations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3250,6 +3564,79 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_list_custom_detection_rule_org_configurations(
+        self,
+        request: _models.ListCustomDetectionRuleOrgConfigurationsInput
+        | _models.ListCustomDetectionRuleOrgConfigurationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListCustomDetectionRuleOrgConfigurationsOutput,
+        _models.DetectionRuleOrgConfigurationSummary,
+    ]: ...
+
+    @_overload
+    def paginate_list_custom_detection_rule_org_configurations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCustomDetectionRuleOrgConfigurationsInputDict],
+    ) -> ItemPaginator[
+        _models.ListCustomDetectionRuleOrgConfigurationsOutput,
+        _models.DetectionRuleOrgConfigurationSummary,
+    ]:
+        """
+        Iterates the pages of the ListCustomDetectionRuleOrgConfigurations operation.
+
+        Takes the same request as `list_custom_detection_rule_org_configurations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCustomDetectionRuleOrgConfigurationsOutput` pages.
+        """
+
+    def paginate_list_custom_detection_rule_org_configurations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListCustomDetectionRuleOrgConfigurationsOutput,
+        _models.DetectionRuleOrgConfigurationSummary,
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_CUSTOM_DETECTION_RULE_ORG_CONFIGURATIONS, args, kwargs
+                ),
+                _models.LIST_CUSTOM_DETECTION_RULE_ORG_CONFIGURATIONS,
+            ),
+            self.list_custom_detection_rule_org_configurations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("configurations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_custom_detection_rules(
         self,
         request: _models.ListCustomDetectionRulesInput
@@ -3291,6 +3678,68 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_CUSTOM_DETECTION_RULES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_custom_detection_rules(
+        self,
+        request: _models.ListCustomDetectionRulesInput
+        | _models.ListCustomDetectionRulesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListCustomDetectionRulesOutput, _models.RuleSummary]: ...
+
+    @_overload
+    def paginate_list_custom_detection_rules(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListCustomDetectionRulesInputDict],
+    ) -> ItemPaginator[_models.ListCustomDetectionRulesOutput, _models.RuleSummary]:
+        """
+        Iterates the pages of the ListCustomDetectionRules operation.
+
+        Takes the same request as `list_custom_detection_rules`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListCustomDetectionRulesOutput` pages.
+        """
+
+    def paginate_list_custom_detection_rules(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListCustomDetectionRulesOutput, _models.RuleSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CUSTOM_DETECTION_RULES, args, kwargs),
+                _models.LIST_CUSTOM_DETECTION_RULES,
+            ),
+            self.list_custom_detection_rules,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("rules",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3336,6 +3785,67 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_list_detectors(
+        self,
+        request: _models.ListDetectorsInput | _models.ListDetectorsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListDetectorsOutput, str]: ...
+
+    @_overload
+    def paginate_list_detectors(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListDetectorsInputDict],
+    ) -> ItemPaginator[_models.ListDetectorsOutput, str]:
+        """
+        Iterates the pages of the ListDetectors operation.
+
+        Takes the same request as `list_detectors`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListDetectorsOutput` pages.
+        """
+
+    def paginate_list_detectors(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListDetectorsOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_DETECTORS, args, kwargs),
+                _models.LIST_DETECTORS,
+            ),
+            self.list_detectors,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("detector_ids",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_filters(
         self,
         request: _models.ListFiltersInput | _models.ListFiltersInputDict,
@@ -3374,6 +3884,67 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_FILTERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_filters(
+        self,
+        request: _models.ListFiltersInput | _models.ListFiltersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListFiltersOutput, str]: ...
+
+    @_overload
+    def paginate_list_filters(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListFiltersInputDict],
+    ) -> ItemPaginator[_models.ListFiltersOutput, str]:
+        """
+        Iterates the pages of the ListFilters operation.
+
+        Takes the same request as `list_filters`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListFiltersOutput` pages.
+        """
+
+    def paginate_list_filters(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListFiltersOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_FILTERS, args, kwargs),
+                _models.LIST_FILTERS,
+            ),
+            self.list_filters,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("filter_names",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3420,6 +3991,67 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_FINDINGS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_findings(
+        self,
+        request: _models.ListFindingsInput | _models.ListFindingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListFindingsOutput, str]: ...
+
+    @_overload
+    def paginate_list_findings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListFindingsInputDict],
+    ) -> ItemPaginator[_models.ListFindingsOutput, str]:
+        """
+        Iterates the pages of the ListFindings operation.
+
+        Takes the same request as `list_findings`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListFindingsOutput` pages.
+        """
+
+    def paginate_list_findings(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListFindingsOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_FINDINGS, args, kwargs),
+                _models.LIST_FINDINGS,
+            ),
+            self.list_findings,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("finding_ids",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3477,6 +4109,74 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_list_investigation_records(
+        self,
+        request: _models.ListInvestigationRecordsInput
+        | _models.ListInvestigationRecordsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListInvestigationRecordsOutput, _models.InvestigationRecord
+    ]: ...
+
+    @_overload
+    def paginate_list_investigation_records(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInvestigationRecordsInputDict],
+    ) -> ItemPaginator[
+        _models.ListInvestigationRecordsOutput, _models.InvestigationRecord
+    ]:
+        """
+        Iterates the pages of the ListInvestigationRecords operation.
+
+        Takes the same request as `list_investigation_records`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInvestigationRecordsOutput` pages.
+        """
+
+    def paginate_list_investigation_records(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListInvestigationRecordsOutput, _models.InvestigationRecord
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INVESTIGATION_RECORDS, args, kwargs),
+                _models.LIST_INVESTIGATION_RECORDS,
+            ),
+            self.list_investigation_records,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("records",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_investigations(
         self,
         request: _models.ListInvestigationsInput | _models.ListInvestigationsInputDict,
@@ -3531,6 +4231,69 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_list_investigations(
+        self,
+        request: _models.ListInvestigationsInput | _models.ListInvestigationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListInvestigationsOutput, _models.InvestigationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_investigations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInvestigationsInputDict],
+    ) -> ItemPaginator[_models.ListInvestigationsOutput, _models.InvestigationSummary]:
+        """
+        Iterates the pages of the ListInvestigations operation.
+
+        Takes the same request as `list_investigations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInvestigationsOutput` pages.
+        """
+
+    def paginate_list_investigations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListInvestigationsOutput, _models.InvestigationSummary]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INVESTIGATIONS, args, kwargs),
+                _models.LIST_INVESTIGATIONS,
+            ),
+            self.list_investigations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("investigations",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_invitations(
         self,
         request: _models.ListInvitationsInput | _models.ListInvitationsInputDict,
@@ -3570,6 +4333,67 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_INVITATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_invitations(
+        self,
+        request: _models.ListInvitationsInput | _models.ListInvitationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListInvitationsOutput, _models.Invitation]: ...
+
+    @_overload
+    def paginate_list_invitations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListInvitationsInputDict],
+    ) -> ItemPaginator[_models.ListInvitationsOutput, _models.Invitation]:
+        """
+        Iterates the pages of the ListInvitations operation.
+
+        Takes the same request as `list_invitations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListInvitationsOutput` pages.
+        """
+
+    def paginate_list_invitations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListInvitationsOutput, _models.Invitation]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_INVITATIONS, args, kwargs),
+                _models.LIST_INVITATIONS,
+            ),
+            self.list_invitations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("invitations",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3613,6 +4437,67 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_IP_SETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_ip_sets(
+        self,
+        request: _models.ListIPSetsInput | _models.ListIPSetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListIPSetsOutput, str]: ...
+
+    @_overload
+    def paginate_list_ip_sets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListIPSetsInputDict],
+    ) -> ItemPaginator[_models.ListIPSetsOutput, str]:
+        """
+        Iterates the pages of the ListIPSets operation.
+
+        Takes the same request as `list_ip_sets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListIPSetsOutput` pages.
+        """
+
+    def paginate_list_ip_sets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListIPSetsOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_IP_SETS, args, kwargs),
+                _models.LIST_IP_SETS,
+            ),
+            self.list_ip_sets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("ip_set_ids",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3702,6 +4587,67 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_list_malware_scans(
+        self,
+        request: _models.ListMalwareScansInput | _models.ListMalwareScansInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListMalwareScansOutput, _models.MalwareScan]: ...
+
+    @_overload
+    def paginate_list_malware_scans(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListMalwareScansInputDict],
+    ) -> ItemPaginator[_models.ListMalwareScansOutput, _models.MalwareScan]:
+        """
+        Iterates the pages of the ListMalwareScans operation.
+
+        Takes the same request as `list_malware_scans`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListMalwareScansOutput` pages.
+        """
+
+    def paginate_list_malware_scans(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListMalwareScansOutput, _models.MalwareScan]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MALWARE_SCANS, args, kwargs),
+                _models.LIST_MALWARE_SCANS,
+            ),
+            self.list_malware_scans,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("scans",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_members(
         self,
         request: _models.ListMembersInput | _models.ListMembersInputDict,
@@ -3741,6 +4687,67 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_MEMBERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_members(
+        self,
+        request: _models.ListMembersInput | _models.ListMembersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListMembersOutput, _models.Member]: ...
+
+    @_overload
+    def paginate_list_members(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListMembersInputDict],
+    ) -> ItemPaginator[_models.ListMembersOutput, _models.Member]:
+        """
+        Iterates the pages of the ListMembers operation.
+
+        Takes the same request as `list_members`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListMembersOutput` pages.
+        """
+
+    def paginate_list_members(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListMembersOutput, _models.Member]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_MEMBERS, args, kwargs),
+                _models.LIST_MEMBERS,
+            ),
+            self.list_members,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("members",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3787,6 +4794,76 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_list_organization_admin_accounts(
+        self,
+        request: _models.ListOrganizationAdminAccountsInput
+        | _models.ListOrganizationAdminAccountsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[
+        _models.ListOrganizationAdminAccountsOutput, _models.AdminAccount
+    ]: ...
+
+    @_overload
+    def paginate_list_organization_admin_accounts(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListOrganizationAdminAccountsInputDict],
+    ) -> ItemPaginator[
+        _models.ListOrganizationAdminAccountsOutput, _models.AdminAccount
+    ]:
+        """
+        Iterates the pages of the ListOrganizationAdminAccounts operation.
+
+        Takes the same request as `list_organization_admin_accounts`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListOrganizationAdminAccountsOutput` pages.
+        """
+
+    def paginate_list_organization_admin_accounts(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[
+        _models.ListOrganizationAdminAccountsOutput, _models.AdminAccount
+    ]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_ORGANIZATION_ADMIN_ACCOUNTS, args, kwargs
+                ),
+                _models.LIST_ORGANIZATION_ADMIN_ACCOUNTS,
+            ),
+            self.list_organization_admin_accounts,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("admin_accounts",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_publishing_destinations(
         self,
         request: _models.ListPublishingDestinationsInput
@@ -3827,6 +4904,67 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_PUBLISHING_DESTINATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_publishing_destinations(
+        self,
+        request: _models.ListPublishingDestinationsInput
+        | _models.ListPublishingDestinationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> Paginator[_models.ListPublishingDestinationsOutput]: ...
+
+    @_overload
+    def paginate_list_publishing_destinations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPublishingDestinationsInputDict],
+    ) -> Paginator[_models.ListPublishingDestinationsOutput]:
+        """
+        Iterates the pages of the ListPublishingDestinations operation.
+
+        Takes the same request as `list_publishing_destinations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPublishingDestinationsOutput` pages.
+        """
+
+    def paginate_list_publishing_destinations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> Paginator[_models.ListPublishingDestinationsOutput]:
+        return Paginator(
+            self._build_input(
+                self._select_input(_models.LIST_PUBLISHING_DESTINATIONS, args, kwargs),
+                _models.LIST_PUBLISHING_DESTINATIONS,
+            ),
+            self.list_publishing_destinations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3920,6 +5058,68 @@ class GuardDutyClient(Client[GuardDutyConfig]):
         )
 
     @_overload
+    def paginate_list_threat_entity_sets(
+        self,
+        request: _models.ListThreatEntitySetsInput
+        | _models.ListThreatEntitySetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListThreatEntitySetsOutput, str]: ...
+
+    @_overload
+    def paginate_list_threat_entity_sets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListThreatEntitySetsInputDict],
+    ) -> ItemPaginator[_models.ListThreatEntitySetsOutput, str]:
+        """
+        Iterates the pages of the ListThreatEntitySets operation.
+
+        Takes the same request as `list_threat_entity_sets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListThreatEntitySetsOutput` pages.
+        """
+
+    def paginate_list_threat_entity_sets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListThreatEntitySetsOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_THREAT_ENTITY_SETS, args, kwargs),
+                _models.LIST_THREAT_ENTITY_SETS,
+            ),
+            self.list_threat_entity_sets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("threat_entity_set_ids",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     def list_threat_intel_sets(
         self,
         request: _models.ListThreatIntelSetsInput
@@ -3961,6 +5161,68 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_THREAT_INTEL_SETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_threat_intel_sets(
+        self,
+        request: _models.ListThreatIntelSetsInput
+        | _models.ListThreatIntelSetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListThreatIntelSetsOutput, str]: ...
+
+    @_overload
+    def paginate_list_threat_intel_sets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListThreatIntelSetsInputDict],
+    ) -> ItemPaginator[_models.ListThreatIntelSetsOutput, str]:
+        """
+        Iterates the pages of the ListThreatIntelSets operation.
+
+        Takes the same request as `list_threat_intel_sets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListThreatIntelSetsOutput` pages.
+        """
+
+    def paginate_list_threat_intel_sets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListThreatIntelSetsOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_THREAT_INTEL_SETS, args, kwargs),
+                _models.LIST_THREAT_INTEL_SETS,
+            ),
+            self.list_threat_intel_sets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("threat_intel_set_ids",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4006,6 +5268,68 @@ class GuardDutyClient(Client[GuardDutyConfig]):
             _models.LIST_TRUSTED_ENTITY_SETS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_trusted_entity_sets(
+        self,
+        request: _models.ListTrustedEntitySetsInput
+        | _models.ListTrustedEntitySetsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> ItemPaginator[_models.ListTrustedEntitySetsOutput, str]: ...
+
+    @_overload
+    def paginate_list_trusted_entity_sets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTrustedEntitySetsInputDict],
+    ) -> ItemPaginator[_models.ListTrustedEntitySetsOutput, str]:
+        """
+        Iterates the pages of the ListTrustedEntitySets operation.
+
+        Takes the same request as `list_trusted_entity_sets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTrustedEntitySetsOutput` pages.
+        """
+
+    def paginate_list_trusted_entity_sets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> ItemPaginator[_models.ListTrustedEntitySetsOutput, str]:
+        return ItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TRUSTED_ENTITY_SETS, args, kwargs),
+                _models.LIST_TRUSTED_ENTITY_SETS,
+            ),
+            self.list_trusted_entity_sets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("trusted_entity_set_ids",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -4971,13 +6295,7 @@ class GuardDutyClient(Client[GuardDutyConfig]):
 
     def _post_setup(self, config: GuardDutyConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = self._profile_overrides(config)
             config.aws_credentials_identity_resolver = IdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -4985,3 +6303,18 @@ class GuardDutyClient(Client[GuardDutyConfig]):
                 region_override=config.region,
                 http_client=cast(HTTPClient | None, config.transport),
             )
+
+    def _profile_overrides(
+        self, config: GuardDutyConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "GuardDuty"
+    _sdk_version = __version__

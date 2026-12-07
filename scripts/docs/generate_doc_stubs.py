@@ -42,6 +42,9 @@ logger = logging.getLogger("generate_doc_stubs")
 ENUM_BASE_CLASSES = ("StrEnum", "IntEnum")
 ERROR_BASE_CLASSES = ("ServiceError", "ModeledError")
 CLIENT_METHOD_NAMES = ("close",)
+# Paginator and waiter methods wrap an operation rather than being one, and their
+# sync and async return types differ by design. They are not documented yet.
+UNDOCUMENTED_METHOD_PREFIXES = ("paginate_", "wait_until_")
 
 # Content tab labels. Zensical links tabs that share a label, so a reader's
 # choice of mode carries across every page.
@@ -329,6 +332,7 @@ class DocStubGenerator:
                 or op.is_init_method
                 or op.is_special
                 or op.name in CLIENT_METHOD_NAMES
+                or op.name.startswith(UNDOCUMENTED_METHOD_PREFIXES)
             )
         ]
 

@@ -7,7 +7,7 @@ from enum import StrEnum
 from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -99,6 +99,8 @@ from ..models import (
     TrustedSignersDict,
     ViewerCertificate,
     ViewerCertificateDict,
+    ViewerFallback,
+    ViewerFallbackDict,
     ViewerMtlsConfig,
     ViewerMtlsConfigDict,
     VpcOrigin,
@@ -113,12 +115,12 @@ from ..models import (
 class AccessDenied(ServiceError, _SerdeShape):
     """Access denied."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -556,12 +558,12 @@ class AssociateDistributionWebACLOutput(_SerdeShape):
 class BatchTooLarge(ServiceError, _SerdeShape):
     """Invalidation batch specified is too large."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1387,12 +1389,12 @@ class CachePolicyAlreadyExists(ServiceError, _SerdeShape):
     name. To modify an existing cache policy, use `UpdateCachePolicy`.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1666,12 +1668,12 @@ class CachePolicyInUse(ServiceError, _SerdeShape):
     cache behaviors.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1827,36 +1829,36 @@ class CacheTagConfigDict(TypedDict, total=False):
 class CannotChangeImmutablePublicKeyFields(ServiceError, _SerdeShape):
     """You can't change the value of a public key."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class CannotDeleteEntityWhileInUse(ServiceError, _SerdeShape):
     """The entity cannot be deleted while it is in use."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class CannotUpdateEntityWhileInUse(ServiceError, _SerdeShape):
     """The entity cannot be updated while it is in use."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1911,12 +1913,12 @@ class CloudFrontOriginAccessIdentityAlreadyExists(ServiceError, _SerdeShape):
     `CloudFrontOriginAccessIdentityAlreadyExists` error.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1985,12 +1987,12 @@ class CloudFrontOriginAccessIdentityConfigDict(TypedDict, total=False):
 class CloudFrontOriginAccessIdentityInUse(ServiceError, _SerdeShape):
     """The Origin Access Identity specified is already in use."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2065,12 +2067,12 @@ class CloudFrontOriginAccessIdentitySummary(_SerdeShape):
 class CNAMEAlreadyExists(ServiceError, _SerdeShape):
     """The CNAME specified is already defined for CloudFront."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2211,6 +2213,12 @@ class ConnectionGroup(_SerdeShape):
     Whether the connection group is the default connection group for the
     distribution tenants.
     """
+    viewer_fallback: ViewerFallback | None = ...
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 @dataclass(kw_only=True)
 class ConnectionGroupAssociationFilter(_SerdeShape):
@@ -2259,6 +2267,12 @@ class ConnectionGroupSummary(_SerdeShape):
     """
     Whether the connection group is the default connection group for the
     distribution tenants.
+    """
+    viewer_fallback: ViewerFallback | None = ...
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
     """
 
 class ConnectionMode(UnknownEnumMixin, StrEnum):
@@ -2362,12 +2376,12 @@ class ContinuousDeploymentPolicy(_SerdeShape):
 class ContinuousDeploymentPolicyAlreadyExists(ServiceError, _SerdeShape):
     """A continuous deployment policy with this configuration already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -2422,12 +2436,12 @@ class ContinuousDeploymentPolicyInUse(ServiceError, _SerdeShape):
     a primary distribution.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -3006,6 +3020,12 @@ class CreateConnectionGroupInput(_SerdeShape):
     """The ID of the Anycast static IP list."""
     enabled: bool | None = ...
     """Enable the connection group."""
+    viewer_fallback: ViewerFallback | None = ...
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 class CreateConnectionGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateConnectionGroupInput`."""
@@ -3029,6 +3049,12 @@ class CreateConnectionGroupInputDict(TypedDict, total=False):
     """The ID of the Anycast static IP list."""
     enabled: bool | None
     """Enable the connection group."""
+    viewer_fallback: ViewerFallback | ViewerFallbackDict | None
+    """
+    The distribution whose certificate CloudFront uses for viewer requests
+    that arrive on the connection group's Anycast static IPs without Server
+    Name Indication (SNI).
+    """
 
 @dataclass(kw_only=True)
 class CreateConnectionGroupOutput(_SerdeShape):
@@ -3163,6 +3189,19 @@ class CreateDistributionTenantInput(_SerdeShape):
     created. If the distribution tenant is disabled, the distribution tenant
     won't serve traffic.
     """
+    on_domain_takeover: str | None = ...
+    """
+    Specifies whether CloudFront moves a domain in this request to this
+    distribution tenant when the domain is already associated with another
+    standard distribution or distribution tenant. Valid values are:
+
+    - `allow` -- CloudFront moves the domain to this distribution tenant
+      when the domain's DNS points to this distribution tenant.
+
+    - `reject` -- CloudFront doesn't move the domain, and the request fails
+      if the domain is associated with another resource. This is the default
+      if you don't specify a value.
+    """
 
 class CreateDistributionTenantInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDistributionTenantInput`."""
@@ -3214,6 +3253,19 @@ class CreateDistributionTenantInputDict(TypedDict, total=False):
     Indicates whether the distribution tenant should be enabled when
     created. If the distribution tenant is disabled, the distribution tenant
     won't serve traffic.
+    """
+    on_domain_takeover: str | None
+    """
+    Specifies whether CloudFront moves a domain in this request to this
+    distribution tenant when the domain is already associated with another
+    standard distribution or distribution tenant. Valid values are:
+
+    - `allow` -- CloudFront moves the domain to this distribution tenant
+      when the domain's DNS points to this distribution tenant.
+
+    - `reject` -- CloudFront doesn't move the domain, and the request fails
+      if the domain is associated with another resource. This is the default
+      if you don't specify a value.
     """
 
 @dataclass(kw_only=True)
@@ -4304,6 +4356,25 @@ class CustomOriginConfig(_SerdeShape):
     Configures mutual TLS authentication between CloudFront and your origin
     server.
     """
+    origin_http_version: str | None = ...
+    """
+    The HTTP version that CloudFront uses for requests to your custom
+    origin. Valid values are `http1.1` and `http2`. If you don't specify a
+    value, CloudFront uses HTTP/1.1.
+
+    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
+    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
+    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
+    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
+
+    If you use a version of an AWS SDK or the AWS CLI that doesn't support
+    this field, an update that sends back a configuration you got from
+    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
+
+    For more information, see [Origin HTTP
+    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
+    in the *Amazon CloudFront Developer Guide*.
+    """
 
 class CustomOriginConfigDict(TypedDict, total=False):
     """Dictionary form of `CustomOriginConfig`."""
@@ -4371,6 +4442,25 @@ class CustomOriginConfigDict(TypedDict, total=False):
     """
     Configures mutual TLS authentication between CloudFront and your origin
     server.
+    """
+    origin_http_version: str | None
+    """
+    The HTTP version that CloudFront uses for requests to your custom
+    origin. Valid values are `http1.1` and `http2`. If you don't specify a
+    value, CloudFront uses HTTP/1.1.
+
+    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
+    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
+    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
+    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
+
+    If you use a version of an AWS SDK or the AWS CLI that doesn't support
+    this field, an update that sends back a configuration you got from
+    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
+
+    For more information, see [Origin HTTP
+    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
+    in the *Amazon CloudFront Developer Guide*.
     """
 
 @dataclass(kw_only=True)
@@ -6080,12 +6170,12 @@ class DistributionAlreadyExists(ServiceError, _SerdeShape):
     associated with another distribution.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -6841,12 +6931,12 @@ class DistributionNotDisabled(ServiceError, _SerdeShape):
     the distribution before you can delete it.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7175,12 +7265,42 @@ class DomainItem(_SerdeShape):
 
     domain: str
     """The domain name."""
+    serve_on: str | None = ...
+    """
+    Specifies which requests for this domain CloudFront routes to the
+    distribution tenant. Valid values are:
+
+    - `any` -- CloudFront routes requests for this domain to the
+      distribution tenant regardless of the IP address that they arrive on.
+      This is the default if you don't specify a value.
+
+    - `anycast-ip-list-only` -- CloudFront routes requests for this domain
+      to the distribution tenant only when they arrive on the Anycast static
+      IPs of the distribution tenant's connection group. CloudFront treats
+      requests that arrive on other IP addresses as requests for an unknown
+      domain.
+    """
 
 class DomainItemDict(TypedDict, total=False):
     """Dictionary form of `DomainItem`."""
 
     domain: Required[str]
     """The domain name."""
+    serve_on: str | None
+    """
+    Specifies which requests for this domain CloudFront routes to the
+    distribution tenant. Valid values are:
+
+    - `any` -- CloudFront routes requests for this domain to the
+      distribution tenant regardless of the IP address that they arrive on.
+      This is the default if you don't specify a value.
+
+    - `anycast-ip-list-only` -- CloudFront routes requests for this domain
+      to the distribution tenant only when they arrive on the Anycast static
+      IPs of the distribution tenant's connection group. CloudFront treats
+      requests that arrive on other IP addresses as requests for an unknown
+      domain.
+    """
 
 @dataclass(kw_only=True)
 class DomainResult(_SerdeShape):
@@ -7190,6 +7310,21 @@ class DomainResult(_SerdeShape):
     """The specified domain."""
     status: str | None = ...
     """Whether the domain is active or inactive."""
+    serve_on: str | None = ...
+    """
+    Specifies which requests for this domain CloudFront routes to the
+    distribution tenant. Valid values are:
+
+    - `any` -- CloudFront routes requests for this domain to the
+      distribution tenant regardless of the IP address that they arrive on.
+      This is the default if you don't specify a value.
+
+    - `anycast-ip-list-only` -- CloudFront routes requests for this domain
+      to the distribution tenant only when they arrive on the Anycast static
+      IPs of the distribution tenant's connection group. CloudFront treats
+      requests that arrive on other IP addresses as requests for an unknown
+      domain.
+    """
 
 class DomainStatus(UnknownEnumMixin, StrEnum):
     ACTIVE = "active"
@@ -7313,48 +7448,48 @@ class EndPointDict(TypedDict, total=False):
 class EntityAlreadyExists(ServiceError, _SerdeShape):
     """The entity already exists. You must provide a unique entity."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class EntityLimitExceeded(ServiceError, _SerdeShape):
     """The entity limit has been exceeded."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class EntityNotFound(ServiceError, _SerdeShape):
     """The entity was not found."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class EntitySizeLimitExceeded(ServiceError, _SerdeShape):
     """The entity size limit was exceeded."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class EventType(UnknownEnumMixin, StrEnum):
@@ -7440,24 +7575,24 @@ class FieldLevelEncryptionConfigDict(TypedDict, total=False):
 class FieldLevelEncryptionConfigAlreadyExists(ServiceError, _SerdeShape):
     """The specified configuration for field-level encryption already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
 class FieldLevelEncryptionConfigInUse(ServiceError, _SerdeShape):
     """The specified configuration for field-level encryption is in use."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7499,12 +7634,12 @@ class FieldLevelEncryptionProfile(_SerdeShape):
 class FieldLevelEncryptionProfileAlreadyExists(ServiceError, _SerdeShape):
     """The specified profile for field-level encryption already exists."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7550,12 +7685,12 @@ class FieldLevelEncryptionProfileConfigDict(TypedDict, total=False):
 class FieldLevelEncryptionProfileInUse(ServiceError, _SerdeShape):
     """The specified profile for field-level encryption is in use."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7582,12 +7717,12 @@ class FieldLevelEncryptionProfileList(_SerdeShape):
 class FieldLevelEncryptionProfileSizeExceeded(ServiceError, _SerdeShape):
     """The maximum size of a profile for field-level encryption was exceeded."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -7928,12 +8063,12 @@ class FunctionAlreadyExists(ServiceError, _SerdeShape):
     an existing function, use `UpdateFunction`.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -8023,12 +8158,12 @@ class FunctionInUse(ServiceError, _SerdeShape):
     behaviors.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -8085,12 +8220,12 @@ class FunctionSizeLimitExceeded(ServiceError, _SerdeShape):
     (formerly known as limits) in the *Amazon CloudFront Developer Guide*.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 class FunctionStage(UnknownEnumMixin, StrEnum):

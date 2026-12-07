@@ -4,8 +4,6 @@ from types import MappingProxyType
 
 from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
-from . import schemas
-
 
 n0 = "com.amazonaws.sts"
 _aKIT = "accessKeyIdType"
@@ -13,6 +11,7 @@ _aKST = "accessKeySecretType"
 _s = "smithy.api#sensitive"
 _aT = "accountType"
 _aTr = "arnType"
+_aAT = "assertionAudienceType"
 _aRIT = "assumedRoleIdType"
 _ARU = "AssumedRoleUser"
 _ARI = "AssumedRoleId"
@@ -82,6 +81,8 @@ _c = "client"
 _sE = "smithy.api#httpError"
 _aQE = "aws.protocols#awsQueryError"
 _me = "message"
+_ICAM = "InvalidContextAssertionMessage"
+_ICAE = "InvalidContextAssertionException"
 _mPDM = "malformedPolicyDocumentMessage"
 _MPDE = "MalformedPolicyDocumentException"
 _pPTLM = "packedPolicyTooLargeMessage"
@@ -100,6 +101,19 @@ _I = "Issuer"
 _NQ = "NameQualifier"
 _S = "Subject"
 _STu = "SubjectType"
+_oIIT = "originIdentityIssuerType"
+_oIST = "originIdentitySubjectType"
+_oISTT = "originIdentitySubjectTypeType"
+_OI = "OriginIdentity"
+_FPA = "FederatedProviderArn"
+_tCKT = "transactionContextKeyType"
+_tCVT = "transactionContextValueType"
+_tCIPMT = "transactionContextIdentityProviderMapType"
+_k = "key"
+_v = "value"
+_TCr = "TransactionContext"
+_IP = "IdentityProvider"
+_TIPC = "TrustedIdentityPropagationContext"
 _ARWSAMLO = "AssumeRoleWithSAMLOutput"
 _cARWSAMLRo = "com.amazonaws.sts#AssumeRoleWithSAMLResponse"
 _iRCM = "idpRejectedClaimMessage"
@@ -113,11 +127,50 @@ _ARWWII = "AssumeRoleWithWebIdentityInput"
 _cARWWIR = "com.amazonaws.sts#AssumeRoleWithWebIdentityRequest"
 _WIT = "WebIdentityToken"
 _PI = "ProviderId"
+_wIST = "webIdentitySubjectType"
 _ARWWIO = "AssumeRoleWithWebIdentityOutput"
 _cARWWIRo = "com.amazonaws.sts#AssumeRoleWithWebIdentityResponse"
 _SFWIT = "SubjectFromWebIdentityToken"
 _Pr = "Provider"
+_iCEM = "idpCommunicationErrorMessage"
+_IDPCEE = "IDPCommunicationErrorException"
 _ARWWI = "AssumeRoleWithWebIdentity"
+_RDST = "RootDurationSecondsType"
+_TPT = "TargetPrincipalType"
+_ARIss = "AssumeRootInput"
+_cARRom = "com.amazonaws.sts#AssumeRootRequest"
+_TP = "TargetPrincipal"
+_TPA = "TaskPolicyArn"
+_AROs = "AssumeRootOutput"
+_cARRoma = "com.amazonaws.sts#AssumeRootResponse"
+_ARs = "AssumeRoot"
+_aDT = "attestationDocumentType"
+_eMT = "encodedMessageType"
+_DAMI = "DecodeAuthorizationMessageInput"
+_cDAMR = "com.amazonaws.sts#DecodeAuthorizationMessageRequest"
+_EM = "EncodedMessage"
+_dMT = "decodedMessageType"
+_DAMO = "DecodeAuthorizationMessageOutput"
+_cDAMRo = "com.amazonaws.sts#DecodeAuthorizationMessageResponse"
+_DM = "DecodedMessage"
+_iAM = "invalidAuthorizationMessage"
+_IAME = "InvalidAuthorizationMessageException"
+_DAM = "DecodeAuthorizationMessage"
+_GAKII = "GetAccessKeyInfoInput"
+_cGAKIR = "com.amazonaws.sts#GetAccessKeyInfoRequest"
+_GAKIO = "GetAccessKeyInfoOutput"
+_cGAKIRo = "com.amazonaws.sts#GetAccessKeyInfoResponse"
+_Ac = "Account"
+_GAKI = "GetAccessKeyInfo"
+_GCII = "GetCallerIdentityInput"
+_cGCIR = "com.amazonaws.sts#GetCallerIdentityRequest"
+_uIT = "userIdType"
+_GCIO = "GetCallerIdentityOutput"
+_cGCIRo = "com.amazonaws.sts#GetCallerIdentityResponse"
+_UI = "UserId"
+_GCI = "GetCallerIdentity"
+_cSRT = "certificateSigningRequestType"
+_wICMDST = "workloadIdentityCertificateMaxDurationSecondsType"
 
 ACCESS_KEY_ID_TYPE: StaticSchema = (3, n0, _aKIT, 0)
 
@@ -126,6 +179,8 @@ ACCESS_KEY_SECRET_TYPE: StaticSchema = (3, n0, _aKST, 4)
 ACCOUNT_TYPE: StaticSchema = (3, n0, _aT, 0)
 
 ARN_TYPE: StaticSchema = (3, n0, _aTr, 0)
+
+ASSERTION_AUDIENCE_TYPE: StaticSchema = (3, n0, _aAT, 0)
 
 ASSUMED_ROLE_ID_TYPE: StaticSchema = (3, n0, _aRIT, 0)
 
@@ -243,6 +298,7 @@ ASSUME_ROLE: StaticOperationSchema = (
     ASSUME_ROLE_OUTPUT,
     (
         lambda: EXPIRED_TOKEN_EXCEPTION,
+        lambda: INVALID_CONTEXT_ASSERTION_EXCEPTION,
         lambda: MALFORMED_POLICY_DOCUMENT_EXCEPTION,
         lambda: PACKED_POLICY_TOO_LARGE_EXCEPTION,
         lambda: REGION_DISABLED_EXCEPTION,
@@ -288,6 +344,23 @@ EXPIRED_TOKEN_EXCEPTION: StaticSchema = (
     },
     (_me,),
     ((EXPIRED_IDENTITY_TOKEN_MESSAGE, 0),),
+)
+
+INVALID_CONTEXT_ASSERTION_MESSAGE: StaticSchema = (3, n0, _ICAM, 0)
+
+INVALID_CONTEXT_ASSERTION_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _ICAE,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidContextAssertion", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((INVALID_CONTEXT_ASSERTION_MESSAGE, 0),),
 )
 
 MALFORMED_POLICY_DOCUMENT_MESSAGE: StaticSchema = (3, n0, _mPDM, 0)
@@ -367,7 +440,7 @@ ASSUME_ROLE_WITH_SAML_OUTPUT: StaticSchema = (
     n0,
     _ARWSAMLO,
     {_sSI: _cARWSAMLRo, _smit: None},
-    (_C, _ARU, _PPS, _S, _STu, _I, _Au, _NQ, _SI, _STU, _STS),
+    (_C, _ARU, _PPS, _S, _STu, _I, _Au, _NQ, _SI, _STU, _STS, _TIPC),
     (
         (CREDENTIALS, 0),
         (ASSUMED_ROLE_USER, 0),
@@ -380,6 +453,7 @@ ASSUME_ROLE_WITH_SAML_OUTPUT: StaticSchema = (
         (SOURCE_IDENTITY_TYPE, 0),
         (SESSION_TOKEN_UTILIZATION_TYPE, 0),
         (SESSION_TOKEN_SIZE_TYPE, 0),
+        (lambda: TRUSTED_IDENTITY_PROPAGATION_CONTEXT, 0),
     ),
 )
 
@@ -409,6 +483,57 @@ NAME_QUALIFIER: StaticSchema = (3, n0, _NQ, 0)
 SUBJECT: StaticSchema = (3, n0, _S, 0)
 
 SUBJECT_TYPE: StaticSchema = (3, n0, _STu, 0)
+
+ORIGIN_IDENTITY_ISSUER_TYPE: StaticSchema = (3, n0, _oIIT, 4)
+
+ORIGIN_IDENTITY_SUBJECT_TYPE: StaticSchema = (3, n0, _oIST, 4)
+
+ORIGIN_IDENTITY_SUBJECT_TYPE_TYPE: StaticSchema = (3, n0, _oISTT, 4)
+
+ORIGIN_IDENTITY: StaticSchema = (
+    18,
+    n0,
+    _OI,
+    0,
+    (_S, _STu, _I, _FPA),
+    (
+        (ORIGIN_IDENTITY_SUBJECT_TYPE, 0),
+        (ORIGIN_IDENTITY_SUBJECT_TYPE_TYPE, 0),
+        (ORIGIN_IDENTITY_ISSUER_TYPE, 0),
+        (ARN_TYPE, 0),
+    ),
+)
+
+TRANSACTION_CONTEXT_KEY_TYPE: StaticSchema = (3, n0, _tCKT, 0)
+
+TRANSACTION_CONTEXT_VALUE_TYPE: StaticSchema = (3, n0, _tCVT, 4)
+
+TRANSACTION_CONTEXT_IDENTITY_PROVIDER_MAP_TYPE: StaticSchema = (
+    17,
+    n0,
+    _tCIPMT,
+    0,
+    (_k, _v),
+    ((TRANSACTION_CONTEXT_KEY_TYPE, 0), (TRANSACTION_CONTEXT_VALUE_TYPE, 0)),
+)
+
+TRANSACTION_CONTEXT: StaticSchema = (
+    18,
+    n0,
+    _TCr,
+    0,
+    (_IP,),
+    ((TRANSACTION_CONTEXT_IDENTITY_PROVIDER_MAP_TYPE, 0),),
+)
+
+TRUSTED_IDENTITY_PROPAGATION_CONTEXT: StaticSchema = (
+    18,
+    n0,
+    _TIPC,
+    4,
+    (_OI, _TCr),
+    ((ORIGIN_IDENTITY, 0), (TRANSACTION_CONTEXT, 0)),
+)
 
 IDP_REJECTED_CLAIM_MESSAGE: StaticSchema = (3, n0, _iRCM, 0)
 
@@ -454,7 +579,7 @@ ASSUME_ROLE_WITH_WEB_IDENTITY_INPUT: StaticSchema = (
     (_RA, _RSN, _WIT, _PI, _PAo, _P, _DS, _MSTS),
     (
         (ARN_TYPE, 1),
-        (ROLE_SESSION_NAME_TYPE, 1),
+        (ROLE_SESSION_NAME_TYPE, 0),
         (CLIENT_TOKEN_TYPE, 1),
         (URL_TYPE, 0),
         (POLICY_DESCRIPTOR_LIST_TYPE, 0),
@@ -469,10 +594,10 @@ ASSUME_ROLE_WITH_WEB_IDENTITY_OUTPUT: StaticSchema = (
     n0,
     _ARWWIO,
     {_sSI: _cARWWIRo, _smit: None},
-    (_C, _SFWIT, _ARU, _PPS, _Pr, _Au, _SI, _STU, _STS),
+    (_C, _SFWIT, _ARU, _PPS, _Pr, _Au, _SI, _STU, _STS, _TIPC),
     (
         (CREDENTIALS, 0),
-        (lambda: schemas.WEB_IDENTITY_SUBJECT_TYPE, 0),
+        (lambda: WEB_IDENTITY_SUBJECT_TYPE, 0),
         (ASSUMED_ROLE_USER, 0),
         (NON_NEGATIVE_INTEGER_TYPE, 0),
         (ISSUER, 0),
@@ -480,6 +605,7 @@ ASSUME_ROLE_WITH_WEB_IDENTITY_OUTPUT: StaticSchema = (
         (SOURCE_IDENTITY_TYPE, 0),
         (SESSION_TOKEN_UTILIZATION_TYPE, 0),
         (SESSION_TOKEN_SIZE_TYPE, 0),
+        (TRUSTED_IDENTITY_PROPAGATION_CONTEXT, 0),
     ),
 )
 
@@ -492,11 +618,183 @@ ASSUME_ROLE_WITH_WEB_IDENTITY: StaticOperationSchema = (
     ASSUME_ROLE_WITH_WEB_IDENTITY_OUTPUT,
     (
         EXPIRED_TOKEN_EXCEPTION,
-        lambda: schemas.IDP_COMMUNICATION_ERROR_EXCEPTION,
+        lambda: IDP_COMMUNICATION_ERROR_EXCEPTION,
         IDP_REJECTED_CLAIM_EXCEPTION,
         INVALID_IDENTITY_TOKEN_EXCEPTION,
         MALFORMED_POLICY_DOCUMENT_EXCEPTION,
         PACKED_POLICY_TOO_LARGE_EXCEPTION,
         REGION_DISABLED_EXCEPTION,
     ),
+)
+
+WEB_IDENTITY_SUBJECT_TYPE: StaticSchema = (3, n0, _wIST, 0)
+
+IDP_COMMUNICATION_ERROR_MESSAGE: StaticSchema = (3, n0, _iCEM, 0)
+
+IDP_COMMUNICATION_ERROR_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _IDPCEE,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "IDPCommunicationError", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((IDP_COMMUNICATION_ERROR_MESSAGE, 0),),
+)
+
+ROOT_DURATION_SECONDS_TYPE: StaticSchema = (7, n0, _RDST, 0)
+
+TARGET_PRINCIPAL_TYPE: StaticSchema = (3, n0, _TPT, 0)
+
+ASSUME_ROOT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ARIss,
+    {_sSI: _cARRom, _smi: None},
+    (_TP, _TPA, _DS, _MSTS),
+    (
+        (TARGET_PRINCIPAL_TYPE, 1),
+        (POLICY_DESCRIPTOR_TYPE, 1),
+        (ROOT_DURATION_SECONDS_TYPE, 0),
+        (MINIMUM_SESSION_TOKEN_SIZE_TYPE, 0),
+    ),
+)
+
+ASSUME_ROOT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _AROs,
+    {_sSI: _cARRoma, _smit: None},
+    (_C, _SI, _STU, _STS),
+    (
+        (CREDENTIALS, 0),
+        (SOURCE_IDENTITY_TYPE, 0),
+        (SESSION_TOKEN_UTILIZATION_TYPE, 0),
+        (SESSION_TOKEN_SIZE_TYPE, 0),
+    ),
+)
+
+ASSUME_ROOT: StaticOperationSchema = (
+    23,
+    n0,
+    _ARs,
+    0,
+    ASSUME_ROOT_INPUT,
+    ASSUME_ROOT_OUTPUT,
+    (EXPIRED_TOKEN_EXCEPTION, REGION_DISABLED_EXCEPTION),
+)
+
+ATTESTATION_DOCUMENT_TYPE: StaticSchema = (3, n0, _aDT, 0)
+
+ENCODED_MESSAGE_TYPE: StaticSchema = (3, n0, _eMT, 0)
+
+DECODE_AUTHORIZATION_MESSAGE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAMI,
+    {_sSI: _cDAMR, _smi: None},
+    (_EM,),
+    ((ENCODED_MESSAGE_TYPE, 1),),
+)
+
+DECODE_AUTHORIZATION_MESSAGE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAMO,
+    {_sSI: _cDAMRo, _smit: None},
+    (_DM,),
+    ((lambda: DECODED_MESSAGE_TYPE, 0),),
+)
+
+DECODE_AUTHORIZATION_MESSAGE: StaticOperationSchema = (
+    23,
+    n0,
+    _DAM,
+    0,
+    DECODE_AUTHORIZATION_MESSAGE_INPUT,
+    DECODE_AUTHORIZATION_MESSAGE_OUTPUT,
+    (lambda: INVALID_AUTHORIZATION_MESSAGE_EXCEPTION,),
+)
+
+DECODED_MESSAGE_TYPE: StaticSchema = (3, n0, _dMT, 0)
+
+INVALID_AUTHORIZATION_MESSAGE: StaticSchema = (3, n0, _iAM, 0)
+
+INVALID_AUTHORIZATION_MESSAGE_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _IAME,
+    {
+        _smith: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidAuthorizationMessageException", "httpResponseCode": 400}
+        ),
+    },
+    (_me,),
+    ((INVALID_AUTHORIZATION_MESSAGE, 0),),
+)
+
+GET_ACCESS_KEY_INFO_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GAKII,
+    {_sSI: _cGAKIR, _smi: None},
+    (_AKI,),
+    ((ACCESS_KEY_ID_TYPE, 1),),
+)
+
+GET_ACCESS_KEY_INFO_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GAKIO,
+    {_sSI: _cGAKIRo, _smit: None},
+    (_Ac,),
+    ((ACCOUNT_TYPE, 0),),
+)
+
+GET_ACCESS_KEY_INFO: StaticOperationSchema = (
+    23,
+    n0,
+    _GAKI,
+    0,
+    GET_ACCESS_KEY_INFO_INPUT,
+    GET_ACCESS_KEY_INFO_OUTPUT,
+    (),
+)
+
+GET_CALLER_IDENTITY_INPUT: StaticSchema = (18, n0, _GCII, {_sSI: _cGCIR, _smi: None})
+
+GET_CALLER_IDENTITY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GCIO,
+    {_sSI: _cGCIRo, _smit: None},
+    (_UI, _Ac, _A),
+    ((lambda: USER_ID_TYPE, 0), (ACCOUNT_TYPE, 0), (ARN_TYPE, 0)),
+)
+
+GET_CALLER_IDENTITY: StaticOperationSchema = (
+    23,
+    n0,
+    _GCI,
+    0,
+    GET_CALLER_IDENTITY_INPUT,
+    GET_CALLER_IDENTITY_OUTPUT,
+    (),
+)
+
+USER_ID_TYPE: StaticSchema = (3, n0, _uIT, 0)
+
+CERTIFICATE_SIGNING_REQUEST_TYPE: StaticSchema = (3, n0, _cSRT, 0)
+
+WORKLOAD_IDENTITY_CERTIFICATE_MAX_DURATION_SECONDS_TYPE: StaticSchema = (
+    7,
+    n0,
+    _wICMDST,
+    0,
 )

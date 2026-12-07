@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncSNSConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -68,7 +68,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
+class AsyncSNSClient(AsyncAwsClient[AsyncSNSConfig]):
     """
     Amazon Simple Notification Service (Amazon SNS) is a web service that
     enables you to build distributed web-enabled applications. Applications
@@ -91,8 +91,6 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
     For a list of available SDKs, go to [Tools for Amazon Web
     Services](http://aws.amazon.com/tools/).
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def add_permission(
@@ -1049,6 +1047,76 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
         )
 
     @_overload
+    def paginate_list_endpoints_by_platform_application(
+        self,
+        request: _models.ListEndpointsByPlatformApplicationInput
+        | _models.ListEndpointsByPlatformApplicationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListEndpointsByPlatformApplicationOutput, _models.Endpoint
+    ]: ...
+
+    @_overload
+    def paginate_list_endpoints_by_platform_application(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListEndpointsByPlatformApplicationInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListEndpointsByPlatformApplicationOutput, _models.Endpoint
+    ]:
+        """
+        Iterates the pages of the ListEndpointsByPlatformApplication operation.
+
+        Takes the same request as `list_endpoints_by_platform_application`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListEndpointsByPlatformApplicationOutput` pages.
+        """
+
+    def paginate_list_endpoints_by_platform_application(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListEndpointsByPlatformApplicationOutput, _models.Endpoint
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_ENDPOINTS_BY_PLATFORM_APPLICATION, args, kwargs
+                ),
+                _models.LIST_ENDPOINTS_BY_PLATFORM_APPLICATION,
+            ),
+            self.list_endpoints_by_platform_application,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("endpoints",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_origination_numbers(
         self,
         request: _models.ListOriginationNumbersInput
@@ -1092,6 +1160,74 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
             _models.LIST_ORIGINATION_NUMBERS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_origination_numbers(
+        self,
+        request: _models.ListOriginationNumbersInput
+        | _models.ListOriginationNumbersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListOriginationNumbersOutput, _models.PhoneNumberInformation
+    ]: ...
+
+    @_overload
+    def paginate_list_origination_numbers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListOriginationNumbersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListOriginationNumbersOutput, _models.PhoneNumberInformation
+    ]:
+        """
+        Iterates the pages of the ListOriginationNumbers operation.
+
+        Takes the same request as `list_origination_numbers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListOriginationNumbersOutput` pages.
+        """
+
+    def paginate_list_origination_numbers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListOriginationNumbersOutput, _models.PhoneNumberInformation
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_ORIGINATION_NUMBERS, args, kwargs),
+                _models.LIST_ORIGINATION_NUMBERS,
+            ),
+            self.list_origination_numbers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("phone_numbers",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1146,6 +1282,68 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
         )
 
     @_overload
+    def paginate_list_phone_numbers_opted_out(
+        self,
+        request: _models.ListPhoneNumbersOptedOutInput
+        | _models.ListPhoneNumbersOptedOutInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListPhoneNumbersOptedOutOutput, str]: ...
+
+    @_overload
+    def paginate_list_phone_numbers_opted_out(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPhoneNumbersOptedOutInputDict],
+    ) -> AsyncItemPaginator[_models.ListPhoneNumbersOptedOutOutput, str]:
+        """
+        Iterates the pages of the ListPhoneNumbersOptedOut operation.
+
+        Takes the same request as `list_phone_numbers_opted_out`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPhoneNumbersOptedOutOutput` pages.
+        """
+
+    def paginate_list_phone_numbers_opted_out(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListPhoneNumbersOptedOutOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PHONE_NUMBERS_OPTED_OUT, args, kwargs),
+                _models.LIST_PHONE_NUMBERS_OPTED_OUT,
+            ),
+            self.list_phone_numbers_opted_out,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("phone_numbers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_platform_applications(
         self,
         request: _models.ListPlatformApplicationsInput
@@ -1196,6 +1394,74 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
             _models.LIST_PLATFORM_APPLICATIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_platform_applications(
+        self,
+        request: _models.ListPlatformApplicationsInput
+        | _models.ListPlatformApplicationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListPlatformApplicationsOutput, _models.PlatformApplication
+    ]: ...
+
+    @_overload
+    def paginate_list_platform_applications(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListPlatformApplicationsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListPlatformApplicationsOutput, _models.PlatformApplication
+    ]:
+        """
+        Iterates the pages of the ListPlatformApplications operation.
+
+        Takes the same request as `list_platform_applications`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListPlatformApplicationsOutput` pages.
+        """
+
+    def paginate_list_platform_applications(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListPlatformApplicationsOutput, _models.PlatformApplication
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_PLATFORM_APPLICATIONS, args, kwargs),
+                _models.LIST_PLATFORM_APPLICATIONS,
+            ),
+            self.list_platform_applications,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("platform_applications",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1253,6 +1519,76 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
         )
 
     @_overload
+    def paginate_list_sms_sandbox_phone_numbers(
+        self,
+        request: _models.ListSMSSandboxPhoneNumbersInput
+        | _models.ListSMSSandboxPhoneNumbersInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListSMSSandboxPhoneNumbersOutput, _models.SMSSandboxPhoneNumber
+    ]: ...
+
+    @_overload
+    def paginate_list_sms_sandbox_phone_numbers(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSMSSandboxPhoneNumbersInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListSMSSandboxPhoneNumbersOutput, _models.SMSSandboxPhoneNumber
+    ]:
+        """
+        Iterates the pages of the ListSMSSandboxPhoneNumbers operation.
+
+        Takes the same request as `list_sms_sandbox_phone_numbers`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSMSSandboxPhoneNumbersOutput` pages.
+        """
+
+    def paginate_list_sms_sandbox_phone_numbers(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListSMSSandboxPhoneNumbersOutput, _models.SMSSandboxPhoneNumber
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(
+                    _models.LIST_SMS_SANDBOX_PHONE_NUMBERS, args, kwargs
+                ),
+                _models.LIST_SMS_SANDBOX_PHONE_NUMBERS,
+            ),
+            self.list_sms_sandbox_phone_numbers,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("phone_numbers",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_subscriptions(
         self,
         request: _models.ListSubscriptionsInput | _models.ListSubscriptionsInputDict,
@@ -1296,6 +1632,67 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
             _models.LIST_SUBSCRIPTIONS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_subscriptions(
+        self,
+        request: _models.ListSubscriptionsInput | _models.ListSubscriptionsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListSubscriptionsOutput, _models.Subscription]: ...
+
+    @_overload
+    def paginate_list_subscriptions(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSubscriptionsInputDict],
+    ) -> AsyncItemPaginator[_models.ListSubscriptionsOutput, _models.Subscription]:
+        """
+        Iterates the pages of the ListSubscriptions operation.
+
+        Takes the same request as `list_subscriptions`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSubscriptionsOutput` pages.
+        """
+
+    def paginate_list_subscriptions(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListSubscriptionsOutput, _models.Subscription]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SUBSCRIPTIONS, args, kwargs),
+                _models.LIST_SUBSCRIPTIONS,
+            ),
+            self.list_subscriptions,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("subscriptions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1344,6 +1741,74 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
             _models.LIST_SUBSCRIPTIONS_BY_TOPIC,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_subscriptions_by_topic(
+        self,
+        request: _models.ListSubscriptionsByTopicInput
+        | _models.ListSubscriptionsByTopicInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListSubscriptionsByTopicOutput, _models.Subscription
+    ]: ...
+
+    @_overload
+    def paginate_list_subscriptions_by_topic(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSubscriptionsByTopicInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListSubscriptionsByTopicOutput, _models.Subscription
+    ]:
+        """
+        Iterates the pages of the ListSubscriptionsByTopic operation.
+
+        Takes the same request as `list_subscriptions_by_topic`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSubscriptionsByTopicOutput` pages.
+        """
+
+    def paginate_list_subscriptions_by_topic(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListSubscriptionsByTopicOutput, _models.Subscription
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SUBSCRIPTIONS_BY_TOPIC, args, kwargs),
+                _models.LIST_SUBSCRIPTIONS_BY_TOPIC,
+            ),
+            self.list_subscriptions_by_topic,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("subscriptions",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1435,6 +1900,67 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
             _models.LIST_TOPICS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_topics(
+        self,
+        request: _models.ListTopicsInput | _models.ListTopicsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListTopicsOutput, _models.Topic]: ...
+
+    @_overload
+    def paginate_list_topics(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTopicsInputDict],
+    ) -> AsyncItemPaginator[_models.ListTopicsOutput, _models.Topic]:
+        """
+        Iterates the pages of the ListTopics operation.
+
+        Takes the same request as `list_topics`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTopicsOutput` pages.
+        """
+
+    def paginate_list_topics(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListTopicsOutput, _models.Topic]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TOPICS, args, kwargs),
+                _models.LIST_TOPICS,
+            ),
+            self.list_topics,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("topics",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2224,13 +2750,7 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
 
     async def _post_setup(self, config: AsyncSNSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -2238,3 +2758,18 @@ class AsyncSNSClient(AsyncClient[AsyncSNSConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncSNSConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "SNS"
+    _sdk_version = __version__

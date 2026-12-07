@@ -42,6 +42,8 @@ _IC = "InstanceCount"
 _re = "rejected"
 _St = "State"
 _st = "state"
+_CT = "CreationTime"
+_cT = "creationTime"
 _fa = "failed"
 _OIw = "OwnerId"
 _oI = "ownerId"
@@ -53,14 +55,19 @@ _act = "active"
 _ex = "expired"
 _ET = "ExpirationTime"
 _eT = "expirationTime"
+_P = "Protocol"
+_pro = "protocol"
+_Po = "Port"
 _AZ = "AvailabilityZone"
 _aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
+_po = "port"
 _IT = "InstanceType"
 _iT = "instanceType"
 _req = "required"
 _def = "default"
+_ASE = "AggregationStatusEnum"
 _INCLUDED = "INCLUDED"
 _inc = "included"
 _EXCLUDED = "EXCLUDED"
@@ -72,8 +79,12 @@ _sT = "smithy.api#idempotencyToken"
 _ATl = "AllocationType"
 _ca = "cancelling"
 _AIT = "AllowedInstanceType"
+_ASCI = "ApplicationStatusCheckId"
+_TTA = "TargetTagAssociations"
+_aSCI = "applicationStatusCheckId"
 _URBOI = "UnusedReservationBillingOwnerId"
-_BI = "BoxedInteger"
+_DI = "DeviceIndex"
+_dI = "deviceIndex"
 _CRCQI = "CapacityReservationCancellationQuoteId"
 _CRFI = "CapacityReservationFleetId"
 _cRFI = "capacityReservationFleetId"
@@ -85,8 +96,48 @@ _ope = "open"
 _oAu = "outpostArn"
 _CTr = "CreateTime"
 _cTr = "createTime"
+_IGPS = "InitializationGracePeriodSeconds"
+_HCP = "HealthCheckPaths"
+_Ag = "Aggregation"
+_Pa = "Path"
+_IVp = "IpVersion"
+_ISpc = "IpScope"
+_Int = "Interval"
+_Tim = "Timeout"
+_FT = "FailureThreshold"
+_STu = "SuccessThreshold"
+_SCM = "StatusCodeMatcher"
+_CTKVRPu = "CustomTagKeyValueResponsePair"
+_CKVPRSu = "CustomKeyValuePairResponseSet"
+_ASCRO = "ApplicationStatusCheckResponseObject"
+_agg = "aggregation"
+_HCPS = "HealthCheckPathSet"
+_hCPS = "healthCheckPathSet"
+_pat = "path"
+_iVp = "ipVersion"
+_iSpc = "ipScope"
+_int = "interval"
+_tim = "timeout"
+_fT = "failureThreshold"
+_sTu = "successThreshold"
+_sCM = "statusCodeMatcher"
+_iGPS = "initializationGracePeriodSeconds"
+_LUA = "LastUpdatedAt"
+_lUA = "lastUpdatedAt"
+_TTAS = "TargetTagAssociationSet"
+_tTAS = "targetTagAssociationSet"
+_MT = "ModifyTime"
+_mT = "modifyTime"
+_DTe = "DeletionTime"
+_dT = "deletionTime"
 _OF = "OutputFormat"
+_CSV = "CSV"
+_cs = "csv"
+_PARQUET = "PARQUET"
+_par = "parquet"
 _Sch = "Schedule"
+_HOURLY = "HOURLY"
+_hou = "hourly"
 _CCMDEI = "CreateCapacityManagerDataExportInput"
 _cCCMDER = "com.amazonaws.ec2#CreateCapacityManagerDataExportRequest"
 _SBN = "S3BucketName"
@@ -375,7 +426,102 @@ _MSPAPOOODP = "MaxSpotPriceAsPercentageOfOptimalOnDemandPrice"
 _BPF = "BaselinePerformanceFactors"
 _REIT = "RequireEncryptionInTransit"
 
-BOXED_INTEGER: StaticSchema = (7, n0, _BI, 0)
+AGGREGATION_STATUS_ENUM: StaticSchema = (
+    14,
+    n0,
+    _ASE,
+    0,
+    (_INCLUDED, _EXCLUDED),
+    ((-1, {_sV: _inc}), (-1, {_sV: _excl})),
+)
+
+CUSTOM_TAG_KEY_VALUE_RESPONSE_PAIR: StaticSchema = (
+    18,
+    n0,
+    _CTKVRPu,
+    0,
+    (_Ke, _Va),
+    (
+        (lambda: schemas.STRING, {_aQN: _Ke, _sN: _ke}),
+        (lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),
+    ),
+)
+
+CUSTOM_KEY_VALUE_PAIR_RESPONSE_SET: StaticSchema = (
+    16,
+    n0,
+    _CKVPRSu,
+    0,
+    (_me,),
+    ((CUSTOM_TAG_KEY_VALUE_RESPONSE_PAIR, {_sN: _i}),),
+)
+
+APPLICATION_STATUS_CHECK_RESPONSE_OBJECT: StaticSchema = (
+    18,
+    n0,
+    _ASCRO,
+    0,
+    (
+        _ASCI,
+        _Ag,
+        _HCP,
+        _P,
+        _Po,
+        _Pa,
+        _DI,
+        _IVp,
+        _ISpc,
+        _Int,
+        _Tim,
+        _FT,
+        _STu,
+        _SCM,
+        _IGPS,
+        _LUA,
+        _TTA,
+        _Tag,
+        _CT,
+        _MT,
+        _DTe,
+    ),
+    (
+        (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_aQN: _ASCI, _sN: _aSCI}),
+        (AGGREGATION_STATUS_ENUM, {_aQN: _Ag, _sN: _agg}),
+        (lambda: schemas.HEALTH_CHECK_PATH_RESPONSE_LIST, {_aQN: _HCPS, _sN: _hCPS}),
+        (lambda: schemas.NETWORK_PROTOCOL_ENUM, {_aQN: _P, _sN: _pro}),
+        (lambda: schemas.INTEGER, {_aQN: _Po, _sN: _po}),
+        (lambda: schemas.STRING, {_aQN: _Pa, _sN: _pat}),
+        (lambda: schemas.INTEGER, {_aQN: _DI, _sN: _dI}),
+        (lambda: schemas.IP_VERSION_ENUM, {_aQN: _IVp, _sN: _iVp}),
+        (lambda: schemas.IP_SCOPE_ENUM, {_aQN: _ISpc, _sN: _iSpc}),
+        (lambda: schemas.INTEGER, {_aQN: _Int, _sN: _int}),
+        (lambda: schemas.INTEGER, {_aQN: _Tim, _sN: _tim}),
+        (lambda: schemas.INTEGER, {_aQN: _FT, _sN: _fT}),
+        (lambda: schemas.INTEGER, {_aQN: _STu, _sN: _sTu}),
+        (lambda: schemas.STRING, {_aQN: _SCM, _sN: _sCM}),
+        (
+            lambda: schemas.INITIALIZATION_GRACE_PERIOD_SECONDS,
+            {_aQN: _IGPS, _sN: _iGPS},
+        ),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LUA, _sN: _lUA}),
+        (CUSTOM_KEY_VALUE_PAIR_RESPONSE_SET, {_aQN: _TTAS, _sN: _tTAS}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CT, _sN: _cT}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _MT, _sN: _mT}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _DTe, _sN: _dT}),
+    ),
+)
+
+OUTPUT_FORMAT: StaticSchema = (
+    14,
+    n0,
+    _OF,
+    0,
+    (_CSV, _PARQUET),
+    ((-1, {_sV: _cs}), (-1, {_sV: _par})),
+)
+
+SCHEDULE: StaticSchema = (14, n0, _Sch, 0, (_HOURLY,), ((-1, {_sV: _hou}),))
 
 CREATE_CAPACITY_MANAGER_DATA_EXPORT_INPUT: StaticSchema = (
     18,
@@ -386,8 +532,8 @@ CREATE_CAPACITY_MANAGER_DATA_EXPORT_INPUT: StaticSchema = (
     (
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
-        (lambda: schemas.SCHEDULE, {_sO: None, _smi: None}),
-        (lambda: schemas.OUTPUT_FORMAT, {_sO: None, _smi: None}),
+        (SCHEDULE, {_sO: None, _smi: None}),
+        (OUTPUT_FORMAT, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 2),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
@@ -400,7 +546,7 @@ CREATE_CAPACITY_MANAGER_DATA_EXPORT_OUTPUT: StaticSchema = (
     _CCMDEO,
     {_sSI: _cCCMDERo, _smit: None},
     (_CMDEI,),
-    ((lambda: schemas.CAPACITY_MANAGER_DATA_EXPORT_ID, {_aQN: _CMDEI, _sN: _cMDEI}),),
+    ((lambda: CAPACITY_MANAGER_DATA_EXPORT_ID, {_aQN: _CMDEI, _sN: _cMDEI}),),
 )
 
 CREATE_CAPACITY_MANAGER_DATA_EXPORT: StaticOperationSchema = (
@@ -412,6 +558,8 @@ CREATE_CAPACITY_MANAGER_DATA_EXPORT: StaticOperationSchema = (
     CREATE_CAPACITY_MANAGER_DATA_EXPORT_OUTPUT,
     (),
 )
+
+CAPACITY_MANAGER_DATA_EXPORT_ID: StaticSchema = (3, n0, _CMDEI, 0)
 
 CAPACITY_RESERVATION_COMMITMENT_DURATION: StaticSchema = (8, n0, _CRCD, 0)
 
@@ -911,7 +1059,7 @@ CANCELLATION_TERMS: StaticSchema = (
     (
         (lambda: schemas.APPLY_CANCELLATION_CHARGES, {_aQN: _CTan, _sN: _cTa}),
         (lambda: schemas.STRING, {_aQN: _RSes, _sN: _rSes}),
-        (BOXED_INTEGER, {_aQN: _CIC, _sN: _cIC}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _CIC, _sN: _cIC}),
         (lambda: schemas.BOXED_LONG, {_aQN: _CCDH, _sN: _cCDH}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _CEDh, _sN: _cEDh}),
     ),
@@ -1027,7 +1175,7 @@ MODIFICATION_RESERVATION_UPDATE: StaticSchema = (
     (
         (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _NCED, _sN: _nCED}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _NSD, _sN: _nSD}),
-        (BOXED_INTEGER, {_aQN: _NCD, _sN: _nCD}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _NCD, _sN: _nCD}),
     ),
 )
 

@@ -281,7 +281,6 @@ _NV = "NumericalVersion"
 _DSS = "DataSourceStatus"
 _AVAILABLE = "AVAILABLE"
 _DU = "DELETE_UNSUCCESSFUL"
-_FA = "FlowArn"
 
 ACCESS_CONTROL_ACCESS: StaticSchema = (
     14,
@@ -1216,5 +1215,3 @@ DATA_SOURCE_STATUS: StaticSchema = (
         (-1, {_sV: _FAILED}),
     ),
 )
-
-FLOW_ARN: StaticSchema = (3, n0, _FA, 0)

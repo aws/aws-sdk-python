@@ -164,6 +164,7 @@ _itt = "issued_token_type"
 _IGE = "InvalidGrantException"
 _ISEn = "InvalidScopeException"
 _SUE = "ServiceUnavailableException"
+_smithya = "smithy.api#retryable"
 _COATWTE = "CreateOAuth2TokenWithTokenExchange"
 _TI = "TargetId"
 
@@ -657,7 +658,7 @@ SERVICE_UNAVAILABLE_EXCEPTION: StaticSchema = (
     18,
     n0,
     _SUE,
-    {_s: _ser, _sE: 503},
+    {_s: _ser, _sE: 503, _smithya: None},
     (_e, _m),
     ((O_AUTH2_ERROR_CODE, 1), (3, 1)),
 )

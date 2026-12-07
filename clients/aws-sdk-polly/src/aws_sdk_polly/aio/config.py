@@ -52,14 +52,20 @@ from ..auth import HTTPAuthSchemeResolver
 if TYPE_CHECKING:
     from smithy_core.interceptors import Interceptor
     from ..models import (
+        CreateVoiceInput,
+        CreateVoiceOutput,
         DeleteLexiconInput,
         DeleteLexiconOutput,
+        DeleteVoiceInput,
+        DeleteVoiceOutput,
         DescribeVoicesInput,
         DescribeVoicesOutput,
         GetLexiconInput,
         GetLexiconOutput,
         GetSpeechSynthesisTaskInput,
         GetSpeechSynthesisTaskOutput,
+        GetVoiceInput,
+        GetVoiceOutput,
         ListLexiconsInput,
         ListLexiconsOutput,
         ListSpeechSynthesisTasksInput,
@@ -81,12 +87,15 @@ if TYPE_CHECKING:
     )
 
     _ServiceInterceptor = Union[
+        Interceptor[CreateVoiceInput, CreateVoiceOutput, Any, Any],
         Interceptor[DeleteLexiconInput, DeleteLexiconOutput, Any, Any],
+        Interceptor[DeleteVoiceInput, DeleteVoiceOutput, Any, Any],
         Interceptor[DescribeVoicesInput, DescribeVoicesOutput, Any, Any],
         Interceptor[GetLexiconInput, GetLexiconOutput, Any, Any],
         Interceptor[
             GetSpeechSynthesisTaskInput, GetSpeechSynthesisTaskOutput, Any, Any
         ],
+        Interceptor[GetVoiceInput, GetVoiceOutput, Any, Any],
         Interceptor[ListLexiconsInput, ListLexiconsOutput, Any, Any],
         Interceptor[
             ListSpeechSynthesisTasksInput, ListSpeechSynthesisTasksOutput, Any, Any
@@ -189,15 +198,6 @@ class AsyncPollyConfig(AsyncAwsConfig):
     aws_session_token: str | None = None
     """The session token used with temporary AWS credentials."""
 
-    user_agent_extra: str | None = None
-    """Additional suffix to be added to the User-Agent header."""
-
-    sdk_ua_app_id: str | None = None
-    """
-    A unique and opaque application ID that is appended to the User-Agent
-    header.
-    """
-
     _FIELDS: ClassVar[dict[str, FieldSpec]] = {
         "use_dualstack_endpoint": FieldSpec(
             default=None, resolver=resolve_use_dualstack_endpoint_program
@@ -210,8 +210,6 @@ class AsyncPollyConfig(AsyncAwsConfig):
         "aws_access_key_id": FieldSpec(default=None),
         "aws_secret_access_key": FieldSpec(default=None),
         "aws_session_token": FieldSpec(default=None),
-        "user_agent_extra": FieldSpec(default=None),
-        "sdk_ua_app_id": FieldSpec(default=None),
         **AsyncAwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
             default=None, resolver=EndpointUriResolver("polly").program

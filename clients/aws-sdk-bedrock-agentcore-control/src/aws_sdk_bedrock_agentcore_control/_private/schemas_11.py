@@ -9,16 +9,13 @@ from . import schemas
 
 n0 = "com.amazonaws.bedrockagentcorecontrol"
 _sm = "smithy.api#required"
-_k = "key"
-_v = "value"
 _n = "name"
 _d = "description"
 _mem = "member"
-_ENABLED = "ENABLED"
 _sVm = "smithy.api#enumValue"
-_DISABLED = "DISABLED"
 _smi = "smithy.api#default"
 _smit = "smithy.api#sensitive"
+_AIITJ = "AWS_IAM_ID_TOKEN_JWT"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
@@ -27,25 +24,20 @@ _sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
 _UPDATING = "UPDATING"
 _DELETING = "DELETING"
-_ACTIVE = "ACTIVE"
 _CF = "CREATE_FAILED"
 _UF = "UPDATE_FAILED"
 _DF = "DELETE_FAILED"
 _smithy = "smithy.api#output"
 _st = "status"
-_uA = "updatedAt"
 _smithya = "smithy.api#http"
 _t = "tags"
 _READY = "READY"
-_cA = "createdAt"
-_sQ = "smithy.api#httpQuery"
 _fR = "failureReason"
 _mR = "maxResults"
 _nT = "nextToken"
-_ERROR = "ERROR"
-_EQUALS = "EQUALS"
-_CONTAINS = "CONTAINS"
+_kKA = "kmsKeyArn"
 _pE = "privateEndpoint"
+_dU = "discoveryUrl"
 _pEO = "privateEndpointOverrides"
 _cCe = "certificateConfigurations"
 _v_ = ""
@@ -53,17 +45,121 @@ _cPAr = "credentialProviderArn"
 _cTr = "createdTime"
 _lUT = "lastUpdatedTime"
 _cP = "credentialProviders"
-_eIv = "evaluatorId"
-_ev = "evaluators"
-_op = "operator"
+_con = "configuration"
+_TE_ = "TOKEN_EXCHANGE"
+_gT = "grantType"
+_RS_ = "RS256"
+_sAi = "signingAlgorithm"
+_eED = "eventExpiryDuration"
+_memo = "memory"
+_na = "namespaces"
+_nTa = "namespaceTemplates"
+_mRS = "memoryRecordSchema"
+_ext = "extraction"
+_cons = "consolidation"
+_ref = "reflection"
+_tCr = "triggerConditions"
+_iCnv = "invocationConfiguration"
+_hCWS = "historicalContextWindowSize"
+_sMC = "selfManagedConfiguration"
+_rES = "recordExpirySpecification"
+_mERA = "memoryExecutionRoleArn"
+_mSe = "memoryStrategies"
+_nK = "namespaceKeys"
+_sDR = "streamDeliveryResources"
+_mIe = "memoryId"
+_mSI = "memoryStrategyId"
+_MSMC = "ModifySelfManagedConfiguration"
+_MSC = "ModifyStrategyConfiguration"
+_MMSI = "ModifyMemoryStrategyInput"
+_MMSL = "ModifyMemoryStrategiesList"
+_MMS = "ModifyMemoryStrategies"
+_aMS = "addMemoryStrategies"
+_mMS = "modifyMemoryStrategies"
+_dMS = "deleteMemoryStrategies"
+_UMI = "UpdateMemoryInput"
+_aIK = "addIndexedKeys"
+_UMO = "UpdateMemoryOutput"
+_UM = "UpdateMemory"
+_CPVT = "CredentialProviderVendorType"
+_GO = "GoogleOauth2"
+_GOi = "GithubOauth2"
+_SOl = "SlackOauth2"
+_SOa = "SalesforceOauth2"
+_MOi = "MicrosoftOauth2"
+_COu = "CustomOauth2"
+_AOt = "AtlassianOauth2"
+_LOi = "LinkedinOauth2"
+_XO = "XOauth2"
+_OO = "OktaOauth2"
+_OLO = "OneLoginOauth2"
+_POO = "PingOneOauth2"
+_FOa = "FacebookOauth2"
+_YO = "YandexOauth2"
+_RO = "RedditOauth2"
+_ZO = "ZoomOauth2"
+_TO = "TwitchOauth2"
+_SOp = "SpotifyOauth2"
+_DOr = "DropboxOauth2"
+_NO = "NotionOauth2"
+_HO = "HubspotOauth2"
+_CAO = "CyberArkOauth2"
+_FAO = "FusionAuthOauth2"
+_AOu = "Auth0Oauth2"
+_COo = "CognitoOauth2"
+_CIT = "ClientIdType"
+_DCST = "DefaultClientSecretType"
+_AOPCI = "AtlassianOauth2ProviderConfigInput"
 _cIl = "clientId"
 _cS = "clientSecret"
 _cSC = "clientSecretConfig"
 _cSS = "clientSecretSource"
+_CAMT = "ClientAuthenticationMethodType"
+_CSB = "CLIENT_SECRET_BASIC"
+_CSP = "CLIENT_SECRET_POST"
+_PKJ = "PRIVATE_KEY_JWT"
+_DCIT = "DefaultClientIdType"
+_AET = "AuthorizationEndpointType"
+_IUT = "IssuerUrlType"
+_RTe = "ResponseType"
+_RLT = "ResponseListType"
+_TET = "TokenEndpointType"
+_TAM = "TokenAuthMethod"
+_TEAMT = "TokenEndpointAuthMethodsType"
+_OASM = "Oauth2AuthorizationServerMetadata"
 _is = "issuer"
 _aE = "authorizationEndpoint"
 _tE = "tokenEndpoint"
+_rT = "responseTypes"
+_tEAM = "tokenEndpointAuthMethods"
+_DUT = "DiscoveryUrlType"
+_OD = "Oauth2Discovery"
+_aSMu = "authorizationServerMetadata"
+_OBOTEGTT = "OnBehalfOfTokenExchangeGrantTypeType"
+_JAG = "JWT_AUTHORIZATION_GRANT"
+_OBOCAM = "OnBehalfOfClientAuthenticationMethod"
+_NC_ = "NO_CLIENT"
+_OBOAC = "OnBehalfOfAuthenticationConfig"
 _cAM = "clientAuthenticationMethod"
+_STco = "ScopeType"
+_SLT = "ScopesListType"
+_TEGTCT = "TokenExchangeGrantTypeConfigType"
+_aTCc = "actorTokenContent"
+_aTS = "actorTokenScopes"
+_OBOTECT = "OnBehalfOfTokenExchangeConfigType"
+_tEGTC = "tokenExchangeGrantTypeConfig"
+_oBOAC = "onBehalfOfAuthenticationConfig"
+_KKST = "KmsKeySourceType"
+_PKS = "PrivateKeySource"
+_kKS = "kmsKeySource"
+_SAi = "SigningAlgorithm"
+_PS = "PS256"
+_ES__ = "ES256"
+_PKJC = "PrivateKeyJwtConfig"
+_pKS = "privateKeySource"
+_aHC = "additionalHeaderClaims"
+_aPC = "additionalPayloadClaims"
+_COPCI = "CustomOauth2ProviderConfigInput"
 _oD = "oauthDiscovery"
 _oBOTEC = "onBehalfOfTokenExchangeConfig"
 _pKJC = "privateKeyJwtConfig"
@@ -148,99 +244,374 @@ _LGNP = "LogGroupNamePrefix"
 _LGNPL = "LogGroupNamePrefixList"
 _LGN = "LogGroupName"
 _LGNL = "LogGroupNamesList"
-_SNe = "ServiceName"
-_SNL = "ServiceNamesList"
-_CWLIC = "CloudWatchLogsInputConfig"
-_lGN = "logGroupNames"
-_lGNP = "logGroupNamePrefixes"
-_sNe = "serviceNames"
-_DSC = "DataSourceConfig"
-_cWL = "cloudWatchLogs"
-_ECD = "EvaluationConfigDescription"
-_ER = "EvaluatorReference"
-_ELv = "EvaluatorList"
-_II = "InsightId"
-_I = "Insight"
-_iI = "insightId"
-_IL = "InsightList"
-_ECN = "EvaluationConfigName"
-_OLGN = "OptionalLogGroupName"
-_MN = "MetricsNamespace"
-_RDe = "ResultDestination"
-_DLG = "DEDICATED_LOG_GROUP"
-_SLG = "SOURCE_LOG_GROUP"
-_CWOC = "CloudWatchOutputConfig"
-_lGNo = "logGroupName"
-_mN = "metricsNamespace"
-_rDe = "resultDestination"
-_OC = "OutputConfig"
-_cWC = "cloudWatchConfig"
-_FOi = "FilterOperator"
-_E = "Equals"
-_NE = "NOT_EQUALS"
-_NEo = "NotEquals"
-_GT = "GREATER_THAN"
-_GTr = "GreaterThan"
-_LT = "LESS_THAN"
-_LTe = "LessThan"
-_GTOE = "GREATER_THAN_OR_EQUAL"
-_GTOEr = "GreaterThanOrEqual"
-_LTOE = "LESS_THAN_OR_EQUAL"
-_LTOEe = "LessThanOrEqual"
-_Cont = "Contains"
-_NC__ = "NOT_CONTAINS"
-_NCo = "NotContains"
-_FV = "FilterValue"
-_sVtr = "stringValue"
-_dVo = "doubleValue"
-_bVo = "booleanValue"
-_Fi = "Filter"
-_FL = "FilterList"
-_SPa = "SamplingPercentage"
-_SCa = "SamplingConfig"
-_sPa = "samplingPercentage"
-_SCes = "SessionConfig"
-_sTM = "sessionTimeoutMinutes"
-_R = "Rule"
-_sCa = "samplingConfig"
-_fil = "filters"
-_sCes = "sessionConfig"
-_COECI = "CreateOnlineEvaluationConfigInput"
-_cCOECR = "com.amazonaws.bedrockagentcorecontrol#CreateOnlineEvaluationConfigRequest"
-_oECN = "onlineEvaluationConfigName"
-_rul = "rule"
-_dSC = "dataSourceConfig"
-_insi = "insights"
-_cCl = "clusteringConfig"
-_oC = "outputConfig"
-_eERA = "evaluationExecutionRoleArn"
-_eOC = "enableOnCreate"
-_OEES = "OnlineEvaluationExecutionStatus"
-_OECA = "OnlineEvaluationConfigArn"
-_OECI = "OnlineEvaluationConfigId"
-_OECS = "OnlineEvaluationConfigStatus"
-_COECO = "CreateOnlineEvaluationConfigOutput"
-_cCOECRo = "com.amazonaws.bedrockagentcorecontrol#CreateOnlineEvaluationConfigResponse"
-_oECA = "onlineEvaluationConfigArn"
-_oECI = "onlineEvaluationConfigId"
-_eSx = "executionStatus"
-_COEC = "CreateOnlineEvaluationConfig"
-_DOECI = "DeleteOnlineEvaluationConfigInput"
-_cDOECR = "com.amazonaws.bedrockagentcorecontrol#DeleteOnlineEvaluationConfigRequest"
-_DOECO = "DeleteOnlineEvaluationConfigOutput"
-_cDOECRo = "com.amazonaws.bedrockagentcorecontrol#DeleteOnlineEvaluationConfigResponse"
-_DOEC = "DeleteOnlineEvaluationConfig"
-_GOECI = "GetOnlineEvaluationConfigInput"
-_cGOECR = "com.amazonaws.bedrockagentcorecontrol#GetOnlineEvaluationConfigRequest"
-_GOECO = "GetOnlineEvaluationConfigOutput"
-_cGOECRo = "com.amazonaws.bedrockagentcorecontrol#GetOnlineEvaluationConfigResponse"
-_GOEC = "GetOnlineEvaluationConfig"
-_LOECI = "ListOnlineEvaluationConfigsInput"
-_cLOECR = "com.amazonaws.bedrockagentcorecontrol#ListOnlineEvaluationConfigsRequest"
-_LOECO = "ListOnlineEvaluationConfigsOutput"
-_cLOECRo = "com.amazonaws.bedrockagentcorecontrol#ListOnlineEvaluationConfigsResponse"
-_oEC = "onlineEvaluationConfigs"
-_LOEC = "ListOnlineEvaluationConfigs"
+
+MODIFY_SELF_MANAGED_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _MSMC,
+    0,
+    (_tCr, _iCnv, _hCWS),
+    (
+        (lambda: schemas.TRIGGER_CONDITION_INPUT_LIST, 0),
+        (lambda: schemas.MODIFY_INVOCATION_CONFIGURATION_INPUT, 0),
+        (7, 0),
+    ),
+)
+
+MODIFY_STRATEGY_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _MSC,
+    0,
+    (_ext, _cons, _ref, _sMC),
+    (
+        (lambda: schemas.MODIFY_EXTRACTION_CONFIGURATION, 0),
+        (lambda: schemas.MODIFY_CONSOLIDATION_CONFIGURATION, 0),
+        (lambda: schemas.MODIFY_REFLECTION_CONFIGURATION, 0),
+        (MODIFY_SELF_MANAGED_CONFIGURATION, 0),
+    ),
+)
+
+MODIFY_MEMORY_STRATEGY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _MMSI,
+    0,
+    (_mSI, _d, _na, _nTa, _con, _mRS, _rES),
+    (
+        (3, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (lambda: schemas.NAMESPACES_LIST, 0),
+        (MODIFY_STRATEGY_CONFIGURATION, 0),
+        (lambda: schemas.MEMORY_RECORD_SCHEMA, 0),
+        (lambda: schemas.RECORD_EXPIRY_SPECIFICATION, 0),
+    ),
+)
+
+MODIFY_MEMORY_STRATEGIES_LIST: StaticSchema = (
+    16,
+    n0,
+    _MMSL,
+    0,
+    (_mem,),
+    ((MODIFY_MEMORY_STRATEGY_INPUT, 0),),
+)
+
+MODIFY_MEMORY_STRATEGIES: StaticSchema = (
+    18,
+    n0,
+    _MMS,
+    0,
+    (_aMS, _mMS, _dMS),
+    (
+        (lambda: schemas.MEMORY_STRATEGY_INPUT_LIST, 0),
+        (MODIFY_MEMORY_STRATEGIES_LIST, 0),
+        (lambda: schemas.DELETE_MEMORY_STRATEGIES_LIST, 0),
+    ),
+)
+
+UPDATE_MEMORY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _UMI,
+    {_smith: None},
+    (_cT, _mIe, _d, _eED, _mERA, _mSe, _aIK, _nK, _sDR),
+    (
+        (lambda: schemas.NON_EMPTY_STRING, 2),
+        (lambda: schemas.MEMORY_ID, 9),
+        (lambda: schemas.DESCRIPTION, 0),
+        (7, 0),
+        (lambda: schemas.ARN, 0),
+        (MODIFY_MEMORY_STRATEGIES, 0),
+        (lambda: schemas.INDEXED_KEYS_LIST, 0),
+        (lambda: schemas.NAMESPACE_KEYS_LIST, 0),
+        (lambda: schemas.STREAM_DELIVERY_RESOURCES, 0),
+    ),
+)
+
+UPDATE_MEMORY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _UMO,
+    {_smithy: None},
+    (_memo,),
+    ((lambda: schemas.MEMORY, 0),),
+)
+
+UPDATE_MEMORY: StaticOperationSchema = (
+    23,
+    n0,
+    _UM,
+    {
+        _smithya: MappingProxyType(
+            {"code": 202, "method": "PUT", "uri": "/memories/{memoryId}/update"}
+        )
+    },
+    UPDATE_MEMORY_INPUT,
+    UPDATE_MEMORY_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLED_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+CREDENTIAL_PROVIDER_VENDOR_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CPVT,
+    0,
+    (
+        _GO,
+        _GOi,
+        _SOl,
+        _SOa,
+        _MOi,
+        _COu,
+        _AOt,
+        _LOi,
+        _XO,
+        _OO,
+        _OLO,
+        _POO,
+        _FOa,
+        _YO,
+        _RO,
+        _ZO,
+        _TO,
+        _SOp,
+        _DOr,
+        _NO,
+        _HO,
+        _CAO,
+        _FAO,
+        _AOu,
+        _COo,
+    ),
+    (
+        (-1, {_sVm: _GO}),
+        (-1, {_sVm: _GOi}),
+        (-1, {_sVm: _SOl}),
+        (-1, {_sVm: _SOa}),
+        (-1, {_sVm: _MOi}),
+        (-1, {_sVm: _COu}),
+        (-1, {_sVm: _AOt}),
+        (-1, {_sVm: _LOi}),
+        (-1, {_sVm: _XO}),
+        (-1, {_sVm: _OO}),
+        (-1, {_sVm: _OLO}),
+        (-1, {_sVm: _POO}),
+        (-1, {_sVm: _FOa}),
+        (-1, {_sVm: _YO}),
+        (-1, {_sVm: _RO}),
+        (-1, {_sVm: _ZO}),
+        (-1, {_sVm: _TO}),
+        (-1, {_sVm: _SOp}),
+        (-1, {_sVm: _DOr}),
+        (-1, {_sVm: _NO}),
+        (-1, {_sVm: _HO}),
+        (-1, {_sVm: _CAO}),
+        (-1, {_sVm: _FAO}),
+        (-1, {_sVm: _AOu}),
+        (-1, {_sVm: _COo}),
+    ),
+)
+
+CLIENT_ID_TYPE: StaticSchema = (3, n0, _CIT, 0)
+
+DEFAULT_CLIENT_SECRET_TYPE: StaticSchema = (3, n0, _DCST, 4)
+
+ATLASSIAN_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
+    18,
+    n0,
+    _AOPCI,
+    0,
+    (_cIl, _cS, _cSC, _cSS),
+    (
+        (CLIENT_ID_TYPE, 1),
+        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (lambda: schemas.SECRET_REFERENCE, 0),
+        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
+    ),
+)
+
+CLIENT_AUTHENTICATION_METHOD_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CAMT,
+    0,
+    (_CSB, _CSP, _AIITJ, _PKJ),
+    ((-1, {_sVm: _CSB}), (-1, {_sVm: _CSP}), (-1, {_sVm: _AIITJ}), (-1, {_sVm: _PKJ})),
+)
+
+DEFAULT_CLIENT_ID_TYPE: StaticSchema = (3, n0, _DCIT, 0)
+
+AUTHORIZATION_ENDPOINT_TYPE: StaticSchema = (3, n0, _AET, 0)
+
+ISSUER_URL_TYPE: StaticSchema = (3, n0, _IUT, 0)
+
+RESPONSE_TYPE: StaticSchema = (3, n0, _RTe, 0)
+
+RESPONSE_LIST_TYPE: StaticSchema = (16, n0, _RLT, 0, (_mem,), ((RESPONSE_TYPE, 0),))
+
+TOKEN_ENDPOINT_TYPE: StaticSchema = (3, n0, _TET, 0)
+
+TOKEN_AUTH_METHOD: StaticSchema = (3, n0, _TAM, 0)
+
+TOKEN_ENDPOINT_AUTH_METHODS_TYPE: StaticSchema = (
+    16,
+    n0,
+    _TEAMT,
+    0,
+    (_mem,),
+    ((TOKEN_AUTH_METHOD, 0),),
+)
+
+OAUTH2_AUTHORIZATION_SERVER_METADATA: StaticSchema = (
+    18,
+    n0,
+    _OASM,
+    0,
+    (_is, _aE, _tE, _rT, _tEAM),
+    (
+        (ISSUER_URL_TYPE, 1),
+        (AUTHORIZATION_ENDPOINT_TYPE, 1),
+        (TOKEN_ENDPOINT_TYPE, 1),
+        (RESPONSE_LIST_TYPE, 0),
+        (TOKEN_ENDPOINT_AUTH_METHODS_TYPE, 0),
+    ),
+)
+
+DISCOVERY_URL_TYPE: StaticSchema = (3, n0, _DUT, 0)
+
+OAUTH2_DISCOVERY: StaticSchema = (
+    19,
+    n0,
+    _OD,
+    0,
+    (_dU, _aSMu),
+    ((DISCOVERY_URL_TYPE, 0), (OAUTH2_AUTHORIZATION_SERVER_METADATA, 0)),
+)
+
+ON_BEHALF_OF_TOKEN_EXCHANGE_GRANT_TYPE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _OBOTEGTT,
+    0,
+    (_TE_, _JAG),
+    ((-1, {_sVm: _TE_}), (-1, {_sVm: _JAG})),
+)
+
+ON_BEHALF_OF_CLIENT_AUTHENTICATION_METHOD: StaticSchema = (
+    14,
+    n0,
+    _OBOCAM,
+    0,
+    (_NC_,),
+    ((-1, {_sVm: _NC_}),),
+)
+
+ON_BEHALF_OF_AUTHENTICATION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _OBOAC,
+    0,
+    (_cAM,),
+    ((ON_BEHALF_OF_CLIENT_AUTHENTICATION_METHOD, 1),),
+)
+
+SCOPE_TYPE: StaticSchema = (3, n0, _STco, 0)
+
+SCOPES_LIST_TYPE: StaticSchema = (16, n0, _SLT, 0, (_mem,), ((SCOPE_TYPE, 0),))
+
+TOKEN_EXCHANGE_GRANT_TYPE_CONFIG_TYPE: StaticSchema = (
+    18,
+    n0,
+    _TEGTCT,
+    0,
+    (_aTCc, _aTS),
+    ((lambda: schemas.ACTOR_TOKEN_CONTENT_TYPE, 1), (SCOPES_LIST_TYPE, 0)),
+)
+
+ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG_TYPE: StaticSchema = (
+    18,
+    n0,
+    _OBOTECT,
+    0,
+    (_gT, _tEGTC, _oBOAC),
+    (
+        (ON_BEHALF_OF_TOKEN_EXCHANGE_GRANT_TYPE_TYPE, 1),
+        (TOKEN_EXCHANGE_GRANT_TYPE_CONFIG_TYPE, 0),
+        (ON_BEHALF_OF_AUTHENTICATION_CONFIG, 0),
+    ),
+)
+
+KMS_KEY_SOURCE_TYPE: StaticSchema = (
+    18,
+    n0,
+    _KKST,
+    0,
+    (_kKA,),
+    ((lambda: schemas.KMS_KEY_ARN, 1),),
+)
+
+PRIVATE_KEY_SOURCE: StaticSchema = (
+    19,
+    n0,
+    _PKS,
+    0,
+    (_kKS,),
+    ((KMS_KEY_SOURCE_TYPE, 0),),
+)
+
+SIGNING_ALGORITHM: StaticSchema = (
+    14,
+    n0,
+    _SAi,
+    0,
+    (_RS_, _PS, _ES__),
+    ((-1, {_sVm: _RS_}), (-1, {_sVm: _PS}), (-1, {_sVm: _ES__})),
+)
+
+PRIVATE_KEY_JWT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _PKJC,
+    0,
+    (_pKS, _sAi, _aHC, _aPC),
+    (
+        (PRIVATE_KEY_SOURCE, 0),
+        (SIGNING_ALGORITHM, 0),
+        (lambda: schemas.ADDITIONAL_CLAIMS, 0),
+        (lambda: schemas.ADDITIONAL_CLAIMS, 0),
+    ),
+)
+
+CUSTOM_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
+    18,
+    n0,
+    _COPCI,
+    0,
+    (_oD, _cIl, _cS, _cSC, _cSS, _oBOTEC, _cAM, _pKJC, _pE, _pEO, _cCe),
+    (
+        (OAUTH2_DISCOVERY, 1),
+        (DEFAULT_CLIENT_ID_TYPE, {_smi: _v_}),
+        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (lambda: schemas.SECRET_REFERENCE, 0),
+        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
+        (ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG_TYPE, 0),
+        (CLIENT_AUTHENTICATION_METHOD_TYPE, 0),
+        (PRIVATE_KEY_JWT_CONFIG, 0),
+        (lambda: schemas.PRIVATE_ENDPOINT, 0),
+        (lambda: schemas.PRIVATE_ENDPOINT_OVERRIDES, 0),
+        (lambda: schemas.CERTIFICATE_CONFIGURATION_LIST, 0),
+    ),
+)
 
 GITHUB_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     18,
@@ -249,8 +620,8 @@ GITHUB_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     0,
     (_cIl, _cS, _cSC, _cSS),
     (
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
-        (lambda: schemas.DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (CLIENT_ID_TYPE, 1),
+        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
         (lambda: schemas.SECRET_REFERENCE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
     ),
@@ -263,8 +634,8 @@ GOOGLE_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     0,
     (_cIl, _cS, _cSC, _cSS),
     (
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
-        (lambda: schemas.DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (CLIENT_ID_TYPE, 1),
+        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
         (lambda: schemas.SECRET_REFERENCE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
     ),
@@ -277,13 +648,13 @@ INCLUDED_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     0,
     (_cIl, _cS, _cSC, _cSS, _is, _aE, _tE),
     (
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
-        (lambda: schemas.DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (CLIENT_ID_TYPE, 1),
+        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
         (lambda: schemas.SECRET_REFERENCE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
-        (lambda: schemas.ISSUER_URL_TYPE, 0),
-        (lambda: schemas.AUTHORIZATION_ENDPOINT_TYPE, 0),
-        (lambda: schemas.TOKEN_ENDPOINT_TYPE, 0),
+        (ISSUER_URL_TYPE, 0),
+        (AUTHORIZATION_ENDPOINT_TYPE, 0),
+        (TOKEN_ENDPOINT_TYPE, 0),
     ),
 )
 
@@ -294,8 +665,8 @@ LINKEDIN_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     0,
     (_cIl, _cS, _cSC, _cSS),
     (
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
-        (lambda: schemas.DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (CLIENT_ID_TYPE, 1),
+        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
         (lambda: schemas.SECRET_REFERENCE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
     ),
@@ -310,8 +681,8 @@ MICROSOFT_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     0,
     (_cIl, _cS, _cSC, _cSS, _tIe),
     (
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
-        (lambda: schemas.DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (CLIENT_ID_TYPE, 1),
+        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
         (lambda: schemas.SECRET_REFERENCE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
         (TENANT_ID_TYPE, 0),
@@ -325,8 +696,8 @@ SALESFORCE_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     0,
     (_cIl, _cS, _cSC, _cSS),
     (
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
-        (lambda: schemas.DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (CLIENT_ID_TYPE, 1),
+        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
         (lambda: schemas.SECRET_REFERENCE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
     ),
@@ -339,8 +710,8 @@ SLACK_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     0,
     (_cIl, _cS, _cSC, _cSS),
     (
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
-        (lambda: schemas.DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (CLIENT_ID_TYPE, 1),
+        (DEFAULT_CLIENT_SECRET_TYPE, {_smi: _v_}),
         (lambda: schemas.SECRET_REFERENCE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
     ),
@@ -353,13 +724,13 @@ OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     0,
     (_cOPC, _gOPC, _gOPCi, _sOPC, _sOPCa, _mOPC, _aOPC, _lOPC, _iOPC),
     (
-        (lambda: schemas.CUSTOM_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
+        (CUSTOM_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
         (GOOGLE_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
         (GITHUB_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
         (SLACK_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
         (SALESFORCE_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
         (MICROSOFT_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
-        (lambda: schemas.ATLASSIAN_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
+        (ATLASSIAN_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
         (LINKEDIN_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
         (INCLUDED_OAUTH2_PROVIDER_CONFIG_INPUT, 0),
     ),
@@ -373,7 +744,7 @@ CREATE_OAUTH2_CREDENTIAL_PROVIDER_INPUT: StaticSchema = (
     (_n, _cPVr, _oPCI, _t),
     (
         (lambda: schemas.CREDENTIAL_PROVIDER_NAME, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
+        (CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
         (OAUTH2_PROVIDER_CONFIG_INPUT, 1),
         (lambda: schemas.TAGS_MAP, 0),
     ),
@@ -435,7 +806,7 @@ ATLASSIAN_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     _AOPCO,
     0,
     (_oD, _cIl),
-    ((lambda: schemas.OAUTH2_DISCOVERY, 1), (lambda: schemas.CLIENT_ID_TYPE, 0)),
+    ((OAUTH2_DISCOVERY, 1), (CLIENT_ID_TYPE, 0)),
 )
 
 CUSTOM_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
@@ -445,14 +816,14 @@ CUSTOM_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     0,
     (_oD, _cIl, _oBOTEC, _cAM, _pE, _pEO, _cCe, _pKJC),
     (
-        (lambda: schemas.OAUTH2_DISCOVERY, 1),
-        (lambda: schemas.CLIENT_ID_TYPE, 0),
-        (lambda: schemas.ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG_TYPE, 0),
-        (lambda: schemas.CLIENT_AUTHENTICATION_METHOD_TYPE, 0),
+        (OAUTH2_DISCOVERY, 1),
+        (CLIENT_ID_TYPE, 0),
+        (ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG_TYPE, 0),
+        (CLIENT_AUTHENTICATION_METHOD_TYPE, 0),
         (lambda: schemas.PRIVATE_ENDPOINT, 0),
         (lambda: schemas.PRIVATE_ENDPOINT_OVERRIDES, 0),
         (lambda: schemas.CERTIFICATE_CONFIGURATION_LIST, 0),
-        (lambda: schemas.PRIVATE_KEY_JWT_CONFIG, 0),
+        (PRIVATE_KEY_JWT_CONFIG, 0),
     ),
 )
 
@@ -462,7 +833,7 @@ GITHUB_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     _GOPCO,
     0,
     (_oD, _cIl),
-    ((lambda: schemas.OAUTH2_DISCOVERY, 1), (lambda: schemas.CLIENT_ID_TYPE, 0)),
+    ((OAUTH2_DISCOVERY, 1), (CLIENT_ID_TYPE, 0)),
 )
 
 GOOGLE_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
@@ -471,7 +842,7 @@ GOOGLE_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     _GOPCOo,
     0,
     (_oD, _cIl),
-    ((lambda: schemas.OAUTH2_DISCOVERY, 1), (lambda: schemas.CLIENT_ID_TYPE, 0)),
+    ((OAUTH2_DISCOVERY, 1), (CLIENT_ID_TYPE, 0)),
 )
 
 INCLUDED_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
@@ -480,7 +851,7 @@ INCLUDED_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     _IOPCO,
     0,
     (_oD, _cIl),
-    ((lambda: schemas.OAUTH2_DISCOVERY, 1), (lambda: schemas.CLIENT_ID_TYPE, 0)),
+    ((OAUTH2_DISCOVERY, 1), (CLIENT_ID_TYPE, 0)),
 )
 
 LINKEDIN_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
@@ -489,7 +860,7 @@ LINKEDIN_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     _LOPCO,
     0,
     (_oD, _cIl),
-    ((lambda: schemas.OAUTH2_DISCOVERY, 1), (lambda: schemas.CLIENT_ID_TYPE, 0)),
+    ((OAUTH2_DISCOVERY, 1), (CLIENT_ID_TYPE, 0)),
 )
 
 MICROSOFT_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
@@ -498,7 +869,7 @@ MICROSOFT_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     _MOPCO,
     0,
     (_oD, _cIl),
-    ((lambda: schemas.OAUTH2_DISCOVERY, 1), (lambda: schemas.CLIENT_ID_TYPE, 0)),
+    ((OAUTH2_DISCOVERY, 1), (CLIENT_ID_TYPE, 0)),
 )
 
 SALESFORCE_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
@@ -507,7 +878,7 @@ SALESFORCE_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     _SOPCO,
     0,
     (_oD, _cIl),
-    ((lambda: schemas.OAUTH2_DISCOVERY, 1), (lambda: schemas.CLIENT_ID_TYPE, 0)),
+    ((OAUTH2_DISCOVERY, 1), (CLIENT_ID_TYPE, 0)),
 )
 
 SLACK_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
@@ -516,7 +887,7 @@ SLACK_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     _SOPCOl,
     0,
     (_oD, _cIl),
-    ((lambda: schemas.OAUTH2_DISCOVERY, 1), (lambda: schemas.CLIENT_ID_TYPE, 0)),
+    ((OAUTH2_DISCOVERY, 1), (CLIENT_ID_TYPE, 0)),
 )
 
 OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
@@ -618,7 +989,7 @@ GET_OAUTH2_CREDENTIAL_PROVIDER_OUTPUT: StaticSchema = (
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
         (lambda: schemas.CREDENTIAL_PROVIDER_NAME, 1),
         (CREDENTIAL_PROVIDER_ARN_TYPE, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
+        (CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
         (3, 0),
         (OAUTH2_PROVIDER_CONFIG_OUTPUT, 1),
         (4, 1),
@@ -697,7 +1068,7 @@ OAUTH2_CREDENTIAL_PROVIDER_ITEM: StaticSchema = (
     (_n, _cPVr, _cPAr, _cTr, _lUT),
     (
         (lambda: schemas.CREDENTIAL_PROVIDER_NAME, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
+        (CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
         (CREDENTIAL_PROVIDER_ARN_TYPE, 1),
         (4, 1),
         (4, 1),
@@ -721,7 +1092,7 @@ UPDATE_OAUTH2_CREDENTIAL_PROVIDER_INPUT: StaticSchema = (
     (_n, _cPVr, _oPCI),
     (
         (lambda: schemas.CREDENTIAL_PROVIDER_NAME, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
+        (CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
         (OAUTH2_PROVIDER_CONFIG_INPUT, 1),
     ),
 )
@@ -737,7 +1108,7 @@ UPDATE_OAUTH2_CREDENTIAL_PROVIDER_OUTPUT: StaticSchema = (
         (lambda: schemas.SECRET_JSON_KEY_TYPE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
         (lambda: schemas.CREDENTIAL_PROVIDER_NAME, 1),
-        (lambda: schemas.CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
+        (CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
         (CREDENTIAL_PROVIDER_ARN_TYPE, 1),
         (3, 0),
         (OAUTH2_PROVIDER_CONFIG_OUTPUT, 1),
@@ -813,387 +1184,3 @@ LOG_GROUP_NAME_PREFIX_LIST: StaticSchema = (
 LOG_GROUP_NAME: StaticSchema = (3, n0, _LGN, 0)
 
 LOG_GROUP_NAMES_LIST: StaticSchema = (16, n0, _LGNL, 0, (_mem,), ((LOG_GROUP_NAME, 0),))
-
-SERVICE_NAME: StaticSchema = (3, n0, _SNe, 0)
-
-SERVICE_NAMES_LIST: StaticSchema = (16, n0, _SNL, 0, (_mem,), ((SERVICE_NAME, 0),))
-
-CLOUD_WATCH_LOGS_INPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CWLIC,
-    0,
-    (_lGN, _lGNP, _sNe),
-    (
-        (LOG_GROUP_NAMES_LIST, {_smi: ()}),
-        (LOG_GROUP_NAME_PREFIX_LIST, 0),
-        (SERVICE_NAMES_LIST, 1),
-    ),
-)
-
-DATA_SOURCE_CONFIG: StaticSchema = (
-    19,
-    n0,
-    _DSC,
-    0,
-    (_cWL,),
-    ((CLOUD_WATCH_LOGS_INPUT_CONFIG, 0),),
-)
-
-EVALUATION_CONFIG_DESCRIPTION: StaticSchema = (3, n0, _ECD, 4)
-
-EVALUATOR_REFERENCE: StaticSchema = (
-    19,
-    n0,
-    _ER,
-    0,
-    (_eIv,),
-    ((lambda: schemas.EVALUATOR_ID, 0),),
-)
-
-EVALUATOR_LIST: StaticSchema = (16, n0, _ELv, 0, (_mem,), ((EVALUATOR_REFERENCE, 0),))
-
-INSIGHT_ID: StaticSchema = (3, n0, _II, 0)
-
-INSIGHT: StaticSchema = (18, n0, _I, 0, (_iI,), ((INSIGHT_ID, 1),))
-
-INSIGHT_LIST: StaticSchema = (16, n0, _IL, 0, (_mem,), ((INSIGHT, 0),))
-
-EVALUATION_CONFIG_NAME: StaticSchema = (3, n0, _ECN, 0)
-
-OPTIONAL_LOG_GROUP_NAME: StaticSchema = (3, n0, _OLGN, 0)
-
-METRICS_NAMESPACE: StaticSchema = (3, n0, _MN, 0)
-
-RESULT_DESTINATION: StaticSchema = (
-    14,
-    n0,
-    _RDe,
-    0,
-    (_DLG, _SLG),
-    ((-1, {_sVm: _DLG}), (-1, {_sVm: _SLG})),
-)
-
-CLOUD_WATCH_OUTPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CWOC,
-    0,
-    (_lGNo, _mN, _rDe),
-    (
-        (OPTIONAL_LOG_GROUP_NAME, {_smi: _v_}),
-        (METRICS_NAMESPACE, 0),
-        (RESULT_DESTINATION, {_smi: _DLG}),
-    ),
-)
-
-OUTPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _OC,
-    0,
-    (_cWC,),
-    ((CLOUD_WATCH_OUTPUT_CONFIG, 1),),
-)
-
-FILTER_OPERATOR: StaticSchema = (
-    14,
-    n0,
-    _FOi,
-    0,
-    (_EQUALS, _NE, _GT, _LT, _GTOE, _LTOE, _CONTAINS, _NC__),
-    (
-        (-1, {_sVm: _E}),
-        (-1, {_sVm: _NEo}),
-        (-1, {_sVm: _GTr}),
-        (-1, {_sVm: _LTe}),
-        (-1, {_sVm: _GTOEr}),
-        (-1, {_sVm: _LTOEe}),
-        (-1, {_sVm: _Cont}),
-        (-1, {_sVm: _NCo}),
-    ),
-)
-
-FILTER_VALUE: StaticSchema = (
-    19,
-    n0,
-    _FV,
-    0,
-    (_sVtr, _dVo, _bVo),
-    ((3, 0), (10, 0), (2, 0)),
-)
-
-FILTER: StaticSchema = (
-    18,
-    n0,
-    _Fi,
-    0,
-    (_k, _op, _v),
-    ((3, 1), (FILTER_OPERATOR, 1), (FILTER_VALUE, 1)),
-)
-
-FILTER_LIST: StaticSchema = (16, n0, _FL, 0, (_mem,), ((FILTER, 0),))
-
-SAMPLING_PERCENTAGE: StaticSchema = (10, n0, _SPa, 0)
-
-SAMPLING_CONFIG: StaticSchema = (18, n0, _SCa, 0, (_sPa,), ((SAMPLING_PERCENTAGE, 1),))
-
-SESSION_CONFIG: StaticSchema = (18, n0, _SCes, 0, (_sTM,), ((7, 1),))
-
-RULE: StaticSchema = (
-    18,
-    n0,
-    _R,
-    0,
-    (_sCa, _fil, _sCes),
-    ((SAMPLING_CONFIG, 1), (FILTER_LIST, 0), (SESSION_CONFIG, 0)),
-)
-
-CREATE_ONLINE_EVALUATION_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _COECI,
-    {_sSI: _cCOECR, _smith: None},
-    (_cT, _oECN, _d, _rul, _dSC, _ev, _insi, _cCl, _oC, _eERA, _eOC, _t),
-    (
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (EVALUATION_CONFIG_NAME, 1),
-        (EVALUATION_CONFIG_DESCRIPTION, 0),
-        (RULE, 1),
-        (DATA_SOURCE_CONFIG, 1),
-        (EVALUATOR_LIST, 0),
-        (INSIGHT_LIST, 0),
-        (CLUSTERING_CONFIG, 0),
-        (OUTPUT_CONFIG, 0),
-        (lambda: schemas.ROLE_ARN, 1),
-        (2, 1),
-        (lambda: schemas.TAGS_MAP, 0),
-    ),
-)
-
-CREATE_ONLINE_EVALUATION_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _COECO,
-    {_sSI: _cCOECRo, _smithy: None},
-    (_oECA, _oECI, _cA, _oC, _st, _eSx, _fR),
-    (
-        (lambda: ONLINE_EVALUATION_CONFIG_ARN, 1),
-        (lambda: ONLINE_EVALUATION_CONFIG_ID, 1),
-        (4, 1),
-        (OUTPUT_CONFIG, 0),
-        (lambda: ONLINE_EVALUATION_CONFIG_STATUS, 1),
-        (lambda: ONLINE_EVALUATION_EXECUTION_STATUS, 1),
-        (3, 0),
-    ),
-)
-
-CREATE_ONLINE_EVALUATION_CONFIG: StaticOperationSchema = (
-    23,
-    n0,
-    _COEC,
-    {
-        _smithya: MappingProxyType(
-            {"method": "POST", "uri": "/online-evaluation-configs/create", "code": 202}
-        )
-    },
-    CREATE_ONLINE_EVALUATION_CONFIG_INPUT,
-    CREATE_ONLINE_EVALUATION_CONFIG_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-ONLINE_EVALUATION_EXECUTION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _OEES,
-    0,
-    (_ENABLED, _DISABLED),
-    ((-1, {_sVm: _ENABLED}), (-1, {_sVm: _DISABLED})),
-)
-
-ONLINE_EVALUATION_CONFIG_ARN: StaticSchema = (3, n0, _OECA, 0)
-
-ONLINE_EVALUATION_CONFIG_ID: StaticSchema = (3, n0, _OECI, 0)
-
-ONLINE_EVALUATION_CONFIG_STATUS: StaticSchema = (
-    14,
-    n0,
-    _OECS,
-    0,
-    (_ACTIVE, _CREATING, _CF, _UPDATING, _UF, _DELETING, _ERROR),
-    (
-        (-1, {_sVm: _ACTIVE}),
-        (-1, {_sVm: _CREATING}),
-        (-1, {_sVm: _CF}),
-        (-1, {_sVm: _UPDATING}),
-        (-1, {_sVm: _UF}),
-        (-1, {_sVm: _DELETING}),
-        (-1, {_sVm: _ERROR}),
-    ),
-)
-
-DELETE_ONLINE_EVALUATION_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DOECI,
-    {_sSI: _cDOECR, _smith: None},
-    (_oECI,),
-    ((ONLINE_EVALUATION_CONFIG_ID, 9),),
-)
-
-DELETE_ONLINE_EVALUATION_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DOECO,
-    {_sSI: _cDOECRo, _smithy: None},
-    (_oECA, _oECI, _st),
-    (
-        (ONLINE_EVALUATION_CONFIG_ARN, 1),
-        (ONLINE_EVALUATION_CONFIG_ID, 1),
-        (ONLINE_EVALUATION_CONFIG_STATUS, 1),
-    ),
-)
-
-DELETE_ONLINE_EVALUATION_CONFIG: StaticOperationSchema = (
-    23,
-    n0,
-    _DOEC,
-    {
-        _smithya: MappingProxyType(
-            {
-                "method": "DELETE",
-                "uri": "/online-evaluation-configs/{onlineEvaluationConfigId}",
-                "code": 202,
-            }
-        )
-    },
-    DELETE_ONLINE_EVALUATION_CONFIG_INPUT,
-    DELETE_ONLINE_EVALUATION_CONFIG_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GET_ONLINE_EVALUATION_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GOECI,
-    {_sSI: _cGOECR, _smith: None},
-    (_oECI,),
-    ((ONLINE_EVALUATION_CONFIG_ID, 9),),
-)
-
-GET_ONLINE_EVALUATION_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GOECO,
-    {_sSI: _cGOECRo, _smithy: None},
-    (
-        _oECA,
-        _oECI,
-        _oECN,
-        _d,
-        _rul,
-        _dSC,
-        _ev,
-        _insi,
-        _cCl,
-        _oC,
-        _eERA,
-        _st,
-        _eSx,
-        _cA,
-        _uA,
-        _fR,
-    ),
-    (
-        (ONLINE_EVALUATION_CONFIG_ARN, 1),
-        (ONLINE_EVALUATION_CONFIG_ID, 1),
-        (EVALUATION_CONFIG_NAME, 1),
-        (EVALUATION_CONFIG_DESCRIPTION, 0),
-        (RULE, 1),
-        (DATA_SOURCE_CONFIG, 1),
-        (EVALUATOR_LIST, {_smi: ()}),
-        (INSIGHT_LIST, 0),
-        (CLUSTERING_CONFIG, 0),
-        (OUTPUT_CONFIG, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (ONLINE_EVALUATION_CONFIG_STATUS, 1),
-        (ONLINE_EVALUATION_EXECUTION_STATUS, 1),
-        (4, 1),
-        (4, 1),
-        (3, 0),
-    ),
-)
-
-GET_ONLINE_EVALUATION_CONFIG: StaticOperationSchema = (
-    23,
-    n0,
-    _GOEC,
-    {
-        _smithya: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/online-evaluation-configs/{onlineEvaluationConfigId}",
-            }
-        )
-    },
-    GET_ONLINE_EVALUATION_CONFIG_INPUT,
-    GET_ONLINE_EVALUATION_CONFIG_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-LIST_ONLINE_EVALUATION_CONFIGS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LOECI,
-    {_sSI: _cLOECR, _smith: None},
-    (_nT, _mR),
-    ((3, {_sQ: _nT}), (7, {_sQ: _mR})),
-)
-
-LIST_ONLINE_EVALUATION_CONFIGS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LOECO,
-    {_sSI: _cLOECRo, _smithy: None},
-    (_oEC, _nT),
-    ((lambda: schemas.ONLINE_EVALUATION_CONFIG_SUMMARY_LIST, 1), (3, 0)),
-)
-
-LIST_ONLINE_EVALUATION_CONFIGS: StaticOperationSchema = (
-    23,
-    n0,
-    _LOEC,
-    {
-        _smithya: MappingProxyType(
-            {"method": "POST", "uri": "/online-evaluation-configs"}
-        )
-    },
-    LIST_ONLINE_EVALUATION_CONFIGS_INPUT,
-    LIST_ONLINE_EVALUATION_CONFIGS_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)

@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Required, TypedDict
 
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -104,12 +104,12 @@ class AcceptAdministratorInvitationInputDict(TypedDict, total=False):
 
     detector_id: Required[str]
     """The unique ID of the detector of the GuardDuty member account."""
-    administrator_id: Required[str]
+    administrator_id: str | None
     """
     The account ID of the GuardDuty administrator account whose invitation
     you're accepting.
     """
-    invitation_id: Required[str]
+    invitation_id: str | None
     """
     The value that is used to validate the administrator account to the
     member account.
@@ -163,12 +163,12 @@ class AcceptInvitationInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    master_id: Required[str]
+    master_id: str | None
     """
     The account ID of the GuardDuty administrator account whose invitation
     you're accepting.
     """
-    invitation_id: Required[str]
+    invitation_id: str | None
     """
     The value that is used to validate the administrator account to the
     member account.
@@ -210,12 +210,12 @@ class AccessDeniedException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The error type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -323,9 +323,9 @@ class AccountDetail(_SerdeShape):
 class AccountDetailDict(TypedDict, total=False):
     """Dictionary form of `AccountDetail`."""
 
-    account_id: Required[str]
+    account_id: str | None
     """The member account ID."""
-    email: Required[str]
+    email: str | None
     """
     The email address of the member account. The following list includes the
     rules for a valid email address:
@@ -774,7 +774,7 @@ class ArchiveFindingsInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    finding_ids: Required[_collections_abc_Sequence[str]]
+    finding_ids: _collections_abc_Sequence[str] | None
     """The IDs of the findings that you want to archive."""
 
 @dataclass(kw_only=True)
@@ -960,12 +960,12 @@ class BadRequestException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The error type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1360,12 +1360,12 @@ class ConflictException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The error type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1888,9 +1888,9 @@ class CreateCustomDetectionRuleAssociationInput(_SerdeShape):
 class CreateCustomDetectionRuleAssociationInputDict(TypedDict, total=False):
     """Dictionary form of `CreateCustomDetectionRuleAssociationInput`."""
 
-    rule_id: Required[str]
+    rule_id: str | None
     """The unique identifier for the custom detection rule."""
-    mode: Required[str]
+    mode: str | None
     """The rule execution mode. Valid values: `LIVE` | `DRY_RUN`."""
     client_token: str | None
     """
@@ -1951,9 +1951,9 @@ class CreateCustomDetectionRuleOrgConfigurationInput(_SerdeShape):
 class CreateCustomDetectionRuleOrgConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `CreateCustomDetectionRuleOrgConfigurationInput`."""
 
-    rule_id: Required[str]
+    rule_id: str | None
     """The unique identifier for the custom detection rule."""
-    mode: Required[str]
+    mode: str | None
     """
     The execution mode of the organization configuration. Valid values:
     `LIVE` | `DRY_RUN`.
@@ -2019,7 +2019,7 @@ class CreateDetectorInput(_SerdeShape):
 class CreateDetectorInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDetectorInput`."""
 
-    enable: Required[bool]
+    enable: bool | None
     """A Boolean value that specifies whether the detector is to be enabled."""
     client_token: str | None
     """
@@ -3449,7 +3449,7 @@ class CreateFilterInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    name: Required[str]
+    name: str | None
     """
     The name of the filter. Valid characters include period (.), underscore
     (_), dash (-), and alphanumeric characters. A whitespace is considered
@@ -3476,7 +3476,7 @@ class CreateFilterInputDict(TypedDict, total=False):
     Also specifies the order in which this filter is applied to the
     findings.
     """
-    finding_criteria: Required[FindingCriteria | FindingCriteriaDict]
+    finding_criteria: FindingCriteria | FindingCriteriaDict | None
     """
     Represents the criteria to be used in the filter for querying findings.
     The following fields are available for filtering:
@@ -4862,7 +4862,7 @@ class CreateInvestigationInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    trigger_prompt: Required[str]
+    trigger_prompt: str | None
     """
     A natural-language description of what to investigate. For example:
 
@@ -4950,18 +4950,18 @@ class CreateIPSetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    name: Required[str]
+    name: str | None
     """
     The user-friendly name to identify the IPSet.
 
     Allowed characters are alphanumeric, whitespace, dash (-), and
     underscores (_).
     """
-    format: Required[str]
+    format: str | None
     """The format of the file that contains the IPSet."""
-    location: Required[str]
+    location: str | None
     """The URI of the file that contains the IPSet."""
-    activate: Required[bool]
+    activate: bool | None
     """
     A Boolean value that indicates whether GuardDuty is to start using the
     uploaded IPSet.
@@ -5032,12 +5032,12 @@ class CreateMalwareProtectionPlanInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    role: Required[str]
+    role: str | None
     """
     Amazon Resource Name (ARN) of the IAM role that has the permissions to
     scan and add tags to the associated protected resource.
     """
-    protected_resource: Required[CreateProtectedResource | CreateProtectedResourceDict]
+    protected_resource: CreateProtectedResource | CreateProtectedResourceDict | None
     """
     Information about the protected resource that is associated with the
     created Malware Protection plan. Presently, `S3Bucket` is the only
@@ -5101,9 +5101,7 @@ class CreateMembersInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    account_details: Required[
-        _collections_abc_Sequence[AccountDetail | AccountDetailDict]
-    ]
+    account_details: _collections_abc_Sequence[AccountDetail | AccountDetailDict] | None
     """
     A list of account ID and email address pairs of the accounts that you
     want to associate with the GuardDuty administrator account.
@@ -5189,12 +5187,12 @@ class CreatePublishingDestinationInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    destination_type: Required[str]
+    destination_type: str | None
     """
     The type of resource for the publishing destination. Currently only
     Amazon S3 buckets are supported.
     """
-    destination_properties: Required[DestinationProperties | DestinationPropertiesDict]
+    destination_properties: DestinationProperties | DestinationPropertiesDict | None
     """
     The properties of the publishing destination, including the ARNs for the
     destination and the KMS key used for encryption.
@@ -5354,16 +5352,16 @@ class CreateThreatEntitySetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    name: Required[str]
+    name: str | None
     """
     A user-friendly name to identify the threat entity set.
 
     The name of your list can include lowercase letters, uppercase letters,
     numbers, dash (-), and underscore (_).
     """
-    format: Required[str]
+    format: str | None
     """The format of the file that contains the threat entity set."""
-    location: Required[str]
+    location: str | None
     """
     The URI of the file that contains the threat entity set. The format of
     the `Location` URL must be a valid Amazon S3 URL format. Invalid URL
@@ -5379,7 +5377,7 @@ class CreateThreatEntitySetInputDict(TypedDict, total=False):
     The Amazon Web Services account ID that owns the Amazon S3 bucket
     specified in the **location** parameter.
     """
-    activate: Required[bool]
+    activate: bool | None
     """
     A boolean value that indicates whether GuardDuty should start using the
     uploaded threat entity set to generate findings.
@@ -5466,17 +5464,17 @@ class CreateThreatIntelSetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    name: Required[str]
+    name: str | None
     """
     A user-friendly ThreatIntelSet name displayed in all findings that are
     generated by activity that involves IP addresses included in this
     ThreatIntelSet.
     """
-    format: Required[str]
+    format: str | None
     """The format of the file that contains the ThreatIntelSet."""
-    location: Required[str]
+    location: str | None
     """The URI of the file that contains the ThreatIntelSet."""
-    activate: Required[bool]
+    activate: bool | None
     """
     A Boolean value that indicates whether GuardDuty is to start using the
     uploaded ThreatIntelSet.
@@ -5575,16 +5573,16 @@ class CreateTrustedEntitySetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    name: Required[str]
+    name: str | None
     """
     A user-friendly name to identify the trusted entity set.
 
     The name of your list can include lowercase letters, uppercase letters,
     numbers, dash (-), and underscore (_).
     """
-    format: Required[str]
+    format: str | None
     """The format of the file that contains the trusted entity set."""
-    location: Required[str]
+    location: str | None
     """
     The URI of the file that contains the threat entity set. The format of
     the `Location` URL must be a valid Amazon S3 URL format. Invalid URL
@@ -5600,7 +5598,7 @@ class CreateTrustedEntitySetInputDict(TypedDict, total=False):
     The Amazon Web Services account ID that owns the Amazon S3 bucket
     specified in the **location** parameter.
     """
-    activate: Required[bool]
+    activate: bool | None
     """
     A boolean value that indicates whether GuardDuty is to start using the
     uploaded trusted entity set.
@@ -5784,7 +5782,7 @@ class DeclineInvitationsInput(_SerdeShape):
 class DeclineInvitationsInputDict(TypedDict, total=False):
     """Dictionary form of `DeclineInvitationsInput`."""
 
-    account_ids: Required[_collections_abc_Sequence[str]]
+    account_ids: _collections_abc_Sequence[str] | None
     """
     A list of account IDs of the Amazon Web Services accounts that sent
     invitations to the current member account that you want to decline
@@ -5878,7 +5876,7 @@ class DeleteCustomDetectionRuleOrgConfigurationInputDict(TypedDict, total=False)
 
     rule_id: Required[str]
     """The unique identifier for the custom detection rule."""
-    mode: Required[str]
+    mode: str | None
     """
     The execution mode of the organization configuration to delete. Valid
     values: `LIVE` | `DRY_RUN`.
@@ -5992,7 +5990,7 @@ class DeleteInvitationsInput(_SerdeShape):
 class DeleteInvitationsInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteInvitationsInput`."""
 
-    account_ids: Required[_collections_abc_Sequence[str]]
+    account_ids: _collections_abc_Sequence[str] | None
     """
     A list of account IDs of the Amazon Web Services accounts that sent
     invitations to the current member account that you want to delete
@@ -6044,7 +6042,7 @@ class DeleteIPSetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    ip_set_id: Required[str]
+    ip_set_id: str | None
     """The unique ID of the IPSet to delete."""
 
 @dataclass(kw_only=True)
@@ -6069,7 +6067,7 @@ class DeleteMalwareProtectionPlanInput(_SerdeShape):
 class DeleteMalwareProtectionPlanInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteMalwareProtectionPlanInput`."""
 
-    malware_protection_plan_id: Required[str]
+    malware_protection_plan_id: str | None
     """A unique identifier associated with Malware Protection plan resource."""
 
 @dataclass(kw_only=True)
@@ -6117,7 +6115,7 @@ class DeleteMembersInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    account_ids: Required[_collections_abc_Sequence[str]]
+    account_ids: _collections_abc_Sequence[str] | None
     """
     A list of account IDs of the GuardDuty member accounts that you want to
     delete.
@@ -6215,7 +6213,7 @@ class DeleteThreatEntitySetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    threat_entity_set_id: Required[str]
+    threat_entity_set_id: str | None
     """
     The unique ID that helps GuardDuty identify which threat entity set
     needs to be deleted.
@@ -6813,9 +6811,9 @@ class DetectionRuleFilter(_SerdeShape):
 class DetectionRuleFilterDict(TypedDict, total=False):
     """Dictionary form of `DetectionRuleFilter`."""
 
-    name: Required[str]
+    name: str | None
     """The name of the field to filter by."""
-    values: Required[_collections_abc_Sequence[str]]
+    values: _collections_abc_Sequence[str] | None
     """The values to match against the specified filter name."""
     condition: str | None
     """
@@ -7076,7 +7074,7 @@ class DisableOrganizationAdminAccountInput(_SerdeShape):
 class DisableOrganizationAdminAccountInputDict(TypedDict, total=False):
     """Dictionary form of `DisableOrganizationAdminAccountInput`."""
 
-    admin_account_id: Required[str]
+    admin_account_id: str | None
     """
     The Amazon Web Services Account ID for the organizations account to be
     disabled as a GuardDuty delegated administrator.
@@ -7167,7 +7165,7 @@ class DisassociateMembersInputDict(TypedDict, total=False):
     The unique ID of the detector of the GuardDuty account whose members you
     want to disassociate from the administrator account.
     """
-    account_ids: Required[_collections_abc_Sequence[str]]
+    account_ids: _collections_abc_Sequence[str] | None
     """
     A list of account IDs of the GuardDuty member accounts that you want to
     disassociate from the administrator account.
@@ -7616,7 +7614,7 @@ class EnableOrganizationAdminAccountInput(_SerdeShape):
 class EnableOrganizationAdminAccountInputDict(TypedDict, total=False):
     """Dictionary form of `EnableOrganizationAdminAccountInput`."""
 
-    admin_account_id: Required[str]
+    admin_account_id: str | None
     """
     The Amazon Web Services account ID for the organization account to be
     enabled as a GuardDuty delegated administrator.

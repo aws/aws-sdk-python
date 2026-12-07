@@ -61,14 +61,22 @@ if TYPE_CHECKING:
         GetAccessKeyInfoOutput,
         GetCallerIdentityInput,
         GetCallerIdentityOutput,
+        GetCertificateInput,
+        GetCertificateOutput,
         GetDelegatedAccessTokenInput,
         GetDelegatedAccessTokenOutput,
         GetFederationTokenInput,
         GetFederationTokenOutput,
+        GetScopedCredentialsInput,
+        GetScopedCredentialsOutput,
         GetSessionTokenInput,
         GetSessionTokenOutput,
+        GetTrustBundlesInput,
+        GetTrustBundlesOutput,
         GetWebIdentityTokenInput,
         GetWebIdentityTokenOutput,
+        IssueWorkloadIdentityContextInput,
+        IssueWorkloadIdentityContextOutput,
     )
 
     _ServiceInterceptor = Union[
@@ -83,12 +91,21 @@ if TYPE_CHECKING:
         ],
         Interceptor[GetAccessKeyInfoInput, GetAccessKeyInfoOutput, Any, Any],
         Interceptor[GetCallerIdentityInput, GetCallerIdentityOutput, Any, Any],
+        Interceptor[GetCertificateInput, GetCertificateOutput, Any, Any],
         Interceptor[
             GetDelegatedAccessTokenInput, GetDelegatedAccessTokenOutput, Any, Any
         ],
         Interceptor[GetFederationTokenInput, GetFederationTokenOutput, Any, Any],
+        Interceptor[GetScopedCredentialsInput, GetScopedCredentialsOutput, Any, Any],
         Interceptor[GetSessionTokenInput, GetSessionTokenOutput, Any, Any],
+        Interceptor[GetTrustBundlesInput, GetTrustBundlesOutput, Any, Any],
         Interceptor[GetWebIdentityTokenInput, GetWebIdentityTokenOutput, Any, Any],
+        Interceptor[
+            IssueWorkloadIdentityContextInput,
+            IssueWorkloadIdentityContextOutput,
+            Any,
+            Any,
+        ],
     ]
 else:
     _ServiceInterceptor = Any
@@ -177,15 +194,6 @@ class STSConfig(AwsConfig):
     aws_session_token: str | None = None
     """The session token used with temporary AWS credentials."""
 
-    user_agent_extra: str | None = None
-    """Additional suffix to be added to the User-Agent header."""
-
-    sdk_ua_app_id: str | None = None
-    """
-    A unique and opaque application ID that is appended to the User-Agent
-    header.
-    """
-
     _FIELDS: ClassVar[dict[str, FieldSpec]] = {
         "use_dualstack_endpoint": FieldSpec(
             default=None, resolver=resolve_use_dualstack_endpoint_program
@@ -198,8 +206,6 @@ class STSConfig(AwsConfig):
         "aws_access_key_id": FieldSpec(default=None),
         "aws_secret_access_key": FieldSpec(default=None),
         "aws_session_token": FieldSpec(default=None),
-        "user_agent_extra": FieldSpec(default=None),
-        "sdk_ua_app_id": FieldSpec(default=None),
         **AwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
             default=None, resolver=EndpointUriResolver("sts").program

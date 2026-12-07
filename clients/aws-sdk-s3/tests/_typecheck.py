@@ -90,6 +90,8 @@ from aws_sdk_s3.models import (
     CreateSessionOutput,
     DefaultRetention,
     DefaultRetentionDict,
+    DefaultStorageClassConfiguration,
+    DefaultStorageClassConfigurationDict,
     Delete,
     DeleteBucketAnalyticsConfigurationInput,
     DeleteBucketAnalyticsConfigurationInputDict,
@@ -191,6 +193,9 @@ from aws_sdk_s3.models import (
     GetBucketCorsInput,
     GetBucketCorsInputDict,
     GetBucketCorsOutput,
+    GetBucketDefaultStorageClassInput,
+    GetBucketDefaultStorageClassInputDict,
+    GetBucketDefaultStorageClassOutput,
     GetBucketEncryptionInput,
     GetBucketEncryptionInputDict,
     GetBucketEncryptionOutput,
@@ -275,6 +280,9 @@ from aws_sdk_s3.models import (
     GetObjectTorrentInput,
     GetObjectTorrentInputDict,
     GetObjectTorrentOutput,
+    GetPartInput,
+    GetPartInputDict,
+    GetPartOutput,
     GetPublicAccessBlockInput,
     GetPublicAccessBlockInputDict,
     GetPublicAccessBlockOutput,
@@ -452,6 +460,9 @@ from aws_sdk_s3.models import (
     PutBucketCorsInput,
     PutBucketCorsInputDict,
     PutBucketCorsOutput,
+    PutBucketDefaultStorageClassInput,
+    PutBucketDefaultStorageClassInputDict,
+    PutBucketDefaultStorageClassOutput,
     PutBucketEncryptionInput,
     PutBucketEncryptionInputDict,
     PutBucketEncryptionOutput,
@@ -697,6 +708,7 @@ CreateSessionOutput(credentials=_)
 CSVInput()
 CSVOutput()
 DefaultRetention()
+DefaultStorageClassConfiguration(default_storage_class=_)
 Delete(objects=_)
 DeleteBucketAnalyticsConfigurationInput()
 DeleteBucketAnalyticsConfigurationOutput()
@@ -763,6 +775,8 @@ GetBucketAnalyticsConfigurationInput()
 GetBucketAnalyticsConfigurationOutput()
 GetBucketCorsInput()
 GetBucketCorsOutput()
+GetBucketDefaultStorageClassInput()
+GetBucketDefaultStorageClassOutput()
 GetBucketEncryptionInput()
 GetBucketEncryptionOutput()
 GetBucketIntelligentTieringConfigurationInput()
@@ -822,6 +836,8 @@ GetObjectTaggingInput()
 GetObjectTaggingOutput(tag_set=_)
 GetObjectTorrentInput()
 GetObjectTorrentOutput()
+GetPartInput()
+GetPartOutput()
 GetPublicAccessBlockInput()
 GetPublicAccessBlockOutput()
 GlacierJobParameters(tier=_)
@@ -928,6 +944,8 @@ PutBucketAnalyticsConfigurationInput()
 PutBucketAnalyticsConfigurationOutput()
 PutBucketCorsInput()
 PutBucketCorsOutput()
+PutBucketDefaultStorageClassInput()
+PutBucketDefaultStorageClassOutput()
 PutBucketEncryptionInput()
 PutBucketEncryptionOutput()
 PutBucketIntelligentTieringConfigurationInput()
@@ -1084,246 +1102,253 @@ _params_29: CreateSessionInputDict = {"bucket": _}
 _params_30: CSVInputDict = {}
 _params_31: CSVOutputDict = {}
 _params_32: DefaultRetentionDict = {}
-_params_33: DeleteDict = {"objects": _}
-_params_34: DeleteBucketAnalyticsConfigurationInputDict = {"bucket": _, "id": _}
-_params_35: DeleteBucketCorsInputDict = {"bucket": _}
-_params_36: DeleteBucketEncryptionInputDict = {"bucket": _}
-_params_37: DeleteBucketInputDict = {"bucket": _}
-_params_38: DeleteBucketIntelligentTieringConfigurationInputDict = {
+_params_33: DefaultStorageClassConfigurationDict = {"default_storage_class": _}
+_params_34: DeleteDict = {"objects": _}
+_params_35: DeleteBucketAnalyticsConfigurationInputDict = {"bucket": _, "id": _}
+_params_36: DeleteBucketCorsInputDict = {"bucket": _}
+_params_37: DeleteBucketEncryptionInputDict = {"bucket": _}
+_params_38: DeleteBucketInputDict = {"bucket": _}
+_params_39: DeleteBucketIntelligentTieringConfigurationInputDict = {
     "bucket": _,
     "id": _,
 }
-_params_39: DeleteBucketInventoryConfigurationInputDict = {"bucket": _, "id": _}
-_params_40: DeleteBucketLifecycleInputDict = {"bucket": _}
-_params_41: DeleteBucketMetadataConfigurationInputDict = {"bucket": _}
-_params_42: DeleteBucketMetadataTableConfigurationInputDict = {"bucket": _}
-_params_43: DeleteBucketMetricsConfigurationInputDict = {"bucket": _, "id": _}
-_params_44: DeleteBucketOwnershipControlsInputDict = {"bucket": _}
-_params_45: DeleteBucketPolicyInputDict = {"bucket": _}
-_params_46: DeleteBucketReplicationInputDict = {"bucket": _}
-_params_47: DeleteBucketTaggingInputDict = {"bucket": _}
-_params_48: DeleteBucketWebsiteInputDict = {"bucket": _}
-_params_49: DeleteMarkerReplicationDict = {}
-_params_50: DeleteObjectAnnotationInputDict = {
+_params_40: DeleteBucketInventoryConfigurationInputDict = {"bucket": _, "id": _}
+_params_41: DeleteBucketLifecycleInputDict = {"bucket": _}
+_params_42: DeleteBucketMetadataConfigurationInputDict = {"bucket": _}
+_params_43: DeleteBucketMetadataTableConfigurationInputDict = {"bucket": _}
+_params_44: DeleteBucketMetricsConfigurationInputDict = {"bucket": _, "id": _}
+_params_45: DeleteBucketOwnershipControlsInputDict = {"bucket": _}
+_params_46: DeleteBucketPolicyInputDict = {"bucket": _}
+_params_47: DeleteBucketReplicationInputDict = {"bucket": _}
+_params_48: DeleteBucketTaggingInputDict = {"bucket": _}
+_params_49: DeleteBucketWebsiteInputDict = {"bucket": _}
+_params_50: DeleteMarkerReplicationDict = {}
+_params_51: DeleteObjectAnnotationInputDict = {
     "bucket": _,
     "key": _,
     "annotation_name": _,
 }
-_params_51: DeleteObjectInputDict = {"bucket": _, "key": _}
-_params_52: DeleteObjectsInputDict = {"bucket": _, "delete": _}
-_params_53: DeleteObjectTaggingInputDict = {"bucket": _, "key": _}
-_params_54: DeletePublicAccessBlockInputDict = {"bucket": _}
-_params_55: DestinationDict = {"bucket": _}
-_params_56: EncryptionDict = {"encryption_type": _}
-_params_57: EncryptionConfigurationDict = {}
-_params_58: ErrorDocumentDict = {"key": _}
-_params_59: EventBridgeConfigurationDict = {}
-_params_60: EventHoldDurationDict = {}
-_params_61: ExistingObjectReplicationDict = {"status": _}
-_params_62: FilterRuleDict = {}
-_params_63: GetBucketAbacInputDict = {"bucket": _}
-_params_64: GetBucketAccelerateConfigurationInputDict = {"bucket": _}
-_params_65: GetBucketAclInputDict = {"bucket": _}
-_params_66: GetBucketAnalyticsConfigurationInputDict = {"bucket": _, "id": _}
-_params_67: GetBucketCorsInputDict = {"bucket": _}
-_params_68: GetBucketEncryptionInputDict = {"bucket": _}
-_params_69: GetBucketIntelligentTieringConfigurationInputDict = {"bucket": _, "id": _}
-_params_70: GetBucketInventoryConfigurationInputDict = {"bucket": _, "id": _}
-_params_71: GetBucketLifecycleConfigurationInputDict = {"bucket": _}
-_params_72: GetBucketLocationInputDict = {"bucket": _}
-_params_73: GetBucketLoggingInputDict = {"bucket": _}
-_params_74: GetBucketMetadataConfigurationInputDict = {"bucket": _}
-_params_75: GetBucketMetadataTableConfigurationInputDict = {"bucket": _}
-_params_76: GetBucketMetricsConfigurationInputDict = {"bucket": _, "id": _}
-_params_77: GetBucketNotificationConfigurationInputDict = {"bucket": _}
-_params_78: GetBucketOwnershipControlsInputDict = {"bucket": _}
-_params_79: GetBucketPolicyInputDict = {"bucket": _}
-_params_80: GetBucketPolicyStatusInputDict = {"bucket": _}
-_params_81: GetBucketReplicationInputDict = {"bucket": _}
-_params_82: GetBucketRequestPaymentInputDict = {"bucket": _}
-_params_83: GetBucketTaggingInputDict = {"bucket": _}
-_params_84: GetBucketVersioningInputDict = {"bucket": _}
-_params_85: GetBucketWebsiteInputDict = {"bucket": _}
-_params_86: GetObjectAclInputDict = {"bucket": _, "key": _}
-_params_87: GetObjectAnnotationInputDict = {"bucket": _, "key": _, "annotation_name": _}
-_params_88: GetObjectAttributesInputDict = {
+_params_52: DeleteObjectInputDict = {"bucket": _, "key": _}
+_params_53: DeleteObjectsInputDict = {"bucket": _, "delete": _}
+_params_54: DeleteObjectTaggingInputDict = {"bucket": _, "key": _}
+_params_55: DeletePublicAccessBlockInputDict = {"bucket": _}
+_params_56: DestinationDict = {"bucket": _}
+_params_57: EncryptionDict = {"encryption_type": _}
+_params_58: EncryptionConfigurationDict = {}
+_params_59: ErrorDocumentDict = {"key": _}
+_params_60: EventBridgeConfigurationDict = {}
+_params_61: EventHoldDurationDict = {}
+_params_62: ExistingObjectReplicationDict = {"status": _}
+_params_63: FilterRuleDict = {}
+_params_64: GetBucketAbacInputDict = {"bucket": _}
+_params_65: GetBucketAccelerateConfigurationInputDict = {"bucket": _}
+_params_66: GetBucketAclInputDict = {"bucket": _}
+_params_67: GetBucketAnalyticsConfigurationInputDict = {"bucket": _, "id": _}
+_params_68: GetBucketCorsInputDict = {"bucket": _}
+_params_69: GetBucketDefaultStorageClassInputDict = {"bucket": _}
+_params_70: GetBucketEncryptionInputDict = {"bucket": _}
+_params_71: GetBucketIntelligentTieringConfigurationInputDict = {"bucket": _, "id": _}
+_params_72: GetBucketInventoryConfigurationInputDict = {"bucket": _, "id": _}
+_params_73: GetBucketLifecycleConfigurationInputDict = {"bucket": _}
+_params_74: GetBucketLocationInputDict = {"bucket": _}
+_params_75: GetBucketLoggingInputDict = {"bucket": _}
+_params_76: GetBucketMetadataConfigurationInputDict = {"bucket": _}
+_params_77: GetBucketMetadataTableConfigurationInputDict = {"bucket": _}
+_params_78: GetBucketMetricsConfigurationInputDict = {"bucket": _, "id": _}
+_params_79: GetBucketNotificationConfigurationInputDict = {"bucket": _}
+_params_80: GetBucketOwnershipControlsInputDict = {"bucket": _}
+_params_81: GetBucketPolicyInputDict = {"bucket": _}
+_params_82: GetBucketPolicyStatusInputDict = {"bucket": _}
+_params_83: GetBucketReplicationInputDict = {"bucket": _}
+_params_84: GetBucketRequestPaymentInputDict = {"bucket": _}
+_params_85: GetBucketTaggingInputDict = {"bucket": _}
+_params_86: GetBucketVersioningInputDict = {"bucket": _}
+_params_87: GetBucketWebsiteInputDict = {"bucket": _}
+_params_88: GetObjectAclInputDict = {"bucket": _, "key": _}
+_params_89: GetObjectAnnotationInputDict = {"bucket": _, "key": _, "annotation_name": _}
+_params_90: GetObjectAttributesInputDict = {
     "bucket": _,
     "key": _,
     "object_attributes": _,
 }
-_params_89: GetObjectInputDict = {"bucket": _, "key": _}
-_params_90: GetObjectLegalHoldInputDict = {"bucket": _, "key": _}
-_params_91: GetObjectLockConfigurationInputDict = {"bucket": _}
-_params_92: GetObjectRetentionInputDict = {"bucket": _, "key": _}
-_params_93: GetObjectTaggingInputDict = {"bucket": _, "key": _}
-_params_94: GetObjectTorrentInputDict = {"bucket": _, "key": _}
-_params_95: GetPublicAccessBlockInputDict = {"bucket": _}
-_params_96: GlacierJobParametersDict = {"tier": _}
-_params_97: GrantDict = {}
-_params_98: GranteeDict = {"type": _}
-_params_99: HeadBucketInputDict = {"bucket": _}
-_params_100: HeadObjectInputDict = {"bucket": _, "key": _}
-_params_101: IndexDocumentDict = {"suffix": _}
-_params_102: InputSerializationDict = {}
-_params_103: IntelligentTieringAndOperatorDict = {}
-_params_104: IntelligentTieringConfigurationDict = {"id": _, "status": _, "tierings": _}
-_params_105: IntelligentTieringFilterDict = {}
-_params_106: InventoryConfigurationDict = {
+_params_91: GetObjectInputDict = {"bucket": _, "key": _}
+_params_92: GetObjectLegalHoldInputDict = {"bucket": _, "key": _}
+_params_93: GetObjectLockConfigurationInputDict = {"bucket": _}
+_params_94: GetObjectRetentionInputDict = {"bucket": _, "key": _}
+_params_95: GetObjectTaggingInputDict = {"bucket": _, "key": _}
+_params_96: GetObjectTorrentInputDict = {"bucket": _, "key": _}
+_params_97: GetPartInputDict = {"bucket": _, "key": _, "upload_id": _, "part_number": _}
+_params_98: GetPublicAccessBlockInputDict = {"bucket": _}
+_params_99: GlacierJobParametersDict = {"tier": _}
+_params_100: GrantDict = {}
+_params_101: GranteeDict = {"type": _}
+_params_102: HeadBucketInputDict = {"bucket": _}
+_params_103: HeadObjectInputDict = {"bucket": _, "key": _}
+_params_104: IndexDocumentDict = {"suffix": _}
+_params_105: InputSerializationDict = {}
+_params_106: IntelligentTieringAndOperatorDict = {}
+_params_107: IntelligentTieringConfigurationDict = {"id": _, "status": _, "tierings": _}
+_params_108: IntelligentTieringFilterDict = {}
+_params_109: InventoryConfigurationDict = {
     "destination": _,
     "is_enabled": _,
     "id": _,
     "included_object_versions": _,
     "schedule": _,
 }
-_params_107: InventoryDestinationDict = {"s3_bucket_destination": _}
-_params_108: InventoryEncryptionDict = {}
-_params_109: InventoryFilterDict = {"prefix": _}
-_params_110: InventoryS3BucketDestinationDict = {"bucket": _, "format": _}
-_params_111: InventoryScheduleDict = {"frequency": _}
-_params_112: InventoryTableConfigurationDict = {"configuration_state": _}
-_params_113: InventoryTableConfigurationUpdatesDict = {"configuration_state": _}
-_params_114: JournalTableConfigurationDict = {"record_expiration": _}
-_params_115: JournalTableConfigurationUpdatesDict = {"record_expiration": _}
-_params_116: JSONInputDict = {}
-_params_117: JSONOutputDict = {}
-_params_118: LambdaFunctionConfigurationDict = {"lambda_function_arn": _, "events": _}
-_params_119: LifecycleExpirationDict = {}
-_params_120: LifecycleRuleDict = {"status": _}
-_params_121: LifecycleRuleAndOperatorDict = {}
-_params_122: LifecycleRuleFilterDict = {}
-_params_123: ListBucketAnalyticsConfigurationsInputDict = {"bucket": _}
-_params_124: ListBucketIntelligentTieringConfigurationsInputDict = {"bucket": _}
-_params_125: ListBucketInventoryConfigurationsInputDict = {"bucket": _}
-_params_126: ListBucketMetricsConfigurationsInputDict = {"bucket": _}
-_params_127: ListBucketsInputDict = {}
-_params_128: ListDirectoryBucketsInputDict = {}
-_params_129: ListMultipartUploadsInputDict = {"bucket": _}
-_params_130: ListObjectAnnotationsInputDict = {"bucket": _, "key": _}
-_params_131: ListObjectsInputDict = {"bucket": _}
-_params_132: ListObjectsV2InputDict = {"bucket": _}
-_params_133: ListObjectVersionsInputDict = {"bucket": _}
-_params_134: ListPartsInputDict = {"bucket": _, "key": _, "upload_id": _}
-_params_135: LocationInfoDict = {}
-_params_136: LoggingEnabledDict = {"target_bucket": _, "target_prefix": _}
-_params_137: MetadataConfigurationDict = {"journal_table_configuration": _}
-_params_138: MetadataEntryDict = {}
-_params_139: MetadataTableConfigurationDict = {"s3_tables_destination": _}
-_params_140: MetadataTableEncryptionConfigurationDict = {"sse_algorithm": _}
-_params_141: MetricsDict = {"status": _}
-_params_142: MetricsAndOperatorDict = {}
-_params_143: MetricsConfigurationDict = {"id": _}
-_params_144: MetricsFilterDict = {"prefix": _}
-_params_145: NoncurrentVersionExpirationDict = {}
-_params_146: NoncurrentVersionTransitionDict = {}
-_params_147: NotificationConfigurationDict = {}
-_params_148: NotificationConfigurationFilterDict = {}
-_params_149: ObjectEncryptionDict = {"ssekms": _}
-_params_150: ObjectIdentifierDict = {"key": _}
-_params_151: ObjectLockConfigurationDict = {}
-_params_152: ObjectLockLegalHoldDict = {}
-_params_153: ObjectLockRetentionDict = {}
-_params_154: ObjectLockRuleDict = {}
-_params_155: OutputLocationDict = {}
-_params_156: OutputSerializationDict = {}
-_params_157: OwnerDict = {}
-_params_158: OwnershipControlsDict = {"rules": _}
-_params_159: OwnershipControlsRuleDict = {"object_ownership": _}
-_params_160: ParquetInputDict = {}
-_params_161: PartitionedPrefixDict = {}
-_params_162: PublicAccessBlockConfigurationDict = {}
-_params_163: PutBucketAbacInputDict = {"bucket": _, "abac_status": _}
-_params_164: PutBucketAccelerateConfigurationInputDict = {
+_params_110: InventoryDestinationDict = {"s3_bucket_destination": _}
+_params_111: InventoryEncryptionDict = {}
+_params_112: InventoryFilterDict = {"prefix": _}
+_params_113: InventoryS3BucketDestinationDict = {"bucket": _, "format": _}
+_params_114: InventoryScheduleDict = {"frequency": _}
+_params_115: InventoryTableConfigurationDict = {"configuration_state": _}
+_params_116: InventoryTableConfigurationUpdatesDict = {"configuration_state": _}
+_params_117: JournalTableConfigurationDict = {"record_expiration": _}
+_params_118: JournalTableConfigurationUpdatesDict = {"record_expiration": _}
+_params_119: JSONInputDict = {}
+_params_120: JSONOutputDict = {}
+_params_121: LambdaFunctionConfigurationDict = {"lambda_function_arn": _, "events": _}
+_params_122: LifecycleExpirationDict = {}
+_params_123: LifecycleRuleDict = {"status": _}
+_params_124: LifecycleRuleAndOperatorDict = {}
+_params_125: LifecycleRuleFilterDict = {}
+_params_126: ListBucketAnalyticsConfigurationsInputDict = {"bucket": _}
+_params_127: ListBucketIntelligentTieringConfigurationsInputDict = {"bucket": _}
+_params_128: ListBucketInventoryConfigurationsInputDict = {"bucket": _}
+_params_129: ListBucketMetricsConfigurationsInputDict = {"bucket": _}
+_params_130: ListBucketsInputDict = {}
+_params_131: ListDirectoryBucketsInputDict = {}
+_params_132: ListMultipartUploadsInputDict = {"bucket": _}
+_params_133: ListObjectAnnotationsInputDict = {"bucket": _, "key": _}
+_params_134: ListObjectsInputDict = {"bucket": _}
+_params_135: ListObjectsV2InputDict = {"bucket": _}
+_params_136: ListObjectVersionsInputDict = {"bucket": _}
+_params_137: ListPartsInputDict = {"bucket": _, "key": _, "upload_id": _}
+_params_138: LocationInfoDict = {}
+_params_139: LoggingEnabledDict = {"target_bucket": _, "target_prefix": _}
+_params_140: MetadataConfigurationDict = {"journal_table_configuration": _}
+_params_141: MetadataEntryDict = {}
+_params_142: MetadataTableConfigurationDict = {"s3_tables_destination": _}
+_params_143: MetadataTableEncryptionConfigurationDict = {"sse_algorithm": _}
+_params_144: MetricsDict = {"status": _}
+_params_145: MetricsAndOperatorDict = {}
+_params_146: MetricsConfigurationDict = {"id": _}
+_params_147: MetricsFilterDict = {"prefix": _}
+_params_148: NoncurrentVersionExpirationDict = {}
+_params_149: NoncurrentVersionTransitionDict = {}
+_params_150: NotificationConfigurationDict = {}
+_params_151: NotificationConfigurationFilterDict = {}
+_params_152: ObjectEncryptionDict = {"ssekms": _}
+_params_153: ObjectIdentifierDict = {"key": _}
+_params_154: ObjectLockConfigurationDict = {}
+_params_155: ObjectLockLegalHoldDict = {}
+_params_156: ObjectLockRetentionDict = {}
+_params_157: ObjectLockRuleDict = {}
+_params_158: OutputLocationDict = {}
+_params_159: OutputSerializationDict = {}
+_params_160: OwnerDict = {}
+_params_161: OwnershipControlsDict = {"rules": _}
+_params_162: OwnershipControlsRuleDict = {"object_ownership": _}
+_params_163: ParquetInputDict = {}
+_params_164: PartitionedPrefixDict = {}
+_params_165: PublicAccessBlockConfigurationDict = {}
+_params_166: PutBucketAbacInputDict = {"bucket": _, "abac_status": _}
+_params_167: PutBucketAccelerateConfigurationInputDict = {
     "bucket": _,
     "accelerate_configuration": _,
 }
-_params_165: PutBucketAclInputDict = {"bucket": _}
-_params_166: PutBucketAnalyticsConfigurationInputDict = {
+_params_168: PutBucketAclInputDict = {"bucket": _}
+_params_169: PutBucketAnalyticsConfigurationInputDict = {
     "bucket": _,
     "id": _,
     "analytics_configuration": _,
 }
-_params_167: PutBucketCorsInputDict = {"bucket": _, "cors_configuration": _}
-_params_168: PutBucketEncryptionInputDict = {
+_params_170: PutBucketCorsInputDict = {"bucket": _, "cors_configuration": _}
+_params_171: PutBucketDefaultStorageClassInputDict = {
+    "bucket": _,
+    "default_storage_class_configuration": _,
+}
+_params_172: PutBucketEncryptionInputDict = {
     "bucket": _,
     "server_side_encryption_configuration": _,
 }
-_params_169: PutBucketIntelligentTieringConfigurationInputDict = {
+_params_173: PutBucketIntelligentTieringConfigurationInputDict = {
     "bucket": _,
     "id": _,
     "intelligent_tiering_configuration": _,
 }
-_params_170: PutBucketInventoryConfigurationInputDict = {
+_params_174: PutBucketInventoryConfigurationInputDict = {
     "bucket": _,
     "id": _,
     "inventory_configuration": _,
 }
-_params_171: PutBucketLifecycleConfigurationInputDict = {"bucket": _}
-_params_172: PutBucketLoggingInputDict = {"bucket": _, "bucket_logging_status": _}
-_params_173: PutBucketMetricsConfigurationInputDict = {
+_params_175: PutBucketLifecycleConfigurationInputDict = {"bucket": _}
+_params_176: PutBucketLoggingInputDict = {"bucket": _, "bucket_logging_status": _}
+_params_177: PutBucketMetricsConfigurationInputDict = {
     "bucket": _,
     "id": _,
     "metrics_configuration": _,
 }
-_params_174: PutBucketNotificationConfigurationInputDict = {
+_params_178: PutBucketNotificationConfigurationInputDict = {
     "bucket": _,
     "notification_configuration": _,
 }
-_params_175: PutBucketOwnershipControlsInputDict = {
+_params_179: PutBucketOwnershipControlsInputDict = {
     "bucket": _,
     "ownership_controls": _,
 }
-_params_176: PutBucketPolicyInputDict = {"bucket": _, "policy": _}
-_params_177: PutBucketReplicationInputDict = {
+_params_180: PutBucketPolicyInputDict = {"bucket": _, "policy": _}
+_params_181: PutBucketReplicationInputDict = {
     "bucket": _,
     "replication_configuration": _,
 }
-_params_178: PutBucketRequestPaymentInputDict = {
+_params_182: PutBucketRequestPaymentInputDict = {
     "bucket": _,
     "request_payment_configuration": _,
 }
-_params_179: PutBucketTaggingInputDict = {"bucket": _, "tagging": _}
-_params_180: PutBucketVersioningInputDict = {"bucket": _, "versioning_configuration": _}
-_params_181: PutBucketWebsiteInputDict = {"bucket": _, "website_configuration": _}
-_params_182: PutObjectAclInputDict = {"bucket": _, "key": _}
-_params_183: PutObjectAnnotationInputDict = {
+_params_183: PutBucketTaggingInputDict = {"bucket": _, "tagging": _}
+_params_184: PutBucketVersioningInputDict = {"bucket": _, "versioning_configuration": _}
+_params_185: PutBucketWebsiteInputDict = {"bucket": _, "website_configuration": _}
+_params_186: PutObjectAclInputDict = {"bucket": _, "key": _}
+_params_187: PutObjectAnnotationInputDict = {
     "bucket": _,
     "key": _,
     "annotation_name": _,
     "annotation_payload": _,
 }
-_params_184: PutObjectInputDict = {"bucket": _, "key": _}
-_params_185: PutObjectLegalHoldInputDict = {"bucket": _, "key": _}
-_params_186: PutObjectLockConfigurationInputDict = {"bucket": _}
-_params_187: PutObjectRetentionInputDict = {"bucket": _, "key": _}
-_params_188: PutObjectTaggingInputDict = {"bucket": _, "key": _, "tagging": _}
-_params_189: PutPublicAccessBlockInputDict = {
+_params_188: PutObjectInputDict = {"bucket": _, "key": _}
+_params_189: PutObjectLegalHoldInputDict = {"bucket": _, "key": _}
+_params_190: PutObjectLockConfigurationInputDict = {"bucket": _}
+_params_191: PutObjectRetentionInputDict = {"bucket": _, "key": _}
+_params_192: PutObjectTaggingInputDict = {"bucket": _, "key": _, "tagging": _}
+_params_193: PutPublicAccessBlockInputDict = {
     "bucket": _,
     "public_access_block_configuration": _,
 }
-_params_190: QueueConfigurationDict = {"queue_arn": _, "events": _}
-_params_191: RecordExpirationDict = {"expiration": _}
-_params_192: RedirectDict = {}
-_params_193: RedirectAllRequestsToDict = {"host_name": _}
-_params_194: RenameObjectInputDict = {"bucket": _, "key": _, "rename_source": _}
-_params_195: ReplicaModificationsDict = {"status": _}
-_params_196: ReplicationConfigurationDict = {"role": _, "rules": _}
-_params_197: ReplicationRuleDict = {"status": _, "destination": _}
-_params_198: ReplicationRuleAndOperatorDict = {}
-_params_199: ReplicationRuleFilterDict = {}
-_params_200: ReplicationRuleNotOperatorDict = {}
-_params_201: ReplicationRuleOrOperatorDict = {}
-_params_202: ReplicationTimeDict = {"status": _, "time": _}
-_params_203: ReplicationTimeValueDict = {}
-_params_204: RequestPaymentConfigurationDict = {"payer": _}
-_params_205: RequestProgressDict = {}
-_params_206: RestoreObjectInputDict = {"bucket": _, "key": _}
-_params_207: RestoreRequestDict = {}
-_params_208: RoutingRuleDict = {"redirect": _}
-_params_209: S3KeyFilterDict = {}
-_params_210: S3LocationDict = {"bucket_name": _, "prefix": _}
-_params_211: S3TablesDestinationDict = {"table_bucket_arn": _, "table_name": _}
-_params_212: ScanRangeDict = {}
-_params_213: SelectObjectContentInputDict = {
+_params_194: QueueConfigurationDict = {"queue_arn": _, "events": _}
+_params_195: RecordExpirationDict = {"expiration": _}
+_params_196: RedirectDict = {}
+_params_197: RedirectAllRequestsToDict = {"host_name": _}
+_params_198: RenameObjectInputDict = {"bucket": _, "key": _, "rename_source": _}
+_params_199: ReplicaModificationsDict = {"status": _}
+_params_200: ReplicationConfigurationDict = {"role": _, "rules": _}
+_params_201: ReplicationRuleDict = {"status": _, "destination": _}
+_params_202: ReplicationRuleAndOperatorDict = {}
+_params_203: ReplicationRuleFilterDict = {}
+_params_204: ReplicationRuleNotOperatorDict = {}
+_params_205: ReplicationRuleOrOperatorDict = {}
+_params_206: ReplicationTimeDict = {"status": _, "time": _}
+_params_207: ReplicationTimeValueDict = {}
+_params_208: RequestPaymentConfigurationDict = {"payer": _}
+_params_209: RequestProgressDict = {}
+_params_210: RestoreObjectInputDict = {"bucket": _, "key": _}
+_params_211: RestoreRequestDict = {}
+_params_212: RoutingRuleDict = {"redirect": _}
+_params_213: S3KeyFilterDict = {}
+_params_214: S3LocationDict = {"bucket_name": _, "prefix": _}
+_params_215: S3TablesDestinationDict = {"table_bucket_arn": _, "table_name": _}
+_params_216: ScanRangeDict = {}
+_params_217: SelectObjectContentInputDict = {
     "bucket": _,
     "key": _,
     "expression": _,
@@ -1331,67 +1356,67 @@ _params_213: SelectObjectContentInputDict = {
     "input_serialization": _,
     "output_serialization": _,
 }
-_params_214: SelectParametersDict = {
+_params_218: SelectParametersDict = {
     "input_serialization": _,
     "expression_type": _,
     "expression": _,
     "output_serialization": _,
 }
-_params_215: ServerSideEncryptionByDefaultDict = {"sse_algorithm": _}
-_params_216: ServerSideEncryptionConfigurationDict = {"rules": _}
-_params_217: ServerSideEncryptionRuleDict = {}
-_params_218: SimplePrefixDict = {}
-_params_219: SourceSelectionCriteriaDict = {}
-_params_220: SSEKMSDict = {"key_id": _}
-_params_221: SseKmsEncryptedObjectsDict = {"status": _}
-_params_222: SSEKMSEncryptionDict = {"kms_key_arn": _}
-_params_223: SSES3Dict = {}
-_params_224: StorageClassAnalysisDict = {}
-_params_225: StorageClassAnalysisDataExportDict = {
+_params_219: ServerSideEncryptionByDefaultDict = {"sse_algorithm": _}
+_params_220: ServerSideEncryptionConfigurationDict = {"rules": _}
+_params_221: ServerSideEncryptionRuleDict = {}
+_params_222: SimplePrefixDict = {}
+_params_223: SourceSelectionCriteriaDict = {}
+_params_224: SSEKMSDict = {"key_id": _}
+_params_225: SseKmsEncryptedObjectsDict = {"status": _}
+_params_226: SSEKMSEncryptionDict = {"kms_key_arn": _}
+_params_227: SSES3Dict = {}
+_params_228: StorageClassAnalysisDict = {}
+_params_229: StorageClassAnalysisDataExportDict = {
     "output_schema_version": _,
     "destination": _,
 }
-_params_226: TagDict = {"key": _, "value": _}
-_params_227: TaggingDict = {"tag_set": _}
-_params_228: TargetGrantDict = {}
-_params_229: TargetObjectKeyFormatDict = {}
-_params_230: TieringDict = {"days": _, "access_tier": _}
-_params_231: TopicConfigurationDict = {"topic_arn": _, "events": _}
-_params_232: TransitionDict = {}
-_params_233: UpdateBucketMetadataAnnotationTableConfigurationInputDict = {
+_params_230: TagDict = {"key": _, "value": _}
+_params_231: TaggingDict = {"tag_set": _}
+_params_232: TargetGrantDict = {}
+_params_233: TargetObjectKeyFormatDict = {}
+_params_234: TieringDict = {"days": _, "access_tier": _}
+_params_235: TopicConfigurationDict = {"topic_arn": _, "events": _}
+_params_236: TransitionDict = {}
+_params_237: UpdateBucketMetadataAnnotationTableConfigurationInputDict = {
     "bucket": _,
     "annotation_table_configuration": _,
 }
-_params_234: UpdateBucketMetadataInventoryTableConfigurationInputDict = {
+_params_238: UpdateBucketMetadataInventoryTableConfigurationInputDict = {
     "bucket": _,
     "inventory_table_configuration": _,
 }
-_params_235: UpdateBucketMetadataJournalTableConfigurationInputDict = {
+_params_239: UpdateBucketMetadataJournalTableConfigurationInputDict = {
     "bucket": _,
     "journal_table_configuration": _,
 }
-_params_236: UpdateObjectEncryptionInputDict = {
+_params_240: UpdateObjectEncryptionInputDict = {
     "bucket": _,
     "key": _,
     "object_encryption": _,
 }
-_params_237: UploadPartCopyInputDict = {
+_params_241: UploadPartCopyInputDict = {
     "bucket": _,
     "copy_source": _,
     "key": _,
     "part_number": _,
     "upload_id": _,
 }
-_params_238: UploadPartInputDict = {
+_params_242: UploadPartInputDict = {
     "bucket": _,
     "key": _,
     "part_number": _,
     "upload_id": _,
 }
-_params_239: UseSourceMultiRegionKeyDict = {"status": _}
-_params_240: VersioningConfigurationDict = {}
-_params_241: WebsiteConfigurationDict = {}
-_params_242: WriteGetObjectResponseInputDict = {"request_route": _, "request_token": _}
+_params_243: UseSourceMultiRegionKeyDict = {"status": _}
+_params_244: VersioningConfigurationDict = {}
+_params_245: WebsiteConfigurationDict = {}
+_params_246: WriteGetObjectResponseInputDict = {"request_route": _, "request_token": _}
 
 
 def _request[T](form: type[T]) -> T:
@@ -1604,6 +1629,16 @@ async def check_async_calls(client: AsyncS3Client) -> None:
     await client.get_bucket_cors(**_request(GetBucketCorsInputDict))
     await client.get_bucket_cors(_request(GetBucketCorsInput))
     await client.get_bucket_cors(_request(GetBucketCorsInputDict))
+    await client.get_bucket_default_storage_class(bucket=_)
+    await client.get_bucket_default_storage_class(
+        **_request(GetBucketDefaultStorageClassInputDict)
+    )
+    await client.get_bucket_default_storage_class(
+        _request(GetBucketDefaultStorageClassInput)
+    )
+    await client.get_bucket_default_storage_class(
+        _request(GetBucketDefaultStorageClassInputDict)
+    )
     await client.get_bucket_encryption(bucket=_)
     await client.get_bucket_encryption(**_request(GetBucketEncryptionInputDict))
     await client.get_bucket_encryption(_request(GetBucketEncryptionInput))
@@ -1768,6 +1803,10 @@ async def check_async_calls(client: AsyncS3Client) -> None:
     await client.get_object_torrent(**_request(GetObjectTorrentInputDict))
     await client.get_object_torrent(_request(GetObjectTorrentInput))
     await client.get_object_torrent(_request(GetObjectTorrentInputDict))
+    await client.get_part(bucket=_, key=_, upload_id=_, part_number=_)
+    await client.get_part(**_request(GetPartInputDict))
+    await client.get_part(_request(GetPartInput))
+    await client.get_part(_request(GetPartInputDict))
     await client.get_public_access_block(bucket=_)
     await client.get_public_access_block(**_request(GetPublicAccessBlockInputDict))
     await client.get_public_access_block(_request(GetPublicAccessBlockInput))
@@ -1888,6 +1927,18 @@ async def check_async_calls(client: AsyncS3Client) -> None:
     await client.put_bucket_cors(**_request(PutBucketCorsInputDict))
     await client.put_bucket_cors(_request(PutBucketCorsInput))
     await client.put_bucket_cors(_request(PutBucketCorsInputDict))
+    await client.put_bucket_default_storage_class(
+        bucket=_, default_storage_class_configuration=_
+    )
+    await client.put_bucket_default_storage_class(
+        **_request(PutBucketDefaultStorageClassInputDict)
+    )
+    await client.put_bucket_default_storage_class(
+        _request(PutBucketDefaultStorageClassInput)
+    )
+    await client.put_bucket_default_storage_class(
+        _request(PutBucketDefaultStorageClassInputDict)
+    )
     await client.put_bucket_encryption(bucket=_, server_side_encryption_configuration=_)
     await client.put_bucket_encryption(**_request(PutBucketEncryptionInputDict))
     await client.put_bucket_encryption(_request(PutBucketEncryptionInput))
@@ -2319,6 +2370,14 @@ def check_sync_calls(client: S3Client) -> None:
     client.get_bucket_cors(**_request(GetBucketCorsInputDict))
     client.get_bucket_cors(_request(GetBucketCorsInput))
     client.get_bucket_cors(_request(GetBucketCorsInputDict))
+    client.get_bucket_default_storage_class(bucket=_)
+    client.get_bucket_default_storage_class(
+        **_request(GetBucketDefaultStorageClassInputDict)
+    )
+    client.get_bucket_default_storage_class(_request(GetBucketDefaultStorageClassInput))
+    client.get_bucket_default_storage_class(
+        _request(GetBucketDefaultStorageClassInputDict)
+    )
     client.get_bucket_encryption(bucket=_)
     client.get_bucket_encryption(**_request(GetBucketEncryptionInputDict))
     client.get_bucket_encryption(_request(GetBucketEncryptionInput))
@@ -2473,6 +2532,10 @@ def check_sync_calls(client: S3Client) -> None:
     client.get_object_torrent(**_request(GetObjectTorrentInputDict))
     client.get_object_torrent(_request(GetObjectTorrentInput))
     client.get_object_torrent(_request(GetObjectTorrentInputDict))
+    client.get_part(bucket=_, key=_, upload_id=_, part_number=_)
+    client.get_part(**_request(GetPartInputDict))
+    client.get_part(_request(GetPartInput))
+    client.get_part(_request(GetPartInputDict))
     client.get_public_access_block(bucket=_)
     client.get_public_access_block(**_request(GetPublicAccessBlockInputDict))
     client.get_public_access_block(_request(GetPublicAccessBlockInput))
@@ -2589,6 +2652,16 @@ def check_sync_calls(client: S3Client) -> None:
     client.put_bucket_cors(**_request(PutBucketCorsInputDict))
     client.put_bucket_cors(_request(PutBucketCorsInput))
     client.put_bucket_cors(_request(PutBucketCorsInputDict))
+    client.put_bucket_default_storage_class(
+        bucket=_, default_storage_class_configuration=_
+    )
+    client.put_bucket_default_storage_class(
+        **_request(PutBucketDefaultStorageClassInputDict)
+    )
+    client.put_bucket_default_storage_class(_request(PutBucketDefaultStorageClassInput))
+    client.put_bucket_default_storage_class(
+        _request(PutBucketDefaultStorageClassInputDict)
+    )
     client.put_bucket_encryption(bucket=_, server_side_encryption_configuration=_)
     client.put_bucket_encryption(**_request(PutBucketEncryptionInputDict))
     client.put_bucket_encryption(_request(PutBucketEncryptionInput))

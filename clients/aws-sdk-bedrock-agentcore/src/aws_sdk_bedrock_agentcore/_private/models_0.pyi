@@ -8,14 +8,15 @@ from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.documents import Document
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
-    HarnessRemoteMcpOutboundAuth,
-    HarnessRemoteMcpOutboundAuthDict,
-    HarnessStreamMetrics,
-    HarnessTokenUsage,
+    HarnessGatewayOutboundAuth,
+    HarnessGatewayOutboundAuthDict,
+    HarnessReasoningContentBlock,
+    HarnessReasoningContentBlockDelta,
+    HarnessReasoningContentBlockDict,
     HarnessToolResultBlock,
     HarnessToolResultBlockDelta,
     HarnessToolResultBlockDict,
@@ -72,8 +73,6 @@ from ..models import (
     MouseScrollArguments,
     MouseScrollArgumentsDict,
     MouseScrollResult,
-    OAuthCredentialProvider,
-    OAuthCredentialProviderDict,
     OnlineEvaluationConfigSource,
     OnlineEvaluationConfigSourceDict,
     OnlineEvaluationTraceConfig,
@@ -84,6 +83,11 @@ from ..models import (
     PaymentInstrument,
     PaymentInstrumentDetails,
     PaymentInstrumentDetailsDict,
+    PaymentIntent,
+    PaymentIntentAmount,
+    PaymentIntentAmountDict,
+    PaymentIntentCheckoutDetails,
+    PaymentIntentCheckoutDetailsDict,
     PaymentSession,
     PaymentTokenRequestInput,
     PaymentTokenRequestInputDict,
@@ -135,8 +139,6 @@ from ..models import (
     TraceGenerationSourceDict,
     TurnCountRange,
     TurnCountRangeDict,
-    Unit,
-    UnitDict,
     UserIdentifier,
     UserIdentifierDict,
     UserIntentClusteringResultContent,
@@ -285,12 +287,12 @@ class AccessDeniedException(ServiceError, _SerdeShape):
     permissions for the operation you are trying to perform.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -653,6 +655,91 @@ class AmountDict(TypedDict, total=False):
     currency: Required[str]
     """The currency code for the amount."""
 
+class AmountMode(UnknownEnumMixin, StrEnum):
+    """
+    How to interpret the checkout amount for a payment intent. EXACT charges
+    the exact totalAmount (default, immediate buyer-present purchase). UPTO
+    treats totalAmount as a ceiling: off-session charges accumulate up to
+    it, and the service rejects any charge that would take the total above
+    it. Used by the save-and-reuse standing-instruction flow.
+    """
+
+    EXACT = "EXACT"
+    UPTO = "UPTO"
+
+@dataclass(kw_only=True)
+class AuthorizePaymentIntentInput(_SerdeShape):
+    """Request structure for authorizing a payment intent"""
+
+    user_id: str | None = ...
+    """The user ID associated with this payment intent."""
+    agent_name: str | None = ...
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: str | None = ...
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: str | None = ...
+    """The ID of the payment intent to authorize (must be in INITIATED status)."""
+    partner_callback_result: str | None = ...
+    """
+    Optional callback result returned by the payment partner after browser
+    interaction. Stripe and PayPal do not require it in the current flow;
+    Amazon Pay uses it.
+    """
+    client_token: str | None = ...
+    """
+    Idempotency token to ensure request uniqueness. This field is
+    autopopulated if not provided.
+    """
+
+class AuthorizePaymentIntentInputDict(TypedDict, total=False):
+    """Dictionary form of `AuthorizePaymentIntentInput`."""
+
+    user_id: str | None
+    """The user ID associated with this payment intent."""
+    agent_name: str | None
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: Required[str]
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: Required[str]
+    """The ID of the payment intent to authorize (must be in INITIATED status)."""
+    partner_callback_result: str | None
+    """
+    Optional callback result returned by the payment partner after browser
+    interaction. Stripe and PayPal do not require it in the current flow;
+    Amazon Pay uses it.
+    """
+    client_token: str | None
+    """
+    Idempotency token to ensure request uniqueness. This field is
+    autopopulated if not provided.
+    """
+
+@dataclass(kw_only=True)
+class AuthorizePaymentIntentOutput(_SerdeShape):
+    """Response structure for authorizing a payment intent"""
+
+    payment_intent: PaymentIntent
+    """
+    The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for
+    INSTANT). For INSTANT, if the provider accepted the capture but has not
+    settled it (capture status CAPTURE_PENDING), the intent stays INITIATED;
+    call AuthorizePaymentIntent again to refresh it. Its
+    partnerAuthorizationReference carries the provider authorization
+    reference.
+    """
+    capture: Capture | None = ...
+    """
+    The capture created when captureStrategy=INSTANT (funds captured at
+    authorization).
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
 @dataclass(kw_only=True)
 class AutomationStream(_SerdeShape):
     """
@@ -701,6 +788,92 @@ class AvailableLimits(_SerdeShape):
     """The remaining available amount that can be spent."""
     updated_at: datetime | None = ...
     """The timestamp when the available limits were last updated."""
+
+@dataclass(kw_only=True)
+class AwsBillingPaymentOptions(_SerdeShape):
+    """Optional settings for an Amazon Web Services Billing payment."""
+
+    dpop_jwk: DpopJwk | None = ...
+    """
+    The agent's public key for Demonstrating Proof of Possession (DPoP), as
+    described in RFC 9449. If you specify a key, the payment token is bound
+    to it, and the seller can verify that the token is presented by the
+    holder of the matching private key. If you don't specify a key, the
+    payment token isn't bound to a key.
+    """
+
+class AwsBillingPaymentOptionsDict(TypedDict, total=False):
+    """Dictionary form of `AwsBillingPaymentOptions`."""
+
+    dpop_jwk: DpopJwk | DpopJwkDict | None
+    """
+    The agent's public key for Demonstrating Proof of Possession (DPoP), as
+    described in RFC 9449. If you specify a key, the payment token is bound
+    to it, and the seller can verify that the token is presented by the
+    holder of the matching private key. If you don't specify a key, the
+    payment token isn't bound to a key.
+    """
+
+@dataclass(kw_only=True)
+class AwsBillingX402PaymentInput(_SerdeShape):
+    """
+    The input for an Amazon Web Services Billing x402 payment. The payment
+    pays an Amazon Web Services Marketplace seller's x402 (HTTP 402)
+    payment requirement and is billed to the Amazon Web Services account
+    that owns the payment manager, through the payment manager's Amazon Web
+    Services Billing payment connector.
+    """
+
+    version: str
+    """
+    The x402 protocol version of the seller's HTTP 402 response, from its
+    `x402Version` field. For example, `2`.
+    """
+    payload: Document
+    """
+    The seller's x402 payment requirement for Amazon Web Services Billing,
+    passed unchanged as a JSON object. The service reads the seller-signed
+    quote token from `extra.quoteToken` and returns a `ValidationException`
+    if it is missing or invalid. Any change to the quote token invalidates
+    its signature.
+    """
+    options: AwsBillingPaymentOptions | None = ...
+    """Optional settings for the Amazon Web Services Billing payment."""
+
+class AwsBillingX402PaymentInputDict(TypedDict, total=False):
+    """Dictionary form of `AwsBillingX402PaymentInput`."""
+
+    version: Required[str]
+    """
+    The x402 protocol version of the seller's HTTP 402 response, from its
+    `x402Version` field. For example, `2`.
+    """
+    payload: Required[Document]
+    """
+    The seller's x402 payment requirement for Amazon Web Services Billing,
+    passed unchanged as a JSON object. The service reads the seller-signed
+    quote token from `extra.quoteToken` and returns a `ValidationException`
+    if it is missing or invalid. Any change to the quote token invalidates
+    its signature.
+    """
+    options: AwsBillingPaymentOptions | AwsBillingPaymentOptionsDict | None
+    """Optional settings for the Amazon Web Services Billing payment."""
+
+@dataclass(kw_only=True)
+class AwsBillingX402PaymentOutput(_SerdeShape):
+    """The output of an Amazon Web Services Billing x402 payment."""
+
+    version: str
+    """
+    The x402 protocol version. This is the same value as the `version` in
+    the request.
+    """
+    payment_token: str
+    """
+    The payment token, a signed JSON Web Token (JWT). Include it when you
+    retry your request to the seller. Treat the payment token as a
+    credential: don't log or share it.
+    """
 
 @dataclass(kw_only=True)
 class BasicAuth(_SerdeShape):
@@ -1434,6 +1607,64 @@ class BrowserSessionSummary(_SerdeShape):
     in ISO 8601 format.
     """
 
+class BuyerApprovalStatus(UnknownEnumMixin, StrEnum):
+    """Buyer Approval state for the current PaymentIntent version."""
+
+    BUYER_APPROVAL_REQUIRED = "BUYER_APPROVAL_REQUIRED"
+    BUYER_APPROVAL_IN_PROGRESS = "BUYER_APPROVAL_IN_PROGRESS"
+    BUYER_APPROVAL_CONFIRMED = "BUYER_APPROVAL_CONFIRMED"
+    BUYER_APPROVAL_REJECTED = "BUYER_APPROVAL_REJECTED"
+    BUYER_APPROVAL_EXPIRED = "BUYER_APPROVAL_EXPIRED"
+
+@dataclass(kw_only=True)
+class CancelPaymentIntentInput(_SerdeShape):
+    """Request structure for cancelling a payment intent"""
+
+    user_id: str | None = ...
+    """The user ID associated with this payment intent."""
+    agent_name: str | None = ...
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: str | None = ...
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: str | None = ...
+    """The ID of the payment intent to cancel."""
+    client_token: str | None = ...
+    """
+    Idempotency token to ensure request uniqueness. This field is
+    autopopulated if not provided.
+    """
+
+class CancelPaymentIntentInputDict(TypedDict, total=False):
+    """Dictionary form of `CancelPaymentIntentInput`."""
+
+    user_id: str | None
+    """The user ID associated with this payment intent."""
+    agent_name: str | None
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: Required[str]
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: Required[str]
+    """The ID of the payment intent to cancel."""
+    client_token: str | None
+    """
+    Idempotency token to ensure request uniqueness. This field is
+    autopopulated if not provided.
+    """
+
+@dataclass(kw_only=True)
+class CancelPaymentIntentOutput(_SerdeShape):
+    """Response structure for cancelling a payment intent"""
+
+    payment_intent: PaymentIntent
+    """The updated payment intent (status CANCELLED)."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
 class CapacityProviderSessionStatus(UnknownEnumMixin, StrEnum):
     PROVISIONING = "Provisioning"
     DEPROVISIONING = "Deprovisioning"
@@ -1441,6 +1672,134 @@ class CapacityProviderSessionStatus(UnknownEnumMixin, StrEnum):
     DELETING = "Deleting"
     DELETED = "Deleted"
     STOPPED = "Stopped"
+
+@dataclass(kw_only=True)
+class Capture(_SerdeShape):
+    """
+    A capture of previously-authorized funds against a payment intent.
+    Created by CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+    """
+
+    capture_id: str
+    """The AgentCore identifier for this capture."""
+    capture_amount: PaymentIntentAmount
+    """The amount captured."""
+    status: str
+    """The status of this capture."""
+    partner_capture_reference: str | None = ...
+    """
+    The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay
+    capture id).
+    """
+    created_at: datetime
+    """The timestamp when this capture was created."""
+    updated_at: datetime
+    """The timestamp when this capture was last updated."""
+
+@dataclass(kw_only=True)
+class CapturePaymentIntentInput(_SerdeShape):
+    """Request structure for capturing a payment intent"""
+
+    user_id: str | None = ...
+    """The user ID associated with this payment intent."""
+    agent_name: str | None = ...
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: str | None = ...
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: str | None = ...
+    """
+    The ID of the payment intent to capture (must be in AUTHORIZED or
+    PARTIALLY_CAPTURED status).
+    """
+    capture_amount: PaymentIntentAmount | None = ...
+    """The amount to capture. Omit to capture the remaining authorized amount."""
+    client_token: str | None = ...
+    """
+    Idempotency token identifying this capture. AWS SDKs and the CLI
+    generate one automatically. An intent can be captured more than once
+    (partial captures), so the service cannot tell a retry from a new
+    capture on its own: the token is what makes them distinguishable. Reuse
+    the same clientToken when retrying the same capture (the original result
+    is returned and the provider is not charged again); a new clientToken
+    always requests a new capture. This field is autopopulated if not
+    provided.
+    """
+
+class CapturePaymentIntentInputDict(TypedDict, total=False):
+    """Dictionary form of `CapturePaymentIntentInput`."""
+
+    user_id: str | None
+    """The user ID associated with this payment intent."""
+    agent_name: str | None
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: Required[str]
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: Required[str]
+    """
+    The ID of the payment intent to capture (must be in AUTHORIZED or
+    PARTIALLY_CAPTURED status).
+    """
+    capture_amount: PaymentIntentAmount | PaymentIntentAmountDict | None
+    """The amount to capture. Omit to capture the remaining authorized amount."""
+    client_token: str | None
+    """
+    Idempotency token identifying this capture. AWS SDKs and the CLI
+    generate one automatically. An intent can be captured more than once
+    (partial captures), so the service cannot tell a retry from a new
+    capture on its own: the token is what makes them distinguishable. Reuse
+    the same clientToken when retrying the same capture (the original result
+    is returned and the provider is not charged again); a new clientToken
+    always requests a new capture. This field is autopopulated if not
+    provided.
+    """
+
+@dataclass(kw_only=True)
+class CapturePaymentIntentOutput(_SerdeShape):
+    """Response structure for capturing a payment intent"""
+
+    payment_intent: PaymentIntent
+    """
+    The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED;
+    capturedAmount rolled up).
+    """
+    capture: Capture
+    """The capture that was created."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+class CaptureStatus(UnknownEnumMixin, StrEnum):
+    """The status of a capture."""
+
+    CAPTURE_PENDING = "CAPTURE_PENDING"
+    """
+    Capture acknowledged by the provider but not yet confirmed (PayPal
+    \"PENDING\", Amazon Pay \"Pending\"). Not counted in the intent's
+    capturedAmount until it settles.
+    """
+    CAPTURED = "CAPTURED"
+    """Funds captured."""
+    FAILED = "FAILED"
+    """Capture failed."""
+
+class CaptureStrategy(UnknownEnumMixin, StrEnum):
+    """
+    Capture timing strategy for a payment intent. INSTANT captures funds at
+    authorization FUTURE holds funds for a later CapturePaymentIntent. SETUP
+    saves a payment method with no charge (save-and-reuse). The service
+    starts a Stripe-hosted Checkout Session in setup mode; later
+    CapturePaymentIntent calls charge the saved method off-session, one or
+    more times, until the charges total the UPTO ceiling. SETUP is supported
+    for Stripe connectors only.
+    """
+
+    INSTANT = "INSTANT"
+    FUTURE = "FUTURE"
+    SETUP = "SETUP"
 
 @dataclass(kw_only=True)
 class Certificate(_SerdeShape):
@@ -2138,12 +2497,12 @@ class ConflictException(ServiceError, _SerdeShape):
     create a resource that already exists.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass
@@ -2483,6 +2842,68 @@ class CreateABTestOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class CreateBuyerApprovalUrlInput(_SerdeShape):
+    """Request structure for creating a Buyer Approval URL."""
+
+    user_id: str | None = ...
+    """The user ID associated with this payment intent."""
+    agent_name: str | None = ...
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: str | None = ...
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: str | None = ...
+    """The ID of the payment intent whose current version requires approval."""
+    parent_origin: str | None = ...
+    """The exact origin that is permitted to embed the Buyer Approval widget."""
+    client_token: str | None = ...
+    """
+    Idempotency token used to replay the original created URL response. This
+    field is autopopulated if not provided.
+    """
+
+class CreateBuyerApprovalUrlInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateBuyerApprovalUrlInput`."""
+
+    user_id: str | None
+    """The user ID associated with this payment intent."""
+    agent_name: str | None
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: Required[str]
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: Required[str]
+    """The ID of the payment intent whose current version requires approval."""
+    parent_origin: Required[str]
+    """The exact origin that is permitted to embed the Buyer Approval widget."""
+    client_token: str | None
+    """
+    Idempotency token used to replay the original created URL response. This
+    field is autopopulated if not provided.
+    """
+
+@dataclass(kw_only=True)
+class CreateBuyerApprovalUrlOutput(_SerdeShape):
+    """Response structure containing the opaque Buyer Approval URL."""
+
+    payment_intent_id: str
+    """The ID of the payment intent the buyer approval URL is for."""
+    payment_intent_version: int
+    """
+    The version of the payment intent that the buyer approves through this
+    URL.
+    """
+    buyer_approval_url: str
+    """The URL that opens buyer approval for the payment intent."""
+    expires_at: datetime
+    """Deadline for the first redemption of this URL."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class CreateEventInput(_SerdeShape):
     """Dataclass for CreateEventInput structure."""
 
@@ -2666,6 +3087,71 @@ class CreatePaymentInstrumentOutput(_SerdeShape):
 
     payment_instrument: PaymentInstrument
     """The created payment instrument."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreatePaymentIntentInput(_SerdeShape):
+    """Request structure for creating a payment intent"""
+
+    user_id: str | None = ...
+    """The user ID associated with this payment intent."""
+    agent_name: str | None = ...
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: str | None = ...
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_connector_id: str | None = ...
+    """The connector used for this payment intent."""
+    checkout_details: PaymentIntentCheckoutDetails | None = ...
+    """
+    The checkout details for this payment intent including line items and
+    total amount.
+    """
+    capture_strategy: str | None = ...
+    """The capture timing strategy (INSTANT | FUTURE)."""
+    client_token: str | None = ...
+    """
+    Idempotency token to ensure request uniqueness. This field is
+    autopopulated if not provided.
+    """
+
+class CreatePaymentIntentInputDict(TypedDict, total=False):
+    """Dictionary form of `CreatePaymentIntentInput`."""
+
+    user_id: str | None
+    """The user ID associated with this payment intent."""
+    agent_name: str | None
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: Required[str]
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_connector_id: Required[str]
+    """The connector used for this payment intent."""
+    checkout_details: Required[
+        PaymentIntentCheckoutDetails | PaymentIntentCheckoutDetailsDict
+    ]
+    """
+    The checkout details for this payment intent including line items and
+    total amount.
+    """
+    capture_strategy: Required[str]
+    """The capture timing strategy (INSTANT | FUTURE)."""
+    client_token: str | None
+    """
+    Idempotency token to ensure request uniqueness. This field is
+    autopopulated if not provided.
+    """
+
+@dataclass(kw_only=True)
+class CreatePaymentIntentOutput(_SerdeShape):
+    """Response structure for creating a payment intent"""
+
+    payment_intent: PaymentIntent
+    """The payment intent that you created."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -3427,18 +3913,46 @@ class DomainFilterDict(TypedDict, total=False):
     """The domains to never return results from."""
 
 @dataclass(kw_only=True)
+class DpopJwk(_SerdeShape):
+    """
+    An elliptic curve public key in JSON Web Key (JWK) format, as described
+    in RFC 7518 section 6.2, used to bind a payment token to the agent.
+    """
+
+    kty: str
+    """The key type. The only valid value is `EC`."""
+    crv: str
+    """The elliptic curve of the key."""
+    x: str
+    """The x-coordinate of the elliptic curve point, base64url-encoded."""
+    y: str
+    """The y-coordinate of the elliptic curve point, base64url-encoded."""
+
+class DpopJwkDict(TypedDict, total=False):
+    """Dictionary form of `DpopJwk`."""
+
+    kty: Required[str]
+    """The key type. The only valid value is `EC`."""
+    crv: Required[str]
+    """The elliptic curve of the key."""
+    x: Required[str]
+    """The x-coordinate of the elliptic curve point, base64url-encoded."""
+    y: Required[str]
+    """The y-coordinate of the elliptic curve point, base64url-encoded."""
+
+@dataclass(kw_only=True)
 class DuplicateIdException(ServiceError, _SerdeShape):
     """
     An exception thrown when attempting to create a resource with an
     identifier that already exists.
     """
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5673,6 +6187,45 @@ class GetPaymentInstrumentOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class GetPaymentIntentInput(_SerdeShape):
+    """Request structure for getting a payment intent"""
+
+    user_id: str | None = ...
+    """The user ID associated with this payment intent."""
+    agent_name: str | None = ...
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: str | None = ...
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: str | None = ...
+    """The ID of the payment intent to retrieve."""
+
+class GetPaymentIntentInputDict(TypedDict, total=False):
+    """Dictionary form of `GetPaymentIntentInput`."""
+
+    user_id: str | None
+    """The user ID associated with this payment intent."""
+    agent_name: str | None
+    """The agent name associated with this request, used for observability."""
+    payment_manager_arn: Required[str]
+    """The ARN of the payment manager that owns this payment intent."""
+    payment_intent_id: Required[str]
+    """The ID of the payment intent to retrieve."""
+
+@dataclass(kw_only=True)
+class GetPaymentIntentOutput(_SerdeShape):
+    """Response structure for getting a payment intent"""
+
+    payment_intent: PaymentIntent
+    """The requested payment intent."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class GetPaymentSessionInput(_SerdeShape):
     """Request structure for getting a payment session."""
 
@@ -6488,580 +7041,3 @@ class _HarnessContentBlockStartDeserializer:
     def deserialize(
         self, deserializer: ShapeDeserializer
     ) -> HarnessContentBlockStart: ...
-
-@dataclass(kw_only=True)
-class HarnessContentBlockStartEvent(_SerdeShape):
-    """Event indicating the start of a content block."""
-
-    content_block_index: int
-    """The index of the content block within the message."""
-    start: HarnessContentBlockStart
-    """The content block start payload."""
-
-@dataclass(kw_only=True)
-class HarnessContentBlockStopEvent(_SerdeShape):
-    """Event indicating the end of a content block."""
-
-    content_block_index: int
-    """The index of the content block that ended."""
-
-class HarnessConversationRole(UnknownEnumMixin, StrEnum):
-    USER = "user"
-    ASSISTANT = "assistant"
-
-@dataclass
-class HarnessGatewayOutboundAuthAwsIam(_SerdeShape):
-    """SigV4-sign requests using the agent's execution role."""
-
-    value: Unit
-
-@dataclass
-class HarnessGatewayOutboundAuthNone(_SerdeShape):
-    """No authentication."""
-
-    value: Unit
-
-@dataclass
-class HarnessGatewayOutboundAuthOauth(_SerdeShape):
-    """
-    OAuth 2.0 authentication via AgentCore Identity.
-
-    The `AUTHORIZATION_CODE` grant type is not supported for outbound
-    authentication from a harness to an AgentCore Gateway, even when
-    `defaultReturnUrl` is specified.
-    """
-
-    value: OAuthCredentialProvider
-
-@dataclass
-class HarnessGatewayOutboundAuthUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-HarnessGatewayOutboundAuth = Union[
-    HarnessGatewayOutboundAuthAwsIam
-    | HarnessGatewayOutboundAuthNone
-    | HarnessGatewayOutboundAuthOauth
-    | HarnessGatewayOutboundAuthUnknown
-]
-"""Authentication method for calling a Gateway."""
-
-class _HarnessGatewayOutboundAuthDeserializer:
-    def deserialize(
-        self, deserializer: ShapeDeserializer
-    ) -> HarnessGatewayOutboundAuth: ...
-
-class HarnessGatewayOutboundAuthAwsIamDict(TypedDict):
-    aws_iam: Unit | UnitDict
-    """SigV4-sign requests using the agent's execution role."""
-
-class HarnessGatewayOutboundAuthNoneDict(TypedDict):
-    none: Unit | UnitDict
-    """No authentication."""
-
-class HarnessGatewayOutboundAuthOauthDict(TypedDict):
-    oauth: OAuthCredentialProvider | OAuthCredentialProviderDict
-    """
-    OAuth 2.0 authentication via AgentCore Identity.
-
-    The `AUTHORIZATION_CODE` grant type is not supported for outbound
-    authentication from a harness to an AgentCore Gateway, even when
-    `defaultReturnUrl` is specified.
-    """
-
-HarnessGatewayOutboundAuthDict = Union[
-    HarnessGatewayOutboundAuthAwsIamDict
-    | HarnessGatewayOutboundAuthNoneDict
-    | HarnessGatewayOutboundAuthOauthDict
-]
-"""
-Dictionary form of `HarnessGatewayOutboundAuth`, setting exactly one
-variant.
-"""
-
-@dataclass(kw_only=True)
-class HarnessGeminiModelConfig(_SerdeShape):
-    """
-    Configuration for a Google Gemini model provider. Requires an API key
-    stored in AgentCore Identity.
-    """
-
-    model_id: str
-    """The Gemini model ID."""
-    api_key_arn: str
-    """The ARN of your Gemini API key on AgentCore Identity."""
-    max_tokens: int | None = ...
-    """
-    The maximum number of tokens to allow in the generated response per
-    iteration.
-    """
-    temperature: float | None = ...
-    """The temperature to set when calling the model."""
-    top_p: float | None = ...
-    """The topP set when calling the model."""
-    top_k: int | None = ...
-    """The topK set when calling the model."""
-    additional_params: Document | None = ...
-    """
-    Provider-specific parameters passed through to the Gemini model provider
-    unchanged.
-    """
-
-class HarnessGeminiModelConfigDict(TypedDict, total=False):
-    """Dictionary form of `HarnessGeminiModelConfig`."""
-
-    model_id: Required[str]
-    """The Gemini model ID."""
-    api_key_arn: Required[str]
-    """The ARN of your Gemini API key on AgentCore Identity."""
-    max_tokens: int | None
-    """
-    The maximum number of tokens to allow in the generated response per
-    iteration.
-    """
-    temperature: float | None
-    """The temperature to set when calling the model."""
-    top_p: float | None
-    """The topP set when calling the model."""
-    top_k: int | None
-    """The topK set when calling the model."""
-    additional_params: Document | None
-    """
-    Provider-specific parameters passed through to the Gemini model provider
-    unchanged.
-    """
-
-class HarnessHookDecision(UnknownEnumMixin, StrEnum):
-    ALLOW = "allow"
-    DENY = "deny"
-
-@dataclass(kw_only=True)
-class HarnessHookEvent(_SerdeShape):
-    """
-    A lifecycle hook event emitted in the invocation stream for visibility
-    into hook decisions.
-    """
-
-    hook_event_id: str
-    """The unique identifier for this hook event."""
-    name: str
-    """The name of the hook that ran."""
-    type: str
-    """The type of lifecycle hook event."""
-    decision: str | None = ...
-    """
-    The decision applied to the hook event. This field is present only for
-    blocking Lambda targets.
-    """
-    reason: str | None = ...
-    """The optional reason for the applied decision."""
-
-class HarnessHookEventType(UnknownEnumMixin, StrEnum):
-    BEFORE_TOOL_CALL = "before_tool_call"
-    AFTER_TOOL_CALL = "after_tool_call"
-    BEFORE_INVOCATION = "before_invocation"
-    AFTER_INVOCATION = "after_invocation"
-
-@dataclass(kw_only=True)
-class HarnessInlineFunctionConfig(_SerdeShape):
-    """
-    Configuration for an inline function tool. When the agent calls this
-    tool, the tool call is returned to the caller for external execution.
-    """
-
-    description: str
-    """Description of what the tool does, provided to the model."""
-    input_schema: Document
-    """JSON Schema describing the tool's input parameters."""
-
-class HarnessInlineFunctionConfigDict(TypedDict, total=False):
-    """Dictionary form of `HarnessInlineFunctionConfig`."""
-
-    description: Required[str]
-    """Description of what the tool does, provided to the model."""
-    input_schema: Required[Document]
-    """JSON Schema describing the tool's input parameters."""
-
-@dataclass(kw_only=True)
-class HarnessLiteLlmModelConfig(_SerdeShape):
-    """
-    Configuration for a LiteLLM model provider, enabling connection to
-    third-party model providers.
-    """
-
-    model_id: str
-    """The LiteLLM model identifier (e.g., \"anthropic/claude-3-sonnet\")."""
-    api_key_arn: str | None = ...
-    """
-    The ARN of the API key in AgentCore Identity for authenticating with the
-    model provider.
-    """
-    api_base: str | None = ...
-    """The base URL for the model provider's API endpoint."""
-    max_tokens: int | None = ...
-    """
-    The maximum number of tokens to allow in the generated response per
-    iteration.
-    """
-    temperature: float | None = ...
-    """The temperature to set when calling the model."""
-    top_p: float | None = ...
-    """The topP set when calling the model."""
-    additional_params: Document | None = ...
-    """
-    Provider-specific parameters passed through to the model provider
-    unchanged.
-    """
-
-class HarnessLiteLlmModelConfigDict(TypedDict, total=False):
-    """Dictionary form of `HarnessLiteLlmModelConfig`."""
-
-    model_id: Required[str]
-    """The LiteLLM model identifier (e.g., \"anthropic/claude-3-sonnet\")."""
-    api_key_arn: str | None
-    """
-    The ARN of the API key in AgentCore Identity for authenticating with the
-    model provider.
-    """
-    api_base: str | None
-    """The base URL for the model provider's API endpoint."""
-    max_tokens: int | None
-    """
-    The maximum number of tokens to allow in the generated response per
-    iteration.
-    """
-    temperature: float | None
-    """The temperature to set when calling the model."""
-    top_p: float | None
-    """The topP set when calling the model."""
-    additional_params: Document | None
-    """
-    Provider-specific parameters passed through to the model provider
-    unchanged.
-    """
-
-@dataclass(kw_only=True)
-class HarnessMessage(_SerdeShape):
-    """A message in the conversation."""
-
-    role: str
-    """The role of the message sender."""
-    content: list[HarnessContentBlock]
-    """The content blocks of the message."""
-
-class HarnessMessageDict(TypedDict, total=False):
-    """Dictionary form of `HarnessMessage`."""
-
-    role: Required[str]
-    """The role of the message sender."""
-    content: Required[Sequence[HarnessContentBlock | HarnessContentBlockDict]]
-    """The content blocks of the message."""
-
-@dataclass(kw_only=True)
-class HarnessMessageStartEvent(_SerdeShape):
-    """Event indicating the start of a message."""
-
-    role: str
-    """The role of the message sender."""
-
-@dataclass(kw_only=True)
-class HarnessMessageStopEvent(_SerdeShape):
-    """Event indicating the end of a message."""
-
-    stop_reason: str
-    """The reason the agent stopped generating."""
-
-@dataclass(kw_only=True)
-class HarnessMetadataEvent(_SerdeShape):
-    """Token usage and latency metrics for the invocation."""
-
-    usage: HarnessTokenUsage
-    """Token usage counts."""
-    metrics: HarnessStreamMetrics
-    """Latency metrics."""
-
-@dataclass
-class HarnessModelConfigurationBedrockModelConfig(_SerdeShape):
-    """Configuration for an Amazon Bedrock model."""
-
-    value: HarnessBedrockModelConfig
-
-@dataclass
-class HarnessModelConfigurationOpenAiModelConfig(_SerdeShape):
-    """Configuration for an OpenAI model."""
-
-    value: HarnessOpenAiModelConfig
-
-@dataclass
-class HarnessModelConfigurationGeminiModelConfig(_SerdeShape):
-    """Configuration for a Google Gemini model."""
-
-    value: HarnessGeminiModelConfig
-
-@dataclass
-class HarnessModelConfigurationLiteLlmModelConfig(_SerdeShape):
-    """
-    The LiteLLM model configuration for connecting to third-party model
-    providers.
-    """
-
-    value: HarnessLiteLlmModelConfig
-
-@dataclass
-class HarnessModelConfigurationUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-HarnessModelConfiguration = Union[
-    HarnessModelConfigurationBedrockModelConfig
-    | HarnessModelConfigurationOpenAiModelConfig
-    | HarnessModelConfigurationGeminiModelConfig
-    | HarnessModelConfigurationLiteLlmModelConfig
-    | HarnessModelConfigurationUnknown
-]
-"""Specification of which model to use."""
-
-class _HarnessModelConfigurationDeserializer:
-    def deserialize(
-        self, deserializer: ShapeDeserializer
-    ) -> HarnessModelConfiguration: ...
-
-class HarnessModelConfigurationBedrockModelConfigDict(TypedDict):
-    bedrock_model_config: HarnessBedrockModelConfig | HarnessBedrockModelConfigDict
-    """Configuration for an Amazon Bedrock model."""
-
-class HarnessModelConfigurationOpenAiModelConfigDict(TypedDict):
-    open_ai_model_config: HarnessOpenAiModelConfig | HarnessOpenAiModelConfigDict
-    """Configuration for an OpenAI model."""
-
-class HarnessModelConfigurationGeminiModelConfigDict(TypedDict):
-    gemini_model_config: HarnessGeminiModelConfig | HarnessGeminiModelConfigDict
-    """Configuration for a Google Gemini model."""
-
-class HarnessModelConfigurationLiteLlmModelConfigDict(TypedDict):
-    lite_llm_model_config: HarnessLiteLlmModelConfig | HarnessLiteLlmModelConfigDict
-    """
-    The LiteLLM model configuration for connecting to third-party model
-    providers.
-    """
-
-HarnessModelConfigurationDict = Union[
-    HarnessModelConfigurationBedrockModelConfigDict
-    | HarnessModelConfigurationOpenAiModelConfigDict
-    | HarnessModelConfigurationGeminiModelConfigDict
-    | HarnessModelConfigurationLiteLlmModelConfigDict
-]
-"""
-Dictionary form of `HarnessModelConfiguration`, setting exactly one
-variant.
-"""
-
-class HarnessOpenAiApiFormat(UnknownEnumMixin, StrEnum):
-    CHAT_COMPLETIONS = "chat_completions"
-    """Use the Chat Completions API format."""
-    RESPONSES = "responses"
-    """Use the Responses API format."""
-
-@dataclass(kw_only=True)
-class HarnessOpenAiModelConfig(_SerdeShape):
-    """
-    Configuration for an OpenAI model provider. Requires an API key stored
-    in AgentCore Identity.
-    """
-
-    model_id: str
-    """The OpenAI model ID."""
-    api_key_arn: str
-    """The ARN of your OpenAI API key on AgentCore Identity."""
-    api_base: str | None = ...
-    """Optional custom endpoint URL for an OpenAI-compatible endpoint."""
-    max_tokens: int | None = ...
-    """
-    The maximum number of tokens to allow in the generated response per
-    iteration.
-    """
-    temperature: float | None = ...
-    """The temperature to set when calling the model."""
-    top_p: float | None = ...
-    """The topP set when calling the model."""
-    api_format: str | None = ...
-    """The API format to use when calling the OpenAI provider."""
-    additional_params: Document | None = ...
-    """
-    Provider-specific parameters passed through to the model provider
-    unchanged.
-    """
-
-class HarnessOpenAiModelConfigDict(TypedDict, total=False):
-    """Dictionary form of `HarnessOpenAiModelConfig`."""
-
-    model_id: Required[str]
-    """The OpenAI model ID."""
-    api_key_arn: Required[str]
-    """The ARN of your OpenAI API key on AgentCore Identity."""
-    api_base: str | None
-    """Optional custom endpoint URL for an OpenAI-compatible endpoint."""
-    max_tokens: int | None
-    """
-    The maximum number of tokens to allow in the generated response per
-    iteration.
-    """
-    temperature: float | None
-    """The temperature to set when calling the model."""
-    top_p: float | None
-    """The topP set when calling the model."""
-    api_format: str | None
-    """The API format to use when calling the OpenAI provider."""
-    additional_params: Document | None
-    """
-    Provider-specific parameters passed through to the model provider
-    unchanged.
-    """
-
-@dataclass
-class HarnessReasoningContentBlockReasoningText(_SerdeShape):
-    """The reasoning text."""
-
-    value: HarnessReasoningTextBlock
-
-@dataclass
-class HarnessReasoningContentBlockRedactedContent(_SerdeShape):
-    """Redacted reasoning content."""
-
-    value: bytes
-
-@dataclass
-class HarnessReasoningContentBlockUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-HarnessReasoningContentBlock = Union[
-    HarnessReasoningContentBlockReasoningText
-    | HarnessReasoningContentBlockRedactedContent
-    | HarnessReasoningContentBlockUnknown
-]
-"""Reasoning content from the model."""
-
-class _HarnessReasoningContentBlockDeserializer:
-    def deserialize(
-        self, deserializer: ShapeDeserializer
-    ) -> HarnessReasoningContentBlock: ...
-
-class HarnessReasoningContentBlockReasoningTextDict(TypedDict):
-    reasoning_text: HarnessReasoningTextBlock | HarnessReasoningTextBlockDict
-    """The reasoning text."""
-
-class HarnessReasoningContentBlockRedactedContentDict(TypedDict):
-    redacted_content: bytes
-    """Redacted reasoning content."""
-
-HarnessReasoningContentBlockDict = Union[
-    HarnessReasoningContentBlockReasoningTextDict
-    | HarnessReasoningContentBlockRedactedContentDict
-]
-"""
-Dictionary form of `HarnessReasoningContentBlock`, setting exactly one
-variant.
-"""
-
-@dataclass
-class HarnessReasoningContentBlockDeltaText(_SerdeShape):
-    """Reasoning text delta."""
-
-    value: str
-
-@dataclass
-class HarnessReasoningContentBlockDeltaRedactedContent(_SerdeShape):
-    """Redacted reasoning content."""
-
-    value: bytes
-
-@dataclass
-class HarnessReasoningContentBlockDeltaSignature(_SerdeShape):
-    """Signature for the reasoning content."""
-
-    value: str
-
-@dataclass
-class HarnessReasoningContentBlockDeltaUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-HarnessReasoningContentBlockDelta = Union[
-    HarnessReasoningContentBlockDeltaText
-    | HarnessReasoningContentBlockDeltaRedactedContent
-    | HarnessReasoningContentBlockDeltaSignature
-    | HarnessReasoningContentBlockDeltaUnknown
-]
-"""A delta update to a reasoning content block."""
-
-class _HarnessReasoningContentBlockDeltaDeserializer:
-    def deserialize(
-        self, deserializer: ShapeDeserializer
-    ) -> HarnessReasoningContentBlockDelta: ...
-
-@dataclass(kw_only=True)
-class HarnessReasoningTextBlock(_SerdeShape):
-    """A block of reasoning text from the model."""
-
-    text: str
-    """The reasoning text."""
-    signature: str | None = ...
-    """Signature for verifying the reasoning content."""
-
-class HarnessReasoningTextBlockDict(TypedDict, total=False):
-    """Dictionary form of `HarnessReasoningTextBlock`."""
-
-    text: Required[str]
-    """The reasoning text."""
-    signature: str | None
-    """Signature for verifying the reasoning content."""
-
-@dataclass(kw_only=True)
-class HarnessRemoteMcpConfig(_SerdeShape):
-    """Configuration for connecting to a remote MCP server."""
-
-    url: str
-    """URL of the MCP endpoint."""
-    headers: dict[str, str] | None = ...
-    """Custom headers to include when connecting to the remote MCP server."""
-    outbound_auth: HarnessRemoteMcpOutboundAuth | None = ...
-    """
-    How the harness authenticates to this MCP server. Defaults to no
-    authentication.
-    """
-
-class HarnessRemoteMcpConfigDict(TypedDict, total=False):
-    """Dictionary form of `HarnessRemoteMcpConfig`."""
-
-    url: Required[str]
-    """URL of the MCP endpoint."""
-    headers: Mapping[str, str] | None
-    """Custom headers to include when connecting to the remote MCP server."""
-    outbound_auth: (
-        HarnessRemoteMcpOutboundAuth | HarnessRemoteMcpOutboundAuthDict | None
-    )
-    """
-    How the harness authenticates to this MCP server. Defaults to no
-    authentication.
-    """

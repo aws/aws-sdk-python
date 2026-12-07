@@ -7,7 +7,7 @@ from enum import StrEnum
 from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -553,7 +553,7 @@ class RecoveryPoint(_SerdeShape):
 class RecoveryPointDict(TypedDict, total=False):
     """Dictionary form of `RecoveryPoint`."""
 
-    backup_vault_name: Required[str]
+    backup_vault_name: str | None
     """
     The name of the Amazon Web Services Backup vault that contains the name
     of the recovery point to be scanned.
@@ -860,12 +860,12 @@ class ResourceNotFoundException(ServiceError, _SerdeShape):
 
     type: str | None = ...
     """The error type."""
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -1312,7 +1312,7 @@ class S3LogsConfiguration(_SerdeShape):
 class S3LogsConfigurationDict(TypedDict, total=False):
     """Dictionary form of `S3LogsConfiguration`."""
 
-    enable: Required[bool]
+    enable: bool | None
     """The status of S3 data event logs as a data source."""
 
 @dataclass(kw_only=True)
@@ -1473,7 +1473,7 @@ class ScanCondition(_SerdeShape):
 class ScanConditionDict(TypedDict, total=False):
     """Dictionary form of `ScanCondition`."""
 
-    map_equals: Required[_Sequence[ScanConditionPair | ScanConditionPairDict]]
+    map_equals: _Sequence[ScanConditionPair | ScanConditionPairDict] | None
     """
     Represents an *mapEqual* condition to be applied to a single field when
     triggering for malware scan.
@@ -1497,7 +1497,7 @@ class ScanConditionPair(_SerdeShape):
 class ScanConditionPairDict(TypedDict, total=False):
     """Dictionary form of `ScanConditionPair`."""
 
-    key: Required[str]
+    key: str | None
     """Represents the **key** in the map condition."""
     value: str | None
     """
@@ -2153,7 +2153,7 @@ class StartMalwareScanConfiguration(_SerdeShape):
 class StartMalwareScanConfigurationDict(TypedDict, total=False):
     """Dictionary form of `StartMalwareScanConfiguration`."""
 
-    role: Required[str]
+    role: str | None
     """
     Amazon Resource Name (ARN) of the IAM role that is used for scanning the
     resource.
@@ -2194,7 +2194,7 @@ class StartMalwareScanInput(_SerdeShape):
 class StartMalwareScanInputDict(TypedDict, total=False):
     """Dictionary form of `StartMalwareScanInput`."""
 
-    resource_arn: Required[str]
+    resource_arn: str | None
     """
     Amazon Resource Name (ARN) of the resource for which you invoked the
     API.
@@ -2264,7 +2264,7 @@ class StartMonitoringMembersInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    account_ids: Required[_Sequence[str]]
+    account_ids: _Sequence[str] | None
     """
     A list of account IDs of the GuardDuty member accounts to start
     monitoring.
@@ -2317,7 +2317,7 @@ class StopMonitoringMembersInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    account_ids: Required[_Sequence[str]]
+    account_ids: _Sequence[str] | None
     """A list of account IDs for the member accounts to stop monitoring."""
 
 @dataclass(kw_only=True)
@@ -2446,7 +2446,7 @@ class TagResourceInput(_SerdeShape):
 class TagResourceInputDict(TypedDict, total=False):
     """Dictionary form of `TagResourceInput`."""
 
-    resource_arn: Required[str]
+    resource_arn: str | None
     """
     The Amazon Resource Name (ARN) for the GuardDuty resource to apply a tag
     to.
@@ -2735,7 +2735,7 @@ class UnarchiveFindingsInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    finding_ids: Required[_Sequence[str]]
+    finding_ids: _Sequence[str] | None
     """The IDs of the findings to unarchive."""
 
 @dataclass(kw_only=True)
@@ -2783,7 +2783,7 @@ class UntagResourceInputDict(TypedDict, total=False):
 
     resource_arn: Required[str]
     """The Amazon Resource Name (ARN) for the resource to remove tags from."""
-    tag_keys: Required[_Sequence[str]]
+    tag_keys: _Sequence[str] | None
     """The tag keys to remove from the resource."""
 
 @dataclass(kw_only=True)
@@ -2816,7 +2816,7 @@ class UpdateCustomDetectionRuleAssociationInputDict(TypedDict, total=False):
     """The unique identifier for the custom detection rule."""
     association_id: Required[str]
     """The unique identifier for the association to update."""
-    mode: Required[str]
+    mode: str | None
     """The rule execution mode. Valid values: `LIVE` | `DRY_RUN`."""
 
 @dataclass(kw_only=True)
@@ -2858,7 +2858,7 @@ class UpdateCustomDetectionRuleOrgConfigurationInputDict(TypedDict, total=False)
 
     rule_id: Required[str]
     """The unique identifier for the custom detection rule."""
-    mode: Required[str]
+    mode: str | None
     """
     The execution mode of the organization configuration. Valid values:
     `LIVE` | `DRY_RUN`.
@@ -5725,9 +5725,9 @@ class UpdateFindingsFeedbackInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    finding_ids: Required[_Sequence[str]]
+    finding_ids: _Sequence[str] | None
     """The IDs of the findings that you want to mark as useful or not useful."""
-    feedback: Required[str]
+    feedback: str | None
     """The feedback for the finding."""
     comments: str | None
     """Additional feedback about the GuardDuty findings."""
@@ -5788,7 +5788,7 @@ class UpdateIPSetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    ip_set_id: Required[str]
+    ip_set_id: str | None
     """The unique ID that specifies the IPSet that you want to update."""
     name: str | None
     """The unique ID that specifies the IPSet that you want to update."""
@@ -5964,7 +5964,7 @@ class UpdateMemberDetectorsInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    account_ids: Required[_Sequence[str]]
+    account_ids: _Sequence[str] | None
     """A list of member account IDs to be updated."""
     data_sources: DataSourceConfigurations | DataSourceConfigurationsDict | None
     """Describes which data sources will be updated."""
@@ -6278,7 +6278,7 @@ class UpdateThreatEntitySetInputDict(TypedDict, total=False):
     [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html)
     API.
     """
-    threat_entity_set_id: Required[str]
+    threat_entity_set_id: str | None
     """
     The ID returned by GuardDuty after updating the threat entity set
     resource.

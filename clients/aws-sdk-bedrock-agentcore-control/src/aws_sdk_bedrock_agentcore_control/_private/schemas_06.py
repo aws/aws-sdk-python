@@ -9,7 +9,6 @@ from . import schemas
 
 n0 = "com.amazonaws.bedrockagentcorecontrol"
 _sm = "smithy.api#required"
-_v = "value"
 _n = "name"
 _d = "description"
 _mem = "member"
@@ -43,15 +42,47 @@ _MCP = "MCP"
 _rA = "roleArn"
 _aCu = "authorizerConfiguration"
 _pC = "protocolConfiguration"
+_wITA = "workloadIdentityTemplateArn"
 _wID = "workloadIdentityDetails"
 _FAILED = "FAILED"
-_aO = "anyOf"
 _ins = "instructions"
+_LEi = "LimitEntry"
+_di = "dimensions"
+_req = "requests"
+_tok = "tokens"
+_conn = "connections"
+_LEim = "LimitEntries"
+_GRLI = "GatewayRateLimitId"
+_BPLE = "BatchPutLimitEntry"
 _rLI = "rateLimitId"
 _dK = "dimensionKeys"
 _ent = "entries"
+_BPLEa = "BatchPutLimitEntries"
+_BPGRLI = "BatchPutGatewayRateLimitsInput"
+_cBPGRLR = "com.amazonaws.bedrockagentcorecontrol#BatchPutGatewayRateLimitsRequest"
 _gIa = "gatewayIdentifier"
 _rL = "rateLimits"
+_GRLS = "GatewayRateLimitStatus"
+_GRLDa = "GatewayRateLimitDetail"
+_GRL = "GatewayRateLimits"
+_BPGRLO = "BatchPutGatewayRateLimitsOutput"
+_cBPGRLRo = "com.amazonaws.bedrockagentcorecontrol#BatchPutGatewayRateLimitsResponse"
+_BPGRL = "BatchPutGatewayRateLimits"
+_CGRLI = "CreateGatewayRateLimitInput"
+_cCGRLR = "com.amazonaws.bedrockagentcorecontrol#CreateGatewayRateLimitRequest"
+_CGRLO = "CreateGatewayRateLimitOutput"
+_cCGRLRo = "com.amazonaws.bedrockagentcorecontrol#CreateGatewayRateLimitResponse"
+_CGRL = "CreateGatewayRateLimit"
+_DGRLI = "DeleteGatewayRateLimitInput"
+_cDGRLR = "com.amazonaws.bedrockagentcorecontrol#DeleteGatewayRateLimitRequest"
+_DGRLO = "DeleteGatewayRateLimitOutput"
+_cDGRLRo = "com.amazonaws.bedrockagentcorecontrol#DeleteGatewayRateLimitResponse"
+_DGRL = "DeleteGatewayRateLimit"
+_GGRLI = "GetGatewayRateLimitInput"
+_cGGRLR = "com.amazonaws.bedrockagentcorecontrol#GetGatewayRateLimitRequest"
+_GGRLO = "GetGatewayRateLimitOutput"
+_cGGRLRo = "com.amazonaws.bedrockagentcorecontrol#GetGatewayRateLimitResponse"
+_GGRL = "GetGatewayRateLimit"
 _GRLMR = "GatewayRateLimitMaxResults"
 _GRLNT = "GatewayRateLimitNextToken"
 _LGRLI = "ListGatewayRateLimitsInput"
@@ -96,10 +127,18 @@ _LFA = "LambdaFunctionArn"
 _LIC = "LambdaInterceptorConfiguration"
 _ICnt = "InterceptorConfiguration"
 _lam = "lambda"
+_RIM = "ResponseInterceptionMode"
+_BUFFERED = "BUFFERED"
+_STREAM = "STREAM"
+_MEPI = "MaxEventsPerInvocation"
+_RSC = "ResponseStreamingConfiguration"
+_mEPI = "maxEventsPerInvocation"
 _GIC = "GatewayInterceptorConfiguration"
 _int = "interceptor"
 _iP = "interceptionPoints"
 _iCnp = "inputConfiguration"
+_rIM = "responseInterceptionMode"
+_rSC = "responseStreamingConfiguration"
 _GICa = "GatewayInterceptorConfigurations"
 _GN = "GatewayName"
 _GPEA = "GatewayPolicyEngineArn"
@@ -184,57 +223,290 @@ _cUGR = "com.amazonaws.bedrockagentcorecontrol#UpdateGatewayRequest"
 _UGO = "UpdateGatewayOutput"
 _cUGRo = "com.amazonaws.bedrockagentcorecontrol#UpdateGatewayResponse"
 _UG = "UpdateGateway"
-_MOa = "MatchOperator"
-_SE = "StringEquals"
-_SLt = "StringLike"
-_MPo = "ModelPattern"
-_MME = "MatchModelEntry"
-_op = "operator"
-_MMEa = "MatchModelEntries"
-_MMa = "MatchModels"
-_MPP = "MatchPathPattern"
-_MPPa = "MatchPathPatterns"
-_MPa = "MatchPaths"
-_IPAa = "IamPrincipalArn"
-_PMO = "PrincipalMatchOperator"
-_IP = "IamPrincipal"
-_MPE = "MatchPrincipalEntry"
-_iPa = "iamPrincipal"
-_MPEa = "MatchPrincipalEntries"
-_MPat = "MatchPrincipals"
-_Co = "Condition"
-_mPa = "matchPrincipals"
-_mPat = "matchPaths"
-_mM = "matchModels"
-_Con = "Conditions"
-_GRD = "GatewayRuleDescription"
-_GRP = "GatewayRulePriority"
-_CGRI = "CreateGatewayRuleInput"
-_cCGRR = "com.amazonaws.bedrockagentcorecontrol#CreateGatewayRuleRequest"
-_pri = "priority"
-_cond = "conditions"
-_act = "actions"
-_GRI = "GatewayRuleId"
-_GRS = "GatewayRuleStatus"
-_SMB = "SystemManagedBlock"
-_mB = "managedBy"
-_CGRO = "CreateGatewayRuleOutput"
-_cCGRRo = "com.amazonaws.bedrockagentcorecontrol#CreateGatewayRuleResponse"
-_rI = "ruleId"
-_sy = "system"
-_CGR = "CreateGatewayRule"
-_DGRI = "DeleteGatewayRuleInput"
-_cDGRR = "com.amazonaws.bedrockagentcorecontrol#DeleteGatewayRuleRequest"
-_DGRO = "DeleteGatewayRuleOutput"
-_cDGRRo = "com.amazonaws.bedrockagentcorecontrol#DeleteGatewayRuleResponse"
-_DGR = "DeleteGatewayRule"
-_GGRI = "GetGatewayRuleInput"
-_cGGRR = "com.amazonaws.bedrockagentcorecontrol#GetGatewayRuleRequest"
-_GGRO = "GetGatewayRuleOutput"
-_cGGRRo = "com.amazonaws.bedrockagentcorecontrol#GetGatewayRuleResponse"
-_GGR = "GetGatewayRule"
-_GRMR = "GatewayRuleMaxResults"
-_GRNT = "GatewayRuleNextToken"
+
+LIMIT_ENTRY: StaticSchema = (
+    18,
+    n0,
+    _LEi,
+    0,
+    (_di, _req, _tok, _conn),
+    (
+        (lambda: schemas.DIMENSIONS, 1),
+        (lambda: schemas.RATE_CONFIGS, 0),
+        (lambda: schemas.RATE_CONFIGS, 0),
+        (lambda: schemas.RATE_CONFIGS, 0),
+    ),
+)
+
+LIMIT_ENTRIES: StaticSchema = (16, n0, _LEim, 0, (_mem,), ((LIMIT_ENTRY, 0),))
+
+GATEWAY_RATE_LIMIT_ID: StaticSchema = (3, n0, _GRLI, 0)
+
+BATCH_PUT_LIMIT_ENTRY: StaticSchema = (
+    18,
+    n0,
+    _BPLE,
+    0,
+    (_rLI, _d, _dK, _ent),
+    (
+        (GATEWAY_RATE_LIMIT_ID, 0),
+        (lambda: schemas.GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
+        (lambda: schemas.DIMENSION_KEYS, 1),
+        (LIMIT_ENTRIES, 1),
+    ),
+)
+
+BATCH_PUT_LIMIT_ENTRIES: StaticSchema = (
+    16,
+    n0,
+    _BPLEa,
+    0,
+    (_mem,),
+    ((BATCH_PUT_LIMIT_ENTRY, 0),),
+)
+
+BATCH_PUT_GATEWAY_RATE_LIMITS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _BPGRLI,
+    {_sSI: _cBPGRLR, _smith: None},
+    (_gIa, _cT, _rL),
+    (
+        (lambda: schemas.GATEWAY_IDENTIFIER, 9),
+        (lambda: schemas.CLIENT_TOKEN, 2),
+        (BATCH_PUT_LIMIT_ENTRIES, 1),
+    ),
+)
+
+BATCH_PUT_GATEWAY_RATE_LIMITS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _BPGRLO,
+    {_sSI: _cBPGRLRo, _smithy: None},
+    (_rL,),
+    ((lambda: GATEWAY_RATE_LIMITS, 1),),
+)
+
+BATCH_PUT_GATEWAY_RATE_LIMITS: StaticOperationSchema = (
+    23,
+    n0,
+    _BPGRL,
+    {
+        _smithya: MappingProxyType(
+            {
+                "code": 200,
+                "method": "PUT",
+                "uri": "/gateways/{gatewayIdentifier}/rate-limits/batch",
+            }
+        )
+    },
+    BATCH_PUT_GATEWAY_RATE_LIMITS_INPUT,
+    BATCH_PUT_GATEWAY_RATE_LIMITS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+GATEWAY_RATE_LIMIT_STATUS: StaticSchema = (
+    14,
+    n0,
+    _GRLS,
+    0,
+    (_CREATING, _ACTIVE, _UPDATING, _DELETING),
+    (
+        (-1, {_sVm: _CREATING}),
+        (-1, {_sVm: _ACTIVE}),
+        (-1, {_sVm: _UPDATING}),
+        (-1, {_sVm: _DELETING}),
+    ),
+)
+
+GATEWAY_RATE_LIMIT_DETAIL: StaticSchema = (
+    18,
+    n0,
+    _GRLDa,
+    0,
+    (_rLI, _gIa, _d, _dK, _ent, _st, _cA, _uA),
+    (
+        (GATEWAY_RATE_LIMIT_ID, 1),
+        (lambda: schemas.GATEWAY_IDENTIFIER, 1),
+        (lambda: schemas.GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
+        (lambda: schemas.DIMENSION_KEYS, 1),
+        (LIMIT_ENTRIES, 1),
+        (GATEWAY_RATE_LIMIT_STATUS, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+    ),
+)
+
+GATEWAY_RATE_LIMITS: StaticSchema = (
+    16,
+    n0,
+    _GRL,
+    0,
+    (_mem,),
+    ((GATEWAY_RATE_LIMIT_DETAIL, 0),),
+)
+
+CREATE_GATEWAY_RATE_LIMIT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CGRLI,
+    {_sSI: _cCGRLR, _smith: None},
+    (_gIa, _cT, _rLI, _d, _dK, _ent),
+    (
+        (lambda: schemas.GATEWAY_IDENTIFIER, 9),
+        (lambda: schemas.CLIENT_TOKEN, 2),
+        (GATEWAY_RATE_LIMIT_ID, 0),
+        (lambda: schemas.GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
+        (lambda: schemas.DIMENSION_KEYS, 1),
+        (LIMIT_ENTRIES, 1),
+    ),
+)
+
+CREATE_GATEWAY_RATE_LIMIT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CGRLO,
+    {_sSI: _cCGRLRo, _smithy: None},
+    (_rLI, _gIa, _d, _dK, _ent, _st, _cA, _uA),
+    (
+        (GATEWAY_RATE_LIMIT_ID, 1),
+        (lambda: schemas.GATEWAY_IDENTIFIER, 1),
+        (lambda: schemas.GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
+        (lambda: schemas.DIMENSION_KEYS, 1),
+        (LIMIT_ENTRIES, 1),
+        (GATEWAY_RATE_LIMIT_STATUS, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+    ),
+)
+
+CREATE_GATEWAY_RATE_LIMIT: StaticOperationSchema = (
+    23,
+    n0,
+    _CGRL,
+    {
+        _smithya: MappingProxyType(
+            {
+                "code": 201,
+                "method": "POST",
+                "uri": "/gateways/{gatewayIdentifier}/rate-limits",
+            }
+        )
+    },
+    CREATE_GATEWAY_RATE_LIMIT_INPUT,
+    CREATE_GATEWAY_RATE_LIMIT_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+DELETE_GATEWAY_RATE_LIMIT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DGRLI,
+    {_sSI: _cDGRLR, _smith: None},
+    (_gIa, _rLI),
+    ((lambda: schemas.GATEWAY_IDENTIFIER, 9), (GATEWAY_RATE_LIMIT_ID, 9)),
+)
+
+DELETE_GATEWAY_RATE_LIMIT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DGRLO,
+    {_sSI: _cDGRLRo, _smithy: None},
+    (_rLI, _st),
+    ((GATEWAY_RATE_LIMIT_ID, 1), (GATEWAY_RATE_LIMIT_STATUS, 1)),
+)
+
+DELETE_GATEWAY_RATE_LIMIT: StaticOperationSchema = (
+    23,
+    n0,
+    _DGRL,
+    {
+        _smithya: MappingProxyType(
+            {
+                "code": 200,
+                "method": "DELETE",
+                "uri": "/gateways/{gatewayIdentifier}/rate-limits/{rateLimitId}",
+            }
+        )
+    },
+    DELETE_GATEWAY_RATE_LIMIT_INPUT,
+    DELETE_GATEWAY_RATE_LIMIT_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+GET_GATEWAY_RATE_LIMIT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GGRLI,
+    {_sSI: _cGGRLR, _smith: None},
+    (_gIa, _rLI),
+    ((lambda: schemas.GATEWAY_IDENTIFIER, 9), (GATEWAY_RATE_LIMIT_ID, 9)),
+)
+
+GET_GATEWAY_RATE_LIMIT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GGRLO,
+    {_sSI: _cGGRLRo, _smithy: None},
+    (_rLI, _gIa, _d, _dK, _ent, _st, _cA, _uA),
+    (
+        (GATEWAY_RATE_LIMIT_ID, 1),
+        (lambda: schemas.GATEWAY_IDENTIFIER, 1),
+        (lambda: schemas.GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
+        (lambda: schemas.DIMENSION_KEYS, 1),
+        (LIMIT_ENTRIES, 1),
+        (GATEWAY_RATE_LIMIT_STATUS, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+    ),
+)
+
+GET_GATEWAY_RATE_LIMIT: StaticOperationSchema = (
+    23,
+    n0,
+    _GGRL,
+    {
+        _smithya: MappingProxyType(
+            {
+                "code": 200,
+                "method": "GET",
+                "uri": "/gateways/{gatewayIdentifier}/rate-limits/{rateLimitId}",
+            }
+        )
+    },
+    GET_GATEWAY_RATE_LIMIT_INPUT,
+    GET_GATEWAY_RATE_LIMIT_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 GATEWAY_RATE_LIMIT_MAX_RESULTS: StaticSchema = (7, n0, _GRLMR, 0)
 
@@ -259,7 +531,7 @@ LIST_GATEWAY_RATE_LIMITS_OUTPUT: StaticSchema = (
     _LGRLO,
     {_sSI: _cLGRLRo, _smithy: None},
     (_rL, _nT),
-    ((lambda: schemas.GATEWAY_RATE_LIMITS, 1), (GATEWAY_RATE_LIMIT_NEXT_TOKEN, 0)),
+    ((GATEWAY_RATE_LIMITS, 1), (GATEWAY_RATE_LIMIT_NEXT_TOKEN, 0)),
 )
 
 LIST_GATEWAY_RATE_LIMITS: StaticOperationSchema = (
@@ -294,9 +566,9 @@ UPDATE_GATEWAY_RATE_LIMIT_INPUT: StaticSchema = (
     (_gIa, _rLI, _d, _ent),
     (
         (lambda: schemas.GATEWAY_IDENTIFIER, 9),
-        (lambda: schemas.GATEWAY_RATE_LIMIT_ID, 9),
+        (GATEWAY_RATE_LIMIT_ID, 9),
         (lambda: schemas.GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
-        (lambda: schemas.LIMIT_ENTRIES, 1),
+        (LIMIT_ENTRIES, 1),
     ),
 )
 
@@ -307,12 +579,12 @@ UPDATE_GATEWAY_RATE_LIMIT_OUTPUT: StaticSchema = (
     {_sSI: _cUGRLRo, _smithy: None},
     (_rLI, _gIa, _d, _dK, _ent, _st, _cA, _uA),
     (
-        (lambda: schemas.GATEWAY_RATE_LIMIT_ID, 1),
+        (GATEWAY_RATE_LIMIT_ID, 1),
         (lambda: schemas.GATEWAY_IDENTIFIER, 1),
         (lambda: schemas.GATEWAY_RATE_LIMIT_DESCRIPTION, 0),
         (lambda: schemas.DIMENSION_KEYS, 1),
-        (lambda: schemas.LIMIT_ENTRIES, 1),
-        (lambda: schemas.GATEWAY_RATE_LIMIT_STATUS, 1),
+        (LIMIT_ENTRIES, 1),
+        (GATEWAY_RATE_LIMIT_STATUS, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
     ),
@@ -459,16 +731,38 @@ INTERCEPTOR_CONFIGURATION: StaticSchema = (
     ((LAMBDA_INTERCEPTOR_CONFIGURATION, 0),),
 )
 
+RESPONSE_INTERCEPTION_MODE: StaticSchema = (
+    14,
+    n0,
+    _RIM,
+    0,
+    (_BUFFERED, _STREAM),
+    ((-1, {_sVm: _BUFFERED}), (-1, {_sVm: _STREAM})),
+)
+
+MAX_EVENTS_PER_INVOCATION: StaticSchema = (7, n0, _MEPI, 0)
+
+RESPONSE_STREAMING_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _RSC,
+    0,
+    (_mEPI,),
+    ((MAX_EVENTS_PER_INVOCATION, 0),),
+)
+
 GATEWAY_INTERCEPTOR_CONFIGURATION: StaticSchema = (
     18,
     n0,
     _GIC,
     0,
-    (_int, _iP, _iCnp),
+    (_int, _iP, _iCnp, _rIM, _rSC),
     (
         (INTERCEPTOR_CONFIGURATION, 1),
         (GATEWAY_INTERCEPTION_POINTS, 1),
         (INTERCEPTOR_INPUT_CONFIGURATION, 0),
+        (RESPONSE_INTERCEPTION_MODE, 0),
+        (RESPONSE_STREAMING_CONFIGURATION, 0),
     ),
 )
 
@@ -547,7 +841,7 @@ CREATE_GATEWAY_INPUT: StaticSchema = (
     n0,
     _CGI,
     {_sSI: _cCGR, _smith: None},
-    (_n, _d, _cT, _rA, _pTr, _pC, _aT, _aCu, _kKA, _iCnt, _pEC, _eL, _t, _dO),
+    (_n, _d, _cT, _rA, _pTr, _pC, _aT, _aCu, _kKA, _iCnt, _pEC, _eL, _t, _dO, _wITA),
     (
         (GATEWAY_NAME, 1),
         (GATEWAY_DESCRIPTION, 0),
@@ -563,6 +857,7 @@ CREATE_GATEWAY_INPUT: StaticSchema = (
         (EXCEPTION_LEVEL, 0),
         (lambda: schemas.TAGS_MAP, 0),
         (DOMAIN_OVERRIDE, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
     ),
 )
 
@@ -595,6 +890,7 @@ CREATE_GATEWAY_OUTPUT: StaticSchema = (
         _wAA,
         _wC,
         _dO,
+        _wITA,
     ),
     (
         (lambda: GATEWAY_ARN, 1),
@@ -620,6 +916,7 @@ CREATE_GATEWAY_OUTPUT: StaticSchema = (
         (lambda: WEB_ACL_ARN, 0),
         (lambda: WAF_CONFIGURATION, 0),
         (DOMAIN_OVERRIDE, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
     ),
 )
 
@@ -774,6 +1071,7 @@ GET_GATEWAY_OUTPUT: StaticSchema = (
         _wAA,
         _wC,
         _dO,
+        _wITA,
     ),
     (
         (GATEWAY_ARN, 1),
@@ -799,6 +1097,7 @@ GET_GATEWAY_OUTPUT: StaticSchema = (
         (WEB_ACL_ARN, 0),
         (WAF_CONFIGURATION, 0),
         (DOMAIN_OVERRIDE, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
     ),
 )
 
@@ -864,7 +1163,7 @@ GATEWAY_SUMMARY: StaticSchema = (
     n0,
     _GSa,
     0,
-    (_gIat, _n, _st, _d, _cA, _uA, _aT, _pTr),
+    (_gIat, _n, _st, _d, _cA, _uA, _aT, _pTr, _wITA),
     (
         (GATEWAY_ID, 1),
         (GATEWAY_NAME, 1),
@@ -874,6 +1173,7 @@ GATEWAY_SUMMARY: StaticSchema = (
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (AUTHORIZER_TYPE, 1),
         (GATEWAY_PROTOCOL_TYPE, {_smi: _MCP}),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
     ),
 )
 
@@ -884,7 +1184,24 @@ UPDATE_GATEWAY_INPUT: StaticSchema = (
     n0,
     _UGI,
     {_sSI: _cUGR, _smith: None},
-    (_gIa, _n, _d, _rA, _pTr, _pC, _aT, _aCu, _kKA, _cTC, _iCnt, _pEC, _eL, _wC, _dO),
+    (
+        _gIa,
+        _n,
+        _d,
+        _rA,
+        _pTr,
+        _pC,
+        _aT,
+        _aCu,
+        _kKA,
+        _cTC,
+        _iCnt,
+        _pEC,
+        _eL,
+        _wC,
+        _dO,
+        _wITA,
+    ),
     (
         (lambda: schemas.GATEWAY_IDENTIFIER, 9),
         (GATEWAY_NAME, 1),
@@ -901,6 +1218,7 @@ UPDATE_GATEWAY_INPUT: StaticSchema = (
         (EXCEPTION_LEVEL, 0),
         (WAF_CONFIGURATION, 0),
         (DOMAIN_OVERRIDE, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
     ),
 )
 
@@ -933,6 +1251,7 @@ UPDATE_GATEWAY_OUTPUT: StaticSchema = (
         _wAA,
         _wC,
         _dO,
+        _wITA,
     ),
     (
         (GATEWAY_ARN, 1),
@@ -958,6 +1277,7 @@ UPDATE_GATEWAY_OUTPUT: StaticSchema = (
         (WEB_ACL_ARN, 0),
         (WAF_CONFIGURATION, 0),
         (DOMAIN_OVERRIDE, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
     ),
 )
 
@@ -982,281 +1302,3 @@ UPDATE_GATEWAY: StaticOperationSchema = (
         lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )
-
-MATCH_OPERATOR: StaticSchema = (
-    14,
-    n0,
-    _MOa,
-    0,
-    (_SE, _SLt),
-    ((-1, {_sVm: _SE}), (-1, {_sVm: _SLt})),
-)
-
-MODEL_PATTERN: StaticSchema = (3, n0, _MPo, 0)
-
-MATCH_MODEL_ENTRY: StaticSchema = (
-    18,
-    n0,
-    _MME,
-    0,
-    (_v, _op),
-    ((MODEL_PATTERN, 1), (MATCH_OPERATOR, {_smi: _SLt})),
-)
-
-MATCH_MODEL_ENTRIES: StaticSchema = (
-    16,
-    n0,
-    _MMEa,
-    0,
-    (_mem,),
-    ((MATCH_MODEL_ENTRY, 0),),
-)
-
-MATCH_MODELS: StaticSchema = (18, n0, _MMa, 0, (_aO,), ((MATCH_MODEL_ENTRIES, 1),))
-
-MATCH_PATH_PATTERN: StaticSchema = (3, n0, _MPP, 0)
-
-MATCH_PATH_PATTERNS: StaticSchema = (
-    16,
-    n0,
-    _MPPa,
-    0,
-    (_mem,),
-    ((MATCH_PATH_PATTERN, 0),),
-)
-
-MATCH_PATHS: StaticSchema = (18, n0, _MPa, 0, (_aO,), ((MATCH_PATH_PATTERNS, 1),))
-
-IAM_PRINCIPAL_ARN: StaticSchema = (3, n0, _IPAa, 0)
-
-PRINCIPAL_MATCH_OPERATOR: StaticSchema = (
-    14,
-    n0,
-    _PMO,
-    0,
-    (_SE, _SLt),
-    ((-1, {_sVm: _SE}), (-1, {_sVm: _SLt})),
-)
-
-IAM_PRINCIPAL: StaticSchema = (
-    18,
-    n0,
-    _IP,
-    0,
-    (_a, _op),
-    ((IAM_PRINCIPAL_ARN, 1), (PRINCIPAL_MATCH_OPERATOR, 0)),
-)
-
-MATCH_PRINCIPAL_ENTRY: StaticSchema = (19, n0, _MPE, 0, (_iPa,), ((IAM_PRINCIPAL, 0),))
-
-MATCH_PRINCIPAL_ENTRIES: StaticSchema = (
-    16,
-    n0,
-    _MPEa,
-    0,
-    (_mem,),
-    ((MATCH_PRINCIPAL_ENTRY, 0),),
-)
-
-MATCH_PRINCIPALS: StaticSchema = (
-    18,
-    n0,
-    _MPat,
-    0,
-    (_aO,),
-    ((MATCH_PRINCIPAL_ENTRIES, 1),),
-)
-
-CONDITION: StaticSchema = (
-    19,
-    n0,
-    _Co,
-    0,
-    (_mPa, _mPat, _mM),
-    ((MATCH_PRINCIPALS, 0), (MATCH_PATHS, 0), (MATCH_MODELS, 0)),
-)
-
-CONDITIONS: StaticSchema = (16, n0, _Con, 0, (_mem,), ((CONDITION, 0),))
-
-GATEWAY_RULE_DESCRIPTION: StaticSchema = (3, n0, _GRD, 0)
-
-GATEWAY_RULE_PRIORITY: StaticSchema = (7, n0, _GRP, 0)
-
-CREATE_GATEWAY_RULE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CGRI,
-    {_sSI: _cCGRR, _smith: None},
-    (_gIa, _cT, _pri, _cond, _act, _d),
-    (
-        (lambda: schemas.GATEWAY_IDENTIFIER, 9),
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (GATEWAY_RULE_PRIORITY, 1),
-        (CONDITIONS, 0),
-        (lambda: schemas.ACTIONS, 1),
-        (GATEWAY_RULE_DESCRIPTION, 0),
-    ),
-)
-
-CREATE_GATEWAY_RULE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CGRO,
-    {_sSI: _cCGRRo, _smithy: None},
-    (_rI, _gA, _pri, _cond, _act, _d, _cA, _st, _sy),
-    (
-        (lambda: GATEWAY_RULE_ID, 1),
-        (GATEWAY_ARN, 1),
-        (GATEWAY_RULE_PRIORITY, 1),
-        (CONDITIONS, 0),
-        (lambda: schemas.ACTIONS, 1),
-        (GATEWAY_RULE_DESCRIPTION, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: GATEWAY_RULE_STATUS, 1),
-        (lambda: SYSTEM_MANAGED_BLOCK, 0),
-    ),
-)
-
-CREATE_GATEWAY_RULE: StaticOperationSchema = (
-    23,
-    n0,
-    _CGR,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 202,
-                "method": "POST",
-                "uri": "/gateways/{gatewayIdentifier}/rules",
-            }
-        )
-    },
-    CREATE_GATEWAY_RULE_INPUT,
-    CREATE_GATEWAY_RULE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GATEWAY_RULE_ID: StaticSchema = (3, n0, _GRI, 0)
-
-GATEWAY_RULE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _GRS,
-    0,
-    (_CREATING, _ACTIVE, _UPDATING, _DELETING),
-    (
-        (-1, {_sVm: _CREATING}),
-        (-1, {_sVm: _ACTIVE}),
-        (-1, {_sVm: _UPDATING}),
-        (-1, {_sVm: _DELETING}),
-    ),
-)
-
-SYSTEM_MANAGED_BLOCK: StaticSchema = (18, n0, _SMB, 0, (_mB,), ((3, 1),))
-
-DELETE_GATEWAY_RULE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DGRI,
-    {_sSI: _cDGRR, _smith: None},
-    (_gIa, _rI),
-    ((lambda: schemas.GATEWAY_IDENTIFIER, 9), (GATEWAY_RULE_ID, 9)),
-)
-
-DELETE_GATEWAY_RULE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DGRO,
-    {_sSI: _cDGRRo, _smithy: None},
-    (_rI, _st),
-    ((GATEWAY_RULE_ID, 1), (GATEWAY_RULE_STATUS, 1)),
-)
-
-DELETE_GATEWAY_RULE: StaticOperationSchema = (
-    23,
-    n0,
-    _DGR,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 202,
-                "method": "DELETE",
-                "uri": "/gateways/{gatewayIdentifier}/rules/{ruleId}",
-            }
-        )
-    },
-    DELETE_GATEWAY_RULE_INPUT,
-    DELETE_GATEWAY_RULE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GET_GATEWAY_RULE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GGRI,
-    {_sSI: _cGGRR, _smith: None},
-    (_gIa, _rI),
-    ((lambda: schemas.GATEWAY_IDENTIFIER, 9), (GATEWAY_RULE_ID, 9)),
-)
-
-GET_GATEWAY_RULE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GGRO,
-    {_sSI: _cGGRRo, _smithy: None},
-    (_rI, _gA, _pri, _cond, _act, _d, _cA, _st, _sy, _uA),
-    (
-        (GATEWAY_RULE_ID, 1),
-        (GATEWAY_ARN, 1),
-        (GATEWAY_RULE_PRIORITY, 1),
-        (CONDITIONS, 0),
-        (lambda: schemas.ACTIONS, 1),
-        (GATEWAY_RULE_DESCRIPTION, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (GATEWAY_RULE_STATUS, 1),
-        (SYSTEM_MANAGED_BLOCK, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 0),
-    ),
-)
-
-GET_GATEWAY_RULE: StaticOperationSchema = (
-    23,
-    n0,
-    _GGR,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 200,
-                "method": "GET",
-                "uri": "/gateways/{gatewayIdentifier}/rules/{ruleId}",
-            }
-        )
-    },
-    GET_GATEWAY_RULE_INPUT,
-    GET_GATEWAY_RULE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-GATEWAY_RULE_MAX_RESULTS: StaticSchema = (7, n0, _GRMR, 0)
-
-GATEWAY_RULE_NEXT_TOKEN: StaticSchema = (3, n0, _GRNT, 0)

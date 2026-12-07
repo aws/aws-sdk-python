@@ -27,6 +27,9 @@ from aws_sdk_bedrock_agentcore_control.models import (
     AllowedPortDict,
     AllowedWorkloadConfiguration,
     AllowedWorkloadConfigurationDict,
+    AmazonPayConfigurationInput,
+    AmazonPayConfigurationInputDict,
+    AmazonPayConfigurationOutput,
     ApiGatewayTargetConfiguration,
     ApiGatewayTargetConfigurationDict,
     ApiGatewayToolConfiguration,
@@ -45,6 +48,8 @@ from aws_sdk_bedrock_agentcore_control.models import (
     AuthorizerConfigurationDict,
     AuthorizingClaimMatchValueType,
     AuthorizingClaimMatchValueTypeDict,
+    AwsBillingConnectorConfiguration,
+    AwsBillingConnectorConfigurationDict,
     BatchPutGatewayRateLimitsInput,
     BatchPutGatewayRateLimitsInputDict,
     BatchPutGatewayRateLimitsOutput,
@@ -128,6 +133,10 @@ from aws_sdk_bedrock_agentcore_control.models import (
     ContentConfiguration,
     ContentConfigurationDict,
     ContentDict,
+    CpuConfiguration,
+    CpuConfigurationDict,
+    CpuOptions,
+    CpuOptionsDict,
     CreateAgentRuntimeEndpointInput,
     CreateAgentRuntimeEndpointInputDict,
     CreateAgentRuntimeEndpointOutput,
@@ -203,6 +212,8 @@ from aws_sdk_bedrock_agentcore_control.models import (
     CreatePolicyEngineInput,
     CreatePolicyEngineInputDict,
     CreatePolicyEngineOutput,
+    CreatePolicyInformationProviderConfiguration,
+    CreatePolicyInformationProviderConfigurationDict,
     CreatePolicyInput,
     CreatePolicyInputDict,
     CreatePolicyOutput,
@@ -888,6 +899,9 @@ from aws_sdk_bedrock_agentcore_control.models import (
     OutputConfigDict,
     PassthroughTargetConfiguration,
     PassthroughTargetConfigurationDict,
+    PayPalConfigurationInput,
+    PayPalConfigurationInputDict,
+    PayPalConfigurationOutput,
     PaymentConnectorSummary,
     PaymentCredentialProviderConfiguration,
     PaymentCredentialProviderConfigurationDict,
@@ -905,6 +919,15 @@ from aws_sdk_bedrock_agentcore_control.models import (
     PolicyGenerationDetails,
     PolicyGenerationDetailsDict,
     PolicyGenerationSummary,
+    PolicyInformationProviderApiKeyCredentialProvider,
+    PolicyInformationProviderApiKeyCredentialProviderDict,
+    PolicyInformationProviderCapability,
+    PolicyInformationProviderConfiguration,
+    PolicyInformationProviderCredentialProviderDict,
+    PolicyInformationProviderIamCredentials,
+    PolicyInformationProviderIamCredentialsDict,
+    PolicyInformationProviderMethod,
+    PolicyInformationProviderParameterType,
     PolicyStatement,
     PolicyStatementDict,
     PolicySummary,
@@ -948,6 +971,8 @@ from aws_sdk_bedrock_agentcore_control.models import (
     ResourceConfigurationDict,
     ResourceDict,
     ResourceLocationDict,
+    ResponseStreamingConfiguration,
+    ResponseStreamingConfigurationDict,
     RootVolumeConfiguration,
     RootVolumeConfigurationDict,
     RotatePaymentConnectorCredentialsInput,
@@ -1041,6 +1066,9 @@ from aws_sdk_bedrock_agentcore_control.models import (
     StringListValidationDict,
     StringValidation,
     StringValidationDict,
+    StripeConfigurationInput,
+    StripeConfigurationInputDict,
+    StripeConfigurationOutput,
     StripePrivyConfigurationInput,
     StripePrivyConfigurationInputDict,
     StripePrivyConfigurationOutput,
@@ -1054,6 +1082,8 @@ from aws_sdk_bedrock_agentcore_control.models import (
     SummaryOverrideConfigurationInputDict,
     SummaryOverrideConsolidationConfigurationInput,
     SummaryOverrideConsolidationConfigurationInputDict,
+    SvidCredentialProvider,
+    SvidCredentialProviderDict,
     SynchronizationConfiguration,
     SynchronizationConfigurationDict,
     SynchronizeGatewayTargetsInput,
@@ -1158,6 +1188,8 @@ from aws_sdk_bedrock_agentcore_control.models import (
     UpdatePolicyEngineInput,
     UpdatePolicyEngineInputDict,
     UpdatePolicyEngineOutput,
+    UpdatePolicyInformationProviderConfiguration,
+    UpdatePolicyInformationProviderConfigurationDict,
     UpdatePolicyInput,
     UpdatePolicyInputDict,
     UpdatePolicyOutput,
@@ -1199,6 +1231,10 @@ from aws_sdk_bedrock_agentcore_control.models import (
     UpdatedMcpDescriptorDict,
     UpdatedMcpDescriptorFields,
     UpdatedMcpDescriptorFieldsDict,
+    UpdatedPolicyInformationProviderConfiguration,
+    UpdatedPolicyInformationProviderConfigurationDict,
+    UpdatedPolicyInformationProviderUrl,
+    UpdatedPolicyInformationProviderUrlDict,
     UpdatedServerDefinition,
     UpdatedServerDefinitionDict,
     UpdatedSkillDefinition,
@@ -1287,6 +1323,12 @@ AgentRuntimeEndpoint(
 AgentRuntimeVersionSummary(agent_runtime_arn=_, agent_runtime_version=_, status=_)
 AgentSkillsDescriptor()
 AllowedWorkloadConfiguration()
+AmazonPayConfigurationInput(
+    merchant_id=_, store_id=_, environment=_, amazon_pay_region=_
+)
+AmazonPayConfigurationOutput(
+    merchant_id=_, store_id=_, authorization_token_arn=_, environment=_
+)
 ApiGatewayTargetConfiguration(rest_api_id=_, stage=_, api_gateway_tool_configuration=_)
 ApiGatewayToolConfiguration(tool_filters=_)
 ApiGatewayToolFilter(filter_path=_, methods=_)
@@ -1298,6 +1340,7 @@ ApprovalConfiguration()
 AtlassianOauth2ProviderConfigInput(client_id=_)
 AtlassianOauth2ProviderConfigOutput(oauth_discovery=_)
 AuthorizingClaimMatchValueType(claim_match_value=_, claim_match_operator=_)
+AwsBillingConnectorConfiguration(iam_role_arn=_)
 BatchPutGatewayRateLimitsInput()
 BatchPutGatewayRateLimitsOutput(rate_limits=_)
 BatchPutLimitEntry(dimension_keys=_, entries=_)
@@ -1356,6 +1399,8 @@ ConsentPortalSummary(
 )
 ContainerConfiguration(container_uri=_)
 ContentConfiguration(type=_)
+CpuConfiguration(architecture=_)
+CpuOptions()
 CreateAgentRuntimeEndpointInput()
 CreateAgentRuntimeEndpointOutput(
     target_version=_,
@@ -1500,6 +1545,7 @@ CreatePolicyEngineOutput(
     status=_,
     status_reasons=_,
 )
+CreatePolicyInformationProviderConfiguration(credential_provider=_)
 CreatePolicyInput()
 CreatePolicyOutput(
     policy_id=_,
@@ -2280,6 +2326,8 @@ PaymentManagerSummary(
     status=_,
     last_updated_at=_,
 )
+PayPalConfigurationInput(client_id=_, environment=_)
+PayPalConfigurationOutput(client_id=_, client_secret_arn=_, environment=_)
 PermissionsConfiguration(capacity_provider_operator_role_arn=_)
 Policy(
     policy_id=_,
@@ -2332,6 +2380,14 @@ PolicyGenerationSummary(
     updated_at=_,
     status=_,
 )
+PolicyInformationProviderApiKeyCredentialProvider(arn=_)
+PolicyInformationProviderCapability(argument_types=_, output_type=_)
+PolicyInformationProviderConfiguration(
+    credential_provider=_, url=_, settings=_, provider_capabilities=_
+)
+PolicyInformationProviderIamCredentials()
+PolicyInformationProviderMethod(input_type=_, argument_types=_, output_type=_)
+PolicyInformationProviderParameterType(parameter_type=_)
 PolicyStatement(statement=_)
 PolicySummary(
     policy_id=_,
@@ -2376,6 +2432,7 @@ ResetTokenVaultKeyMaterialOutput(
     token_vault_id=_, kms_configuration=_, last_modified_date=_
 )
 ResourceConfiguration(minimum_memory_in_mi_b=_)
+ResponseStreamingConfiguration()
 RootVolumeConfiguration()
 RotatePaymentConnectorCredentialsInput()
 RotatePaymentConnectorCredentialsOutput(
@@ -2440,6 +2497,8 @@ StreamDeliveryResources(resources=_)
 StreamingConfiguration()
 StringListValidation()
 StringValidation(allowed_values=_)
+StripeConfigurationInput()
+StripeConfigurationOutput(restricted_key_arn=_)
 StripePrivyConfigurationInput(app_id=_, authorization_id=_)
 StripePrivyConfigurationOutput(
     app_id=_, app_secret_arn=_, authorization_private_key_arn=_, authorization_id=_
@@ -2452,6 +2511,7 @@ SummaryConsolidationOverride(append_to_prompt=_, model_id=_)
 SummaryMemoryStrategyInput(name=_)
 SummaryOverrideConfigurationInput()
 SummaryOverrideConsolidationConfigurationInput(append_to_prompt=_, model_id=_)
+SvidCredentialProvider()
 SynchronizationConfiguration()
 SynchronizeGatewayTargetsInput()
 SynchronizeGatewayTargetsOutput()
@@ -2545,6 +2605,8 @@ UpdatedHarnessEnvironmentArtifact()
 UpdatedHarnessMemoryConfiguration()
 UpdatedMcpDescriptor()
 UpdatedMcpDescriptorFields()
+UpdatedPolicyInformationProviderConfiguration()
+UpdatedPolicyInformationProviderUrl()
 UpdatedServerDefinition()
 UpdatedSkillDefinition()
 UpdatedSkillMdDefinition()
@@ -2651,6 +2713,7 @@ UpdatePolicyEngineOutput(
     status=_,
     status_reasons=_,
 )
+UpdatePolicyInformationProviderConfiguration()
 UpdatePolicyInput()
 UpdatePolicyOutput(
     policy_id=_,
@@ -2714,760 +2777,783 @@ _params_5: AgentRuntimeArtifactDict = {"container_configuration": _}
 _params_6: AgentSkillsDescriptorDict = {}
 _params_7: AllowedPortDict = {"port": _}
 _params_8: AllowedWorkloadConfigurationDict = {}
-_params_9: ApiGatewayTargetConfigurationDict = {
+_params_9: AmazonPayConfigurationInputDict = {
+    "merchant_id": _,
+    "store_id": _,
+    "environment": _,
+    "amazon_pay_region": _,
+}
+_params_10: ApiGatewayTargetConfigurationDict = {
     "rest_api_id": _,
     "stage": _,
     "api_gateway_tool_configuration": _,
 }
-_params_10: ApiGatewayToolConfigurationDict = {"tool_filters": _}
-_params_11: ApiGatewayToolFilterDict = {"filter_path": _, "methods": _}
-_params_12: ApiGatewayToolOverrideDict = {"name": _, "path": _, "method": _}
-_params_13: ApiSchemaConfigurationDict = {"s3": _}
-_params_14: ApprovalConfigurationDict = {}
-_params_15: AtlassianOauth2ProviderConfigInputDict = {"client_id": _}
-_params_16: AuthorizerConfigurationDict = {"custom_jwt_authorizer": _}
-_params_17: AuthorizingClaimMatchValueTypeDict = {
+_params_11: ApiGatewayToolConfigurationDict = {"tool_filters": _}
+_params_12: ApiGatewayToolFilterDict = {"filter_path": _, "methods": _}
+_params_13: ApiGatewayToolOverrideDict = {"name": _, "path": _, "method": _}
+_params_14: ApiSchemaConfigurationDict = {"s3": _}
+_params_15: ApprovalConfigurationDict = {}
+_params_16: AtlassianOauth2ProviderConfigInputDict = {"client_id": _}
+_params_17: AuthorizerConfigurationDict = {"custom_jwt_authorizer": _}
+_params_18: AuthorizingClaimMatchValueTypeDict = {
     "claim_match_value": _,
     "claim_match_operator": _,
 }
-_params_18: BatchPutGatewayRateLimitsInputDict = {
+_params_19: AwsBillingConnectorConfigurationDict = {"iam_role_arn": _}
+_params_20: BatchPutGatewayRateLimitsInputDict = {
     "gateway_identifier": _,
     "rate_limits": _,
 }
-_params_19: BatchPutLimitEntryDict = {"dimension_keys": _, "entries": _}
-_params_20: BedrockEvaluatorModelConfigDict = {"model_id": _}
-_params_21: BrowserEnterprisePolicyDict = {"location": _}
-_params_22: BrowserNetworkConfigurationDict = {}
-_params_23: BrowserSigningConfigInputDict = {}
-_params_24: BuildLifecycleHooksDict = {}
-_params_25: CapacityProviderConfigurationDict = {"capacity_provider_arn": _}
-_params_26: CapacityProviderVolumeConfigurationDict = {
+_params_21: BatchPutLimitEntryDict = {"dimension_keys": _, "entries": _}
+_params_22: BedrockEvaluatorModelConfigDict = {"model_id": _}
+_params_23: BrowserEnterprisePolicyDict = {"location": _}
+_params_24: BrowserNetworkConfigurationDict = {}
+_params_25: BrowserSigningConfigInputDict = {}
+_params_26: BuildLifecycleHooksDict = {}
+_params_27: CapacityProviderConfigurationDict = {}
+_params_28: CapacityProviderVolumeConfigurationDict = {
     "volume_name": _,
     "mount_path": _,
 }
-_params_27: CapacityReservationSpecificationDict = {}
-_params_28: CapacityReservationTargetDict = {}
-_params_29: CategoricalScaleDefinitionDict = {"definition": _, "label": _}
-_params_30: CedarPolicyDict = {"statement": _}
-_params_31: CertificateDict = {"location": _}
-_params_32: CertificateConfigurationDict = {"s3": _}
-_params_33: CertificateLocationDict = {"secrets_manager": _}
-_params_34: CircuitBreakerConfigurationDict = {}
-_params_35: ClaimMatchValueTypeDict = {"match_value_string": _}
-_params_36: CloudWatchLogsInputConfigDict = {"service_names": _}
-_params_37: CloudWatchOutputConfigDict = {}
-_params_38: ClusteringConfigDict = {"frequencies": _}
-_params_39: CodeDict = {"s3": _}
-_params_40: CodeBasedEvaluatorConfigDict = {"lambda_config": _}
-_params_41: CodeConfigurationDict = {"code": _, "runtime": _, "entry_point": _}
-_params_42: CodeInterpreterNetworkConfigurationDict = {}
-_params_43: CoinbaseCdpConfigurationInputDict = {"api_key_id": _}
-_params_44: CoinbaseCdpRotationTargetsDict = {"secrets": _}
-_params_45: ComponentConfigurationDict = {"configuration": _}
-_params_46: ComputeConfigurationDict = {"ec2_configuration": _}
-_params_47: ConditionDict = {"match_principals": _}
-_params_48: ConfigurationBundleActionDict = {"static_override": _}
-_params_49: ConfigurationBundleReferenceDict = {"bundle_arn": _, "bundle_version": _}
-_params_50: ConnectorConfigurationDict = {"name": _}
-_params_51: ConnectorParameterOverrideDict = {"path": _}
-_params_52: ConnectorSourceDict = {"connector_id": _}
-_params_53: ConnectorTargetConfigurationDict = {"source": _}
-_params_54: ConsentPortalIdpConfigDict = {"credential_provider_arn": _, "scopes": _}
-_params_55: ConsentPortalSourceDict = {"identifier": _, "type": _}
-_params_56: ContainerConfigurationDict = {"container_uri": _}
-_params_57: ContentDict = {"raw_text": _}
-_params_58: ContentConfigurationDict = {"type": _}
-_params_59: CreateAgentRuntimeEndpointInputDict = {"agent_runtime_id": _, "name": _}
-_params_60: CreateAgentRuntimeInputDict = {
+_params_29: CapacityReservationSpecificationDict = {}
+_params_30: CapacityReservationTargetDict = {}
+_params_31: CategoricalScaleDefinitionDict = {"definition": _, "label": _}
+_params_32: CedarPolicyDict = {"statement": _}
+_params_33: CertificateDict = {"location": _}
+_params_34: CertificateConfigurationDict = {"s3": _}
+_params_35: CertificateLocationDict = {"secrets_manager": _}
+_params_36: CircuitBreakerConfigurationDict = {}
+_params_37: ClaimMatchValueTypeDict = {"match_value_string": _}
+_params_38: CloudWatchLogsInputConfigDict = {"service_names": _}
+_params_39: CloudWatchOutputConfigDict = {}
+_params_40: ClusteringConfigDict = {"frequencies": _}
+_params_41: CodeDict = {"s3": _}
+_params_42: CodeBasedEvaluatorConfigDict = {"lambda_config": _}
+_params_43: CodeConfigurationDict = {"code": _, "runtime": _, "entry_point": _}
+_params_44: CodeInterpreterNetworkConfigurationDict = {}
+_params_45: CoinbaseCdpConfigurationInputDict = {"api_key_id": _}
+_params_46: CoinbaseCdpRotationTargetsDict = {"secrets": _}
+_params_47: ComponentConfigurationDict = {"configuration": _}
+_params_48: ComputeConfigurationDict = {"ec2_configuration": _}
+_params_49: ConditionDict = {"match_principals": _}
+_params_50: ConfigurationBundleActionDict = {"static_override": _}
+_params_51: ConfigurationBundleReferenceDict = {"bundle_arn": _, "bundle_version": _}
+_params_52: ConnectorConfigurationDict = {"name": _}
+_params_53: ConnectorParameterOverrideDict = {"path": _}
+_params_54: ConnectorSourceDict = {"connector_id": _}
+_params_55: ConnectorTargetConfigurationDict = {"source": _}
+_params_56: ConsentPortalIdpConfigDict = {"credential_provider_arn": _, "scopes": _}
+_params_57: ConsentPortalSourceDict = {"identifier": _, "type": _}
+_params_58: ContainerConfigurationDict = {"container_uri": _}
+_params_59: ContentDict = {"raw_text": _}
+_params_60: ContentConfigurationDict = {"type": _}
+_params_61: CpuConfigurationDict = {"architecture": _}
+_params_62: CpuOptionsDict = {}
+_params_63: CreateAgentRuntimeEndpointInputDict = {"agent_runtime_id": _, "name": _}
+_params_64: CreateAgentRuntimeInputDict = {
     "agent_runtime_name": _,
     "agent_runtime_artifact": _,
     "role_arn": _,
 }
-_params_61: CreateApiKeyCredentialProviderInputDict = {"name": _}
-_params_62: CreateBrowserInputDict = {"name": _, "network_configuration": _}
-_params_63: CreateBrowserProfileInputDict = {"name": _}
-_params_64: CreateCapacityProviderInputDict = {
+_params_65: CreateApiKeyCredentialProviderInputDict = {"name": _}
+_params_66: CreateBrowserInputDict = {"name": _, "network_configuration": _}
+_params_67: CreateBrowserProfileInputDict = {"name": _}
+_params_68: CreateCapacityProviderInputDict = {
     "name": _,
     "permissions_configuration": _,
     "compute_configuration": _,
 }
-_params_65: CreateCodeInterpreterInputDict = {"name": _, "network_configuration": _}
-_params_66: CreateConfigurationBundleInputDict = {"bundle_name": _, "components": _}
-_params_67: CreateConsentPortalInputDict = {
+_params_69: CreateCodeInterpreterInputDict = {"name": _, "network_configuration": _}
+_params_70: CreateConfigurationBundleInputDict = {"bundle_name": _, "components": _}
+_params_71: CreateConsentPortalInputDict = {
     "execution_role_arn": _,
     "idp_config": _,
     "name": _,
     "sources": _,
 }
-_params_68: CreateDatasetInputDict = {"dataset_name": _}
-_params_69: CreateDatasetVersionInputDict = {"dataset_id": _}
-_params_70: CreateEvaluatorInputDict = {
+_params_72: CreateDatasetInputDict = {"dataset_name": _}
+_params_73: CreateDatasetVersionInputDict = {"dataset_id": _}
+_params_74: CreateEvaluatorInputDict = {
     "evaluator_name": _,
     "evaluator_config": _,
     "level": _,
 }
-_params_71: CreateGatewayInputDict = {"name": _, "role_arn": _, "authorizer_type": _}
-_params_72: CreateGatewayRateLimitInputDict = {
+_params_75: CreateGatewayInputDict = {"name": _, "role_arn": _, "authorizer_type": _}
+_params_76: CreateGatewayRateLimitInputDict = {
     "gateway_identifier": _,
     "dimension_keys": _,
     "entries": _,
 }
-_params_73: CreateGatewayRuleInputDict = {
+_params_77: CreateGatewayRuleInputDict = {
     "gateway_identifier": _,
     "priority": _,
     "actions": _,
 }
-_params_74: CreateGatewayTargetInputDict = {
+_params_78: CreateGatewayTargetInputDict = {
     "gateway_identifier": _,
     "target_configuration": _,
 }
-_params_75: CreateHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
-_params_76: CreateHarnessInputDict = {"harness_name": _, "execution_role_arn": _}
-_params_77: CreateMemoryInputDict = {"name": _, "event_expiry_duration": _}
-_params_78: CreateOauth2CredentialProviderInputDict = {
+_params_79: CreateHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
+_params_80: CreateHarnessInputDict = {"harness_name": _, "execution_role_arn": _}
+_params_81: CreateMemoryInputDict = {"name": _, "event_expiry_duration": _}
+_params_82: CreateOauth2CredentialProviderInputDict = {
     "name": _,
     "credential_provider_vendor": _,
     "oauth2_provider_config_input": _,
 }
-_params_79: CreateOnlineEvaluationConfigInputDict = {
+_params_83: CreateOnlineEvaluationConfigInputDict = {
     "online_evaluation_config_name": _,
     "rule": _,
     "data_source_config": _,
     "evaluation_execution_role_arn": _,
     "enable_on_create": _,
 }
-_params_80: CreatePaymentConnectorInputDict = {
+_params_84: CreatePaymentConnectorInputDict = {
     "payment_manager_id": _,
     "name": _,
     "type": _,
-    "credential_provider_configurations": _,
 }
-_params_81: CreatePaymentCredentialProviderInputDict = {
+_params_85: CreatePaymentCredentialProviderInputDict = {
     "name": _,
     "credential_provider_vendor": _,
     "provider_configuration_input": _,
 }
-_params_82: CreatePaymentManagerInputDict = {
+_params_86: CreatePaymentManagerInputDict = {
     "name": _,
     "authorizer_type": _,
     "role_arn": _,
 }
-_params_83: CreatePolicyEngineInputDict = {"name": _}
-_params_84: CreatePolicyInputDict = {"name": _, "definition": _, "policy_engine_id": _}
-_params_85: CreateRegistryInputDict = {"name": _}
-_params_86: CreateRegistryRecordInputDict = {
+_params_87: CreatePolicyEngineInputDict = {"name": _}
+_params_88: CreatePolicyInformationProviderConfigurationDict = {
+    "credential_provider": _
+}
+_params_89: CreatePolicyInputDict = {"name": _, "definition": _, "policy_engine_id": _}
+_params_90: CreateRegistryInputDict = {"name": _}
+_params_91: CreateRegistryRecordInputDict = {
     "registry_id": _,
     "name": _,
     "descriptor_type": _,
 }
-_params_87: CreateWorkloadIdentityInputDict = {"name": _}
-_params_88: CredentialProviderDict = {"oauth_credential_provider": _}
-_params_89: CredentialProviderConfigurationDict = {"credential_provider_type": _}
-_params_90: CredentialRotationConfigDict = {"coinbase_cdp": _}
-_params_91: CredentialsProviderConfigurationDict = {"coinbase_cdp": _}
-_params_92: CustomClaimValidationTypeDict = {
+_params_92: CreateWorkloadIdentityInputDict = {"name": _}
+_params_93: CredentialProviderDict = {"oauth_credential_provider": _}
+_params_94: CredentialProviderConfigurationDict = {"credential_provider_type": _}
+_params_95: CredentialRotationConfigDict = {"coinbase_cdp": _}
+_params_96: CredentialsProviderConfigurationDict = {"coinbase_cdp": _}
+_params_97: CustomClaimValidationTypeDict = {
     "inbound_token_claim_name": _,
     "inbound_token_claim_value_type": _,
     "authorizing_claim_match_value": _,
 }
-_params_93: CustomConfigurationInputDict = {"semantic_override": _}
-_params_94: CustomConsolidationConfigurationInputDict = {
+_params_98: CustomConfigurationInputDict = {"semantic_override": _}
+_params_99: CustomConsolidationConfigurationInputDict = {
     "semantic_consolidation_override": _
 }
-_params_95: CustomDescriptorDict = {}
-_params_96: CustomExtractionConfigurationInputDict = {"semantic_extraction_override": _}
-_params_97: CustomJWTAuthorizerConfigurationDict = {"discovery_url": _}
-_params_98: CustomMemoryStrategyInputDict = {"name": _}
-_params_99: CustomOauth2ProviderConfigInputDict = {"oauth_discovery": _}
-_params_100: CustomReflectionConfigurationInputDict = {
+_params_100: CustomDescriptorDict = {}
+_params_101: CustomExtractionConfigurationInputDict = {
+    "semantic_extraction_override": _
+}
+_params_102: CustomJWTAuthorizerConfigurationDict = {"discovery_url": _}
+_params_103: CustomMemoryStrategyInputDict = {"name": _}
+_params_104: CustomOauth2ProviderConfigInputDict = {"oauth_discovery": _}
+_params_105: CustomReflectionConfigurationInputDict = {
     "episodic_reflection_override": _
 }
-_params_101: CustomTransformConfigurationDict = {}
-_params_102: DataSourceConfigDict = {"cloud_watch_logs": _}
-_params_103: DataSourceTypeDict = {"inline_examples": _}
-_params_104: DeleteAgentRuntimeEndpointInputDict = {
+_params_106: CustomTransformConfigurationDict = {}
+_params_107: DataSourceConfigDict = {"cloud_watch_logs": _}
+_params_108: DataSourceTypeDict = {"inline_examples": _}
+_params_109: DeleteAgentRuntimeEndpointInputDict = {
     "agent_runtime_id": _,
     "endpoint_name": _,
 }
-_params_105: DeleteAgentRuntimeInputDict = {"agent_runtime_id": _}
-_params_106: DeleteApiKeyCredentialProviderInputDict = {"name": _}
-_params_107: DeleteBrowserInputDict = {"browser_id": _}
-_params_108: DeleteBrowserProfileInputDict = {"profile_id": _}
-_params_109: DeleteCapacityProviderInputDict = {"capacity_provider_id": _}
-_params_110: DeleteCodeInterpreterInputDict = {"code_interpreter_id": _}
-_params_111: DeleteConfigurationBundleInputDict = {"bundle_id": _}
-_params_112: DeleteConsentPortalInputDict = {"consent_portal_identifier": _}
-_params_113: DeleteDatasetExamplesInputDict = {"dataset_id": _, "example_ids": _}
-_params_114: DeleteDatasetInputDict = {"dataset_id": _}
-_params_115: DeleteEvaluatorInputDict = {"evaluator_id": _}
-_params_116: DeleteGatewayInputDict = {"gateway_identifier": _}
-_params_117: DeleteGatewayRateLimitInputDict = {
+_params_110: DeleteAgentRuntimeInputDict = {"agent_runtime_id": _}
+_params_111: DeleteApiKeyCredentialProviderInputDict = {"name": _}
+_params_112: DeleteBrowserInputDict = {"browser_id": _}
+_params_113: DeleteBrowserProfileInputDict = {"profile_id": _}
+_params_114: DeleteCapacityProviderInputDict = {"capacity_provider_id": _}
+_params_115: DeleteCodeInterpreterInputDict = {"code_interpreter_id": _}
+_params_116: DeleteConfigurationBundleInputDict = {"bundle_id": _}
+_params_117: DeleteConsentPortalInputDict = {"consent_portal_identifier": _}
+_params_118: DeleteDatasetExamplesInputDict = {"dataset_id": _, "example_ids": _}
+_params_119: DeleteDatasetInputDict = {"dataset_id": _}
+_params_120: DeleteEvaluatorInputDict = {"evaluator_id": _}
+_params_121: DeleteGatewayInputDict = {"gateway_identifier": _}
+_params_122: DeleteGatewayRateLimitInputDict = {
     "gateway_identifier": _,
     "rate_limit_id": _,
 }
-_params_118: DeleteGatewayRuleInputDict = {"gateway_identifier": _, "rule_id": _}
-_params_119: DeleteGatewayTargetInputDict = {"gateway_identifier": _, "target_id": _}
-_params_120: DeleteHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
-_params_121: DeleteHarnessInputDict = {"harness_id": _}
-_params_122: DeleteMemoryInputDict = {"memory_id": _}
-_params_123: DeleteMemoryStrategyInputDict = {"memory_strategy_id": _}
-_params_124: DeleteOauth2CredentialProviderInputDict = {"name": _}
-_params_125: DeleteOnlineEvaluationConfigInputDict = {"online_evaluation_config_id": _}
-_params_126: DeletePaymentConnectorInputDict = {
+_params_123: DeleteGatewayRuleInputDict = {"gateway_identifier": _, "rule_id": _}
+_params_124: DeleteGatewayTargetInputDict = {"gateway_identifier": _, "target_id": _}
+_params_125: DeleteHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
+_params_126: DeleteHarnessInputDict = {"harness_id": _}
+_params_127: DeleteMemoryInputDict = {"memory_id": _}
+_params_128: DeleteMemoryStrategyInputDict = {"memory_strategy_id": _}
+_params_129: DeleteOauth2CredentialProviderInputDict = {"name": _}
+_params_130: DeleteOnlineEvaluationConfigInputDict = {"online_evaluation_config_id": _}
+_params_131: DeletePaymentConnectorInputDict = {
     "payment_manager_id": _,
     "payment_connector_id": _,
 }
-_params_127: DeletePaymentCredentialProviderInputDict = {"name": _}
-_params_128: DeletePaymentManagerInputDict = {"payment_manager_id": _}
-_params_129: DeletePolicyEngineInputDict = {"policy_engine_id": _}
-_params_130: DeletePolicyInputDict = {"policy_engine_id": _, "policy_id": _}
-_params_131: DeleteRegistryInputDict = {"registry_id": _}
-_params_132: DeleteRegistryRecordInputDict = {"registry_id": _, "record_id": _}
-_params_133: DeleteResourcePolicyInputDict = {"resource_arn": _}
-_params_134: DeleteWorkloadIdentityInputDict = {"name": _}
-_params_135: DerivedEvaluatorConfigDict = {"base_evaluator_id": _, "model_config": _}
-_params_136: DescriptorsDict = {}
-_params_137: DimensionRatingScaleDict = {"numerical": _}
-_params_138: DomainOverrideDict = {"default_domain": _}
-_params_139: EbsVolumeConfigurationDict = {"name": _, "size_gi_b": _}
-_params_140: Ec2ConfigurationDict = {
+_params_132: DeletePaymentCredentialProviderInputDict = {"name": _}
+_params_133: DeletePaymentManagerInputDict = {"payment_manager_id": _}
+_params_134: DeletePolicyEngineInputDict = {"policy_engine_id": _}
+_params_135: DeletePolicyInputDict = {"policy_engine_id": _, "policy_id": _}
+_params_136: DeleteRegistryInputDict = {"registry_id": _}
+_params_137: DeleteRegistryRecordInputDict = {"registry_id": _, "record_id": _}
+_params_138: DeleteResourcePolicyInputDict = {"resource_arn": _}
+_params_139: DeleteWorkloadIdentityInputDict = {"name": _}
+_params_140: DerivedEvaluatorConfigDict = {"base_evaluator_id": _, "model_config": _}
+_params_141: DescriptorsDict = {}
+_params_142: DimensionRatingScaleDict = {"numerical": _}
+_params_143: DomainOverrideDict = {"default_domain": _}
+_params_144: EbsVolumeConfigurationDict = {"name": _, "size_gi_b": _}
+_params_145: Ec2ConfigurationDict = {
     "launch_template_source": _,
     "vpc_configuration": _,
 }
-_params_141: EfsAccessPointConfigurationDict = {"access_point_arn": _, "mount_path": _}
-_params_142: EfsConfigurationDict = {
+_params_146: EfsAccessPointConfigurationDict = {"access_point_arn": _, "mount_path": _}
+_params_147: EfsConfigurationDict = {
     "access_point_arn": _,
     "mount_path": _,
     "file_system_arn": _,
 }
-_params_143: EphemeralBlockDeviceMappingDict = {}
-_params_144: EphemeralEBSVolumeConfigurationDict = {}
-_params_145: EpisodicMemoryStrategyInputDict = {"name": _}
-_params_146: EpisodicOverrideConfigurationInputDict = {}
-_params_147: EpisodicOverrideConsolidationConfigurationInputDict = {
+_params_148: EphemeralBlockDeviceMappingDict = {}
+_params_149: EphemeralEBSVolumeConfigurationDict = {}
+_params_150: EpisodicMemoryStrategyInputDict = {"name": _}
+_params_151: EpisodicOverrideConfigurationInputDict = {}
+_params_152: EpisodicOverrideConsolidationConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_148: EpisodicOverrideExtractionConfigurationInputDict = {
+_params_153: EpisodicOverrideExtractionConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_149: EpisodicOverrideReflectionConfigurationInputDict = {
+_params_154: EpisodicOverrideReflectionConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_150: EpisodicReflectionConfigurationInputDict = {}
-_params_151: EvaluationDimensionDict = {
+_params_155: EpisodicReflectionConfigurationInputDict = {}
+_params_156: EvaluationDimensionDict = {
     "dimension_name": _,
     "dimension_instruction": _,
     "dimension_rating_scale": _,
 }
-_params_152: EvaluatorConfigDict = {"llm_as_a_judge": _}
-_params_153: EvaluatorModelConfigDict = {"bedrock_evaluator_model_config": _}
-_params_154: EvaluatorReferenceDict = {"evaluator_id": _}
-_params_155: ExampleCountByFieldConditionDict = {}
-_params_156: ExampleFieldConditionDict = {}
-_params_157: ExtractionConfigDict = {"llm_extraction_config": _}
-_params_158: FallbackDict = {"target_fallback": _}
-_params_159: FallbackTargetDict = {"target_name": _}
-_params_160: FallbackTriggersDict = {}
-_params_161: FilesystemConfigurationDict = {"session_storage": _}
-_params_162: FilterDict = {"key": _, "operator": _, "value": _}
-_params_163: FilterValueDict = {"string_value": _}
-_params_164: FromUrlSynchronizationConfigurationDict = {"url": _}
-_params_165: GatewayApiKeyCredentialProviderDict = {"provider_arn": _}
-_params_166: GatewayInterceptorConfigurationDict = {
+_params_157: EvaluatorConfigDict = {"llm_as_a_judge": _}
+_params_158: EvaluatorModelConfigDict = {"bedrock_evaluator_model_config": _}
+_params_159: EvaluatorReferenceDict = {"evaluator_id": _}
+_params_160: ExampleCountByFieldConditionDict = {}
+_params_161: ExampleFieldConditionDict = {}
+_params_162: ExtractionConfigDict = {"llm_extraction_config": _}
+_params_163: FallbackDict = {"target_fallback": _}
+_params_164: FallbackTargetDict = {"target_name": _}
+_params_165: FallbackTriggersDict = {}
+_params_166: FilesystemConfigurationDict = {"session_storage": _}
+_params_167: FilterDict = {"key": _, "operator": _, "value": _}
+_params_168: FilterValueDict = {"string_value": _}
+_params_169: FromUrlSynchronizationConfigurationDict = {"url": _}
+_params_170: GatewayApiKeyCredentialProviderDict = {"provider_arn": _}
+_params_171: GatewayInterceptorConfigurationDict = {
     "interceptor": _,
     "interception_points": _,
 }
-_params_167: GatewayPolicyEngineConfigurationDict = {"arn": _, "mode": _}
-_params_168: GatewayProtocolConfigurationDict = {"mcp": _}
-_params_169: GetAgentInsightStoreInputDict = {"agent_insight_store_id": _}
-_params_170: GetAgentRuntimeEndpointInputDict = {
+_params_172: GatewayPolicyEngineConfigurationDict = {"arn": _, "mode": _}
+_params_173: GatewayProtocolConfigurationDict = {"mcp": _}
+_params_174: GetAgentInsightStoreInputDict = {"agent_insight_store_id": _}
+_params_175: GetAgentRuntimeEndpointInputDict = {
     "agent_runtime_id": _,
     "endpoint_name": _,
 }
-_params_171: GetAgentRuntimeInputDict = {"agent_runtime_id": _}
-_params_172: GetApiKeyCredentialProviderInputDict = {"name": _}
-_params_173: GetBrowserInputDict = {"browser_id": _}
-_params_174: GetBrowserProfileInputDict = {"profile_id": _}
-_params_175: GetCapacityProviderInputDict = {"capacity_provider_id": _}
-_params_176: GetCodeInterpreterInputDict = {"code_interpreter_id": _}
-_params_177: GetConfigurationBundleInputDict = {"bundle_id": _}
-_params_178: GetConfigurationBundleVersionInputDict = {"bundle_id": _, "version_id": _}
-_params_179: GetConsentPortalInputDict = {"consent_portal_identifier": _}
-_params_180: GetDatasetInputDict = {"dataset_id": _}
-_params_181: GetEvaluatorInputDict = {"evaluator_id": _}
-_params_182: GetGatewayInputDict = {"gateway_identifier": _}
-_params_183: GetGatewayRateLimitInputDict = {
+_params_176: GetAgentRuntimeInputDict = {"agent_runtime_id": _}
+_params_177: GetApiKeyCredentialProviderInputDict = {"name": _}
+_params_178: GetBrowserInputDict = {"browser_id": _}
+_params_179: GetBrowserProfileInputDict = {"profile_id": _}
+_params_180: GetCapacityProviderInputDict = {"capacity_provider_id": _}
+_params_181: GetCodeInterpreterInputDict = {"code_interpreter_id": _}
+_params_182: GetConfigurationBundleInputDict = {"bundle_id": _}
+_params_183: GetConfigurationBundleVersionInputDict = {"bundle_id": _, "version_id": _}
+_params_184: GetConsentPortalInputDict = {"consent_portal_identifier": _}
+_params_185: GetDatasetInputDict = {"dataset_id": _}
+_params_186: GetEvaluatorInputDict = {"evaluator_id": _}
+_params_187: GetGatewayInputDict = {"gateway_identifier": _}
+_params_188: GetGatewayRateLimitInputDict = {
     "gateway_identifier": _,
     "rate_limit_id": _,
 }
-_params_184: GetGatewayRuleInputDict = {"gateway_identifier": _, "rule_id": _}
-_params_185: GetGatewayTargetInputDict = {"gateway_identifier": _, "target_id": _}
-_params_186: GetHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
-_params_187: GetHarnessInputDict = {"harness_id": _}
-_params_188: GetMemoryInputDict = {"memory_id": _}
-_params_189: GetOauth2CredentialProviderInputDict = {"name": _}
-_params_190: GetOnlineEvaluationConfigInputDict = {"online_evaluation_config_id": _}
-_params_191: GetPaymentConnectorInputDict = {
+_params_189: GetGatewayRuleInputDict = {"gateway_identifier": _, "rule_id": _}
+_params_190: GetGatewayTargetInputDict = {"gateway_identifier": _, "target_id": _}
+_params_191: GetHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
+_params_192: GetHarnessInputDict = {"harness_id": _}
+_params_193: GetMemoryInputDict = {"memory_id": _}
+_params_194: GetOauth2CredentialProviderInputDict = {"name": _}
+_params_195: GetOnlineEvaluationConfigInputDict = {"online_evaluation_config_id": _}
+_params_196: GetPaymentConnectorInputDict = {
     "payment_manager_id": _,
     "payment_connector_id": _,
 }
-_params_192: GetPaymentCredentialProviderInputDict = {"name": _}
-_params_193: GetPaymentManagerInputDict = {"payment_manager_id": _}
-_params_194: GetPolicyEngineInputDict = {"policy_engine_id": _}
-_params_195: GetPolicyEngineSummaryInputDict = {"policy_engine_id": _}
-_params_196: GetPolicyGenerationInputDict = {
+_params_197: GetPaymentCredentialProviderInputDict = {"name": _}
+_params_198: GetPaymentManagerInputDict = {"payment_manager_id": _}
+_params_199: GetPolicyEngineInputDict = {"policy_engine_id": _}
+_params_200: GetPolicyEngineSummaryInputDict = {"policy_engine_id": _}
+_params_201: GetPolicyGenerationInputDict = {
     "policy_generation_id": _,
     "policy_engine_id": _,
 }
-_params_197: GetPolicyGenerationSummaryInputDict = {
+_params_202: GetPolicyGenerationSummaryInputDict = {
     "policy_generation_id": _,
     "policy_engine_id": _,
 }
-_params_198: GetPolicyInputDict = {"policy_engine_id": _, "policy_id": _}
-_params_199: GetPolicySummaryInputDict = {"policy_engine_id": _, "policy_id": _}
-_params_200: GetRegistryInputDict = {"registry_id": _}
-_params_201: GetRegistryRecordInputDict = {"registry_id": _, "record_id": _}
-_params_202: GetResourcePolicyInputDict = {"resource_arn": _}
-_params_203: GetTokenVaultInputDict = {}
-_params_204: GetWorkloadIdentityInputDict = {"name": _}
-_params_205: GithubOauth2ProviderConfigInputDict = {"client_id": _}
-_params_206: GoogleOauth2ProviderConfigInputDict = {"client_id": _}
-_params_207: HarnessAfterInvocationHookDict = {"name": _, "target": _}
-_params_208: HarnessAfterToolCallHookDict = {"name": _, "target": _}
-_params_209: HarnessAgentCoreBrowserConfigDict = {}
-_params_210: HarnessAgentCoreCodeInterpreterConfigDict = {}
-_params_211: HarnessAgentCoreGatewayConfigDict = {"gateway_arn": _}
-_params_212: HarnessAgentCoreMemoryConfigurationDict = {"arn": _}
-_params_213: HarnessAgentCoreMemoryRetrievalConfigDict = {}
-_params_214: HarnessAgentCoreRuntimeEnvironmentRequestDict = {}
-_params_215: HarnessBedrockModelConfigDict = {"model_id": _}
-_params_216: HarnessBeforeInvocationHookDict = {"name": _, "target": _}
-_params_217: HarnessBeforeToolCallHookDict = {"name": _, "target": _}
-_params_218: HarnessDisabledMemoryConfigurationDict = {}
-_params_219: HarnessEnvironmentArtifactDict = {"container_configuration": _}
-_params_220: HarnessEnvironmentProviderRequestDict = {
+_params_203: GetPolicyInputDict = {"policy_engine_id": _, "policy_id": _}
+_params_204: GetPolicySummaryInputDict = {"policy_engine_id": _, "policy_id": _}
+_params_205: GetRegistryInputDict = {"registry_id": _}
+_params_206: GetRegistryRecordInputDict = {"registry_id": _, "record_id": _}
+_params_207: GetResourcePolicyInputDict = {"resource_arn": _}
+_params_208: GetTokenVaultInputDict = {}
+_params_209: GetWorkloadIdentityInputDict = {"name": _}
+_params_210: GithubOauth2ProviderConfigInputDict = {"client_id": _}
+_params_211: GoogleOauth2ProviderConfigInputDict = {"client_id": _}
+_params_212: HarnessAfterInvocationHookDict = {"name": _, "target": _}
+_params_213: HarnessAfterToolCallHookDict = {"name": _, "target": _}
+_params_214: HarnessAgentCoreBrowserConfigDict = {}
+_params_215: HarnessAgentCoreCodeInterpreterConfigDict = {}
+_params_216: HarnessAgentCoreGatewayConfigDict = {"gateway_arn": _}
+_params_217: HarnessAgentCoreMemoryConfigurationDict = {"arn": _}
+_params_218: HarnessAgentCoreMemoryRetrievalConfigDict = {}
+_params_219: HarnessAgentCoreRuntimeEnvironmentRequestDict = {}
+_params_220: HarnessBedrockModelConfigDict = {"model_id": _}
+_params_221: HarnessBeforeInvocationHookDict = {"name": _, "target": _}
+_params_222: HarnessBeforeToolCallHookDict = {"name": _, "target": _}
+_params_223: HarnessDisabledMemoryConfigurationDict = {}
+_params_224: HarnessEnvironmentArtifactDict = {"container_configuration": _}
+_params_225: HarnessEnvironmentProviderRequestDict = {
     "agent_core_runtime_environment": _
 }
-_params_221: HarnessGatewayOutboundAuthDict = {"aws_iam": _}
-_params_222: HarnessGeminiModelConfigDict = {"model_id": _, "api_key_arn": _}
-_params_223: HarnessHookDict = {"before_invocation": _}
-_params_224: HarnessHookEventBridgeTargetDict = {"arn": _}
-_params_225: HarnessHookLambdaTargetDict = {"arn": _}
-_params_226: HarnessHookSnsTargetDict = {"arn": _}
-_params_227: HarnessHookTargetDict = {"lambda_": _}
-_params_228: HarnessInlineFunctionConfigDict = {"description": _, "input_schema": _}
-_params_229: HarnessLiteLlmModelConfigDict = {"model_id": _}
-_params_230: HarnessManagedMemoryConfigurationDict = {}
-_params_231: HarnessMemoryConfigurationDict = {"agent_core_memory_configuration": _}
-_params_232: HarnessModelConfigurationDict = {"bedrock_model_config": _}
-_params_233: HarnessOpenAiModelConfigDict = {"model_id": _, "api_key_arn": _}
-_params_234: HarnessRemoteMcpConfigDict = {"url": _}
-_params_235: HarnessRemoteMcpOutboundAuthDict = {"aws_iam": _}
-_params_236: HarnessSkillDict = {"path": _}
-_params_237: HarnessSkillAwsSkillsSourceDict = {}
-_params_238: HarnessSkillGitAuthDict = {"credential_arn": _}
-_params_239: HarnessSkillGitSourceDict = {"url": _}
-_params_240: HarnessSkillS3SourceDict = {"uri": _}
-_params_241: HarnessSlidingWindowConfigurationDict = {}
-_params_242: HarnessSummarizationConfigurationDict = {}
-_params_243: HarnessSystemContentBlockDict = {"text": _}
-_params_244: HarnessToolDict = {"type": _}
-_params_245: HarnessToolConfigurationDict = {"remote_mcp": _}
-_params_246: HarnessTruncationConfigurationDict = {"strategy": _}
-_params_247: HarnessTruncationStrategyConfigurationDict = {"sliding_window": _}
-_params_248: HostingEnvironmentDict = {"arn": _}
-_params_249: HttpApiSchemaConfigurationDict = {"source": _}
-_params_250: HttpConnectorSourceDict = {"connector_id": _}
-_params_251: HttpConnectorTargetConfigurationDict = {"source": _}
-_params_252: HttpPostLifecycleHookActionDict = {"path": _}
-_params_253: HttpTargetConfigurationDict = {"agentcore_runtime": _}
-_params_254: IamCredentialProviderDict = {"service": _}
-_params_255: IamPrincipalDict = {"arn": _}
-_params_256: IncludedOauth2ProviderConfigInputDict = {"client_id": _}
-_params_257: IndexedKeyDict = {"key": _, "type": _}
-_params_258: InferenceConfigurationDict = {}
-_params_259: InferenceConnectorSourceDict = {"connector_id": _}
-_params_260: InferenceConnectorTargetConfigurationDict = {"source": _}
-_params_261: InferenceOperationConfigurationDict = {"path": _}
-_params_262: InferenceProviderTargetConfigurationDict = {"endpoint": _}
-_params_263: InferenceTargetConfigurationDict = {"connector": _}
-_params_264: InlineExamplesSourceDict = {"examples": _}
-_params_265: InsightDict = {"insight_id": _}
-_params_266: InstanceLifecycleConfigurationDict = {}
-_params_267: InstanceRequirementsDict = {"allowed_instance_types": _}
-_params_268: InterceptorConfigurationDict = {"lambda_": _}
-_params_269: InterceptorInputConfigurationDict = {"pass_request_headers": _}
-_params_270: InterceptorPayloadExclusionSelectorDict = {"field": _}
-_params_271: InterceptorPayloadFilterDict = {"exclude": _}
-_params_272: InvocationConfigurationInputDict = {
+_params_226: HarnessGatewayOutboundAuthDict = {"aws_iam": _}
+_params_227: HarnessGeminiModelConfigDict = {"model_id": _, "api_key_arn": _}
+_params_228: HarnessHookDict = {"before_invocation": _}
+_params_229: HarnessHookEventBridgeTargetDict = {"arn": _}
+_params_230: HarnessHookLambdaTargetDict = {"arn": _}
+_params_231: HarnessHookSnsTargetDict = {"arn": _}
+_params_232: HarnessHookTargetDict = {"lambda_": _}
+_params_233: HarnessInlineFunctionConfigDict = {"description": _, "input_schema": _}
+_params_234: HarnessLiteLlmModelConfigDict = {"model_id": _}
+_params_235: HarnessManagedMemoryConfigurationDict = {}
+_params_236: HarnessMemoryConfigurationDict = {"agent_core_memory_configuration": _}
+_params_237: HarnessModelConfigurationDict = {"bedrock_model_config": _}
+_params_238: HarnessOpenAiModelConfigDict = {"model_id": _, "api_key_arn": _}
+_params_239: HarnessRemoteMcpConfigDict = {"url": _}
+_params_240: HarnessRemoteMcpOutboundAuthDict = {"aws_iam": _}
+_params_241: HarnessSkillDict = {"path": _}
+_params_242: HarnessSkillAwsSkillsSourceDict = {}
+_params_243: HarnessSkillGitAuthDict = {"credential_arn": _}
+_params_244: HarnessSkillGitSourceDict = {"url": _}
+_params_245: HarnessSkillS3SourceDict = {"uri": _}
+_params_246: HarnessSlidingWindowConfigurationDict = {}
+_params_247: HarnessSummarizationConfigurationDict = {}
+_params_248: HarnessSystemContentBlockDict = {"text": _}
+_params_249: HarnessToolDict = {"type": _}
+_params_250: HarnessToolConfigurationDict = {"remote_mcp": _}
+_params_251: HarnessTruncationConfigurationDict = {"strategy": _}
+_params_252: HarnessTruncationStrategyConfigurationDict = {"sliding_window": _}
+_params_253: HostingEnvironmentDict = {"arn": _}
+_params_254: HttpApiSchemaConfigurationDict = {"source": _}
+_params_255: HttpConnectorSourceDict = {"connector_id": _}
+_params_256: HttpConnectorTargetConfigurationDict = {"source": _}
+_params_257: HttpPostLifecycleHookActionDict = {"path": _}
+_params_258: HttpTargetConfigurationDict = {"agentcore_runtime": _}
+_params_259: IamCredentialProviderDict = {"service": _}
+_params_260: IamPrincipalDict = {"arn": _}
+_params_261: IncludedOauth2ProviderConfigInputDict = {"client_id": _}
+_params_262: IndexedKeyDict = {"key": _, "type": _}
+_params_263: InferenceConfigurationDict = {}
+_params_264: InferenceConnectorSourceDict = {"connector_id": _}
+_params_265: InferenceConnectorTargetConfigurationDict = {"source": _}
+_params_266: InferenceOperationConfigurationDict = {"path": _}
+_params_267: InferenceProviderTargetConfigurationDict = {"endpoint": _}
+_params_268: InferenceTargetConfigurationDict = {"connector": _}
+_params_269: InlineExamplesSourceDict = {"examples": _}
+_params_270: InsightDict = {"insight_id": _}
+_params_271: InstanceLifecycleConfigurationDict = {}
+_params_272: InstanceRequirementsDict = {"allowed_instance_types": _}
+_params_273: InterceptorConfigurationDict = {"lambda_": _}
+_params_274: InterceptorInputConfigurationDict = {"pass_request_headers": _}
+_params_275: InterceptorPayloadExclusionSelectorDict = {"field": _}
+_params_276: InterceptorPayloadFilterDict = {"exclude": _}
+_params_277: InvocationConfigurationInputDict = {
     "topic_arn": _,
     "payload_delivery_bucket_name": _,
 }
-_params_273: KinesisResourceDict = {"data_stream_arn": _, "content_configurations": _}
-_params_274: KmsConfigurationDict = {"key_type": _}
-_params_275: KmsKeySourceTypeDict = {"kms_key_arn": _}
-_params_276: LambdaEvaluatorConfigDict = {"lambda_arn": _}
-_params_277: LambdaInterceptorConfigurationDict = {"arn": _}
-_params_278: LambdaTransformConfigurationDict = {}
-_params_279: LaunchParametersDict = {"operating_system": _, "instance_requirements": _}
-_params_280: LaunchTemplateSourceDict = {"launch_parameters": _}
-_params_281: LicenseSpecificationDict = {"license_configuration_arn": _}
-_params_282: LifecycleConfigurationDict = {}
-_params_283: LifecycleHookDict = {"action": _}
-_params_284: LifecycleHookActionDict = {"http_post": _}
-_params_285: LimitEntryDict = {"dimensions": _}
-_params_286: LinkedinOauth2ProviderConfigInputDict = {"client_id": _}
-_params_287: LinuxOperatingSystemConfigurationDict = {}
-_params_288: ListAgentInsightStoresInputDict = {}
-_params_289: ListAgentRuntimeEndpointsInputDict = {"agent_runtime_id": _}
-_params_290: ListAgentRuntimesInputDict = {}
-_params_291: ListAgentRuntimeVersionsByCapacityProviderInputDict = {
+_params_278: KinesisResourceDict = {"data_stream_arn": _, "content_configurations": _}
+_params_279: KmsConfigurationDict = {"key_type": _}
+_params_280: KmsKeySourceTypeDict = {"kms_key_arn": _}
+_params_281: LambdaEvaluatorConfigDict = {"lambda_arn": _}
+_params_282: LambdaInterceptorConfigurationDict = {"arn": _}
+_params_283: LambdaTransformConfigurationDict = {}
+_params_284: LaunchParametersDict = {"operating_system": _, "instance_requirements": _}
+_params_285: LaunchTemplateSourceDict = {"launch_parameters": _}
+_params_286: LicenseSpecificationDict = {"license_configuration_arn": _}
+_params_287: LifecycleConfigurationDict = {}
+_params_288: LifecycleHookDict = {"action": _}
+_params_289: LifecycleHookActionDict = {"http_post": _}
+_params_290: LimitEntryDict = {"dimensions": _}
+_params_291: LinkedinOauth2ProviderConfigInputDict = {"client_id": _}
+_params_292: LinuxOperatingSystemConfigurationDict = {}
+_params_293: ListAgentInsightStoresInputDict = {}
+_params_294: ListAgentRuntimeEndpointsInputDict = {"agent_runtime_id": _}
+_params_295: ListAgentRuntimesInputDict = {}
+_params_296: ListAgentRuntimeVersionsByCapacityProviderInputDict = {
     "capacity_provider_id": _
 }
-_params_292: ListAgentRuntimeVersionsInputDict = {"agent_runtime_id": _}
-_params_293: ListApiKeyCredentialProvidersInputDict = {}
-_params_294: ListBrowserProfilesInputDict = {}
-_params_295: ListBrowsersInputDict = {}
-_params_296: ListCapacityProvidersInputDict = {}
-_params_297: ListCodeInterpretersInputDict = {}
-_params_298: ListConfigurationBundlesInputDict = {}
-_params_299: ListConfigurationBundleVersionsInputDict = {"bundle_id": _}
-_params_300: ListConsentPortalsInputDict = {}
-_params_301: ListDatasetExamplesFilterDict = {}
-_params_302: ListDatasetExamplesInputDict = {"dataset_id": _}
-_params_303: ListDatasetsFilterDict = {}
-_params_304: ListDatasetsInputDict = {}
-_params_305: ListDatasetVersionsFilterDict = {}
-_params_306: ListDatasetVersionsInputDict = {"dataset_id": _}
-_params_307: ListEvaluatorsInputDict = {}
-_params_308: ListGatewayRateLimitsInputDict = {"gateway_identifier": _}
-_params_309: ListGatewayRulesInputDict = {"gateway_identifier": _}
-_params_310: ListGatewaysInputDict = {}
-_params_311: ListGatewayTargetsInputDict = {"gateway_identifier": _}
-_params_312: ListHarnessEndpointsInputDict = {"harness_id": _}
-_params_313: ListHarnessesInputDict = {}
-_params_314: ListHarnessVersionsInputDict = {"harness_id": _}
-_params_315: ListMemoriesInputDict = {}
-_params_316: ListOauth2CredentialProvidersInputDict = {}
-_params_317: ListOnlineEvaluationConfigsInputDict = {}
-_params_318: ListPaymentConnectorsInputDict = {"payment_manager_id": _}
-_params_319: ListPaymentCredentialProvidersInputDict = {}
-_params_320: ListPaymentManagersInputDict = {}
-_params_321: ListPoliciesInputDict = {"policy_engine_id": _}
-_params_322: ListPolicyEnginesInputDict = {}
-_params_323: ListPolicyEngineSummariesInputDict = {}
-_params_324: ListPolicyGenerationAssetsInputDict = {
+_params_297: ListAgentRuntimeVersionsInputDict = {"agent_runtime_id": _}
+_params_298: ListApiKeyCredentialProvidersInputDict = {}
+_params_299: ListBrowserProfilesInputDict = {}
+_params_300: ListBrowsersInputDict = {}
+_params_301: ListCapacityProvidersInputDict = {}
+_params_302: ListCodeInterpretersInputDict = {}
+_params_303: ListConfigurationBundlesInputDict = {}
+_params_304: ListConfigurationBundleVersionsInputDict = {"bundle_id": _}
+_params_305: ListConsentPortalsInputDict = {}
+_params_306: ListDatasetExamplesFilterDict = {}
+_params_307: ListDatasetExamplesInputDict = {"dataset_id": _}
+_params_308: ListDatasetsFilterDict = {}
+_params_309: ListDatasetsInputDict = {}
+_params_310: ListDatasetVersionsFilterDict = {}
+_params_311: ListDatasetVersionsInputDict = {"dataset_id": _}
+_params_312: ListEvaluatorsInputDict = {}
+_params_313: ListGatewayRateLimitsInputDict = {"gateway_identifier": _}
+_params_314: ListGatewayRulesInputDict = {"gateway_identifier": _}
+_params_315: ListGatewaysInputDict = {}
+_params_316: ListGatewayTargetsInputDict = {"gateway_identifier": _}
+_params_317: ListHarnessEndpointsInputDict = {"harness_id": _}
+_params_318: ListHarnessesInputDict = {}
+_params_319: ListHarnessVersionsInputDict = {"harness_id": _}
+_params_320: ListMemoriesInputDict = {}
+_params_321: ListOauth2CredentialProvidersInputDict = {}
+_params_322: ListOnlineEvaluationConfigsInputDict = {}
+_params_323: ListPaymentConnectorsInputDict = {"payment_manager_id": _}
+_params_324: ListPaymentCredentialProvidersInputDict = {}
+_params_325: ListPaymentManagersInputDict = {}
+_params_326: ListPoliciesInputDict = {"policy_engine_id": _}
+_params_327: ListPolicyEnginesInputDict = {}
+_params_328: ListPolicyEngineSummariesInputDict = {}
+_params_329: ListPolicyGenerationAssetsInputDict = {
     "policy_generation_id": _,
     "policy_engine_id": _,
 }
-_params_325: ListPolicyGenerationsInputDict = {"policy_engine_id": _}
-_params_326: ListPolicyGenerationSummariesInputDict = {"policy_engine_id": _}
-_params_327: ListPolicySummariesInputDict = {"policy_engine_id": _}
-_params_328: ListRegistriesInputDict = {}
-_params_329: ListRegistryRecordsInputDict = {"registry_id": _}
-_params_330: ListTagsForResourceInputDict = {"resource_arn": _}
-_params_331: ListWorkloadIdentitiesInputDict = {}
-_params_332: LlmAsAJudgeEvaluatorConfigDict = {
+_params_330: ListPolicyGenerationsInputDict = {"policy_engine_id": _}
+_params_331: ListPolicyGenerationSummariesInputDict = {"policy_engine_id": _}
+_params_332: ListPolicySummariesInputDict = {"policy_engine_id": _}
+_params_333: ListRegistriesInputDict = {}
+_params_334: ListRegistryRecordsInputDict = {"registry_id": _}
+_params_335: ListTagsForResourceInputDict = {"resource_arn": _}
+_params_336: ListWorkloadIdentitiesInputDict = {}
+_params_337: LlmAsAJudgeEvaluatorConfigDict = {
     "instructions": _,
     "rating_scale": _,
     "model_config": _,
 }
-_params_333: LlmExtractionConfigDict = {"definition": _}
-_params_334: ManagedVpcResourceDict = {
+_params_338: LlmExtractionConfigDict = {"definition": _}
+_params_339: ManagedVpcResourceDict = {
     "vpc_identifier": _,
     "subnet_ids": _,
     "endpoint_ip_address_type": _,
 }
-_params_335: MatchModelEntryDict = {"value": _}
-_params_336: MatchModelsDict = {"any_of": _}
-_params_337: MatchPathsDict = {"any_of": _}
-_params_338: MatchPrincipalEntryDict = {"iam_principal": _}
-_params_339: MatchPrincipalsDict = {"any_of": _}
-_params_340: McpDescriptorDict = {}
-_params_341: MCPGatewayConfigurationDict = {}
-_params_342: McpLambdaTargetConfigurationDict = {"lambda_arn": _, "tool_schema": _}
-_params_343: McpServerTargetConfigurationDict = {"endpoint": _}
-_params_344: McpTargetConfigurationDict = {"open_api_schema": _}
-_params_345: McpToolSchemaConfigurationDict = {"s3": _}
-_params_346: MemoryRecordSchemaDict = {}
-_params_347: MemoryStrategyInputDict = {"semantic_memory_strategy": _}
-_params_348: MessageBasedTriggerInputDict = {}
-_params_349: MetadataConfigurationDict = {}
-_params_350: MetadataSchemaEntryDict = {"key": _}
-_params_351: MicrosoftOauth2ProviderConfigInputDict = {"client_id": _}
-_params_352: ModelEntryDict = {"model": _}
-_params_353: ModelMappingDict = {}
-_params_354: ModifyConsolidationConfigurationDict = {
+_params_340: MatchModelEntryDict = {"value": _}
+_params_341: MatchModelsDict = {"any_of": _}
+_params_342: MatchPathsDict = {"any_of": _}
+_params_343: MatchPrincipalEntryDict = {"iam_principal": _}
+_params_344: MatchPrincipalsDict = {"any_of": _}
+_params_345: McpDescriptorDict = {}
+_params_346: MCPGatewayConfigurationDict = {}
+_params_347: McpLambdaTargetConfigurationDict = {"lambda_arn": _, "tool_schema": _}
+_params_348: McpServerTargetConfigurationDict = {"endpoint": _}
+_params_349: McpTargetConfigurationDict = {"open_api_schema": _}
+_params_350: McpToolSchemaConfigurationDict = {"s3": _}
+_params_351: MemoryRecordSchemaDict = {}
+_params_352: MemoryStrategyInputDict = {"semantic_memory_strategy": _}
+_params_353: MessageBasedTriggerInputDict = {}
+_params_354: MetadataConfigurationDict = {}
+_params_355: MetadataSchemaEntryDict = {"key": _}
+_params_356: MicrosoftOauth2ProviderConfigInputDict = {"client_id": _}
+_params_357: ModelEntryDict = {"model": _}
+_params_358: ModelMappingDict = {}
+_params_359: ModifyConsolidationConfigurationDict = {
     "custom_consolidation_configuration": _
 }
-_params_355: ModifyExtractionConfigurationDict = {"custom_extraction_configuration": _}
-_params_356: ModifyInvocationConfigurationInputDict = {}
-_params_357: ModifyMemoryStrategiesDict = {}
-_params_358: ModifyMemoryStrategyInputDict = {"memory_strategy_id": _}
-_params_359: ModifyReflectionConfigurationDict = {
+_params_360: ModifyExtractionConfigurationDict = {"custom_extraction_configuration": _}
+_params_361: ModifyInvocationConfigurationInputDict = {}
+_params_362: ModifyMemoryStrategiesDict = {}
+_params_363: ModifyMemoryStrategyInputDict = {"memory_strategy_id": _}
+_params_364: ModifyReflectionConfigurationDict = {
     "episodic_reflection_configuration": _
 }
-_params_360: ModifySelfManagedConfigurationDict = {}
-_params_361: ModifyStrategyConfigurationDict = {}
-_params_362: NamespaceKeyEntryDict = {"key": _}
-_params_363: NamespaceKeyValidationDict = {}
-_params_364: NetworkConfigurationDict = {"network_mode": _}
-_params_365: NumberValidationDict = {}
-_params_366: NumericalScaleDefinitionDict = {"definition": _, "value": _, "label": _}
-_params_367: Oauth2AuthorizationServerMetadataDict = {
+_params_365: ModifySelfManagedConfigurationDict = {}
+_params_366: ModifyStrategyConfigurationDict = {}
+_params_367: NamespaceKeyEntryDict = {"key": _}
+_params_368: NamespaceKeyValidationDict = {}
+_params_369: NetworkConfigurationDict = {"network_mode": _}
+_params_370: NumberValidationDict = {}
+_params_371: NumericalScaleDefinitionDict = {"definition": _, "value": _, "label": _}
+_params_372: Oauth2AuthorizationServerMetadataDict = {
     "issuer": _,
     "authorization_endpoint": _,
     "token_endpoint": _,
 }
-_params_368: Oauth2DiscoveryDict = {"discovery_url": _}
-_params_369: Oauth2ProviderConfigInputDict = {"custom_oauth2_provider_config": _}
-_params_370: OAuthCredentialProviderDict = {"provider_arn": _, "scopes": _}
-_params_371: OnBehalfOfAuthenticationConfigDict = {"client_authentication_method": _}
-_params_372: OnBehalfOfTokenExchangeConfigTypeDict = {"grant_type": _}
-_params_373: OpenResponsesEvaluatorModelConfigDict = {"model_id": _}
-_params_374: OperatingSystemConfigurationDict = {"linux": _}
-_params_375: OutputConfigDict = {"cloud_watch_config": _}
-_params_376: PassthroughTargetConfigurationDict = {"endpoint": _, "protocol_type": _}
-_params_377: PaymentCredentialProviderConfigurationDict = {"credential_provider_arn": _}
-_params_378: PaymentProviderConfigurationInputDict = {"coinbase_cdp_configuration": _}
-_params_379: PermissionsConfigurationDict = {"capacity_provider_operator_role_arn": _}
-_params_380: PolicyDefinitionDict = {"cedar": _}
-_params_381: PolicyGenerationDetailsDict = {
+_params_373: Oauth2DiscoveryDict = {"discovery_url": _}
+_params_374: Oauth2ProviderConfigInputDict = {"custom_oauth2_provider_config": _}
+_params_375: OAuthCredentialProviderDict = {"provider_arn": _, "scopes": _}
+_params_376: OnBehalfOfAuthenticationConfigDict = {"client_authentication_method": _}
+_params_377: OnBehalfOfTokenExchangeConfigTypeDict = {"grant_type": _}
+_params_378: OpenResponsesEvaluatorModelConfigDict = {"model_id": _}
+_params_379: OperatingSystemConfigurationDict = {"linux": _}
+_params_380: OutputConfigDict = {"cloud_watch_config": _}
+_params_381: PassthroughTargetConfigurationDict = {"endpoint": _, "protocol_type": _}
+_params_382: PaymentCredentialProviderConfigurationDict = {"credential_provider_arn": _}
+_params_383: PaymentProviderConfigurationInputDict = {"coinbase_cdp_configuration": _}
+_params_384: PayPalConfigurationInputDict = {"client_id": _, "environment": _}
+_params_385: PermissionsConfigurationDict = {"capacity_provider_operator_role_arn": _}
+_params_386: PolicyDefinitionDict = {"cedar": _}
+_params_387: PolicyGenerationDetailsDict = {
     "policy_generation_id": _,
     "policy_generation_asset_id": _,
 }
-_params_382: PolicyStatementDict = {"statement": _}
-_params_383: PortRangeDict = {"from_": _, "to": _}
-_params_384: PrivateEndpointDict = {"self_managed_lattice_resource": _}
-_params_385: PrivateEndpointOverrideDict = {"domain": _, "private_endpoint": _}
-_params_386: PrivateKeyJwtConfigDict = {}
-_params_387: PrivateKeySourceDict = {"kms_key_source": _}
-_params_388: ProtocolConfigurationDict = {"server_protocol": _}
-_params_389: ProviderPrefixDict = {}
-_params_390: PutResourcePolicyInputDict = {"resource_arn": _, "policy": _}
-_params_391: RateConfigDict = {"rate": _, "period": _}
-_params_392: RatingScaleDict = {"numerical": _}
-_params_393: ReasoningConfigurationDict = {}
-_params_394: RecordExpirySpecificationDict = {"record_expiry_duration_days": _}
-_params_395: RecordingConfigDict = {}
-_params_396: RegistryRecordCredentialProviderConfigurationDict = {
+_params_388: PolicyInformationProviderApiKeyCredentialProviderDict = {"arn": _}
+_params_389: PolicyInformationProviderCredentialProviderDict = {"api_key": _}
+_params_390: PolicyInformationProviderIamCredentialsDict = {}
+_params_391: PolicyStatementDict = {"statement": _}
+_params_392: PortRangeDict = {"from_": _, "to": _}
+_params_393: PrivateEndpointDict = {"self_managed_lattice_resource": _}
+_params_394: PrivateEndpointOverrideDict = {"domain": _, "private_endpoint": _}
+_params_395: PrivateKeyJwtConfigDict = {}
+_params_396: PrivateKeySourceDict = {"kms_key_source": _}
+_params_397: ProtocolConfigurationDict = {"server_protocol": _}
+_params_398: ProviderPrefixDict = {}
+_params_399: PutResourcePolicyInputDict = {"resource_arn": _, "policy": _}
+_params_400: RateConfigDict = {"rate": _, "period": _}
+_params_401: RatingScaleDict = {"numerical": _}
+_params_402: ReasoningConfigurationDict = {}
+_params_403: RecordExpirySpecificationDict = {"record_expiry_duration_days": _}
+_params_404: RecordingConfigDict = {}
+_params_405: RegistryRecordCredentialProviderConfigurationDict = {
     "credential_provider_type": _,
     "credential_provider": _,
 }
-_params_397: RegistryRecordCredentialProviderUnionDict = {
+_params_406: RegistryRecordCredentialProviderUnionDict = {
     "oauth_credential_provider": _
 }
-_params_398: RegistryRecordIamCredentialProviderDict = {}
-_params_399: RegistryRecordOAuthCredentialProviderDict = {"provider_arn": _}
-_params_400: RequestHeaderConfigurationDict = {"request_header_allowlist": _}
-_params_401: ResetTokenVaultKeyMaterialInputDict = {"token_vault_id": _}
-_params_402: ResourceDict = {"arn": _}
-_params_403: ResourceConfigurationDict = {"minimum_memory_in_mi_b": _}
-_params_404: ResourceLocationDict = {"s3": _}
-_params_405: RootVolumeConfigurationDict = {}
-_params_406: RotatePaymentConnectorCredentialsInputDict = {
+_params_407: RegistryRecordIamCredentialProviderDict = {}
+_params_408: RegistryRecordOAuthCredentialProviderDict = {"provider_arn": _}
+_params_409: RequestHeaderConfigurationDict = {"request_header_allowlist": _}
+_params_410: ResetTokenVaultKeyMaterialInputDict = {"token_vault_id": _}
+_params_411: ResourceDict = {"arn": _}
+_params_412: ResourceConfigurationDict = {"minimum_memory_in_mi_b": _}
+_params_413: ResourceLocationDict = {"s3": _}
+_params_414: ResponseStreamingConfigurationDict = {}
+_params_415: RootVolumeConfigurationDict = {}
+_params_416: RotatePaymentConnectorCredentialsInputDict = {
     "payment_manager_id": _,
     "payment_connector_id": _,
     "credentials_to_rotate": _,
 }
-_params_407: RouteToTargetActionDict = {"static_route": _}
-_params_408: RuleDict = {"sampling_config": _}
-_params_409: RuntimeHooksConfigurationDict = {}
-_params_410: RuntimeMetadataConfigurationDict = {"require_mmdsv2": _}
-_params_411: RuntimeTargetConfigurationDict = {"arn": _}
-_params_412: S3BucketMountConfigurationDict = {"bucket": _, "mount_path": _}
-_params_413: S3CertificateConfigurationDict = {"uri": _}
-_params_414: S3ConfigurationDict = {}
-_params_415: S3FilesAccessPointConfigurationDict = {
+_params_417: RouteToTargetActionDict = {"static_route": _}
+_params_418: RuleDict = {"sampling_config": _}
+_params_419: RuntimeHooksConfigurationDict = {}
+_params_420: RuntimeMetadataConfigurationDict = {"require_mmdsv2": _}
+_params_421: RuntimeTargetConfigurationDict = {"arn": _}
+_params_422: S3BucketMountConfigurationDict = {"bucket": _, "mount_path": _}
+_params_423: S3CertificateConfigurationDict = {"uri": _}
+_params_424: S3ConfigurationDict = {}
+_params_425: S3FilesAccessPointConfigurationDict = {
     "access_point_arn": _,
     "mount_path": _,
 }
-_params_416: S3FilesConfigurationDict = {
+_params_426: S3FilesConfigurationDict = {
     "access_point_arn": _,
     "mount_path": _,
     "file_system_arn": _,
 }
-_params_417: S3LocationDict = {"bucket": _, "prefix": _}
-_params_418: S3SourceDict = {"s3_uri": _}
-_params_419: SalesforceOauth2ProviderConfigInputDict = {"client_id": _}
-_params_420: SamplingConfigDict = {"sampling_percentage": _}
-_params_421: SchemaDefinitionDict = {"type": _}
-_params_422: SecretReferenceDict = {"secret_id": _, "json_key": _}
-_params_423: SecretsManagerCertificateConfigurationDict = {"secret_arn": _}
-_params_424: SecretsManagerLocationDict = {"secret_arn": _}
-_params_425: SelfManagedConfigurationInputDict = {"invocation_configuration": _}
-_params_426: SelfManagedLatticeResourceDict = {"resource_configuration_identifier": _}
-_params_427: SemanticMemoryStrategyInputDict = {"name": _}
-_params_428: SemanticOverrideConfigurationInputDict = {}
-_params_429: SemanticOverrideConsolidationConfigurationInputDict = {
+_params_427: S3LocationDict = {"bucket": _, "prefix": _}
+_params_428: S3SourceDict = {"s3_uri": _}
+_params_429: SalesforceOauth2ProviderConfigInputDict = {"client_id": _}
+_params_430: SamplingConfigDict = {"sampling_percentage": _}
+_params_431: SchemaDefinitionDict = {"type": _}
+_params_432: SecretReferenceDict = {"secret_id": _, "json_key": _}
+_params_433: SecretsManagerCertificateConfigurationDict = {"secret_arn": _}
+_params_434: SecretsManagerLocationDict = {"secret_arn": _}
+_params_435: SelfManagedConfigurationInputDict = {"invocation_configuration": _}
+_params_436: SelfManagedLatticeResourceDict = {"resource_configuration_identifier": _}
+_params_437: SemanticMemoryStrategyInputDict = {"name": _}
+_params_438: SemanticOverrideConfigurationInputDict = {}
+_params_439: SemanticOverrideConsolidationConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_430: SemanticOverrideExtractionConfigurationInputDict = {
+_params_440: SemanticOverrideExtractionConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_431: ServerDefinitionDict = {}
-_params_432: SessionConfigDict = {"session_timeout_minutes": _}
-_params_433: SessionConfigurationDict = {}
-_params_434: SessionStorageConfigurationDict = {"mount_path": _}
-_params_435: SetTokenVaultCMKInputDict = {"kms_configuration": _}
-_params_436: SkillDefinitionDict = {}
-_params_437: SkillMdDefinitionDict = {}
-_params_438: SlackOauth2ProviderConfigInputDict = {"client_id": _}
-_params_439: StartPolicyGenerationInputDict = {
+_params_441: ServerDefinitionDict = {}
+_params_442: SessionConfigDict = {"session_timeout_minutes": _}
+_params_443: SessionConfigurationDict = {}
+_params_444: SessionStorageConfigurationDict = {"mount_path": _}
+_params_445: SetTokenVaultCMKInputDict = {"kms_configuration": _}
+_params_446: SkillDefinitionDict = {}
+_params_447: SkillMdDefinitionDict = {}
+_params_448: SlackOauth2ProviderConfigInputDict = {"client_id": _}
+_params_449: StartPolicyGenerationInputDict = {
     "policy_engine_id": _,
     "resource": _,
     "content": _,
     "name": _,
 }
-_params_440: StaticOverrideDict = {"bundle_arn": _, "bundle_version": _}
-_params_441: StaticRouteDict = {"target_name": _}
-_params_442: StickinessConfigurationDict = {"identifier": _}
-_params_443: StreamDeliveryResourceDict = {"kinesis": _}
-_params_444: StreamDeliveryResourcesDict = {"resources": _}
-_params_445: StreamingConfigurationDict = {}
-_params_446: StringListValidationDict = {}
-_params_447: StringValidationDict = {"allowed_values": _}
-_params_448: StripePrivyConfigurationInputDict = {"app_id": _, "authorization_id": _}
-_params_449: SubmitRegistryRecordForApprovalInputDict = {
+_params_450: StaticOverrideDict = {"bundle_arn": _, "bundle_version": _}
+_params_451: StaticRouteDict = {"target_name": _}
+_params_452: StickinessConfigurationDict = {"identifier": _}
+_params_453: StreamDeliveryResourceDict = {"kinesis": _}
+_params_454: StreamDeliveryResourcesDict = {"resources": _}
+_params_455: StreamingConfigurationDict = {}
+_params_456: StringListValidationDict = {}
+_params_457: StringValidationDict = {"allowed_values": _}
+_params_458: StripeConfigurationInputDict = {}
+_params_459: StripePrivyConfigurationInputDict = {"app_id": _, "authorization_id": _}
+_params_460: SubmitRegistryRecordForApprovalInputDict = {
     "registry_id": _,
     "record_id": _,
 }
-_params_450: SummaryMemoryStrategyInputDict = {"name": _}
-_params_451: SummaryOverrideConfigurationInputDict = {}
-_params_452: SummaryOverrideConsolidationConfigurationInputDict = {
+_params_461: SummaryMemoryStrategyInputDict = {"name": _}
+_params_462: SummaryOverrideConfigurationInputDict = {}
+_params_463: SummaryOverrideConsolidationConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_453: SynchronizationConfigurationDict = {}
-_params_454: SynchronizeGatewayTargetsInputDict = {
+_params_464: SvidCredentialProviderDict = {}
+_params_465: SynchronizationConfigurationDict = {}
+_params_466: SynchronizeGatewayTargetsInputDict = {
     "gateway_identifier": _,
     "target_id_list": _,
 }
-_params_455: TagResourceInputDict = {"resource_arn": _, "tags": _}
-_params_456: TargetConfigurationDict = {"mcp": _}
-_params_457: TargetTrafficSplitEntryDict = {"target_name": _, "name": _, "weight": _}
-_params_458: TimeBasedTriggerInputDict = {}
-_params_459: TokenBasedTriggerInputDict = {}
-_params_460: TokenExchangeGrantTypeConfigTypeDict = {"actor_token_content": _}
-_params_461: ToolDefinitionDict = {"name": _, "description": _, "input_schema": _}
-_params_462: ToolSchemaDict = {"s3": _}
-_params_463: ToolsDefinitionDict = {}
-_params_464: ToolsFileSystemConfigurationDict = {"s3_files_configuration": _}
-_params_465: TrafficSplitEntryDict = {"name": _, "weight": _, "configuration_bundle": _}
-_params_466: TriggerConditionInputDict = {"message_based_trigger": _}
-_params_467: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
-_params_468: UpdateAgentInsightStoreInputDict = {"agent_insight_store_id": _}
-_params_469: UpdateAgentRuntimeEndpointInputDict = {
+_params_467: TagResourceInputDict = {"resource_arn": _, "tags": _}
+_params_468: TargetConfigurationDict = {"mcp": _}
+_params_469: TargetTrafficSplitEntryDict = {"target_name": _, "name": _, "weight": _}
+_params_470: TimeBasedTriggerInputDict = {}
+_params_471: TokenBasedTriggerInputDict = {}
+_params_472: TokenExchangeGrantTypeConfigTypeDict = {"actor_token_content": _}
+_params_473: ToolDefinitionDict = {"name": _, "description": _, "input_schema": _}
+_params_474: ToolSchemaDict = {"s3": _}
+_params_475: ToolsDefinitionDict = {}
+_params_476: ToolsFileSystemConfigurationDict = {"s3_files_configuration": _}
+_params_477: TrafficSplitEntryDict = {"name": _, "weight": _, "configuration_bundle": _}
+_params_478: TriggerConditionInputDict = {"message_based_trigger": _}
+_params_479: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_480: UpdateAgentInsightStoreInputDict = {"agent_insight_store_id": _}
+_params_481: UpdateAgentRuntimeEndpointInputDict = {
     "agent_runtime_id": _,
     "endpoint_name": _,
 }
-_params_470: UpdateAgentRuntimeInputDict = {
+_params_482: UpdateAgentRuntimeInputDict = {
     "agent_runtime_id": _,
     "agent_runtime_artifact": _,
     "role_arn": _,
 }
-_params_471: UpdateApiKeyCredentialProviderInputDict = {"name": _}
-_params_472: UpdateCapacityProviderInputDict = {"capacity_provider_id": _}
-_params_473: UpdateConfigurationBundleInputDict = {
+_params_483: UpdateApiKeyCredentialProviderInputDict = {"name": _}
+_params_484: UpdateCapacityProviderInputDict = {"capacity_provider_id": _}
+_params_485: UpdateConfigurationBundleInputDict = {
     "bundle_id": _,
     "parent_version_ids": _,
     "commit_message": _,
 }
-_params_474: UpdateConsentPortalInputDict = {"consent_portal_identifier": _}
-_params_475: UpdatedA2aDescriptorDict = {}
-_params_476: UpdatedAgentSkillsDescriptorDict = {}
-_params_477: UpdatedAgentSkillsDescriptorFieldsDict = {}
-_params_478: UpdatedApprovalConfigurationDict = {}
-_params_479: UpdateDatasetExamplesInputDict = {"dataset_id": _, "examples": _}
-_params_480: UpdateDatasetInputDict = {"dataset_id": _}
-_params_481: UpdatedAuthorizerConfigurationDict = {}
-_params_482: UpdatedCustomDescriptorDict = {}
-_params_483: UpdatedDescriptionDict = {}
-_params_484: UpdatedDescriptorsDict = {}
-_params_485: UpdatedDescriptorsUnionDict = {}
-_params_486: UpdatedHarnessEnvironmentArtifactDict = {}
-_params_487: UpdatedHarnessMemoryConfigurationDict = {}
-_params_488: UpdatedMcpDescriptorDict = {}
-_params_489: UpdatedMcpDescriptorFieldsDict = {}
-_params_490: UpdatedServerDefinitionDict = {}
-_params_491: UpdatedSkillDefinitionDict = {}
-_params_492: UpdatedSkillMdDefinitionDict = {}
-_params_493: UpdatedSynchronizationConfigurationDict = {}
-_params_494: UpdatedSynchronizationTypeDict = {}
-_params_495: UpdatedToolsDefinitionDict = {}
-_params_496: UpdateEvaluatorInputDict = {"evaluator_id": _}
-_params_497: UpdateGatewayInputDict = {
+_params_486: UpdateConsentPortalInputDict = {"consent_portal_identifier": _}
+_params_487: UpdatedA2aDescriptorDict = {}
+_params_488: UpdatedAgentSkillsDescriptorDict = {}
+_params_489: UpdatedAgentSkillsDescriptorFieldsDict = {}
+_params_490: UpdatedApprovalConfigurationDict = {}
+_params_491: UpdateDatasetExamplesInputDict = {"dataset_id": _, "examples": _}
+_params_492: UpdateDatasetInputDict = {"dataset_id": _}
+_params_493: UpdatedAuthorizerConfigurationDict = {}
+_params_494: UpdatedCustomDescriptorDict = {}
+_params_495: UpdatedDescriptionDict = {}
+_params_496: UpdatedDescriptorsDict = {}
+_params_497: UpdatedDescriptorsUnionDict = {}
+_params_498: UpdatedHarnessEnvironmentArtifactDict = {}
+_params_499: UpdatedHarnessMemoryConfigurationDict = {}
+_params_500: UpdatedMcpDescriptorDict = {}
+_params_501: UpdatedMcpDescriptorFieldsDict = {}
+_params_502: UpdatedPolicyInformationProviderConfigurationDict = {}
+_params_503: UpdatedPolicyInformationProviderUrlDict = {}
+_params_504: UpdatedServerDefinitionDict = {}
+_params_505: UpdatedSkillDefinitionDict = {}
+_params_506: UpdatedSkillMdDefinitionDict = {}
+_params_507: UpdatedSynchronizationConfigurationDict = {}
+_params_508: UpdatedSynchronizationTypeDict = {}
+_params_509: UpdatedToolsDefinitionDict = {}
+_params_510: UpdateEvaluatorInputDict = {"evaluator_id": _}
+_params_511: UpdateGatewayInputDict = {
     "gateway_identifier": _,
     "name": _,
     "role_arn": _,
     "authorizer_type": _,
 }
-_params_498: UpdateGatewayRateLimitInputDict = {
+_params_512: UpdateGatewayRateLimitInputDict = {
     "gateway_identifier": _,
     "rate_limit_id": _,
     "entries": _,
 }
-_params_499: UpdateGatewayRuleInputDict = {"gateway_identifier": _, "rule_id": _}
-_params_500: UpdateGatewayTargetInputDict = {
+_params_513: UpdateGatewayRuleInputDict = {"gateway_identifier": _, "rule_id": _}
+_params_514: UpdateGatewayTargetInputDict = {
     "gateway_identifier": _,
     "target_id": _,
     "target_configuration": _,
 }
-_params_501: UpdateHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
-_params_502: UpdateHarnessInputDict = {"harness_id": _}
-_params_503: UpdateMemoryInputDict = {"memory_id": _}
-_params_504: UpdateOauth2CredentialProviderInputDict = {
+_params_515: UpdateHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
+_params_516: UpdateHarnessInputDict = {"harness_id": _}
+_params_517: UpdateMemoryInputDict = {"memory_id": _}
+_params_518: UpdateOauth2CredentialProviderInputDict = {
     "name": _,
     "credential_provider_vendor": _,
     "oauth2_provider_config_input": _,
 }
-_params_505: UpdateOnlineEvaluationConfigInputDict = {"online_evaluation_config_id": _}
-_params_506: UpdatePaymentConnectorInputDict = {
+_params_519: UpdateOnlineEvaluationConfigInputDict = {"online_evaluation_config_id": _}
+_params_520: UpdatePaymentConnectorInputDict = {
     "payment_manager_id": _,
     "payment_connector_id": _,
 }
-_params_507: UpdatePaymentCredentialProviderInputDict = {
+_params_521: UpdatePaymentCredentialProviderInputDict = {
     "name": _,
     "credential_provider_vendor": _,
     "provider_configuration_input": _,
 }
-_params_508: UpdatePaymentManagerInputDict = {"payment_manager_id": _}
-_params_509: UpdatePolicyEngineInputDict = {"policy_engine_id": _}
-_params_510: UpdatePolicyInputDict = {"policy_engine_id": _, "policy_id": _}
-_params_511: UpdateRegistryInputDict = {"registry_id": _}
-_params_512: UpdateRegistryRecordInputDict = {"registry_id": _, "record_id": _}
-_params_513: UpdateRegistryRecordStatusInputDict = {
+_params_522: UpdatePaymentManagerInputDict = {"payment_manager_id": _}
+_params_523: UpdatePolicyEngineInputDict = {"policy_engine_id": _}
+_params_524: UpdatePolicyInformationProviderConfigurationDict = {}
+_params_525: UpdatePolicyInputDict = {"policy_engine_id": _, "policy_id": _}
+_params_526: UpdateRegistryInputDict = {"registry_id": _}
+_params_527: UpdateRegistryRecordInputDict = {"registry_id": _, "record_id": _}
+_params_528: UpdateRegistryRecordStatusInputDict = {
     "registry_id": _,
     "record_id": _,
     "status": _,
     "status_reason": _,
 }
-_params_514: UpdateWorkloadIdentityInputDict = {"name": _}
-_params_515: UserPreferenceMemoryStrategyInputDict = {"name": _}
-_params_516: UserPreferenceOverrideConfigurationInputDict = {}
-_params_517: UserPreferenceOverrideConsolidationConfigurationInputDict = {
+_params_529: UpdateWorkloadIdentityInputDict = {"name": _}
+_params_530: UserPreferenceMemoryStrategyInputDict = {"name": _}
+_params_531: UserPreferenceOverrideConfigurationInputDict = {}
+_params_532: UserPreferenceOverrideConsolidationConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_518: UserPreferenceOverrideExtractionConfigurationInputDict = {
+_params_533: UserPreferenceOverrideExtractionConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_519: ValidationDict = {"string_validation": _}
-_params_520: VersionCreatedBySourceDict = {"name": _}
-_params_521: VersionFilterDict = {}
-_params_522: VolumeConfigurationDict = {"ebs_configuration": _}
-_params_523: VpcConfigDict = {"security_groups": _, "subnets": _}
-_params_524: VpcConfigurationDict = {"subnets": _, "security_groups": _}
-_params_525: WafConfigurationDict = {}
-_params_526: WeightedOverrideDict = {"traffic_split": _}
-_params_527: WeightedRouteDict = {"traffic_split": _}
-_params_528: UnitDict = {}
+_params_534: ValidationDict = {"string_validation": _}
+_params_535: VersionCreatedBySourceDict = {"name": _}
+_params_536: VersionFilterDict = {}
+_params_537: VolumeConfigurationDict = {"ebs_configuration": _}
+_params_538: VpcConfigDict = {"security_groups": _, "subnets": _}
+_params_539: VpcConfigurationDict = {"subnets": _, "security_groups": _}
+_params_540: WafConfigurationDict = {}
+_params_541: WeightedOverrideDict = {"traffic_split": _}
+_params_542: WeightedRouteDict = {"traffic_split": _}
+_params_543: UnitDict = {}
 
 
 def _request[T](form: type[T]) -> T:
@@ -3616,9 +3702,7 @@ async def check_async_calls(client: AsyncBedrockAgentCoreControlClient) -> None:
     await client.create_online_evaluation_config(
         _request(CreateOnlineEvaluationConfigInputDict)
     )
-    await client.create_payment_connector(
-        payment_manager_id=_, name=_, type=_, credential_provider_configurations=_
-    )
+    await client.create_payment_connector(payment_manager_id=_, name=_, type=_)
     await client.create_payment_connector(**_request(CreatePaymentConnectorInputDict))
     await client.create_payment_connector(_request(CreatePaymentConnectorInput))
     await client.create_payment_connector(_request(CreatePaymentConnectorInputDict))
@@ -4582,9 +4666,7 @@ def check_sync_calls(client: BedrockAgentCoreControlClient) -> None:
     client.create_online_evaluation_config(
         _request(CreateOnlineEvaluationConfigInputDict)
     )
-    client.create_payment_connector(
-        payment_manager_id=_, name=_, type=_, credential_provider_configurations=_
-    )
+    client.create_payment_connector(payment_manager_id=_, name=_, type=_)
     client.create_payment_connector(**_request(CreatePaymentConnectorInputDict))
     client.create_payment_connector(_request(CreatePaymentConnectorInput))
     client.create_payment_connector(_request(CreatePaymentConnectorInputDict))

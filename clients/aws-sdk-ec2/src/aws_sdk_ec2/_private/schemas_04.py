@@ -11,6 +11,8 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
+_Va = "Value"
+_va = "value"
 _TS = "TagSpecification"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -20,8 +22,8 @@ _smi = "smithy.api#required"
 _TSa = "TagSpecifications"
 _DR = "DryRun"
 _p = "pending"
+_d = "disabled"
 _smit = "smithy.api#output"
-_CRI = "CapacityReservationId"
 _R = "Return"
 _r = "return"
 _CVEI = "ClientVpnEndpointId"
@@ -34,6 +36,7 @@ _ass = "associated"
 _di = "disassociating"
 _dis = "disassociated"
 _fa = "failed"
+_en = "enabled"
 _fai = "failing"
 _C = "Code"
 _co = "code"
@@ -55,6 +58,10 @@ _cB = "cidrBlock"
 _ICB = "Ipv6CidrBlock"
 _iCB = "ipv6CidrBlock"
 _act = "active"
+_AZ = "AvailabilityZone"
+_aZ = "availabilityZone"
+_AZI = "AvailabilityZoneId"
+_aZI = "availabilityZoneId"
 _II = "InstanceId"
 _iI = "instanceId"
 _NII = "NetworkInterfaceId"
@@ -65,6 +72,8 @@ _pLI = "prefixListId"
 _AIt = "AttachmentId"
 _aIt = "attachmentId"
 _SGR = "SecurityGroupRule"
+_AV = "AttributeValue"
+_iT = "instanceType"
 _Des = "Description"
 _AIs = "AssociationId"
 _aIs = "associationId"
@@ -74,14 +83,14 @@ _SMt = "StatusMessage"
 _sMt = "statusMessage"
 _desc = "description"
 _CTl = "ClientToken"
+_cTl = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _ATl = "AllocationType"
 _us = "used"
 _fut = "future"
 _ca = "cancelling"
 _sU = "smithy.api#Unit"
-_sc = "scope"
-_RGI = "RouteGatewayId"
+_sco = "scope"
 _GIr = "GroupId"
 _IIPI = "Ipv6IpamPoolId"
 _INL = "Ipv6NetmaskLength"
@@ -93,6 +102,8 @@ _iAA = "ipv6AddressAttribute"
 _iSp = "ipSource"
 _ICBA = "Ipv6CidrBlockAssociation"
 _iCBA = "ipv6CidrBlockAssociation"
+_ATII = "AssociateTrunkInterfaceInput"
+_cATIR = "com.amazonaws.ec2#AssociateTrunkInterfaceRequest"
 _BII = "BranchInterfaceId"
 _TII = "TrunkInterfaceId"
 _VIl = "VlanId"
@@ -107,6 +118,11 @@ _IPn = "InterfaceProtocol"
 _iPn = "interfaceProtocol"
 _vIl = "vlanId"
 _gK = "greKey"
+_ATIO = "AssociateTrunkInterfaceOutput"
+_cATIRo = "com.amazonaws.ec2#AssociateTrunkInterfaceResult"
+_IAn = "InterfaceAssociation"
+_iAn = "interfaceAssociation"
+_ATIs = "AssociateTrunkInterface"
 _AVCBI = "AssociateVpcCidrBlockInput"
 _cAVCBR = "com.amazonaws.ec2#AssociateVpcCidrBlockRequest"
 _ICBNBG = "Ipv6CidrBlockNetworkBorderGroup"
@@ -249,6 +265,13 @@ _AVIt = "AttachVolumeInput"
 _cAVR = "com.amazonaws.ec2#AttachVolumeRequest"
 _Dev = "Device"
 _ECI = "EbsCardIndex"
+_VAS = "VolumeAttachmentState"
+_at = "attaching"
+_att = "attached"
+_det = "detaching"
+_deta = "detached"
+_bu = "busy"
+_TSr = "TrimState"
 _AVO = "AttachVolumeOutput"
 _cVA = "com.amazonaws.ec2#VolumeAttachment"
 _DOT = "DeleteOnTermination"
@@ -258,6 +281,7 @@ _aRs = "associatedResource"
 _IOS = "InstanceOwningService"
 _iOS = "instanceOwningService"
 _eCI = "ebsCardIndex"
+_tSr = "trimState"
 _vIo = "volumeId"
 _ATtt = "AttachTime"
 _aTtt = "attachTime"
@@ -409,19 +433,18 @@ _cCBTR = "com.amazonaws.ec2#CancelBundleTaskRequest"
 _CBTO = "CancelBundleTaskOutput"
 _cCBTRo = "com.amazonaws.ec2#CancelBundleTaskResult"
 _CBT = "CancelBundleTask"
-_ACC = "ApplyCancellationCharges"
-_CWD = "COMMITMENT_WIND_DOWN"
-_cwd = "commitment-wind-down"
-_CRCQI = "CapacityReservationCancellationQuoteId"
-_CCRI = "CancelCapacityReservationInput"
-_cCCRR = "com.amazonaws.ec2#CancelCapacityReservationRequest"
-_QI = "QuoteId"
-_CCRO = "CancelCapacityReservationOutput"
-_cCCRRo = "com.amazonaws.ec2#CancelCapacityReservationResult"
-_CCR = "CancelCapacityReservation"
 _DTe = "DeletionTime"
 _dT = "deletionTime"
 _BL = "BoxedLong"
+_eO = "ebsOptimized"
+_bDM = "blockDeviceMapping"
+_gS = "groupSet"
+_dAT = "disableApiTermination"
+_iISB = "instanceInitiatedShutdownBehavior"
+_uDs = "userData"
+_eOn = "enclaveOptions"
+_dASi = "disableApiStop"
+_sDC = "sourceDestCheck"
 _VASSRe = "VerifiedAccessSseSpecificationRequest"
 _VAGI = "VerifiedAccessGroupId"
 _vAGI = "verifiedAccessGroupId"
@@ -431,7 +454,11 @@ _Ow = "Owner"
 _ow = "owner"
 _VAGA = "VerifiedAccessGroupArn"
 _vAGA = "verifiedAccessGroupArn"
-_CRSapac = "CapacityReservationSet"
+_EGI = "ElasticGpuId"
+_pCr = "productCodes"
+_ker = "kernel"
+_ramd = "ramdisk"
+_sNS = "sriovNetSupport"
 _IISLm = "ImageIdStringList"
 _SLe = "SeverityLabel"
 _inform = "informational"
@@ -439,6 +466,10 @@ _low = "low"
 _medi = "medium"
 _hig = "high"
 _cri = "critical"
+_eSna = "enaSupport"
+_rDN = "rootDeviceName"
+_IANn = "InstanceAttributeName"
+_ABV = "AttributeBooleanValue"
 _PLMR = "PrefixListMaxResults"
 _SGRIL = "SecurityGroupRuleIdList"
 
@@ -451,7 +482,43 @@ ALLOCATION_TYPE: StaticSchema = (
     ((-1, {_sV: _us}), (-1, {_sV: _fut}), (-1, {_sV: _ca})),
 )
 
-ROUTE_GATEWAY_ID: StaticSchema = (3, n0, _RGI, 0)
+ASSOCIATE_TRUNK_INTERFACE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ATII,
+    {_sSI: _cATIR, _sm: None},
+    (_BII, _TII, _VIl, _GK, _CTl, _DR),
+    (
+        (lambda: schemas.NETWORK_INTERFACE_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.NETWORK_INTERFACE_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.STRING, 2),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+ASSOCIATE_TRUNK_INTERFACE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ATIO,
+    {_sSI: _cATIRo, _smit: None},
+    (_IAn, _CTl),
+    (
+        (lambda: TRUNK_INTERFACE_ASSOCIATION, {_aQN: _IAn, _sN: _iAn}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
+    ),
+)
+
+ASSOCIATE_TRUNK_INTERFACE: StaticOperationSchema = (
+    23,
+    n0,
+    _ATIs,
+    0,
+    ASSOCIATE_TRUNK_INTERFACE_INPUT,
+    ASSOCIATE_TRUNK_INTERFACE_OUTPUT,
+    (),
+)
 
 INTERFACE_PROTOCOL_TYPE: StaticSchema = (
     14,
@@ -881,7 +948,7 @@ NATIVE_APPLICATION_OIDC_OPTIONS: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _TE, _sN: _tE}),
         (lambda: schemas.STRING, {_aQN: _UIEs, _sN: _uIE}),
         (lambda: schemas.STRING, {_aQN: _CIl, _sN: _cIl}),
-        (lambda: schemas.STRING, {_aQN: _Sc, _sN: _sc}),
+        (lambda: schemas.STRING, {_aQN: _Sc, _sN: _sco}),
     ),
 )
 
@@ -900,7 +967,7 @@ OIDC_OPTIONS: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _UIEs, _sN: _uIE}),
         (lambda: schemas.STRING, {_aQN: _CIl, _sN: _cIl}),
         (CLIENT_SECRET_TYPE, {_aQN: _CSl, _sN: _cSl}),
-        (lambda: schemas.STRING, {_aQN: _Sc, _sN: _sc}),
+        (lambda: schemas.STRING, {_aQN: _Sc, _sN: _sco}),
     ),
 )
 
@@ -961,16 +1028,19 @@ ATTACH_VOLUME_OUTPUT: StaticSchema = (
     n0,
     _AVO,
     {_sSI: _cVA, _smit: None},
-    (_DOT, _ARs, _IOS, _ECI, _VIo, _II, _Dev, _St, _ATtt),
+    (_DOT, _ARs, _IOS, _ECI, _AZ, _AZI, _TSr, _VIo, _II, _Dev, _St, _ATtt),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
         (lambda: schemas.STRING, {_aQN: _ARs, _sN: _aRs}),
         (lambda: schemas.STRING, {_aQN: _IOS, _sN: _iOS}),
         (lambda: schemas.INTEGER, {_aQN: _ECI, _sN: _eCI}),
+        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: TRIM_STATE, {_aQN: _TSr, _sN: _tSr}),
         (lambda: schemas.STRING, {_aQN: _VIo, _sN: _vIo}),
         (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
         (lambda: schemas.STRING, {_aQN: _Dev, _sN: _dev}),
-        (lambda: schemas.VOLUME_ATTACHMENT_STATE, {_aQN: _Sta, _sN: _sta}),
+        (lambda: VOLUME_ATTACHMENT_STATE, {_aQN: _Sta, _sN: _sta}),
         (lambda: schemas.DATE_TIME, {_aQN: _ATtt, _sN: _aTtt}),
     ),
 )
@@ -983,6 +1053,30 @@ ATTACH_VOLUME: StaticOperationSchema = (
     ATTACH_VOLUME_INPUT,
     ATTACH_VOLUME_OUTPUT,
     (),
+)
+
+VOLUME_ATTACHMENT_STATE: StaticSchema = (
+    14,
+    n0,
+    _VAS,
+    0,
+    (_at, _att, _det, _deta, _bu),
+    (
+        (-1, {_sV: _at}),
+        (-1, {_sV: _att}),
+        (-1, {_sV: _det}),
+        (-1, {_sV: _deta}),
+        (-1, {_sV: _bu}),
+    ),
+)
+
+TRIM_STATE: StaticSchema = (
+    14,
+    n0,
+    _TSr,
+    0,
+    (_en, _d),
+    ((-1, {_sV: _en}), (-1, {_sV: _d})),
 )
 
 ATTACH_VPN_GATEWAY_INPUT: StaticSchema = (
@@ -1508,51 +1602,16 @@ CANCEL_BUNDLE_TASK: StaticOperationSchema = (
     (),
 )
 
-APPLY_CANCELLATION_CHARGES: StaticSchema = (
-    14,
-    n0,
-    _ACC,
-    0,
-    (_CWD,),
-    ((-1, {_sV: _cwd}),),
-)
-
-CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID: StaticSchema = (3, n0, _CRCQI, 0)
-
-CANCEL_CAPACITY_RESERVATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CCRI,
-    {_sSI: _cCCRR, _sm: None},
-    (_CRI, _DR, _ACC, _QI),
-    (
-        (lambda: schemas.CAPACITY_RESERVATION_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-        (APPLY_CANCELLATION_CHARGES, 0),
-        (CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID, 0),
-    ),
-)
-
-CANCEL_CAPACITY_RESERVATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CCRO,
-    {_sSI: _cCCRRo, _smit: None},
-    (_R,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
-)
-
-CANCEL_CAPACITY_RESERVATION: StaticOperationSchema = (
-    23,
-    n0,
-    _CCR,
-    0,
-    CANCEL_CAPACITY_RESERVATION_INPUT,
-    CANCEL_CAPACITY_RESERVATION_OUTPUT,
-    (),
-)
-
 BOXED_LONG: StaticSchema = (8, n0, _BL, 0)
+
+ATTRIBUTE_VALUE: StaticSchema = (
+    18,
+    n0,
+    _AV,
+    0,
+    (_Va,),
+    ((lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),),
+)
 
 VERIFIED_ACCESS_SSE_SPECIFICATION_REQUEST: StaticSchema = (
     18,
@@ -1587,14 +1646,7 @@ VERIFIED_ACCESS_GROUP: StaticSchema = (
 
 VERIFIED_ACCESS_ENDPOINT_ID: StaticSchema = (3, n0, _VAEI, 0)
 
-CAPACITY_RESERVATION_SET: StaticSchema = (
-    16,
-    n0,
-    _CRSapac,
-    0,
-    (_me,),
-    ((lambda: schemas.CAPACITY_RESERVATION, {_sN: _i}),),
-)
+ELASTIC_GPU_ID: StaticSchema = (3, n0, _EGI, 0)
 
 IMAGE_ID_STRING_LIST: StaticSchema = (
     16,
@@ -1618,6 +1670,58 @@ SEVERITY_LABEL: StaticSchema = (
         (-1, {_sV: _hig}),
         (-1, {_sV: _cri}),
     ),
+)
+
+INSTANCE_ATTRIBUTE_NAME: StaticSchema = (
+    14,
+    n0,
+    _IANn,
+    0,
+    (
+        _iT,
+        _ker,
+        _ramd,
+        _uDs,
+        _dAT,
+        _iISB,
+        _rDN,
+        _bDM,
+        _pCr,
+        _sDC,
+        _gS,
+        _eO,
+        _sNS,
+        _eSna,
+        _eOn,
+        _dASi,
+    ),
+    (
+        (-1, {_sV: _iT}),
+        (-1, {_sV: _ker}),
+        (-1, {_sV: _ramd}),
+        (-1, {_sV: _uDs}),
+        (-1, {_sV: _dAT}),
+        (-1, {_sV: _iISB}),
+        (-1, {_sV: _rDN}),
+        (-1, {_sV: _bDM}),
+        (-1, {_sV: _pCr}),
+        (-1, {_sV: _sDC}),
+        (-1, {_sV: _gS}),
+        (-1, {_sV: _eO}),
+        (-1, {_sV: _sNS}),
+        (-1, {_sV: _eSna}),
+        (-1, {_sV: _eOn}),
+        (-1, {_sV: _dASi}),
+    ),
+)
+
+ATTRIBUTE_BOOLEAN_VALUE: StaticSchema = (
+    18,
+    n0,
+    _ABV,
+    0,
+    (_Va,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _Va, _sN: _va}),),
 )
 
 PREFIX_LIST_MAX_RESULTS: StaticSchema = (7, n0, _PLMR, 0)

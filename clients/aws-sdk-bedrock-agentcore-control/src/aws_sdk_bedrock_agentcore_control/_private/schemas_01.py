@@ -22,6 +22,7 @@ _cT = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _smithy = "smithy.api#output"
 _st = "status"
+_uA = "updatedAt"
 _smithya = "smithy.api#http"
 _aRI = "agentRuntimeId"
 _aRV = "agentRuntimeVersion"
@@ -31,8 +32,16 @@ _cA = "createdAt"
 _sQ = "smithy.api#httpQuery"
 _lUA = "lastUpdatedAt"
 _fR = "failureReason"
-_mR = "maxResults"
-_nT = "nextToken"
+_qS = "quarantineStatus"
+_aISI = "agentInsightStoreId"
+_aISA = "agentInsightStoreArn"
+_eS = "enablementStatus"
+_eC = "encryptionConfiguration"
+_UAISI = "UpdateAgentInsightStoreInput"
+_cUAISR = "com.amazonaws.bedrockagentcorecontrol#UpdateAgentInsightStoreRequest"
+_UAISO = "UpdateAgentInsightStoreOutput"
+_cUAISRo = "com.amazonaws.bedrockagentcorecontrol#UpdateAgentInsightStoreResponse"
+_UAIS = "UpdateAgentInsightStore"
 _AMRT = "AgentManagedRuntimeType"
 _P = "PYTHON_3_10"
 _P_ = "PYTHON_3_11"
@@ -162,6 +171,12 @@ _CPC = "CapacityProviderConfiguration"
 _cPA = "capacityProviderArn"
 _sOm = "smithy.api#clientOptional"
 _oSC = "operatingSystemConfiguration"
+_ARAge = "AgentRuntimeArchitecture"
+_ARM = "ARM64"
+_X = "X86_64"
+_CCp = "CpuConfiguration"
+_ar = "architecture"
+_CCpu = "CpuConfigurations"
 _D = "Description"
 _EVK = "EnvironmentVariableKey"
 _EVV = "EnvironmentVariableValue"
@@ -246,9 +261,11 @@ _hC = "hooksConfiguration"
 _eV = "environmentVariables"
 _fC = "filesystemConfigurations"
 _cPC = "capacityProviderConfiguration"
+_cCp = "cpuConfigurations"
 _pV = "platformVersion"
 _aP = "allowedPorts"
 _rC = "resourceConfigurations"
+_wITA = "workloadIdentityTemplateArn"
 _WIA = "WorkloadIdentityArn"
 _WID = "WorkloadIdentityDetails"
 _wIA = "workloadIdentityArn"
@@ -270,23 +287,66 @@ _GARO = "GetAgentRuntimeOutput"
 _cGARRo = "com.amazonaws.bedrockagentcorecontrol#GetAgentRuntimeResponse"
 _mC = "metadataConfiguration"
 _GAR = "GetAgentRuntime"
-_LARI = "ListAgentRuntimesInput"
-_cLARR = "com.amazonaws.bedrockagentcorecontrol#ListAgentRuntimesRequest"
-_AR = "AgentRuntime"
-_ARg = "AgentRuntimes"
-_LARO = "ListAgentRuntimesOutput"
-_cLARRo = "com.amazonaws.bedrockagentcorecontrol#ListAgentRuntimesResponse"
-_aR = "agentRuntimes"
-_LAR = "ListAgentRuntimes"
-_LARVI = "ListAgentRuntimeVersionsInput"
-_cLARVR = "com.amazonaws.bedrockagentcorecontrol#ListAgentRuntimeVersionsRequest"
-_LARVO = "ListAgentRuntimeVersionsOutput"
-_cLARVRo = "com.amazonaws.bedrockagentcorecontrol#ListAgentRuntimeVersionsResponse"
-_LARV = "ListAgentRuntimeVersions"
 _UD = "UpdatedDescription"
 _oV = "optionalValue"
 _RPB = "ResourcePolicyBody"
 _UAC = "UpdatedAuthorizerConfiguration"
+
+UPDATE_AGENT_INSIGHT_STORE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _UAISI,
+    {_sSI: _cUAISR, _smith: None},
+    (_cT, _aISI, _eS, _eC),
+    (
+        (lambda: schemas.CLIENT_TOKEN, 2),
+        (lambda: schemas.AGENT_INSIGHT_STORE_ID, 9),
+        (lambda: schemas.AGENT_INSIGHT_STORE_ENABLEMENT_STATUS, 0),
+        (lambda: schemas.AGENT_INSIGHT_STORE_ENCRYPTION_CONFIGURATION, 0),
+    ),
+)
+
+UPDATE_AGENT_INSIGHT_STORE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _UAISO,
+    {_sSI: _cUAISRo, _smithy: None},
+    (_aISA, _aISI, _st, _eS, _uA, _fR),
+    (
+        (lambda: schemas.AGENT_INSIGHT_STORE_ARN, 1),
+        (lambda: schemas.AGENT_INSIGHT_STORE_ID, 1),
+        (lambda: schemas.AGENT_INSIGHT_STORE_STATUS, 1),
+        (lambda: schemas.AGENT_INSIGHT_STORE_ENABLEMENT_STATUS, 1),
+        (4, 1),
+        (lambda: schemas.AGENT_INSIGHT_STORE_FAILURE_REASON, 0),
+    ),
+)
+
+UPDATE_AGENT_INSIGHT_STORE: StaticOperationSchema = (
+    23,
+    n0,
+    _UAIS,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/agent-insight-stores/{agentInsightStoreId}",
+                "code": 202,
+            }
+        )
+    },
+    UPDATE_AGENT_INSIGHT_STORE_INPUT,
+    UPDATE_AGENT_INSIGHT_STORE_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 AGENT_MANAGED_RUNTIME_TYPE: StaticSchema = (
     14,
@@ -682,6 +742,33 @@ CAPACITY_PROVIDER_CONFIGURATION: StaticSchema = (
     ),
 )
 
+AGENT_RUNTIME_ARCHITECTURE: StaticSchema = (
+    14,
+    n0,
+    _ARAge,
+    0,
+    (_ARM, _X),
+    ((-1, {_sVm: _ARM}), (-1, {_sVm: _X})),
+)
+
+CPU_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _CCp,
+    0,
+    (_ar,),
+    ((AGENT_RUNTIME_ARCHITECTURE, 1),),
+)
+
+CPU_CONFIGURATIONS: StaticSchema = (
+    16,
+    n0,
+    _CCpu,
+    0,
+    (_mem,),
+    ((CPU_CONFIGURATION, 0),),
+)
+
 DESCRIPTION: StaticSchema = (3, n0, _D, 4)
 
 ENVIRONMENT_VARIABLE_KEY: StaticSchema = (3, n0, _EVK, 0)
@@ -912,10 +999,12 @@ CREATE_AGENT_RUNTIME_INPUT: StaticSchema = (
         _eV,
         _fC,
         _cPC,
+        _cCp,
         _t,
         _pV,
         _aP,
         _rC,
+        _wITA,
     ),
     (
         (AGENT_RUNTIME_NAME, 1),
@@ -932,10 +1021,12 @@ CREATE_AGENT_RUNTIME_INPUT: StaticSchema = (
         (ENVIRONMENT_VARIABLES_MAP, 0),
         (FILESYSTEM_CONFIGURATIONS, 0),
         (CAPACITY_PROVIDER_CONFIGURATION, 0),
+        (CPU_CONFIGURATIONS, 0),
         (lambda: schemas.TAGS_MAP, 0),
         (PLATFORM_VERSION, 0),
         (ALLOWED_PORTS, 0),
         (RESOURCE_CONFIGURATIONS, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
     ),
 )
 
@@ -944,10 +1035,11 @@ CREATE_AGENT_RUNTIME_OUTPUT: StaticSchema = (
     n0,
     _CARO,
     {_sSI: _cCARRo, _smithy: None},
-    (_aRA, _wID, _aRI, _aRV, _cA, _st),
+    (_aRA, _wID, _wITA, _aRI, _aRV, _cA, _st),
     (
         (lambda: schemas.AGENT_RUNTIME_ARN, 1),
         (lambda: WORKLOAD_IDENTITY_DETAILS, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
         (lambda: schemas.AGENT_RUNTIME_ID, 1),
         (lambda: schemas.AGENT_RUNTIME_VERSION, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
@@ -1061,6 +1153,7 @@ GET_AGENT_RUNTIME_OUTPUT: StaticSchema = (
         _fR,
         _d,
         _wID,
+        _wITA,
         _aRAg,
         _pC,
         _eV,
@@ -1072,6 +1165,8 @@ GET_AGENT_RUNTIME_OUTPUT: StaticSchema = (
         _pV,
         _aP,
         _rC,
+        _cCp,
+        _qS,
     ),
     (
         (lambda: schemas.AGENT_RUNTIME_ARN, 1),
@@ -1088,6 +1183,7 @@ GET_AGENT_RUNTIME_OUTPUT: StaticSchema = (
         (3, 0),
         (DESCRIPTION, 0),
         (WORKLOAD_IDENTITY_DETAILS, 0),
+        (lambda: schemas.WORKLOAD_IDENTITY_TEMPLATE_ARN, 0),
         (AGENT_RUNTIME_ARTIFACT, 0),
         (PROTOCOL_CONFIGURATION, 0),
         (ENVIRONMENT_VARIABLES_MAP, 0),
@@ -1099,6 +1195,8 @@ GET_AGENT_RUNTIME_OUTPUT: StaticSchema = (
         (PLATFORM_VERSION, 0),
         (ALLOWED_PORTS, 0),
         (RESOURCE_CONFIGURATIONS, 0),
+        (CPU_CONFIGURATIONS, 0),
+        (lambda: schemas.AGENT_RUNTIME_QUARANTINE_STATUS, 0),
     ),
 )
 
@@ -1123,107 +1221,6 @@ GET_AGENT_RUNTIME: StaticOperationSchema = (
 )
 
 RUNTIME_METADATA_CONFIGURATION: StaticSchema = (18, n0, _RMC, 0, (_rMMDSV,), ((2, 1),))
-
-LIST_AGENT_RUNTIMES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LARI,
-    {_sSI: _cLARR, _smith: None},
-    (_mR, _nT),
-    (
-        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
-    ),
-)
-
-LIST_AGENT_RUNTIMES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LARO,
-    {_sSI: _cLARRo, _smithy: None},
-    (_aR, _nT),
-    ((lambda: AGENT_RUNTIMES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
-)
-
-LIST_AGENT_RUNTIMES: StaticOperationSchema = (
-    23,
-    n0,
-    _LAR,
-    {_smithya: MappingProxyType({"code": 200, "method": "POST", "uri": "/runtimes/"})},
-    LIST_AGENT_RUNTIMES_INPUT,
-    LIST_AGENT_RUNTIMES_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-AGENT_RUNTIME: StaticSchema = (
-    18,
-    n0,
-    _AR,
-    0,
-    (_aRA, _aRI, _aRV, _aRN, _d, _lUA, _st),
-    (
-        (lambda: schemas.AGENT_RUNTIME_ARN, 1),
-        (lambda: schemas.AGENT_RUNTIME_ID, 1),
-        (lambda: schemas.AGENT_RUNTIME_VERSION, 1),
-        (AGENT_RUNTIME_NAME, 1),
-        (DESCRIPTION, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.AGENT_RUNTIME_STATUS, 1),
-    ),
-)
-
-AGENT_RUNTIMES: StaticSchema = (16, n0, _ARg, 0, (_mem,), ((AGENT_RUNTIME, 0),))
-
-LIST_AGENT_RUNTIME_VERSIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LARVI,
-    {_sSI: _cLARVR, _smith: None},
-    (_aRI, _mR, _nT),
-    (
-        (lambda: schemas.AGENT_RUNTIME_ID, 9),
-        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
-    ),
-)
-
-LIST_AGENT_RUNTIME_VERSIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LARVO,
-    {_sSI: _cLARVRo, _smithy: None},
-    (_aR, _nT),
-    ((AGENT_RUNTIMES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
-)
-
-LIST_AGENT_RUNTIME_VERSIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _LARV,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 200,
-                "method": "POST",
-                "uri": "/runtimes/{agentRuntimeId}/versions/",
-            }
-        )
-    },
-    LIST_AGENT_RUNTIME_VERSIONS_INPUT,
-    LIST_AGENT_RUNTIME_VERSIONS_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
 
 UPDATED_DESCRIPTION: StaticSchema = (18, n0, _UD, 0, (_oV,), ((DESCRIPTION, 0),))
 

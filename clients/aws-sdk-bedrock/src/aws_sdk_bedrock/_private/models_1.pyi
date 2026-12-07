@@ -8,14 +8,14 @@ from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.documents import Document
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
-    AccountEnforcedGuardrailInferenceInputConfiguration,
-    AccountEnforcedGuardrailInferenceInputConfigurationDict,
     AccountEnforcedGuardrailOutputConfiguration,
+    AdvancedPromptOptimizationInputConfig,
     AdvancedPromptOptimizationJobSummary,
+    AdvancedPromptOptimizationOutputConfig,
     AgreementAvailability,
     AutomatedReasoningPolicyAnnotation,
     AutomatedReasoningPolicyBuildResultAssets,
@@ -31,6 +31,7 @@ from ..models import (
     CustomModelSummary,
     CustomModelUnits,
     CustomizationConfig,
+    DataRetentionStorageConfiguration,
     DimensionalPriceRate,
     EndpointConfig,
     EvaluationConfig,
@@ -38,19 +39,26 @@ from ..models import (
     EvaluationDatasetMetricConfigDict,
     EvaluationInferenceConfig,
     EvaluationOutputDataConfig,
-    EvaluationPrecomputedRagSourceConfig,
-    EvaluationPrecomputedRagSourceConfigDict,
     EvaluationSummary,
-    ExternalSourcesRetrieveAndGenerateConfiguration,
-    ExternalSourcesRetrieveAndGenerateConfigurationDict,
-    FieldForReranking,
-    FieldForRerankingDict,
-    FilterAttribute,
-    FilterAttributeDict,
-    FoundationModelDetails,
-    FoundationModelSummary,
-    GenerationConfiguration,
-    GenerationConfigurationDict,
+    ExternalSource,
+    ExternalSourceDict,
+    QueryTransformationConfiguration,
+    QueryTransformationConfigurationDict,
+    RequestMetadataFilters,
+    RequestMetadataFiltersDict,
+    RerankingMetadataSelectiveModeConfiguration,
+    RerankingMetadataSelectiveModeConfigurationDict,
+    RetrievalFilter,
+    RetrievalFilterDict,
+    RetrieveAndGenerateConfiguration,
+    RetrieveAndGenerateConfigurationDict,
+    RetrieveConfig,
+    RetrieveConfigDict,
+    RoutingCriteria,
+    S3Config,
+    S3ConfigDict,
+    S3DataSource,
+    S3DataSourceDict,
     ServiceError,
     StatusDetails,
     Tag,
@@ -59,14 +67,438 @@ from ..models import (
     TextInferenceConfigDict,
     TrainingDataConfig,
     TrainingMetrics,
+    TrustedAccessProgramSummary,
+    TrustedAccessResolutionContext,
     ValidationDataConfig,
     ValidatorMetric,
     VectorSearchRerankingConfiguration,
     VectorSearchRerankingConfigurationDict,
     VpcConfig,
-    VpcConfigDict,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class ExternalSourcesGenerationConfiguration(_SerdeShape):
+    """
+    The response generation configuration of the external source wrapper
+    object.
+    """
+
+    prompt_template: PromptTemplate | None = ...
+    """
+    Contains the template for the prompt for the external source wrapper
+    object.
+    """
+    guardrail_configuration: GuardrailConfiguration | None = ...
+    """Configuration details for the guardrail."""
+    kb_inference_config: KbInferenceConfig | None = ...
+    """
+    Configuration details for inference when using `RetrieveAndGenerate` to
+    generate responses while using an external source.
+    """
+    additional_model_request_fields: dict[str, Document] | None = ...
+    """
+    Additional model parameters and their corresponding values not included
+    in the text inference configuration for an external source. Takes in
+    custom model parameters specific to the language model being used.
+    """
+
+class ExternalSourcesGenerationConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `ExternalSourcesGenerationConfiguration`."""
+
+    prompt_template: PromptTemplate | PromptTemplateDict | None
+    """
+    Contains the template for the prompt for the external source wrapper
+    object.
+    """
+    guardrail_configuration: GuardrailConfiguration | GuardrailConfigurationDict | None
+    """Configuration details for the guardrail."""
+    kb_inference_config: KbInferenceConfig | KbInferenceConfigDict | None
+    """
+    Configuration details for inference when using `RetrieveAndGenerate` to
+    generate responses while using an external source.
+    """
+    additional_model_request_fields: Mapping[str, Document] | None
+    """
+    Additional model parameters and their corresponding values not included
+    in the text inference configuration for an external source. Takes in
+    custom model parameters specific to the language model being used.
+    """
+
+@dataclass(kw_only=True)
+class ExternalSourcesRetrieveAndGenerateConfiguration(_SerdeShape):
+    """
+    The configuration of the external source wrapper object in the
+    `retrieveAndGenerate` function.
+    """
+
+    model_arn: str
+    """
+    The Amazon Resource Name (ARN) of the foundation model or [inference
+    profile](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html)
+    used to generate responses.
+    """
+    sources: list[ExternalSource]
+    """
+    The document for the external source wrapper object in the
+    `retrieveAndGenerate` function.
+    """
+    generation_configuration: ExternalSourcesGenerationConfiguration | None = ...
+    """
+    Contains configurations details for response generation based on
+    retrieved text chunks.
+    """
+
+class ExternalSourcesRetrieveAndGenerateConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `ExternalSourcesRetrieveAndGenerateConfiguration`."""
+
+    model_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the foundation model or [inference
+    profile](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html)
+    used to generate responses.
+    """
+    sources: Required[Sequence[ExternalSource | ExternalSourceDict]]
+    """
+    The document for the external source wrapper object in the
+    `retrieveAndGenerate` function.
+    """
+    generation_configuration: (
+        ExternalSourcesGenerationConfiguration
+        | ExternalSourcesGenerationConfigurationDict
+        | None
+    )
+    """
+    Contains configurations details for response generation based on
+    retrieved text chunks.
+    """
+
+class ExternalSourceType(UnknownEnumMixin, StrEnum):
+    S3 = "S3"
+    BYTE_CONTENT = "BYTE_CONTENT"
+
+@dataclass(kw_only=True)
+class FieldForReranking(_SerdeShape):
+    """
+    Specifies a field to be used during the reranking process in a Knowledge
+    Base vector search. This structure identifies metadata fields that
+    should be considered when reordering search results to improve
+    relevance.
+    """
+
+    field_name: str
+    """The name of the metadata field to be used during the reranking process."""
+
+class FieldForRerankingDict(TypedDict, total=False):
+    """Dictionary form of `FieldForReranking`."""
+
+    field_name: Required[str]
+    """The name of the metadata field to be used during the reranking process."""
+
+@dataclass(kw_only=True)
+class FilterAttribute(_SerdeShape):
+    """
+    Specifies the name of the metadata attribute/field to apply filters. You
+    must match the name of the attribute/field in your data source/document
+    metadata.
+    """
+
+    key: str
+    """
+    The name of metadata attribute/field, which must match the name in your
+    data source/document metadata.
+    """
+    value: Document
+    """The value of the metadata attribute/field."""
+
+class FilterAttributeDict(TypedDict, total=False):
+    """Dictionary form of `FilterAttribute`."""
+
+    key: Required[str]
+    """
+    The name of metadata attribute/field, which must match the name in your
+    data source/document metadata.
+    """
+    value: Required[Document]
+    """The value of the metadata attribute/field."""
+
+class FineTuningJobStatus(UnknownEnumMixin, StrEnum):
+    IN_PROGRESS = "InProgress"
+    COMPLETED = "Completed"
+    FAILED = "Failed"
+    STOPPING = "Stopping"
+    STOPPED = "Stopped"
+
+@dataclass(kw_only=True)
+class FoundationModelDetails(_SerdeShape):
+    """Information about a foundation model."""
+
+    model_arn: str
+    """The model Amazon Resource Name (ARN)."""
+    model_id: str
+    """The model identifier."""
+    model_name: str | None = ...
+    """The model name."""
+    provider_name: str | None = ...
+    """The model's provider name."""
+    input_modalities: list[str] | None = ...
+    """The input modalities that the model supports."""
+    output_modalities: list[str] | None = ...
+    """The output modalities that the model supports."""
+    response_streaming_supported: bool | None = ...
+    """Indicates whether the model supports streaming."""
+    customizations_supported: list[str] | None = ...
+    """The customization that the model supports."""
+    inference_types_supported: list[str] | None = ...
+    """The inference types that the model supports."""
+    model_lifecycle: FoundationModelLifecycle | None = ...
+    """
+    Contains details about whether a model version is available or
+    deprecated
+    """
+
+@dataclass(kw_only=True)
+class FoundationModelLifecycle(_SerdeShape):
+    """Details about whether a model version is available or deprecated."""
+
+    status: str
+    """
+    Specifies whether a model version is available (`ACTIVE`) or deprecated
+    (`LEGACY`.
+    """
+    start_of_life_time: datetime | None = ...
+    """Launch time when the model first becomes available"""
+    end_of_life_time: datetime | None = ...
+    """Time when the model is no longer available for use"""
+    legacy_time: datetime | None = ...
+    """
+    Time when the model enters legacy state. Models in legacy state can
+    still be used, but users should plan to transition to an Active model
+    before the end of life time
+    """
+    public_extended_access_time: datetime | None = ...
+    """
+    Public extended access portion of the legacy period, when users should
+    expect higher pricing
+    """
+
+class FoundationModelLifecycleStatus(UnknownEnumMixin, StrEnum):
+    ACTIVE = "ACTIVE"
+    LEGACY = "LEGACY"
+
+@dataclass(kw_only=True)
+class FoundationModelSummary(_SerdeShape):
+    """Summary information for a foundation model."""
+
+    model_arn: str
+    """The Amazon Resource Name (ARN) of the foundation model."""
+    model_id: str
+    """The model ID of the foundation model."""
+    model_name: str | None = ...
+    """The name of the model."""
+    provider_name: str | None = ...
+    """The model's provider name."""
+    input_modalities: list[str] | None = ...
+    """The input modalities that the model supports."""
+    output_modalities: list[str] | None = ...
+    """The output modalities that the model supports."""
+    response_streaming_supported: bool | None = ...
+    """Indicates whether the model supports streaming."""
+    customizations_supported: list[str] | None = ...
+    """Whether the model supports fine-tuning or continual pre-training."""
+    inference_types_supported: list[str] | None = ...
+    """The inference types that the model supports."""
+    model_lifecycle: FoundationModelLifecycle | None = ...
+    """
+    Contains details about whether a model version is available or
+    deprecated.
+    """
+
+@dataclass(kw_only=True)
+class GenerationConfiguration(_SerdeShape):
+    """
+    The configuration details for response generation based on retrieved
+    text chunks.
+    """
+
+    prompt_template: PromptTemplate | None = ...
+    """
+    Contains the template for the prompt that's sent to the model for
+    response generation.
+    """
+    guardrail_configuration: GuardrailConfiguration | None = ...
+    """Contains configuration details for the guardrail."""
+    kb_inference_config: KbInferenceConfig | None = ...
+    """
+    Contains configuration details for inference for knowledge base
+    retrieval and response generation.
+    """
+    additional_model_request_fields: dict[str, Document] | None = ...
+    """
+    Additional model parameters and corresponding values not included in the
+    `textInferenceConfig` structure for a knowledge base. This allows you to
+    provide custom model parameters specific to the language model being
+    used.
+    """
+
+class GenerationConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `GenerationConfiguration`."""
+
+    prompt_template: PromptTemplate | PromptTemplateDict | None
+    """
+    Contains the template for the prompt that's sent to the model for
+    response generation.
+    """
+    guardrail_configuration: GuardrailConfiguration | GuardrailConfigurationDict | None
+    """Contains configuration details for the guardrail."""
+    kb_inference_config: KbInferenceConfig | KbInferenceConfigDict | None
+    """
+    Contains configuration details for inference for knowledge base
+    retrieval and response generation.
+    """
+    additional_model_request_fields: Mapping[str, Document] | None
+    """
+    Additional model parameters and corresponding values not included in the
+    `textInferenceConfig` structure for a knowledge base. This allows you to
+    provide custom model parameters specific to the language model being
+    used.
+    """
+
+@dataclass(kw_only=True)
+class GetAccountDataRetentionInput(_SerdeShape):
+    """Dataclass for GetAccountDataRetentionInput structure."""
+
+class GetAccountDataRetentionInputDict(TypedDict, total=False):
+    """Dictionary form of `GetAccountDataRetentionInput`."""
+
+@dataclass(kw_only=True)
+class GetAccountDataRetentionOutput(_SerdeShape):
+    """Dataclass for GetAccountDataRetentionOutput structure."""
+
+    mode: str
+    """The data retention mode configured for the account."""
+    updated_at: datetime | None = ...
+    """The time at which the data retention mode was last updated."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetAccountDataRetentionStorageInput(_SerdeShape):
+    """
+    Identifies the model provider whose account retention storage
+    configuration to retrieve.
+    """
+
+    model_provider: str | None = ...
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+class GetAccountDataRetentionStorageInputDict(TypedDict, total=False):
+    """Dictionary form of `GetAccountDataRetentionStorageInput`."""
+
+    model_provider: Required[str]
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+@dataclass(kw_only=True)
+class GetAccountDataRetentionStorageOutput(_SerdeShape):
+    """
+    The calling account's stored retention storage configuration for the
+    requested model provider.
+    """
+
+    scope: str
+    """Scope addressed by the operation that returned this record."""
+    model_provider: str
+    """Model provider this configuration applies to."""
+    storage_destination: str
+    """Where this record delivers retained data."""
+    storage_configuration: DataRetentionStorageConfiguration | None = ...
+    """
+    The stored destination and key. Present only when storageDestination is
+    customer_managed.
+    """
+    updated_at: datetime
+    """Time the stored record last changed."""
+    kms_key_status: str | None = ...
+    """
+    Validation state of the KMS key. Present only when storageDestination is
+    customer_managed.
+    """
+    s3_bucket_status: str | None = ...
+    """
+    Validation state of the bucket. Present only when storageDestination is
+    customer_managed.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetAdvancedPromptOptimizationJobInput(_SerdeShape):
+    """Get Advanced Prompt Optimization Job Request"""
+
+    job_identifier: str | None = ...
+    """The ARN or ID of the advanced prompt optimization job."""
+
+class GetAdvancedPromptOptimizationJobInputDict(TypedDict, total=False):
+    """Dictionary form of `GetAdvancedPromptOptimizationJobInput`."""
+
+    job_identifier: Required[str]
+    """The ARN or ID of the advanced prompt optimization job."""
+
+@dataclass(kw_only=True)
+class GetAdvancedPromptOptimizationJobOutput(_SerdeShape):
+    """Get Advanced Prompt Optimization Job Response"""
+
+    job_arn: str
+    """The Amazon Resource Name (ARN) of the advanced prompt optimization job."""
+    job_name: str
+    """The name of the advanced prompt optimization job."""
+    job_description: str | None = ...
+    """The description of the advanced prompt optimization job."""
+    job_status: str
+    """The status of the advanced prompt optimization job."""
+    input_config: AdvancedPromptOptimizationInputConfig
+    """The input data configuration for the optimization job."""
+    output_config: AdvancedPromptOptimizationOutputConfig
+    """The output data configuration for the optimization job."""
+    encryption_key_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the KMS key used to encrypt the output
+    data.
+    """
+    creation_time: datetime
+    """The time at which the advanced prompt optimization job was created."""
+    last_modified_time: datetime | None = ...
+    """
+    The time at which the advanced prompt optimization job was last
+    modified.
+    """
+    failure_message: str | None = ...
+    """If the job failed, a message describing the reason for the failure."""
+    model_configurations: list[ModelConfiguration]
+    """The model configurations used in the optimization job."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class GetAutomatedReasoningPolicyAnnotationsInput(_SerdeShape):
@@ -736,12 +1168,40 @@ class GetFoundationModelInput(_SerdeShape):
 
     model_identifier: str | None = ...
     """The model identifier."""
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses
+    the project's trusted access program participation when determining
+    whether to return the model. The project must belong to your account in
+    the same AWS Region and partition as the request.
+
+    If you omit this parameter or specify `default`, Amazon Bedrock uses
+    your account's participation, including organization inheritance.
+
+    A project that doesn't exist or is archived causes a
+    `ValidationException`. A model outside the project's available model
+    catalog causes a `ResourceNotFoundException`.
+    """
 
 class GetFoundationModelInputDict(TypedDict, total=False):
     """Dictionary form of `GetFoundationModelInput`."""
 
     model_identifier: Required[str]
     """The model identifier."""
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses
+    the project's trusted access program participation when determining
+    whether to return the model. The project must belong to your account in
+    the same AWS Region and partition as the request.
+
+    If you omit this parameter or specify `default`, Amazon Bedrock uses
+    your account's participation, including organization inheritance.
+
+    A project that doesn't exist or is archived causes a
+    `ValidationException`. A model outside the project's available model
+    catalog causes a `ResourceNotFoundException`.
+    """
 
 @dataclass(kw_only=True)
 class GetFoundationModelOutput(_SerdeShape):
@@ -905,12 +1365,42 @@ class GetInferenceProfileInput(_SerdeShape):
 
     inference_profile_identifier: str | None = ...
     """The ID or Amazon Resource Name (ARN) of the inference profile."""
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses
+    the project's trusted access program participation when determining
+    whether to return a system-defined inference profile. The project must
+    belong to your account in the same AWS Region and partition as the
+    request.
+
+    If you omit this parameter or specify `default`, Amazon Bedrock uses
+    your account's participation, including organization inheritance.
+
+    A project that doesn't exist or is archived causes a
+    `ValidationException`. Specifying a project other than `default` for an
+    application inference profile also causes a `ValidationException`.
+    """
 
 class GetInferenceProfileInputDict(TypedDict, total=False):
     """Dictionary form of `GetInferenceProfileInput`."""
 
     inference_profile_identifier: Required[str]
     """The ID or Amazon Resource Name (ARN) of the inference profile."""
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses
+    the project's trusted access program participation when determining
+    whether to return a system-defined inference profile. The project must
+    belong to your account in the same AWS Region and partition as the
+    request.
+
+    If you omit this parameter or specify `default`, Amazon Bedrock uses
+    your account's participation, including organization inheritance.
+
+    A project that doesn't exist or is archived causes a
+    `ValidationException`. Specifying a project other than `default` for an
+    application inference profile also causes a `ValidationException`.
+    """
 
 @dataclass(kw_only=True)
 class GetInferenceProfileOutput(_SerdeShape):
@@ -1342,6 +1832,185 @@ class GetModelInvocationLoggingConfigurationOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class GetOrganizationDataRetentionStorageInput(_SerdeShape):
+    """
+    Identifies the model provider whose organization retention storage
+    configuration to retrieve.
+    """
+
+    model_provider: str | None = ...
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+class GetOrganizationDataRetentionStorageInputDict(TypedDict, total=False):
+    """Dictionary form of `GetOrganizationDataRetentionStorageInput`."""
+
+    model_provider: Required[str]
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+@dataclass(kw_only=True)
+class GetOrganizationDataRetentionStorageOutput(_SerdeShape):
+    """
+    The organization's stored retention storage configuration for the
+    requested model provider.
+    """
+
+    scope: str
+    """Scope addressed by the operation that returned this record."""
+    model_provider: str
+    """Model provider this configuration applies to."""
+    storage_destination: str
+    """Where this record delivers retained data."""
+    storage_configuration: DataRetentionStorageConfiguration | None = ...
+    """
+    The stored destination and key. Present only when storageDestination is
+    customer_managed.
+    """
+    updated_at: datetime
+    """Time the stored record last changed."""
+    kms_key_status: str | None = ...
+    """
+    Validation state of the KMS key. Present only when storageDestination is
+    customer_managed.
+    """
+    s3_bucket_status: str | None = ...
+    """
+    Validation state of the bucket. Present only when storageDestination is
+    customer_managed.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetProjectDataRetentionStorageInput(_SerdeShape):
+    """
+    Identifies the project and model provider whose retention storage
+    configuration to retrieve.
+    """
+
+    project_identifier: str | None = ...
+    """
+    The ID or ARN of a named project owned by the calling account in this
+    AWS Region. The default project is not supported; use the account-level
+    retention storage operations instead.
+    """
+    model_provider: str | None = ...
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+class GetProjectDataRetentionStorageInputDict(TypedDict, total=False):
+    """Dictionary form of `GetProjectDataRetentionStorageInput`."""
+
+    project_identifier: Required[str]
+    """
+    The ID or ARN of a named project owned by the calling account in this
+    AWS Region. The default project is not supported; use the account-level
+    retention storage operations instead.
+    """
+    model_provider: Required[str]
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+@dataclass(kw_only=True)
+class GetProjectDataRetentionStorageOutput(_SerdeShape):
+    """
+    The project's stored retention storage configuration for the requested
+    model provider.
+    """
+
+    scope: str
+    """Scope addressed by the operation that returned this record."""
+    model_provider: str
+    """Model provider this configuration applies to."""
+    storage_destination: str
+    """Where this record delivers retained data."""
+    storage_configuration: DataRetentionStorageConfiguration | None = ...
+    """
+    The stored destination and key. Present only when storageDestination is
+    customer_managed.
+    """
+    updated_at: datetime
+    """Time the stored record last changed."""
+    kms_key_status: str | None = ...
+    """
+    Validation state of the KMS key. Present only when storageDestination is
+    customer_managed.
+    """
+    s3_bucket_status: str | None = ...
+    """
+    Validation state of the bucket. Present only when storageDestination is
+    customer_managed.
+    """
+    project_arn: str
+    """ARN of the configured project."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetProjectInput(_SerdeShape):
+    """Identifies the project to retrieve."""
+
+    project_identifier: str | None = ...
+    """The id or ARN of the project to retrieve."""
+
+class GetProjectInputDict(TypedDict, total=False):
+    """Dictionary form of `GetProjectInput`."""
+
+    project_identifier: Required[str]
+    """The id or ARN of the project to retrieve."""
+
+@dataclass(kw_only=True)
+class GetProjectOutput(_SerdeShape):
+    """The requested project's details and data retention setting."""
+
+    id: str
+    """
+    The project ID. The account's default project uses `default`; a named
+    project's generated ID starts with `proj_`.
+    """
+    arn: str
+    """The Amazon Resource Name (ARN) of the project."""
+    name: str
+    """The project's display name. Project names do not have to be unique."""
+    status: str
+    """The project's lifecycle status."""
+    created_at: datetime
+    """The time the project was created."""
+    archived_at: datetime | None = ...
+    """The time the project was archived."""
+    data_retention: ProjectDataRetention
+    """
+    The project's data retention setting. A mode of `inherit` defers to the
+    account setting or model default.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class GetPromptRouterInput(_SerdeShape):
     """Dataclass for GetPromptRouterInput structure."""
 
@@ -1479,6 +2148,253 @@ class GetResourcePolicyOutput(_SerdeShape):
 
     resource_policy: str | None = ...
     """The JSON string representing the Bedrock resource policy."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTrustedAccessProgramAccountEnrollmentInput(_SerdeShape):
+    """
+    Identifies the trusted access program whose saved account enrollment
+    preference to retrieve.
+    """
+
+    program_identifier: str | None = ...
+    """The identifier of the trusted access program."""
+
+class GetTrustedAccessProgramAccountEnrollmentInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTrustedAccessProgramAccountEnrollmentInput`."""
+
+    program_identifier: Required[str]
+    """The identifier of the trusted access program."""
+
+@dataclass(kw_only=True)
+class GetTrustedAccessProgramAccountEnrollmentOutput(_SerdeShape):
+    """
+    The account's stored enrollment. updatedAt is present whenever a row
+    exists, including an explicit inherit setting.
+    """
+
+    opt_in: str
+    """
+    Stored preference at the addressed scope. A missing enrollment returns
+    inherit without updatedAt.
+    """
+    updated_at: datetime | None = ...
+    """
+    Last change to the stored enrollment. Present whenever a row exists,
+    including an explicitly stored inherit setting.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTrustedAccessProgramInput(_SerdeShape):
+    """
+    Identifies the trusted access program and optional named project for
+    which to resolve participation.
+    """
+
+    program_identifier: str | None = ...
+    """Identifier of the trusted access program."""
+    project_identifier: str | None = ...
+    """
+    The ID or ARN of a named Bedrock project owned by the calling account in
+    this Region. When omitted, resolves participation for the calling
+    account, including participation inherited from its current
+    organization. When specified, resolves participation for the project,
+    including participation inherited from the account and its current
+    organization. You cannot specify the default project. Omit this field to
+    resolve its inherited participation. An ARN from another account,
+    Region, or partition returns ValidationException. A project that does
+    not exist in the calling account returns ResourceNotFoundException.
+    """
+
+class GetTrustedAccessProgramInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTrustedAccessProgramInput`."""
+
+    program_identifier: Required[str]
+    """Identifier of the trusted access program."""
+    project_identifier: str | None
+    """
+    The ID or ARN of a named Bedrock project owned by the calling account in
+    this Region. When omitted, resolves participation for the calling
+    account, including participation inherited from its current
+    organization. When specified, resolves participation for the project,
+    including participation inherited from the account and its current
+    organization. You cannot specify the default project. Omit this field to
+    resolve its inherited participation. An ARN from another account,
+    Region, or partition returns ValidationException. A project that does
+    not exist in the calling account returns ResourceNotFoundException.
+    """
+
+@dataclass(kw_only=True)
+class GetTrustedAccessProgramOrganizationEnrollmentInput(_SerdeShape):
+    """
+    Identifies the trusted access program whose saved organization
+    enrollment preference to retrieve.
+    """
+
+    program_identifier: str | None = ...
+    """The identifier of the trusted access program."""
+
+class GetTrustedAccessProgramOrganizationEnrollmentInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTrustedAccessProgramOrganizationEnrollmentInput`."""
+
+    program_identifier: Required[str]
+    """The identifier of the trusted access program."""
+
+@dataclass(kw_only=True)
+class GetTrustedAccessProgramOrganizationEnrollmentOutput(_SerdeShape):
+    """
+    The organization's stored enrollment. updatedAt is present whenever a
+    row exists, including an explicit inherit setting.
+    """
+
+    opt_in: str
+    """
+    Stored preference at the addressed scope. A missing enrollment returns
+    inherit without updatedAt.
+    """
+    updated_at: datetime | None = ...
+    """
+    Last change to the stored enrollment. Present whenever a row exists,
+    including an explicitly stored inherit setting.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTrustedAccessProgramOutput(_SerdeShape):
+    """
+    The program's details and participation resolved for the calling
+    account or requested project.
+    """
+
+    program_id: str
+    """Identifier of the trusted access program."""
+    name: str
+    """Display name of the program."""
+    description: str
+    """
+    Description of the program and its effects on model access or data
+    handling.
+    """
+    provider_name: str
+    """Name of the model provider offering the program."""
+    details_url: str
+    """URL with program details, terms, and instructions for obtaining access."""
+    enrollment_url: str | None = ...
+    """
+    Provider application intake URL. Omitted when the program has no
+    customer-facing intake URL.
+    """
+    status: str
+    """
+    Participation status resolved for the account and optional project
+    context.
+    """
+    status_reason: str | None = ...
+    """
+    Nonempty explanation for requestable or revoked status. Omitted for
+    other statuses.
+    """
+    source: str
+    """
+    Scope deciding the status. This can differ from the scope supplying the
+    resolved opt-in preference and enrollment timestamps.
+    """
+    eligibility_scope: str | None = ...
+    """
+    Scope supplying the applicable approval or most-specific revocation.
+    Omitted when no approval or revocation applies.
+    """
+    resolved_for: TrustedAccessResolutionContext
+    """
+    Account and optional project context for which participation was
+    resolved.
+    """
+    opt_in: str
+    """
+    Resolved customer preference, preserved independently of eligibility,
+    including while revoked.
+    """
+    updated_at: datetime | None = ...
+    """
+    Last change to the enrollment supplying the resolved opt-in. Present for
+    enabled or disabled, including while revoked; omitted for inherit.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetTrustedAccessProgramProjectEnrollmentInput(_SerdeShape):
+    """
+    Identifies the trusted access program and named project whose saved
+    enrollment preference to retrieve.
+    """
+
+    program_identifier: str | None = ...
+    """The identifier of the trusted access program."""
+    project_identifier: str | None = ...
+    """
+    The id or ARN of the named Bedrock project. The default project is not
+    supported; use GetTrustedAccessProgramAccountEnrollment for
+    account-level enrollment. An ARN from another account, Region, or
+    partition returns ValidationException. A project that does not exist in
+    the calling account returns ResourceNotFoundException.
+    """
+
+class GetTrustedAccessProgramProjectEnrollmentInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTrustedAccessProgramProjectEnrollmentInput`."""
+
+    program_identifier: Required[str]
+    """The identifier of the trusted access program."""
+    project_identifier: Required[str]
+    """
+    The id or ARN of the named Bedrock project. The default project is not
+    supported; use GetTrustedAccessProgramAccountEnrollment for
+    account-level enrollment. An ARN from another account, Region, or
+    partition returns ValidationException. A project that does not exist in
+    the calling account returns ResourceNotFoundException.
+    """
+
+@dataclass(kw_only=True)
+class GetTrustedAccessProgramProjectEnrollmentOutput(_SerdeShape):
+    """
+    The project's stored enrollment. updatedAt is present whenever a row
+    exists, including an explicit inherit setting.
+    """
+
+    opt_in: str
+    """
+    Stored preference at the addressed scope. A missing enrollment returns
+    inherit without updatedAt.
+    """
+    updated_at: datetime | None = ...
+    """
+    Last change to the stored enrollment. Present whenever a row exists,
+    including an explicitly stored inherit setting.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -3957,12 +4873,12 @@ class InputTags(UnknownEnumMixin, StrEnum):
 class InternalServerException(ServiceError, _SerdeShape):
     """An internal server error occurred. Retry your request."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5005,6 +5921,18 @@ class ListFoundationModelsInput(_SerdeShape):
     in the [Amazon Bedrock User
     Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html).
     """
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses
+    the project's trusted access program participation when determining
+    which models to return. The project must belong to your account in the
+    same AWS Region and partition as the request.
+
+    If you omit this parameter or specify `default`, Amazon Bedrock uses
+    your account's participation, including organization inheritance. A
+    project that doesn't exist or is archived causes a
+    `ValidationException`.
+    """
 
 class ListFoundationModelsInputDict(TypedDict, total=False):
     """Dictionary form of `ListFoundationModelsInput`."""
@@ -5028,6 +5956,18 @@ class ListFoundationModelsInputDict(TypedDict, total=False):
     Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html)
     in the [Amazon Bedrock User
     Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html).
+    """
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses
+    the project's trusted access program participation when determining
+    which models to return. The project must belong to your account in the
+    same AWS Region and partition as the request.
+
+    If you omit this parameter or specify `default`, Amazon Bedrock uses
+    your account's participation, including organization inheritance. A
+    project that doesn't exist or is archived causes a
+    `ValidationException`.
     """
 
 @dataclass(kw_only=True)
@@ -5198,6 +6138,23 @@ class ListInferenceProfilesInput(_SerdeShape):
       the model in it. The inference profile may route requests to one or
       multiple regions.
     """
+    project_identifier: str | None = ...
+    """
+    The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses
+    the project's trusted access program participation when determining
+    which system-defined inference profiles to return. The project must
+    belong to your account in the same AWS Region and partition as the
+    request.
+
+    If you omit this parameter or specify `default`, Amazon Bedrock uses
+    your account's participation, including organization inheritance.
+
+    A project that doesn't exist or is archived causes a
+    `ValidationException`. Specifying a project other than `default` with
+    `typeEquals` set to `APPLICATION` also causes a `ValidationException`.
+    Omit `typeEquals` or set it to `SYSTEM_DEFINED` to list system-defined
+    inference profiles for the project.
+    """
 
 class ListInferenceProfilesInputDict(TypedDict, total=False):
     """Dictionary form of `ListInferenceProfilesInput`."""
@@ -5227,6 +6184,23 @@ class ListInferenceProfilesInputDict(TypedDict, total=False):
       type of inference profile can track metrics and costs when invoking
       the model in it. The inference profile may route requests to one or
       multiple regions.
+    """
+    project_identifier: str | None
+    """
+    The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses
+    the project's trusted access program participation when determining
+    which system-defined inference profiles to return. The project must
+    belong to your account in the same AWS Region and partition as the
+    request.
+
+    If you omit this parameter or specify `default`, Amazon Bedrock uses
+    your account's participation, including organization inheritance.
+
+    A project that doesn't exist or is archived causes a
+    `ValidationException`. Specifying a project other than `default` with
+    `typeEquals` set to `APPLICATION` also causes a `ValidationException`.
+    Omit `typeEquals` or set it to `SYSTEM_DEFINED` to list system-defined
+    inference profiles for the project.
     """
 
 @dataclass(kw_only=True)
@@ -5779,6 +6753,71 @@ class ListModelInvocationJobsOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class ListProjectsInput(_SerdeShape):
+    """
+    The page size, continuation token, and optional lifecycle status filter
+    for listing projects.
+    """
+
+    next_token: str | None = ...
+    """Continuation token from a previous ListProjects response."""
+    max_results: int | None = ...
+    """
+    The maximum number of projects to return in one response, from 1 to 100.
+    The default is 20.
+    """
+    status_filter: str | None = ...
+    """
+    Returns only the projects in this lifecycle status. When absent, no
+    status filtering is applied and every project is returned. New lifecycle
+    states extend the `ProjectStatus` enum, and with it this filter,
+    compatibly.
+    """
+
+class ListProjectsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListProjectsInput`."""
+
+    next_token: str | None
+    """Continuation token from a previous ListProjects response."""
+    max_results: int | None
+    """
+    The maximum number of projects to return in one response, from 1 to 100.
+    The default is 20.
+    """
+    status_filter: str | None
+    """
+    Returns only the projects in this lifecycle status. When absent, no
+    status filtering is applied and every project is returned. New lifecycle
+    states extend the `ProjectStatus` enum, and with it this filter,
+    compatibly.
+    """
+
+@dataclass(kw_only=True)
+class ListProjectsOutput(_SerdeShape):
+    """
+    A page of projects and a continuation token when more results are
+    available.
+    """
+
+    project_summaries: list[ProjectSummary]
+    """
+    The projects returned for this page, including their details and data
+    retention settings.
+    """
+    next_token: str | None = ...
+    """
+    Continuation token; present only when more results exist. Pass it in the
+    next request to fetch the following page.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class ListPromptRoutersInput(_SerdeShape):
     """Dataclass for ListPromptRoutersInput structure."""
 
@@ -5960,6 +6999,81 @@ class ListTagsForResourceOutput(_SerdeShape):
 
     tags: list[Tag] | None = ...
     """An array of the tags associated with this resource."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListTrustedAccessProgramsInput(_SerdeShape):
+    """
+    The optional named project for which to resolve participation in visible
+    trusted access programs.
+    """
+
+    project_identifier: str | None = ...
+    """
+    The ID or ARN of a named Bedrock project owned by the calling account in
+    this Region. When omitted, resolves participation for the calling
+    account, including participation inherited from its current
+    organization. When specified, resolves participation for the project,
+    including participation inherited from the account and its current
+    organization. You cannot specify the default project. Omit this field to
+    resolve its inherited participation. An ARN from another account,
+    Region, or partition returns ValidationException. A project that does
+    not exist in the calling account returns ResourceNotFoundException.
+    """
+    max_results: int | None = ...
+    """
+    Reserved for future pagination support. Currently ignored; the response
+    includes all visible programs.
+    """
+    next_token: str | None = ...
+    """Reserved for future pagination support. Omit this field."""
+
+class ListTrustedAccessProgramsInputDict(TypedDict, total=False):
+    """Dictionary form of `ListTrustedAccessProgramsInput`."""
+
+    project_identifier: str | None
+    """
+    The ID or ARN of a named Bedrock project owned by the calling account in
+    this Region. When omitted, resolves participation for the calling
+    account, including participation inherited from its current
+    organization. When specified, resolves participation for the project,
+    including participation inherited from the account and its current
+    organization. You cannot specify the default project. Omit this field to
+    resolve its inherited participation. An ARN from another account,
+    Region, or partition returns ValidationException. A project that does
+    not exist in the calling account returns ResourceNotFoundException.
+    """
+    max_results: int | None
+    """
+    Reserved for future pagination support. Currently ignored; the response
+    includes all visible programs.
+    """
+    next_token: str | None
+    """Reserved for future pagination support. Omit this field."""
+
+@dataclass(kw_only=True)
+class ListTrustedAccessProgramsOutput(_SerdeShape):
+    """
+    The visible trusted access programs and their resolved participation
+    statuses.
+    """
+
+    program_summaries: list[TrustedAccessProgramSummary]
+    """
+    All visible programs with resolved participation, ordered by program ID.
+    Always present, including an empty array when no programs are visible.
+    """
+    next_token: str | None = ...
+    """
+    Reserved for future pagination support. Currently omitted because the
+    response contains the complete list.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -6784,6 +7898,75 @@ class PricingTerm(_SerdeShape):
     rate_card: list[DimensionalPriceRate]
     """Describes a usage price for each dimension."""
 
+@dataclass(kw_only=True)
+class ProjectDataRetention(_SerdeShape):
+    """
+    A project's data-retention setting: the project-scope mode, which may
+    be `inherit` to defer to the account scope or the model default. Uses
+    the same mode space as the account-level data-retention operations; the
+    effective mode for a request resolves project, then account, then model
+    default.
+    """
+
+    mode: str
+    """
+    The project's data retention mode. Use `inherit` to defer to the
+    account setting or model default.
+    """
+
+class ProjectDataRetentionDict(TypedDict, total=False):
+    """Dictionary form of `ProjectDataRetention`."""
+
+    mode: Required[str]
+    """
+    The project's data retention mode. Use `inherit` to defer to the
+    account setting or model default.
+    """
+
+class ProjectStatus(UnknownEnumMixin, StrEnum):
+    """
+    The lifecycle status of a project. An `archived` project rejects new
+    inference requests and mutations; its stored data remains readable until
+    it expires. There is no delete: archive is the terminal state.
+    """
+
+    ACTIVE = "active"
+    """The project has not been archived."""
+    ARCHIVED = "archived"
+    """
+    The project rejects new inference requests and mutations. Its stored
+    data remains readable until it expires.
+    """
+
+@dataclass(kw_only=True)
+class ProjectSummary(_SerdeShape):
+    """
+    A project. The same field set every project-returning operation uses:
+    create, get, update, and archive all return the full project, and list
+    returns one per project.
+    """
+
+    id: str
+    """
+    The project ID. The account's default project uses `default`; a named
+    project's generated ID starts with `proj_`.
+    """
+    arn: str
+    """The Amazon Resource Name (ARN) of the project."""
+    name: str
+    """The project's display name. Project names do not have to be unique."""
+    status: str
+    """The project's lifecycle status."""
+    created_at: datetime
+    """The time the project was created."""
+    archived_at: datetime | None = ...
+    """The time the project was archived."""
+    data_retention: ProjectDataRetention
+    """
+    The project's data retention setting. A mode of `inherit` defers to the
+    account setting or model default.
+    """
+
 class PromptRouterStatus(UnknownEnumMixin, StrEnum):
     AVAILABLE = "AVAILABLE"
 
@@ -6822,7 +8005,7 @@ class PromptRouterTargetModel(_SerdeShape):
 class PromptRouterTargetModelDict(TypedDict, total=False):
     """Dictionary form of `PromptRouterTargetModel`."""
 
-    model_arn: Required[str]
+    model_arn: str | None
     """The target model's ARN."""
 
 class PromptRouterType(UnknownEnumMixin, StrEnum):
@@ -6954,1277 +8137,3 @@ class PutAccountDataRetentionOutput(_SerdeShape):
     to investigate a call. Members of the metadata are individually
     optional.
     """
-
-@dataclass(kw_only=True)
-class PutEnforcedGuardrailConfigurationInput(_SerdeShape):
-    """Dataclass for PutEnforcedGuardrailConfigurationInput structure."""
-
-    config_id: str | None = ...
-    """Unique ID for the account enforced configuration."""
-    guardrail_inference_config: (
-        AccountEnforcedGuardrailInferenceInputConfiguration | None
-    ) = ...
-    """Account-level enforced guardrail input configuration."""
-
-class PutEnforcedGuardrailConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `PutEnforcedGuardrailConfigurationInput`."""
-
-    config_id: str | None
-    """Unique ID for the account enforced configuration."""
-    guardrail_inference_config: Required[
-        AccountEnforcedGuardrailInferenceInputConfiguration
-        | AccountEnforcedGuardrailInferenceInputConfigurationDict
-    ]
-    """Account-level enforced guardrail input configuration."""
-
-@dataclass(kw_only=True)
-class PutEnforcedGuardrailConfigurationOutput(_SerdeShape):
-    """Dataclass for PutEnforcedGuardrailConfigurationOutput structure."""
-
-    config_id: str | None = ...
-    """Unique ID for the account enforced configuration."""
-    updated_at: datetime | None = ...
-    """Timestamp."""
-    updated_by: str | None = ...
-    """The ARN of the role used to update the configuration."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class PutModelInvocationLoggingConfigurationInput(_SerdeShape):
-    """Dataclass for PutModelInvocationLoggingConfigurationInput structure."""
-
-    logging_config: LoggingConfig | None = ...
-    """The logging configuration values to set."""
-
-class PutModelInvocationLoggingConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `PutModelInvocationLoggingConfigurationInput`."""
-
-    logging_config: Required[LoggingConfig | LoggingConfigDict]
-    """The logging configuration values to set."""
-
-@dataclass(kw_only=True)
-class PutModelInvocationLoggingConfigurationOutput(_SerdeShape):
-    """Dataclass for PutModelInvocationLoggingConfigurationOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class PutResourcePolicyInput(_SerdeShape):
-    """Dataclass for PutResourcePolicyInput structure."""
-
-    resource_arn: str | None = ...
-    """The ARN of the Bedrock resource to which this resource policy applies."""
-    resource_policy: str | None = ...
-    """The JSON string representing the Bedrock resource policy."""
-
-class PutResourcePolicyInputDict(TypedDict, total=False):
-    """Dictionary form of `PutResourcePolicyInput`."""
-
-    resource_arn: Required[str]
-    """The ARN of the Bedrock resource to which this resource policy applies."""
-    resource_policy: Required[str]
-    """The JSON string representing the Bedrock resource policy."""
-
-@dataclass(kw_only=True)
-class PutResourcePolicyOutput(_SerdeShape):
-    """Dataclass for PutResourcePolicyOutput structure."""
-
-    resource_arn: str | None = ...
-    """The ARN of the Bedrock resource to which this resource policy applies."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class PutUseCaseForModelAccessInput(_SerdeShape):
-    """Dataclass for PutUseCaseForModelAccessInput structure."""
-
-    form_data: bytes | None = ...
-    """Put customer profile Request."""
-
-class PutUseCaseForModelAccessInputDict(TypedDict, total=False):
-    """Dictionary form of `PutUseCaseForModelAccessInput`."""
-
-    form_data: Required[bytes]
-    """Put customer profile Request."""
-
-@dataclass(kw_only=True)
-class PutUseCaseForModelAccessOutput(_SerdeShape):
-    """Dataclass for PutUseCaseForModelAccessOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class QueryTransformationConfiguration(_SerdeShape):
-    """The configuration details for transforming the prompt."""
-
-    type: str
-    """The type of transformation to apply to the prompt."""
-
-class QueryTransformationConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `QueryTransformationConfiguration`."""
-
-    type: Required[str]
-    """The type of transformation to apply to the prompt."""
-
-class QueryTransformationType(UnknownEnumMixin, StrEnum):
-    QUERY_DECOMPOSITION = "QUERY_DECOMPOSITION"
-
-@dataclass
-class RAGConfigKnowledgeBaseConfig(_SerdeShape):
-    """
-    Contains configuration details for knowledge base retrieval and response
-    generation.
-    """
-
-    value: KnowledgeBaseConfig
-
-@dataclass
-class RAGConfigPrecomputedRagSourceConfig(_SerdeShape):
-    """
-    Contains configuration details about the RAG source used to generate
-    inference response data for a Knowledge Base evaluation job.
-    """
-
-    value: EvaluationPrecomputedRagSourceConfig
-
-@dataclass
-class RAGConfigUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-RAGConfig = Union[
-    RAGConfigKnowledgeBaseConfig
-    | RAGConfigPrecomputedRagSourceConfig
-    | RAGConfigUnknown
-]
-"""
-Contains configuration details for retrieval of information and response
-generation.
-"""
-
-class _RAGConfigDeserializer:
-    def deserialize(self, deserializer: ShapeDeserializer) -> RAGConfig: ...
-
-class RAGConfigKnowledgeBaseConfigDict(TypedDict):
-    knowledge_base_config: KnowledgeBaseConfig | KnowledgeBaseConfigDict
-    """
-    Contains configuration details for knowledge base retrieval and response
-    generation.
-    """
-
-class RAGConfigPrecomputedRagSourceConfigDict(TypedDict):
-    precomputed_rag_source_config: (
-        EvaluationPrecomputedRagSourceConfig | EvaluationPrecomputedRagSourceConfigDict
-    )
-    """
-    Contains configuration details about the RAG source used to generate
-    inference response data for a Knowledge Base evaluation job.
-    """
-
-RAGConfigDict = Union[
-    RAGConfigKnowledgeBaseConfigDict | RAGConfigPrecomputedRagSourceConfigDict
-]
-"""Dictionary form of `RAGConfig`, setting exactly one variant."""
-
-@dataclass(kw_only=True)
-class RatingScaleItem(_SerdeShape):
-    """
-    Defines the value and corresponding definition for one rating in a
-    custom metric rating scale.
-    """
-
-    definition: str
-    """Defines the definition for one rating in a custom metric rating scale."""
-    value: RatingScaleItemValue
-    """Defines the value for one rating in a custom metric rating scale."""
-
-class RatingScaleItemDict(TypedDict, total=False):
-    """Dictionary form of `RatingScaleItem`."""
-
-    definition: Required[str]
-    """Defines the definition for one rating in a custom metric rating scale."""
-    value: Required[RatingScaleItemValue | RatingScaleItemValueDict]
-    """Defines the value for one rating in a custom metric rating scale."""
-
-@dataclass
-class RatingScaleItemValueStringValue(_SerdeShape):
-    """
-    A string representing the value for a rating in a custom metric rating
-    scale.
-    """
-
-    value: str
-
-@dataclass
-class RatingScaleItemValueFloatValue(_SerdeShape):
-    """
-    A floating point number representing the value for a rating in a custom
-    metric rating scale.
-    """
-
-    value: float
-
-@dataclass
-class RatingScaleItemValueUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-RatingScaleItemValue = Union[
-    RatingScaleItemValueStringValue
-    | RatingScaleItemValueFloatValue
-    | RatingScaleItemValueUnknown
-]
-"""Defines the value for one rating in a custom metric rating scale."""
-
-class _RatingScaleItemValueDeserializer:
-    def deserialize(self, deserializer: ShapeDeserializer) -> RatingScaleItemValue: ...
-
-class RatingScaleItemValueStringValueDict(TypedDict):
-    string_value: str
-    """
-    A string representing the value for a rating in a custom metric rating
-    scale.
-    """
-
-class RatingScaleItemValueFloatValueDict(TypedDict):
-    float_value: float
-    """
-    A floating point number representing the value for a rating in a custom
-    metric rating scale.
-    """
-
-RatingScaleItemValueDict = Union[
-    RatingScaleItemValueStringValueDict | RatingScaleItemValueFloatValueDict
-]
-"""
-Dictionary form of `RatingScaleItemValue`, setting exactly one
-variant.
-"""
-
-class ReasoningEffort(UnknownEnumMixin, StrEnum):
-    LOW = "low"
-    MEDIUM = "medium"
-    HIGH = "high"
-
-class RegionAvailability(UnknownEnumMixin, StrEnum):
-    AVAILABLE = "AVAILABLE"
-    NOT_AVAILABLE = "NOT_AVAILABLE"
-
-@dataclass(kw_only=True)
-class RegisterMarketplaceModelEndpointInput(_SerdeShape):
-    """Dataclass for RegisterMarketplaceModelEndpointInput structure."""
-
-    endpoint_identifier: str | None = ...
-    """
-    The ARN of the Amazon SageMaker endpoint you want to register with
-    Amazon Bedrock Marketplace.
-    """
-    model_source_identifier: str | None = ...
-    """
-    The ARN of the model from Amazon Bedrock Marketplace that is deployed on
-    the endpoint.
-    """
-
-class RegisterMarketplaceModelEndpointInputDict(TypedDict, total=False):
-    """Dictionary form of `RegisterMarketplaceModelEndpointInput`."""
-
-    endpoint_identifier: Required[str]
-    """
-    The ARN of the Amazon SageMaker endpoint you want to register with
-    Amazon Bedrock Marketplace.
-    """
-    model_source_identifier: Required[str]
-    """
-    The ARN of the model from Amazon Bedrock Marketplace that is deployed on
-    the endpoint.
-    """
-
-@dataclass(kw_only=True)
-class RegisterMarketplaceModelEndpointOutput(_SerdeShape):
-    """Dataclass for RegisterMarketplaceModelEndpointOutput structure."""
-
-    marketplace_model_endpoint: MarketplaceModelEndpoint
-    """Details about the registered endpoint."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RequestMetadataBaseFilters(_SerdeShape):
-    """
-    A mapping of a metadata key to a value that it should or should not
-    equal.
-    """
-
-    equals: dict[str, str] | None = ...
-    """Include results where the key equals the value."""
-    not_equals: dict[str, str] | None = ...
-    """Include results where the key does not equal the value."""
-
-class RequestMetadataBaseFiltersDict(TypedDict, total=False):
-    """Dictionary form of `RequestMetadataBaseFilters`."""
-
-    equals: Mapping[str, str] | None
-    """Include results where the key equals the value."""
-    not_equals: Mapping[str, str] | None
-    """Include results where the key does not equal the value."""
-
-@dataclass
-class RequestMetadataFiltersEquals(_SerdeShape):
-    """Include results where the key equals the value."""
-
-    value: dict[str, str]
-
-@dataclass
-class RequestMetadataFiltersNotEquals(_SerdeShape):
-    """Include results where the key does not equal the value."""
-
-    value: dict[str, str]
-
-@dataclass
-class RequestMetadataFiltersAndAll(_SerdeShape):
-    """Include results where all of the based filters match."""
-
-    value: list[RequestMetadataBaseFilters]
-
-@dataclass
-class RequestMetadataFiltersOrAll(_SerdeShape):
-    """Include results where any of the base filters match."""
-
-    value: list[RequestMetadataBaseFilters]
-
-@dataclass
-class RequestMetadataFiltersUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-RequestMetadataFilters = Union[
-    RequestMetadataFiltersEquals
-    | RequestMetadataFiltersNotEquals
-    | RequestMetadataFiltersAndAll
-    | RequestMetadataFiltersOrAll
-    | RequestMetadataFiltersUnknown
-]
-"""
-Rules for filtering invocation logs. A filter can be a mapping of a
-metadata key to a value that it should or should not equal (a base
-filter), or a list of base filters that are all applied with `AND` or
-`OR` logical operators
-"""
-
-class _RequestMetadataFiltersDeserializer:
-    def deserialize(
-        self, deserializer: ShapeDeserializer
-    ) -> RequestMetadataFilters: ...
-
-class RequestMetadataFiltersEqualsDict(TypedDict):
-    equals: Mapping[str, str]
-    """Include results where the key equals the value."""
-
-class RequestMetadataFiltersNotEqualsDict(TypedDict):
-    not_equals: Mapping[str, str]
-    """Include results where the key does not equal the value."""
-
-class RequestMetadataFiltersAndAllDict(TypedDict):
-    and_all: Sequence[RequestMetadataBaseFilters | RequestMetadataBaseFiltersDict]
-    """Include results where all of the based filters match."""
-
-class RequestMetadataFiltersOrAllDict(TypedDict):
-    or_all: Sequence[RequestMetadataBaseFilters | RequestMetadataBaseFiltersDict]
-    """Include results where any of the base filters match."""
-
-RequestMetadataFiltersDict = Union[
-    RequestMetadataFiltersEqualsDict
-    | RequestMetadataFiltersNotEqualsDict
-    | RequestMetadataFiltersAndAllDict
-    | RequestMetadataFiltersOrAllDict
-]
-"""
-Dictionary form of `RequestMetadataFilters`, setting exactly one
-variant.
-"""
-
-class RerankingMetadataSelectionMode(UnknownEnumMixin, StrEnum):
-    SELECTIVE = "SELECTIVE"
-    ALL = "ALL"
-
-@dataclass
-class RerankingMetadataSelectiveModeConfigurationFieldsToInclude(_SerdeShape):
-    """
-    A list of metadata field names to explicitly include in the reranking
-    process. Only these fields will be considered when reordering search
-    results. This parameter cannot be used together with fieldsToExclude.
-    """
-
-    value: list[FieldForReranking]
-
-@dataclass
-class RerankingMetadataSelectiveModeConfigurationFieldsToExclude(_SerdeShape):
-    """
-    A list of metadata field names to explicitly exclude from the reranking
-    process. All metadata fields except these will be considered when
-    reordering search results. This parameter cannot be used together with
-    fieldsToInclude.
-    """
-
-    value: list[FieldForReranking]
-
-@dataclass
-class RerankingMetadataSelectiveModeConfigurationUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-RerankingMetadataSelectiveModeConfiguration = Union[
-    RerankingMetadataSelectiveModeConfigurationFieldsToInclude
-    | RerankingMetadataSelectiveModeConfigurationFieldsToExclude
-    | RerankingMetadataSelectiveModeConfigurationUnknown
-]
-"""
-Configuration for selectively including or excluding metadata fields
-during the reranking process. This allows you to control which metadata
-attributes are considered when reordering search results.
-"""
-
-class _RerankingMetadataSelectiveModeConfigurationDeserializer:
-    def deserialize(
-        self, deserializer: ShapeDeserializer
-    ) -> RerankingMetadataSelectiveModeConfiguration: ...
-
-class RerankingMetadataSelectiveModeConfigurationFieldsToIncludeDict(TypedDict):
-    fields_to_include: Sequence[FieldForReranking | FieldForRerankingDict]
-    """
-    A list of metadata field names to explicitly include in the reranking
-    process. Only these fields will be considered when reordering search
-    results. This parameter cannot be used together with fieldsToExclude.
-    """
-
-class RerankingMetadataSelectiveModeConfigurationFieldsToExcludeDict(TypedDict):
-    fields_to_exclude: Sequence[FieldForReranking | FieldForRerankingDict]
-    """
-    A list of metadata field names to explicitly exclude from the reranking
-    process. All metadata fields except these will be considered when
-    reordering search results. This parameter cannot be used together with
-    fieldsToInclude.
-    """
-
-RerankingMetadataSelectiveModeConfigurationDict = Union[
-    RerankingMetadataSelectiveModeConfigurationFieldsToIncludeDict
-    | RerankingMetadataSelectiveModeConfigurationFieldsToExcludeDict
-]
-"""
-Dictionary form of `RerankingMetadataSelectiveModeConfiguration`,
-setting exactly one variant.
-"""
-
-@dataclass(kw_only=True)
-class ResourceInUseException(ServiceError, _SerdeShape):
-    """
-    Thrown when attempting to delete or modify a resource that is currently
-    being used by other resources or operations. For example, trying to
-    delete an Automated Reasoning policy that is referenced by an active
-    guardrail.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ResourceNotFoundException(ServiceError, _SerdeShape):
-    """
-    The specified resource Amazon Resource Name (ARN) was not found. Check
-    the Amazon Resource Name (ARN) and try your request again.
-    """
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass
-class RetrievalFilterEquals(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value matches the value
-    in this object.
-
-    The following example would return data sources with an animal attribute
-    whose value is 'cat': `"equals": { "key": "animal", "value": "cat" }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterNotEquals(_SerdeShape):
-    """
-    Knowledge base data sources that contain a metadata attribute whose name
-    matches the key and whose value doesn't match the value in this object
-    are returned.
-
-    The following example would return data sources that don't contain an
-    animal attribute whose value is 'cat':
-    `"notEquals": { "key": "animal", "value": "cat" }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterGreaterThan(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is greater than the
-    value in this object.
-
-    The following example would return data sources with an year attribute
-    whose value is greater than '1989':
-    `"greaterThan": { "key": "year", "value": 1989 }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterGreaterThanOrEquals(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is greater than or
-    equal to the value in this object.
-
-    The following example would return data sources with an year attribute
-    whose value is greater than or equal to '1989':
-    `"greaterThanOrEquals": { "key": "year", "value": 1989 }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterLessThan(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is less than the
-    value in this object.
-
-    The following example would return data sources with an year attribute
-    whose value is less than to '1989':
-    `"lessThan": { "key": "year", "value": 1989 }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterLessThanOrEquals(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is less than or
-    equal to the value in this object.
-
-    The following example would return data sources with an year attribute
-    whose value is less than or equal to '1989':
-    `"lessThanOrEquals": { "key": "year", "value": 1989 }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterIn(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is in the list
-    specified in the value in this object.
-
-    The following example would return data sources with an animal attribute
-    that is either 'cat' or 'dog':
-    `"in": { "key": "animal", "value": ["cat", "dog"] }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterNotIn(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value isn't in the list
-    specified in the value in this object.
-
-    The following example would return data sources whose animal attribute
-    is neither 'cat' nor 'dog':
-    `"notIn": { "key": "animal", "value": ["cat", "dog"] }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterStartsWith(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value starts with the
-    value in this object. This filter is currently only supported for Amazon
-    OpenSearch Serverless vector stores.
-
-    The following example would return data sources with an animal attribute
-    starts with 'ca' (for example, 'cat' or 'camel').
-    `"startsWith": { "key": "animal", "value": "ca" }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterListContains(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is a list that
-    contains the value as one of its members.
-
-    The following example would return data sources with an animals
-    attribute that is a list containing a cat member (for example,
-    `["dog", "cat"]`):
-    `"listContains": { "key": "animals", "value": "cat" }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterStringContains(_SerdeShape):
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is one of the
-    following:
-
-    A string that contains the value as a substring. The following example
-    would return data sources with an animal attribute that contains the
-    substring at (for example, 'cat'):
-    `"stringContains": { "key": "animal", "value": "at" }`
-
-    A list with a member that contains the value as a substring. The
-    following example would return data sources with an animals attribute
-    that is a list containing a member that contains the substring at (for
-    example, `["dog", "cat"]`):
-    `"stringContains": { "key": "animals", "value": "at" }`
-    """
-
-    value: FilterAttribute
-
-@dataclass
-class RetrievalFilterAndAll(_SerdeShape):
-    """
-    Knowledge base data sources are returned if their metadata attributes
-    fulfill all the filter conditions inside this list.
-    """
-
-    value: list[RetrievalFilter]
-
-@dataclass
-class RetrievalFilterOrAll(_SerdeShape):
-    """
-    Knowledge base data sources are returned if their metadata attributes
-    fulfill at least one of the filter conditions inside this list.
-    """
-
-    value: list[RetrievalFilter]
-
-@dataclass
-class RetrievalFilterUnknown(_SerdeShape):
-    """
-    Represents an unknown variant. If you receive this value, you will need
-    to update your library to receive the parsed value. This value may not
-    be deliberately sent.
-    """
-
-    tag: str
-
-RetrievalFilter = Union[
-    RetrievalFilterEquals
-    | RetrievalFilterNotEquals
-    | RetrievalFilterGreaterThan
-    | RetrievalFilterGreaterThanOrEquals
-    | RetrievalFilterLessThan
-    | RetrievalFilterLessThanOrEquals
-    | RetrievalFilterIn
-    | RetrievalFilterNotIn
-    | RetrievalFilterStartsWith
-    | RetrievalFilterListContains
-    | RetrievalFilterStringContains
-    | RetrievalFilterAndAll
-    | RetrievalFilterOrAll
-    | RetrievalFilterUnknown
-]
-"""
-Specifies the filters to use on the metadata attributes/fields in the
-knowledge base data sources before returning results.
-"""
-
-class _RetrievalFilterDeserializer:
-    def deserialize(self, deserializer: ShapeDeserializer) -> RetrievalFilter: ...
-
-class RetrievalFilterEqualsDict(TypedDict):
-    equals: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value matches the value
-    in this object.
-
-    The following example would return data sources with an animal attribute
-    whose value is 'cat': `"equals": { "key": "animal", "value": "cat" }`
-    """
-
-class RetrievalFilterNotEqualsDict(TypedDict):
-    not_equals: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources that contain a metadata attribute whose name
-    matches the key and whose value doesn't match the value in this object
-    are returned.
-
-    The following example would return data sources that don't contain an
-    animal attribute whose value is 'cat':
-    `"notEquals": { "key": "animal", "value": "cat" }`
-    """
-
-class RetrievalFilterGreaterThanDict(TypedDict):
-    greater_than: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is greater than the
-    value in this object.
-
-    The following example would return data sources with an year attribute
-    whose value is greater than '1989':
-    `"greaterThan": { "key": "year", "value": 1989 }`
-    """
-
-class RetrievalFilterGreaterThanOrEqualsDict(TypedDict):
-    greater_than_or_equals: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is greater than or
-    equal to the value in this object.
-
-    The following example would return data sources with an year attribute
-    whose value is greater than or equal to '1989':
-    `"greaterThanOrEquals": { "key": "year", "value": 1989 }`
-    """
-
-class RetrievalFilterLessThanDict(TypedDict):
-    less_than: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is less than the
-    value in this object.
-
-    The following example would return data sources with an year attribute
-    whose value is less than to '1989':
-    `"lessThan": { "key": "year", "value": 1989 }`
-    """
-
-class RetrievalFilterLessThanOrEqualsDict(TypedDict):
-    less_than_or_equals: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is less than or
-    equal to the value in this object.
-
-    The following example would return data sources with an year attribute
-    whose value is less than or equal to '1989':
-    `"lessThanOrEquals": { "key": "year", "value": 1989 }`
-    """
-
-class RetrievalFilterInDict(TypedDict):
-    in_: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is in the list
-    specified in the value in this object.
-
-    The following example would return data sources with an animal attribute
-    that is either 'cat' or 'dog':
-    `"in": { "key": "animal", "value": ["cat", "dog"] }`
-    """
-
-class RetrievalFilterNotInDict(TypedDict):
-    not_in: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value isn't in the list
-    specified in the value in this object.
-
-    The following example would return data sources whose animal attribute
-    is neither 'cat' nor 'dog':
-    `"notIn": { "key": "animal", "value": ["cat", "dog"] }`
-    """
-
-class RetrievalFilterStartsWithDict(TypedDict):
-    starts_with: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value starts with the
-    value in this object. This filter is currently only supported for Amazon
-    OpenSearch Serverless vector stores.
-
-    The following example would return data sources with an animal attribute
-    starts with 'ca' (for example, 'cat' or 'camel').
-    `"startsWith": { "key": "animal", "value": "ca" }`
-    """
-
-class RetrievalFilterListContainsDict(TypedDict):
-    list_contains: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is a list that
-    contains the value as one of its members.
-
-    The following example would return data sources with an animals
-    attribute that is a list containing a cat member (for example,
-    `["dog", "cat"]`):
-    `"listContains": { "key": "animals", "value": "cat" }`
-    """
-
-class RetrievalFilterStringContainsDict(TypedDict):
-    string_contains: FilterAttribute | FilterAttributeDict
-    """
-    Knowledge base data sources are returned if they contain a metadata
-    attribute whose name matches the key and whose value is one of the
-    following:
-
-    A string that contains the value as a substring. The following example
-    would return data sources with an animal attribute that contains the
-    substring at (for example, 'cat'):
-    `"stringContains": { "key": "animal", "value": "at" }`
-
-    A list with a member that contains the value as a substring. The
-    following example would return data sources with an animals attribute
-    that is a list containing a member that contains the substring at (for
-    example, `["dog", "cat"]`):
-    `"stringContains": { "key": "animals", "value": "at" }`
-    """
-
-class RetrievalFilterAndAllDict(TypedDict):
-    and_all: Sequence[RetrievalFilter | RetrievalFilterDict]
-    """
-    Knowledge base data sources are returned if their metadata attributes
-    fulfill all the filter conditions inside this list.
-    """
-
-class RetrievalFilterOrAllDict(TypedDict):
-    or_all: Sequence[RetrievalFilter | RetrievalFilterDict]
-    """
-    Knowledge base data sources are returned if their metadata attributes
-    fulfill at least one of the filter conditions inside this list.
-    """
-
-RetrievalFilterDict = Union[
-    RetrievalFilterEqualsDict
-    | RetrievalFilterNotEqualsDict
-    | RetrievalFilterGreaterThanDict
-    | RetrievalFilterGreaterThanOrEqualsDict
-    | RetrievalFilterLessThanDict
-    | RetrievalFilterLessThanOrEqualsDict
-    | RetrievalFilterInDict
-    | RetrievalFilterNotInDict
-    | RetrievalFilterStartsWithDict
-    | RetrievalFilterListContainsDict
-    | RetrievalFilterStringContainsDict
-    | RetrievalFilterAndAllDict
-    | RetrievalFilterOrAllDict
-]
-"""Dictionary form of `RetrievalFilter`, setting exactly one variant."""
-
-@dataclass(kw_only=True)
-class RetrieveAndGenerateConfiguration(_SerdeShape):
-    """
-    Contains configuration details for a knowledge base retrieval and
-    response generation.
-    """
-
-    type: str
-    """
-    The type of resource that contains your data for retrieving information
-    and generating responses.
-
-    If you choose to use `EXTERNAL_SOURCES`, then currently only Claude 3
-    Sonnet models for knowledge bases are supported.
-    """
-    knowledge_base_configuration: (
-        KnowledgeBaseRetrieveAndGenerateConfiguration | None
-    ) = ...
-    """
-    Contains configuration details for the knowledge base retrieval and
-    response generation.
-    """
-    external_sources_configuration: (
-        ExternalSourcesRetrieveAndGenerateConfiguration | None
-    ) = ...
-    """
-    The configuration for the external source wrapper object in the
-    `retrieveAndGenerate` function.
-    """
-
-class RetrieveAndGenerateConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `RetrieveAndGenerateConfiguration`."""
-
-    type: Required[str]
-    """
-    The type of resource that contains your data for retrieving information
-    and generating responses.
-
-    If you choose to use `EXTERNAL_SOURCES`, then currently only Claude 3
-    Sonnet models for knowledge bases are supported.
-    """
-    knowledge_base_configuration: (
-        KnowledgeBaseRetrieveAndGenerateConfiguration
-        | KnowledgeBaseRetrieveAndGenerateConfigurationDict
-        | None
-    )
-    """
-    Contains configuration details for the knowledge base retrieval and
-    response generation.
-    """
-    external_sources_configuration: (
-        ExternalSourcesRetrieveAndGenerateConfiguration
-        | ExternalSourcesRetrieveAndGenerateConfigurationDict
-        | None
-    )
-    """
-    The configuration for the external source wrapper object in the
-    `retrieveAndGenerate` function.
-    """
-
-class RetrieveAndGenerateType(UnknownEnumMixin, StrEnum):
-    KNOWLEDGE_BASE = "KNOWLEDGE_BASE"
-    EXTERNAL_SOURCES = "EXTERNAL_SOURCES"
-
-@dataclass(kw_only=True)
-class RetrieveConfig(_SerdeShape):
-    """
-    The configuration details for retrieving information from a knowledge
-    base.
-    """
-
-    knowledge_base_id: str
-    """The unique identifier of the knowledge base."""
-    knowledge_base_retrieval_configuration: KnowledgeBaseRetrievalConfiguration
-    """Contains configuration details for knowledge base retrieval."""
-
-class RetrieveConfigDict(TypedDict, total=False):
-    """Dictionary form of `RetrieveConfig`."""
-
-    knowledge_base_id: Required[str]
-    """The unique identifier of the knowledge base."""
-    knowledge_base_retrieval_configuration: Required[
-        KnowledgeBaseRetrievalConfiguration | KnowledgeBaseRetrievalConfigurationDict
-    ]
-    """Contains configuration details for knowledge base retrieval."""
-
-@dataclass(kw_only=True)
-class RFTConfig(_SerdeShape):
-    """
-    Configuration settings for reinforcement fine-tuning (RFT), including
-    grader configuration and training hyperparameters.
-    """
-
-    grader_config: GraderConfig | None = ...
-    """
-    Configuration for the grader that evaluates model responses and provides
-    reward signals during RFT training.
-    """
-    hyper_parameters: RFTHyperParameters | None = ...
-    """
-    Hyperparameters that control the reinforcement fine-tuning training
-    process, including learning rate, batch size, and epoch count.
-    """
-
-class RFTConfigDict(TypedDict, total=False):
-    """Dictionary form of `RFTConfig`."""
-
-    grader_config: GraderConfig | GraderConfigDict | None
-    """
-    Configuration for the grader that evaluates model responses and provides
-    reward signals during RFT training.
-    """
-    hyper_parameters: RFTHyperParameters | RFTHyperParametersDict | None
-    """
-    Hyperparameters that control the reinforcement fine-tuning training
-    process, including learning rate, batch size, and epoch count.
-    """
-
-@dataclass(kw_only=True)
-class RFTHyperParameters(_SerdeShape):
-    """
-    Hyperparameters for controlling the reinforcement fine-tuning training
-    process, including learning settings and evaluation intervals.
-    """
-
-    epoch_count: int | None = ...
-    """
-    Number of training epochs to run during reinforcement fine-tuning.
-    Higher values may improve performance but increase training time.
-    """
-    batch_size: int | None = ...
-    """
-    Number of training samples processed in each batch during reinforcement
-    fine-tuning (RFT) training. Larger batches may improve training
-    stability.
-    """
-    learning_rate: float | None = ...
-    """
-    Learning rate for the reinforcement fine-tuning. Controls how quickly
-    the model adapts to reward signals.
-    """
-    max_prompt_length: int | None = ...
-    """
-    Maximum length of input prompts during RFT training, measured in tokens.
-    Longer prompts allow more context but increase memory usage and
-    training-time.
-    """
-    training_sample_per_prompt: int | None = ...
-    """
-    Number of response samples generated per prompt during RFT training.
-    More samples provide better reward signal estimation.
-    """
-    inference_max_tokens: int | None = ...
-    """
-    Maximum number of tokens the model can generate in response to each
-    prompt during RFT training.
-    """
-    reasoning_effort: str | None = ...
-    """
-    Level of reasoning effort applied during RFT training. Higher values may
-    improve response quality but increase training time.
-    """
-    eval_interval: int | None = ...
-    """
-    Interval between evaluation runs during RFT training, measured in
-    training steps. More frequent evaluation provides better monitoring.
-    """
-
-class RFTHyperParametersDict(TypedDict, total=False):
-    """Dictionary form of `RFTHyperParameters`."""
-
-    epoch_count: int | None
-    """
-    Number of training epochs to run during reinforcement fine-tuning.
-    Higher values may improve performance but increase training time.
-    """
-    batch_size: int | None
-    """
-    Number of training samples processed in each batch during reinforcement
-    fine-tuning (RFT) training. Larger batches may improve training
-    stability.
-    """
-    learning_rate: float | None
-    """
-    Learning rate for the reinforcement fine-tuning. Controls how quickly
-    the model adapts to reward signals.
-    """
-    max_prompt_length: int | None
-    """
-    Maximum length of input prompts during RFT training, measured in tokens.
-    Longer prompts allow more context but increase memory usage and
-    training-time.
-    """
-    training_sample_per_prompt: int | None
-    """
-    Number of response samples generated per prompt during RFT training.
-    More samples provide better reward signal estimation.
-    """
-    inference_max_tokens: int | None
-    """
-    Maximum number of tokens the model can generate in response to each
-    prompt during RFT training.
-    """
-    reasoning_effort: str | None
-    """
-    Level of reasoning effort applied during RFT training. Higher values may
-    improve response quality but increase training time.
-    """
-    eval_interval: int | None
-    """
-    Interval between evaluation runs during RFT training, measured in
-    training steps. More frequent evaluation provides better monitoring.
-    """
-
-@dataclass(kw_only=True)
-class RoutingCriteria(_SerdeShape):
-    """Routing criteria for a prompt router."""
-
-    response_quality_difference: float
-    """The criteria's response quality difference."""
-
-class RoutingCriteriaDict(TypedDict, total=False):
-    """Dictionary form of `RoutingCriteria`."""
-
-    response_quality_difference: Required[float]
-    """The criteria's response quality difference."""
-
-@dataclass(kw_only=True)
-class S3Config(_SerdeShape):
-    """S3 configuration for storing log data."""
-
-    bucket_name: str
-    """S3 bucket name."""
-    key_prefix: str | None = ...
-    """S3 prefix."""
-
-class S3ConfigDict(TypedDict, total=False):
-    """Dictionary form of `S3Config`."""
-
-    bucket_name: Required[str]
-    """S3 bucket name."""
-    key_prefix: str | None
-    """S3 prefix."""
-
-@dataclass(kw_only=True)
-class S3DataSource(_SerdeShape):
-    """The Amazon S3 data source of the model to import."""
-
-    s3_uri: str
-    """The URI of the Amazon S3 data source."""
-
-class S3DataSourceDict(TypedDict, total=False):
-    """Dictionary form of `S3DataSource`."""
-
-    s3_uri: Required[str]
-    """The URI of the Amazon S3 data source."""
-
-class S3InputFormat(UnknownEnumMixin, StrEnum):
-    JSONL = "JSONL"
-
-@dataclass(kw_only=True)
-class S3ObjectDoc(_SerdeShape):
-    """The unique wrapper object of the document from the S3 location."""
-
-    uri: str
-    """The S3 URI location for the wrapper object of the document."""
-
-class S3ObjectDocDict(TypedDict, total=False):
-    """Dictionary form of `S3ObjectDoc`."""
-
-    uri: Required[str]
-    """The S3 URI location for the wrapper object of the document."""
-
-@dataclass(kw_only=True)
-class SageMakerEndpoint(_SerdeShape):
-    """Specifies the configuration for a Amazon SageMaker endpoint."""
-
-    initial_instance_count: int
-    """
-    The number of Amazon EC2 compute instances to deploy for initial
-    endpoint creation.
-    """
-    instance_type: str
-    """The Amazon EC2 compute instance type to deploy for hosting the model."""
-    execution_role: str
-    """
-    The ARN of the IAM role that Amazon SageMaker can assume to access model
-    artifacts and docker image for deployment on Amazon EC2 compute
-    instances or for batch transform jobs.
-    """
-    kms_encryption_key: str | None = ...
-    """
-    The Amazon Web Services KMS key that Amazon SageMaker uses to encrypt
-    data on the storage volume attached to the Amazon EC2 compute instance
-    that hosts the endpoint.
-    """
-    vpc: VpcConfig | None = ...
-    """The VPC configuration for the endpoint."""
-
-class SageMakerEndpointDict(TypedDict, total=False):
-    """Dictionary form of `SageMakerEndpoint`."""
-
-    initial_instance_count: Required[int]
-    """
-    The number of Amazon EC2 compute instances to deploy for initial
-    endpoint creation.
-    """
-    instance_type: Required[str]
-    """The Amazon EC2 compute instance type to deploy for hosting the model."""
-    execution_role: Required[str]
-    """
-    The ARN of the IAM role that Amazon SageMaker can assume to access model
-    artifacts and docker image for deployment on Amazon EC2 compute
-    instances or for batch transform jobs.
-    """
-    kms_encryption_key: str | None
-    """
-    The Amazon Web Services KMS key that Amazon SageMaker uses to encrypt
-    data on the storage volume attached to the Amazon EC2 compute instance
-    that hosts the endpoint.
-    """
-    vpc: VpcConfig | VpcConfigDict | None
-    """The VPC configuration for the endpoint."""
-
-class SearchType(UnknownEnumMixin, StrEnum):
-    HYBRID = "HYBRID"
-    SEMANTIC = "SEMANTIC"
-
-@dataclass(kw_only=True)
-class SelectiveContentGuarding(_SerdeShape):
-    """Selective content guarding controls for enforced guardrails."""
-
-    system: str | None = ...
-    """Selective guarding mode for system prompts.\""""
-    messages: str | None = ...
-    """Selective guarding mode for user messages."""
-
-class SelectiveContentGuardingDict(TypedDict, total=False):
-    """Dictionary form of `SelectiveContentGuarding`."""
-
-    system: str | None
-    """Selective guarding mode for system prompts.\""""
-    messages: str | None
-    """Selective guarding mode for user messages."""
-
-class SelectiveGuardingMode(UnknownEnumMixin, StrEnum):
-    SELECTIVE = "SELECTIVE"
-    COMPREHENSIVE = "COMPREHENSIVE"

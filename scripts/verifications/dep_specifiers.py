@@ -11,6 +11,12 @@ other means different parts of the repo are tested against different
 assumptions. In-repo dependencies of shipped packages must also be bounded and
 satisfied by the sibling's current version, or a release can float onto a
 sibling version that lacks the code it needs.
+
+In-repo dependencies in dev groups are the exception: they must be bare and
+installed from the sibling's path through `[tool.uv.sources]`. uv ignores a
+specifier on a path source, so a pinned one changes nothing that is tested, and
+since releases do not rewrite dev groups, it would disagree with the shipped
+specifiers after every release that moves the sibling.
 """
 
 import tomllib
@@ -25,8 +31,13 @@ from packaging.utils import canonicalize_name
 
 def check() -> list[Finding]:
     findings = _in_repo_bounds()
+    siblings = package_by_dist()
     specs: dict[str, dict[str, list[str]]] = {}
     for pyproject, where, req in _declarations():
+        name = canonicalize_name(req.name)
+        if where.startswith("group ") and name in siblings:
+            findings += _in_repo_group_findings(pyproject, where, req)
+            continue
         specs.setdefault(canonicalize_name(req.name), {}).setdefault(
             str(req.specifier) or "(any)", []
         ).append(f"{pyproject.parent.relative_to(ROOT).as_posix() or '.'} {where}")
@@ -70,6 +81,35 @@ def _in_repo_bounds() -> list[Finding]:
                         pyproject,
                     )
                 )
+    return findings
+
+
+def _in_repo_group_findings(
+    pyproject: Path, where: str, req: Requirement
+) -> list[Finding]:
+    findings: list[Finding] = []
+    name = canonicalize_name(req.name)
+    if req.specifier:
+        findings.append(
+            Finding(
+                f"{where}: in-repo {name}{req.specifier} must be bare; its uv path "
+                "source installs the sibling's current version",
+                pyproject,
+            )
+        )
+    sources = tomllib.loads(pyproject.read_text()).get("tool", {}).get("uv", {})
+    path_sources = {
+        canonicalize_name(dist)
+        for dist, source in sources.get("sources", {}).items()
+        if isinstance(source, dict) and "path" in source
+    }
+    if name not in path_sources:
+        findings.append(
+            Finding(
+                f"{where}: in-repo {name} needs a path source in [tool.uv.sources]",
+                pyproject,
+            )
+        )
     return findings
 
 

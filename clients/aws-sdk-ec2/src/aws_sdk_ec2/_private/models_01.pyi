@@ -4,14 +4,12 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
-    AccessScopePathRequest,
-    AccessScopePathRequestDict,
     AddIpamOperatingRegion,
     AddIpamOperatingRegionDict,
     AddPrefixListEntry,
@@ -23,7 +21,6 @@ from ..models import (
     BlockDeviceMapping,
     BlockDeviceMappingDict,
     CancellationTerms,
-    CancelledSpotInstanceRequest,
     CustomerGateway,
     DestinationOptionsRequest,
     DestinationOptionsRequestDict,
@@ -148,6 +145,28 @@ from ..models import (
 )
 
 @dataclass(kw_only=True)
+class CancelledSpotInstanceRequest(_SerdeShape):
+    """Describes a request to cancel a Spot Instance."""
+
+    spot_instance_request_id: str | None = ...
+    """The ID of the Spot Instance request."""
+    state: str | None = ...
+    """The state of the Spot Instance request."""
+
+@dataclass(kw_only=True)
+class CancelReservedInstancesListingInput(_SerdeShape):
+    """Contains the parameters for CancelReservedInstancesListing."""
+
+    reserved_instances_listing_id: str | None = ...
+    """The ID of the Reserved Instance listing."""
+
+class CancelReservedInstancesListingInputDict(TypedDict, total=False):
+    """Dictionary form of `CancelReservedInstancesListingInput`."""
+
+    reserved_instances_listing_id: str | None
+    """The ID of the Reserved Instance listing."""
+
+@dataclass(kw_only=True)
 class CancelReservedInstancesListingOutput(_SerdeShape):
     """Contains the output of CancelReservedInstancesListing."""
 
@@ -215,13 +234,13 @@ class CancelSpotFleetRequestsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    spot_fleet_request_ids: Required[Sequence[str]]
+    spot_fleet_request_ids: Sequence[str] | None
     """
     The IDs of the Spot Fleet requests.
 
     Constraint: You can specify up to 100 IDs in a single request.
     """
-    terminate_instances: Required[bool]
+    terminate_instances: bool | None
     """
     Indicates whether to terminate the associated instances when the Spot
     Fleet request is canceled. The default is to terminate the instances.
@@ -287,7 +306,7 @@ class CancelSpotInstanceRequestsInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    spot_instance_request_ids: Required[Sequence[str]]
+    spot_instance_request_ids: Sequence[str] | None
     """The IDs of the Spot Instance requests."""
 
 @dataclass(kw_only=True)
@@ -1916,9 +1935,9 @@ class CidrAuthorizationContext(_SerdeShape):
 class CidrAuthorizationContextDict(TypedDict, total=False):
     """Dictionary form of `CidrAuthorizationContext`."""
 
-    message: Required[str]
+    message: str | None
     """The plain-text authorization message for the prefix and account."""
-    signature: Required[str]
+    signature: str | None
     """The signed authorization message for the prefix and account."""
 
 @dataclass(kw_only=True)
@@ -2890,9 +2909,9 @@ class ConfirmProductInstanceInput(_SerdeShape):
 class ConfirmProductInstanceInputDict(TypedDict, total=False):
     """Dictionary form of `ConfirmProductInstanceInput`."""
 
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
-    product_code: Required[str]
+    product_code: str | None
     """The product code. This must be a product code that you own."""
     dry_run: bool | None
     """
@@ -3258,13 +3277,13 @@ class CopyFpgaImageInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    source_fpga_image_id: Required[str]
+    source_fpga_image_id: str | None
     """The ID of the source AFI."""
     description: str | None
     """The description for the new AFI."""
     name: str | None
     """The name for the new AFI. The default is the name of the source AFI."""
-    source_region: Required[str]
+    source_region: str | None
     """The Region that contains the source AFI."""
     client_token: str | None
     """
@@ -3496,11 +3515,11 @@ class CopyImageInputDict(TypedDict, total=False):
 
     Amazon EBS does not support asymmetric KMS keys.
     """
-    name: Required[str]
+    name: str | None
     """The name of the new AMI."""
-    source_image_id: Required[str]
+    source_image_id: str | None
     """The ID of the AMI to copy."""
-    source_region: Required[str]
+    source_region: str | None
     """The name of the Region that contains the AMI to copy."""
     destination_outpost_arn: str | None
     """
@@ -3754,9 +3773,9 @@ class CopySnapshotInputDict(TypedDict, total=False):
     """
     presigned_url: str | None
     """Deprecated."""
-    source_region: Required[str]
+    source_region: str | None
     """The ID of the Region that contains the snapshot to be copied."""
-    source_snapshot_id: Required[str]
+    source_snapshot_id: str | None
     """The ID of the EBS snapshot to copy."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the new snapshot."""
@@ -3817,18 +3836,22 @@ class CopyVolumesInput(_SerdeShape):
     iops: int | None = ...
     """
     The number of I/O operations per second (IOPS) to provision for the
-    volume copy. Required for `io1` and `io2` volumes. Optional for `gp3`
-    volumes. Omit for all other volume types. Full provisioned IOPS
-    performance can be achieved only once the volume copy is fully
-    initialized.
+    volume copy. Required for `io1`, `io2`, and `io2a` volumes. Optional for
+    `gp3` and `gp3a` volumes. Omit for all other volume types. Full
+    provisioned IOPS performance can be achieved only once the volume copy
+    is fully initialized.
 
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
 
+    - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+
     - io1: `100 - 64,000` IOPS
 
     - io2: `100 - 256,000` IOPS
+
+    - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
@@ -3848,9 +3871,13 @@ class CopyVolumesInput(_SerdeShape):
 
     - gp3: `65,536` GiB
 
+    - gp3a: `65,536` GiB
+
     - io1: `16,384` GiB
 
     - io2: `65,536` GiB
+
+    - io2a: `65,536` GiB
 
     - st1 and sc1: `16,384` GiB
 
@@ -3875,15 +3902,16 @@ class CopyVolumesInput(_SerdeShape):
     Indicates whether to enable Amazon EBS Multi-Attach for the volume copy.
     If you enable Multi-Attach, you can attach the volume to up to 16 Nitro
     instances in the same Availability Zone simultaneously. Supported with
-    `io1` and `io2` volumes only. For more information, see [Amazon EBS
+    `io1`, `io2`, and `io2a` volumes only. For more information, see [Amazon
+    EBS
     Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html).
     """
     throughput: int | None = ...
     """
     The throughput to provision for the volume copy, in MiB/s. Supported for
-    `gp3` volumes only. Omit for all other volume types. Full provisioned
-    throughput performance can be achieved only once the volume copy is
-    fully initialized.
+    `gp3` and `gp3a` volumes only. Omit for all other volume types. Full
+    provisioned throughput performance can be achieved only once the volume
+    copy is fully initialized.
 
     Valid Range: `125 - 2000` MiB/s
     """
@@ -3917,23 +3945,27 @@ class CopyVolumesInput(_SerdeShape):
 class CopyVolumesInputDict(TypedDict, total=False):
     """Dictionary form of `CopyVolumesInput`."""
 
-    source_volume_id: Required[str]
+    source_volume_id: str | None
     """The ID of the source EBS volume to copy."""
     iops: int | None
     """
     The number of I/O operations per second (IOPS) to provision for the
-    volume copy. Required for `io1` and `io2` volumes. Optional for `gp3`
-    volumes. Omit for all other volume types. Full provisioned IOPS
-    performance can be achieved only once the volume copy is fully
-    initialized.
+    volume copy. Required for `io1`, `io2`, and `io2a` volumes. Optional for
+    `gp3` and `gp3a` volumes. Omit for all other volume types. Full
+    provisioned IOPS performance can be achieved only once the volume copy
+    is fully initialized.
 
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
 
+    - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+
     - io1: `100 - 64,000` IOPS
 
     - io2: `100 - 256,000` IOPS
+
+    - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
@@ -3953,9 +3985,13 @@ class CopyVolumesInputDict(TypedDict, total=False):
 
     - gp3: `65,536` GiB
 
+    - gp3a: `65,536` GiB
+
     - io1: `16,384` GiB
 
     - io2: `65,536` GiB
+
+    - io2a: `65,536` GiB
 
     - st1 and sc1: `16,384` GiB
 
@@ -3980,15 +4016,16 @@ class CopyVolumesInputDict(TypedDict, total=False):
     Indicates whether to enable Amazon EBS Multi-Attach for the volume copy.
     If you enable Multi-Attach, you can attach the volume to up to 16 Nitro
     instances in the same Availability Zone simultaneously. Supported with
-    `io1` and `io2` volumes only. For more information, see [Amazon EBS
+    `io1`, `io2`, and `io2a` volumes only. For more information, see [Amazon
+    EBS
     Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html).
     """
     throughput: int | None
     """
     The throughput to provision for the volume copy, in MiB/s. Supported for
-    `gp3` volumes only. Omit for all other volume types. Full provisioned
-    throughput performance can be achieved only once the volume copy is
-    fully initialized.
+    `gp3` and `gp3a` volumes only. Omit for all other volume types. Full
+    provisioned throughput performance can be achieved only once the volume
+    copy is fully initialized.
 
     Valid Range: `125 - 2000` MiB/s
     """
@@ -4301,12 +4338,12 @@ class CreateApplicationStatusCheckInputDict(TypedDict, total=False):
     `excluded`, the check runs independently and does not affect the
     instance-level status. Valid values: `included` | `excluded`.
     """
-    protocol: Required[str]
+    protocol: str | None
     """
     The protocol to use for the health check. Valid values: `http` |
     `https`.
     """
-    port: Required[int]
+    port: int | None
     """The port to use for the health check. Valid values: 1 to 65535."""
     path: str | None
     """
@@ -4437,7 +4474,7 @@ class CreateCapacityManagerDataExportInput(_SerdeShape):
 class CreateCapacityManagerDataExportInputDict(TypedDict, total=False):
     """Dictionary form of `CreateCapacityManagerDataExportInput`."""
 
-    s3_bucket_name: Required[str]
+    s3_bucket_name: str | None
     """
     The name of the S3 bucket where the capacity data export files will be
     delivered. The bucket must exist and you must have write permissions to
@@ -4449,9 +4486,9 @@ class CreateCapacityManagerDataExportInputDict(TypedDict, total=False):
     organize exports in a specific folder structure within your bucket. If
     not specified, files are placed at the bucket root.
     """
-    schedule: Required[str]
+    schedule: str | None
     """The frequency at which data exports are generated."""
-    output_format: Required[str]
+    output_format: str | None
     """
     The file format for the exported data. Parquet format is recommended for
     large datasets and better compression.
@@ -4541,12 +4578,12 @@ class CreateCapacityReservationBySplittingInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    source_capacity_reservation_id: Required[str]
+    source_capacity_reservation_id: str | None
     """
     The ID of the Capacity Reservation from which you want to split the
     capacity.
     """
-    instance_count: Required[int]
+    instance_count: int | None
     """The number of instances to split from the source Capacity Reservation."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the new Capacity Reservation."""
@@ -4599,7 +4636,7 @@ class CreateCapacityReservationCancellationQuoteInput(_SerdeShape):
 class CreateCapacityReservationCancellationQuoteInputDict(TypedDict, total=False):
     """Dictionary form of `CreateCapacityReservationCancellationQuoteInput`."""
 
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation."""
     client_token: str | None
     """
@@ -4672,9 +4709,9 @@ class CreateCapacityReservationDateChangeQuoteInput(_SerdeShape):
 class CreateCapacityReservationDateChangeQuoteInputDict(TypedDict, total=False):
     """Dictionary form of `CreateCapacityReservationDateChangeQuoteInput`."""
 
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """The ID of the Capacity Reservation."""
-    new_start_date: Required[datetime]
+    new_start_date: datetime | None
     """
     The requested new start date for the Capacity Reservation, in the
     ISO8601 format in the UTC time zone (`YYYY-MM-DDThh:mm:ss.sssZ`). The
@@ -4857,7 +4894,7 @@ class CreateCapacityReservationFleetInputDict(TypedDict, total=False):
     - `dedicated` - The Capacity Reservations are created on single-tenant
       hardware that is dedicated to a single Amazon Web Services account.
     """
-    total_target_capacity: Required[int]
+    total_target_capacity: int | None
     """
     The total number of capacity units to be reserved by the Capacity
     Reservation Fleet. This value, together with the instance type weights
@@ -5140,7 +5177,7 @@ class CreateCapacityReservationInputDict(TypedDict, total=False):
     idempotency of the request. For more information, see [Ensure
     Idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
     """
-    instance_type: Required[str]
+    instance_type: str | None
     """
     The instance type for which to reserve capacity.
 
@@ -5152,7 +5189,7 @@ class CreateCapacityReservationInputDict(TypedDict, total=False):
     types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
     in the *Amazon EC2 User Guide*.
     """
-    instance_platform: Required[str]
+    instance_platform: str | None
     """The type of operating system for which to reserve capacity."""
     availability_zone: str | None
     """The Availability Zone in which to create the Capacity Reservation."""
@@ -5172,7 +5209,7 @@ class CreateCapacityReservationInputDict(TypedDict, total=False):
     - `dedicated` - The Capacity Reservation is created on single-tenant
       hardware that is dedicated to a single Amazon Web Services account.
     """
-    instance_count: Required[int]
+    instance_count: int | None
     """
     The number of instances for which to reserve capacity.
 
@@ -5358,7 +5395,7 @@ class CreateCarrierGatewayInput(_SerdeShape):
 class CreateCarrierGatewayInputDict(TypedDict, total=False):
     """Dictionary form of `CreateCarrierGatewayInput`."""
 
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC to associate with the carrier gateway."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to associate with the carrier gateway."""
@@ -5587,20 +5624,21 @@ class CreateClientVpnEndpointInputDict(TypedDict, total=False):
     endpoint has been created. Client CIDR range must have a size of at
     least /22 and must not be greater than /12.
     """
-    server_certificate_arn: Required[str]
+    server_certificate_arn: str | None
     """
     The ARN of the server certificate. For more information, see the
     [Certificate Manager User
     Guide](https://docs.aws.amazon.com/acm/latest/userguide/).
     """
-    authentication_options: Required[
+    authentication_options: (
         Sequence[ClientVpnAuthenticationRequest | ClientVpnAuthenticationRequestDict]
-    ]
+        | None
+    )
     """
     Information about the authentication method to be used to authenticate
     clients.
     """
-    connection_log_options: Required[ConnectionLogOptions | ConnectionLogOptionsDict]
+    connection_log_options: ConnectionLogOptions | ConnectionLogOptionsDict | None
     """
     Information about the client connection logging options.
 
@@ -5837,9 +5875,9 @@ class CreateClientVpnRouteInput(_SerdeShape):
 class CreateClientVpnRouteInputDict(TypedDict, total=False):
     """Dictionary form of `CreateClientVpnRouteInput`."""
 
-    client_vpn_endpoint_id: Required[str]
+    client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint to which to add the route."""
-    destination_cidr_block: Required[str]
+    destination_cidr_block: str | None
     """
     The IPv4 address range, in CIDR notation, of the route destination. For
     example:
@@ -5917,9 +5955,9 @@ class CreateCoipCidrInput(_SerdeShape):
 class CreateCoipCidrInputDict(TypedDict, total=False):
     """Dictionary form of `CreateCoipCidrInput`."""
 
-    cidr: Required[str]
+    cidr: str | None
     """A customer-owned IP address range to create."""
-    coip_pool_id: Required[str]
+    coip_pool_id: str | None
     """The ID of the address pool."""
     dry_run: bool | None
     """
@@ -5962,7 +6000,7 @@ class CreateCoipPoolInput(_SerdeShape):
 class CreateCoipPoolInputDict(TypedDict, total=False):
     """Dictionary form of `CreateCoipPoolInput`."""
 
-    local_gateway_route_table_id: Required[str]
+    local_gateway_route_table_id: str | None
     """The ID of the local gateway route table."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the CoIP address pool."""
@@ -6069,7 +6107,7 @@ class CreateCustomerGatewayInputDict(TypedDict, total=False):
     """
     certificate_arn: str | None
     """The Amazon Resource Name (ARN) for the customer gateway certificate."""
-    type: Required[str]
+    type: str | None
     """
     The type of VPN connection that this customer gateway supports
     (`ipsec.1`).
@@ -6303,9 +6341,9 @@ class CreateDelegateMacVolumeOwnershipTaskInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the Amazon EC2 Mac instance."""
-    mac_credentials: Required[str]
+    mac_credentials: str | None
     """
     Specifies the following credentials:
 
@@ -6367,9 +6405,9 @@ class CreateDhcpOptionsInput(_SerdeShape):
 class CreateDhcpOptionsInputDict(TypedDict, total=False):
     """Dictionary form of `CreateDhcpOptionsInput`."""
 
-    dhcp_configurations: Required[
-        Sequence[NewDhcpConfiguration | NewDhcpConfigurationDict]
-    ]
+    dhcp_configurations: (
+        Sequence[NewDhcpConfiguration | NewDhcpConfigurationDict] | None
+    )
     """A DHCP configuration option."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the DHCP option."""
@@ -6433,7 +6471,7 @@ class CreateEgressOnlyInternetGatewayInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC for which to create the egress-only internet gateway."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the egress-only internet gateway."""
@@ -6642,15 +6680,18 @@ class CreateFleetInputDict(TypedDict, total=False):
 
     Supported only for fleets of type `maintain`.
     """
-    launch_template_configs: Required[
+    launch_template_configs: (
         Sequence[
             FleetLaunchTemplateConfigRequest | FleetLaunchTemplateConfigRequestDict
         ]
-    ]
+        | None
+    )
     """The configuration for the EC2 Fleet."""
-    target_capacity_specification: Required[
-        TargetCapacitySpecificationRequest | TargetCapacitySpecificationRequestDict
-    ]
+    target_capacity_specification: (
+        TargetCapacitySpecificationRequest
+        | TargetCapacitySpecificationRequestDict
+        | None
+    )
     """The number of units to request."""
     terminate_instances_with_expiration: bool | None
     """
@@ -6955,7 +6996,7 @@ class CreateFlowLogsInputDict(TypedDict, total=False):
     This parameter is valid only if the destination type is
     `cloud-watch-logs`.
     """
-    resource_ids: Required[Sequence[str]]
+    resource_ids: Sequence[str] | None
     """
     The IDs of the resources to monitor. For example, if the resource type
     is `VPC`, specify the IDs of the VPCs.
@@ -6963,7 +7004,7 @@ class CreateFlowLogsInputDict(TypedDict, total=False):
     Constraints: Maximum of 25 for transit gateway resource types. Maximum
     of 300 for the other resource types.
     """
-    resource_type: Required[str]
+    resource_type: str | None
     """The type of resource to monitor."""
     traffic_type: str | None
     """
@@ -7109,7 +7150,7 @@ class CreateFpgaImageInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    input_storage_location: Required[StorageLocation | StorageLocationDict]
+    input_storage_location: StorageLocation | StorageLocationDict | None
     """
     The location of the encrypted design checkpoint in Amazon S3. The input
     must be a tarball.
@@ -7337,9 +7378,9 @@ class CreateImageInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
-    name: Required[str]
+    name: str | None
     """
     A name for the new image.
 
@@ -7440,7 +7481,7 @@ class CreateImageUsageReportInput(_SerdeShape):
 class CreateImageUsageReportInputDict(TypedDict, total=False):
     """Dictionary form of `CreateImageUsageReportInput`."""
 
-    image_id: Required[str]
+    image_id: str | None
     """The ID of the image to report on."""
     dry_run: bool | None
     """
@@ -7449,9 +7490,10 @@ class CreateImageUsageReportInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    resource_types: Required[
+    resource_types: (
         Sequence[ImageUsageResourceTypeRequest | ImageUsageResourceTypeRequestDict]
-    ]
+        | None
+    )
     """The resource types to include in the report."""
     account_ids: Sequence[str] | None
     """
@@ -7565,7 +7607,7 @@ class CreateInstanceConnectEndpointInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    subnet_id: Required[str]
+    subnet_id: str | None
     """
     The ID of the subnet in which to create the EC2 Instance Connect
     Endpoint.
@@ -7780,13 +7822,13 @@ class CreateInstanceExportTaskInputDict(TypedDict, total=False):
     A description for the conversion task or the resource being exported.
     The maximum length is 255 characters.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
-    target_environment: Required[str]
+    target_environment: str | None
     """The target virtualization environment."""
-    export_to_s3_task: Required[
-        ExportToS3TaskSpecification | ExportToS3TaskSpecificationDict
-    ]
+    export_to_s3_task: (
+        ExportToS3TaskSpecification | ExportToS3TaskSpecificationDict | None
+    )
     """The format and location for an export instance task."""
 
 @dataclass(kw_only=True)
@@ -7893,14 +7935,14 @@ class CreateInterruptibleCapacityReservationAllocationInput(_SerdeShape):
 class CreateInterruptibleCapacityReservationAllocationInputDict(TypedDict, total=False):
     """Dictionary form of `CreateInterruptibleCapacityReservationAllocationInput`."""
 
-    capacity_reservation_id: Required[str]
+    capacity_reservation_id: str | None
     """
     The ID of the source Capacity Reservation from which to create the
     interruptible Capacity Reservation. Your Capacity Reservation must be in
     active state with no end date set and have available capacity for
     allocation.
     """
-    instance_count: Required[int]
+    instance_count: int | None
     """
     The number of instances to allocate from your source reservation. You
     can only allocate available instances (also called unused capacity).
@@ -7998,7 +8040,7 @@ class CreateIpamExternalResourceVerificationTokenInputDict(TypedDict, total=Fals
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """The ID of the IPAM that will create the token."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """Token tags."""
@@ -8225,9 +8267,9 @@ class CreateIpamInternetRegistryAssociationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """The ID of the IPAM to associate with the internet registry."""
-    rir: Required[str]
+    rir: str | None
     """
     The internet registry to associate with. Possible values:
 
@@ -8241,7 +8283,7 @@ class CreateIpamInternetRegistryAssociationInputDict(TypedDict, total=False):
 
     - `nicbr` - NIC.br (Brazil).
     """
-    organization_handle: Required[str]
+    organization_handle: str | None
     """
     The organization handle at the internet registry (for example, a RIPE
     NCC organization ID or ARIN Org ID).
@@ -8330,7 +8372,7 @@ class CreateIpamPolicyInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """The ID of the IPAM for which you're creating the policy."""
 
 @dataclass(kw_only=True)
@@ -8497,7 +8539,7 @@ class CreateIpamPoolInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_scope_id: Required[str]
+    ipam_scope_id: str | None
     """The ID of the scope in which you would like to create the IPAM pool."""
     locale: str | None
     """
@@ -8523,7 +8565,7 @@ class CreateIpamPoolInputDict(TypedDict, total=False):
     """
     description: str | None
     """A description for the IPAM pool."""
-    address_family: Required[str]
+    address_family: str | None
     """
     The IP protocol assigned to this IPAM pool. You must choose either IPv4
     or IPv6 protocol for a pool.
@@ -8696,7 +8738,7 @@ class CreateIpamPrefixListResolverInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """
     The ID of the IPAM that will serve as the source of the IP address
     database for CIDR selection. The IPAM must be in the Advanced tier to
@@ -8707,7 +8749,7 @@ class CreateIpamPrefixListResolverInputDict(TypedDict, total=False):
     A description for the IPAM prefix list resolver to help you identify its
     purpose and configuration.
     """
-    address_family: Required[str]
+    address_family: str | None
     """
     The address family for the IPAM prefix list resolver. Valid values are
     `ipv4` and `ipv6`. You must create separate resolvers for IPv4 and IPv6
@@ -8829,12 +8871,12 @@ class CreateIpamPrefixListResolverTargetInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_prefix_list_resolver_id: Required[str]
+    ipam_prefix_list_resolver_id: str | None
     """
     The ID of the IPAM prefix list resolver that will manage the
     synchronization of CIDRs to the target prefix list.
     """
-    prefix_list_id: Required[str]
+    prefix_list_id: str | None
     """
     The ID of the managed prefix list that will be synchronized with CIDRs
     selected by the IPAM prefix list resolver. This prefix list becomes an
@@ -8846,7 +8888,7 @@ class CreateIpamPrefixListResolverTargetInputDict(TypedDict, total=False):
     based on the IPAM prefix list resolver's CIDR selection rules, and
     direct CIDR modifications are restricted.
     """
-    prefix_list_region: Required[str]
+    prefix_list_region: str | None
     """
     The Amazon Web Services Region where the prefix list is located. This is
     required when referencing a prefix list in a different Region.
@@ -8856,7 +8898,7 @@ class CreateIpamPrefixListResolverTargetInputDict(TypedDict, total=False):
     The specific version of the prefix list to target. If not specified, the
     resolver will target the latest version.
     """
-    track_latest_version: Required[bool]
+    track_latest_version: bool | None
     """
     Indicates whether the resolver target should automatically track the
     latest version of the prefix list. When enabled, the target will always
@@ -9023,11 +9065,11 @@ class CreateIpamRoutingPolicyRegistrationInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_internet_registry_association_id: Required[str]
+    ipam_internet_registry_association_id: str | None
     """The ID of the IPAM internet registry association."""
-    cidr: Required[str]
+    cidr: str | None
     """The IP address prefix in CIDR notation to authorize in the ROA."""
-    asns: Required[Sequence[str]]
+    asns: Sequence[str] | None
     """The Autonomous System Numbers (ASNs) authorized to originate the prefix."""
     permit_more_specific_announcements: bool | None
     """
@@ -9133,7 +9175,7 @@ class CreateIpamScopeInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    ipam_id: Required[str]
+    ipam_id: str | None
     """The ID of the IPAM for which you're creating this scope."""
     description: str | None
     """A description for the scope you're creating."""
@@ -9220,7 +9262,7 @@ class CreateKeyPairInput(_SerdeShape):
 class CreateKeyPairInputDict(TypedDict, total=False):
     """Dictionary form of `CreateKeyPairInput`."""
 
-    key_name: Required[str]
+    key_name: str | None
     """
     A unique name for the key pair.
 
@@ -9345,13 +9387,13 @@ class CreateLaunchTemplateInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    launch_template_name: Required[str]
+    launch_template_name: str | None
     """A name for the launch template."""
     version_description: str | None
     """A description for the first version of the launch template."""
-    launch_template_data: Required[
-        RequestLaunchTemplateData | RequestLaunchTemplateDataDict
-    ]
+    launch_template_data: (
+        RequestLaunchTemplateData | RequestLaunchTemplateDataDict | None
+    )
     """The information for the launch template."""
     operator: OperatorRequest | OperatorRequestDict | None
     """Reserved for internal use."""
@@ -9507,9 +9549,9 @@ class CreateLaunchTemplateVersionInputDict(TypedDict, total=False):
     """
     version_description: str | None
     """A description for the version of the launch template."""
-    launch_template_data: Required[
-        RequestLaunchTemplateData | RequestLaunchTemplateDataDict
-    ]
+    launch_template_data: (
+        RequestLaunchTemplateData | RequestLaunchTemplateDataDict | None
+    )
     """The information for the launch template."""
     resolve_alias: bool | None
     """
@@ -9579,7 +9621,7 @@ class CreateLocalGatewayRouteInputDict(TypedDict, total=False):
     The CIDR range used for destination matches. Routing decisions are based
     on the most specific match.
     """
-    local_gateway_route_table_id: Required[str]
+    local_gateway_route_table_id: str | None
     """The ID of the local gateway route table."""
     local_gateway_virtual_interface_group_id: str | None
     """The ID of the virtual interface group."""
@@ -9634,7 +9676,7 @@ class CreateLocalGatewayRouteTableInput(_SerdeShape):
 class CreateLocalGatewayRouteTableInputDict(TypedDict, total=False):
     """Dictionary form of `CreateLocalGatewayRouteTableInput`."""
 
-    local_gateway_id: Required[str]
+    local_gateway_id: str | None
     """The ID of the local gateway."""
     mode: str | None
     """The mode of the local gateway route table."""
@@ -9695,9 +9737,9 @@ class CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict(
 ):
     """Dictionary form of `CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput`."""
 
-    local_gateway_route_table_id: Required[str]
+    local_gateway_route_table_id: str | None
     """The ID of the local gateway route table."""
-    local_gateway_virtual_interface_group_id: Required[str]
+    local_gateway_virtual_interface_group_id: str | None
     """
     The ID of the local gateway route table virtual interface group
     association.
@@ -9759,9 +9801,9 @@ class CreateLocalGatewayRouteTableVpcAssociationInput(_SerdeShape):
 class CreateLocalGatewayRouteTableVpcAssociationInputDict(TypedDict, total=False):
     """Dictionary form of `CreateLocalGatewayRouteTableVpcAssociationInput`."""
 
-    local_gateway_route_table_id: Required[str]
+    local_gateway_route_table_id: str | None
     """The ID of the local gateway route table."""
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to assign to the local gateway route table VPC association."""
@@ -9821,7 +9863,7 @@ class CreateLocalGatewayVirtualInterfaceGroupInput(_SerdeShape):
 class CreateLocalGatewayVirtualInterfaceGroupInputDict(TypedDict, total=False):
     """Dictionary form of `CreateLocalGatewayVirtualInterfaceGroupInput`."""
 
-    local_gateway_id: Required[str]
+    local_gateway_id: str | None
     """The ID of the local gateway."""
     local_bgp_asn: int | None
     """
@@ -9908,24 +9950,24 @@ class CreateLocalGatewayVirtualInterfaceInput(_SerdeShape):
 class CreateLocalGatewayVirtualInterfaceInputDict(TypedDict, total=False):
     """Dictionary form of `CreateLocalGatewayVirtualInterfaceInput`."""
 
-    local_gateway_virtual_interface_group_id: Required[str]
+    local_gateway_virtual_interface_group_id: str | None
     """The ID of the local gateway virtual interface group."""
-    outpost_lag_id: Required[str]
+    outpost_lag_id: str | None
     """
     References the Link Aggregation Group (LAG) that connects the Outpost to
     on-premises network devices.
     """
-    vlan: Required[int]
+    vlan: int | None
     """
     The virtual local area network (VLAN) used for the local gateway virtual
     interface.
     """
-    local_address: Required[str]
+    local_address: str | None
     """
     The IP address assigned to the local gateway virtual interface on the
     Outpost side. Only IPv4 is supported.
     """
-    peer_address: Required[str]
+    peer_address: str | None
     """
     The peer IP address for the local gateway virtual interface. Only IPv4
     is supported.
@@ -10052,7 +10094,7 @@ class CreateMacSystemIntegrityProtectionModificationTaskInputDict(
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the Amazon EC2 Mac instance."""
     mac_credentials: str | None
     """
@@ -10091,7 +10133,7 @@ class CreateMacSystemIntegrityProtectionModificationTaskInputDict(
     settings. The individual settings you specify here override the overall
     SIP status you specify for **MacSystemIntegrityProtectionStatus**.
     """
-    mac_system_integrity_protection_status: Required[str]
+    mac_system_integrity_protection_status: str | None
     """
     Specifies the overall SIP status for the instance. To enable all SIP
     settings, specify `enabled`. To disable all SIP settings, specify
@@ -10168,7 +10210,7 @@ class CreateManagedPrefixListInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    prefix_list_name: Required[str]
+    prefix_list_name: str | None
     """
     A name for the prefix list.
 
@@ -10177,11 +10219,11 @@ class CreateManagedPrefixListInputDict(TypedDict, total=False):
     """
     entries: Sequence[AddPrefixListEntry | AddPrefixListEntryDict] | None
     """One or more entries for the prefix list."""
-    max_entries: Required[int]
+    max_entries: int | None
     """The maximum number of entries for the prefix list."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the prefix list during creation."""
-    address_family: Required[str]
+    address_family: str | None
     """
     The IP address type.
 
@@ -10248,7 +10290,7 @@ class CreateMetricCategoryInput(_SerdeShape):
 class CreateMetricCategoryInputDict(TypedDict, total=False):
     """Dictionary form of `CreateMetricCategoryInput`."""
 
-    metrics: Required[Sequence[str]]
+    metrics: Sequence[str] | None
     """
     The names of the metrics to include in the metric category.
 
@@ -10585,9 +10627,9 @@ class CreateNetworkAclEntryInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_acl_id: Required[str]
+    network_acl_id: str | None
     """The ID of the network ACL."""
-    rule_number: Required[int]
+    rule_number: int | None
     """
     The rule number for the entry (for example, 100). ACL entries are
     processed in ascending order by rule number.
@@ -10595,7 +10637,7 @@ class CreateNetworkAclEntryInputDict(TypedDict, total=False):
     Constraints: Positive integer from 1 to 32766. The range 32767 to 65535
     is reserved for internal use.
     """
-    protocol: Required[str]
+    protocol: str | None
     """
     The protocol number. A value of \"-1\" means all protocols. If you
     specify \"-1\" or a protocol number other than \"6\" (TCP), \"17\"
@@ -10606,9 +10648,9 @@ class CreateNetworkAclEntryInputDict(TypedDict, total=False):
     specify protocol \"58\" (ICMPv6) and specify an IPv6 CIDR block, you
     must specify an ICMP type and code.
     """
-    rule_action: Required[str]
+    rule_action: str | None
     """Indicates whether to allow or deny the traffic that matches the rule."""
-    egress: Required[bool]
+    egress: bool | None
     """
     Indicates whether this is an egress rule (rule is applied to traffic
     leaving the subnet).
@@ -10692,7 +10734,7 @@ class CreateNetworkAclInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
 
 @dataclass(kw_only=True)
@@ -10776,7 +10818,7 @@ class CreateNetworkingFlexCostAllocationPolicyInput(_SerdeShape):
 class CreateNetworkingFlexCostAllocationPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `CreateNetworkingFlexCostAllocationPolicyInput`."""
 
-    network_resource_type: Required[str]
+    network_resource_type: str | None
     """
     The type of network resource that the policy applies to. This parameter
     is required. Valid values are `natgw` (NAT gateway), `pcx` (Amazon VPC
@@ -10835,80 +10877,6 @@ class CreateNetworkingFlexCostAllocationPolicyInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class CreateNetworkingFlexCostAllocationPolicyOutput(_SerdeShape):
-    """Dataclass for CreateNetworkingFlexCostAllocationPolicyOutput structure."""
-
-    fca_policy_id: str | None = ...
-    """The ID of the flex cost allocation policy."""
-    fca_policy_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the flex cost allocation policy."""
-    created_at: datetime | None = ...
-    """The date and time when the policy was created."""
-    expected_effective_at: datetime | None = ...
-    """
-    The date and time when the policy is expected to apply to network
-    traffic.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreateNetworkInsightsAccessScopeInput(_SerdeShape):
-    """Dataclass for CreateNetworkInsightsAccessScopeInput structure."""
-
-    match_paths: list[AccessScopePathRequest] | None = ...
-    """The paths to match."""
-    exclude_paths: list[AccessScopePathRequest] | None = ...
-    """The paths to exclude."""
-    client_token: str | None = ...
-    """
-    Unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. For more information, see [How to ensure
-    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    tag_specifications: list[TagSpecification] | None = ...
-    """The tags to apply."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class CreateNetworkInsightsAccessScopeInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateNetworkInsightsAccessScopeInput`."""
-
-    match_paths: Sequence[AccessScopePathRequest | AccessScopePathRequestDict] | None
-    """The paths to match."""
-    exclude_paths: Sequence[AccessScopePathRequest | AccessScopePathRequestDict] | None
-    """The paths to exclude."""
-    client_token: str | None
-    """
-    Unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. For more information, see [How to ensure
-    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
-    """The tags to apply."""
     dry_run: bool | None
     """
     Checks whether you have the required permissions for the action, without

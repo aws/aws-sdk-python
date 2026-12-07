@@ -5,17 +5,18 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator, AsyncPaginator
+from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncDynamoDBConfig, Plugin
 from .retries import dynamodb_retry_plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -89,7 +90,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
+class AsyncDynamoDBClient(AsyncAwsClient[AsyncDynamoDBConfig]):
     """
     Amazon DynamoDB is a fully managed NoSQL database service that provides
     fast and predictable performance with seamless scalability. DynamoDB
@@ -113,7 +114,7 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
     Region, providing built-in high availability and data durability.
     """
 
-    _client_plugins = (aws_user_agent_plugin, dynamodb_retry_plugin, user_agent_plugin)
+    _client_plugins = (dynamodb_retry_plugin,)
 
     @_overload
     async def batch_execute_statement(
@@ -989,6 +990,81 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
         )
 
     @_overload
+    async def wait_until_bulk_operation_completed(
+        self,
+        request: _models.DescribeBulkOperationInput
+        | _models.DescribeBulkOperationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeBulkOperationOutput | None: ...
+
+    @_overload
+    async def wait_until_bulk_operation_completed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeBulkOperationInputDict],
+    ) -> _models.DescribeBulkOperationOutput | None:
+        """
+        Wait until a bulk operation is completed.
+
+        Polls `describe_bulk_operation` until the BulkOperationCompleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeBulkOperationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_bulk_operation_completed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeBulkOperationOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_BULK_OPERATION, args, kwargs),
+                _models.DESCRIBE_BULK_OPERATION,
+            ),
+            _models.DESCRIBE_BULK_OPERATION,
+            self.describe_bulk_operation,
+            "BulkOperationCompleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def describe_continuous_backups(
         self,
         request: _models.DescribeContinuousBackupsInput
@@ -1089,6 +1165,79 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
         )
 
     @_overload
+    async def wait_until_contributor_insights_enabled(
+        self,
+        request: _models.DescribeContributorInsightsInput
+        | _models.DescribeContributorInsightsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeContributorInsightsOutput | None: ...
+
+    @_overload
+    async def wait_until_contributor_insights_enabled(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeContributorInsightsInputDict],
+    ) -> _models.DescribeContributorInsightsOutput | None:
+        """
+        Polls `describe_contributor_insights` until the ContributorInsightsEnabled waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeContributorInsightsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_contributor_insights_enabled(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeContributorInsightsOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_CONTRIBUTOR_INSIGHTS, args, kwargs),
+                _models.DESCRIBE_CONTRIBUTOR_INSIGHTS,
+            ),
+            _models.DESCRIBE_CONTRIBUTOR_INSIGHTS,
+            self.describe_contributor_insights,
+            "ContributorInsightsEnabled",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def describe_endpoints(
         self,
         request: _models.DescribeEndpointsInput | _models.DescribeEndpointsInputDict,
@@ -1170,6 +1319,78 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
             _models.DESCRIBE_EXPORT,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_export_completed(
+        self,
+        request: _models.DescribeExportInput | _models.DescribeExportInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeExportOutput | None: ...
+
+    @_overload
+    async def wait_until_export_completed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeExportInputDict],
+    ) -> _models.DescribeExportOutput | None:
+        """
+        Polls `describe_export` until the ExportCompleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeExportOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_export_completed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeExportOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_EXPORT, args, kwargs),
+                _models.DESCRIBE_EXPORT,
+            ),
+            _models.DESCRIBE_EXPORT,
+            self.describe_export,
+            "ExportCompleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -1328,6 +1549,78 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
         )
 
     @_overload
+    async def wait_until_import_completed(
+        self,
+        request: _models.DescribeImportInput | _models.DescribeImportInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeImportOutput | None: ...
+
+    @_overload
+    async def wait_until_import_completed(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeImportInputDict],
+    ) -> _models.DescribeImportOutput | None:
+        """
+        Polls `describe_import` until the ImportCompleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeImportOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_import_completed(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeImportOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_IMPORT, args, kwargs),
+                _models.DESCRIBE_IMPORT,
+            ),
+            _models.DESCRIBE_IMPORT,
+            self.describe_import,
+            "ImportCompleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     async def describe_kinesis_streaming_destination(
         self,
         request: _models.DescribeKinesisStreamingDestinationInput
@@ -1369,6 +1662,81 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
             _models.DESCRIBE_KINESIS_STREAMING_DESTINATION,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_kinesis_streaming_destination_active(
+        self,
+        request: _models.DescribeKinesisStreamingDestinationInput
+        | _models.DescribeKinesisStreamingDestinationInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeKinesisStreamingDestinationOutput | None: ...
+
+    @_overload
+    async def wait_until_kinesis_streaming_destination_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeKinesisStreamingDestinationInputDict],
+    ) -> _models.DescribeKinesisStreamingDestinationOutput | None:
+        """
+        Polls `describe_kinesis_streaming_destination` until the KinesisStreamingDestinationActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeKinesisStreamingDestinationOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_kinesis_streaming_destination_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeKinesisStreamingDestinationOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(
+                    _models.DESCRIBE_KINESIS_STREAMING_DESTINATION, args, kwargs
+                ),
+                _models.DESCRIBE_KINESIS_STREAMING_DESTINATION,
+            ),
+            _models.DESCRIBE_KINESIS_STREAMING_DESTINATION,
+            self.describe_kinesis_streaming_destination,
+            "KinesisStreamingDestinationActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -1524,6 +1892,150 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
             _models.DESCRIBE_TABLE,
             [],
             plugins,
+        )
+
+    @_overload
+    async def wait_until_table_exists(
+        self,
+        request: _models.DescribeTableInput | _models.DescribeTableInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeTableOutput | None: ...
+
+    @_overload
+    async def wait_until_table_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeTableInputDict],
+    ) -> _models.DescribeTableOutput | None:
+        """
+        Polls `describe_table` until the TableExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeTableOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_table_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeTableOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TABLE, args, kwargs),
+                _models.DESCRIBE_TABLE,
+            ),
+            _models.DESCRIBE_TABLE,
+            self.describe_table,
+            "TableExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_table_not_exists(
+        self,
+        request: _models.DescribeTableInput | _models.DescribeTableInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeTableOutput | None: ...
+
+    @_overload
+    async def wait_until_table_not_exists(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeTableInputDict],
+    ) -> _models.DescribeTableOutput | None:
+        """
+        Polls `describe_table` until the TableNotExists waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 20.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 120.
+
+        Returns:
+            The matching `DescribeTableOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_table_not_exists(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeTableOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_TABLE, args, kwargs),
+                _models.DESCRIBE_TABLE,
+            ),
+            _models.DESCRIBE_TABLE,
+            self.describe_table,
+            "TableNotExists",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -2117,6 +2629,73 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
         )
 
     @_overload
+    def paginate_list_bulk_operations(
+        self,
+        request: _models.ListBulkOperationsInput | _models.ListBulkOperationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListBulkOperationsOutput, _models.BulkOperationSummary
+    ]: ...
+
+    @_overload
+    def paginate_list_bulk_operations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListBulkOperationsInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListBulkOperationsOutput, _models.BulkOperationSummary
+    ]:
+        """
+        Iterates the pages of the ListBulkOperations operation.
+
+        Takes the same request as `list_bulk_operations`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListBulkOperationsOutput` pages.
+        """
+
+    def paginate_list_bulk_operations(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListBulkOperationsOutput, _models.BulkOperationSummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_BULK_OPERATIONS, args, kwargs),
+                _models.LIST_BULK_OPERATIONS,
+            ),
+            self.list_bulk_operations,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("bulk_operations_summary_list",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_contributor_insights(
         self,
         request: _models.ListContributorInsightsInput
@@ -2160,6 +2739,67 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
         )
 
     @_overload
+    def paginate_list_contributor_insights(
+        self,
+        request: _models.ListContributorInsightsInput
+        | _models.ListContributorInsightsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.ListContributorInsightsOutput]: ...
+
+    @_overload
+    def paginate_list_contributor_insights(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListContributorInsightsInputDict],
+    ) -> AsyncPaginator[_models.ListContributorInsightsOutput]:
+        """
+        Iterates the pages of the ListContributorInsights operation.
+
+        Takes the same request as `list_contributor_insights`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListContributorInsightsOutput` pages.
+        """
+
+    def paginate_list_contributor_insights(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.ListContributorInsightsOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_CONTRIBUTOR_INSIGHTS, args, kwargs),
+                _models.LIST_CONTRIBUTOR_INSIGHTS,
+            ),
+            self.list_contributor_insights,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_exports(
         self,
         request: _models.ListExportsInput | _models.ListExportsInputDict,
@@ -2199,6 +2839,66 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
             _models.LIST_EXPORTS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_exports(
+        self,
+        request: _models.ListExportsInput | _models.ListExportsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.ListExportsOutput]: ...
+
+    @_overload
+    def paginate_list_exports(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListExportsInputDict],
+    ) -> AsyncPaginator[_models.ListExportsOutput]:
+        """
+        Iterates the pages of the ListExports operation.
+
+        Takes the same request as `list_exports`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListExportsOutput` pages.
+        """
+
+    def paginate_list_exports(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.ListExportsOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_EXPORTS, args, kwargs),
+                _models.LIST_EXPORTS,
+            ),
+            self.list_exports,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2299,6 +2999,66 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
         )
 
     @_overload
+    def paginate_list_imports(
+        self,
+        request: _models.ListImportsInput | _models.ListImportsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.ListImportsOutput]: ...
+
+    @_overload
+    def paginate_list_imports(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListImportsInputDict],
+    ) -> AsyncPaginator[_models.ListImportsOutput]:
+        """
+        Iterates the pages of the ListImports operation.
+
+        Takes the same request as `list_imports`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListImportsOutput` pages.
+        """
+
+    def paginate_list_imports(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.ListImportsOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_IMPORTS, args, kwargs),
+                _models.LIST_IMPORTS,
+            ),
+            self.list_imports,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_tables(
         self,
         request: _models.ListTablesInput | _models.ListTablesInputDict,
@@ -2339,6 +3099,67 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
             _models.LIST_TABLES,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_tables(
+        self,
+        request: _models.ListTablesInput | _models.ListTablesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ListTablesOutput, str]: ...
+
+    @_overload
+    def paginate_list_tables(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListTablesInputDict],
+    ) -> AsyncItemPaginator[_models.ListTablesOutput, str]:
+        """
+        Iterates the pages of the ListTables operation.
+
+        Takes the same request as `list_tables`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListTablesOutput` pages.
+        """
+
+    def paginate_list_tables(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ListTablesOutput, str]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_TABLES, args, kwargs),
+                _models.LIST_TABLES,
+            ),
+            self.list_tables,
+            plugins,
+            input_token="exclusive_start_table_name",
+            output_token=("last_evaluated_table_name",),
+            items=("table_names",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -2618,6 +3439,66 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
         )
 
     @_overload
+    def paginate_query(
+        self,
+        request: _models.QueryInput | _models.QueryInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.QueryOutput, dict[str, _models.AttributeValue]]: ...
+
+    @_overload
+    def paginate_query(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.QueryInputDict],
+    ) -> AsyncItemPaginator[_models.QueryOutput, dict[str, _models.AttributeValue]]:
+        """
+        Iterates the pages of the Query operation.
+
+        Takes the same request as `query`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `QueryOutput` pages.
+        """
+
+    def paginate_query(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.QueryOutput, dict[str, _models.AttributeValue]]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.QUERY, args, kwargs), _models.QUERY
+            ),
+            self.query,
+            plugins,
+            input_token="exclusive_start_key",
+            output_token=("last_evaluated_key",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def restore_table_from_backup(
         self,
         request: _models.RestoreTableFromBackupInput
@@ -2844,6 +3725,66 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
     ) -> ScanOutput:
         return await self._invoke(
             self._select_input(_models.SCAN, args, kwargs), _models.SCAN, [], plugins
+        )
+
+    @_overload
+    def paginate_scan(
+        self,
+        request: _models.ScanInput | _models.ScanInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[_models.ScanOutput, dict[str, _models.AttributeValue]]: ...
+
+    @_overload
+    def paginate_scan(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ScanInputDict],
+    ) -> AsyncItemPaginator[_models.ScanOutput, dict[str, _models.AttributeValue]]:
+        """
+        Iterates the pages of the Scan operation.
+
+        Takes the same request as `scan`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ScanOutput` pages.
+        """
+
+    def paginate_scan(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[_models.ScanOutput, dict[str, _models.AttributeValue]]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.SCAN, args, kwargs), _models.SCAN
+            ),
+            self.scan,
+            plugins,
+            input_token="exclusive_start_key",
+            output_token=("last_evaluated_key",),
+            items=("items",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -3757,13 +4698,7 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
 
     async def _post_setup(self, config: AsyncDynamoDBConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -3771,3 +4706,18 @@ class AsyncDynamoDBClient(AsyncClient[AsyncDynamoDBConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncDynamoDBConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "DynamoDB"
+    _sdk_version = __version__

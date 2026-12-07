@@ -1,0 +1,4 @@
+{
+  "type": "api-change",
+  "description": "Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups."
+}

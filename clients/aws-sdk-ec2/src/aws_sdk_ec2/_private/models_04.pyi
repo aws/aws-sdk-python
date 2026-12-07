@@ -3,7 +3,7 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Required, TypedDict
+from typing import TypedDict
 
 from smithy_core.response import ResponseMetadata
 
@@ -11,17 +11,32 @@ from ..models import (
     ActiveInstance,
     AttributeBooleanValue,
     AttributeValue,
+    BlockDeviceMapping,
     Byoasn,
     CreateVolumePermission,
     Ec2InstanceConnectEndpoint,
     EnclaveOptions,
+    ExportTask,
+    FastLaunchLaunchTemplateSpecificationResponse,
+    FastLaunchSnapshotConfigurationResponse,
     Filter,
     FilterDict,
+    FleetData,
     FlexCostAllocationPolicyAssociationDescription,
     FlexCostAllocationPolicyDescription,
+    FlowLog,
+    FpgaImage,
+    FpgaImageAttribute,
     GroupIdentifier,
     HistoryRecord,
+    HistoryRecordEntry,
+    Host,
+    HostOffering,
+    HostReservation,
+    IamInstanceProfileAssociation,
+    IdFormat,
     Image,
+    ImageReference,
     ImageUsageReport,
     ImageUsageReportEntry,
     ImportImageTask,
@@ -49,7 +64,9 @@ from ..models import (
     IpamScope,
     Ipv6Pool,
     KeyPairInfo,
+    LaunchPermission,
     LaunchTemplate,
+    LaunchTemplateAndOverridesResponse,
     LaunchTemplateVersion,
     LocalGateway,
     LocalGatewayRouteTable,
@@ -86,6 +103,8 @@ from ..models import (
     ReservedInstancesListing,
     ReservedInstancesModification,
     ReservedInstancesOffering,
+    ResourceTypeRequest,
+    ResourceTypeRequestDict,
     RouteServer,
     RouteServerEndpoint,
     RouteServerPeer,
@@ -96,6 +115,9 @@ from ..models import (
     ScheduledInstanceRecurrenceRequestDict,
     SecondaryInterface,
     SecondaryNetwork,
+    SecondaryNetworkAcl,
+    SecondaryNetworkAclAssociation,
+    SecondaryNetworkAclEntry,
     SecondarySubnet,
     SecurityGroup,
     SecurityGroupReference,
@@ -120,31 +142,2257 @@ from ..models import (
     TrafficMirrorFilterRule,
     TrafficMirrorSession,
     TrafficMirrorTarget,
-    TransitGateway,
     TransitGatewayAttachment,
     TransitGatewayConnect,
     TransitGatewayConnectPeer,
-    TransitGatewayMeteringPolicy,
-    TransitGatewayMulticastDomain,
-    TransitGatewayNetworkFunctionAttachment,
-    TransitGatewayPeeringAttachment,
-    TransitGatewayPolicyTable,
-    TransitGatewayRouteTable,
-    TransitGatewayRouteTableAnnouncement,
-    TransitGatewayVpcAttachment,
-    TrunkInterfaceAssociation,
-    VerifiedAccessEndpoint,
-    VerifiedAccessGroup,
-    VerifiedAccessInstance,
-    VerifiedAccessInstanceLoggingConfiguration,
-    VerifiedAccessTrustProvider,
-    Volume,
-    VolumeModification,
-    VolumeStatusItem,
-    VpcBlockPublicAccessExclusion,
-    VpcBlockPublicAccessOptions,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class DescribeExportTasksOutput(_SerdeShape):
+    """Dataclass for DescribeExportTasksOutput structure."""
+
+    export_tasks: list[ExportTask] | None = ...
+    """Information about the export tasks."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFastLaunchImagesInput(_SerdeShape):
+    """Dataclass for DescribeFastLaunchImagesInput structure."""
+
+    image_ids: list[str] | None = ...
+    """Specify one or more Windows AMI image IDs for the request."""
+    filters: list[Filter] | None = ...
+    """
+    Use the following filters to streamline results.
+
+    - `resource-type` - The resource type for pre-provisioning.
+
+    - `owner-id` - The owner ID for the pre-provisioning resource.
+
+    - `state` - The current state of fast launching for the Windows AMI.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class DescribeFastLaunchImagesInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeFastLaunchImagesInput`."""
+
+    image_ids: Sequence[str] | None
+    """Specify one or more Windows AMI image IDs for the request."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    Use the following filters to streamline results.
+
+    - `resource-type` - The resource type for pre-provisioning.
+
+    - `owner-id` - The owner ID for the pre-provisioning resource.
+
+    - `state` - The current state of fast launching for the Windows AMI.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFastLaunchImagesOutput(_SerdeShape):
+    """Dataclass for DescribeFastLaunchImagesOutput structure."""
+
+    fast_launch_images: list[DescribeFastLaunchImagesSuccessItem] | None = ...
+    """
+    A collection of details about the fast-launch enabled Windows images
+    that meet the requested criteria.
+    """
+    next_token: str | None = ...
+    """
+    The token to include in another request to get the next page of items.
+    This value is `null` when there are no more items to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFastLaunchImagesSuccessItem(_SerdeShape):
+    """
+    Describe details about a Windows image with Windows fast launch enabled
+    that meets the requested criteria. Criteria are defined by the
+    `DescribeFastLaunchImages` action filters.
+    """
+
+    image_id: str | None = ...
+    """The image ID that identifies the Windows fast launch enabled image."""
+    resource_type: str | None = ...
+    """
+    The resource type that Amazon EC2 uses for pre-provisioning the Windows
+    AMI. Supported values include: `snapshot`.
+    """
+    snapshot_configuration: FastLaunchSnapshotConfigurationResponse | None = ...
+    """
+    A group of parameters that are used for pre-provisioning the associated
+    Windows AMI using snapshots.
+    """
+    launch_template: FastLaunchLaunchTemplateSpecificationResponse | None = ...
+    """
+    The launch template that the Windows fast launch enabled AMI uses when
+    it launches Windows instances from pre-provisioned snapshots.
+    """
+    max_parallel_launches: int | None = ...
+    """
+    The maximum number of instances that Amazon EC2 can launch at the same
+    time to create pre-provisioned snapshots for Windows fast launch.
+    """
+    owner_id: str | None = ...
+    """The owner ID for the Windows fast launch enabled AMI."""
+    state: str | None = ...
+    """The current state of Windows fast launch for the specified Windows AMI."""
+    state_transition_reason: str | None = ...
+    """
+    The reason that Windows fast launch for the AMI changed to the current
+    state.
+    """
+    state_transition_time: datetime | None = ...
+    """
+    The time that Windows fast launch for the AMI changed to the current
+    state.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFastSnapshotRestoresInput(_SerdeShape):
+    """Dataclass for DescribeFastSnapshotRestoresInput structure."""
+
+    filters: list[Filter] | None = ...
+    """
+    The filters. The possible values are:
+
+    - `availability-zone`: The Availability Zone of the snapshot. For
+      example, `us-east-2a`.
+
+    - `availability-zone-id`: The ID of the Availability Zone of the
+      snapshot. For example, `use2-az1`.
+
+    - `owner-id`: The ID of the Amazon Web Services account that enabled
+      fast snapshot restore on the snapshot.
+
+    - `snapshot-id`: The ID of the snapshot.
+
+    - `state`: The state of fast snapshot restores for the snapshot
+      (`enabling` | `optimizing` | `enabled` | `disabling` |
+      `disabled`).
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class DescribeFastSnapshotRestoresInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeFastSnapshotRestoresInput`."""
+
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters. The possible values are:
+
+    - `availability-zone`: The Availability Zone of the snapshot. For
+      example, `us-east-2a`.
+
+    - `availability-zone-id`: The ID of the Availability Zone of the
+      snapshot. For example, `use2-az1`.
+
+    - `owner-id`: The ID of the Amazon Web Services account that enabled
+      fast snapshot restore on the snapshot.
+
+    - `snapshot-id`: The ID of the snapshot.
+
+    - `state`: The state of fast snapshot restores for the snapshot
+      (`enabling` | `optimizing` | `enabled` | `disabling` |
+      `disabled`).
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFastSnapshotRestoresOutput(_SerdeShape):
+    """Dataclass for DescribeFastSnapshotRestoresOutput structure."""
+
+    fast_snapshot_restores: list[DescribeFastSnapshotRestoreSuccessItem] | None = ...
+    """Information about the state of fast snapshot restores."""
+    next_token: str | None = ...
+    """
+    The token to include in another request to get the next page of items.
+    This value is `null` when there are no more items to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFastSnapshotRestoreSuccessItem(_SerdeShape):
+    """Describes fast snapshot restores for a snapshot."""
+
+    snapshot_id: str | None = ...
+    """The ID of the snapshot."""
+    availability_zone: str | None = ...
+    """The Availability Zone."""
+    availability_zone_id: str | None = ...
+    """The ID of the Availability Zone."""
+    state: str | None = ...
+    """The state of fast snapshot restores."""
+    state_transition_reason: str | None = ...
+    """
+    The reason for the state transition. The possible values are as follows:
+
+    - `Client.UserInitiated` - The state successfully transitioned to
+      `enabling` or `disabling`.
+
+    - `Client.UserInitiated - Lifecycle state transition` - The state
+      successfully transitioned to `optimizing`, `enabled`, or `disabled`.
+    """
+    owner_id: str | None = ...
+    """
+    The ID of the Amazon Web Services account that enabled fast snapshot
+    restores on the snapshot.
+    """
+    owner_alias: str | None = ...
+    """
+    The Amazon Web Services owner alias that enabled fast snapshot restores
+    on the snapshot. This is intended for future use.
+    """
+    enabling_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `enabling` state."""
+    optimizing_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `optimizing` state."""
+    enabled_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `enabled` state."""
+    disabling_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `disabling` state."""
+    disabled_time: datetime | None = ...
+    """The time at which fast snapshot restores entered the `disabled` state."""
+
+@dataclass(kw_only=True)
+class DescribeFleetError(_SerdeShape):
+    """Describes the instances that could not be launched by the fleet."""
+
+    launch_template_and_overrides: LaunchTemplateAndOverridesResponse | None = ...
+    """
+    The launch templates and overrides that were used for launching the
+    instances. The values that you specify in the Overrides replace the
+    values in the launch template.
+    """
+    lifecycle: str | None = ...
+    """
+    Indicates if the instance that could not be launched was a Spot,
+    On-Demand, Capacity Block for ML, or interruptible Capacity Reservation
+    instance. If you are using `ReservedCapacityOptions` with
+    `on-demand-capacity-reservation` in the `ReservationTypes` list, the
+    value can also be `on-demand-capacity-reservation`.
+    """
+    error_code: str | None = ...
+    """
+    The error code that indicates why the instance could not be launched.
+    For more information about error codes, see [Error
+    codes](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html).
+    """
+    error_message: str | None = ...
+    """
+    The error message that describes why the instance could not be launched.
+    For more information about error messages, see [Error
+    codes](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html).
+    """
+
+@dataclass(kw_only=True)
+class DescribeFleetHistoryInput(_SerdeShape):
+    """Dataclass for DescribeFleetHistoryInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    event_type: str | None = ...
+    """The type of events to describe. By default, all events are described."""
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    fleet_id: str | None = ...
+    """The ID of the EC2 Fleet."""
+    start_time: datetime | None = ...
+    """
+    The start date and time for the events, in UTC format (for example,
+    *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z).
+    """
+
+class DescribeFleetHistoryInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeFleetHistoryInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    event_type: str | None
+    """The type of events to describe. By default, all events are described."""
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    fleet_id: str | None
+    """The ID of the EC2 Fleet."""
+    start_time: datetime | None
+    """
+    The start date and time for the events, in UTC format (for example,
+    *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z).
+    """
+
+@dataclass(kw_only=True)
+class DescribeFleetHistoryOutput(_SerdeShape):
+    """Dataclass for DescribeFleetHistoryOutput structure."""
+
+    history_records: list[HistoryRecordEntry] | None = ...
+    """Information about the events in the history of the EC2 Fleet."""
+    last_evaluated_time: datetime | None = ...
+    """
+    The last date and time for the events, in UTC format (for example,
+    *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z). All records up to this time were
+    retrieved.
+
+    If `nextToken` indicates that there are more items, this value is not
+    present.
+    """
+    next_token: str | None = ...
+    """
+    The token to include in another request to get the next page of items.
+    This value is `null` when there are no more items to return.
+    """
+    fleet_id: str | None = ...
+    """The ID of the EC Fleet."""
+    start_time: datetime | None = ...
+    """
+    The start date and time for the events, in UTC format (for example,
+    *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z).
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFleetInstancesInput(_SerdeShape):
+    """Dataclass for DescribeFleetInstancesInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    fleet_id: str | None = ...
+    """The ID of the EC2 Fleet."""
+    filters: list[Filter] | None = ...
+    """
+    The filters.
+
+    - `instance-type` - The instance type.
+    """
+
+class DescribeFleetInstancesInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeFleetInstancesInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    fleet_id: str | None
+    """The ID of the EC2 Fleet."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters.
+
+    - `instance-type` - The instance type.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFleetInstancesOutput(_SerdeShape):
+    """Dataclass for DescribeFleetInstancesOutput structure."""
+
+    active_instances: list[ActiveInstance] | None = ...
+    """
+    The running instances. This list is refreshed periodically and might be
+    out of date.
+    """
+    next_token: str | None = ...
+    """
+    The token to include in another request to get the next page of items.
+    This value is `null` when there are no more items to return.
+    """
+    fleet_id: str | None = ...
+    """The ID of the EC2 Fleet."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFleetsInput(_SerdeShape):
+    """Dataclass for DescribeFleetsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    fleet_ids: list[str] | None = ...
+    """
+    The IDs of the EC2 Fleets.
+
+    Note:
+        If a fleet is of type `instant`, you must specify the fleet ID,
+        otherwise it does not appear in the response.
+    """
+    filters: list[Filter] | None = ...
+    """
+    The filters.
+
+    - `activity-status` - The progress of the EC2 Fleet ( `error` |
+      `pending-fulfillment` | `pending-termination` | `fulfilled`).
+
+    - `excess-capacity-termination-policy` - Indicates whether to terminate
+      running instances if the target capacity is decreased below the
+      current EC2 Fleet size (`true` | `false`).
+
+    - `fleet-state` - The state of the EC2 Fleet (`submitted` | `active` |
+      `deleted` | `failed` | `deleted-running` | `deleted-terminating` |
+      `modifying`).
+
+    - `replace-unhealthy-instances` - Indicates whether EC2 Fleet should
+      replace unhealthy instances (`true` | `false`).
+
+    - `type` - The type of request (`instant` | `request` | `maintain`).
+    """
+
+class DescribeFleetsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeFleetsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    fleet_ids: Sequence[str] | None
+    """
+    The IDs of the EC2 Fleets.
+
+    Note:
+        If a fleet is of type `instant`, you must specify the fleet ID,
+        otherwise it does not appear in the response.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters.
+
+    - `activity-status` - The progress of the EC2 Fleet ( `error` |
+      `pending-fulfillment` | `pending-termination` | `fulfilled`).
+
+    - `excess-capacity-termination-policy` - Indicates whether to terminate
+      running instances if the target capacity is decreased below the
+      current EC2 Fleet size (`true` | `false`).
+
+    - `fleet-state` - The state of the EC2 Fleet (`submitted` | `active` |
+      `deleted` | `failed` | `deleted-running` | `deleted-terminating` |
+      `modifying`).
+
+    - `replace-unhealthy-instances` - Indicates whether EC2 Fleet should
+      replace unhealthy instances (`true` | `false`).
+
+    - `type` - The type of request (`instant` | `request` | `maintain`).
+    """
+
+@dataclass(kw_only=True)
+class DescribeFleetsInstances(_SerdeShape):
+    """Describes the instances that were launched by the fleet."""
+
+    launch_template_and_overrides: LaunchTemplateAndOverridesResponse | None = ...
+    """
+    The launch templates and overrides that were used for launching the
+    instances. The values that you specify in the Overrides replace the
+    values in the launch template.
+    """
+    lifecycle: str | None = ...
+    """
+    Indicates if the instance that was launched is a Spot, On-Demand,
+    Capacity Block for ML, or interruptible Capacity Reservation instance.
+    """
+    instance_ids: list[str] | None = ...
+    """The IDs of the instances."""
+    instance_type: str | None = ...
+    """The instance type."""
+    platform: str | None = ...
+    """
+    The value is `windows` for Windows instances in an EC2 Fleet. Otherwise,
+    the value is blank.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFleetsOutput(_SerdeShape):
+    """Dataclass for DescribeFleetsOutput structure."""
+
+    next_token: str | None = ...
+    """
+    The token to include in another request to get the next page of items.
+    This value is `null` when there are no more items to return.
+    """
+    fleets: list[FleetData] | None = ...
+    """Information about the EC2 Fleets."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFlowLogsInput(_SerdeShape):
+    """Dataclass for DescribeFlowLogsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filter: list[Filter] | None = ...
+    """
+    One or more filters.
+
+    - `deliver-log-status` - The status of the logs delivery (`SUCCESS` |
+      `FAILED`).
+
+    - `log-destination-type` - The type of destination for the flow log data
+      (`cloud-watch-logs` | `s3` | `kinesis-data-firehose`).
+
+    - `flow-log-id` - The ID of the flow log.
+
+    - `log-group-name` - The name of the log group.
+
+    - `resource-id` - The ID of the VPC, subnet, or network interface.
+
+    - `traffic-type` - The type of traffic (`ACCEPT` | `REJECT` | `ALL`).
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    """
+    flow_log_ids: list[str] | None = ...
+    """
+    One or more flow log IDs.
+
+    Constraint: Maximum of 1000 flow log IDs.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """
+    The token to request the next page of items. Pagination continues from
+    the end of the items returned by the previous request.
+    """
+
+class DescribeFlowLogsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeFlowLogsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filter: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters.
+
+    - `deliver-log-status` - The status of the logs delivery (`SUCCESS` |
+      `FAILED`).
+
+    - `log-destination-type` - The type of destination for the flow log data
+      (`cloud-watch-logs` | `s3` | `kinesis-data-firehose`).
+
+    - `flow-log-id` - The ID of the flow log.
+
+    - `log-group-name` - The name of the log group.
+
+    - `resource-id` - The ID of the VPC, subnet, or network interface.
+
+    - `traffic-type` - The type of traffic (`ACCEPT` | `REJECT` | `ALL`).
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    """
+    flow_log_ids: Sequence[str] | None
+    """
+    One or more flow log IDs.
+
+    Constraint: Maximum of 1000 flow log IDs.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """
+    The token to request the next page of items. Pagination continues from
+    the end of the items returned by the previous request.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFlowLogsOutput(_SerdeShape):
+    """Dataclass for DescribeFlowLogsOutput structure."""
+
+    flow_logs: list[FlowLog] | None = ...
+    """Information about the flow logs."""
+    next_token: str | None = ...
+    """
+    The token to request the next page of items. This value is `null` when
+    there are no more items to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFpgaImageAttributeInput(_SerdeShape):
+    """Dataclass for DescribeFpgaImageAttributeInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    fpga_image_id: str | None = ...
+    """The ID of the AFI."""
+    attribute: str | None = ...
+    """The AFI attribute."""
+
+class DescribeFpgaImageAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeFpgaImageAttributeInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    fpga_image_id: str | None
+    """The ID of the AFI."""
+    attribute: str | None
+    """The AFI attribute."""
+
+@dataclass(kw_only=True)
+class DescribeFpgaImageAttributeOutput(_SerdeShape):
+    """Dataclass for DescribeFpgaImageAttributeOutput structure."""
+
+    fpga_image_attribute: FpgaImageAttribute | None = ...
+    """Information about the attribute."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeFpgaImagesInput(_SerdeShape):
+    """Dataclass for DescribeFpgaImagesInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    fpga_image_ids: list[str] | None = ...
+    """The AFI IDs."""
+    owners: list[str] | None = ...
+    """
+    Filters the AFI by owner. Specify an Amazon Web Services account ID,
+    `self` (owner is the sender of the request), or an Amazon Web Services
+    owner alias (valid values are `amazon` | `aws-marketplace`).
+    """
+    filters: list[Filter] | None = ...
+    """
+    The filters.
+
+    - `create-time` - The creation time of the AFI.
+
+    - `fpga-image-id` - The FPGA image identifier (AFI ID).
+
+    - `fpga-image-global-id` - The global FPGA image identifier (AGFI ID).
+
+    - `name` - The name of the AFI.
+
+    - `owner-id` - The Amazon Web Services account ID of the AFI owner.
+
+    - `product-code` - The product code.
+
+    - `shell-version` - The version of the Amazon Web Services Shell that
+      was used to create the bitstream.
+
+    - `state` - The state of the AFI (`pending` | `failed` | `available`
+      | `unavailable`).
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+
+    - `update-time` - The time of the most recent update.
+    """
+    next_token: str | None = ...
+    """The token to retrieve the next page of results."""
+    max_results: int | None = ...
+    """The maximum number of results to return in a single call."""
+
+class DescribeFpgaImagesInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeFpgaImagesInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    fpga_image_ids: Sequence[str] | None
+    """The AFI IDs."""
+    owners: Sequence[str] | None
+    """
+    Filters the AFI by owner. Specify an Amazon Web Services account ID,
+    `self` (owner is the sender of the request), or an Amazon Web Services
+    owner alias (valid values are `amazon` | `aws-marketplace`).
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters.
+
+    - `create-time` - The creation time of the AFI.
+
+    - `fpga-image-id` - The FPGA image identifier (AFI ID).
+
+    - `fpga-image-global-id` - The global FPGA image identifier (AGFI ID).
+
+    - `name` - The name of the AFI.
+
+    - `owner-id` - The Amazon Web Services account ID of the AFI owner.
+
+    - `product-code` - The product code.
+
+    - `shell-version` - The version of the Amazon Web Services Shell that
+      was used to create the bitstream.
+
+    - `state` - The state of the AFI (`pending` | `failed` | `available`
+      | `unavailable`).
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+
+    - `update-time` - The time of the most recent update.
+    """
+    next_token: str | None
+    """The token to retrieve the next page of results."""
+    max_results: int | None
+    """The maximum number of results to return in a single call."""
+
+@dataclass(kw_only=True)
+class DescribeFpgaImagesOutput(_SerdeShape):
+    """Dataclass for DescribeFpgaImagesOutput structure."""
+
+    fpga_images: list[FpgaImage] | None = ...
+    """Information about the FPGA images."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeHostReservationOfferingsInput(_SerdeShape):
+    """Dataclass for DescribeHostReservationOfferingsInput structure."""
+
+    filter: list[Filter] | None = ...
+    """
+    The filters.
+
+    - `instance-family` - The instance family of the offering (for example,
+      `m4`).
+
+    - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront`
+      | `AllUpfront`).
+    """
+    max_duration: int | None = ...
+    """
+    This is the maximum duration of the reservation to purchase, specified
+    in seconds. Reservations are available in one-year and three-year terms.
+    The number of seconds specified must be the number of seconds in a year
+    (365x24x60x60) times one of the supported durations (1 or 3). For
+    example, specify 94608000 for three years.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return for the request in a single
+    page. The remaining results can be seen by sending another request with
+    the returned `nextToken` value. This value can be between 5 and 500. If
+    `maxResults` is given a larger value than 500, you receive an error.
+    """
+    min_duration: int | None = ...
+    """
+    This is the minimum duration of the reservation you'd like to purchase,
+    specified in seconds. Reservations are available in one-year and
+    three-year terms. The number of seconds specified must be the number of
+    seconds in a year (365x24x60x60) times one of the supported durations (1
+    or 3). For example, specify 31536000 for one year.
+    """
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    offering_id: str | None = ...
+    """The ID of the reservation offering."""
+
+class DescribeHostReservationOfferingsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeHostReservationOfferingsInput`."""
+
+    filter: Sequence[Filter | FilterDict] | None
+    """
+    The filters.
+
+    - `instance-family` - The instance family of the offering (for example,
+      `m4`).
+
+    - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront`
+      | `AllUpfront`).
+    """
+    max_duration: int | None
+    """
+    This is the maximum duration of the reservation to purchase, specified
+    in seconds. Reservations are available in one-year and three-year terms.
+    The number of seconds specified must be the number of seconds in a year
+    (365x24x60x60) times one of the supported durations (1 or 3). For
+    example, specify 94608000 for three years.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return for the request in a single
+    page. The remaining results can be seen by sending another request with
+    the returned `nextToken` value. This value can be between 5 and 500. If
+    `maxResults` is given a larger value than 500, you receive an error.
+    """
+    min_duration: int | None
+    """
+    This is the minimum duration of the reservation you'd like to purchase,
+    specified in seconds. Reservations are available in one-year and
+    three-year terms. The number of seconds specified must be the number of
+    seconds in a year (365x24x60x60) times one of the supported durations (1
+    or 3). For example, specify 31536000 for one year.
+    """
+    next_token: str | None
+    """The token to use to retrieve the next page of results."""
+    offering_id: str | None
+    """The ID of the reservation offering."""
+
+@dataclass(kw_only=True)
+class DescribeHostReservationOfferingsOutput(_SerdeShape):
+    """Dataclass for DescribeHostReservationOfferingsOutput structure."""
+
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    offering_set: list[HostOffering] | None = ...
+    """Information about the offerings."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeHostReservationsInput(_SerdeShape):
+    """Dataclass for DescribeHostReservationsInput structure."""
+
+    filter: list[Filter] | None = ...
+    """
+    The filters.
+
+    - `instance-family` - The instance family (for example, `m4`).
+
+    - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront`
+      | `AllUpfront`).
+
+    - `state` - The state of the reservation (`payment-pending` |
+      `payment-failed` | `active` | `retired`).
+
+    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    """
+    host_reservation_id_set: list[str] | None = ...
+    """The host reservation IDs."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return for the request in a single
+    page. The remaining results can be seen by sending another request with
+    the returned `nextToken` value. This value can be between 5 and 500. If
+    `maxResults` is given a larger value than 500, you receive an error.
+    """
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+
+class DescribeHostReservationsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeHostReservationsInput`."""
+
+    filter: Sequence[Filter | FilterDict] | None
+    """
+    The filters.
+
+    - `instance-family` - The instance family (for example, `m4`).
+
+    - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront`
+      | `AllUpfront`).
+
+    - `state` - The state of the reservation (`payment-pending` |
+      `payment-failed` | `active` | `retired`).
+
+    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    """
+    host_reservation_id_set: Sequence[str] | None
+    """The host reservation IDs."""
+    max_results: int | None
+    """
+    The maximum number of results to return for the request in a single
+    page. The remaining results can be seen by sending another request with
+    the returned `nextToken` value. This value can be between 5 and 500. If
+    `maxResults` is given a larger value than 500, you receive an error.
+    """
+    next_token: str | None
+    """The token to use to retrieve the next page of results."""
+
+@dataclass(kw_only=True)
+class DescribeHostReservationsOutput(_SerdeShape):
+    """Dataclass for DescribeHostReservationsOutput structure."""
+
+    host_reservation_set: list[HostReservation] | None = ...
+    """Details about the reservation's configuration."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeHostsInput(_SerdeShape):
+    """Dataclass for DescribeHostsInput structure."""
+
+    host_ids: list[str] | None = ...
+    """
+    The IDs of the Dedicated Hosts. The IDs are used for targeted instance
+    launches.
+    """
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return for the request in a single
+    page. The remaining results can be seen by sending another request with
+    the returned `nextToken` value. This value can be between 5 and 500. If
+    `maxResults` is given a larger value than 500, you receive an error.
+
+    You cannot specify this parameter and the host IDs parameter in the same
+    request.
+    """
+    filter: list[Filter] | None = ...
+    """
+    The filters.
+
+    - `auto-placement` - Whether auto-placement is enabled or disabled (`on`
+      | `off`).
+
+    - `availability-zone` - The Availability Zone of the host.
+
+    - `client-token` - The idempotency token that you provided when you
+      allocated the host.
+
+    - `host-reservation-id` - The ID of the reservation assigned to this
+      host.
+
+    - `instance-type` - The instance type size that the Dedicated Host is
+      configured to support.
+
+    - `state` - The allocation state of the Dedicated Host (`available` |
+      `under-assessment` | `permanent-failure` | `released` |
+      `released-permanent-failure`).
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    """
+
+class DescribeHostsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeHostsInput`."""
+
+    host_ids: Sequence[str] | None
+    """
+    The IDs of the Dedicated Hosts. The IDs are used for targeted instance
+    launches.
+    """
+    next_token: str | None
+    """The token to use to retrieve the next page of results."""
+    max_results: int | None
+    """
+    The maximum number of results to return for the request in a single
+    page. The remaining results can be seen by sending another request with
+    the returned `nextToken` value. This value can be between 5 and 500. If
+    `maxResults` is given a larger value than 500, you receive an error.
+
+    You cannot specify this parameter and the host IDs parameter in the same
+    request.
+    """
+    filter: Sequence[Filter | FilterDict] | None
+    """
+    The filters.
+
+    - `auto-placement` - Whether auto-placement is enabled or disabled (`on`
+      | `off`).
+
+    - `availability-zone` - The Availability Zone of the host.
+
+    - `client-token` - The idempotency token that you provided when you
+      allocated the host.
+
+    - `host-reservation-id` - The ID of the reservation assigned to this
+      host.
+
+    - `instance-type` - The instance type size that the Dedicated Host is
+      configured to support.
+
+    - `state` - The allocation state of the Dedicated Host (`available` |
+      `under-assessment` | `permanent-failure` | `released` |
+      `released-permanent-failure`).
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    """
+
+@dataclass(kw_only=True)
+class DescribeHostsOutput(_SerdeShape):
+    """Dataclass for DescribeHostsOutput structure."""
+
+    hosts: list[Host] | None = ...
+    """Information about the Dedicated Hosts."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeIamInstanceProfileAssociationsInput(_SerdeShape):
+    """Dataclass for DescribeIamInstanceProfileAssociationsInput structure."""
+
+    association_ids: list[str] | None = ...
+    """The IAM instance profile associations."""
+    filters: list[Filter] | None = ...
+    """
+    The filters.
+
+    - `instance-id` - The ID of the instance.
+
+    - `state` - The state of the association (`associating` | `associated`
+      | `disassociating`).
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+
+class DescribeIamInstanceProfileAssociationsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeIamInstanceProfileAssociationsInput`."""
+
+    association_ids: Sequence[str] | None
+    """The IAM instance profile associations."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters.
+
+    - `instance-id` - The ID of the instance.
+
+    - `state` - The state of the association (`associating` | `associated`
+      | `disassociating`).
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+
+@dataclass(kw_only=True)
+class DescribeIamInstanceProfileAssociationsOutput(_SerdeShape):
+    """Dataclass for DescribeIamInstanceProfileAssociationsOutput structure."""
+
+    iam_instance_profile_associations: list[IamInstanceProfileAssociation] | None = ...
+    """Information about the IAM instance profile associations."""
+    next_token: str | None = ...
+    """
+    The token to include in another request to get the next page of items.
+    This value is `null` when there are no more items to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeIdentityIdFormatInput(_SerdeShape):
+    """Dataclass for DescribeIdentityIdFormatInput structure."""
+
+    resource: str | None = ...
+    """
+    The type of resource: `bundle` | `conversion-task` |
+    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
+    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
+    `import-task` | `instance` | `internet-gateway` | `network-acl` |
+    `network-acl-association` | `network-interface` |
+    `network-interface-attachment` | `prefix-list` | `reservation` |
+    `route-table` | `route-table-association` | `security-group` |
+    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
+    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
+    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    """
+    principal_arn: str | None = ...
+    """
+    The ARN of the principal, which can be an IAM role, IAM user, or the
+    root user.
+    """
+
+class DescribeIdentityIdFormatInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeIdentityIdFormatInput`."""
+
+    resource: str | None
+    """
+    The type of resource: `bundle` | `conversion-task` |
+    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
+    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
+    `import-task` | `instance` | `internet-gateway` | `network-acl` |
+    `network-acl-association` | `network-interface` |
+    `network-interface-attachment` | `prefix-list` | `reservation` |
+    `route-table` | `route-table-association` | `security-group` |
+    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
+    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
+    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    """
+    principal_arn: str | None
+    """
+    The ARN of the principal, which can be an IAM role, IAM user, or the
+    root user.
+    """
+
+@dataclass(kw_only=True)
+class DescribeIdentityIdFormatOutput(_SerdeShape):
+    """Dataclass for DescribeIdentityIdFormatOutput structure."""
+
+    statuses: list[IdFormat] | None = ...
+    """Information about the ID format for the resources."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeIdFormatInput(_SerdeShape):
+    """Dataclass for DescribeIdFormatInput structure."""
+
+    resource: str | None = ...
+    """
+    The type of resource: `bundle` | `conversion-task` |
+    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
+    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
+    `import-task` | `instance` | `internet-gateway` | `network-acl` |
+    `network-acl-association` | `network-interface` |
+    `network-interface-attachment` | `prefix-list` | `reservation` |
+    `route-table` | `route-table-association` | `security-group` |
+    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
+    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
+    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    """
+
+class DescribeIdFormatInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeIdFormatInput`."""
+
+    resource: str | None
+    """
+    The type of resource: `bundle` | `conversion-task` |
+    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
+    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
+    `import-task` | `instance` | `internet-gateway` | `network-acl` |
+    `network-acl-association` | `network-interface` |
+    `network-interface-attachment` | `prefix-list` | `reservation` |
+    `route-table` | `route-table-association` | `security-group` |
+    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
+    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
+    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    """
+
+@dataclass(kw_only=True)
+class DescribeIdFormatOutput(_SerdeShape):
+    """Dataclass for DescribeIdFormatOutput structure."""
+
+    statuses: list[IdFormat] | None = ...
+    """Information about the ID format for the resource."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeImageAttributeInput(_SerdeShape):
+    """Contains the parameters for DescribeImageAttribute."""
+
+    attribute: str | None = ...
+    """
+    The AMI attribute.
+
+    **Note**: The `blockDeviceMapping` attribute is deprecated. Using this
+    attribute returns the `Client.AuthFailure` error. To get information
+    about the block device mappings for an AMI, describe the image instead.
+    """
+    image_id: str | None = ...
+    """The ID of the AMI."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class DescribeImageAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeImageAttributeInput`."""
+
+    attribute: str | None
+    """
+    The AMI attribute.
+
+    **Note**: The `blockDeviceMapping` attribute is deprecated. Using this
+    attribute returns the `Client.AuthFailure` error. To get information
+    about the block device mappings for an AMI, describe the image instead.
+    """
+    image_id: str | None
+    """The ID of the AMI."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class DescribeImageAttributeOutput(_SerdeShape):
+    """Describes an image attribute."""
+
+    description: AttributeValue | None = ...
+    """A description for the AMI."""
+    kernel_id: AttributeValue | None = ...
+    """The kernel ID."""
+    ramdisk_id: AttributeValue | None = ...
+    """The RAM disk ID."""
+    sriov_net_support: AttributeValue | None = ...
+    """
+    Indicates whether enhanced networking with the Intel 82599 Virtual
+    Function interface is enabled.
+    """
+    boot_mode: AttributeValue | None = ...
+    """The boot mode."""
+    tpm_support: AttributeValue | None = ...
+    """If the image is configured for NitroTPM support, the value is `v2.0`."""
+    uefi_data: AttributeValue | None = ...
+    """
+    Base64 representation of the non-volatile UEFI variable store. To
+    retrieve the UEFI data, use the
+    [GetInstanceUefiData](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceUefiData)
+    command. You can inspect and modify the UEFI data by using the
+    [python-uefivars tool](https://github.com/awslabs/python-uefivars) on
+    GitHub. For more information, see [UEFI Secure Boot for Amazon EC2
+    instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/uefi-secure-boot.html)
+    in the *Amazon EC2 User Guide*.
+    """
+    last_launched_time: AttributeValue | None = ...
+    """
+    The date and time, in [ISO 8601 date-time
+    format](http://www.iso.org/iso/iso8601), when the AMI was last used to
+    launch an EC2 instance. When the AMI is used to launch an instance,
+    there is a 24-hour delay before that usage is reported.
+
+    Note:
+        `lastLaunchedTime` data is available starting April 2017.
+    """
+    imds_support: AttributeValue | None = ...
+    """
+    If `v2.0`, it indicates that IMDSv2 is specified in the AMI. Instances
+    launched from this AMI will have `HttpTokens` automatically set to
+    `required` so that, by default, the instance requires that IMDSv2 is
+    used when requesting instance metadata. In addition,
+    `HttpPutResponseHopLimit` is set to `2`. For more information, see
+    [Configure the
+    AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html#configure-IMDS-new-instances-ami-configuration)
+    in the *Amazon EC2 User Guide*.
+    """
+    deregistration_protection: AttributeValue | None = ...
+    """Indicates whether deregistration protection is enabled for the AMI."""
+    image_id: str | None = ...
+    """The ID of the AMI."""
+    launch_permissions: list[LaunchPermission] | None = ...
+    """The launch permissions."""
+    product_codes: list[ProductCode] | None = ...
+    """The product codes."""
+    block_device_mappings: list[BlockDeviceMapping] | None = ...
+    """The block device mapping entries."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeImageReferencesInput(_SerdeShape):
+    """Dataclass for DescribeImageReferencesInput structure."""
+
+    image_ids: list[str] | None = ...
+    """The IDs of the images to check for resource references."""
+    include_all_resource_types: bool | None = ...
+    """
+    Specifies whether to check all supported Amazon Web Services resource
+    types for image references. When specified, default values are applied
+    for `ResourceTypeOptions`. For the default values, see [How AMI
+    reference checks
+    work](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-ami-references.html#how-ami-references-works)
+    in the *Amazon EC2 User Guide*. If you also specify `ResourceTypes` with
+    `ResourceTypeOptions`, your specified values override the default
+    values.
+
+    Supported resource types: `ec2:Instance` | `ec2:LaunchTemplate` |
+    `ssm:Parameter` | `imagebuilder:ImageRecipe` |
+    `imagebuilder:ContainerRecipe`
+
+    Either `IncludeAllResourceTypes` or `ResourceTypes` must be specified.
+    """
+    resource_types: list[ResourceTypeRequest] | None = ...
+    """
+    The Amazon Web Services resource types to check for image references.
+
+    Either `IncludeAllResourceTypes` or `ResourceTypes` must be specified.
+    """
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+
+class DescribeImageReferencesInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeImageReferencesInput`."""
+
+    image_ids: Sequence[str] | None
+    """The IDs of the images to check for resource references."""
+    include_all_resource_types: bool | None
+    """
+    Specifies whether to check all supported Amazon Web Services resource
+    types for image references. When specified, default values are applied
+    for `ResourceTypeOptions`. For the default values, see [How AMI
+    reference checks
+    work](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-ami-references.html#how-ami-references-works)
+    in the *Amazon EC2 User Guide*. If you also specify `ResourceTypes` with
+    `ResourceTypeOptions`, your specified values override the default
+    values.
+
+    Supported resource types: `ec2:Instance` | `ec2:LaunchTemplate` |
+    `ssm:Parameter` | `imagebuilder:ImageRecipe` |
+    `imagebuilder:ContainerRecipe`
+
+    Either `IncludeAllResourceTypes` or `ResourceTypes` must be specified.
+    """
+    resource_types: Sequence[ResourceTypeRequest | ResourceTypeRequestDict] | None
+    """
+    The Amazon Web Services resource types to check for image references.
+
+    Either `IncludeAllResourceTypes` or `ResourceTypes` must be specified.
+    """
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+
+@dataclass(kw_only=True)
+class DescribeImageReferencesOutput(_SerdeShape):
+    """Dataclass for DescribeImageReferencesOutput structure."""
+
+    next_token: str | None = ...
+    """
+    The token to include in another request to get the next page of items.
+    This value is `null` when there are no more items to return.
+    """
+    image_references: list[ImageReference] | None = ...
+    """The resources that are referencing the specified images."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeImagesInput(_SerdeShape):
+    """Dataclass for DescribeImagesInput structure."""
+
+    executable_users: list[str] | None = ...
+    """
+    Scopes the images by users with explicit launch permissions. Specify an
+    Amazon Web Services account ID, `self` (the sender of the request), or
+    `all` (public AMIs).
+
+    - If you specify an Amazon Web Services account ID that is not your own,
+      only AMIs shared with that specific Amazon Web Services account ID are
+      returned. However, AMIs that are shared with the account's
+      organization or organizational unit (OU) are not returned.
+
+    - If you specify `self` or your own Amazon Web Services account ID, AMIs
+      shared with your account are returned. In addition, AMIs that are
+      shared with the organization or OU of which you are member are also
+      returned.
+
+    - If you specify `all`, all public AMIs are returned.
+    """
+    image_ids: list[str] | None = ...
+    """
+    The image IDs.
+
+    Default: Describes all images available to you.
+    """
+    owners: list[str] | None = ...
+    """
+    Scopes the results to images with the specified owners. You can specify
+    a combination of Amazon Web Services account IDs, `self`, `amazon`,
+    `aws-backup-vault`, and `aws-marketplace`. If you omit this parameter,
+    the results include all images for which you have launch permissions,
+    regardless of ownership.
+    """
+    include_deprecated: bool | None = ...
+    """
+    Specifies whether to include deprecated AMIs.
+
+    Default: No deprecated AMIs are included in the response.
+
+    Note:
+        If you are the AMI owner, all deprecated AMIs appear in the response
+        regardless of what you specify for this parameter.
+    """
+    include_disabled: bool | None = ...
+    """
+    Specifies whether to include disabled AMIs.
+
+    Default: No disabled AMIs are included in the response.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: list[Filter] | None = ...
+    """
+    The filters.
+
+    - `architecture` - The image architecture (`i386` | `x86_64` | `arm64`
+      | `x86_64_mac` | `arm64_mac`).
+
+    - `block-device-mapping.delete-on-termination` - A Boolean value that
+      indicates whether the Amazon EBS volume is deleted on instance
+      termination.
+
+    - `block-device-mapping.device-name` - The device name specified in the
+      block device mapping (for example, `/dev/sdh` or `xvdh`).
+
+    - `block-device-mapping.snapshot-id` - The ID of the snapshot used for
+      the Amazon EBS volume.
+
+    - `block-device-mapping.volume-size` - The volume size of the Amazon EBS
+      volume, in GiB.
+
+    - `block-device-mapping.volume-type` - The volume type of the Amazon EBS
+      volume (`io1` | `io2` | `io2a` | `gp2` | `gp3` | `gp3a` |
+      `sc1 `| `st1` | `standard`).
+
+    - `block-device-mapping.encrypted` - A Boolean that indicates whether
+      the Amazon EBS volume is encrypted.
+
+    - `boot-mode` -- The boot mode of the image (`legacy-bios` | `uefi` |
+      `uefi-preferred`).
+
+    - `creation-date` - The time when the image was created, in the ISO 8601
+      format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,
+      `2021-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for example,
+      `2021-09-29T*`, which matches an entire day.
+
+    - `description` - The description of the image (provided during image
+      creation).
+
+    - `ena-support` - A Boolean that indicates whether enhanced networking
+      with ENA is enabled.
+
+    - `free-tier-eligible` - A Boolean that indicates whether this image can
+      be used under the Amazon Web Services Free Tier (`true` | `false`).
+
+    - `hypervisor` - The hypervisor type (`ovm` | `xen`).
+
+    - `image-allowed` - A Boolean that indicates whether the image meets the
+      criteria specified for Allowed AMIs.
+
+    - `image-id` - The ID of the image.
+
+    - `image-watermark.source-image-creation-time` - The creation date of
+      the source AMI, in the ISO 8601 format in the UTC time zone
+      (` `*`YYYY`*`-`*`MM`*`-`*`DD`*`T`*`HH`*`:`*`MM`*`:`*`SS`*`.`*`ssssss`*`+`*`HH`*`:`*`MM`*` `).
+      You can use a wildcard (`*`), for example, `2021-09-29T*`, which
+      matches an entire day.
+
+    - `image-watermark.source-image-id` - The ID of the AMI to which the
+      watermark was originally attached.
+
+    - `image-watermark.source-image-region` - The Region where the watermark
+      was originally attached.
+
+    - `image-watermark.watermark-creation-time` - The date and time the
+      watermark was attached to the AMI, in the ISO 8601 format in the UTC
+      time zone
+      (` `*`YYYY`*`-`*`MM`*`-`*`DD`*`T`*`HH`*`:`*`MM`*`:`*`SS`*`.`*`ssssss`*`+`*`HH`*`:`*`MM`*` `).
+      You can use a wildcard (`*`), for example, `2021-09-29T*`, which
+      matches an entire day.
+
+    - `image-watermark.watermark-key` - The watermark identifier, in
+      `accountId:watermarkName` format (for example,
+      `123456789012:approvedAmi`).
+
+    - `image-type` - The image type (`machine` | `kernel` | `ramdisk`).
+
+    - `instance-type-specification.supported-instance-type` -- The instance
+      types that are compatible with the AMI, as specified by the AMI owner.
+      Values can be individual instance types (for example, `t3.micro`) or
+      wildcard patterns that match multiple instance types (for example,
+      `t3.*`).
+
+    - `instance-type-specification.unsupported-instance-type` -- The
+      instance types that are not compatible with the AMI, as specified by
+      the AMI owner. Values can be individual instance types (for example,
+      `t3.micro`) or wildcard patterns that match multiple instance types
+      (for example, `t3.*`).
+
+    - `is-public` - A Boolean that indicates whether the image is public.
+
+    - `kernel-id` - The kernel ID.
+
+    - `manifest-location` - The location of the image manifest.
+
+    - `name` - The name of the AMI (provided during image creation).
+
+    - `owner-alias` - The owner alias (`amazon` | `aws-backup-vault` |
+      `aws-marketplace`). The valid aliases are defined in an
+      Amazon-maintained list. This is not the Amazon Web Services account
+      alias that can be set using the IAM console. We recommend that you use
+      the **Owner** request parameter instead of this filter.
+
+    - `owner-id` - The Amazon Web Services account ID of the owner. We
+      recommend that you use the **Owner** request parameter instead of this
+      filter.
+
+    - `platform` - The platform. The only supported value is `windows`.
+
+    - `product-code` - The product code.
+
+    - `product-code.type` - The type of the product code (`marketplace`).
+
+    - `public-ssm-parameter-name` - The name of a public Systems Manager
+      parameter associated with the AMI. The parameter must be in a trusted
+      Amazon Web Services namespace under `aws/service/`. Returns all AMIs
+      that have ever been associated with the parameter, including previous
+      versions.
+
+    - `ramdisk-id` - The RAM disk ID.
+
+    - `root-device-name` - The device name of the root device volume (for
+      example, `/dev/sda1`).
+
+    - `root-device-type` - The type of the root device volume (`ebs` |
+      `instance-store`).
+
+    - `scan-result.critical-fix-available-since` - The earliest date and
+      time, in the ISO 8601 format in the UTC time zone
+      (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix
+      as available for a `critical` severity finding on the AMI.
+
+    - `scan-result.finding-scan-date` - The date and time, in the ISO 8601
+      format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most
+      recent Amazon Inspector scan of the AMI.
+
+    - `scan-result.high-fix-available-since` - The earliest date and time,
+      in the ISO 8601 format in the UTC time zone
+      (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix
+      as available for a `high` severity finding on the AMI.
+
+    - `scan-result.highest-finding-severity-label` - The highest severity
+      among the AMI's Amazon Inspector findings, whether or not a fix is
+      available. The valid values are the following Amazon Inspector
+      severity levels:
+
+      - `informational` - CVSS score of 0.
+
+      - `low` - CVSS score of 0.1 to 3.9.
+
+      - `medium` - CVSS score of 4.0 to 6.9.
+
+      - `high` - CVSS score of 7.0 to 8.9.
+
+      - `critical` - CVSS score of 9.0 to 10.0.
+
+    - `scan-result.informational-fix-available-since` - The earliest date
+      and time, in the ISO 8601 format in the UTC time zone
+      (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix
+      as available for an `informational` severity finding on the AMI.
+
+    - `scan-result.low-fix-available-since` - The earliest date and time, in
+      the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ),
+      at which Amazon Inspector reported a fix as available for a `low`
+      severity finding on the AMI.
+
+    - `scan-result.medium-fix-available-since` - The earliest date and time,
+      in the ISO 8601 format in the UTC time zone
+      (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix
+      as available for a `medium` severity finding on the AMI.
+
+    - `source-image-id` - The ID of the source AMI from which the AMI was
+      created.
+
+    - `source-image-region` - The Region of the source AMI.
+
+    - `source-instance-id` - The ID of the instance that the AMI was created
+      from if the AMI was created using CreateImage. This filter is
+      applicable only if the AMI was created using
+      [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html).
+
+    - `state` - The state of the image (`available` | `pending` |
+      `failed`).
+
+    - `state-reason-code` - The reason code for the state change.
+
+    - `state-reason-message` - The message for the state change.
+
+    - `sriov-net-support` - A value of `simple` indicates that enhanced
+      networking with the Intel 82599 VF interface is enabled.
+
+    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+
+    - `virtualization-type` - The virtualization type (`paravirtual` |
+      `hvm`).
+    """
+
+class DescribeImagesInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeImagesInput`."""
+
+    executable_users: Sequence[str] | None
+    """
+    Scopes the images by users with explicit launch permissions. Specify an
+    Amazon Web Services account ID, `self` (the sender of the request), or
+    `all` (public AMIs).
+
+    - If you specify an Amazon Web Services account ID that is not your own,
+      only AMIs shared with that specific Amazon Web Services account ID are
+      returned. However, AMIs that are shared with the account's
+      organization or organizational unit (OU) are not returned.
+
+    - If you specify `self` or your own Amazon Web Services account ID, AMIs
+      shared with your account are returned. In addition, AMIs that are
+      shared with the organization or OU of which you are member are also
+      returned.
+
+    - If you specify `all`, all public AMIs are returned.
+    """
+    image_ids: Sequence[str] | None
+    """
+    The image IDs.
+
+    Default: Describes all images available to you.
+    """
+    owners: Sequence[str] | None
+    """
+    Scopes the results to images with the specified owners. You can specify
+    a combination of Amazon Web Services account IDs, `self`, `amazon`,
+    `aws-backup-vault`, and `aws-marketplace`. If you omit this parameter,
+    the results include all images for which you have launch permissions,
+    regardless of ownership.
+    """
+    include_deprecated: bool | None
+    """
+    Specifies whether to include deprecated AMIs.
+
+    Default: No deprecated AMIs are included in the response.
+
+    Note:
+        If you are the AMI owner, all deprecated AMIs appear in the response
+        regardless of what you specify for this parameter.
+    """
+    include_disabled: bool | None
+    """
+    Specifies whether to include disabled AMIs.
+
+    Default: No disabled AMIs are included in the response.
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """
+    The token returned from a previous paginated request. Pagination
+    continues from the end of the items returned by the previous request.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters.
+
+    - `architecture` - The image architecture (`i386` | `x86_64` | `arm64`
+      | `x86_64_mac` | `arm64_mac`).
+
+    - `block-device-mapping.delete-on-termination` - A Boolean value that
+      indicates whether the Amazon EBS volume is deleted on instance
+      termination.
+
+    - `block-device-mapping.device-name` - The device name specified in the
+      block device mapping (for example, `/dev/sdh` or `xvdh`).
+
+    - `block-device-mapping.snapshot-id` - The ID of the snapshot used for
+      the Amazon EBS volume.
+
+    - `block-device-mapping.volume-size` - The volume size of the Amazon EBS
+      volume, in GiB.
+
+    - `block-device-mapping.volume-type` - The volume type of the Amazon EBS
+      volume (`io1` | `io2` | `io2a` | `gp2` | `gp3` | `gp3a` |
+      `sc1 `| `st1` | `standard`).
+
+    - `block-device-mapping.encrypted` - A Boolean that indicates whether
+      the Amazon EBS volume is encrypted.
+
+    - `boot-mode` -- The boot mode of the image (`legacy-bios` | `uefi` |
+      `uefi-preferred`).
+
+    - `creation-date` - The time when the image was created, in the ISO 8601
+      format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,
+      `2021-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for example,
+      `2021-09-29T*`, which matches an entire day.
+
+    - `description` - The description of the image (provided during image
+      creation).
+
+    - `ena-support` - A Boolean that indicates whether enhanced networking
+      with ENA is enabled.
+
+    - `free-tier-eligible` - A Boolean that indicates whether this image can
+      be used under the Amazon Web Services Free Tier (`true` | `false`).
+
+    - `hypervisor` - The hypervisor type (`ovm` | `xen`).
+
+    - `image-allowed` - A Boolean that indicates whether the image meets the
+      criteria specified for Allowed AMIs.
+
+    - `image-id` - The ID of the image.
+
+    - `image-watermark.source-image-creation-time` - The creation date of
+      the source AMI, in the ISO 8601 format in the UTC time zone
+      (` `*`YYYY`*`-`*`MM`*`-`*`DD`*`T`*`HH`*`:`*`MM`*`:`*`SS`*`.`*`ssssss`*`+`*`HH`*`:`*`MM`*` `).
+      You can use a wildcard (`*`), for example, `2021-09-29T*`, which
+      matches an entire day.
+
+    - `image-watermark.source-image-id` - The ID of the AMI to which the
+      watermark was originally attached.
+
+    - `image-watermark.source-image-region` - The Region where the watermark
+      was originally attached.
+
+    - `image-watermark.watermark-creation-time` - The date and time the
+      watermark was attached to the AMI, in the ISO 8601 format in the UTC
+      time zone
+      (` `*`YYYY`*`-`*`MM`*`-`*`DD`*`T`*`HH`*`:`*`MM`*`:`*`SS`*`.`*`ssssss`*`+`*`HH`*`:`*`MM`*` `).
+      You can use a wildcard (`*`), for example, `2021-09-29T*`, which
+      matches an entire day.
+
+    - `image-watermark.watermark-key` - The watermark identifier, in
+      `accountId:watermarkName` format (for example,
+      `123456789012:approvedAmi`).
+
+    - `image-type` - The image type (`machine` | `kernel` | `ramdisk`).
+
+    - `instance-type-specification.supported-instance-type` -- The instance
+      types that are compatible with the AMI, as specified by the AMI owner.
+      Values can be individual instance types (for example, `t3.micro`) or
+      wildcard patterns that match multiple instance types (for example,
+      `t3.*`).
+
+    - `instance-type-specification.unsupported-instance-type` -- The
+      instance types that are not compatible with the AMI, as specified by
+      the AMI owner. Values can be individual instance types (for example,
+      `t3.micro`) or wildcard patterns that match multiple instance types
+      (for example, `t3.*`).
+
+    - `is-public` - A Boolean that indicates whether the image is public.
+
+    - `kernel-id` - The kernel ID.
+
+    - `manifest-location` - The location of the image manifest.
+
+    - `name` - The name of the AMI (provided during image creation).
+
+    - `owner-alias` - The owner alias (`amazon` | `aws-backup-vault` |
+      `aws-marketplace`). The valid aliases are defined in an
+      Amazon-maintained list. This is not the Amazon Web Services account
+      alias that can be set using the IAM console. We recommend that you use
+      the **Owner** request parameter instead of this filter.
+
+    - `owner-id` - The Amazon Web Services account ID of the owner. We
+      recommend that you use the **Owner** request parameter instead of this
+      filter.
+
+    - `platform` - The platform. The only supported value is `windows`.
+
+    - `product-code` - The product code.
+
+    - `product-code.type` - The type of the product code (`marketplace`).
+
+    - `public-ssm-parameter-name` - The name of a public Systems Manager
+      parameter associated with the AMI. The parameter must be in a trusted
+      Amazon Web Services namespace under `aws/service/`. Returns all AMIs
+      that have ever been associated with the parameter, including previous
+      versions.
+
+    - `ramdisk-id` - The RAM disk ID.
+
+    - `root-device-name` - The device name of the root device volume (for
+      example, `/dev/sda1`).
+
+    - `root-device-type` - The type of the root device volume (`ebs` |
+      `instance-store`).
+
+    - `scan-result.critical-fix-available-since` - The earliest date and
+      time, in the ISO 8601 format in the UTC time zone
+      (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix
+      as available for a `critical` severity finding on the AMI.
+
+    - `scan-result.finding-scan-date` - The date and time, in the ISO 8601
+      format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most
+      recent Amazon Inspector scan of the AMI.
+
+    - `scan-result.high-fix-available-since` - The earliest date and time,
+      in the ISO 8601 format in the UTC time zone
+      (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix
+      as available for a `high` severity finding on the AMI.
+
+    - `scan-result.highest-finding-severity-label` - The highest severity
+      among the AMI's Amazon Inspector findings, whether or not a fix is
+      available. The valid values are the following Amazon Inspector
+      severity levels:
+
+      - `informational` - CVSS score of 0.
+
+      - `low` - CVSS score of 0.1 to 3.9.
+
+      - `medium` - CVSS score of 4.0 to 6.9.
+
+      - `high` - CVSS score of 7.0 to 8.9.
+
+      - `critical` - CVSS score of 9.0 to 10.0.
+
+    - `scan-result.informational-fix-available-since` - The earliest date
+      and time, in the ISO 8601 format in the UTC time zone
+      (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix
+      as available for an `informational` severity finding on the AMI.
+
+    - `scan-result.low-fix-available-since` - The earliest date and time, in
+      the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ),
+      at which Amazon Inspector reported a fix as available for a `low`
+      severity finding on the AMI.
+
+    - `scan-result.medium-fix-available-since` - The earliest date and time,
+      in the ISO 8601 format in the UTC time zone
+      (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix
+      as available for a `medium` severity finding on the AMI.
+
+    - `source-image-id` - The ID of the source AMI from which the AMI was
+      created.
+
+    - `source-image-region` - The Region of the source AMI.
+
+    - `source-instance-id` - The ID of the instance that the AMI was created
+      from if the AMI was created using CreateImage. This filter is
+      applicable only if the AMI was created using
+      [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html).
+
+    - `state` - The state of the image (`available` | `pending` |
+      `failed`).
+
+    - `state-reason-code` - The reason code for the state change.
+
+    - `state-reason-message` - The message for the state change.
+
+    - `sriov-net-support` - A value of `simple` indicates that enhanced
+      networking with the Intel 82599 VF interface is enabled.
+
+    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` - The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+
+    - `virtualization-type` - The virtualization type (`paravirtual` |
+      `hvm`).
+    """
 
 @dataclass(kw_only=True)
 class DescribeImagesOutput(_SerdeShape):
@@ -565,9 +2813,9 @@ class DescribeInstanceAttributeInputDict(TypedDict, total=False):
     you have the required permissions, the error response is
     `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     """
-    instance_id: Required[str]
+    instance_id: str | None
     """The ID of the instance."""
-    attribute: Required[str]
+    attribute: str | None
     """
     The instance attribute.
 
@@ -7072,7 +9320,7 @@ class DescribeNetworkInterfaceAttributeInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    network_interface_id: Required[str]
+    network_interface_id: str | None
     """The ID of the network interface."""
     attribute: str | None
     """The attribute of the network interface. This parameter is required."""
@@ -9294,9 +11542,9 @@ class DescribeScheduledInstanceAvailabilityInputDict(TypedDict, total=False):
 
     - `platform` - The platform (`Linux/UNIX` or `Windows`).
     """
-    first_slot_start_time_range: Required[
-        SlotDateTimeRangeRequest | SlotDateTimeRangeRequestDict
-    ]
+    first_slot_start_time_range: (
+        SlotDateTimeRangeRequest | SlotDateTimeRangeRequestDict | None
+    )
     """The time period for the first schedule to start."""
     max_results: int | None
     """
@@ -9319,9 +11567,11 @@ class DescribeScheduledInstanceAvailabilityInputDict(TypedDict, total=False):
     """
     next_token: str | None
     """The token for the next set of results."""
-    recurrence: Required[
-        ScheduledInstanceRecurrenceRequest | ScheduledInstanceRecurrenceRequestDict
-    ]
+    recurrence: (
+        ScheduledInstanceRecurrenceRequest
+        | ScheduledInstanceRecurrenceRequestDict
+        | None
+    )
     """The schedule recurrence."""
 
 @dataclass(kw_only=True)
@@ -9450,41 +11700,48 @@ class DescribeSecondaryInterfacesInput(_SerdeShape):
     """
     filters: list[Filter] | None = ...
     """
-    The filters.
+    The filters. The following are the possible values:
 
-    - `attachment.attachment-id` - The ID of the secondary interface
+    - `attachment.attachment-id` -- The ID of the secondary interface
       attachment.
 
-    - `attachment.instance-id` - The ID of the instance to which the
+    - `attachment.ena-queue-count` -- The number of ENA queues for the
+      secondary interface.
+
+    - `attachment.instance-id` -- The ID of the instance to which the
       secondary interface is attached.
 
-    - `attachment.instance-owner-id` - The ID of the Amazon Web Services
+    - `attachment.instance-owner-id` -- The ID of the Amazon Web Services
       account that owns the instance to which the secondary interface is
       attached.
 
-    - `attachment.status` - The attachment status (`attaching` | `attached`
-      | `detaching` | `detached`).
+    - `attachment.status` -- The attachment status (`attaching` |
+      `attached` | `detaching` | `detached`).
 
-    - `private-ipv4-addresses.private-ip-address` - The private IPv4 address
-      associated with the secondary interface.
-
-    - `owner-id` - The ID of the Amazon Web Services account that owns the
+    - `ipv6-addresses.ipv6-address` -- An IPv6 address associated with the
       secondary interface.
 
-    - `secondary-interface-arn` - The ARN of the secondary interface.
+    - `private-ipv4-addresses.private-ip-address` -- The private IPv4
+      address associated with the secondary interface.
 
-    - `secondary-interface-id` - The ID of the secondary interface.
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      secondary interface.
 
-    - `secondary-interface-type` - The type of secondary interface
+    - `secondary-interface-arn` -- The ARN of the secondary interface.
+
+    - `secondary-interface-id` -- The ID of the secondary interface.
+
+    - `secondary-interface-type` -- The type of secondary interface
       (`secondary`).
 
-    - `secondary-network-id` - The ID of the secondary network.
+    - `secondary-network-id` -- The ID of the secondary network.
 
-    - `secondary-network-type` - The type of the secondary network (`rdma`).
+    - `secondary-network-type` -- The type of the secondary network (`rdma`
+      | `virtual-edge`).
 
-    - `secondary-subnet-id` - The ID of the secondary subnet.
+    - `secondary-subnet-id` -- The ID of the secondary subnet.
 
-    - `status` - The status of the secondary interface (`available` |
+    - `status` -- The status of the secondary interface (`available` |
       `in-use`).
 
     - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
@@ -9493,9 +11750,11 @@ class DescribeSecondaryInterfacesInput(_SerdeShape):
       with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
       the filter name and `TeamA` for the filter value.
 
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
+
+    - `vlan-mode` -- The VLAN mode of the secondary interface (`access`).
     """
     max_results: int | None = ...
     """
@@ -9520,41 +11779,48 @@ class DescribeSecondaryInterfacesInputDict(TypedDict, total=False):
     """
     filters: Sequence[Filter | FilterDict] | None
     """
-    The filters.
+    The filters. The following are the possible values:
 
-    - `attachment.attachment-id` - The ID of the secondary interface
+    - `attachment.attachment-id` -- The ID of the secondary interface
       attachment.
 
-    - `attachment.instance-id` - The ID of the instance to which the
+    - `attachment.ena-queue-count` -- The number of ENA queues for the
+      secondary interface.
+
+    - `attachment.instance-id` -- The ID of the instance to which the
       secondary interface is attached.
 
-    - `attachment.instance-owner-id` - The ID of the Amazon Web Services
+    - `attachment.instance-owner-id` -- The ID of the Amazon Web Services
       account that owns the instance to which the secondary interface is
       attached.
 
-    - `attachment.status` - The attachment status (`attaching` | `attached`
-      | `detaching` | `detached`).
+    - `attachment.status` -- The attachment status (`attaching` |
+      `attached` | `detaching` | `detached`).
 
-    - `private-ipv4-addresses.private-ip-address` - The private IPv4 address
-      associated with the secondary interface.
-
-    - `owner-id` - The ID of the Amazon Web Services account that owns the
+    - `ipv6-addresses.ipv6-address` -- An IPv6 address associated with the
       secondary interface.
 
-    - `secondary-interface-arn` - The ARN of the secondary interface.
+    - `private-ipv4-addresses.private-ip-address` -- The private IPv4
+      address associated with the secondary interface.
 
-    - `secondary-interface-id` - The ID of the secondary interface.
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      secondary interface.
 
-    - `secondary-interface-type` - The type of secondary interface
+    - `secondary-interface-arn` -- The ARN of the secondary interface.
+
+    - `secondary-interface-id` -- The ID of the secondary interface.
+
+    - `secondary-interface-type` -- The type of secondary interface
       (`secondary`).
 
-    - `secondary-network-id` - The ID of the secondary network.
+    - `secondary-network-id` -- The ID of the secondary network.
 
-    - `secondary-network-type` - The type of the secondary network (`rdma`).
+    - `secondary-network-type` -- The type of the secondary network (`rdma`
+      | `virtual-edge`).
 
-    - `secondary-subnet-id` - The ID of the secondary subnet.
+    - `secondary-subnet-id` -- The ID of the secondary subnet.
 
-    - `status` - The status of the secondary interface (`available` |
+    - `status` -- The status of the secondary interface (`available` |
       `in-use`).
 
     - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
@@ -9563,9 +11829,11 @@ class DescribeSecondaryInterfacesInputDict(TypedDict, total=False):
       with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
       the filter name and `TeamA` for the filter value.
 
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
+
+    - `vlan-mode` -- The VLAN mode of the secondary interface (`access`).
     """
     max_results: int | None
     """
@@ -9598,6 +11866,364 @@ class DescribeSecondaryInterfacesOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class DescribeSecondaryNetworkAclAssociationsInput(_SerdeShape):
+    """Dataclass for DescribeSecondaryNetworkAclAssociationsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: list[Filter] | None = ...
+    """
+    The filters. The following are the possible values:
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      association.
+
+    - `secondary-network-acl-association-arn` -- The ARN of the association.
+
+    - `secondary-network-acl-association-id` -- The ID of the association.
+
+    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
+
+    - `secondary-subnet-id` -- The ID of the secondary subnet.
+
+    - `state` -- The state of the association (`create-in-progress` |
+      `create-complete` | `create-failed` | `update-in-progress` |
+      `update-complete` | `update-failed` | `delete-in-progress` |
+      `delete-complete` | `delete-failed`).
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    secondary_network_acl_association_ids: list[str] | None = ...
+    """The IDs of the secondary network ACL associations."""
+
+class DescribeSecondaryNetworkAclAssociationsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeSecondaryNetworkAclAssociationsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters. The following are the possible values:
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      association.
+
+    - `secondary-network-acl-association-arn` -- The ARN of the association.
+
+    - `secondary-network-acl-association-id` -- The ID of the association.
+
+    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
+
+    - `secondary-subnet-id` -- The ID of the secondary subnet.
+
+    - `state` -- The state of the association (`create-in-progress` |
+      `create-complete` | `create-failed` | `update-in-progress` |
+      `update-complete` | `update-failed` | `delete-in-progress` |
+      `delete-complete` | `delete-failed`).
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    secondary_network_acl_association_ids: Sequence[str] | None
+    """The IDs of the secondary network ACL associations."""
+
+@dataclass(kw_only=True)
+class DescribeSecondaryNetworkAclAssociationsOutput(_SerdeShape):
+    """Dataclass for DescribeSecondaryNetworkAclAssociationsOutput structure."""
+
+    secondary_network_acl_associations: (
+        list[SecondaryNetworkAclAssociation] | None
+    ) = ...
+    """Information about the secondary network ACL associations."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeSecondaryNetworkAclEntriesInput(_SerdeShape):
+    """Dataclass for DescribeSecondaryNetworkAclEntriesInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: list[Filter] | None = ...
+    """
+    The filters. The following are the possible values:
+
+    - `action` -- The action for the entry (`allow` | `deny`).
+
+    - `direction` -- The direction of traffic for the entry (`ingress` |
+      `egress`).
+
+    - `ipv4-cidr-block` -- The IPv4 CIDR block of the entry.
+
+    - `ipv6-cidr-block` -- The IPv6 CIDR block of the entry.
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      secondary network ACL.
+
+    - `port-range.from` -- The first port in the port range of the entry.
+
+    - `port-range.to` -- The last port in the port range of the entry.
+
+    - `protocol` -- The protocol number of the entry.
+
+    - `rule-number` -- The rule number of the entry.
+
+    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class DescribeSecondaryNetworkAclEntriesInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeSecondaryNetworkAclEntriesInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters. The following are the possible values:
+
+    - `action` -- The action for the entry (`allow` | `deny`).
+
+    - `direction` -- The direction of traffic for the entry (`ingress` |
+      `egress`).
+
+    - `ipv4-cidr-block` -- The IPv4 CIDR block of the entry.
+
+    - `ipv6-cidr-block` -- The IPv6 CIDR block of the entry.
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      secondary network ACL.
+
+    - `port-range.from` -- The first port in the port range of the entry.
+
+    - `port-range.to` -- The last port in the port range of the entry.
+
+    - `protocol` -- The protocol number of the entry.
+
+    - `rule-number` -- The rule number of the entry.
+
+    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class DescribeSecondaryNetworkAclEntriesOutput(_SerdeShape):
+    """Dataclass for DescribeSecondaryNetworkAclEntriesOutput structure."""
+
+    secondary_network_acl_entries: list[SecondaryNetworkAclEntry] | None = ...
+    """Information about the secondary network ACL entries."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeSecondaryNetworkAclsInput(_SerdeShape):
+    """Dataclass for DescribeSecondaryNetworkAclsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: list[Filter] | None = ...
+    """
+    The filters. The following are the possible values:
+
+    - `address-type` -- The address family of the secondary network ACL
+      (`ipv4` | `ipv6`).
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      secondary network ACL.
+
+    - `secondary-network-acl-arn` -- The ARN of the secondary network ACL.
+
+    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
+
+    - `secondary-network-id` -- The ID of the secondary network.
+
+    - `state` -- The state of the secondary network ACL
+      (`create-in-progress` | `create-complete` | `create-failed` |
+      `update-in-progress` | `update-complete` | `update-failed` |
+      `delete-in-progress` | `delete-complete` | `delete-failed`).
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    secondary_network_acl_ids: list[str] | None = ...
+    """The IDs of the secondary network ACLs."""
+
+class DescribeSecondaryNetworkAclsInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeSecondaryNetworkAclsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    The filters. The following are the possible values:
+
+    - `address-type` -- The address family of the secondary network ACL
+      (`ipv4` | `ipv6`).
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      secondary network ACL.
+
+    - `secondary-network-acl-arn` -- The ARN of the secondary network ACL.
+
+    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
+
+    - `secondary-network-id` -- The ID of the secondary network.
+
+    - `state` -- The state of the secondary network ACL
+      (`create-in-progress` | `create-complete` | `create-failed` |
+      `update-in-progress` | `update-complete` | `update-failed` |
+      `delete-in-progress` | `delete-complete` | `delete-failed`).
+
+    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
+      the resource. Use the tag key in the filter name and the tag value as
+      the filter value. For example, to find all resources that have a tag
+      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+      the filter name and `TeamA` for the filter value.
+
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    secondary_network_acl_ids: Sequence[str] | None
+    """The IDs of the secondary network ACLs."""
+
+@dataclass(kw_only=True)
+class DescribeSecondaryNetworkAclsOutput(_SerdeShape):
+    """Dataclass for DescribeSecondaryNetworkAclsOutput structure."""
+
+    secondary_network_acls: list[SecondaryNetworkAcl] | None = ...
+    """Information about the secondary network ACLs."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DescribeSecondaryNetworksInput(_SerdeShape):
     """Dataclass for DescribeSecondaryNetworksInput structure."""
 
@@ -9612,23 +12238,31 @@ class DescribeSecondaryNetworksInput(_SerdeShape):
     """
     The filters. The following are the possible values:
 
-    - `ipv4-cidr-block-association.association-id` - The association ID for
-      an IPv4 CIDR block associated with the secondary network.
+    - `availability-zone` -- The Availability Zone of the secondary network.
 
-    - `ipv4-cidr-block-association.cidr-block` - An IPv4 CIDR block
-      associated with the secondary network.
-
-    - `ipv4-cidr-block-association.state` - The state of an IPv4 CIDR block
-      associated with the secondary network.
-
-    - `owner-id` - The ID of the Amazon Web Services account that owns the
+    - `availability-zone-id` -- The ID of the Availability Zone of the
       secondary network.
 
-    - `secondary-network-id` - The ID of the secondary network.
+    - `default-native-vlan` -- The default native VLAN ID of the secondary
+      network.
 
-    - `secondary-network-arn` - The ARN of the secondary network.
+    - `ipv4-cidr-block-association.association-id` -- The association ID for
+      an IPv4 CIDR block associated with the secondary network.
 
-    - `state` - The state of the secondary network (`create-in-progress` |
+    - `ipv4-cidr-block-association.cidr-block` -- An IPv4 CIDR block
+      associated with the secondary network.
+
+    - `ipv4-cidr-block-association.state` -- The state of an IPv4 CIDR block
+      associated with the secondary network.
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      secondary network.
+
+    - `secondary-network-id` -- The ID of the secondary network.
+
+    - `secondary-network-arn` -- The ARN of the secondary network.
+
+    - `state` -- The state of the secondary network (`create-in-progress` |
       `create-complete` | `create-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
 
@@ -9638,11 +12272,14 @@ class DescribeSecondaryNetworksInput(_SerdeShape):
       with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
       the filter name and `TeamA` for the filter value.
 
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
 
-    - `type` - The type of the secondary network (`rdma`).
+    - `type` -- The type of the secondary network (`rdma` |
+      `virtual-edge`).
+
+    - `vlan-mode` -- The VLAN mode of the secondary network (`access`).
     """
     max_results: int | None = ...
     """
@@ -9669,23 +12306,31 @@ class DescribeSecondaryNetworksInputDict(TypedDict, total=False):
     """
     The filters. The following are the possible values:
 
-    - `ipv4-cidr-block-association.association-id` - The association ID for
-      an IPv4 CIDR block associated with the secondary network.
+    - `availability-zone` -- The Availability Zone of the secondary network.
 
-    - `ipv4-cidr-block-association.cidr-block` - An IPv4 CIDR block
-      associated with the secondary network.
-
-    - `ipv4-cidr-block-association.state` - The state of an IPv4 CIDR block
-      associated with the secondary network.
-
-    - `owner-id` - The ID of the Amazon Web Services account that owns the
+    - `availability-zone-id` -- The ID of the Availability Zone of the
       secondary network.
 
-    - `secondary-network-id` - The ID of the secondary network.
+    - `default-native-vlan` -- The default native VLAN ID of the secondary
+      network.
 
-    - `secondary-network-arn` - The ARN of the secondary network.
+    - `ipv4-cidr-block-association.association-id` -- The association ID for
+      an IPv4 CIDR block associated with the secondary network.
 
-    - `state` - The state of the secondary network (`create-in-progress` |
+    - `ipv4-cidr-block-association.cidr-block` -- An IPv4 CIDR block
+      associated with the secondary network.
+
+    - `ipv4-cidr-block-association.state` -- The state of an IPv4 CIDR block
+      associated with the secondary network.
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+      secondary network.
+
+    - `secondary-network-id` -- The ID of the secondary network.
+
+    - `secondary-network-arn` -- The ARN of the secondary network.
+
+    - `state` -- The state of the secondary network (`create-in-progress` |
       `create-complete` | `create-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
 
@@ -9695,11 +12340,14 @@ class DescribeSecondaryNetworksInputDict(TypedDict, total=False):
       with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
       the filter name and `TeamA` for the filter value.
 
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
 
-    - `type` - The type of the secondary network (`rdma`).
+    - `type` -- The type of the secondary network (`rdma` |
+      `virtual-edge`).
+
+    - `vlan-mode` -- The VLAN mode of the secondary network (`access`).
     """
     max_results: int | None
     """
@@ -9744,29 +12392,39 @@ class DescribeSecondarySubnetsInput(_SerdeShape):
     """
     filters: list[Filter] | None = ...
     """
-    The filters.
+    The filters. The following are the possible values:
 
-    - `ipv4-cidr-block-association.association-id` - The association ID for
+    - `ipv4-cidr-block-association.association-id` -- The association ID for
       an IPv4 CIDR block associated with the secondary subnet.
 
-    - `ipv4-cidr-block-association.cidr-block` - An IPv4 CIDR block
+    - `ipv4-cidr-block-association.cidr-block` -- An IPv4 CIDR block
       associated with the secondary subnet.
 
-    - `ipv4-cidr-block-association.state` - The state of an IPv4 CIDR block
+    - `ipv4-cidr-block-association.state` -- The state of an IPv4 CIDR block
       associated with the secondary subnet.
 
-    - `owner-id` - The ID of the Amazon Web Services account that owns the
+    - `ipv6-cidr-block-association.association-id` -- The association ID for
+      an IPv6 CIDR block associated with the secondary subnet.
+
+    - `ipv6-cidr-block-association.ipv6-cidr-block` -- An IPv6 CIDR block
+      associated with the secondary subnet.
+
+    - `ipv6-cidr-block-association.state` -- The state of an IPv6 CIDR block
+      associated with the secondary subnet.
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
       secondary subnet.
 
-    - `secondary-network-id` - The ID of the secondary network.
+    - `secondary-network-id` -- The ID of the secondary network.
 
-    - `secondary-network-type` - The type of the secondary network (`rdma`).
+    - `secondary-network-type` -- The type of the secondary network (`rdma`
+      | `virtual-edge`).
 
-    - `secondary-subnet-id` - The ID of the secondary subnet.
+    - `secondary-subnet-id` -- The ID of the secondary subnet.
 
-    - `secondary-subnet-arn` - The ARN of the secondary subnet.
+    - `secondary-subnet-arn` -- The ARN of the secondary subnet.
 
-    - `state` - The state of the secondary subnet (`create-in-progress` |
+    - `state` -- The state of the secondary subnet (`create-in-progress` |
       `create-complete` | `create-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
 
@@ -9776,9 +12434,9 @@ class DescribeSecondarySubnetsInput(_SerdeShape):
       with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
       the filter name and `TeamA` for the filter value.
 
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
     """
     max_results: int | None = ...
     """
@@ -9803,29 +12461,39 @@ class DescribeSecondarySubnetsInputDict(TypedDict, total=False):
     """
     filters: Sequence[Filter | FilterDict] | None
     """
-    The filters.
+    The filters. The following are the possible values:
 
-    - `ipv4-cidr-block-association.association-id` - The association ID for
+    - `ipv4-cidr-block-association.association-id` -- The association ID for
       an IPv4 CIDR block associated with the secondary subnet.
 
-    - `ipv4-cidr-block-association.cidr-block` - An IPv4 CIDR block
+    - `ipv4-cidr-block-association.cidr-block` -- An IPv4 CIDR block
       associated with the secondary subnet.
 
-    - `ipv4-cidr-block-association.state` - The state of an IPv4 CIDR block
+    - `ipv4-cidr-block-association.state` -- The state of an IPv4 CIDR block
       associated with the secondary subnet.
 
-    - `owner-id` - The ID of the Amazon Web Services account that owns the
+    - `ipv6-cidr-block-association.association-id` -- The association ID for
+      an IPv6 CIDR block associated with the secondary subnet.
+
+    - `ipv6-cidr-block-association.ipv6-cidr-block` -- An IPv6 CIDR block
+      associated with the secondary subnet.
+
+    - `ipv6-cidr-block-association.state` -- The state of an IPv6 CIDR block
+      associated with the secondary subnet.
+
+    - `owner-id` -- The ID of the Amazon Web Services account that owns the
       secondary subnet.
 
-    - `secondary-network-id` - The ID of the secondary network.
+    - `secondary-network-id` -- The ID of the secondary network.
 
-    - `secondary-network-type` - The type of the secondary network (`rdma`).
+    - `secondary-network-type` -- The type of the secondary network (`rdma`
+      | `virtual-edge`).
 
-    - `secondary-subnet-id` - The ID of the secondary subnet.
+    - `secondary-subnet-id` -- The ID of the secondary subnet.
 
-    - `secondary-subnet-arn` - The ARN of the secondary subnet.
+    - `secondary-subnet-arn` -- The ARN of the secondary subnet.
 
-    - `state` - The state of the secondary subnet (`create-in-progress` |
+    - `state` -- The state of the secondary subnet (`create-in-progress` |
       `create-complete` | `create-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
 
@@ -9835,9 +12503,9 @@ class DescribeSecondarySubnetsInputDict(TypedDict, total=False):
       with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
       the filter name and `TeamA` for the filter value.
 
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
+    - `tag-key` -- The key of a tag assigned to the resource. Use this
+      filter to find all resources assigned a tag with a specific key,
+      regardless of the tag value.
     """
     max_results: int | None
     """
@@ -9893,7 +12561,7 @@ class DescribeSecurityGroupReferencesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    group_id: Required[Sequence[str]]
+    group_id: Sequence[str] | None
     """The IDs of the security groups in your account."""
 
 @dataclass(kw_only=True)
@@ -10493,9 +13161,9 @@ class DescribeSnapshotAttributeInput(_SerdeShape):
 class DescribeSnapshotAttributeInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeSnapshotAttributeInput`."""
 
-    attribute: Required[str]
+    attribute: str | None
     """The snapshot attribute you would like to view."""
-    snapshot_id: Required[str]
+    snapshot_id: str | None
     """The ID of the EBS snapshot."""
     dry_run: bool | None
     """
@@ -10891,7 +13559,7 @@ class DescribeSpotFleetInstancesInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    spot_fleet_request_id: Required[str]
+    spot_fleet_request_id: str | None
     """The ID of the Spot Fleet request."""
     next_token: str | None
     """
@@ -10973,11 +13641,11 @@ class DescribeSpotFleetRequestHistoryInputDict(TypedDict, total=False):
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
     """
-    spot_fleet_request_id: Required[str]
+    spot_fleet_request_id: str | None
     """The ID of the Spot Fleet request."""
     event_type: str | None
     """The type of events to describe. By default, all events are described."""
-    start_time: Required[datetime]
+    start_time: datetime | None
     """
     The starting date and time for the events, in UTC format (for example,
     *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z).
@@ -11156,9 +13824,10 @@ class DescribeSpotInstanceRequestsInput(_SerdeShape):
       volume, in GiB.
 
     - `launch.block-device-mapping.volume-type` - The type of EBS volume:
-      `gp2` or `gp3` for General Purpose SSD, `io1` or `io2` for Provisioned
-      IOPS SSD, `st1` for Throughput Optimized HDD, `sc1` for Cold HDD, or
-      `standard` for Magnetic.
+      `gp2` or `gp3` for General Purpose SSD, `gp3a` for General Purpose
+      Adaptive SSD, `io1` or `io2` for Provisioned IOPS SSD, `io2a` for
+      Provisioned IOPS Adaptive SSD, `st1` for Throughput Optimized HDD,
+      `sc1` for Cold HDD, or `standard` for Magnetic.
 
     - `launch.group-id` - The ID of the security group for the instance.
 
@@ -11302,9 +13971,10 @@ class DescribeSpotInstanceRequestsInputDict(TypedDict, total=False):
       volume, in GiB.
 
     - `launch.block-device-mapping.volume-type` - The type of EBS volume:
-      `gp2` or `gp3` for General Purpose SSD, `io1` or `io2` for Provisioned
-      IOPS SSD, `st1` for Throughput Optimized HDD, `sc1` for Cold HDD, or
-      `standard` for Magnetic.
+      `gp2` or `gp3` for General Purpose SSD, `gp3a` for General Purpose
+      Adaptive SSD, `io1` or `io2` for Provisioned IOPS SSD, `io2a` for
+      Provisioned IOPS Adaptive SSD, `st1` for Throughput Optimized HDD,
+      `sc1` for Cold HDD, or `standard` for Magnetic.
 
     - `launch.group-id` - The ID of the security group for the instance.
 
@@ -11639,7 +14309,7 @@ class DescribeStaleSecurityGroupsInputDict(TypedDict, total=False):
     The token returned from a previous paginated request. Pagination
     continues from the end of the items returned by the previous request.
     """
-    vpc_id: Required[str]
+    vpc_id: str | None
     """The ID of the VPC."""
 
 @dataclass(kw_only=True)
@@ -12902,2091 +15572,4 @@ class DescribeTransitGatewayMeteringPoliciesInputDict(TypedDict, total=False):
     actually making the request, and provides an error response. If you have
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayMeteringPoliciesOutput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayMeteringPoliciesOutput structure."""
-
-    transit_gateway_metering_policies: list[TransitGatewayMeteringPolicy] | None = ...
-    """Information about the transit gateway metering policies."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayMulticastDomainsInput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayMulticastDomainsInput structure."""
-
-    transit_gateway_multicast_domain_ids: list[str] | None = ...
-    """The ID of the transit gateway multicast domain."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `state` - The state of the transit gateway multicast domain. Valid
-      values are `pending` | `available` | `deleting` | `deleted`.
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-
-    - `transit-gateway-multicast-domain-id` - The ID of the transit gateway
-      multicast domain.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeTransitGatewayMulticastDomainsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTransitGatewayMulticastDomainsInput`."""
-
-    transit_gateway_multicast_domain_ids: Sequence[str] | None
-    """The ID of the transit gateway multicast domain."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `state` - The state of the transit gateway multicast domain. Valid
-      values are `pending` | `available` | `deleting` | `deleted`.
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-
-    - `transit-gateway-multicast-domain-id` - The ID of the transit gateway
-      multicast domain.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayMulticastDomainsOutput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayMulticastDomainsOutput structure."""
-
-    transit_gateway_multicast_domains: list[TransitGatewayMulticastDomain] | None = ...
-    """Information about the transit gateway multicast domains."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayNetworkFunctionAttachmentsInput(_SerdeShape):
-    """
-    Dataclass for DescribeTransitGatewayNetworkFunctionAttachmentsInput
-    structure.
-    """
-
-    transit_gateway_attachment_ids: list[str] | None = ...
-    """The IDs of the network function attachments."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `service-name` - The name of the Gateway Load Balancer endpoint
-      service.
-
-    - `state` - The state of the attachment. Valid values are `available` |
-      `deleted` | `deleting` | `failed` | `failing` | `modifying` |
-      `pendingAcceptance` | `pending` | `rollingBack` | `rejected` |
-      `rejecting`.
-
-    - `transit-gateway-attachment-id` - The ID of the attachment.
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeTransitGatewayNetworkFunctionAttachmentsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTransitGatewayNetworkFunctionAttachmentsInput`."""
-
-    transit_gateway_attachment_ids: Sequence[str] | None
-    """The IDs of the network function attachments."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `service-name` - The name of the Gateway Load Balancer endpoint
-      service.
-
-    - `state` - The state of the attachment. Valid values are `available` |
-      `deleted` | `deleting` | `failed` | `failing` | `modifying` |
-      `pendingAcceptance` | `pending` | `rollingBack` | `rejected` |
-      `rejecting`.
-
-    - `transit-gateway-attachment-id` - The ID of the attachment.
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayNetworkFunctionAttachmentsOutput(_SerdeShape):
-    """
-    Dataclass for DescribeTransitGatewayNetworkFunctionAttachmentsOutput
-    structure.
-    """
-
-    transit_gateway_network_function_attachments: (
-        list[TransitGatewayNetworkFunctionAttachment] | None
-    ) = ...
-    """Information about the network function attachments."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayPeeringAttachmentsInput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayPeeringAttachmentsInput structure."""
-
-    transit_gateway_attachment_ids: list[str] | None = ...
-    """One or more IDs of the transit gateway peering attachments."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `transit-gateway-attachment-id` - The ID of the transit gateway
-      attachment.
-
-    - `local-owner-id` - The ID of your Amazon Web Services account.
-
-    - `remote-owner-id` - The ID of the Amazon Web Services account in the
-      remote Region that owns the transit gateway.
-
-    - `state` - The state of the peering attachment. Valid values are
-      `available` | `deleted` | `deleting` | `failed` | `failing` |
-      `initiatingRequest` | `modifying` | `pendingAcceptance` | `pending`
-      | `rollingBack` | `rejected` | `rejecting`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources that have a tag with a specific key, regardless
-      of the tag value.
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeTransitGatewayPeeringAttachmentsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTransitGatewayPeeringAttachmentsInput`."""
-
-    transit_gateway_attachment_ids: Sequence[str] | None
-    """One or more IDs of the transit gateway peering attachments."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `transit-gateway-attachment-id` - The ID of the transit gateway
-      attachment.
-
-    - `local-owner-id` - The ID of your Amazon Web Services account.
-
-    - `remote-owner-id` - The ID of the Amazon Web Services account in the
-      remote Region that owns the transit gateway.
-
-    - `state` - The state of the peering attachment. Valid values are
-      `available` | `deleted` | `deleting` | `failed` | `failing` |
-      `initiatingRequest` | `modifying` | `pendingAcceptance` | `pending`
-      | `rollingBack` | `rejected` | `rejecting`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources that have a tag with a specific key, regardless
-      of the tag value.
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayPeeringAttachmentsOutput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayPeeringAttachmentsOutput structure."""
-
-    transit_gateway_peering_attachments: (
-        list[TransitGatewayPeeringAttachment] | None
-    ) = ...
-    """The transit gateway peering attachments."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayPolicyTablesInput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayPolicyTablesInput structure."""
-
-    transit_gateway_policy_table_ids: list[str] | None = ...
-    """The IDs of the transit gateway policy tables."""
-    filters: list[Filter] | None = ...
-    """The filters associated with the transit gateway policy table."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeTransitGatewayPolicyTablesInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTransitGatewayPolicyTablesInput`."""
-
-    transit_gateway_policy_table_ids: Sequence[str] | None
-    """The IDs of the transit gateway policy tables."""
-    filters: Sequence[Filter | FilterDict] | None
-    """The filters associated with the transit gateway policy table."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayPolicyTablesOutput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayPolicyTablesOutput structure."""
-
-    transit_gateway_policy_tables: list[TransitGatewayPolicyTable] | None = ...
-    """Describes the transit gateway policy tables."""
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayRouteTableAnnouncementsInput(_SerdeShape):
-    """
-    Dataclass for DescribeTransitGatewayRouteTableAnnouncementsInput
-    structure.
-    """
-
-    transit_gateway_route_table_announcement_ids: list[str] | None = ...
-    """The IDs of the transit gateway route tables that are being advertised."""
-    filters: list[Filter] | None = ...
-    """The filters associated with the transit gateway policy table."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeTransitGatewayRouteTableAnnouncementsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTransitGatewayRouteTableAnnouncementsInput`."""
-
-    transit_gateway_route_table_announcement_ids: Sequence[str] | None
-    """The IDs of the transit gateway route tables that are being advertised."""
-    filters: Sequence[Filter | FilterDict] | None
-    """The filters associated with the transit gateway policy table."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayRouteTableAnnouncementsOutput(_SerdeShape):
-    """
-    Dataclass for DescribeTransitGatewayRouteTableAnnouncementsOutput
-    structure.
-    """
-
-    transit_gateway_route_table_announcements: (
-        list[TransitGatewayRouteTableAnnouncement] | None
-    ) = ...
-    """Describes the transit gateway route table announcement."""
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayRouteTablesInput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayRouteTablesInput structure."""
-
-    transit_gateway_route_table_ids: list[str] | None = ...
-    """The IDs of the transit gateway route tables."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `default-association-route-table` - Indicates whether this is the
-      default association route table for the transit gateway (`true` |
-      `false`).
-
-    - `default-propagation-route-table` - Indicates whether this is the
-      default propagation route table for the transit gateway (`true` |
-      `false`).
-
-    - `state` - The state of the route table (`available` | `deleting` |
-      `deleted` | `pending`).
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-
-    - `transit-gateway-route-table-id` - The ID of the transit gateway route
-      table.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeTransitGatewayRouteTablesInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTransitGatewayRouteTablesInput`."""
-
-    transit_gateway_route_table_ids: Sequence[str] | None
-    """The IDs of the transit gateway route tables."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `default-association-route-table` - Indicates whether this is the
-      default association route table for the transit gateway (`true` |
-      `false`).
-
-    - `default-propagation-route-table` - Indicates whether this is the
-      default propagation route table for the transit gateway (`true` |
-      `false`).
-
-    - `state` - The state of the route table (`available` | `deleting` |
-      `deleted` | `pending`).
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-
-    - `transit-gateway-route-table-id` - The ID of the transit gateway route
-      table.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayRouteTablesOutput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayRouteTablesOutput structure."""
-
-    transit_gateway_route_tables: list[TransitGatewayRouteTable] | None = ...
-    """Information about the transit gateway route tables."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewaysInput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewaysInput structure."""
-
-    transit_gateway_ids: list[str] | None = ...
-    """The IDs of the transit gateways."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `options.propagation-default-route-table-id` - The ID of the default
-      propagation route table.
-
-    - `options.amazon-side-asn` - The private ASN for the Amazon side of a
-      BGP session.
-
-    - `options.association-default-route-table-id` - The ID of the default
-      association route table.
-
-    - `options.auto-accept-shared-attachments` - Indicates whether there is
-      automatic acceptance of attachment requests (`enable` | `disable`).
-
-    - `options.default-route-table-association` - Indicates whether resource
-      attachments are automatically associated with the default association
-      route table (`enable` | `disable`).
-
-    - `options.default-route-table-propagation` - Indicates whether resource
-      attachments automatically propagate routes to the default propagation
-      route table (`enable` | `disable`).
-
-    - `options.dns-support` - Indicates whether DNS support is enabled
-      (`enable` | `disable`).
-
-    - `options.vpn-ecmp-support` - Indicates whether Equal Cost Multipath
-      Protocol support is enabled (`enable` | `disable`).
-
-    - `owner-id` - The ID of the Amazon Web Services account that owns the
-      transit gateway.
-
-    - `state` - The state of the transit gateway (`available` | `deleted`
-      | `deleting` | `modifying` | `pending`).
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-
-    - `tag-key `- The key/value combination of a tag assigned to the
-      resource. Use the tag key in the filter name and the tag value as the
-      filter value. For example, to find all resources that have a tag with
-      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
-      filter name and `TeamA` for the filter value.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeTransitGatewaysInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTransitGatewaysInput`."""
-
-    transit_gateway_ids: Sequence[str] | None
-    """The IDs of the transit gateways."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `options.propagation-default-route-table-id` - The ID of the default
-      propagation route table.
-
-    - `options.amazon-side-asn` - The private ASN for the Amazon side of a
-      BGP session.
-
-    - `options.association-default-route-table-id` - The ID of the default
-      association route table.
-
-    - `options.auto-accept-shared-attachments` - Indicates whether there is
-      automatic acceptance of attachment requests (`enable` | `disable`).
-
-    - `options.default-route-table-association` - Indicates whether resource
-      attachments are automatically associated with the default association
-      route table (`enable` | `disable`).
-
-    - `options.default-route-table-propagation` - Indicates whether resource
-      attachments automatically propagate routes to the default propagation
-      route table (`enable` | `disable`).
-
-    - `options.dns-support` - Indicates whether DNS support is enabled
-      (`enable` | `disable`).
-
-    - `options.vpn-ecmp-support` - Indicates whether Equal Cost Multipath
-      Protocol support is enabled (`enable` | `disable`).
-
-    - `owner-id` - The ID of the Amazon Web Services account that owns the
-      transit gateway.
-
-    - `state` - The state of the transit gateway (`available` | `deleted`
-      | `deleting` | `modifying` | `pending`).
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-
-    - `tag-key `- The key/value combination of a tag assigned to the
-      resource. Use the tag key in the filter name and the tag value as the
-      filter value. For example, to find all resources that have a tag with
-      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
-      filter name and `TeamA` for the filter value.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewaysOutput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewaysOutput structure."""
-
-    transit_gateways: list[TransitGateway] | None = ...
-    """Information about the transit gateways."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayVpcAttachmentsInput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayVpcAttachmentsInput structure."""
-
-    transit_gateway_attachment_ids: list[str] | None = ...
-    """The IDs of the attachments."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters. The possible values are:
-
-    - `state` - The state of the attachment. Valid values are `available` |
-      `deleted` | `deleting` | `failed` | `failing` |
-      `initiatingRequest` | `modifying` | `pendingAcceptance` | `pending`
-      | `rollingBack` | `rejected` | `rejecting`.
-
-    - `transit-gateway-attachment-id` - The ID of the attachment.
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-
-    - `vpc-id` - The ID of the VPC.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeTransitGatewayVpcAttachmentsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTransitGatewayVpcAttachmentsInput`."""
-
-    transit_gateway_attachment_ids: Sequence[str] | None
-    """The IDs of the attachments."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters. The possible values are:
-
-    - `state` - The state of the attachment. Valid values are `available` |
-      `deleted` | `deleting` | `failed` | `failing` |
-      `initiatingRequest` | `modifying` | `pendingAcceptance` | `pending`
-      | `rollingBack` | `rejected` | `rejecting`.
-
-    - `transit-gateway-attachment-id` - The ID of the attachment.
-
-    - `transit-gateway-id` - The ID of the transit gateway.
-
-    - `vpc-id` - The ID of the VPC.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayVpcAttachmentsOutput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayVpcAttachmentsOutput structure."""
-
-    transit_gateway_vpc_attachments: list[TransitGatewayVpcAttachment] | None = ...
-    """Information about the VPC attachments."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTrunkInterfaceAssociationsInput(_SerdeShape):
-    """Dataclass for DescribeTrunkInterfaceAssociationsInput structure."""
-
-    association_ids: list[str] | None = ...
-    """The IDs of the associations."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: list[Filter] | None = ...
-    """
-    One or more filters.
-
-    - `gre-key` - The ID of a trunk interface association.
-
-    - `interface-protocol` - The interface protocol. Valid values are `VLAN`
-      and `GRE`.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-
-class DescribeTrunkInterfaceAssociationsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTrunkInterfaceAssociationsInput`."""
-
-    association_ids: Sequence[str] | None
-    """The IDs of the associations."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters.
-
-    - `gre-key` - The ID of a trunk interface association.
-
-    - `interface-protocol` - The interface protocol. Valid values are `VLAN`
-      and `GRE`.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTrunkInterfaceAssociationsOutput(_SerdeShape):
-    """Dataclass for DescribeTrunkInterfaceAssociationsOutput structure."""
-
-    interface_associations: list[TrunkInterfaceAssociation] | None = ...
-    """Information about the trunk associations."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessEndpointsInput(_SerdeShape):
-    """Dataclass for DescribeVerifiedAccessEndpointsInput structure."""
-
-    verified_access_endpoint_ids: list[str] | None = ...
-    """The ID of the Verified Access endpoint."""
-    verified_access_instance_id: str | None = ...
-    """The ID of the Verified Access instance."""
-    verified_access_group_id: str | None = ...
-    """The ID of the Verified Access group."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    filters: list[Filter] | None = ...
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeVerifiedAccessEndpointsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVerifiedAccessEndpointsInput`."""
-
-    verified_access_endpoint_ids: Sequence[str] | None
-    """The ID of the Verified Access endpoint."""
-    verified_access_instance_id: str | None
-    """The ID of the Verified Access instance."""
-    verified_access_group_id: str | None
-    """The ID of the Verified Access group."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessEndpointsOutput(_SerdeShape):
-    """Dataclass for DescribeVerifiedAccessEndpointsOutput structure."""
-
-    verified_access_endpoints: list[VerifiedAccessEndpoint] | None = ...
-    """Details about the Verified Access endpoints."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessGroupsInput(_SerdeShape):
-    """Dataclass for DescribeVerifiedAccessGroupsInput structure."""
-
-    verified_access_group_ids: list[str] | None = ...
-    """The ID of the Verified Access groups."""
-    verified_access_instance_id: str | None = ...
-    """The ID of the Verified Access instance."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    filters: list[Filter] | None = ...
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeVerifiedAccessGroupsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVerifiedAccessGroupsInput`."""
-
-    verified_access_group_ids: Sequence[str] | None
-    """The ID of the Verified Access groups."""
-    verified_access_instance_id: str | None
-    """The ID of the Verified Access instance."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessGroupsOutput(_SerdeShape):
-    """Dataclass for DescribeVerifiedAccessGroupsOutput structure."""
-
-    verified_access_groups: list[VerifiedAccessGroup] | None = ...
-    """Details about the Verified Access groups."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessInstanceLoggingConfigurationsInput(_SerdeShape):
-    """
-    Dataclass for DescribeVerifiedAccessInstanceLoggingConfigurationsInput
-    structure.
-    """
-
-    verified_access_instance_ids: list[str] | None = ...
-    """The IDs of the Verified Access instances."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    filters: list[Filter] | None = ...
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeVerifiedAccessInstanceLoggingConfigurationsInputDict(
-    TypedDict, total=False
-):
-    """Dictionary form of `DescribeVerifiedAccessInstanceLoggingConfigurationsInput`."""
-
-    verified_access_instance_ids: Sequence[str] | None
-    """The IDs of the Verified Access instances."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessInstanceLoggingConfigurationsOutput(_SerdeShape):
-    """
-    Dataclass for DescribeVerifiedAccessInstanceLoggingConfigurationsOutput
-    structure.
-    """
-
-    logging_configurations: (
-        list[VerifiedAccessInstanceLoggingConfiguration] | None
-    ) = ...
-    """The logging configuration for the Verified Access instances."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessInstancesInput(_SerdeShape):
-    """Dataclass for DescribeVerifiedAccessInstancesInput structure."""
-
-    verified_access_instance_ids: list[str] | None = ...
-    """The IDs of the Verified Access instances."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    filters: list[Filter] | None = ...
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeVerifiedAccessInstancesInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVerifiedAccessInstancesInput`."""
-
-    verified_access_instance_ids: Sequence[str] | None
-    """The IDs of the Verified Access instances."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessInstancesOutput(_SerdeShape):
-    """Dataclass for DescribeVerifiedAccessInstancesOutput structure."""
-
-    verified_access_instances: list[VerifiedAccessInstance] | None = ...
-    """Details about the Verified Access instances."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessTrustProvidersInput(_SerdeShape):
-    """Dataclass for DescribeVerifiedAccessTrustProvidersInput structure."""
-
-    verified_access_trust_provider_ids: list[str] | None = ...
-    """The IDs of the Verified Access trust providers."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    filters: list[Filter] | None = ...
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeVerifiedAccessTrustProvidersInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVerifiedAccessTrustProvidersInput`."""
-
-    verified_access_trust_provider_ids: Sequence[str] | None
-    """The IDs of the Verified Access trust providers."""
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters. Filter names and values are case-sensitive."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVerifiedAccessTrustProvidersOutput(_SerdeShape):
-    """Dataclass for DescribeVerifiedAccessTrustProvidersOutput structure."""
-
-    verified_access_trust_providers: list[VerifiedAccessTrustProvider] | None = ...
-    """Details about the Verified Access trust providers."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVolumeAttributeInput(_SerdeShape):
-    """Dataclass for DescribeVolumeAttributeInput structure."""
-
-    attribute: str | None = ...
-    """The attribute of the volume. This parameter is required."""
-    volume_id: str | None = ...
-    """The ID of the volume."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeVolumeAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVolumeAttributeInput`."""
-
-    attribute: Required[str]
-    """The attribute of the volume. This parameter is required."""
-    volume_id: Required[str]
-    """The ID of the volume."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVolumeAttributeOutput(_SerdeShape):
-    """Dataclass for DescribeVolumeAttributeOutput structure."""
-
-    auto_enable_io: AttributeBooleanValue | None = ...
-    """The state of `autoEnableIO` attribute."""
-    product_codes: list[ProductCode] | None = ...
-    """A list of product codes."""
-    volume_id: str | None = ...
-    """The ID of the volume."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVolumesInput(_SerdeShape):
-    """Dataclass for DescribeVolumesInput structure."""
-
-    volume_ids: list[str] | None = ...
-    """
-    The volume IDs. If not specified, then all volumes are included in the
-    response.
-    """
-    include_managed_resources: bool | None = ...
-    """
-    Indicates whether to include managed resources in the output. If this
-    parameter is set to `true`, the output includes resources that are
-    managed by Amazon Web Services services, even if managed resource
-    visibility is set to hidden.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: list[Filter] | None = ...
-    """
-    The filters.
-
-    - `attachment.attach-time` - The time stamp when the attachment
-      initiated.
-
-    - `attachment.delete-on-termination` - Whether the volume is deleted on
-      instance termination.
-
-    - `attachment.device` - The device name specified in the block device
-      mapping (for example, `/dev/sda1`).
-
-    - `attachment.instance-id` - The ID of the instance the volume is
-      attached to.
-
-    - `attachment.status` - The attachment state (`attaching` | `attached`
-      | `detaching`).
-
-    - `availability-zone` - The Availability Zone in which the volume was
-      created.
-
-    - `availability-zone-id` - The ID of the Availability Zone in which the
-      volume was created.
-
-    - `create-time` - The time stamp when the volume was created.
-
-    - `encrypted` - Indicates whether the volume is encrypted (`true` |
-      `false`)
-
-    - `fast-restored` - Indicates whether the volume was created from a
-      snapshot that is enabled for fast snapshot restore (`true` |
-      `false`).
-
-    - `multi-attach-enabled` - Indicates whether the volume is enabled for
-      Multi-Attach (`true` | `false`)
-
-    - `operator.managed` - A Boolean that indicates whether this is a
-      managed volume.
-
-    - `operator.principal` - The principal that manages the volume. Only
-      valid for managed volumes, where `managed` is `true`.
-
-    - `size` - The size of the volume, in GiB.
-
-    - `snapshot-id` - The snapshot from which the volume was created.
-
-    - `status` - The state of the volume (`creating` | `available` |
-      `in-use` | `deleting` | `deleted` | `error`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
-
-    - `volume-id` - The volume ID.
-
-    - `volume-type` - The Amazon EBS volume type (`gp2` | `gp3` | `io1` |
-      `io2` | `st1` | `sc1`| `standard`)
-    """
-    next_token: str | None = ...
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-
-class DescribeVolumesInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVolumesInput`."""
-
-    volume_ids: Sequence[str] | None
-    """
-    The volume IDs. If not specified, then all volumes are included in the
-    response.
-    """
-    include_managed_resources: bool | None
-    """
-    Indicates whether to include managed resources in the output. If this
-    parameter is set to `true`, the output includes resources that are
-    managed by Amazon Web Services services, even if managed resource
-    visibility is set to hidden.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    The filters.
-
-    - `attachment.attach-time` - The time stamp when the attachment
-      initiated.
-
-    - `attachment.delete-on-termination` - Whether the volume is deleted on
-      instance termination.
-
-    - `attachment.device` - The device name specified in the block device
-      mapping (for example, `/dev/sda1`).
-
-    - `attachment.instance-id` - The ID of the instance the volume is
-      attached to.
-
-    - `attachment.status` - The attachment state (`attaching` | `attached`
-      | `detaching`).
-
-    - `availability-zone` - The Availability Zone in which the volume was
-      created.
-
-    - `availability-zone-id` - The ID of the Availability Zone in which the
-      volume was created.
-
-    - `create-time` - The time stamp when the volume was created.
-
-    - `encrypted` - Indicates whether the volume is encrypted (`true` |
-      `false`)
-
-    - `fast-restored` - Indicates whether the volume was created from a
-      snapshot that is enabled for fast snapshot restore (`true` |
-      `false`).
-
-    - `multi-attach-enabled` - Indicates whether the volume is enabled for
-      Multi-Attach (`true` | `false`)
-
-    - `operator.managed` - A Boolean that indicates whether this is a
-      managed volume.
-
-    - `operator.principal` - The principal that manages the volume. Only
-      valid for managed volumes, where `managed` is `true`.
-
-    - `size` - The size of the volume, in GiB.
-
-    - `snapshot-id` - The snapshot from which the volume was created.
-
-    - `status` - The state of the volume (`creating` | `available` |
-      `in-use` | `deleting` | `deleted` | `error`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
-
-    - `volume-id` - The volume ID.
-
-    - `volume-type` - The Amazon EBS volume type (`gp2` | `gp3` | `io1` |
-      `io2` | `st1` | `sc1`| `standard`)
-    """
-    next_token: str | None
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-
-@dataclass(kw_only=True)
-class DescribeVolumesModificationsInput(_SerdeShape):
-    """Dataclass for DescribeVolumesModificationsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    volume_ids: list[str] | None = ...
-    """The IDs of the volumes."""
-    filters: list[Filter] | None = ...
-    """
-    The filters.
-
-    - `modification-state` - The current modification state (modifying |
-      optimizing | completed | failed).
-
-    - `original-iops` - The original IOPS rate of the volume.
-
-    - `original-size` - The original size of the volume, in GiB.
-
-    - `original-volume-type` - The original volume type of the volume
-      (standard | io1 | io2 | gp2 | sc1 | st1).
-
-    - `originalMultiAttachEnabled` - Indicates whether Multi-Attach support
-      was enabled (true | false).
-
-    - `start-time` - The modification start time.
-
-    - `target-iops` - The target IOPS rate of the volume.
-
-    - `target-size` - The target size of the volume, in GiB.
-
-    - `target-volume-type` - The target volume type of the volume (standard
-      | io1 | io2 | gp2 | sc1 | st1).
-
-    - `targetMultiAttachEnabled` - Indicates whether Multi-Attach support is
-      to be enabled (true | false).
-
-    - `volume-id` - The ID of the volume.
-    """
-    next_token: str | None = ...
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results (up to a limit of 500) to be returned in a
-    paginated request. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    include_managed_resources: bool | None = ...
-    """
-    Indicates whether to include managed resources in the output. If this
-    parameter is set to `true`, the output includes resources that are
-    managed by Amazon Web Services services, even if managed resource
-    visibility is set to hidden.
-    """
-
-class DescribeVolumesModificationsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVolumesModificationsInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    volume_ids: Sequence[str] | None
-    """The IDs of the volumes."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    The filters.
-
-    - `modification-state` - The current modification state (modifying |
-      optimizing | completed | failed).
-
-    - `original-iops` - The original IOPS rate of the volume.
-
-    - `original-size` - The original size of the volume, in GiB.
-
-    - `original-volume-type` - The original volume type of the volume
-      (standard | io1 | io2 | gp2 | sc1 | st1).
-
-    - `originalMultiAttachEnabled` - Indicates whether Multi-Attach support
-      was enabled (true | false).
-
-    - `start-time` - The modification start time.
-
-    - `target-iops` - The target IOPS rate of the volume.
-
-    - `target-size` - The target size of the volume, in GiB.
-
-    - `target-volume-type` - The target volume type of the volume (standard
-      | io1 | io2 | gp2 | sc1 | st1).
-
-    - `targetMultiAttachEnabled` - Indicates whether Multi-Attach support is
-      to be enabled (true | false).
-
-    - `volume-id` - The ID of the volume.
-    """
-    next_token: str | None
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    max_results: int | None
-    """
-    The maximum number of results (up to a limit of 500) to be returned in a
-    paginated request. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    include_managed_resources: bool | None
-    """
-    Indicates whether to include managed resources in the output. If this
-    parameter is set to `true`, the output includes resources that are
-    managed by Amazon Web Services services, even if managed resource
-    visibility is set to hidden.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVolumesModificationsOutput(_SerdeShape):
-    """Dataclass for DescribeVolumesModificationsOutput structure."""
-
-    next_token: str | None = ...
-    """
-    The token to include in another request to get the next page of items.
-    This value is `null` when there are no more items to return.
-    """
-    volumes_modifications: list[VolumeModification] | None = ...
-    """Information about the volume modifications."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVolumesOutput(_SerdeShape):
-    """Dataclass for DescribeVolumesOutput structure."""
-
-    next_token: str | None = ...
-    """
-    The token to include in another request to get the next page of items.
-    This value is `null` when there are no more items to return.
-    """
-    volumes: list[Volume] | None = ...
-    """Information about the volumes."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVolumeStatusInput(_SerdeShape):
-    """Dataclass for DescribeVolumeStatusInput structure."""
-
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None = ...
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    volume_ids: list[str] | None = ...
-    """
-    The IDs of the volumes.
-
-    Default: Describes all your volumes.
-    """
-    include_managed_resources: bool | None = ...
-    """
-    Indicates whether to include managed resources in the output. If this
-    parameter is set to `true`, the output includes resources that are
-    managed by Amazon Web Services services, even if managed resource
-    visibility is set to hidden.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: list[Filter] | None = ...
-    """
-    The filters.
-
-    - `action.code` - The action code for the event (for example,
-      `enable-volume-io`).
-
-    - `action.description` - A description of the action.
-
-    - `action.event-id` - The event ID associated with the action.
-
-    - `attachment-status.instance-id` - The ID of the instance that the
-      volume is attached to.
-
-    - `attachment-status.io-performance` - The I/O performance status of the
-      volume's attachment to the instance.
-
-    - `availability-zone` - The Availability Zone of the instance.
-
-    - `event.description` - A description of the event.
-
-    - `event.event-id` - The event ID.
-
-    - `event.event-type` - The event type (for `io-enabled`: `passed` |
-      `failed`; for `io-performance`: `io-performance:degraded` |
-      `io-performance:severely-degraded` | `io-performance:stalled`).
-
-    - `event.not-after` - The latest end time for the event.
-
-    - `event.not-before` - The earliest start time for the event.
-
-    - `volume-status.details-name` - The cause for `volume-status.status`
-      (`io-enabled` | `io-performance`).
-
-    - `volume-status.details-status` - The status of
-      `volume-status.details-name` (for `io-enabled`: `passed` | `failed`;
-      for `io-performance`: `normal` | `degraded` | `severely-degraded` |
-      `stalled`).
-
-    - `volume-status.status` - The status of the volume (`ok` | `impaired`
-      | `warning` | `insufficient-data`).
-    """
-
-class DescribeVolumeStatusInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVolumeStatusInput`."""
-
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    volume_ids: Sequence[str] | None
-    """
-    The IDs of the volumes.
-
-    Default: Describes all your volumes.
-    """
-    include_managed_resources: bool | None
-    """
-    Indicates whether to include managed resources in the output. If this
-    parameter is set to `true`, the output includes resources that are
-    managed by Amazon Web Services services, even if managed resource
-    visibility is set to hidden.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    The filters.
-
-    - `action.code` - The action code for the event (for example,
-      `enable-volume-io`).
-
-    - `action.description` - A description of the action.
-
-    - `action.event-id` - The event ID associated with the action.
-
-    - `attachment-status.instance-id` - The ID of the instance that the
-      volume is attached to.
-
-    - `attachment-status.io-performance` - The I/O performance status of the
-      volume's attachment to the instance.
-
-    - `availability-zone` - The Availability Zone of the instance.
-
-    - `event.description` - A description of the event.
-
-    - `event.event-id` - The event ID.
-
-    - `event.event-type` - The event type (for `io-enabled`: `passed` |
-      `failed`; for `io-performance`: `io-performance:degraded` |
-      `io-performance:severely-degraded` | `io-performance:stalled`).
-
-    - `event.not-after` - The latest end time for the event.
-
-    - `event.not-before` - The earliest start time for the event.
-
-    - `volume-status.details-name` - The cause for `volume-status.status`
-      (`io-enabled` | `io-performance`).
-
-    - `volume-status.details-status` - The status of
-      `volume-status.details-name` (for `io-enabled`: `passed` | `failed`;
-      for `io-performance`: `normal` | `degraded` | `severely-degraded` |
-      `stalled`).
-
-    - `volume-status.status` - The status of the volume (`ok` | `impaired`
-      | `warning` | `insufficient-data`).
-    """
-
-@dataclass(kw_only=True)
-class DescribeVolumeStatusOutput(_SerdeShape):
-    """Dataclass for DescribeVolumeStatusOutput structure."""
-
-    next_token: str | None = ...
-    """
-    The token to include in another request to get the next page of items.
-    This value is `null` when there are no more items to return.
-    """
-    volume_statuses: list[VolumeStatusItem] | None = ...
-    """Information about the status of the volumes."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVpcAttributeInput(_SerdeShape):
-    """Dataclass for DescribeVpcAttributeInput structure."""
-
-    attribute: str | None = ...
-    """The VPC attribute."""
-    vpc_id: str | None = ...
-    """The ID of the VPC."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeVpcAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVpcAttributeInput`."""
-
-    attribute: Required[str]
-    """The VPC attribute."""
-    vpc_id: Required[str]
-    """The ID of the VPC."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVpcAttributeOutput(_SerdeShape):
-    """Dataclass for DescribeVpcAttributeOutput structure."""
-
-    enable_dns_hostnames: AttributeBooleanValue | None = ...
-    """
-    Indicates whether the instances launched in the VPC get DNS hostnames.
-    If this attribute is `true`, instances in the VPC get DNS hostnames;
-    otherwise, they do not.
-    """
-    enable_dns_support: AttributeBooleanValue | None = ...
-    """
-    Indicates whether DNS resolution is enabled for the VPC. If this
-    attribute is `true`, the Amazon DNS server resolves DNS hostnames for
-    your instances to their corresponding IP addresses; otherwise, it does
-    not.
-    """
-    enable_network_address_usage_metrics: AttributeBooleanValue | None = ...
-    """
-    Indicates whether Network Address Usage metrics are enabled for your
-    VPC.
-    """
-    vpc_id: str | None = ...
-    """The ID of the VPC."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVpcBlockPublicAccessExclusionsInput(_SerdeShape):
-    """Dataclass for DescribeVpcBlockPublicAccessExclusionsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: list[Filter] | None = ...
-    """
-    Filters for the request:
-
-    - `resource-arn` - The Amazon Resource Name (ARN) of a exclusion.
-
-    - `internet-gateway-exclusion-mode` - The mode of a VPC BPA exclusion.
-      Possible values: `allow-bidirectional | allow-egress`.
-
-    - `state` - The state of VPC BPA. Possible values:
-      `create-in-progress | create-complete | update-in-progress | update-complete | delete-in-progress | deleted-complete | disable-in-progress | disable-complete`
-
-    - `tag` - The key/value combination of a tag assigned to the resource.
-      Use the tag key in the filter name and the tag value as the filter
-      value. For example, to find all resources that have a tag with the key
-      `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
-      and `TeamA` for the filter value.
-
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
-
-    - `tag-value`: The value of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific value,
-      regardless of the tag key.
-    """
-    exclusion_ids: list[str] | None = ...
-    """IDs of exclusions."""
-    next_token: str | None = ...
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-
-class DescribeVpcBlockPublicAccessExclusionsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVpcBlockPublicAccessExclusionsInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    Filters for the request:
-
-    - `resource-arn` - The Amazon Resource Name (ARN) of a exclusion.
-
-    - `internet-gateway-exclusion-mode` - The mode of a VPC BPA exclusion.
-      Possible values: `allow-bidirectional | allow-egress`.
-
-    - `state` - The state of VPC BPA. Possible values:
-      `create-in-progress | create-complete | update-in-progress | update-complete | delete-in-progress | deleted-complete | disable-in-progress | disable-complete`
-
-    - `tag` - The key/value combination of a tag assigned to the resource.
-      Use the tag key in the filter name and the tag value as the filter
-      value. For example, to find all resources that have a tag with the key
-      `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
-      and `TeamA` for the filter value.
-
-    - `tag-key` - The key of a tag assigned to the resource. Use this filter
-      to find all resources assigned a tag with a specific key, regardless
-      of the tag value.
-
-    - `tag-value`: The value of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific value,
-      regardless of the tag key.
-    """
-    exclusion_ids: Sequence[str] | None
-    """IDs of exclusions."""
-    next_token: str | None
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-
-@dataclass(kw_only=True)
-class DescribeVpcBlockPublicAccessExclusionsOutput(_SerdeShape):
-    """Dataclass for DescribeVpcBlockPublicAccessExclusionsOutput structure."""
-
-    vpc_block_public_access_exclusions: list[VpcBlockPublicAccessExclusion] | None = ...
-    """Details related to the exclusions."""
-    next_token: str | None = ...
-    """
-    The token to include in another request to get the next page of items.
-    This value is `null` when there are no more items to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVpcBlockPublicAccessOptionsInput(_SerdeShape):
-    """Dataclass for DescribeVpcBlockPublicAccessOptionsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeVpcBlockPublicAccessOptionsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVpcBlockPublicAccessOptionsInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVpcBlockPublicAccessOptionsOutput(_SerdeShape):
-    """Dataclass for DescribeVpcBlockPublicAccessOptionsOutput structure."""
-
-    vpc_block_public_access_options: VpcBlockPublicAccessOptions | None = ...
-    """Details related to the options."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeVpcClassicLinkDnsSupportInput(_SerdeShape):
-    """Dataclass for DescribeVpcClassicLinkDnsSupportInput structure."""
-
-    vpc_ids: list[str] | None = ...
-    """The IDs of the VPCs."""
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None = ...
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
-    """
-
-class DescribeVpcClassicLinkDnsSupportInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeVpcClassicLinkDnsSupportInput`."""
-
-    vpc_ids: Sequence[str] | None
-    """The IDs of the VPCs."""
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None
-    """
-    The token returned from a previous paginated request. Pagination
-    continues from the end of the items returned by the previous request.
     """

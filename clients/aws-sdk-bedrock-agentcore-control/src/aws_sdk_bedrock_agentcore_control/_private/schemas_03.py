@@ -12,16 +12,14 @@ _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
 _m = "message"
-_bA = "bundleArn"
 _sm = "smithy.api#required"
-_k = "key"
-_v = "value"
 _n = "name"
 _d = "description"
 _mem = "member"
+_ENABLED = "ENABLED"
 _sVm = "smithy.api#enumValue"
+_DISABLED = "DISABLED"
 _smi = "smithy.api#default"
-_smit = "smithy.api#sensitive"
 _NONE = "NONE"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
@@ -45,9 +43,6 @@ _lUA = "lastUpdatedAt"
 _fR = "failureReason"
 _mR = "maxResults"
 _nT = "nextToken"
-_kKA = "kmsKeyArn"
-_vI = "versionId"
-_a = "arn"
 _STANDARD = "STANDARD"
 _cPA = "capacityProviderArn"
 _mL = "maxLifetime"
@@ -61,12 +56,33 @@ _lC = "lifecycleConfiguration"
 _fC = "filesystemConfigurations"
 _aR = "agentRuntimes"
 _DELETED = "DELETED"
+_en = "enabled"
 _ty = "type"
+_SN = "SandboxName"
 _vC = "vpcConfig"
 _eRA = "executionRoleArn"
+_re = "recording"
+_bS = "browserSigning"
+_ePn = "enterprisePolicies"
 _ce = "certificates"
+_BA = "BrowserArn"
+_BS = "BrowserStatus"
 _bI = "browserId"
 _bAr = "browserArn"
+_DBI = "DeleteBrowserInput"
+_cDBR = "com.amazonaws.bedrockagentcorecontrol#DeleteBrowserRequest"
+_DBO = "DeleteBrowserOutput"
+_cDBRo = "com.amazonaws.bedrockagentcorecontrol#DeleteBrowserResponse"
+_DB = "DeleteBrowser"
+_GBI = "GetBrowserInput"
+_cGBR = "com.amazonaws.bedrockagentcorecontrol#GetBrowserRequest"
+_BSCO = "BrowserSigningConfigOutput"
+_GBO = "GetBrowserOutput"
+_cGBRo = "com.amazonaws.bedrockagentcorecontrol#GetBrowserResponse"
+_GB = "GetBrowser"
+_RT = "ResourceType"
+_SYSTEM = "SYSTEM"
+_CUSTOM = "CUSTOM"
 _LBI = "ListBrowsersInput"
 _cLBR = "com.amazonaws.bedrockagentcorecontrol#ListBrowsersRequest"
 _BSr = "BrowserSummary"
@@ -90,6 +106,9 @@ _cRRGA = "capacityReservationResourceGroupArn"
 _CRS = "CapacityReservationSpecification"
 _cRP = "capacityReservationPreference"
 _cRT = "capacityReservationTarget"
+_NV = "NestedVirtualization"
+_CO = "CpuOptions"
+_nV = "nestedVirtualization"
 _DN = "DeviceName"
 _ECI = "EbsCardIndex"
 _VIo = "VolumeIops"
@@ -154,6 +173,7 @@ _cRS = "capacityReservationSpecification"
 _sKN = "sshKeyName"
 _iPA = "instanceProfileArn"
 _pT = "propagatedTags"
+_cO = "cpuOptions"
 _LTS = "LaunchTemplateSource"
 _lP = "launchParameters"
 _ILC = "InstanceLifecycleConfiguration"
@@ -186,6 +206,7 @@ _CPS = "CapacityProviderStatus"
 _CCPO = "CreateCapacityProviderOutput"
 _cPI = "capacityProviderId"
 _RCE = "RetryableConflictException"
+_smithyap = "smithy.api#retryable"
 _CCP = "CreateCapacityProvider"
 _DCPI = "DeleteCapacityProviderInput"
 _DCPO = "DeleteCapacityProviderOutput"
@@ -235,36 +256,145 @@ _cGCIR = "com.amazonaws.bedrockagentcorecontrol#GetCodeInterpreterRequest"
 _GCIO = "GetCodeInterpreterOutput"
 _cGCIRo = "com.amazonaws.bedrockagentcorecontrol#GetCodeInterpreterResponse"
 _GCI = "GetCodeInterpreter"
-_LCII = "ListCodeInterpretersInput"
-_cLCIR = "com.amazonaws.bedrockagentcorecontrol#ListCodeInterpretersRequest"
-_CISo = "CodeInterpreterSummary"
-_CISod = "CodeInterpreterSummaries"
-_LCIO = "ListCodeInterpretersOutput"
-_cLCIRo = "com.amazonaws.bedrockagentcorecontrol#ListCodeInterpretersResponse"
-_cIS = "codeInterpreterSummaries"
-_LCI = "ListCodeInterpreters"
-_CBIo = "ConfigurationBundleId"
-_BN = "BranchName"
-_CBN = "ConfigurationBundleName"
-_CI = "ComponentIdentifier"
-_CComp = "ComponentConfiguration"
-_con = "configuration"
-_CCM = "ComponentConfigurationMap"
-_VCBS = "VersionCreatedBySource"
-_CBD = "ConfigurationBundleDescription"
-_CCBI = "CreateConfigurationBundleInput"
-_cCCBR = "com.amazonaws.bedrockagentcorecontrol#CreateConfigurationBundleRequest"
-_bN = "bundleName"
-_com = "components"
-_bNr = "branchName"
-_cM = "commitMessage"
-_cBr = "createdBy"
-_CBAo = "ConfigurationBundleArn"
-_CBV = "ConfigurationBundleVersion"
-_CCBO = "CreateConfigurationBundleOutput"
-_cCCBRo = "com.amazonaws.bedrockagentcorecontrol#CreateConfigurationBundleResponse"
-_bIu = "bundleId"
-_CCB = "CreateConfigurationBundle"
+
+SANDBOX_NAME: StaticSchema = (3, n0, _SN, 0)
+
+BROWSER_ARN: StaticSchema = (3, n0, _BA, 0)
+
+BROWSER_STATUS: StaticSchema = (
+    14,
+    n0,
+    _BS,
+    0,
+    (_CREATING, _CF, _READY, _DELETING, _DF, _DELETED),
+    (
+        (-1, {_sVm: _CREATING}),
+        (-1, {_sVm: _CF}),
+        (-1, {_sVm: _READY}),
+        (-1, {_sVm: _DELETING}),
+        (-1, {_sVm: _DF}),
+        (-1, {_sVm: _DELETED}),
+    ),
+)
+
+DELETE_BROWSER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DBI,
+    {_sSI: _cDBR, _smith: None},
+    (_bI, _cT),
+    (
+        (lambda: schemas.BROWSER_ID, 9),
+        (lambda: schemas.CLIENT_TOKEN, {_sQ: _cT, _sT: None}),
+    ),
+)
+
+DELETE_BROWSER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DBO,
+    {_sSI: _cDBRo, _smithy: None},
+    (_bI, _st, _lUA),
+    (
+        (lambda: schemas.BROWSER_ID, 1),
+        (BROWSER_STATUS, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+    ),
+)
+
+DELETE_BROWSER: StaticOperationSchema = (
+    23,
+    n0,
+    _DB,
+    {
+        _smithya: MappingProxyType(
+            {"code": 202, "method": "DELETE", "uri": "/browsers/{browserId}"}
+        )
+    },
+    DELETE_BROWSER_INPUT,
+    DELETE_BROWSER_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+GET_BROWSER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GBI,
+    {_sSI: _cGBR, _smith: None},
+    (_bI,),
+    ((lambda: schemas.BROWSER_ID, 9),),
+)
+
+GET_BROWSER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GBO,
+    {_sSI: _cGBRo, _smithy: None},
+    (_bI, _bAr, _n, _d, _eRA, _nC, _re, _bS, _ePn, _ce, _fC, _st, _fR, _cA, _lUA),
+    (
+        (lambda: schemas.BROWSER_ID, 1),
+        (BROWSER_ARN, 1),
+        (SANDBOX_NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.BROWSER_NETWORK_CONFIGURATION, 1),
+        (lambda: schemas.RECORDING_CONFIG, 0),
+        (lambda: BROWSER_SIGNING_CONFIG_OUTPUT, 0),
+        (lambda: schemas.BROWSER_ENTERPRISE_POLICIES, 0),
+        (lambda: schemas.CERTIFICATES, 0),
+        (lambda: schemas.TOOLS_FILE_SYSTEM_CONFIGURATIONS, 0),
+        (BROWSER_STATUS, 1),
+        (3, 0),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+        (lambda: schemas.DATE_TIMESTAMP, 1),
+    ),
+)
+
+GET_BROWSER: StaticOperationSchema = (
+    23,
+    n0,
+    _GB,
+    {
+        _smithya: MappingProxyType(
+            {"code": 200, "method": "GET", "uri": "/browsers/{browserId}"}
+        )
+    },
+    GET_BROWSER_INPUT,
+    GET_BROWSER_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+    ),
+)
+
+BROWSER_SIGNING_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _BSCO,
+    0,
+    (_en,),
+    ((2, {_smi: False, _sm: None}),),
+)
+
+RESOURCE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RT,
+    0,
+    (_SYSTEM, _CUSTOM),
+    ((-1, {_sVm: _SYSTEM}), (-1, {_sVm: _CUSTOM})),
+)
 
 LIST_BROWSERS_INPUT: StaticSchema = (
     18,
@@ -275,7 +405,7 @@ LIST_BROWSERS_INPUT: StaticSchema = (
     (
         (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
         (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
-        (lambda: schemas.RESOURCE_TYPE, {_sQ: _ty}),
+        (RESOURCE_TYPE, {_sQ: _ty}),
     ),
 )
 
@@ -311,10 +441,10 @@ BROWSER_SUMMARY: StaticSchema = (
     (_bI, _bAr, _n, _d, _st, _cA, _lUA),
     (
         (lambda: schemas.BROWSER_ID, 1),
-        (lambda: schemas.BROWSER_ARN, 1),
-        (lambda: schemas.SANDBOX_NAME, 0),
+        (BROWSER_ARN, 1),
+        (SANDBOX_NAME, 0),
         (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.BROWSER_STATUS, 1),
+        (BROWSER_STATUS, 1),
         (lambda: schemas.DATE_TIMESTAMP, 1),
         (lambda: schemas.DATE_TIMESTAMP, 0),
     ),
@@ -354,6 +484,17 @@ CAPACITY_RESERVATION_SPECIFICATION: StaticSchema = (
     (_cRP, _cRT),
     ((CAPACITY_RESERVATION_PREFERENCE, 0), (CAPACITY_RESERVATION_TARGET, 0)),
 )
+
+NESTED_VIRTUALIZATION: StaticSchema = (
+    14,
+    n0,
+    _NV,
+    0,
+    (_ENABLED, _DISABLED),
+    ((-1, {_sVm: _ENABLED}), (-1, {_sVm: _DISABLED})),
+)
+
+CPU_OPTIONS: StaticSchema = (18, n0, _CO, 0, (_nV,), ((NESTED_VIRTUALIZATION, 0),))
 
 DEVICE_NAME: StaticSchema = (3, n0, _DN, 0)
 
@@ -491,7 +632,7 @@ LAUNCH_PARAMETERS: StaticSchema = (
     n0,
     _LP,
     0,
-    (_oS, _iR, _eVp, _mon, _lS, _cRS, _sKN, _iPA, _pT),
+    (_oS, _iR, _eVp, _mon, _lS, _cRS, _sKN, _iPA, _pT, _cO),
     (
         (OPERATING_SYSTEM, 1),
         (INSTANCE_REQUIREMENTS, 1),
@@ -502,6 +643,7 @@ LAUNCH_PARAMETERS: StaticSchema = (
         (SSH_KEY_NAME, 0),
         (INSTANCE_PROFILE_ARN, 0),
         (lambda: schemas.TAGS_MAP, 0),
+        (CPU_OPTIONS, 0),
     ),
 )
 
@@ -713,7 +855,7 @@ RETRYABLE_CONFLICT_EXCEPTION: StaticSchema = (
     18,
     n0,
     _RCE,
-    {_s: _c, _sE: 409},
+    {_s: _c, _sE: 409, _smithyap: None},
     (_m,),
     ((3, 1),),
 )
@@ -1024,7 +1166,7 @@ CREATE_CODE_INTERPRETER_INPUT: StaticSchema = (
     {_sSI: _cCCIR, _smith: None},
     (_n, _d, _eRA, _nC, _ce, _fC, _cT, _t),
     (
-        (lambda: schemas.SANDBOX_NAME, 1),
+        (SANDBOX_NAME, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ROLE_ARN, 0),
         (CODE_INTERPRETER_NETWORK_CONFIGURATION, 1),
@@ -1154,7 +1296,7 @@ GET_CODE_INTERPRETER_OUTPUT: StaticSchema = (
     (
         (CODE_INTERPRETER_ID, 1),
         (CODE_INTERPRETER_ARN, 1),
-        (lambda: schemas.SANDBOX_NAME, 1),
+        (SANDBOX_NAME, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ROLE_ARN, 0),
         (CODE_INTERPRETER_NETWORK_CONFIGURATION, 1),
@@ -1190,151 +1332,3 @@ GET_CODE_INTERPRETER: StaticOperationSchema = (
         lambda: schemas.THROTTLING_EXCEPTION,
     ),
 )
-
-LIST_CODE_INTERPRETERS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LCII,
-    {_sSI: _cLCIR, _smith: None},
-    (_mR, _nT, _ty),
-    (
-        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
-        (lambda: schemas.RESOURCE_TYPE, {_sQ: _ty}),
-    ),
-)
-
-LIST_CODE_INTERPRETERS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LCIO,
-    {_sSI: _cLCIRo, _smithy: None},
-    (_cIS, _nT),
-    ((lambda: CODE_INTERPRETER_SUMMARIES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
-)
-
-LIST_CODE_INTERPRETERS: StaticOperationSchema = (
-    23,
-    n0,
-    _LCI,
-    {
-        _smithya: MappingProxyType(
-            {"code": 200, "method": "POST", "uri": "/code-interpreters"}
-        )
-    },
-    LIST_CODE_INTERPRETERS_INPUT,
-    LIST_CODE_INTERPRETERS_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-CODE_INTERPRETER_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _CISo,
-    0,
-    (_cII, _cIA, _n, _d, _st, _cA, _lUA),
-    (
-        (CODE_INTERPRETER_ID, 1),
-        (CODE_INTERPRETER_ARN, 1),
-        (lambda: schemas.SANDBOX_NAME, 0),
-        (lambda: schemas.DESCRIPTION, 0),
-        (CODE_INTERPRETER_STATUS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 0),
-    ),
-)
-
-CODE_INTERPRETER_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _CISod,
-    0,
-    (_mem,),
-    ((CODE_INTERPRETER_SUMMARY, 0),),
-)
-
-CONFIGURATION_BUNDLE_ID: StaticSchema = (3, n0, _CBIo, 0)
-
-BRANCH_NAME: StaticSchema = (3, n0, _BN, 0)
-
-CONFIGURATION_BUNDLE_NAME: StaticSchema = (3, n0, _CBN, 0)
-
-COMPONENT_IDENTIFIER: StaticSchema = (3, n0, _CI, 0)
-
-COMPONENT_CONFIGURATION: StaticSchema = (18, n0, _CComp, 4, (_con,), ((13, 1),))
-
-COMPONENT_CONFIGURATION_MAP: StaticSchema = (
-    17,
-    n0,
-    _CCM,
-    0,
-    (_k, _v),
-    ((COMPONENT_IDENTIFIER, 0), (COMPONENT_CONFIGURATION, 0)),
-)
-
-VERSION_CREATED_BY_SOURCE: StaticSchema = (18, n0, _VCBS, 0, (_n, _a), ((3, 1), (3, 0)))
-
-CONFIGURATION_BUNDLE_DESCRIPTION: StaticSchema = (3, n0, _CBD, 4)
-
-CREATE_CONFIGURATION_BUNDLE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CCBI,
-    {_sSI: _cCCBR, _smith: None},
-    (_cT, _bN, _d, _com, _bNr, _cM, _cBr, _kKA, _t),
-    (
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (CONFIGURATION_BUNDLE_NAME, 1),
-        (CONFIGURATION_BUNDLE_DESCRIPTION, 0),
-        (COMPONENT_CONFIGURATION_MAP, 1),
-        (BRANCH_NAME, 0),
-        (3, 0),
-        (VERSION_CREATED_BY_SOURCE, 0),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-        (lambda: schemas.TAGS_MAP, 0),
-    ),
-)
-
-CREATE_CONFIGURATION_BUNDLE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CCBO,
-    {_sSI: _cCCBRo, _smithy: None},
-    (_bA, _bIu, _vI, _cA),
-    (
-        (lambda: CONFIGURATION_BUNDLE_ARN, 1),
-        (CONFIGURATION_BUNDLE_ID, 1),
-        (lambda: CONFIGURATION_BUNDLE_VERSION, 1),
-        (4, 1),
-    ),
-)
-
-CREATE_CONFIGURATION_BUNDLE: StaticOperationSchema = (
-    23,
-    n0,
-    _CCB,
-    {
-        _smithya: MappingProxyType(
-            {"method": "POST", "uri": "/configuration-bundles/create", "code": 201}
-        )
-    },
-    CREATE_CONFIGURATION_BUNDLE_INPUT,
-    CREATE_CONFIGURATION_BUNDLE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-CONFIGURATION_BUNDLE_ARN: StaticSchema = (3, n0, _CBAo, 0)
-
-CONFIGURATION_BUNDLE_VERSION: StaticSchema = (3, n0, _CBV, 0)

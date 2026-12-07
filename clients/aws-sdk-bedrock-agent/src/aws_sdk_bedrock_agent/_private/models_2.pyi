@@ -7,7 +7,7 @@ from enum import StrEnum
 from typing import Required, TypedDict
 
 from smithy_core.documents import Document
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
@@ -35,6 +35,39 @@ from ..models import (
 )
 
 @dataclass(kw_only=True)
+class UpdateRetrievalInstructionOutput(_SerdeShape):
+    """Dataclass for UpdateRetrievalInstructionOutput structure."""
+
+    retrieval_instruction_id: str
+    """The identifier of the retrieval instruction."""
+    retrieval_instruction_arn: str
+    """The ARN of the retrieval instruction."""
+    name: str
+    """The name of the retrieval instruction."""
+    status: str
+    """
+    Whether the instruction can be used. An update never lowers status.
+    Unchanged from the previous value on this response.
+    """
+    last_transition_status: str
+    """
+    Always UPDATING on this response. Poll GetRetrievalInstruction until
+    this member is neither CREATING nor UPDATING, then read the outcome from
+    it.
+    """
+    created_at: datetime
+    """When you created the retrieval instruction."""
+    updated_at: datetime
+    """When the retrieval instruction was last updated."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class UrlConfiguration(_SerdeShape):
     """
     The configuration of web URLs that you want to crawl. You should be
@@ -49,6 +82,32 @@ class UrlConfigurationDict(TypedDict, total=False):
 
     seed_urls: Sequence[SeedUrl | SeedUrlDict] | None
     """One or more seed or starting point URLs."""
+
+class UserContextModeForRetrieval(UnknownEnumMixin, StrEnum):
+    """
+    Specifies the end-user identity that a knowledge base uses to filter
+    retrieval results by document access controls. Valid values:
+
+    - `API_INPUT_ONLY` -- The knowledge base uses only the user context in
+      the request. This is the default.
+
+    - `IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT` -- The knowledge base uses
+      the user identity from a trusted identity-enhanced session. If you
+      also include a user context in the request, it must match the session
+      identity. Otherwise, the request fails with a validation error. If you
+      don't make the request with an identity-enhanced session, the
+      knowledge base uses the user context in the request.
+
+    - `IDENTITY_ENHANCED_SESSION` -- The knowledge base uses only the user
+      identity from a trusted identity-enhanced session and ignores any user
+      context in the request.
+    """
+
+    API_INPUT_ONLY = "API_INPUT_ONLY"
+    IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT = (
+        "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+    )
+    IDENTITY_ENHANCED_SESSION = "IDENTITY_ENHANCED_SESSION"
 
 @dataclass(kw_only=True)
 class ValidateFlowDefinitionInput(_SerdeShape):
@@ -92,12 +151,12 @@ class ValidationException(ServiceError, _SerdeShape):
     A list of objects containing fields that caused validation errors and
     their corresponding validation error messages.
     """
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)

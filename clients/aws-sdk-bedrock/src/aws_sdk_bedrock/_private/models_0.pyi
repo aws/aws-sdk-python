@@ -7,15 +7,12 @@ from enum import StrEnum
 from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
-from smithy_core.documents import Document
-from smithy_core.response import ResponseMetadata
+from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
     GuardrailAutomatedReasoningPolicyConfig,
     GuardrailAutomatedReasoningPolicyConfigDict,
-    GuardrailConfiguration,
-    GuardrailConfigurationDict,
     GuardrailContentPolicyConfig,
     GuardrailContentPolicyConfigDict,
     GuardrailContextualGroundingPolicyConfig,
@@ -32,8 +29,6 @@ from ..models import (
     HumanEvaluationConfigDict,
     InferenceProfileModelSource,
     InferenceProfileModelSourceDict,
-    KbInferenceConfig,
-    KbInferenceConfigDict,
     MarketplaceModelEndpoint,
     ModelConfiguration,
     ModelConfigurationDict,
@@ -51,10 +46,10 @@ from ..models import (
     OutputDataConfigDict,
     PerformanceConfiguration,
     PerformanceConfigurationDict,
+    ProjectDataRetention,
+    ProjectDataRetentionDict,
     PromptRouterTargetModel,
     PromptRouterTargetModelDict,
-    PromptTemplate,
-    PromptTemplateDict,
     RAGConfig,
     RAGConfigDict,
     RFTConfig,
@@ -89,12 +84,12 @@ from ..models import (
 class AccessDeniedException(ServiceError, _SerdeShape):
     """The request is denied because of missing access permissions."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -241,6 +236,51 @@ class AgreementStatus(UnknownEnumMixin, StrEnum):
 class ApplicationType(UnknownEnumMixin, StrEnum):
     MODEL_EVALUATION = "ModelEvaluation"
     RAG_EVALUATION = "RagEvaluation"
+
+@dataclass(kw_only=True)
+class ArchiveProjectInput(_SerdeShape):
+    """Identifies the project to archive."""
+
+    project_identifier: str | None = ...
+    """The id or ARN of the project to archive."""
+
+class ArchiveProjectInputDict(TypedDict, total=False):
+    """Dictionary form of `ArchiveProjectInput`."""
+
+    project_identifier: Required[str]
+    """The id or ARN of the project to archive."""
+
+@dataclass(kw_only=True)
+class ArchiveProjectOutput(_SerdeShape):
+    """The project after the archive operation."""
+
+    id: str
+    """
+    The project ID. The account's default project uses `default`; a named
+    project's generated ID starts with `proj_`.
+    """
+    arn: str
+    """The Amazon Resource Name (ARN) of the project."""
+    name: str
+    """The project's display name. Project names do not have to be unique."""
+    status: str
+    """The project's lifecycle status."""
+    created_at: datetime
+    """The time the project was created."""
+    archived_at: datetime | None = ...
+    """The time the project was archived."""
+    data_retention: ProjectDataRetention
+    """
+    The project's data retention setting. A mode of `inherit` defers to the
+    account setting or model default.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 class AttributeType(UnknownEnumMixin, StrEnum):
     STRING = "STRING"
@@ -3507,12 +3547,12 @@ class CommitmentDuration(UnknownEnumMixin, StrEnum):
 class ConflictException(ServiceError, _SerdeShape):
     """Error occurred because of a conflict while performing an operation."""
 
-    response_metadata: ResponseMetadata = ...
+    response_metadata: ErrorResponseMetadata = ...
     """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
     """
 
 @dataclass(kw_only=True)
@@ -5195,6 +5235,76 @@ class CreateModelInvocationJobOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class CreateProjectInput(_SerdeShape):
+    """
+    The display name, optional tags, and optional data retention setting for
+    the new project.
+    """
+
+    name: str | None = ...
+    """
+    The display name for the project. Project names do not have to be
+    unique.
+    """
+    tags: list[Tag] | None = ...
+    """The tags to associate with the project."""
+    data_retention: ProjectDataRetention | None = ...
+    """
+    The project's data-retention mode. If you omit this field, Amazon
+    Bedrock sets the mode to `inherit`. The project then uses the account
+    setting or the model default.
+    """
+
+class CreateProjectInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateProjectInput`."""
+
+    name: Required[str]
+    """
+    The display name for the project. Project names do not have to be
+    unique.
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """The tags to associate with the project."""
+    data_retention: ProjectDataRetention | ProjectDataRetentionDict | None
+    """
+    The project's data-retention mode. If you omit this field, Amazon
+    Bedrock sets the mode to `inherit`. The project then uses the account
+    setting or the model default.
+    """
+
+@dataclass(kw_only=True)
+class CreateProjectOutput(_SerdeShape):
+    """The newly created project."""
+
+    id: str
+    """
+    The project ID. The account's default project uses `default`; a named
+    project's generated ID starts with `proj_`.
+    """
+    arn: str
+    """The Amazon Resource Name (ARN) of the project."""
+    name: str
+    """The project's display name. Project names do not have to be unique."""
+    status: str
+    """The project's lifecycle status."""
+    created_at: datetime
+    """The time the project was created."""
+    archived_at: datetime | None = ...
+    """The time the project was archived."""
+    data_retention: ProjectDataRetention
+    """
+    The project's data retention setting. A mode of `inherit` defers to the
+    account setting or model default.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class CreatePromptRouterInput(_SerdeShape):
     """Dataclass for CreatePromptRouterInput structure."""
 
@@ -5798,6 +5908,170 @@ class DataRetentionMode(UnknownEnumMixin, StrEnum):
     INHERIT = "inherit"
 
 @dataclass(kw_only=True)
+class DataRetentionStorageConfiguration(_SerdeShape):
+    """
+    You provide the Amazon S3 destination and AWS Key Management Service
+    (AWS KMS) key for retained data.
+
+    Before saving a customer-managed destination, Amazon Bedrock validates
+    that you can use the bucket and key and that their resource policies
+    permit the required Amazon Bedrock access. If validation fails, Amazon
+    Bedrock rejects the configuration without saving it.
+
+    You need `s3:PutObject`, `s3:GetObject`, `kms:GenerateDataKey`, and
+    `kms:Decrypt` permissions. The Amazon S3 bucket policy must allow the
+    Amazon Bedrock service principal, `bedrock.amazonaws.com`, to put, get,
+    and delete objects with conditions appropriate to the configuration
+    scope.
+
+    Use `aws:SourceAccount` for account scope, `aws:SourceOrgID` for
+    organization scope, and both `aws:SourceAccount` and the project's
+    `aws:SourceArn` for project scope. Validation rejects resource policies
+    that allow the service principal to access the destination without the
+    required scope conditions.
+
+    The key policy must permit `kms:GenerateDataKey` and `kms:Decrypt` for
+    both uses of the key: direct use by Amazon Bedrock with the scope
+    conditions, and use through Amazon S3 with a `kms:ViaService` condition
+    for the bucket's Region and `kms:EncryptionContext:aws:s3:arn` scoped
+    to the bucket.
+    """
+
+    kms_key_arn: str
+    """
+    The Amazon Resource Name (ARN) of the customer managed AWS Key
+    Management Service (AWS KMS) key you use to encrypt retained data.
+    Specify an enabled symmetric encryption key in the AWS Region where you
+    register the configuration. You cannot specify a key alias.
+    """
+    s3_bucket_arn: str
+    """
+    The Amazon Resource Name (ARN) of the Amazon S3 bucket that receives
+    retained data. The bucket must be in the AWS Region where you register
+    the configuration.
+    """
+    s3_bucket_owner: str
+    """
+    The AWS account ID of the destination bucket's owner. You must specify
+    the owner, even when the bucket belongs to another account. Amazon
+    Bedrock uses this ID to verify bucket ownership for each delivery
+    request.
+    """
+
+class DataRetentionStorageConfigurationDict(TypedDict, total=False):
+    """Dictionary form of `DataRetentionStorageConfiguration`."""
+
+    kms_key_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the customer managed AWS Key
+    Management Service (AWS KMS) key you use to encrypt retained data.
+    Specify an enabled symmetric encryption key in the AWS Region where you
+    register the configuration. You cannot specify a key alias.
+    """
+    s3_bucket_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the Amazon S3 bucket that receives
+    retained data. The bucket must be in the AWS Region where you register
+    the configuration.
+    """
+    s3_bucket_owner: Required[str]
+    """
+    The AWS account ID of the destination bucket's owner. You must specify
+    the owner, even when the bucket belongs to another account. Amazon
+    Bedrock uses this ID to verify bucket ownership for each delivery
+    request.
+    """
+
+class DataRetentionStorageDestination(UnknownEnumMixin, StrEnum):
+    """
+    Where a scope's retained data is delivered. Clients must tolerate
+    unknown values.
+    """
+
+    CUSTOMER_MANAGED = "customer_managed"
+    """
+    Stores retained data in the Amazon S3 bucket you specify and encrypts it
+    with the AWS KMS key you specify. You must provide
+    `storageConfiguration`.
+    """
+    AMAZON_MANAGED = "amazon_managed"
+    """
+    Retained data uses Amazon-managed storage. Do not provide
+    `storageConfiguration`.
+    """
+
+class DataRetentionStorageModelProvider(UnknownEnumMixin, StrEnum):
+    """
+    Model provider owning a retention storage configuration. Clients must
+    tolerate unknown values.
+    """
+
+    ANTHROPIC = "anthropic"
+    """The Anthropic model provider."""
+    OPENAI = "openai"
+    """The OpenAI model provider."""
+
+class DataRetentionStorageResourceStatus(UnknownEnumMixin, StrEnum):
+    """
+    Validation state of a configured destination resource. Clients must
+    tolerate unknown values.
+    """
+
+    PENDING = "pending"
+    """Validation of the destination resource is pending."""
+    ACTIVE = "active"
+    """The destination resource has passed validation."""
+    ACCESS_DENIED = "access_denied"
+    """Access to the destination resource was denied."""
+
+class DataRetentionStorageScope(UnknownEnumMixin, StrEnum):
+    """
+    Scope addressed by a retention storage operation. Clients must tolerate
+    unknown values.
+    """
+
+    ACCOUNT = "account"
+    """The calling AWS account."""
+    ORGANIZATION = "organization"
+    """The calling account's organization."""
+    PROJECT = "project"
+    """The named project addressed by the request."""
+
+@dataclass(kw_only=True)
+class DeleteAccountDataRetentionStorageInput(_SerdeShape):
+    """
+    Identifies the model provider whose account retention storage
+    configuration to delete.
+    """
+
+    model_provider: str | None = ...
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+class DeleteAccountDataRetentionStorageInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteAccountDataRetentionStorageInput`."""
+
+    model_provider: Required[str]
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+@dataclass(kw_only=True)
+class DeleteAccountDataRetentionStorageOutput(_SerdeShape):
+    """A successful deletion returns no response fields."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DeleteAutomatedReasoningPolicyBuildWorkflowInput(_SerdeShape):
     """
     Dataclass for DeleteAutomatedReasoningPolicyBuildWorkflowInput
@@ -6170,6 +6444,86 @@ class DeleteModelInvocationLoggingConfigurationInputDict(TypedDict, total=False)
 @dataclass(kw_only=True)
 class DeleteModelInvocationLoggingConfigurationOutput(_SerdeShape):
     """Dataclass for DeleteModelInvocationLoggingConfigurationOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteOrganizationDataRetentionStorageInput(_SerdeShape):
+    """
+    Identifies the model provider whose organization retention storage
+    configuration to delete.
+    """
+
+    model_provider: str | None = ...
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+class DeleteOrganizationDataRetentionStorageInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteOrganizationDataRetentionStorageInput`."""
+
+    model_provider: Required[str]
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+@dataclass(kw_only=True)
+class DeleteOrganizationDataRetentionStorageOutput(_SerdeShape):
+    """A successful deletion returns no response fields."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteProjectDataRetentionStorageInput(_SerdeShape):
+    """
+    Identifies the project and model provider whose retention storage
+    configuration to delete.
+    """
+
+    project_identifier: str | None = ...
+    """
+    The ID or ARN of a named project owned by the calling account in this
+    AWS Region. The default project is not supported; use the account-level
+    retention storage operations instead.
+    """
+    model_provider: str | None = ...
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+class DeleteProjectDataRetentionStorageInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteProjectDataRetentionStorageInput`."""
+
+    project_identifier: Required[str]
+    """
+    The ID or ARN of a named project owned by the calling account in this
+    AWS Region. The default project is not supported; use the account-level
+    retention storage operations instead.
+    """
+    model_provider: Required[str]
+    """
+    The model provider whose retention storage configuration is addressed by
+    this request.
+    """
+
+@dataclass(kw_only=True)
+class DeleteProjectDataRetentionStorageOutput(_SerdeShape):
+    """A successful deletion returns no response fields."""
 
     response_metadata: ResponseMetadata = ...
     """
@@ -7132,367 +7486,4 @@ class ExternalSourceDict(TypedDict, total=False):
     """
     The identifier, content type, and data of the external source wrapper
     object.
-    """
-
-@dataclass(kw_only=True)
-class ExternalSourcesGenerationConfiguration(_SerdeShape):
-    """
-    The response generation configuration of the external source wrapper
-    object.
-    """
-
-    prompt_template: PromptTemplate | None = ...
-    """
-    Contains the template for the prompt for the external source wrapper
-    object.
-    """
-    guardrail_configuration: GuardrailConfiguration | None = ...
-    """Configuration details for the guardrail."""
-    kb_inference_config: KbInferenceConfig | None = ...
-    """
-    Configuration details for inference when using `RetrieveAndGenerate` to
-    generate responses while using an external source.
-    """
-    additional_model_request_fields: dict[str, Document] | None = ...
-    """
-    Additional model parameters and their corresponding values not included
-    in the text inference configuration for an external source. Takes in
-    custom model parameters specific to the language model being used.
-    """
-
-class ExternalSourcesGenerationConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `ExternalSourcesGenerationConfiguration`."""
-
-    prompt_template: PromptTemplate | PromptTemplateDict | None
-    """
-    Contains the template for the prompt for the external source wrapper
-    object.
-    """
-    guardrail_configuration: GuardrailConfiguration | GuardrailConfigurationDict | None
-    """Configuration details for the guardrail."""
-    kb_inference_config: KbInferenceConfig | KbInferenceConfigDict | None
-    """
-    Configuration details for inference when using `RetrieveAndGenerate` to
-    generate responses while using an external source.
-    """
-    additional_model_request_fields: Mapping[str, Document] | None
-    """
-    Additional model parameters and their corresponding values not included
-    in the text inference configuration for an external source. Takes in
-    custom model parameters specific to the language model being used.
-    """
-
-@dataclass(kw_only=True)
-class ExternalSourcesRetrieveAndGenerateConfiguration(_SerdeShape):
-    """
-    The configuration of the external source wrapper object in the
-    `retrieveAndGenerate` function.
-    """
-
-    model_arn: str
-    """
-    The Amazon Resource Name (ARN) of the foundation model or [inference
-    profile](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html)
-    used to generate responses.
-    """
-    sources: list[ExternalSource]
-    """
-    The document for the external source wrapper object in the
-    `retrieveAndGenerate` function.
-    """
-    generation_configuration: ExternalSourcesGenerationConfiguration | None = ...
-    """
-    Contains configurations details for response generation based on
-    retrieved text chunks.
-    """
-
-class ExternalSourcesRetrieveAndGenerateConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `ExternalSourcesRetrieveAndGenerateConfiguration`."""
-
-    model_arn: Required[str]
-    """
-    The Amazon Resource Name (ARN) of the foundation model or [inference
-    profile](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html)
-    used to generate responses.
-    """
-    sources: Required[Sequence[ExternalSource | ExternalSourceDict]]
-    """
-    The document for the external source wrapper object in the
-    `retrieveAndGenerate` function.
-    """
-    generation_configuration: (
-        ExternalSourcesGenerationConfiguration
-        | ExternalSourcesGenerationConfigurationDict
-        | None
-    )
-    """
-    Contains configurations details for response generation based on
-    retrieved text chunks.
-    """
-
-class ExternalSourceType(UnknownEnumMixin, StrEnum):
-    S3 = "S3"
-    BYTE_CONTENT = "BYTE_CONTENT"
-
-@dataclass(kw_only=True)
-class FieldForReranking(_SerdeShape):
-    """
-    Specifies a field to be used during the reranking process in a Knowledge
-    Base vector search. This structure identifies metadata fields that
-    should be considered when reordering search results to improve
-    relevance.
-    """
-
-    field_name: str
-    """The name of the metadata field to be used during the reranking process."""
-
-class FieldForRerankingDict(TypedDict, total=False):
-    """Dictionary form of `FieldForReranking`."""
-
-    field_name: Required[str]
-    """The name of the metadata field to be used during the reranking process."""
-
-@dataclass(kw_only=True)
-class FilterAttribute(_SerdeShape):
-    """
-    Specifies the name of the metadata attribute/field to apply filters. You
-    must match the name of the attribute/field in your data source/document
-    metadata.
-    """
-
-    key: str
-    """
-    The name of metadata attribute/field, which must match the name in your
-    data source/document metadata.
-    """
-    value: Document
-    """The value of the metadata attribute/field."""
-
-class FilterAttributeDict(TypedDict, total=False):
-    """Dictionary form of `FilterAttribute`."""
-
-    key: Required[str]
-    """
-    The name of metadata attribute/field, which must match the name in your
-    data source/document metadata.
-    """
-    value: Required[Document]
-    """The value of the metadata attribute/field."""
-
-class FineTuningJobStatus(UnknownEnumMixin, StrEnum):
-    IN_PROGRESS = "InProgress"
-    COMPLETED = "Completed"
-    FAILED = "Failed"
-    STOPPING = "Stopping"
-    STOPPED = "Stopped"
-
-@dataclass(kw_only=True)
-class FoundationModelDetails(_SerdeShape):
-    """Information about a foundation model."""
-
-    model_arn: str
-    """The model Amazon Resource Name (ARN)."""
-    model_id: str
-    """The model identifier."""
-    model_name: str | None = ...
-    """The model name."""
-    provider_name: str | None = ...
-    """The model's provider name."""
-    input_modalities: list[str] | None = ...
-    """The input modalities that the model supports."""
-    output_modalities: list[str] | None = ...
-    """The output modalities that the model supports."""
-    response_streaming_supported: bool | None = ...
-    """Indicates whether the model supports streaming."""
-    customizations_supported: list[str] | None = ...
-    """The customization that the model supports."""
-    inference_types_supported: list[str] | None = ...
-    """The inference types that the model supports."""
-    model_lifecycle: FoundationModelLifecycle | None = ...
-    """
-    Contains details about whether a model version is available or
-    deprecated
-    """
-
-@dataclass(kw_only=True)
-class FoundationModelLifecycle(_SerdeShape):
-    """Details about whether a model version is available or deprecated."""
-
-    status: str
-    """
-    Specifies whether a model version is available (`ACTIVE`) or deprecated
-    (`LEGACY`.
-    """
-    start_of_life_time: datetime | None = ...
-    """Launch time when the model first becomes available"""
-    end_of_life_time: datetime | None = ...
-    """Time when the model is no longer available for use"""
-    legacy_time: datetime | None = ...
-    """
-    Time when the model enters legacy state. Models in legacy state can
-    still be used, but users should plan to transition to an Active model
-    before the end of life time
-    """
-    public_extended_access_time: datetime | None = ...
-    """
-    Public extended access portion of the legacy period, when users should
-    expect higher pricing
-    """
-
-class FoundationModelLifecycleStatus(UnknownEnumMixin, StrEnum):
-    ACTIVE = "ACTIVE"
-    LEGACY = "LEGACY"
-
-@dataclass(kw_only=True)
-class FoundationModelSummary(_SerdeShape):
-    """Summary information for a foundation model."""
-
-    model_arn: str
-    """The Amazon Resource Name (ARN) of the foundation model."""
-    model_id: str
-    """The model ID of the foundation model."""
-    model_name: str | None = ...
-    """The name of the model."""
-    provider_name: str | None = ...
-    """The model's provider name."""
-    input_modalities: list[str] | None = ...
-    """The input modalities that the model supports."""
-    output_modalities: list[str] | None = ...
-    """The output modalities that the model supports."""
-    response_streaming_supported: bool | None = ...
-    """Indicates whether the model supports streaming."""
-    customizations_supported: list[str] | None = ...
-    """Whether the model supports fine-tuning or continual pre-training."""
-    inference_types_supported: list[str] | None = ...
-    """The inference types that the model supports."""
-    model_lifecycle: FoundationModelLifecycle | None = ...
-    """
-    Contains details about whether a model version is available or
-    deprecated.
-    """
-
-@dataclass(kw_only=True)
-class GenerationConfiguration(_SerdeShape):
-    """
-    The configuration details for response generation based on retrieved
-    text chunks.
-    """
-
-    prompt_template: PromptTemplate | None = ...
-    """
-    Contains the template for the prompt that's sent to the model for
-    response generation.
-    """
-    guardrail_configuration: GuardrailConfiguration | None = ...
-    """Contains configuration details for the guardrail."""
-    kb_inference_config: KbInferenceConfig | None = ...
-    """
-    Contains configuration details for inference for knowledge base
-    retrieval and response generation.
-    """
-    additional_model_request_fields: dict[str, Document] | None = ...
-    """
-    Additional model parameters and corresponding values not included in the
-    `textInferenceConfig` structure for a knowledge base. This allows you to
-    provide custom model parameters specific to the language model being
-    used.
-    """
-
-class GenerationConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `GenerationConfiguration`."""
-
-    prompt_template: PromptTemplate | PromptTemplateDict | None
-    """
-    Contains the template for the prompt that's sent to the model for
-    response generation.
-    """
-    guardrail_configuration: GuardrailConfiguration | GuardrailConfigurationDict | None
-    """Contains configuration details for the guardrail."""
-    kb_inference_config: KbInferenceConfig | KbInferenceConfigDict | None
-    """
-    Contains configuration details for inference for knowledge base
-    retrieval and response generation.
-    """
-    additional_model_request_fields: Mapping[str, Document] | None
-    """
-    Additional model parameters and corresponding values not included in the
-    `textInferenceConfig` structure for a knowledge base. This allows you to
-    provide custom model parameters specific to the language model being
-    used.
-    """
-
-@dataclass(kw_only=True)
-class GetAccountDataRetentionInput(_SerdeShape):
-    """Dataclass for GetAccountDataRetentionInput structure."""
-
-class GetAccountDataRetentionInputDict(TypedDict, total=False):
-    """Dictionary form of `GetAccountDataRetentionInput`."""
-
-@dataclass(kw_only=True)
-class GetAccountDataRetentionOutput(_SerdeShape):
-    """Dataclass for GetAccountDataRetentionOutput structure."""
-
-    mode: str
-    """The data retention mode configured for the account."""
-    updated_at: datetime | None = ...
-    """The time at which the data retention mode was last updated."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetAdvancedPromptOptimizationJobInput(_SerdeShape):
-    """Get Advanced Prompt Optimization Job Request"""
-
-    job_identifier: str | None = ...
-    """The ARN or ID of the advanced prompt optimization job."""
-
-class GetAdvancedPromptOptimizationJobInputDict(TypedDict, total=False):
-    """Dictionary form of `GetAdvancedPromptOptimizationJobInput`."""
-
-    job_identifier: Required[str]
-    """The ARN or ID of the advanced prompt optimization job."""
-
-@dataclass(kw_only=True)
-class GetAdvancedPromptOptimizationJobOutput(_SerdeShape):
-    """Get Advanced Prompt Optimization Job Response"""
-
-    job_arn: str
-    """The Amazon Resource Name (ARN) of the advanced prompt optimization job."""
-    job_name: str
-    """The name of the advanced prompt optimization job."""
-    job_description: str | None = ...
-    """The description of the advanced prompt optimization job."""
-    job_status: str
-    """The status of the advanced prompt optimization job."""
-    input_config: AdvancedPromptOptimizationInputConfig
-    """The input data configuration for the optimization job."""
-    output_config: AdvancedPromptOptimizationOutputConfig
-    """The output data configuration for the optimization job."""
-    encryption_key_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the KMS key used to encrypt the output
-    data.
-    """
-    creation_time: datetime
-    """The time at which the advanced prompt optimization job was created."""
-    last_modified_time: datetime | None = ...
-    """
-    The time at which the advanced prompt optimization job was last
-    modified.
-    """
-    failure_message: str | None = ...
-    """If the job failed, a message describing the reason for the failure."""
-    model_configurations: list[ModelConfiguration]
-    """The model configurations used in the optimization job."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
     """

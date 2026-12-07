@@ -8,15 +8,15 @@ from . import schemas
 
 
 n0 = "com.amazonaws.bedrockagentcorecontrol"
-_s = "smithy.api#error"
-_c = "client"
-_sE = "smithy.api#httpError"
-_m = "message"
 _sm = "smithy.api#required"
+_k = "key"
+_v = "value"
 _n = "name"
 _d = "description"
 _mem = "member"
+_ENABLED = "ENABLED"
 _sVm = "smithy.api#enumValue"
+_DISABLED = "DISABLED"
 _smi = "smithy.api#default"
 _smit = "smithy.api#sensitive"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -27,25 +27,22 @@ _sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
 _UPDATING = "UPDATING"
 _DELETING = "DELETING"
+_ACTIVE = "ACTIVE"
 _CF = "CREATE_FAILED"
 _UF = "UPDATE_FAILED"
-_DF = "DELETE_FAILED"
 _smithy = "smithy.api#output"
 _st = "status"
 _uA = "updatedAt"
 _smithya = "smithy.api#http"
 _t = "tags"
-_READY = "READY"
 _cA = "createdAt"
 _sQ = "smithy.api#httpQuery"
-_lUA = "lastUpdatedAt"
 _fR = "failureReason"
 _mR = "maxResults"
 _nT = "nextToken"
-_kKA = "kmsKeyArn"
-_rA = "roleArn"
-_aCu = "authorizerConfiguration"
-_wID = "workloadIdentityDetails"
+_ERROR = "ERROR"
+_EQUALS = "EQUALS"
+_CONTAINS = "CONTAINS"
 _v_ = ""
 _aKSC = "apiKeySecretConfig"
 _aKSS = "apiKeySecretSource"
@@ -54,14 +51,77 @@ _aKSJK = "apiKeySecretJsonKey"
 _cPAr = "credentialProviderArn"
 _cTr = "createdTime"
 _lUT = "lastUpdatedTime"
-_cP = "credentialProviders"
-_ty = "type"
+_SANDBOX = "SANDBOX"
+_eIv = "evaluatorId"
 _ev = "evaluators"
-_CJ = "CUSTOM_JWT"
-_AI = "AWS_IAM"
-_aT = "authorizerType"
-_aU = "authorizationUrl"
+_op = "operator"
+_env = "environment"
+_cIl = "clientId"
+_cS = "clientSecret"
+_cSC = "clientSecretConfig"
+_cSS = "clientSecretSource"
 _cPVr = "credentialProviderVendor"
+_cSA = "clientSecretArn"
+_cSJK = "clientSecretJsonKey"
+_SNe = "ServiceName"
+_SNL = "ServiceNamesList"
+_CWLIC = "CloudWatchLogsInputConfig"
+_lGN = "logGroupNames"
+_lGNP = "logGroupNamePrefixes"
+_sNe = "serviceNames"
+_DSC = "DataSourceConfig"
+_cWL = "cloudWatchLogs"
+_ECD = "EvaluationConfigDescription"
+_ER = "EvaluatorReference"
+_ELv = "EvaluatorList"
+_II = "InsightId"
+_I = "Insight"
+_iI = "insightId"
+_IL = "InsightList"
+_ECN = "EvaluationConfigName"
+_OLGN = "OptionalLogGroupName"
+_MN = "MetricsNamespace"
+_RDe = "ResultDestination"
+_DLG = "DEDICATED_LOG_GROUP"
+_SLG = "SOURCE_LOG_GROUP"
+_CWOC = "CloudWatchOutputConfig"
+_lGNo = "logGroupName"
+_mN = "metricsNamespace"
+_rDe = "resultDestination"
+_OC = "OutputConfig"
+_cWC = "cloudWatchConfig"
+_FOi = "FilterOperator"
+_E = "Equals"
+_NE = "NOT_EQUALS"
+_NEo = "NotEquals"
+_GT = "GREATER_THAN"
+_GTr = "GreaterThan"
+_LT = "LESS_THAN"
+_LTe = "LessThan"
+_GTOE = "GREATER_THAN_OR_EQUAL"
+_GTOEr = "GreaterThanOrEqual"
+_LTOE = "LESS_THAN_OR_EQUAL"
+_LTOEe = "LessThanOrEqual"
+_Cont = "Contains"
+_NC__ = "NOT_CONTAINS"
+_NCo = "NotContains"
+_FV = "FilterValue"
+_sVtr = "stringValue"
+_dVo = "doubleValue"
+_bVo = "booleanValue"
+_Fi = "Filter"
+_FL = "FilterList"
+_SPa = "SamplingPercentage"
+_SCa = "SamplingConfig"
+_sPa = "samplingPercentage"
+_SCes = "SessionConfig"
+_sTM = "sessionTimeoutMinutes"
+_R = "Rule"
+_sCa = "samplingConfig"
+_fil = "filters"
+_sCes = "sessionConfig"
+_COECI = "CreateOnlineEvaluationConfigInput"
+_cCOECR = "com.amazonaws.bedrockagentcorecontrol#CreateOnlineEvaluationConfigRequest"
 _oECN = "onlineEvaluationConfigName"
 _rul = "rule"
 _dSC = "dataSourceConfig"
@@ -69,11 +129,35 @@ _insi = "insights"
 _cCl = "clusteringConfig"
 _oC = "outputConfig"
 _eERA = "evaluationExecutionRoleArn"
+_eOC = "enableOnCreate"
+_OEES = "OnlineEvaluationExecutionStatus"
+_OECA = "OnlineEvaluationConfigArn"
+_OECI = "OnlineEvaluationConfigId"
+_OECS = "OnlineEvaluationConfigStatus"
+_COECO = "CreateOnlineEvaluationConfigOutput"
+_cCOECRo = "com.amazonaws.bedrockagentcorecontrol#CreateOnlineEvaluationConfigResponse"
 _oECA = "onlineEvaluationConfigArn"
 _oECI = "onlineEvaluationConfigId"
 _eSx = "executionStatus"
+_COEC = "CreateOnlineEvaluationConfig"
+_DOECI = "DeleteOnlineEvaluationConfigInput"
+_cDOECR = "com.amazonaws.bedrockagentcorecontrol#DeleteOnlineEvaluationConfigRequest"
+_DOECO = "DeleteOnlineEvaluationConfigOutput"
+_cDOECRo = "com.amazonaws.bedrockagentcorecontrol#DeleteOnlineEvaluationConfigResponse"
+_DOEC = "DeleteOnlineEvaluationConfig"
+_GOECI = "GetOnlineEvaluationConfigInput"
+_cGOECR = "com.amazonaws.bedrockagentcorecontrol#GetOnlineEvaluationConfigRequest"
+_GOECO = "GetOnlineEvaluationConfigOutput"
+_cGOECRo = "com.amazonaws.bedrockagentcorecontrol#GetOnlineEvaluationConfigResponse"
+_GOEC = "GetOnlineEvaluationConfig"
+_LOECI = "ListOnlineEvaluationConfigsInput"
+_cLOECR = "com.amazonaws.bedrockagentcorecontrol#ListOnlineEvaluationConfigsRequest"
 _OECSn = "OnlineEvaluationConfigSummary"
 _OECSL = "OnlineEvaluationConfigSummaryList"
+_LOECO = "ListOnlineEvaluationConfigsOutput"
+_cLOECRo = "com.amazonaws.bedrockagentcorecontrol#ListOnlineEvaluationConfigsResponse"
+_oEC = "onlineEvaluationConfigs"
+_LOEC = "ListOnlineEvaluationConfigs"
 _UOECI = "UpdateOnlineEvaluationConfigInput"
 _cUOECR = "com.amazonaws.bedrockagentcorecontrol#UpdateOnlineEvaluationConfigRequest"
 _UOECO = "UpdateOnlineEvaluationConfigOutput"
@@ -82,6 +166,24 @@ _UOEC = "UpdateOnlineEvaluationConfig"
 _PCPVT = "PaymentCredentialProviderVendorType"
 _CCDP = "CoinbaseCDP"
 _SPt = "StripePrivy"
+_Str = "Stripe"
+_PPa = "PayPal"
+_APm = "AmazonPay"
+_APRT = "AmazonPayRegionType"
+_NA = "NA"
+_EU = "EU"
+_DAPATT = "DefaultAmazonPayAuthorizationTokenType"
+_APET = "AmazonPayEnvironmentType"
+_LIVE = "LIVE"
+_APMIT = "AmazonPayMerchantIdType"
+_APSIT = "AmazonPayStoreIdType"
+_APCI = "AmazonPayConfigurationInput"
+_mIer = "merchantId"
+_sIto = "storeId"
+_aTu = "authorizationToken"
+_aTSu = "authorizationTokenSource"
+_aTCu = "authorizationTokenConfig"
+_aPR = "amazonPayRegion"
 _CCAKIT = "CoinbaseCdpApiKeyIdType"
 _DCCAKST = "DefaultCoinbaseCdpApiKeySecretType"
 _DCCWST = "DefaultCoinbaseCdpWalletSecretType"
@@ -91,6 +193,17 @@ _aKS = "apiKeySecret"
 _wS = "walletSecret"
 _wSS = "walletSecretSource"
 _wSC = "walletSecretConfig"
+_PPCIT = "PayPalClientIdType"
+_DPPCST = "DefaultPayPalClientSecretType"
+_PPET = "PayPalEnvironmentType"
+_PPCI = "PayPalConfigurationInput"
+_SPKT = "StripePublishableKeyType"
+_DSRKT = "DefaultStripeRestrictedKeyType"
+_SCI = "StripeConfigurationInput"
+_rK = "restrictedKey"
+_rKS = "restrictedKeySource"
+_rKC = "restrictedKeyConfig"
+_pK = "publishableKey"
 _SPAIT = "StripePrivyAppIdType"
 _DSPAST = "DefaultStripePrivyAppSecretType"
 _SPAITt = "StripePrivyAuthorizationIdType"
@@ -104,22 +217,34 @@ _aPK = "authorizationPrivateKey"
 _aPKS = "authorizationPrivateKeySource"
 _aPKC = "authorizationPrivateKeyConfig"
 _aIu = "authorizationId"
-_PPCI = "PaymentProviderConfigurationInput"
+_PPCIa = "PaymentProviderConfigurationInput"
 _cCCo = "coinbaseCdpConfiguration"
 _sPC = "stripePrivyConfiguration"
+_sCtri = "stripeConfiguration"
+_pPC = "payPalConfiguration"
+_aPCm = "amazonPayConfiguration"
 _CPCPI = "CreatePaymentCredentialProviderInput"
 _cCPCPR = "com.amazonaws.bedrockagentcorecontrol#CreatePaymentCredentialProviderRequest"
 _pCI = "providerConfigurationInput"
 _PCPAT = "PaymentCredentialProviderArnType"
+_APCO = "AmazonPayConfigurationOutput"
+_aTA = "authorizationTokenArn"
+_aTJK = "authorizationTokenJsonKey"
 _CCCO = "CoinbaseCdpConfigurationOutput"
 _wSA = "walletSecretArn"
 _wSJK = "walletSecretJsonKey"
+_PPCO = "PayPalConfigurationOutput"
+_SCAIT = "StripeConnectedAccountIdType"
+_SCOt = "StripeConfigurationOutput"
+_rKA = "restrictedKeyArn"
+_rKJK = "restrictedKeyJsonKey"
+_cAI = "connectedAccountId"
 _SPCO = "StripePrivyConfigurationOutput"
 _aSA = "appSecretArn"
 _aSJK = "appSecretJsonKey"
 _aPKA = "authorizationPrivateKeyArn"
 _aPKJK = "authorizationPrivateKeyJsonKey"
-_PPCO = "PaymentProviderConfigurationOutput"
+_PPCOa = "PaymentProviderConfigurationOutput"
 _CPCPO = "CreatePaymentCredentialProviderOutput"
 _cCPCPRo = (
     "com.amazonaws.bedrockagentcorecontrol#CreatePaymentCredentialProviderResponse"
@@ -138,102 +263,390 @@ _cGPCPR = "com.amazonaws.bedrockagentcorecontrol#GetPaymentCredentialProviderReq
 _GPCPO = "GetPaymentCredentialProviderOutput"
 _cGPCPRo = "com.amazonaws.bedrockagentcorecontrol#GetPaymentCredentialProviderResponse"
 _GPCP = "GetPaymentCredentialProvider"
-_LPCPI = "ListPaymentCredentialProvidersInput"
-_cLPCPR = "com.amazonaws.bedrockagentcorecontrol#ListPaymentCredentialProvidersRequest"
-_PCPI = "PaymentCredentialProviderItem"
-_PCP = "PaymentCredentialProviders"
-_LPCPO = "ListPaymentCredentialProvidersOutput"
-_cLPCPRo = (
-    "com.amazonaws.bedrockagentcorecontrol#ListPaymentCredentialProvidersResponse"
+
+SERVICE_NAME: StaticSchema = (3, n0, _SNe, 0)
+
+SERVICE_NAMES_LIST: StaticSchema = (16, n0, _SNL, 0, (_mem,), ((SERVICE_NAME, 0),))
+
+CLOUD_WATCH_LOGS_INPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CWLIC,
+    0,
+    (_lGN, _lGNP, _sNe),
+    (
+        (lambda: schemas.LOG_GROUP_NAMES_LIST, {_smi: ()}),
+        (lambda: schemas.LOG_GROUP_NAME_PREFIX_LIST, 0),
+        (SERVICE_NAMES_LIST, 1),
+    ),
 )
-_LPCP = "ListPaymentCredentialProviders"
-_UPCPI = "UpdatePaymentCredentialProviderInput"
-_cUPCPR = "com.amazonaws.bedrockagentcorecontrol#UpdatePaymentCredentialProviderRequest"
-_UPCPO = "UpdatePaymentCredentialProviderOutput"
-_cUPCPRo = (
-    "com.amazonaws.bedrockagentcorecontrol#UpdatePaymentCredentialProviderResponse"
+
+DATA_SOURCE_CONFIG: StaticSchema = (
+    19,
+    n0,
+    _DSC,
+    0,
+    (_cWL,),
+    ((CLOUD_WATCH_LOGS_INPUT_CONFIG, 0),),
 )
-_UPCP = "UpdatePaymentCredentialProvider"
-_PAT = "PaymentsAuthorizerType"
-_PD = "PaymentsDescription"
-_PMN = "PaymentManagerName"
-_CPMI = "CreatePaymentManagerInput"
-_cCPMR = "com.amazonaws.bedrockagentcorecontrol#CreatePaymentManagerRequest"
-_PMA = "PaymentManagerArn"
-_PMI = "PaymentManagerId"
-_PMS = "PaymentManagerStatus"
-_CPMO = "CreatePaymentManagerOutput"
-_cCPMRo = "com.amazonaws.bedrockagentcorecontrol#CreatePaymentManagerResponse"
-_pMA = "paymentManagerArn"
-_pMI = "paymentManagerId"
-_CPM = "CreatePaymentManager"
-_DPMI = "DeletePaymentManagerInput"
-_cDPMR = "com.amazonaws.bedrockagentcorecontrol#DeletePaymentManagerRequest"
-_DPMO = "DeletePaymentManagerOutput"
-_cDPMRo = "com.amazonaws.bedrockagentcorecontrol#DeletePaymentManagerResponse"
-_DPM = "DeletePaymentManager"
-_GPMI = "GetPaymentManagerInput"
-_cGPMR = "com.amazonaws.bedrockagentcorecontrol#GetPaymentManagerRequest"
-_GPMO = "GetPaymentManagerOutput"
-_cGPMRo = "com.amazonaws.bedrockagentcorecontrol#GetPaymentManagerResponse"
-_GPM = "GetPaymentManager"
-_LPMI = "ListPaymentManagersInput"
-_cLPMR = "com.amazonaws.bedrockagentcorecontrol#ListPaymentManagersRequest"
-_PMSa = "PaymentManagerSummary"
-_PMSay = "PaymentManagerSummaries"
-_LPMO = "ListPaymentManagersOutput"
-_cLPMRo = "com.amazonaws.bedrockagentcorecontrol#ListPaymentManagersResponse"
-_pMa = "paymentManagers"
-_LPM = "ListPaymentManagers"
-_PCPA = "PaymentCredentialProviderArn"
-_PCPC = "PaymentCredentialProviderConfiguration"
-_CPCred = "CredentialsProviderConfiguration"
-_cCDP = "coinbaseCDP"
-_sPt = "stripePrivy"
-_CPCrede = "CredentialsProviderConfigurations"
-_PCN = "PaymentConnectorName"
-_PCPM = "PaymentConnectorProvisionMode"
-_MANUAL = "MANUAL"
-_QC = "QUICK_CREATE"
-_PCT = "PaymentConnectorType"
-_CC___ = "COINBASE_CDP"
-_SP_ = "STRIPE_PRIVY"
-_CPCI = "CreatePaymentConnectorInput"
-_cCPCR = "com.amazonaws.bedrockagentcorecontrol#CreatePaymentConnectorRequest"
-_cPCr = "credentialProviderConfigurations"
-_pMr = "provisionMode"
-_PCAU = "PaymentConnectorAuthorizationUrl"
-_PCI = "PaymentConnectorId"
-_PCS = "PaymentConnectorStatus"
-_AMSR = "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED"
-_PA = "PENDING_AUTHENTICATION"
-_PROVISIONING = "PROVISIONING"
-_AE_ = "AUTHENTICATION_EXPIRED"
-_AF = "AUTHENTICATION_FAILED"
-_CPCO = "CreatePaymentConnectorOutput"
-_cCPCRo = "com.amazonaws.bedrockagentcorecontrol#CreatePaymentConnectorResponse"
-_pCIa = "paymentConnectorId"
-_SRE = "SubscriptionRequiredException"
-_sUu = "subscriptionUrl"
-_pN = "productName"
-_CPCrea = "CreatePaymentConnector"
-_DPCI = "DeletePaymentConnectorInput"
-_cDPCR = "com.amazonaws.bedrockagentcorecontrol#DeletePaymentConnectorRequest"
-_DPCO = "DeletePaymentConnectorOutput"
-_cDPCRo = "com.amazonaws.bedrockagentcorecontrol#DeletePaymentConnectorResponse"
-_DPC = "DeletePaymentConnector"
-_GPCI = "GetPaymentConnectorInput"
-_cGPCR = "com.amazonaws.bedrockagentcorecontrol#GetPaymentConnectorRequest"
-_GPCO = "GetPaymentConnectorOutput"
-_cGPCRo = "com.amazonaws.bedrockagentcorecontrol#GetPaymentConnectorResponse"
-_cUA = "credentialsUpdatedAt"
-_GPCe = "GetPaymentConnector"
-_LPCI = "ListPaymentConnectorsInput"
-_cLPCR = "com.amazonaws.bedrockagentcorecontrol#ListPaymentConnectorsRequest"
-_LPCO = "ListPaymentConnectorsOutput"
-_cLPCRo = "com.amazonaws.bedrockagentcorecontrol#ListPaymentConnectorsResponse"
-_pCa = "paymentConnectors"
-_LPC = "ListPaymentConnectors"
+
+EVALUATION_CONFIG_DESCRIPTION: StaticSchema = (3, n0, _ECD, 4)
+
+EVALUATOR_REFERENCE: StaticSchema = (
+    19,
+    n0,
+    _ER,
+    0,
+    (_eIv,),
+    ((lambda: schemas.EVALUATOR_ID, 0),),
+)
+
+EVALUATOR_LIST: StaticSchema = (16, n0, _ELv, 0, (_mem,), ((EVALUATOR_REFERENCE, 0),))
+
+INSIGHT_ID: StaticSchema = (3, n0, _II, 0)
+
+INSIGHT: StaticSchema = (18, n0, _I, 0, (_iI,), ((INSIGHT_ID, 1),))
+
+INSIGHT_LIST: StaticSchema = (16, n0, _IL, 0, (_mem,), ((INSIGHT, 0),))
+
+EVALUATION_CONFIG_NAME: StaticSchema = (3, n0, _ECN, 0)
+
+OPTIONAL_LOG_GROUP_NAME: StaticSchema = (3, n0, _OLGN, 0)
+
+METRICS_NAMESPACE: StaticSchema = (3, n0, _MN, 0)
+
+RESULT_DESTINATION: StaticSchema = (
+    14,
+    n0,
+    _RDe,
+    0,
+    (_DLG, _SLG),
+    ((-1, {_sVm: _DLG}), (-1, {_sVm: _SLG})),
+)
+
+CLOUD_WATCH_OUTPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CWOC,
+    0,
+    (_lGNo, _mN, _rDe),
+    (
+        (OPTIONAL_LOG_GROUP_NAME, {_smi: _v_}),
+        (METRICS_NAMESPACE, 0),
+        (RESULT_DESTINATION, {_smi: _DLG}),
+    ),
+)
+
+OUTPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _OC,
+    0,
+    (_cWC,),
+    ((CLOUD_WATCH_OUTPUT_CONFIG, 1),),
+)
+
+FILTER_OPERATOR: StaticSchema = (
+    14,
+    n0,
+    _FOi,
+    0,
+    (_EQUALS, _NE, _GT, _LT, _GTOE, _LTOE, _CONTAINS, _NC__),
+    (
+        (-1, {_sVm: _E}),
+        (-1, {_sVm: _NEo}),
+        (-1, {_sVm: _GTr}),
+        (-1, {_sVm: _LTe}),
+        (-1, {_sVm: _GTOEr}),
+        (-1, {_sVm: _LTOEe}),
+        (-1, {_sVm: _Cont}),
+        (-1, {_sVm: _NCo}),
+    ),
+)
+
+FILTER_VALUE: StaticSchema = (
+    19,
+    n0,
+    _FV,
+    0,
+    (_sVtr, _dVo, _bVo),
+    ((3, 0), (10, 0), (2, 0)),
+)
+
+FILTER: StaticSchema = (
+    18,
+    n0,
+    _Fi,
+    0,
+    (_k, _op, _v),
+    ((3, 1), (FILTER_OPERATOR, 1), (FILTER_VALUE, 1)),
+)
+
+FILTER_LIST: StaticSchema = (16, n0, _FL, 0, (_mem,), ((FILTER, 0),))
+
+SAMPLING_PERCENTAGE: StaticSchema = (10, n0, _SPa, 0)
+
+SAMPLING_CONFIG: StaticSchema = (18, n0, _SCa, 0, (_sPa,), ((SAMPLING_PERCENTAGE, 1),))
+
+SESSION_CONFIG: StaticSchema = (18, n0, _SCes, 0, (_sTM,), ((7, 1),))
+
+RULE: StaticSchema = (
+    18,
+    n0,
+    _R,
+    0,
+    (_sCa, _fil, _sCes),
+    ((SAMPLING_CONFIG, 1), (FILTER_LIST, 0), (SESSION_CONFIG, 0)),
+)
+
+CREATE_ONLINE_EVALUATION_CONFIG_INPUT: StaticSchema = (
+    18,
+    n0,
+    _COECI,
+    {_sSI: _cCOECR, _smith: None},
+    (_cT, _oECN, _d, _rul, _dSC, _ev, _insi, _cCl, _oC, _eERA, _eOC, _t),
+    (
+        (lambda: schemas.CLIENT_TOKEN, 2),
+        (EVALUATION_CONFIG_NAME, 1),
+        (EVALUATION_CONFIG_DESCRIPTION, 0),
+        (RULE, 1),
+        (DATA_SOURCE_CONFIG, 1),
+        (EVALUATOR_LIST, 0),
+        (INSIGHT_LIST, 0),
+        (lambda: schemas.CLUSTERING_CONFIG, 0),
+        (OUTPUT_CONFIG, 0),
+        (lambda: schemas.ROLE_ARN, 1),
+        (2, 1),
+        (lambda: schemas.TAGS_MAP, 0),
+    ),
+)
+
+CREATE_ONLINE_EVALUATION_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _COECO,
+    {_sSI: _cCOECRo, _smithy: None},
+    (_oECA, _oECI, _cA, _oC, _st, _eSx, _fR),
+    (
+        (lambda: ONLINE_EVALUATION_CONFIG_ARN, 1),
+        (lambda: ONLINE_EVALUATION_CONFIG_ID, 1),
+        (4, 1),
+        (OUTPUT_CONFIG, 0),
+        (lambda: ONLINE_EVALUATION_CONFIG_STATUS, 1),
+        (lambda: ONLINE_EVALUATION_EXECUTION_STATUS, 1),
+        (3, 0),
+    ),
+)
+
+CREATE_ONLINE_EVALUATION_CONFIG: StaticOperationSchema = (
+    23,
+    n0,
+    _COEC,
+    {
+        _smithya: MappingProxyType(
+            {"method": "POST", "uri": "/online-evaluation-configs/create", "code": 202}
+        )
+    },
+    CREATE_ONLINE_EVALUATION_CONFIG_INPUT,
+    CREATE_ONLINE_EVALUATION_CONFIG_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+ONLINE_EVALUATION_EXECUTION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _OEES,
+    0,
+    (_ENABLED, _DISABLED),
+    ((-1, {_sVm: _ENABLED}), (-1, {_sVm: _DISABLED})),
+)
+
+ONLINE_EVALUATION_CONFIG_ARN: StaticSchema = (3, n0, _OECA, 0)
+
+ONLINE_EVALUATION_CONFIG_ID: StaticSchema = (3, n0, _OECI, 0)
+
+ONLINE_EVALUATION_CONFIG_STATUS: StaticSchema = (
+    14,
+    n0,
+    _OECS,
+    0,
+    (_ACTIVE, _CREATING, _CF, _UPDATING, _UF, _DELETING, _ERROR),
+    (
+        (-1, {_sVm: _ACTIVE}),
+        (-1, {_sVm: _CREATING}),
+        (-1, {_sVm: _CF}),
+        (-1, {_sVm: _UPDATING}),
+        (-1, {_sVm: _UF}),
+        (-1, {_sVm: _DELETING}),
+        (-1, {_sVm: _ERROR}),
+    ),
+)
+
+DELETE_ONLINE_EVALUATION_CONFIG_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DOECI,
+    {_sSI: _cDOECR, _smith: None},
+    (_oECI,),
+    ((ONLINE_EVALUATION_CONFIG_ID, 9),),
+)
+
+DELETE_ONLINE_EVALUATION_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DOECO,
+    {_sSI: _cDOECRo, _smithy: None},
+    (_oECA, _oECI, _st),
+    (
+        (ONLINE_EVALUATION_CONFIG_ARN, 1),
+        (ONLINE_EVALUATION_CONFIG_ID, 1),
+        (ONLINE_EVALUATION_CONFIG_STATUS, 1),
+    ),
+)
+
+DELETE_ONLINE_EVALUATION_CONFIG: StaticOperationSchema = (
+    23,
+    n0,
+    _DOEC,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "DELETE",
+                "uri": "/online-evaluation-configs/{onlineEvaluationConfigId}",
+                "code": 202,
+            }
+        )
+    },
+    DELETE_ONLINE_EVALUATION_CONFIG_INPUT,
+    DELETE_ONLINE_EVALUATION_CONFIG_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+GET_ONLINE_EVALUATION_CONFIG_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GOECI,
+    {_sSI: _cGOECR, _smith: None},
+    (_oECI,),
+    ((ONLINE_EVALUATION_CONFIG_ID, 9),),
+)
+
+GET_ONLINE_EVALUATION_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GOECO,
+    {_sSI: _cGOECRo, _smithy: None},
+    (
+        _oECA,
+        _oECI,
+        _oECN,
+        _d,
+        _rul,
+        _dSC,
+        _ev,
+        _insi,
+        _cCl,
+        _oC,
+        _eERA,
+        _st,
+        _eSx,
+        _cA,
+        _uA,
+        _fR,
+    ),
+    (
+        (ONLINE_EVALUATION_CONFIG_ARN, 1),
+        (ONLINE_EVALUATION_CONFIG_ID, 1),
+        (EVALUATION_CONFIG_NAME, 1),
+        (EVALUATION_CONFIG_DESCRIPTION, 0),
+        (RULE, 1),
+        (DATA_SOURCE_CONFIG, 1),
+        (EVALUATOR_LIST, {_smi: ()}),
+        (INSIGHT_LIST, 0),
+        (lambda: schemas.CLUSTERING_CONFIG, 0),
+        (OUTPUT_CONFIG, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (ONLINE_EVALUATION_CONFIG_STATUS, 1),
+        (ONLINE_EVALUATION_EXECUTION_STATUS, 1),
+        (4, 1),
+        (4, 1),
+        (3, 0),
+    ),
+)
+
+GET_ONLINE_EVALUATION_CONFIG: StaticOperationSchema = (
+    23,
+    n0,
+    _GOEC,
+    {
+        _smithya: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/online-evaluation-configs/{onlineEvaluationConfigId}",
+            }
+        )
+    },
+    GET_ONLINE_EVALUATION_CONFIG_INPUT,
+    GET_ONLINE_EVALUATION_CONFIG_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
+LIST_ONLINE_EVALUATION_CONFIGS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LOECI,
+    {_sSI: _cLOECR, _smith: None},
+    (_nT, _mR),
+    ((3, {_sQ: _nT}), (7, {_sQ: _mR})),
+)
+
+LIST_ONLINE_EVALUATION_CONFIGS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LOECO,
+    {_sSI: _cLOECRo, _smithy: None},
+    (_oEC, _nT),
+    ((lambda: ONLINE_EVALUATION_CONFIG_SUMMARY_LIST, 1), (3, 0)),
+)
+
+LIST_ONLINE_EVALUATION_CONFIGS: StaticOperationSchema = (
+    23,
+    n0,
+    _LOEC,
+    {
+        _smithya: MappingProxyType(
+            {"method": "POST", "uri": "/online-evaluation-configs"}
+        )
+    },
+    LIST_ONLINE_EVALUATION_CONFIGS_INPUT,
+    LIST_ONLINE_EVALUATION_CONFIGS_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 ONLINE_EVALUATION_CONFIG_SUMMARY: StaticSchema = (
     18,
@@ -242,16 +655,16 @@ ONLINE_EVALUATION_CONFIG_SUMMARY: StaticSchema = (
     0,
     (_oECA, _oECI, _oECN, _d, _st, _eSx, _cA, _uA, _fR, _insi, _cCl),
     (
-        (lambda: schemas.ONLINE_EVALUATION_CONFIG_ARN, 1),
-        (lambda: schemas.ONLINE_EVALUATION_CONFIG_ID, 1),
-        (lambda: schemas.EVALUATION_CONFIG_NAME, 1),
-        (lambda: schemas.EVALUATION_CONFIG_DESCRIPTION, 0),
-        (lambda: schemas.ONLINE_EVALUATION_CONFIG_STATUS, 1),
-        (lambda: schemas.ONLINE_EVALUATION_EXECUTION_STATUS, 1),
+        (ONLINE_EVALUATION_CONFIG_ARN, 1),
+        (ONLINE_EVALUATION_CONFIG_ID, 1),
+        (EVALUATION_CONFIG_NAME, 1),
+        (EVALUATION_CONFIG_DESCRIPTION, 0),
+        (ONLINE_EVALUATION_CONFIG_STATUS, 1),
+        (ONLINE_EVALUATION_EXECUTION_STATUS, 1),
         (4, 1),
         (4, 1),
         (3, 0),
-        (lambda: schemas.INSIGHT_LIST, 0),
+        (INSIGHT_LIST, 0),
         (lambda: schemas.CLUSTERING_CONFIG, 0),
     ),
 )
@@ -273,16 +686,16 @@ UPDATE_ONLINE_EVALUATION_CONFIG_INPUT: StaticSchema = (
     (_cT, _oECI, _d, _rul, _dSC, _ev, _insi, _cCl, _oC, _eERA, _eSx),
     (
         (lambda: schemas.CLIENT_TOKEN, 2),
-        (lambda: schemas.ONLINE_EVALUATION_CONFIG_ID, 9),
-        (lambda: schemas.EVALUATION_CONFIG_DESCRIPTION, 0),
-        (lambda: schemas.RULE, 0),
-        (lambda: schemas.DATA_SOURCE_CONFIG, 0),
-        (lambda: schemas.EVALUATOR_LIST, 0),
-        (lambda: schemas.INSIGHT_LIST, 0),
+        (ONLINE_EVALUATION_CONFIG_ID, 9),
+        (EVALUATION_CONFIG_DESCRIPTION, 0),
+        (RULE, 0),
+        (DATA_SOURCE_CONFIG, 0),
+        (EVALUATOR_LIST, 0),
+        (INSIGHT_LIST, 0),
         (lambda: schemas.CLUSTERING_CONFIG, 0),
-        (lambda: schemas.OUTPUT_CONFIG, 0),
+        (OUTPUT_CONFIG, 0),
         (lambda: schemas.ROLE_ARN, 0),
-        (lambda: schemas.ONLINE_EVALUATION_EXECUTION_STATUS, 0),
+        (ONLINE_EVALUATION_EXECUTION_STATUS, 0),
     ),
 )
 
@@ -293,11 +706,11 @@ UPDATE_ONLINE_EVALUATION_CONFIG_OUTPUT: StaticSchema = (
     {_sSI: _cUOECRo, _smithy: None},
     (_oECA, _oECI, _uA, _st, _eSx, _fR),
     (
-        (lambda: schemas.ONLINE_EVALUATION_CONFIG_ARN, 1),
-        (lambda: schemas.ONLINE_EVALUATION_CONFIG_ID, 1),
+        (ONLINE_EVALUATION_CONFIG_ARN, 1),
+        (ONLINE_EVALUATION_CONFIG_ID, 1),
         (4, 1),
-        (lambda: schemas.ONLINE_EVALUATION_CONFIG_STATUS, 1),
-        (lambda: schemas.ONLINE_EVALUATION_EXECUTION_STATUS, 1),
+        (ONLINE_EVALUATION_CONFIG_STATUS, 1),
+        (ONLINE_EVALUATION_EXECUTION_STATUS, 1),
         (3, 0),
     ),
 )
@@ -333,8 +746,55 @@ PAYMENT_CREDENTIAL_PROVIDER_VENDOR_TYPE: StaticSchema = (
     n0,
     _PCPVT,
     0,
-    (_CCDP, _SPt),
-    ((-1, {_sVm: _CCDP}), (-1, {_sVm: _SPt})),
+    (_CCDP, _SPt, _Str, _PPa, _APm),
+    (
+        (-1, {_sVm: _CCDP}),
+        (-1, {_sVm: _SPt}),
+        (-1, {_sVm: _Str}),
+        (-1, {_sVm: _PPa}),
+        (-1, {_sVm: _APm}),
+    ),
+)
+
+AMAZON_PAY_REGION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _APRT,
+    0,
+    (_NA, _EU),
+    ((-1, {_sVm: _NA}), (-1, {_sVm: _EU})),
+)
+
+DEFAULT_AMAZON_PAY_AUTHORIZATION_TOKEN_TYPE: StaticSchema = (3, n0, _DAPATT, 4)
+
+AMAZON_PAY_ENVIRONMENT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _APET,
+    0,
+    (_LIVE, _SANDBOX),
+    ((-1, {_sVm: _LIVE}), (-1, {_sVm: _SANDBOX})),
+)
+
+AMAZON_PAY_MERCHANT_ID_TYPE: StaticSchema = (3, n0, _APMIT, 0)
+
+AMAZON_PAY_STORE_ID_TYPE: StaticSchema = (3, n0, _APSIT, 0)
+
+AMAZON_PAY_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _APCI,
+    0,
+    (_mIer, _sIto, _aTu, _aTSu, _aTCu, _env, _aPR),
+    (
+        (AMAZON_PAY_MERCHANT_ID_TYPE, 1),
+        (AMAZON_PAY_STORE_ID_TYPE, 1),
+        (DEFAULT_AMAZON_PAY_AUTHORIZATION_TOKEN_TYPE, {_smi: _v_}),
+        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
+        (lambda: schemas.SECRET_REFERENCE, 0),
+        (AMAZON_PAY_ENVIRONMENT_TYPE, 1),
+        (AMAZON_PAY_REGION_TYPE, 1),
+    ),
 )
 
 COINBASE_CDP_API_KEY_ID_TYPE: StaticSchema = (3, n0, _CCAKIT, 0)
@@ -357,6 +817,52 @@ COINBASE_CDP_CONFIGURATION_INPUT: StaticSchema = (
         (DEFAULT_COINBASE_CDP_WALLET_SECRET_TYPE, {_smi: _v_}),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
         (lambda: schemas.SECRET_REFERENCE, 0),
+    ),
+)
+
+PAY_PAL_CLIENT_ID_TYPE: StaticSchema = (3, n0, _PPCIT, 0)
+
+DEFAULT_PAY_PAL_CLIENT_SECRET_TYPE: StaticSchema = (3, n0, _DPPCST, 4)
+
+PAY_PAL_ENVIRONMENT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _PPET,
+    0,
+    (_LIVE, _SANDBOX),
+    ((-1, {_sVm: _LIVE}), (-1, {_sVm: _SANDBOX})),
+)
+
+PAY_PAL_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PPCI,
+    0,
+    (_cIl, _cS, _cSS, _cSC, _env),
+    (
+        (PAY_PAL_CLIENT_ID_TYPE, 1),
+        (DEFAULT_PAY_PAL_CLIENT_SECRET_TYPE, {_smi: _v_}),
+        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
+        (lambda: schemas.SECRET_REFERENCE, 0),
+        (PAY_PAL_ENVIRONMENT_TYPE, 1),
+    ),
+)
+
+STRIPE_PUBLISHABLE_KEY_TYPE: StaticSchema = (3, n0, _SPKT, 0)
+
+DEFAULT_STRIPE_RESTRICTED_KEY_TYPE: StaticSchema = (3, n0, _DSRKT, 4)
+
+STRIPE_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SCI,
+    0,
+    (_rK, _rKS, _rKC, _pK),
+    (
+        (DEFAULT_STRIPE_RESTRICTED_KEY_TYPE, {_smi: _v_}),
+        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
+        (lambda: schemas.SECRET_REFERENCE, 0),
+        (STRIPE_PUBLISHABLE_KEY_TYPE, 0),
     ),
 )
 
@@ -389,10 +895,16 @@ STRIPE_PRIVY_CONFIGURATION_INPUT: StaticSchema = (
 PAYMENT_PROVIDER_CONFIGURATION_INPUT: StaticSchema = (
     19,
     n0,
-    _PPCI,
+    _PPCIa,
     0,
-    (_cCCo, _sPC),
-    ((COINBASE_CDP_CONFIGURATION_INPUT, 0), (STRIPE_PRIVY_CONFIGURATION_INPUT, 0)),
+    (_cCCo, _sPC, _sCtri, _pPC, _aPCm),
+    (
+        (COINBASE_CDP_CONFIGURATION_INPUT, 0),
+        (STRIPE_PRIVY_CONFIGURATION_INPUT, 0),
+        (STRIPE_CONFIGURATION_INPUT, 0),
+        (PAY_PAL_CONFIGURATION_INPUT, 0),
+        (AMAZON_PAY_CONFIGURATION_INPUT, 0),
+    ),
 )
 
 CREATE_PAYMENT_CREDENTIAL_PROVIDER_INPUT: StaticSchema = (
@@ -455,6 +967,23 @@ CREATE_PAYMENT_CREDENTIAL_PROVIDER: StaticOperationSchema = (
 
 PAYMENT_CREDENTIAL_PROVIDER_ARN_TYPE: StaticSchema = (3, n0, _PCPAT, 0)
 
+AMAZON_PAY_CONFIGURATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _APCO,
+    0,
+    (_mIer, _sIto, _aTA, _aTJK, _aTSu, _env, _aPR),
+    (
+        (AMAZON_PAY_MERCHANT_ID_TYPE, 1),
+        (AMAZON_PAY_STORE_ID_TYPE, 1),
+        (lambda: schemas.SECRET, 1),
+        (lambda: schemas.SECRET_JSON_KEY_TYPE, 0),
+        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
+        (AMAZON_PAY_ENVIRONMENT_TYPE, 1),
+        (AMAZON_PAY_REGION_TYPE, 0),
+    ),
+)
+
 COINBASE_CDP_CONFIGURATION_OUTPUT: StaticSchema = (
     18,
     n0,
@@ -469,6 +998,38 @@ COINBASE_CDP_CONFIGURATION_OUTPUT: StaticSchema = (
         (lambda: schemas.SECRET, 1),
         (lambda: schemas.SECRET_JSON_KEY_TYPE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
+    ),
+)
+
+PAY_PAL_CONFIGURATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PPCO,
+    0,
+    (_cIl, _cSA, _cSJK, _cSS, _env),
+    (
+        (PAY_PAL_CLIENT_ID_TYPE, 1),
+        (lambda: schemas.SECRET, 1),
+        (lambda: schemas.SECRET_JSON_KEY_TYPE, 0),
+        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
+        (PAY_PAL_ENVIRONMENT_TYPE, 1),
+    ),
+)
+
+STRIPE_CONNECTED_ACCOUNT_ID_TYPE: StaticSchema = (3, n0, _SCAIT, 0)
+
+STRIPE_CONFIGURATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _SCOt,
+    0,
+    (_rKA, _rKJK, _rKS, _cAI, _pK),
+    (
+        (lambda: schemas.SECRET, 1),
+        (lambda: schemas.SECRET_JSON_KEY_TYPE, 0),
+        (lambda: schemas.SECRET_SOURCE_TYPE, 0),
+        (STRIPE_CONNECTED_ACCOUNT_ID_TYPE, 0),
+        (STRIPE_PUBLISHABLE_KEY_TYPE, 0),
     ),
 )
 
@@ -493,10 +1054,16 @@ STRIPE_PRIVY_CONFIGURATION_OUTPUT: StaticSchema = (
 PAYMENT_PROVIDER_CONFIGURATION_OUTPUT: StaticSchema = (
     19,
     n0,
-    _PPCO,
+    _PPCOa,
     0,
-    (_cCCo, _sPC),
-    ((COINBASE_CDP_CONFIGURATION_OUTPUT, 0), (STRIPE_PRIVY_CONFIGURATION_OUTPUT, 0)),
+    (_cCCo, _sPC, _sCtri, _pPC, _aPCm),
+    (
+        (COINBASE_CDP_CONFIGURATION_OUTPUT, 0),
+        (STRIPE_PRIVY_CONFIGURATION_OUTPUT, 0),
+        (STRIPE_CONFIGURATION_OUTPUT, 0),
+        (PAY_PAL_CONFIGURATION_OUTPUT, 0),
+        (AMAZON_PAY_CONFIGURATION_OUTPUT, 0),
+    ),
 )
 
 DELETE_PAYMENT_CREDENTIAL_PROVIDER_INPUT: StaticSchema = (
@@ -584,691 +1151,6 @@ GET_PAYMENT_CREDENTIAL_PROVIDER: StaticOperationSchema = (
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-LIST_PAYMENT_CREDENTIAL_PROVIDERS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LPCPI,
-    {_sSI: _cLPCPR, _smith: None},
-    (_nT, _mR),
-    ((3, 0), (7, {_smi: 10})),
-)
-
-LIST_PAYMENT_CREDENTIAL_PROVIDERS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LPCPO,
-    {_sSI: _cLPCPRo, _smithy: None},
-    (_cP, _nT),
-    ((lambda: PAYMENT_CREDENTIAL_PROVIDERS, 1), (3, 0)),
-)
-
-LIST_PAYMENT_CREDENTIAL_PROVIDERS: StaticOperationSchema = (
-    23,
-    n0,
-    _LPCP,
-    {
-        _smithya: MappingProxyType(
-            {"uri": "/identities/ListPaymentCredentialProviders", "method": "POST"}
-        )
-    },
-    LIST_PAYMENT_CREDENTIAL_PROVIDERS_INPUT,
-    LIST_PAYMENT_CREDENTIAL_PROVIDERS_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-PAYMENT_CREDENTIAL_PROVIDER_ITEM: StaticSchema = (
-    18,
-    n0,
-    _PCPI,
-    0,
-    (_n, _cPVr, _cPAr, _cTr, _lUT),
-    (
-        (lambda: schemas.CREDENTIAL_PROVIDER_NAME, 1),
-        (PAYMENT_CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
-        (PAYMENT_CREDENTIAL_PROVIDER_ARN_TYPE, 1),
-        (4, 1),
-        (4, 1),
-    ),
-)
-
-PAYMENT_CREDENTIAL_PROVIDERS: StaticSchema = (
-    16,
-    n0,
-    _PCP,
-    0,
-    (_mem,),
-    ((PAYMENT_CREDENTIAL_PROVIDER_ITEM, 0),),
-)
-
-UPDATE_PAYMENT_CREDENTIAL_PROVIDER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UPCPI,
-    {_sSI: _cUPCPR, _smith: None},
-    (_n, _cPVr, _pCI),
-    (
-        (lambda: schemas.CREDENTIAL_PROVIDER_NAME, 1),
-        (PAYMENT_CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
-        (PAYMENT_PROVIDER_CONFIGURATION_INPUT, 1),
-    ),
-)
-
-UPDATE_PAYMENT_CREDENTIAL_PROVIDER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UPCPO,
-    {_sSI: _cUPCPRo, _smithy: None},
-    (_n, _cPVr, _cPAr, _pCO, _cTr, _lUT),
-    (
-        (lambda: schemas.CREDENTIAL_PROVIDER_NAME, 1),
-        (PAYMENT_CREDENTIAL_PROVIDER_VENDOR_TYPE, 1),
-        (PAYMENT_CREDENTIAL_PROVIDER_ARN_TYPE, 1),
-        (PAYMENT_PROVIDER_CONFIGURATION_OUTPUT, 1),
-        (4, 1),
-        (4, 1),
-    ),
-)
-
-UPDATE_PAYMENT_CREDENTIAL_PROVIDER: StaticOperationSchema = (
-    23,
-    n0,
-    _UPCP,
-    {
-        _smithya: MappingProxyType(
-            {"uri": "/identities/UpdatePaymentCredentialProvider", "method": "POST"}
-        )
-    },
-    UPDATE_PAYMENT_CREDENTIAL_PROVIDER_INPUT,
-    UPDATE_PAYMENT_CREDENTIAL_PROVIDER_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.DECRYPTION_FAILURE,
-        lambda: schemas.ENCRYPTION_FAILURE,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.UNAUTHORIZED_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-PAYMENTS_AUTHORIZER_TYPE: StaticSchema = (
-    14,
-    n0,
-    _PAT,
-    0,
-    (_CJ, _AI),
-    ((-1, {_sVm: _CJ}), (-1, {_sVm: _AI})),
-)
-
-PAYMENTS_DESCRIPTION: StaticSchema = (3, n0, _PD, 0)
-
-PAYMENT_MANAGER_NAME: StaticSchema = (3, n0, _PMN, 0)
-
-CREATE_PAYMENT_MANAGER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CPMI,
-    {_sSI: _cCPMR, _smith: None},
-    (_n, _d, _aT, _aCu, _rA, _cT, _t, _kKA),
-    (
-        (PAYMENT_MANAGER_NAME, 1),
-        (PAYMENTS_DESCRIPTION, 0),
-        (PAYMENTS_AUTHORIZER_TYPE, 1),
-        (lambda: schemas.AUTHORIZER_CONFIGURATION, 0),
-        (lambda: schemas.ROLE_ARN, 1),
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (lambda: schemas.TAGS_MAP, 0),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-    ),
-)
-
-CREATE_PAYMENT_MANAGER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CPMO,
-    {_sSI: _cCPMRo, _smithy: None},
-    (_pMA, _pMI, _n, _aT, _aCu, _rA, _wID, _cA, _st, _t, _kKA),
-    (
-        (lambda: PAYMENT_MANAGER_ARN, 1),
-        (lambda: PAYMENT_MANAGER_ID, 1),
-        (PAYMENT_MANAGER_NAME, 1),
-        (PAYMENTS_AUTHORIZER_TYPE, 1),
-        (lambda: schemas.AUTHORIZER_CONFIGURATION, 0),
-        (lambda: schemas.ROLE_ARN, 1),
-        (lambda: schemas.WORKLOAD_IDENTITY_DETAILS, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: PAYMENT_MANAGER_STATUS, 1),
-        (lambda: schemas.TAGS_MAP, 0),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-    ),
-)
-
-CREATE_PAYMENT_MANAGER: StaticOperationSchema = (
-    23,
-    n0,
-    _CPM,
-    {
-        _smithya: MappingProxyType(
-            {"code": 202, "method": "POST", "uri": "/payments/managers"}
-        )
-    },
-    CREATE_PAYMENT_MANAGER_INPUT,
-    CREATE_PAYMENT_MANAGER_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-PAYMENT_MANAGER_ARN: StaticSchema = (3, n0, _PMA, 0)
-
-PAYMENT_MANAGER_ID: StaticSchema = (3, n0, _PMI, 0)
-
-PAYMENT_MANAGER_STATUS: StaticSchema = (
-    14,
-    n0,
-    _PMS,
-    0,
-    (_CREATING, _UPDATING, _DELETING, _READY, _CF, _UF, _DF),
-    (
-        (-1, {_sVm: _CREATING}),
-        (-1, {_sVm: _UPDATING}),
-        (-1, {_sVm: _DELETING}),
-        (-1, {_sVm: _READY}),
-        (-1, {_sVm: _CF}),
-        (-1, {_sVm: _UF}),
-        (-1, {_sVm: _DF}),
-    ),
-)
-
-DELETE_PAYMENT_MANAGER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DPMI,
-    {_sSI: _cDPMR, _smith: None},
-    (_pMI, _cT),
-    ((PAYMENT_MANAGER_ID, 9), (lambda: schemas.CLIENT_TOKEN, {_sQ: _cT, _sT: None})),
-)
-
-DELETE_PAYMENT_MANAGER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DPMO,
-    {_sSI: _cDPMRo, _smithy: None},
-    (_st, _pMI),
-    ((PAYMENT_MANAGER_STATUS, 1), (PAYMENT_MANAGER_ID, 0)),
-)
-
-DELETE_PAYMENT_MANAGER: StaticOperationSchema = (
-    23,
-    n0,
-    _DPM,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 202,
-                "method": "DELETE",
-                "uri": "/payments/managers/{paymentManagerId}",
-            }
-        )
-    },
-    DELETE_PAYMENT_MANAGER_INPUT,
-    DELETE_PAYMENT_MANAGER_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-    ),
-)
-
-GET_PAYMENT_MANAGER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GPMI,
-    {_sSI: _cGPMR, _smith: None},
-    (_pMI,),
-    ((PAYMENT_MANAGER_ID, 9),),
-)
-
-GET_PAYMENT_MANAGER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GPMO,
-    {_sSI: _cGPMRo, _smithy: None},
-    (_pMA, _pMI, _n, _d, _aT, _aCu, _rA, _wID, _cA, _lUA, _st, _t, _kKA),
-    (
-        (PAYMENT_MANAGER_ARN, 1),
-        (PAYMENT_MANAGER_ID, 1),
-        (PAYMENT_MANAGER_NAME, 1),
-        (PAYMENTS_DESCRIPTION, 0),
-        (PAYMENTS_AUTHORIZER_TYPE, 1),
-        (lambda: schemas.AUTHORIZER_CONFIGURATION, 0),
-        (lambda: schemas.ROLE_ARN, 1),
-        (lambda: schemas.WORKLOAD_IDENTITY_DETAILS, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (PAYMENT_MANAGER_STATUS, 1),
-        (lambda: schemas.TAGS_MAP, 0),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-    ),
-)
-
-GET_PAYMENT_MANAGER: StaticOperationSchema = (
-    23,
-    n0,
-    _GPM,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 200,
-                "method": "GET",
-                "uri": "/payments/managers/{paymentManagerId}",
-            }
-        )
-    },
-    GET_PAYMENT_MANAGER_INPUT,
-    GET_PAYMENT_MANAGER_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-LIST_PAYMENT_MANAGERS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LPMI,
-    {_sSI: _cLPMR, _smith: None},
-    (_mR, _nT),
-    (
-        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
-    ),
-)
-
-LIST_PAYMENT_MANAGERS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LPMO,
-    {_sSI: _cLPMRo, _smithy: None},
-    (_pMa, _nT),
-    ((lambda: PAYMENT_MANAGER_SUMMARIES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
-)
-
-LIST_PAYMENT_MANAGERS: StaticOperationSchema = (
-    23,
-    n0,
-    _LPM,
-    {
-        _smithya: MappingProxyType(
-            {"code": 200, "method": "POST", "uri": "/payments/managers-list"}
-        )
-    },
-    LIST_PAYMENT_MANAGERS_INPUT,
-    LIST_PAYMENT_MANAGERS_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-PAYMENT_MANAGER_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _PMSa,
-    0,
-    (_pMA, _pMI, _n, _d, _aT, _rA, _st, _cA, _lUA, _kKA),
-    (
-        (PAYMENT_MANAGER_ARN, 1),
-        (PAYMENT_MANAGER_ID, 1),
-        (PAYMENT_MANAGER_NAME, 1),
-        (PAYMENTS_DESCRIPTION, 0),
-        (PAYMENTS_AUTHORIZER_TYPE, 1),
-        (lambda: schemas.ROLE_ARN, 1),
-        (PAYMENT_MANAGER_STATUS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-    ),
-)
-
-PAYMENT_MANAGER_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _PMSay,
-    0,
-    (_mem,),
-    ((PAYMENT_MANAGER_SUMMARY, 0),),
-)
-
-PAYMENT_CREDENTIAL_PROVIDER_ARN: StaticSchema = (3, n0, _PCPA, 0)
-
-PAYMENT_CREDENTIAL_PROVIDER_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _PCPC,
-    0,
-    (_cPAr,),
-    ((PAYMENT_CREDENTIAL_PROVIDER_ARN, 1),),
-)
-
-CREDENTIALS_PROVIDER_CONFIGURATION: StaticSchema = (
-    19,
-    n0,
-    _CPCred,
-    0,
-    (_cCDP, _sPt),
-    (
-        (PAYMENT_CREDENTIAL_PROVIDER_CONFIGURATION, 0),
-        (PAYMENT_CREDENTIAL_PROVIDER_CONFIGURATION, 0),
-    ),
-)
-
-CREDENTIALS_PROVIDER_CONFIGURATIONS: StaticSchema = (
-    16,
-    n0,
-    _CPCrede,
-    0,
-    (_mem,),
-    ((CREDENTIALS_PROVIDER_CONFIGURATION, 0),),
-)
-
-PAYMENT_CONNECTOR_NAME: StaticSchema = (3, n0, _PCN, 0)
-
-PAYMENT_CONNECTOR_PROVISION_MODE: StaticSchema = (
-    14,
-    n0,
-    _PCPM,
-    0,
-    (_MANUAL, _QC),
-    ((-1, {_sVm: _MANUAL}), (-1, {_sVm: _QC})),
-)
-
-PAYMENT_CONNECTOR_TYPE: StaticSchema = (
-    14,
-    n0,
-    _PCT,
-    0,
-    (_CC___, _SP_),
-    ((-1, {_sVm: _CCDP}), (-1, {_sVm: _SPt})),
-)
-
-CREATE_PAYMENT_CONNECTOR_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CPCI,
-    {_sSI: _cCPCR, _smith: None},
-    (_pMI, _n, _d, _ty, _cPCr, _pMr, _cT),
-    (
-        (PAYMENT_MANAGER_ID, 9),
-        (PAYMENT_CONNECTOR_NAME, 1),
-        (PAYMENTS_DESCRIPTION, 0),
-        (PAYMENT_CONNECTOR_TYPE, 1),
-        (CREDENTIALS_PROVIDER_CONFIGURATIONS, 1),
-        (PAYMENT_CONNECTOR_PROVISION_MODE, 0),
-        (lambda: schemas.CLIENT_TOKEN, 2),
-    ),
-)
-
-CREATE_PAYMENT_CONNECTOR_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CPCO,
-    {_sSI: _cCPCRo, _smithy: None},
-    (_pCIa, _pMI, _n, _ty, _cPCr, _cA, _st, _aU),
-    (
-        (lambda: PAYMENT_CONNECTOR_ID, 1),
-        (PAYMENT_MANAGER_ID, 1),
-        (PAYMENT_CONNECTOR_NAME, 1),
-        (PAYMENT_CONNECTOR_TYPE, 1),
-        (CREDENTIALS_PROVIDER_CONFIGURATIONS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: PAYMENT_CONNECTOR_STATUS, 1),
-        (lambda: PAYMENT_CONNECTOR_AUTHORIZATION_URL, 0),
-    ),
-)
-
-CREATE_PAYMENT_CONNECTOR: StaticOperationSchema = (
-    23,
-    n0,
-    _CPCrea,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 202,
-                "method": "POST",
-                "uri": "/payments/managers/{paymentManagerId}/connectors",
-            }
-        )
-    },
-    CREATE_PAYMENT_CONNECTOR_INPUT,
-    CREATE_PAYMENT_CONNECTOR_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: SUBSCRIPTION_REQUIRED_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-PAYMENT_CONNECTOR_AUTHORIZATION_URL: StaticSchema = (3, n0, _PCAU, 0)
-
-PAYMENT_CONNECTOR_ID: StaticSchema = (3, n0, _PCI, 0)
-
-PAYMENT_CONNECTOR_STATUS: StaticSchema = (
-    14,
-    n0,
-    _PCS,
-    0,
-    (
-        _CREATING,
-        _UPDATING,
-        _DELETING,
-        _READY,
-        _CF,
-        _UF,
-        _DF,
-        _AMSR,
-        _PA,
-        _PROVISIONING,
-        _AE_,
-        _AF,
-    ),
-    (
-        (-1, {_sVm: _CREATING}),
-        (-1, {_sVm: _UPDATING}),
-        (-1, {_sVm: _DELETING}),
-        (-1, {_sVm: _READY}),
-        (-1, {_sVm: _CF}),
-        (-1, {_sVm: _UF}),
-        (-1, {_sVm: _DF}),
-        (-1, {_sVm: _AMSR}),
-        (-1, {_sVm: _PA}),
-        (-1, {_sVm: _PROVISIONING}),
-        (-1, {_sVm: _AE_}),
-        (-1, {_sVm: _AF}),
-    ),
-)
-
-SUBSCRIPTION_REQUIRED_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _SRE,
-    {_s: _c, _sE: 403},
-    (_m, _sUu, _pN),
-    ((3, 1), (3, 0), (3, 0)),
-)
-
-DELETE_PAYMENT_CONNECTOR_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DPCI,
-    {_sSI: _cDPCR, _smith: None},
-    (_pMI, _pCIa, _cT),
-    (
-        (PAYMENT_MANAGER_ID, 9),
-        (PAYMENT_CONNECTOR_ID, 9),
-        (lambda: schemas.CLIENT_TOKEN, {_sQ: _cT, _sT: None}),
-    ),
-)
-
-DELETE_PAYMENT_CONNECTOR_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DPCO,
-    {_sSI: _cDPCRo, _smithy: None},
-    (_st, _pCIa),
-    ((PAYMENT_CONNECTOR_STATUS, 1), (PAYMENT_CONNECTOR_ID, 0)),
-)
-
-DELETE_PAYMENT_CONNECTOR: StaticOperationSchema = (
-    23,
-    n0,
-    _DPC,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 202,
-                "method": "DELETE",
-                "uri": "/payments/managers/{paymentManagerId}/connectors/{paymentConnectorId}",
-            }
-        )
-    },
-    DELETE_PAYMENT_CONNECTOR_INPUT,
-    DELETE_PAYMENT_CONNECTOR_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-    ),
-)
-
-GET_PAYMENT_CONNECTOR_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GPCI,
-    {_sSI: _cGPCR, _smith: None},
-    (_pMI, _pCIa),
-    ((PAYMENT_MANAGER_ID, 9), (PAYMENT_CONNECTOR_ID, 9)),
-)
-
-GET_PAYMENT_CONNECTOR_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GPCO,
-    {_sSI: _cGPCRo, _smithy: None},
-    (_pCIa, _n, _d, _ty, _pMr, _cPCr, _cA, _lUA, _st, _aU, _cUA),
-    (
-        (PAYMENT_CONNECTOR_ID, 1),
-        (PAYMENT_CONNECTOR_NAME, 1),
-        (PAYMENTS_DESCRIPTION, 0),
-        (PAYMENT_CONNECTOR_TYPE, 1),
-        (PAYMENT_CONNECTOR_PROVISION_MODE, 0),
-        (CREDENTIALS_PROVIDER_CONFIGURATIONS, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (lambda: schemas.DATE_TIMESTAMP, 1),
-        (PAYMENT_CONNECTOR_STATUS, 1),
-        (PAYMENT_CONNECTOR_AUTHORIZATION_URL, 0),
-        (lambda: schemas.DATE_TIMESTAMP, 0),
-    ),
-)
-
-GET_PAYMENT_CONNECTOR: StaticOperationSchema = (
-    23,
-    n0,
-    _GPCe,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 200,
-                "method": "GET",
-                "uri": "/payments/managers/{paymentManagerId}/connectors/{paymentConnectorId}",
-            }
-        )
-    },
-    GET_PAYMENT_CONNECTOR_INPUT,
-    GET_PAYMENT_CONNECTOR_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-LIST_PAYMENT_CONNECTORS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LPCI,
-    {_sSI: _cLPCR, _smith: None},
-    (_pMI, _mR, _nT),
-    (
-        (PAYMENT_MANAGER_ID, 9),
-        (lambda: schemas.MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
-    ),
-)
-
-LIST_PAYMENT_CONNECTORS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LPCO,
-    {_sSI: _cLPCRo, _smithy: None},
-    (_pCa, _nT),
-    ((lambda: schemas.PAYMENT_CONNECTOR_SUMMARIES, 1), (lambda: schemas.NEXT_TOKEN, 0)),
-)
-
-LIST_PAYMENT_CONNECTORS: StaticOperationSchema = (
-    23,
-    n0,
-    _LPC,
-    {
-        _smithya: MappingProxyType(
-            {
-                "code": 200,
-                "method": "POST",
-                "uri": "/payments/managers/{paymentManagerId}/connectors-list",
-            }
-        )
-    },
-    LIST_PAYMENT_CONNECTORS_INPUT,
-    LIST_PAYMENT_CONNECTORS_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )

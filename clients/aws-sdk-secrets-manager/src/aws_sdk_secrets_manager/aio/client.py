@@ -5,16 +5,16 @@ from __future__ import annotations
 import logging
 from typing import Unpack as _Unpack, cast, overload as _overload
 
+from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
+from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
-from smithy_core.aio.client import AsyncClient
+from smithy_core.aio.pagination import AsyncItemPaginator, AsyncPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
-from smithy_http.plugins import user_agent_plugin
 
-from .. import models as _models
+from .. import __version__, models as _models
 from .config import AsyncSecretsManagerConfig, Plugin
-from .user_agent import aws_user_agent_plugin
 
 from typing import TYPE_CHECKING
 
@@ -52,7 +52,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class AsyncSecretsManagerClient(AsyncClient[AsyncSecretsManagerConfig]):
+class AsyncSecretsManagerClient(AsyncAwsClient[AsyncSecretsManagerConfig]):
     """
     Amazon Web Services Secrets Manager provides a service to enable you to
     store, manage, and retrieve, secrets.
@@ -96,8 +96,6 @@ class AsyncSecretsManagerClient(AsyncClient[AsyncSecretsManagerConfig]):
     [Amazon Web Services CloudTrail User
     Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/what_is_cloud_trail_top_level.html).
     """
-
-    _client_plugins = (aws_user_agent_plugin, user_agent_plugin)
 
     @_overload
     async def associate_cross_account_replica(
@@ -237,6 +235,67 @@ class AsyncSecretsManagerClient(AsyncClient[AsyncSecretsManagerConfig]):
             _models.BATCH_GET_SECRET_VALUE,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_batch_get_secret_value(
+        self,
+        request: _models.BatchGetSecretValueInput
+        | _models.BatchGetSecretValueInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.BatchGetSecretValueOutput]: ...
+
+    @_overload
+    def paginate_batch_get_secret_value(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.BatchGetSecretValueInputDict],
+    ) -> AsyncPaginator[_models.BatchGetSecretValueOutput]:
+        """
+        Iterates the pages of the BatchGetSecretValue operation.
+
+        Takes the same request as `batch_get_secret_value`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `BatchGetSecretValueOutput` pages.
+        """
+
+    def paginate_batch_get_secret_value(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.BatchGetSecretValueOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(_models.BATCH_GET_SECRET_VALUE, args, kwargs),
+                _models.BATCH_GET_SECRET_VALUE,
+            ),
+            self.batch_get_secret_value,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -937,6 +996,74 @@ class AsyncSecretsManagerClient(AsyncClient[AsyncSecretsManagerConfig]):
         )
 
     @_overload
+    def paginate_list_resource_policies(
+        self,
+        request: _models.ListResourcePoliciesInput
+        | _models.ListResourcePoliciesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncItemPaginator[
+        _models.ListResourcePoliciesOutput, _models.ResourcePolicySummary
+    ]: ...
+
+    @_overload
+    def paginate_list_resource_policies(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListResourcePoliciesInputDict],
+    ) -> AsyncItemPaginator[
+        _models.ListResourcePoliciesOutput, _models.ResourcePolicySummary
+    ]:
+        """
+        Iterates the pages of the ListResourcePolicies operation.
+
+        Takes the same request as `list_resource_policies`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token. `items()` iterates the items of each page instead.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListResourcePoliciesOutput` pages.
+        """
+
+    def paginate_list_resource_policies(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncItemPaginator[
+        _models.ListResourcePoliciesOutput, _models.ResourcePolicySummary
+    ]:
+        return AsyncItemPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_RESOURCE_POLICIES, args, kwargs),
+                _models.LIST_RESOURCE_POLICIES,
+            ),
+            self.list_resource_policies,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            items=("resource_policies",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_secrets(
         self,
         request: _models.ListSecretsInput | _models.ListSecretsInputDict,
@@ -1005,6 +1132,66 @@ class AsyncSecretsManagerClient(AsyncClient[AsyncSecretsManagerConfig]):
         )
 
     @_overload
+    def paginate_list_secrets(
+        self,
+        request: _models.ListSecretsInput | _models.ListSecretsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.ListSecretsOutput]: ...
+
+    @_overload
+    def paginate_list_secrets(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSecretsInputDict],
+    ) -> AsyncPaginator[_models.ListSecretsOutput]:
+        """
+        Iterates the pages of the ListSecrets operation.
+
+        Takes the same request as `list_secrets`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSecretsOutput` pages.
+        """
+
+    def paginate_list_secrets(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.ListSecretsOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SECRETS, args, kwargs),
+                _models.LIST_SECRETS,
+            ),
+            self.list_secrets,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
     async def list_secret_version_ids(
         self,
         request: _models.ListSecretVersionIdsInput
@@ -1067,6 +1254,67 @@ class AsyncSecretsManagerClient(AsyncClient[AsyncSecretsManagerConfig]):
             _models.LIST_SECRET_VERSION_IDS,
             [],
             plugins,
+        )
+
+    @_overload
+    def paginate_list_secret_version_ids(
+        self,
+        request: _models.ListSecretVersionIdsInput
+        | _models.ListSecretVersionIdsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+    ) -> AsyncPaginator[_models.ListSecretVersionIdsOutput]: ...
+
+    @_overload
+    def paginate_list_secret_version_ids(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: _Unpack[_models.ListSecretVersionIdsInputDict],
+    ) -> AsyncPaginator[_models.ListSecretVersionIdsOutput]:
+        """
+        Iterates the pages of the ListSecretVersionIds operation.
+
+        Takes the same request as `list_secret_version_ids`, and checks it now, but sends nothing until iteration starts. Each page is the output of one call. The request's token, if any, starts the first page. Pagination ends at a page with no token or an empty one. By default, it also ends, normally, at a page whose token equals the one its request sent, including the starting token.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                They apply to each call of this iteration only, and will not
+                affect any other operation invocations.
+            stop_on_same_token:
+                Whether to end pagination at a page whose token equals, by
+                value, the one its request sent. Set to False to keep requesting
+                pages when tokens repeat, such as when polling for new results.
+                A page with no token, or an empty one, still ends pagination.
+                This option is not sent to the service.
+
+        Returns:
+            An iterator of `ListSecretVersionIdsOutput` pages.
+        """
+
+    def paginate_list_secret_version_ids(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        stop_on_same_token: bool = True,
+        **kwargs: object,
+    ) -> AsyncPaginator[_models.ListSecretVersionIdsOutput]:
+        return AsyncPaginator(
+            self._build_input(
+                self._select_input(_models.LIST_SECRET_VERSION_IDS, args, kwargs),
+                _models.LIST_SECRET_VERSION_IDS,
+            ),
+            self.list_secret_version_ids,
+            plugins,
+            input_token="next_token",
+            output_token=("next_token",),
+            stop_on_same_token=stop_on_same_token,
         )
 
     @_overload
@@ -1904,13 +2152,7 @@ class AsyncSecretsManagerClient(AsyncClient[AsyncSecretsManagerConfig]):
 
     async def _post_setup(self, config: AsyncSecretsManagerConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
-            config_context = config.resolution_context()
-            config_file = None
-            profile_name = None
-            if config_context is not None:
-                config_file = await config_context.parsed_profiles()
-                if config_context.profile_source is ConfigSource.OVERRIDE:
-                    profile_name = config_context.profile_name
+            config_file, profile_name = await self._profile_overrides(config)
             config.aws_credentials_identity_resolver = await AsyncIdentityChain.create(
                 AWSCredentialsIdentity,
                 config_file=config_file,
@@ -1918,3 +2160,18 @@ class AsyncSecretsManagerClient(AsyncClient[AsyncSecretsManagerConfig]):
                 region_override=config.region,
                 http_client=cast(AsyncHTTPClient | None, config.transport),
             )
+
+    async def _profile_overrides(
+        self, config: AsyncSecretsManagerConfig
+    ) -> tuple[MergedConfig | None, str | None]:
+        config_context = config.resolution_context()
+        config_file = None
+        profile_name = None
+        if config_context is not None:
+            config_file = await config_context.parsed_profiles()
+            if config_context.profile_source is ConfigSource.OVERRIDE:
+                profile_name = config_context.profile_name
+        return config_file, profile_name
+
+    _sdk_id = "Secrets_Manager"
+    _sdk_version = __version__

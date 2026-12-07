@@ -31,6 +31,10 @@ _smithya = "smithy.api#default"
 _sQ = "smithy.api#httpQuery"
 _mR = "maxResults"
 _nT = "nextToken"
+_PREPARING = "PREPARING"
+_PREPARED = "PREPARED"
+_NP = "NOT_PREPARED"
+_FAILED = "FAILED"
 _DEFAULT = "DEFAULT"
 _te = "temperature"
 _tP = "topP"
@@ -41,7 +45,6 @@ _A = "Agent"
 _gC = "guardrailConfiguration"
 _v_ = ""
 _kBI = "knowledgeBaseId"
-_ag = "agent"
 _vCI = "vpcConfigurationId"
 _sta = "status"
 _sC = "sourceConfiguration"
@@ -304,36 +307,19 @@ _LCoo = "LoopController"
 _FDl = "FlowDescription"
 _FERA = "FlowExecutionRoleArn"
 _FN = "FlowName"
+_FA = "FlowArn"
+_FI = "FlowId"
+_FSl = "FlowStatus"
+_Fa = "Failed"
+_Pre = "Prepared"
+_Prep = "Preparing"
+_NPo = "NotPrepared"
 _ID = "IncludedData"
 _AD_ = "ALL_DATA"
 _MO = "METADATA_ONLY"
-_inp = "input"
-_ou = "output"
 _RP = "ResourcePolicy"
 _sTm = "smithy.api#mediaType"
 _ap = "application/json"
-_kB = "knowledgeBase"
-_FDlo = "FlowDefinition"
-_nod = "nodes"
-_conne = "connections"
-_FNl = "FlowNode"
-_inpu = "inputs"
-_out = "outputs"
-_FNC = "FlowNodeConfiguration"
-_le = "lex"
-_pro = "prompt"
-_lF = "lambdaFunction"
-_sto = "storage"
-_ret = "retrieval"
-_ite = "iterator"
-_coll = "collector"
-_iCnli = "inlineCode"
-_lo = "loop"
-_lIo = "loopInput"
-_lCo = "loopController"
-_FNlo = "FlowNodes"
-_LFNCo = "LoopFlowNodeConfiguration"
-_def = "definition"
 
 LIST_DATA_SOURCES_INPUT: StaticSchema = (
     18,
@@ -1250,6 +1236,19 @@ FLOW_EXECUTION_ROLE_ARN: StaticSchema = (3, n0, _FERA, 0)
 
 FLOW_NAME: StaticSchema = (3, n0, _FN, 0)
 
+FLOW_ARN: StaticSchema = (3, n0, _FA, 0)
+
+FLOW_ID: StaticSchema = (3, n0, _FI, 0)
+
+FLOW_STATUS: StaticSchema = (
+    14,
+    n0,
+    _FSl,
+    0,
+    (_FAILED, _PREPARED, _PREPARING, _NP),
+    ((-1, {_sV: _Fa}), (-1, {_sV: _Pre}), (-1, {_sV: _Prep}), (-1, {_sV: _NPo})),
+)
+
 INCLUDED_DATA: StaticSchema = (
     14,
     n0,
@@ -1260,81 +1259,3 @@ INCLUDED_DATA: StaticSchema = (
 )
 
 RESOURCE_POLICY: StaticSchema = (3, n0, _RP, {_sTm: _ap})
-
-FLOW_DEFINITION: StaticSchema = (
-    18,
-    n0,
-    _FDlo,
-    4,
-    (_nod, _conne),
-    ((lambda: FLOW_NODES, 0), (FLOW_CONNECTIONS, 0)),
-)
-
-FLOW_NODE: StaticSchema = (
-    18,
-    n0,
-    _FNl,
-    0,
-    (_na, _t, _conf, _inpu, _out),
-    (
-        (FLOW_NODE_NAME, 1),
-        (FLOW_NODE_TYPE, 1),
-        (lambda: FLOW_NODE_CONFIGURATION, 0),
-        (FLOW_NODE_INPUTS, 0),
-        (FLOW_NODE_OUTPUTS, 0),
-    ),
-)
-
-FLOW_NODE_CONFIGURATION: StaticSchema = (
-    19,
-    n0,
-    _FNC,
-    0,
-    (
-        _inp,
-        _ou,
-        _kB,
-        _co,
-        _le,
-        _pro,
-        _lF,
-        _sto,
-        _ag,
-        _ret,
-        _ite,
-        _coll,
-        _iCnli,
-        _lo,
-        _lIo,
-        _lCo,
-    ),
-    (
-        (INPUT_FLOW_NODE_CONFIGURATION, 0),
-        (OUTPUT_FLOW_NODE_CONFIGURATION, 0),
-        (KNOWLEDGE_BASE_FLOW_NODE_CONFIGURATION, 0),
-        (CONDITION_FLOW_NODE_CONFIGURATION, 0),
-        (LEX_FLOW_NODE_CONFIGURATION, 0),
-        (PROMPT_FLOW_NODE_CONFIGURATION, 0),
-        (LAMBDA_FUNCTION_FLOW_NODE_CONFIGURATION, 0),
-        (STORAGE_FLOW_NODE_CONFIGURATION, 0),
-        (lambda: schemas.AGENT_FLOW_NODE_CONFIGURATION, 0),
-        (RETRIEVAL_FLOW_NODE_CONFIGURATION, 0),
-        (ITERATOR_FLOW_NODE_CONFIGURATION, 0),
-        (COLLECTOR_FLOW_NODE_CONFIGURATION, 0),
-        (INLINE_CODE_FLOW_NODE_CONFIGURATION, 0),
-        (lambda: LOOP_FLOW_NODE_CONFIGURATION, 0),
-        (LOOP_INPUT_FLOW_NODE_CONFIGURATION, 0),
-        (LOOP_CONTROLLER_FLOW_NODE_CONFIGURATION, 0),
-    ),
-)
-
-FLOW_NODES: StaticSchema = (16, n0, _FNlo, 0, (_me,), ((FLOW_NODE, 0),))
-
-LOOP_FLOW_NODE_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _LFNCo,
-    0,
-    (_def,),
-    ((FLOW_DEFINITION, 1),),
-)

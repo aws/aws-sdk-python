@@ -218,6 +218,14 @@ _sOD____ = "s3_ObjectAnnotation_Delete"
 _sOAD = "s3:ObjectAnnotation:Delete"
 _sOP______ = "s3_ObjectRetention_Put"
 _sORPb = "s3:ObjectRetention:Put"
+_sM = "s3_MultipartUpload_"
+_sMU = "s3:MultipartUpload:*"
+_sMP = "s3_MultipartUpload_PartUploaded"
+_sMUPU = "s3:MultipartUpload:PartUploaded"
+_sMP_ = "s3_MultipartUpload_PartCopied"
+_sMUPC = "s3:MultipartUpload:PartCopied"
+_sMA = "s3_MultipartUpload_Aborted"
+_sMUA = "s3:MultipartUpload:Aborted"
 _EL = "EventList"
 _FRN = "FilterRuleName"
 _pre = "prefix"
@@ -287,6 +295,10 @@ _Ac = "Account"
 _EORS = "ExistingObjectReplicationStatus"
 _EOR = "ExistingObjectReplication"
 _RPL = "ReplicationPrefixList"
+_RROO = "ReplicationRuleOrOperator"
+_Pre = "Prefixes"
+_RRNO = "ReplicationRuleNotOperator"
+_Or = "Or"
 _RCe = "ReplicationConfiguration"
 _GBRO = "GetBucketReplicationOutput"
 _GBR = "GetBucketReplication"
@@ -973,6 +985,10 @@ EVENT: StaticSchema = (
         _sOP_____,
         _sOD____,
         _sOP______,
+        _sM,
+        _sMP,
+        _sMP_,
+        _sMA,
     ),
     (
         (-1, {_sV: _sRRLO}),
@@ -1006,6 +1022,10 @@ EVENT: StaticSchema = (
         (-1, {_sV: _sOAPb}),
         (-1, {_sV: _sOAD}),
         (-1, {_sV: _sORPb}),
+        (-1, {_sV: _sMU}),
+        (-1, {_sV: _sMUPU}),
+        (-1, {_sV: _sMUPC}),
+        (-1, {_sV: _sMUA}),
     ),
 )
 
@@ -1452,4 +1472,29 @@ REPLICATION_PREFIX_LIST: StaticSchema = (
     0,
     (_m,),
     ((lambda: schemas.PREFIX, {_sN: _Pr}),),
+)
+
+REPLICATION_RULE_OR_OPERATOR: StaticSchema = (
+    18,
+    n0,
+    _RROO,
+    0,
+    (_Pre, _Tags),
+    (
+        (REPLICATION_PREFIX_LIST, {_sN: _Pr, _sFm: None}),
+        (lambda: schemas.TAG_SET, {_sN: _Tag, _sFm: None}),
+    ),
+)
+
+REPLICATION_RULE_NOT_OPERATOR: StaticSchema = (
+    18,
+    n0,
+    _RRNO,
+    0,
+    (_Pr, _Tag, _Or),
+    (
+        (lambda: schemas.PREFIX, 0),
+        (lambda: schemas.TAG, 0),
+        (REPLICATION_RULE_OR_OPERATOR, 0),
+    ),
 )
