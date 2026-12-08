@@ -10,6 +10,11 @@ from typing import cast
 import pytest
 from aws_sdk_sts.aio.client import AsyncSTSClient
 from dual_mode import MODES, Mode, open_client
+from recording import (
+    pytest_configure as pytest_configure,
+    pytest_runtest_makereport as pytest_runtest_makereport,
+    recording_scope as recording_scope,
+)
 from smithy_aws_core.identity import AWSCredentialsIdentity
 
 from . import create_async_client, create_sync_client

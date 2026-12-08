@@ -20,6 +20,11 @@ from aws_sdk_secrets_manager.models import (
     Tag,
 )
 from dual_mode import MODES, Mode, open_client
+from recording import (
+    pytest_configure as pytest_configure,
+    pytest_runtest_makereport as pytest_runtest_makereport,
+    recording_scope as recording_scope,
+)
 from waiters import wait_until
 
 from . import (

@@ -36,11 +36,10 @@ awscrt = [
 
 [dependency-groups]
 test = [
-    "boto3",
+    "aws-sdk-s3",
     "pytest>=9.0.3,<10.0.0",
     "pytest-asyncio>=1.3.0,<2.0.0",
     "smithy_test~=0.6.0",
-    "types-boto3-lite[s3]",
 ]
 
 [build-system]
@@ -73,3 +72,6 @@ skip-magic-trailing-comma = true
 pythonpath = ["../../tests"]
 python_classes = ["!Test"]
 asyncio_mode = "auto"
+
+[tool.uv.sources]
+aws-sdk-s3 = { path = "../aws-sdk-s3", editable = true }

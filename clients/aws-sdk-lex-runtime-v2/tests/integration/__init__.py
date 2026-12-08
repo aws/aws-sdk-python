@@ -3,6 +3,7 @@
 
 from aws_sdk_lex_runtime_v2.aio.client import AsyncLexRuntimeV2Client
 from aws_sdk_lex_runtime_v2.aio.config import AsyncLexRuntimeV2Config
+from recording import instrumented_async
 from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
@@ -20,6 +21,8 @@ async def create_lex_client(
     }
     if transport is not None:
         overrides["transport"] = transport
-    return AsyncLexRuntimeV2Client(
-        config=await AsyncLexRuntimeV2Config.resolve(**overrides)
+    return await instrumented_async(
+        AsyncLexRuntimeV2Client(
+            config=await AsyncLexRuntimeV2Config.resolve(**overrides)
+        )
     )

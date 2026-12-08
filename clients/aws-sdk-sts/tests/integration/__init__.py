@@ -1,12 +1,13 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Live STS integration tests, written once and run in both sync and async modes."""
+"""STS integration tests, written once and run in both sync and async modes."""
 
 from aws_sdk_sts.aio.client import AsyncSTSClient
 from aws_sdk_sts.aio.config import AsyncSTSConfig
 from aws_sdk_sts.client import STSClient
 from aws_sdk_sts.config import STSConfig
+from recording import instrumented, instrumented_async
 from smithy_aws_core.aio.identity import AsyncStaticCredentialsResolver
 from smithy_aws_core.identity import AWSCredentialsIdentity, StaticCredentialsResolver
 
@@ -26,7 +27,7 @@ async def create_async_client(
                 credentials
             ),
         )
-    return AsyncSTSClient(config=config)
+    return await instrumented_async(AsyncSTSClient(config=config))
 
 
 def create_sync_client(credentials: AWSCredentialsIdentity | None = None) -> STSClient:
@@ -38,4 +39,4 @@ def create_sync_client(credentials: AWSCredentialsIdentity | None = None) -> STS
             region=REGION,
             aws_credentials_identity_resolver=StaticCredentialsResolver(credentials),
         )
-    return STSClient(config=config)
+    return instrumented(STSClient(config=config))

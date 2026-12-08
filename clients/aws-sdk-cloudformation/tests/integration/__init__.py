@@ -1,16 +1,16 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Live CloudFormation integration tests, written once and run in both sync and async modes."""
+"""CloudFormation integration tests, written once and run in both sync and async modes."""
 
 import json
-import uuid
 
 from aws_sdk_cloudformation.aio.client import AsyncCloudFormationClient
 from aws_sdk_cloudformation.aio.config import AsyncCloudFormationConfig
 from aws_sdk_cloudformation.client import CloudFormationClient
 from aws_sdk_cloudformation.config import CloudFormationConfig
 from aws_sdk_cloudformation.models import DescribeStacksInput, Stack
+from recording import instrumented, instrumented_async, unique_hex
 from waiters import wait_until
 
 REGION = "us-west-2"
@@ -46,17 +46,17 @@ FAILING_TEMPLATE = json.dumps(
 
 
 def unique_stack_name() -> str:
-    return f"{STACK_PREFIX}{uuid.uuid4().hex[:16]}"
+    return f"{STACK_PREFIX}{unique_hex()}"
 
 
 async def create_async_client() -> AsyncCloudFormationClient:
     config = await AsyncCloudFormationConfig.resolve(region=REGION)
-    return AsyncCloudFormationClient(config=config)
+    return await instrumented_async(AsyncCloudFormationClient(config=config))
 
 
 def create_sync_client() -> CloudFormationClient:
     config = CloudFormationConfig.resolve(region=REGION)
-    return CloudFormationClient(config=config)
+    return instrumented(CloudFormationClient(config=config))
 
 
 async def wait_for_stack_status(

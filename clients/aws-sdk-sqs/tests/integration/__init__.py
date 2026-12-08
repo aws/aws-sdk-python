@@ -1,16 +1,16 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Live SQS integration tests, written once and run in both sync and async modes."""
+"""SQS integration tests, written once and run in both sync and async modes."""
 
 import struct
-import uuid
 
 from aws_sdk_sqs.aio.client import AsyncSQSClient
 from aws_sdk_sqs.aio.config import AsyncSQSConfig
 from aws_sdk_sqs.client import SQSClient
 from aws_sdk_sqs.config import SQSConfig
 from aws_sdk_sqs.models import Message, MessageAttributeValue, ReceiveMessageInput
+from recording import instrumented, instrumented_async, unique_hex
 from waiters import wait_until
 
 REGION = "us-west-2"
@@ -20,17 +20,17 @@ QUEUE_PREFIX = "aws-sdk-python-integ-"
 
 
 def unique_queue_name(infix: str = "") -> str:
-    return f"{QUEUE_PREFIX}{infix}{uuid.uuid4().hex[:16]}"
+    return f"{QUEUE_PREFIX}{infix}{unique_hex()}"
 
 
 async def create_async_client() -> AsyncSQSClient:
     config = await AsyncSQSConfig.resolve(region=REGION)
-    return AsyncSQSClient(config=config)
+    return await instrumented_async(AsyncSQSClient(config=config))
 
 
 def create_sync_client() -> SQSClient:
     config = SQSConfig.resolve(region=REGION)
-    return SQSClient(config=config)
+    return instrumented(SQSClient(config=config))
 
 
 async def receive_messages(

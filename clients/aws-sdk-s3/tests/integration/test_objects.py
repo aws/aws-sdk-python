@@ -3,6 +3,7 @@
 
 """Object operations, from JS v3 s3-object-features.e2e and S3.e2e."""
 
+import asyncio
 import base64
 import hashlib
 import io
@@ -24,7 +25,7 @@ from aws_sdk_s3.models import (
 )
 from waiters import wait_until
 
-from . import read_body
+from . import read_body, run_concurrently
 
 
 def _key(name: str) -> str:
@@ -55,53 +56,64 @@ async def test_object_crud(s3: AsyncS3Client, bucket: str) -> None:
     assert not listed.contents
 
 
-@pytest.mark.parametrize(
-    "name",
-    [
-        "with space",
-        "plus+sign",
-        "percent%41encoded",
-        "question?mark#hash",
-        "tilde~and!*'()",
-        "unicode-日本語-ü",
-        "colon:semi;comma,equals=",
-        "trailing.",
-        "../leading/dot/segment",
-        "embedded/./dot/../segments",
-    ],
-)
-async def test_keys_with_special_characters(
-    s3: AsyncS3Client, bucket: str, name: str
-) -> None:
-    key = _key(name)
-    await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=name.encode()))
+_SPECIAL_NAMES = [
+    "with space",
+    "plus+sign",
+    "percent%41encoded",
+    "question?mark#hash",
+    "tilde~and!*'()",
+    "unicode-日本語-ü",
+    "colon:semi;comma,equals=",
+    "trailing.",
+    "../leading/dot/segment",
+    "embedded/./dot/../segments",
+]
 
-    output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
-    assert await read_body(output.body) == name.encode()
+_BYTES_BODIES = {
+    "empty": b"",
+    "multibyte": "héllo wörld 你好 🌍".encode(),
+    "1KiB": os.urandom(1024),
+    "8MiB": os.urandom(8 * 1024 * 1024),
+}
 
-    listed = await s3.list_objects_v2(ListObjectsV2Input(bucket=bucket, prefix=key))
-    assert [obj.key for obj in listed.contents or []] == [key]
+_FILE_SIZES = {"empty": 0, "small": 1024, "large": 6 * 1024 * 1024}
 
-    await s3.delete_object(DeleteObjectInput(bucket=bucket, key=key))
+_EXPIRES = {
+    "http-date": "Wed, 02 Jan 2030 03:04:05 GMT",
+    # The header is free text, so a value that isn't a date still round-trips.
+    "invalid": "not a date",
+}
 
 
-@pytest.mark.parametrize(
-    "body",
-    [
-        pytest.param(b"", id="empty"),
-        pytest.param("héllo wörld 你好 🌍".encode(), id="multibyte"),
-        pytest.param(os.urandom(1024), id="1KiB"),
-        pytest.param(os.urandom(8 * 1024 * 1024), id="8MiB"),
-    ],
-)
-async def test_bytes_bodies(s3: AsyncS3Client, bucket: str, body: bytes) -> None:
-    key = _key("bytes")
-    await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=body))
+async def test_keys_with_special_characters(s3: AsyncS3Client, bucket: str) -> None:
+    async def round_trip(name: str) -> None:
+        key = _key(name)
+        await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=name.encode()))
 
-    head = await s3.head_object(HeadObjectInput(bucket=bucket, key=key))
-    assert head.content_length == len(body)
-    output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
-    assert await read_body(output.body) == body
+        output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
+        assert await read_body(output.body) == name.encode()
+
+        listed = await s3.list_objects_v2(ListObjectsV2Input(bucket=bucket, prefix=key))
+        assert [obj.key for obj in listed.contents or []] == [key]
+
+        await s3.delete_object(DeleteObjectInput(bucket=bucket, key=key))
+
+    await run_concurrently({name: round_trip(name) for name in _SPECIAL_NAMES})
+
+
+async def test_bytes_bodies(s3: AsyncS3Client, bucket: str) -> None:
+    async def round_trip(body: bytes) -> None:
+        key = _key("bytes")
+        await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=body))
+
+        head = await s3.head_object(HeadObjectInput(bucket=bucket, key=key))
+        assert head.content_length == len(body)
+        output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
+        assert await read_body(output.body) == body
+
+    await run_concurrently(
+        {name: round_trip(body) for name, body in _BYTES_BODIES.items()}
+    )
 
 
 async def test_stream_body(s3: AsyncS3Client, bucket: str) -> None:
@@ -112,20 +124,20 @@ async def test_stream_body(s3: AsyncS3Client, bucket: str) -> None:
     assert await read_body(output.body) == body
 
 
-@pytest.mark.parametrize(
-    "size", [0, 1024, 6 * 1024 * 1024], ids=["empty", "small", "large"]
-)
-async def test_file_body(
-    s3: AsyncS3Client, bucket: str, tmp_path: Path, size: int
-) -> None:
-    data = os.urandom(size)
-    path = tmp_path / "upload.bin"
-    path.write_bytes(data)
-    key = _key("file")
-    with path.open("rb") as f:
-        await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=f))
-    output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
-    assert await read_body(output.body) == data
+async def test_file_body(s3: AsyncS3Client, bucket: str, tmp_path: Path) -> None:
+    async def round_trip(name: str, size: int) -> None:
+        data = os.urandom(size)
+        path = tmp_path / f"{name}.bin"
+        path.write_bytes(data)
+        key = _key("file")
+        with path.open("rb") as f:
+            await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=f))
+        output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
+        assert await read_body(output.body) == data
+
+    await run_concurrently(
+        {name: round_trip(name, size) for name, size in _FILE_SIZES.items()}
+    )
 
 
 async def test_ranged_get(s3: AsyncS3Client, bucket: str) -> None:
@@ -149,23 +161,18 @@ async def test_user_metadata(s3: AsyncS3Client, bucket: str) -> None:
     assert head.metadata == {"owner": "sdk", "run": "integ"}
 
 
-@pytest.mark.parametrize(
-    "expires",
-    [
-        pytest.param("Wed, 02 Jan 2030 03:04:05 GMT", id="http-date"),
-        # The header is free text, so a value that isn't a date still round-trips.
-        pytest.param("not a date", id="invalid"),
-    ],
-)
-async def test_expires_round_trips_as_string(
-    s3: AsyncS3Client, bucket: str, expires: str
-) -> None:
-    key = _key("expires")
-    await s3.put_object(
-        PutObjectInput(bucket=bucket, key=key, body=b"x", expires=expires)
+async def test_expires_round_trips_as_string(s3: AsyncS3Client, bucket: str) -> None:
+    async def round_trip(expires: str) -> None:
+        key = _key("expires")
+        await s3.put_object(
+            PutObjectInput(bucket=bucket, key=key, body=b"x", expires=expires)
+        )
+        head = await s3.head_object(HeadObjectInput(bucket=bucket, key=key))
+        assert head.expires == expires
+
+    await run_concurrently(
+        {name: round_trip(expires) for name, expires in _EXPIRES.items()}
     )
-    head = await s3.head_object(HeadObjectInput(bucket=bucket, key=key))
-    assert head.expires == expires
 
 
 async def test_copy_object(s3: AsyncS3Client, bucket: str) -> None:
@@ -181,8 +188,12 @@ async def test_copy_object(s3: AsyncS3Client, bucket: str) -> None:
 
 async def test_delete_objects(s3: AsyncS3Client, bucket: str) -> None:
     keys = [_key(f"batch-{i}") for i in range(3)]
-    for key in keys:
-        await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=b"x"))
+    await asyncio.gather(
+        *(
+            s3.put_object(PutObjectInput(bucket=bucket, key=key, body=b"x"))
+            for key in keys
+        )
+    )
 
     # DeleteObjects requires a request checksum, which the client adds.
     result = await s3.delete_objects(
@@ -198,8 +209,12 @@ async def test_delete_objects(s3: AsyncS3Client, bucket: str) -> None:
 async def test_list_objects_v2_pages(s3: AsyncS3Client, bucket: str) -> None:
     prefix = _key("pages/")
     keys = [f"{prefix}{i}" for i in range(5)]
-    for key in keys:
-        await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=b"x"))
+    await asyncio.gather(
+        *(
+            s3.put_object(PutObjectInput(bucket=bucket, key=key, body=b"x"))
+            for key in keys
+        )
+    )
 
     seen: list[str] = []
     token: str | None = None

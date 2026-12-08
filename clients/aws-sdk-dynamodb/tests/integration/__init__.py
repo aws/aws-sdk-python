@@ -1,9 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Live DynamoDB integration tests, written once and run in both sync and async modes."""
-
-import uuid
+"""DynamoDB integration tests, written once and run in both sync and async modes."""
 
 from aws_sdk_dynamodb.aio.client import AsyncDynamoDBClient
 from aws_sdk_dynamodb.aio.config import AsyncDynamoDBConfig
@@ -22,6 +20,7 @@ from aws_sdk_dynamodb.models import (
     TableStatus,
     Tag,
 )
+from recording import instrumented, instrumented_async, unique_hex
 from waiters import wait_until, wait_until_gone
 
 REGION = "us-west-2"
@@ -36,7 +35,7 @@ TABLE_WAIT_SECONDS = 600.0
 
 
 def unique_table_name() -> str:
-    return f"{TABLE_PREFIX}{uuid.uuid4().hex[:16]}"
+    return f"{TABLE_PREFIX}{unique_hex()}"
 
 
 def table_input(name: str) -> CreateTableInput:
@@ -62,12 +61,12 @@ def table_input(name: str) -> CreateTableInput:
 
 async def create_async_client() -> AsyncDynamoDBClient:
     config = await AsyncDynamoDBConfig.resolve(region=REGION)
-    return AsyncDynamoDBClient(config=config)
+    return await instrumented_async(AsyncDynamoDBClient(config=config))
 
 
 def create_sync_client() -> DynamoDBClient:
     config = DynamoDBConfig.resolve(region=REGION)
-    return DynamoDBClient(config=config)
+    return instrumented(DynamoDBClient(config=config))
 
 
 async def wait_for_active(client: AsyncDynamoDBClient, name: str) -> None:

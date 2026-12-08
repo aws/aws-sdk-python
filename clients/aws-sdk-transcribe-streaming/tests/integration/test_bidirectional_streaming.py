@@ -17,6 +17,7 @@ from aws_sdk_transcribe_streaming.models import (
     TranscriptResultStreamTranscriptEvent,
 )
 from smithy_core.aio.eventstream import AsyncDuplexEventStream
+from recording import RECORDING
 from smithy_http.aio.crt import AWSCRTHTTPClient
 
 from . import AUDIO_FILE, create_transcribe_client
@@ -44,8 +45,9 @@ async def _send_audio_chunks(
             elapsed_audio_time += len(chunk) / (
                 BYTES_PER_SAMPLE * SAMPLE_RATE * CHANNEL_NUMS
             )
-            wait_time = start_time + elapsed_audio_time - time.time()
-            await asyncio.sleep(wait_time)
+            # Only the live service needs audio at real-time pace.
+            if RECORDING:
+                await asyncio.sleep(start_time + elapsed_audio_time - time.time())
 
     await stream.input_stream.close()
 

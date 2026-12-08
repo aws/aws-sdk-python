@@ -33,6 +33,7 @@ from aws_sdk_connecthealth.models import (
     NoteTemplateSettingsResponseManagedTemplate,
     StartMedicalScribeListeningSessionOutput,
 )
+from recording import RECORDING, unique_hex
 from smithy_core.aio.eventstream import AsyncDuplexEventStream
 from smithy_http.aio.crt import AWSCRTHTTPClient
 
@@ -88,7 +89,8 @@ async def _send_events(
                 BYTES_PER_SAMPLE * SAMPLE_RATE * CHANNEL_NUMS
             )
             wait_time = start_time + elapsed_audio_time - time.time()
-            if wait_time > 0:
+            # Only the live service needs audio at real-time pace.
+            if RECORDING and wait_time > 0:
                 await asyncio.sleep(wait_time)
 
     await stream.input_stream.send(
@@ -163,7 +165,7 @@ async def test_start_medical_scribe_listening_session(
     async with await create_connecthealth_client(
         REGION, transport=AWSCRTHTTPClient()
     ) as client:
-        session_id = str(uuid.uuid4())
+        session_id = str(uuid.UUID(unique_hex(32)))
 
         stream = await client.start_medical_scribe_listening_session(
             session_id=session_id,

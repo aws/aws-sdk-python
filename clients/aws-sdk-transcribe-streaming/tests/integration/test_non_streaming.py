@@ -23,6 +23,7 @@ from aws_sdk_transcribe_streaming.models import (
     MedicalScribeSessionControlEvent,
     MedicalScribeSessionControlEventType,
 )
+from recording import RECORDING, unique_hex
 from smithy_core.exceptions import CallError
 from smithy_http.aio.crt import AWSCRTHTTPClient
 
@@ -36,12 +37,12 @@ CHUNK_SIZE = 1024 * 8
 # Maximum time to wait for IAM role propagation across services.
 ROLE_PROPAGATION_TIMEOUT = 300
 # Delay between retries while waiting for IAM role propagation.
-ROLE_PROPAGATION_RETRY_DELAY = 5
+ROLE_PROPAGATION_RETRY_DELAY = 5 if RECORDING else 0
 
 # Maximum time to wait for clinical note generation after the stream ends.
 CLINICAL_NOTE_TIMEOUT = 300
 # Delay between checks while waiting for clinical note generation.
-CLINICAL_NOTE_POLL_DELAY = 5
+CLINICAL_NOTE_POLL_DELAY = 5 if RECORDING else 0
 
 
 async def _run_medical_scribe_session(role_arn: str, s3_bucket: str) -> str:
@@ -49,7 +50,7 @@ async def _run_medical_scribe_session(role_arn: str, s3_bucket: str) -> str:
     async with await create_transcribe_client(
         "us-east-1", transport=AWSCRTHTTPClient()
     ) as transcribe_client:
-        session_id = str(uuid.uuid4())
+        session_id = str(uuid.UUID(unique_hex(32)))
 
         stream = await transcribe_client.start_medical_scribe_stream(
             language_code=LanguageCode.EN_US,
@@ -85,7 +86,8 @@ async def _run_medical_scribe_session(role_arn: str, s3_bucket: str) -> str:
                     BYTES_PER_SAMPLE * SAMPLE_RATE * CHANNEL_NUMS
                 )
                 wait_time = start_time + elapsed_audio_time - time.time()
-                if wait_time > 0:
+                # Only the live service needs audio at real-time pace.
+                if RECORDING and wait_time > 0:
                     await asyncio.sleep(wait_time)
 
         await stream.input_stream.send(

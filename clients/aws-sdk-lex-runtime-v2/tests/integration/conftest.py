@@ -14,6 +14,11 @@ from typing import TYPE_CHECKING, Any
 
 import boto3
 import pytest
+from recording import (
+    pytest_configure as pytest_configure,
+    pytest_runtest_makereport as pytest_runtest_makereport,
+    recording_scope as recording_scope,
+)
 
 # The stubs are a pyright-only test dependency; the annotations using them are
 # on local variables, which are never evaluated at runtime.
