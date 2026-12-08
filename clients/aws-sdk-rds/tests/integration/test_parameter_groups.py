@@ -129,22 +129,18 @@ async def test_tags_round_trip(
 async def test_describe_parameters_paginates_with_marker(rds: AsyncRDSClient) -> None:
     """Paging through a default group's parameters by marker yields distinct names."""
     names: list[str] = []
-    marker: str | None = None
     pages = 0
-    while pages < 3:
-        page = await rds.describe_db_parameters(
-            DescribeDBParametersInput(
-                db_parameter_group_name=f"default.{PARAMETER_GROUP_FAMILY}",
-                max_records=20,
-                marker=marker,
-            )
+    async for page in rds.paginate_describe_db_parameters(
+        DescribeDBParametersInput(
+            db_parameter_group_name=f"default.{PARAMETER_GROUP_FAMILY}", max_records=20
         )
+    ):
         pages += 1
         page_names = [p.parameter_name for p in page.parameters or []]
         assert 0 < len(page_names) <= 20
         names.extend(n for n in page_names if n is not None)
-        marker = page.marker
-        if marker is None:
+        # Three pages are enough to prove the marker is followed.
+        if pages == 3:
             break
 
     assert pages > 1

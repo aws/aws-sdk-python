@@ -13,17 +13,21 @@ from aws_sdk_s3.models import (
     DeleteBucketInput,
     DeleteObjectInput,
     GetObjectInput,
-    HeadBucketInput,
-    NoSuchBucket,
-    NotFound,
     PutBucketAccelerateConfigurationInput,
     PutObjectInput,
 )
 from dual_mode import RequestRecorder
 from smithy_core.exceptions import CallError
-from waiters import wait_until, wait_until_gone
+from waiters import wait_until
 
-from . import REGION, ClientOptions, in_region, read_body, unique_bucket_name
+from . import (
+    BUCKET_WAITER_SETTINGS,
+    REGION,
+    ClientOptions,
+    in_region,
+    read_body,
+    unique_bucket_name,
+)
 from .conftest import S3Factory
 
 KEY = "addressing.txt"
@@ -63,11 +67,7 @@ async def test_dotted_bucket_name_uses_path_style(make_s3: S3Factory) -> None:
         CreateBucketInput(bucket=name, create_bucket_configuration=in_region(REGION))
     )
     try:
-        await wait_until(
-            lambda: s3.head_bucket(HeadBucketInput(bucket=name)),
-            retry_on=(NotFound, NoSuchBucket),
-            interval=2,
-        )
+        await s3.wait_until_bucket_exists(bucket=name, **BUCKET_WAITER_SETTINGS)
         await s3.put_object(PutObjectInput(bucket=name, key=KEY, body=BODY))
         output = await s3.get_object(GetObjectInput(bucket=name, key=KEY))
         assert await read_body(output.body) == BODY
@@ -75,11 +75,7 @@ async def test_dotted_bucket_name_uses_path_style(make_s3: S3Factory) -> None:
     finally:
         await s3.delete_object(DeleteObjectInput(bucket=name, key=KEY))
         await s3.delete_bucket(DeleteBucketInput(bucket=name))
-        await wait_until_gone(
-            lambda: s3.head_bucket(HeadBucketInput(bucket=name)),
-            gone_on=(NotFound, NoSuchBucket),
-            interval=2,
-        )
+        await s3.wait_until_bucket_not_exists(bucket=name, **BUCKET_WAITER_SETTINGS)
 
 
 async def test_accelerate_endpoint(make_s3: S3Factory, bucket: str) -> None:

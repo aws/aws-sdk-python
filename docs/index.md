@@ -24,6 +24,9 @@ supported AWS services. Each service has its own package.
   objects instead of dictionaries.
 - **Streaming support.** The asynchronous clients for streaming services
   support event streams and bidirectional streaming.
+- **Paginators and waiters.** `paginate_*` methods iterate the pages or items
+  of paginated operations, and `wait_until_*` methods poll a resource until it
+  reaches the state that its service model defines.
 
 The code generator builds each client from its service's
 [Smithy](https://smithy.io/) model.

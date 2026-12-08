@@ -19,7 +19,7 @@ from aws_sdk_ec2.models import (
 )
 from waiters import wait_until
 
-from . import EVENTUAL_ERRORS, PURPOSE_TAG, unique_name
+from . import EVENTUAL_ERRORS, PURPOSE_TAG, RESOURCE_WAITER_SETTINGS, unique_name
 
 
 async def test_key_pair_create_describe_delete(ec2: AsyncEC2Client) -> None:
@@ -43,14 +43,11 @@ async def test_key_pair_create_describe_delete(ec2: AsyncEC2Client) -> None:
         assert created.key_material
         assert created.key_material.startswith("-----BEGIN")
 
-        described = await wait_until(
-            lambda: ec2.describe_key_pairs(
-                DescribeKeyPairsInput(key_names=[name], include_public_key=True)
-            ),
-            retry_on=EVENTUAL_ERRORS,
-            interval=2,
-            timeout=60,
+        described = await ec2.wait_until_key_pair_exists(
+            key_names=[name], include_public_key=True, **RESOURCE_WAITER_SETTINGS
         )
+        # KeyPairExists only succeeds on an output, never on an error.
+        assert described is not None
         [info] = described.key_pairs or []
         assert info.key_pair_id == created.key_pair_id
         assert info.key_fingerprint == created.key_fingerprint

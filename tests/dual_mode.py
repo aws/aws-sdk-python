@@ -4,7 +4,7 @@
 
 """Runs one test body against both the async and the sync client of a service."""
 
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from contextlib import AbstractContextManager, AsyncExitStack
 from typing import Any, Literal, Self, cast
 
@@ -46,13 +46,40 @@ class AwaitableClient:
     async def __aexit__(self, *exc_info: Any) -> None:
         self._client.__exit__(*exc_info)
 
-    def __getattr__(self, name: str) -> Callable[..., Awaitable[Any]]:
+    def __getattr__(self, name: str) -> Callable[..., Any]:
         operation = getattr(self._client, name)
+
+        if name.startswith("paginate_"):
+            # Async paginate_* methods return their iterator without awaiting.
+            def paginate(*args: Any, **kwargs: Any) -> AwaitablePaginator:
+                return AwaitablePaginator(operation(*args, **kwargs))
+
+            return paginate
 
         async def call(*args: Any, **kwargs: Any) -> Any:
             return operation(*args, **kwargs)
 
         return call
+
+
+class AwaitablePaginator:
+    """Exposes a sync paginator through its async twin's iterator interface."""
+
+    def __init__(self, paginator: Iterator[Any]) -> None:
+        self._paginator = paginator
+
+    def __aiter__(self) -> Self:
+        return self
+
+    async def __anext__(self) -> Any:
+        try:
+            return next(self._paginator)
+        except StopIteration:
+            raise StopAsyncIteration from None
+
+    async def items(self) -> AsyncIterator[Any]:
+        for item in cast(Any, self._paginator).items():
+            yield item
 
 
 class RequestRecorder(Interceptor[Any, Any, HTTPRequest, Any]):

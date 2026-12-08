@@ -9,13 +9,15 @@ from aws_sdk_cloudformation.models import (
     CreateStackInput,
     DeleteStackInput,
     DescribeStackEventsInput,
+    DescribeStacksOutput,
     Parameter,
     StackStatus,
     Tag,
     ValidateTemplateInput,
 )
+from smithy_core.exceptions import WaiterFailureError
 
-from . import FAILING_TEMPLATE, QUEUE_TEMPLATE, unique_stack_name, wait_for_stack_status
+from . import FAILING_TEMPLATE, QUEUE_TEMPLATE, STACK_WAITER_SETTINGS, unique_stack_name
 
 pytestmark = pytest.mark.skip(
     reason="TODO: slow live stack waits; reintroduce as a recorded playback test."
@@ -38,9 +40,12 @@ async def test_create_describe_delete_stack(
     assert created.stack_id is not None
     created_stacks.append(created.stack_id)
 
-    stack = await wait_for_stack_status(
-        cloudformation, created.stack_id, StackStatus.CREATE_COMPLETE
+    create_output = await cloudformation.wait_until_stack_create_complete(
+        stack_name=created.stack_id, **STACK_WAITER_SETTINGS
     )
+    assert create_output is not None and create_output.stacks
+    stack = create_output.stacks[0]
+    assert stack.stack_status == StackStatus.CREATE_COMPLETE
     assert stack.stack_name == name
     assert stack.stack_id == created.stack_id
     assert [(p.parameter_key, p.parameter_value) for p in stack.parameters or []] == [
@@ -52,9 +57,14 @@ async def test_create_describe_delete_stack(
 
     await cloudformation.delete_stack(DeleteStackInput(stack_name=created.stack_id))
     # Deleted stacks stay describable by ID only.
-    deleted = await wait_for_stack_status(
-        cloudformation, created.stack_id, StackStatus.DELETE_COMPLETE
+    delete_output = await cloudformation.wait_until_stack_delete_complete(
+        stack_name=created.stack_id, **STACK_WAITER_SETTINGS
     )
+    # Described by ID, a deleted stack matches on its status rather than on the
+    # ValidationError a stack name would get, so the waiter returns its output.
+    assert delete_output is not None and delete_output.stacks
+    deleted = delete_output.stacks[0]
+    assert deleted.stack_status == StackStatus.DELETE_COMPLETE
     assert deleted.deletion_time is not None
 
 
@@ -68,9 +78,15 @@ async def test_failed_create_rolls_back_with_reason(
     assert created.stack_id is not None
     created_stacks.append(created.stack_id)
 
-    await wait_for_stack_status(
-        cloudformation, created.stack_id, StackStatus.ROLLBACK_COMPLETE
-    )
+    # The create waiter keeps polling through ROLLBACK_IN_PROGRESS and fails once the
+    # stack settles in ROLLBACK_COMPLETE.
+    with pytest.raises(WaiterFailureError) as failed:
+        await cloudformation.wait_until_stack_create_complete(
+            stack_name=created.stack_id, **STACK_WAITER_SETTINGS
+        )
+    rolled_back: DescribeStacksOutput = failed.value.last_output
+    assert rolled_back.stacks
+    assert rolled_back.stacks[0].stack_status == StackStatus.ROLLBACK_COMPLETE
 
     events = await cloudformation.describe_stack_events(
         DescribeStackEventsInput(stack_name=created.stack_id)

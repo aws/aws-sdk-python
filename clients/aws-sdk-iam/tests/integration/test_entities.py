@@ -14,7 +14,6 @@ from aws_sdk_iam.models import (
     DeleteRolePolicyInput,
     DeleteUserInput,
     EntityAlreadyExistsException,
-    GetRoleInput,
     GetRolePolicyInput,
     GetUserInput,
     ListRolePoliciesInput,
@@ -28,7 +27,7 @@ from aws_sdk_iam.models import (
 )
 from waiters import wait_until, wait_until_gone
 
-from . import INTEG_TAG, unique_name
+from . import ENTITY_WAITER_SETTINGS, INTEG_TAG, unique_name
 from .conftest import Cleanup
 
 TRUST_POLICY = json.dumps(
@@ -59,11 +58,7 @@ async def test_user_tags_and_deletion(iam: AsyncIAMClient, cleanup: Cleanup) -> 
     cleanup.users.append(name)
     assert created.user is not None
     assert created.user.user_name == name
-    await wait_until(
-        lambda: iam.get_user(GetUserInput(user_name=name)),
-        retry_on=(NoSuchEntityException,),
-        interval=2,
-    )
+    await iam.wait_until_user_exists(user_name=name, **ENTITY_WAITER_SETTINGS)
 
     await iam.tag_user(
         TagUserInput(user_name=name, tags=[Tag(key="Stage", value="two")])
@@ -114,11 +109,7 @@ async def test_role_inline_policy_lifecycle(
     )
     assert [(t.key, t.value) for t in tags.tags] == [("Purpose", "IntegTest")]
 
-    await wait_until(
-        lambda: iam.get_role(GetRoleInput(role_name=role)),
-        retry_on=(NoSuchEntityException,),
-        interval=2,
-    )
+    await iam.wait_until_role_exists(role_name=role, **ENTITY_WAITER_SETTINGS)
     await iam.put_role_policy(
         PutRolePolicyInput(
             role_name=role,
@@ -154,11 +145,11 @@ async def test_role_inline_policy_lifecycle(
     )
     assert listed.policy_names == []
 
-    role_info = await wait_until(
-        lambda: iam.get_role(GetRoleInput(role_name=role)),
-        retry_on=(NoSuchEntityException,),
-        interval=2,
+    role_info = await iam.wait_until_role_exists(
+        role_name=role, **ENTITY_WAITER_SETTINGS
     )
+    # RoleExists only succeeds on an output, never on an error.
+    assert role_info is not None
     assert role_info.role.role_id == created.role.role_id
 
 
@@ -209,14 +200,9 @@ async def _list_users_one_per_page(
 ) -> tuple[list[str], int]:
     seen: list[str] = []
     pages = 0
-    marker: str | None = None
-    while True:
-        page = await iam.list_users(
-            ListUsersInput(path_prefix=path, max_items=1, marker=marker)
-        )
+    async for page in iam.paginate_list_users(
+        ListUsersInput(path_prefix=path, max_items=1)
+    ):
         pages += 1
         seen.extend(user.user_name for user in page.users)
-        if not page.is_truncated:
-            return seen, pages
-        marker = page.marker
-        assert marker
+    return seen, pages

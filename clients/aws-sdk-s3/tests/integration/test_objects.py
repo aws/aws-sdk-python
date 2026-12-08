@@ -22,9 +22,16 @@ from aws_sdk_s3.models import (
     ObjectIdentifier,
     PutObjectInput,
 )
-from waiters import wait_until
+from waiters import WaiterSettings, wait_until
 
 from . import read_body
+
+# The modeled object waiters start at 5 seconds between attempts; objects settle sooner.
+OBJECT_WAITER_SETTINGS: WaiterSettings = {
+    "max_wait_time": 60.0,
+    "min_delay": 1.0,
+    "max_delay": 5.0,
+}
 
 
 def _key(name: str) -> str:
@@ -202,26 +209,33 @@ async def test_list_objects_v2_pages(s3: AsyncS3Client, bucket: str) -> None:
         await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=b"x"))
 
     seen: list[str] = []
-    token: str | None = None
-    while True:
-        page = await s3.list_objects_v2(
-            ListObjectsV2Input(
-                bucket=bucket, prefix=prefix, max_keys=2, continuation_token=token
-            )
-        )
+    pages = 0
+    async for page in s3.paginate_list_objects_v2(
+        ListObjectsV2Input(bucket=bucket, prefix=prefix, max_keys=2)
+    ):
+        pages += 1
         seen.extend(obj.key for obj in page.contents or [] if obj.key)
-        if not page.is_truncated:
-            break
-        token = page.next_continuation_token
     assert seen == keys
+    assert pages == 3
 
 
-@pytest.mark.skip(reason="Paginators are not implemented.")
-async def test_list_objects_v2_paginator() -> None: ...
+async def test_object_exists_waiter(s3: AsyncS3Client, bucket: str) -> None:
+    key = _key("waiter")
+    await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=b"x"))
+    head = await s3.wait_until_object_exists(
+        bucket=bucket, key=key, **OBJECT_WAITER_SETTINGS
+    )
+    assert head is not None
+    assert head.content_length == 1
 
-
-@pytest.mark.skip(reason="Waiters are not implemented.")
-async def test_object_exists_waiter() -> None: ...
+    await s3.delete_object(DeleteObjectInput(bucket=bucket, key=key))
+    # ObjectNotExists succeeds on a NotFound error, so it returns no output.
+    assert (
+        await s3.wait_until_object_not_exists(
+            bucket=bucket, key=key, **OBJECT_WAITER_SETTINGS
+        )
+        is None
+    )
 
 
 async def test_sse_c_with_caller_computed_key_md5(

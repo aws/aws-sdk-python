@@ -2,11 +2,30 @@
 # SPDX-License-Identifier: Apache-2.0
 # pyright: strict
 
-"""Polling waiters for live tests, until the generated clients ship their own."""
+"""Polling helpers for live tests, for conditions no modeled waiter covers.
+
+Prefer a client's generated ``wait_until_*`` method when one exists. These are for the rest,
+such as waiting out eventual consistency or retrying a call that conflicts with a pending change.
+"""
 
 import asyncio
 import time
 from collections.abc import Awaitable, Callable
+from typing import TypedDict
+
+
+class WaiterSettings(TypedDict):
+    """How long a generated ``wait_until_*`` call waits, and how often it polls, in seconds.
+
+    The modeled delays suit production use. Unpack a test's own into the call, as in
+    ``client.wait_until_table_exists(table_name=name, **TABLE_WAITER_SETTINGS)``,
+    so it polls resources that settle quickly sooner.
+    """
+
+    max_wait_time: float
+    min_delay: float
+    max_delay: float
+
 
 DEFAULT_INTERVAL = 10.0
 DEFAULT_TIMEOUT = 120.0

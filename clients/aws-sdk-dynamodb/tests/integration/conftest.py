@@ -18,11 +18,11 @@ from aws_sdk_dynamodb.models import DeleteTableInput
 from dual_mode import MODES, Mode, open_client
 
 from . import (
+    TABLE_WAITER_SETTINGS,
     create_async_client,
     create_sync_client,
     table_input,
     unique_table_name,
-    wait_for_active,
 )
 
 
@@ -33,7 +33,9 @@ async def table() -> AsyncIterator[str]:
     async with await create_async_client() as client:
         await client.create_table(table_input(name))
         try:
-            await wait_for_active(client, name)
+            await client.wait_until_table_exists(
+                table_name=name, **TABLE_WAITER_SETTINGS
+            )
             yield name
         finally:
             await client.delete_table(DeleteTableInput(table_name=name))
