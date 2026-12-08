@@ -35,7 +35,7 @@ _POLL_TIMEOUT_SECONDS = 300
 
 # Concurrent test runs can throttle CreateApplication for longer than the client's
 # default 3 attempts cover.
-_SETUP_MAX_ATTEMPTS = 10
+MAX_ATTEMPTS = 10
 
 
 async def _wait_for_application_active(
@@ -184,7 +184,7 @@ async def qbusiness_app() -> AsyncIterator[str]:
     retriever_name = f"integ-test-qbusiness-retriever-{unique_suffix}"
 
     async with await create_qbusiness_client(
-        REGION, max_attempts=_SETUP_MAX_ATTEMPTS
+        REGION, max_attempts=MAX_ATTEMPTS
     ) as client:
         application_id: str | None = None
         try:
