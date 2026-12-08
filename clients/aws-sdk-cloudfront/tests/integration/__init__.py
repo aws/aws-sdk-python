@@ -25,6 +25,10 @@ REGION = "us-west-2"
 # Lets an interrupted run's leftovers be found and removed.
 NAME_PREFIX = "aws-sdk-python-integ-"
 
+# CloudFront throttles back-to-back cache policy writes (400 Throttling, Rate exceeded)
+# for longer than the client's default 3 attempts cover.
+MAX_ATTEMPTS = 10
+
 
 def unique_name() -> str:
     return f"{NAME_PREFIX}{uuid.uuid4().hex[:16]}"
@@ -54,10 +58,12 @@ def cache_policy_config(name: str, *, default_ttl: int = 60) -> CachePolicyConfi
 
 
 async def create_async_client() -> AsyncCloudFrontClient:
-    config = await AsyncCloudFrontConfig.resolve(region=REGION)
+    config = await AsyncCloudFrontConfig.resolve(
+        region=REGION, max_attempts=MAX_ATTEMPTS
+    )
     return AsyncCloudFrontClient(config=config)
 
 
 def create_sync_client() -> CloudFrontClient:
-    config = CloudFrontConfig.resolve(region=REGION)
+    config = CloudFrontConfig.resolve(region=REGION, max_attempts=MAX_ATTEMPTS)
     return CloudFrontClient(config=config)

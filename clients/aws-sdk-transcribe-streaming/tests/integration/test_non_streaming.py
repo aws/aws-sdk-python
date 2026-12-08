@@ -172,10 +172,10 @@ async def test_get_medical_scribe_stream(
                     last_error = e
                     await asyncio.sleep(ROLE_PROPAGATION_RETRY_DELAY)
                 except CallError as e:
-                    # ThrottlingException is not modeled in the error registry,
-                    # so it surfaces as a generic CallError with
-                    # is_throttling_error=False. Match by error id in message.
-                    if "ThrottlingException" in str(e):
+                    # ThrottlingException is not modeled, so it surfaces as a
+                    # generic CallError. The client does not retry it here because
+                    # it never retries an operation with an input event stream.
+                    if e.response_metadata.error_code == "ThrottlingException":
                         last_error = e
                         await asyncio.sleep(ROLE_PROPAGATION_RETRY_DELAY)
                     else:

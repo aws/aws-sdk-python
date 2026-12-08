@@ -23,9 +23,6 @@ from . import cache_policy_config
 type PolicyFactory = Callable[[], Awaitable[tuple[str, str, str]]]
 
 
-@pytest.mark.skip(
-    reason="TODO: CloudFront throttles (400 Throttling, Rate exceeded) back-to-back cache policy writes, so this fails intermittently"
-)
 async def test_cache_policy_lifecycle(
     cloudfront: AsyncCloudFrontClient, make_cache_policy: PolicyFactory
 ) -> None:
@@ -74,9 +71,6 @@ async def test_cache_policy_lifecycle(
         await cloudfront.get_cache_policy(GetCachePolicyInput(id=policy_id))
 
 
-@pytest.mark.skip(
-    reason="TODO: CloudFront throttles (400 Throttling, Rate exceeded) back-to-back cache policy writes, so this fails intermittently"
-)
 async def test_stale_etag_is_rejected_after_update(
     cloudfront: AsyncCloudFrontClient, make_cache_policy: PolicyFactory
 ) -> None:
@@ -115,9 +109,6 @@ async def test_stale_etag_is_rejected_after_update(
     assert current.cache_policy.cache_policy_config.default_ttl == 120
 
 
-@pytest.mark.skip(
-    reason="TODO: CloudFront throttles (400 Throttling, Rate exceeded) back-to-back cache policy writes, so this fails intermittently"
-)
 async def test_list_custom_cache_policies_paginates_with_marker(
     cloudfront: AsyncCloudFrontClient, make_cache_policy: PolicyFactory
 ) -> None:
