@@ -22,7 +22,6 @@ from aws_sdk_qbusiness.models import (
     RetrieverStatus,
     RetrieverType,
     Tag,
-    ThrottlingException,
 )
 
 from . import REGION, create_qbusiness_client
@@ -34,10 +33,9 @@ _TAGS = [Tag(key="Purpose", value="IntegTest")]
 _POLL_INTERVAL_SECONDS = 10
 _POLL_TIMEOUT_SECONDS = 300
 
-# ThrottlingException is not marked retryable in the service model, so the SDK
-# does not retry it automatically. Used for CreateApplication under concurrency.
-_THROTTLE_RETRY_DELAY_SECONDS = 5
-_THROTTLE_RETRY_TIMEOUT_SECONDS = 300
+# Concurrent test runs can throttle CreateApplication for longer than the client's
+# default 3 attempts cover.
+_SETUP_MAX_ATTEMPTS = 10
 
 
 async def _wait_for_application_active(
@@ -126,22 +124,12 @@ async def _create_qbusiness_app(
     Returns:
         The application ID.
     """
-    # ThrottlingException is not marked retryable in the service model, so the
-    # SDK does not retry it automatically. Retry here for concurrent test runs.
-    deadline = asyncio.get_running_loop().time() + _THROTTLE_RETRY_TIMEOUT_SECONDS
-    while True:
-        try:
-            response = await client.create_application(
-                display_name=app_name,
-                identity_type="ANONYMOUS",
-                tags=_TAGS,
-                client_token=str(uuid.uuid4()),
-            )
-            break
-        except ThrottlingException:
-            if asyncio.get_running_loop().time() >= deadline:
-                raise
-            await asyncio.sleep(_THROTTLE_RETRY_DELAY_SECONDS)
+    response = await client.create_application(
+        display_name=app_name,
+        identity_type="ANONYMOUS",
+        tags=_TAGS,
+        client_token=str(uuid.uuid4()),
+    )
     application_id = response.application_id
     assert application_id is not None
     await _wait_for_application_active(client, application_id)
@@ -195,7 +183,9 @@ async def qbusiness_app() -> AsyncIterator[str]:
     index_name = f"integ-test-qbusiness-index-{unique_suffix}"
     retriever_name = f"integ-test-qbusiness-retriever-{unique_suffix}"
 
-    async with await create_qbusiness_client(REGION) as client:
+    async with await create_qbusiness_client(
+        REGION, max_attempts=_SETUP_MAX_ATTEMPTS
+    ) as client:
         application_id: str | None = None
         try:
             application_id = await _create_qbusiness_app(
