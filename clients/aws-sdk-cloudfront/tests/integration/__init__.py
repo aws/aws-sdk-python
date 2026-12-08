@@ -1,9 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Live CloudFront integration tests, written once and run in both sync and async modes."""
-
-import uuid
+"""CloudFront integration tests, written once and run in both sync and async modes."""
 
 from aws_sdk_cloudfront.aio.client import AsyncCloudFrontClient
 from aws_sdk_cloudfront.aio.config import AsyncCloudFrontConfig
@@ -19,6 +17,7 @@ from aws_sdk_cloudfront.models import (
     CachePolicyQueryStringsConfig,
     ParametersInCacheKeyAndForwardedToOrigin,
 )
+from recording import instrumented, instrumented_async, unique_hex
 
 REGION = "us-west-2"
 
@@ -31,7 +30,7 @@ MAX_ATTEMPTS = 10
 
 
 def unique_name() -> str:
-    return f"{NAME_PREFIX}{uuid.uuid4().hex[:16]}"
+    return f"{NAME_PREFIX}{unique_hex()}"
 
 
 def cache_policy_config(name: str, *, default_ttl: int = 60) -> CachePolicyConfig:
@@ -61,9 +60,9 @@ async def create_async_client() -> AsyncCloudFrontClient:
     config = await AsyncCloudFrontConfig.resolve(
         region=REGION, max_attempts=MAX_ATTEMPTS
     )
-    return AsyncCloudFrontClient(config=config)
+    return await instrumented_async(AsyncCloudFrontClient(config=config))
 
 
 def create_sync_client() -> CloudFrontClient:
     config = CloudFrontConfig.resolve(region=REGION, max_attempts=MAX_ATTEMPTS)
-    return CloudFrontClient(config=config)
+    return instrumented(CloudFrontClient(config=config))

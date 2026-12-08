@@ -7,7 +7,7 @@ SMITHY_PYTHON ?= ../smithy-python
 # Clients per gradle build in `make clients`; lower it if the build runs out of heap.
 BATCH_SIZE ?= 25
 
-.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration \
+.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
@@ -59,15 +59,16 @@ test-functional:
 		$(UV_RUN) $$p --group test pytest $$p/tests --ignore=$$p/tests/unit --ignore=$$p/tests/integration || [ $$? -eq 5 ]; \
 	done
 
-# Calls live services, so it needs AWS credentials.
 # Each project tests its own service, so projects run at once. -k runs every project
 # even after one fails; make still exits non-zero if any failed.
 INTEGRATION_JOBS ?= 4
+# playback answers from committed recordings. Tests without recordings still call AWS.
+INTEGRATION_MODE ?= playback
 INTEGRATION_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/integration,%,$(wildcard $(addsuffix /tests/integration,$(PROJECTS)))))
 # Keeps each project's output together; needs GNU make 4.0 or later.
 OUTPUT_SYNC := $(if $(filter output-sync,$(.FEATURES)),--output-sync=target)
 
-test-integration:
+test-integration: ## Runs the integration tests against their recordings, and live where a test can't be recorded, so CI checks each client.
 	@start=$$(date +%s); \
 	$(MAKE) --no-print-directory -k -j$(INTEGRATION_JOBS) $(OUTPUT_SYNC) $(addprefix integration/,$(INTEGRATION_PROJECTS)); \
 	status=$$?; \
@@ -77,10 +78,16 @@ test-integration:
 integration/%: FORCE
 	@start=$$(date +%s); \
 	echo "== $*"; \
-	$(UV_RUN) $* --group test --all-extras pytest $*/tests/integration --durations=5; \
+	SMITHY_PYTHON_TEST_MODE=$(INTEGRATION_MODE) $(UV_RUN) $* --group test --all-extras pytest $*/tests/integration --durations=5; \
 	status=$$?; \
+	if [ "$(INTEGRATION_MODE)" = record ] && [ -d $*/tests/integration/recordings ]; then \
+		uvx ruff@$(RUFF_VERSION) format --quiet --config $*/pyproject.toml $*/tests/integration/recordings; \
+	fi; \
 	echo "== $* finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
 	exit $$status
+
+test-integration-record: ## Runs the integration tests against live services with your AWS credentials and rewrites their recordings, formatted for commit, after writing or changing a test.
+	@$(MAKE) --no-print-directory test-integration INTEGRATION_MODE=record
 
 FORCE:
 

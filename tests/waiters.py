@@ -8,6 +8,8 @@ import asyncio
 import time
 from collections.abc import Awaitable, Callable
 
+from recording import RECORDING
+
 DEFAULT_INTERVAL = 10.0
 DEFAULT_TIMEOUT = 120.0
 
@@ -41,7 +43,9 @@ async def wait_until[T](
             raise TimeoutError(
                 f"condition not met within {timeout:.0f}s, last error: {last_error!r}"
             ) from last_error
-        await asyncio.sleep(min(interval, remaining))
+        # Playback answers at once, so waiting would only slow the test.
+        if RECORDING:
+            await asyncio.sleep(min(interval, remaining))
 
 
 async def wait_until_gone(

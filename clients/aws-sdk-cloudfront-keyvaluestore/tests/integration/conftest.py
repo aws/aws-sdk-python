@@ -12,6 +12,11 @@ from aws_sdk_cloudfront_keyvaluestore.aio.client import (
     AsyncCloudFrontKeyValueStoreClient,
 )
 from dual_mode import MODES, Mode, open_client
+from recording import (
+    pytest_configure as pytest_configure,
+    pytest_runtest_makereport as pytest_runtest_makereport,
+    recording_scope as recording_scope,
+)
 
 from . import STORE_ARN_ENV, create_async_client, create_sync_client, store_arn
 

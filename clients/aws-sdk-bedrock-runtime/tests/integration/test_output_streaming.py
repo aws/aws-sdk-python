@@ -10,7 +10,6 @@ from aws_sdk_bedrock_runtime.models import (
     ConverseStreamOutputContentBlockDelta,
     ConverseStreamOutputMetadata,
 )
-
 from . import MESSAGE, MODEL_ID, create_bedrock_client
 
 

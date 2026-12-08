@@ -6,8 +6,11 @@
 import uuid
 
 from aws_sdk_lex_runtime_v2.models import RecognizeTextOutput
+from recording import live_only
 
 from . import BOT_ALIAS_ID, LOCALE_ID, REGION, create_lex_client
+
+pytestmark = live_only
 
 
 async def test_recognize_text(lex_bot: str) -> None:
