@@ -4,10 +4,12 @@
 # pyright: reportPrivateUsage=false
 import logging
 from collections.abc import Callable, Mapping
+from itertools import combinations
 
 import pytest
 from aws_credentials_sso import SsoConfigurationError
 from aws_credentials_sso._config import is_sso_profile, profile_config, token_config
+from aws_credentials_sts._assume_role import _is_sso_profile
 from smithy_aws_core.config.merged_config import MergedConfig
 
 from .conftest import ACCOUNT_ID, ROLE_NAME, SESSION_NAME, SSO_REGION, START_URL
@@ -287,3 +289,32 @@ def test_invalid_sso_profiles_raise(
     with pytest.raises(SsoConfigurationError, match=match):
         profile_config(config_file=config_file, profile_name="test")
 
+
+_SSO_KEYS = {
+    "sso_session": SESSION_NAME,
+    "sso_account_id": ACCOUNT_ID,
+    "sso_role_name": ROLE_NAME,
+    "sso_start_url": START_URL,
+    "sso_region": SSO_REGION,
+}
+
+
+@pytest.mark.parametrize(
+    "profile",
+    [
+        *(
+            {key: _SSO_KEYS[key] for key in keys}
+            for size in range(len(_SSO_KEYS) + 1)
+            for keys in combinations(_SSO_KEYS, size)
+        ),
+        {**VALID_PROFILE, "sso_session": ""},
+    ],
+)
+def test_assume_role_claims_the_same_sso_profiles(
+    merged_config: Callable[..., MergedConfig], profile: dict[str, str]
+) -> None:
+    # aws-credentials-sts can't import this package, so it keeps its own copy of
+    # the rule for source_profile.
+    config_file = merged_config({"test": profile}, {SESSION_NAME: VALID_SESSION})
+
+    assert _is_sso_profile(config_file, "test") == is_sso_profile(config_file, "test")

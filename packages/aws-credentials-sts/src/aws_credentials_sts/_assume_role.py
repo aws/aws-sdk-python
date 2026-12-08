@@ -32,6 +32,9 @@ _DURATION_SECONDS = "duration_seconds"
 _SOURCE_PROFILE = "source_profile"
 _CREDENTIAL_SOURCE = "credential_source"
 _WEB_IDENTITY_TOKEN_FILE = "web_identity_token_file"
+_SSO_SESSION = "sso_session"
+_SSO_ACCOUNT_ID = "sso_account_id"
+_SSO_ROLE_NAME = "sso_role_name"
 _REGION = "region"
 
 _CREDENTIAL_SOURCE_SLOTS = {
@@ -57,12 +60,20 @@ class CredentialSource:
 
 
 @dataclass(frozen=True, kw_only=True)
+class ProfileSource:
+    """A source profile that another chain provider resolves, such as an SSO profile."""
+
+    profile_name: str
+    slot: StandardProvider
+
+
+@dataclass(frozen=True, kw_only=True)
 class AssumeRolePlan:
     role_arn: str
     role_session_name: str | None
     external_id: str | None
     duration_seconds: int | None
-    source: StaticSource | CredentialSource | AssumeRolePlan
+    source: StaticSource | CredentialSource | ProfileSource | AssumeRolePlan
 
 
 def is_assume_role_profile(
@@ -124,20 +135,30 @@ def find_provider(group: str, slot: StandardProvider) -> Any | None:
     return None
 
 
-def require_provider(provider: Any | None, source: CredentialSource) -> Any:
+def require_provider(
+    provider: Any | None, source: CredentialSource | ProfileSource
+) -> Any:
     if provider is None:
         raise AssumeRoleConfigurationError(
-            f"No provider is installed for credential source '{source.name}'. "
+            f"No provider is installed for {_describe(source)}. "
             f"Install '{source.slot.module_suggestion}'."
         )
     return provider
 
 
-def first_resolver(resolvers: tuple[Any, ...], source: CredentialSource) -> Any:
+def first_resolver(
+    resolvers: tuple[Any, ...], source: CredentialSource | ProfileSource
+) -> Any:
     if not resolvers:
-        raise AssumeRoleConfigurationError(
-            f"'{source.name}' credential source is not configured."
-        )
+        match source:
+            case CredentialSource():
+                message = f"'{source.name}' credential source is not configured."
+            case ProfileSource():
+                message = (
+                    f"Source profile '{source.profile_name}' did not resolve "
+                    "credentials."
+                )
+        raise AssumeRoleConfigurationError(message)
     return resolvers[0]
 
 
@@ -213,7 +234,7 @@ def _plan_assume_role(
 
 def _plan_source_profile(
     config_file: MergedConfig, source_profile_name: str, visited: tuple[str, ...]
-) -> StaticSource | AssumeRolePlan:
+) -> StaticSource | ProfileSource | AssumeRolePlan:
     is_direct_self_reference = len(visited) > 0 and source_profile_name == visited[-1]
     if source_profile_name in visited and not is_direct_self_reference:
         path = " -> ".join((*visited, source_profile_name))
@@ -243,9 +264,38 @@ def _plan_source_profile(
             config_file, source_profile_name, (*visited, source_profile_name)
         )
 
+    if _is_sso_profile(config_file, source_profile_name):
+        # The SSO provider validates the profile when it sets up the resolver.
+        return ProfileSource(
+            profile_name=source_profile_name,
+            slot=StandardProvider.PROFILE_SSO_SESSION,
+        )
+
     raise AssumeRoleConfigurationError(
         f"Source profile '{source_profile_name}' has no supported credential source."
+        f"{_sso_hint(config_file, source_profile_name)}"
     )
+
+
+def _sso_hint(config_file: MergedConfig, profile_name: str) -> str:
+    """Explain an SSO-looking source profile the SSO provider won't claim."""
+    has_session = config_file.get(profile_name, _SSO_SESSION) is not None
+    has_account_or_role = any(
+        config_file.get(profile_name, key) is not None
+        for key in (_SSO_ACCOUNT_ID, _SSO_ROLE_NAME)
+    )
+    if has_account_or_role and not has_session:
+        return (
+            " It uses the legacy SSO format without an 'sso_session', which is not "
+            "supported; move 'sso_region' and 'sso_start_url' to an [sso-session] "
+            "section and set 'sso_session' on the profile."
+        )
+    if has_session and not has_account_or_role:
+        return (
+            f" It names an 'sso_session' but sets neither '{_SSO_ACCOUNT_ID}' nor "
+            f"'{_SSO_ROLE_NAME}', so it provides no credentials."
+        )
+    return ""
 
 
 def _plan_static(config_file: MergedConfig, profile_name: str) -> StaticSource:
@@ -263,6 +313,32 @@ def _plan_static(config_file: MergedConfig, profile_name: str) -> StaticSource:
             account_id=config_file.get(profile_name, _ACCOUNT_ID),
         )
     )
+
+
+def _is_sso_profile(config_file: MergedConfig, profile_name: str) -> bool:
+    """Return whether the profile belongs to the SSO credential provider.
+
+    A profile that names an ``sso_session`` and sets ``sso_account_id`` or
+    ``sso_role_name`` does; the legacy SSO format without an ``sso_session`` is not
+    supported and is not claimed. Mirrors
+    ``aws_credentials_sso._config.is_sso_profile``; this package can't import that
+    one. Keep the two in step.
+    """
+    return config_file.get(profile_name, _SSO_SESSION) is not None and any(
+        config_file.get(profile_name, key) is not None
+        for key in (_SSO_ACCOUNT_ID, _SSO_ROLE_NAME)
+    )
+
+
+def _describe(source: CredentialSource | ProfileSource) -> str:
+    match source:
+        case CredentialSource():
+            return f"credential source '{source.name}'"
+        case ProfileSource():
+            return (
+                f"source profile '{source.profile_name}', which the "
+                f"{source.slot.canonical_name} provider resolves"
+            )
 
 
 def _plan_credential_source(credential_source: str) -> CredentialSource:

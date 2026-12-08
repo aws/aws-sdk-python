@@ -189,6 +189,7 @@
   "aws_credentials_sts.aio.resolvers": {
     "AssumeRolePlan": "rex-class",
     "CredentialSource": "rex-class",
+    "ProfileSource": "rex-class",
     "StaticSource": "rex-class",
     "assume_role_input": "rex-function",
     "default_session_name": "rex-function",
@@ -214,6 +215,7 @@
     "AssumeRoleConfigurationError": "rex-exception",
     "AssumeRolePlan": "rex-class",
     "CredentialSource": "rex-class",
+    "ProfileSource": "rex-class",
     "StaticSource": "rex-class",
     "UnusedCredentialsResolver": "rex-class",
     "WebIdentityConfigurationError": "rex-exception",
