@@ -92,6 +92,70 @@
     "is_fresh": "rex-function",
     "resolve_credentials": "rex-function"
   },
+  "aws_credentials_sso": {
+    "ExpiredSsoTokenError": "rex-exception",
+    "ProfileSsoSessionProvider": "rex-class",
+    "SsoConfigurationError": "rex-exception",
+    "SsoCredentialsResolver": "rex-class",
+    "SsoTokenError": "rex-exception",
+    "SsoTokenResolver": "rex-class",
+    "providers": "rex-module",
+    "resolvers": "rex-module",
+    "tokens": "rex-module"
+  },
+  "aws_credentials_sso.aio": {
+    "AsyncProfileSsoSessionProvider": "rex-class[async]",
+    "AsyncSsoCredentialsResolver": "rex-class[async]",
+    "AsyncSsoTokenResolver": "rex-class[async]",
+    "providers": "rex-module",
+    "resolvers": "rex-module",
+    "tokens": "rex-module"
+  },
+  "aws_credentials_sso.aio.providers": {
+    "AsyncSsoCredentialsResolver": "rex-class[async]",
+    "AsyncSsoTokenResolver": "rex-class[async]",
+    "SsoConfigurationError": "rex-exception",
+    "SsoProfileConfig": "rex-class",
+    "SsoSessionConfig": "rex-class",
+    "profile_config": "rex-function",
+    "token_config": "rex-function"
+  },
+  "aws_credentials_sso.aio.resolvers": {
+    "AsyncUnusedCredentialsResolver": "rex-class[async]",
+    "identity_from_response": "rex-function",
+    "role_credentials_input": "rex-function"
+  },
+  "aws_credentials_sso.aio.tokens": {
+    "AsyncUnusedCredentialsResolver": "rex-class[async]",
+    "RefreshState": "rex-class",
+    "load_token": "rex-function",
+    "resolve_token": "rex-function",
+    "write_token": "rex-function"
+  },
+  "aws_credentials_sso.providers": {
+    "SsoConfigurationError": "rex-exception",
+    "SsoCredentialsResolver": "rex-class",
+    "SsoProfileConfig": "rex-class",
+    "SsoSessionConfig": "rex-class",
+    "SsoTokenResolver": "rex-class",
+    "profile_config": "rex-function",
+    "token_config": "rex-function"
+  },
+  "aws_credentials_sso.resolvers": {
+    "SsoConfigurationError": "rex-exception",
+    "UnusedCredentialsResolver": "rex-class",
+    "identity_from_response": "rex-function",
+    "role_credentials_input": "rex-function"
+  },
+  "aws_credentials_sso.tokens": {
+    "ExpiredSsoTokenError": "rex-exception",
+    "RefreshState": "rex-class",
+    "SsoTokenError": "rex-exception",
+    "UnusedCredentialsResolver": "rex-class",
+    "load_token": "rex-function",
+    "resolve_token": "rex-function",
+    "write_token": "rex-function"
+  },
   "aws_credentials_sts": {
     "AssumeRoleConfigurationError": "rex-exception",
     "AssumeRoleCredentialsResolver": "rex-class",
