@@ -22,7 +22,7 @@ from smithy_core.retries import SimpleRetryStrategy
 from smithy_http import Field, Fields, HTTPRequest
 
 _TOKEN_PATH = "/latest/api/token"  # noqa: S105
-_METADATA_PATH_BASE = "/latest/meta-data/iam/security-credentials"
+_METADATA_PATH_BASE = "/latest/meta-data/iam/security-credentials/"
 
 _DISABLED_ENV = "AWS_EC2_METADATA_DISABLED"
 _DISABLED_PROFILE = "disable_ec2_metadata"
@@ -201,7 +201,7 @@ def resolve_credentials(
     profile = instance_profile_name
     if profile is None:
         profile = yield lambda: get(_METADATA_PATH_BASE)
-    document: str = yield lambda: get(f"{_METADATA_PATH_BASE}/{profile}")
+    document: str = yield lambda: get(f"{_METADATA_PATH_BASE}{profile}")
     return _parse_identity(json.loads(document))
 
 
