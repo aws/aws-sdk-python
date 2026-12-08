@@ -47,6 +47,7 @@ ProfileSsoSession = "aws_credentials_sso.aio.providers:AsyncProfileSsoSessionPro
 
 [dependency-groups]
 test = [
+  "aws-credentials-sts",
   "pytest>=9.0.3,<10.0.0",
   "pytest-asyncio>=1.3.0,<2.0.0",
 ]
@@ -55,6 +56,7 @@ test = [
 asyncio_mode = "auto"
 
 [tool.uv.sources]
+aws-credentials-sts = { path = "../aws-credentials-sts", editable = true }
 aws-sdk-sso = { path = "../../clients/aws-sdk-sso", editable = true }
 aws-sdk-sso-oidc = { path = "../../clients/aws-sdk-sso-oidc", editable = true }
 
