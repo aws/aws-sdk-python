@@ -18,13 +18,7 @@ from aws_sdk_dynamodb.models import (
 )
 from waiters import wait_until
 
-from . import (
-    HASH_KEY,
-    table_input,
-    unique_table_name,
-    wait_for_active,
-    wait_for_deleted,
-)
+from . import HASH_KEY, TABLE_WAITER_SETTINGS, table_input, unique_table_name
 
 
 async def test_table_create_tag_describe_delete(dynamodb: AsyncDynamoDBClient) -> None:
@@ -36,7 +30,7 @@ async def test_table_create_tag_describe_delete(dynamodb: AsyncDynamoDBClient) -
         arn = created.table_description.table_arn
         assert arn is not None
 
-        await wait_for_active(dynamodb, name)
+        await dynamodb.wait_until_table_exists(table_name=name, **TABLE_WAITER_SETTINGS)
         described = await dynamodb.describe_table(DescribeTableInput(table_name=name))
         assert described.table is not None
         assert described.table.table_name == name
@@ -68,7 +62,7 @@ async def test_table_create_tag_describe_delete(dynamodb: AsyncDynamoDBClient) -
             interval=2,
         )
 
-    await wait_for_deleted(dynamodb, name)
+    await dynamodb.wait_until_table_not_exists(table_name=name, **TABLE_WAITER_SETTINGS)
     with pytest.raises(ResourceNotFoundException):
         await dynamodb.delete_item(
             DeleteItemInput(table_name=name, key={HASH_KEY: AttributeValueS("x")})

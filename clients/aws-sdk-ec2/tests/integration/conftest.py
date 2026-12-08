@@ -12,7 +12,6 @@ from aws_sdk_ec2.aio.client import AsyncEC2Client
 from aws_sdk_ec2.models import (
     CreateSecurityGroupInput,
     DeleteSecurityGroupInput,
-    DescribeSecurityGroupsInput,
     DescribeVpcsInput,
     Filter,
     ResourceType,
@@ -24,6 +23,7 @@ from waiters import wait_until
 from . import (
     EVENTUAL_ERRORS,
     PURPOSE_TAG,
+    RESOURCE_WAITER_SETTINGS,
     create_async_client,
     create_sync_client,
     unique_name,
@@ -72,14 +72,8 @@ async def security_group(
     group_id = created.group_id
     assert group_id is not None
     try:
-        await wait_until(
-            lambda: ec2.describe_security_groups(
-                DescribeSecurityGroupsInput(group_ids=[group_id])
-            ),
-            lambda found: bool(found.security_groups),
-            retry_on=EVENTUAL_ERRORS,
-            interval=2,
-            timeout=60,
+        await ec2.wait_until_security_group_exists(
+            group_ids=[group_id], **RESOURCE_WAITER_SETTINGS
         )
         yield group_id
     finally:

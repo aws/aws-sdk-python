@@ -11,6 +11,7 @@ from aws_sdk_ec2.client import EC2Client
 from aws_sdk_ec2.config import EC2Config
 from aws_sdk_ec2.models import Tag
 from smithy_core.exceptions import CallError
+from waiters import WaiterSettings
 
 REGION = "us-west-2"
 
@@ -21,6 +22,14 @@ PURPOSE_TAG = Tag(key="Purpose", value="IntegTest")
 
 # EC2 models none of its NotFound or DependencyViolation codes, so the client raises the base CallError.
 EVENTUAL_ERRORS = (CallError,)
+
+# The modeled waiters start at 5 seconds between attempts; new security groups and key
+# pairs show up sooner.
+RESOURCE_WAITER_SETTINGS: WaiterSettings = {
+    "max_wait_time": 60.0,
+    "min_delay": 2.0,
+    "max_delay": 10.0,
+}
 
 
 def unique_name(infix: str = "") -> str:

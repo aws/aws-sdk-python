@@ -13,7 +13,6 @@ from aws_sdk_cloudfront_keyvaluestore.models import (
     DeleteKeyRequestListItem,
     DescribeKeyValueStoreInput,
     GetKeyInput,
-    ListKeysInput,
     PutKeyInput,
     PutKeyRequestListItem,
     ResourceNotFoundException,
@@ -49,11 +48,11 @@ async def test_put_get_list_delete_key(
         assert got.value == "v1"
 
         listed = await wait_until(
-            lambda: kvs.list_keys(ListKeysInput(kvs_arn=kvs_arn)),
-            lambda r: (key, "v1") in [(i.key, i.value) for i in r.items or []],
+            lambda: _list_entries(kvs, kvs_arn),
+            lambda entries: (key, "v1") in entries,
             interval=2,
         )
-        assert (key, "v1") in [(i.key, i.value) for i in listed.items or []]
+        assert (key, "v1") in listed
     finally:
         current = await _current_etag(kvs, kvs_arn, put.e_tag)
         await kvs.delete_key(DeleteKeyInput(kvs_arn=kvs_arn, key=key, if_match=current))
@@ -139,3 +138,13 @@ async def _current_etag(
     )
     assert described.e_tag is not None
     return described.e_tag
+
+
+async def _list_entries(
+    kvs: AsyncCloudFrontKeyValueStoreClient, kvs_arn: str
+) -> list[tuple[str, str]]:
+    """Every key and value in the store, across all ListKeys pages."""
+    return [
+        (item.key, item.value)
+        async for item in kvs.paginate_list_keys(kvs_arn=kvs_arn).items()
+    ]

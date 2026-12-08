@@ -10,6 +10,7 @@ from aws_sdk_iam.aio.config import AsyncIAMConfig
 from aws_sdk_iam.client import IAMClient
 from aws_sdk_iam.config import IAMConfig
 from aws_sdk_iam.models import Tag
+from waiters import WaiterSettings
 
 REGION = "us-west-2"
 
@@ -17,6 +18,14 @@ REGION = "us-west-2"
 NAME_PREFIX = "aws-sdk-python-integ-"
 
 INTEG_TAG = Tag(key="Purpose", value="IntegTest")
+
+# The modeled user and role waiters start at 1 second, as here, but back off to 120
+# seconds between attempts; new entities show up sooner.
+ENTITY_WAITER_SETTINGS: WaiterSettings = {
+    "max_wait_time": 120.0,
+    "min_delay": 1.0,
+    "max_delay": 10.0,
+}
 
 
 def unique_name(infix: str = "") -> str:

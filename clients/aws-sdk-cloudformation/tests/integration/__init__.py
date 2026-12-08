@@ -10,13 +10,19 @@ from aws_sdk_cloudformation.aio.client import AsyncCloudFormationClient
 from aws_sdk_cloudformation.aio.config import AsyncCloudFormationConfig
 from aws_sdk_cloudformation.client import CloudFormationClient
 from aws_sdk_cloudformation.config import CloudFormationConfig
-from aws_sdk_cloudformation.models import DescribeStacksInput, Stack
-from waiters import wait_until
+from waiters import WaiterSettings
 
 REGION = "us-west-2"
 
 # Lets an interrupted run's leftovers be found and removed.
 STACK_PREFIX = "aws-sdk-python-integ-"
+
+# The modeled stack waiters start at 30 seconds between attempts; a one-queue stack settles sooner.
+STACK_WAITER_SETTINGS: WaiterSettings = {
+    "max_wait_time": 600.0,
+    "min_delay": 3.0,
+    "max_delay": 15.0,
+}
 
 QUEUE_TEMPLATE = json.dumps(
     {
@@ -57,25 +63,3 @@ async def create_async_client() -> AsyncCloudFormationClient:
 def create_sync_client() -> CloudFormationClient:
     config = CloudFormationConfig.resolve(region=REGION)
     return CloudFormationClient(config=config)
-
-
-async def wait_for_stack_status(
-    client: AsyncCloudFormationClient, stack_id: str, target: str, timeout: float = 600
-) -> Stack:
-    """Wait for the stack to reach ``target``, failing at once on any other settled status."""
-
-    async def describe() -> Stack:
-        output = await client.describe_stacks(DescribeStacksInput(stack_name=stack_id))
-        assert output.stacks
-        return output.stacks[0]
-
-    def reached_target(stack: Stack) -> bool:
-        status = stack.stack_status or ""
-        if status == target:
-            return True
-        assert status.endswith("_IN_PROGRESS"), (
-            f"stack reached {status}: {stack.stack_status_reason}"
-        )
-        return False
-
-    return await wait_until(describe, reached_target, interval=3, timeout=timeout)

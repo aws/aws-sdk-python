@@ -85,11 +85,7 @@ async def test_set_topic_attributes_round_trip(
 
 
 async def _topic_is_listed(sns: AsyncSNSClient, topic_arn: str) -> bool:
-    token: str | None = None
-    while True:
-        page = await sns.list_topics(ListTopicsInput(next_token=token))
-        if topic_arn in {topic.topic_arn for topic in page.topics or []}:
+    async for topic in sns.paginate_list_topics(ListTopicsInput()).items():
+        if topic.topic_arn == topic_arn:
             return True
-        token = page.next_token
-        if token is None:
-            return False
+    return False

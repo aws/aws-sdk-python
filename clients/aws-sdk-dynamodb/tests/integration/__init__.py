@@ -13,16 +13,12 @@ from aws_sdk_dynamodb.models import (
     AttributeDefinition,
     BillingMode,
     CreateTableInput,
-    DescribeTableInput,
-    DescribeTableOutput,
     KeySchemaElement,
     KeyType,
-    ResourceNotFoundException,
     ScalarAttributeType,
-    TableStatus,
     Tag,
 )
-from waiters import wait_until, wait_until_gone
+from waiters import WaiterSettings
 
 REGION = "us-west-2"
 
@@ -32,7 +28,12 @@ TABLE_PREFIX = "aws-sdk-python-integ-"
 HASH_KEY = "pk"
 RANGE_KEY = "sk"
 
-TABLE_WAIT_SECONDS = 600.0
+# The modeled table waiters start at 20 seconds between attempts; new tables settle sooner.
+TABLE_WAITER_SETTINGS: WaiterSettings = {
+    "max_wait_time": 600.0,
+    "min_delay": 2.0,
+    "max_delay": 10.0,
+}
 
 
 def unique_table_name() -> str:
@@ -68,32 +69,3 @@ async def create_async_client() -> AsyncDynamoDBClient:
 def create_sync_client() -> DynamoDBClient:
     config = DynamoDBConfig.resolve(region=REGION)
     return DynamoDBClient(config=config)
-
-
-async def wait_for_active(client: AsyncDynamoDBClient, name: str) -> None:
-    """Waits until the table is visible and ACTIVE."""
-
-    async def describe() -> DescribeTableOutput:
-        return await client.describe_table(DescribeTableInput(table_name=name))
-
-    await wait_until(
-        describe,
-        lambda described: (
-            described.table is not None
-            and described.table.table_status == TableStatus.ACTIVE
-        ),
-        # CreateTable is eventually consistent, so the table may not be visible yet.
-        retry_on=(ResourceNotFoundException,),
-        interval=2,
-        timeout=TABLE_WAIT_SECONDS,
-    )
-
-
-async def wait_for_deleted(client: AsyncDynamoDBClient, name: str) -> None:
-    """Waits until DescribeTable reports the table gone."""
-    await wait_until_gone(
-        lambda: client.describe_table(DescribeTableInput(table_name=name)),
-        gone_on=(ResourceNotFoundException,),
-        interval=2,
-        timeout=TABLE_WAIT_SECONDS,
-    )

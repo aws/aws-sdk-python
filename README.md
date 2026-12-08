@@ -14,6 +14,7 @@ The AWS SDK for Python v4 is the next major version of the AWS SDK for Python an
 + **Synchronous and asynchronous clients**: Each service package provides a synchronous client and an asynchronous client that uses `asyncio` for non-blocking operations and concurrent I/O.
 + **Modular packages**: Each service client is available as a separate package, ensuring you only install services you need.
 + **Bidirectional streaming**: Supported asynchronous clients can send and receive event streams concurrently over HTTP/2.
++ **Paginators and waiters**: `paginate_*` methods iterate the pages or items of paginated operations, and `wait_until_*` methods poll a resource until it reaches the state its service model defines.
 + **Generated types**: Every client, operation, and request and response model ships with type annotations and API documentation, so type checkers catch invalid requests before your code runs.
 + **Keyword and dictionary inputs**: Operations accept request parameters as keyword arguments, as a dictionary, or as a typed input model.
 
@@ -26,8 +27,9 @@ The AWS SDK for Python v4 is the next major version of the AWS SDK for Python an
 | Capability | **AWS SDK for Python v4** | **Boto3** |
 | --- | --- | --- |
 | Release status | Developer Preview | General Availability |
-| Service coverage | 37 services (growing) | All AWS services |
-| Paginators, waiters, presigned URLs | Not yet available | Available |
+| Service coverage | 39 services (growing) | All AWS services |
+| Paginators, waiters | Available | Available |
+| Presigned URLs | Not yet available | Available |
 
 Boto3 remains fully supported. You can install both SDKs in the same application.
 

@@ -175,24 +175,18 @@ async def test_query_paginates_in_sort_order(
 
     seen: list[str] = []
     pages = 0
-    start: Item | None = None
-    while True:
-        page = await dynamodb.query(
-            QueryInput(
-                table_name=table,
-                key_condition_expression="#pk = :pk",
-                expression_attribute_names={"#pk": HASH_KEY},
-                expression_attribute_values={":pk": AttributeValueS(partition)},
-                limit=3,
-                consistent_read=True,
-                exclusive_start_key=start,
-            )
+    async for page in dynamodb.paginate_query(
+        QueryInput(
+            table_name=table,
+            key_condition_expression="#pk = :pk",
+            expression_attribute_names={"#pk": HASH_KEY},
+            expression_attribute_values={":pk": AttributeValueS(partition)},
+            limit=3,
+            consistent_read=True,
         )
+    ):
         pages += 1
         seen.extend(_string(item[RANGE_KEY]) for item in page.items or [])
-        start = page.last_evaluated_key
-        if start is None:
-            break
 
     assert seen == sort_keys
     assert pages >= 3
@@ -216,24 +210,17 @@ async def test_scan_paginates_across_all_items(
         ],
     )
 
-    seen: list[str] = []
-    start: Item | None = None
-    while True:
-        page = await dynamodb.scan(
-            ScanInput(
-                table_name=table,
-                filter_expression="begins_with(#pk, :prefix)",
-                expression_attribute_names={"#pk": HASH_KEY},
-                expression_attribute_values={":prefix": AttributeValueS(partition)},
-                limit=10,
-                consistent_read=True,
-                exclusive_start_key=start,
-            )
+    paginator = dynamodb.paginate_scan(
+        ScanInput(
+            table_name=table,
+            filter_expression="begins_with(#pk, :prefix)",
+            expression_attribute_names={"#pk": HASH_KEY},
+            expression_attribute_values={":prefix": AttributeValueS(partition)},
+            limit=10,
+            consistent_read=True,
         )
-        seen.extend(_string(item[RANGE_KEY]) for item in page.items or [])
-        start = page.last_evaluated_key
-        if start is None:
-            break
+    )
+    seen = [_string(item[RANGE_KEY]) async for item in paginator.items()]
 
     assert sorted(seen) == sorted(expected)
 

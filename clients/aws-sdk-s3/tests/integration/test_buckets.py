@@ -16,22 +16,21 @@ from aws_sdk_s3.models import (
     GetBucketLifecycleConfigurationInput,
     GetBucketLocationInput,
     GetBucketTaggingInput,
-    HeadBucketInput,
     LifecycleExpiration,
     LifecycleRule,
     LifecycleRuleFilter,
     ListBucketsInput,
     NoSuchBucket,
-    NotFound,
     PutBucketCorsInput,
     PutBucketLifecycleConfigurationInput,
     PutBucketTaggingInput,
     Tag,
     Tagging,
 )
-from waiters import wait_until, wait_until_gone
+from waiters import wait_until
 
 from . import (
+    BUCKET_WAITER_SETTINGS,
     OTHER_REGION,
     REGION,
     ClientOptions,
@@ -49,11 +48,7 @@ async def test_create_head_list_delete_bucket(s3: AsyncS3Client) -> None:
         CreateBucketInput(bucket=name, create_bucket_configuration=in_region(REGION))
     )
     try:
-        await wait_until(
-            lambda: s3.head_bucket(HeadBucketInput(bucket=name)),
-            retry_on=(NotFound, NoSuchBucket),
-            interval=2,
-        )
+        await s3.wait_until_bucket_exists(bucket=name, **BUCKET_WAITER_SETTINGS)
         listed = await wait_until(
             lambda: s3.list_buckets(ListBucketsInput(prefix=name)),
             lambda out: [b.name for b in out.buckets or []] == [name],
@@ -68,11 +63,7 @@ async def test_create_head_list_delete_bucket(s3: AsyncS3Client) -> None:
         assert location.location_constraint == REGION
     finally:
         await s3.delete_bucket(DeleteBucketInput(bucket=name))
-        await wait_until_gone(
-            lambda: s3.head_bucket(HeadBucketInput(bucket=name)),
-            gone_on=(NotFound, NoSuchBucket),
-            interval=2,
-        )
+        await s3.wait_until_bucket_not_exists(bucket=name, **BUCKET_WAITER_SETTINGS)
 
 
 async def test_create_bucket_in_other_region(make_s3: S3Factory) -> None:
@@ -92,11 +83,7 @@ async def test_create_bucket_in_other_region(make_s3: S3Factory) -> None:
         assert location.location_constraint == OTHER_REGION
     finally:
         await s3.delete_bucket(DeleteBucketInput(bucket=name))
-        await wait_until_gone(
-            lambda: s3.head_bucket(HeadBucketInput(bucket=name)),
-            gone_on=(NotFound, NoSuchBucket),
-            interval=2,
-        )
+        await s3.wait_until_bucket_not_exists(bucket=name, **BUCKET_WAITER_SETTINGS)
 
 
 @pytest.mark.skip(reason="CreateBucket does not fill LocationConstraint from region.")

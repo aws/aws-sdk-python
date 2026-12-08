@@ -17,12 +17,20 @@ from smithy_core.aio.interfaces import StreamingBlob
 from smithy_core.aio.utils import read_streaming_blob_async
 from smithy_core.exceptions import CallError
 from smithy_core.interceptors import Interceptor
+from waiters import WaiterSettings
 
 REGION = "us-west-2"
 OTHER_REGION = "us-east-2"
 
 # Lets an interrupted run's leftovers be found and removed.
 BUCKET_PREFIX = "aws-sdk-python-integ-"
+
+# The modeled bucket waiters start at 5 seconds between attempts; buckets settle sooner.
+BUCKET_WAITER_SETTINGS: WaiterSettings = {
+    "max_wait_time": 120.0,
+    "min_delay": 2.0,
+    "max_delay": 10.0,
+}
 
 
 def unique_bucket_name(infix: str = "") -> str:

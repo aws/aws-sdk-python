@@ -50,18 +50,12 @@ async def test_list_queues_pages_through_prefix_matches(
 
     async def list_all() -> set[str]:
         found: set[str] = set()
-        token: str | None = None
-        while True:
-            page = await sqs.list_queues(
-                ListQueuesInput(
-                    queue_name_prefix=infix, max_results=1, next_token=token
-                )
-            )
+        async for page in sqs.paginate_list_queues(
+            ListQueuesInput(queue_name_prefix=infix, max_results=1)
+        ):
             assert len(page.queue_urls or []) <= 1
             found.update(page.queue_urls or [])
-            token = page.next_token
-            if token is None:
-                return found
+        return found
 
     # Listing is eventually consistent, so new queues may be missing at first.
     found = await wait_until(
