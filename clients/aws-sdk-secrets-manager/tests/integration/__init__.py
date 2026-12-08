@@ -21,18 +21,24 @@ REGION = "us-west-2"
 # Lets an interrupted run's leftovers be found and removed.
 NAME_PREFIX = "aws-sdk-python-integ-"
 
+# Secrets Manager can throttle DeleteSecret right after CreateSecret for longer than the
+# client's default 3 attempts cover.
+MAX_ATTEMPTS = 5
+
 
 def unique_name() -> str:
     return f"{NAME_PREFIX}{uuid.uuid4().hex[:16]}"
 
 
 async def create_async_client() -> AsyncSecretsManagerClient:
-    config = await AsyncSecretsManagerConfig.resolve(region=REGION)
+    config = await AsyncSecretsManagerConfig.resolve(
+        region=REGION, max_attempts=MAX_ATTEMPTS
+    )
     return AsyncSecretsManagerClient(config=config)
 
 
 def create_sync_client() -> SecretsManagerClient:
-    config = SecretsManagerConfig.resolve(region=REGION)
+    config = SecretsManagerConfig.resolve(region=REGION, max_attempts=MAX_ATTEMPTS)
     return SecretsManagerClient(config=config)
 
 
