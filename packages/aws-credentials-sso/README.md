@@ -43,8 +43,9 @@ sso_start_url = https://my-sso-portal.awsapps.com/start
 ```
 
 A client whose service accepts a bearer token resolves it through the default
-token chain. The provider adds the `sso-session`'s token for a profile that
-names one; `sso_account_id` and `sso_role_name` aren't needed for a token:
+token chain. For a profile that sets `sso_session`, the provider adds a resolver
+for that session's token to the token chain. A token doesn't need
+`sso_account_id` or `sso_role_name`:
 
 ```ini
 [profile dev]
