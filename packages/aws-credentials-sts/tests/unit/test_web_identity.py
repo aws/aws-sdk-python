@@ -3,7 +3,6 @@
 
 # pyright: reportPrivateUsage=false
 import asyncio
-import os
 import re
 import time
 from collections.abc import Callable, Iterator, Mapping
@@ -152,15 +151,6 @@ def _patched_client_class(mode: Mode, sts: _FakeSTS) -> Iterator[MagicMock]:
         enter = "__enter__" if mode == "sync" else "__aenter__"
         getattr(client, enter).return_value = client
         yield client_class
-
-
-@pytest.fixture(autouse=True)
-def isolated_aws_environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """Keep the machine's AWS environment and config files out of every test."""
-    for name in [name for name in os.environ if name.startswith("AWS_")]:
-        monkeypatch.delenv(name)
-    monkeypatch.setenv("AWS_CONFIG_FILE", str(tmp_path / "missing-config"))
-    monkeypatch.setenv("AWS_SHARED_CREDENTIALS_FILE", str(tmp_path / "missing-creds"))
 
 
 @pytest.fixture(params=["sync", "async"])
@@ -388,6 +378,16 @@ async def test_closes_sts_client_it_creates(
         config.transport.close()
     else:
         await config.transport.close()
+
+
+def test_resolver_requires_region(
+    mode: Mode, token_file: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("AWS_REGION")
+
+    # STS has no default region, so the global endpoint is never used.
+    with pytest.raises(WebIdentityConfigurationError, match="No region"):
+        _resolver(mode, token_file)
 
 
 async def test_closes_transport_when_token_never_read(
@@ -664,9 +664,23 @@ async def test_env_provider_skips_incomplete_or_overridden_config(
     assert not setup.terminal
 
 
-async def test_profile_provider_adds_resolver(
-    mode: Mode, merged_config: Callable[..., MergedConfig]
+@pytest.mark.usefixtures("web_identity_env")
+async def test_env_provider_requires_region(
+    mode: Mode, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    monkeypatch.delenv("AWS_REGION")
+
+    with pytest.raises(WebIdentityConfigurationError, match="No region"):
+        await _setup(mode, "env")
+
+
+async def test_profile_provider_adds_resolver(
+    mode: Mode,
+    merged_config: Callable[..., MergedConfig],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # The environment's region would take precedence over the profile's.
+    monkeypatch.delenv("AWS_REGION")
     config_file = merged_config(
         {
             "ci": {
@@ -716,4 +730,18 @@ async def test_profile_provider_requires_role_arn(
     )
 
     with pytest.raises(WebIdentityConfigurationError, match="role_arn"):
+        await _setup(mode, "profile", config_file=config_file, profile_name="ci")
+
+
+async def test_profile_provider_requires_region(
+    mode: Mode,
+    merged_config: Callable[..., MergedConfig],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("AWS_REGION")
+    config_file = merged_config(
+        {"ci": {"role_arn": ROLE_ARN, "web_identity_token_file": "/var/run/token"}}
+    )
+
+    with pytest.raises(WebIdentityConfigurationError, match="No region"):
         await _setup(mode, "profile", config_file=config_file, profile_name="ci")
