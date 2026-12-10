@@ -31,6 +31,7 @@ from .._assume_role import (
     DEFAULT_STS_REGION,
     AssumeRolePlan,
     CredentialSource,
+    ProfileSource,
     StaticSource,
     assume_role_input,
     default_session_name,
@@ -189,7 +190,7 @@ class AsyncProfileAssumeRoleCredentialsResolver(
         )
 
     async def _build_source(
-        self, source: StaticSource | CredentialSource | AssumeRolePlan
+        self, source: StaticSource | CredentialSource | ProfileSource | AssumeRolePlan
     ) -> AsyncAWSCredentialsResolver:
         match source:
             case StaticSource(identity=identity):
@@ -198,6 +199,19 @@ class AsyncProfileAssumeRoleCredentialsResolver(
                 provider = require_provider(self._find_provider(source.slot), source)
                 setup = AsyncChainSetup(
                     region_override=self._region, http_client=self._http_client
+                )
+                setup.set_current_provider(provider)
+                await provider.setup(AWSCredentialsIdentity, setup)
+                return first_resolver(setup.resolvers, source)
+            case ProfileSource():
+                provider = require_provider(self._find_provider(source.slot), source)
+                # The provider reads the source profile the way it reads an active
+                # profile, so it gets the config file and the profile's name.
+                setup = AsyncChainSetup(
+                    config_file=self._config_file,
+                    profile_name=source.profile_name,
+                    region_override=self._region,
+                    http_client=self._http_client,
                 )
                 setup.set_current_provider(provider)
                 await provider.setup(AWSCredentialsIdentity, setup)

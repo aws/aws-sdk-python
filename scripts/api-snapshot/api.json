@@ -44,6 +44,25 @@
   },
   "aws_credentials_login": {},
   "aws_credentials_sso": {},
+  "aws_credentials_sso.aio": {},
+  "aws_credentials_sso.aio.providers": {
+    "AsyncProfileSsoSessionProvider": "class[async]"
+  },
+  "aws_credentials_sso.aio.resolvers": {
+    "AsyncSsoCredentialsResolver": "class[async]"
+  },
+  "aws_credentials_sso.aio.tokens": {
+    "AsyncSsoTokenResolver": "class[async]"
+  },
+  "aws_credentials_sso.providers": {
+    "ProfileSsoSessionProvider": "class"
+  },
+  "aws_credentials_sso.resolvers": {
+    "SsoCredentialsResolver": "class"
+  },
+  "aws_credentials_sso.tokens": {
+    "SsoTokenResolver": "class"
+  },
   "aws_credentials_sts": {},
   "aws_credentials_sts.aio": {},
   "aws_credentials_sts.aio.providers": {

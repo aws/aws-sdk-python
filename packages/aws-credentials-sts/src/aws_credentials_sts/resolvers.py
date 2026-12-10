@@ -30,6 +30,7 @@ from ._assume_role import (
     AssumeRoleConfigurationError,
     AssumeRolePlan,
     CredentialSource,
+    ProfileSource,
     StaticSource,
     assume_role_input,
     default_session_name,
@@ -189,7 +190,7 @@ class ProfileAssumeRoleCredentialsResolver(
         )
 
     def _build_source(
-        self, source: StaticSource | CredentialSource | AssumeRolePlan
+        self, source: StaticSource | CredentialSource | ProfileSource | AssumeRolePlan
     ) -> AWSCredentialsResolver:
         match source:
             case StaticSource(identity=identity):
@@ -198,6 +199,19 @@ class ProfileAssumeRoleCredentialsResolver(
                 provider = require_provider(self._find_provider(source.slot), source)
                 setup = ChainSetup(
                     region_override=self._region, http_client=self._http_client
+                )
+                setup.set_current_provider(provider)
+                provider.setup(AWSCredentialsIdentity, setup)
+                return first_resolver(setup.resolvers, source)
+            case ProfileSource():
+                provider = require_provider(self._find_provider(source.slot), source)
+                # The provider reads the source profile the way it reads an active
+                # profile, so it gets the config file and the profile's name.
+                setup = ChainSetup(
+                    config_file=self._config_file,
+                    profile_name=source.profile_name,
+                    region_override=self._region,
+                    http_client=self._http_client,
                 )
                 setup.set_current_provider(provider)
                 provider.setup(AWSCredentialsIdentity, setup)

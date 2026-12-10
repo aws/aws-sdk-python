@@ -689,6 +689,98 @@ async def test_credential_source_provider_registers_nothing_raises(
         await resolver._create_delegate()
 
 
+async def test_sso_source_profile_builds_resolver_from_provider(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {
+            "role": {"role_arn": ROLE_ARN, "source_profile": "sso"},
+            "sso": {
+                "sso_session": "dev",
+                "sso_account_id": "123456789012",
+                "sso_role_name": "Role",
+            },
+        }
+    )
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role", config_file=config_file, region_override="eu-west-1"
+    )
+    static = AsyncStaticCredentialsResolver(
+        AWSCredentialsIdentity(access_key_id="akid", secret_access_key="secret")
+    )
+    setups: list[AsyncChainSetup] = []
+
+    class _RecordingProvider(_FakeProvider):
+        async def setup(self, identity_type: object, setup: AsyncChainSetup) -> None:
+            setups.append(setup)
+            await super().setup(identity_type, setup)
+
+    slots: list[StandardProvider] = []
+
+    def find_provider(slot: StandardProvider) -> _RecordingProvider:
+        slots.append(slot)
+        return _RecordingProvider(static)
+
+    resolver._find_provider = find_provider  # type: ignore[assignment]
+
+    delegate = await resolver._create_delegate()
+
+    assert slots == [StandardProvider.PROFILE_SSO_SESSION]
+    # The SSO provider sees the source profile as the active one.
+    assert setups[0].config_file is config_file
+    assert setups[0].profile_name == "sso"
+    assert setups[0].region_override == "eu-west-1"
+    assert isinstance(delegate, AsyncAssumeRoleCredentialsResolver)
+    assert isinstance(delegate._source_resolver, AsyncNamedResolver)
+    assert delegate._source_resolver.resolver is static
+
+
+async def test_sso_source_profile_no_installed_provider_raises(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {
+            "role": {"role_arn": ROLE_ARN, "source_profile": "sso"},
+            "sso": {"sso_session": "dev", "sso_account_id": "123456789012"},
+        }
+    )
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role", config_file=config_file
+    )
+    resolver._find_provider = lambda slot: None  # type: ignore[assignment]
+
+    with pytest.raises(
+        AssumeRoleConfigurationError,
+        match="source profile 'sso'.*Install 'aws-credentials-sso'",
+    ):
+        await resolver._create_delegate()
+
+
+async def test_sso_source_profile_provider_registers_nothing_raises(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    class _EmptyProvider:
+        async def setup(self, identity_type: object, setup: AsyncChainSetup) -> None:
+            return None
+
+    config_file = merged_config(
+        {
+            "role": {"role_arn": ROLE_ARN, "source_profile": "sso"},
+            "sso": {"sso_session": "dev", "sso_account_id": "123456789012"},
+        }
+    )
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role", config_file=config_file
+    )
+    resolver._find_provider = lambda slot: _EmptyProvider()  # type: ignore[assignment]
+
+    with pytest.raises(
+        AssumeRoleConfigurationError,
+        match="Source profile 'sso' did not resolve credentials",
+    ):
+        await resolver._create_delegate()
+
+
 async def test_get_identity_creates_and_reuses_delegate(
     merged_config: Callable[..., MergedConfig],
 ) -> None:
