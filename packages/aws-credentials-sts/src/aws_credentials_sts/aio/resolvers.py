@@ -28,7 +28,7 @@ from smithy_core.retries import StandardRetryStrategy
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .._assume_role import (
-    DEFAULT_STS_REGION,
+    AssumeRoleConfigurationError,
     AssumeRolePlan,
     CredentialSource,
     StaticSource,
@@ -45,6 +45,7 @@ from .._assume_role import (
 from .._web_identity import (
     DEFAULT_ROLE_SESSION_NAME,
     UNUSED_CREDENTIALS_MESSAGE,
+    WebIdentityConfigurationError,
     fetch_web_identity_credentials,
     read_token,
 )
@@ -76,7 +77,7 @@ class AsyncAssumeRoleCredentialsResolver(
         self._role_session_name = role_session_name or default_session_name()
         self._external_id = external_id
         self._duration_seconds = duration_seconds
-        self._region = region or DEFAULT_STS_REGION
+        self._region = region or resolve_sts_region(error=AssumeRoleConfigurationError)
         self._http_client = http_client
         self._credentials: AWSCredentialsIdentity | None = None
         self._client: AsyncSTSClient | None = None
@@ -147,7 +148,9 @@ class AsyncProfileAssumeRoleCredentialsResolver(
         self._profile_name = profile_name
         self._config_file = config_file
         self._region = region_override or resolve_sts_region(
-            config_file=config_file, profile_name=profile_name
+            config_file=config_file,
+            profile_name=profile_name,
+            error=AssumeRoleConfigurationError,
         )
         self._http_client = http_client
         self._delegate: AsyncAssumeRoleCredentialsResolver | None = None
@@ -220,8 +223,10 @@ class AsyncWebIdentityCredentialsResolver(
     :param role_session_name: The name of the role session. When it isn't set, a
         name generated once per process is used.
     :param region: The region of the STS endpoint to call. When it isn't set, it's
-        taken from ``AWS_REGION`` or ``AWS_DEFAULT_REGION``, then ``us-east-1``.
+        taken from ``AWS_REGION`` or ``AWS_DEFAULT_REGION``.
     :param http_client: The HTTP client to call STS with.
+    :raises WebIdentityConfigurationError: If no region is passed or set in the
+        environment.
     """
 
     def __init__(
@@ -236,7 +241,7 @@ class AsyncWebIdentityCredentialsResolver(
         self._role_arn = role_arn
         self._web_identity_token_file = Path(web_identity_token_file)
         self._role_session_name = role_session_name or DEFAULT_ROLE_SESSION_NAME
-        self._region = region or resolve_sts_region()
+        self._region = region or resolve_sts_region(error=WebIdentityConfigurationError)
         self._http_client = http_client
         self._credentials: AWSCredentialsIdentity | None = None
         self._client: AsyncSTSClient | None = None

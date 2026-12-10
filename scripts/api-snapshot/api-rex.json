@@ -123,9 +123,11 @@
     "profile_config": "rex-function"
   },
   "aws_credentials_sts.aio.resolvers": {
+    "AssumeRoleConfigurationError": "rex-exception",
     "AssumeRolePlan": "rex-class",
     "CredentialSource": "rex-class",
     "StaticSource": "rex-class",
+    "WebIdentityConfigurationError": "rex-exception",
     "assume_role_input": "rex-function",
     "default_session_name": "rex-function",
     "fetch_web_identity_credentials": "rex-function",

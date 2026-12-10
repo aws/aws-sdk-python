@@ -86,6 +86,8 @@ def env_config(
     Returns None when either required variable is missing, so the chain moves on to
     the next source, or when a profile was selected explicitly, since that profile
     takes precedence over environment credentials.
+
+    :raises WebIdentityConfigurationError: If the variables are set but no region is.
     """
     if profile_name is not None:
         return None
@@ -99,7 +101,8 @@ def env_config(
         role_arn=role_arn,
         web_identity_token_file=web_identity_token_file,
         role_session_name=os.getenv(_ROLE_SESSION_NAME_ENV) or None,
-        region=region_override or resolve_sts_region(),
+        region=region_override
+        or resolve_sts_region(error=WebIdentityConfigurationError),
     )
 
 
@@ -112,7 +115,7 @@ def profile_config(
     """Read web identity settings from the active profile, if it sets a token file.
 
     :raises WebIdentityConfigurationError: If the profile sets a token file but no
-        role ARN.
+        role ARN or region.
     """
     if config_file is None or profile_name is None:
         return None
@@ -134,7 +137,11 @@ def profile_config(
         web_identity_token_file=web_identity_token_file,
         role_session_name=config_file.get(profile_name, _ROLE_SESSION_NAME),
         region=region_override
-        or resolve_sts_region(config_file=config_file, profile_name=profile_name),
+        or resolve_sts_region(
+            config_file=config_file,
+            profile_name=profile_name,
+            error=WebIdentityConfigurationError,
+        ),
     )
 
 

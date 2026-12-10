@@ -224,6 +224,27 @@ def test_role_session_name_stable_across_refreshes() -> None:
     assert first.args[0].role_session_name == second.args[0].role_session_name
 
 
+def test_assume_role_region_from_argument_or_environment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("AWS_REGION", "ap-south-1")
+    passed = AssumeRoleCredentialsResolver(
+        source_resolver=Mock(), role_arn=ROLE_ARN, region="eu-west-1"
+    )
+    from_env = AssumeRoleCredentialsResolver(source_resolver=Mock(), role_arn=ROLE_ARN)
+
+    assert passed._region == "eu-west-1"
+    assert from_env._region == "ap-south-1"
+
+
+def test_assume_role_without_region_raises(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("AWS_REGION")
+
+    # STS has no default region, so the global endpoint is never used.
+    with pytest.raises(AssumeRoleConfigurationError, match="No region"):
+        AssumeRoleCredentialsResolver(source_resolver=Mock(), role_arn=ROLE_ARN)
+
+
 # ---------------------------------------------------------------------------
 # ProfileAssumeRoleCredentialsResolver
 # ---------------------------------------------------------------------------
@@ -239,6 +260,31 @@ def test_missing_profile_raises(
     ):
         ProfileAssumeRoleCredentialsResolver(
             profile_name="missing", config_file=config_file
+        )
+
+
+def test_profile_region_used_without_override(
+    merged_config: Callable[..., MergedConfig], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("AWS_REGION")
+    config_file = merged_config({"dev": {"role_arn": ROLE_ARN, "region": "eu-west-1"}})
+
+    resolver = ProfileAssumeRoleCredentialsResolver(
+        profile_name="dev", config_file=config_file
+    )
+
+    assert resolver._region == "eu-west-1"
+
+
+def test_profile_without_region_raises(
+    merged_config: Callable[..., MergedConfig], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("AWS_REGION")
+    config_file = merged_config({"dev": {"role_arn": ROLE_ARN}})
+
+    with pytest.raises(AssumeRoleConfigurationError, match="No region"):
+        ProfileAssumeRoleCredentialsResolver(
+            profile_name="dev", config_file=config_file
         )
 
 

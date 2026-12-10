@@ -19,8 +19,6 @@ from smithy_core.exceptions import SmithyError, SmithyIdentityError
 if TYPE_CHECKING:
     from aws_sdk_sts.models import AssumeRoleInput, AssumeRoleOutput
 
-DEFAULT_STS_REGION = "us-east-1"
-
 _ACCESS_KEY_ID = "aws_access_key_id"
 _SECRET_ACCESS_KEY = "aws_secret_access_key"  # noqa: S105
 _SESSION_TOKEN = "aws_session_token"  # noqa: S105
@@ -92,18 +90,23 @@ def resolve_sts_region(
     *,
     config_file: MergedConfig | None = None,
     profile_name: str | None = None,
+    error: type[SmithyError],
 ) -> str:
     profile_region = (
         config_file.get(profile_name, _REGION)
         if config_file is not None and profile_name is not None
         else None
     )
-    return (
-        os.getenv("AWS_REGION")
-        or os.getenv("AWS_DEFAULT_REGION")
-        or profile_region
-        or DEFAULT_STS_REGION
+    region = (
+        os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION") or profile_region
     )
+    if not region:
+        raise error(
+            "No region is configured for STS. Pass a region, set the AWS_REGION or "
+            "AWS_DEFAULT_REGION environment variable, or set 'region' in your "
+            "profile."
+        )
+    return region
 
 
 def validate_profile(config_file: MergedConfig, profile_name: str) -> None:

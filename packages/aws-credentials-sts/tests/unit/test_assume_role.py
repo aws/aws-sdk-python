@@ -14,6 +14,7 @@ from aws_credentials_sts._assume_role import (
 )
 from smithy_aws_core.config.file_parser import Section, StandardizedOutput
 from smithy_aws_core.config.merged_config import MergedConfig
+from smithy_core.exceptions import SmithyError
 
 ASSUMED_ROLE_ARN = "arn:aws:sts::123456789012:assumed-role/MyRole/session"
 ROLE_ARN = "arn:aws:iam::123456789012:role/MyRole"
@@ -35,13 +36,12 @@ def merged_config() -> Callable[..., MergedConfig]:
 @pytest.mark.parametrize(
     ("env_aws_region", "env_aws_default_region", "profile_region", "expected"),
     [
-        (None, None, None, "us-east-1"),
-        ("us-west-2", None, "eu-west-1", "us-west-2"),
-        (None, "ap-south-1", None, "ap-south-1"),
+        ("us-west-2", "ap-south-1", "eu-west-1", "us-west-2"),
+        (None, "ap-south-1", "eu-west-1", "ap-south-1"),
         (None, None, "eu-west-1", "eu-west-1"),
     ],
 )
-def testresolve_sts_region(
+def test_resolve_sts_region(
     env_aws_region: str | None,
     env_aws_default_region: str | None,
     profile_region: str | None,
@@ -62,9 +62,32 @@ def testresolve_sts_region(
         {"default": {"region": profile_region}} if profile_region else {}
     )
 
-    region = resolve_sts_region(config_file=config_file, profile_name="default")
+    resolved = resolve_sts_region(
+        config_file=config_file,
+        profile_name="default",
+        error=AssumeRoleConfigurationError,
+    )
 
-    assert region == expected
+    assert resolved == expected
+
+
+def test_resolve_sts_region_without_region_raises(
+    monkeypatch: pytest.MonkeyPatch,
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    monkeypatch.delenv("AWS_REGION", raising=False)
+    monkeypatch.delenv("AWS_DEFAULT_REGION", raising=False)
+
+    class _Error(SmithyError):
+        pass
+
+    # STS has no default region, so the global endpoint is never used.
+    with pytest.raises(_Error, match="No region is configured for STS"):
+        resolve_sts_region(
+            config_file=merged_config({"default": {"region": ""}}),
+            profile_name="default",
+            error=_Error,
+        )
 
 
 @pytest.mark.parametrize(
