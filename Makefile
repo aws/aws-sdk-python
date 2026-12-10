@@ -28,7 +28,9 @@ VERIFY_STAMP := $(VERIFY_VENV)/.installed
 VERIFY = $(VERIFY_VENV)/bin/python scripts/verifications
 
 # Q Business is sunsetting; new application creation is unavailable.
-INTEGRATION_SKIP := clients/aws-sdk-qbusiness
+# Lex Runtime V2 builds a live bot in each run. The account quota allows 5
+# bot locale builds at a time, so runs that build at the same time can fail.
+INTEGRATION_SKIP := clients/aws-sdk-qbusiness clients/aws-sdk-lex-runtime-v2
 
 static-analysis:
 	$(MAKE) meta-package-check
