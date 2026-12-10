@@ -7,7 +7,7 @@ SMITHY_PYTHON ?= ../smithy-python
 # Clients per gradle build in `make clients`; lower it if the build runs out of heap.
 BATCH_SIZE ?= 25
 
-.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
+.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record smoke \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
@@ -54,9 +54,9 @@ test-unit:
 test-functional:
 	# pytest exits 5 when a generated protocol test file has no cases.
 	@set -e; for p in $(PROJECTS); do \
-		[ -n "$$(find $$p/tests -name 'test_*.py' -not -path '*/tests/unit/*' -not -path '*/tests/integration/*' 2>/dev/null)" ] || continue; \
+		[ -n "$$(find $$p/tests -name 'test_*.py' -not -path '*/tests/unit/*' -not -path '*/tests/integration/*' -not -path '*/tests/smoke/*' 2>/dev/null)" ] || continue; \
 		echo "== $$p"; \
-		$(UV_RUN) $$p --group test pytest $$p/tests --ignore=$$p/tests/unit --ignore=$$p/tests/integration || [ $$? -eq 5 ]; \
+		$(UV_RUN) $$p --group test pytest $$p/tests --ignore=$$p/tests/unit --ignore=$$p/tests/integration --ignore=$$p/tests/smoke || [ $$? -eq 5 ]; \
 	done
 
 # Each project tests its own service, so projects run at once. -k runs every project
@@ -64,7 +64,9 @@ test-functional:
 INTEGRATION_JOBS ?= 4
 # playback answers from committed recordings. Tests without recordings still call AWS.
 INTEGRATION_MODE ?= playback
-INTEGRATION_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/integration,%,$(wildcard $(addsuffix /tests/integration,$(PROJECTS)))))
+# Generated smoke tests run with the integration tests, against the live service in both modes.
+INTEGRATION_SUITES := tests/integration tests/smoke
+INTEGRATION_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(sort $(foreach suite,$(INTEGRATION_SUITES),$(patsubst %/$(suite),%,$(wildcard $(addsuffix /$(suite),$(PROJECTS)))))))
 # Keeps each project's output together; needs GNU make 4.0 or later.
 OUTPUT_SYNC := $(if $(filter output-sync,$(.FEATURES)),--output-sync=target)
 
@@ -78,7 +80,7 @@ test-integration: ## Runs the integration tests against their recordings, and li
 integration/%: FORCE
 	@start=$$(date +%s); \
 	echo "== $*"; \
-	SMITHY_PYTHON_TEST_MODE=$(INTEGRATION_MODE) $(UV_RUN) $* --group test --all-extras pytest $*/tests/integration --durations=5; \
+	SMITHY_PYTHON_TEST_MODE=$(INTEGRATION_MODE) $(UV_RUN) $* --group test --all-extras pytest $(wildcard $(addprefix $*/,$(INTEGRATION_SUITES))) --durations=5; \
 	status=$$?; \
 	if [ "$(INTEGRATION_MODE)" = record ] && [ -d $*/tests/integration/recordings ]; then \
 		uvx ruff@$(RUFF_VERSION) format --quiet --config $*/pyproject.toml $*/tests/integration/recordings; \
@@ -88,6 +90,23 @@ integration/%: FORCE
 
 test-integration-record: ## Runs the integration tests against live services with your AWS credentials and rewrites their recordings, formatted for commit, after writing or changing a test.
 	@$(MAKE) --no-print-directory test-integration INTEGRATION_MODE=record
+
+SMOKE_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/smoke,%,$(wildcard $(addsuffix /tests/smoke,$(PROJECTS)))))
+
+smoke: ## Runs only the generated smoke tests against live services with your AWS credentials, for a quick check that each client reaches its service.
+	@start=$$(date +%s); \
+	$(MAKE) --no-print-directory -k -j$(INTEGRATION_JOBS) $(OUTPUT_SYNC) $(addprefix smoke/,$(SMOKE_PROJECTS)); \
+	status=$$?; \
+	echo "== smoke finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
+	exit $$status
+
+smoke/%: FORCE
+	@start=$$(date +%s); \
+	echo "== $*"; \
+	$(UV_RUN) $* --group test --all-extras pytest $*/tests/smoke --durations=5; \
+	status=$$?; \
+	echo "== $* finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
+	exit $$status
 
 FORCE:
 
