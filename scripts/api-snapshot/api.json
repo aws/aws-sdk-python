@@ -65,5 +65,11 @@
     "AssumeRoleCredentialsResolver": "class",
     "ProfileAssumeRoleCredentialsResolver": "class",
     "WebIdentityCredentialsResolver": "class"
+  },
+  "aws_sdk_lambda_function_builder": {},
+  "aws_sdk_lambda_function_builder.pare": {
+    "PackageSize": "class",
+    "PareResult": "class",
+    "pare": "function"
   }
 }
