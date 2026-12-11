@@ -7,7 +7,7 @@ SMITHY_PYTHON ?= ../smithy-python
 # Clients per gradle build in `make clients`; lower it if the build runs out of heap.
 BATCH_SIZE ?= 25
 
-.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
+.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record lambda-size-benchmark \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
@@ -60,6 +60,8 @@ test-functional:
 		echo "== $$p"; \
 		$(UV_RUN) $$p --group test pytest $$p/tests --ignore=$$p/tests/unit --ignore=$$p/tests/integration || [ $$? -eq 5 ]; \
 	done
+	# A script, not a pytest test, so no pytest session can race another over the pared copies.
+	@$(MAKE) --no-print-directory lambda-size-benchmark
 
 # Each project tests its own service, so projects run at once. -k runs every project
 # even after one fails; make still exits non-zero if any failed.
@@ -145,6 +147,9 @@ endif
 # Enforces aio naming and separation in package and client sources.
 aio-check: $(VERIFY_STAMP)
 	$(VERIFY_VENV)/bin/python scripts/aio-naming/aio_naming.py
+
+lambda-size-benchmark: ## Reports the disk the clients need in a Lambda package once pared, and checks their functional suites still pass pared.
+	$(UV_RUN) packages/aws-sdk-lambda-function-builder python scripts/lambda-size/lambda_size.py
 
 # Catches a client missing from aws-sdk-python's extras or in-repo sources, which
 # would otherwise resolve from PyPI and fail on any unpublished version bump.
