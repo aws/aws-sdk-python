@@ -135,9 +135,11 @@
     "first_resolver": "rex-function",
     "identity_from_response": "rex-function",
     "plan_profile": "rex-function",
+    "profile_mfa": "rex-function",
     "read_token": "rex-function",
     "require_provider": "rex-function",
     "resolve_sts_region": "rex-function",
+    "validate_mfa": "rex-function",
     "validate_profile": "rex-function"
   },
   "aws_credentials_sts.providers": {
@@ -162,9 +164,11 @@
     "first_resolver": "rex-function",
     "identity_from_response": "rex-function",
     "plan_profile": "rex-function",
+    "profile_mfa": "rex-function",
     "read_token": "rex-function",
     "require_provider": "rex-function",
     "resolve_sts_region": "rex-function",
+    "validate_mfa": "rex-function",
     "validate_profile": "rex-function"
   }
 }

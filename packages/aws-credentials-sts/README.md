@@ -50,6 +50,30 @@ service_client = ServiceClient(
 )
 ```
 
+If the role's trust policy requires MFA, also pass `serial_number` and
+`token_code_provider`. `serial_number` is the MFA device's serial number or ARN.
+`token_code_provider` takes the serial number as a `str` and returns the
+device's current code as a `str`. The resolver calls it each time it calls STS,
+including on refresh:
+
+```python
+service_client = ServiceClient(
+    config=ServiceClientConfig.resolve(
+        aws_credentials_identity_resolver=AssumeRoleCredentialsResolver(
+            source_resolver=EnvironmentCredentialsResolver(),
+            role_arn="arn:aws:iam::123456789012:role/example-role",
+            serial_number="arn:aws:iam::123456789012:mfa/example-user",
+            token_code_provider=lambda serial_number: input(
+                f"MFA code for {serial_number}: "
+            ),
+        ),
+    )
+)
+```
+
+For `AsyncAssumeRoleCredentialsResolver`, `token_code_provider` must return an
+awaitable.
+
 To assume the role defined in a named profile instead, use
 `ProfileAssumeRoleCredentialsResolver` with a `MergedConfig` loaded from the
 shared config/credentials files:
@@ -69,6 +93,10 @@ def build_client() -> ServiceClient:
         )
     )
 ```
+
+If any profile in the role chain sets `mfa_serial`, also pass a
+`token_code_provider`. It's called with that profile's `mfa_serial`. Without
+one, the resolver raises `AssumeRoleConfigurationError`.
 
 To assume a role with web identity explicitly, use
 `WebIdentityCredentialsResolver`. The token file is read each time the
