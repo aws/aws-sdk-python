@@ -1,0 +1,33 @@
+[project]
+name = "aws-sdk-python-codegen-integrations"
+version = "0.1.0"
+description = "smithy-python client integrations for the AWS SDK for Python clients."
+requires-python = ">=3.12"
+license = {text = "Apache-2.0"}
+dependencies = ["smithy-python"]
+
+# smithy-python generate client loads every integration in this group.
+[project.entry-points."smithy_python.integrations"]
+aws-sdk-package-files = "aws_sdk_codegen_integrations.package_files:AwsSdkPackageFilesIntegration"
+s3-head-not-found = "aws_sdk_codegen_integrations.s3_head_not_found:S3HeadNotFoundIntegration"
+
+[dependency-groups]
+test = ["pytest>=9.0.3,<10.0.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aws_sdk_codegen_integrations"]
+
+# The generator comes from the colocated smithy-python checkout, as SMITHY_PYTHON
+# does for `make clients`.
+[tool.uv.sources]
+smithy-python = { path = "../../../smithy-python/packages/smithy-python", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
