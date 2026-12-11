@@ -370,7 +370,12 @@ def test_resolver_env_token_file_is_directory(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "full_uri", ["http://127.0.0.1:99999/full", "http://127.0.0.1:abc/full"]
+    "full_uri",
+    [
+        "http://127.0.0.1:99999/full",
+        "http://127.0.0.1:abc/full",
+        "http://[::1/full",
+    ],
 )
 def test_resolver_env_full_invalid_port(full_uri: str) -> None:
     http_client = mock_http_client_response(
@@ -381,7 +386,9 @@ def test_resolver_env_full_invalid_port(full_uri: str) -> None:
         os.environ, {ContainerCredentialsResolver.ENV_VAR_FULL: full_uri}, clear=True
     ):
         resolver = ContainerCredentialsResolver(http_client)
-        with pytest.raises(SmithyIdentityError, match="has an invalid port"):
+        with pytest.raises(
+            SmithyIdentityError, match="AWS_CONTAINER_CREDENTIALS_FULL_URI is invalid"
+        ):
             resolver.get_identity(properties={})
 
     http_client.send.assert_not_called()
@@ -395,7 +402,7 @@ def test_resolver_env_full_invalid_port(full_uri: str) -> None:
         (b'"credentials"', "must be a JSON object, got str"),
         (
             json.dumps({**DEFAULT_RESPONSE_DATA, "Expiration": "tomorrow"}).encode(),
-            "Invalid Expiration 'tomorrow'",
+            "Expiration that is not an ISO 8601 timestamp",
         ),
     ],
 )
@@ -442,3 +449,23 @@ def test_resolver_error_does_not_expose_response_body(status: int, body: bytes) 
             resolver.get_identity(properties={})
 
     assert _LEAKED_SECRET not in "".join(traceback.format_exception(error.value))
+
+
+def test_resolver_parse_error_suppresses_chained_decode_error() -> None:
+    # JSONDecodeError keeps the whole body in its ``doc`` attribute.
+    http_client = mock_http_client_response(200, _SECRET_BODY[:-10])
+
+    with (
+        patch.dict(
+            os.environ, {ContainerCredentialsResolver.ENV_VAR: "/test"}, clear=True
+        ),
+        patch("aws_credentials_http._container._SLEEP_SECONDS", 0),
+    ):
+        resolver = ContainerCredentialsResolver(http_client)
+        with pytest.raises(SmithyIdentityError) as error:
+            resolver.get_identity(properties={})
+
+    parse_error = error.value.__cause__
+    assert isinstance(parse_error, SmithyIdentityError)
+    assert parse_error.__cause__ is None
+    assert parse_error.__suppress_context__

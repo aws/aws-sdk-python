@@ -124,13 +124,11 @@ def _resolve_uri() -> URI:
             path=os.environ[RELATIVE_URI_ENV],
         )
     if FULL_URI_ENV in os.environ:
-        parsed = urlparse(os.environ[FULL_URI_ENV])
         try:
+            parsed = urlparse(os.environ[FULL_URI_ENV])
             port = parsed.port
         except ValueError as error:
-            raise SmithyIdentityError(
-                f"{FULL_URI_ENV} has an invalid port: {error}"
-            ) from error
+            raise SmithyIdentityError(f"{FULL_URI_ENV} is invalid: {error}") from error
         return URI(
             scheme=parsed.scheme,
             host=parsed.hostname or "",
@@ -195,7 +193,8 @@ def _parse_expiration(expiration: object) -> datetime | None:
         return datetime.fromisoformat(expiration)
     except ValueError:
         raise SmithyIdentityError(
-            f"Invalid Expiration {expiration!r} in container credentials response"
+            "Container credentials response has an Expiration that is not an "
+            "ISO 8601 timestamp"
         ) from None
 
 
