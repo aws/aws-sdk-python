@@ -231,10 +231,10 @@ def _parse_identity(document: dict[str, Any]) -> AWSCredentialsIdentity:
         access_key_id=access_key_id,
         secret_access_key=secret_access_key,
         session_token=document.get("Token"),
+        # The identity converts the expiration to UTC, keeping any offset IMDS
+        # sent and treating a time without one as UTC.
         expiration=(
-            datetime.fromisoformat(expiration).replace(tzinfo=UTC)
-            if expiration is not None
-            else None
+            datetime.fromisoformat(expiration) if expiration is not None else None
         ),
         account_id=document.get("AccountId"),
     )
