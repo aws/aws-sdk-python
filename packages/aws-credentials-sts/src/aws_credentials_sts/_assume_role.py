@@ -27,6 +27,7 @@ _ROLE_ARN = "role_arn"
 _ROLE_SESSION_NAME = "role_session_name"
 _EXTERNAL_ID = "external_id"
 _DURATION_SECONDS = "duration_seconds"
+_MFA_SERIAL = "mfa_serial"
 _SOURCE_PROFILE = "source_profile"
 _CREDENTIAL_SOURCE = "credential_source"
 _WEB_IDENTITY_TOKEN_FILE = "web_identity_token_file"
@@ -56,10 +57,12 @@ class CredentialSource:
 
 @dataclass(frozen=True, kw_only=True)
 class AssumeRolePlan:
+    profile_name: str
     role_arn: str
     role_session_name: str | None
     external_id: str | None
     duration_seconds: int | None
+    mfa_serial: str | None
     source: StaticSource | CredentialSource | AssumeRolePlan
 
 
@@ -144,12 +147,48 @@ def first_resolver(resolvers: tuple[Any, ...], source: CredentialSource) -> Any:
     return resolvers[0]
 
 
+def validate_mfa(serial_number: str | None, token_code_provider: object) -> None:
+    """Require the MFA device's serial number and its code provider together."""
+    if serial_number is not None and token_code_provider is None:
+        raise AssumeRoleConfigurationError(
+            "serial_number is set, but token_code_provider isn't. Pass a "
+            "token_code_provider that returns the MFA device's current code."
+        )
+    if serial_number is None and token_code_provider is not None:
+        raise AssumeRoleConfigurationError(
+            "token_code_provider is set, but serial_number isn't. Pass the "
+            "serial_number of the MFA device that token_code_provider reads."
+        )
+
+
+def profile_mfa[T](
+    plan: AssumeRolePlan, token_code_provider: T | None
+) -> tuple[str | None, T | None]:
+    """Return the serial number and code provider for one role in a profile's chain.
+
+    Each role uses the ``mfa_serial`` of its own profile, so the provider is only
+    passed to the roles whose profile sets one.
+    """
+    if plan.mfa_serial is None:
+        return None, None
+    if token_code_provider is None:
+        raise AssumeRoleConfigurationError(
+            f"Profile '{plan.profile_name}' sets 'mfa_serial', so a "
+            "token_code_provider is required. Pass one to "
+            "ProfileAssumeRoleCredentialsResolver; the default credential chain "
+            "can't provide one."
+        )
+    return plan.mfa_serial, token_code_provider
+
+
 def assume_role_input(
     *,
     role_arn: str,
     role_session_name: str,
     external_id: str | None,
     duration_seconds: int | None,
+    serial_number: str | None,
+    token_code: str | None,
 ) -> AssumeRoleInput:
     from aws_sdk_sts.models import AssumeRoleInput
 
@@ -158,6 +197,8 @@ def assume_role_input(
         role_session_name=role_session_name,
         external_id=external_id,
         duration_seconds=duration_seconds,
+        serial_number=serial_number,
+        token_code=token_code,
     )
 
 
@@ -206,10 +247,12 @@ def _plan_assume_role(
         )
 
     return AssumeRolePlan(
+        profile_name=profile_name,
         role_arn=role_arn,
         role_session_name=config_file.get(profile_name, _ROLE_SESSION_NAME),
         external_id=config_file.get(profile_name, _EXTERNAL_ID),
         duration_seconds=_parse_duration_seconds(config_file, profile_name),
+        mfa_serial=config_file.get(profile_name, _MFA_SERIAL),
         source=source,
     )
 
