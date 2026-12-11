@@ -363,7 +363,10 @@ def test_resolver_env_token_file_is_directory(tmp_path: Path) -> None:
         clear=True,
     ):
         resolver = ContainerCredentialsResolver(http_client)
-        with pytest.raises(SmithyIdentityError, match="Unable to read"):
+        with pytest.raises(
+            SmithyIdentityError,
+            match="Unable to read AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE file",
+        ):
             resolver.get_identity(properties={})
 
     http_client.send.assert_not_called()
@@ -420,22 +423,22 @@ def test_resolver_invalid_credentials_document(body: bytes, match: str) -> None:
     assert http_client.send.call_count == 1
 
 
-_LEAKED_SECRET = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
-_SECRET_BODY = json.dumps(
-    {**DEFAULT_RESPONSE_DATA, "SecretAccessKey": _LEAKED_SECRET}
+_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+_CREDENTIALS_BODY = json.dumps(
+    {**DEFAULT_RESPONSE_DATA, "SecretAccessKey": _SECRET_ACCESS_KEY}
 ).encode()
 
 
 @pytest.mark.parametrize(
     ("status", "body"),
     [
-        (200, _SECRET_BODY[:-10]),
-        (200, _SECRET_BODY + b"}"),
-        (500, _SECRET_BODY),
-        (200, b"\xff\xfe" + _SECRET_BODY),
+        (200, _CREDENTIALS_BODY[:-10]),
+        (200, _CREDENTIALS_BODY + b"}"),
+        (500, _CREDENTIALS_BODY),
+        (200, b"\xff\xfe" + _CREDENTIALS_BODY),
     ],
 )
-def test_resolver_error_does_not_expose_response_body(status: int, body: bytes) -> None:
+def test_resolver_error_omits_response_body(status: int, body: bytes) -> None:
     http_client = mock_http_client_response(status, body)
 
     with (
@@ -448,12 +451,12 @@ def test_resolver_error_does_not_expose_response_body(status: int, body: bytes) 
         with pytest.raises(SmithyIdentityError) as error:
             resolver.get_identity(properties={})
 
-    assert _LEAKED_SECRET not in "".join(traceback.format_exception(error.value))
+    assert _SECRET_ACCESS_KEY not in "".join(traceback.format_exception(error.value))
 
 
 def test_resolver_parse_error_suppresses_chained_decode_error() -> None:
     # JSONDecodeError keeps the whole body in its ``doc`` attribute.
-    http_client = mock_http_client_response(200, _SECRET_BODY[:-10])
+    http_client = mock_http_client_response(200, _CREDENTIALS_BODY[:-10])
 
     with (
         patch.dict(

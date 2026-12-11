@@ -112,7 +112,7 @@ def resolve_credentials(
     elif AUTH_TOKEN_ENV in os.environ:
         fields.set_field(_build_auth_field(os.environ[AUTH_TOKEN_ENV]))
 
-    document: dict[str, str] = yield lambda: fetch(uri, fields)
+    document: object = yield lambda: fetch(uri, fields)
     return _parse_identity(document)
 
 
@@ -148,7 +148,7 @@ def _build_auth_field(auth_token: str) -> Field:
     return Field(name="Authorization", values=[auth_token])
 
 
-def _parse_document(status: int, body: bytes) -> dict[str, str]:
+def _parse_document(status: int, body: bytes) -> Any:
     # The body may contain credentials, so keep it out of error messages and
     # suppress chaining so it can't reach a traceback either.
     if status != 200:
