@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
 from smithy_python.exceptions import CodegenError
-from smithy_python.integrations import ClientIntegration, ClientMode
+from smithy_python.integrations import ClientMode, CodegenIntegration
 from smithy_python.model import ServiceShape
 
 if TYPE_CHECKING:
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 __all__ = ["AwsSdkPackageFilesIntegration"]
 
 
-class AwsSdkPackageFilesIntegration(ClientIntegration):
+class AwsSdkPackageFilesIntegration(CodegenIntegration):
     """Writes the AWS SDK README, and the repository's LICENSE and NOTICE.
 
     :param legal_dir: The directory holding LICENSE and NOTICE. Defaults to the

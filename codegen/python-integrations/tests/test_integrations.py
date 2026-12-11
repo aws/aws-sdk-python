@@ -13,7 +13,7 @@ from aws_sdk_codegen_integrations import (
 from smithy_python.clients import ClientGenerator, ClientPlan
 from smithy_python.exceptions import CodegenError
 from smithy_python.generation import ClientSettings
-from smithy_python.integrations import ClientIntegration, load_integrations
+from smithy_python.integrations import CodegenIntegration, load_integrations
 from smithy_python.model import load_model
 
 _NOT_FOUND = "com.amazonaws.s3#NotFound"
@@ -50,7 +50,7 @@ def _shapes(sdk_id: str | None, *, models_not_found: bool = True) -> dict[str, A
 
 
 def _generate(
-    output: Path, shapes: dict[str, Any], *integrations: ClientIntegration
+    output: Path, shapes: dict[str, Any], *integrations: CodegenIntegration
 ) -> Path:
     plan = ClientPlan.from_model(
         load_model({"smithy": "2.0", "shapes": shapes}),

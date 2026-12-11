@@ -12,7 +12,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Final
 
 from smithy_python.dependencies import SMITHY_CORE, SMITHY_HTTP
-from smithy_python.integrations import ClientIntegration, ClientMode
+from smithy_python.integrations import ClientMode, CodegenIntegration
 from smithy_python.model import ServiceShape, ShapeId
 from smithy_python.symbols import TypeReference
 
@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 __all__ = ["S3HeadNotFoundIntegration"]
 
 
-class S3HeadNotFoundIntegration(ClientIntegration):
+class S3HeadNotFoundIntegration(CodegenIntegration):
     """The ``NotFound`` error for S3 HEAD requests that get a 404."""
 
     def matches(self, service: ServiceShape) -> bool:
