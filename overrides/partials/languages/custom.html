@@ -1,0 +1,9 @@
+{#-
+  English, except that a client site's search button names its client, since
+  each client site searches only itself.
+-#}
+{% import "partials/languages/en.html" as language %}
+{% macro override(key) %}{{ {
+  "search": "Search " ~ config.extra.service,
+}[key] if config.extra.service }}{% endmacro %}
+{% macro t(key) %}{{ override(key) or language.t(key) }}{% endmacro %}

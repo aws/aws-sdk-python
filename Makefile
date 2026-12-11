@@ -7,7 +7,7 @@ SMITHY_PYTHON ?= ../smithy-python
 # Clients per gradle build in `make clients`; lower it if the build runs out of heap.
 BATCH_SIZE ?= 25
 
-.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
+.PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
@@ -277,17 +277,22 @@ docs-install: venv
 	uv pip install -r requirements-docs.txt
 	uv pip install -e clients/*
 
+# The API reference is a hub plus one site per client, built into site/, where the
+# release pipeline publishes it from.
+# Every run starts from scratch. DOCS_CLIENTS="s3 ec2" builds only those clients.
+DOCS_BUILD = uv run python scripts/docs/build_docs.py $(if $(DOCS_CLIENTS),--clients $(DOCS_CLIENTS)) $(if $(DOCS_JOBS),--jobs $(DOCS_JOBS))
+
 docs-clean:
-	rm -rf site docs/clients
+	rm -rf site build/docs
 
-docs-generate:
-	uv run python scripts/docs/generate_all_doc_stubs.py
-	uv run python scripts/docs/generate_nav.py
+docs-generate: ## Writes the Zensical projects under build/docs without building them.
+	$(DOCS_BUILD) --generate-only
 
-docs: docs-generate
-	# The rendered-page cache does not track Python sources read by mkdocstrings.
-	uv run zensical build --clean
+docs: ## Builds the API reference into site.
+	$(DOCS_BUILD)
 
-docs-serve:
+# The sites link to each other by relative URL, so the preview serves site/ at the
+# root, as the build's artifact is served, rather than under the published path.
+docs-serve: ## Previews site at http://127.0.0.1:$(DOCS_PORT)/.
 	@[ -d site ] || $(MAKE) docs
 	uv run python -m http.server $(DOCS_PORT) --bind 127.0.0.1 --directory site

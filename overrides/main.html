@@ -1,5 +1,81 @@
 {% extends "base.html" %}
 
+{#- Name the service in a client's index page title, which the theme leaves out of a site's home page. -#}
+{% block htmltitle %}
+  {% if config.extra.service and page.title == config.extra.service %}
+    <title>{{ config.extra.service }} - {{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{#-
+  Keep the reader's preferences under the hub's path, so they carry across sites.
+  The theme's extra.scope setting takes only an absolute path, which would tie the
+  reference to where it's served, so resolve the hub from this page instead.
+-#}
+{% block extrahead %}
+  {{ super() }}
+  <script>__md_scope = new URL({{ (base_url ~ "/" ~ config.extra.hub) | tojson }}, location)</script>
+{% endblock %}
+
+{#-
+  On a client's site:
+  - The theme hard-codes its search dialog's placeholder, so name the client there
+    as the search button does. The dialog is in a shadow root, and focus events
+    report its input through composedPath().
+  - A client's pages other than its index page aren't in the sidebar, so on
+    them the theme doesn't open Available Clients, mark the client, or scroll
+    to it. Do all three, as it does on the index page.
+  - Available Clients has no page on a client's site, since a section's page
+    must be a page of its site, so the theme makes its title a toggle. Link the
+    title to the hub's page, as the hub's sidebar does, and keep the chevron as
+    the toggle.
+-#}
+{% block scripts %}
+  {{ super() }}
+  {% if config.extra.service %}
+    <script>
+      document.addEventListener("focusin", (event) => {
+        const [input] = event.composedPath();
+        if (input instanceof HTMLInputElement && input.role === "combobox") {
+          input.placeholder = {{ lang.t("search") | tojson }};
+        }
+      });
+      // The site's root, from the page this script loaded with. Instant navigation
+      // keeps the script but changes the page.
+      const root = new URL({{ (base_url ~ "/") | tojson }}, location);
+      document$.subscribe(() => {
+        const sidebar = document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap");
+        const home = root.pathname;
+        const link = [...(sidebar?.querySelectorAll("a.md-nav__link") ?? [])].find(
+          (a) => a.pathname === home,
+        );
+        if (!link) return;
+        link.classList.add("md-nav__link--active");
+        const label = sidebar.querySelector(
+          ".md-nav--primary > .md-nav__list > .md-nav__item--nested > label.md-nav__link",
+        );
+        if (label) {
+          document.getElementById(label.htmlFor).checked = true;
+          const title = document.createElement("a");
+          title.className = "md-nav__link";
+          title.href = new URL({{ (config.extra.hub ~ "clients/") | tojson }}, root).href;
+          title.append(label.querySelector(".md-ellipsis"));
+          const container = document.createElement("div");
+          container.className = "md-nav__link md-nav__container";
+          label.replaceWith(container);
+          container.append(title, label);
+        }
+        // After the theme sizes the sidebar, which can't scroll until then.
+        requestAnimationFrame(() => {
+          sidebar.scrollTo({ top: link.offsetTop - sidebar.offsetTop - sidebar.clientHeight / 2 });
+        });
+      });
+    </script>
+  {% endif %}
+{% endblock %}
+
 {% block announce %}
   <strong>Developer Preview:</strong>
   This SDK is for evaluation and testing only. APIs might change before general

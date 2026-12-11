@@ -1,6 +1,9 @@
 """Regression checks for documentation of the generated clients."""
 
+import json
 import re
+import subprocess
+import sys
 import tomllib
 from collections.abc import Callable, Iterator
 from html import unescape
@@ -12,10 +15,16 @@ from griffe import ParameterKind
 from markdown import Markdown
 from mkdocstrings_handlers.python import PythonConfig, PythonHandler
 
-from scripts.docs.generate_doc_stubs import DocStubGenerator, StreamType
+from scripts.docs.generate_doc_stubs import (
+    DocStubGenerator,
+    StreamType,
+    TypeInfo,
+    with_dictionaries,
+)
 from scripts.docs.griffe_extensions import MergedOperationSignature, OverloadDocstrings
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+GENERATE_PROJECT = REPO_ROOT / "scripts" / "docs" / "generate_doc_project.py"
 
 
 def client_dir(service: str) -> Path:
@@ -26,6 +35,11 @@ def client_dir(service: str) -> Path:
         / "src"
         / f"aws_sdk_{service.replace('-', '_')}"
     )
+
+
+def generate_project(*args: object) -> None:
+    """Run generate_doc_project.py, which imports its sibling scripts."""
+    subprocess.run([sys.executable, GENERATE_PROJECT, *map(str, args)], check=True)
 
 
 def text_of(html: str) -> str:
@@ -156,8 +170,8 @@ def test_index_documents_both_client_modes(tmp_path: Path) -> None:
     generator._generate_index(client)
     index = (tmp_path / "index.md").read_text()
 
-    client_section = index.split("## Clients")[1].split("## Operations")[0]
-    config_section = index.split("## Configuration")[1].split("## Structures")[0]
+    client_section = index.split("## Clients")[1].split("## Configuration")[0]
+    config_section = index.split("## Configuration")[1].split("## Operations")[0]
     for section, sync_path, async_path in [
         (
             client_section,
@@ -181,17 +195,24 @@ def test_index_documents_both_client_modes(tmp_path: Path) -> None:
         ".aio.config.AsyncBedrockRuntimeConfig"
     )
     assert "merge_init_into_class: true" in client_section
+    assert "inherited_members: false" in client_section
+    # Clients inherit close() from smithy-core, and each mode documents its own.
+    for mode in (client.sync, client.async_):
+        assert [m.name for m in mode.client_methods] == ["close"]
+        assert f"    ::: {mode.client.module_path}.close" in client_section
     assert "merge_init_into_class" not in config_section
     # Both modes export a Plugin alias, so the table of contents tells them apart.
     assert 'toc_label: "Plugin (Sync)"' in config_section
     assert 'toc_label: "Plugin (Async)"' in config_section
 
     assert "available only on `AsyncBedrockRuntimeClient`" in client_section
+    assert "under [Operations](#operations)" in client_section
+    names = generator._index_sections(client)[0].links
     assert (
-        "- [`converse_stream`](operations/converse_stream.md) "
-        '<span class="mode-badge">Async only</span>\n'
-    ) in index
-    assert "- [`converse`](operations/converse.md)\n" in index
+        "[`converse_stream`](operations/converse_stream.md) "
+        '<span class="mode-badge">Async only</span>'
+    ) in names
+    assert "[`converse`](operations/converse.md)" in names
 
     # Bidirectional streams need the CRT transport, so installation covers it.
     installation = index.split("## Installation")[1].split("## Clients")[0]
@@ -207,8 +228,83 @@ def test_index_documents_both_client_modes(tmp_path: Path) -> None:
     sts._generate_index(sts._analyze_client_package("aws_sdk_sts"))
     sts_index = (tmp_path / "sts" / "index.md").read_text()
     assert "available only on" not in sts_index
-    assert "mode-badge" not in sts_index
     assert "Bidirectional streaming" not in sts_index
+    # Categories without symbols get no section, so STS has no paginators or unions.
+    assert re.findall(r"^## (.+)", sts_index, re.M) == [
+        "Installation",
+        "Clients",
+        "Configuration",
+        "Operations",
+        "Structures",
+        "Errors",
+        "Enums",
+    ]
+
+
+def test_paginators_and_waiters_have_their_own_sections(tmp_path: Path) -> None:
+    generator = DocStubGenerator(client_dir("s3"), tmp_path)
+    client = generator._analyze_client_package("aws_sdk_s3")
+    operation_names = {op.name for op in client.operations}
+    assert not any(
+        name.startswith(("paginate_", "wait_until_")) for name in operation_names
+    )
+    paginators = {p.name: p for p in client.paginators}
+    waiters = {w.name: w for w in client.waiters}
+    assert paginators["paginate_list_objects_v2"].operation == "list_objects_v2"
+    # A waiter's name doesn't name its operation; its input does.
+    assert waiters["wait_until_object_exists"].operation == "head_object"
+    assert (
+        waiters["wait_until_object_exists"].sync_module_path
+        == "aws_sdk_s3.client.S3Client.wait_until_object_exists"
+    )
+    assert generator._generate_client_docs(client)
+
+    # Each category is a section of the index, after the clients' configuration.
+    index = (tmp_path / "index.md").read_text()
+    assert re.findall(r"^## (.+)", index, re.M) == [
+        "Installation",
+        "Clients",
+        "Configuration",
+        "Operations",
+        "Paginators",
+        "Waiters",
+        "Structures",
+        "Errors",
+        "Unions",
+        "Enums",
+    ]
+    assert not (tmp_path / "operations" / "index.md").exists()
+    assert "\n- [`NoSuchKey`](errors/NoSuchKey.md)\n" in index
+    assert (tmp_path / "errors" / "NoSuchKey.md").is_file()
+    operations = index.split("## Operations")[1].split("## Paginators")[0]
+    assert "paginate_" not in operations and "wait_until_" not in operations
+    assert (
+        "\n- [`paginate_list_objects_v2`](paginators/paginate_list_objects_v2.md)\n"
+        in index
+    )
+    assert (
+        "\n- [`wait_until_object_exists`](waiters/wait_until_object_exists.md)\n"
+        in index
+    )
+    # A symbol's page links to its client and to its category's section of the
+    # index.
+    page = (tmp_path / "waiters" / "wait_until_object_exists.md").read_text()
+    assert '[<span class="md-ellipsis">S3</span>](../index.md)' in page
+    assert '[<span class="md-ellipsis">Waiters</span>](../index.md#waiters)' in page
+    assert 'aria-current="page"' not in page
+    assert (
+        "Takes the same input as [`head_object`](../operations/head_object.md)." in page
+    )
+    # Return types differ by mode, so each mode has its own tab.
+    assert (
+        page.index('=== "Sync"')
+        < page.index("    ::: aws_sdk_s3.client.S3Client.wait_until_object_exists")
+        < page.index('=== "Async"')
+        < page.index(
+            "    ::: aws_sdk_s3.aio.client.AsyncS3Client.wait_until_object_exists"
+        )
+    )
+    assert (tmp_path / "paginators" / "paginate_list_objects_v2.md").is_file()
 
 
 def test_dictionaries_only_the_async_client_accepts_are_named(tmp_path: Path) -> None:
@@ -250,6 +346,12 @@ ASYNC_PING = (
         (
             "    def pong(self, input: PingInput | PingInputDict) -> PingOutput: ...\n",
             "Operations missing from AsyncFakeClient: pong",
+        ),
+        (
+            "    def ping(self, input: PingInput | PingInputDict) -> PingOutput: ...\n"
+            "    def paginate_ping(self, input: PingInput) -> object: ...\n",
+            "paginate_\\* methods differ between FakeClient and AsyncFakeClient: "
+            "paginate_ping",
         ),
     ],
 )
@@ -302,9 +404,44 @@ def test_partitioned_models_keep_public_paths_and_complete_links(
         assert "._private." not in text
         for reference in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", text):
             assert (page.parent / reference).is_file(), (page, reference)
+    # Operation inputs and outputs are on their operation's page.
     index = (tmp_path / "index.md").read_text()
-    assert "[`ListTablesInputDict`](dictionaries/" not in index
-    assert "[`TypedDict`](dictionaries/" not in index
+    structures = index.split("## Structures")[1].split("## Errors")[0]
+    assert "ListTablesInput" not in structures
+    assert "TypedDict" not in structures
+    # Structures are listed by model; each page has its dictionary form too.
+    assert (
+        "\n- [`AttributeDefinition`](structures/AttributeDefinition.md)\n"
+    ) in structures
+    assert "AttributeDefinitionDict" not in structures
+    # A model's page has its dictionary form, so dictionaries have no pages.
+    assert not (tmp_path / "dictionaries").exists()
+    model_page = (tmp_path / "structures" / "AttributeDefinition.md").read_text()
+    assert (
+        model_page.index('=== "Dictionary"')
+        < model_page.index("    ::: aws_sdk_dynamodb.models.AttributeDefinitionDict\n")
+        < model_page.index('=== "Model"')
+        < model_page.index("    ::: aws_sdk_dynamodb.models.AttributeDefinition\n")
+    )
+    # Unions are listed the same way.
+    unions = index.split("## Unions")[1].split("## Enums")[0]
+    assert "\n- [`AttributeValue`](unions/AttributeValue.md)\n" in unions
+    assert "AttributeValueDict" not in unions
+    assert not (tmp_path / "unions" / "AttributeValueDict.md").exists()
+    union_page = (tmp_path / "unions" / "AttributeValue.md").read_text()
+    assert "    ::: aws_sdk_dynamodb.models.AttributeValueDict\n" in union_page
+    assert "    ::: aws_sdk_dynamodb.models.AttributeValueSDict\n" in union_page
+
+
+def test_a_dictionary_without_a_listed_model_stands_alone() -> None:
+    model, dictionary, orphan = (
+        TypeInfo(name, f"models.{name}") for name in ("A", "ADict", "BDict")
+    )
+    # BDict's model is, say, an operation's output, which isn't a listed model.
+    assert with_dictionaries([model], [dictionary, orphan]) == [
+        (model, dictionary),
+        (orphan, None),
+    ]
 
 
 def test_generator_uses_supplied_sources(
@@ -322,14 +459,113 @@ def test_generator_uses_supplied_sources(
     assert (tmp_path / "docs" / "operations" / "assume_role.md").is_file()
 
 
+def test_client_project_documents_only_its_client(tmp_path: Path) -> None:
+    project = tmp_path / "sts"
+    # The file build_docs.py writes, of the clients a client's sidebar lists.
+    sidebar = tmp_path / "clients.json"
+    sidebar.write_text(
+        json.dumps(
+            [
+                {
+                    "name": name,
+                    "package_name": f"aws-sdk-{name}",
+                    "service_name": service_name,
+                    "source_dir": str(
+                        REPO_ROOT / "clients" / f"aws-sdk-{name}" / "src"
+                    ),
+                }
+                for name, service_name in [("sso", "SSO"), ("s3", "S3")]
+            ]
+        )
+    )
+    generate_project(
+        "client", REPO_ROOT / "clients" / "aws-sdk-sts", project, "--sidebar", sidebar
+    )
+    config = tomllib.loads((project / "zensical.toml").read_text())["project"]
+    assert config["site_name"] == "AWS SDK for Python v4"
+    assert config["site_url"].endswith("/sdk-for-python/v4/reference/clients/sts/")
+    # The logo leads to the hub, and preferences are kept under it. Sites link
+    # to each other relative to their roots, so they work wherever they're served.
+    assert config["extra"]["homepage"] == "../../"
+    assert config["extra"]["hub"] == "../../"
+    assert "scope" not in config["extra"]
+    assert config["extra"]["service"] == "STS"
+    # The sidebar links to the hub's pages and the other clients by URL, and
+    # lists the client's own index page among them.
+    assert config["nav"] == [
+        {"Overview": "../../"},
+        {"Contributing": "../../contributing/"},
+        {
+            "Available Clients": [
+                {"⭑ S3": "../../clients/s3/"},
+                {"SSO": "../../clients/sso/"},
+                {"STS": ["index.md"]},
+            ]
+        },
+    ]
+    paths = config["plugins"]["mkdocstrings"]["handlers"]["python"]["paths"]
+    assert paths == [
+        str(REPO_ROOT / "clients" / "aws-sdk-sts" / "src"),
+        str(REPO_ROOT / "packages" / "*" / "src"),
+    ]
+    for setting in config["extra_css"] + [config["theme"]["logo"]]:
+        assert (project / "docs" / setting).is_file()
+    assert (project / "docs" / "index.md").read_text().startswith("# STS")
+
+
+def test_hub_project_lists_only_the_given_clients(tmp_path: Path) -> None:
+    project = tmp_path / "hub"
+    clients = [
+        REPO_ROOT / "clients" / f"aws-sdk-{name}" for name in ("sso", "s3", "ec2")
+    ]
+    generate_project("hub", project, *clients)
+    config = tomllib.loads((project / "zensical.toml").read_text())["project"]
+    assert config["site_name"] == "AWS SDK for Python v4"
+    assert (
+        config["site_url"] == "https://docs.aws.amazon.com/sdk-for-python/v4/reference/"
+    )
+    assert config["extra"]["hub"] == "./"
+    assert config["extra"]["service"] == ""
+    assert config["nav"] == [
+        {"Overview": "index.md"},
+        {"Contributing": "contributing.md"},
+        {
+            "Available Clients": [
+                # The popular clients come first, in the Popular tab's order.
+                "clients/index.md",
+                {"⭑ S3": "clients/s3/"},
+                {"⭑ EC2": "clients/ec2/"},
+                {"SSO": "clients/sso/"},
+            ]
+        },
+    ]
+    index = (project / "docs" / "clients" / "index.md").read_text()
+    # Each client is its own site, so it's linked by URL rather than by page.
+    tabs = {
+        label: re.findall(r"\]\(([^)]+)\)", tab)
+        for label, tab in re.findall(r'=== "(.+)"\n((?:\n|    .*\n)*)', index)
+    }
+    # Popular keeps its own order; the other tabs sort by service name.
+    assert tabs == {
+        "Popular": ["s3/", "ec2/"],
+        "All": ["ec2/", "s3/", "sso/"],
+        "E": ["ec2/"],
+        "S": ["s3/", "sso/"],
+    }
+    with pytest.raises(subprocess.CalledProcessError):
+        generate_project("hub", project, *clients)  # Never into an existing project
+
+
 @pytest.fixture(scope="module")
-def render() -> Iterator[Callable[..., str]]:
-    """Render an object with the site's mkdocstrings options plus any overrides."""
-    config = tomllib.loads((REPO_ROOT / "zensical.toml").read_text())["project"]
+def render(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Callable[..., str]]:
+    """Render an object with a client site's mkdocstrings options plus overrides."""
+    project = tmp_path_factory.mktemp("projects") / "dynamodb"
+    generate_project("client", REPO_ROOT / "clients" / "aws-sdk-dynamodb", project)
+    config = tomllib.loads((project / "zensical.toml").read_text())["project"]
     python_config = config["plugins"]["mkdocstrings"]["handlers"]["python"]
     handler = PythonHandler(
         config=PythonConfig.from_data(paths=python_config["paths"]),
-        base_dir=REPO_ROOT,
+        base_dir=project,
         theme="material",
         custom_templates=None,
         mdx=["pymdownx.highlight", "toc"],
@@ -394,16 +630,80 @@ def test_clients_show_their_constructor_and_configs_do_not(
     render: Callable[..., str], client: str, config: str
 ) -> None:
     # Mirror the options the generated index page uses for each directive.
-    client_text = text_of(render(client, members=False, merge_init_into_class=True))
+    client_text = text_of(
+        render(
+            client,
+            members=False,
+            inherited_members=False,
+            merge_init_into_class=True,
+        )
+    )
     client_name, config_name = client.rsplit(".", 1)[1], config.rsplit(".", 1)[1]
     assert (
         f"{client_name}(config: {config_name} | None = None, "
         "plugins: list[Plugin] | None = None)"
     ) in client_text
+    # Its members, inherited ones included, are documented separately.
+    assert "_config" not in client_text
+    assert "close" not in client_text
     # Configs are built with resolve(); calling the class directly raises.
     config_text = text_of(render(config))
     assert f"{config_name}(" not in config_text
     assert "resolve(" in config_text
+
+
+@pytest.mark.parametrize(
+    ("client", "is_async"),
+    [
+        ("aws_sdk_dynamodb.client.DynamoDBClient", False),
+        ("aws_sdk_dynamodb.aio.client.AsyncDynamoDBClient", True),
+    ],
+)
+def test_clients_show_the_close_they_inherit(
+    render: Callable[..., str], client: str, is_async: bool
+) -> None:
+    html = render(f"{client}.close", heading_level=4)
+    assert rendered_signatures(html, "close") == ["close() ->"]
+    assert "Close this client and any resources held by its transport." in html
+    assert ("async" in text_of(html).split("close()")[0]) is is_async
+
+
+@pytest.mark.parametrize(
+    "config",
+    [
+        "aws_sdk_dynamodb.config.DynamoDBConfig",
+        "aws_sdk_dynamodb.aio.config.AsyncDynamoDBConfig",
+    ],
+)
+def test_configs_list_the_fields_they_inherit(
+    render: Callable[..., str], config: str
+) -> None:
+    text = text_of(render(config))
+    for name in ("retry_mode", "max_attempts", "endpoint_uri", "transport"):
+        assert f"{name}:" in text
+    for name in ("resolution_context", "source_of"):
+        assert f"{name}(" in text
+
+
+def test_errors_list_the_attributes_they_inherit(render: Callable[..., str]) -> None:
+    text = text_of(render("aws_sdk_dynamodb.models.ResourceNotFoundException"))
+    for name in ("message", "retry_after", "is_retry_safe", "response_metadata"):
+        assert f"{name}:" in text
+
+
+def test_enums_list_their_values_without_private_members(
+    render: Callable[..., str], tmp_path: Path
+) -> None:
+    generator = DocStubGenerator(client_dir("dynamodb"), tmp_path)
+    enums = generator._analyze_client_package("aws_sdk_dynamodb").models.enums
+    generator._generate_type_stubs(enums, "Enums", "Enum Class")
+    # Listing members explicitly would skip the filters that drop private ones.
+    assert "members:" not in (tmp_path / "enums" / "TableStatus.md").read_text()
+    text = text_of(render("aws_sdk_dynamodb.models.TableStatus"))
+    for name in ("ACTIVE", "CREATING", "is_unknown"):
+        assert name in text
+    for name in ("_missing_", "_smithy_unknown", "_value_"):
+        assert name not in text
 
 
 def test_extension_preserves_existing_docstrings(tmp_path: Path) -> None:
