@@ -151,3 +151,21 @@ def test_resolver_closes_default_http_client() -> None:
 
     assert credentials.access_key_id == "test-access-key"
     default_client.return_value.__exit__.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    "expiration",
+    [
+        "2025-03-13T07:28:47Z",
+        "2025-03-13T07:28:47+00:00",
+        "2025-03-13T12:28:47+05:00",
+        "2025-03-12T23:28:47-08:00",
+        "2025-03-13T07:28:47",
+    ],
+)
+def test_expiration_offset_is_converted_to_utc(expiration: str) -> None:
+    from aws_credentials_imds._imds import _parse_identity
+
+    credentials = _parse_identity({**_CREDS, "Expiration": expiration})
+
+    assert credentials.expiration == datetime(2025, 3, 13, 7, 28, 47, tzinfo=UTC)
