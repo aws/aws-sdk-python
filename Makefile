@@ -277,9 +277,9 @@ docs-install: venv
 	uv pip install -r requirements-docs.txt
 	uv pip install -e clients/*
 
-# The API reference is a hub plus one site per client, built into site/, where the
-# release pipeline publishes it from.
-# Every run starts from scratch. DOCS_CLIENTS="s3 ec2" builds only those clients.
+# The API reference is a hub plus one site per client, built from scratch into
+# site/, which the release pipeline publishes. DOCS_CLIENTS="s3 ec2" builds only
+# those clients.
 DOCS_BUILD = uv run python scripts/docs/build_docs.py $(if $(DOCS_CLIENTS),--clients $(DOCS_CLIENTS)) $(if $(DOCS_JOBS),--jobs $(DOCS_JOBS))
 
 docs-clean:
@@ -291,8 +291,7 @@ docs-generate: ## Writes the Zensical projects under build/docs without building
 docs: ## Builds the API reference into site.
 	$(DOCS_BUILD)
 
-# The sites link to each other by relative URL, so the preview serves site/ at the
-# root, as the build's artifact is served, rather than under the published path.
+# Served at the root, as the build's artifact is. The sites link by relative URL.
 docs-serve: ## Previews site at http://127.0.0.1:$(DOCS_PORT)/.
 	@[ -d site ] || $(MAKE) docs
 	uv run python -m http.server $(DOCS_PORT) --bind 127.0.0.1 --directory site

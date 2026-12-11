@@ -131,15 +131,15 @@ toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
 [project.extra]
-# The hub's root, relative to this site's root. Sites link to each other by
-# relative URL, so the reference works wherever it's served. The logo links to
-# the hub, and overrides/main.html keeps the reader's preferences (color palette,
-# Sync or Async tab, dismissed announcement) under it, so they carry across
-# sites.
+# The hub's root, relative to this site's root, so the reference works wherever
+# it's served. The logo links to it, and overrides/main.html keeps the reader's
+# preferences under it.
 homepage = $hub
 hub = $hub
 # The client a site documents, named by its search button. Empty on the hub.
 service = $service
+# The clients the sidebar stars as popular.
+popular = $popular
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"

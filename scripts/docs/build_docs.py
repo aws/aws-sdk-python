@@ -5,18 +5,13 @@ Build the API reference: a hub site plus one Zensical site per client.
     build_docs.py --clients s3 ec2   # Only these, with a hub that lists only them
     build_docs.py --jobs 4           # Build at most 4 projects at once
 
-Each run deletes site/ and build/docs/ and starts over. generate_doc_project.py
-writes a project per site, `zensical build` builds each one, and the sites are
-moved into the layout they're published in under SITE_URL:
+Each run starts over. generate_doc_project.py writes a project per site,
+`zensical build` builds it, and the sites are moved into site/, as published:
 
-    build/docs/<name>/       The generated project of each client, and hub/
-    build/docs/<name>.log    Its log, which is also printed when it finishes
+    build/docs/<name>/       Each client's project, and hub/
+    build/docs/<name>.log    Its log, printed in one piece when it finishes
     build/docs/clients.json  The clients every client site's sidebar lists
     site/                    The hub at the root, each client at clients/<name>/
-
-Each project's log is printed in one piece when it finishes, between a line that
-starts it and one with the project's result, so a CI job's output holds every
-log. The release pipeline runs `make docs` and publishes site/ as it is.
 """
 
 import argparse
@@ -34,6 +29,8 @@ from typing import IO
 from generate_doc_project import REPO_ROOT, Client, write_clients
 
 CLIENTS_DIR = REPO_ROOT / "clients"
+# The one package under clients/ that isn't a service client.
+METAPACKAGE = "aws-sdk-python"
 PROJECTS_DIR = REPO_ROOT / "build" / "docs"
 SITE_DIR = REPO_ROOT / "site"
 GENERATOR = Path(__file__).with_name("generate_doc_project.py")
@@ -50,12 +47,21 @@ LOG_TAIL = 30
 
 
 def find_clients(names: list[str] | None) -> list[Client]:
-    """Return the named clients, or every client under clients/ if none are named."""
-    clients = {
-        client.name: client
-        for path in sorted(CLIENTS_DIR.iterdir())
-        if (client := Client.from_dir(path))
-    }
+    """Return the named clients, or every client under clients/ if none are named.
+
+    Fails on a client whose sdkId can't be read, rather than leaving it out.
+    """
+    clients = {}
+    unreadable = []
+    for path in sorted(CLIENTS_DIR.iterdir()):
+        if not path.is_dir() or path.name == METAPACKAGE:
+            continue
+        if client := Client.from_dir(path):
+            clients[client.name] = client
+        else:
+            unreadable.append(path.name)
+    if unreadable:
+        raise SystemExit(f"Can't read the sdkId of: {', '.join(unreadable)}")
     if names is None:
         return list(clients.values())
     if unknown := sorted(set(names) - clients.keys()):
@@ -68,8 +74,7 @@ def find_clients(names: list[str] | None) -> list[Client]:
 class Commands:
     """The commands the build is running, so that Ctrl-C can stop them.
 
-    Ctrl-C sends SIGINT, which Zensical doesn't act on until its build is done,
-    so stop() sends SIGTERM, which stops it at once.
+    Zensical ignores SIGINT until its build is done, so stop() sends SIGTERM.
     """
 
     def __init__(self) -> None:
@@ -116,7 +121,6 @@ def build_project(
         with (PROJECTS_DIR / f"{name}.log").open("w") as log:
             action = "Generating" if generate_only else "Building"
             _log_to(log, f"⏳ {action} {name} docs")
-            # The generator logs its own progress.
             generate = [sys.executable, str(GENERATOR), *generate_args]
             success = COMMANDS.run(generate, REPO_ROOT, log) == 0
             if success and not generate_only:
@@ -126,8 +130,7 @@ def build_project(
                 success = COMMANDS.run(build, project_dir, log) == 0
         return success, time.monotonic() - start
     finally:
-        # Zensical's cache is larger than the site, and no build reuses it, so
-        # drop it before every client's adds up to more than the sites.
+        # No build reuses Zensical's cache, which is larger than the site.
         shutil.rmtree(project_dir / ".cache", ignore_errors=True)
 
 
@@ -179,8 +182,7 @@ def main() -> int:
     for path in (SITE_DIR, PROJECTS_DIR):
         shutil.rmtree(path, ignore_errors=True)
     PROJECTS_DIR.mkdir(parents=True)
-    # Every site's sidebar lists the clients, so each client project reads them
-    # from one file rather than from every client's sources.
+    # Every client site's sidebar lists the clients, so read them once.
     sidebar = PROJECTS_DIR / "clients.json"
     write_clients(clients, sidebar)
 
@@ -212,7 +214,7 @@ def main() -> int:
             for name, a in projects.items()
         }
         try:
-            # Count only the clients, so the total matches the client count.
+            # The hub isn't counted.
             done = 0
             for future in as_completed(futures):
                 name = futures[future]
@@ -232,8 +234,7 @@ def main() -> int:
                 else:
                     logger.info(f"✅ {progress}{name} done in {seconds:.0f}s")
         except KeyboardInterrupt:
-            # Stop the running projects and cancel the rest, so nothing goes on
-            # writing to build/docs after Ctrl-C.
+            # So nothing goes on writing to build/docs after Ctrl-C.
             pool.shutdown(wait=False, cancel_futures=True)
             COMMANDS.stop()
             raise

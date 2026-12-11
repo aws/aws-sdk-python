@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{#- Name the service in a client's index page title, which the theme leaves out of a site's home page. -#}
+{#- The theme leaves the client's name out of its index page's title. -#}
 {% block htmltitle %}
   {% if config.extra.service and page.title == config.extra.service %}
     <title>{{ config.extra.service }} - {{ config.site_name }}</title>
@@ -10,9 +10,8 @@
 {% endblock %}
 
 {#-
-  Keep the reader's preferences under the hub's path, so they carry across sites.
-  The theme's extra.scope setting takes only an absolute path, which would tie the
-  reference to where it's served, so resolve the hub from this page instead.
+  Keep the reader's preferences under the hub, so they carry across sites. The
+  theme's extra.scope takes only an absolute path, so resolve the hub here.
 -#}
 {% block extrahead %}
   {{ super() }}
@@ -20,30 +19,50 @@
 {% endblock %}
 
 {#-
-  On a client's site:
-  - The theme hard-codes its search dialog's placeholder, so name the client there
-    as the search button does. The dialog is in a shadow root, and focus events
-    report its input through composedPath().
-  - A client's pages other than its index page aren't in the sidebar, so on
-    them the theme doesn't open Available Clients, mark the client, or scroll
-    to it. Do all three, as it does on the index page.
-  - Available Clients has no page on a client's site, since a section's page
-    must be a page of its site, so the theme makes its title a toggle. Link the
-    title to the hub's page, as the hub's sidebar does, and keep the chevron as
-    the toggle.
+  - Each site searches only itself, so the search dialog's placeholder and a note
+    say what it covers. The dialog is in a shadow root, hence composedPath().
+  - The sidebar stars the popular clients.
+  - On a client's site, the theme doesn't mark the client on pages outside the
+    sidebar, and makes Available Clients a toggle, since its page is on the hub.
+    Open and mark the client, scroll to it, and link the title to the hub.
 -#}
 {% block scripts %}
   {{ super() }}
   {% if config.extra.service %}
-    <script>
-      document.addEventListener("focusin", (event) => {
-        const [input] = event.composedPath();
-        if (input instanceof HTMLInputElement && input.role === "combobox") {
-          input.placeholder = {{ lang.t("search") | tojson }};
+    {% set search_note = "This search covers only the " ~ config.extra.service ~ " reference. To search another client, open it from Available Clients." %}
+  {% else %}
+    {% set search_note = "This search doesn't cover the client references. To search a client, open it from Available Clients." %}
+  {% endif %}
+  <script>
+    document.addEventListener("focusin", (event) => {
+      const [input] = event.composedPath();
+      if (!(input instanceof HTMLInputElement && input.role === "combobox")) return;
+      input.placeholder = {{ lang.t("search") | tojson }};
+      const root = input.getRootNode();
+      if (root.getElementById("search-note")) return;
+      const note = document.createElement("p");
+      note.id = "search-note";
+      note.textContent = {{ search_note | tojson }};
+      note.style.cssText = "margin: 0; padding: var(--space-2) 18px; font-size: 13px; color: rgb(var(--color-foreground) / var(--alpha-light)); border-bottom: 1px solid rgb(var(--color-foreground) / var(--alpha-lightest))";
+      root.querySelector('[role="listbox"]').parentElement.before(note);
+    });
+    // By path, since the link to the current page has an empty href.
+    const hub = new URL({{ (base_url ~ "/" ~ config.extra.hub) | tojson }}, location);
+    const popular = {{ config.extra.popular | tojson }}.map(
+      (name) => new URL(`clients/${name}/`, hub).pathname,
+    );
+    const mark = '<span class="popular-mark" role="img" aria-label="Popular" title="Popular">★</span>';
+    document$.subscribe(() => {
+      for (const link of document.querySelectorAll(".md-sidebar--primary a.md-nav__link")) {
+        if (!link.hash && popular.includes(link.pathname)) {
+          link.querySelector(".md-ellipsis").insertAdjacentHTML("beforeend", mark);
         }
-      });
-      // The site's root, from the page this script loaded with. Instant navigation
-      // keeps the script but changes the page.
+      }
+    });
+  </script>
+  {% if config.extra.service %}
+    <script>
+      // Resolved once, since instant navigation keeps this script across pages.
       const root = new URL({{ (base_url ~ "/") | tojson }}, location);
       document$.subscribe(() => {
         const sidebar = document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap");

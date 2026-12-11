@@ -43,7 +43,9 @@ logger = logging.getLogger("generate_doc_stubs")
 
 ENUM_BASE_CLASSES = ("StrEnum", "IntEnum")
 ERROR_BASE_CLASSES = ("ServiceError", "ModeledError")
-CLIENT_METHOD_NAMES = ("close",)
+# The only inherited methods the reference documents. The methods a client
+# declares are its operations, paginators, and waiters.
+INHERITED_CLIENT_METHODS = ("close",)
 # The packages generated clients build on. Loading them alongside a client shows
 # what its clients, configs, and errors inherit, such as close().
 BASE_PACKAGES = ("smithy_core", "smithy_http", "smithy_aws_core")
@@ -60,8 +62,7 @@ ASYNC_LABEL = "Async"
 # Badge and admonition title for operations that only the async client has.
 ASYNC_ONLY_LABEL = f"{ASYNC_LABEL} only"
 
-# Content tab labels for a model's two forms, e.g. an operation's input, linked
-# across pages like the modes.
+# Content tab labels for a model's two forms, linked across pages like the modes.
 DICTIONARY_LABEL = "Dictionary"
 MODEL_LABEL = "Model"
 
@@ -389,16 +390,19 @@ class DocStubGenerator:
                 return cls
         return None
 
+    def _declared_methods(self, client_class: Class) -> list[Function]:
+        """Return the methods a client declares, rather than inherits."""
+        return [m for m in client_class.functions.values() if not m.inherited]
+
     def _operation_methods(self, client_class: Class) -> list[Function]:
         """Return the client methods that are service operations."""
         return [
             op
-            for op in client_class.functions.values()
+            for op in self._declared_methods(client_class)
             if not (
                 op.is_private
                 or op.is_init_method
                 or op.is_special
-                or op.name in CLIENT_METHOD_NAMES
                 or op.name.startswith((PAGINATOR_PREFIX, WAITER_PREFIX))
             )
         ]
@@ -419,9 +423,9 @@ class DocStubGenerator:
 
         def helpers(client_class: Class) -> dict[str, Function]:
             return {
-                name: method
-                for name, method in client_class.functions.items()
-                if name.startswith(prefix)
+                method.name: method
+                for method in self._declared_methods(client_class)
+                if method.name.startswith(prefix)
             }
 
         sync_helpers, async_helpers = helpers(sync_class), helpers(async_class)
@@ -454,11 +458,15 @@ class DocStubGenerator:
         return result
 
     def _extract_client_methods(self, client_class: Class) -> list[ClientMethodInfo]:
-        """Extract public client methods that are not service operations."""
+        """Extract the methods in INHERITED_CLIENT_METHODS."""
+        methods = client_class.functions
+        if missing := [n for n in INHERITED_CLIENT_METHODS if n not in methods]:
+            raise ValueError(
+                f"{client_class.name} doesn't inherit {', '.join(missing)}"
+            )
         return [
-            ClientMethodInfo(name=method.name, module_path=method.path)
-            for method in client_class.functions.values()
-            if not method.is_private and method.name in CLIENT_METHOD_NAMES
+            ClientMethodInfo(name=name, module_path=methods[name].path)
+            for name in INHERITED_CLIENT_METHODS
         ]
 
     def _analyze_operation(

@@ -1,7 +1,4 @@
-{#-
-  English, except that a client site's search button names its client, since
-  each client site searches only itself.
--#}
+{#- English, except that a client site's search button names its client. -#}
 {% import "partials/languages/en.html" as language %}
 {% macro override(key) %}{{ {
   "search": "Search " ~ config.extra.service,

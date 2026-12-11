@@ -80,11 +80,16 @@ def write_client_package(root: Path, sync_client: str, async_client: str) -> Pat
     (package / "config.py").write_text(config.format(prefix=""))
     (package / "aio" / "config.py").write_text(config.format(prefix="Async"))
     models = "PingInput, PingInputDict, OtherInputDict, PingOutput, OtherOutput"
+    # Like generated clients, they inherit from smithy's base clients.
     (package / "client.py").write_text(
-        f"from .models import {models}\nclass FakeClient:\n{sync_client}"
+        "from smithy_aws_core.client import AwsClient\n"
+        f"from .models import {models}\n"
+        f"class FakeClient(AwsClient[object]):\n{sync_client}"
     )
     (package / "aio" / "client.py").write_text(
-        f"from ..models import {models}\nclass AsyncFakeClient:\n{async_client}"
+        "from smithy_aws_core.aio.client import AsyncAwsClient\n"
+        f"from ..models import {models}\n"
+        f"class AsyncFakeClient(AsyncAwsClient[object]):\n{async_client}"
     )
     return package
 
@@ -286,8 +291,7 @@ def test_paginators_and_waiters_have_their_own_sections(tmp_path: Path) -> None:
         "\n- [`wait_until_object_exists`](waiters/wait_until_object_exists.md)\n"
         in index
     )
-    # A symbol's page links to its client and to its category's section of the
-    # index.
+    # A symbol's page links to its client and its section of the index.
     page = (tmp_path / "waiters" / "wait_until_object_exists.md").read_text()
     assert '[<span class="md-ellipsis">S3</span>](../index.md)' in page
     assert '[<span class="md-ellipsis">Waiters</span>](../index.md#waiters)' in page
@@ -461,7 +465,7 @@ def test_generator_uses_supplied_sources(
 
 def test_client_project_documents_only_its_client(tmp_path: Path) -> None:
     project = tmp_path / "sts"
-    # The file build_docs.py writes, of the clients a client's sidebar lists.
+    # As build_docs.py writes it.
     sidebar = tmp_path / "clients.json"
     sidebar.write_text(
         json.dumps(
@@ -484,8 +488,7 @@ def test_client_project_documents_only_its_client(tmp_path: Path) -> None:
     config = tomllib.loads((project / "zensical.toml").read_text())["project"]
     assert config["site_name"] == "AWS SDK for Python v4"
     assert config["site_url"].endswith("/sdk-for-python/v4/reference/clients/sts/")
-    # The logo leads to the hub, and preferences are kept under it. Sites link
-    # to each other relative to their roots, so they work wherever they're served.
+    # The logo and the reader's preferences use the hub, by relative URL.
     assert config["extra"]["homepage"] == "../../"
     assert config["extra"]["hub"] == "../../"
     assert "scope" not in config["extra"]
@@ -497,7 +500,7 @@ def test_client_project_documents_only_its_client(tmp_path: Path) -> None:
         {"Contributing": "../../contributing/"},
         {
             "Available Clients": [
-                {"⭑ S3": "../../clients/s3/"},
+                {"S3": "../../clients/s3/"},
                 {"SSO": "../../clients/sso/"},
                 {"STS": ["index.md"]},
             ]
@@ -531,10 +534,10 @@ def test_hub_project_lists_only_the_given_clients(tmp_path: Path) -> None:
         {"Contributing": "contributing.md"},
         {
             "Available Clients": [
-                # The popular clients come first, in the Popular tab's order.
+                # The popular clients come first, in POPULAR_CLIENTS order.
                 "clients/index.md",
-                {"⭑ S3": "clients/s3/"},
-                {"⭑ EC2": "clients/ec2/"},
+                {"S3": "clients/s3/"},
+                {"EC2": "clients/ec2/"},
                 {"SSO": "clients/sso/"},
             ]
         },
@@ -545,13 +548,15 @@ def test_hub_project_lists_only_the_given_clients(tmp_path: Path) -> None:
         label: re.findall(r"\]\(([^)]+)\)", tab)
         for label, tab in re.findall(r'=== "(.+)"\n((?:\n|    .*\n)*)', index)
     }
-    # Popular keeps its own order; the other tabs sort by service name.
+    # All lists the popular clients first; the letter tabs sort by name.
     assert tabs == {
-        "Popular": ["s3/", "ec2/"],
-        "All": ["ec2/", "s3/", "sso/"],
+        "All": ["s3/", "ec2/", "sso/"],
         "E": ["ec2/"],
         "S": ["s3/", "sso/"],
     }
+    # Every tab stars the popular clients.
+    starred = re.findall(r"\]\(([^)]+)\)\*\*<span class=\"popular-mark\"", index)
+    assert starred == ["s3/", "ec2/", "ec2/", "s3/"]
     with pytest.raises(subprocess.CalledProcessError):
         generate_project("hub", project, *clients)  # Never into an existing project
 
@@ -704,6 +709,33 @@ def test_enums_list_their_values_without_private_members(
         assert name in text
     for name in ("_missing_", "_smithy_unknown", "_value_"):
         assert name not in text
+
+
+def test_clients_document_only_the_inherited_methods_allowed(tmp_path: Path) -> None:
+    source = tmp_path / "fake_client.py"
+    source.write_text(
+        "class Base:\n"
+        "    def close(self) -> None: ...\n"
+        "    def new_base_method(self) -> None: ...\n"
+        "    def paginate_base(self) -> None: ...\n"
+        "class Client(Base):\n"
+        "    def operation(self) -> None: ...\n"
+        "    def paginate_operation(self) -> None: ...\n"
+        "class Bare:\n"
+        "    def operation(self) -> None: ...\n"
+    )
+    module = griffe.load(source.stem, search_paths=[tmp_path])
+    generator = DocStubGenerator(tmp_path, tmp_path)
+    client = module["Client"]
+    # Operations and helpers come only from what the client declares.
+    assert [op.name for op in generator._operation_methods(client)] == ["operation"]
+    assert [m.name for m in generator._declared_methods(client)] == [
+        "operation",
+        "paginate_operation",
+    ]
+    assert [m.name for m in generator._extract_client_methods(client)] == ["close"]
+    with pytest.raises(ValueError, match="Bare doesn't inherit close"):
+        generator._extract_client_methods(module["Bare"])
 
 
 def test_extension_preserves_existing_docstrings(tmp_path: Path) -> None:

@@ -68,7 +68,14 @@
   vertical-align: middle;
 }
 
-/* A client site's search button names its client. Cut long names off on one line. */
+/* The star on popular clients. */
+.popular-mark {
+  margin-left: 0.4em;
+  color: var(--md-default-fg-color--lighter);
+  font-size: 0.65rem;
+}
+
+/* Cut long client names off in the search button. */
 .md-search__button {
   overflow: hidden;
   text-overflow: ellipsis;

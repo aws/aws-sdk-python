@@ -1,18 +1,13 @@
 """
-Generate one Zensical project of the API reference.
-
-The API reference is a hub site plus one site per client. Each is its own
-Zensical project, configured from zensical.template.toml:
+Generate one Zensical project of the API reference: the hub or a client's site.
 
     generate_doc_project.py client clients/aws-sdk-s3 PROJECT_DIR [--sidebar FILE]
     generate_doc_project.py hub PROJECT_DIR clients/aws-sdk-s3 clients/aws-sdk-ec2
 
-A project is a zensical.toml and its docs directory, and `zensical build` writes
-its site to PROJECT_DIR/site. The hub is published at SITE_URL and each client at
-SITE_URL/clients/<name>/. The sites link to each other by relative URL, so the
-reference works wherever it's served. Every site's sidebar lists the clients:
-the hub's are those it's given, and a client's are those in the --sidebar file
-that write_clients() writes.
+A project is a zensical.toml, made from zensical.template.toml, and its docs
+directory. The hub is published at SITE_URL and each client at
+SITE_URL/clients/<name>/, and the sites link to each other by relative URL. A
+client site's sidebar lists the clients in the --sidebar file.
 """
 
 import argparse
@@ -51,7 +46,7 @@ GRIFFE_EXTENSIONS = [
     f"{SCRIPTS_DIR / 'griffe_extensions.py'}:{name}"
     for name in ("OverloadDocstrings", "MergedOperationSignature", "ClientConstructors")
 ]
-# The Popular tab of the Available Clients page lists those in the build, in order.
+# Listed first, in this order, and starred in the sidebar and the All tab.
 POPULAR_CLIENTS = (
     "s3",
     "ec2",
@@ -60,8 +55,11 @@ POPULAR_CLIENTS = (
     "iam",
     "bedrock-runtime",
 )
-# Marks the popular clients in the sidebar, which lists them first.
-POPULAR_MARK = "⭑"
+# overrides/main.html adds the same star to the sidebar.
+POPULAR_MARK = (
+    '<span class="popular-mark" role="img" aria-label="Popular" title="Popular">'
+    "★</span>"
+)
 
 
 @dataclass(frozen=True)
@@ -178,10 +176,15 @@ def generate_hub_project(clients: list[Client], project_dir: Path) -> None:
     logger.info(f"Generated the hub, listing {len(clients)} clients")
 
 
-def _popular(clients: list[Client]) -> list[Client]:
-    """Return the popular clients among these, in POPULAR_CLIENTS order."""
+def _popular_first(clients: list[Client]) -> list[Client]:
+    """Return the popular clients, in POPULAR_CLIENTS order, then the rest by name."""
     by_name = {c.name: c for c in clients}
-    return [by_name[name] for name in POPULAR_CLIENTS if name in by_name]
+    popular = [by_name[name] for name in POPULAR_CLIENTS if name in by_name]
+    rest = sorted(
+        (c for c in clients if c.name not in POPULAR_CLIENTS),
+        key=lambda c: c.service_name.lower(),
+    )
+    return popular + rest
 
 
 def _clients_section(
@@ -190,27 +193,20 @@ def _clients_section(
     index: str | None = None,
     current: Client | None = None,
 ) -> dict:
-    """Return the sidebar's Available Clients section, which lists the clients.
+    """Return the sidebar's Available Clients section.
 
-    The popular clients come first, starred, then the rest by service name. Each
-    links to its site by URL, prefixed with hub, the hub's root relative to this
-    site's root. The current client is instead a section holding only its index
-    page, which keeps the page in the navigation, where its previous and next
-    links come from, without making it Available Clients' own page. Only the hub
-    passes index, the section's page, since it must be a page of this site.
+    Each client links to its site by URL, prefixed with hub. The current client
+    is instead a section holding its index page, which keeps the page's previous
+    and next links without making it Available Clients' own page. Only the hub
+    passes index, Available Clients' page.
     """
-    popular = _popular(clients)
-    rest = sorted(
-        (c for c in clients if c.name not in POPULAR_CLIENTS),
-        key=lambda c: c.service_name.lower(),
-    )
     entries = [
         {
-            f"{POPULAR_MARK} {c.service_name}" if c in popular else c.service_name: (
+            c.service_name: (
                 ["index.md"] if current and c.name == current.name else hub + c.url
             )
         }
-        for c in popular + rest
+        for c in _popular_first(clients)
     ]
     return {"Available Clients": [*([index] if index else []), *entries]}
 
@@ -218,10 +214,9 @@ def _clients_section(
 def _clients_index(clients: list[Client]) -> str:
     """Return the Available Clients page.
 
-    Its tabs list the popular clients, every client, and then the clients by first
-    letter. The clients are sorted by service name.
+    Its tabs list every client, popular ones first, then the clients by letter.
     """
-    tabs = {"Popular": _popular(clients), "All": clients}
+    tabs = {"All": _popular_first(clients)}
     for client in clients:
         tabs.setdefault(client.service_name[0].upper(), []).append(client)
 
@@ -229,7 +224,9 @@ def _clients_index(clients: list[Client]) -> str:
         "# Available Clients",
         "",
         "Each client has its own package and its own documentation. Select a",
-        "service to see how to install its client and browse its reference.",
+        "service to see how to install its client and browse its reference. Each",
+        "reference has its own search, so open a client to search its operations",
+        "and types.",
         "",
     ]
     for label, tab in tabs.items():
@@ -244,10 +241,10 @@ def _clients_index(clients: list[Client]) -> str:
             ]
         )
         # Each client is its own site, so it's linked by URL rather than by page.
-        lines.extend(
-            f"    | **[{c.service_name}]({c.name}/)** | `{c.package_name}` |"
-            for c in tab
-        )
+        for c in tab:
+            mark = POPULAR_MARK if c.name in POPULAR_CLIENTS else ""
+            name = f"**[{c.service_name}]({c.name}/)**{mark}"
+            lines.append(f"    | {name} | `{c.package_name}` |")
         lines.append("")
     return "\n".join(lines)
 
@@ -270,6 +267,7 @@ def _write_config(
         "nav": nav,
         "hub": hub,
         "service": service,
+        "popular": list(POPULAR_CLIENTS),
         "custom_dir": str(REPO_ROOT / "overrides"),
         "repo_root": str(REPO_ROOT),
         "python_paths": [str(path) for path in python_paths]
