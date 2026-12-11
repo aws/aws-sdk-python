@@ -7,7 +7,7 @@ import json
 import os
 from collections.abc import Callable
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, cast
 from urllib.parse import urlparse
 
 from smithy_aws_core.identity import AWSCredentialsIdentity
@@ -103,13 +103,16 @@ def resolve_credentials(
         filename = os.environ[AUTH_TOKEN_FILE_ENV]
         try:
             auth_token: str = yield lambda: read_token(filename)
-        except (FileNotFoundError, PermissionError) as error:
-            raise SmithyIdentityError(f"Unable to open {filename}.") from error
+        except OSError as error:
+            raise SmithyIdentityError(
+                f"Unable to read {AUTH_TOKEN_FILE_ENV} file {filename}: "
+                f"{error.strerror or error}"
+            ) from error
         fields.set_field(_build_auth_field(auth_token))
     elif AUTH_TOKEN_ENV in os.environ:
         fields.set_field(_build_auth_field(os.environ[AUTH_TOKEN_ENV]))
 
-    document: dict[str, str] = yield lambda: fetch(uri, fields)
+    document: object = yield lambda: fetch(uri, fields)
     return _parse_identity(document)
 
 
@@ -121,11 +124,15 @@ def _resolve_uri() -> URI:
             path=os.environ[RELATIVE_URI_ENV],
         )
     if FULL_URI_ENV in os.environ:
-        parsed = urlparse(os.environ[FULL_URI_ENV])
+        try:
+            parsed = urlparse(os.environ[FULL_URI_ENV])
+            port = parsed.port
+        except ValueError as error:
+            raise SmithyIdentityError(f"{FULL_URI_ENV} is invalid: {error}") from error
         return URI(
             scheme=parsed.scheme,
             host=parsed.hostname or "",
-            port=parsed.port,
+            port=port,
             path=parsed.path,
             query=parsed.query or None,
         )
@@ -141,20 +148,26 @@ def _build_auth_field(auth_token: str) -> Field:
     return Field(name="Authorization", values=[auth_token])
 
 
-def _parse_document(status: int, body: bytes) -> dict[str, str]:
+def _parse_document(status: int, body: bytes) -> Any:
+    # The body may contain credentials, so keep it out of error messages and
+    # suppress chaining so it can't reach a traceback either.
     if status != 200:
-        raise SmithyIdentityError(
-            f"Container metadata service returned {status}: {body.decode('utf-8')}"
-        )
+        raise SmithyIdentityError(f"Container metadata service returned {status}")
     try:
         return json.loads(body.decode("utf-8"))
-    except Exception as error:
+    except (UnicodeDecodeError, json.JSONDecodeError):
         raise SmithyIdentityError(
-            f"Unable to parse JSON from container metadata: {body.decode('utf-8')}"
-        ) from error
+            "Unable to parse JSON from container metadata"
+        ) from None
 
 
-def _parse_identity(document: dict[str, str]) -> AWSCredentialsIdentity:
+def _parse_identity(document: object) -> AWSCredentialsIdentity:
+    if not isinstance(document, dict):
+        raise SmithyIdentityError(
+            "Container credentials response must be a JSON object, "
+            f"got {type(document).__name__}"
+        )
+    document = cast(dict[str, Any], document)
     access_key_id = document.get("AccessKeyId")
     secret_access_key = document.get("SecretAccessKey")
     expiration = document.get("Expiration")
@@ -168,11 +181,21 @@ def _parse_identity(document: dict[str, str]) -> AWSCredentialsIdentity:
         session_token=document.get("Token"),
         # The identity converts the expiration to UTC, keeping any offset the
         # endpoint sent and treating a time without one as UTC.
-        expiration=(
-            datetime.fromisoformat(expiration) if isinstance(expiration, str) else None
-        ),
+        expiration=_parse_expiration(expiration),
         account_id=document.get("AccountId"),
     )
+
+
+def _parse_expiration(expiration: object) -> datetime | None:
+    if not isinstance(expiration, str):
+        return None
+    try:
+        return datetime.fromisoformat(expiration)
+    except ValueError:
+        raise SmithyIdentityError(
+            "Container credentials response has an Expiration that is not an "
+            "ISO 8601 timestamp"
+        ) from None
 
 
 def _validate_allowed_url(uri: URI) -> None:

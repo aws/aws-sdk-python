@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import json
 import os
+import traceback
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
@@ -338,3 +339,130 @@ async def test_resolver_closes_default_http_client() -> None:
 
     _assert_expected_identity(identity)
     default_client.return_value.__aexit__.assert_awaited_once()
+
+
+async def test_resolver_env_token_file_is_directory(tmp_path: Path) -> None:
+    http_client = mock_http_client_response(
+        200, json.dumps(DEFAULT_RESPONSE_DATA).encode()
+    )
+
+    with patch.dict(
+        os.environ,
+        {
+            AsyncContainerCredentialsResolver.ENV_VAR_FULL: "http://169.254.170.23/full",
+            AsyncContainerCredentialsResolver.ENV_VAR_AUTH_TOKEN_FILE: str(tmp_path),
+        },
+        clear=True,
+    ):
+        resolver = AsyncContainerCredentialsResolver(http_client)
+        with pytest.raises(
+            SmithyIdentityError,
+            match="Unable to read AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE file",
+        ):
+            await resolver.get_identity(properties={})
+
+    http_client.send.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "full_uri",
+    [
+        "http://127.0.0.1:99999/full",
+        "http://127.0.0.1:abc/full",
+        "http://[::1/full",
+    ],
+)
+async def test_resolver_env_full_invalid_port(full_uri: str) -> None:
+    http_client = mock_http_client_response(
+        200, json.dumps(DEFAULT_RESPONSE_DATA).encode()
+    )
+
+    with patch.dict(
+        os.environ,
+        {AsyncContainerCredentialsResolver.ENV_VAR_FULL: full_uri},
+        clear=True,
+    ):
+        resolver = AsyncContainerCredentialsResolver(http_client)
+        with pytest.raises(
+            SmithyIdentityError, match="AWS_CONTAINER_CREDENTIALS_FULL_URI is invalid"
+        ):
+            await resolver.get_identity(properties={})
+
+    http_client.send.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("body", "match"),
+    [
+        (b"[]", "must be a JSON object, got list"),
+        (b"null", "must be a JSON object, got NoneType"),
+        (b'"credentials"', "must be a JSON object, got str"),
+        (
+            json.dumps({**DEFAULT_RESPONSE_DATA, "Expiration": "tomorrow"}).encode(),
+            "Expiration that is not an ISO 8601 timestamp",
+        ),
+    ],
+)
+async def test_resolver_invalid_credentials_document(body: bytes, match: str) -> None:
+    http_client = mock_http_client_response(200, body)
+
+    with patch.dict(
+        os.environ, {AsyncContainerCredentialsResolver.ENV_VAR: "/test"}, clear=True
+    ):
+        resolver = AsyncContainerCredentialsResolver(http_client)
+        with pytest.raises(SmithyIdentityError, match=match):
+            await resolver.get_identity(properties={})
+
+    # The response was received, so a malformed document is not retried.
+    assert http_client.send.call_count == 1
+
+
+_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+_CREDENTIALS_BODY = json.dumps(
+    {**DEFAULT_RESPONSE_DATA, "SecretAccessKey": _SECRET_ACCESS_KEY}
+).encode()
+
+
+@pytest.mark.parametrize(
+    ("status", "body"),
+    [
+        (200, _CREDENTIALS_BODY[:-10]),
+        (200, _CREDENTIALS_BODY + b"}"),
+        (500, _CREDENTIALS_BODY),
+        (200, b"\xff\xfe" + _CREDENTIALS_BODY),
+    ],
+)
+async def test_resolver_error_omits_response_body(status: int, body: bytes) -> None:
+    http_client = mock_http_client_response(status, body)
+
+    with (
+        patch.dict(
+            os.environ, {AsyncContainerCredentialsResolver.ENV_VAR: "/test"}, clear=True
+        ),
+        patch("aws_credentials_http._container._SLEEP_SECONDS", 0),
+    ):
+        resolver = AsyncContainerCredentialsResolver(http_client)
+        with pytest.raises(SmithyIdentityError) as error:
+            await resolver.get_identity(properties={})
+
+    assert _SECRET_ACCESS_KEY not in "".join(traceback.format_exception(error.value))
+
+
+async def test_resolver_parse_error_suppresses_chained_decode_error() -> None:
+    # JSONDecodeError keeps the whole body in its ``doc`` attribute.
+    http_client = mock_http_client_response(200, _CREDENTIALS_BODY[:-10])
+
+    with (
+        patch.dict(
+            os.environ, {AsyncContainerCredentialsResolver.ENV_VAR: "/test"}, clear=True
+        ),
+        patch("aws_credentials_http._container._SLEEP_SECONDS", 0),
+    ):
+        resolver = AsyncContainerCredentialsResolver(http_client)
+        with pytest.raises(SmithyIdentityError) as error:
+            await resolver.get_identity(properties={})
+
+    parse_error = error.value.__cause__
+    assert isinstance(parse_error, SmithyIdentityError)
+    assert parse_error.__cause__ is None
+    assert parse_error.__suppress_context__
