@@ -18,10 +18,29 @@
   <script>__md_scope = new URL({{ (base_url ~ "/" ~ config.extra.hub) | tojson }}, location)</script>
 {% endblock %}
 
+{#- Star the popular clients as soon as the sidebar is parsed, before the theme loads. -#}
+{% block site_nav %}
+  {{ super() }}
+  <script>
+    {
+      // By path, since the link to the current page has an empty href.
+      const hub = new URL({{ (base_url ~ "/" ~ config.extra.hub) | tojson }}, location);
+      const popular = {{ config.extra.popular | tojson }}.map(
+        (name) => new URL(`clients/${name}/`, hub).pathname,
+      );
+      const mark = '<span class="popular-mark" role="img" aria-label="Popular" title="Popular">★</span>';
+      for (const link of document.querySelectorAll(".md-sidebar--primary a.md-nav__link")) {
+        if (!link.hash && popular.includes(link.pathname)) {
+          link.querySelector(".md-ellipsis").insertAdjacentHTML("beforeend", mark);
+        }
+      }
+    }
+  </script>
+{% endblock %}
+
 {#-
   - Each site searches only itself, so the search dialog's placeholder and a note
     say what it covers. The dialog is in a shadow root, hence composedPath().
-  - The sidebar stars the popular clients.
   - On a client's site, the theme doesn't mark the client on pages outside the
     sidebar, and makes Available Clients a toggle, since its page is on the hub.
     Open and mark the client, scroll to it, and link the title to the hub.
@@ -45,19 +64,6 @@
       note.textContent = {{ search_note | tojson }};
       note.style.cssText = "margin: 0; padding: var(--space-2) 18px; font-size: 13px; color: rgb(var(--color-foreground) / var(--alpha-light)); border-bottom: 1px solid rgb(var(--color-foreground) / var(--alpha-lightest))";
       root.querySelector('[role="listbox"]').parentElement.before(note);
-    });
-    // By path, since the link to the current page has an empty href.
-    const hub = new URL({{ (base_url ~ "/" ~ config.extra.hub) | tojson }}, location);
-    const popular = {{ config.extra.popular | tojson }}.map(
-      (name) => new URL(`clients/${name}/`, hub).pathname,
-    );
-    const mark = '<span class="popular-mark" role="img" aria-label="Popular" title="Popular">★</span>';
-    document$.subscribe(() => {
-      for (const link of document.querySelectorAll(".md-sidebar--primary a.md-nav__link")) {
-        if (!link.hash && popular.includes(link.pathname)) {
-          link.querySelector(".md-ellipsis").insertAdjacentHTML("beforeend", mark);
-        }
-      }
     });
   </script>
   {% if config.extra.service %}
