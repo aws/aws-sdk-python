@@ -338,3 +338,69 @@ async def test_resolver_closes_default_http_client() -> None:
 
     _assert_expected_identity(identity)
     default_client.return_value.__aexit__.assert_awaited_once()
+
+
+async def test_resolver_env_token_file_is_directory(tmp_path: Path) -> None:
+    http_client = mock_http_client_response(
+        200, json.dumps(DEFAULT_RESPONSE_DATA).encode()
+    )
+
+    with patch.dict(
+        os.environ,
+        {
+            AsyncContainerCredentialsResolver.ENV_VAR_FULL: "http://169.254.170.23/full",
+            AsyncContainerCredentialsResolver.ENV_VAR_AUTH_TOKEN_FILE: str(tmp_path),
+        },
+        clear=True,
+    ):
+        resolver = AsyncContainerCredentialsResolver(http_client)
+        with pytest.raises(SmithyIdentityError, match="Unable to read"):
+            await resolver.get_identity(properties={})
+
+    http_client.send.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "full_uri", ["http://127.0.0.1:99999/full", "http://127.0.0.1:abc/full"]
+)
+async def test_resolver_env_full_invalid_port(full_uri: str) -> None:
+    http_client = mock_http_client_response(
+        200, json.dumps(DEFAULT_RESPONSE_DATA).encode()
+    )
+
+    with patch.dict(
+        os.environ,
+        {AsyncContainerCredentialsResolver.ENV_VAR_FULL: full_uri},
+        clear=True,
+    ):
+        resolver = AsyncContainerCredentialsResolver(http_client)
+        with pytest.raises(SmithyIdentityError, match="has an invalid port"):
+            await resolver.get_identity(properties={})
+
+    http_client.send.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("body", "match"),
+    [
+        (b"[]", "must be a JSON object, got list"),
+        (b"null", "must be a JSON object, got NoneType"),
+        (b'"credentials"', "must be a JSON object, got str"),
+        (
+            json.dumps({**DEFAULT_RESPONSE_DATA, "Expiration": "tomorrow"}).encode(),
+            "Invalid Expiration 'tomorrow'",
+        ),
+    ],
+)
+async def test_resolver_invalid_credentials_document(body: bytes, match: str) -> None:
+    http_client = mock_http_client_response(200, body)
+
+    with patch.dict(
+        os.environ, {AsyncContainerCredentialsResolver.ENV_VAR: "/test"}, clear=True
+    ):
+        resolver = AsyncContainerCredentialsResolver(http_client)
+        with pytest.raises(SmithyIdentityError, match=match):
+            await resolver.get_identity(properties={})
+
+    # The response was received, so a malformed document is not retried.
+    assert http_client.send.call_count == 1

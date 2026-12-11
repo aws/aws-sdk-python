@@ -7,7 +7,7 @@ import json
 import os
 from collections.abc import Callable
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, cast
 from urllib.parse import urlparse
 
 from smithy_aws_core.identity import AWSCredentialsIdentity
@@ -103,8 +103,11 @@ def resolve_credentials(
         filename = os.environ[AUTH_TOKEN_FILE_ENV]
         try:
             auth_token: str = yield lambda: read_token(filename)
-        except (FileNotFoundError, PermissionError) as error:
-            raise SmithyIdentityError(f"Unable to open {filename}.") from error
+        except OSError as error:
+            raise SmithyIdentityError(
+                f"Unable to read {AUTH_TOKEN_FILE_ENV} file {filename}: "
+                f"{error.strerror or error}"
+            ) from error
         fields.set_field(_build_auth_field(auth_token))
     elif AUTH_TOKEN_ENV in os.environ:
         fields.set_field(_build_auth_field(os.environ[AUTH_TOKEN_ENV]))
@@ -122,10 +125,16 @@ def _resolve_uri() -> URI:
         )
     if FULL_URI_ENV in os.environ:
         parsed = urlparse(os.environ[FULL_URI_ENV])
+        try:
+            port = parsed.port
+        except ValueError as error:
+            raise SmithyIdentityError(
+                f"{FULL_URI_ENV} has an invalid port: {error}"
+            ) from error
         return URI(
             scheme=parsed.scheme,
             host=parsed.hostname or "",
-            port=parsed.port,
+            port=port,
             path=parsed.path,
             query=parsed.query or None,
         )
@@ -154,7 +163,13 @@ def _parse_document(status: int, body: bytes) -> dict[str, str]:
         ) from error
 
 
-def _parse_identity(document: dict[str, str]) -> AWSCredentialsIdentity:
+def _parse_identity(document: object) -> AWSCredentialsIdentity:
+    if not isinstance(document, dict):
+        raise SmithyIdentityError(
+            "Container credentials response must be a JSON object, "
+            f"got {type(document).__name__}"
+        )
+    document = cast(dict[str, Any], document)
     access_key_id = document.get("AccessKeyId")
     secret_access_key = document.get("SecretAccessKey")
     expiration = document.get("Expiration")
@@ -168,11 +183,20 @@ def _parse_identity(document: dict[str, str]) -> AWSCredentialsIdentity:
         session_token=document.get("Token"),
         # The identity converts the expiration to UTC, keeping any offset the
         # endpoint sent and treating a time without one as UTC.
-        expiration=(
-            datetime.fromisoformat(expiration) if isinstance(expiration, str) else None
-        ),
+        expiration=_parse_expiration(expiration),
         account_id=document.get("AccountId"),
     )
+
+
+def _parse_expiration(expiration: object) -> datetime | None:
+    if not isinstance(expiration, str):
+        return None
+    try:
+        return datetime.fromisoformat(expiration)
+    except ValueError:
+        raise SmithyIdentityError(
+            f"Invalid Expiration {expiration!r} in container credentials response"
+        ) from None
 
 
 def _validate_allowed_url(uri: URI) -> None:
