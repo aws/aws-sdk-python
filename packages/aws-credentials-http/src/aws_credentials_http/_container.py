@@ -151,16 +151,16 @@ def _build_auth_field(auth_token: str) -> Field:
 
 
 def _parse_document(status: int, body: bytes) -> dict[str, str]:
+    # The body may contain credentials, so keep it out of error messages and
+    # suppress chaining so it can't reach a traceback either.
     if status != 200:
-        raise SmithyIdentityError(
-            f"Container metadata service returned {status}: {body.decode('utf-8')}"
-        )
+        raise SmithyIdentityError(f"Container metadata service returned {status}")
     try:
         return json.loads(body.decode("utf-8"))
-    except Exception as error:
+    except (UnicodeDecodeError, json.JSONDecodeError):
         raise SmithyIdentityError(
-            f"Unable to parse JSON from container metadata: {body.decode('utf-8')}"
-        ) from error
+            "Unable to parse JSON from container metadata"
+        ) from None
 
 
 def _parse_identity(document: object) -> AWSCredentialsIdentity:

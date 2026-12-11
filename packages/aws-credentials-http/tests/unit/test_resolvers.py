@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import json
 import os
+import traceback
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -410,3 +411,34 @@ def test_resolver_invalid_credentials_document(body: bytes, match: str) -> None:
 
     # The response was received, so a malformed document is not retried.
     assert http_client.send.call_count == 1
+
+
+_LEAKED_SECRET = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+_SECRET_BODY = json.dumps(
+    {**DEFAULT_RESPONSE_DATA, "SecretAccessKey": _LEAKED_SECRET}
+).encode()
+
+
+@pytest.mark.parametrize(
+    ("status", "body"),
+    [
+        (200, _SECRET_BODY[:-10]),
+        (200, _SECRET_BODY + b"}"),
+        (500, _SECRET_BODY),
+        (200, b"\xff\xfe" + _SECRET_BODY),
+    ],
+)
+def test_resolver_error_does_not_expose_response_body(status: int, body: bytes) -> None:
+    http_client = mock_http_client_response(status, body)
+
+    with (
+        patch.dict(
+            os.environ, {ContainerCredentialsResolver.ENV_VAR: "/test"}, clear=True
+        ),
+        patch("aws_credentials_http._container._SLEEP_SECONDS", 0),
+    ):
+        resolver = ContainerCredentialsResolver(http_client)
+        with pytest.raises(SmithyIdentityError) as error:
+            resolver.get_identity(properties={})
+
+    assert _LEAKED_SECRET not in "".join(traceback.format_exception(error.value))
