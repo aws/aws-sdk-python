@@ -20,8 +20,8 @@ supported AWS services. Each service has its own package.
   models.
 - **Per-service packages.** Install only the clients your application uses.
 - **Generated types.** Each client and its data types are generated from the
-  service's Smithy model. Operations take keyword arguments and return typed
-  objects instead of dictionaries.
+  service's Smithy model. Operations take keyword arguments, a dictionary, or an
+  input model, and return models.
 - **Streaming support.** The asynchronous clients for streaming services
   support event streams and bidirectional streaming.
 
@@ -78,7 +78,7 @@ automatically. You do not need to pass a credential resolver or change the
 client code. The IAM Identity Center (SSO) credential provider and the login
 credentials provider are not yet supported.
 
-Use the [Amazon DynamoDB client](clients/dynamodb/index.md) to list up to ten
+Use the [Amazon DynamoDB client](clients/dynamodb/) to list up to ten
 tables in `us-east-1`:
 
 === "Sync"

@@ -1,5 +1,106 @@
 {% extends "base.html" %}
 
+{#- The theme leaves the client's name out of its index page's title. -#}
+{% block htmltitle %}
+  {% if config.extra.service and page.title == config.extra.service %}
+    <title>{{ config.extra.service }} - {{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{#-
+  Keep the reader's preferences under the hub, so they carry across sites. The
+  theme's extra.scope takes only an absolute path, so resolve the hub here.
+-#}
+{% block extrahead %}
+  {{ super() }}
+  <script>__md_scope = new URL({{ (base_url ~ "/" ~ config.extra.hub) | tojson }}, location)</script>
+{% endblock %}
+
+{#- Star the popular clients as soon as the sidebar is parsed, before the theme loads. -#}
+{% block site_nav %}
+  {{ super() }}
+  <script>
+    {
+      // By path, since the link to the current page has an empty href.
+      const hub = new URL({{ (base_url ~ "/" ~ config.extra.hub) | tojson }}, location);
+      const popular = {{ config.extra.popular | tojson }}.map(
+        (name) => new URL(`clients/${name}/`, hub).pathname,
+      );
+      const mark = '<span class="popular-mark" role="img" aria-label="Popular" title="Popular">★</span>';
+      for (const link of document.querySelectorAll(".md-sidebar--primary a.md-nav__link")) {
+        if (!link.hash && popular.includes(link.pathname)) {
+          link.querySelector(".md-ellipsis").insertAdjacentHTML("beforeend", mark);
+        }
+      }
+    }
+  </script>
+{% endblock %}
+
+{#-
+  - Each site searches only itself, so the search dialog's placeholder and a note
+    say what it covers. The dialog is in a shadow root, hence composedPath().
+  - On a client's site, the theme doesn't mark the client on pages outside the
+    sidebar, and makes Available Clients a toggle, since its page is on the hub.
+    Open and mark the client, scroll to it, and link the title to the hub.
+-#}
+{% block scripts %}
+  {{ super() }}
+  {% if config.extra.service %}
+    {% set search_note = "This search covers only the " ~ config.extra.service ~ " reference. To search another client, open it from Available Clients." %}
+  {% else %}
+    {% set search_note = "This search doesn't cover the client references. To search a client, open it from Available Clients." %}
+  {% endif %}
+  <script>
+    document.addEventListener("focusin", (event) => {
+      const [input] = event.composedPath();
+      if (!(input instanceof HTMLInputElement && input.role === "combobox")) return;
+      input.placeholder = {{ lang.t("search") | tojson }};
+      const root = input.getRootNode();
+      if (root.getElementById("search-note")) return;
+      const note = document.createElement("p");
+      note.id = "search-note";
+      note.textContent = {{ search_note | tojson }};
+      note.style.cssText = "margin: 0; padding: var(--space-2) 18px; font-size: 13px; color: rgb(var(--color-foreground) / var(--alpha-light)); border-bottom: 1px solid rgb(var(--color-foreground) / var(--alpha-lightest))";
+      root.querySelector('[role="listbox"]').parentElement.before(note);
+    });
+  </script>
+  {% if config.extra.service %}
+    <script>
+      // Resolved once, since instant navigation keeps this script across pages.
+      const root = new URL({{ (base_url ~ "/") | tojson }}, location);
+      document$.subscribe(() => {
+        const sidebar = document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap");
+        const home = root.pathname;
+        const link = [...(sidebar?.querySelectorAll("a.md-nav__link") ?? [])].find(
+          (a) => a.pathname === home,
+        );
+        if (!link) return;
+        link.classList.add("md-nav__link--active");
+        const label = sidebar.querySelector(
+          ".md-nav--primary > .md-nav__list > .md-nav__item--nested > label.md-nav__link",
+        );
+        if (label) {
+          document.getElementById(label.htmlFor).checked = true;
+          const title = document.createElement("a");
+          title.className = "md-nav__link";
+          title.href = new URL({{ (config.extra.hub ~ "clients/") | tojson }}, root).href;
+          title.append(label.querySelector(".md-ellipsis"));
+          const container = document.createElement("div");
+          container.className = "md-nav__link md-nav__container";
+          label.replaceWith(container);
+          container.append(title, label);
+        }
+        // After the theme sizes the sidebar, which can't scroll until then.
+        requestAnimationFrame(() => {
+          sidebar.scrollTo({ top: link.offsetTop - sidebar.offsetTop - sidebar.clientHeight / 2 });
+        });
+      });
+    </script>
+  {% endif %}
+{% endblock %}
+
 {% block announce %}
   <strong>Developer Preview:</strong>
   This SDK is for evaluation and testing only. APIs might change before general

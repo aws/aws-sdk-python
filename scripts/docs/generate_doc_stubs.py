@@ -3,7 +3,9 @@ Generate markdown API Reference stubs for AWS SDK for Python v4 clients.
 
 This script generates markdown stub files for a single client package.
 It uses griffe to analyze the Python source and outputs mkdocstrings directives
-for the client, operations, models (structures, unions, enums), and errors.
+for the client, operations, paginators, waiters, models, unions, enums, and
+errors. The client's index page covers installation, the clients, and their
+configuration, and links to a page per category, which lists its symbols.
 """
 
 import argparse
@@ -11,7 +13,7 @@ import logging
 import re
 import sys
 import tomllib
-from collections.abc import Sequence
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -41,10 +43,16 @@ logger = logging.getLogger("generate_doc_stubs")
 
 ENUM_BASE_CLASSES = ("StrEnum", "IntEnum")
 ERROR_BASE_CLASSES = ("ServiceError", "ModeledError")
-CLIENT_METHOD_NAMES = ("close",)
+# The only inherited methods the reference documents. The methods a client
+# declares are its operations, paginators, and waiters.
+INHERITED_CLIENT_METHODS = ("close",)
+# The packages generated clients build on. Loading them alongside a client shows
+# what its clients, configs, and errors inherit, such as close().
+BASE_PACKAGES = ("smithy_core", "smithy_http", "smithy_aws_core")
 # Paginator and waiter methods wrap an operation rather than being one, and their
-# sync and async return types differ by design. They are not documented yet.
-UNDOCUMENTED_METHOD_PREFIXES = ("paginate_", "wait_until_")
+# sync and async return types differ by design, so they have their own sections.
+PAGINATOR_PREFIX = "paginate_"
+WAITER_PREFIX = "wait_until_"
 
 # Content tab labels. Zensical links tabs that share a label, so a reader's
 # choice of mode carries across every page.
@@ -54,7 +62,7 @@ ASYNC_LABEL = "Async"
 # Badge and admonition title for operations that only the async client has.
 ASYNC_ONLY_LABEL = f"{ASYNC_LABEL} only"
 
-# Content tab labels for an operation's input, linked across pages like the modes.
+# Content tab labels for a model's two forms, linked across pages like the modes.
 DICTIONARY_LABEL = "Dictionary"
 MODEL_LABEL = "Model"
 
@@ -116,6 +124,25 @@ class OperationInfo:
 
 
 @dataclass
+class HelperInfo:
+    """Information about a paginator or waiter, a method that wraps an operation."""
+
+    name: str
+    module_path: str  # The asynchronous client's method
+    sync_module_path: str
+    operation: str  # The name of the operation it calls
+
+
+@dataclass
+class IndexSection:
+    """A section of a client's index page that lists one category of its symbols."""
+
+    title: str  # e.g. "Operations", which also names the heading's anchor
+    summary: str  # One sentence on what the category is
+    links: list[str]  # To the pages of its symbols, in order
+
+
+@dataclass
 class ClientMethodInfo:
     """Information about a non-operation client method."""
 
@@ -132,6 +159,19 @@ class ModelsInfo:
     unions: list[UnionInfo]
     enums: list[TypeInfo]
     errors: list[TypeInfo]
+
+    @property
+    def structure_pages(self) -> list[tuple[TypeInfo, TypeInfo | None]]:
+        """The structures, each with its dictionary form, one per page."""
+        return with_dictionaries(self.structures, self.dictionaries)
+
+    @property
+    def union_pages(self) -> list[tuple[UnionInfo, UnionInfo | None]]:
+        """The unions, each with its dictionary form, one per page."""
+        dictionaries = [u for u in self.unions if u.name.endswith("Dict")]
+        return with_dictionaries(
+            [u for u in self.unions if u not in dictionaries], dictionaries
+        )
 
 
 @dataclass
@@ -153,12 +193,49 @@ class ClientInfo:
     sync: ClientModeInfo
     async_: ClientModeInfo
     operations: list[OperationInfo]
+    paginators: list[HelperInfo]
+    waiters: list[HelperInfo]
     models: ModelsInfo
 
     @property
     def modes(self) -> list[ClientModeInfo]:
         """Both client modes, in content tab order."""
         return [self.sync, self.async_]
+
+
+def with_dictionaries[T: (TypeInfo, UnionInfo)](
+    items: list[T], dictionaries: list[T]
+) -> list[tuple[T, T | None]]:
+    """Pair each model or union with its dictionary form, which inputs accept.
+
+    A dictionary whose model is documented elsewhere, e.g. as an operation's
+    output, stands alone. The pairs are sorted by name.
+    """
+    by_name = {d.name: d for d in dictionaries}
+    pairs = [(item, by_name.pop(f"{item.name}Dict", None)) for item in items]
+    pairs.extend((dictionary, None) for dictionary in by_name.values())
+    return sorted(pairs, key=lambda pair: pair[0].name)
+
+
+def read_sdk_id(client_dir: Path) -> str | None:
+    """
+    Read the authoritative service name (Smithy sdkId) from a client package.
+
+    The generated schemas carry the ``aws.api#service`` trait's ``sdkId``
+    (e.g. "SNS"), so it keeps acronym casing that the package name does not.
+    Returns None if the file or value is absent, as in packages that aren't
+    service clients.
+    """
+    private_dir = client_dir / "_private"
+    for schemas in [
+        private_dir / "schemas.py",
+        *sorted(private_dir.glob("schemas_*.py")),
+    ]:
+        if schemas.is_file():
+            match = re.search(r'"sdkId":\s*"([^"]+)"', schemas.read_text())
+            if match:
+                return match.group(1)
+    return None
 
 
 class DocStubGenerator:
@@ -184,30 +261,9 @@ class DocStubGenerator:
         # casing, so "sns" becomes "Sns").
         self.service_name = (
             service_name
-            or self._sdk_id_from_package(client_dir)
+            or read_sdk_id(client_dir)
             or client_dir.name.replace("aws_sdk_", "").replace("_", " ").title()
         )
-
-    @staticmethod
-    def _sdk_id_from_package(client_dir: Path) -> str | None:
-        """
-        Read the authoritative service name (Smithy sdkId) from the package.
-
-        The generated schemas carry the ``aws.api#service`` trait's ``sdkId``
-        (e.g. "SNS"), the same field the sidebar navigation uses, so it keeps
-        acronym casing that the package name does not.
-        Returns None if the file or value is absent.
-        """
-        private_dir = client_dir / "_private"
-        for schemas in [
-            private_dir / "schemas.py",
-            *sorted(private_dir.glob("schemas_*.py")),
-        ]:
-            if schemas.is_file():
-                match = re.search(r'"sdkId":\s*"([^"]+)"', schemas.read_text())
-                if match:
-                    return match.group(1)
-        return None
 
     def generate(self) -> bool:
         """
@@ -229,7 +285,10 @@ class DocStubGenerator:
     def _analyze_client_package(self, package_name: str) -> ClientInfo:
         """Analyze a client package using griffe."""
         logger.info(f"Analyzing package: {package_name}")
-        package = griffe.load(package_name, search_paths=[self.client_dir.parent])
+        loader = griffe.GriffeLoader(search_paths=[self.client_dir.parent, *sys.path])
+        for base_package in BASE_PACKAGES:
+            loader.load(base_package)
+        package = loader.load(package_name)
 
         required = ("client", "config", "aio.client", "aio.config", "models")
         missing = [name for name in required if not self._has_module(package, name)]
@@ -253,13 +312,20 @@ class DocStubGenerator:
                 f"Operations missing from {async_class.name}: "
                 f"{', '.join(sorted(sync_operations))}"
             )
+        paginators = self._analyze_helpers(
+            sync_class, async_class, PAGINATOR_PREFIX, operations
+        )
+        waiters = self._analyze_helpers(
+            sync_class, async_class, WAITER_PREFIX, operations
+        )
         models = self._extract_models(package["models"], operations)
 
         logger.info(
-            f"Analyzed {async_class.name}: "
+            f"Analyzed {sync_class.name} and {async_class.name}: "
             f"{len(async_mode.client_methods)} client methods, "
             f"{len(operations)} operations "
             f"({sum(op.sync_module_path is None for op in operations)} async only), "
+            f"{len(paginators)} paginators, {len(waiters)} waiters, "
             f"{len(models.structures)} structures, {len(models.errors)} errors, "
             f"{len(models.dictionaries)} dictionaries, "
             f"{len(models.unions)} unions, {len(models.enums)} enums"
@@ -270,6 +336,8 @@ class DocStubGenerator:
             sync=sync_mode,
             async_=async_mode,
             operations=operations,
+            paginators=paginators,
+            waiters=waiters,
             models=models,
         )
 
@@ -322,26 +390,83 @@ class DocStubGenerator:
                 return cls
         return None
 
+    def _declared_methods(self, client_class: Class) -> list[Function]:
+        """Return the methods a client declares, rather than inherits."""
+        return [m for m in client_class.functions.values() if not m.inherited]
+
     def _operation_methods(self, client_class: Class) -> list[Function]:
         """Return the client methods that are service operations."""
         return [
             op
-            for op in client_class.functions.values()
+            for op in self._declared_methods(client_class)
             if not (
                 op.is_private
                 or op.is_init_method
                 or op.is_special
-                or op.name in CLIENT_METHOD_NAMES
-                or op.name.startswith(UNDOCUMENTED_METHOD_PREFIXES)
+                or op.name.startswith((PAGINATOR_PREFIX, WAITER_PREFIX))
             )
         ]
 
+    def _analyze_helpers(
+        self,
+        sync_class: Class,
+        async_class: Class,
+        prefix: str,
+        operations: list[OperationInfo],
+    ) -> list[HelperInfo]:
+        """Pair each paginator or waiter across modes with the operation it calls.
+
+        Their return types differ by mode (e.g. Paginator and AsyncPaginator), so
+        unlike operations only their names must match. Each takes its operation's
+        input, which identifies the operation.
+        """
+
+        def helpers(client_class: Class) -> dict[str, Function]:
+            return {
+                method.name: method
+                for method in self._declared_methods(client_class)
+                if method.name.startswith(prefix)
+            }
+
+        sync_helpers, async_helpers = helpers(sync_class), helpers(async_class)
+        if mismatched := sync_helpers.keys() ^ async_helpers.keys():
+            raise ValueError(
+                f"{prefix}* methods differ between {sync_class.name} and "
+                f"{async_class.name}: {', '.join(sorted(mismatched))}"
+            )
+
+        by_input: dict[str, list[str]] = {}
+        for op in operations:
+            by_input.setdefault(op.input.name, []).append(op.name)
+        result = []
+        for name, method in async_helpers.items():
+            input_info, _ = self._input_types(method)
+            matches = by_input.get(input_info.name, [])
+            if len(matches) != 1:
+                raise ValueError(
+                    f"'{name}': expected one operation that takes "
+                    f"{input_info.name}, found {len(matches)}"
+                )
+            result.append(
+                HelperInfo(
+                    name=name,
+                    module_path=method.path,
+                    sync_module_path=sync_helpers[name].path,
+                    operation=matches[0],
+                )
+            )
+        return result
+
     def _extract_client_methods(self, client_class: Class) -> list[ClientMethodInfo]:
-        """Extract public client methods that are not service operations."""
+        """Extract the methods in INHERITED_CLIENT_METHODS."""
+        methods = client_class.functions
+        if missing := [n for n in INHERITED_CLIENT_METHODS if n not in methods]:
+            raise ValueError(
+                f"{client_class.name} doesn't inherit {', '.join(missing)}"
+            )
         return [
-            ClientMethodInfo(name=method.name, module_path=method.path)
-            for method in client_class.functions.values()
-            if not method.is_private and method.name in CLIENT_METHOD_NAMES
+            ClientMethodInfo(name=name, module_path=methods[name].path)
+            for name in INHERITED_CLIENT_METHODS
         ]
 
     def _analyze_operation(
@@ -504,17 +629,19 @@ class DocStubGenerator:
                         members=self._extract_union_members(target, models_module),
                     )
                 )
-            elif self._is_enum(target):
-                enums.append(TypeInfo(name=member.name, module_path=member.path))
+                continue
+            info = TypeInfo(name=member.name, module_path=member.path)
+            if self._is_enum(target):
+                enums.append(info)
             elif self._is_error(target):
-                errors.append(TypeInfo(name=member.name, module_path=member.path))
+                errors.append(info)
             elif isinstance(target, Class) and any(
                 isinstance(base, Expr) and base.canonical_name == "TypedDict"
                 for base in target.bases
             ):
-                dictionaries.append(TypeInfo(name=member.name, module_path=member.path))
+                dictionaries.append(info)
             elif target.is_class:
-                structures.append(TypeInfo(name=member.name, module_path=member.path))
+                structures.append(info)
 
         def standalone(items: list[TypeInfo]) -> list[TypeInfo]:
             return [
@@ -605,26 +732,25 @@ class DocStubGenerator:
         try:
             self._generate_index(client_info)
             self._generate_operation_stubs(client_info.operations)
+            self._generate_helper_stubs(client_info.paginators, "Paginators")
+            self._generate_helper_stubs(client_info.waiters, "Waiters")
+            self._generate_structure_stubs(client_info.models)
             self._generate_type_stubs(
-                client_info.models.structures, "structures", "Structure Class"
+                client_info.models.errors, "Errors", "Error Class"
             )
-            self._generate_type_stubs(
-                client_info.models.dictionaries, "dictionaries", "Dictionary Type"
-            )
-            self._generate_type_stubs(
-                client_info.models.errors, "errors", "Error Class"
-            )
-            self._generate_type_stubs(
-                client_info.models.enums, "enums", "Enum Class", members=True
-            )
-            self._generate_union_stubs(client_info.models.unions)
+            self._generate_type_stubs(client_info.models.enums, "Enums", "Enum Class")
+            self._generate_union_stubs(client_info.models)
         except OSError as e:
             logger.error(f"Failed to write documentation files: {e}")
             return False
         return True
 
     def _generate_index(self, client_info: ClientInfo) -> None:
-        """Generate the main index.md file."""
+        """Generate the client's index page.
+
+        It covers installation, the clients, and their configuration, then lists
+        each category of symbols in a section of its own.
+        """
         sync, async_ = client_info.sync, client_info.async_
         distribution = client_info.package_name.replace("_", "-")
         lines = [
@@ -660,21 +786,6 @@ class DocStubGenerator:
                 {mode.label: self._client_tab(mode) for mode in client_info.modes}
             )
         )
-
-        # Operations section
-        if client_info.operations:
-            lines.append("## Operations")
-            lines.append("")
-            for op in sorted(client_info.operations, key=lambda x: x.name):
-                badge = (
-                    ""
-                    if op.sync_module_path
-                    else f' <span class="mode-badge">{ASYNC_ONLY_LABEL}</span>'
-                )
-                lines.append(f"- [`{op.name}`](operations/{op.name}.md){badge}")
-            lines.append("")
-
-        # Configuration section
         lines.extend(
             [
                 "## Configuration",
@@ -685,23 +796,9 @@ class DocStubGenerator:
             ]
         )
 
-        models = client_info.models
-
-        # Model sections
-        sections: list[tuple[str, str, Sequence[TypeInfo | UnionInfo]]] = [
-            ("Structures", "structures", models.structures),
-            ("Dictionaries", "dictionaries", models.dictionaries),
-            ("Errors", "errors", models.errors),
-            ("Unions", "unions", models.unions),
-            ("Enums", "enums", models.enums),
-        ]
-        for title, folder, items in sections:
-            if items:
-                lines.append("")
-                lines.append(f"## {title}")
-                lines.append("")
-                for item in sorted(items, key=lambda x: x.name):
-                    lines.append(f"- [`{item.name}`]({folder}/{item.name}.md)")
+        for section in self._index_sections(client_info):
+            lines.extend(["", f"## {section.title}", "", section.summary, ""])
+            lines.extend(f"- {link}" for link in section.links)
 
         output_path = self.output_dir / "index.md"
         output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -710,23 +807,70 @@ class DocStubGenerator:
 
         logger.info("Wrote client index file")
 
+    def _index_sections(self, client_info: ClientInfo) -> list[IndexSection]:
+        """Return the index page's sections of the categories that have symbols.
+
+        Each section links its symbols' pages, sorted by name. A dictionary form
+        is on its model's page, so only the model is listed.
+        """
+
+        def link(title: str, name: str) -> str:
+            return f"[`{name}`]({title.lower()}/{name}.md)"
+
+        badge = f' <span class="mode-badge">{ASYNC_ONLY_LABEL}</span>'
+        sections = [
+            IndexSection(
+                "Operations",
+                f"Operations are the requests you send to {self.service_name}.",
+                [
+                    link("Operations", op.name) + ("" if op.sync_module_path else badge)
+                    for op in sorted(client_info.operations, key=lambda op: op.name)
+                ],
+            )
+        ]
+        models = client_info.models
+        for title, summary, names in [
+            (
+                "Paginators",
+                "Paginators iterate the pages of an operation's results.",
+                [paginator.name for paginator in client_info.paginators],
+            ),
+            (
+                "Waiters",
+                "Waiters call an operation until a resource reaches a given state.",
+                [waiter.name for waiter in client_info.waiters],
+            ),
+            (
+                "Structures",
+                "Structures are the models inside operation inputs and outputs.",
+                [model.name for model, _ in models.structure_pages],
+            ),
+            (
+                "Errors",
+                "Errors are the exceptions raised for errors the service returns.",
+                [error.name for error in models.errors],
+            ),
+            (
+                "Unions",
+                "Unions hold exactly one of several member types.",
+                [union.name for union, _ in models.union_pages],
+            ),
+            (
+                "Enums",
+                "Enums are fixed sets of named values.",
+                [enum.name for enum in models.enums],
+            ),
+        ]:
+            links = [link(title, name) for name in sorted(names)]
+            sections.append(IndexSection(title, summary, links))
+        return [section for section in sections if section.links]
+
     def _generate_operation_stubs(self, operations: list[OperationInfo]) -> None:
         """Generate operation documentation files."""
         for op in operations:
             lines = [f"# {op.name}", "", "## Operation", ""]
             if op.sync_module_path:
-                lines.extend(
-                    self._tabs(
-                        {
-                            SYNC_LABEL: self._mkdocs_directive(
-                                op.sync_module_path, toc_label=SYNC_LABEL
-                            ),
-                            ASYNC_LABEL: self._mkdocs_directive(
-                                op.module_path, toc_label=ASYNC_LABEL
-                            ),
-                        }
-                    )
-                )
+                lines.extend(self._mode_tabs(op.sync_module_path, op.module_path))
             else:
                 lines.extend(
                     [
@@ -807,18 +951,33 @@ class DocStubGenerator:
             else:
                 lines.extend(self._mkdocs_directive(op.output.module_path))
 
-            output_path = self.output_dir / "operations" / f"{op.name}.md"
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            output_path.write_text(self._breadcrumb("Operations") + "\n".join(lines))
+            self._write_page("Operations", op.name, lines)
 
         logger.info(f"Wrote {len(operations)} operation file(s)")
+
+    def _generate_helper_stubs(self, helpers: list[HelperInfo], title: str) -> None:
+        """Generate paginator or waiter documentation files."""
+        for helper in helpers:
+            operation = f"[`{helper.operation}`](../operations/{helper.operation}.md)"
+            lines = [
+                f"# {helper.name}",
+                "",
+                # The section is singular, e.g. "Paginator" on a paginator's page.
+                f"## {title.removesuffix('s')}",
+                "",
+                f"Takes the same input as {operation}.",
+                "",
+                *self._mode_tabs(helper.sync_module_path, helper.module_path),
+            ]
+            self._write_page(title, helper.name, lines)
+
+        logger.info(f"Wrote {len(helpers)} {title.lower()} file(s)")
 
     def _generate_type_stubs(
         self,
         items: list[TypeInfo],
-        category: str,
+        title: str,
         section_title: str,
-        members: bool | None = None,
     ) -> None:
         """Generate documentation files for a category of types."""
         for item in items:
@@ -826,40 +985,83 @@ class DocStubGenerator:
                 f"# {item.name}",
                 "",
                 f"## {section_title}",
-                *self._mkdocs_directive(item.module_path, members=members),
+                *self._mkdocs_directive(item.module_path),
             ]
+            self._write_page(title, item.name, lines)
 
-            output_path = self.output_dir / category / f"{item.name}.md"
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            output_path.write_text(
-                self._breadcrumb(category.title()) + "\n".join(lines)
+        logger.info(f"Wrote {len(items)} {title.lower()} file(s)")
+
+    def _generate_structure_stubs(self, models: ModelsInfo) -> None:
+        """Generate a page per structure, with its dictionary form if it has one."""
+
+        def directive(form: TypeInfo, label: str | None) -> list[str]:
+            return self._mkdocs_directive(
+                form.module_path, heading_level=2, toc_label=label
             )
 
-        logger.info(f"Wrote {len(items)} {category} file(s)")
+        pages = models.structure_pages
+        for model, dictionary in pages:
+            lines = [f"# {model.name}", ""]
+            if dictionary:
+                lines.extend(
+                    [
+                        "In an operation's input, pass this as a dictionary or a model "
+                        "object. Both have the same fields. In an output, it's always a "
+                        "model object.",
+                        "",
+                    ]
+                )
+            lines.extend(self._forms(model, dictionary, directive))
+            self._write_page("Structures", model.name, lines)
 
-    def _generate_union_stubs(self, unions: list[UnionInfo]) -> None:
-        """Generate union documentation files."""
-        for union in unions:
-            lines = [
-                f"# {union.name}",
-                "",
-                "## Union Type",
-                *self._mkdocs_directive(union.module_path),
-                "",
-            ]
+        logger.info(f"Wrote {len(pages)} structure file(s)")
 
-            # Add union members
-            if union.members:
-                lines.append("## Union Member Types")
-                for member in union.members:
+    def _generate_union_stubs(self, models: ModelsInfo) -> None:
+        """Generate a page per union, with its dictionary form if it has one."""
+
+        def directive(form: UnionInfo, _label: str | None) -> list[str]:
+            return self._mkdocs_directive(form.module_path)
+
+        def members(form: UnionInfo, _label: str | None) -> list[str]:
+            lines = []
+            for member in form.members:
+                if lines:
                     lines.append("")
-                    lines.extend(self._mkdocs_directive(member.module_path))
+                lines.extend(self._mkdocs_directive(member.module_path))
+            return lines
 
-            output_path = self.output_dir / "unions" / f"{union.name}.md"
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            output_path.write_text(self._breadcrumb("Unions") + "\n".join(lines))
+        pages = models.union_pages
+        for union, dictionary in pages:
+            lines = [f"# {union.name}", ""]
+            if dictionary:
+                lines.extend(
+                    [
+                        "In an operation's input, pass this as a dictionary or a model "
+                        "object. Either sets exactly one member. In an output, it's "
+                        "always a model object.",
+                        "",
+                    ]
+                )
+            lines.extend(
+                ["## Union Type", "", *self._forms(union, dictionary, directive), ""]
+            )
+            if union.members:
+                lines.extend(
+                    [
+                        "## Union Member Types",
+                        "",
+                        *self._forms(union, dictionary, members),
+                    ]
+                )
+            self._write_page("Unions", union.name, lines)
 
-        logger.info(f"Wrote {len(unions)} union file(s)")
+        logger.info(f"Wrote {len(pages)} union file(s)")
+
+    def _write_page(self, title: str, name: str, lines: list[str]) -> None:
+        """Write a symbol's page to its category's folder, below a breadcrumb."""
+        path = self.output_dir / title.lower() / f"{name}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(self._breadcrumb(title) + "\n".join(lines))
 
     def _bidirectional_streaming_setup(
         self, client_info: ClientInfo, distribution: str
@@ -946,11 +1148,39 @@ class DocStubGenerator:
             lines.append("")
         return lines
 
+    def _mode_tabs(self, sync_path: str, async_path: str) -> list[str]:
+        """Generate a method's Sync and Async tabs, one per client."""
+        return self._tabs(
+            {
+                SYNC_LABEL: self._mkdocs_directive(sync_path, toc_label=SYNC_LABEL),
+                ASYNC_LABEL: self._mkdocs_directive(async_path, toc_label=ASYNC_LABEL),
+            }
+        )
+
+    def _forms[T: (TypeInfo, UnionInfo)](
+        self,
+        model: T,
+        dictionary: T | None,
+        render: Callable[[T, str | None], list[str]],
+    ) -> list[str]:
+        """Render a model, or its Dictionary and Model tabs if it has both forms.
+
+        render() gets each form and its tab's label, or None without tabs.
+        """
+        if dictionary is None:
+            return render(model, None)
+        return self._tabs(
+            {
+                DICTIONARY_LABEL: render(dictionary, DICTIONARY_LABEL),
+                MODEL_LABEL: render(model, MODEL_LABEL),
+            }
+        )
+
     def _mkdocs_directive(
         self,
         module_path: str,
         heading_level: int = 3,
-        members: bool | None = None,
+        members: bool = True,
         merge_init_into_class: bool = False,
         ignore_init_summary: bool = False,
         toc_label: str | None = None,
@@ -960,7 +1190,7 @@ class DocStubGenerator:
         Args:
             module_path: The Python module path for the directive.
             heading_level: The heading level for rendered documentation.
-            members: Whether to show members (None omits the option).
+            members: Whether to show members.
             merge_init_into_class: Whether to merge __init__ docstring into class docs.
             ignore_init_summary: Whether to ignore init summary in docstrings.
             toc_label: The object's label in the page's table of contents
@@ -974,8 +1204,10 @@ class DocStubGenerator:
             "    options:",
             f"        heading_level: {heading_level}",
         ]
-        if members is not None:
-            lines.append(f"        members: {'true' if members else 'false'}")
+        if not members:
+            lines.append("        members: false")
+            # Or it still lists every inherited member, private ones included.
+            lines.append("        inherited_members: false")
         if merge_init_into_class:
             lines.append("        merge_init_into_class: true")
         if toc_label:
