@@ -89,6 +89,22 @@ class StreamType(Enum):
         }
         return descriptions[self]
 
+    @property
+    def sync_name(self) -> str | None:
+        """Return the sync client's type for this stream, or None if it has none."""
+        return "OutputEventStream" if self is StreamType.OUTPUT else None
+
+    @property
+    def dual_description(self) -> str:
+        """Return a description for an operation that both clients have."""
+        if self is not StreamType.OUTPUT:
+            raise ValueError(f"Only the asynchronous client supports {self.value}")
+        return (
+            "an `OutputEventStream` on the synchronous client and an "
+            "`AsyncOutputEventStream` on the asynchronous client, for "
+            "server-to-client streaming"
+        )
+
 
 @dataclass
 class TypeInfo:
@@ -300,8 +316,8 @@ class DocStubGenerator:
         sync_mode, sync_class = self._analyze_mode(package, "", SYNC_LABEL)
         async_mode, async_class = self._analyze_mode(package, "aio.", ASYNC_LABEL)
 
-        # Event streams are only available on the async client, so its
-        # operations are a superset of the sync client's.
+        # Some event stream operations are only available on the async client,
+        # so its operations are a superset of the sync client's.
         sync_operations = {op.name: op for op in self._operation_methods(sync_class)}
         operations = [
             self._analyze_operation(op, sync_operations.pop(op.name, None))
@@ -479,6 +495,9 @@ class DocStubGenerator:
 
         input_info, input_dicts = self._input_types(operation)
         returns = self._get_expr(operation.returns, f"'{operation.name}' return type")
+        output_type = returns.canonical_name
+        stream_type_map = {s.value: s for s in StreamType}
+        stream_type = stream_type_map.get(output_type)
         async_only_input_dicts = []
         if sync_operation:
             # The page documents one input and output for both clients, so the
@@ -494,17 +513,15 @@ class DocStubGenerator:
             sync_returns = self._get_expr(
                 sync_operation.returns, f"'{operation.name}' return type"
             )
-            if sync_returns.canonical_path != returns.canonical_path:
+            if not self._returns_match(
+                returns, sync_returns, stream_type, f"'{operation.name}' return type"
+            ):
                 raise ValueError(
                     f"'{operation.name}': sync and async return types differ"
                 )
             async_only_input_dicts = [d for d in input_dicts if d not in sync_dicts]
 
-        output_type = returns.canonical_name
-        stream_type_map = {s.value: s for s in StreamType}
-
-        if output_type in stream_type_map:
-            stream_type = stream_type_map[output_type]
+        if stream_type:
             stream_args = self._get_subscript_elements(
                 returns, f"'{operation.name}' stream type"
             )
@@ -534,6 +551,31 @@ class DocStubGenerator:
             event_input_type=event_input_type,
             event_output_type=event_output_type,
         )
+
+    def _returns_match(
+        self,
+        returns: Expr,
+        sync_returns: Expr,
+        stream_type: StreamType | None,
+        context: str,
+    ) -> bool:
+        """Return whether a sync operation returns what its async counterpart does.
+
+        A sync output event stream operation returns the sync twin of the async
+        stream type, with the same type arguments.
+        """
+        if not (stream_type and stream_type.sync_name):
+            return sync_returns.canonical_path == returns.canonical_path
+        if sync_returns.canonical_name != stream_type.sync_name:
+            return False
+        paths = [
+            e.canonical_path for e in self._get_subscript_elements(returns, context)
+        ]
+        sync_paths = [
+            e.canonical_path
+            for e in self._get_subscript_elements(sync_returns, context)
+        ]
+        return sync_paths == paths
 
     def _input_types(self, operation: Function) -> tuple[TypeInfo, list[TypeInfo]]:
         """Return an operation's input model and the dictionaries it accepts."""
@@ -775,7 +817,7 @@ class DocStubGenerator:
         if any(op.sync_module_path is None for op in client_info.operations):
             lines.extend(
                 [
-                    "Operations that use event streams are available only on "
+                    "Some operations that use event streams are available only on "
                     f"`{async_.client.name}`. They are marked **{ASYNC_ONLY_LABEL}** "
                     "under [Operations](#operations).",
                     "",
@@ -876,8 +918,8 @@ class DocStubGenerator:
                     [
                         f'!!! info "{ASYNC_ONLY_LABEL}"',
                         "",
-                        "    This operation uses an event stream, so only the "
-                        "asynchronous client supports it.",
+                        "    Only the asynchronous client supports this operation's "
+                        "event stream.",
                         "",
                         *self._mkdocs_directive(op.module_path, toc_label=ASYNC_LABEL),
                         "",
@@ -913,9 +955,14 @@ class DocStubGenerator:
             lines.extend(["", "## Output", ""])
 
             if op.stream_type:
+                description = (
+                    op.stream_type.dual_description
+                    if op.sync_module_path
+                    else op.stream_type.description
+                )
                 lines.extend(
                     [
-                        f"This operation returns {op.stream_type.description}.",
+                        f"This operation returns {description}.",
                         "",
                         "### Event Stream Structure",
                         "",

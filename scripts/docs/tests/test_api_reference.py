@@ -70,6 +70,8 @@ def write_client_package(root: Path, sync_client: str, async_client: str) -> Pat
         "class PingOutput: ...\n"
         "@dataclass\n"
         "class OtherOutput: ...\n"
+        "class PingEvent: ...\n"
+        "class OtherEvent: ...\n"
     )
     config = (
         "from collections.abc import Callable\n"
@@ -79,15 +81,20 @@ def write_client_package(root: Path, sync_client: str, async_client: str) -> Pat
     )
     (package / "config.py").write_text(config.format(prefix=""))
     (package / "aio" / "config.py").write_text(config.format(prefix="Async"))
-    models = "PingInput, PingInputDict, OtherInputDict, PingOutput, OtherOutput"
+    models = (
+        "PingInput, PingInputDict, OtherInputDict, PingOutput, OtherOutput, "
+        "PingEvent, OtherEvent"
+    )
     # Like generated clients, they inherit from smithy's base clients.
     (package / "client.py").write_text(
         "from smithy_aws_core.client import AwsClient\n"
+        "from smithy_core.eventstream import OutputEventStream\n"
         f"from .models import {models}\n"
         f"class FakeClient(AwsClient[object]):\n{sync_client}"
     )
     (package / "aio" / "client.py").write_text(
         "from smithy_aws_core.aio.client import AsyncAwsClient\n"
+        "from smithy_core.aio.eventstream import AsyncOutputEventStream\n"
         f"from ..models import {models}\n"
         f"class AsyncFakeClient(AsyncAwsClient[object]):\n{async_client}"
     )
@@ -380,6 +387,58 @@ def test_matching_sync_operation_is_documented(tmp_path: Path) -> None:
     assert operation.sync_module_path == "aws_sdk_fake.client.FakeClient.ping"
     assert operation.module_path == "aws_sdk_fake.aio.client.AsyncFakeClient.ping"
     assert operation.async_only_input_dicts == []
+
+
+ASYNC_PING_STREAM = (
+    "    async def ping(self, input: PingInput | PingInputDict) "
+    "-> AsyncOutputEventStream[PingEvent, PingOutput]: ...\n"
+)
+
+
+def test_sync_output_stream_operation_is_documented(tmp_path: Path) -> None:
+    sync_ping = (
+        "    def ping(self, input: PingInput | PingInputDict) "
+        "-> OutputEventStream[PingEvent, PingOutput]: ...\n"
+    )
+    package = write_client_package(tmp_path, sync_ping, ASYNC_PING_STREAM)
+    generator = DocStubGenerator(package, tmp_path / "docs")
+    client = generator._analyze_client_package(package.name)
+    [operation] = client.operations
+    assert operation.sync_module_path == "aws_sdk_fake.client.FakeClient.ping"
+    assert operation.stream_type is StreamType.OUTPUT
+    assert operation.event_output_type == "PingEvent"
+    assert operation.output.name == "PingOutput"
+
+    generator._generate_operation_stubs([operation])
+    page = (tmp_path / "docs" / "operations" / "ping.md").read_text()
+    assert '=== "Sync"' in page
+    assert "Async only" not in page
+    assert (
+        "This operation returns an `OutputEventStream` on the synchronous client "
+        "and an `AsyncOutputEventStream` on the asynchronous client, for "
+        "server-to-client streaming."
+    ) in page
+
+
+@pytest.mark.parametrize(
+    "sync_returns",
+    [
+        "OutputEventStream[OtherEvent, PingOutput]",
+        "OutputEventStream[PingEvent, OtherOutput]",
+        "AsyncOutputEventStream[PingEvent, PingOutput]",
+        "PingOutput",
+    ],
+)
+def test_sync_output_streams_must_match_their_async_counterparts(
+    tmp_path: Path, sync_returns: str
+) -> None:
+    sync_ping = (
+        f"    def ping(self, input: PingInput | PingInputDict) -> {sync_returns}: ...\n"
+    )
+    package = write_client_package(tmp_path, sync_ping, ASYNC_PING_STREAM)
+    generator = DocStubGenerator(package, tmp_path / "docs")
+    with pytest.raises(ValueError, match="sync and async return types differ"):
+        generator._analyze_client_package(package.name)
 
 
 def test_partitioned_models_keep_public_paths_and_complete_links(
