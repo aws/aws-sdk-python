@@ -26,7 +26,9 @@ unless a higher-precedence source resolves credentials first, it will:
   optionally names the session. This is skipped when a profile is selected
   explicitly.
 - assume the role configured in the active profile
-  (`role_arn`/`source_profile`/`credential_source`).
+  (`role_arn`/`source_profile`/`credential_source`). A `source_profile` can hold
+  static keys, assume another role, or, when `aws-credentials-sso` is installed,
+  be an IAM Identity Center (SSO) profile.
 - assume a role with web identity configured in the active profile
   (`web_identity_token_file`/`role_arn`/`role_session_name`).
 
