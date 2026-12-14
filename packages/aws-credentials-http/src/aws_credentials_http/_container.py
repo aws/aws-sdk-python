@@ -155,7 +155,7 @@ def _parse_document(status: int, body: bytes) -> Any:
         raise SmithyIdentityError(f"Container metadata service returned {status}")
     try:
         return json.loads(body.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError):
+    except Exception:
         raise SmithyIdentityError(
             "Unable to parse JSON from container metadata"
         ) from None
