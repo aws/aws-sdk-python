@@ -382,6 +382,36 @@ def test_matching_sync_operation_is_documented(tmp_path: Path) -> None:
     assert operation.async_only_input_dicts == []
 
 
+def test_union_with_aliased_typing_union_is_documented(tmp_path: Path) -> None:
+    """A model named Union makes the generated stubs import typing.Union as _Union."""
+    sync_ping = (
+        "    def ping(self, input: PingInput | PingInputDict) -> PingOutput: ...\n"
+    )
+    package = write_client_package(tmp_path, sync_ping, ASYNC_PING)
+    models = package / "models.py"
+    models.write_text(
+        models.read_text().replace(
+            "from typing import TypedDict\n",
+            "from typing import TypedDict, Union as _Union\n",
+        )
+        + "@dataclass\n"
+        "class ChoiceA: ...\n"
+        "@dataclass\n"
+        "class ChoiceB: ...\n"
+        "Choice = _Union[ChoiceA | ChoiceB]\n"
+        "@dataclass\n"
+        "class Union: ...\n"
+    )
+    generator = DocStubGenerator(package, tmp_path / "docs")
+    client = generator._analyze_client_package(package.name)
+    [union] = client.models.unions
+    assert union.name == "Choice"
+    assert [member.name for member in union.members] == ["ChoiceA", "ChoiceB"]
+    structures = {model.name for model in client.models.structures}
+    assert "Union" in structures
+    assert not structures & {"ChoiceA", "ChoiceB"}
+
+
 def test_partitioned_models_keep_public_paths_and_complete_links(
     tmp_path: Path,
 ) -> None:
