@@ -2,7 +2,7 @@
 #  SPDX-License-Identifier: Apache-2.0
 
 # pyright: reportPrivateUsage=false
-from collections.abc import Callable, Mapping
+from collections.abc import Awaitable, Callable, Mapping
 from datetime import UTC, datetime, timedelta
 from unittest.mock import AsyncMock, patch
 
@@ -34,6 +34,7 @@ ASSUMED_ROLE_ARN = "arn:aws:sts::123456789012:assumed-role/MyRole/session"
 ACCESS_KEY_ID = "test-access-key"
 SECRET_ACCESS_KEY = "test-secret-key"
 SESSION_TOKEN = "test-session-token"
+SERIAL_NUMBER = "arn:aws:iam::123456789012:mfa/user"
 
 
 class _FakeProvider:
@@ -209,6 +210,97 @@ async def test_assume_role_request_forwards_duration_seconds() -> None:
 
     request = sts_client.assume_role.call_args.args[0]
     assert request.duration_seconds == 3600
+
+
+async def test_assume_role_request_forwards_mfa() -> None:
+    token_code_provider = AsyncMock(return_value="123456")
+    resolver = AsyncAssumeRoleCredentialsResolver(
+        source_resolver=AsyncMock(),
+        role_arn=ROLE_ARN,
+        serial_number=SERIAL_NUMBER,
+        token_code_provider=token_code_provider,
+    )
+    sts_client = _mock_sts_client(resolver, _valid_output())
+
+    await resolver.get_identity(properties={})
+
+    token_code_provider.assert_awaited_once_with(SERIAL_NUMBER)
+    request = sts_client.assume_role.call_args.args[0]
+    assert request.serial_number == SERIAL_NUMBER
+    assert request.token_code == "123456"
+
+
+async def test_assume_role_request_without_mfa() -> None:
+    resolver = AsyncAssumeRoleCredentialsResolver(
+        source_resolver=AsyncMock(), role_arn=ROLE_ARN
+    )
+    sts_client = _mock_sts_client(resolver, _valid_output())
+
+    await resolver.get_identity(properties={})
+
+    request = sts_client.assume_role.call_args.args[0]
+    assert request.serial_number is None
+    assert request.token_code is None
+
+
+async def test_token_code_requested_for_each_refresh() -> None:
+    token_code_provider = AsyncMock(side_effect=["111111", "222222"])
+    resolver = AsyncAssumeRoleCredentialsResolver(
+        source_resolver=AsyncMock(),
+        role_arn=ROLE_ARN,
+        serial_number=SERIAL_NUMBER,
+        token_code_provider=token_code_provider,
+    )
+    sts_client = _mock_sts_client(
+        resolver,
+        _valid_output(expiration=_past_expiry()),
+        _valid_output(),
+    )
+
+    await resolver.get_identity(properties={})
+    await resolver.get_identity(properties={})
+
+    # A refresh requests a new code.
+    first, second = sts_client.assume_role.call_args_list
+    assert first.args[0].token_code == "111111"
+    assert second.args[0].token_code == "222222"
+
+
+async def test_token_code_not_requested_for_cached_credentials() -> None:
+    token_code_provider = AsyncMock(return_value="123456")
+    resolver = AsyncAssumeRoleCredentialsResolver(
+        source_resolver=AsyncMock(),
+        role_arn=ROLE_ARN,
+        serial_number=SERIAL_NUMBER,
+        token_code_provider=token_code_provider,
+    )
+    _mock_sts_client(resolver, _valid_output())
+
+    await resolver.get_identity(properties={})
+    await resolver.get_identity(properties={})
+
+    token_code_provider.assert_awaited_once_with(SERIAL_NUMBER)
+
+
+@pytest.mark.parametrize(
+    ("serial_number", "token_code_provider", "message"),
+    [
+        (SERIAL_NUMBER, None, "token_code_provider isn't"),
+        (None, AsyncMock(return_value="123456"), "serial_number isn't"),
+    ],
+)
+def test_mfa_requires_serial_number_and_token_code_provider(
+    serial_number: str | None,
+    token_code_provider: Callable[[str], Awaitable[str]] | None,
+    message: str,
+) -> None:
+    with pytest.raises(AssumeRoleConfigurationError, match=message):
+        AsyncAssumeRoleCredentialsResolver(
+            source_resolver=AsyncMock(),
+            role_arn=ROLE_ARN,
+            serial_number=serial_number,
+            token_code_provider=token_code_provider,
+        )
 
 
 async def test_role_session_name_generated_when_unset() -> None:
@@ -442,6 +534,133 @@ async def test_nested_source_profile_role_chain(
     assert isinstance(inner, AsyncAssumeRoleCredentialsResolver)
     assert inner._role_arn == SOURCE_ROLE_ARN
     assert isinstance(inner._source_resolver, AsyncStaticCredentialsResolver)
+
+
+async def test_profile_mfa_serial_sent_with_token_code(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {
+            "role": {
+                "role_arn": ROLE_ARN,
+                "source_profile": "base",
+                "mfa_serial": SERIAL_NUMBER,
+            },
+            "base": {
+                "aws_access_key_id": "akid",
+                "aws_secret_access_key": "secret",
+            },
+        }
+    )
+    token_code_provider = AsyncMock(return_value="123456")
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role",
+        config_file=config_file,
+        token_code_provider=token_code_provider,
+    )
+    delegate = await resolver._create_delegate()
+    sts_client = _mock_sts_client(delegate, _valid_output())
+
+    await delegate.get_identity(properties={})
+
+    token_code_provider.assert_awaited_once_with(SERIAL_NUMBER)
+    request = sts_client.assume_role.call_args.args[0]
+    assert request.serial_number == SERIAL_NUMBER
+    assert request.token_code == "123456"
+
+
+async def test_profile_mfa_serial_without_token_code_provider_raises(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {
+            "role": {
+                "role_arn": ROLE_ARN,
+                "source_profile": "base",
+                "mfa_serial": SERIAL_NUMBER,
+            },
+            "base": {
+                "aws_access_key_id": "akid",
+                "aws_secret_access_key": "secret",
+            },
+        }
+    )
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role", config_file=config_file
+    )
+
+    with pytest.raises(
+        AssumeRoleConfigurationError, match="Profile 'role' sets 'mfa_serial'"
+    ):
+        await resolver.get_identity(properties={})
+
+
+async def test_profile_token_code_provider_unused_without_mfa_serial(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {
+            "role": {"role_arn": ROLE_ARN, "source_profile": "base"},
+            "base": {
+                "aws_access_key_id": "akid",
+                "aws_secret_access_key": "secret",
+            },
+        }
+    )
+    token_code_provider = AsyncMock(return_value="123456")
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role",
+        config_file=config_file,
+        token_code_provider=token_code_provider,
+    )
+    delegate = await resolver._create_delegate()
+    sts_client = _mock_sts_client(delegate, _valid_output())
+
+    await delegate.get_identity(properties={})
+
+    token_code_provider.assert_not_awaited()
+    request = sts_client.assume_role.call_args.args[0]
+    assert request.serial_number is None
+    assert request.token_code is None
+
+
+async def test_profile_role_chain_uses_each_profiles_mfa_serial(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    source_serial_number = "arn:aws:iam::123456789012:mfa/source-user"
+    config_file = merged_config(
+        {
+            "role": {
+                "role_arn": ROLE_ARN,
+                "source_profile": "intermediate",
+                "mfa_serial": SERIAL_NUMBER,
+            },
+            "intermediate": {
+                "role_arn": SOURCE_ROLE_ARN,
+                "source_profile": "base",
+                "mfa_serial": source_serial_number,
+            },
+            "base": {
+                "aws_access_key_id": "akid",
+                "aws_secret_access_key": "secret",
+            },
+        }
+    )
+    token_code_provider = AsyncMock(return_value="123456")
+    resolver = AsyncProfileAssumeRoleCredentialsResolver(
+        profile_name="role",
+        config_file=config_file,
+        token_code_provider=token_code_provider,
+    )
+
+    delegate = await resolver._create_delegate()
+
+    inner = delegate._source_resolver
+    assert isinstance(inner, AsyncAssumeRoleCredentialsResolver)
+    assert delegate._serial_number == SERIAL_NUMBER
+    assert inner._serial_number == source_serial_number
+    assert delegate._token_code_provider is token_code_provider
+    assert inner._token_code_provider is token_code_provider
 
 
 async def test_chain_terminates_at_static_credentials(
