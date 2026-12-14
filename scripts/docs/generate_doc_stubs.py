@@ -668,7 +668,7 @@ class DocStubGenerator:
         # Check for Union[...] syntax
         if isinstance(value, ExprSubscript):
             left = value.left
-            if isinstance(left, ExprName) and left.name == "Union":
+            if isinstance(left, ExprName) and left.canonical_name == "Union":
                 return True
 
         # Check for PEP 604 (X | Y) syntax
