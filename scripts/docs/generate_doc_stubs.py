@@ -51,6 +51,11 @@ INHERITED_CLIENT_METHODS = ("close",)
 BASE_PACKAGES = ("smithy_core", "smithy_http", "smithy_aws_core")
 # Paginator and waiter methods wrap an operation rather than being one, and their
 # sync and async return types differ by design, so they have their own sections.
+# Sync clients return the sync twin of an async event stream, with the same
+# type arguments. Only output streams have one; input and duplex streams are
+# async only.
+SYNC_EVENT_STREAMS = {"AsyncOutputEventStream": "OutputEventStream"}
+
 PAGINATOR_PREFIX = "paginate_"
 WAITER_PREFIX = "wait_until_"
 
@@ -494,7 +499,7 @@ class DocStubGenerator:
             sync_returns = self._get_expr(
                 sync_operation.returns, f"'{operation.name}' return type"
             )
-            if sync_returns.canonical_path != returns.canonical_path:
+            if not self._same_return(sync_returns, returns, operation.name):
                 raise ValueError(
                     f"'{operation.name}': sync and async return types differ"
                 )
@@ -534,6 +539,26 @@ class DocStubGenerator:
             event_input_type=event_input_type,
             event_output_type=event_output_type,
         )
+
+    def _same_return(self, sync_returns: Expr, returns: Expr, name: str) -> bool:
+        """Whether a sync method returns what its async twin does, for the page.
+
+        A sync output event stream matches its async twin when both take the same
+        type arguments.
+        """
+        if sync_returns.canonical_path == returns.canonical_path:
+            return True
+        if (
+            SYNC_EVENT_STREAMS.get(returns.canonical_name)
+            != sync_returns.canonical_name
+        ):
+            return False
+        context = f"'{name}' stream type"
+        sync_args = self._get_subscript_elements(sync_returns, context)
+        async_args = self._get_subscript_elements(returns, context)
+        return [a.canonical_path for a in sync_args] == [
+            a.canonical_path for a in async_args
+        ]
 
     def _input_types(self, operation: Function) -> tuple[TypeInfo, list[TypeInfo]]:
         """Return an operation's input model and the dictionaries it accepts."""
@@ -913,9 +938,14 @@ class DocStubGenerator:
             lines.extend(["", "## Output", ""])
 
             if op.stream_type:
+                returns = op.stream_type.description
+                if op.sync_module_path and (
+                    sync_stream := SYNC_EVENT_STREAMS.get(op.stream_type.value)
+                ):
+                    returns += f", or an `{sync_stream}` on the sync client"
                 lines.extend(
                     [
-                        f"This operation returns {op.stream_type.description}.",
+                        f"This operation returns {returns}.",
                         "",
                         "### Event Stream Structure",
                         "",
