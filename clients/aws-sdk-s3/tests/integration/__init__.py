@@ -3,8 +3,9 @@
 
 """Live S3 integration tests, written once and run in both sync and async modes."""
 
+import asyncio
 import uuid
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Coroutine
 from dataclasses import dataclass
 from typing import Any
 
@@ -69,6 +70,18 @@ def in_region(region: str) -> CreateBucketConfiguration:
 async def read_body(body: StreamingBlob) -> bytes:
     """Read a response body from either client."""
     return await read_streaming_blob_async(body)
+
+
+async def run_concurrently(cases: dict[str, Coroutine[Any, Any, None]]) -> None:
+    """Run each named case at once, then fail with each case that raised."""
+    # One case failing shouldn't hide the others, so each result is kept.
+    results = await asyncio.gather(*cases.values(), return_exceptions=True)
+    failures = [
+        f"{name}: {result!r}"
+        for name, result in zip(cases, results, strict=True)
+        if isinstance(result, BaseException)
+    ]
+    assert not failures, "\n".join(failures)
 
 
 class NotVisibleYet(Exception):

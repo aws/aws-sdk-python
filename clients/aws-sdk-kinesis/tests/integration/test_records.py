@@ -3,8 +3,6 @@
 
 """Stream records and shards, from JS v3 Kinesis.e2e."""
 
-import uuid
-
 from aws_sdk_kinesis.aio.client import AsyncKinesisClient
 from aws_sdk_kinesis.models import (
     GetRecordsInput,
@@ -19,6 +17,7 @@ from aws_sdk_kinesis.models import (
     DescribeStreamSummaryInput,
     StreamStatus,
 )
+from recording import unique_hex
 from waiters import wait_until
 
 
@@ -45,7 +44,7 @@ async def test_put_record_round_trips_binary_data(
     data = bytes(range(256))
     put = await kinesis.put_record(
         PutRecordInput(
-            stream_name=stream, data=data, partition_key=f"pk-{uuid.uuid4().hex}"
+            stream_name=stream, data=data, partition_key=f"pk-{unique_hex(32)}"
         )
     )
 
@@ -59,7 +58,7 @@ async def test_put_records_batch_reads_back_in_order(
     kinesis: AsyncKinesisClient, stream: str
 ) -> None:
     """Verifies a PutRecords batch to one partition key is stored and read back in order."""
-    partition_key = f"pk-{uuid.uuid4().hex}"
+    partition_key = f"pk-{unique_hex(32)}"
     payloads = [f"record-{i}-".encode() + bytes([i, 0, 255]) for i in range(10)]
 
     put = await kinesis.put_records(

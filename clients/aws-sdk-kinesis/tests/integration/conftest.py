@@ -11,6 +11,7 @@ modes.
 import asyncio
 from collections.abc import AsyncIterator, Iterator
 from contextlib import AsyncExitStack
+from pathlib import Path
 from typing import cast
 
 import pytest
@@ -30,6 +31,12 @@ from aws_sdk_kinesis.models import (
     StreamStatus,
 )
 from dual_mode import MODES, Mode, open_client
+from recording import (
+    pytest_configure as pytest_configure,
+    pytest_runtest_makereport as pytest_runtest_makereport,
+    recording,
+    recording_scope as recording_scope,
+)
 from waiters import wait_until, wait_until_gone
 
 from . import create_async_client, create_sync_client, unique_stream_name
@@ -41,23 +48,26 @@ SLOW_TIMEOUT_SECONDS = 300
 @pytest.fixture(scope="session")
 def stream() -> Iterator[str]:
     """An on-demand stream, ACTIVE, shared by every test in the session."""
-    name = unique_stream_name()
-    with create_sync_client() as client:
-        client.create_stream(
-            CreateStreamInput(
-                stream_name=name,
-                stream_mode_details=StreamModeDetails(stream_mode=StreamMode.ON_DEMAND),
-                tags={"Purpose": "IntegTest"},
+    with recording(Path(__file__).parent / "recordings" / "_stream"):
+        name = unique_stream_name()
+        with create_sync_client() as client:
+            client.create_stream(
+                CreateStreamInput(
+                    stream_name=name,
+                    stream_mode_details=StreamModeDetails(
+                        stream_mode=StreamMode.ON_DEMAND
+                    ),
+                    tags={"Purpose": "IntegTest"},
+                )
             )
-        )
-        try:
-            asyncio.run(_wait_until_active_with_shards(client, name))
-            yield name
-        finally:
-            client.delete_stream(
-                DeleteStreamInput(stream_name=name, enforce_consumer_deletion=True)
-            )
-            asyncio.run(_wait_until_deleted(client, name))
+            try:
+                asyncio.run(_wait_until_active_with_shards(client, name))
+                yield name
+            finally:
+                client.delete_stream(
+                    DeleteStreamInput(stream_name=name, enforce_consumer_deletion=True)
+                )
+                asyncio.run(_wait_until_deleted(client, name))
 
 
 @pytest.fixture(params=MODES)

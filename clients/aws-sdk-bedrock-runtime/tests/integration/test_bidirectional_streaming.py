@@ -18,13 +18,16 @@ from aws_sdk_bedrock_runtime.models import (
     InvokeModelWithBidirectionalStreamOutputChunk,
 )
 from smithy_core.aio.eventstream import AsyncDuplexEventStream
+from recording import RECORDING
 from smithy_http.aio.crt import AWSCRTHTTPClient
 
 from . import AUDIO_FILE, BIDIRECTIONAL_MODEL_ID, create_bedrock_client
 
 CHUNK_SIZE = 512
 SILENCE_CHUNKS = 125
-RESPONSE_WAIT_TIME = 3
+# Only the live service needs audio at real-time pace.
+CHUNK_DELAY = 0.016 if RECORDING else 0
+RESPONSE_WAIT_TIME = 3 if RECORDING else 0
 
 DEFAULT_SYSTEM_PROMPT = (
     "You are a friendly assistant. Keep your responses short, "
@@ -176,8 +179,7 @@ async def _send_audio_chunks(
                 stream,
                 AUDIO_INPUT_EVENT % (prompt_name, audio_content_name, encoded_chunk),
             )
-            # 512 bytes / (16000 Hz * 2 bytes/sample) = 0.016s per chunk
-            await asyncio.sleep(0.016)
+            await asyncio.sleep(CHUNK_DELAY)
 
     assert chunk_count > 0, f"No audio chunks were sent from {AUDIO_FILE}"
 
@@ -188,12 +190,13 @@ async def _send_audio_chunks(
             stream,
             AUDIO_INPUT_EVENT % (prompt_name, audio_content_name, encoded_silence),
         )
-        await asyncio.sleep(0.016)
+        await asyncio.sleep(CHUNK_DELAY)
 
     await _send_event(stream, CONTENT_END_EVENT % (prompt_name, audio_content_name))
     await asyncio.sleep(RESPONSE_WAIT_TIME)
     await _send_event(stream, PROMPT_END_EVENT % prompt_name)
     await _send_event(stream, SESSION_END_EVENT)
+    await stream.input_stream.close()
 
 
 async def _receive_stream_output(

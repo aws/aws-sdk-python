@@ -1,9 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Live CloudFront integration tests, written once and run in both sync and async modes."""
-
-import uuid
+"""CloudFront integration tests, written once and run in both sync and async modes."""
 
 from aws_sdk_cloudfront.aio.client import AsyncCloudFrontClient
 from aws_sdk_cloudfront.aio.config import AsyncCloudFrontConfig
@@ -19,15 +17,20 @@ from aws_sdk_cloudfront.models import (
     CachePolicyQueryStringsConfig,
     ParametersInCacheKeyAndForwardedToOrigin,
 )
+from recording import instrumented, instrumented_async, unique_hex
 
 REGION = "us-west-2"
 
 # Lets an interrupted run's leftovers be found and removed.
 NAME_PREFIX = "aws-sdk-python-integ-"
 
+# CloudFront throttles back-to-back cache policy writes (400 Throttling, Rate exceeded)
+# for longer than the client's default 3 attempts cover.
+MAX_ATTEMPTS = 10
+
 
 def unique_name() -> str:
-    return f"{NAME_PREFIX}{uuid.uuid4().hex[:16]}"
+    return f"{NAME_PREFIX}{unique_hex()}"
 
 
 def cache_policy_config(name: str, *, default_ttl: int = 60) -> CachePolicyConfig:
@@ -54,10 +57,12 @@ def cache_policy_config(name: str, *, default_ttl: int = 60) -> CachePolicyConfi
 
 
 async def create_async_client() -> AsyncCloudFrontClient:
-    config = await AsyncCloudFrontConfig.resolve(region=REGION)
-    return AsyncCloudFrontClient(config=config)
+    config = await AsyncCloudFrontConfig.resolve(
+        region=REGION, max_attempts=MAX_ATTEMPTS
+    )
+    return await instrumented_async(AsyncCloudFrontClient(config=config))
 
 
 def create_sync_client() -> CloudFrontClient:
-    config = CloudFrontConfig.resolve(region=REGION)
-    return CloudFrontClient(config=config)
+    config = CloudFrontConfig.resolve(region=REGION, max_attempts=MAX_ATTEMPTS)
+    return instrumented(CloudFrontClient(config=config))

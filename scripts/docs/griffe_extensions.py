@@ -17,7 +17,12 @@ from griffe import (
 )
 
 # Generated clients subclass these and inherit their constructor.
-CLIENT_BASES = ("smithy_core.client.Client", "smithy_core.aio.client.AsyncClient")
+CLIENT_BASES = (
+    "smithy_core.client.Client",
+    "smithy_core.aio.client.AsyncClient",
+    "smithy_aws_core.client.AwsClient",
+    "smithy_aws_core.aio.client.AsyncAwsClient",
+)
 
 
 class OverloadDocstrings(Extension):
@@ -123,8 +128,8 @@ class ClientConstructors(Extension):
     """Give generated clients the constructor signature they inherit.
 
     Clients inherit a generic ``__init__(config, plugins)`` from smithy-core,
-    which the API reference doesn't load, so this adds one typed with the
-    client's own config and ``Plugin``.
+    typed with a type parameter, so this adds one typed with the client's own
+    config and ``Plugin``.
     """
 
     def on_class_members(self, *, cls: Class, **kwargs: Any) -> None:

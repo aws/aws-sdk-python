@@ -5,6 +5,7 @@ from pathlib import Path
 
 from aws_sdk_transcribe_streaming.aio.client import AsyncTranscribeStreamingClient
 from aws_sdk_transcribe_streaming.aio.config import AsyncTranscribeStreamingConfig
+from recording import instrumented_async
 from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
@@ -21,6 +22,8 @@ async def create_transcribe_client(
     }
     if transport is not None:
         overrides["transport"] = transport
-    return AsyncTranscribeStreamingClient(
-        config=await AsyncTranscribeStreamingConfig.resolve(**overrides)
+    return await instrumented_async(
+        AsyncTranscribeStreamingClient(
+            config=await AsyncTranscribeStreamingConfig.resolve(**overrides)
+        )
     )

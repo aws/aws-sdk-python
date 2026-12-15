@@ -7,7 +7,7 @@ SMITHY_PYTHON ?= ../smithy-python
 # Clients per gradle build in `make clients`; lower it if the build runs out of heap.
 BATCH_SIZE ?= 25
 
-.PHONY: docs docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration \
+.PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
@@ -28,7 +28,9 @@ VERIFY_STAMP := $(VERIFY_VENV)/.installed
 VERIFY = $(VERIFY_VENV)/bin/python scripts/verifications
 
 # Q Business is sunsetting; new application creation is unavailable.
-INTEGRATION_SKIP := clients/aws-sdk-qbusiness
+# Lex Runtime V2 builds a live bot in each run. The account quota allows 5
+# bot locale builds at a time, so runs that build at the same time can fail.
+INTEGRATION_SKIP := clients/aws-sdk-qbusiness clients/aws-sdk-lex-runtime-v2
 
 static-analysis:
 	$(MAKE) meta-package-check
@@ -59,15 +61,16 @@ test-functional:
 		$(UV_RUN) $$p --group test pytest $$p/tests --ignore=$$p/tests/unit --ignore=$$p/tests/integration || [ $$? -eq 5 ]; \
 	done
 
-# Calls live services, so it needs AWS credentials.
 # Each project tests its own service, so projects run at once. -k runs every project
 # even after one fails; make still exits non-zero if any failed.
 INTEGRATION_JOBS ?= 4
+# playback answers from committed recordings. Tests without recordings still call AWS.
+INTEGRATION_MODE ?= playback
 INTEGRATION_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/integration,%,$(wildcard $(addsuffix /tests/integration,$(PROJECTS)))))
 # Keeps each project's output together; needs GNU make 4.0 or later.
 OUTPUT_SYNC := $(if $(filter output-sync,$(.FEATURES)),--output-sync=target)
 
-test-integration:
+test-integration: ## Runs the integration tests against their recordings, and live where a test can't be recorded, so CI checks each client.
 	@start=$$(date +%s); \
 	$(MAKE) --no-print-directory -k -j$(INTEGRATION_JOBS) $(OUTPUT_SYNC) $(addprefix integration/,$(INTEGRATION_PROJECTS)); \
 	status=$$?; \
@@ -77,10 +80,16 @@ test-integration:
 integration/%: FORCE
 	@start=$$(date +%s); \
 	echo "== $*"; \
-	$(UV_RUN) $* --group test --all-extras pytest $*/tests/integration --durations=5; \
+	SMITHY_PYTHON_TEST_MODE=$(INTEGRATION_MODE) $(UV_RUN) $* --group test --all-extras pytest $*/tests/integration --durations=5; \
 	status=$$?; \
+	if [ "$(INTEGRATION_MODE)" = record ] && [ -d $*/tests/integration/recordings ]; then \
+		uvx ruff@$(RUFF_VERSION) format --quiet --config $*/pyproject.toml $*/tests/integration/recordings; \
+	fi; \
 	echo "== $* finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
 	exit $$status
+
+test-integration-record: ## Runs the integration tests against live services with your AWS credentials and rewrites their recordings, formatted for commit, after writing or changing a test.
+	@$(MAKE) --no-print-directory test-integration INTEGRATION_MODE=record
 
 FORCE:
 
@@ -268,17 +277,21 @@ docs-install: venv
 	uv pip install -r requirements-docs.txt
 	uv pip install -e clients/*
 
+# The API reference is a hub plus one site per client, built from scratch into
+# site/, which the release pipeline publishes. DOCS_CLIENTS="s3 ec2" builds only
+# those clients.
+DOCS_BUILD = uv run python scripts/docs/build_docs.py $(if $(DOCS_CLIENTS),--clients $(DOCS_CLIENTS)) $(if $(DOCS_JOBS),--jobs $(DOCS_JOBS))
+
 docs-clean:
-	rm -rf site docs/clients
+	rm -rf site build/docs
 
-docs-generate:
-	uv run python scripts/docs/generate_all_doc_stubs.py
-	uv run python scripts/docs/generate_nav.py
+docs-generate: ## Writes the Zensical projects under build/docs without building them.
+	$(DOCS_BUILD) --generate-only
 
-docs: docs-generate
-	# The rendered-page cache does not track Python sources read by mkdocstrings.
-	uv run zensical build --clean
+docs: ## Builds the API reference into site.
+	$(DOCS_BUILD)
 
-docs-serve:
+# Served at the root, as the build's artifact is. The sites link by relative URL.
+docs-serve: ## Previews site at http://127.0.0.1:$(DOCS_PORT)/.
 	@[ -d site ] || $(MAKE) docs
 	uv run python -m http.server $(DOCS_PORT) --bind 127.0.0.1 --directory site

@@ -11,7 +11,7 @@ concurrency:
 env:
   DOWNLOAD_FOLDER: '.build-scripts/'
   SCRIPT_LOCATION: 'workflows/start-pull-request-build/pull-request-build-v1.sh'
-  IAM_ROLE_ARN: 'arn:aws:iam::644726205228:role/AwsSdkPythonGitHubRole'
+  IAM_ROLE_ARN: 'arn:aws:iam::221027285742:role/AwsSdkPythonGitHubRole'
   ROLE_SESSION_DURATION_SECONDS: 3600
 
 jobs:

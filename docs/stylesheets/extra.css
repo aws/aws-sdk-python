@@ -1,4 +1,4 @@
-/* Symbol page breadcrumbs reuse the theme's path inside the article; undo article styles. */
+/* A client's pages put the theme's path inside the article; undo article styles. */
 .md-typeset .md-path {
   padding-top: 0;
   margin: 0.25rem 0 0.95rem;
@@ -66,4 +66,25 @@
   font-weight: 700;
   line-height: 1.6;
   vertical-align: middle;
+}
+
+/* The star on popular clients. */
+.popular-mark {
+  margin-left: 0.4em;
+  color: var(--md-default-fg-color--lighter);
+  font-size: 0.65rem;
+}
+
+/* Cut long client names off in the search button. */
+.md-search__button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Wide enough for most service names, where the header has room. */
+@media screen and (min-width: 76.25em) {
+  .md-search__button {
+    width: 12.5rem;
+  }
 }

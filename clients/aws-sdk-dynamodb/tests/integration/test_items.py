@@ -3,8 +3,6 @@
 
 """Item operations, from JS v3 dynamodb-features.e2e and DynamoDB.e2e."""
 
-import uuid
-
 import pytest
 from aws_sdk_dynamodb.aio.client import AsyncDynamoDBClient
 from aws_sdk_dynamodb.models import (
@@ -34,6 +32,8 @@ from aws_sdk_dynamodb.models import (
     ScanInput,
     WriteRequest,
 )
+
+from recording import unique_hex
 
 from . import HASH_KEY, RANGE_KEY
 
@@ -308,7 +308,7 @@ async def _batch_get(
 
 
 def _unique(prefix: str) -> str:
-    return f"{prefix}{uuid.uuid4().hex}"
+    return f"{prefix}{unique_hex(32)}"
 
 
 def _key(item: Item) -> Item:

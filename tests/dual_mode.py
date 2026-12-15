@@ -61,5 +61,10 @@ class RequestRecorder(Interceptor[Any, Any, HTTPRequest, Any]):
     def __init__(self) -> None:
         self.requests: list[HTTPRequest] = []
 
+    # CAUTION: smithy_test copies the client config, and a copy would collect requests
+    # the test never sees.
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        return self
+
     def read_before_transmit(self, context: RequestContext[Any, HTTPRequest]) -> None:
         self.requests.append(context.transport_request)

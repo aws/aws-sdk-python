@@ -10,6 +10,7 @@ import pytest
 from aws_credentials_imds.aio.resolvers import AsyncIMDSCredentialsResolver
 from aws_credentials_imds.client import IMDSConfig
 from smithy_core.exceptions import SmithyIdentityError
+from smithy_http import Fields
 
 ISO8601 = "%Y-%m-%dT%H:%M:%SZ"
 
@@ -38,6 +39,23 @@ async def test_resolver_success() -> None:
     assert credentials.account_id == "test-account"
     assert credentials.expiration == datetime(2025, 3, 13, 7, 28, 47, tzinfo=UTC)
     imds_client.get.assert_awaited()
+
+
+async def test_resolver_discovers_profile_with_trailing_slash() -> None:
+    http_client = AsyncMock()
+    config = IMDSConfig()
+    imds_client = AsyncMock()
+    resolver = AsyncIMDSCredentialsResolver(http_client, config)
+    resolver._imds_client = imds_client
+
+    imds_client.get.side_effect = ["test-profile", json.dumps(_CREDS)]
+
+    await resolver.get_identity(properties={})
+
+    assert [call.kwargs["path"] for call in imds_client.get.call_args_list] == [
+        "/latest/meta-data/iam/security-credentials/",
+        "/latest/meta-data/iam/security-credentials/test-profile",
+    ]
 
 
 async def test_resolver_uses_configured_profile_name() -> None:
@@ -125,7 +143,7 @@ async def test_resolver_requires_access_key_and_secret() -> None:
 async def test_resolver_closes_default_http_client() -> None:
     http_client = AsyncMock()
     http_client.send.side_effect = [
-        Mock(status=200, body=body)
+        Mock(status=200, body=body, fields=Fields())
         for body in (b"token", b"test-profile", json.dumps(_CREDS).encode())
     ]
     with patch("aws_credentials_imds.aio.resolvers.AIOHTTPClient") as default_client:

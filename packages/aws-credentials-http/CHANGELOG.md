@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.2
+
+### Enhancements
+* Raise `SmithyIdentityError` instead of a raw Python exception when the container credentials token file can't be read, `AWS_CONTAINER_CREDENTIALS_FULL_URI` has an invalid port, or the endpoint returns a document that isn't a JSON object or has an invalid `Expiration`.
+* Keep the UTC offset of the `Expiration` time returned by a container credentials endpoint, converting it to UTC instead of relabeling it.
+
+### Bug fixes
+* Don't include the response body in errors raised when the container credentials endpoint returns a non-200 status or a body that can't be parsed.
+
 ## v0.5.1
 
 ### Dependencies

@@ -19,8 +19,6 @@ from smithy_core.exceptions import SmithyError, SmithyIdentityError
 if TYPE_CHECKING:
     from aws_sdk_sts.models import AssumeRoleInput, AssumeRoleOutput
 
-DEFAULT_STS_REGION = "us-east-1"
-
 _ACCESS_KEY_ID = "aws_access_key_id"
 _SECRET_ACCESS_KEY = "aws_secret_access_key"  # noqa: S105
 _SESSION_TOKEN = "aws_session_token"  # noqa: S105
@@ -29,9 +27,13 @@ _ROLE_ARN = "role_arn"
 _ROLE_SESSION_NAME = "role_session_name"
 _EXTERNAL_ID = "external_id"
 _DURATION_SECONDS = "duration_seconds"
+_MFA_SERIAL = "mfa_serial"
 _SOURCE_PROFILE = "source_profile"
 _CREDENTIAL_SOURCE = "credential_source"
 _WEB_IDENTITY_TOKEN_FILE = "web_identity_token_file"
+_SSO_SESSION = "sso_session"
+_SSO_ACCOUNT_ID = "sso_account_id"
+_SSO_ROLE_NAME = "sso_role_name"
 _REGION = "region"
 
 _CREDENTIAL_SOURCE_SLOTS = {
@@ -57,12 +59,22 @@ class CredentialSource:
 
 
 @dataclass(frozen=True, kw_only=True)
+class ProfileSource:
+    """A source profile that another chain provider resolves, such as an SSO profile."""
+
+    profile_name: str
+    slot: StandardProvider
+
+
+@dataclass(frozen=True, kw_only=True)
 class AssumeRolePlan:
+    profile_name: str
     role_arn: str
     role_session_name: str | None
     external_id: str | None
     duration_seconds: int | None
-    source: StaticSource | CredentialSource | AssumeRolePlan
+    mfa_serial: str | None
+    source: StaticSource | CredentialSource | ProfileSource | AssumeRolePlan
 
 
 def is_assume_role_profile(
@@ -92,18 +104,23 @@ def resolve_sts_region(
     *,
     config_file: MergedConfig | None = None,
     profile_name: str | None = None,
+    error: type[SmithyError],
 ) -> str:
     profile_region = (
         config_file.get(profile_name, _REGION)
         if config_file is not None and profile_name is not None
         else None
     )
-    return (
-        os.getenv("AWS_REGION")
-        or os.getenv("AWS_DEFAULT_REGION")
-        or profile_region
-        or DEFAULT_STS_REGION
+    region = (
+        os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION") or profile_region
     )
+    if not region:
+        raise error(
+            "No region is configured for STS. Pass a region, set the AWS_REGION or "
+            "AWS_DEFAULT_REGION environment variable, or set 'region' in your "
+            "profile."
+        )
+    return region
 
 
 def validate_profile(config_file: MergedConfig, profile_name: str) -> None:
@@ -124,21 +141,61 @@ def find_provider(group: str, slot: StandardProvider) -> Any | None:
     return None
 
 
-def require_provider(provider: Any | None, source: CredentialSource) -> Any:
+def require_provider(
+    provider: Any | None, source: CredentialSource | ProfileSource
+) -> Any:
     if provider is None:
         raise AssumeRoleConfigurationError(
-            f"No provider is installed for credential source '{source.name}'. "
+            f"No provider is installed for {_describe(source)}. "
             f"Install '{source.slot.module_suggestion}'."
         )
     return provider
 
 
-def first_resolver(resolvers: tuple[Any, ...], source: CredentialSource) -> Any:
+def first_resolver(
+    resolvers: tuple[Any, ...], source: CredentialSource | ProfileSource
+) -> Any:
     if not resolvers:
-        raise AssumeRoleConfigurationError(
-            f"'{source.name}' credential source is not configured."
-        )
+        match source:
+            case CredentialSource():
+                message = f"'{source.name}' credential source is not configured."
+            case ProfileSource():
+                message = (
+                    f"Source profile '{source.profile_name}' did not resolve "
+                    "credentials."
+                )
+        raise AssumeRoleConfigurationError(message)
     return resolvers[0]
+
+
+def validate_mfa(serial_number: str | None, token_code_provider: object) -> None:
+    """Require the MFA device's serial number and its code provider together."""
+    if serial_number is not None and token_code_provider is None:
+        raise AssumeRoleConfigurationError(
+            "serial_number is set, but token_code_provider isn't. Pass a "
+            "token_code_provider that returns the MFA device's current code."
+        )
+    if serial_number is None and token_code_provider is not None:
+        raise AssumeRoleConfigurationError(
+            "token_code_provider is set, but serial_number isn't. Pass the "
+            "serial_number of the MFA device that token_code_provider reads."
+        )
+
+
+def profile_mfa[T](
+    plan: AssumeRolePlan, token_code_provider: T | None
+) -> tuple[str | None, T | None]:
+    """Return the serial number and code provider for one role in a profile's chain."""
+    if plan.mfa_serial is None:
+        return None, None
+    if token_code_provider is None:
+        raise AssumeRoleConfigurationError(
+            f"Profile '{plan.profile_name}' sets 'mfa_serial', so a "
+            "token_code_provider is required. Pass one to "
+            "ProfileAssumeRoleCredentialsResolver; the default chain doesn't "
+            "support it."
+        )
+    return plan.mfa_serial, token_code_provider
 
 
 def assume_role_input(
@@ -147,6 +204,8 @@ def assume_role_input(
     role_session_name: str,
     external_id: str | None,
     duration_seconds: int | None,
+    serial_number: str | None,
+    token_code: str | None,
 ) -> AssumeRoleInput:
     from aws_sdk_sts.models import AssumeRoleInput
 
@@ -155,6 +214,8 @@ def assume_role_input(
         role_session_name=role_session_name,
         external_id=external_id,
         duration_seconds=duration_seconds,
+        serial_number=serial_number,
+        token_code=token_code,
     )
 
 
@@ -203,17 +264,19 @@ def _plan_assume_role(
         )
 
     return AssumeRolePlan(
+        profile_name=profile_name,
         role_arn=role_arn,
         role_session_name=config_file.get(profile_name, _ROLE_SESSION_NAME),
         external_id=config_file.get(profile_name, _EXTERNAL_ID),
         duration_seconds=_parse_duration_seconds(config_file, profile_name),
+        mfa_serial=config_file.get(profile_name, _MFA_SERIAL),
         source=source,
     )
 
 
 def _plan_source_profile(
     config_file: MergedConfig, source_profile_name: str, visited: tuple[str, ...]
-) -> StaticSource | AssumeRolePlan:
+) -> StaticSource | ProfileSource | AssumeRolePlan:
     is_direct_self_reference = len(visited) > 0 and source_profile_name == visited[-1]
     if source_profile_name in visited and not is_direct_self_reference:
         path = " -> ".join((*visited, source_profile_name))
@@ -243,9 +306,38 @@ def _plan_source_profile(
             config_file, source_profile_name, (*visited, source_profile_name)
         )
 
+    if _is_sso_profile(config_file, source_profile_name):
+        # The SSO provider validates the profile when it sets up the resolver.
+        return ProfileSource(
+            profile_name=source_profile_name,
+            slot=StandardProvider.PROFILE_SSO_SESSION,
+        )
+
     raise AssumeRoleConfigurationError(
         f"Source profile '{source_profile_name}' has no supported credential source."
+        f"{_sso_hint(config_file, source_profile_name)}"
     )
+
+
+def _sso_hint(config_file: MergedConfig, profile_name: str) -> str:
+    """Explain an SSO-looking source profile the SSO provider won't claim."""
+    has_session = config_file.get(profile_name, _SSO_SESSION) is not None
+    has_account_or_role = any(
+        config_file.get(profile_name, key) is not None
+        for key in (_SSO_ACCOUNT_ID, _SSO_ROLE_NAME)
+    )
+    if has_account_or_role and not has_session:
+        return (
+            " It uses the legacy SSO format without an 'sso_session', which is not "
+            "supported; move 'sso_region' and 'sso_start_url' to an [sso-session] "
+            "section and set 'sso_session' on the profile."
+        )
+    if has_session and not has_account_or_role:
+        return (
+            f" It names an 'sso_session' but sets neither '{_SSO_ACCOUNT_ID}' nor "
+            f"'{_SSO_ROLE_NAME}', so it provides no credentials."
+        )
+    return ""
 
 
 def _plan_static(config_file: MergedConfig, profile_name: str) -> StaticSource:
@@ -263,6 +355,32 @@ def _plan_static(config_file: MergedConfig, profile_name: str) -> StaticSource:
             account_id=config_file.get(profile_name, _ACCOUNT_ID),
         )
     )
+
+
+def _is_sso_profile(config_file: MergedConfig, profile_name: str) -> bool:
+    """Return whether the profile belongs to the SSO credential provider.
+
+    A profile that names an ``sso_session`` and sets ``sso_account_id`` or
+    ``sso_role_name`` does; the legacy SSO format without an ``sso_session`` is not
+    supported and is not claimed. Mirrors
+    ``aws_credentials_sso._config.is_sso_profile``; this package can't import that
+    one. Keep the two in step.
+    """
+    return config_file.get(profile_name, _SSO_SESSION) is not None and any(
+        config_file.get(profile_name, key) is not None
+        for key in (_SSO_ACCOUNT_ID, _SSO_ROLE_NAME)
+    )
+
+
+def _describe(source: CredentialSource | ProfileSource) -> str:
+    match source:
+        case CredentialSource():
+            return f"credential source '{source.name}'"
+        case ProfileSource():
+            return (
+                f"source profile '{source.profile_name}', which the "
+                f"{source.slot.canonical_name} provider resolves"
+            )
 
 
 def _plan_credential_source(credential_source: str) -> CredentialSource:

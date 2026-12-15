@@ -3,6 +3,7 @@
 
 from aws_sdk_polly.aio.client import AsyncPollyClient
 from aws_sdk_polly.aio.config import AsyncPollyConfig
+from recording import instrumented_async
 from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
@@ -24,4 +25,6 @@ async def create_polly_client(
     }
     if transport is not None:
         overrides["transport"] = transport
-    return AsyncPollyClient(config=await AsyncPollyConfig.resolve(**overrides))
+    return await instrumented_async(
+        AsyncPollyClient(config=await AsyncPollyConfig.resolve(**overrides))
+    )

@@ -1,10 +1,9 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Live CloudFront KeyValueStore integration tests, written once and run in both sync and async modes."""
+"""CloudFront KeyValueStore integration tests, written once and run in both sync and async modes."""
 
 import os
-import uuid
 
 from aws_sdk_cloudfront_keyvaluestore.aio.client import (
     AsyncCloudFrontKeyValueStoreClient,
@@ -14,6 +13,7 @@ from aws_sdk_cloudfront_keyvaluestore.aio.config import (
 )
 from aws_sdk_cloudfront_keyvaluestore.client import CloudFrontKeyValueStoreClient
 from aws_sdk_cloudfront_keyvaluestore.config import CloudFrontKeyValueStoreConfig
+from recording import instrumented, instrumented_async, unique_hex
 
 REGION = "us-west-2"
 
@@ -30,14 +30,14 @@ def store_arn() -> str | None:
 
 
 def unique_name() -> str:
-    return f"{NAME_PREFIX}{uuid.uuid4().hex[:16]}"
+    return f"{NAME_PREFIX}{unique_hex()}"
 
 
 async def create_async_client() -> AsyncCloudFrontKeyValueStoreClient:
     config = await AsyncCloudFrontKeyValueStoreConfig.resolve(region=REGION)
-    return AsyncCloudFrontKeyValueStoreClient(config=config)
+    return await instrumented_async(AsyncCloudFrontKeyValueStoreClient(config=config))
 
 
 def create_sync_client() -> CloudFrontKeyValueStoreClient:
     config = CloudFrontKeyValueStoreConfig.resolve(region=REGION)
-    return CloudFrontKeyValueStoreClient(config=config)
+    return instrumented(CloudFrontKeyValueStoreClient(config=config))

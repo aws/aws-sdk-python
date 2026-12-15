@@ -7,6 +7,7 @@ from collections.abc import Callable, Mapping
 import pytest
 from aws_credentials_sts._assume_role import (
     AssumeRoleConfigurationError,
+    ProfileSource,
     _account_id_from_arn,
     is_assume_role_profile,
     plan_profile,
@@ -14,6 +15,8 @@ from aws_credentials_sts._assume_role import (
 )
 from smithy_aws_core.config.file_parser import Section, StandardizedOutput
 from smithy_aws_core.config.merged_config import MergedConfig
+from smithy_aws_core.identity.chain import StandardProvider
+from smithy_core.exceptions import SmithyError
 
 ASSUMED_ROLE_ARN = "arn:aws:sts::123456789012:assumed-role/MyRole/session"
 ROLE_ARN = "arn:aws:iam::123456789012:role/MyRole"
@@ -35,13 +38,12 @@ def merged_config() -> Callable[..., MergedConfig]:
 @pytest.mark.parametrize(
     ("env_aws_region", "env_aws_default_region", "profile_region", "expected"),
     [
-        (None, None, None, "us-east-1"),
-        ("us-west-2", None, "eu-west-1", "us-west-2"),
-        (None, "ap-south-1", None, "ap-south-1"),
+        ("us-west-2", "ap-south-1", "eu-west-1", "us-west-2"),
+        (None, "ap-south-1", "eu-west-1", "ap-south-1"),
         (None, None, "eu-west-1", "eu-west-1"),
     ],
 )
-def testresolve_sts_region(
+def test_resolve_sts_region(
     env_aws_region: str | None,
     env_aws_default_region: str | None,
     profile_region: str | None,
@@ -62,9 +64,32 @@ def testresolve_sts_region(
         {"default": {"region": profile_region}} if profile_region else {}
     )
 
-    region = resolve_sts_region(config_file=config_file, profile_name="default")
+    resolved = resolve_sts_region(
+        config_file=config_file,
+        profile_name="default",
+        error=AssumeRoleConfigurationError,
+    )
 
-    assert region == expected
+    assert resolved == expected
+
+
+def test_resolve_sts_region_without_region_raises(
+    monkeypatch: pytest.MonkeyPatch,
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    monkeypatch.delenv("AWS_REGION", raising=False)
+    monkeypatch.delenv("AWS_DEFAULT_REGION", raising=False)
+
+    class _Error(SmithyError):
+        pass
+
+    # STS has no default region, so the global endpoint is never used.
+    with pytest.raises(_Error, match="No region is configured for STS"):
+        resolve_sts_region(
+            config_file=merged_config({"default": {"region": ""}}),
+            profile_name="default",
+            error=_Error,
+        )
 
 
 @pytest.mark.parametrize(
@@ -129,3 +154,102 @@ def test_web_identity_source_profile_is_reported_as_unsupported(
         match="Source profile 'wid' has no supported credential source",
     ):
         plan_profile(config_file, "top")
+
+
+@pytest.mark.parametrize(
+    "sso_profile",
+    [
+        pytest.param(
+            {"sso_session": "dev", "sso_account_id": "123456789012"},
+            id="account-id",
+        ),
+        pytest.param(
+            {"sso_session": "dev", "sso_role_name": "Role"}, id="role-name-only"
+        ),
+    ],
+)
+def test_sso_source_profile_is_resolved_by_sso_provider(
+    merged_config: Callable[..., MergedConfig], sso_profile: Mapping[str, str]
+) -> None:
+    config_file = merged_config(
+        {"top": {"role_arn": ROLE_ARN, "source_profile": "sso"}, "sso": sso_profile}
+    )
+
+    plan = plan_profile(config_file, "top")
+
+    # The SSO provider validates the profile itself, so an incomplete one is
+    # still handed to it rather than reported here.
+    assert plan.source == ProfileSource(
+        profile_name="sso", slot=StandardProvider.PROFILE_SSO_SESSION
+    )
+
+
+@pytest.mark.parametrize(
+    ("sso_profile", "hint"),
+    [
+        pytest.param(
+            {
+                "sso_account_id": "123456789012",
+                "sso_role_name": "Role",
+                "sso_region": "us-east-1",
+                "sso_start_url": "https://my-sso-portal.awsapps.com/start",
+            },
+            "legacy SSO format",
+            id="legacy-format",
+        ),
+        pytest.param(
+            {"sso_session": "dev"},
+            "neither 'sso_account_id' nor 'sso_role_name'",
+            id="session-only",
+        ),
+    ],
+)
+def test_source_profile_without_sso_credentials_is_reported_as_unsupported(
+    merged_config: Callable[..., MergedConfig],
+    sso_profile: Mapping[str, str],
+    hint: str,
+) -> None:
+    # The legacy SSO format (no sso_session) isn't supported, and a profile with
+    # only an sso_session provides a token, not credentials. Neither is handed to
+    # the SSO provider, matching aws_credentials_sso's own rule; the error says why.
+    config_file = merged_config(
+        {"top": {"role_arn": ROLE_ARN, "source_profile": "sso"}, "sso": sso_profile}
+    )
+
+    with pytest.raises(AssumeRoleConfigurationError) as exc_info:
+        plan_profile(config_file, "top")
+
+    message = str(exc_info.value)
+    assert "Source profile 'sso' has no supported credential source" in message
+    assert hint in message
+
+
+def test_sso_source_profile_with_role_arn_assumes_role_first(
+    merged_config: Callable[..., MergedConfig],
+) -> None:
+    config_file = merged_config(
+        {
+            "top": {"role_arn": ROLE_ARN, "source_profile": "mid"},
+            "mid": {
+                "role_arn": ROLE_ARN,
+                "source_profile": "sso",
+                "sso_session": "dev",
+                "sso_account_id": "123456789012",
+                "sso_role_name": "Role",
+            },
+            "sso": {
+                "sso_session": "dev",
+                "sso_account_id": "123456789012",
+                "sso_role_name": "Role",
+            },
+        }
+    )
+
+    plan = plan_profile(config_file, "top")
+
+    # As in the default chain, a profile's role assumption takes precedence over
+    # its SSO settings.
+    assert not isinstance(plan.source, ProfileSource)
+    assert plan.source.source == ProfileSource(  # type: ignore[union-attr]
+        profile_name="sso", slot=StandardProvider.PROFILE_SSO_SESSION
+    )

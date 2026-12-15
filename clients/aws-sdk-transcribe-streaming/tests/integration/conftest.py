@@ -9,34 +9,74 @@ fixture provides the role ARN and bucket name.
 """
 
 import json
-import uuid
-from typing import TYPE_CHECKING, Any
+from collections.abc import AsyncIterator
+from pathlib import Path
 
-import boto3
 import pytest
-
-# The stubs are a pyright-only test dependency; the annotations using them are
-# on local variables, which are never evaluated at runtime.
-if TYPE_CHECKING:
-    from types_boto3_iam import IAMClient
-    from types_boto3_s3 import S3Client
-    from types_boto3_sts import STSClient
+from aws_sdk_iam.aio.client import AsyncIAMClient
+from aws_sdk_iam.aio.config import AsyncIAMConfig
+from aws_sdk_iam.models import NoSuchEntityException
+from aws_sdk_iam.models import Tag as IAMTag
+from aws_sdk_s3.aio.client import AsyncS3Client
+from aws_sdk_s3.aio.config import AsyncS3Config
+from aws_sdk_s3.models import Delete, NoSuchBucket, ObjectIdentifier, Tagging
+from aws_sdk_s3.models import Tag as S3Tag
+from aws_sdk_sts.aio.client import AsyncSTSClient
+from aws_sdk_sts.aio.config import AsyncSTSConfig
+from recording import (
+    instrumented_async,
+    pytest_configure as pytest_configure,
+    pytest_runtest_makereport as pytest_runtest_makereport,
+    recording_async,
+    recording_scope as recording_scope,
+    unique_hex,
+)
 
 REGION = "us-east-1"
 
 # Tags applied to all resources so orphaned resources from interrupted
 # test runs can be discovered and cleaned up.
-_TAGS = [{"Key": "Purpose", "Value": "IntegTest"}]
+_TAGS = {"Purpose": "IntegTest"}
+_POLICY_NAME = "healthscribe-s3-access"
 
 
-def _create_iam_role(iam_client: Any, role_name: str, bucket_name: str) -> None:
-    """Create an IAM role with S3 PutObject access for Transcribe Streaming.
+@pytest.fixture(scope="session")
+async def healthscribe_resources() -> AsyncIterator[tuple[str, str]]:
+    """Create HealthScribe resources for the test session and delete them after."""
+    async with recording_async(_RECORDINGS / "_healthscribe_resources"):
+        # Shortened to keep the IAM role name under the 64-character limit.
+        unique_suffix = unique_hex()
+        role_name = f"integ-test-transcribe-streaming-role-{unique_suffix}"
+        bucket_name = f"integ-test-transcribe-streaming-bucket-{unique_suffix}"
+        iam = await instrumented_async(
+            AsyncIAMClient(config=await AsyncIAMConfig.resolve(region=REGION))
+        )
+        s3 = await instrumented_async(
+            AsyncS3Client(config=await AsyncS3Config.resolve(region=REGION))
+        )
+        sts = await instrumented_async(
+            AsyncSTSClient(config=await AsyncSTSConfig.resolve(region=REGION))
+        )
+        async with iam, s3, sts:
+            try:
+                account_id = (await sts.get_caller_identity()).account
+                await s3.create_bucket(bucket=bucket_name)
+                await s3.put_bucket_tagging(
+                    bucket=bucket_name,
+                    tagging=Tagging(
+                        tag_set=[S3Tag(key=k, value=v) for k, v in _TAGS.items()]
+                    ),
+                )
+                await _create_iam_role(iam, role_name, bucket_name)
+                yield f"arn:aws:iam::{account_id}:role/{role_name}", bucket_name
+            finally:
+                await _delete_healthscribe_resources(iam, s3, role_name, bucket_name)
 
-    Args:
-        iam_client: A boto3 IAM client.
-        role_name: The name of the IAM role to create.
-        bucket_name: The name of the S3 bucket the role is allowed to write to.
-    """
+
+async def _create_iam_role(
+    iam: AsyncIAMClient, role_name: str, bucket_name: str
+) -> None:
+    """Create an IAM role with S3 PutObject access for Transcribe Streaming."""
     trust_policy = {
         "Version": "2012-10-17",
         "Statement": [
@@ -47,11 +87,10 @@ def _create_iam_role(iam_client: Any, role_name: str, bucket_name: str) -> None:
             }
         ],
     }
-
-    iam_client.create_role(
-        RoleName=role_name,
-        AssumeRolePolicyDocument=json.dumps(trust_policy),
-        Tags=_TAGS,
+    await iam.create_role(
+        role_name=role_name,
+        assume_role_policy_document=json.dumps(trust_policy),
+        tags=[IAMTag(key=k, value=v) for k, v in _TAGS.items()],
     )
 
     permissions_policy = {
@@ -67,94 +106,47 @@ def _create_iam_role(iam_client: Any, role_name: str, bucket_name: str) -> None:
             }
         ],
     }
-
-    iam_client.put_role_policy(
-        RoleName=role_name,
-        PolicyName="healthscribe-s3-access",
-        PolicyDocument=json.dumps(permissions_policy),
+    await iam.put_role_policy(
+        role_name=role_name,
+        policy_name=_POLICY_NAME,
+        policy_document=json.dumps(permissions_policy),
     )
 
 
-def _create_healthscribe_resources(
-    iam_client: Any, s3_client: Any, sts_client: Any, role_name: str, bucket_name: str
-) -> str:
-    """Create an IAM role and S3 bucket for medical scribe tests.
-
-    Args:
-        iam_client: A boto3 IAM client.
-        s3_client: A boto3 S3 client.
-        sts_client: A boto3 STS client.
-        role_name: The name of the IAM role to create.
-        bucket_name: The name of the S3 bucket to create.
-
-    Returns:
-        The IAM role ARN.
-    """
-    account_id = sts_client.get_caller_identity()["Account"]
-
-    s3_client.create_bucket(Bucket=bucket_name)
-    s3_client.put_bucket_tagging(Bucket=bucket_name, Tagging={"TagSet": _TAGS})
-    _create_iam_role(iam_client, role_name, bucket_name)
-
-    return f"arn:aws:iam::{account_id}:role/{role_name}"
-
-
-def _delete_healthscribe_resources(
-    iam_client: Any, s3_client: Any, role_name: str, bucket_name: str
+async def _delete_healthscribe_resources(
+    iam: AsyncIAMClient, s3: AsyncS3Client, role_name: str, bucket_name: str
 ) -> None:
-    """Delete the IAM role and S3 bucket created for tests.
-
-    Args:
-        iam_client: A boto3 IAM client.
-        s3_client: A boto3 S3 client.
-        role_name: The name of the IAM role to delete.
-        bucket_name: The name of the S3 bucket to delete.
-    """
-    # Empty and delete the bucket
+    """Empty and delete the bucket, then delete the role and its inline policy."""
     try:
-        paginator = s3_client.get_paginator("list_objects_v2")
-        for page in paginator.paginate(Bucket=bucket_name):
-            objects = page.get("Contents")
-            if not objects:
-                continue
-            s3_client.delete_objects(
-                Bucket=bucket_name,
-                Delete={"Objects": [{"Key": o["Key"]} for o in objects]},
+        token: str | None = None
+        while True:
+            page = await s3.list_objects_v2(
+                bucket=bucket_name, continuation_token=token
             )
-        s3_client.delete_bucket(Bucket=bucket_name)
-    except s3_client.exceptions.NoSuchBucket:
+            if page.contents:
+                await s3.delete_objects(
+                    bucket=bucket_name,
+                    delete=Delete(
+                        objects=[
+                            ObjectIdentifier(key=o.key) for o in page.contents if o.key
+                        ]
+                    ),
+                )
+            token = page.next_continuation_token
+            if not page.is_truncated:
+                break
+        await s3.delete_bucket(bucket=bucket_name)
+    except NoSuchBucket:
         pass
 
-    # Delete inline policy then role
     try:
-        iam_client.delete_role_policy(
-            RoleName=role_name, PolicyName="healthscribe-s3-access"
-        )
-    except iam_client.exceptions.NoSuchEntityException:
+        await iam.delete_role_policy(role_name=role_name, policy_name=_POLICY_NAME)
+    except NoSuchEntityException:
         pass
-
     try:
-        iam_client.delete_role(RoleName=role_name)
-    except iam_client.exceptions.NoSuchEntityException:
+        await iam.delete_role(role_name=role_name)
+    except NoSuchEntityException:
         pass
 
 
-@pytest.fixture(scope="session")
-def healthscribe_resources():
-    """Create HealthScribe resources for the test session and delete them after."""
-    # Shortened UUID to keep IAM role name under the 64-character limit.
-    unique_suffix = uuid.uuid4().hex[:16]
-    role_name = f"integ-test-transcribe-streaming-role-{unique_suffix}"
-    bucket_name = f"integ-test-transcribe-streaming-bucket-{unique_suffix}"
-
-    iam_client: IAMClient = boto3.client("iam")
-    s3_client: S3Client = boto3.client("s3", region_name=REGION)
-    sts_client: STSClient = boto3.client("sts")
-
-    try:
-        role_arn = _create_healthscribe_resources(
-            iam_client, s3_client, sts_client, role_name, bucket_name
-        )
-        yield role_arn, bucket_name
-    finally:
-        _delete_healthscribe_resources(iam_client, s3_client, role_name, bucket_name)
+_RECORDINGS = Path(__file__).parent / "recordings"

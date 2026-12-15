@@ -45,9 +45,13 @@ KEEP = (
 # The integration tests of these clients set up resources with boto3; values are
 # the services they call, which select the matching types-boto3-lite stubs.
 CLIENTS_REQUIRING_BOTO3 = {
-    "aws-sdk-connecthealth": ["s3"],
     "aws-sdk-lex-runtime-v2": ["iam", "lexv2-models", "sts"],
-    "aws-sdk-transcribe-streaming": ["iam", "s3", "sts"],
+}
+
+# Clients whose tests call another client of this repo, resolved from source.
+CLIENTS_REQUIRING_CLIENTS = {
+    "aws-sdk-connecthealth": ["aws-sdk-s3"],
+    "aws-sdk-transcribe-streaming": ["aws-sdk-iam", "aws-sdk-s3", "aws-sdk-sts"],
 }
 
 # Shared test helpers, such as dual_mode, live in the repo-root tests/ folder.
@@ -290,6 +294,8 @@ def _install_client(slug: str) -> None:
     if name in CLIENTS_REQUIRING_BOTO3:
         services = ",".join(CLIENTS_REQUIRING_BOTO3[name])
         _uv_add(dest, "test", ["boto3", f"types-boto3-lite[{services}]"])
+    for dependency in CLIENTS_REQUIRING_CLIENTS.get(name, []):
+        _uv_add(dest, "test", ["--editable", f"../{dependency}"])
     print(f"wrote {dest}")
 
 

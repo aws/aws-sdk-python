@@ -6,6 +6,7 @@ from __future__ import annotations
 import os
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -26,10 +27,10 @@ from smithy_core.retries import StandardRetryStrategy
 from smithy_http.interfaces import HTTPClient
 
 from ._assume_role import (
-    DEFAULT_STS_REGION,
     AssumeRoleConfigurationError,
     AssumeRolePlan,
     CredentialSource,
+    ProfileSource,
     StaticSource,
     assume_role_input,
     default_session_name,
@@ -37,8 +38,10 @@ from ._assume_role import (
     first_resolver,
     identity_from_response,
     plan_profile,
+    profile_mfa,
     require_provider,
     resolve_sts_region,
+    validate_mfa,
     validate_profile,
 )
 from ._web_identity import (
@@ -76,15 +79,20 @@ class AssumeRoleCredentialsResolver(
         role_session_name: str | None = None,
         external_id: str | None = None,
         duration_seconds: int | None = None,
+        serial_number: str | None = None,
+        token_code_provider: Callable[[str], str] | None = None,
         region: str | None = None,
         http_client: HTTPClient | None = None,
     ) -> None:
+        validate_mfa(serial_number, token_code_provider)
         self._source_resolver = source_resolver
         self._role_arn = role_arn
         self._role_session_name = role_session_name or default_session_name()
         self._external_id = external_id
         self._duration_seconds = duration_seconds
-        self._region = region or DEFAULT_STS_REGION
+        self._serial_number = serial_number
+        self._token_code_provider = token_code_provider
+        self._region = region or resolve_sts_region(error=AssumeRoleConfigurationError)
         self._http_client = http_client
         self._credentials: AWSCredentialsIdentity | None = None
         self._client: STSClient | None = None
@@ -129,9 +137,17 @@ class AssumeRoleCredentialsResolver(
                 role_session_name=self._role_session_name,
                 external_id=self._external_id,
                 duration_seconds=self._duration_seconds,
+                serial_number=self._serial_number,
+                token_code=self._token_code(),
             )
         )
         return identity_from_response(response)
+
+    def _token_code(self) -> str | None:
+        # A new code is requested for every call.
+        if self._serial_number is None or self._token_code_provider is None:
+            return None
+        return self._token_code_provider(self._serial_number)
 
 
 class ProfileAssumeRoleCredentialsResolver(
@@ -144,14 +160,18 @@ class ProfileAssumeRoleCredentialsResolver(
         *,
         profile_name: str,
         config_file: MergedConfig,
+        token_code_provider: Callable[[str], str] | None = None,
         region_override: str | None = None,
         http_client: HTTPClient | None = None,
     ) -> None:
         validate_profile(config_file, profile_name)
         self._profile_name = profile_name
         self._config_file = config_file
+        self._token_code_provider = token_code_provider
         self._region = region_override or resolve_sts_region(
-            config_file=config_file, profile_name=profile_name
+            config_file=config_file,
+            profile_name=profile_name,
+            error=AssumeRoleConfigurationError,
         )
         self._http_client = http_client
         self._delegate: AssumeRoleCredentialsResolver | None = None
@@ -178,18 +198,23 @@ class ProfileAssumeRoleCredentialsResolver(
         return find_provider(_CHAIN_PROVIDER_ENTRY_POINT_GROUP, slot)
 
     def _build_assume_role(self, plan: AssumeRolePlan) -> AssumeRoleCredentialsResolver:
+        serial_number, token_code_provider = profile_mfa(
+            plan, self._token_code_provider
+        )
         return AssumeRoleCredentialsResolver(
             source_resolver=self._build_source(plan.source),
             role_arn=plan.role_arn,
             role_session_name=plan.role_session_name,
             external_id=plan.external_id,
             duration_seconds=plan.duration_seconds,
+            serial_number=serial_number,
+            token_code_provider=token_code_provider,
             region=self._region,
             http_client=self._http_client,
         )
 
     def _build_source(
-        self, source: StaticSource | CredentialSource | AssumeRolePlan
+        self, source: StaticSource | CredentialSource | ProfileSource | AssumeRolePlan
     ) -> AWSCredentialsResolver:
         match source:
             case StaticSource(identity=identity):
@@ -198,6 +223,19 @@ class ProfileAssumeRoleCredentialsResolver(
                 provider = require_provider(self._find_provider(source.slot), source)
                 setup = ChainSetup(
                     region_override=self._region, http_client=self._http_client
+                )
+                setup.set_current_provider(provider)
+                provider.setup(AWSCredentialsIdentity, setup)
+                return first_resolver(setup.resolvers, source)
+            case ProfileSource():
+                provider = require_provider(self._find_provider(source.slot), source)
+                # The provider reads the source profile the way it reads an active
+                # profile, so it gets the config file and the profile's name.
+                setup = ChainSetup(
+                    config_file=self._config_file,
+                    profile_name=source.profile_name,
+                    region_override=self._region,
+                    http_client=self._http_client,
                 )
                 setup.set_current_provider(provider)
                 provider.setup(AWSCredentialsIdentity, setup)
@@ -220,8 +258,10 @@ class WebIdentityCredentialsResolver(
     :param role_session_name: The name of the role session. When it isn't set, a
         name generated once per process is used.
     :param region: The region of the STS endpoint to call. When it isn't set, it's
-        taken from ``AWS_REGION`` or ``AWS_DEFAULT_REGION``, then ``us-east-1``.
+        taken from ``AWS_REGION`` or ``AWS_DEFAULT_REGION``.
     :param http_client: The HTTP client to call STS with.
+    :raises WebIdentityConfigurationError: If no region is passed or set in the
+        environment.
     """
 
     def __init__(
@@ -236,7 +276,7 @@ class WebIdentityCredentialsResolver(
         self._role_arn = role_arn
         self._web_identity_token_file = Path(web_identity_token_file)
         self._role_session_name = role_session_name or DEFAULT_ROLE_SESSION_NAME
-        self._region = region or resolve_sts_region()
+        self._region = region or resolve_sts_region(error=WebIdentityConfigurationError)
         self._http_client = http_client
         self._credentials: AWSCredentialsIdentity | None = None
         self._client: STSClient | None = None

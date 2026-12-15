@@ -4,10 +4,9 @@
 # IDE
 .idea/
 
-# Docs build artifacts
-site/
-docs/clients/
-**/docs/client/
+# Docs build: generated projects and sites
+/build/docs/
+/site/
 
 # Virtual environments
 .venv

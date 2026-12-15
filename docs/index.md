@@ -20,8 +20,8 @@ supported AWS services. Each service has its own package.
   models.
 - **Per-service packages.** Install only the clients your application uses.
 - **Generated types.** Each client and its data types are generated from the
-  service's Smithy model. Operations take keyword arguments and return typed
-  objects instead of dictionaries.
+  service's Smithy model. Operations take keyword arguments, a dictionary, or an
+  input model, and return models.
 - **Streaming support.** The asynchronous clients for streaming services
   support event streams and bidirectional streaming.
 
@@ -70,15 +70,15 @@ Other supported providers come from `aws-credentials-*` packages. Install and
 configure the package for your environment:
 
 - `aws-credentials-sts` for profile-based AssumeRole
+- `aws-credentials-sso` for IAM Identity Center (SSO) profiles
 - `aws-credentials-http` for Amazon ECS or Amazon EKS container credentials
 - `aws-credentials-imds` for Amazon EC2 instance metadata
 
 The SDK detects installed provider packages and adds them to the chain
 automatically. You do not need to pass a credential resolver or change the
-client code. The IAM Identity Center (SSO) credential provider and the login
-credentials provider are not yet supported.
+client code. The login credentials provider is not yet supported.
 
-Use the [Amazon DynamoDB client](clients/dynamodb/index.md) to list up to ten
+Use the [Amazon DynamoDB client](clients/dynamodb/) to list up to ten
 tables in `us-east-1`:
 
 === "Sync"

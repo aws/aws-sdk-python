@@ -18,6 +18,11 @@ from aws_sdk_iam.models import (
     ListRolePoliciesInput,
 )
 from dual_mode import MODES, Mode, open_client
+from recording import (
+    pytest_configure as pytest_configure,
+    pytest_runtest_makereport as pytest_runtest_makereport,
+    recording_scope as recording_scope,
+)
 
 from . import create_async_client, create_sync_client
 

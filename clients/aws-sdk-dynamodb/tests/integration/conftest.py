@@ -9,6 +9,7 @@ waiters. ``dynamodb`` is parametrized over both client modes.
 
 from collections.abc import AsyncIterator
 from contextlib import AsyncExitStack
+from pathlib import Path
 from typing import cast
 
 import pytest
@@ -16,6 +17,12 @@ import pytest_asyncio
 from aws_sdk_dynamodb.aio.client import AsyncDynamoDBClient
 from aws_sdk_dynamodb.models import DeleteTableInput
 from dual_mode import MODES, Mode, open_client
+from recording import (
+    pytest_configure as pytest_configure,
+    pytest_runtest_makereport as pytest_runtest_makereport,
+    recording_async,
+    recording_scope as recording_scope,
+)
 
 from . import (
     create_async_client,
@@ -29,14 +36,15 @@ from . import (
 @pytest_asyncio.fixture(scope="session", loop_scope="session")
 async def table() -> AsyncIterator[str]:
     """An ACTIVE table shared by every test in the session."""
-    name = unique_table_name()
-    async with await create_async_client() as client:
-        await client.create_table(table_input(name))
-        try:
-            await wait_for_active(client, name)
-            yield name
-        finally:
-            await client.delete_table(DeleteTableInput(table_name=name))
+    async with recording_async(Path(__file__).parent / "recordings" / "_table"):
+        name = unique_table_name()
+        async with await create_async_client() as client:
+            await client.create_table(table_input(name))
+            try:
+                await wait_for_active(client, name)
+                yield name
+            finally:
+                await client.delete_table(DeleteTableInput(table_name=name))
 
 
 @pytest.fixture(params=MODES)

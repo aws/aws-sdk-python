@@ -4,27 +4,36 @@
 """Pytest fixtures for ConnectHealth integration tests.
 
 Creates and tears down a ConnectHealth Domain with an ACTIVE Subscription
-plus an S3 bucket once per test session. The ``connecthealth_resources``
-fixture provides ``(domain_id, subscription_id, output_s3_uri)``.
+once per test session. The ``connecthealth_resources`` fixture adds the S3
+bucket the streaming session writes to.
 """
 
-import asyncio
-import uuid
 from collections.abc import AsyncIterator
-from typing import TYPE_CHECKING, Any
+from pathlib import Path
 
-import boto3
 import pytest
-
-# The stubs are a pyright-only test dependency; the annotations using them are
-# on local variables, which are never evaluated at runtime.
-if TYPE_CHECKING:
-    from types_boto3_s3 import S3Client
+from aws_sdk_s3.aio.client import AsyncS3Client
+from aws_sdk_s3.aio.config import AsyncS3Config
+from aws_sdk_s3.models import Delete, NoSuchBucket, ObjectIdentifier
+from recording import (
+    instrumented_async,
+    pytest_configure as pytest_configure,
+    pytest_runtest_makereport as pytest_runtest_makereport,
+    recording_async,
+    recording_scope as recording_scope,
+    unique_hex,
+)
+from waiters import wait_until
 
 from aws_sdk_connecthealth.aio.client import AsyncConnectHealthClient
 from aws_sdk_connecthealth.models import SubscriptionStatus
 
-from . import REGION, ConnectHealthResources, create_connecthealth_client
+from . import (
+    REGION,
+    ConnectHealthDomain,
+    ConnectHealthResources,
+    create_connecthealth_client,
+)
 
 # Tags applied to all resources so orphaned resources from interrupted
 # test runs can be discovered and cleaned up.
@@ -46,18 +55,22 @@ async def _wait_for_subscription_inactive(
         domain_id: The parent Domain ID.
         subscription_id: The Subscription ID to poll.
     """
-    deadline = asyncio.get_running_loop().time() + _SUBSCRIPTION_POLL_TIMEOUT_SECONDS
-    while asyncio.get_running_loop().time() < deadline:
+
+    async def read() -> bool:
         response = await client.get_subscription(
             domain_id=domain_id, subscription_id=subscription_id
         )
-        if (
+        return (
             response.subscription is not None
             and response.subscription.status == SubscriptionStatus.INACTIVE
-        ):
-            return
-        await asyncio.sleep(_SUBSCRIPTION_POLL_INTERVAL_SECONDS)
-    raise TimeoutError(f"Subscription {subscription_id} did not reach INACTIVE in time")
+        )
+
+    await wait_until(
+        read,
+        lambda inactive: inactive,
+        interval=_SUBSCRIPTION_POLL_INTERVAL_SECONDS,
+        timeout=_SUBSCRIPTION_POLL_TIMEOUT_SECONDS,
+    )
 
 
 async def _create_connecthealth_resources(
@@ -99,61 +112,77 @@ async def _delete_connecthealth_resources(
         await client.delete_domain(domain_id=domain_id)
 
 
-def _create_s3_bucket(s3_client: Any, bucket_name: str) -> None:
-    """Create and tag the S3 bucket used by the streaming session.
-
-    Args:
-        s3_client: A boto3 S3 client.
-        bucket_name: The name of the S3 bucket to create.
-    """
-    s3_client.create_bucket(
-        Bucket=bucket_name,
-        CreateBucketConfiguration={
-            "Tags": [{"Key": k, "Value": v} for k, v in _TAGS.items()]
+async def _create_s3_bucket(s3: AsyncS3Client, bucket_name: str) -> None:
+    """Create and tag the S3 bucket used by the streaming session."""
+    await s3.create_bucket(
+        bucket=bucket_name,
+        create_bucket_configuration={
+            "tags": [{"key": k, "value": v} for k, v in _TAGS.items()]
         },
     )
 
 
-def _delete_s3_bucket(s3_client: Any, bucket_name: str) -> None:
-    """Empty and delete the S3 bucket.
-
-    Args:
-        s3_client: A boto3 S3 client.
-        bucket_name: The name of the S3 bucket to delete.
-    """
+async def _delete_s3_bucket(s3: AsyncS3Client, bucket_name: str) -> None:
+    """Empty and delete the S3 bucket."""
     try:
-        paginator = s3_client.get_paginator("list_objects_v2")
-        for page in paginator.paginate(Bucket=bucket_name):
-            objects = page.get("Contents")
-            if not objects:
-                continue
-            s3_client.delete_objects(
-                Bucket=bucket_name,
-                Delete={"Objects": [{"Key": o["Key"]} for o in objects]},
+        token: str | None = None
+        while True:
+            page = await s3.list_objects_v2(
+                bucket=bucket_name, continuation_token=token
             )
-        s3_client.delete_bucket(Bucket=bucket_name)
-    except s3_client.exceptions.NoSuchBucket:
+            if page.contents:
+                await s3.delete_objects(
+                    bucket=bucket_name,
+                    delete=Delete(
+                        objects=[
+                            ObjectIdentifier(key=o.key) for o in page.contents if o.key
+                        ]
+                    ),
+                )
+            token = page.next_continuation_token
+            if not page.is_truncated:
+                break
+        await s3.delete_bucket(bucket=bucket_name)
+    except NoSuchBucket:
         pass
 
 
 @pytest.fixture(scope="session")
-async def connecthealth_resources() -> AsyncIterator[ConnectHealthResources]:
-    """Create ConnectHealth resources for the test session and delete them after."""
-    unique_suffix = uuid.uuid4().hex[:16]
-    domain_name = f"integ-test-connecthealth-domain-{unique_suffix}"
-    bucket_name = f"integ-test-connecthealth-bucket-{unique_suffix}"
+async def connecthealth_domain() -> AsyncIterator[ConnectHealthDomain]:
+    """Create a Domain with an ACTIVE Subscription for the test session and delete it after."""
+    async with recording_async(_RECORDINGS / "_connecthealth_domain"):
+        domain_name = f"integ-test-connecthealth-domain-{unique_hex()}"
+        async with await create_connecthealth_client(REGION) as client:
+            domain_id: str | None = None
+            subscription_id: str | None = None
+            try:
+                domain_id, subscription_id = await _create_connecthealth_resources(
+                    client, domain_name
+                )
+                yield domain_id, subscription_id
+            finally:
+                await _delete_connecthealth_resources(
+                    client, domain_id, subscription_id
+                )
 
-    s3_client: S3Client = boto3.client("s3", region_name=REGION)
-    async with await create_connecthealth_client(REGION) as client:
-        domain_id: str | None = None
-        subscription_id: str | None = None
-        try:
-            _create_s3_bucket(s3_client, bucket_name)
-            domain_id, subscription_id = await _create_connecthealth_resources(
-                client, domain_name
-            )
-            output_s3_uri = f"s3://{bucket_name}/clinical-notes/"
-            yield domain_id, subscription_id, output_s3_uri
-        finally:
-            await _delete_connecthealth_resources(client, domain_id, subscription_id)
-            _delete_s3_bucket(s3_client, bucket_name)
+
+@pytest.fixture(scope="session")
+async def connecthealth_resources(
+    connecthealth_domain: ConnectHealthDomain,
+) -> AsyncIterator[ConnectHealthResources]:
+    """Add the S3 bucket the streaming session writes clinical notes to."""
+    async with recording_async(_RECORDINGS / "_connecthealth_resources"):
+        domain_id, subscription_id = connecthealth_domain
+        bucket_name = f"integ-test-connecthealth-bucket-{unique_hex()}"
+        s3 = await instrumented_async(
+            AsyncS3Client(config=await AsyncS3Config.resolve(region=REGION))
+        )
+        async with s3:
+            try:
+                await _create_s3_bucket(s3, bucket_name)
+                yield domain_id, subscription_id, f"s3://{bucket_name}/clinical-notes/"
+            finally:
+                await _delete_s3_bucket(s3, bucket_name)
+
+
+_RECORDINGS = Path(__file__).parent / "recordings"

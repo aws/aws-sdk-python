@@ -12,20 +12,18 @@ from aws_sdk_cloudfront.models import (
     DeleteCachePolicyInput,
     GetCachePolicyInput,
     ListCachePoliciesInput,
+    ListDistributionsByWebACLIdInput,
     NoSuchCachePolicy,
     PreconditionFailed,
     UpdateCachePolicyInput,
 )
 from waiters import wait_until, wait_until_gone
 
-from . import cache_policy_config
+from . import cache_policy_config, unique_name
 
 type PolicyFactory = Callable[[], Awaitable[tuple[str, str, str]]]
 
 
-@pytest.mark.skip(
-    reason="TODO: CloudFront throttles (400 Throttling, Rate exceeded) back-to-back cache policy writes, so this fails intermittently"
-)
 async def test_cache_policy_lifecycle(
     cloudfront: AsyncCloudFrontClient, make_cache_policy: PolicyFactory
 ) -> None:
@@ -74,9 +72,6 @@ async def test_cache_policy_lifecycle(
         await cloudfront.get_cache_policy(GetCachePolicyInput(id=policy_id))
 
 
-@pytest.mark.skip(
-    reason="TODO: CloudFront throttles (400 Throttling, Rate exceeded) back-to-back cache policy writes, so this fails intermittently"
-)
 async def test_stale_etag_is_rejected_after_update(
     cloudfront: AsyncCloudFrontClient, make_cache_policy: PolicyFactory
 ) -> None:
@@ -115,9 +110,6 @@ async def test_stale_etag_is_rejected_after_update(
     assert current.cache_policy.cache_policy_config.default_ttl == 120
 
 
-@pytest.mark.skip(
-    reason="TODO: CloudFront throttles (400 Throttling, Rate exceeded) back-to-back cache policy writes, so this fails intermittently"
-)
 async def test_list_custom_cache_policies_paginates_with_marker(
     cloudfront: AsyncCloudFrontClient, make_cache_policy: PolicyFactory
 ) -> None:
@@ -133,13 +125,17 @@ async def test_list_custom_cache_policies_paginates_with_marker(
     assert created <= seen
 
 
-async def test_list_distributions_returns_a_count(
+async def test_list_distributions_for_unknown_web_acl_is_empty(
     cloudfront: AsyncCloudFrontClient,
 ) -> None:
-    """ListDistributions succeeds with the configured credentials and reports a quantity."""
-    result = await cloudfront.list_distributions()
+    """Listing distributions by a web ACL that doesn't exist returns an empty list."""
+    # ListDistributions has no filter, so it would record the account's distributions.
+    result = await cloudfront.list_distributions_by_web_acl_id(
+        ListDistributionsByWebACLIdInput(web_acl_id=unique_name())
+    )
     assert result.distribution_list is not None
-    assert result.distribution_list.quantity >= 0
+    assert result.distribution_list.quantity == 0
+    assert not result.distribution_list.items
 
 
 async def _list_custom_policy_ids(cloudfront: AsyncCloudFrontClient) -> set[str]:

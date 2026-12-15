@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.identity import AWSCredentialsIdentity, AWSIdentityProperties
 from smithy_core.exceptions import SmithyError, SmithyIdentityError
 from smithy_core.interfaces.identity import IdentityResolver
@@ -34,6 +35,18 @@ DEFAULT_ROLE_SESSION_NAME = f"aws-sdk-python-{uuid.uuid4().hex[:16]}"
 
 It's generated once per process and shared by every web identity resolver.
 """
+
+ENV_FEATURE_IDS = (
+    AwsFeatureId.CREDENTIALS_ENV_VARS_STS_WEB_ID_TOKEN,
+    AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE_WEB_ID,
+)
+"""The features recorded when the environment provider's resolver returns credentials."""
+
+PROFILE_FEATURE_IDS = (
+    AwsFeatureId.CREDENTIALS_PROFILE_STS_WEB_ID_TOKEN,
+    AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE_WEB_ID,
+)
+"""The features recorded when the profile provider's resolver returns credentials."""
 
 _WEB_IDENTITY_TOKEN_FILE_ENV = "AWS_WEB_IDENTITY_TOKEN_FILE"
 _ROLE_ARN_ENV = "AWS_ROLE_ARN"
@@ -86,6 +99,8 @@ def env_config(
     Returns None when either required variable is missing, so the chain moves on to
     the next source, or when a profile was selected explicitly, since that profile
     takes precedence over environment credentials.
+
+    :raises WebIdentityConfigurationError: If the variables are set but no region is.
     """
     if profile_name is not None:
         return None
@@ -99,7 +114,8 @@ def env_config(
         role_arn=role_arn,
         web_identity_token_file=web_identity_token_file,
         role_session_name=os.getenv(_ROLE_SESSION_NAME_ENV) or None,
-        region=region_override or resolve_sts_region(),
+        region=region_override
+        or resolve_sts_region(error=WebIdentityConfigurationError),
     )
 
 
@@ -112,7 +128,7 @@ def profile_config(
     """Read web identity settings from the active profile, if it sets a token file.
 
     :raises WebIdentityConfigurationError: If the profile sets a token file but no
-        role ARN.
+        role ARN or region.
     """
     if config_file is None or profile_name is None:
         return None
@@ -134,7 +150,11 @@ def profile_config(
         web_identity_token_file=web_identity_token_file,
         role_session_name=config_file.get(profile_name, _ROLE_SESSION_NAME),
         region=region_override
-        or resolve_sts_region(config_file=config_file, profile_name=profile_name),
+        or resolve_sts_region(
+            config_file=config_file,
+            profile_name=profile_name,
+            error=WebIdentityConfigurationError,
+        ),
     )
 
 

@@ -21,10 +21,13 @@ from aws_sdk_lex_runtime_v2.models import (
     StartConversationResponseEventStreamTranscriptEvent,
     TextInputEvent,
 )
+from recording import live_only
 from smithy_core.aio.eventstream import AsyncDuplexEventStream
 from smithy_http.aio.crt import AWSCRTHTTPClient
 
 from . import BOT_ALIAS_ID, LOCALE_ID, REGION, create_lex_client
+
+pytestmark = live_only
 
 
 async def _send_events(

@@ -3,8 +3,6 @@
 
 """Encryption round trips and key aliases, from JS v3 kms-features.e2e."""
 
-import os
-
 import pytest
 from aws_sdk_kms.aio.client import AsyncKMSClient
 from aws_sdk_kms.models import (
@@ -25,8 +23,8 @@ from . import unique_alias_name
 async def test_encrypt_decrypt_round_trips_binary_with_context(
     kms: AsyncKMSClient, key_id: str
 ) -> None:
-    """Verifies random bytes encrypted under an encryption context decrypt back unchanged."""
-    plaintext = os.urandom(512)
+    """Verifies bytes encrypted under an encryption context decrypt back unchanged."""
+    plaintext = bytes(range(256)) * 2
     context = {"purpose": "integ", "unicode": "caf\u00e9"}
 
     encrypted = await kms.encrypt(

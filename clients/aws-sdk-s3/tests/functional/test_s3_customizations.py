@@ -1,14 +1,11 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-import logging
-import os
-
 import pytest
 from aws_sdk_s3.client import S3Client
 from aws_sdk_s3.config import S3Config
 from aws_sdk_s3.models import HeadBucketInput, PutObjectInput
-from pytest import LogCaptureFixture, raises
+from pytest import raises
 from smithy_core.exceptions import SmithyError
 from smithy_test import mock
 
@@ -25,25 +22,6 @@ def test_validates_bucket_names() -> None:
         client.head_bucket(HeadBucketInput(bucket="/my-bucket/a"))
 
     assert controller.requests == []
-
-
-# TODO: warn on bodies of unknown length
-@pytest.mark.skip
-def test_warns_on_input_streams_of_unknown_length(caplog: LogCaptureFixture) -> None:
-    """A body of unknown length logs a warning."""
-    client = S3Client(S3Config.resolve(region="us-west-2"))
-    mock(client).expect_request(query={"x-id": "PutObject"})
-
-    # A pipe isn't seekable, so its length can't be known up front.
-    read_fd, write_fd = os.pipe()
-    os.close(write_fd)
-
-    with caplog.at_level(logging.WARNING), open(read_fd, "rb") as body:
-        client.put_object(PutObjectInput(bucket="my-bucket", key="k", body=body))
-
-    assert any("unknown length" in record.getMessage() for record in caplog.records), (
-        caplog.text
-    )
 
 
 # TODO: add the bucket_endpoint config option

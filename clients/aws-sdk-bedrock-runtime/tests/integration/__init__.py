@@ -7,6 +7,7 @@ from pathlib import Path
 from aws_sdk_bedrock_runtime.aio.client import AsyncBedrockRuntimeClient
 from aws_sdk_bedrock_runtime.aio.config import AsyncBedrockRuntimeConfig
 from smithy_aws_core.aio.config import AsyncAwsConfigOverrides
+from recording import instrumented_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 MODEL_ID = "global.amazon.nova-2-lite-v1:0"
@@ -25,6 +26,8 @@ async def create_bedrock_client(
     }
     if transport is not None:
         overrides["transport"] = transport
-    return AsyncBedrockRuntimeClient(
-        config=await AsyncBedrockRuntimeConfig.resolve(**overrides)
+    return await instrumented_async(
+        AsyncBedrockRuntimeClient(
+            config=await AsyncBedrockRuntimeConfig.resolve(**overrides)
+        )
     )

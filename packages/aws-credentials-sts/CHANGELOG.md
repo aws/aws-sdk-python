@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.8.0
+
+### Breaking Changes
+* A profile that sets `mfa_serial` now raises `AssumeRoleConfigurationError` when no `token_code_provider` is passed, including in the default credential chain. Previously `mfa_serial` was ignored.
+* STS credential resolvers now raise an error when no region is configured, instead of defaulting to `us-east-1`.
+
+### Features
+* Added MFA support to the assume role resolvers. `AssumeRoleCredentialsResolver` takes `serial_number` and `token_code_provider`, and `ProfileAssumeRoleCredentialsResolver` takes `token_code_provider` and reads each profile's `mfa_serial`. The async resolvers take the same arguments.
+* Support IAM Identity Center (SSO) profiles as an AssumeRole `source_profile` when `aws-credentials-sso` is installed.
+
+### Enhancements
+* Record web identity credential feature IDs in the User-Agent header.
+
 ## v0.7.0
 
 ### Dependencies
