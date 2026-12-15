@@ -133,9 +133,10 @@ def test_operation_inputs_and_streams(
     ) in page
     assert f"::: {operation.module_path}" in page
     if stream_type is StreamType.DUPLEX:
-        # Streams that send events are only available on the async client.
+        # Bidirectional streams are only available on the async client.
         assert operation.sync_module_path is None
         assert '!!! info "Async only"' in page
+        assert "uses a bidirectional event stream" in page
         assert '=== "Sync"' not in page
     else:
         assert operation.sync_module_path == operation.module_path.replace(
@@ -218,7 +219,10 @@ def test_index_documents_both_client_modes(tmp_path: Path) -> None:
     assert 'toc_label: "Plugin (Sync)"' in config_section
     assert 'toc_label: "Plugin (Async)"' in config_section
 
-    assert "available only on `AsyncBedrockRuntimeClient`" in client_section
+    assert (
+        "Operations that use bidirectional event streams are available only on "
+        "`AsyncBedrockRuntimeClient`"
+    ) in client_section
     assert "under [Operations](#operations)" in client_section
     names = generator._index_sections(client)[0].links
     assert (

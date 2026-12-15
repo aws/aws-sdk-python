@@ -305,8 +305,8 @@ class DocStubGenerator:
         sync_mode, sync_class = self._analyze_mode(package, "", SYNC_LABEL)
         async_mode, async_class = self._analyze_mode(package, "aio.", ASYNC_LABEL)
 
-        # Event streams are only available on the async client, so its
-        # operations are a superset of the sync client's.
+        # Bidirectional event streams are only available on the async client,
+        # so its operations are a superset of the sync client's.
         sync_operations = {op.name: op for op in self._operation_methods(sync_class)}
         operations = [
             self._analyze_operation(op, sync_operations.pop(op.name, None))
@@ -800,7 +800,8 @@ class DocStubGenerator:
         if any(op.sync_module_path is None for op in client_info.operations):
             lines.extend(
                 [
-                    "Operations that use event streams are available only on "
+                    "Operations that use bidirectional event streams are available "
+                    "only on "
                     f"`{async_.client.name}`. They are marked **{ASYNC_ONLY_LABEL}** "
                     "under [Operations](#operations).",
                     "",
@@ -901,8 +902,8 @@ class DocStubGenerator:
                     [
                         f'!!! info "{ASYNC_ONLY_LABEL}"',
                         "",
-                        "    This operation uses an event stream, so only the "
-                        "asynchronous client supports it.",
+                        "    This operation uses a bidirectional event stream, so "
+                        "only the asynchronous client supports it.",
                         "",
                         *self._mkdocs_directive(op.module_path, toc_label=ASYNC_LABEL),
                         "",
