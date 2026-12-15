@@ -344,12 +344,39 @@ def get_metadata(
 
 
 def resolve_credentials(
-    *, get: Callable[[str], Any], instance_profile_name: str | None
+    *,
+    get: Callable[[str], Any],
+    instance_profile_name: str | None,
+    discovered_profile_name: str | None = None,
+) -> Program[tuple[str | None, AWSCredentialsIdentity]]:
+    """Resolve credentials for the configured or discovered instance profile.
+
+    A configured name is always used as is. Otherwise a name discovered by an
+    earlier call is reused, so later calls skip discovery. If IMDS answers 404 for
+    that name, the instance profile was probably replaced, so the name is
+    discovered again, once, within the same call.
+
+    Returns the discovered name, or None when a configured name was used, along
+    with the credentials.
+    """
+    if instance_profile_name is not None:
+        identity = yield from _fetch_identity(get, instance_profile_name)
+        return None, identity
+    if discovered_profile_name is not None:
+        try:
+            identity = yield from _fetch_identity(get, discovered_profile_name)
+            return discovered_profile_name, identity
+        except _IMDSRequestError as error:
+            if error.status != 404:
+                raise
+    profile: str = (yield lambda: get(_METADATA_PATH_BASE)).strip()
+    identity = yield from _fetch_identity(get, profile)
+    return profile, identity
+
+
+def _fetch_identity(
+    get: Callable[[str], Any], profile: str
 ) -> Program[AWSCredentialsIdentity]:
-    """Resolve credentials for the configured or discovered instance profile."""
-    profile = instance_profile_name
-    if profile is None:
-        profile = yield lambda: get(_METADATA_PATH_BASE)
     document: str = yield lambda: get(f"{_METADATA_PATH_BASE}{profile}")
     return _parse_identity(json.loads(document))
 

@@ -37,6 +37,8 @@ class IMDSCredentialsResolver(
             )
         self._imds_client = IMDSClient(http_client=http_client, config=self._config)
         self._credentials: AWSCredentialsIdentity | None = None
+        # The instance profile name found by discovery, reused so later fetches skip it.
+        self._profile_name: str | None = None
 
     def get_identity(
         self, *, properties: AWSIdentityProperties
@@ -44,10 +46,11 @@ class IMDSCredentialsResolver(
         """Return cached credentials if valid, otherwise fetch from IMDS."""
         if self._credentials is not None and is_fresh(self._credentials):
             return self._credentials
-        self._credentials = run_program(
+        self._profile_name, self._credentials = run_program(
             resolve_credentials(
                 get=lambda path: self._imds_client.get(path=path),
                 instance_profile_name=self._config.ec2_instance_profile_name,
+                discovered_profile_name=self._profile_name,
             )
         )
         return self._credentials
